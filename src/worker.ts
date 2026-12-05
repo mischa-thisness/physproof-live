@@ -18,6 +18,9 @@
  * - GET /proofs.json          -> R2 manifest of lean4export v3.1.0 proof closures for nanoda_lib kernel.wasm
  * - GET /proof-<k>.ndjson.gz  -> R2 gzipped lean4export v3.1.0 proof closure blob
  * - GET /lean-os.json         -> R2 verified lean-os RV64GC ROMs & superoptimization trace manifest
+ * - GET /soc.json             -> R2 verified PhysProof-SoC RTL manifest, ECP5 PPA, mutants & ledger
+ * - GET /soc.wasm             -> R2/asset cycle-accurate #![no_std] PhysProof-SoC RTL Wasm twin
+ * - GET /soc-die.bin          -> R2 SKY130 LibreLane PPLS die geometry (404 until real GDS/DEF exists)
  */
 
 import { crc32HexWasm, validatePpl2Wasm, validatePplgWasm } from './edge_wasm';
@@ -374,7 +377,8 @@ async function handleRootHtml(
     async () => {
       const liveStub = env.LIVE_TRACE.getByName('main');
       const leanOsStub = env.LIVE_TRACE.getByName('lean-os');
-      const [htmlRes, wasmRes, metaPack, liveState, liveBuild, leanOsState, leanOsBuild] =
+      const socStub = env.LIVE_TRACE.getByName('soc');
+      const [htmlRes, wasmRes, metaPack, liveState, liveBuild, leanOsState, leanOsBuild, socState] =
         await Promise.all([
           env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
           env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
@@ -383,6 +387,7 @@ async function handleRootHtml(
           withTimeout(liveStub.getBuildHeader(), 350, null),
           withTimeout(leanOsStub.getStatus(), 350, null),
           withTimeout(leanOsStub.getBuildHeader(), 350, null),
+          withTimeout(socStub.getStatus(), 350, null),
         ]);
       const [buildSnap, buildLeanOsSnap] = await Promise.all([
         liveBuild ? Promise.resolve(liveBuild) : readLatestBuildHeaderR2(env, 'builds/latest.json'),
@@ -406,6 +411,7 @@ async function handleRootHtml(
           wasmBytes: wasmBuf.byteLength,
           live: liveState,
           liveLeanOs: leanOsState,
+          liveSoc: socState,
           build: buildSnap,
           buildLeanOs: buildLeanOsSnap,
           edge: { colo, httpProtocol },
@@ -656,21 +662,24 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
         return null;
       }
     };
-    let [mainManifest, leanOsManifest, telemetryManifest] = await Promise.all([
+    let [mainManifest, leanOsManifest, socManifest, telemetryManifest] = await Promise.all([
       readJson('archive/live/main/manifest.json'),
       readJson('archive/live/lean-os/manifest.json'),
+      readJson('archive/live/soc/manifest.json'),
       readJson('archive/telemetry/manifest.json'),
     ]);
     // Auto-seal initial immutable R2 archive & apply one-time day-1 backfill if not yet sealed
-    if (!mainManifest || !leanOsManifest || !telemetryManifest || url.searchParams.get('sync') === '1') {
+    if (!mainManifest || !leanOsManifest || !socManifest || !telemetryManifest || url.searchParams.get('sync') === '1') {
       await Promise.all([
         env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
         env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
+        env.LIVE_TRACE.getByName('soc').syncArchiveToR2('soc', true),
         env.TELEMETRY_HUB.getByName('global').ensureInitialBackfillAndArchive(),
       ]);
-      [mainManifest, leanOsManifest, telemetryManifest] = await Promise.all([
+      [mainManifest, leanOsManifest, socManifest, telemetryManifest] = await Promise.all([
         readJson('archive/live/main/manifest.json'),
         readJson('archive/live/lean-os/manifest.json'),
+        readJson('archive/live/soc/manifest.json'),
         readJson('archive/telemetry/manifest.json'),
       ]);
     }
@@ -681,6 +690,7 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
         manifests: {
           live_main: mainManifest,
           live_lean_os: leanOsManifest,
+          live_soc: socManifest,
           telemetry: telemetryManifest,
         },
       },
@@ -901,6 +911,118 @@ async function handleLeanOsManifest(
   );
 }
 
+async function handleSocManifest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypassCache = url.searchParams.has('v') || url.searchParams.has('nocache');
+  return withEdgeCache(
+    `${url.origin}/soc.json`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('soc/manifest.json');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': bypassCache
+                ? 'no-store'
+                : 'public, max-age=60, stale-while-revalidate=3600',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      return env.ASSETS.fetch(new Request(new URL('/data/soc.json', request.url)));
+    },
+    bypassCache
+  );
+}
+
+async function handleSocWasm(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypassCache = url.searchParams.has('v') || url.searchParams.has('nocache');
+  return withEdgeCache(
+    `${url.origin}/soc.wasm`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('soc/soc.wasm');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/wasm',
+              'Cache-Control': bypassCache
+                ? 'no-store'
+                : 'public, max-age=300, stale-while-revalidate=86400',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      const assetRes = await env.ASSETS.fetch(new Request(new URL('/soc.wasm', request.url)));
+      const headers = new Headers(assetRes.headers);
+      headers.set('Content-Type', 'application/wasm');
+      headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+      headers.set('X-Corpus-Source', 'assets');
+      return new Response(assetRes.body, { status: assetRes.status, headers });
+    },
+    bypassCache
+  );
+}
+
+async function handleSocDieBinary(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypassCache = url.searchParams.has('v') || url.searchParams.has('nocache');
+  return withEdgeCache(
+    `${url.origin}/soc-die.bin`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('soc/soc-die.bin');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/octet-stream',
+              'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      return jsonResponse(
+        { available: false, reason: 'awaiting_sky130_librelane_ppls' },
+        404,
+        { 'Cache-Control': 'public, max-age=60' }
+      );
+    },
+    bypassCache
+  );
+}
+
 async function handleRootWebSocket(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const channel = url.searchParams.get('ch') || 'live';
@@ -1003,13 +1125,14 @@ async function handleArchiveFlush(request: Request, env: Env): Promise<Response>
   const authErr = await requireIngestBearer(request, env);
   if (authErr) return authErr;
 
-  const [mainArc, leanOsArc, telArc] = await Promise.all([
+  const [mainArc, leanOsArc, socArc, telArc] = await Promise.all([
     env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
     env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
+    env.LIVE_TRACE.getByName('soc').syncArchiveToR2('soc', true),
     env.TELEMETRY_HUB.getByName('global').syncArchiveToR2(true),
   ]);
   return jsonResponse(
-    { ok: true, archived_at: Date.now(), live_main: mainArc, live_lean_os: leanOsArc, telemetry: telArc },
+    { ok: true, archived_at: Date.now(), live_main: mainArc, live_lean_os: leanOsArc, live_soc: socArc, telemetry: telArc },
     200,
     { 'Cache-Control': 'no-store' }
   );
@@ -1295,6 +1418,101 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'riscv/lean-os.json', bytes: text.length });
   }
 
+  if (target === 'soc/manifest.json') {
+    const text = await request.text();
+    const parsed = JSON.parse(text) as {
+      schema?: string;
+      version?: string;
+      axiom_audit?: { theorem_count?: number; passed?: boolean };
+      mutant_kill_feed?: { killed_count?: number; total_count?: number };
+      emitted_rtl?: { bytes?: number };
+      soc_wasm?: { wasm_size_bytes?: number };
+      eda?: {
+        yosys_equiv?: { status?: string };
+        yosys_ecp5?: { status?: string };
+      };
+    };
+    if (parsed.schema !== 'physproof-soc-manifest/v1') {
+      return jsonResponse({ error: 'invalid_soc_manifest_schema' }, 400);
+    }
+    const crc = crc32HexWasm(text);
+    await env.CORPUS_R2.put('soc/manifest.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { crc32: crc },
+    });
+    const summary = [
+      'manifest_updated soc/manifest.json',
+      parsed.version ? `v${parsed.version}` : '',
+      parsed.axiom_audit?.theorem_count ? `${parsed.axiom_audit.theorem_count} kernel thms` : '',
+      parsed.mutant_kill_feed?.total_count
+        ? `${parsed.mutant_kill_feed.killed_count}/${parsed.mutant_kill_feed.total_count} mutants killed`
+        : '',
+      parsed.eda?.yosys_equiv?.status ? `equiv=${parsed.eda.yosys_equiv.status}` : '',
+      parsed.eda?.yosys_ecp5?.status ? `ecp5=${parsed.eda.yosys_ecp5.status}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    ctx.waitUntil(
+      Promise.all([
+        purgeEdgeCache(url.origin, ['/soc.json', '/__edge_root_v2']),
+        env.LIVE_TRACE.getByName('soc')
+          .ingest({
+            session_id: 'physproof-soc-sync',
+            active: true,
+            active_module: 'PhysProofSoC.RefinementProof',
+            model: 'PhysProof-SoC CI',
+            events: [{ kind: 'lean', module: 'PhysProofSoC.RefinementProof', text: summary }],
+          })
+          .catch((err) => console.error(JSON.stringify({ event: 'soc_sync_notify_err', error: String(err) }))),
+      ])
+    );
+    return jsonResponse({ ok: true, file: 'soc/manifest.json', bytes: text.length, crc32: crc });
+  }
+
+  if (target === 'soc/soc.wasm') {
+    const buf = await request.arrayBuffer();
+    const u8 = new Uint8Array(buf);
+    if (
+      u8.byteLength < 64 ||
+      u8.byteLength > 512 * 1024 ||
+      u8[0] !== 0x00 ||
+      u8[1] !== 0x61 ||
+      u8[2] !== 0x73 ||
+      u8[3] !== 0x6d
+    ) {
+      return jsonResponse({ error: 'invalid_soc_wasm' }, 400);
+    }
+    const crc = crc32HexWasm(u8);
+    await env.CORPUS_R2.put('soc/soc.wasm', buf, {
+      httpMetadata: { contentType: 'application/wasm' },
+      customMetadata: { crc32: crc },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/soc.wasm']));
+    return jsonResponse({ ok: true, file: 'soc/soc.wasm', bytes: buf.byteLength, crc32: crc });
+  }
+
+  if (target === 'soc/soc-die.bin') {
+    const buf = await request.arrayBuffer();
+    const u8 = new Uint8Array(buf);
+    if (
+      u8.byteLength < 24 ||
+      u8.byteLength > 16 * 1024 * 1024 ||
+      u8[0] !== 0x50 ||
+      u8[1] !== 0x50 ||
+      u8[2] !== 0x4c ||
+      u8[3] !== 0x53
+    ) {
+      return jsonResponse({ error: 'invalid_ppls_binary' }, 400);
+    }
+    const crc = crc32HexWasm(u8);
+    await env.CORPUS_R2.put('soc/soc-die.bin', buf, {
+      httpMetadata: { contentType: 'application/octet-stream' },
+      customMetadata: { crc32: crc },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/soc-die.bin']));
+    return jsonResponse({ ok: true, file: 'soc/soc-die.bin', bytes: buf.byteLength, crc32: crc });
+  }
+
   if (target === 'tags.json') {
     const text = await request.text();
     const parsed = JSON.parse(text) as { schema?: string; count?: number };
@@ -1364,6 +1582,18 @@ export default {
 
     if (pathname === '/lean-os.json') {
       return handleLeanOsManifest(request, env, ctx);
+    }
+
+    if (pathname === '/soc.json') {
+      return handleSocManifest(request, env, ctx);
+    }
+
+    if (pathname === '/soc.wasm') {
+      return handleSocWasm(request, env, ctx);
+    }
+
+    if (pathname === '/soc-die.bin') {
+      return handleSocDieBinary(request, env, ctx);
     }
 
     const proofMatch = pathname.match(/^\/proof-([a-zA-Z0-9_-]{1,64})\.ndjson\.gz$/);

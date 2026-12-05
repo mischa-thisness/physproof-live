@@ -1,0 +1,1115 @@
+{
+  "schema": "physproof-soc-manifest/v1",
+  "version": "0.1.1",
+  "repo": "mischa-thisness/physproof-soc",
+  "head_sha": "8253aa77759d0f113bce43210425220b9bd6a008",
+  "generated_at_utc": "2026-12-05T21:20:10Z",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "isa_target": "RV64I + Zicsr + 4-Entry Locked NAPOT PMP + CE-Gated Vault + F_{2^61-1} MAC61 + Landauer CSRs",
+  "lean_build": {
+    "passed": true,
+    "elapsed_s": 1.73
+  },
+  "axiom_audit": {
+    "passed": true,
+    "elapsed_s": 3.604,
+    "theorem_count": 19,
+    "theorems": [
+      {
+        "module": "PhysProofSoC.RtlIr",
+        "theorem": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RtlIr",
+        "theorem": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.Mac61Tile",
+        "theorem": "PhysProofSoC.Mac61Tile.hwMersenne61Fold_toNat_eq_mod",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.Mac61Tile",
+        "theorem": "PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.Mac61Tile",
+        "theorem": "PhysProofSoC.Mac61Tile.hwMac61_universal_unique_key",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.LandauerTile",
+        "theorem": "PhysProofSoC.LandauerTile.bitErasures_le_bitToggles",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.LandauerTile",
+        "theorem": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RefinementProof",
+        "theorem": "PhysProofSoC.RefinementProof.rtl_vault_ce_low_in_umode",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RefinementProof",
+        "theorem": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RefinementProof",
+        "theorem": "PhysProofSoC.RefinementProof.rtl_umode_inst_refines_stepSecure",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RefinementProof",
+        "theorem": "PhysProofSoC.RefinementProof.rtl_n_umode_insts_refines_runUmode",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RefinementProof",
+        "theorem": "PhysProofSoC.RefinementProof.rtl_pmp_lock_wire_immutable",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RefinementProof",
+        "theorem": "PhysProofSoC.RefinementProof.rtl_vault_zeroize_clears_slot",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RefinementProof",
+        "theorem": "PhysProofSoC.RefinementProof.rtl_mac61_mmio_refines_itscrypto",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.RefinementProof",
+        "theorem": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.BootVerification",
+        "theorem": "PhysProofSoC.BootVerification.rtl_phase1_superopt_boots_ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.BootVerification",
+        "theorem": "PhysProofSoC.BootVerification.rtl_stage1_superopt_boots_pmp_ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.BootVerification",
+        "theorem": "PhysProofSoC.BootVerification.rtl_stage2_superopt_boots_sys_ok",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      },
+      {
+        "module": "PhysProofSoC.BootVerification",
+        "theorem": "PhysProofSoC.BootVerification.rtl_soc_tile_selftest_passes",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "pure_kernel": true
+      }
+    ]
+  },
+  "mutant_kill_feed": {
+    "passed": true,
+    "killed_count": 6,
+    "total_count": 6,
+    "mutants": [
+      {
+        "id": "Mutant01_DropPmpLockLatch",
+        "file": "PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 2.998,
+        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant01_DropPmpLockLatch.lean:28:61: error: unsolved goals"
+      },
+      {
+        "id": "Mutant02_VaultCeLeakInUmode",
+        "file": "PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 3.111,
+        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant02_VaultCeLeakInUmode.lean:36:70: error: unsolved goals"
+      },
+      {
+        "id": "Mutant03_UnmaskedVaultRdata",
+        "file": "PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 3.114,
+        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant03_UnmaskedVaultRdata.lean:34:37: error: unsolved goals"
+      },
+      {
+        "id": "Mutant04_SkipVaultZeroize",
+        "file": "PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 3.688,
+        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant04_SkipVaultZeroize.lean:26:55: error: unsolved goals"
+      },
+      {
+        "id": "Mutant05_BrokenP61Fold",
+        "file": "PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 3.175,
+        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant05_BrokenP61Fold.lean:24:2: error: Tactic `decide` proved that the proposition"
+      },
+      {
+        "id": "Mutant06_WxAllowDataExec",
+        "file": "PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean",
+        "killed_by_lean": true,
+        "elapsed_s": 3.138,
+        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant06_WxAllowDataExec.lean:26:2: error: Tactic `decide` proved that the proposition"
+      }
+    ]
+  },
+  "emitted_rtl": {
+    "file": "rtl/physproof_soc.v",
+    "bytes": 11440,
+    "sha256": "e15401e7fb1f317a97f8c356bb86ef5d69ad0479aecf738a973746cfb2fa8f70",
+    "emit_elapsed_s": 1.502
+  },
+  "soc_wasm": {
+    "status": "verified",
+    "passed": true,
+    "tests_passed": 4,
+    "test_elapsed_s": 0.081,
+    "wasm_build_elapsed_s": 0.037,
+    "wasm_size_bytes": 12549,
+    "wasm_sha256": "872c74b83823841e57346b6c5456d1b167a771e5a57f1ba86d0e664e14da8cfe",
+    "wire_sample_stride": 56
+  },
+  "eda": {
+    "verilator": {
+      "status": "pass",
+      "elapsed_s": 0.391,
+      "tops_checked": [
+        "tt_um_physproof_guard",
+        "pp_pmp_firewall",
+        "pp_landauer_counter"
+      ],
+      "summary": ""
+    },
+    "iverilog_tb": {
+      "status": "pass",
+      "elapsed_s": 0.026,
+      "output": "RTL_TB_OK: All 6 PhysProof-SoC v0.1 Verilog hardware gates passed!\n<home>/work/physproof-soc/physproof-soc/rtl/tb_physproof_soc.v:159: $finish called at 12000 (1ps)"
+    },
+    "yosys_ecp5": {
+      "status": "pass",
+      "modules": {
+        "pp_vault_gate": {
+          "status": "pass",
+          "elapsed_s": 0.495,
+          "lut4": 87,
+          "ccu2c": 26,
+          "ff": 0,
+          "dsp_mult18": 0,
+          "total_cells": 114,
+          "cells_by_type": {
+            "CCU2C": 26,
+            "LUT4": 87,
+            "PFUMX": 1
+          }
+        },
+        "pp_pmp_lock_byte": {
+          "status": "pass",
+          "elapsed_s": 0.342,
+          "lut4": 8,
+          "ccu2c": 0,
+          "ff": 0,
+          "dsp_mult18": 0,
+          "total_cells": 8,
+          "cells_by_type": {
+            "LUT4": 8
+          }
+        },
+        "pp_popcount8": {
+          "status": "pass",
+          "elapsed_s": 0.363,
+          "lut4": 23,
+          "ccu2c": 0,
+          "ff": 0,
+          "dsp_mult18": 0,
+          "total_cells": 39,
+          "cells_by_type": {
+            "L6MUX21": 5,
+            "LUT4": 23,
+            "PFUMX": 11
+          }
+        },
+        "pp_landauer_counter": {
+          "status": "pass",
+          "elapsed_s": 1.322,
+          "lut4": 590,
+          "ccu2c": 8,
+          "ff": 0,
+          "dsp_mult18": 0,
+          "total_cells": 924,
+          "cells_by_type": {
+            "$scopeinfo": 16,
+            "CCU2C": 8,
+            "L6MUX21": 98,
+            "LUT4": 590,
+            "PFUMX": 212
+          }
+        },
+        "pp_pmp_firewall": {
+          "status": "pass",
+          "elapsed_s": 2.473,
+          "lut4": 863,
+          "ccu2c": 248,
+          "ff": 0,
+          "dsp_mult18": 0,
+          "total_cells": 1372,
+          "cells_by_type": {
+            "$scopeinfo": 4,
+            "CCU2C": 248,
+            "L6MUX21": 62,
+            "LUT4": 863,
+            "PFUMX": 195
+          }
+        },
+        "pp_mac61_unit": {
+          "status": "pass",
+          "elapsed_s": 1.613,
+          "lut4": 892,
+          "ccu2c": 370,
+          "ff": 0,
+          "dsp_mult18": 16,
+          "total_cells": 1850,
+          "cells_by_type": {
+            "CCU2C": 370,
+            "L6MUX21": 226,
+            "LUT4": 892,
+            "MULT18X18D": 16,
+            "PFUMX": 346
+          }
+        },
+        "tt_um_physproof_guard": {
+          "status": "pass",
+          "elapsed_s": 0.777,
+          "lut4": 33,
+          "ccu2c": 131,
+          "ff": 62,
+          "dsp_mult18": 4,
+          "total_cells": 236,
+          "cells_by_type": {
+            "$scopeinfo": 3,
+            "CCU2C": 131,
+            "LUT4": 33,
+            "MULT18X18D": 4,
+            "PFUMX": 3,
+            "TRELLIS_FF": 62
+          }
+        }
+      }
+    },
+    "yosys_equiv": {
+      "status": "pass",
+      "modules": {
+        "pp_vault_gate": {
+          "status": "proved_equiv",
+          "elapsed_s": 0.283,
+          "compositional_submodules": []
+        },
+        "pp_pmp_lock_byte": {
+          "status": "proved_equiv",
+          "elapsed_s": 0.098,
+          "compositional_submodules": []
+        },
+        "pp_popcount8": {
+          "status": "proved_equiv",
+          "elapsed_s": 0.104,
+          "compositional_submodules": []
+        },
+        "pp_landauer_counter": {
+          "status": "proved_equiv",
+          "elapsed_s": 28.54,
+          "compositional_submodules": [
+            "pp_popcount8"
+          ]
+        },
+        "pp_pmp_entry": {
+          "status": "proved_equiv",
+          "elapsed_s": 0.727,
+          "compositional_submodules": []
+        },
+        "pp_pmp_firewall": {
+          "status": "proved_equiv",
+          "elapsed_s": 0.239,
+          "compositional_submodules": [
+            "pp_pmp_entry"
+          ]
+        }
+      }
+    }
+  },
+  "pareto_frontier": [
+    {
+      "module": "pp_vault_gate",
+      "target": "Lattice ECP5 (ULX3S-85F)",
+      "lut4": 87,
+      "ccu2c": 26,
+      "ff": 0,
+      "dsp_mult18": 0,
+      "total_cells": 114,
+      "synth_s": 0.495,
+      "equiv_status": "proved_equiv"
+    },
+    {
+      "module": "pp_pmp_lock_byte",
+      "target": "Lattice ECP5 (ULX3S-85F)",
+      "lut4": 8,
+      "ccu2c": 0,
+      "ff": 0,
+      "dsp_mult18": 0,
+      "total_cells": 8,
+      "synth_s": 0.342,
+      "equiv_status": "proved_equiv"
+    },
+    {
+      "module": "pp_popcount8",
+      "target": "Lattice ECP5 (ULX3S-85F)",
+      "lut4": 23,
+      "ccu2c": 0,
+      "ff": 0,
+      "dsp_mult18": 0,
+      "total_cells": 39,
+      "synth_s": 0.363,
+      "equiv_status": "proved_equiv"
+    },
+    {
+      "module": "pp_landauer_counter",
+      "target": "Lattice ECP5 (ULX3S-85F)",
+      "lut4": 590,
+      "ccu2c": 8,
+      "ff": 0,
+      "dsp_mult18": 0,
+      "total_cells": 924,
+      "synth_s": 1.322,
+      "equiv_status": "proved_equiv"
+    },
+    {
+      "module": "pp_pmp_firewall",
+      "target": "Lattice ECP5 (ULX3S-85F)",
+      "lut4": 863,
+      "ccu2c": 248,
+      "ff": 0,
+      "dsp_mult18": 0,
+      "total_cells": 1372,
+      "synth_s": 2.473,
+      "equiv_status": "proved_equiv"
+    },
+    {
+      "module": "pp_mac61_unit",
+      "target": "Lattice ECP5 (ULX3S-85F)",
+      "lut4": 892,
+      "ccu2c": 370,
+      "ff": 0,
+      "dsp_mult18": 16,
+      "total_cells": 1850,
+      "synth_s": 1.613,
+      "equiv_status": "submodules_verified"
+    },
+    {
+      "module": "tt_um_physproof_guard",
+      "target": "Lattice ECP5 (ULX3S-85F)",
+      "lut4": 33,
+      "ccu2c": 131,
+      "ff": 62,
+      "dsp_mult18": 4,
+      "total_cells": 236,
+      "synth_s": 0.777,
+      "equiv_status": "submodules_verified"
+    }
+  ],
+  "silicon_scope_ledger": [
+    {
+      "id": "SOC-001",
+      "layer": "RTL IR Gate",
+      "claim": "Vault CE, WE, read-data bus, and zeroize strobe are identically 0 in non-M mode",
+      "tier": "lean_kernel_proved",
+      "lean_theorem": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
+      "tool_gate": "Lean 4.36 kernel + nanoda_lib Wasm",
+      "honest_scope": "Proved over exact AST emitted to Verilog-2005 pp_vault_gate"
+    },
+    {
+      "id": "SOC-002",
+      "layer": "RTL IR Gate",
+      "claim": "PMP L=1 lock byte unconditionally retains configuration until hardware reset",
+      "tier": "lean_kernel_proved",
+      "lean_theorem": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
+      "tool_gate": "Lean 4.36 kernel + nanoda_lib Wasm",
+      "honest_scope": "Proved over exact AST emitted to Verilog-2005 pp_pmp_lock_byte"
+    },
+    {
+      "id": "SOC-003",
+      "layer": "MAC61 Tile",
+      "claim": "Branchless 2-stage Mersenne-61 hardware fold equals exact Wegman-Carter MAC over F_{2^61-1} with 1/(2^61-1) P=NP-invariant forgery bound",
+      "tier": "lean_kernel_proved",
+      "lean_theorem": "PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61",
+      "tool_gate": "Lean 4.36 kernel + nanoda_lib Wasm",
+      "honest_scope": "Bit-exact against LeanOS.ItsCrypto.wcMac61 and Pocklington primality of 2^61 - 1"
+    },
+    {
+      "id": "SOC-004",
+      "layer": "Landauer Tile",
+      "claim": "Hardware bit-erasure counter satisfies erasure <= toggle <= 64, idle = 0, zeroize = popcount(secret)",
+      "tier": "lean_kernel_proved",
+      "lean_theorem": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
+      "tool_gate": "Lean 4.36 kernel + nanoda_lib Wasm",
+      "honest_scope": "Exact architectural flip-flop transition count; physical CMOS energy exceeds k_B T ln 2 floor"
+    },
+    {
+      "id": "SOC-005",
+      "layer": "Core FSM",
+      "claim": "4-phase synchronous RTL (fetch->decode->exec->wb) refines LeanOS.Rv64.stepSecure and boots all 6 Stage-1/2 lean-os ROMs",
+      "tier": "lean_kernel_proved",
+      "lean_theorem": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
+      "tool_gate": "Lean 4.36 kernel + Verilator + soc.wasm + QEMU virt",
+      "honest_scope": "Exact for RV64I+Zicsr+4-entry PMP+DRAM+UART0; Stage-3 (RV64M/W+8-PMP+Sv39) planned in v0.2"
+    },
+    {
+      "id": "SOC-006",
+      "layer": "Core FSM",
+      "claim": "Cycle-accurate wire-level noninterference: U-mode signals, registers, UART, and merasure/mtoggle leak 0 bits of the 4 KB Secret Vault",
+      "tier": "lean_kernel_proved",
+      "lean_theorem": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
+      "tool_gate": "Lean 4.36 kernel + 6 mandatory failing HW mutants + nanoda_lib Wasm",
+      "honest_scope": "Covers digital synchronous RTL wires and cycle counts; analog EM/DPA power channels are Physical TCB"
+    },
+    {
+      "id": "SOC-007",
+      "layer": "Gate Synthesis",
+      "claim": "Emitted Verilog-2005 matches synthesized Lattice ECP5 LUT / SKY130 standard-cell netlist",
+      "tier": "equivalence_checked",
+      "lean_theorem": "(Yosys equiv / SymbiYosys)",
+      "tool_gate": "yosys equiv_make / equiv_simple / equiv_status",
+      "honest_scope": "Combinational/sequential netlist equivalence checked by Yosys SAT engine, outside Lean kernel"
+    },
+    {
+      "id": "SOC-008",
+      "layer": "Physical Silicon",
+      "claim": "OpenROAD placement/routing, foundry lithography, analog ring-oscillator TRNG entropy, and EM/DPA side channels",
+      "tier": "physical_tcb",
+      "lean_theorem": "(Explicit Physical TCB \u2014 outside formal proof)",
+      "tool_gate": "LibreLane DRC/LVS/STA + NIST SP 800-90B on real FPGA/silicon",
+      "honest_scope": "Not proved by Lean; empirically validated on real FPGA / SKY130 silicon"
+    }
+  ],
+  "roms": {
+    "boot_baseline": {
+      "m_rom": [
+        "0xfff00293",
+        "0x00a2d293",
+        "0x3b029073",
+        "0x00100313",
+        "0x00236313",
+        "0x00436313",
+        "0x01836313",
+        "0x3a031073",
+        "0x10000537",
+        "0x04f00593",
+        "0x00b50023",
+        "0x04b00593",
+        "0x00b50023",
+        "0x00a00593",
+        "0x00b50023",
+        "0x10500073",
+        "0xffdff06f"
+      ],
+      "u_rom": [],
+      "expected_uart": [
+        79,
+        75,
+        10
+      ],
+      "cycles": 80
+    },
+    "boot_superopt": {
+      "m_rom": [
+        "0xfff00293",
+        "0x3b029073",
+        "0x3a0fd073",
+        "0x10000537",
+        "0x04f00593",
+        "0x00b50023",
+        "0x04b00593",
+        "0x00b50023",
+        "0x00a00593",
+        "0x00b50023",
+        "0x10500073",
+        "0xffdff06f"
+      ],
+      "u_rom": [],
+      "expected_uart": [
+        79,
+        75,
+        10
+      ],
+      "cycles": 80
+    },
+    "boot_isolation": {
+      "m_rom": [
+        "0x00001517",
+        "0x0a500593",
+        "0x00b50023",
+        "0x00000297",
+        "0x08c28293",
+        "0x30529073",
+        "0x200002b7",
+        "0x1ff28293",
+        "0x3b029073",
+        "0x200002b7",
+        "0x5ff28293",
+        "0x3b129073",
+        "0x200012b7",
+        "0x9ff28293",
+        "0x3b229073",
+        "0x200012b7",
+        "0xdff28293",
+        "0x3b329073",
+        "0x09b00313",
+        "0x00831313",
+        "0x09d36313",
+        "0x00831313",
+        "0x01836313",
+        "0x00831313",
+        "0x01836313",
+        "0x3a031073",
+        "0x00002297",
+        "0xf9828293",
+        "0x34129073",
+        "0x00300393",
+        "0x00b39393",
+        "0x3003b073",
+        "0x00000293",
+        "0x00000313",
+        "0x00000393",
+        "0x00000513",
+        "0x00000593",
+        "0x30200073",
+        "0x342022f3",
+        "0x00500313",
+        "0x04629063",
+        "0x10000537",
+        "0x05000593",
+        "0x00b50023",
+        "0x04d00593",
+        "0x00b50023",
+        "0x05000593",
+        "0x00b50023",
+        "0x05f00593",
+        "0x00b50023",
+        "0x04f00593",
+        "0x00b50023",
+        "0x04b00593",
+        "0x00b50023",
+        "0x00a00593",
+        "0x00b50023",
+        "0x10500073",
+        "0xffdff06f"
+      ],
+      "u_rom": [
+        "0xfffff517",
+        "0x00050583",
+        "0xffdff06f"
+      ],
+      "expected_uart": [
+        80,
+        77,
+        80,
+        95,
+        79,
+        75,
+        10
+      ],
+      "cycles": 256
+    },
+    "boot_isolation_superopt": {
+      "m_rom": [
+        "0x00002297",
+        "0x34129073",
+        "0x00001297",
+        "0x0a500313",
+        "0xfe628c23",
+        "0x00000297",
+        "0x05028293",
+        "0x30529073",
+        "0x200002b7",
+        "0x1ff28293",
+        "0x3b029073",
+        "0x40028293",
+        "0x3b129073",
+        "0x40028293",
+        "0x3b229073",
+        "0x40028293",
+        "0x3b329073",
+        "0x4dce92b7",
+        "0xc0c28293",
+        "0x00129293",
+        "0x3a029073",
+        "0x3002b073",
+        "0x00000293",
+        "0x00000313",
+        "0x30200073",
+        "0x342022f3",
+        "0xffb28293",
+        "0x02029e63",
+        "0x10000537",
+        "0x05000593",
+        "0x00b50023",
+        "0x04d00293",
+        "0x00550023",
+        "0x00b50023",
+        "0x05f00593",
+        "0x00b50023",
+        "0x04f00593",
+        "0x00b50023",
+        "0x04b00593",
+        "0x00b50023",
+        "0x00a00593",
+        "0x00b50023",
+        "0x10500073",
+        "0xffdff06f"
+      ],
+      "u_rom": [
+        "0xfffff517",
+        "0x00050583",
+        "0xffdff06f"
+      ],
+      "expected_uart": [
+        80,
+        77,
+        80,
+        95,
+        79,
+        75,
+        10
+      ],
+      "cycles": 200
+    },
+    "boot_microkernel": {
+      "m_rom": [
+        "0x00001517",
+        "0x0a500593",
+        "0x00b50023",
+        "0x00001517",
+        "0xffc50513",
+        "0x05a00593",
+        "0x00b50023",
+        "0x00001517",
+        "0xff450513",
+        "0x00300593",
+        "0x00b50023",
+        "0x00000297",
+        "0x08c28293",
+        "0x30529073",
+        "0x200002b7",
+        "0x1ff28293",
+        "0x3b029073",
+        "0x200002b7",
+        "0x5ff28293",
+        "0x3b129073",
+        "0x200012b7",
+        "0x9ff28293",
+        "0x3b229073",
+        "0x200012b7",
+        "0xdff28293",
+        "0x3b329073",
+        "0x09b00313",
+        "0x00831313",
+        "0x09d36313",
+        "0x00831313",
+        "0x01836313",
+        "0x00831313",
+        "0x01836313",
+        "0x3a031073",
+        "0x00002297",
+        "0xf7828293",
+        "0x34129073",
+        "0x00300393",
+        "0x00b39393",
+        "0x3003b073",
+        "0x00000293",
+        "0x00000313",
+        "0x00000393",
+        "0x00000513",
+        "0x00000593",
+        "0x30200073",
+        "0x342022f3",
+        "0x00800313",
+        "0x08629663",
+        "0x341022f3",
+        "0x00428293",
+        "0x34129073",
+        "0x00001297",
+        "0xf3028293",
+        "0x0102c383",
+        "0x00100313",
+        "0x02689463",
+        "0x0013f313",
+        "0x04030863",
+        "0x10000337",
+        "0x00a30023",
+        "0x00000513",
+        "0x00000293",
+        "0x00000313",
+        "0x00000393",
+        "0x30200073",
+        "0x00200313",
+        "0x02689663",
+        "0x0023f313",
+        "0x02030263",
+        "0x0082c303",
+        "0x00028423",
+        "0x0ff57513",
+        "0x00654533",
+        "0x00000293",
+        "0x00000313",
+        "0x00000393",
+        "0x30200073",
+        "0xfff00513",
+        "0x00000293",
+        "0x00000313",
+        "0x00000393",
+        "0x30200073",
+        "0x00500313",
+        "0x02629463",
+        "0x10000537",
+        "0x05f00593",
+        "0x00b50023",
+        "0x04f00593",
+        "0x00b50023",
+        "0x04b00593",
+        "0x00b50023",
+        "0x00a00593",
+        "0x00b50023",
+        "0x10500073",
+        "0xffdff06f"
+      ],
+      "u_rom": [
+        "0x00200893",
+        "0x00900513",
+        "0x00000073",
+        "0x00100893",
+        "0x00000073",
+        "0x05900513",
+        "0x00000073",
+        "0x05300513",
+        "0x00000073",
+        "0xfffff517",
+        "0xfdc50583",
+        "0xffdff06f"
+      ],
+      "expected_uart": [
+        83,
+        89,
+        83,
+        95,
+        79,
+        75,
+        10
+      ],
+      "cycles": 640
+    },
+    "boot_microkernel_superopt": {
+      "m_rom": [
+        "0x00002297",
+        "0x34129073",
+        "0x00001297",
+        "0x0a500313",
+        "0xfe628c23",
+        "0x05a00313",
+        "0x00628023",
+        "0x00300313",
+        "0x00628423",
+        "0x00000297",
+        "0x05028293",
+        "0x30529073",
+        "0x200002b7",
+        "0x1ff28293",
+        "0x3b029073",
+        "0x40028293",
+        "0x3b129073",
+        "0x40028293",
+        "0x3b229073",
+        "0x40028293",
+        "0x3b329073",
+        "0x4dce92b7",
+        "0xc0c28293",
+        "0x00129293",
+        "0x3a029073",
+        "0x3002b073",
+        "0x00000293",
+        "0x00000313",
+        "0x30200073",
+        "0x342022f3",
+        "0xff828293",
+        "0x06029863",
+        "0x341022f3",
+        "0x00428293",
+        "0x34129073",
+        "0x00001297",
+        "0xfff88313",
+        "0x02031263",
+        "0xf842c283",
+        "0x0012f293",
+        "0x04028263",
+        "0x100002b7",
+        "0x00a28023",
+        "0x00000513",
+        "0x00000293",
+        "0x30200073",
+        "0xfff30313",
+        "0x02031463",
+        "0xf842c303",
+        "0x00237313",
+        "0x00030e63",
+        "0xf7c2c303",
+        "0xf6028e23",
+        "0x0ff57513",
+        "0x00654533",
+        "0x00000313",
+        "0xfd1ff06f",
+        "0xfff00513",
+        "0xff5ff06f",
+        "0x00328293",
+        "0x02029463",
+        "0x10000537",
+        "0x05f00593",
+        "0x00b50023",
+        "0x04f00593",
+        "0x00b50023",
+        "0x04b00593",
+        "0x00b50023",
+        "0x00a00593",
+        "0x00b50023",
+        "0x10500073",
+        "0xffdff06f"
+      ],
+      "u_rom": [
+        "0x00200893",
+        "0x00900513",
+        "0x00000073",
+        "0x00100893",
+        "0x00000073",
+        "0x05900513",
+        "0x00000073",
+        "0x05300513",
+        "0x00000073",
+        "0xfffff517",
+        "0xfdc50583",
+        "0xffdff06f"
+      ],
+      "expected_uart": [
+        83,
+        89,
+        83,
+        95,
+        79,
+        75,
+        10
+      ],
+      "cycles": 540
+    },
+    "soc_tile_selftest": {
+      "m_rom": [
+        "0x00001297",
+        "0x5a500313",
+        "0x0062b423",
+        "0x10001537",
+        "0x00700313",
+        "0x00653023",
+        "0x00d00313",
+        "0x00653423",
+        "0x02a00313",
+        "0x00653823",
+        "0x01853583",
+        "0x02b53023",
+        "0x02853603",
+        "0x00800313",
+        "0x04653023",
+        "0x0082b383",
+        "0xbc0026f3",
+        "0xbc102773",
+        "0x00100313",
+        "0x04661263",
+        "0x04039063",
+        "0x10000537",
+        "0x05300313",
+        "0x00650023",
+        "0x04f00313",
+        "0x00650023",
+        "0x04300313",
+        "0x00650023",
+        "0x05f00313",
+        "0x00650023",
+        "0x04f00313",
+        "0x00650023",
+        "0x04b00313",
+        "0x00650023",
+        "0x00a00313",
+        "0x00650023",
+        "0x10500073",
+        "0xffdff06f"
+      ],
+      "u_rom": [],
+      "expected_uart": [
+        83,
+        79,
+        67,
+        95,
+        79,
+        75,
+        10
+      ],
+      "cycles": 168
+    }
+  },
+  "theorem_to_silicon_chain": [
+    {
+      "theorem": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
+      "block": "pp_vault_gate",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_vault_gate",
+      "physproof_module": "PhysProof.Foundations.ItFromBit.HardwareInTheLoop",
+      "leanos_module": "LeanOS.SecurityProof"
+    },
+    {
+      "theorem": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
+      "block": "pp_pmp_lock_byte",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_pmp_lock",
+      "physproof_module": "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
+      "leanos_module": "LeanOS.SecurityProof"
+    },
+    {
+      "theorem": "PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61",
+      "block": "pp_mac61_unit",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_mac61_eq",
+      "physproof_module": "PhysProof.Foundations.Metatheory.PvsNPCompiled",
+      "leanos_module": "LeanOS.ItsCrypto"
+    },
+    {
+      "theorem": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
+      "block": "pp_landauer_counter",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_landauer_zeroize",
+      "physproof_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
+      "leanos_module": "LeanOS.Microkernel"
+    },
+    {
+      "theorem": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
+      "block": "physproof_rv64_fsm",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_inst_refines",
+      "physproof_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+      "leanos_module": "LeanOS.Rv64Isa"
+    },
+    {
+      "theorem": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
+      "block": "vault_sram_bank1",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_cycle_ni",
+      "physproof_module": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure",
+      "leanos_module": "LeanOS.SecurityProof"
+    }
+  ],
+  "eda_ci_run_id": 47568476162
+}

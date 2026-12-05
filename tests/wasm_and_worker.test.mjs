@@ -430,7 +430,7 @@ test('riscv.wasm boots all 8 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
   assert.ok(manifest.roms.stage3_superopt, 'stage3_superopt ROM missing from lean-os.json');
   assert.ok(Array.isArray(manifest.security_theorems) && manifest.security_theorems.length >= 16);
   const proofKeys = new Set(proofsManifest.proofs.map((p) => p.key));
-  assert.equal(proofsManifest.proofs.length, 15, 'proofs.json must expose 15 total proofs (3 PhysProof + 12 lean-os)');
+  assert.equal(proofsManifest.proofs.length, 21, 'proofs.json must expose 21 total proofs (3 PhysProof + 12 lean-os + 6 PhysProof-SoC RTL)');
   for (const thm of manifest.security_theorems) {
     if (thm.proof_key) {
       assert.ok(proofKeys.has(thm.proof_key), `Missing proof_key ${thm.proof_key} in proofs.json`);
@@ -1331,4 +1331,93 @@ test('Production telemetry optimization invariants: edge cache, SSR, zero-reflow
 
   assert.ok(telSrc.includes("kind: 'heartbeat'"), 'telemetry.js must emit lightweight idle keepalives instead of duplicate vitals');
   assert.ok(hubSrc.includes("kind === 'heartbeat'"), 'TelemetryHub must refresh liveness without duplicating 0-delta rows');
+});
+
+test('PhysProof-SoC v0.1 manifest (soc.json) + 12.5 KB soc.wasm cycle-accurate RTL twin, Vault noninterference & 21-proof nanoda_lib links', async () => {
+  const socDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'soc.json'), 'utf8'));
+  const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
+  const socWasm = fs.readFileSync(path.join(ROOT, 'public', 'soc.wasm'));
+
+  assert.equal(socDoc.schema, 'physproof-soc-manifest/v1');
+  assert.equal(socDoc.axiom_audit.passed, true);
+  assert.equal(socDoc.axiom_audit.theorem_count, 19);
+  assert.equal(socDoc.mutant_kill_feed.passed, true);
+  assert.equal(socDoc.mutant_kill_feed.killed_count, 6);
+  assert.equal(socDoc.mutant_kill_feed.total_count, 6);
+  assert.equal(socDoc.eda.verilator.status, 'pass');
+  assert.equal(socDoc.eda.iverilog_tb.status, 'pass');
+  assert.equal(socDoc.eda.yosys_ecp5.status, 'pass');
+  assert.equal(socDoc.eda.yosys_equiv.status, 'pass');
+  assert.equal(Object.keys(socDoc.eda.yosys_ecp5.modules).length, 7);
+  assert.equal(Object.keys(socDoc.eda.yosys_equiv.modules).length, 6);
+  assert.equal(socDoc.silicon_scope_ledger.length, 8);
+  assert.ok(socWasm.length < 32 * 1024, `Expected compact zero-bss soc.wasm <32 KB, got ${socWasm.length}`);
+
+  const proofKeys = new Set(proofsDoc.proofs.map((p) => p.key));
+  for (const edge of socDoc.theorem_to_silicon_chain) {
+    assert.ok(proofKeys.has(edge.proof_key), `Missing SoC proof_key ${edge.proof_key} in proofs.json`);
+  }
+
+  const { instance } = await WebAssembly.instantiate(socWasm);
+  const e = instance.exports;
+  const stride = Number(e.soc_wire_sample_stride());
+  assert.equal(stride, 56, 'WireSample C ABI stride must be 56 bytes');
+
+  const loadRom = (spec) => {
+    e.soc_reset();
+    for (let i = 0; i < spec.m_rom.length; i++) {
+      e.soc_write_word(0x80000000n + BigInt(i * 4), parseInt(spec.m_rom[i], 16) >>> 0);
+    }
+    for (let i = 0; i < (spec.u_rom || []).length; i++) {
+      e.soc_write_word(0x80002000n + BigInt(i * 4), parseInt(spec.u_rom[i], 16) >>> 0);
+    }
+  };
+  const readUart = () =>
+    new TextDecoder('utf-8').decode(new Uint8Array(e.memory.buffer, Number(e.soc_uart_ptr()), Number(e.soc_uart_len())));
+
+  // 1. Native SoC Tile Self-Test: MAC61 (7*42+13=307), 1-cycle Vault Zeroize, Landauer CSRs -> SOC_OK\n
+  loadRom(socDoc.roms.soc_tile_selftest);
+  e.soc_step_cycles(168);
+  assert.equal(readUart(), 'SOC_OK\n');
+  assert.equal(BigInt(e.soc_mac61_state(3)), 307n);
+  assert.equal(BigInt(e.soc_mac61_state(5)), 1n);
+  assert.equal(BigInt(e.soc_mem_read_u64(0x80001008n)), 0n, 'Vault slot +8 must be zeroized to 0');
+  assert.ok(BigInt(e.soc_merasure()) > 0n && BigInt(e.soc_merasure()) <= BigInt(e.soc_mtoggle()));
+
+  // 2. Stage-1 Superopt Isolation + U-mode Vault Attack: vault_ce/we/zeroize/rdata MUST be 0 on EVERY U-mode cycle!
+  loadRom(socDoc.roms.boot_isolation_superopt);
+  e.soc_step_cycles(200);
+  assert.equal(readUart(), 'PMP_OK\n');
+  assert.equal(BigInt(e.soc_mcause()), 5n);
+  const ringLen = Number(e.soc_wire_ring_len());
+  const dv = new DataView(e.memory.buffer, Number(e.soc_wire_ring_ptr()), ringLen * stride);
+  let umodeCycles = 0;
+  for (let i = 0; i < ringLen; i++) {
+    const o = i * stride;
+    const priv = dv.getUint8(o + 5);
+    const flags = dv.getUint8(o + 7);
+    const vrdata = dv.getBigUint64(o + 16, true);
+    if (priv === 0) {
+      umodeCycles++;
+      assert.equal(flags & 0b0000_0111, 0, 'Vault CE/WE/Zeroize wire asserted in U-mode!');
+      assert.equal(vrdata, 0n, 'Vault rdata_bus leaked non-zero bits in U-mode!');
+    }
+  }
+  assert.ok(umodeCycles >= 4, `Expected >=4 U-mode cycles observed, got ${umodeCycles}`);
+
+  // 3. Stage-2 Superopt Microkernel -> SYS_OK\n
+  loadRom(socDoc.roms.boot_microkernel_superopt);
+  e.soc_step_cycles(540);
+  assert.equal(readUart(), 'SYS_OK\n');
+
+  // 4. Verify lazy #soc wiring & cross-tab links in HTML/JS/Worker
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  assert.ok(htmlSrc.includes('id="tab-soc"') && htmlSrc.includes('id="soc-view"'));
+  assert.ok(htmlSrc.includes('id="rv-view-rtl"'), 'RISC-V tab must expose [VIEW RTL DIE] toggle');
+  assert.ok(htmlSrc.includes('id="live-col-soc"'), 'LIVE FEEDS drawer must include room=soc stream');
+  assert.ok(appSrc.includes('socController?.setPaused(!isSoc)'), 'switchView must pause #soc when hidden');
+  assert.ok(appSrc.includes("import('/soc_ui.js')"), '#soc observatory must remain strictly lazy-loaded');
+  assert.ok(workerSrc.includes("pathname === '/soc.json'") && workerSrc.includes("pathname === '/soc.wasm'"));
 });

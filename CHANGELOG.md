@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-05
+
+### Added
+- **Lazy-Loaded 6th Top-Level `SILICON` Tab (`#soc`, shortcut `6` / `S`) & Verified `PhysProof-SoC` Observatory (`public/soc_ui.js`, `public/soc.wasm`, `public/data/soc.json`, `public/index.html`, `public/app.css`):**
+  - Strictly lazy-loaded (`0 B` added to initial `/` cold boot) with automatic `setPaused(!isSoc)` GPU/rAF gating so background tabs burn `0%` GPU/CPU.
+  - **240Hz WebGPU (`WGSL`) + HiDPI Canvas2D Stage:** Interactive `BLOCK` (9-tile RV64I + Locked PMP + CE-gated Vault + MAC61 + Landauer + Tiny Tapeout guard microarchitecture) and `CHAIN` (4-column `PhysProof` -> `LeanOS` -> `Lean 4.36` -> `Verilog/ECP5` lineage) views, plus honest `DIE` view (`GET /soc-die.bin` `PPLS` zero-fake-geometry contract, auto-unlocking when SKY130 LibreLane DEF/GDSII publishes).
+  - **3 Live Hardware Lenses (`PROOF`, `FIREWALL`, `LANDAUER`):** Real `SiliconScopeLedger` tier coloring, interactive U-mode Vault read attack (`mcause=5`, `vault_ce=0`, `vault_rdata_bus=0x0` proved on every U-mode clock cycle) + 1-cycle `VAULT_ZEROIZE` wave, and live Landauer `merasure`/`mtoggle` switching heat with exact $E_{\min} = N_{\text{erase}} k_B T \ln 2$ @ 300 K readout.
+  - **Interactive `soc.wasm` Cycle-Accurate Logic Analyzer (`12,549 B` zero-`.bss` `#![no_std]` Rust Wasm):** Runs all 7 Lean-verified ROMs (`soc_tile_selftest`, `boot_microkernel_superopt`, `boot_isolation_superopt`, etc.) over a live 56-byte `WireSample` ring buffer with 9 synchronized digital timing tracks, click-to-inspect cycle cursor, live UART0 console, Vault SRAM slot inspector, and MAC61 register readout.
+  - **100% Real Analytical Deck:** 5-stage Live Loop Conveyor, 6/6 Adversarial HW Mutant Kill-Feed with exact Lean 4 diagnostics, real Yosys Lattice ECP5 (`ULX3S-85F`) PPA Pareto Frontier + 6/6 compositional `yosys equiv` table, and compile-time 8-entry `SiliconScopeLedger` (`SOC-001`..`SOC-008`).
+- **21-Proof In-Browser `nanoda_lib` Wasm Kernel Coverage (`public/data/proofs.json`):** Exported and independently verified 6 real `lean4export v3.1.0` `PhysProofSoC` RTL proof closures (`soc_vault_gate`, `soc_pmp_lock`, `soc_mac61_eq`, `soc_landauer_zeroize`, `soc_cycle_ni`, `soc_inst_refines`), all strictly `[Classical.choice, Quot.sound, propext]`, verifiable on-demand in-browser via `kernel.wasm`.
+- **Cloudflare Worker R2 Routes, 3rd Live Room (`room=soc`) & Cross-Tab Links (`src/worker.ts`, `wrangler.jsonc`, `public/app.js`, `public/graph.js`):**
+  - Added edge-cached `GET /soc.json`, `GET /soc.wasm`, and `GET /soc-die.bin` routes backed by R2 + bearer-authenticated `PUT /` sync (`soc/manifest.json`, `soc/soc.wasm`, `soc/soc-die.bin`) with CRC32 tagging and automatic `room=soc` live broadcast + forever SQLite/R2 archival.
+  - Expanded `LIVE FEEDS` drawer to 3 forever append-only parallel rooms (`PHYSPROOF` | `LEAN OS` | `SILICON`, `#live-soc`), added `[VIEW RTL DIE]` toggle in `RISC-V`, and added `[SILICON]` badges + jump buttons in `INDEX` and `GRAPH` for grounded `PhysProof` theory modules.
+
 ### Changed
 - **Cached 1Password Token Lookup (`scripts/physproof_streamd.py`):** Added local token-file and shared `~/.config/op/op_cache.py` 24h TTL cache support with direct `op` fallback and scrubbed `stderr` error reporting, eliminating repeated 1Password Service Account API calls per run.
 

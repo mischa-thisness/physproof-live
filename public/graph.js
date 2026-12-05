@@ -523,7 +523,9 @@ export async function mountGraphBlueprinter({
   rows,
   meta,
   proofMap,
+  siliconMap,
   onVerifyModule,
+  onOpenSilicon,
   onOpenInIndex,
   onOpenLiveFeed,
 }) {
@@ -1269,6 +1271,13 @@ export async function mountGraphBlueprinter({
       bPill.textContent = '✓ 100% TRANSITIVE KERNEL PURE';
     }
     blastRow.appendChild(bPill);
+    const silInfo = siliconMap?.get(r.path);
+    if (silInfo) {
+      const sPill = document.createElement('span');
+      sPill.className = 'badge badge-live';
+      sPill.textContent = `SILICON · ${silInfo.label.toUpperCase()}`;
+      blastRow.appendChild(sPill);
+    }
 
     frag.append(hdrRow, sub, metaRow, blastRow);
 
@@ -1376,6 +1385,14 @@ export async function mountGraphBlueprinter({
       vb.textContent = `VERIFY KERNEL (${proof.key})`;
       vb.addEventListener('click', () => onVerifyModule(proof));
       actions.appendChild(vb);
+    }
+    if (silInfo && onOpenSilicon) {
+      const sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'btn btn-verify';
+      sb.textContent = `SILICON (${silInfo.label})`;
+      sb.addEventListener('click', () => onOpenSilicon(silInfo.block));
+      actions.appendChild(sb);
     }
     if (onOpenInIndex) {
       const ib = document.createElement('button');

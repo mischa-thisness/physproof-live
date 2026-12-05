@@ -25,6 +25,23 @@ const FLAG_PLAIN = 512;
 const FLAG_PERM_GAP = 1024;
 const FLAG_UNSAFE = 2048;
 
+// PhysProof theory modules directly instantiated or verified in PhysProof-SoC RTL (#soc)
+const SILICON_THEORY_MAP = new Map([
+  ['PhysProof.Foundations.InformationThermodynamics.LandauerErasure', { block: 'pp_landauer_counter', label: 'Landauer CSR 0xBC0' }],
+  ['PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure', { block: 'vault_sram_bank1', label: 'Vault Zeroize' }],
+  ['PhysProof.Foundations.InformationThermodynamics.QuantumLandauerFullRank', { block: 'pp_landauer_counter', label: 'Landauer Tile' }],
+  ['PhysProof.Foundations.InformationThermodynamics.ThermoTriangle', { block: 'pp_landauer_counter', label: 'Landauer Tile' }],
+  ['PhysProof.Foundations.InformationThermodynamics.UltimateLaptop', { block: 'pp_landauer_counter', label: 'Landauer CSRs' }],
+  ['PhysProof.Foundations.InformationThermodynamics.MargolusLevitin', { block: 'pp_landauer_counter', label: 'Clock/Erasure' }],
+  ['PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization', { block: 'pp_pmp_lock_byte', label: 'Locked PMP ROM' }],
+  ['PhysProof.Foundations.ItFromBit.HardwareInTheLoop', { block: 'pp_vault_gate', label: 'CE Vault Gate' }],
+  ['PhysProof.Foundations.ItFromBit.ItFromBit', { block: 'uart0_mmio', label: 'RTL Boot FSM' }],
+  ['PhysProof.Foundations.Metatheory.PvsNPCompiled', { block: 'pp_mac61_unit', label: 'ITS MAC61 Tile' }],
+  ['PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary', { block: 'vault_sram_bank1', label: 'Vault Erasure' }],
+  ['PhysProof.Targets.DigitalPhysicsBootstrap', { block: 'physproof_rv64_fsm', label: 'RV64I 4-Phase FSM' }],
+  ['PhysProof.Validation.LandauerTest', { block: 'pp_landauer_counter', label: 'Landauer Tile' }],
+]);
+
 const PRESET_HEADERS = {
   core: [
     { label: 'MODULE', sort: 0 },
@@ -88,6 +105,7 @@ const controlsEl = el('index-controls');
 const indexPaneEl = el('index-pane');
 const graphViewEl = el('graph-view');
 const riscvViewEl = el('riscv-view');
+const socViewEl = el('soc-view');
 const livePaneEl = el('live-pane');
 const kernelDrawerEl = el('kernel-drawer');
 const telemetryViewEl = el('telemetry-view');
@@ -97,6 +115,7 @@ const tabGraphBtn = el('tab-graph');
 const liveToggleBtn = el('live-toggle');
 const tabTelBtn = el('tab-telemetry');
 const tabRiscvBtn = el('tab-riscv');
+const tabSocBtn = el('tab-soc');
 const verifyToggleBtn = el('verify-toggle');
 const liveCloseBtn = el('live-close');
 const kernelCloseBtn = el('kernel-close');
@@ -113,17 +132,23 @@ const graphRelaxBtn = el('graph-relax');
 const graphResetBtn = el('graph-reset');
 const liveFeedEl = el('live-feed');
 const liveFeedLeanOsEl = el('live-feed-lean-os');
+const liveFeedSocEl = el('live-feed-soc');
 const liveSearchEl = el('live-search');
 const liveJumpStartBtn = el('live-jump-start');
 const liveJumpEndBtn = el('live-jump-end');
 const liveHistoryMainEl = el('live-history-main');
 const liveHistoryLeanOsEl = el('live-history-lean-os');
+const liveHistorySocEl = el('live-history-soc');
 const liveDotEl = el('live-dot');
 const paneDotEl = el('pane-dot');
 const paneDotMainEl = el('pane-dot-main');
 const paneDotLeanOsEl = el('pane-dot-lean-os');
+const paneDotSocEl = el('pane-dot-soc');
 const telDotEl = el('tel-dot');
 const riscvDotEl = el('riscv-dot');
+const socDotEl = el('soc-dot');
+const socLiveDotEl = el('soc-live-dot');
+const rvViewRtlBtn = el('rv-view-rtl');
 const rvLiveToggleBtn = el('rv-live-toggle');
 const rvLiveDotEl = el('rv-live-dot');
 const rvLiveLabelEl = el('rv-live-label');
@@ -132,9 +157,11 @@ const liveStreamsEl = el('live-streams');
 const liveStatusEl = el('live-status-text');
 const liveStatusMainEl = el('live-status-main');
 const liveStatusLeanOsEl = el('live-status-lean-os');
+const liveStatusSocEl = el('live-status-soc');
 const liveRateEl = el('live-rate');
 const liveRateMainEl = el('live-rate-main');
 const liveRateLeanOsEl = el('live-rate-lean-os');
+const liveRateSocEl = el('live-rate-soc');
 const liveRigStripEl = el('live-rig-strip');
 const rigBadgeEl = el('rig-badge');
 const rigHostEl = el('rig-host');
@@ -197,11 +224,13 @@ let openDossierId = -1;
 let lastSpacerCount = -1;
 let rowHeight = 28;
 let scrollScheduled = false;
-let currentMode = 'index'; // 'index' | 'graph' | 'telemetry' | 'riscv'
+let currentMode = 'index'; // 'index' | 'graph' | 'telemetry' | 'riscv' | 'soc'
 let graphController = null;
 let graphLoading = false;
 let riscvController = null;
 let riscvLoading = false;
+let socController = null;
+let socLoading = false;
 let kernelVerifier = null;
 let proofMap = new Map();
 let tagsByModPath = new Map();
@@ -313,6 +342,14 @@ async function flyToGraphModule(modPath) {
   }
 }
 
+async function openSiliconView(blockId = null, targetView = 'block', targetLens = null) {
+  switchView('soc');
+  await ensureSocMounted();
+  if (socController?.focusBlock && blockId) {
+    socController.focusBlock(blockId, targetView, targetLens);
+  }
+}
+
 // Fixed 52-node DOM row pool (contain: strict + translate3d -> 0 dropped 240Hz frames)
 const pool = [];
 function initPool() {
@@ -333,6 +370,11 @@ function initPool() {
     const sPp = document.createElement('span');
     sPp.className = 'c-pp';
     sPp.hidden = true;
+    const sSil = document.createElement('button');
+    sSil.type = 'button';
+    sSil.className = 'c-sil';
+    sSil.textContent = 'SILICON';
+    sSil.hidden = true;
     const sPath = document.createElement('span');
     sPath.className = 'c-path';
     const sActs = document.createElement('span');
@@ -359,7 +401,7 @@ function initPool() {
     aGh.title = 'Open .lean source on GitHub';
 
     sActs.append(btnGraph, btnVer, aGh);
-    sMod.append(sLdot, sPp, sPath, sActs);
+    sMod.append(sLdot, sPp, sSil, sPath, sActs);
 
     const s1 = document.createElement('span');
     s1.className = 'c-num c-s1';
@@ -385,6 +427,7 @@ function initPool() {
       el: rowEl,
       sLdot,
       sPp,
+      sSil,
       sPath,
       btnGraph,
       btnVer,
@@ -407,10 +450,17 @@ function initPool() {
       if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
     });
     rowEl.addEventListener('click', (e) => {
-      if (e.target.closest('.r-act')) return;
+      if (e.target.closest('.r-act, .c-sil')) return;
       if (slot.boundIdx >= 0) {
         if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
         openModuleDossier(slot.boundIdx);
+      }
+    });
+    sSil.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (slot.boundIdx >= 0 && rows[slot.boundIdx]) {
+        const sil = SILICON_THEORY_MAP.get(rows[slot.boundIdx].path);
+        if (sil) openSiliconView(sil.block, 'block');
       }
     });
     btnGraph.addEventListener('click', (e) => {
@@ -447,6 +497,14 @@ function bindRowSlot(slot, modId) {
     slot.sPp.hidden = false;
   } else {
     slot.sPp.hidden = true;
+  }
+
+  const silInfo = SILICON_THEORY_MAP.get(m.path);
+  if (silInfo) {
+    slot.sSil.title = `Grounded in PhysProof-SoC RTL: ${silInfo.label} (click to open #soc)`;
+    slot.sSil.hidden = false;
+  } else {
+    slot.sSil.hidden = true;
   }
 
   const traces = liveTracesByMod.get(m.path);
@@ -859,6 +917,8 @@ async function openModuleDossier(modId) {
     if (m.flags & FLAG_UNSAFE) addBadge('! UNSAFE', 'c-ax');
     if (m.flags & FLAG_PERM_GAP) addBadge('OPEN PROBLEM / FORMALIZATION GAP', 'c-sorry');
     if (proofMap.has(m.path)) addBadge('⚡ NANODA_LIB WASM VERIFIABLE', 'c-pure');
+    const silMatch = SILICON_THEORY_MAP.get(m.path);
+    if (silMatch) addBadge(`SILICON · ${silMatch.label.toUpperCase()}`, 'c-live');
     frag.appendChild(badges);
 
     // 8-cell structural KPI grid
@@ -1044,6 +1104,14 @@ async function openModuleDossier(modId) {
       vb.addEventListener('click', () => ensureKernelDrawer(true, pr));
       acts.appendChild(vb);
     }
+    if (silMatch) {
+      const sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'btn btn-verify';
+      sb.textContent = `SILICON (${silMatch.label})`;
+      sb.addEventListener('click', () => openSiliconView(silMatch.block, 'block'));
+      acts.appendChild(sb);
+    }
     const lb = document.createElement('button');
     lb.type = 'button';
     lb.className = 'btn btn-live';
@@ -1163,7 +1231,12 @@ function renderTraceEventNode(ev, room) {
     const mod = document.createElement('span');
     mod.className = 'ev-mod';
     mod.textContent = ev.module;
-    if (room === 'lean-os' || ev.module.startsWith('LeanOS.') || ev.module.startsWith('firmware/')) {
+    if (room === 'soc' || ev.module.startsWith('PhysProofSoC.') || ev.module.startsWith('rtl/') || ev.module.startsWith('crates/soc-wasm')) {
+      mod.title = 'Open PhysProof-SoC Silicon Observatory (#soc)';
+      mod.addEventListener('click', () => {
+        switchView('soc');
+      });
+    } else if (room === 'lean-os' || ev.module.startsWith('LeanOS.') || ev.module.startsWith('firmware/')) {
       mod.title = 'Open Lean OS RISC-V cockpit';
       mod.addEventListener('click', () => {
         switchView('riscv');
@@ -1905,36 +1978,70 @@ const leanOsLiveRoom = createLiveRoomChannel('lean-os', {
   },
 });
 
+const recentSocTraceEvents = [];
+const recentSocSeqSet = new Set();
+
+const socLiveRoom = createLiveRoomChannel('soc', {
+  feedEl: liveFeedSocEl,
+  dotEl: paneDotSocEl,
+  statusEl: liveStatusSocEl,
+  rateEl: liveRateSocEl,
+  historyEl: liveHistorySocEl,
+  emptyMsg: 'Connected to PhysProof-SoC RTL & EDA room (wss://physproof.thisness.us/?ch=live&room=soc).',
+  onEvents: (events, kind) => {
+    if (Array.isArray(events)) {
+      for (const e of events) {
+        if (!e) continue;
+        if (e.seq > 0 && recentSocSeqSet.has(e.seq)) continue;
+        if (e.seq > 0) recentSocSeqSet.add(e.seq);
+        recentSocTraceEvents.push(e);
+        if (kind === 'batch' && e.seq > socLiveRoom.ch.lastManifestSeq && typeof e.text === 'string' && e.text.includes('manifest_updated')) {
+          socLiveRoom.ch.lastManifestSeq = e.seq;
+          socController?.reloadManifest?.(e.seq);
+        }
+      }
+      if (socController?.ingestLiveEvents) {
+        socController.ingestLiveEvents(events, socLiveRoom.ch.session);
+      }
+    }
+  },
+});
+
 function syncLiveJumpChrome() {
   if (!liveJumpEndBtn) return;
   let unseen = 0;
   if (liveMode === 'parallel' || liveMode === 'main') unseen += mainLiveRoom.ch.unseenLive || 0;
   if (liveMode === 'parallel' || liveMode === 'lean-os') unseen += leanOsLiveRoom.ch.unseenLive || 0;
+  if (liveMode === 'parallel' || liveMode === 'soc') unseen += socLiveRoom.ch.unseenLive || 0;
   liveJumpEndBtn.textContent = unseen > 0 ? `↑ LIVE (+${unseen})` : '↑ LIVE';
   liveJumpEndBtn.classList.toggle('is-unread', unseen > 0);
 }
 
 function syncCombinedRate() {
-  const totalRate = mainLiveRoom.ch.lastRate + leanOsLiveRoom.ch.lastRate;
-  liveRateEl.textContent = `${totalRate} ev/s · main #${mainLiveRoom.ch.seq} · lean-os #${leanOsLiveRoom.ch.seq}`;
+  const totalRate = mainLiveRoom.ch.lastRate + leanOsLiveRoom.ch.lastRate + socLiveRoom.ch.lastRate;
+  liveRateEl.textContent = `${totalRate} ev/s · main #${mainLiveRoom.ch.seq} · lean-os #${leanOsLiveRoom.ch.seq} · soc #${socLiveRoom.ch.seq}`;
 }
 
 function syncCombinedLiveChrome() {
   const mainOn = Boolean(mainLiveRoom.ch.session?.active);
   const loOn = Boolean(leanOsLiveRoom.ch.session?.active);
-  const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0);
+  const socOn = Boolean(socLiveRoom.ch.session?.active);
+  const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0) + (socOn ? 1 : 0);
   const anyOn = activeCnt > 0;
 
   liveDotEl.className = anyOn ? 'dot streaming' : 'dot online';
   paneDotEl.className = anyOn ? 'dot streaming' : 'dot online';
-  el('live-label').textContent = activeCnt === 2 ? 'LIVE ● 2' : anyOn ? 'LIVE ●' : 'LIVE';
+  el('live-label').textContent = activeCnt >= 2 ? `LIVE ● ${activeCnt}` : anyOn ? 'LIVE ●' : 'LIVE';
 
-  if (activeCnt === 2) liveStatusEl.textContent = '2 FEEDS LIVE';
+  if (activeCnt >= 2) liveStatusEl.textContent = `${activeCnt} FEEDS LIVE`;
   else if (mainOn) liveStatusEl.textContent = 'PHYSPROOF LIVE';
   else if (loOn) liveStatusEl.textContent = 'LEAN OS LIVE';
+  else if (socOn) liveStatusEl.textContent = 'SILICON LIVE';
   else liveStatusEl.textContent = 'STANDBY';
 
   if (riscvDotEl) riscvDotEl.className = loOn ? 'dot streaming' : 'dot online';
+  if (socDotEl) socDotEl.className = socOn ? 'dot streaming' : 'dot online';
+  if (socLiveDotEl) socLiveDotEl.className = socOn ? 'dot streaming' : 'dot online';
   if (rvLiveDotEl) rvLiveDotEl.className = loOn ? 'dot streaming' : anyOn ? 'dot online' : 'dot';
   if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE ●' : 'LIVE FEED';
   if (graphController?.updateStreamSession && mainLiveRoom.ch.session) {
@@ -1942,9 +2049,10 @@ function syncCombinedLiveChrome() {
   }
 }
 
-function updateLiveHeader(mainSession, leanOsSession) {
+function updateLiveHeader(mainSession, leanOsSession, socSession) {
   if (mainSession) mainLiveRoom.updateColumnHeader(mainSession);
   if (leanOsSession) leanOsLiveRoom.updateColumnHeader(leanOsSession);
+  if (socSession) socLiveRoom.updateColumnHeader(socSession);
   syncCombinedLiveChrome();
 }
 
@@ -1954,16 +2062,21 @@ function syncLiveConnections() {
   const wantMain = currentMode === 'graph' || indexNeedsLive || (drawerOpen && (liveMode === 'parallel' || liveMode === 'main'));
   const wantLeanOs =
     currentMode === 'riscv' || (drawerOpen && (liveMode === 'parallel' || liveMode === 'lean-os'));
+  const wantSoc =
+    currentMode === 'soc' || (drawerOpen && (liveMode === 'parallel' || liveMode === 'soc'));
 
   if (wantMain) mainLiveRoom.connect();
   else mainLiveRoom.disconnect('paused');
 
   if (wantLeanOs) leanOsLiveRoom.connect();
   else leanOsLiveRoom.disconnect('paused');
+
+  if (wantSoc) socLiveRoom.connect();
+  else socLiveRoom.disconnect('paused');
 }
 
 function setLiveMode(mode) {
-  if (!['parallel', 'main', 'lean-os'].includes(mode)) return;
+  if (!['parallel', 'main', 'lean-os', 'soc'].includes(mode)) return;
   liveMode = mode;
   liveStreamsEl.dataset.mode = mode;
   livePaneEl.classList.toggle('is-parallel', mode === 'parallel');
@@ -2277,6 +2390,7 @@ function syncNavState() {
   const isGraph = showBaseTabs && currentMode === 'graph';
   const isTel = showBaseTabs && currentMode === 'telemetry';
   const isRiscv = showBaseTabs && currentMode === 'riscv';
+  const isSoc = showBaseTabs && currentMode === 'soc';
 
   tabIndexBtn.classList.toggle('active', isIndex);
   tabIndexBtn.setAttribute('aria-selected', isIndex ? 'true' : 'false');
@@ -2286,6 +2400,10 @@ function syncNavState() {
   tabTelBtn.setAttribute('aria-selected', isTel ? 'true' : 'false');
   tabRiscvBtn.classList.toggle('active', isRiscv);
   tabRiscvBtn.setAttribute('aria-selected', isRiscv ? 'true' : 'false');
+  if (tabSocBtn) {
+    tabSocBtn.classList.toggle('active', isSoc);
+    tabSocBtn.setAttribute('aria-selected', isSoc ? 'true' : 'false');
+  }
 
   liveToggleBtn.classList.toggle('active', liveOpen);
   liveToggleBtn.setAttribute('aria-pressed', liveOpen ? 'true' : 'false');
@@ -2306,10 +2424,11 @@ function toggleLive(forceState, forceMode = null) {
     else syncLiveConnections();
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();
+    socLiveRoom.refreshView();
     if (currentMode === 'index' && location.hash !== '#live') history.replaceState(null, '', '#live');
   } else {
     syncLiveConnections();
-    if (location.hash === '#live' || location.hash === '#live-lean-os' || location.hash === '#live-physproof') {
+    if (location.hash === '#live' || location.hash === '#live-lean-os' || location.hash === '#live-physproof' || location.hash === '#live-soc') {
       history.replaceState(null, '', '/');
     }
   }
@@ -2954,7 +3073,9 @@ async function ensureGraphMounted() {
       rows,
       meta,
       proofMap,
+      siliconMap: SILICON_THEORY_MAP,
       onVerifyModule: (proof) => ensureKernelDrawer(true, proof),
+      onOpenSilicon: (blockId) => openSiliconView(blockId, 'block'),
       onOpenInIndex: (modPath) => {
         switchView('index');
         qInput.value = modPath;
@@ -2994,6 +3115,33 @@ async function ensureRiscvMounted() {
   }
 }
 
+async function ensureSocMounted() {
+  if (socController || socLoading) return;
+  socLoading = true;
+  try {
+    const { mountSocObservatory } = await import('/soc_ui.js');
+    socController = await mountSocObservatory(socViewEl, {
+      onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+      onOpenLiveFeed: () => toggleLive(true, 'soc'),
+      onOpenInIndex: (modPath) => {
+        switchView('index');
+        qInput.value = modPath;
+        runSearch(true);
+      },
+      onFlyToGraph: (modPath) => flyToGraphModule(modPath),
+      onOpenRiscv: () => switchView('riscv'),
+    });
+    if (recentSocTraceEvents.length) {
+      socController.ingestLiveEvents(recentSocTraceEvents, socLiveRoom.ch.session);
+    }
+  } catch (err) {
+    const st = el('soc-status');
+    if (st) st.textContent = `SOC ERR: ${err.message || err}`;
+  } finally {
+    socLoading = false;
+  }
+}
+
 function switchView(mode) {
   if (mode !== 'index') closeModuleDossier();
   if (isCompactViewport()) {
@@ -3005,13 +3153,16 @@ function switchView(mode) {
   const isGraph = mode === 'graph';
   const isTel = mode === 'telemetry';
   const isRiscv = mode === 'riscv';
+  const isSoc = mode === 'soc';
   indexPaneEl.hidden = !isIndex;
   graphViewEl.hidden = !isGraph;
   telemetryViewEl.hidden = !isTel;
   riscvViewEl.hidden = !isRiscv;
+  if (socViewEl) socViewEl.hidden = !isSoc;
 
-  // Pause 240Hz WebGPU/Canvas2D #graph loop immediately when navigating away (eliminates background LoAFs!)
+  // Pause 240Hz WebGPU/Canvas2D loops immediately when navigating away (eliminates background LoAFs!)
   graphController?.setPaused(!isGraph);
+  socController?.setPaused(!isSoc);
   if (!isTel && telHydrateAbort) {
     try { telHydrateAbort.abort(); } catch (_) {}
     telHydrateAbort = null;
@@ -3039,9 +3190,13 @@ function switchView(mode) {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
     ensureRiscvMounted();
     if (location.hash !== '#riscv') history.replaceState(null, '', '#riscv');
+  } else if (isSoc) {
+    if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
+    ensureSocMounted();
+    if (location.hash !== '#soc') history.replaceState(null, '', '#soc');
   } else {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
-    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#riscv' || location.hash === '#live' || location.hash === '#live-physproof' || location.hash === '#live-lean-os' || location.hash === '#verify') {
+    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#riscv' || location.hash === '#soc' || location.hash === '#live' || location.hash === '#live-physproof' || location.hash === '#live-lean-os' || location.hash === '#live-soc' || location.hash === '#verify') {
       history.replaceState(null, '', '/');
     }
     renderPool(false);
@@ -3210,18 +3365,21 @@ function wireEvents() {
       const q = liveSearchEl.value;
       mainLiveRoom.setSearchQuery(q);
       leanOsLiveRoom.setSearchQuery(q);
+      socLiveRoom.setSearchQuery(q);
     });
   }
   if (liveJumpStartBtn) {
     liveJumpStartBtn.addEventListener('click', () => {
       mainLiveRoom.jumpToStart();
       leanOsLiveRoom.jumpToStart();
+      socLiveRoom.jumpToStart();
     });
   }
   if (liveJumpEndBtn) {
     liveJumpEndBtn.addEventListener('click', () => {
       mainLiveRoom.jumpToEnd();
       leanOsLiveRoom.jumpToEnd();
+      socLiveRoom.jumpToEnd();
     });
   }
   if (telSearchEl) {
@@ -3272,6 +3430,9 @@ function wireEvents() {
       toggleLive();
     });
   }
+  if (rvViewRtlBtn) {
+    rvViewRtlBtn.addEventListener('click', () => openSiliconView('physproof_rv64_fsm', 'block'));
+  }
 
   tblHdrEl.addEventListener('click', (e) => {
     const th = e.target.closest('.th-sort');
@@ -3321,6 +3482,7 @@ function wireEvents() {
   if (liveCloseBtn) liveCloseBtn.addEventListener('click', () => toggleLive(false));
   tabTelBtn.addEventListener('click', () => openTabView('telemetry', true));
   tabRiscvBtn.addEventListener('click', () => openTabView('riscv', true));
+  if (tabSocBtn) tabSocBtn.addEventListener('click', () => openTabView('soc', true));
   verifyToggleBtn.addEventListener('click', () => ensureKernelDrawer());
   kernelCloseBtn.addEventListener('click', () => ensureKernelDrawer(false));
   graphRelaxBtn.addEventListener('click', () => {
@@ -3334,10 +3496,12 @@ function wireEvents() {
     if (location.hash === '#telemetry') switchView('telemetry');
     else if (location.hash === '#graph') switchView('graph');
     else if (location.hash === '#riscv') switchView('riscv');
+    else if (location.hash === '#soc') switchView('soc');
     else if (location.hash === '#verify') ensureKernelDrawer(true);
     else if (location.hash === '#live') toggleLive(true, 'parallel');
     else if (location.hash === '#live-physproof') toggleLive(true, 'main');
     else if (location.hash === '#live-lean-os') toggleLive(true, 'lean-os');
+    else if (location.hash === '#live-soc') toggleLive(true, 'soc');
     else switchView('index');
   });
 
@@ -3411,6 +3575,11 @@ function wireEvents() {
       switchView(currentMode === 'riscv' ? 'index' : 'riscv');
       return;
     }
+    if (!inInput && (e.key === '6' || e.key.toLowerCase() === 's')) {
+      e.preventDefault();
+      switchView(currentMode === 'soc' ? 'index' : 'soc');
+      return;
+    }
     if (!inInput && e.key.toLowerCase() === 'v') { e.preventDefault(); ensureKernelDrawer(); return; }
     if (currentMode !== 'index') return;
     if (e.key === 'ArrowDown' || (!inInput && e.key === 'j')) { e.preventDefault(); setCursor(activeCursor + 1); return; }
@@ -3464,7 +3633,7 @@ async function boot() {
 
   const [wasmBytes, binBuf, metaJson] = await Promise.all([wasmPromise, binPromise, metaPromise]);
   meta = metaJson;
-  if (baked?.live || baked?.liveLeanOs) updateLiveHeader(baked.live, baked.liveLeanOs);
+  if (baked?.live || baked?.liveLeanOs || baked?.liveSoc) updateLiveHeader(baked.live, baked.liveLeanOs, baked.liveSoc);
   if (baked?.build) renderBuildTelemetry(baked.build);
   if (baked?.buildLeanOs) renderCompactRigStrip(baked.buildLeanOs, leanOsRigEls, 'LEAN-OS');
 
@@ -3714,10 +3883,12 @@ async function boot() {
   if (location.hash === '#telemetry') switchView('telemetry');
   else if (location.hash === '#graph') switchView('graph');
   else if (location.hash === '#riscv') switchView('riscv');
+  else if (location.hash === '#soc') switchView('soc');
   else if (location.hash === '#verify') ensureKernelDrawer(true);
   else if (location.hash === '#live') toggleLive(true, 'parallel');
   else if (location.hash === '#live-physproof') toggleLive(true, 'main');
   else if (location.hash === '#live-lean-os') toggleLive(true, 'lean-os');
+  else if (location.hash === '#live-soc') toggleLive(true, 'soc');
 
   startTelemetry({
     coldBootMs: bootMs,

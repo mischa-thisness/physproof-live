@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Pure single-URL bare-metal observatory for PhysProof &amp; lean-os: Rust Wasm SIMD128 index, WebGPU dependency DAG, in-browser nanoda_lib Lean 4 kernel, live Colab profiler telemetry, and RISC-V rv64gc emulator." />
+  <meta name="description" content="Pure single-URL bare-metal observatory for PhysProof, lean-os &amp; PhysProof-SoC: Rust Wasm SIMD128 index, WebGPU dependency DAG, in-browser nanoda_lib Lean 4 kernel, live Colab profiler telemetry, RISC-V rv64gc emulator, and verified RTL Silicon Observatory." />
   <title>PhysProof — Bare-Metal Live Index</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preload" href="/app.css" as="style" />
@@ -44,6 +44,9 @@
           </button>
           <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified lean-os RISC-V rv64gc Wasm Emulator &amp; Superopt Cockpit (5 / R)">
             <span class="dot" id="riscv-dot"></span><span>RISC-V</span>
+          </button>
+          <button id="tab-soc" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified PhysProof-SoC RTL Silicon Observatory, WebGPU Lenses &amp; soc.wasm Logic Analyzer (6 / S)">
+            <span class="dot" id="soc-dot"></span><span>SILICON</span>
           </button>
         </nav>
       </div>
@@ -193,9 +196,10 @@
         <span class="live-title"><span class="dot" id="pane-dot"></span> LIVE FEEDS</span>
         <div class="live-hdr-ctrls">
           <div id="live-mode-group" class="flag-group live-mode-group" role="group" aria-label="Live feed layout">
-            <button class="fbtn active" data-live-mode="parallel" type="button" title="Stream PhysProof Lean source and Lean OS side by side">PARALLEL</button>
+            <button class="fbtn active" data-live-mode="parallel" type="button" title="Stream PhysProof Lean source, Lean OS, and PhysProof-SoC side by side">PARALLEL</button>
             <button class="fbtn" data-live-mode="main" type="button" title="PhysProof Lean source feed only">PHYSPROOF</button>
             <button class="fbtn" data-live-mode="lean-os" type="button" title="Lean OS firmware &amp; rv64gc feed only">LEAN OS</button>
+            <button class="fbtn" data-live-mode="soc" type="button" title="PhysProof-SoC RTL, mutant kill-feed &amp; EDA stream only">SILICON</button>
           </div>
           <div class="live-hdr-right">
             <span id="live-status-text" class="pill pill-muted">STANDBY</span>
@@ -263,6 +267,22 @@
           <div class="live-col-ftr">
             <span id="live-history-lean-os">?ch=live&amp;room=lean-os · forever log</span>
             <span id="live-rate-lean-os">0 ev/s</span>
+          </div>
+        </section>
+
+        <!-- Parallel Feed 3: PhysProof-SoC RTL, Mutants, Verilator, Yosys ECP5/SKY130 (room=soc) -->
+        <section id="live-col-soc" class="live-col" aria-label="PhysProof-SoC Live Feed">
+          <div class="live-col-hdr">
+            <span class="live-col-title"><span class="dot" id="pane-dot-soc"></span> SILICON // SOC</span>
+            <span class="live-col-hdr-r">
+              <a class="btn btn-xs" href="/?log=live&amp;room=soc&amp;format=ndjson" download title="Download entire PhysProof-SoC live feed as NDJSON">NDJSON</a>
+              <span id="live-status-soc" class="pill pill-muted">STANDBY</span>
+            </span>
+          </div>
+          <div id="live-feed-soc" class="live-feed" role="log" aria-live="off"></div>
+          <div class="live-col-ftr">
+            <span id="live-history-soc">?ch=live&amp;room=soc · forever log</span>
+            <span id="live-rate-soc">0 ev/s</span>
           </div>
         </section>
       </div>
@@ -392,6 +412,7 @@
           <button id="rv-run" class="btn btn-verify" type="button">RUN TO WFI</button>
           <button id="rv-auto" class="btn" type="button" aria-pressed="false">AUTO-STEP</button>
           <button id="rv-reset" class="btn" type="button">RESET</button>
+          <button id="rv-view-rtl" class="btn btn-verify" type="button" title="Jump to verified PhysProof-SoC RTL Silicon Observatory (#soc)">VIEW RTL DIE</button>
           <button id="rv-live-toggle" class="btn btn-live" type="button" title="Toggle Parallel Live Feeds alongside RISC-V cockpit">
             <span class="dot" id="rv-live-dot"></span><span id="rv-live-label">LIVE FEED</span>
           </button>
@@ -589,11 +610,147 @@ LIMIT 50</pre>
         </aside>
       </div>
     </section>
+
+    <!-- Lazy-Loaded Phase 6: Verified PhysProof-SoC RTL Silicon Observatory (#soc) -->
+    <section id="soc-view" class="soc-view" hidden aria-label="Verified PhysProof-SoC RTL Silicon Observatory">
+      <div class="graph-bar soc-bar">
+        <div class="graph-bar-primary">
+          <div id="soc-view-group" class="flag-group g-seg" role="group" aria-label="Silicon visualization layout">
+            <button class="fbtn active" data-soc-view="block" type="button" title="Interactive RV64I + Locked PMP + Vault + MAC61 + Landauer microarchitecture">BLOCK</button>
+            <button class="fbtn" data-soc-view="chain" type="button" title="End-to-end PhysProof -> LeanOS -> Lean 4.36 -> Verilog/ECP5 proof lineage">CHAIN</button>
+            <button class="fbtn" data-soc-view="die" type="button" title="Real SKY130 LibreLane PPLS die geometry (zero fake cells)">DIE</button>
+          </div>
+          <div id="soc-lens-group" class="flag-group g-seg" role="group" aria-label="Silicon hardware lens">
+            <button class="fbtn active" data-soc-lens="proof" type="button" title="Verification tiers: LeanKernelProved / Yosys Equiv / Physical TCB">PROOF</button>
+            <button class="fbtn" data-soc-lens="firewall" type="button" title="Live Vault attack barrier &amp; 1-cycle zeroize wave from soc.wasm">FIREWALL</button>
+            <button class="fbtn" data-soc-lens="landauer" type="button" title="Live Landauer bit-erasure &amp; CMOS switching heat from merasure/mtoggle">LANDAUER</button>
+          </div>
+          <div class="soc-action-btns">
+            <button id="soc-attack-btn" class="btn rv-atk-btn" type="button" title="Run U-mode Vault attack in soc.wasm and prove vault_ce=0, rdata=0">VAULT ATTACK</button>
+            <button id="soc-zeroize-btn" class="btn btn-verify" type="button" title="Run 1-cycle Vault Zeroize + Landauer erasure wave in soc.wasm">ZEROIZE WAVE</button>
+            <button id="soc-mac-btn" class="btn" type="button" title="Run constant-time F_{2^61-1} Wegman-Carter MAC61 selftest">MAC61 TEST</button>
+            <button id="soc-live-toggle" class="btn btn-live" type="button" title="Open live room=soc verification stream">
+              <span class="dot" id="soc-live-dot"></span><span>SOC STREAM</span>
+            </button>
+          </div>
+        </div>
+        <span id="soc-status" class="pill pill-muted">LOADING soc.wasm…</span>
+      </div>
+
+      <div id="soc-conveyor" class="soc-conveyor" aria-label="Autonomous Hardware Verification Conveyor"></div>
+
+      <div class="soc-grid">
+        <div class="soc-left">
+          <div class="soc-stage" id="soc-stage">
+            <canvas id="soc-canvas" class="graph-canvas"></canvas>
+            <canvas id="soc-overlay" class="graph-overlay"></canvas>
+            <aside class="graph-hud soc-mini-hud" aria-label="Live Silicon HUD">
+              <div class="ghud-row"><span class="ghud-k">RENDERER</span><span class="ghud-v c-live" id="soc-hud-backend">INIT…</span></div>
+              <div class="ghud-row"><span class="ghud-k">RTL CLOCK</span><span class="ghud-v" id="soc-hud-clk">clk #0</span></div>
+              <div class="ghud-row"><span class="ghud-k">VAULT GATE</span><span class="ghud-v c-pure" id="soc-hud-vault">SHIELDED</span></div>
+              <div class="ghud-row"><span class="ghud-k">LANDAUER</span><span class="ghud-v c-sorry" id="soc-hud-landauer">0 erase</span></div>
+            </aside>
+            <div id="soc-block-inspector" class="soc-block-inspector"></div>
+          </div>
+
+          <div class="tel-sec-hdr">
+            <span>SOC.WASM 240HZ CYCLE-ACCURATE LOGIC ANALYZER <small>(click any clock cycle to inspect wires)</small></span>
+            <span class="tel-hdr-actions">
+              <label class="sr-only" for="soc-rom-select">Verified SoC ROM</label>
+              <select id="soc-rom-select" class="sel sel-xs" aria-label="Select verified ROM"></select>
+              <button id="soc-step-1" class="btn btn-xs" type="button">+1 CLK</button>
+              <button id="soc-step-4" class="btn btn-xs" type="button">+4 (1 INSN)</button>
+              <button id="soc-run" class="btn btn-xs btn-verify" type="button">RUN</button>
+              <button id="soc-auto" class="btn btn-xs" type="button" aria-pressed="false">AUTO</button>
+              <button id="soc-reset" class="btn btn-xs" type="button">RESET</button>
+            </span>
+          </div>
+          <div class="soc-wave-wrap">
+            <canvas id="soc-wave-canvas" class="soc-wave-canvas" height="216"></canvas>
+            <div id="soc-wave-info" class="soc-wave-info">Sampling soc.wasm WireSample ring…</div>
+          </div>
+
+          <div class="soc-io-split">
+            <div class="soc-io-box">
+              <div class="tel-sec-hdr">
+                <span>UART0 SERIAL OUTPUT (0x10000000)</span>
+                <span id="soc-uart-meta" class="pill pill-muted">0 bytes</span>
+              </div>
+              <pre id="soc-uart-out" class="rv-uart soc-uart"></pre>
+            </div>
+            <div class="soc-io-box">
+              <div class="tel-sec-hdr">
+                <span>LIVE HARDWARE REGISTERS, VAULT &amp; MAC61</span>
+                <span class="pill c-pure">4-PHASE FSM</span>
+              </div>
+              <div id="soc-hw-regs" class="soc-hw-regs"></div>
+            </div>
+          </div>
+
+          <div class="tel-sec-hdr">
+            <span>COMPILE-TIME SILICON SCOPE LEDGER (SOC-001..SOC-008 · ZERO OVERCLAIMING)</span>
+            <a class="mono-link" href="https://github.com/mischa-thisness/physproof-soc" target="_blank" rel="noopener">mischa-thisness/physproof-soc ↗</a>
+          </div>
+          <div class="tel-tbl-wrap soc-ledger-wrap">
+            <table class="tel-tbl">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>TIER</th>
+                  <th>LAYER</th>
+                  <th>CLAIM</th>
+                  <th>HONEST SCOPE</th>
+                </tr>
+              </thead>
+              <tbody id="soc-ledger-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="soc-right">
+          <div class="tel-sec-hdr">
+            <span>ADVERSARIAL HW MUTANT KILL-FEED (MUST FAIL LEAN 4)</span>
+            <span id="soc-mutant-pill" class="pill c-pure">6/6 KILLED</span>
+          </div>
+          <div id="soc-mutants" class="soc-mutants"></div>
+
+          <div class="tel-sec-hdr">
+            <span>REAL YOSYS ECP5 PPA PARETO FRONTIER &amp; GATE EQUIV</span>
+            <span class="pill c-live">ULX3S-85F · REAL STAT -JSON</span>
+          </div>
+          <div class="soc-pareto-wrap">
+            <canvas id="soc-pareto-canvas" class="soc-pareto-canvas" height="175"></canvas>
+          </div>
+          <div class="tel-tbl-wrap soc-ecp5-wrap">
+            <table class="tel-tbl">
+              <thead>
+                <tr>
+                  <th>RTL MODULE</th>
+                  <th class="num">LUT4</th>
+                  <th class="num">CCU2C</th>
+                  <th class="num">FF</th>
+                  <th class="num">DSP</th>
+                  <th class="num">CELLS</th>
+                  <th>YOSYS EQUIV</th>
+                </tr>
+              </thead>
+              <tbody id="soc-ecp5-body"></tbody>
+            </table>
+          </div>
+
+          <div class="tel-sec-hdr">
+            <span>IN-BROWSER NANODA_LIB KERNEL VERIFICATION (RTL CLOSURES)</span>
+            <span class="pill c-pure">LEAN4EXPORT 3.1.0</span>
+          </div>
+          <div id="soc-rtl-proofs" class="rv-theorems soc-rtl-proofs"></div>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd> index · <kbd>2</kbd>/<kbd>G</kbd> graph · <kbd>3</kbd>/<kbd>L</kbd> live · <kbd>4</kbd>/<kbd>T</kbd> telemetry · <kbd>5</kbd>/<kbd>R</kbd> risc-v · <kbd>V</kbd> verify</span>
-    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
+    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd> index · <kbd>2</kbd>/<kbd>G</kbd> graph · <kbd>3</kbd>/<kbd>L</kbd> live · <kbd>4</kbd>/<kbd>T</kbd> telemetry · <kbd>5</kbd>/<kbd>R</kbd> risc-v · <kbd>6</kbd>/<kbd>S</kbd> silicon · <kbd>V</kbd> verify</span>
+    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-soc" target="_blank" rel="noopener">PhysProof-SoC</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
 
   <noscript>

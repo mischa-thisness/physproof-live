@@ -152,6 +152,66 @@
       "url": "/proof-leanos_isolation_opt.ndjson.gz",
       "gz_bytes": 850552,
       "raw_bytes": 5486418
+    },
+    {
+      "key": "soc_vault_gate",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
+      "module": "PhysProofSoC.RtlIr",
+      "decl": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
+      "summary": "Hardware Vault Gate AST: CE, WE, rdata_bus, and zeroize strobe are identically 0 in non-M mode.",
+      "url": "/proof-soc_vault_gate.ndjson.gz",
+      "gz_bytes": 3852208,
+      "raw_bytes": 24359578
+    },
+    {
+      "key": "soc_pmp_lock",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
+      "module": "PhysProofSoC.RtlIr",
+      "decl": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
+      "summary": "Hardware PMP L=1 lock byte AST unconditionally retains configuration until hardware reset.",
+      "url": "/proof-soc_pmp_lock.ndjson.gz",
+      "gz_bytes": 3833874,
+      "raw_bytes": 24245872
+    },
+    {
+      "key": "soc_mac61_eq",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
+      "module": "PhysProofSoC.Mac61Tile",
+      "decl": "PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61",
+      "summary": "Constant-time hardware Mersenne-61 MAC datapath equals LeanOS.ItsCrypto.wcMac61 over F_{2^61-1}.",
+      "url": "/proof-soc_mac61_eq.ndjson.gz",
+      "gz_bytes": 1160873,
+      "raw_bytes": 7273510
+    },
+    {
+      "key": "soc_landauer_zeroize",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
+      "module": "PhysProofSoC.LandauerTile",
+      "decl": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
+      "summary": "1-cycle hardware Vault zeroize erases exactly popcount(secret) bits (exact Landauer erasure witness).",
+      "url": "/proof-soc_landauer_zeroize.ndjson.gz",
+      "gz_bytes": 1067186,
+      "raw_bytes": 6676692
+    },
+    {
+      "key": "soc_cycle_ni",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
+      "module": "PhysProofSoC.RefinementProof",
+      "decl": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
+      "summary": "Cycle-accurate wire-level noninterference: arbitrary U-mode binaries leak 0 bits of the 4 KB Secret Vault across all clock cycles, UART, and Landauer CSRs.",
+      "url": "/proof-soc_cycle_ni.ndjson.gz",
+      "gz_bytes": 2700094,
+      "raw_bytes": 17474634
+    },
+    {
+      "key": "soc_inst_refines",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
+      "module": "PhysProofSoC.RefinementProof",
+      "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
+      "summary": "4-phase synchronous RTL FSM (fetch->decode->exec->wb) refines LeanOS.Rv64.stepSecure identically.",
+      "url": "/proof-soc_inst_refines.ndjson.gz",
+      "gz_bytes": 1895702,
+      "raw_bytes": 12586934
     }
   ]
 }
