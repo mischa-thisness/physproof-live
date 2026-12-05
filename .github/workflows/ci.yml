@@ -7,6 +7,15 @@ on:
   repository_dispatch:
     types: [physproof-updated]
   workflow_dispatch:
+    inputs:
+      sync_lean_os_proofs:
+        description: "Verify and publish lean-os nanoda_lib proof closures + manifest to R2"
+        type: boolean
+        default: false
+      lean_os_tag:
+        description: "mischa-thisness/lean-os release tag containing leanos_*.ndjson.gz assets"
+        type: string
+        default: "v0.3.0"
 
 permissions:
   contents: read
@@ -84,3 +93,87 @@ jobs:
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: tags.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/tags.json "$SYNC_URL/"
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: meta.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/meta.json "$SYNC_URL/"
           fi
+
+  sync-lean-os-proofs:
+    if: github.event_name == 'workflow_dispatch' && inputs.sync_lean_os_proofs == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout physproof-live
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Download, nanoda_lib kernel-verify & publish lean-os proof closures to R2
+        env:
+          SYNC_TOKEN: ${{ secrets.PHYSPROOF_SYNC_TOKEN }}
+          SYNC_URL: ${{ vars.PHYSPROOF_SYNC_URL }}
+          LEAN_OS_TAG: ${{ inputs.lean_os_tag }}
+        run: |
+          node - <<'EOF'
+          import fs from 'node:fs';
+          import zlib from 'node:zlib';
+          import { execFileSync } from 'node:child_process';
+
+          const syncToken = process.env.SYNC_TOKEN;
+          const syncUrl = process.env.SYNC_URL;
+          const tag = process.env.LEAN_OS_TAG || 'v0.3.0';
+          if (!syncToken || !syncUrl) throw new Error('SYNC_TOKEN / SYNC_URL not configured');
+
+          const manifestText = fs.readFileSync('public/data/proofs.json', 'utf8');
+          const manifest = JSON.parse(manifestText);
+          const leanOsProofs = manifest.proofs.filter((p) => p.key.startsWith('leanos_'));
+          if (leanOsProofs.length === 0) throw new Error('No leanos_* proofs in public/data/proofs.json');
+
+          const wasmBytes = fs.readFileSync('public/kernel.wasm');
+          const { instance } = await WebAssembly.instantiate(wasmBytes, {
+            env: { report_progress: () => {} },
+          });
+          const ex = instance.exports;
+          const enc = new TextEncoder();
+          const dec = new TextDecoder();
+
+          for (const p of leanOsProofs) {
+            const fname = `${p.key}.ndjson.gz`;
+            const url = `https://github.com/mischa-thisness/lean-os/releases/download/${tag}/${fname}`;
+            console.log(`Downloading ${url}...`);
+            execFileSync('curl', ['-fsSL', '-o', fname, url], { stdio: 'inherit' });
+            const gz = fs.readFileSync(fname);
+            const raw = zlib.gunzipSync(gz);
+            const tBytes = enc.encode(p.decl);
+            const inPtr = ex.alloc_bytes(raw.length);
+            const tPtr = ex.alloc_bytes(tBytes.length);
+            new Uint8Array(ex.memory.buffer, inPtr, raw.length).set(raw);
+            new Uint8Array(ex.memory.buffer, tPtr, tBytes.length).set(tBytes);
+            const ok = ex.verify_export(inPtr, raw.length, tPtr, tBytes.length);
+            const report = JSON.parse(dec.decode(new Uint8Array(ex.memory.buffer, ex.result_ptr(), ex.result_len())));
+            ex.free_bytes(inPtr, raw.length);
+            ex.free_bytes(tPtr, tBytes.length);
+            if (!ok || !report.ok || !report.target_found || !report.target_is_proof || !report.standard_axioms_only) {
+              throw new Error(`nanoda_lib kernel rejected ${p.decl}: ${JSON.stringify(report)}`);
+            }
+            console.log(`VERIFIED ${p.decl}: ${report.decls_checked} decls, axioms=[${report.axioms.join(', ')}]`);
+            execFileSync('curl', [
+              '-fsS', '-A', 'physproof-live-ci/1.0', '-X', 'PUT',
+              '-H', `Authorization: Bearer ${syncToken}`,
+              '-H', `X-PhysProof-File: proofs/${fname}`,
+              '--data-binary', `@${fname}`,
+              `${syncUrl}/`,
+            ], { stdio: 'inherit' });
+            console.log('');
+          }
+
+          execFileSync('curl', [
+            '-fsS', '-A', 'physproof-live-ci/1.0', '-X', 'PUT',
+            '-H', `Authorization: Bearer ${syncToken}`,
+            '-H', 'X-PhysProof-File: proofs/manifest.json',
+            '--data-binary', '@public/data/proofs.json',
+            `${syncUrl}/`,
+          ], { stdio: 'inherit' });
+          console.log('\nPublished proofs/manifest.json');
+          EOF

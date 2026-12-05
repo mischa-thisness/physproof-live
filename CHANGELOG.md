@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-05
+
+### Added
+- **Stage-2 `lean-os` Microkernel Cockpit & 6-ROM Switcher (`public/index.html`, `public/riscv_ui.js`, `public/data/lean-os.json`, `tests/wasm_and_worker.test.mjs`):** Added `MICROKERNEL OPT` (`288 B · 128 cyc`, default ROM) and `MICROKERNEL BASE` (`384 B · 155 cyc`) ROM buttons executing `SYS_OTP_SEAL` (with Vault OTP zeroization), 3× `SYS_UART_PUTC`, 5/5 register-scrubbed `M -> U` returns, and adversarial Vault read trap (`mcause=5`, `mtval=0x80001000`) emitting `SYS_OK\n` byte-identically to Lean 4 and QEMU `virt`, plus updated 6-ROM Wasm test coverage (`10/10` tests passing).
+- **In-Browser `nanoda_lib` Wasm Kernel Verification for 8 `lean-os` Theorems (`public/app.js`, `public/riscv_ui.js`, `public/data/proofs.json`, `.github/workflows/ci.yml`):** Added 1-click `VERIFY WASM` buttons on `lean-os` theorem cards in `#riscv` wired directly into the `VERIFY KERNEL` drawer (`11` total independently checkable `lean4export v3.1.0` proof closures: `3` `PhysProof` + `8` `lean-os`), and added a `sync-lean-os-proofs` CI job that verifies every release closure with `public/kernel.wasm` before publishing to R2.
+
 ## [0.8.0] - 2026-12-05
 
 ### Added

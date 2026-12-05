@@ -371,7 +371,7 @@ test('riscv.wasm Stage-1 hardware PMP lock (L=1), W^X, CSR privilege, and mtvec 
   assert.equal(disassembleRv64(ECALL), 'ecall');
 });
 
-test('riscv.wasm boots all 4 verified lean-os.json ROMs (Phase 1 + Stage 1 isolation) byte-identically', async () => {
+test('riscv.wasm boots all 6 verified lean-os.json ROMs (Phase 1 + Stage 1 + Stage 2 microkernel) byte-identically', async () => {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'public', 'data', 'lean-os.json'), 'utf8')
   );
@@ -383,11 +383,18 @@ test('riscv.wasm boots all 4 verified lean-os.json ROMs (Phase 1 + Stage 1 isola
   assert.ok(manifest.roms.superopt, 'superopt ROM missing from lean-os.json');
   assert.ok(manifest.roms.isolation, 'isolation ROM missing from lean-os.json');
   assert.ok(manifest.roms.isolation_superopt, 'isolation_superopt ROM missing from lean-os.json');
-  assert.ok(Array.isArray(manifest.security_theorems) && manifest.security_theorems.length >= 7);
+  assert.ok(manifest.roms.microkernel, 'microkernel ROM missing from lean-os.json');
+  assert.ok(manifest.roms.microkernel_superopt, 'microkernel_superopt ROM missing from lean-os.json');
+  assert.ok(Array.isArray(manifest.security_theorems) && manifest.security_theorems.length >= 10);
   assert.ok(
     manifest.roms.isolation_superopt.bytes < manifest.roms.isolation.bytes &&
       manifest.roms.isolation_superopt.cycles_to_wfi < manifest.roms.isolation.cycles_to_wfi,
     'isolation_superopt must be strictly smaller and faster than isolation baseline'
+  );
+  assert.ok(
+    manifest.roms.microkernel_superopt.bytes < manifest.roms.microkernel.bytes &&
+      manifest.roms.microkernel_superopt.cycles_to_wfi < manifest.roms.microkernel.cycles_to_wfi,
+    'microkernel_superopt must be strictly smaller and faster than microkernel baseline'
   );
 
   function hexWordsToU8(words) {
@@ -402,7 +409,14 @@ test('riscv.wasm boots all 4 verified lean-os.json ROMs (Phase 1 + Stage 1 isola
     return out;
   }
 
-  for (const key of ['baseline', 'superopt', 'isolation', 'isolation_superopt']) {
+  for (const key of [
+    'baseline',
+    'superopt',
+    'isolation',
+    'isolation_superopt',
+    'microkernel',
+    'microkernel_superopt',
+  ]) {
     const spec = manifest.roms[key];
     const mBytes = hexWordsToU8(spec.words);
     assert.equal(mBytes.length, spec.bytes, `${key} byte length mismatch`);
@@ -435,7 +449,7 @@ test('riscv.wasm boots all 4 verified lean-os.json ROMs (Phase 1 + Stage 1 isola
     assert.equal(trapped, 0, `${key}: expected clean execution without unhandled trap`);
     assert.equal(privMode, 3, `${key}: expected M-mode at halt`);
 
-    if (key.startsWith('isolation')) {
+    if (key.startsWith('isolation') || key.startsWith('microkernel')) {
       assert.equal(uart, spec.expected_uart, `${key}: UART mismatch`);
       assert.equal(pmpcfg0, BigInt(spec.expected_pmpcfg0), `${key}: pmpcfg0 mismatch`);
       for (let i = 0; i < 4; i++) {
@@ -443,10 +457,15 @@ test('riscv.wasm boots all 4 verified lean-os.json ROMs (Phase 1 + Stage 1 isola
       }
       assert.equal(mcause, BigInt(spec.expected_mcause), `${key}: mcause mismatch`);
       assert.equal(mtval, BigInt(spec.expected_mtval), `${key}: mtval mismatch`);
-      assert.equal(mepc, 0x80002004n, `${key}: expected trap mepc at U-mode vault load`);
-      // Verify M-mode Secret Vault canary 0xA5 at 0x80001000 remained intact
-      const vaultByte = new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 1)[0];
-      assert.equal(vaultByte, 0xa5, `${key}: Secret Vault canary must remain 0xA5`);
+      const vaultMem = new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 0x20);
+      assert.equal(vaultMem[0], 0xa5, `${key}: Secret Vault canary must remain 0xA5`);
+      if (key.startsWith('microkernel')) {
+        assert.equal(mepc, 0x80002028n, `${key}: expected trap mepc at U-mode vault load`);
+        assert.equal(vaultMem[8], 0x00, `${key}: consumed OTP slot 0x80001008 must be zeroized`);
+        assert.equal(vaultMem[16], 0x03, `${key}: Domain-0 capability mask must remain 0x03`);
+      } else {
+        assert.equal(mepc, 0x80002004n, `${key}: expected trap mepc at U-mode vault load`);
+      }
     } else {
       assert.equal(uart, 'OK\n', `${key}: UART mismatch`);
       assert.equal(pmpcfg0, 0x1fn, `${key}: Phase-1 pmpcfg0 mismatch`);

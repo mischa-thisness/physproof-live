@@ -1,0 +1,117 @@
+{
+  "schema": "ppl-proofs-v1",
+  "engine": "nanoda_lib 0.4.33 (wasm32)",
+  "exporter": "lean4export 3.1.0 (Lean v4.36.0)",
+  "proofs": [
+    {
+      "key": "grid_exists_flip",
+      "tier": "PhysProof \u00b7 Tier 1 (<1s)",
+      "module": "PhysProof.Targets.GridIsoperimetry.Core",
+      "decl": "PhysProof.GridAreaLaw.exists_flip",
+      "summary": "Discrete intermediate-value theorem on open grids underlying area-law boundary entropy bounds.",
+      "url": "/proof-grid_exists_flip.ndjson.gz",
+      "gz_bytes": 735462,
+      "raw_bytes": 4598142
+    },
+    {
+      "key": "it_from_bit_gap",
+      "tier": "PhysProof \u00b7 Tier 2",
+      "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
+      "decl": "PhysProof.gapDetectorDirect_eq_hasGap",
+      "summary": "Wheeler It-from-Bit gap detector soundness & equivalence theorem.",
+      "url": "/proof-it_from_bit_gap.ndjson.gz",
+      "gz_bytes": 864469,
+      "raw_bytes": 5391067
+    },
+    {
+      "key": "digital_bootstrap",
+      "tier": "PhysProof \u00b7 Tier 2",
+      "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+      "decl": "PhysProof.kernel_simulable_by_bf",
+      "summary": "Digital Physics Bootstrap: kernel dynamics simulated cleanly by a minimal BF automaton.",
+      "url": "/proof-digital_bootstrap.ndjson.gz",
+      "gz_bytes": 908880,
+      "raw_bytes": 5703385
+    },
+    {
+      "key": "leanos_microkernel_opt",
+      "tier": "Lean OS \u00b7 Stage 2",
+      "module": "LeanOS.Microkernel",
+      "decl": "LeanOS.Microkernel.microkernel_superopt_boots_ok",
+      "summary": "72-insn superopt RV64GC ECALL microkernel ROM: SYS_OTP_SEAL + zeroize + 3x SYS_UART_PUTC + 5/5 scrubs + Vault trap -> SYS_OK.",
+      "url": "/proof-leanos_microkernel_opt.ndjson.gz",
+      "gz_bytes": 915528,
+      "raw_bytes": 5893351
+    },
+    {
+      "key": "leanos_roundtrip_ni",
+      "tier": "Lean OS \u00b7 Stage 2",
+      "module": "LeanOS.Microkernel",
+      "decl": "LeanOS.Microkernel.roundtrip_ecall_noninterference",
+      "summary": "P=NP-invariant round-trip U -> ecall -> M -> mret -> U information-theoretic noninterference over arbitrary U-mode programs.",
+      "url": "/proof-leanos_roundtrip_ni.ndjson.gz",
+      "gz_bytes": 2390504,
+      "raw_bytes": 15352533
+    },
+    {
+      "key": "leanos_sv39_pmp",
+      "tier": "Lean OS \u00b7 Stage 2B",
+      "module": "LeanOS.Sv39Mmu",
+      "decl": "LeanOS.Sv39Mmu.sv39_vault_unmapped_pmp_layered",
+      "summary": "Defense-in-depth: hardware-locked PMP blocks Secret Vault & M-ROM even under arbitrary adversarial S-mode Sv39 page tables.",
+      "url": "/proof-leanos_sv39_pmp.ndjson.gz",
+      "gz_bytes": 1487078,
+      "raw_bytes": 9363744
+    },
+    {
+      "key": "leanos_wc_poly_bound",
+      "tier": "Lean OS \u00b7 ITS Crypto",
+      "module": "LeanOS.ItsCrypto",
+      "decl": "LeanOS.ItsCrypto.wcPolyMac61_forgery_keys_le",
+      "summary": "Multi-block Wegman-Carter polynomial MAC forgery bound over prime field F_{2^61-1} (<= d/(2^61-1) unconditionally).",
+      "url": "/proof-leanos_wc_poly_bound.ndjson.gz",
+      "gz_bytes": 1493642,
+      "raw_bytes": 9385291
+    },
+    {
+      "key": "leanos_p61_prime",
+      "tier": "Lean OS \u00b7 ITS Crypto",
+      "module": "LeanOS.ItsCrypto",
+      "decl": "LeanOS.ItsCrypto.p61_prime",
+      "summary": "Self-contained zero-Mathlib kernel Pocklington primality certificate for Mersenne prime P61 = 2^61 - 1.",
+      "url": "/proof-leanos_p61_prime.ndjson.gz",
+      "gz_bytes": 1132242,
+      "raw_bytes": 7081814
+    },
+    {
+      "key": "leanos_wc_mac61",
+      "tier": "Lean OS \u00b7 ITS Crypto",
+      "module": "LeanOS.ItsCrypto",
+      "decl": "LeanOS.ItsCrypto.wcMac61_universal_unique_key",
+      "summary": "Wegman-Carter strongly universal_2 unique-key theorem over F_{2^61-1} (exact 1/(2^61-1) forgery bound).",
+      "url": "/proof-leanos_wc_mac61.ndjson.gz",
+      "gz_bytes": 1252460,
+      "raw_bytes": 7825478
+    },
+    {
+      "key": "leanos_noninterference",
+      "tier": "Lean OS \u00b7 Stage 1",
+      "module": "LeanOS.SecurityProof",
+      "decl": "LeanOS.SecurityProof.umode_secret_noninterference",
+      "summary": "P=NP & P=BQP invariant hardware-enforced noninterference across arbitrary U-mode programs and step counts.",
+      "url": "/proof-leanos_noninterference.ndjson.gz",
+      "gz_bytes": 2350771,
+      "raw_bytes": 15108369
+    },
+    {
+      "key": "leanos_isolation_opt",
+      "tier": "Lean OS \u00b7 Stage 1",
+      "module": "LeanOS.BootProof",
+      "decl": "LeanOS.BootProof.isolation_superopt_traps_and_boots_ok",
+      "summary": "44-insn superopt Stage-1 locked-PMP ROM (-24.1% size, -23.7% cyc) trapping U-mode vault exfiltration -> PMP_OK.",
+      "url": "/proof-leanos_isolation_opt.ndjson.gz",
+      "gz_bytes": 850552,
+      "raw_bytes": 5486418
+    }
+  ]
+}
