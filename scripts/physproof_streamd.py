@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-DEFAULT_ENDPOINT = "https://physproof.thisness.us/api/live/ingest"
+DEFAULT_ENDPOINT = "https://physproof.thisness.us/"
 
 SCRUB_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"[A-Za-z]:\\Users\\[^\\\s\"'`]+", re.IGNORECASE), "<home>"),
@@ -106,7 +106,8 @@ def post_batch(endpoint: str, token: str, payload: dict[str, Any]) -> dict[str, 
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json; charset=utf-8",
-            "User-Agent": "physproof-streamd/0.2",
+            "X-PhysProof-Op": "ingest",
+            "User-Agent": "physproof-streamd/0.4",
         },
     )
     with urllib.request.urlopen(req, timeout=10) as resp:

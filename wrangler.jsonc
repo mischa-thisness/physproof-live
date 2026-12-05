@@ -15,7 +15,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/ws/*", "/webhook/*", "/live", "/analytics", "/favicon.ico", "/"]
+    "run_worker_first": ["/", "/physproof.bin", "/favicon.ico"]
   },
   "r2_buckets": [
     {
@@ -53,7 +53,7 @@
   ],
   "vars": {
     "PHYSPROOF_REPO": "mischa-thisness/PhysProof",
-    "PHASE": "phase-2"
+    "PHASE": "single-url-v4"
   },
   "observability": {
     "enabled": true,

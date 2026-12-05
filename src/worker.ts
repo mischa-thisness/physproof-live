@@ -1,19 +1,15 @@
 /**
- * PhysProof Live — Bare-Metal Cloudflare Worker
+ * PhysProof Live — Pure Single-URL Bare-Metal Cloudflare Worker
  *
- * Routes:
- * - Static Assets ($0 unlimited direct edge hits for /app.css, /app.js, /physproof.wasm, /fonts/*)
- * - GET / & /live & /analytics -> Static HTML + 103 Early Hints + Accept-CH Client Hints
- * - GET /api/head              -> R2 live head metadata (falls back to Static Assets)
- * - GET /api/index.bin         -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
- * - GET /api/live/status       -> LiveTraceRoom DO session & viewer status
- * - GET /ws/live               -> WebSocket upgrade -> LiveTraceRoom DO (Hibernation + SQLite replay)
- * - POST /api/live/ingest      -> Bearer-authenticated batch ingest from physproof-streamd
- * - POST /api/telemetry        -> Merges request.cf + Client Hints + browser/viewport/GPU -> Workers Analytics Engine + TelemetryHub DO
- * - GET /api/telemetry/summary -> Full live telemetry snapshot & breakdowns from TelemetryHub DO
- * - GET /ws/telemetry          -> Live WebSocket feed to /analytics observatory
- * - POST /webhook/github       -> HMAC-SHA256 verified GitHub push sync
- * - PUT /api/sync/corpus       -> Bearer-authenticated R2 corpus publisher
+ * Entire application lives directly on `https://physproof.thisness.us/`:
+ * - GET / (browser)           -> HTML shell with live R2 metadata + inlined 1.6 KB Rust Wasm + live status baked in (1 RTT!)
+ *                                + 103 Early Hints Link preload for `/physproof.bin` + full Accept-CH Client Hints
+ * - GET / (Upgrade: websocket)-> Multiplexed root WebSocket (`wss://physproof.thisness.us/?ch=live|telemetry`)
+ * - POST / (X-GitHub-Event)   -> Constant-time HMAC-SHA256 verified GitHub push sync
+ * - POST / (X-PhysProof-Op)   -> Constant-time Bearer-authenticated live trace ingest -> LiveTraceRoom DO
+ * - POST / (default JSON)     -> Passive browser/viewport/GPU telemetry -> Workers Analytics Engine + TelemetryHub DO
+ * - PUT /                     -> Constant-time Bearer-authenticated R2 corpus publisher (`X-PhysProof-File`)
+ * - GET /physproof.bin        -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
  */
 
 import { LiveTraceRoom, type IngestBatch } from './live_trace_room';
@@ -25,8 +21,7 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const EARLY_HINTS_LINK =
-  '</physproof.wasm>; rel=preload; as=fetch; crossorigin, </api/index.bin>; rel=preload; as=fetch; crossorigin';
+const EARLY_HINTS_LINK = '</physproof.bin>; rel=preload; as=fetch; crossorigin';
 
 const ACCEPT_CH = [
   'Sec-CH-UA',
@@ -65,6 +60,16 @@ function jsonResponse(data: unknown, status = 200, extra: Record<string, string>
       ...extra,
     },
   });
+}
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function escapeJsonForScript(raw: string): string {
+  return raw.replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 }
 
 function extractEdgeContext(request: Request): EdgeContext {
@@ -137,35 +142,64 @@ async function verifyGitHubSignature(
   return crypto.subtle.verify('HMAC', key, sigBytes, payload);
 }
 
-async function handleHead(request: Request, env: Env): Promise<Response> {
+async function readLiveMeta(request: Request, env: Env): Promise<{ meta: unknown; source: string }> {
   try {
     const obj = await env.CORPUS_R2.get('head/meta.json');
     if (obj) {
-      return new Response(obj.body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=30, stale-while-revalidate=3600',
-          ETag: obj.httpEtag,
-          'X-Corpus-Source': 'r2',
-          ...SECURITY_HEADERS,
-        },
-      });
+      return { meta: await obj.json(), source: 'r2' };
     }
   } catch (err) {
-    console.error(JSON.stringify({ event: 'r2_head_fallback', error: String(err) }));
+    console.error(JSON.stringify({ event: 'r2_meta_fallback', error: String(err) }));
   }
-
-  const assetUrl = new URL('/data/meta.json', request.url);
-  const assetRes = await env.ASSETS.fetch(new Request(assetUrl, { method: 'GET' }));
-  const headers = new Headers(assetRes.headers);
-  headers.set('Content-Type', 'application/json; charset=utf-8');
-  headers.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=3600');
-  headers.set('X-Corpus-Source', 'assets');
-  return new Response(assetRes.body, { status: assetRes.status, headers });
+  const res = await env.ASSETS.fetch(new Request(new URL('/data/meta.json', request.url)));
+  return { meta: await res.json(), source: 'assets' };
 }
 
-async function handleIndexBin(request: Request, env: Env): Promise<Response> {
+async function handleRootHtml(request: Request, env: Env): Promise<Response> {
+  const [htmlRes, wasmRes, metaPack, liveState] = await Promise.all([
+    env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
+    env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
+    readLiveMeta(request, env),
+    env.LIVE_TRACE.getByName('main')
+      .getStatus()
+      .catch(() => null),
+  ]);
+
+  const [htmlText, wasmBuf] = await Promise.all([htmlRes.text(), wasmRes.arrayBuffer()]);
+  const wasmB64 = bytesToBase64(new Uint8Array(wasmBuf));
+
+  const bootPayload = escapeJsonForScript(
+    JSON.stringify({
+      meta: metaPack.meta,
+      metaSource: metaPack.source,
+      wasmB64,
+      wasmBytes: wasmBuf.byteLength,
+      live: liveState,
+      edge: {
+        colo: (request.cf as Record<string, unknown> | undefined)?.colo || 'DEV',
+        httpProtocol: (request.cf as Record<string, unknown> | undefined)?.httpProtocol || 'HTTP/1.1',
+      },
+    })
+  );
+
+  const injected = htmlText.replace(
+    '<!--PPL_BOOT-->',
+    `<script id="ppl-boot" type="application/json">${bootPayload}</script>`
+  );
+
+  const headers = new Headers(htmlRes.headers);
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  headers.set('Cache-Control', 'public, max-age=15, stale-while-revalidate=300');
+  headers.set('Accept-CH', ACCEPT_CH);
+  headers.set('Vary', 'Accept-Encoding, Sec-CH-UA, Sec-CH-UA-Platform');
+  headers.set('Link', EARLY_HINTS_LINK);
+  headers.set('X-Corpus-Source', metaPack.source);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+
+  return new Response(injected, { status: 200, headers });
+}
+
+async function handleBinaryCorpus(request: Request, env: Env): Promise<Response> {
   try {
     const obj = await env.CORPUS_R2.get('head/physproof.bin');
     if (obj) {
@@ -174,7 +208,7 @@ async function handleIndexBin(request: Request, env: Env): Promise<Response> {
         headers: {
           'Content-Type': 'application/x-protobuf',
           'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
-          'Use-As-Dictionary': 'match="/api/index.bin"',
+          'Use-As-Dictionary': 'match="/physproof.bin"',
           ETag: obj.httpEtag,
           'X-Corpus-Source': 'r2',
           ...SECURITY_HEADERS,
@@ -185,59 +219,27 @@ async function handleIndexBin(request: Request, env: Env): Promise<Response> {
     console.error(JSON.stringify({ event: 'r2_bin_fallback', error: String(err) }));
   }
 
-  const assetUrl = new URL('/data/physproof.bin', request.url);
-  const assetRes = await env.ASSETS.fetch(new Request(assetUrl, { method: 'GET' }));
+  const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/physproof.bin', request.url)));
   const headers = new Headers(assetRes.headers);
   headers.set('Content-Type', 'application/x-protobuf');
   headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-  headers.set('Use-As-Dictionary', 'match="/api/index.bin"');
+  headers.set('Use-As-Dictionary', 'match="/physproof.bin"');
   headers.set('X-Corpus-Source', 'assets');
   return new Response(assetRes.body, { status: assetRes.status, headers });
 }
 
-function getRoomStub(env: Env, url: URL) {
-  const roomName =
+async function handleRootWebSocket(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const channel = url.searchParams.get('ch') || 'live';
+  if (channel === 'telemetry') {
+    return env.TELEMETRY_HUB.getByName('global').fetch(request);
+  }
+  const room =
     (url.searchParams.get('room') || 'main').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
-  return env.LIVE_TRACE.getByName(roomName);
-}
-
-async function handleLiveStatus(request: Request, env: Env): Promise<Response> {
-  const url = new URL(request.url);
-  const stub = getRoomStub(env, url);
-  const [liveState, headRes] = await Promise.all([stub.getStatus(), handleHead(request, env)]);
-
-  let headSha = 'unknown';
-  try {
-    const meta = (await headRes.json()) as { head_sha?: string };
-    if (meta.head_sha) headSha = meta.head_sha;
-  } catch (_) {}
-
-  const wsProto = url.protocol === 'https:' ? 'wss:' : 'ws:';
-  const wsUrl = `${wsProto}//${url.host}/ws/live`;
-
-  return jsonResponse(
-    {
-      status: 'ok',
-      phase: env.PHASE || 'phase-2',
-      mode: liveState.active ? 'streaming' : 'standby',
-      active: liveState.active,
-      ws_url: wsUrl,
-      repo: env.PHYSPROOF_REPO || 'mischa-thisness/PhysProof',
-      head_sha: headSha,
-      session: liveState,
-    },
-    200,
-    { 'Cache-Control': 'no-store' }
-  );
-}
-
-async function handleLiveWs(request: Request, env: Env): Promise<Response> {
-  const url = new URL(request.url);
-  return getRoomStub(env, url).fetch(request);
+  return env.LIVE_TRACE.getByName(room).fetch(request);
 }
 
 async function handleLiveIngest(request: Request, env: Env): Promise<Response> {
-  if (request.method !== 'POST') return jsonResponse({ error: 'method_not_allowed' }, 405);
   const expected = (env as unknown as Record<string, string | undefined>).LIVE_INGEST_TOKEN;
   if (!expected) return jsonResponse({ error: 'live_ingest_token_not_configured' }, 503);
   const auth = request.headers.get('Authorization') || '';
@@ -252,7 +254,9 @@ async function handleLiveIngest(request: Request, env: Env): Promise<Response> {
     return jsonResponse({ error: 'invalid_json' }, 400);
   }
   const url = new URL(request.url);
-  const res = await getRoomStub(env, url).ingest(batch);
+  const room =
+    (url.searchParams.get('room') || 'main').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
+  const res = await env.LIVE_TRACE.getByName(room).ingest(batch);
   return jsonResponse(res, 200, { 'Cache-Control': 'no-store' });
 }
 
@@ -261,7 +265,6 @@ async function handleTelemetryIngest(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
-  if (request.method !== 'POST') return jsonResponse({ error: 'method_not_allowed' }, 405);
   const contentLen = parseInt(request.headers.get('content-length') || '0', 10);
   if (contentLen > 32768) return jsonResponse({ error: 'payload_too_large' }, 413);
 
@@ -276,7 +279,6 @@ async function handleTelemetryIngest(
   const sid = (payload.sid || crypto.randomUUID()).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   const kind = (payload.kind || 'boot').slice(0, 16);
 
-  // 1. Fire-and-forget write to Cloudflare Workers Analytics Engine (20 blobs + 20 doubles, 0 ms latency)
   try {
     env.ANALYTICS.writeDataPoint({
       indexes: [sid],
@@ -329,7 +331,6 @@ async function handleTelemetryIngest(
     console.error(JSON.stringify({ event: 'analytics_engine_write_err', error: String(err) }));
   }
 
-  // 2. Persist live session & broadcast delta to /analytics WebSocket viewers in background
   ctx.waitUntil(
     env.TELEMETRY_HUB.getByName('global')
       .record({ ...payload, sid }, edge)
@@ -341,21 +342,11 @@ async function handleTelemetryIngest(
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store', ...SECURITY_HEADERS } });
 }
 
-async function handleTelemetrySummary(env: Env): Promise<Response> {
-  const snap = await env.TELEMETRY_HUB.getByName('global').getSnapshot();
-  return jsonResponse(snap, 200, { 'Cache-Control': 'no-store' });
-}
-
-async function handleTelemetryWs(request: Request, env: Env): Promise<Response> {
-  return env.TELEMETRY_HUB.getByName('global').fetch(request);
-}
-
 async function handleGitHubWebhook(
   request: Request,
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
-  if (request.method !== 'POST') return jsonResponse({ error: 'method_not_allowed' }, 405);
   const secret = (env as unknown as Record<string, string | undefined>).GITHUB_WEBHOOK_SECRET;
   if (!secret) return jsonResponse({ error: 'webhook_secret_not_configured' }, 503);
 
@@ -413,7 +404,6 @@ async function handleGitHubWebhook(
 }
 
 async function handleSyncUpload(request: Request, env: Env): Promise<Response> {
-  if (request.method !== 'PUT') return jsonResponse({ error: 'method_not_allowed' }, 405);
   const expected = (env as unknown as Record<string, string | undefined>).SYNC_TOKEN;
   if (!expected) return jsonResponse({ error: 'sync_token_not_configured' }, 503);
   const auth = request.headers.get('Authorization') || '';
@@ -423,8 +413,10 @@ async function handleSyncUpload(request: Request, env: Env): Promise<Response> {
   }
 
   const url = new URL(request.url);
-  const target = url.searchParams.get('file');
-  const sha = (url.searchParams.get('sha') || '').replace(/[^0-9a-f]/gi, '').slice(0, 40);
+  const target = request.headers.get('X-PhysProof-File') || url.searchParams.get('file');
+  const sha = (request.headers.get('X-PhysProof-Sha') || url.searchParams.get('sha') || '')
+    .replace(/[^0-9a-f]/gi, '')
+    .slice(0, 40);
 
   if (target === 'physproof.bin') {
     const buf = await request.arrayBuffer();
@@ -457,43 +449,46 @@ async function handleSyncUpload(request: Request, env: Env): Promise<Response> {
   return jsonResponse({ error: 'invalid_file_param' }, 400);
 }
 
-async function serveHtmlAsset(request: Request, env: Env, assetPath: string): Promise<Response> {
-  const res = await env.ASSETS.fetch(new Request(new URL(assetPath, request.url)));
-  const headers = new Headers(res.headers);
-  headers.set('Accept-CH', ACCEPT_CH);
-  headers.set('Vary', 'Accept-Encoding, Sec-CH-UA, Sec-CH-UA-Platform');
-  if (assetPath === '/index.html') {
-    headers.set('Link', EARLY_HINTS_LINK);
-  }
-  return new Response(res.body, { status: res.status, headers });
-}
-
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
 
-    if (pathname === '/api/head') return handleHead(request, env);
-    if (pathname === '/api/index.bin') return handleIndexBin(request, env);
-    if (pathname === '/api/live/status') return handleLiveStatus(request, env);
-    if (pathname === '/api/live/ingest') return handleLiveIngest(request, env);
-    if (pathname === '/ws/live') return handleLiveWs(request, env);
-    if (pathname === '/api/telemetry') return handleTelemetryIngest(request, env, ctx);
-    if (pathname === '/api/telemetry/summary') return handleTelemetrySummary(env);
-    if (pathname === '/ws/telemetry') return handleTelemetryWs(request, env);
-    if (pathname === '/webhook/github') return handleGitHubWebhook(request, env, ctx);
-    if (pathname === '/api/sync/corpus') return handleSyncUpload(request, env);
+    if (pathname === '/physproof.bin') {
+      return handleBinaryCorpus(request, env);
+    }
 
     if (pathname === '/favicon.ico') {
       return env.ASSETS.fetch(new Request(new URL('/favicon.svg', request.url)));
     }
-    if (pathname === '/analytics') {
-      return serveHtmlAsset(request, env, '/analytics.html');
-    }
-    if (pathname === '/live' || pathname === '/' || pathname === '/index.html') {
-      return serveHtmlAsset(request, env, '/index.html');
+
+    // Pure Single-URL Root Multiplexer: everything lives on `/`
+    if (pathname === '/' || pathname === '/index.html') {
+      if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
+        return handleRootWebSocket(request, env);
+      }
+      if (request.method === 'POST') {
+        if (request.headers.has('X-GitHub-Event')) {
+          return handleGitHubWebhook(request, env, ctx);
+        }
+        if (request.headers.get('X-PhysProof-Op') === 'ingest') {
+          return handleLiveIngest(request, env);
+        }
+        return handleTelemetryIngest(request, env, ctx);
+      }
+      if (request.method === 'PUT') {
+        return handleSyncUpload(request, env);
+      }
+      return handleRootHtml(request, env);
     }
 
-    return env.ASSETS.fetch(request);
+    // Serve static assets (/app.css, /app.js, /telemetry.js, /fonts/*, /llms.txt, /robots.txt)
+    const assetRes = await env.ASSETS.fetch(request);
+    if (assetRes.status !== 404) return assetRes;
+
+    // Clean redirect for any legacy subpaths back into the single root app
+    if (pathname === '/live') return Response.redirect(new URL('/#live', request.url), 302);
+    if (pathname === '/analytics') return Response.redirect(new URL('/#telemetry', request.url), 302);
+    return Response.redirect(new URL('/', request.url), 302);
   },
 } satisfies ExportedHandler<Env>;

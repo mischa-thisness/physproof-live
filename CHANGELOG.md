@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
+### Changed
+- **Pure Single-URL Bare-Metal Architecture (`https://physproof.thisness.us/`):** Eliminated separate `/live`, `/analytics`, `/api/*`, `/ws/*`, and `/webhook/*` subpaths. `GET /` now bakes live R2 metadata + inlined `1,665 B` Rust Wasm directly into the initial response (1-RTT boot, strict no-`unsafe-inline` CSP), `GET /` (`Upgrade: websocket`) multiplexes `ch=live` and `ch=telemetry`, `POST /` routes telemetry beacons / `physproof-streamd` ingest / GitHub push webhooks by header, and `PUT /` handles R2 corpus sync.
+- **Unified Zero-Reload App:** Collapsed `INDEX`, `LIVE` trace drawer, and full `TELEMETRY` observatory natively inside `/` (`1`/`2`/`3`, `L`/`T`, `#live`/`#telemetry`), deleting `analytics.html`, `analytics.css`, and `analytics.js`.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

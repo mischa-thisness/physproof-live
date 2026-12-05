@@ -5,31 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Bare-metal live index and kernel telemetry for mischa-thisness/PhysProof — standalone Lean 4 + Mathlib formalization of mathematical physics." />
-  <title>PhysProof — Live Kernel Index</title>
+  <meta name="description" content="Bare-metal live index, thought-trace stream, and Cloudflare telemetry observatory for mischa-thisness/PhysProof." />
+  <title>PhysProof — Bare-Metal Live Index</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/app.css" />
-  <link rel="preload" href="/physproof.wasm" as="fetch" crossorigin="anonymous" />
+  <link rel="preload" href="/physproof.bin" as="fetch" crossorigin="anonymous" />
+  <!--PPL_BOOT-->
 </head>
 <body>
   <header class="hdr" role="banner">
     <div class="hdr-top">
       <div class="brand">
-        <a class="brand-name" href="/">PHYSPROOF</a>
+        <a class="brand-name" href="/" id="brand-home">PHYSPROOF</a>
         <span class="sep hide-sm">/</span>
         <a id="repo-link" class="mono-link hide-sm" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">mischa-thisness/PhysProof</a>
         <span id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">…</span>
         <span id="toolchain" class="pill pill-muted hide-sm">lean4</span>
         <span id="mathlib-pin" class="pill pill-muted hide-sm">mathlib</span>
-        <span class="pill pill-muted hide-sm">CC0-1.0</span>
+        <span id="edge-pill" class="pill pill-muted hide-md">edge</span>
       </div>
       <div class="hdr-actions">
-        <button id="copy-build" class="btn hide-sm" type="button" title="Copy reproducible build command">
+        <button id="copy-build" class="btn hide-md" type="button" title="Copy reproducible build command">
           <code id="build-cmd">lake exe cache get &amp;&amp; lake build</code>
         </button>
-        <button id="live-toggle" class="btn btn-live" type="button" aria-pressed="false" title="Toggle Phase 2 Live Thinking Trace & Build Feed (L)">
-          <span class="dot" id="live-dot"></span><span id="live-label">LIVE</span>
-        </button>
+        <div class="mode-group" role="tablist" aria-label="App view">
+          <button id="tab-index" class="btn mode-btn active" type="button" role="tab" aria-selected="true" title="Module Index (1)">INDEX</button>
+          <button id="live-toggle" class="btn btn-live mode-btn" type="button" role="tab" aria-pressed="false" aria-selected="false" title="Live Thinking Trace &amp; Build Stream (2 / L)">
+            <span class="dot" id="live-dot"></span><span id="live-label">LIVE</span>
+          </button>
+          <button id="tab-telemetry" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Cloudflare Edge &amp; Live Browser/Viewport Telemetry (3 / T)">
+            <span class="dot" id="tel-dot"></span><span>TELEMETRY</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -44,7 +51,7 @@
       <div class="hud-cell hide-sm"><span class="k">WASM</span><span class="v" id="stat-perf">—</span></div>
     </div>
 
-    <div class="controls" role="search">
+    <div class="controls" id="index-controls" role="search">
       <div class="search-wrap">
         <label class="sr-only" for="q">Filter modules</label>
         <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter 1,422 modules… (/ or Ctrl+F, multi-term AND)" />
@@ -79,7 +86,7 @@
     <!-- Watch (<320px) area quick-drilldown bar -->
     <nav id="watch-areas" class="watch-areas" aria-label="Areas"></nav>
 
-    <section class="index-pane" aria-label="PhysProof Module Index">
+    <section id="index-pane" class="index-pane" aria-label="PhysProof Module Index">
       <div class="tbl-hdr" role="row" aria-hidden="true">
         <span data-sort="0" class="th-sort">MODULE</span>
         <span data-sort="1" class="th-sort num">LOC</span>
@@ -101,21 +108,103 @@
       </div>
       <div id="live-feed" class="live-feed" role="log" aria-live="off"></div>
       <div class="live-ftr">
-        <span>Cloudflare Durable Objects · WebSocket Hibernation</span>
+        <span>wss://physproof.thisness.us/?ch=live · DO Hibernation</span>
         <span id="live-rate">0 ev/s</span>
       </div>
     </aside>
+
+    <!-- Native Single-URL Cloudflare & Live Browser/Viewport Telemetry Observatory -->
+    <section id="telemetry-view" class="tel-view" hidden aria-label="Cloudflare and Browser Telemetry Observatory">
+      <div class="hud tel-hud">
+        <div class="hud-cell"><span class="k">ACTIVE NOW</span><span class="v c-live" id="t-active">—</span></div>
+        <div class="hud-cell"><span class="k">SESSIONS</span><span class="v" id="t-sessions">—</span></div>
+        <div class="hud-cell"><span class="k">EVENTS</span><span class="v" id="t-events">—</span></div>
+        <div class="hud-cell"><span class="k">MED TTFB</span><span class="v c-pure" id="t-ttfb">—</span></div>
+        <div class="hud-cell"><span class="k">MED BOOT</span><span class="v c-pure" id="t-boot">—</span></div>
+        <div class="hud-cell"><span class="k">HTTP/3</span><span class="v" id="t-h3">—</span></div>
+        <div class="hud-cell"><span class="k">WEBGPU</span><span class="v" id="t-webgpu">—</span></div>
+        <div class="hud-cell"><span class="k">120HZ+</span><span class="v c-live" id="t-hz">—</span></div>
+      </div>
+      <div class="tel-grid">
+        <div class="tel-left">
+          <div class="tel-sec-hdr">
+            <span>LIVE BROWSERS &amp; VIEWPORTS <small>(updates live on resize · click row to inspect all Cloudflare + hardware fields)</small></span>
+            <span id="self-vp" class="pill pill-muted">this window: —</span>
+          </div>
+          <div class="tel-tbl-wrap">
+            <table class="tel-tbl">
+              <thead>
+                <tr>
+                  <th>STATE</th>
+                  <th>LIVE VIEWPORT</th>
+                  <th>HZ</th>
+                  <th>FORM</th>
+                  <th>BROWSER</th>
+                  <th>OS / ARCH</th>
+                  <th>GPU / WEBGPU</th>
+                  <th>EDGE POP · PROTO</th>
+                  <th class="num">BOOT / TTFB</th>
+                </tr>
+              </thead>
+              <tbody id="sessions-body"></tbody>
+            </table>
+          </div>
+
+          <div class="tel-sec-hdr">
+            <span>AGGREGATE BREAKDOWNS</span>
+            <span id="tel-ws-state" class="pill pill-muted">IDLE</span>
+          </div>
+          <div class="tel-cards" id="breakdowns"></div>
+
+          <div class="tel-sec-hdr">
+            <span>WORKERS ANALYTICS ENGINE SQL (physproof_live_telemetry · 90-DAY RETENTION)</span>
+            <button id="copy-sql" class="btn" type="button">COPY SQL</button>
+          </div>
+          <pre id="sql-snippet" class="tel-sql">SELECT
+  blob3 AS browser,
+  blob4 AS os,
+  blob6 AS form_factor,
+  blob11 AS cf_colo,
+  blob16 AS http_proto,
+  COUNT() AS events,
+  round(AVG(double1)) AS avg_vw,
+  round(AVG(double2)) AS avg_vh,
+  round(AVG(double6), 1) AS avg_hz,
+  round(AVG(double10), 1) AS avg_ttfb_ms,
+  round(AVG(double11), 1) AS avg_boot_ms
+FROM physproof_live_telemetry
+WHERE timestamp &gt;= NOW() - INTERVAL '7' DAY
+GROUP BY browser, os, form_factor, cf_colo, http_proto
+ORDER BY events DESC
+LIMIT 50</pre>
+        </div>
+
+        <aside class="tel-right">
+          <div class="tel-sec-hdr">
+            <span>DEEP SESSION INSPECTOR</span>
+            <span id="insp-sid" class="pill pill-muted">select a row</span>
+          </div>
+          <div id="inspector" class="tel-inspector"></div>
+
+          <div class="tel-sec-hdr">
+            <span>LIVE TELEMETRY STREAM</span>
+            <span id="ev-count" class="pill pill-muted">0</span>
+          </div>
+          <div id="ev-stream" class="tel-ev-stream"></div>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> open GitHub · <kbd>L</kbd> live trace</span>
-    <span><a href="/analytics">analytics</a> · <a href="/llms.txt">llms.txt</a> · <a href="/api/head">api/head</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
+    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> GitHub · <kbd>1</kbd> index · <kbd>2</kbd>/<kbd>L</kbd> live · <kbd>3</kbd>/<kbd>T</kbd> telemetry</span>
+    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
 
   <noscript>
     <div class="noscript-box">
       <p><strong>PhysProof</strong> — Standalone Lean 4 + Mathlib formalization of mathematical physics.</p>
-      <p>Browse source directly on GitHub: <a href="https://github.com/mischa-thisness/PhysProof">github.com/mischa-thisness/PhysProof</a> · Machine metadata: <a href="/data/meta.json">/data/meta.json</a></p>
+      <p>Browse source directly on GitHub: <a href="https://github.com/mischa-thisness/PhysProof">github.com/mischa-thisness/PhysProof</a></p>
     </div>
   </noscript>
 

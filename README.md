@@ -34,17 +34,15 @@ python scripts/physproof_streamd.py --cmd "lake build PhysProof.Validation.Headl
 python scripts/physproof_streamd.py --transcript <path-to-transcript_full.jsonl>
 ```
 
-## Endpoints
+## Pure Single-URL Architecture (`https://physproof.thisness.us/`)
 
-- `/` — Live bare-metal module index & kernel telemetry HUD
-- `/live` — Opens index with the live 240Hz WebSocket thinking-trace & Lean build drawer
-- `/ws/live` — WebSocket upgrade to `LiveTraceRoom` Durable Object (Hibernation API + `?since_seq=N` SQLite replay)
-- `/api/live/status` — Live session status, viewer count, and active module
-- `/api/live/ingest` — Bearer-authenticated batch ingest endpoint for `physproof_streamd.py`
-- `/api/head` — Live JSON corpus header (`HEAD` SHA, toolchain, Mathlib pin, module/LOC/decl/sorry/axiom totals)
-- `/api/index.bin` — Zero-copy `PPL2` packed binary index (`application/x-protobuf`, `Use-As-Dictionary`)
-- `/webhook/github` — Constant-time HMAC-SHA256 verified GitHub `push` sync webhook
-- `/llms.txt` — Machine-readable summary for AI agents
+Everything lives natively inside the single bare-metal app on `/` — zero sub-pages, zero `/api/*` or `/ws/*` subpaths, zero page reloads:
+
+- **`GET /`** — Serves the unified OLED `#000000` 240Hz app (**`INDEX` | `LIVE` | `TELEMETRY`**) with live R2 metadata and the `1,665 B` Rust `#![no_std]` SIMD128 Wasm kernel baked directly into the response (`type="application/json"`, preserving strict no-`unsafe-inline` CSP), plus `103 Early Hints` for `/physproof.bin` and full `Accept-CH` Client Hints.
+- **`GET /` (`Upgrade: websocket`)** — Multiplexed root WebSocket (`wss://physproof.thisness.us/?ch=live` for `LiveTraceRoom` DO thought traces & `lake build`; `?ch=telemetry` for `TelemetryHub` DO live viewports & Cloudflare analytics).
+- **`POST /`** — Routes passive browser/viewport/GPU telemetry beacons (`Workers Analytics Engine` + `TelemetryHub` DO), live trace ingest (`X-PhysProof-Op: ingest`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event`) by header.
+- **`PUT /`** — Bearer-authenticated R2 corpus sync (`X-PhysProof-File`).
+- **`GET /physproof.bin`** — Edge-cached `PPL2` packed binary index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`).
 
 ## AI Authorship & Provenance
 

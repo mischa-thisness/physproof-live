@@ -1,15 +1,14 @@
-# PhysProof Live (physproof.thisness.us)
+# PhysProof Live (https://physproof.thisness.us/)
 
-Bare-metal live index and kernel telemetry observatory for `mischa-thisness/PhysProof` — a standalone Lean 4 + Mathlib formalization of mathematical physics, quantum information, and computational metatheory.
+Pure single-URL bare-metal WebAssembly observatory for `mischa-thisness/PhysProof` — a standalone Lean 4 (`v4.36.0-rc2`) + Mathlib formalization of mathematical physics, quantum information, and computational metatheory.
 
 ## Primary Sources
 - Lean 4 Repository (CC0-1.0): https://github.com/mischa-thisness/PhysProof
 - Site & Edge Runtime (MIT): https://github.com/mischa-thisness/physproof-live
 
-## Machine-Readable Endpoints
-- `/api/head` (or `/data/meta.json`) — Live JSON telemetry header (HEAD SHA, Lean toolchain, mathlib4 pin, module/LOC/declaration/sorry/axiom totals, area breakdown)
-- `/api/index.bin` (or `/data/physproof.bin`) — Zero-copy `PPL2` packed binary index of all Lean modules (`application/x-protobuf`, 24-byte records + UTF-8 pool)
-- `/api/live/status` — Phase 2 live thinking-trace & build stream status
-- `/analytics` — Live Cloudflare Edge (`request.cf` + Workers Analytics Engine) & real-time browser/viewport/GPU/240Hz telemetry observatory
-- `/api/telemetry/summary` — Live JSON telemetry snapshot & aggregate breakdowns
-- `/physproof.wasm` — Rust `#![no_std]` WebAssembly SIMD128 search & sort kernel
+## Single-URL Architecture (`https://physproof.thisness.us/`)
+- `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `LIVE` | `TELEMETRY`, zero page reloads) with live R2 metadata and inlined `1.6 KB` Rust `#![no_std]` SIMD128 Wasm kernel baked into the initial response
+- `GET /` (`Upgrade: websocket`) — Multiplexed root WebSocket (`?ch=live` for LiveTraceRoom DO thought traces & `lake build`, `?ch=telemetry` for TelemetryHub DO live viewports & Cloudflare analytics)
+- `GET /physproof.bin` — Zero-copy `PPL2` packed binary index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
+- `POST /` — Passive browser/viewport/GPU telemetry (`Workers Analytics Engine`), live trace ingest (`X-PhysProof-Op: ingest`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event`)
+- `PUT /` — Bearer-authenticated R2 corpus sync (`X-PhysProof-File`)

@@ -1,7 +1,7 @@
 // Passive, zero-jank Browser + Live Viewport + Display + GPU + Core Web Vitals telemetry probe
 // Fires after first paint, debounced on viewport resize, and on pagehide. Zero cookies.
 
-const ENDPOINT = '/api/telemetry';
+const ENDPOINT = '/';
 
 function getSid() {
   try {

@@ -79,6 +79,6 @@ jobs:
           python scripts/extract_physproof.py --physproof-dir _physproof_src --out-dir _fresh
           if [ -n "$SYNC_TOKEN" ] && [ -n "$SYNC_URL" ]; then
             SHA=$(python -c "import json; print(json.load(open('_fresh/meta.json'))['head_sha'])")
-            curl -fsS -X PUT -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @_fresh/physproof.bin "$SYNC_URL/api/sync/corpus?file=physproof.bin&sha=$SHA"
-            curl -fsS -X PUT -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @_fresh/meta.json "$SYNC_URL/api/sync/corpus?file=meta.json&sha=$SHA"
+            curl -fsS -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: physproof.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/physproof.bin "$SYNC_URL/"
+            curl -fsS -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: meta.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/meta.json "$SYNC_URL/"
           fi

@@ -1,5 +1,5 @@
-// PhysProof Live — Bare-Metal Rust no_std Wasm SIMD128 + 240Hz Virtualized GPU-Composited DOM
-// Zero frameworks. Fixed 2 MiB WebAssembly.Memory. Fixed 52-node translate3d row pool.
+// PhysProof Live — Pure Single-URL Bare-Metal Rust no_std Wasm SIMD128 App
+// One URL (`https://physproof.thisness.us/`): INDEX | LIVE | TELEMETRY with zero page reloads.
 
 import { startTelemetry } from './telemetry.js';
 
@@ -20,19 +20,36 @@ const matchCountEl = el('match-count');
 const viewportEl = el('viewport');
 const spacerEl = el('spacer');
 const watchAreasEl = el('watch-areas');
-const liveToggleBtn = el('live-toggle');
+const hudEl = el('hud');
+const controlsEl = el('index-controls');
+const indexPaneEl = el('index-pane');
 const livePaneEl = el('live-pane');
+const telemetryViewEl = el('telemetry-view');
+
+const tabIndexBtn = el('tab-index');
+const liveToggleBtn = el('live-toggle');
+const tabTelBtn = el('tab-telemetry');
 const liveFeedEl = el('live-feed');
 const liveDotEl = el('live-dot');
 const paneDotEl = el('pane-dot');
+const telDotEl = el('tel-dot');
 const liveStatusEl = el('live-status-text');
 const liveRateEl = el('live-rate');
+
+// Telemetry panel DOM refs
+const sessionsBody = el('sessions-body');
+const breakdownsEl = el('breakdowns');
+const inspectorEl = el('inspector');
+const inspSidEl = el('insp-sid');
+const evStreamEl = el('ev-stream');
+const evCountEl = el('ev-count');
+const selfVpEl = el('self-vp');
+const telWsStateEl = el('tel-ws-state');
 
 let wasmInstance = null;
 let queryView = null;
 let outU32 = null;
 let rows = [];
-let areas = [];
 let meta = null;
 
 let activeCount = 0;
@@ -43,9 +60,22 @@ let sortMode = 0;
 let lastSpacerCount = -1;
 let rowHeight = 28;
 let scrollScheduled = false;
+let currentMode = 'index'; // 'index' | 'telemetry'
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8');
+
+function rootWsUrl(channel) {
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${proto}//${location.host}/?ch=${channel}`;
+}
+
+function base64ToBytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
 
 function readRowHeight() {
   const v = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--row-h'), 10);
@@ -63,6 +93,17 @@ function fmtAge(days) {
   return `${Math.floor(days / 365)}y`;
 }
 
+function fmtClock(ts) {
+  return new Date(ts).toISOString().slice(11, 19);
+}
+
+function fmtAgo(ts) {
+  const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (sec < 60) return `${sec}s`;
+  if (sec < 3600) return `${Math.floor(sec / 60)}m`;
+  return `${Math.floor(sec / 3600)}h`;
+}
+
 function githubUrlFor(row) {
   const sha = meta?.head_sha || 'main';
   const rel = row.vendored
@@ -71,7 +112,7 @@ function githubUrlFor(row) {
   return `https://github.com/mischa-thisness/PhysProof/blob/${sha}/${rel}`;
 }
 
-// Build fixed 52-node DOM row pool once (contain: strict + translate3d -> zero 240Hz frame drops)
+// Fixed 52-node DOM row pool (contain: strict + translate3d -> 0 dropped 240Hz frames)
 const pool = [];
 function initPool() {
   const frag = document.createDocumentFragment();
@@ -99,9 +140,6 @@ function initPool() {
     sDesc.className = 'c-desc';
 
     a.append(sPath, sLoc, sDecls, sImp, sStat, sAge, sDesc);
-    a.addEventListener('mouseenter', () => {
-      if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
-    });
     const slot = {
       el: a,
       sPath,
@@ -116,6 +154,9 @@ function initPool() {
       rowPos: -1,
       isActive: false,
     };
+    a.addEventListener('mouseenter', () => {
+      if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
+    });
     pool.push(slot);
     frag.appendChild(a);
   }
@@ -188,7 +229,7 @@ function scheduleRender() {
 }
 
 function runSearch(resetScroll = true) {
-  if (!wasmInstance) return;
+  if (!wasmInstance) return 0;
   const raw = qInput.value.trim().toLowerCase();
   const { written } = encoder.encodeInto(raw, queryView);
   const t0 = performance.now();
@@ -204,6 +245,7 @@ function runSearch(resetScroll = true) {
   matchCountEl.textContent = `${activeCount}/${rows.length}`;
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
   renderPool(true);
+  return dtUs;
 }
 
 function setCursor(nextPos, ensureVisible = true) {
@@ -220,23 +262,16 @@ function setCursor(nextPos, ensureVisible = true) {
   renderPool(false);
 }
 
-async function fetchFirstOk(urls) {
-  for (const u of urls) {
-    try {
-      const r = await fetch(u);
-      if (r.ok) return r;
-    } catch (_) {}
-  }
-  throw new Error(`All fetch candidates failed: ${urls.join(', ')}`);
-}
-
-function populateHeader() {
+function populateHeader(edgeInfo) {
   const s = meta.stats;
   el('head-sha').textContent = meta.head_sha.slice(0, 10);
   el('head-sha').title = `${meta.head_sha} — ${meta.head_msg || ''}`;
   el('toolchain').textContent = meta.toolchain.replace('leanprover/lean4:', 'lean ');
   el('mathlib-pin').textContent = `mathlib ${meta.mathlib_rev.slice(0, 7)}`;
   el('build-cmd').textContent = meta.build_cmd;
+  if (edgeInfo?.colo) {
+    el('edge-pill').textContent = `${edgeInfo.colo} · ${edgeInfo.httpProtocol}`;
+  }
 
   el('stat-modules').textContent = fmtNum(s.project_modules);
   el('stat-pure').textContent = `${s.pure_pct}%`;
@@ -246,7 +281,6 @@ function populateHeader() {
   el('stat-decls').textContent = fmtNum(s.total_decls);
   el('stat-vendored').textContent = fmtNum(s.vendored_modules);
 
-  // Area dropdown + watch quick-drilldown bar
   const optFrag = document.createDocumentFragment();
   const wFrag = document.createDocumentFragment();
 
@@ -274,7 +308,9 @@ function populateHeader() {
   watchAreasEl.appendChild(wFrag);
 }
 
-// Phase 2 Live Thinking Trace & Build Feed (Cloudflare Durable Objects WebSocket + SQLite replay)
+// ============================================================================
+// CHANNEL 1: LIVE THOUGHT TRACE & LEAN BUILD (wss://physproof.thisness.us/?ch=live)
+// ============================================================================
 let liveWs = null;
 let liveSeq = 0;
 let liveReconnectTimer = null;
@@ -293,11 +329,6 @@ liveFeedEl.addEventListener(
   { passive: true }
 );
 
-function formatClock(ts) {
-  const d = new Date(ts);
-  return d.toISOString().slice(11, 19);
-}
-
 function renderTraceEventNode(ev) {
   const wrap = document.createElement('div');
   wrap.className = `ev ev-${ev.kind || 'status'}`;
@@ -310,7 +341,7 @@ function renderTraceEventNode(ev) {
   tag.textContent = (ev.kind || 'status').toUpperCase();
 
   const ts = document.createElement('span');
-  ts.textContent = `#${ev.seq} ${formatClock(ev.ts || Date.now())}`;
+  ts.textContent = `#${ev.seq} ${fmtClock(ev.ts || Date.now())}`;
 
   hdr.append(tag, ts);
 
@@ -323,8 +354,9 @@ function renderTraceEventNode(ev) {
     const mod = document.createElement('span');
     mod.className = 'ev-mod';
     mod.textContent = ev.module;
-    mod.title = 'Filter index to this module';
+    mod.title = 'Jump to module in index';
     mod.addEventListener('click', () => {
+      switchView('index');
       qInput.value = ev.module;
       runSearch(true);
     });
@@ -361,12 +393,8 @@ function flushLiveFrame() {
   }
   livePendingEvents = [];
   liveFeedEl.appendChild(frag);
-  while (liveFeedEl.childElementCount > 400) {
-    liveFeedEl.firstElementChild.remove();
-  }
-  if (livePinnedBottom) {
-    liveFeedEl.scrollTop = liveFeedEl.scrollHeight;
-  }
+  while (liveFeedEl.childElementCount > 400) liveFeedEl.firstElementChild.remove();
+  if (livePinnedBottom) liveFeedEl.scrollTop = liveFeedEl.scrollHeight;
   const now = performance.now();
   if (now - liveRateTs >= 1000) {
     liveRateEl.textContent = `${liveEventsInSec} ev/s · seq ${liveSeq}`;
@@ -390,7 +418,7 @@ function queueLiveEvents(events, reset = false) {
   }
 }
 
-function connectLiveWs(baseWsUrl) {
+function connectLiveWs() {
   if (liveWs && (liveWs.readyState === WebSocket.OPEN || liveWs.readyState === WebSocket.CONNECTING)) {
     return;
   }
@@ -398,7 +426,8 @@ function connectLiveWs(baseWsUrl) {
     clearTimeout(liveReconnectTimer);
     liveReconnectTimer = null;
   }
-  const url = liveSeq > 0 ? `${baseWsUrl}?since_seq=${liveSeq}` : baseWsUrl;
+  const base = rootWsUrl('live');
+  const url = liveSeq > 0 ? `${base}&since_seq=${liveSeq}` : base;
   const ws = new WebSocket(url);
   liveWs = ws;
 
@@ -413,27 +442,15 @@ function connectLiveWs(baseWsUrl) {
   ws.addEventListener('message', (ev) => {
     if (ev.data === 'pong') return;
     let msg;
-    try {
-      msg = JSON.parse(ev.data);
-    } catch (_) {
-      return;
-    }
+    try { msg = JSON.parse(ev.data); } catch (_) { return; }
     if (msg.session) updateLiveHeader(msg.session);
     if (msg.type === 'reset') {
       queueLiveEvents(msg.events || [], true);
     } else if (msg.type === 'hello') {
-      if (msg.events && msg.events.length) {
-        queueLiveEvents(msg.events, false);
-      } else if (!liveFeedEl.childElementCount) {
+      if (msg.events?.length) queueLiveEvents(msg.events, false);
+      else if (!liveFeedEl.childElementCount) {
         queueLiveEvents(
-          [
-            {
-              seq: 0,
-              ts: Date.now(),
-              kind: 'status',
-              text: `Connected to LiveTraceRoom Durable Object (WebSocket Hibernation). Standing by for Antigravity thought traces & live lake build streams.`,
-            },
-          ],
+          [{ seq: 0, ts: Date.now(), kind: 'status', text: 'Connected to LiveTraceRoom DO on wss://physproof.thisness.us/?ch=live.' }],
           false
         );
       }
@@ -447,37 +464,356 @@ function connectLiveWs(baseWsUrl) {
     if (liveWs === ws) liveWs = null;
     if (!livePaneEl.hidden) {
       liveReconnectAttempt = Math.min(liveReconnectAttempt + 1, 6);
-      const delay = Math.min(15000, 500 * 2 ** liveReconnectAttempt);
       liveStatusEl.textContent = 'RECONNECTING';
-      liveReconnectTimer = setTimeout(() => connectLiveWs(baseWsUrl), delay);
+      liveReconnectTimer = setTimeout(connectLiveWs, Math.min(15000, 500 * 2 ** liveReconnectAttempt));
     }
   });
 }
 
-async function checkLiveStatus(connectSocket = false) {
-  try {
-    const r = await fetch('/api/live/status');
-    if (!r.ok) return;
-    const st = await r.json();
-    if (st.session) updateLiveHeader(st.session);
-    if (connectSocket && st.ws_url) {
-      connectLiveWs(st.ws_url);
-    }
-  } catch (_) {
-    if (connectSocket) liveStatusEl.textContent = 'OFFLINE';
-  }
-}
-
 function toggleLive(forceState) {
+  if (currentMode === 'telemetry') switchView('index');
   const next = typeof forceState === 'boolean' ? forceState : livePaneEl.hidden;
   livePaneEl.hidden = !next;
   liveToggleBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+  liveToggleBtn.classList.toggle('active', next);
   if (next) {
-    checkLiveStatus(true);
-  } else if (liveWs) {
-    liveWs.close(1000, 'drawer_closed');
-    liveWs = null;
+    connectLiveWs();
+    if (location.hash !== '#live') history.replaceState(null, '', '#live');
+  } else {
+    if (liveWs) {
+      liveWs.close(1000, 'drawer_closed');
+      liveWs = null;
+    }
+    if (location.hash === '#live') history.replaceState(null, '', '/');
   }
+}
+
+// ============================================================================
+// CHANNEL 2: LIVE CLOUDFLARE & BROWSER TELEMETRY (wss://physproof.thisness.us/?ch=telemetry)
+// ============================================================================
+let telWs = null;
+let telReconnectTimer = null;
+let sessionsMap = new Map();
+let telEvents = [];
+let selectedSid = null;
+let totalTelEvents = 0;
+
+function updateSelfVp() {
+  const dpr = +(window.devicePixelRatio || 1).toFixed(2);
+  selfVpEl.textContent = `this window: ${window.innerWidth}×${window.innerHeight} @${dpr}x (${Math.round(window.innerWidth * dpr)}×${Math.round(window.innerHeight * dpr)}px)`;
+}
+
+function renderTelemetryTables() {
+  const arr = [...sessionsMap.values()].sort((a, b) => b.last_seen - a.last_seen);
+  const active = arr.filter((s) => s.live).length;
+  const total = arr.length || 1;
+  const med = (vals) => {
+    const c = vals.filter((v) => v > 0).sort((a, b) => a - b);
+    return c.length ? c[Math.floor(c.length / 2)] : 0;
+  };
+
+  el('t-active').textContent = String(active);
+  el('t-sessions').textContent = String(arr.length);
+  el('t-events').textContent = String(totalTelEvents);
+  const mTtfb = med(arr.map((s) => s.ttfb_ms));
+  const mBoot = med(arr.map((s) => s.cold_boot_ms));
+  el('t-ttfb').textContent = mTtfb ? `${mTtfb.toFixed(1)}ms` : '—';
+  el('t-boot').textContent = mBoot ? `${mBoot.toFixed(1)}ms` : '—';
+  el('t-h3').textContent = `${Math.round((100 * arr.filter((s) => s.http_proto === 'HTTP/3').length) / total)}%`;
+  el('t-webgpu').textContent = `${Math.round((100 * arr.filter((s) => s.webgpu).length) / total)}%`;
+  el('t-hz').textContent = `${Math.round((100 * arr.filter((s) => s.hz >= 100).length) / total)}%`;
+
+  const frag = document.createDocumentFragment();
+  for (const s of arr) {
+    const tr = document.createElement('tr');
+    if (s.sid === selectedSid) tr.className = 'selected';
+    tr.addEventListener('click', () => {
+      selectedSid = s.sid;
+      renderTelemetryTables();
+      renderInspector(s);
+    });
+
+    const tdState = document.createElement('td');
+    const stSpan = document.createElement('span');
+    stSpan.className = s.live ? 'badge badge-live' : 'badge';
+    stSpan.textContent = s.live ? `LIVE · ${fmtAgo(s.last_seen)}` : `IDLE · ${fmtAgo(s.last_seen)}`;
+    tdState.appendChild(stSpan);
+
+    const tdVp = document.createElement('td');
+    tdVp.className = s.live ? 'vp-flash' : '';
+    tdVp.textContent = `${s.vw}×${s.vh} @${s.dpr}x`;
+    tdVp.title = `Physical: ${Math.round(s.vw * s.dpr)}×${Math.round(s.vh * s.dpr)}px | Resizes: ${s.resize_count}`;
+
+    const tdHz = document.createElement('td');
+    tdHz.className = s.hz >= 100 ? 'c-pure' : '';
+    tdHz.textContent = s.hz ? `${s.hz}Hz` : '—';
+
+    const tdForm = document.createElement('td');
+    tdForm.textContent = (s.form_factor || 'unknown').toUpperCase();
+
+    const tdBrowser = document.createElement('td');
+    tdBrowser.textContent = s.browser || 'Unknown';
+
+    const tdOs = document.createElement('td');
+    tdOs.textContent = `${s.os} (${s.cpu_arch})`;
+
+    const tdGpu = document.createElement('td');
+    const gpuTag = s.webgpu ? (s.subgroups ? 'WGPU+SG' : 'WGPU') : 'NO-WGPU';
+    tdGpu.textContent = `[${gpuTag}] ${s.gpu_summary}`;
+    tdGpu.title = s.gpu_summary;
+
+    const tdEdge = document.createElement('td');
+    tdEdge.textContent = `${s.colo} · ${s.country} · ${s.http_proto}`;
+
+    const tdPerf = document.createElement('td');
+    tdPerf.className = 'num';
+    tdPerf.textContent = `${s.cold_boot_ms ? s.cold_boot_ms.toFixed(1) + 'ms' : '—'} / ${s.ttfb_ms ? s.ttfb_ms.toFixed(0) + 'ms' : '—'}`;
+
+    tr.append(tdState, tdVp, tdHz, tdForm, tdBrowser, tdOs, tdGpu, tdEdge, tdPerf);
+    frag.appendChild(tr);
+  }
+  sessionsBody.replaceChildren(frag);
+
+  if (!selectedSid && arr.length > 0) {
+    selectedSid = arr[0].sid;
+    renderInspector(arr[0]);
+  } else if (selectedSid && sessionsMap.has(selectedSid)) {
+    renderInspector(sessionsMap.get(selectedSid));
+  }
+
+  const tally = (fn) => {
+    const m = new Map();
+    for (const x of arr) {
+      const k = fn(x) || 'unknown';
+      m.set(k, (m.get(k) || 0) + 1);
+    }
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  };
+  const cards = [
+    ['BROWSERS', tally((x) => x.browser)],
+    ['OS & ARCH', tally((x) => `${x.os} (${x.cpu_arch})`)],
+    ['FORM FACTORS', tally((x) => x.form_factor)],
+    ['REFRESH RATES', tally((x) => (x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured'))],
+    ['GPUs', tally((x) => x.gpu_summary)],
+    ['CLOUDFLARE PoPs', tally((x) => `${x.colo} · ${x.country}`)],
+    ['PROTOCOLS', tally((x) => x.http_proto)],
+  ];
+  const cFrag = document.createDocumentFragment();
+  for (const [title, items] of cards) {
+    const div = document.createElement('div');
+    div.className = 'tel-card';
+    const h3 = document.createElement('h3');
+    h3.textContent = title;
+    div.appendChild(h3);
+    for (const [lbl, cnt] of items) {
+      const row = document.createElement('div');
+      row.className = 'tel-bar-row';
+      const l = document.createElement('span');
+      l.className = 'tel-bar-lbl';
+      l.textContent = lbl;
+      l.title = lbl;
+      const c = document.createElement('span');
+      c.className = 'tel-bar-cnt';
+      c.textContent = String(cnt);
+      row.append(l, c);
+      div.appendChild(row);
+    }
+    cFrag.appendChild(div);
+  }
+  breakdownsEl.replaceChildren(cFrag);
+}
+
+function renderInspector(session) {
+  if (!session) return;
+  inspSidEl.textContent = `sid:${session.sid} (${session.event_count} ev)`;
+  const c = session.detail?.client || {};
+  const e = session.detail?.edge || {};
+
+  const groups = [
+    [
+      'LIVE VIEWPORT & DISPLAY',
+      [
+        ['CSS Viewport', `${c.vw || session.vw} × ${c.vh || session.vh} px (resizes: ${session.resize_count})`],
+        ['Physical Pixels', `${c.physW || Math.round(session.vw * session.dpr)} × ${c.physH || Math.round(session.vh * session.dpr)} px (DPR ${c.dpr || session.dpr})`],
+        ['Outer Window', `${c.outerW || '—'} × ${c.outerH || '—'}`],
+        ['Screen / Avail', `${c.screenW || '—'}×${c.screenH || '—'} / ${c.availW || '—'}×${c.availH || '—'}`],
+        ['Visual Viewport', `${c.visualVw || '—'}×${c.visualVh || '—'} (zoom ${c.pinchScale || 1}x)`],
+        ['Refresh Rate', c.hz ? `${c.hz} Hz` : 'measuring…'],
+        ['Form Factor', `${c.formFactor || session.form_factor} · ${c.orientation || '—'}`],
+        ['Color / HDR', `${c.colorDepth || '—'}-bit · gamut=${c.colorGamut || '—'} · HDR=${c.hdr ? 'yes' : 'no'}`],
+        ['Input / Prefs', `pointer=${c.pointer || '—'} · hover=${c.hover || '—'} · touchPts=${c.maxTouchPoints ?? '—'} · scheme=${c.colorScheme || '—'}`],
+      ],
+    ],
+    [
+      'BROWSER, ENGINE & OS',
+      [
+        ['Browser', `${c.browser || session.browser} ${c.browserVersion || ''} (${c.engine || '—'})`],
+        ['OS & Platform', `${c.os || '—'} ${c.osVersion || ''} · arch=${c.cpuArch || '—'}-${c.bitness || ''}`],
+        ['Device Model', c.deviceModel || (c.mobile ? 'Mobile' : 'Desktop')],
+        ['Locale / TZ', `${c.lang || '—'} · ${c.tz || '—'}`],
+        ['User-Agent', c.ua || '—'],
+      ],
+    ],
+    [
+      'HARDWARE, GPU & WASM',
+      [
+        ['CPU / RAM', `${c.cores || '—'} logical cores · ${c.ramGB ? c.ramGB + ' GB bucket' : '—'}`],
+        ['WebGPU', c.webgpu ? `YES · ${c.gpuVendor}/${c.gpuArch} · subgroups=${c.gpuSubgroups} · f16=${c.gpuF16} · maxBuf=${c.gpuMaxBufMB}MB (${c.gpuInitMs}ms)` : 'NO'],
+        ['WebGL2 GPU', c.glRenderer || '—'],
+        ['WebGL2 MaxTex', c.glMaxTex ? `${c.glMaxTex}px (${c.glVendor})` : '—'],
+        ['Web Platform', `WasmSIMD=${c.wasmSimd} · SAB=${c.sharedArrayBuffer} · Offscreen=${c.offscreenCanvas} · WebTransport=${c.webTransport} · Storage=${c.storageQuotaGB || '—'}GB`],
+      ],
+    ],
+    [
+      'CLOUDFLARE EDGE (request.cf + Client Hints)',
+      [
+        ['PoP / Location', `${e.colo || '—'} · ${[e.city, e.region, e.country].filter(Boolean).join(', ')} (${e.continent || '—'})`],
+        ['ASN / ISP', e.asn ? `AS${e.asn} · ${e.asOrg || ''}` : '—'],
+        ['Protocol / TLS', `${e.httpProtocol || '—'} · ${e.tlsVersion || '—'} · ${e.tlsCipher || '—'}`],
+        ['Edge TCP RTT', e.clientTcpRtt ? `${e.clientTcpRtt} ms` : '—'],
+        ['Accept-Encoding', e.acceptEncoding || '—'],
+        ['Sec-CH-UA', e.chUa || '—'],
+        ['Sec-CH-Platform', `${e.chPlatform || '—'} ${e.chPlatformVersion || ''} (${e.chArch || '—'}-${e.chBitness || ''})`],
+      ],
+    ],
+    [
+      'NETWORK, CORE WEB VITALS & APP PERF',
+      [
+        ['Nav / Net', `proto=${c.navProto || '—'} · net=${c.netType || '—'} · rtt=${c.netRttMs ?? '—'}ms · dl=${c.netDownlinkMbps ?? '—'}Mbps`],
+        ['TTFB / DNS / TLS', `${c.ttfbMs ?? '—'}ms / ${c.dnsMs ?? '—'}ms / ${c.tlsMs ?? '—'}ms`],
+        ['Cold Boot / Wasm', `${c.coldBootMs ?? '—'}ms · Wasm=${c.wasmBytes || '—'} B · Search=${c.wasmSearchUs ?? '—'}µs`],
+        ['CWV (FCP/LCP/CLS)', `FCP=${c.fcpMs ?? '—'}ms · LCP=${c.lcpMs ?? '—'}ms · CLS=${c.cls ?? '—'} · INP=${c.inpMs ?? '—'}ms`],
+        ['240Hz LoAF / Heap', `LoAFs=${c.loafCount ?? 0} · JS Heap=${c.heapMB ?? '—'} MB · Fonts=${(c.fontsLoaded || []).join(', ') || 'system'}`],
+      ],
+    ],
+  ];
+
+  const frag = document.createDocumentFragment();
+  for (const [title, kvs] of groups) {
+    const sec = document.createElement('div');
+    sec.className = 'insp-group';
+    const h4 = document.createElement('h4');
+    h4.textContent = title;
+    sec.appendChild(h4);
+    for (const [k, v] of kvs) {
+      const row = document.createElement('div');
+      row.className = 'insp-kv';
+      const ek = document.createElement('span');
+      ek.className = 'insp-k';
+      ek.textContent = k;
+      const ev = document.createElement('span');
+      ev.className = 'insp-v';
+      ev.textContent = String(v);
+      row.append(ek, ev);
+      sec.appendChild(row);
+    }
+    frag.appendChild(sec);
+  }
+  inspectorEl.replaceChildren(frag);
+}
+
+function renderTelEvents() {
+  evCountEl.textContent = String(totalTelEvents);
+  const frag = document.createDocumentFragment();
+  for (const ev of telEvents.slice(0, 80)) {
+    const row = document.createElement('div');
+    row.className = 'tel-ev-row';
+    const t = document.createElement('span');
+    t.className = 'tel-ev-t';
+    t.textContent = fmtClock(ev.ts);
+    const k = document.createElement('span');
+    k.className = `tel-ev-k tel-ev-k-${ev.kind}`;
+    k.textContent = ev.kind.toUpperCase();
+    const s = document.createElement('span');
+    s.className = 'tel-ev-s';
+    s.textContent = `[${ev.colo}] ${ev.summary}`;
+    s.title = s.textContent;
+    row.append(t, k, s);
+    frag.appendChild(row);
+  }
+  evStreamEl.replaceChildren(frag);
+}
+
+function connectTelemetryWs() {
+  if (telWs && (telWs.readyState === WebSocket.OPEN || telWs.readyState === WebSocket.CONNECTING)) {
+    return;
+  }
+  if (telReconnectTimer) {
+    clearTimeout(telReconnectTimer);
+    telReconnectTimer = null;
+  }
+  const ws = new WebSocket(rootWsUrl('telemetry'));
+  telWs = ws;
+  let pingTimer = null;
+
+  ws.addEventListener('open', () => {
+    telDotEl.className = 'dot streaming';
+    telWsStateEl.textContent = 'LIVE WS';
+    pingTimer = setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) ws.send('ping');
+    }, 25000);
+  });
+
+  ws.addEventListener('message', (ev) => {
+    if (ev.data === 'pong') return;
+    let msg;
+    try { msg = JSON.parse(ev.data); } catch (_) { return; }
+    if (msg.type === 'snapshot') {
+      sessionsMap = new Map((msg.sessions || []).map((s) => [s.sid, s]));
+      telEvents = msg.events || [];
+      totalTelEvents = msg.totals?.total_events || telEvents.length;
+      renderTelemetryTables();
+      renderTelEvents();
+    } else if (msg.type === 'update') {
+      if (msg.session) sessionsMap.set(msg.session.sid, msg.session);
+      if (msg.event) {
+        telEvents.unshift(msg.event);
+        if (telEvents.length > 100) telEvents.pop();
+        totalTelEvents = Math.max(totalTelEvents + 1, msg.event.seq || 0);
+      }
+      renderTelemetryTables();
+      renderTelEvents();
+    }
+  });
+
+  ws.addEventListener('close', () => {
+    if (pingTimer) clearInterval(pingTimer);
+    if (telWs === ws) telWs = null;
+    telDotEl.className = 'dot';
+    if (currentMode === 'telemetry') {
+      telWsStateEl.textContent = 'RECONNECTING';
+      telReconnectTimer = setTimeout(connectTelemetryWs, 2000);
+    } else {
+      telWsStateEl.textContent = 'IDLE';
+    }
+  });
+}
+
+function switchView(mode) {
+  currentMode = mode;
+  const isTel = mode === 'telemetry';
+  hudEl.hidden = isTel;
+  controlsEl.hidden = isTel;
+  indexPaneEl.hidden = isTel;
+  watchAreasEl.style.display = isTel ? 'none' : '';
+  telemetryViewEl.hidden = !isTel;
+  if (isTel) {
+    livePaneEl.hidden = true;
+    liveToggleBtn.classList.remove('active');
+    liveToggleBtn.setAttribute('aria-pressed', 'false');
+    if (liveWs) { liveWs.close(1000, 'mode_switch'); liveWs = null; }
+    updateSelfVp();
+    connectTelemetryWs();
+    if (location.hash !== '#telemetry') history.replaceState(null, '', '#telemetry');
+  } else {
+    if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
+    if (location.hash === '#telemetry') history.replaceState(null, '', '/');
+    renderPool(false);
+  }
+  tabIndexBtn.classList.toggle('active', !isTel);
+  tabIndexBtn.setAttribute('aria-selected', !isTel ? 'true' : 'false');
+  tabTelBtn.classList.toggle('active', isTel);
+  tabTelBtn.setAttribute('aria-selected', isTel ? 'true' : 'false');
 }
 
 function wireEvents() {
@@ -485,8 +821,9 @@ function wireEvents() {
   window.addEventListener('resize', () => {
     readRowHeight();
     lastSpacerCount = -1;
-    renderPool(false);
-  });
+    if (currentMode === 'telemetry') updateSelfVp();
+    else renderPool(false);
+  }, { passive: true });
 
   qInput.addEventListener('input', () => runSearch(true));
   areaSelect.addEventListener('change', () => {
@@ -536,19 +873,41 @@ function wireEvents() {
     } catch (_) {}
   });
 
-  liveToggleBtn.addEventListener('click', () => toggleLive());
+  el('copy-sql').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(el('sql-snippet').textContent);
+      el('copy-sql').textContent = 'COPIED ✓';
+      setTimeout(() => (el('copy-sql').textContent = 'COPY SQL'), 1000);
+    } catch (_) {}
+  });
 
-  // Global keyboard + TV D-pad navigation
+  el('brand-home').addEventListener('click', (e) => {
+    e.preventDefault();
+    switchView('index');
+    if (!livePaneEl.hidden) toggleLive(false);
+  });
+  tabIndexBtn.addEventListener('click', () => switchView('index'));
+  liveToggleBtn.addEventListener('click', () => toggleLive());
+  tabTelBtn.addEventListener('click', () => switchView(currentMode === 'telemetry' ? 'index' : 'telemetry'));
+
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#telemetry') switchView('telemetry');
+    else if (location.hash === '#live') toggleLive(true);
+    else switchView('index');
+  });
+
   window.addEventListener('keydown', (e) => {
     const inInput = document.activeElement === qInput;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
       e.preventDefault();
+      if (currentMode !== 'index') switchView('index');
       qInput.focus();
       qInput.select();
       return;
     }
     if (!inInput && e.key === '/') {
       e.preventDefault();
+      if (currentMode !== 'index') switchView('index');
       qInput.focus();
       return;
     }
@@ -558,26 +917,23 @@ function wireEvents() {
         runSearch(true);
       } else if (inInput) {
         viewportEl.focus();
+      } else if (currentMode === 'telemetry') {
+        switchView('index');
       } else if (!livePaneEl.hidden) {
         toggleLive(false);
       }
       return;
     }
-    if (!inInput && e.key.toLowerCase() === 'l') {
+    if (!inInput && e.key === '1') { e.preventDefault(); switchView('index'); return; }
+    if (!inInput && (e.key === '2' || e.key.toLowerCase() === 'l')) { e.preventDefault(); toggleLive(); return; }
+    if (!inInput && (e.key === '3' || e.key.toLowerCase() === 't')) {
       e.preventDefault();
-      toggleLive();
+      switchView(currentMode === 'telemetry' ? 'index' : 'telemetry');
       return;
     }
-    if (e.key === 'ArrowDown' || (!inInput && e.key === 'j')) {
-      e.preventDefault();
-      setCursor(activeCursor + 1);
-      return;
-    }
-    if (e.key === 'ArrowUp' || (!inInput && e.key === 'k')) {
-      e.preventDefault();
-      setCursor(activeCursor - 1);
-      return;
-    }
+    if (currentMode !== 'index') return;
+    if (e.key === 'ArrowDown' || (!inInput && e.key === 'j')) { e.preventDefault(); setCursor(activeCursor + 1); return; }
+    if (e.key === 'ArrowUp' || (!inInput && e.key === 'k')) { e.preventDefault(); setCursor(activeCursor - 1); return; }
     if (e.key === 'PageDown') {
       e.preventDefault();
       setCursor(activeCursor + Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2));
@@ -601,21 +957,25 @@ async function boot() {
   initPool();
   wireEvents();
 
+  // Read Worker-injected single-RTT bootstrap payload (live R2 meta + inlined 1.6 KB Rust Wasm + live status)
+  let baked = null;
+  const bootEl = document.getElementById('ppl-boot');
+  if (bootEl?.textContent) {
+    try { baked = JSON.parse(bootEl.textContent); } catch (_) {}
+  }
+
   const mem = new WebAssembly.Memory({ initial: 32, maximum: 32 });
-  const [wasmRes, binRes, metaRes] = await Promise.all([
-    fetch('/physproof.wasm'),
-    fetchFirstOk(['/api/index.bin', '/data/physproof.bin']),
-    fetchFirstOk(['/api/head', '/data/meta.json']),
-  ]);
+  const binPromise = fetch('/physproof.bin').then((r) => (r.ok ? r : fetch('/data/physproof.bin'))).then((r) => r.arrayBuffer());
+  const wasmPromise = baked?.wasmB64
+    ? Promise.resolve(base64ToBytes(baked.wasmB64))
+    : fetch('/physproof.wasm').then((r) => r.arrayBuffer());
+  const metaPromise = baked?.meta
+    ? Promise.resolve(baked.meta)
+    : fetch('/data/meta.json').then((r) => r.json());
 
-  const [wasmBytes, binBuf, metaJson] = await Promise.all([
-    wasmRes.arrayBuffer(),
-    binRes.arrayBuffer(),
-    metaRes.json(),
-  ]);
-
+  const [wasmBytes, binBuf, metaJson] = await Promise.all([wasmPromise, binPromise, metaPromise]);
   meta = metaJson;
-  areas = meta.areas;
+  if (baked?.live) updateLiveHeader(baked.live);
 
   const { instance } = await WebAssembly.instantiate(wasmBytes, { env: { memory: mem } });
   wasmInstance = instance;
@@ -669,23 +1029,18 @@ async function boot() {
     rows[i] = row;
   }
 
-  populateHeader();
-  const tS0 = performance.now();
-  runSearch(true);
-  const firstSearchUs = +(Math.max(0.01, performance.now() - tS0) * 1000).toFixed(1);
-
+  populateHeader(baked?.edge);
+  const firstSearchUs = +Math.max(1, runSearch(true)).toFixed(1);
   const bootMs = +(performance.now() - tBoot).toFixed(1);
-  el('stat-perf').title = `Cold boot: ${bootMs} ms | Wasm: ${wasmBytes.byteLength} B`;
+  const wasmLen = wasmBytes.byteLength || baked?.wasmBytes || 0;
+  el('stat-perf').title = `Single-URL boot: ${bootMs} ms | Inlined Wasm: ${wasmLen} B`;
 
-  if (location.hash === '#live' || location.pathname === '/live') {
-    toggleLive(true);
-  } else {
-    checkLiveStatus(false);
-  }
+  if (location.hash === '#telemetry') switchView('telemetry');
+  else if (location.hash === '#live') toggleLive(true);
 
   startTelemetry({
     coldBootMs: bootMs,
-    wasmBytes: wasmBytes.byteLength,
+    wasmBytes: wasmLen,
     wasmSearchUs: firstSearchUs,
   });
 }
