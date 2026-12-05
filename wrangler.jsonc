@@ -15,7 +15,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/ws/*", "/webhook/*", "/live", "/favicon.ico"]
+    "run_worker_first": ["/api/*", "/ws/*", "/webhook/*", "/live", "/analytics", "/favicon.ico", "/"]
   },
   "r2_buckets": [
     {
@@ -23,11 +23,21 @@
       "bucket_name": "physproof-live-corpus"
     }
   ],
+  "analytics_engine_datasets": [
+    {
+      "binding": "ANALYTICS",
+      "dataset": "physproof_live_telemetry"
+    }
+  ],
   "durable_objects": {
     "bindings": [
       {
         "name": "LIVE_TRACE",
         "class_name": "LiveTraceRoom"
+      },
+      {
+        "name": "TELEMETRY_HUB",
+        "class_name": "TelemetryHub"
       }
     ]
   },
@@ -35,6 +45,10 @@
     {
       "tag": "v1",
       "new_sqlite_classes": ["LiveTraceRoom"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["TelemetryHub"]
     }
   ],
   "vars": {

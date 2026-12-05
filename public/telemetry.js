@@ -1,0 +1,410 @@
+// Passive, zero-jank Browser + Live Viewport + Display + GPU + Core Web Vitals telemetry probe
+// Fires after first paint, debounced on viewport resize, and on pagehide. Zero cookies.
+
+const ENDPOINT = '/api/telemetry';
+
+function getSid() {
+  try {
+    let id = sessionStorage.getItem('ppl_sid');
+    if (!id) {
+      id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).slice(0, 16);
+      sessionStorage.setItem('ppl_sid', id);
+    }
+    return id;
+  } catch (_) {
+    return (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).slice(0, 16);
+  }
+}
+
+function classifyFormFactor(vw, isCoarse) {
+  if (vw < 320) return 'watch';
+  if (vw < 768) return 'phone';
+  if (vw < 1024) return 'tablet';
+  if (vw >= 1200 && isCoarse) return 'tv';
+  if (vw >= 2200) return '4k-wide';
+  return 'desktop';
+}
+
+function parseFallbackUA(ua) {
+  let browser = 'Unknown';
+  let browserVersion = '';
+  let engine = 'Unknown';
+  let os = 'Unknown';
+  if (/Edg\/([\d.]+)/.test(ua)) { browser = 'Edge'; browserVersion = RegExp.$1; engine = 'Blink'; }
+  else if (/Chrome\/([\d.]+)/.test(ua)) { browser = 'Chrome'; browserVersion = RegExp.$1; engine = 'Blink'; }
+  else if (/Firefox\/([\d.]+)/.test(ua)) { browser = 'Firefox'; browserVersion = RegExp.$1; engine = 'Gecko'; }
+  else if (/Version\/([\d.]+).*Safari/.test(ua)) { browser = 'Safari'; browserVersion = RegExp.$1; engine = 'WebKit'; }
+  if (/Windows NT/.test(ua)) os = 'Windows';
+  else if (/Mac OS X/.test(ua)) os = 'macOS';
+  else if (/Android/.test(ua)) os = 'Android';
+  else if (/iPhone|iPad/.test(ua)) os = 'iOS';
+  else if (/Linux/.test(ua)) os = 'Linux';
+  return { browser, browserVersion, engine, os };
+}
+
+function readDisplayMetrics() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const dpr = +(window.devicePixelRatio || 1).toFixed(3);
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const pointer = coarse ? 'coarse' : fine ? 'fine' : 'none';
+  const hover = matchMedia('(hover: hover)').matches ? 'hover' : 'none';
+  const colorGamut = matchMedia('(color-gamut: rec2020)').matches
+    ? 'rec2020'
+    : matchMedia('(color-gamut: p3)').matches
+      ? 'p3'
+      : 'srgb';
+  const hdr = matchMedia('(dynamic-range: high)').matches;
+  const colorScheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vv = window.visualViewport;
+  return {
+    vw,
+    vh,
+    physW: Math.round(vw * dpr),
+    physH: Math.round(vh * dpr),
+    outerW: window.outerWidth,
+    outerH: window.outerHeight,
+    screenW: screen.width,
+    screenH: screen.height,
+    availW: screen.availWidth,
+    availH: screen.availHeight,
+    visualVw: vv ? Math.round(vv.width) : vw,
+    visualVh: vv ? Math.round(vv.height) : vh,
+    pinchScale: vv ? +vv.scale.toFixed(2) : 1,
+    dpr,
+    formFactor: classifyFormFactor(vw, coarse),
+    orientation: screen.orientation?.type || (vw >= vh ? 'landscape' : 'portrait'),
+    colorDepth: screen.colorDepth,
+    colorGamut,
+    hdr,
+    pointer,
+    hover,
+    colorScheme,
+    reducedMotion,
+    maxTouchPoints: navigator.maxTouchPoints || 0,
+  };
+}
+
+function readNavTiming() {
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (!nav) return {};
+  return {
+    navProto: nav.nextHopProtocol || '',
+    ttfbMs: +Math.max(0, nav.responseStart - nav.requestStart).toFixed(2),
+    dnsMs: +Math.max(0, nav.domainLookupEnd - nav.domainLookupStart).toFixed(2),
+    tlsMs: nav.secureConnectionStart > 0 ? +Math.max(0, nav.connectEnd - nav.secureConnectionStart).toFixed(2) : 0,
+    domInteractiveMs: +Math.max(0, nav.domInteractive).toFixed(2),
+    transferBytes: nav.transferSize || 0,
+  };
+}
+
+function readNetInfo() {
+  const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (!c) return {};
+  return {
+    netType: c.effectiveType || '',
+    netRttMs: typeof c.rtt === 'number' ? c.rtt : 0,
+    netDownlinkMbps: typeof c.downlink === 'number' ? c.downlink : 0,
+    saveData: Boolean(c.saveData),
+  };
+}
+
+async function readBrowserIdentity() {
+  const ua = navigator.userAgent || '';
+  const fb = parseFallbackUA(ua);
+  const out = {
+    ...fb,
+    osVersion: '',
+    cpuArch: '',
+    bitness: '',
+    deviceModel: '',
+    mobile: /Mobi|Android/i.test(ua),
+    ua: ua.slice(0, 240),
+    lang: navigator.language || '',
+    tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+    cores: navigator.hardwareConcurrency || 0,
+    ramGB: navigator.deviceMemory || 0,
+    wasmSimd: true,
+    sharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined',
+    offscreenCanvas: typeof OffscreenCanvas !== 'undefined',
+    webTransport: typeof WebTransport !== 'undefined',
+  };
+
+  if (navigator.userAgentData?.getHighEntropyValues) {
+    try {
+      const he = await navigator.userAgentData.getHighEntropyValues([
+        'architecture',
+        'bitness',
+        'fullVersionList',
+        'mobile',
+        'model',
+        'platform',
+        'platformVersion',
+      ]);
+      if (he.platform) out.os = he.platform;
+      if (he.platformVersion) out.osVersion = he.platformVersion;
+      if (he.architecture) out.cpuArch = he.architecture;
+      if (he.bitness) out.bitness = he.bitness;
+      if (he.model) out.deviceModel = he.model;
+      if (typeof he.mobile === 'boolean') out.mobile = he.mobile;
+      const list = (he.fullVersionList || []).filter((b) => !/Not.?A/i.test(b.brand));
+      const primary =
+        list.find((b) => /Chrome|Edge|Opera|Brave|Arc|Vivaldi/i.test(b.brand)) || list[0];
+      if (primary) {
+        out.browser = primary.brand.replace('Google ', '');
+        out.browserVersion = primary.version;
+        out.engine = 'Blink';
+      }
+    } catch (_) {}
+  }
+
+  if (navigator.storage?.estimate) {
+    try {
+      const est = await navigator.storage.estimate();
+      if (est.quota) out.storageQuotaGB = +(est.quota / 1073741824).toFixed(1);
+    } catch (_) {}
+  }
+
+  return out;
+}
+
+function measureHz(frames = 22) {
+  return new Promise((resolve) => {
+    const deltas = [];
+    let prev = 0;
+    let count = 0;
+    function step(now) {
+      if (prev > 0) deltas.push(now - prev);
+      prev = now;
+      count++;
+      if (count <= frames) requestAnimationFrame(step);
+      else {
+        deltas.sort((a, b) => a - b);
+        const med = deltas[Math.floor(deltas.length / 2)] || 16.67;
+        resolve(+(1000 / med).toFixed(1));
+      }
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+async function probeGPU() {
+  const out = {
+    webgpu: false,
+    gpuVendor: '',
+    gpuArch: '',
+    gpuDevice: '',
+    gpuDesc: '',
+    gpuSubgroups: false,
+    gpuF16: false,
+    gpuMaxBufMB: 0,
+    gpuInitMs: 0,
+    webgl2: false,
+    glRenderer: '',
+    glVendor: '',
+    glMaxTex: 0,
+  };
+
+  // 1. WebGL2 renderer string (1x1 offscreen canvas, released immediately)
+  try {
+    const c = document.createElement('canvas');
+    c.width = 1;
+    c.height = 1;
+    const gl = c.getContext('webgl2', { powerPreference: 'high-performance' });
+    if (gl) {
+      out.webgl2 = true;
+      out.glMaxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 0;
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      out.glRenderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : String(gl.getParameter(gl.RENDERER) || '');
+      out.glVendor = dbg ? String(gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || '') : String(gl.getParameter(gl.VENDOR) || '');
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+  } catch (_) {}
+
+  // 2. WebGPU adapter probe (passive, never blocks boot)
+  if (navigator.gpu?.requestAdapter) {
+    const t0 = performance.now();
+    try {
+      const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+      out.gpuInitMs = +(performance.now() - t0).toFixed(1);
+      if (adapter) {
+        out.webgpu = true;
+        const info = adapter.info || {};
+        out.gpuVendor = info.vendor || '';
+        out.gpuArch = info.architecture || '';
+        out.gpuDevice = info.device || '';
+        out.gpuDesc = info.description || '';
+        out.gpuSubgroups = adapter.features?.has('subgroups') || false;
+        out.gpuF16 = adapter.features?.has('shader-f16') || false;
+        if (adapter.limits?.maxBufferSize) {
+          out.gpuMaxBufMB = Math.round(adapter.limits.maxBufferSize / 1048576);
+        }
+      }
+    } catch (_) {}
+  }
+
+  return out;
+}
+
+function sendTelemetry(payload, useBeacon = false) {
+  const body = JSON.stringify(payload);
+  if (useBeacon && navigator.sendBeacon) {
+    try {
+      const blob = new Blob([body], { type: 'application/json' });
+      if (navigator.sendBeacon(ENDPOINT, blob)) return;
+    } catch (_) {}
+  }
+  fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body,
+    keepalive: true,
+  }).catch(() => {});
+}
+
+export function startTelemetry(appMetrics = {}) {
+  const sid = getSid();
+  let resizeCount = 0;
+  let loafCount = 0;
+  let fcpMs = 0;
+  let lcpMs = 0;
+  let cls = 0;
+  let inpMs = 0;
+
+  // Observe Core Web Vitals + Long Animation Frames (LoAF) passively
+  if (typeof PerformanceObserver !== 'undefined') {
+    const observe = (type, fn) => {
+      try {
+        const obs = new PerformanceObserver((list) => {
+          for (const e of list.getEntries()) fn(e);
+        });
+        obs.observe({ type, buffered: true });
+      } catch (_) {}
+    };
+    observe('paint', (e) => {
+      if (e.name === 'first-contentful-paint') fcpMs = +e.startTime.toFixed(1);
+    });
+    observe('largest-contentful-paint', (e) => {
+      lcpMs = +e.startTime.toFixed(1);
+    });
+    observe('layout-shift', (e) => {
+      if (!e.hadRecentInput) cls = +(cls + e.value).toFixed(4);
+    });
+    observe('event', (e) => {
+      if (e.interactionId && e.duration > inpMs) inpMs = +e.duration.toFixed(1);
+    });
+    observe('long-animation-frame', () => {
+      loafCount += 1;
+    });
+  }
+
+  const readHeapMB = () =>
+    performance.memory ? +(performance.memory.usedJSHeapSize / 1048576).toFixed(2) : 0;
+
+  // 1. Boot telemetry (after first paint + quick 22-frame Hz probe)
+  Promise.all([readBrowserIdentity(), measureHz(22)]).then(([id, hz]) => {
+    const disp = readDisplayMetrics();
+    const nav = readNavTiming();
+    const net = readNetInfo();
+    const fontsLoaded = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
+    sendTelemetry({
+      sid,
+      kind: 'boot',
+      path: location.pathname,
+      ts: Date.now(),
+      ...disp,
+      hz,
+      ...id,
+      ...nav,
+      ...net,
+      ...appMetrics,
+      fcpMs,
+      lcpMs,
+      cls,
+      loafCount,
+      heapMB: readHeapMB(),
+      fontsLoaded,
+    });
+
+    // 2. Passive GPU / WebGPU probe once idle
+    const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 250));
+    runIdle(async () => {
+      const gpu = await probeGPU();
+      sendTelemetry({
+        sid,
+        kind: 'gpu',
+        path: location.pathname,
+        ts: Date.now(),
+        ...gpu,
+        fcpMs,
+        lcpMs,
+        cls,
+        loafCount,
+        heapMB: readHeapMB(),
+      });
+    });
+  });
+
+  // 3. Live viewport resize telemetry (debounced 220ms so smooth 240Hz dragging never janks)
+  let resizeTimer = null;
+  const onResize = () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resizeCount += 1;
+      sendTelemetry({
+        sid,
+        kind: 'resize',
+        path: location.pathname,
+        ts: Date.now(),
+        resizeCount,
+        ...readDisplayMetrics(),
+      });
+    }, 220);
+  };
+  window.addEventListener('resize', onResize, { passive: true });
+  window.visualViewport?.addEventListener('resize', onResize, { passive: true });
+  screen.orientation?.addEventListener?.('change', onResize);
+
+  // 4. Periodic lightweight heartbeat while tab visible (keeps live status fresh)
+  const hbTimer = setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      sendTelemetry({
+        sid,
+        kind: 'vitals',
+        path: location.pathname,
+        ts: Date.now(),
+        ...readDisplayMetrics(),
+        fcpMs,
+        lcpMs,
+        cls,
+        inpMs,
+        loafCount,
+        heapMB: readHeapMB(),
+      });
+    }
+  }, 45000);
+
+  // 5. Clean pagehide departure beacon
+  window.addEventListener('pagehide', () => {
+    clearInterval(hbTimer);
+    sendTelemetry(
+      {
+        sid,
+        kind: 'leave',
+        path: location.pathname,
+        ts: Date.now(),
+        resizeCount,
+        fcpMs,
+        lcpMs,
+        cls,
+        inpMs,
+        loafCount,
+        heapMB: readHeapMB(),
+        ...readDisplayMetrics(),
+      },
+      true
+    );
+  });
+}

@@ -10,4 +10,6 @@ Bare-metal live index and kernel telemetry observatory for `mischa-thisness/Phys
 - `/api/head` (or `/data/meta.json`) — Live JSON telemetry header (HEAD SHA, Lean toolchain, mathlib4 pin, module/LOC/declaration/sorry/axiom totals, area breakdown)
 - `/api/index.bin` (or `/data/physproof.bin`) — Zero-copy `PPL2` packed binary index of all Lean modules (`application/x-protobuf`, 24-byte records + UTF-8 pool)
 - `/api/live/status` — Phase 2 live thinking-trace & build stream status
+- `/analytics` — Live Cloudflare Edge (`request.cf` + Workers Analytics Engine) & real-time browser/viewport/GPU/240Hz telemetry observatory
+- `/api/telemetry/summary` — Live JSON telemetry snapshot & aggregate breakdowns
 - `/physproof.wasm` — Rust `#![no_std]` WebAssembly SIMD128 search & sort kernel

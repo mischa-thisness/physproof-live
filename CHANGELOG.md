@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
+### Added
+- **Cloudflare Workers Analytics Engine (`physproof_live_telemetry`):** Zero-latency 20-blob / 20-double dataset capturing every browser, viewport, GPU, refresh-rate, CWV, and `request.cf` Cloudflare edge dimension (PoP/colo, country/region/city, ASN/Org, HTTP/3, TLS cipher, TCP RTT) with 90-day SQL & GraphQL retention.
+- **Real-Time Telemetry Observatory (`https://physproof.thisness.us/analytics`, `src/telemetry_hub.ts`):** SQLite-backed `TelemetryHub` Durable Object (`WebSocket Hibernation API`) streaming live active browsers, live viewport dimensions on resize, physical DPR resolution, measured display Hz, WebGPU/subgroups/f16 + WebGL2 renderer strings, CPU/RAM, `Accept-CH` Client Hints, Core Web Vitals, and LoAF counts with zero cookies and zero raw IPs stored.
+
 ## [0.2.0] - 2026-12-04
 
 ### Added

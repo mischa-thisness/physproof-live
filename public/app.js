@@ -1,6 +1,8 @@
 // PhysProof Live — Bare-Metal Rust no_std Wasm SIMD128 + 240Hz Virtualized GPU-Composited DOM
 // Zero frameworks. Fixed 2 MiB WebAssembly.Memory. Fixed 52-node translate3d row pool.
 
+import { startTelemetry } from './telemetry.js';
+
 const QUERY_PTR = 0x00100;
 const OUT_PTR = 0x00400;
 const BIN_PTR = 0x03000;
@@ -668,9 +670,11 @@ async function boot() {
   }
 
   populateHeader();
+  const tS0 = performance.now();
   runSearch(true);
+  const firstSearchUs = +(Math.max(0.01, performance.now() - tS0) * 1000).toFixed(1);
 
-  const bootMs = (performance.now() - tBoot).toFixed(1);
+  const bootMs = +(performance.now() - tBoot).toFixed(1);
   el('stat-perf').title = `Cold boot: ${bootMs} ms | Wasm: ${wasmBytes.byteLength} B`;
 
   if (location.hash === '#live' || location.pathname === '/live') {
@@ -678,6 +682,12 @@ async function boot() {
   } else {
     checkLiveStatus(false);
   }
+
+  startTelemetry({
+    coldBootMs: bootMs,
+    wasmBytes: wasmBytes.byteLength,
+    wasmSearchUs: firstSearchUs,
+  });
 }
 
 boot().catch((err) => {
