@@ -53,7 +53,7 @@
   ],
   "vars": {
     "PHYSPROOF_REPO": "mischa-thisness/PhysProof",
-    "PHASE": "single-url-v4"
+    "PHASE": "single-url-v6"
   },
   "observability": {
     "enabled": true,

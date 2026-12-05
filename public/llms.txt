@@ -1,14 +1,18 @@
 # PhysProof Live (https://physproof.thisness.us/)
 
-Pure single-URL bare-metal WebAssembly observatory for `mischa-thisness/PhysProof` — a standalone Lean 4 (`v4.36.0-rc2`) + Mathlib formalization of mathematical physics, quantum information, and computational metatheory.
+Pure single-URL bare-metal WebAssembly observatory, live Google Colab compiler telemetry dashboard, in-browser Lean 4 independent kernel verifier, WebGPU dependency DAG blueprinter, and verified RISC-V `rv64gc` emulator for `mischa-thisness/PhysProof` and `mischa-thisness/lean-os`.
 
 ## Primary Sources
-- Lean 4 Repository (CC0-1.0): https://github.com/mischa-thisness/PhysProof
-- Site & Edge Runtime (MIT): https://github.com/mischa-thisness/physproof-live
+- Lean 4 Corpus (CC0-1.0): https://github.com/mischa-thisness/PhysProof
+- Site, Wasm Cores & Edge Runtime (MIT): https://github.com/mischa-thisness/physproof-live
+- Verified RISC-V Firmware & OS Track (MIT): https://github.com/mischa-thisness/lean-os
 
 ## Single-URL Architecture (`https://physproof.thisness.us/`)
-- `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `LIVE` | `TELEMETRY`, zero page reloads) with live R2 metadata and inlined `1.6 KB` Rust `#![no_std]` SIMD128 Wasm kernel baked into the initial response
-- `GET /` (`Upgrade: websocket`) — Multiplexed root WebSocket (`?ch=live` for LiveTraceRoom DO thought traces & `lake build`, `?ch=telemetry` for TelemetryHub DO live viewports & Cloudflare analytics)
-- `GET /physproof.bin` — Zero-copy `PPL2` packed binary index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
-- `POST /` — Passive browser/viewport/GPU telemetry (`Workers Analytics Engine`), live trace ingest (`X-PhysProof-Op: ingest`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event`)
-- `PUT /` — Bearer-authenticated R2 corpus sync (`X-PhysProof-File`)
+- `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `GRAPH` | `LIVE` | `TELEMETRY` | `RISC-V` + `VERIFY KERNEL` drawer, zero page reloads, strict no-`unsafe-inline` CSP) with live R2 metadata, latest build rig telemetry, and inlined `1,665 B` Rust `#![no_std]` SIMD128 Wasm kernel baked into the initial response
+- `GET /` (`Upgrade: websocket`) — Multiplexed root WebSocket (`?ch=live` for LiveTraceRoom DO thought traces, `lake build` & 500ms Colab telemetry; `?ch=telemetry` for TelemetryHub DO live viewports, Cloudflare analytics & Colab profiler runs)
+- `GET /physproof.bin` — Zero-copy `PPL2` packed binary module index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
+- `GET /graph.bin` — GPU-aligned `PPLG` import dependency DAG (`1,422` nodes, `3,125` directed internal edges) for the lazy WebGPU/WebGL2 blueprinter
+- `GET /proofs.json` & `GET /proof-<key>.ndjson.gz` — Curated `lean4export v3.1.0` proof closures verified client-side in a Web Worker by upstream Rust `nanoda_lib v0.4.33` (`/kernel.wasm`, `140.6 KB` Brotli-11)
+- `GET /lean-os.json` & `/riscv.wasm` — Byte-identical `lean-os` baseline & `bv_decide`-superoptimized RV64GC ROMs executed client-side in `#![no_std]` Rust Wasm (`8,734 B` raw / `2,538 B` Brotli-11)
+- `POST /` — Passive browser/viewport/GPU telemetry (`Workers Analytics Engine`), live trace & Colab build ingest (`X-PhysProof-Op: ingest`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event` -> `repository_dispatch`)
+- `PUT /` — Bearer-authenticated R2 publisher (`X-PhysProof-File`)

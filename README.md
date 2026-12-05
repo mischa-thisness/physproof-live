@@ -1,54 +1,75 @@
 # PhysProof Live
 
-Bare-metal live index and kernel telemetry observatory for [**mischa-thisness/PhysProof**](https://github.com/mischa-thisness/PhysProof) — a standalone Lean 4 (`v4.36.0-rc2`) + Mathlib formalization of mathematical physics, quantum information, and computational metatheory.
+Pure single-URL bare-metal WebAssembly observatory, live Google Colab compiler telemetry dashboard, in-browser Lean 4 independent kernel verifier, WebGPU dependency DAG blueprinter, and verified RISC-V `rv64gc` emulator for [**mischa-thisness/PhysProof**](https://github.com/mischa-thisness/PhysProof) and [**mischa-thisness/lean-os**](https://github.com/mischa-thisness/lean-os) — live at [**https://physproof.thisness.us/**](https://physproof.thisness.us/).
 
 ## Architecture
 
-Engineered strictly from live 240Hz Chrome GPU + Wasm SIMD128 benchmarks:
+Engineered strictly from live 240Hz Chrome GPU + Wasm SIMD128 benchmarks on Cloudflare Workers Free Tier (`$0/mo`, `1 ms` Worker startup, `<20 ms` cold boot, zero frontend frameworks, zero build bundlers, strict no-`unsafe-inline` CSP):
 
-- **Client Compute (`crates/physproof-wasm/`):** Zero-allocation **Rust `#![no_std]`** compiled to `wasm32-unknown-unknown` with `+simd128,+bulk-memory` (**`1.66 KB` raw / `886 B` Brotli-11**). Runs SIMD128 ASCII lowercase folding on load (`~0.18 ms`), multi-term AND two-anchor SIMD128 search across all `1,422` modules in **`~10 µs`** (`0.23%` of a 240Hz frame), and zero-alloc in-place Shell sorting.
-- **Zero-Copy Binary Corpus (`public/data/physproof.bin`):** Packed `PPL2` binary format (24-byte fixed records + single UTF-8 pool) loaded directly into a fixed 2 MiB `WebAssembly.Memory` with `0 ms` `JSON.parse()`.
-- **240Hz GPU-Composited UI (`public/`):** Zero frameworks (no React, no Tailwind, no bundler). Fixed 52-node `contain: strict` `translate3d` row pool running on Chrome Skia Graphite / Dawn / Viz (**0 dropped frames at 240Hz**, `~5 ms` cold boot, Watch `<320px` → Phone → 32" 4K OLED → 10-foot Smart TV).
-- **OLED `#000000` Precision Telemetry Style Guide:** True-black OLED canvas, softened `#E4E7EC` ink, semantic-only kernel truth accents (`pure`, `sorry`, `axiom`, `live`), `0 KB` system monospace + lazy `unicode-range` **JuliaMono v0.63.2** WOFF2 shards covering every Lean 4 / Mathlib Unicode symbol used in `PhysProof`.
-- **Cloudflare Edge Stack (`src/worker.ts`, `wrangler.jsonc`):** Cloudflare **Workers + Static Assets** (`$0` unlimited static edge delivery) + **R2** live corpus storage (`application/x-protobuf` for automatic edge Zstd/Brotli, RFC 9842 `Use-As-Dictionary`, `103 Early Hints` Link headers) + constant-time HMAC-SHA256 `/webhook/github` live sync + pre-wired Phase 2 `/live` Durable Objects WebSocket slot for real-time Antigravity thinking traces and `lake build` streams.
+### Three Rust → WebAssembly Cores
+| Crate | Output Asset | Size (Raw / Brotli-11) | Load Strategy | Role |
+|---|---|---|---|---|
+| `crates/physproof-wasm/` | `public/physproof.wasm` | `1,665 B` / `886 B` | Inlined in `GET /` (1-RTT) | `#![no_std]` SIMD128 ASCII folding, multi-term AND search across all modules in `~10 µs`, in-place Shell sort |
+| `crates/physproof-kernel/` | `public/kernel.wasm` | `543.6 KB` / `140.6 KB` | Lazy Web Worker (`VERIFY KERNEL`) | Unmodified upstream Rust **`nanoda_lib v0.4.33`** independent Lean 4 dependent typechecker (`8 MiB` Wasm stack) verifying `lean4export v3.1.0` NDJSON closures in `<250 ms` on visitor CPUs |
+| `crates/physproof-riscv/` | `public/riscv.wasm` | `8,734 B` / `2,538 B` | Lazy (`#riscv` tab) | `#![no_std]` RISC-V `rv64gc` (RV64I + M + Zicsr + Privileged) emulator with PMP NAPOT checks, Sv39 3-level MMU, and NS16550A UART0 (`0x10000000`) |
 
-## Development & Verification
+### Five Zero-Reload Single-URL Views (`https://physproof.thisness.us/`)
+- **`INDEX` (`1`, `/`)** — Fixed 52-node `contain: strict` `translate3d` virtualized table (0 dropped frames at 240Hz, Watch `<320px` → Phone → 32" 4K OLED → 10-ft TV) backed by zero-copy `PPL2` packed binary (`/physproof.bin`) and lazy `unicode-range` **JuliaMono v0.63.2** WOFF2 math shards.
+- **`GRAPH` (`2` / `G`, `#graph`)** — Lazy-loaded 240Hz WebGPU (`WGSL` + `enable subgroups;` compute/render, automatic WebGL2/2D fallback) visual blueprinter (`public/graph.js`) rendering the `PPLG` import dependency DAG (`/graph.bin`, `47.8 KB`, `1,422` nodes, `3,125` directed internal edges) with click-to-isolate upstream/downstream transitive dependency cones, kernel-verifiable theorem rings, and live `LiveTraceRoom` exploration arcs.
+- **`LIVE` (`3` / `L`, `#live`)** — Real-time WebSocket drawer (`wss://physproof.thisness.us/?ch=live`, SQLite `LiveTraceRoom` DO with WebSocket Hibernation) streaming sanitized Antigravity thinking traces, `lake build` logs, and a live compact Google Colab build-rig HUD + 500ms sparkline.
+- **`TELEMETRY` (`4` / `T`, `#telemetry`)** — Real-time observatory (`wss://physproof.thisness.us/?ch=telemetry`, SQLite `TelemetryHub` DO + `Workers Analytics Engine` 90-day dataset) surfacing:
+  - **Google Colab Build Rig & Lean 4 Compile Telemetry:** Scrubbed GCE/Colab CPU/cache/RAM/disk/kernel/region/ASN/egress specs, live 500ms-sampled CPU/RAM/Disk/Net sparklines, `lake exe cache get` metrics, per-module `-Dprofiler=true` elaboration vs kernel typecheck timing & heartbeats, `#print axioms` output, top 10 profiler hotspots, and Colab CU burn (`builds/latest.json` persisted in R2).
+  - **Cloudflare Edge & Live Browser Viewports:** Live viewport resize telemetry, display Hz, P3/HDR, WebGPU/subgroups/f16 + WebGL2 renderer strings, `Accept-CH` Client Hints, Cloudflare PoP/HTTP3/TLSv1.3, Core Web Vitals, and LoAF counts (zero cookies, zero raw IPs).
+- **`RISC-V` (`5` / `R`, `#riscv`)** — Interactive cockpit (`public/riscv_ui.js`, `/lean-os.json`) running the byte-identical Lean 4 `bv_decide` + Charon/Aeneas + QEMU `virt` verified ROMs from [**mischa-thisness/lean-os**](https://github.com/mischa-thisness/lean-os) (`SUPEROPT` 48 B / 11 cycles vs `BASELINE` 68 B / 16 cycles) with live UART0 `"OK\n"` console, PC-highlighted RV64GC disassembly, 32× 64-bit GPR delta bank, CSR/PMP/Sv39 MMU inspector, and autonomous superoptimization trace.
+- **`VERIFY KERNEL` (`V`, `#verify`)** — Slide-over drawer (`public/kernel_ui.js`, `public/kernel_worker.js`) fetching real `lean4export v3.1.0` proof closures from R2 (`/proofs.json`, `/proof-*.ndjson.gz`) and independently verifying every declaration, proof-term AST size, pretty-printed Lean 4 signature, and axiom closure inside a Web Worker.
+
+## Pure Single-URL Edge Multiplexer (`src/worker.ts`)
+
+Zero sub-pages, zero `/api/*` or `/ws/*` subpaths:
+
+- **`GET /`** — Serves the unified OLED `#000000` app with live R2 metadata, latest build telemetry, and inlined `1,665 B` Rust SIMD128 Wasm baked into `<script id="ppl-boot" type="application/json">` (strict no-`unsafe-inline` CSP), plus `103 Early Hints` for `/physproof.bin` and full `Accept-CH` Client Hints.
+- **`GET /` (`Upgrade: websocket`)** — Multiplexes `wss://physproof.thisness.us/?ch=live` (`LiveTraceRoom` DO) and `?ch=telemetry` (`TelemetryHub` DO).
+- **`POST /`** — Routes passive browser/viewport/GPU telemetry beacons (`Analytics Engine` + `TelemetryHub`), Bearer-authenticated live trace & Colab build ingest (`X-PhysProof-Op: ingest`), and HMAC-SHA256 verified GitHub push webhooks (`X-GitHub-Event` -> `repository_dispatch` via `GITHUB_DISPATCH_TOKEN`) by header.
+- **`PUT /`** — Bearer-authenticated R2 publisher (`X-PhysProof-File`: `physproof.bin`, `meta.json`, `graph.bin`, `proofs/manifest.json`, `proofs/<key>.ndjson.gz`, `riscv/lean-os.json`).
+- **Lazy Binary & Manifest Routes:** `GET /physproof.bin` (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`), `GET /graph.bin`, `GET /proofs.json`, `GET /proof-<key>.ndjson.gz`, `GET /lean-os.json`.
+
+## Development, Streaming & Verification
 
 ```bash
 npm ci
-npm run build:wasm      # Compile Rust no_std SIMD128 -> public/physproof.wasm
-npm run extract         # Re-extract PPL2 binary + meta.json from sibling ../PhysProof
-npm run verify          # Build Wasm + TypeScript check + unit tests + zero-PII scan
-npm run dev             # Run local Cloudflare Worker + Static Assets server
+npm run build:wasm      # Compile all 3 Rust->Wasm crates (physproof.wasm, kernel.wasm, riscv.wasm)
+npm run extract         # Re-extract PPL2 physproof.bin + PPLG graph.bin + meta.json from ../PhysProof
+npm run verify          # Build all Wasm + tsc --noEmit + 7 unit tests + zero-PII privacy_scan.py
+npm run dev             # Local Cloudflare Worker + Static Assets server
+npm run deploy          # Deploy Worker + Static Assets to https://physproof.thisness.us/
 ```
 
-## Live Thought Trace & Lean Build Streaming (Phase 2)
-
-Stream sanitized Antigravity thinking traces and/or live `lake build` output to `https://physproof.thisness.us/live` via the SQLite-backed `LiveTraceRoom` Durable Object (`WebSocket Hibernation API`):
+### Live Colab Profiled Build & Zero-PII Trace Shipping
 
 ```bash
-# Stream a live Lean build command
+# Run a targeted profiled Lean 4 build on Google Colab High-RAM CPU with 500ms rig telemetry + #print axioms
+python scripts/colab_profiled_build.py --session physproof --run-id colab-poc
+
+# Stream any local Lean/shell command live into #live
 python scripts/physproof_streamd.py --cmd "lake build PhysProof.Validation.HeadlineScopeLedger"
 
-# Tail an opted-in Antigravity transcript (strict PLANNER_RESPONSE allowlist + zero-PII scrubber)
+# Tail an opted-in Antigravity transcript (strict PLANNER_RESPONSE allowlist + deterministic zero-PII scrubber)
 python scripts/physproof_streamd.py --transcript <path-to-transcript_full.jsonl>
 ```
 
-## Pure Single-URL Architecture (`https://physproof.thisness.us/`)
+## Sibling Repositories
 
-Everything lives natively inside the single bare-metal app on `/` — zero sub-pages, zero `/api/*` or `/ws/*` subpaths, zero page reloads:
-
-- **`GET /`** — Serves the unified OLED `#000000` 240Hz app (**`INDEX` | `LIVE` | `TELEMETRY`**) with live R2 metadata and the `1,665 B` Rust `#![no_std]` SIMD128 Wasm kernel baked directly into the response (`type="application/json"`, preserving strict no-`unsafe-inline` CSP), plus `103 Early Hints` for `/physproof.bin` and full `Accept-CH` Client Hints.
-- **`GET /` (`Upgrade: websocket`)** — Multiplexed root WebSocket (`wss://physproof.thisness.us/?ch=live` for `LiveTraceRoom` DO thought traces & `lake build`; `?ch=telemetry` for `TelemetryHub` DO live viewports & Cloudflare analytics).
-- **`POST /`** — Routes passive browser/viewport/GPU telemetry beacons (`Workers Analytics Engine` + `TelemetryHub` DO), live trace ingest (`X-PhysProof-Op: ingest`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event`) by header.
-- **`PUT /`** — Bearer-authenticated R2 corpus sync (`X-PhysProof-File`).
-- **`GET /physproof.bin`** — Edge-cached `PPL2` packed binary index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`).
+- [**mischa-thisness/PhysProof**](https://github.com/mischa-thisness/PhysProof) — Pure Lean 4 (`v4.36.0-rc2`) + Mathlib physics/computation formalization (CC0-1.0).
+- [**mischa-thisness/lean-os**](https://github.com/mischa-thisness/lean-os) — Verified RISC-V `rv64gc` bare-metal firmware (`#![no_std]` Rust extracted via Charon + Aeneas, Lean 4 `v4.36.0` `bv_decide` ROM & superoptimization proofs, QEMU `virt` boot, MIT).
 
 ## AI Authorship & Provenance
 
-This repository was designed, benchmarked, and built by **Mischa** (`mischa-thisness`) in direct collaboration with AI coding and research agents (Google Antigravity / Gemini). Every Wasm binary metric, 240Hz Chrome frame profile, Lean corpus count, and CI check is mechanically verified against live toolchains and source files rather than estimated.
+This repository was designed, benchmarked, and built by **Mischa** (`mischa-thisness`) in direct collaboration with AI coding and research agents (Google Antigravity / Gemini). Every Wasm binary size, in-browser `nanoda_lib` typecheck timing, Colab hardware/profiler metric, 240Hz frame profile, RISC-V boot trace, privacy scan, and CI check is mechanically verified against live toolchains and production endpoints rather than estimated.
 
 ## Changelog & License
 
 - Release history: [CHANGELOG.md](CHANGELOG.md)
-- License: [MIT](LICENSE) (bundled Lean math font shards derived from JuliaMono v0.63.2 under SIL Open Font License 1.1)
+- License: [MIT](LICENSE)
+- Third-party attributions:
+  - [`nanoda_lib v0.4.33`](https://github.com/ammkrn/nanoda_lib) (Apache-2.0) — upstream independent Lean 4 kernel compiled into `public/kernel.wasm`.
+  - Bundled Lean math font shards derived from `JuliaMono v0.63.2` under SIL Open Font License 1.1.

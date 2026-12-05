@@ -1,10 +1,10 @@
 {
   "name": "physproof-live",
-  "version": "0.1.0",
+  "version": "0.6.1",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Bare-metal live index & verification observatory for PhysProof (Rust no_std Wasm SIMD128 + 240Hz GPU-composited DOM + Cloudflare Workers/R2).",
+  "description": "Pure single-URL bare-metal observatory for PhysProof & lean-os (Rust Wasm SIMD128 + nanoda_lib Lean 4 kernel + rv64gc emulator + WebGPU DAG + Colab telemetry on Cloudflare Workers/R2).",
   "homepage": "https://physproof.thisness.us",
   "repository": {
     "type": "git",

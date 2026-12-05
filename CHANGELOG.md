@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-05
+
+### Changed
+- **Documentation & Metadata Refresh (`README.md`, `public/llms.txt`, `AGENTS.md`, `package.json`, `wrangler.jsonc`, `src/worker.ts`, `scripts/physproof_streamd.py`):** Documented all three Rust→Wasm cores (`physproof.wasm`, `kernel.wasm` / `nanoda_lib v0.4.33`, `riscv.wasm`), all five single-URL views (`INDEX | GRAPH | LIVE | TELEMETRY | RISC-V` + `VERIFY KERNEL`), Colab profiled build streaming, `mischa-thisness/lean-os` integration, and third-party license attributions (`nanoda_lib` Apache-2.0, `JuliaMono` SIL OFL 1.1).
+- **Dynamic Corpus Count Placeholder (`public/index.html`, `public/app.js`):** Search placeholder now updates dynamically from live R2 metadata (`meta.stats.total_modules`) instead of staying hardcoded at `1,422`.
+
 ## [0.6.0] - 2026-12-05
 
 ### Added

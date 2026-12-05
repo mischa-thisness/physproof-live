@@ -2,14 +2,18 @@
  * PhysProof Live — Pure Single-URL Bare-Metal Cloudflare Worker
  *
  * Entire application lives directly on `https://physproof.thisness.us/`:
- * - GET / (browser)           -> HTML shell with live R2 metadata + inlined 1.6 KB Rust Wasm + live status baked in (1 RTT!)
+ * - GET / (browser)           -> HTML shell with live R2 metadata + latest Colab build + inlined 1.6 KB Rust Wasm (1 RTT!)
  *                                + 103 Early Hints Link preload for `/physproof.bin` + full Accept-CH Client Hints
  * - GET / (Upgrade: websocket)-> Multiplexed root WebSocket (`wss://physproof.thisness.us/?ch=live|telemetry`)
- * - POST / (X-GitHub-Event)   -> Constant-time HMAC-SHA256 verified GitHub push sync
- * - POST / (X-PhysProof-Op)   -> Constant-time Bearer-authenticated live trace ingest -> LiveTraceRoom DO
+ * - POST / (X-GitHub-Event)   -> Constant-time HMAC-SHA256 verified GitHub push sync -> repository_dispatch
+ * - POST / (X-PhysProof-Op)   -> Constant-time Bearer-authenticated live trace & build ingest -> LiveTraceRoom + TelemetryHub + R2
  * - POST / (default JSON)     -> Passive browser/viewport/GPU telemetry -> Workers Analytics Engine + TelemetryHub DO
- * - PUT /                     -> Constant-time Bearer-authenticated R2 corpus publisher (`X-PhysProof-File`)
+ * - PUT /                     -> Constant-time Bearer-authenticated R2 publisher (`X-PhysProof-File`)
  * - GET /physproof.bin        -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
+ * - GET /graph.bin            -> R2 live PPLG GPU-aligned dependency DAG binary
+ * - GET /proofs.json          -> R2 manifest of lean4export v3.1.0 proof closures for nanoda_lib kernel.wasm
+ * - GET /proof-<k>.ndjson.gz  -> R2 gzipped lean4export v3.1.0 proof closure blob
+ * - GET /lean-os.json         -> R2 verified lean-os RV64GC ROMs & superoptimization trace manifest
  */
 
 import { LiveTraceRoom, type IngestBatch } from './live_trace_room';

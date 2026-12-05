@@ -3,7 +3,7 @@
 
 Streams strictly sanitized model thinking traces (from an explicitly selected
 Antigravity transcript_full.jsonl) and/or live `lake build` / `bv_decide` command
-output to https://physproof.thisness.us/api/live/ingest (Cloudflare Durable Object).
+output to https://physproof.thisness.us/ (`POST /` with `X-PhysProof-Op: ingest` -> `LiveTraceRoom` DO).
 
 Security / Privacy Invariants:
 - Strict ALLOWLIST on transcript JSONL: ONLY `PLANNER_RESPONSE` records

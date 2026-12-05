@@ -320,6 +320,9 @@ function populateHeader(edgeInfo) {
   el('stat-loc').textContent = fmtNum(s.total_loc);
   el('stat-decls').textContent = fmtNum(s.total_decls);
   el('stat-vendored').textContent = fmtNum(s.vendored_modules);
+  if (qInput && s.total_modules) {
+    qInput.placeholder = `Filter ${fmtNum(s.total_modules)} modules… (/ or Ctrl+F, multi-term AND)`;
+  }
 
   const optFrag = document.createDocumentFragment();
   const wFrag = document.createDocumentFragment();
