@@ -667,6 +667,7 @@ kbd {
 }
 .rv-right { border-left: 1px solid var(--rule-hi); }
 .rv-uart {
+  flex: 0 0 auto;
   padding: 12px 14px;
   min-height: 62px;
   background: #020806;
@@ -678,10 +679,11 @@ kbd {
   white-space: pre-wrap;
 }
 .rv-disasm {
+  flex: 0 0 auto;
+  height: clamp(240px, 36vh, 360px);
   padding: 6px 10px;
   border-bottom: 1px solid var(--rule);
   font-size: 12px;
-  max-height: 40vh;
   overflow-y: auto;
 }
 .rv-sec-div {
@@ -733,6 +735,7 @@ kbd {
   white-space: nowrap;
 }
 .rv-superopt {
+  flex: 0 0 auto;
   padding: 8px 10px;
   display: flex;
   flex-direction: column;
@@ -755,6 +758,7 @@ kbd {
 }
 .rv-cand-txt { color: var(--ink-2); word-break: break-word; }
 .rv-csrs {
+  flex: 0 0 auto;
   padding: 8px 12px;
   border-bottom: 1px solid var(--rule);
   font-size: 11px;
@@ -834,6 +838,7 @@ kbd {
   color: var(--sorry);
 }
 .rv-theorems {
+  flex: 0 0 auto;
   padding: 6px 12px 8px;
   border-bottom: 1px solid var(--rule);
   display: flex;
@@ -868,6 +873,7 @@ kbd {
 }
 .rv-rom-group .fbtn[hidden] { display: none !important; }
 .rv-regs {
+  flex: 0 0 auto;
   padding: 8px 10px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(215px, 100%), 1fr));

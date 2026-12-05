@@ -262,11 +262,32 @@ function decodePmpEntry(idx, cfg, pmpAddrs) {
 }
 
 export async function mountRiscvCockpit(rootEl) {
-  const fetchManifest = (bust) => {
+  const isStage1Complete = (m) =>
+    Boolean(m && (m.stage ?? 0) >= 1 && m.roms?.isolation_superopt && m.roms?.isolation);
+
+  const fetchManifest = async (bust) => {
     const qs = bust ? `?v=${encodeURIComponent(String(bust))}` : '';
-    return fetch(`/lean-os.json${qs}`)
-      .then((r) => (r.ok ? r : fetch('/data/lean-os.json')))
-      .then((r) => r.json());
+    const fetchJson = async (url) => {
+      try {
+        const r = await fetch(url);
+        return r.ok ? await r.json() : null;
+      } catch (_) {
+        return null;
+      }
+    };
+    const r2 = await fetchJson(`/lean-os.json${qs}`);
+    if (isStage1Complete(r2)) return r2;
+    const bundled = await fetchJson('/data/lean-os.json');
+    if (
+      bundled &&
+      (!r2 ||
+        (r2.stage ?? 0) < (bundled.stage ?? 0) ||
+        (!r2.roms?.isolation_superopt && bundled.roms?.isolation_superopt))
+    ) {
+      return bundled;
+    }
+    if (r2) return r2;
+    throw new Error('Failed to load lean-os.json manifest');
   };
 
   const [wasmBuf, initialManifest] = await Promise.all([
