@@ -53,14 +53,49 @@
     </div>
 
     <div class="hud" id="hud" aria-label="Kernel Telemetry Summary">
-      <div class="hud-cell"><span class="k">MODULES</span><span class="v" id="stat-modules">—</span></div>
-      <div class="hud-cell"><span class="k">PURE</span><span class="v c-pure" id="stat-pure">—</span></div>
-      <div class="hud-cell"><span class="k">SORRY</span><span class="v c-sorry" id="stat-sorry">—</span></div>
-      <div class="hud-cell"><span class="k">AXIOMS</span><span class="v c-ax" id="stat-axioms">—</span></div>
-      <div class="hud-cell hide-watch"><span class="k">LOC</span><span class="v" id="stat-loc">—</span></div>
-      <div class="hud-cell hide-watch"><span class="k">DECLS</span><span class="v" id="stat-decls">—</span></div>
-      <div class="hud-cell hide-sm"><span class="k">VENDORED</span><span class="v" id="stat-vendored">—</span></div>
-      <div class="hud-cell hide-sm"><span class="k">WASM</span><span class="v" id="stat-perf">—</span></div>
+      <div class="hud-cells" id="hud-cells">
+        <button class="hud-cell hud-btn" id="hud-cell-mods" type="button" title="Reset filters and show all project + vendored modules">
+          <span class="k">MODULES</span>
+          <span class="v" id="stat-modules">—</span>
+          <span class="s" id="stat-modules-sub"><span id="stat-vendored">—</span> vendor</span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-cell-pure" type="button" title="Filter to 100% Transitive Kernel Pure modules (zero sorry/axiom anywhere upstream)">
+          <span class="k">KERNEL PURITY</span>
+          <span class="v c-pure" id="stat-pure">—</span>
+          <span class="hud-bar" aria-hidden="true"><i class="hb-pure" id="hb-pure"></i><i class="hb-taint" id="hb-taint"></i></span>
+          <span class="s" id="stat-pure-sub">local / transitive ⊤</span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-cell-sorry" type="button" title="Show Top Leverage Sorrys sorted by downstream blast radius">
+          <span class="k">SORRY &amp; BLAST</span>
+          <span class="v c-sorry" id="stat-sorry">—</span>
+          <span class="s" id="stat-sorry-sub">open proof debt</span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-cell-axioms" type="button" title="Filter to modules declaring custom axioms">
+          <span class="k">AXIOMS &amp; TRUST</span>
+          <span class="v c-ax" id="stat-axioms">—</span>
+          <span class="s" id="stat-axioms-sub">kernel-guarded · !ND</span>
+        </button>
+        <div class="hud-cell hide-watch">
+          <span class="k">THEOREMS &amp; LOC</span>
+          <span class="v" id="stat-decls">—</span>
+          <span class="s"><span id="stat-loc">—</span> LOC</span>
+        </div>
+        <button class="hud-cell hud-btn hide-sm" id="hud-cell-pillars" type="button" title="Filter to permanent PP-XXXX pillar modules">
+          <span class="k">DEPTH &amp; PILLARS</span>
+          <span class="v c-pillar" id="stat-pillars">—</span>
+          <span class="s" id="stat-pillars-sub">max depth · PLAIN docs</span>
+        </button>
+        <div class="hud-cell hud-engine hide-sm">
+          <span class="k">WASM ENGINE</span>
+          <span class="v" id="stat-perf">—</span>
+          <span class="s" id="stat-engine-sub">PPL3 SIMD128</span>
+        </div>
+        <button class="hud-toggle" id="hud-toggle" type="button" aria-expanded="true" title="Collapse telemetry bar to single line">▴</button>
+      </div>
+      <div class="hud-compact" id="hud-compact" hidden>
+        <span class="hud-compact-txt" id="hud-compact-txt">Loading corpus summary…</span>
+        <button class="btn btn-xs" id="hud-expand" type="button" title="Expand Index telemetry bar">▾ STATS</button>
+      </div>
     </div>
 
     <div class="controls" id="index-controls" role="search">
@@ -77,7 +112,7 @@
         <div id="col-preset-group" class="flag-group col-preset-group hide-sm" role="group" aria-label="Index column preset">
           <button class="fbtn active" data-preset="core" type="button" title="Core structural + epistemic columns">CORE</button>
           <button class="fbtn" data-preset="audit" type="button" title="Epistemic audit: theorem ratio, trust, phase, churn, PLAIN/GAP">AUDIT</button>
-          <button class="fbtn" data-preset="live" type="button" title="Live trace touches and Colab Lean 4 profiler timings">LIVE</button>
+          <button class="fbtn fbtn-live-preset" id="col-preset-live" data-preset="live" type="button" title="Live trace touches and Colab Lean 4 profiler timings"><span class="dot" id="col-live-dot"></span><span>LIVE</span><span id="col-live-cnt" class="col-live-cnt" hidden></span></button>
         </div>
         <div id="flag-group" class="flag-group" role="group" aria-label="Composable epistemic filters">
           <button class="fbtn active" data-flag="0" type="button" aria-pressed="true" title="Reset all flag filters">All</button>
@@ -326,11 +361,14 @@
         <canvas id="graph-canvas" class="graph-canvas"></canvas>
         <canvas id="graph-overlay" class="graph-overlay"></canvas>
 
-        <!-- Live Corner Telemetry Mini-HUD -->
-        <aside id="graph-hud" class="graph-hud" aria-label="Live Proof Observatory Telemetry">
-          <div class="ghud-row">
+        <!-- Live Corner Telemetry Mini-HUD & Explanatory Interactive Legend -->
+        <aside id="graph-hud" class="graph-hud" aria-label="Live Proof Observatory Telemetry and Legend">
+          <div class="ghud-row ghud-top">
             <span class="ghud-k"><span class="dot" id="ghud-dot"></span> STREAM</span>
-            <span class="ghud-v" id="ghud-stream">STANDBY</span>
+            <span class="ghud-top-r">
+              <span class="ghud-v" id="ghud-stream">STANDBY</span>
+              <button id="ghud-legend-toggle" class="ghud-xbtn" type="button" aria-expanded="true" title="Toggle graph legend">KEY ▴</button>
+            </span>
           </div>
           <div class="ghud-row ghud-detail">
             <span class="ghud-k">TRANSITIVE PURE</span>
@@ -344,12 +382,16 @@
             <span class="ghud-k">PILLARS / KERNEL</span>
             <span class="ghud-v c-pillar" id="ghud-pillars">—</span>
           </div>
-          <div class="ghud-legend ghud-detail" id="ghud-legend">
-            <span><span class="c-pure">●</span> pure</span>
-            <span><span class="c-sorry">●</span> sorry</span>
-            <span><span class="c-ax">●</span> axiom</span>
-            <span><span class="c-live">●</span> live</span>
-            <span><span class="c-pillar">◆</span> PP-XXXX</span>
+          <div class="ghud-legend-wrap ghud-detail" id="ghud-legend-wrap">
+            <div class="ghud-leg-sec">
+              <span class="ghud-leg-hdr" id="ghud-color-hdr">COLOR · STATUS LENS</span>
+              <div class="ghud-legend" id="ghud-legend"></div>
+            </div>
+            <div class="ghud-leg-sec">
+              <span class="ghud-leg-hdr">SHAPE · ROLE &amp; TRUST <small>(click to isolate)</small></span>
+              <div class="ghud-shapes" id="ghud-shapes"></div>
+            </div>
+            <div class="ghud-leg-foot">Size = LOC mass · Expanding ring = live burst surge (decays)</div>
           </div>
         </aside>
 
@@ -459,17 +501,20 @@
           </div>
           <div id="rv-csrs" class="rv-csrs"></div>
 
+          <div class="tel-sec-hdr">
+            <span>32× 64-BIT GENERAL PURPOSE REGISTERS (x0–x31)</span>
+            <span class="tel-hdr-actions">
+              <span id="rv-reg-delta" class="pill pill-muted">cyan = delta</span>
+              <button id="rv-regs-nz" class="btn btn-xs" type="button" aria-pressed="false" title="Show only non-zero or recently changed registers">NON-ZERO</button>
+            </span>
+          </div>
+          <div id="rv-regs" class="rv-regs"></div>
+
           <div id="rv-theorems-hdr" class="tel-sec-hdr" hidden>
             <span>P=NP-INVARIANT FORMAL SECURITY THEOREMS (0 SORRY · 0 CUSTOM AXIOMS)</span>
             <span class="pill c-pure">LEAN 4 KERNEL</span>
           </div>
           <div id="rv-theorems" class="rv-theorems" hidden></div>
-
-          <div class="tel-sec-hdr">
-            <span>32× 64-BIT GENERAL PURPOSE REGISTERS (x0–x31)</span>
-            <span class="pill pill-muted">cyan = delta</span>
-          </div>
-          <div id="rv-regs" class="rv-regs"></div>
         </aside>
       </div>
     </section>
@@ -511,7 +556,9 @@
                 <canvas id="build-spark-io" class="build-canvas" width="280" height="54"></canvas>
               </div>
             </div>
+            <div id="build-analytics-strip" class="build-analytics-strip"></div>
             <div id="build-spec-grid" class="build-spec-grid"></div>
+            <div id="build-mod-bar" class="build-mod-bar"></div>
             <div class="tel-tbl-wrap build-mod-wrap">
               <table class="tel-tbl">
                 <thead>
@@ -562,15 +609,16 @@
           <div class="tel-cards" id="breakdowns"></div>
 
           <div class="tel-sec-hdr">
-            <span>FOREVER TELEMETRY ARCHIVE (DO SQLite + R2 CRC32 NDJSON · PLUS 90-DAY ANALYTICS ENGINE SQL)</span>
+            <span>FOREVER TELEMETRY ARCHIVE <small>(DO SQLite + R2 CRC32 NDJSON · 90-day Analytics Engine SQL)</small></span>
             <span class="tel-hdr-actions">
               <a class="btn btn-xs" href="/?log=telemetry&amp;format=ndjson" download title="Download complete telemetry event log from day 1">EVENTS NDJSON</a>
               <a class="btn btn-xs" href="/?log=sessions&amp;format=ndjson" download title="Download all sessions ever recorded">SESSIONS NDJSON</a>
               <a class="btn btn-xs" href="/?log=archive" target="_blank" rel="noopener" title="Inspect immutable R2 CRC32 archive manifests">R2 ARCHIVE</a>
               <button id="copy-sql" class="btn btn-xs" type="button">COPY SQL</button>
+              <button id="toggle-sql" class="btn btn-xs" type="button" aria-expanded="false" aria-controls="sql-snippet">SQL ▾</button>
             </span>
           </div>
-          <pre id="sql-snippet" class="tel-sql">SELECT
+          <pre id="sql-snippet" class="tel-sql" hidden>SELECT
   blob3 AS browser,
   blob4 AS os,
   blob6 AS form_factor,

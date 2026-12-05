@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-05
+
+### Added
+- **Collapsible, High-Density Index HUD & Active `LIVE` Preset Pulse (`public/index.html`, `public/app.css`, `public/app.js`, `src/worker.ts`):**
+  - Replaced bare HUD counters with 7 information-dense, click-to-filter SSR cells (including inline transitive-purity progress bar, `tainted · max blast`, `guarded · !ND`, `PP-XXXX · max depth · PLAIN docs`, and `PPL3 SIMD128` footprint) plus a `localStorage`-persisted single-line collapse toggle (`▴` / `▾ STATS`).
+  - Added a live-activity pulsing dot, glow, burst flash, and touched-module badge to the Index `LIVE` column-preset button (`#col-preset-live`) whenever live trace or Colab build events stream.
+- **6-Shape Multi-Dimensional `#graph` Encoding, Interactive Legend, Burst Shockwaves & De-Spiderwebbed `LAYERS` (`crates/physproof-graph/src/lib.rs`, `public/graph.js`, `public/index.html`, `public/app.css`):**
+  - Added 6 anti-aliased SDF node shapes in both WebGPU WGSL and Canvas2D fallback encoding structural/trust role orthogonally to color lenses: `◆ PP-XXXX pillar`, `⬡ Wasm / SoC`, `▲ Sorry / Gap`, `■ Axiom / !ND`, `● Standard`, and `○ Vendored`.
+  - Upgraded `#graph-hud` with a collapsible `KEY ▴/▾` explanatory legend showing active color-lens semantics (`STATUS` / `BLAST` / `HEAT`), live shape counts, and click-to-isolate shape filtering.
+  - Added expanding concentric live-burst shockwave rings (`burstRings`) with smoother afterglow decay and 1-hop neighbor ripples, and upgraded `graph.wasm` `LAYERS` layout with degree-centered swimlane packing + 2-pass neighbor barycenter Y smoothing + softened cross-lane edge alpha.
+- **Live Colab Build Analytics Strip & Module Filter Bar (`public/app.js`, `public/index.html`, `public/app.css`):**
+  - Added a 6-KPI `#build-analytics-strip` computed live even mid-run (compile velocity `mod/min`, CPU `≥80%` saturation, RAM OOM headroom, integrated disk/net MB volume, live estimated CU/USD burn, and multi-run fleet + axiom health), wrapped chip rendering for unclipped `BUILD TARGETS`, arrival `~Δt` deltas for non-`--profile` builds, and `ALL / FAILED / CUSTOM AX / SLOWEST` filter pills.
+  - Collapsed the Forever Telemetry SQL snippet behind a `SQL ▾` toggle by default while keeping 1-click `COPY SQL`.
+- **RISC-V Live Cockpit Reordering (`public/index.html`, `public/riscv_ui.js`, `public/app.css`):**
+  - Moved `32× 64-BIT GENERAL PURPOSE REGISTERS (x0–x31)` directly above `P=NP-INVARIANT FORMAL SECURITY THEOREMS` so live registers sit right beside UART0 and RV64GC disassembly during `STEP`/`AUTO-STEP`, with a live `Δ` / non-zero counter, `NON-ZERO` toggle, and direct `LEAN ↗` source links alongside `VERIFY WASM`.
+
+### Changed
+- **Parallel Live Feeds Polish (`public/app.css`, `public/app.js`):**
+  - Widened `.live-pane.is-parallel` to `min(62vw, 1180px)` so all 3 full-height streams (`PHYSPROOF LEAN`, `LEAN OS // RV64GC`, `SILICON // SOC`) sit side-by-side cleanly, and removed noisy `#seq` prefixes from event row headers while preserving `HH:MM:SS` timestamps and `#seq` hover tooltips/search/exports.
+
+### Fixed
+- **Prevented Browser `stale-while-revalidate=86400` Version Skew (`src/worker.ts`, `public/_headers`):**
+  - Added `ASSET_REV` `?v=` cache-busting on Worker-served `/app.css` and `/app.js` (and bumped edge root cache key to `/__edge_root_v3`) and switched `/*.js` and `/*.css` headers to `max-age=60, must-revalidate` so new HTML tabs (`SILICON`) and 3-column CSS never pair with day-old cached JS/CSS.
+
+## [0.10.2] - 2026-12-05
+
+### Added
+- **Interactive Real SKY130A Physical Silicon `DIE` Renderer (`public/soc_ui.js`, `public/data/soc.json`):**
+  - Raised WebGPU instanced rect capacity (`MAX_GPU_RECTS = 32768`) and added full HiDPI Canvas2D fallback rendering for `PPLS` v1 `/soc-die.bin` so every real placed `sky130_fd_sc_hd` standard cell renders identically across WebGPU and Canvas2D browsers.
+  - Added aspect-ratio-preserving die viewport framing, interactive `1×`–`16×` cursor-anchored wheel zoom, click-drag pan, double-click zoom reset, real-time hover micrometer `(x, y, w×h µm)` + RTL module provenance tooltip, and lens-aware recoloring (`PROOF` module provenance, `FIREWALL` Vault/PMP perimeter, `LANDAUER` sequential/switching heat).
+  - Upgraded the `#soc` Stage-5 Conveyor card and `#soc-block-inspector` to surface real LibreLane SKY130A signoff metrics (`die_w×die_h µm`, area, utilization %, wirelength, WNS/Fmax, Magic DRC, Netgen LVS, GDSII SHA-256, and per-module cell counts) whenever `eda.sky130_librelane` is published.
+
 ## [0.10.1] - 2026-12-05
 
 ### Fixed

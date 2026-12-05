@@ -38,9 +38,12 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
+const ASSET_REV = '0.10.3';
+const ROOT_CACHE_PATH = '/__edge_root_v3';
+
 const EARLY_HINTS_LINK = [
-  '</app.css>; rel=preload; as=style',
-  '</app.js>; rel=preload; as=script; crossorigin=anonymous',
+  `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,
+  `</app.js?v=${ASSET_REV}>; rel=preload; as=script; crossorigin=anonymous`,
   '</physproof.bin>; rel=preload; as=fetch; crossorigin=anonymous',
 ].join(', ');
 
@@ -317,8 +320,16 @@ interface MetaSsrShape {
     total_modules?: number;
     pure_pct?: number;
     trans_pure_pct?: number;
+    trans_pure_modules?: number;
+    tainted_modules?: number;
     total_sorrys?: number;
     total_custom_axioms?: number;
+    guarded_modules?: number;
+    native_decide_modules?: number;
+    pillar_modules?: number;
+    plain_modules?: number;
+    max_depth?: number;
+    max_blast?: number;
     total_loc?: number;
     total_decls?: number;
     total_theorems?: number;
@@ -346,19 +357,48 @@ function ssrInjectHeaderMetrics(html: string, metaRaw: unknown, colo: string, pr
       ? `${fmtCompact(s.total_theorems)}t / ${fmtCompact(s.total_decls ?? 0)}`
       : fmtComma(s.total_decls ?? 0);
   const vendStr = fmtComma(s.vendored_modules ?? 0);
+  const pilStr =
+    typeof s.pillar_modules === 'number'
+      ? `${fmtComma(s.pillar_modules)} PP · L${s.max_depth ?? '—'}`
+      : `L${s.max_depth ?? '—'}`;
+  const pureSub =
+    typeof s.trans_pure_modules === 'number'
+      ? `${fmtComma(s.trans_pure_modules)}/${mods} trans. pure`
+      : 'local / transitive ⊤';
+  const sorrySub =
+    typeof s.tainted_modules === 'number'
+      ? `${fmtComma(s.tainted_modules)} tainted · max ↓${fmtComma(s.max_blast ?? 0)}`
+      : 'open proof debt';
+  const axSub =
+    typeof s.guarded_modules === 'number'
+      ? `${fmtComma(s.guarded_modules)} guarded · ${s.native_decide_modules ?? 0} !ND`
+      : 'kernel-guarded · !ND';
+  const pilSub =
+    typeof s.plain_modules === 'number'
+      ? `${fmtComma(s.plain_modules)} PLAIN docs`
+      : 'max depth · PLAIN docs';
 
   return html
+    .replace('href="/app.css"', `href="/app.css?v=${ASSET_REV}"`)
+    .replace('href="/app.css"', `href="/app.css?v=${ASSET_REV}"`)
+    .replace('href="/app.js"', `href="/app.js?v=${ASSET_REV}"`)
+    .replace('src="/app.js"', `src="/app.js?v=${ASSET_REV}"`)
     .replace('id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">…<', `id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">${sha}<`)
     .replace('id="toolchain" class="pill pill-muted hide-md">lean4<', `id="toolchain" class="pill pill-muted hide-md">${tc}<`)
     .replace('id="mathlib-pin" class="pill pill-muted hide-md">mathlib<', `id="mathlib-pin" class="pill pill-muted hide-md">${ml}<`)
     .replace('id="edge-pill" class="pill pill-muted hide-md">edge<', `id="edge-pill" class="pill pill-muted hide-md">${edgeLbl}<`)
     .replace('id="stat-modules">—<', `id="stat-modules">${mods}<`)
     .replace('id="stat-pure">—<', `id="stat-pure">${pureStr}<`)
+    .replace('id="stat-pure-sub">local / transitive ⊤<', `id="stat-pure-sub">${pureSub}<`)
     .replace('id="stat-sorry">—<', `id="stat-sorry">${sorryStr}<`)
+    .replace('id="stat-sorry-sub">open proof debt<', `id="stat-sorry-sub">${sorrySub}<`)
     .replace('id="stat-axioms">—<', `id="stat-axioms">${axStr}<`)
+    .replace('id="stat-axioms-sub">kernel-guarded · !ND<', `id="stat-axioms-sub">${axSub}<`)
     .replace('id="stat-loc">—<', `id="stat-loc">${locStr}<`)
     .replace('id="stat-decls">—<', `id="stat-decls">${declsStr}<`)
-    .replace('id="stat-vendored">—<', `id="stat-vendored">${vendStr}<`);
+    .replace('id="stat-vendored">—<', `id="stat-vendored">${vendStr}<`)
+    .replace('id="stat-pillars">—<', `id="stat-pillars">${pilStr}<`)
+    .replace('id="stat-pillars-sub">max depth · PLAIN docs<', `id="stat-pillars-sub">${pilSub}<`);
 }
 
 async function handleRootHtml(
@@ -368,7 +408,7 @@ async function handleRootHtml(
 ): Promise<Response> {
   const url = new URL(request.url);
   const bypass = url.searchParams.has('nocache');
-  const cacheUrl = `${url.origin}/__edge_root_v2`;
+  const cacheUrl = `${url.origin}${ROOT_CACHE_PATH}`;
 
   return withEdgeCache(
     cacheUrl,
@@ -1332,7 +1372,7 @@ async function handleSyncUpload(
         customMetadata: { crc32: crc },
       });
     }
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/physproof.bin', '/__edge_root_v2']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/physproof.bin', ROOT_CACHE_PATH]));
     return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, crc32: crc, sha });
   }
 
@@ -1454,7 +1494,7 @@ async function handleSyncUpload(
       .join(' · ');
     ctx.waitUntil(
       Promise.all([
-        purgeEdgeCache(url.origin, ['/soc.json', '/__edge_root_v2']),
+        purgeEdgeCache(url.origin, ['/soc.json', ROOT_CACHE_PATH]),
         env.LIVE_TRACE.getByName('soc')
           .ingest({
             session_id: 'physproof-soc-sync',
@@ -1548,7 +1588,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('head/meta.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/__edge_root_v2']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, [ROOT_CACHE_PATH]));
     return jsonResponse({ ok: true, file: 'meta.json', head_sha: parsed.head_sha });
   }
 

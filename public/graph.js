@@ -7,6 +7,27 @@ const FLAG_PURE = 1;
 const FLAG_SORRY = 2;
 const FLAG_AXIOM = 4;
 const FLAG_VENDOR = 8;
+const FLAG_GUARDED = 64;
+const FLAG_ND = 128;
+const FLAG_PILLAR = 256;
+const FLAG_PERM_GAP = 1024;
+const FLAG_UNSAFE = 2048;
+
+const SHAPE_CIRCLE = 0;  // ● Standard PhysProof module
+const SHAPE_DIAMOND = 1; // ◆ PP-XXXX Pillar milestone
+const SHAPE_HEX = 2;     // ⬡ Wasm nanoda_lib / Silicon RTL verified
+const SHAPE_TRI = 3;     // ▲ Direct Sorry / Open Problem Gap
+const SHAPE_SQUARE = 4;  // ■ Custom Axiom / !ND / Unsafe trust boundary
+const SHAPE_RING = 5;    // ○ Vendored external library
+
+const SHAPE_META = [
+  { id: SHAPE_DIAMOND, sym: '◆', cls: 'c-pillar', label: 'PP-XXXX pillar', title: 'Canonical Stacks-style PP-XXXX landmark module' },
+  { id: SHAPE_HEX, sym: '⬡', cls: 'c-pure', label: 'Wasm / SoC', title: 'Independently verifiable in browser nanoda_lib Wasm kernel or PhysProof-SoC RTL' },
+  { id: SHAPE_TRI, sym: '▲', cls: 'c-sorry', label: 'Sorry / Gap', title: 'Direct sorry or permanent open-problem / formalization gap' },
+  { id: SHAPE_SQUARE, sym: '■', cls: 'c-ax', label: 'Axiom / !ND', title: 'Custom axiom, native_decide (!ND), or unsafe trust boundary' },
+  { id: SHAPE_CIRCLE, sym: '●', cls: '', label: 'Standard', title: 'Standard first-party PhysProof theorem module' },
+  { id: SHAPE_RING, sym: '○', cls: '', label: 'Vendored', title: 'External vendored dependency (QuantumInfo / ClassicalInfo)' },
+];
 
 const LAYOUT_RADIAL = 0;
 const LAYOUT_LAYERS = 1;
@@ -77,9 +98,9 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     n.y = mix(n.y, h.y, lerp_k);
   }
   nodes[i] = n;
-  // Smooth decay of live pulse (.y) and very slow decay of persistent thermal trail (.w)
-  let pulse_decay = pow(0.32, params.dt);
-  let heat_decay = pow(0.992, params.dt);
+  // Smooth decay of live surge pulse (.y) and slow afterglow decay of thermal trail (.w)
+  let pulse_decay = pow(0.46, params.dt);
+  let heat_decay = pow(0.994, params.dt);
   state[i].y = max(0.0, state[i].y * pulse_decay);
   state[i].w = max(0.0, state[i].w * heat_decay);
   if (sg_hits > 0u && i == 0u) { state[0].z = state[0].z; }
@@ -151,8 +172,8 @@ struct VSOut {
 fn bezier_pt(p0: vec2<f32>, p1: vec2<f32>, t: f32, layout_mode: f32) -> vec2<f32> {
   var c = (p0 + p1) * 0.5;
   if (layout_mode > 0.5 && layout_mode < 1.5) {
-    // Topological layers: gentle horizontal S-bend
-    c = vec2<f32>((p0.x + p1.x) * 0.5, p0.y * 0.65 + p1.y * 0.35);
+    // Topological layers: lane-aligned horizontal sweep reduces spider-webbing
+    c = vec2<f32>(p0.x * 0.35 + p1.x * 0.65, p0.y * 0.82 + p1.y * 0.18);
   } else {
     // Radial & Debt gravity: bundle smoothly toward center
     c = c * 0.72;
@@ -185,6 +206,10 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
   let trail_heat = max(state[src_id].w, state[dst_id].w);
 
   var col = vec4<f32>(0.20, 0.28, 0.40, 0.24);
+  if (view.layout_mode > 0.5 && view.layout_mode < 1.5) {
+    let cross_lane = abs(ns.y - nd.y) > 0.22;
+    col.a = select(0.16, 0.08, cross_lane);
+  }
   if (view.lens_mode > 0.5 && view.lens_mode < 1.5) {
     // BLAST lens: highlight sorry/axiom contagion paths
     let sc = epist[src_id].x;
@@ -194,12 +219,15 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
     } else if ((dc == 4.0 || dc == 2.0) && (sc == 2.0 || sc == 4.0)) {
       col = vec4<f32>(0.97, 0.44, 0.44, 0.30);
     } else {
-      col = vec4<f32>(0.12, 0.32, 0.26, 0.15);
+      col = vec4<f32>(0.12, 0.32, 0.26, 0.14);
+    }
+    if (view.layout_mode > 0.5 && view.layout_mode < 1.5 && abs(ns.y - nd.y) > 0.22) {
+      col.a = col.a * 0.55;
     }
   } else if (view.lens_mode > 1.5) {
     // HEAT lens
     let h = max(trail_heat, max(epist[src_id].z, epist[dst_id].z));
-    col = vec4<f32>(0.14 + h * 0.20, 0.20 + h * 0.54, 0.30 + h * 0.67, 0.12 + h * 0.45);
+    col = vec4<f32>(0.14 + h * 0.20, 0.20 + h * 0.54, 0.30 + h * 0.67, 0.10 + h * 0.45);
   }
 
   if (view.has_sel > 0.5) {
@@ -268,7 +296,7 @@ struct VSOut {
 fn bezier_pt(p0: vec2<f32>, p1: vec2<f32>, t: f32, layout_mode: f32) -> vec2<f32> {
   var c = (p0 + p1) * 0.5;
   if (layout_mode > 0.5 && layout_mode < 1.5) {
-    c = vec2<f32>((p0.x + p1.x) * 0.5, p0.y * 0.65 + p1.y * 0.35);
+    c = vec2<f32>(p0.x * 0.35 + p1.x * 0.65, p0.y * 0.82 + p1.y * 0.18);
   } else {
     c = c * 0.72;
   }
@@ -360,6 +388,7 @@ struct VSOut {
   @location(1) col: vec4<f32>,
   @location(2) pulse: f32,
   @location(3) heat: f32,
+  @location(4) shape: f32,
 };
 
 @vertex
@@ -379,6 +408,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let is_focus = (z_bits & 1u) != 0u;
   let is_match = (z_bits & 2u) != 0u;
   let is_pillar = (z_bits & 4u) != 0u;
+  let shape_id = (z_bits >> 3u) & 7u;
   let trail = st.w;
 
   var base_col = vec3<f32>(0.20, 0.83, 0.60);
@@ -421,7 +451,8 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   }
 
   var alpha = 0.92;
-  var r_px = max(2.6, n.radius * r_mult * clamp(sqrt(view.zoom), 0.88, 2.4));
+  let shape_boost = select(1.24, 1.0, shape_id == 0u);
+  var r_px = max(2.8, n.radius * r_mult * shape_boost * clamp(sqrt(view.zoom), 0.88, 2.4));
 
   if (view.has_search > 0.5) {
     if (is_match) {
@@ -471,17 +502,41 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   out.col = vec4<f32>(base_col, alpha);
   out.pulse = live;
   out.heat = trail;
+  out.shape = f32(shape_id);
   return out;
 }
 
 @fragment
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
-  let d = length(in.uv);
+  let sh = u32(in.shape + 0.5);
+  var d: f32 = length(in.uv);
+  var inner_mask: f32 = 1.0;
+
+  if (sh == 1u) {
+    // Diamond (PP-XXXX Pillar)
+    d = (abs(in.uv.x) + abs(in.uv.y)) * 0.98;
+  } else if (sh == 2u) {
+    // Flat-top Hexagon (Wasm / SoC Verified)
+    let p = abs(in.uv);
+    d = max(p.y * 1.12, p.x * 0.96 + p.y * 0.56);
+  } else if (sh == 3u) {
+    // Up-Triangle (Direct Sorry / Open Gap)
+    d = max(-in.uv.y / 0.65, (abs(in.uv.x) * 0.8660254 + in.uv.y * 0.5) / 0.48);
+  } else if (sh == 4u) {
+    // Square (Axiom / !ND / Unsafe trust boundary)
+    d = max(abs(in.uv.x), abs(in.uv.y)) * 1.18;
+  } else if (sh == 5u) {
+    // Hollow Ring (Vendored external library)
+    if (d < 0.40) { discard; }
+    inner_mask = smoothstep(0.40, 0.56, d);
+  }
+
   if (d > 1.0) { discard; }
-  let edge = smoothstep(1.0, 0.68, d);
+  let edge = smoothstep(1.0, 0.72, d) * inner_mask;
+  let rim = select(0.0, smoothstep(0.68, 0.90, d) * 0.35, sh != 0u && sh != 5u);
   let ring = select(0.0, smoothstep(0.56, 0.84, d) * (1.0 - smoothstep(0.84, 1.0, d)), in.pulse > 0.06);
   let halo = select(0.0, (1.0 - d) * 0.35 * in.heat, in.heat > 0.12);
-  let c = mix(in.col.rgb, vec3<f32>(0.65, 0.94, 1.0), clamp(ring * 0.95 + halo, 0.0, 1.0));
+  let c = mix(in.col.rgb, vec3<f32>(0.72, 0.95, 1.0), clamp(ring * 0.95 + halo + rim, 0.0, 1.0));
   return vec4<f32>(c, in.col.a * edge);
 }
 `;
@@ -594,7 +649,11 @@ export async function mountGraphBlueprinter({
   const hudPureEl = el('ghud-pure');
   const hudBlastEl = el('ghud-blast');
   const hudPillarsEl = el('ghud-pillars');
+  const hudColorHdrEl = el('ghud-color-hdr');
   const hudLegendEl = el('ghud-legend');
+  const hudShapesEl = el('ghud-shapes');
+  const hudLegendWrapEl = el('ghud-legend-wrap');
+  const hudLegendToggleBtn = el('ghud-legend-toggle');
   const calloutEl = el('graph-callout');
   const callTagEl = el('gcall-tag');
   const callMetaEl = el('gcall-meta');
@@ -873,11 +932,40 @@ export async function mountGraphBlueprinter({
   const freshTraceAt = new Map(); // seq -> performance.now()
   const FRESH_TRACE_MS = 4200;
 
+  // Compute orthogonal geometric shape dimension (6 shapes) from rich PPL3 flags + tags + proofMap + siliconMap
+  const nodeShapes = new Uint8Array(nodeCount);
+  const shapeCounts = new Uint32Array(6);
+  for (let i = 0; i < nodeCount; i++) {
+    const r = rows[i];
+    const rFlags = r?.flags || 0;
+    const gFlags = nodeFlags[i];
+    const p = r?.path || '';
+    let sh = SHAPE_CIRCLE;
+    if (pillarIds.has(i) || (rFlags & FLAG_PILLAR)) {
+      sh = SHAPE_DIAMOND;
+    } else if ((proofMap && proofMap.has(p)) || (siliconMap && siliconMap.has(p))) {
+      sh = SHAPE_HEX;
+    } else if ((gFlags & FLAG_SORRY) || (rFlags & FLAG_PERM_GAP)) {
+      sh = SHAPE_TRI;
+    } else if ((gFlags & FLAG_AXIOM) || (rFlags & (FLAG_ND | FLAG_UNSAFE))) {
+      sh = SHAPE_SQUARE;
+    } else if (gFlags & FLAG_VENDOR) {
+      sh = SHAPE_RING;
+    }
+    nodeShapes[i] = sh;
+    shapeCounts[sh]++;
+  }
+  let activeShapeFilter = -1; // -1 = all, 0..5 = isolate shape
+
   function refreshFlagBits() {
+    const useShapeIso = activeShapeFilter >= 0 && !searchInput?.value?.trim();
     for (let i = 0; i < nodeCount; i++) {
-      let bits = 0;
+      let bits = (nodeShapes[i] & 7) << 3;
       if (i === selectedId) bits |= 1;
-      if (searchMatchMask[i]) bits |= 2;
+      const isMatch = useShapeIso
+        ? nodeShapes[i] === activeShapeFilter
+        : Boolean(searchMatchMask[i]) && (activeShapeFilter < 0 || nodeShapes[i] === activeShapeFilter);
+      if (isMatch) bits |= 2;
       if (pillarIds.has(i)) bits |= 4;
       stateF32[i * 4 + 2] = bits;
     }
@@ -970,8 +1058,9 @@ export async function mountGraphBlueprinter({
     particlesDirty = true;
   }
 
-  // Live arcs, active comets, topological shockwave ripples, & replay timeline
+  // Live arcs, active comets, topological shockwave ripples, expanding burst rings & replay timeline
   const traceArcs = []; // [{ srcId, dstId, ts, pulseKind }]
+  const burstRings = []; // [{ nodeId, ts, pulseKind, maxR }]
   const rippleQueue = []; // [{ nodeId, fireAt, strength, pulseKind }]
   const traceTimeline = []; // Chronological events resolved to a module node
   const seenSeqs = new Set();
@@ -1160,9 +1249,18 @@ export async function mountGraphBlueprinter({
     }
     lastTraceNode = id;
 
-    // Animated topological shockwave ripple through the cone on LEAN events
+    // Expanding concentric burst shockwave ring (surges outward then fades cleanly)
+    burstRings.push({ nodeId: id, ts: now, pulseKind: pk, maxR: pk === 2 ? 36 : 26 });
+    if (burstRings.length > 48) burstRings.shift();
+
+    // Animated topological shockwave ripple: 3-hop wave on LEAN compile, subtle 1-hop surge on tool/thinking
     if (pk === 2) {
       triggerTopologicalRipple(id, pk, now);
+    } else {
+      const nbrs = [...inAdj[id].slice(0, 12), ...outAdj[id].slice(0, 12)];
+      for (const v of nbrs) {
+        rippleQueue.push({ nodeId: v, fireAt: now + 90, strength: 0.42, pulseKind: pk });
+      }
     }
     if (paintCallout) {
       calloutDismissed = false;
@@ -1660,6 +1758,35 @@ export async function mountGraphBlueprinter({
     }
   }
 
+  function renderShapeLegend() {
+    if (!hudShapesEl) return;
+    const frag = document.createDocumentFragment();
+    for (const sm of SHAPE_META) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ghud-shape-btn' + (activeShapeFilter === sm.id ? ' active' : '');
+      btn.title = `${sm.title} — click to isolate/unisolate`;
+      const glyph = document.createElement('span');
+      glyph.className = `ghud-shape-glyph ${sm.cls}`.trim();
+      glyph.textContent = sm.sym;
+      const lbl = document.createElement('span');
+      lbl.className = 'ghud-shape-lbl';
+      lbl.textContent = sm.label;
+      const cnt = document.createElement('span');
+      cnt.className = 'ghud-shape-cnt';
+      cnt.textContent = String(shapeCounts[sm.id]);
+      btn.append(glyph, lbl, cnt);
+      btn.addEventListener('click', () => {
+        activeShapeFilter = activeShapeFilter === sm.id ? -1 : sm.id;
+        hasSearch = Boolean(searchInput?.value?.trim()) || activeShapeFilter >= 0;
+        refreshFlagBits();
+        renderShapeLegend();
+      });
+      frag.appendChild(btn);
+    }
+    hudShapesEl.replaceChildren(frag);
+  }
+
   function setLens(name) {
     lensMode = name === 'blast' ? LENS_BLAST : name === 'heat' ? LENS_HEAT : LENS_STATUS;
     if (lensGroupEl) {
@@ -1667,40 +1794,65 @@ export async function mountGraphBlueprinter({
         b.classList.toggle('active', b.dataset.lens === name);
       }
     }
+    if (hudColorHdrEl) {
+      hudColorHdrEl.textContent =
+        lensMode === LENS_BLAST
+          ? 'COLOR · BLAST LENS (TRANSITIVE TAINT)'
+          : lensMode === LENS_HEAT
+            ? 'COLOR · HEAT LENS (LIVE & COLAB)'
+            : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
+    }
     if (hudLegendEl) {
       const items =
         lensMode === LENS_BLAST
           ? [
-              ['c-pure', '●', ' 100% pure'],
-              ['c-sorry', '●', ' sorry blast'],
-              ['c-ax', '●', ' axiom blast'],
-              ['c-pillar', '◆', ' PP-XXXX'],
+              ['c-pure', '●', '100% pure', 'zero upstream debt'],
+              ['c-sorry', '●', 'sorry blast', 'root / tainted'],
+              ['c-ax', '●', 'axiom blast', 'custom ax cone'],
+              ['', '●', 'vendored', 'external closure'],
             ]
           : lensMode === LENS_HEAT
             ? [
-                ['c-live', '●', ' live trace'],
-                ['c-sorry', '●', ' hot/Colab'],
-                ['c-pillar', '◆', ' PP-XXXX'],
+                ['c-live', '●', 'live trace', 'active stream'],
+                ['c-sorry', '●', 'hot / Colab', 'heavy compile'],
+                ['c-pure', '●', 'warm recent', 'edited ≤7d'],
+                ['', '●', 'cool / idle', 'unchanged'],
               ]
             : [
-                ['c-pure', '●', ' pure'],
-                ['c-sorry', '●', ' sorry'],
-                ['c-ax', '●', ' axiom'],
-                ['c-live', '●', ' live'],
-                ['c-pillar', '◆', ' PP-XXXX'],
+                ['c-pure', '●', 'pure', '0 local sorry/ax'],
+                ['c-sorry', '●', 'sorry', 'open proof'],
+                ['c-ax', '●', 'axiom', 'custom axiom'],
+                ['c-live', '●', 'live burst', 'active trace'],
               ];
       const frag = document.createDocumentFragment();
-      for (const [cls, sym, txt] of items) {
+      for (const [cls, sym, txt, sub] of items) {
         const sp = document.createElement('span');
+        sp.className = 'ghud-leg-item';
+        sp.title = `${txt}: ${sub}`;
         const dot = document.createElement('span');
         dot.className = cls;
         dot.textContent = sym;
-        sp.append(dot, document.createTextNode(txt));
+        const main = document.createElement('span');
+        main.textContent = txt;
+        const note = document.createElement('span');
+        note.className = 'ghud-leg-sub';
+        note.textContent = sub;
+        sp.append(dot, main, note);
         frag.appendChild(sp);
       }
       hudLegendEl.replaceChildren(frag);
     }
+    renderShapeLegend();
     rebuildParticles();
+  }
+
+  if (hudLegendToggleBtn && hudLegendWrapEl) {
+    hudLegendToggleBtn.addEventListener('click', () => {
+      const nextHidden = !hudLegendWrapEl.hidden;
+      hudLegendWrapEl.hidden = nextHidden;
+      hudLegendToggleBtn.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+      hudLegendToggleBtn.textContent = nextHidden ? 'KEY ▾' : 'KEY ▴';
+    });
   }
 
   function setFollow(enabled) {
@@ -1715,8 +1867,8 @@ export async function mountGraphBlueprinter({
     const q = (searchInput?.value || '').trim().toLowerCase();
     searchMatchMask.fill(0);
     searchMatches = [];
-    hasSearch = q.length > 0;
-    if (hasSearch) {
+    hasSearch = q.length > 0 || activeShapeFilter >= 0;
+    if (q.length > 0) {
       const terms = q.split(/\s+/).filter(Boolean);
       for (let i = 0; i < rows.length && i < nodeCount; i++) {
         const modTags = tagsByModId.get(i);
@@ -2029,13 +2181,47 @@ export async function mountGraphBlueprinter({
     let cx = (x0 + x1) * 0.5;
     let cy = (y0 + y1) * 0.5;
     if (layoutMode === LAYOUT_LAYERS) {
-      cy = y0 * 0.65 + y1 * 0.35;
+      cx = x0 * 0.35 + x1 * 0.65;
+      cy = y0 * 0.82 + y1 * 0.18;
     } else {
       cx *= 0.72;
       cy *= 0.72;
     }
     const u = 1 - t;
     return [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1];
+  }
+
+  function traceNodeShape2d(ctx2d, px, py, r, shapeId) {
+    ctx2d.beginPath();
+    if (shapeId === SHAPE_DIAMOND) {
+      const s = r * 1.24;
+      ctx2d.moveTo(px, py - s);
+      ctx2d.lineTo(px + s, py);
+      ctx2d.lineTo(px, py + s);
+      ctx2d.lineTo(px - s, py);
+      ctx2d.closePath();
+    } else if (shapeId === SHAPE_HEX) {
+      const s = r * 1.18;
+      for (let k = 0; k < 6; k++) {
+        const ang = (Math.PI / 3) * k;
+        const hx = px + Math.cos(ang) * s;
+        const hy = py + Math.sin(ang) * s;
+        if (k === 0) ctx2d.moveTo(hx, hy);
+        else ctx2d.lineTo(hx, hy);
+      }
+      ctx2d.closePath();
+    } else if (shapeId === SHAPE_TRI) {
+      const s = r * 1.28;
+      ctx2d.moveTo(px, py - s);
+      ctx2d.lineTo(px + s * 0.93, py + s * 0.68);
+      ctx2d.lineTo(px - s * 0.93, py + s * 0.68);
+      ctx2d.closePath();
+    } else if (shapeId === SHAPE_SQUARE) {
+      const s = r * 0.98;
+      ctx2d.rect(px - s, py - s, s * 2, s * 2);
+    } else {
+      ctx2d.arc(px, py, r, 0, Math.PI * 2);
+    }
   }
 
   function drawOverlay(w, h, dpr, cssW, cssH, dt) {
@@ -2061,7 +2247,9 @@ export async function mountGraphBlueprinter({
         const y1 = curPos[s * 2 + 1];
         const sc = stateF32[s * 4];
         const dc = stateF32[d * 4];
-        let stroke = 'rgba(48, 66, 92, 0.22)';
+        let stroke = layoutMode === LAYOUT_LAYERS
+          ? (Math.abs(y1 - y0) > 0.22 ? 'rgba(48, 66, 92, 0.08)' : 'rgba(48, 66, 92, 0.16)')
+          : 'rgba(48, 66, 92, 0.22)';
         if (selectedId >= 0) {
           if (sc === 1 && dc === 1) stroke = 'rgba(56, 189, 248, 0.78)';
           else if (sc === 2 && (dc === 2 || dc === 1)) stroke = 'rgba(52, 211, 153, 0.78)';
@@ -2082,7 +2270,7 @@ export async function mountGraphBlueprinter({
         if ((p0x < -40 && p1x < -40) || (p0x > w + 40 && p1x > w + 40) || (p0y < -40 && p1y < -40) || (p0y > h + 40 && p1y > h + 40)) continue;
         let cx = (x0 + x1) * 0.5;
         let cy = (y0 + y1) * 0.5;
-        if (layoutMode === LAYOUT_LAYERS) cy = y0 * 0.65 + y1 * 0.35;
+        if (layoutMode === LAYOUT_LAYERS) { cx = x0 * 0.35 + x1 * 0.65; cy = y0 * 0.82 + y1 * 0.18; }
         else { cx *= 0.72; cy *= 0.72; }
         const [cpx, cpy] = toPx(cx, cy);
         o2d.strokeStyle = stroke;
@@ -2148,9 +2336,11 @@ export async function mountGraphBlueprinter({
         }
 
         let alpha = 0.92;
-        if (hasSearch) alpha = searchMatchMask[i] ? 1 : 0.14;
+        const isMatched = (stateF32[i * 4 + 2] & 2) !== 0;
+        if (hasSearch) alpha = isMatched ? 1 : 0.14;
         if (selectedId >= 0) alpha = i === selectedId ? 1 : cone > 0 ? 0.96 : hasSearch ? alpha : 0.13;
-        const rad = Math.max(2.2, nodeRadii[i] * rMult * Math.min(2.2, Math.max(0.8, Math.sqrt(zoom))) * dpr * 0.65);
+        const sh = nodeShapes[i];
+        const rad = Math.max(2.4, nodeRadii[i] * rMult * (sh === SHAPE_CIRCLE ? 1 : 1.15) * Math.min(2.2, Math.max(0.8, Math.sqrt(zoom))) * dpr * 0.65);
 
         if (trail > 0.12 && alpha > 0.2) {
           o2d.globalAlpha = Math.min(0.42, trail * 0.45);
@@ -2160,10 +2350,19 @@ export async function mountGraphBlueprinter({
           o2d.fill();
         }
         o2d.globalAlpha = alpha;
-        o2d.fillStyle = live > 0.12 ? colorForPulseKind(epistF32[i * 4 + 3], 1) : (i === selectedId || (hasSearch && searchMatchMask[i])) ? '#ffffff' : col;
-        o2d.beginPath();
-        o2d.arc(px, py, rad + live * 4.5 * dpr, 0, Math.PI * 2);
-        o2d.fill();
+        const drawCol = live > 0.12 ? colorForPulseKind(epistF32[i * 4 + 3], 1) : (i === selectedId || (hasSearch && isMatched)) ? '#ffffff' : col;
+        const drawR = rad + live * 4.5 * dpr;
+        if (sh === SHAPE_RING) {
+          o2d.strokeStyle = drawCol;
+          o2d.lineWidth = Math.max(1.4, drawR * 0.38);
+          o2d.beginPath();
+          o2d.arc(px, py, drawR * 0.82, 0, Math.PI * 2);
+          o2d.stroke();
+        } else {
+          o2d.fillStyle = drawCol;
+          traceNodeShape2d(o2d, px, py, drawR, sh);
+          o2d.fill();
+        }
       }
       o2d.globalAlpha = 1;
     }
@@ -2284,6 +2483,27 @@ export async function mountGraphBlueprinter({
       }
     }
 
+    // 3b. Expanding Live Burst Shockwave Rings (surges outward then dissolves cleanly)
+    for (let i = burstRings.length - 1; i >= 0; i--) {
+      const br = burstRings[i];
+      const age = (now - br.ts) / 1000;
+      if (age > 1.65) {
+        burstRings.splice(i, 1);
+        continue;
+      }
+      const p = age / 1.65;
+      const ease = 1 - Math.pow(1 - p, 3);
+      const [bx, by] = toPx(curPos[br.nodeId * 2], curPos[br.nodeId * 2 + 1]);
+      if (bx < -40 || bx > w + 40 || by < -40 || by > h + 40) continue;
+      const ringR = (5 + ease * br.maxR) * dpr;
+      const ringAlpha = Math.max(0, (1 - p) * (1 - p) * 0.88);
+      o2d.strokeStyle = colorForPulseKind(br.pulseKind, +ringAlpha.toFixed(3));
+      o2d.lineWidth = Math.max(1, (2.2 - p * 1.4) * dpr);
+      o2d.beginPath();
+      o2d.arc(bx, by, ringR, 0, Math.PI * 2);
+      o2d.stroke();
+    }
+
     // 4. Special Node Beacons: PP-XXXX Diamond Pillars, nanoda_lib Kernel Rings, Search Reticles
     o2d.lineWidth = 1.4 * dpr;
     for (const pid of pillarIds) {
@@ -2305,9 +2525,8 @@ export async function mountGraphBlueprinter({
         if (id == null) continue;
         const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
         o2d.strokeStyle = '#34d399';
-        o2d.lineWidth = 1.6 * dpr;
-        o2d.beginPath();
-        o2d.arc(px, py, 9 * dpr, 0, Math.PI * 2);
+        o2d.lineWidth = 1.5 * dpr;
+        traceNodeShape2d(o2d, px, py, 8.2 * dpr, SHAPE_HEX);
         o2d.stroke();
       }
     }
@@ -2521,8 +2740,8 @@ export async function mountGraphBlueprinter({
       }
     }
     if (!gpuCtx) {
-      const pulseDecay = Math.pow(0.32, dt);
-      const heatDecay = Math.pow(0.992, dt);
+      const pulseDecay = Math.pow(0.46, dt);
+      const heatDecay = Math.pow(0.994, dt);
       for (let i = 0; i < nodeCount; i++) {
         stateF32[i * 4 + 1] *= pulseDecay;
         stateF32[i * 4 + 3] *= heatDecay;
@@ -2618,8 +2837,8 @@ export async function mountGraphBlueprinter({
 
     // Throttle Canvas2D text-measurement overlay to 30Hz when WebGPU is active & camera is static
     // (immediate redraw on pan/zoom/hover/selection/layout-morph -> zero 240Hz measureText LoAFs!)
-    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${w}x${h}`;
-    const overlayDirty = !gpuCtx || layoutMoving || dragging || camTarget !== null || camKey !== lastCamKey;
+    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${activeShapeFilter}|${w}x${h}`;
+    const overlayDirty = !gpuCtx || layoutMoving || dragging || camTarget !== null || burstRings.length > 0 || camKey !== lastCamKey;
     if (overlayDirty || ts - lastOverlayTs >= 33) {
       drawOverlay(w, h, dpr, cssW, cssH, dt);
       lastOverlayTs = ts;
@@ -2789,6 +3008,7 @@ export async function mountGraphBlueprinter({
     zoom = initCam.zoom;
   }
   refreshFlagBits();
+  setLens('status');
   rebuildParticles();
   updateInspector(-1, null);
   syncScrubberUi();
@@ -2847,9 +3067,13 @@ export async function mountGraphBlueprinter({
       zoom = def.zoom;
       camTarget = null;
       selectedId = -1;
+      activeShapeFilter = -1;
+      renderShapeLegend();
       if (searchInput && searchInput.value) {
         searchInput.value = '';
         runGraphSearch(false);
+      } else {
+        hasSearch = false;
       }
       computeCone(-1);
       updateInspector(-1, null);

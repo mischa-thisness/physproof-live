@@ -376,10 +376,13 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   const uartHexEl = rootEl.querySelector('#rv-uart-hex');
   const disasmEl = rootEl.querySelector('#rv-disasm');
   const regsEl = rootEl.querySelector('#rv-regs');
+  const regDeltaEl = rootEl.querySelector('#rv-reg-delta');
+  const regsNzBtn = rootEl.querySelector('#rv-regs-nz');
   const csrsEl = rootEl.querySelector('#rv-csrs');
   const theoremsHdr = rootEl.querySelector('#rv-theorems-hdr');
   const theoremsEl = rootEl.querySelector('#rv-theorems');
   const superoptEl = rootEl.querySelector('#rv-superopt');
+  let regsNonZeroOnly = false;
 
   function defaultRomKey() {
     for (const k of [
@@ -685,22 +688,34 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       }
     }
 
-    // 32x 64-bit GPR bank
+    // 32x 64-bit GPR bank (positioned directly beside live disassembly)
     const rFrag = document.createDocumentFragment();
+    let changedCnt = 0;
+    let nonZeroCnt = 0;
     for (let i = 0; i < 32; i++) {
       const changed = highlightDelta && s.regs[i] !== prevRegs[i];
+      const nz = s.regs[i] !== 0n;
+      if (changed) changedCnt++;
+      if (nz) nonZeroCnt++;
+      const hideZero = regsNonZeroOnly && !nz && !changed;
       const cell = document.createElement('div');
-      cell.className = changed ? 'rv-reg changed' : 'rv-reg';
+      cell.className = 'rv-reg' + (changed ? ' changed' : '') + (hideZero ? ' is-hidden' : '');
       const k = document.createElement('span');
       k.className = 'rv-rk';
       k.textContent = `x${i}/${ABI_NAMES[i]}`;
       const v = document.createElement('span');
-      v.className = s.regs[i] !== 0n ? 'rv-rv nz' : 'rv-rv';
+      v.className = nz ? 'rv-rv nz' : 'rv-rv';
       v.textContent = hex64(s.regs[i]);
       cell.append(k, v);
       rFrag.appendChild(cell);
     }
     regsEl.replaceChildren(rFrag);
+    if (regDeltaEl) {
+      regDeltaEl.textContent = changedCnt > 0
+        ? `${changedCnt} Δ · ${nonZeroCnt}/32 non-zero`
+        : `${nonZeroCnt}/32 non-zero · cyan = delta`;
+      regDeltaEl.className = changedCnt > 0 ? 'pill c-live' : 'pill pill-muted';
+    }
 
     // CSR + 8-Entry Locked PMP + Trap Vector + Sv39 MMU inspector
     const satpMode = Number(s.satp >> 60n);
@@ -861,6 +876,16 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       sorryB.textContent = `${th.sorrys ?? 0} sorry · ${axCount ? `${axCount} std ax` : '0 ax'}`;
       badges.append(pnpB, sorryB);
 
+      if (th.module) {
+        const srcA = document.createElement('a');
+        srcA.className = 'rv-thm-link';
+        srcA.href = `https://github.com/mischa-thisness/lean-os/blob/main/${th.module.replace(/\./g, '/')}.lean`;
+        srcA.target = '_blank';
+        srcA.rel = 'noopener';
+        srcA.textContent = 'LEAN ↗';
+        srcA.title = `Inspect ${th.module}.lean source on GitHub`;
+        badges.appendChild(srcA);
+      }
       if (th.proof_key && onVerifyProof) {
         const vBtn = document.createElement('button');
         vBtn.type = 'button';
@@ -1091,6 +1116,14 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
   });
   btnReset.addEventListener('click', () => loadRom(activeRomKey));
+  if (regsNzBtn) {
+    regsNzBtn.addEventListener('click', () => {
+      regsNonZeroOnly = !regsNonZeroOnly;
+      regsNzBtn.setAttribute('aria-pressed', regsNonZeroOnly ? 'true' : 'false');
+      regsNzBtn.classList.toggle('active', regsNonZeroOnly);
+      render(false);
+    });
+  }
 
   async function reloadManifest(bust = Date.now()) {
     try {

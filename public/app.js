@@ -84,6 +84,13 @@ const areaSelect = el('area-select');
 const sortSelect = el('sort-select');
 const auditPresetSelect = el('audit-preset-select');
 const colPresetGroupEl = el('col-preset-group');
+const colPresetLiveBtn = el('col-preset-live');
+const colLiveDotEl = el('col-live-dot');
+const colLiveCntEl = el('col-live-cnt');
+const hudToggleBtn = el('hud-toggle');
+const hudExpandBtn = el('hud-expand');
+const hudCompactEl = el('hud-compact');
+const hudCompactTxtEl = el('hud-compact-txt');
 const flagGroupEl = el('flag-group');
 const moreFiltersBtn = el('more-filters-btn');
 const moreFiltersPop = el('more-filters-pop');
@@ -190,9 +197,13 @@ const selfVpEl = el('self-vp');
 const telWsStateEl = el('tel-ws-state');
 const buildRunSelectEl = el('build-run-select');
 const buildRunBadgeEl = el('build-run-badge');
+const buildAnalyticsStripEl = el('build-analytics-strip');
 const buildSpecGridEl = el('build-spec-grid');
+const buildModBarEl = el('build-mod-bar');
 const buildModulesBodyEl = el('build-modules-body');
 const buildProfilerTopEl = el('build-profiler-top');
+let buildModFilter = 'all'; // 'all' | 'failed' | 'custom_ax' | 'slowest'
+let currentRenderedBuild = null;
 const buildSparkCpuEl = el('build-spark-cpu');
 const buildSparkRamEl = el('build-spark-ram');
 const buildSparkIoEl = el('build-spark-io');
@@ -1156,18 +1167,71 @@ function populateHeader(edgeInfo) {
   }
 
   el('stat-modules').textContent = fmtNum(s.project_modules);
+  const modSub = el('stat-modules-sub');
+  if (modSub) {
+    modSub.replaceChildren(
+      document.createTextNode(`${s.areas || meta.areas?.length || 0} areas · `),
+      (() => {
+        const sp = document.createElement('span');
+        sp.id = 'stat-vendored';
+        sp.textContent = fmtNum(s.vendored_modules);
+        return sp;
+      })(),
+      document.createTextNode(' vendor')
+    );
+  }
   el('stat-pure').textContent = s.trans_pure_pct != null
     ? `${Number(s.pure_pct).toFixed(1)}% / ${Number(s.trans_pure_pct).toFixed(1)}%⊤`
     : `${s.pure_pct}%`;
   el('stat-pure').title = s.trans_pure_modules != null
     ? `Local pure: ${s.pure_project_modules}/${s.project_modules} (${s.pure_pct}%) | 100% Transitive pure: ${s.trans_pure_modules}/${s.project_modules} (${s.trans_pure_pct}%)`
     : '';
+  const hbPure = el('hb-pure');
+  const hbTaint = el('hb-taint');
+  const tpPct = s.trans_pure_pct != null ? Math.max(0, Math.min(100, Number(s.trans_pure_pct))) : Number(s.pure_pct || 0);
+  if (hbPure) hbPure.style.width = `${tpPct.toFixed(1)}%`;
+  if (hbTaint) hbTaint.style.width = `${Math.max(0, 100 - tpPct).toFixed(1)}%`;
+  const pureSub = el('stat-pure-sub');
+  if (pureSub && s.trans_pure_modules != null) {
+    pureSub.textContent = `${fmtNum(s.trans_pure_modules)}/${fmtNum(s.project_modules)} trans. pure`;
+  }
   el('stat-sorry').textContent = fmtNum(s.total_sorrys);
+  const sorrySub = el('stat-sorry-sub');
+  if (sorrySub) {
+    const bits = [];
+    if (s.tainted_modules != null) bits.push(`${fmtNum(s.tainted_modules)} tainted`);
+    if (s.max_blast != null) bits.push(`max ↓${fmtNum(s.max_blast)}`);
+    sorrySub.textContent = bits.join(' · ') || 'open proof debt';
+  }
   el('stat-axioms').textContent = fmtNum(s.total_custom_axioms);
+  const axSub = el('stat-axioms-sub');
+  if (axSub) {
+    const bits = [];
+    if (s.guarded_modules != null) bits.push(`${fmtNum(s.guarded_modules)} guarded`);
+    if (s.native_decide_modules != null) bits.push(`${s.native_decide_modules} !ND`);
+    axSub.textContent = bits.join(' · ') || 'trust surface';
+  }
   el('stat-loc').textContent = fmtNum(s.total_loc);
   el('stat-decls').textContent = s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_decls)}` : fmtNum(s.total_decls);
   el('stat-decls').title = s.total_theorems != null ? `${fmtNum(s.total_theorems)} theorems+lemmas / ${fmtNum(s.total_decls)} total declarations` : '';
-  el('stat-vendored').textContent = fmtNum(s.vendored_modules);
+  const pilEl = el('stat-pillars');
+  if (pilEl) {
+    pilEl.textContent = s.pillar_modules != null ? `${fmtNum(s.pillar_modules)} PP · L${s.max_depth ?? '—'}` : `L${s.max_depth ?? '—'}`;
+  }
+  const pilSub = el('stat-pillars-sub');
+  if (pilSub) {
+    pilSub.textContent = s.plain_modules != null ? `${fmtNum(s.plain_modules)} PLAIN docs · ${s.areas || 20} areas` : 'PP-XXXX pillars';
+  }
+  const engSub = el('stat-engine-sub');
+  if (engSub && meta?.bin_bytes) {
+    engSub.textContent = `PPL3 SIMD128 · ${(meta.bin_bytes / 1024).toFixed(0)} KB`;
+  }
+  if (hudCompactTxtEl) {
+    const pureBrief = s.trans_pure_pct != null ? `${Number(s.pure_pct).toFixed(1)}% / ${Number(s.trans_pure_pct).toFixed(1)}%⊤ pure` : `${s.pure_pct}% pure`;
+    const declBrief = s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_loc)} LOC` : `${fmtCompactNum(s.total_loc)} LOC`;
+    const ppBrief = s.pillar_modules != null ? ` · ${s.pillar_modules} PP · L${s.max_depth ?? ''}` : '';
+    hudCompactTxtEl.textContent = `${fmtNum(s.project_modules)} mod (+${s.vendored_modules}v) · ${pureBrief} · ${s.total_sorrys} sorry (↓${s.max_blast ?? 0}) · ${s.total_custom_axioms} ax · ${declBrief}${ppBrief}`;
+  }
   if (qInput && s.total_modules) {
     qInput.placeholder = `Filter ${fmtNum(s.total_modules)} modules… (PP-0001, is:nd, phase:10, depth:>20)`;
   }
@@ -1218,7 +1282,8 @@ function renderTraceEventNode(ev, room) {
   tag.textContent = (ev.kind || 'status').toUpperCase();
 
   const ts = document.createElement('span');
-  ts.textContent = `#${ev.seq} ${fmtClock(ev.ts || Date.now())}`;
+  ts.textContent = fmtClock(ev.ts || Date.now());
+  if (ev.seq) ts.title = `Event #${ev.seq} · ${new Date(ev.ts || Date.now()).toISOString()}`;
 
   hdr.append(tag, ts);
 
@@ -1952,6 +2017,7 @@ const mainLiveRoom = createLiveRoomChannel('main', {
     if (graphController?.ingestTraceEvents) {
       graphController.ingestTraceEvents(events, kind === 'backfill' ? 'hello' : kind, mainLiveRoom.ch.session);
     }
+    if (touchedIndex && kind === 'batch') pulseIndexLivePreset();
     if (touchedIndex && currentMode === 'index' && rows.length) {
       if (liveOnlyFilter || sortMode === 13) runSearch(false);
       else renderPool(true);
@@ -2022,6 +2088,44 @@ function syncCombinedRate() {
   liveRateEl.textContent = `${totalRate} ev/s · main #${mainLiveRoom.ch.seq} · lean-os #${leanOsLiveRoom.ch.seq} · soc #${socLiveRoom.ch.seq}`;
 }
 
+let colLiveBurstTimer = null;
+function pulseIndexLivePreset() {
+  syncIndexLivePresetChrome();
+  if (!colPresetLiveBtn) return;
+  colPresetLiveBtn.classList.remove('is-live-burst');
+  void colPresetLiveBtn.offsetWidth;
+  colPresetLiveBtn.classList.add('is-live-burst');
+  if (colLiveBurstTimer) clearTimeout(colLiveBurstTimer);
+  colLiveBurstTimer = setTimeout(() => {
+    colPresetLiveBtn.classList.remove('is-live-burst');
+    colLiveBurstTimer = null;
+  }, 700);
+}
+
+function syncIndexLivePresetChrome() {
+  const mainOn = Boolean(mainLiveRoom.ch.session?.active);
+  const buildRunning = latestBuild?.status === 'running';
+  const liveHot = mainOn || buildRunning;
+  const touchedCount = new Set([...liveTracesByMod.keys(), ...colabByMod.keys()]).size;
+  if (colPresetLiveBtn) {
+    colPresetLiveBtn.classList.toggle('is-live-active', liveHot);
+    colPresetLiveBtn.title = liveHot
+      ? `LIVE activity streaming (${touchedCount} touched modules) — click for live trace & Colab profiler columns`
+      : 'Live trace touches and Colab Lean 4 profiler timings';
+  }
+  if (colLiveDotEl) {
+    colLiveDotEl.className = liveHot ? 'dot streaming' : touchedCount > 0 ? 'dot online' : 'dot';
+  }
+  if (colLiveCntEl) {
+    if (liveHot && touchedCount > 0) {
+      colLiveCntEl.textContent = String(touchedCount);
+      colLiveCntEl.hidden = false;
+    } else {
+      colLiveCntEl.hidden = true;
+    }
+  }
+}
+
 function syncCombinedLiveChrome() {
   const mainOn = Boolean(mainLiveRoom.ch.session?.active);
   const loOn = Boolean(leanOsLiveRoom.ch.session?.active);
@@ -2044,6 +2148,7 @@ function syncCombinedLiveChrome() {
   if (socLiveDotEl) socLiveDotEl.className = socOn ? 'dot streaming' : 'dot online';
   if (rvLiveDotEl) rvLiveDotEl.className = loOn ? 'dot streaming' : anyOn ? 'dot online' : 'dot';
   if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE ●' : 'LIVE FEED';
+  syncIndexLivePresetChrome();
   if (graphController?.updateStreamSession && mainLiveRoom.ch.session) {
     graphController.updateStreamSession(mainLiveRoom.ch.session);
   }
@@ -2186,22 +2291,266 @@ function syncBuildRunSelector(build) {
   buildRunSelectEl.replaceChildren(frag);
 }
 
+function fmtDurationS(sec) {
+  if (!Number.isFinite(sec) || sec <= 0) return '—';
+  if (sec < 60) return `${sec.toFixed(1)}s`;
+  const m = Math.floor(sec / 60);
+  const s = Math.round(sec % 60);
+  if (m < 60) return `${m}m ${String(s).padStart(2, '0')}s`;
+  const h = Math.floor(m / 60);
+  return `${h}h ${String(m % 60).padStart(2, '0')}m`;
+}
+
+function renderBuildModulesTable(build, fromHistorySelect = false) {
+  if (!buildModulesBodyEl || !build) return;
+  const rawMods = Array.isArray(build.modules) ? build.modules : [];
+  const isRunning = build.status === 'running';
+  const stdAxioms = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+
+  // Compute chronological inter-module arrival delta (~dt) for non-profiled live lake builds
+  const chrono = rawMods
+    .map((m, idx) => ({ m, idx }))
+    .sort((a, b) => (a.m.ts || 0) - (b.m.ts || 0) || (a.m.id || 0) - (b.m.id || 0) || a.idx - b.idx);
+  const estDeltaByIdx = new Map();
+  let prevTs = build.started_at || 0;
+  for (const item of chrono) {
+    const ts = item.m.ts || 0;
+    if (!item.m.elapsed_ms && ts > 0 && prevTs > 0 && ts >= prevTs) {
+      estDeltaByIdx.set(item.idx, Math.min(600000, ts - prevTs));
+    }
+    if (ts > 0) prevTs = ts;
+  }
+
+  let okCnt = 0;
+  let failCnt = 0;
+  let customAxCnt = 0;
+  let profiledCnt = 0;
+  for (const m of rawMods) {
+    if (m.status === 'failed') failCnt++;
+    else okCnt++;
+    if (m.elapsed_ms > 0 || m.elab_ms > 0) profiledCnt++;
+    const axList = Array.isArray(m.axioms) ? m.axioms : [];
+    if (axList.some((a) => !stdAxioms.has(a))) customAxCnt++;
+  }
+
+  // Filter pills bar above module table
+  if (buildModBarEl) {
+    const bFrag = document.createDocumentFragment();
+    const pills = document.createElement('div');
+    pills.className = 'build-mod-pills';
+    const defs = [
+      ['all', `ALL (${rawMods.length})`],
+      ['failed', `FAILED (${failCnt})`],
+      ['custom_ax', `CUSTOM AX (${customAxCnt})`],
+      ['slowest', profiledCnt ? 'SLOWEST (PROFILER)' : 'SLOWEST (ΔT)'],
+    ];
+    for (const [key, lbl] of defs) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-xs' + (buildModFilter === key ? ' active' : '');
+      b.textContent = lbl;
+      b.addEventListener('click', () => {
+        buildModFilter = key;
+        renderBuildModulesTable(currentRenderedBuild || build, true);
+      });
+      pills.appendChild(b);
+    }
+    const summarySpan = document.createElement('span');
+    summarySpan.textContent = profiledCnt
+      ? `${okCnt} ok · ${failCnt} failed · ${profiledCnt} profiled`
+      : `${okCnt} ok · ${failCnt} failed · showing arrival ~Δt (pass --profile for Lean elab/kernel breakdown)`;
+    bFrag.append(pills, summarySpan);
+    buildModBarEl.replaceChildren(bFrag);
+  }
+
+  let decorated = rawMods.map((m, idx) => ({
+    m,
+    idx,
+    estMs: estDeltaByIdx.get(idx) || 0,
+    hasCustomAx: Array.isArray(m.axioms) && m.axioms.some((a) => !stdAxioms.has(a)),
+  }));
+
+  if (buildModFilter === 'failed') {
+    decorated = decorated.filter((x) => x.m.status === 'failed');
+  } else if (buildModFilter === 'custom_ax') {
+    decorated = decorated.filter((x) => x.hasCustomAx);
+  }
+
+  if (buildModFilter === 'slowest') {
+    decorated.sort(
+      (a, b) =>
+        (b.m.elapsed_ms || b.estMs) - (a.m.elapsed_ms || a.estMs) ||
+        (b.m.ts || b.m.id || 0) - (a.m.ts || a.m.id || 0)
+    );
+  } else {
+    decorated.sort((a, b) => (b.m.ts || b.m.id || 0) - (a.m.ts || a.m.id || 0) || b.idx - a.idx);
+  }
+
+  const runKey = build.run_id || 'current';
+  const isSameRun = !fromHistorySelect && seenBuildRunId === runKey;
+  if (!isSameRun && !fromHistorySelect) {
+    seenBuildRunId = runKey;
+    seenBuildModKeys.clear();
+    buildModFreshAt.clear();
+  }
+  const nowMs = performance.now();
+  if (!fromHistorySelect) {
+    for (const { m } of decorated) {
+      const mk = `${runKey}:${m.module}`;
+      const sig = `${m.status || 'ok'}:${m.elapsed_ms || 0}:${m.ts || m.id || 0}`;
+      const prevSig = seenBuildModKeys.get(mk);
+      if (isSameRun && prevSig !== sig) {
+        buildModFreshAt.set(mk, nowMs);
+      }
+      seenBuildModKeys.set(mk, sig);
+    }
+    if (!isSameRun && isRunning && decorated.length) {
+      buildModFreshAt.set(`${runKey}:${decorated[0].m.module}`, nowMs - 650);
+    }
+  }
+
+  const mFrag = document.createDocumentFragment();
+  if (!decorated.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 8;
+    td.textContent = rawMods.length
+      ? `No modules match filter "${buildModFilter}".`
+      : 'No compiled module telemetry recorded yet.';
+    tr.appendChild(td);
+    mFrag.appendChild(tr);
+  } else {
+    for (const { m, estMs, hasCustomAx } of decorated) {
+      const tr = document.createElement('tr');
+      const mk = `${runKey}:${m.module}`;
+      if (applyFreshGlow(tr, buildModFreshAt, mk, 'tr-fresh')) {
+        if (m.status === 'ok') tr.classList.add('tr-fresh-pure');
+        else if (m.status === 'failed') tr.classList.add('tr-fresh-ax');
+      }
+      const tdMod = document.createElement('td');
+      tdMod.textContent = m.module;
+      tdMod.title = m.ts ? `${m.module} · completed ${fmtClock(m.ts)}` : m.module;
+      const tdPh = document.createElement('td');
+      tdPh.textContent = m.ts
+        ? `${(m.phase || 'compile').toUpperCase()} · ${fmtClock(m.ts)}`
+        : (m.phase || 'compile').toUpperCase();
+      const tdWall = document.createElement('td');
+      tdWall.className = 'num';
+      if (m.elapsed_ms) {
+        tdWall.textContent = `${(m.elapsed_ms / 1000).toFixed(2)}s`;
+      } else if (estMs > 0) {
+        tdWall.textContent = `~${estMs >= 1000 ? `${(estMs / 1000).toFixed(1)}s` : `${Math.round(estMs)}ms`}`;
+        tdWall.title = 'Arrival delta from previous module completion';
+        tdWall.style.color = 'var(--ink-2)';
+      } else {
+        tdWall.textContent = '—';
+      }
+      const tdElab = document.createElement('td');
+      tdElab.className = 'num';
+      tdElab.textContent = m.elab_ms ? `${m.elab_ms.toFixed(0)}ms` : '—';
+      const tdKern = document.createElement('td');
+      tdKern.className = 'num c-pure';
+      tdKern.textContent = m.kernel_ms ? `${m.kernel_ms.toFixed(0)}ms` : '—';
+      const tdHb = document.createElement('td');
+      tdHb.className = 'num';
+      tdHb.textContent = m.heartbeats ? fmtNum(m.heartbeats) : '—';
+      const tdAx = document.createElement('td');
+      const axList = Array.isArray(m.axioms) ? m.axioms : [];
+      tdAx.className = axList.length ? (hasCustomAx ? 'ax-custom' : 'ax-ok') : '';
+      tdAx.textContent = axList.length ? axList.join(', ') : 'standard/none';
+      tdAx.title = tdAx.textContent;
+      const tdSt = document.createElement('td');
+      tdSt.className = m.status === 'ok' ? 'c-pure' : m.status === 'failed' ? 'c-ax' : 'c-live';
+      tdSt.textContent = (m.status || 'ok').toUpperCase();
+      tr.append(tdMod, tdPh, tdWall, tdElab, tdKern, tdHb, tdAx, tdSt);
+      mFrag.appendChild(tr);
+    }
+  }
+  buildModulesBodyEl.replaceChildren(mFrag);
+}
+
 function renderBuildTelemetry(build, fromHistorySelect = false) {
   if (!build) return;
   if (!fromHistorySelect) {
     latestBuild = build;
+    syncIndexLivePresetChrome();
     if (selectedBuildRunId && selectedBuildRunId !== build.run_id) {
       syncBuildRunSelector(build);
       renderCompactRigStrip(build, mainRigEls, 'COLAB');
       return;
     }
   }
+  currentRenderedBuild = build;
   syncBuildRunSelector(build);
   const h = build.host || {};
   const sm = build.summary || {};
   const samples = Array.isArray(build.samples) ? build.samples : [];
+  const mods = Array.isArray(build.modules) ? build.modules : [];
+  const runs = Array.isArray(build.recent_runs) ? build.recent_runs : [];
   const last = samples.length ? samples[samples.length - 1] : null;
+  const first = samples.length ? samples[0] : null;
   const isRunning = build.status === 'running';
+
+  // Compute live derived build analytics from samples + modules + timestamps (works even mid-run before summary settles!)
+  const startMs = build.started_at || (first?.ts || 0);
+  const endMs = build.finished_at || build.updated_at || (last?.ts || 0);
+  const derivedElapsedS = sm.elapsed_s
+    ? Number(sm.elapsed_s)
+    : startMs && endMs && endMs >= startMs
+      ? (endMs - startMs) / 1000
+      : samples.length
+        ? samples.length * 0.5
+        : 0;
+  const cuPerHr = Number(sm.cu_per_hr || h.cu_per_hr || 0.26);
+  const estCu = sm.cu_consumed != null ? Number(sm.cu_consumed) : (derivedElapsedS / 3600) * cuPerHr;
+  const estUsd = sm.usd_consumed != null ? Number(sm.usd_consumed) : estCu * 0.1;
+
+  let avgCpu = 0;
+  let peakCpu = 0;
+  let satSamples = 0;
+  let avgRam = 0;
+  let peakRam = 0;
+  let peakLoad = 0;
+  let peakDiskR = 0;
+  let peakDiskW = 0;
+  let peakNetRx = 0;
+  let peakNetTx = 0;
+  let totalDiskMb = 0;
+  let totalNetMb = 0;
+  const ramCap = last?.ram_total_gb || h.ram_total_gb || 51;
+
+  if (samples.length) {
+    let sumCpu = 0;
+    let sumRam = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const s = samples[i];
+      const dtS = i > 0 && s.ts && samples[i - 1].ts ? Math.min(5, Math.max(0.1, (s.ts - samples[i - 1].ts) / 1000)) : 0.5;
+      sumCpu += s.cpu_pct || 0;
+      if ((s.cpu_pct || 0) > peakCpu) peakCpu = s.cpu_pct || 0;
+      if ((s.cpu_pct || 0) >= 80) satSamples++;
+      sumRam += s.ram_used_gb || 0;
+      if ((s.ram_used_gb || 0) > peakRam) peakRam = s.ram_used_gb || 0;
+      if ((s.load1 || 0) > peakLoad) peakLoad = s.load1 || 0;
+      const dr = s.disk_r_mbs || 0;
+      const dw = s.disk_w_mbs || 0;
+      const nr = s.net_rx_mbs || 0;
+      const nt = s.net_tx_mbs || 0;
+      if (dr > peakDiskR) peakDiskR = dr;
+      if (dw > peakDiskW) peakDiskW = dw;
+      if (nr > peakNetRx) peakNetRx = nr;
+      if (nt > peakNetTx) peakNetTx = nt;
+      totalDiskMb += (dr + dw) * dtS;
+      totalNetMb += (nr + nt) * dtS;
+    }
+    avgCpu = sumCpu / samples.length;
+    avgRam = sumRam / samples.length;
+  }
+
+  const okMods = mods.filter((m) => m.status !== 'failed').length;
+  const failMods = mods.length - okMods;
+  const modPerMin = derivedElapsedS > 5 && mods.length ? (mods.length / (derivedElapsedS / 60)) : 0;
+  const stdAxioms = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+  const customAxMods = mods.filter((m) => Array.isArray(m.axioms) && m.axioms.some((a) => !stdAxioms.has(a))).length;
 
   // 1. Live drawer compact rig strip (PhysProof main room)
   renderCompactRigStrip(build, mainRigEls, 'COLAB');
@@ -2211,18 +2560,15 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
     const badgeParts = [
       build.run_id,
       (build.status || 'done').toUpperCase(),
-      sm.elapsed_s ? `${Number(sm.elapsed_s).toFixed(1)}s` : '',
-      sm.cu_consumed != null ? `${Number(sm.cu_consumed).toFixed(4)} CU ($${Number(sm.usd_consumed || 0).toFixed(4)})` : '',
+      derivedElapsedS > 0 ? fmtDurationS(derivedElapsedS) : '',
+      estCu > 0 ? `${estCu.toFixed(4)} CU ($${estUsd.toFixed(4)})` : '',
     ].filter(Boolean);
     buildRunBadgeEl.textContent = badgeParts.join(' · ');
   }
 
   if (samples.length) {
-    const peakCpu = Math.max(...samples.map((x) => x.cpu_pct));
-    const peakRam = Math.max(...samples.map((x) => x.ram_used_gb));
-    const ramCap = last.ram_total_gb || h.ram_total_gb || 51;
     const peakIo = Math.max(...samples.map((x) => (x.disk_r_mbs || 0) + (x.disk_w_mbs || 0) + (x.net_rx_mbs || 0) + (x.net_tx_mbs || 0)));
-    spCpuValEl.textContent = `now ${last.cpu_pct.toFixed(1)}% · peak ${peakCpu.toFixed(0)}% · load ${last.load1.toFixed(2)}`;
+    spCpuValEl.textContent = `now ${last.cpu_pct.toFixed(1)}% · avg ${avgCpu.toFixed(0)}% · peak ${peakCpu.toFixed(0)}% · load ${last.load1.toFixed(2)}`;
     spRamValEl.textContent = `now ${last.ram_used_gb.toFixed(2)}/${ramCap.toFixed(1)} GB · peak ${peakRam.toFixed(2)} GB`;
     spIoValEl.textContent = `disk ${(last.disk_r_mbs + last.disk_w_mbs).toFixed(1)} · net ${(last.net_rx_mbs + last.net_tx_mbs).toFixed(1)} · peak ${peakIo.toFixed(1)} MB/s`;
 
@@ -2239,16 +2585,90 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
     );
   }
 
+  // 2a. Directly build-relevant Live Build Analytics Strip
+  if (buildAnalyticsStripEl) {
+    const runOk = runs.filter((r) => r.status === 'ok' || r.status === 'done' || r.status === 'completed').length;
+    const runRun = runs.filter((r) => r.status === 'running').length;
+    const runFail = runs.filter((r) => r.status === 'failed' || r.status === 'error').length;
+    const satPct = samples.length ? Math.round((100 * satSamples) / samples.length) : 0;
+    const ramHeadroom = Math.max(0, ramCap - peakRam);
+    const ramPeakPct = ramCap > 0 ? Math.round((100 * peakRam) / ramCap) : 0;
+    const kpis = [
+      [
+        'COMPILE VELOCITY',
+        mods.length ? `${fmtNum(mods.length)} mods (${modPerMin ? `${modPerMin.toFixed(1)}/m` : 'live'})` : 'Awaiting modules',
+        `${okMods} ok · ${failMods} failed · ${fmtDurationS(derivedElapsedS)}`,
+        failMods > 0 ? 'c-ax' : 'c-pure',
+      ],
+      [
+        'CPU SATURATION',
+        samples.length ? `${avgCpu.toFixed(0)}% avg · ${satPct}% ≥80%` : '—',
+        samples.length ? `peak ${peakCpu.toFixed(0)}% · max load ${peakLoad.toFixed(2)} / ${h.cpu_cores || 8}c` : 'no samples',
+        'c-live',
+      ],
+      [
+        'MEMORY HEADROOM',
+        samples.length ? `peak ${peakRam.toFixed(1)} / ${ramCap.toFixed(0)} GB (${ramPeakPct}%)` : '—',
+        samples.length ? `avg ${avgRam.toFixed(1)} GB · ${ramHeadroom.toFixed(1)} GB OOM margin` : 'no samples',
+        ramPeakPct >= 85 ? 'c-sorry' : 'c-pure',
+      ],
+      [
+        'DISK & NET VOLUME',
+        samples.length ? `${totalDiskMb >= 1024 ? `${(totalDiskMb / 1024).toFixed(2)} GB` : `${totalDiskMb.toFixed(0)} MB`} disk` : '—',
+        samples.length ? `${totalNetMb.toFixed(1)} MB net · peak R${peakDiskR.toFixed(1)}/W${peakDiskW.toFixed(1)} MB/s` : 'no samples',
+        'c-sorry',
+      ],
+      [
+        'ESTIMATED CU BURN',
+        derivedElapsedS > 0 ? `${estCu.toFixed(4)} CU (~$${estUsd.toFixed(4)})` : `${cuPerHr} CU/hr`,
+        `${cuPerHr} CU/hr · ${samples.length} samples (${startMs ? fmtClock(startMs) : '—'})`,
+        '',
+      ],
+      [
+        'RUN FLEET & AXIOMS',
+        runs.length ? `${runs.length} runs: ${runOk} ok · ${runRun} live · ${runFail} fail` : `${build.status || 'live'}`,
+        customAxMods > 0 ? `${customAxMods} modules w/ custom axioms` : `0 custom axioms flagged in run`,
+        customAxMods > 0 ? 'c-ax' : 'c-pure',
+      ],
+    ];
+    const kFrag = document.createDocumentFragment();
+    for (const [k, v, s, cls] of kpis) {
+      const box = document.createElement('div');
+      box.className = 'build-kpi';
+      const ek = document.createElement('span');
+      ek.className = 'bk';
+      ek.textContent = k;
+      const ev = document.createElement('span');
+      ev.className = cls ? `bv ${cls}` : 'bv';
+      ev.textContent = v;
+      const es = document.createElement('span');
+      es.className = 'bs';
+      es.textContent = s;
+      box.append(ek, ev, es);
+      kFrag.appendChild(box);
+    }
+    buildAnalyticsStripEl.replaceChildren(kFrag);
+  }
+
   if (buildSpecGridEl) {
+    const diskRateStr = h.disk_read_mbs || h.disk_write_mbs
+      ? `R ${h.disk_read_mbs || '—'} / W ${h.disk_write_mbs || '—'} MB/s`
+      : samples.length
+        ? `peak R ${peakDiskR.toFixed(1)} / W ${peakDiskW.toFixed(1)} MB/s`
+        : '—';
+    const cacheStr = sm.cache_status
+      ? `${sm.cache_status} (${sm.cache_elapsed_s ?? '—'}s · ${sm.cache_mbps ?? '—'} MB/s)`
+      : isRunning
+        ? 'live stream (in progress)'
+        : 'completed';
     const specs = [
       ['GOOGLE COLAB TIER / MACHINE', `${h.provider || 'Google Colab'} · ${h.runtime_tier || 'CPU High-RAM'} · ${h.machine_type || '—'}`],
       ['CPU MODEL / ARCH / CORES', `${h.cpu_model || '—'} (${h.cpu_arch || 'x86_64'}, ${h.cpu_cores || '—'}vCPU @ ${h.cpu_mhz || '—'} MHz · ${h.cpu_cache || '—'})`],
       ['RAM / SWAP / ACCELERATOR', `${h.ram_total_gb || '—'} GB RAM (${h.ram_avail_gb || '—'} GB avail) · Swap ${h.swap_total_gb ?? 0} GB · ${h.accelerator || 'None (CPU High-RAM)'}`],
-      ['DISK / FS / THROUGHPUT', `${h.disk_fs || '—'} · ${h.disk_free_gb || '—'}/${h.disk_total_gb || '—'} GB free · R ${h.disk_read_mbs || '—'} / W ${h.disk_write_mbs || '—'} MB/s`],
+      ['DISK / FS / THROUGHPUT', `${h.disk_fs || '—'} · ${h.disk_free_gb || '—'}/${h.disk_total_gb || '—'} GB free · ${diskRateStr}`],
       ['OS / KERNEL / LEAN 4', `${h.distro || 'Ubuntu'} · ${h.kernel || '—'} · ${h.lean_version || 'lean4'}`],
-      ['GCP ZONE / ASN / EGRESS', `${h.gcp_zone || h.gcp_region || '—'} (${h.country || '—'}) · ${h.asn || '—'} ${h.as_org || ''} · CF ${h.edge_colo || '—'} · ${h.egress_rtt_ms ?? '—'}ms / ${h.egress_mbps ?? '—'} Mbps`],
-      ['LAKE CACHE & CU BURN', `${sm.cache_status || '—'} (${sm.cache_elapsed_s ?? '—'}s · ${sm.cache_mbps ?? '—'} MB/s) · ${sm.cu_per_hr || h.cu_per_hr || 0.26} CU/hr · ${samples.length}×500ms samples`],
-      ['BUILD TARGET / HEAD', `${build.target || '—'} · sha ${(sm.head_sha || meta?.head_sha || '').slice(0, 10)} · exit ${sm.exit_code ?? (isRunning ? '…' : 0)}`],
+      ['GCP ZONE / ASN / EGRESS', `${h.gcp_zone || h.gcp_region || '—'} (${h.country || '—'}) · ${h.asn || '—'} ${h.as_org || ''} · CF ${h.edge_colo || '—'}${h.egress_rtt_ms != null ? ` · ${h.egress_rtt_ms}ms / ${h.egress_mbps ?? '—'} Mbps` : ''}`],
+      ['LAKE CACHE & CU RATE', `${cacheStr} · ${cuPerHr} CU/hr · ${samples.length} samples`],
     ];
     const frag = document.createDocumentFragment();
     for (const [k, v] of specs) {
@@ -2263,6 +2683,28 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
       cell.append(ek, ev);
       frag.appendChild(cell);
     }
+    // Dedicated unclipped BUILD TARGET / HEAD cell spanning nicely with wrapped target chips
+    const tgtCell = document.createElement('div');
+    tgtCell.className = 'build-spec-cell is-wide';
+    const tK = document.createElement('span');
+    tK.className = 'sk';
+    const headSha = (sm.head_sha || meta?.head_sha || '').slice(0, 10);
+    const exitLbl = sm.exit_code != null ? `exit ${sm.exit_code}` : isRunning ? 'RUNNING' : 'exit 0';
+    tK.textContent = `BUILD TARGETS · HEAD ${headSha || '—'} · ${exitLbl}`;
+    const chips = document.createElement('div');
+    chips.className = 'build-target-chips';
+    const rawTargets = String(build.target || 'PhysProof')
+      .split(/\s*\+\s*|\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const tg of rawTargets) {
+      const ch = document.createElement('span');
+      ch.className = 'build-target-chip';
+      ch.textContent = tg;
+      chips.appendChild(ch);
+    }
+    tgtCell.append(tK, chips);
+    frag.appendChild(tgtCell);
     buildSpecGridEl.replaceChildren(frag);
   }
 
@@ -2270,87 +2712,13 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
     for (const m of build.modules) {
       if (m?.module) colabByMod.set(m.module, m);
     }
+    syncIndexLivePresetChrome();
     if (currentMode === 'index' && rows.length) {
       if (liveOnlyFilter || sortMode === 12) runSearch(false);
       else renderPool(true);
     }
   }
-  if (buildModulesBodyEl) {
-    const rawMods = Array.isArray(build.modules) ? build.modules : [];
-    // Newest / most recently compiled module at top, pushing older modules down
-    const mods = rawMods
-      .map((m, idx) => ({ m, idx }))
-      .sort((a, b) => (b.m.ts || b.m.id || 0) - (a.m.ts || a.m.id || 0) || b.idx - a.idx)
-      .map((x) => x.m);
-    const runKey = build.run_id || 'current';
-    const isSameRun = !fromHistorySelect && seenBuildRunId === runKey;
-    if (!isSameRun) {
-      seenBuildRunId = runKey;
-      seenBuildModKeys.clear();
-      buildModFreshAt.clear();
-    }
-    const nowMs = performance.now();
-    for (const m of mods) {
-      const mk = `${runKey}:${m.module}`;
-      const sig = `${m.status || 'ok'}:${m.elapsed_ms || 0}:${m.ts || m.id || 0}`;
-      const prevSig = seenBuildModKeys.get(mk);
-      if (isSameRun && prevSig !== sig) {
-        buildModFreshAt.set(mk, nowMs);
-      }
-      seenBuildModKeys.set(mk, sig);
-    }
-    if (!isSameRun && isRunning && mods.length) {
-      buildModFreshAt.set(`${runKey}:${mods[0].module}`, nowMs - 650);
-    }
-    const mFrag = document.createDocumentFragment();
-    if (!mods.length) {
-      const tr = document.createElement('tr');
-      const td = document.createElement('td');
-      td.colSpan = 8;
-      td.textContent = 'No profiled module telemetry recorded yet.';
-      tr.appendChild(td);
-      mFrag.appendChild(tr);
-    } else {
-      for (const m of mods) {
-        const tr = document.createElement('tr');
-        const mk = `${runKey}:${m.module}`;
-        if (applyFreshGlow(tr, buildModFreshAt, mk, 'tr-fresh')) {
-          if (m.status === 'ok') tr.classList.add('tr-fresh-pure');
-          else if (m.status === 'failed') tr.classList.add('tr-fresh-ax');
-        }
-        const tdMod = document.createElement('td');
-        tdMod.textContent = m.module;
-        tdMod.title = m.module;
-        const tdPh = document.createElement('td');
-        tdPh.textContent = (m.phase || 'compile').toUpperCase();
-        const tdWall = document.createElement('td');
-        tdWall.className = 'num';
-        tdWall.textContent = m.elapsed_ms ? `${(m.elapsed_ms / 1000).toFixed(2)}s` : '—';
-        const tdElab = document.createElement('td');
-        tdElab.className = 'num';
-        tdElab.textContent = m.elab_ms ? `${m.elab_ms.toFixed(0)}ms` : '—';
-        const tdKern = document.createElement('td');
-        tdKern.className = 'num c-pure';
-        tdKern.textContent = m.kernel_ms ? `${m.kernel_ms.toFixed(0)}ms` : '—';
-        const tdHb = document.createElement('td');
-        tdHb.className = 'num';
-        tdHb.textContent = m.heartbeats ? fmtNum(m.heartbeats) : '—';
-        const tdAx = document.createElement('td');
-        const axList = Array.isArray(m.axioms) ? m.axioms : [];
-        const std = new Set(['propext', 'Classical.choice', 'Quot.sound']);
-        const hasCustom = axList.some((a) => !std.has(a));
-        tdAx.className = axList.length ? (hasCustom ? 'ax-custom' : 'ax-ok') : '';
-        tdAx.textContent = axList.length ? axList.join(', ') : 'standard/none';
-        tdAx.title = tdAx.textContent;
-        const tdSt = document.createElement('td');
-        tdSt.className = m.status === 'ok' ? 'c-pure' : m.status === 'failed' ? 'c-ax' : 'c-live';
-        tdSt.textContent = (m.status || 'ok').toUpperCase();
-        tr.append(tdMod, tdPh, tdWall, tdElab, tdKern, tdHb, tdAx, tdSt);
-        mFrag.appendChild(tr);
-      }
-    }
-    buildModulesBodyEl.replaceChildren(mFrag);
-  }
+  renderBuildModulesTable(build, fromHistorySelect);
 
   if (buildProfilerTopEl) {
     const top = Array.isArray(sm.profiler_top) ? sm.profiler_top : [];
@@ -3459,6 +3827,52 @@ function wireEvents() {
     } catch (_) {}
   });
 
+  // Collapsible Index HUD strip + interactive click filters
+  const setHudCollapsed = (collapsed) => {
+    hudEl.classList.toggle('is-collapsed', collapsed);
+    if (hudCompactEl) hudCompactEl.hidden = !collapsed;
+    if (hudToggleBtn) hudToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    try { localStorage.setItem('ppl_hud_collapsed', collapsed ? '1' : '0'); } catch (_) {}
+  };
+  try {
+    if (localStorage.getItem('ppl_hud_collapsed') === '1') setHudCollapsed(true);
+  } catch (_) {}
+  if (hudToggleBtn) hudToggleBtn.addEventListener('click', () => setHudCollapsed(true));
+  if (hudExpandBtn) hudExpandBtn.addEventListener('click', () => setHudCollapsed(false));
+
+  const hudModsBtn = el('hud-cell-mods');
+  const hudPureBtn = el('hud-cell-pure');
+  const hudSorryBtn = el('hud-cell-sorry');
+  const hudAxiomsBtn = el('hud-cell-axioms');
+  const hudPillarsBtn = el('hud-cell-pillars');
+  if (hudModsBtn) {
+    hudModsBtn.addEventListener('click', () => {
+      reqFlags = 0; forbidFlags = 0; phaseFilter = -1; liveOnlyFilter = false; areaFilter = -1;
+      areaSelect.value = '-1'; qInput.value = '';
+      syncFilterUi(); syncLiveConnections(); runSearch(true);
+    });
+  }
+  if (hudPureBtn) {
+    hudPureBtn.addEventListener('click', () => {
+      reqFlags = reqFlags === FLAG_TRANS_PURE ? 0 : FLAG_TRANS_PURE;
+      forbidFlags = 0; liveOnlyFilter = false;
+      syncFilterUi(); syncLiveConnections(); runSearch(true);
+    });
+  }
+  if (hudSorryBtn) {
+    hudSorryBtn.addEventListener('click', () => applyAuditPreset('top-sorry'));
+  }
+  if (hudAxiomsBtn) {
+    hudAxiomsBtn.addEventListener('click', () => {
+      reqFlags = reqFlags === FLAG_AXIOM ? 0 : FLAG_AXIOM;
+      forbidFlags = 0; liveOnlyFilter = false;
+      syncFilterUi(); syncLiveConnections(); runSearch(true);
+    });
+  }
+  if (hudPillarsBtn) {
+    hudPillarsBtn.addEventListener('click', () => applyAuditPreset('pillars'));
+  }
+
   el('copy-sql').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(el('sql-snippet').textContent);
@@ -3466,6 +3880,17 @@ function wireEvents() {
       setTimeout(() => (el('copy-sql').textContent = 'COPY SQL'), 1000);
     } catch (_) {}
   });
+
+  const toggleSqlBtn = el('toggle-sql');
+  const sqlSnippetEl = el('sql-snippet');
+  if (toggleSqlBtn && sqlSnippetEl) {
+    toggleSqlBtn.addEventListener('click', () => {
+      const willShow = sqlSnippetEl.hidden;
+      sqlSnippetEl.hidden = !willShow;
+      toggleSqlBtn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+      toggleSqlBtn.textContent = willShow ? 'SQL ▴' : 'SQL ▾';
+    });
+  }
 
   el('brand-home').addEventListener('click', (e) => {
     e.preventDefault();

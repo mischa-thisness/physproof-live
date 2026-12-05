@@ -1421,3 +1421,36 @@ test('PhysProof-SoC v0.1 manifest (soc.json) + 12.5 KB soc.wasm cycle-accurate R
   assert.ok(appSrc.includes("import('/soc_ui.js')"), '#soc observatory must remain strictly lazy-loaded');
   assert.ok(workerSrc.includes("pathname === '/soc.json'") && workerSrc.includes("pathname === '/soc.wasm'"));
 });
+
+test('v0.10.3 Observatory UX invariants: collapsible HUD, live preset pulse, 6-shape graph, build analytics, RISC-V reg placement & cache-busting', () => {
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const headersSrc = fs.readFileSync(path.join(ROOT, 'public', '_headers'), 'utf8');
+
+  // 1. Collapsible dense Index HUD + live preset indicator
+  assert.ok(htmlSrc.includes('id="hud-toggle"') && htmlSrc.includes('id="hud-compact"'));
+  assert.ok(htmlSrc.includes('id="col-preset-live"') && appSrc.includes('pulseIndexLivePreset'));
+
+  // 2. Live feed event row omits visible #seq prefix while preserving timestamp & seq tooltip
+  assert.ok(appSrc.includes('ts.textContent = fmtClock(ev.ts || Date.now());'));
+  assert.ok(cssSrc.includes('grid-template-columns: repeat(3, minmax(0, 1fr));'));
+
+  // 3. Multi-dimensional graph shapes + interactive legend + burst rings
+  assert.ok(graphSrc.includes('SHAPE_DIAMOND') && graphSrc.includes('SHAPE_HEX') && graphSrc.includes('SHAPE_TRI') && graphSrc.includes('SHAPE_SQUARE') && graphSrc.includes('SHAPE_RING'));
+  assert.ok(graphSrc.includes('burstRings') && htmlSrc.includes('id="ghud-shapes"') && htmlSrc.includes('id="ghud-legend-toggle"'));
+
+  // 4. Telemetry build analytics strip + collapsed SQL toggle
+  assert.ok(htmlSrc.includes('id="build-analytics-strip"') && htmlSrc.includes('id="toggle-sql"') && htmlSrc.includes('id="sql-snippet" class="tel-sql" hidden'));
+
+  // 5. RISC-V registers positioned above security theorems (closer to live disassembly)
+  const regsPos = htmlSrc.indexOf('id="rv-regs"');
+  const thmsPos = htmlSrc.indexOf('id="rv-theorems"');
+  assert.ok(regsPos > 0 && thmsPos > regsPos, 'RISC-V GPR registers (#rv-regs) must appear before #rv-theorems');
+
+  // 6. Asset cache-busting prevents HTML/JS/CSS version skew
+  assert.ok(workerSrc.includes('ASSET_REV') && workerSrc.includes('/app.js?v=${ASSET_REV}'));
+  assert.ok(!headersSrc.includes('/*.js\n  Cache-Control: public, max-age=300, stale-while-revalidate=86400'));
+});

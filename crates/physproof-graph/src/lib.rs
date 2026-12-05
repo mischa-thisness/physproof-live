@@ -620,31 +620,143 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
         G.trans_pure_total = trans_pure;
         G.tainted_total = tainted;
 
-        // 5. Generate LAYERS swimlane layout into layers_xy_ptr
+        // 5. Generate clean, low-crossing LAYERS swimlane layout into layers_xy_ptr
+        //    (degree-centered packing per lane + 2-pass neighbor barycenter Y smoothing)
         let layers_xy = G.layers_xy_ptr as *mut f32;
         let area_lane = G.area_lane_ptr as *const u16;
         let lane_bounds = G.lane_bounds_ptr as *const f32;
         let lc = (lane_count as usize).clamp(1, 16);
-        let mut lane_rank = [0u32; 16];
         let max_l_f = (max_layer.max(1)) as f32;
-        let jitter_scale = 0.85 / (max_layer.max(4) as f32);
+        let jitter_scale = 0.42 / (max_layer.max(4) as f32);
+
+        // Sort all node indices in `q` by (lane asc, depth asc, degree desc) for clean non-random ordering
         i = 0;
         while i < v {
-            let aid = *area_ids.add(i) as usize;
-            let l = if aid < G.area_count {
-                (*area_lane.add(aid) as usize).min(lc - 1)
-            } else {
-                0
-            };
-            let y_bot = *lane_bounds.add(l * 2);
-            let y_top = *lane_bounds.add(l * 2 + 1);
-            let rk = lane_rank[l];
-            lane_rank[l] = rk + 1;
-            let sub_y = frac_pos((rk as f32) * 0.61803398875) * 0.78 + 0.11;
-            let jitter_x = (frac_pos((rk as f32) * 0.381966) - 0.5) * jitter_scale;
-            *layers_xy.add(i * 2) = -0.94 + (2.16 * (*depth.add(i) as f32)) / max_l_f + jitter_x;
-            *layers_xy.add(i * 2 + 1) = y_bot + (y_top - y_bot) * sub_y;
+            *q.add(i) = i as u32;
             i += 1;
+        }
+        if v > 1 {
+            let mut gap = 1usize;
+            while gap < v / 3 {
+                gap = gap * 3 + 1;
+            }
+            while gap >= 1 {
+                let mut idx = gap;
+                while idx < v {
+                    let cur = *q.add(idx);
+                    let cu = cur as usize;
+                    let ca = *area_ids.add(cu) as usize;
+                    let cl = if ca < G.area_count { (*area_lane.add(ca) as usize).min(lc - 1) } else { 0 };
+                    let cd = *depth.add(cu);
+                    let cdeg = (*in_off.add(cu + 1) - *in_off.add(cu)) + (*out_off.add(cu + 1) - *out_off.add(cu));
+                    let mut j = idx;
+                    while j >= gap {
+                        let prev = *q.add(j - gap);
+                        let pu = prev as usize;
+                        let pa = *area_ids.add(pu) as usize;
+                        let pl = if pa < G.area_count { (*area_lane.add(pa) as usize).min(lc - 1) } else { 0 };
+                        let pd = *depth.add(pu);
+                        let pdeg = (*in_off.add(pu + 1) - *in_off.add(pu)) + (*out_off.add(pu + 1) - *out_off.add(pu));
+                        if pl < cl || (pl == cl && (pd < cd || (pd == cd && pdeg >= cdeg))) {
+                            break;
+                        }
+                        *q.add(j) = prev;
+                        j -= gap;
+                    }
+                    *q.add(j) = cur;
+                    idx += 1;
+                }
+                gap /= 3;
+            }
+        }
+
+        // Pack each (lane, depth) cluster symmetrically around the lane spine (hubs at center, leaves fanned out)
+        let mut cursor = 0usize;
+        while cursor < v {
+            let first_u = *q.add(cursor) as usize;
+            let fa = *area_ids.add(first_u) as usize;
+            let lane = if fa < G.area_count { (*area_lane.add(fa) as usize).min(lc - 1) } else { 0 };
+            let d0 = *depth.add(first_u);
+            let mut end = cursor + 1;
+            while end < v {
+                let nu = *q.add(end) as usize;
+                let na = *area_ids.add(nu) as usize;
+                let nl = if na < G.area_count { (*area_lane.add(na) as usize).min(lc - 1) } else { 0 };
+                if nl != lane || *depth.add(nu) != d0 {
+                    break;
+                }
+                end += 1;
+            }
+            let cnt = end - cursor;
+            let y_bot = *lane_bounds.add(lane * 2);
+            let y_top = *lane_bounds.add(lane * 2 + 1);
+            let y_mid = (y_bot + y_top) * 0.5;
+            let y_half = (y_top - y_bot) * 0.39;
+            let base_x = -0.94 + (2.16 * (d0 as f32)) / max_l_f;
+            let mut k = 0usize;
+            while k < cnt {
+                let u = *q.add(cursor + k) as usize;
+                // Center-out alternating placement: k=0 -> 0, k=1 -> +1, k=2 -> -1, k=3 -> +2, ...
+                let slot = if k == 0 {
+                    0.0f32
+                } else {
+                    let ring = ((k + 1) / 2) as f32;
+                    let sign = if (k & 1) == 1 { 1.0f32 } else { -1.0f32 };
+                    let max_ring = ((cnt / 2).max(1)) as f32;
+                    sign * (ring / max_ring)
+                };
+                let stagger_x = if cnt > 3 {
+                    (((k % 3) as f32) - 1.0) * jitter_scale * 0.45
+                } else {
+                    0.0
+                };
+                *layers_xy.add(u * 2) = base_x + stagger_x;
+                *layers_xy.add(u * 2 + 1) = y_mid + y_half * slot;
+                k += 1;
+            }
+            cursor = end;
+        }
+
+        // Two lightweight neighbor-barycenter Y passes (clamped strictly inside each node's swimlane)
+        // pulls connected nodes into cleaner horizontal ribbons and dramatically cuts edge crossings.
+        let mut pass = 0usize;
+        while pass < 2 {
+            i = 0;
+            while i < v {
+                let aid = *area_ids.add(i) as usize;
+                let l = if aid < G.area_count { (*area_lane.add(aid) as usize).min(lc - 1) } else { 0 };
+                let y_bot = *lane_bounds.add(l * 2);
+                let y_top = *lane_bounds.add(l * 2 + 1);
+                let pad = (y_top - y_bot) * 0.08;
+                let mut sum_y = 0.0f32;
+                let mut deg = 0u32;
+                let mut e = *out_off.add(i) as usize;
+                let e_end = *out_off.add(i + 1) as usize;
+                while e < e_end {
+                    let dep = *out_adj.add(e) as usize;
+                    sum_y += *layers_xy.add(dep * 2 + 1);
+                    deg += 1;
+                    e += 1;
+                }
+                e = *in_off.add(i) as usize;
+                let i_end = *in_off.add(i + 1) as usize;
+                while e < i_end {
+                    let src = *in_adj.add(e) as usize;
+                    sum_y += *layers_xy.add(src * 2 + 1);
+                    deg += 1;
+                    e += 1;
+                }
+                if deg > 0 {
+                    let cur_y = *layers_xy.add(i * 2 + 1);
+                    let avg_y = sum_y / (deg as f32);
+                    let blended = cur_y * 0.58 + avg_y * 0.42;
+                    let lo = y_bot + pad;
+                    let hi = y_top - pad;
+                    *layers_xy.add(i * 2 + 1) = if blended < lo { lo } else if blended > hi { hi } else { blended };
+                }
+                i += 1;
+            }
+            pass += 1;
         }
 
         // 6. Generate DEBT gravity layout into debt_xy_ptr
