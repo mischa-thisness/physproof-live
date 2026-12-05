@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Cached 1Password Token Lookup (`scripts/physproof_streamd.py`):** Added local token-file and shared `~/.config/op/op_cache.py` 24h TTL cache support with direct `op` fallback and scrubbed `stderr` error reporting, eliminating repeated 1Password Service Account API calls per run.
+
 ## [0.9.4] - 2026-12-05
 
 ### Performance & Bare-Metal Rust/Wasm

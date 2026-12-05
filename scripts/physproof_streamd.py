@@ -115,16 +115,61 @@ def resolve_token(cli_token: str | None) -> str:
     env_tok = os.environ.get("PHYSPROOF_LIVE_TOKEN") or os.environ.get("LIVE_INGEST_TOKEN")
     if env_tok:
         return env_tok.strip()
+    tok_file = Path.home() / ".config" / "physproof-live" / "ingest_token"
+    if tok_file.is_file():
+        try:
+            raw = tok_file.read_text(encoding="utf-8", errors="ignore").strip()
+            if raw:
+                return raw
+        except OSError:
+            pass
+    # Optional shared TTL 1Password cache (~/.config/op/op_cache.py) to avoid quota burn
+    cache_mod_path = Path.home() / ".config" / "op" / "op_cache.py"
+    if cache_mod_path.is_file():
+        try:
+            import importlib.util
+
+            spec = importlib.util.spec_from_file_location("_op_cache", str(cache_mod_path))
+            if spec and spec.loader:
+                mod = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(mod)
+                val = mod.get_field("tjhrnlioyoyucbjfqzt3b4pbne", "LIVE_INGEST_TOKEN", ttl=86400)
+                if isinstance(val, str) and val.strip():
+                    return val.strip()
+        except Exception:
+            pass
     # Optional headless 1Password Bot fallback (zero Desktop prompts)
     try:
-        cmd = (
-            ["cmd", "/c", "op item get tjhrnlioyoyucbjfqzt3b4pbne --vault Bot --fields LIVE_INGEST_TOKEN --reveal < NUL"]
-            if os.name == "nt"
-            else ["op", "item", "get", "tjhrnlioyoyucbjfqzt3b4pbne", "--vault", "Bot", "--fields", "LIVE_INGEST_TOKEN", "--reveal"]
+        kwargs: dict[str, Any] = {}
+        if os.name == "nt" and hasattr(subprocess, "CREATE_NO_WINDOW"):
+            kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
+        cmd = [
+            "op",
+            "item",
+            "get",
+            "tjhrnlioyoyucbjfqzt3b4pbne",
+            "--vault",
+            "Bot",
+            "--fields",
+            "LIVE_INGEST_TOKEN",
+            "--reveal",
+        ]
+        proc = subprocess.run(
+            cmd,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=10,
+            **kwargs,
         )
-        out = subprocess.check_output(cmd, text=True, stderr=subprocess.DEVNULL, timeout=8).strip()
-        if out:
-            return out
+        if proc.returncode == 0 and proc.stdout.strip():
+            return proc.stdout.strip()
+        if proc.stderr.strip():
+            raise SystemExit(f"Missing ingest token (op failed {proc.returncode}: {scrub_text(proc.stderr.strip().splitlines()[0][:180])})")
+    except SystemExit:
+        raise
     except Exception:
         pass
     raise SystemExit("Missing ingest token: set PHYSPROOF_LIVE_TOKEN or pass --token")
