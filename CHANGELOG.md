@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Auto-Sync Dependency Graph (`graph.bin`) on `PhysProof` Push (`.github/workflows/ci.yml`):** Extended `sync-corpus` to `PUT` freshly extracted `graph.bin` (`PPLG` DAG) alongside `physproof.bin` and `meta.json` with an explicit `User-Agent` header so `#graph` stays synchronized with `mischa-thisness/PhysProof` `main` automatically.
+
 ## [0.6.2] - 2026-12-05
 
 ### Added

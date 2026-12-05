@@ -71,7 +71,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Extract fresh PPL2 binary & publish to Worker R2 sync endpoint
+      - name: Extract fresh PPL2 + PPLG binaries & publish to Worker R2 sync endpoint
         env:
           SYNC_TOKEN: ${{ secrets.PHYSPROOF_SYNC_TOKEN }}
           SYNC_URL: ${{ vars.PHYSPROOF_SYNC_URL }}
@@ -79,6 +79,7 @@ jobs:
           python scripts/extract_physproof.py --physproof-dir _physproof_src --out-dir _fresh
           if [ -n "$SYNC_TOKEN" ] && [ -n "$SYNC_URL" ]; then
             SHA=$(python -c "import json; print(json.load(open('_fresh/meta.json'))['head_sha'])")
-            curl -fsS -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: physproof.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/physproof.bin "$SYNC_URL/"
-            curl -fsS -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: meta.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/meta.json "$SYNC_URL/"
+            curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: physproof.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/physproof.bin "$SYNC_URL/"
+            curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: graph.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/graph.bin "$SYNC_URL/"
+            curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: meta.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/meta.json "$SYNC_URL/"
           fi
