@@ -1,11 +1,14 @@
 // Lazy-loaded In-Browser Lean 4 Kernel Verifier Controller (`nanoda_lib 0.4.33` Wasm Web Worker)
 
+const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
+const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
 let worker = null;
 let reqSeq = 0;
 
 function ensureWorker() {
   if (!worker) {
-    worker = new Worker('/kernel_worker.js', { type: 'module' });
+    worker = new Worker(assetUrl('/kernel_worker.js'), { type: 'module' });
   }
   return worker;
 }
@@ -19,6 +22,9 @@ function fmtBytes(n) {
 export function createKernelVerifier({ listEl, resultEl, statusEl }) {
   let manifest = null;
   let activeReq = 0;
+  let activeKey = null;
+  const cardByKey = new Map();
+  const verifiedKeys = new Set();
 
   async function loadManifest() {
     if (manifest) return manifest;
@@ -29,12 +35,21 @@ export function createKernelVerifier({ listEl, resultEl, statusEl }) {
     return manifest;
   }
 
+  function syncCardHighlights() {
+    for (const [k, card] of cardByKey.entries()) {
+      card.classList.toggle('is-active', k === activeKey);
+      card.classList.toggle('is-verified', verifiedKeys.has(k));
+    }
+  }
+
   function renderProofList() {
     if (!listEl || !manifest) return;
+    cardByKey.clear();
     const frag = document.createDocumentFragment();
     for (const item of manifest.proofs || []) {
       const card = document.createElement('div');
       card.className = 'k-card';
+      card.dataset.proofKey = item.key || item.decl;
 
       const top = document.createElement('div');
       top.className = 'k-card-top';
@@ -60,13 +75,18 @@ export function createKernelVerifier({ listEl, resultEl, statusEl }) {
       act.appendChild(btn);
 
       card.append(top, desc, act);
+      cardByKey.set(item.key || item.decl, card);
       frag.appendChild(card);
     }
     listEl.replaceChildren(frag);
+    syncCardHighlights();
   }
 
   function renderResult(htmlNodes) {
     resultEl.replaceChildren(...htmlNodes);
+    if (htmlNodes.length) {
+      resultEl.scrollTop = 0;
+    }
   }
 
   function kvRow(k, v, cls = '') {
@@ -86,14 +106,22 @@ export function createKernelVerifier({ listEl, resultEl, statusEl }) {
     const w = ensureWorker();
     const myId = ++reqSeq;
     activeReq = myId;
+    activeKey = item.key || item.decl;
+    syncCardHighlights();
     statusEl.textContent = 'LOADING WASM…';
 
     const progBox = document.createElement('div');
     progBox.className = 'k-prog';
+    const progHead = document.createElement('div');
+    progHead.className = 'k-prog-head';
+    const progDecl = document.createElement('span');
+    progDecl.className = 'k-prog-decl';
+    progDecl.textContent = item.decl;
     const progTxt = document.createElement('div');
     progTxt.className = 'k-prog-txt';
     progTxt.textContent = `Fetching /kernel.wasm + ${item.url}…`;
-    progBox.appendChild(progTxt);
+    progHead.appendChild(progDecl);
+    progBox.append(progHead, progTxt);
     renderResult([progBox]);
 
     w.onmessage = (ev) => {
@@ -115,15 +143,31 @@ export function createKernelVerifier({ listEl, resultEl, statusEl }) {
         const r = msg.report;
         const t = msg.timings;
         statusEl.textContent = r.ok ? `VERIFIED · ${t.verifyMs}ms` : 'FAILED';
+        if (r.ok && activeKey) {
+          verifiedKeys.add(activeKey);
+          syncCardHighlights();
+        }
 
         const cert = document.createElement('div');
         cert.className = 'k-cert';
 
         const banner = document.createElement('div');
         banner.className = r.ok ? 'k-banner k-ok' : 'k-banner k-err';
-        banner.textContent = r.ok
+        const bannerTxt = document.createElement('span');
+        bannerTxt.textContent = r.ok
           ? `✓ KERNEL VERIFIED IN BROWSER (${r.decls_checked.toLocaleString()} declarations, 0 errors)`
           : `✗ KERNEL REJECTED: ${r.error || 'unknown error'}`;
+        const clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'k-banner-x';
+        clearBtn.title = 'Dismiss pinned verification certificate';
+        clearBtn.setAttribute('aria-label', 'Dismiss certificate');
+        clearBtn.textContent = '✕';
+        clearBtn.addEventListener('click', () => {
+          renderResult([]);
+          statusEl.textContent = 'READY';
+        });
+        banner.append(bannerTxt, clearBtn);
         cert.appendChild(banner);
 
         cert.append(

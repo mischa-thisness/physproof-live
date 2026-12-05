@@ -3,6 +3,9 @@
 
 import { startTelemetry } from './telemetry.js';
 
+const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
+const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
 const QUERY_PTR = 0x00100;
 const OUT_PTR = 0x00400;
 const BIN_PTR = 0x03000;
@@ -1386,7 +1389,7 @@ let logWasmModPromise = null;
 let sharedSparkWasm = null;
 function loadLogWasmFactory() {
   if (!logWasmModPromise) {
-    logWasmModPromise = import('/log_wasm.js');
+    logWasmModPromise = import(assetUrl('/log_wasm.js'));
   }
   return logWasmModPromise;
 }
@@ -3404,7 +3407,7 @@ async function ensureKernelDrawer(openState, autoProof = null) {
   syncNavState();
   if (!next) return;
   if (!kernelVerifier) {
-    const mod = await import('/kernel_ui.js');
+    const mod = await import(assetUrl('/kernel_ui.js'));
     kernelVerifier = mod.createKernelVerifier({
       listEl: kernelListEl,
       resultEl: kernelResultEl,
@@ -3432,7 +3435,7 @@ async function ensureGraphMounted() {
         proofMap = new Map((mf.proofs || []).map((p) => [p.module, p]));
       }
     } catch (_) {}
-    const { mountGraphBlueprinter } = await import('/graph.js');
+    const { mountGraphBlueprinter } = await import(assetUrl('/graph.js'));
     graphController = await mountGraphBlueprinter({
       canvas: graphCanvasEl,
       overlayCanvas: graphOverlayEl,
@@ -3471,7 +3474,7 @@ async function ensureRiscvMounted() {
   if (riscvController || riscvLoading) return;
   riscvLoading = true;
   try {
-    const { mountRiscvCockpit } = await import('/riscv_ui.js');
+    const { mountRiscvCockpit } = await import(assetUrl('/riscv_ui.js'));
     riscvController = await mountRiscvCockpit(riscvViewEl, {
       onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
     });
@@ -3487,7 +3490,7 @@ async function ensureSocMounted() {
   if (socController || socLoading) return;
   socLoading = true;
   try {
-    const { mountSocObservatory } = await import('/soc_ui.js');
+    const { mountSocObservatory } = await import(assetUrl('/soc_ui.js'));
     socController = await mountSocObservatory(socViewEl, {
       onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
       onOpenLiveFeed: () => toggleLive(true, 'soc'),

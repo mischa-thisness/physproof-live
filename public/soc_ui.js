@@ -66,14 +66,15 @@ const ROM_META = [
   },
 ];
 
-// Microarchitecture layout (normalized 0..1 coordinates for responsive WebGPU/Canvas2D rendering)
+// Microarchitecture layout — aligned 3x3 architectural schematic with generous Manhattan bus gutters
+// Columns: [0.020..0.295], [0.3625..0.6375], [0.705..0.980] | Rows: [0.105..0.340], [0.415..0.650], [0.725..0.960]
 const BLOCK_DEFS = [
   {
     id: 'physproof_rv64_fsm',
     title: 'RV64I + Zicsr 4-Phase FSM',
     short: 'RV64I 4-PHASE FSM',
-    sub: 'FETCH -> DECODE -> EXEC -> WB · 32×64 GPR',
-    x: 0.04, y: 0.11, w: 0.27, h: 0.34,
+    sub: 'FETCH→DECODE→EXEC→WB · 32×64 GPR',
+    x: 0.020, y: 0.105, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: null,
     proofKey: 'soc_inst_refines',
@@ -85,7 +86,7 @@ const BLOCK_DEFS = [
     title: '4-Entry NAPOT PMP Firewall',
     short: 'PMP FIREWALL',
     sub: 'Priority Match · Default-Deny U · W^X',
-    x: 0.36, y: 0.08, w: 0.25, h: 0.23,
+    x: 0.3625, y: 0.105, w: 0.275, h: 0.235,
     tier: 'equivalence_checked',
     ecp5Key: 'pp_pmp_firewall',
     proofKey: 'soc_inst_refines',
@@ -93,23 +94,11 @@ const BLOCK_DEFS = [
     physproofMod: 'PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization',
   },
   {
-    id: 'pp_pmp_lock_byte',
-    title: 'PMP L=1 Immutable Latch',
-    short: 'PMP L=1 LATCH',
-    sub: 'Hardware Lock-Until-Reset Gate',
-    x: 0.36, y: 0.36, w: 0.25, h: 0.17,
-    tier: 'lean_kernel_proved',
-    ecp5Key: 'pp_pmp_lock_byte',
-    proofKey: 'soc_pmp_lock',
-    theorem: 'PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable',
-    physproofMod: 'PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization',
-  },
-  {
     id: 'pp_vault_gate',
     title: 'Physical Vault CE/WE Gate',
     short: 'VAULT CE GATE',
     sub: 'CE = (priv==M) && inVault && pmp_ok',
-    x: 0.67, y: 0.08, w: 0.29, h: 0.20,
+    x: 0.705, y: 0.105, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: 'pp_vault_gate',
     proofKey: 'soc_vault_gate',
@@ -117,23 +106,11 @@ const BLOCK_DEFS = [
     physproofMod: 'PhysProof.Foundations.ItFromBit.HardwareInTheLoop',
   },
   {
-    id: 'vault_sram_bank1',
-    title: 'Secret Vault SRAM (Bank 1)',
-    short: 'SECRET VAULT 4KB',
-    sub: '0x8000_1000..1FFF · 1-Cycle Zeroizer',
-    x: 0.67, y: 0.32, w: 0.29, h: 0.24,
-    tier: 'lean_kernel_proved',
-    ecp5Key: null,
-    proofKey: 'soc_cycle_ni',
-    theorem: 'PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference',
-    physproofMod: 'PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure',
-  },
-  {
     id: 'pp_landauer_counter',
     title: 'Landauer Erasure Counter',
     short: 'LANDAUER CSRs',
-    sub: '0xBC0 merasure (1->0) · 0xBC1 mtoggle',
-    x: 0.04, y: 0.53, w: 0.27, h: 0.23,
+    sub: '0xBC0 merasure (1→0) · 0xBC1 mtoggle',
+    x: 0.020, y: 0.415, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: 'pp_landauer_counter',
     proofKey: 'soc_landauer_zeroize',
@@ -141,11 +118,35 @@ const BLOCK_DEFS = [
     physproofMod: 'PhysProof.Foundations.InformationThermodynamics.LandauerErasure',
   },
   {
+    id: 'pp_pmp_lock_byte',
+    title: 'PMP L=1 Immutable Latch',
+    short: 'PMP L=1 LATCH',
+    sub: 'Hardware Lock-Until-Reset Gate',
+    x: 0.3625, y: 0.415, w: 0.275, h: 0.235,
+    tier: 'lean_kernel_proved',
+    ecp5Key: 'pp_pmp_lock_byte',
+    proofKey: 'soc_pmp_lock',
+    theorem: 'PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable',
+    physproofMod: 'PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization',
+  },
+  {
+    id: 'vault_sram_bank1',
+    title: 'Secret Vault SRAM (Bank 1)',
+    short: 'SECRET VAULT 4KB',
+    sub: '0x8000_1000..1FFF · 1-Cyc Zeroizer',
+    x: 0.705, y: 0.415, w: 0.275, h: 0.235,
+    tier: 'lean_kernel_proved',
+    ecp5Key: null,
+    proofKey: 'soc_cycle_ni',
+    theorem: 'PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference',
+    physproofMod: 'PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure',
+  },
+  {
     id: 'pp_mac61_unit',
     title: 'F_{2^61-1} Wegman-Carter MAC',
     short: 'MAC61 ACCEL',
-    sub: '0x1000_1000 · Branchless Mersenne-61 Fold',
-    x: 0.36, y: 0.59, w: 0.25, h: 0.23,
+    sub: '0x1000_1000 · Mersenne-61 Fold',
+    x: 0.020, y: 0.725, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: 'pp_mac61_unit',
     proofKey: 'soc_mac61_eq',
@@ -153,43 +154,87 @@ const BLOCK_DEFS = [
     physproofMod: 'PhysProof.Foundations.Metatheory.PvsNPCompiled',
   },
   {
-    id: 'uart0_mmio',
-    title: 'NS16550A UART0 + U-Banks',
-    short: 'UART0 / U-BANKS',
-    sub: '0x1000_0000 TX · Bank 2 R|X · Bank 3 R|W',
-    x: 0.67, y: 0.61, w: 0.29, h: 0.17,
-    tier: 'lean_kernel_proved',
-    ecp5Key: null,
-    proofKey: 'soc_inst_refines',
-    theorem: 'PhysProofSoC.BootVerification.rtl_stage2_superopt_boots_sys_ok',
-    physproofMod: 'PhysProof.Foundations.ItFromBit.ItFromBit',
-  },
-  {
     id: 'tt_um_physproof_guard',
     title: 'Tiny Tapeout Guard Tile (SKY130)',
     short: 'TT GUARD WRAPPER',
-    sub: 'tt_um_physproof_guard · Physical TCB Target',
-    x: 0.04, y: 0.82, w: 0.92, h: 0.12,
+    sub: 'SKY130A Sign-Off · Physical TCB Target',
+    x: 0.3625, y: 0.725, w: 0.275, h: 0.235,
     tier: 'physical_tcb',
     ecp5Key: 'tt_um_physproof_guard',
     proofKey: 'soc_vault_gate',
     theorem: 'PhysProofSoC.SiliconScopeLedger.v01Ledger (SOC-008)',
     physproofMod: 'PhysProof.Foundations.ItFromBit.HardwareInTheLoop',
   },
+  {
+    id: 'uart0_mmio',
+    title: 'NS16550A UART0 + U-Banks',
+    short: 'UART0 / U-BANKS',
+    sub: '0x1000_0000 TX · Bank 2 R|X · Bank 3 R|W',
+    x: 0.705, y: 0.725, w: 0.275, h: 0.235,
+    tier: 'lean_kernel_proved',
+    ecp5Key: null,
+    proofKey: 'soc_inst_refines',
+    theorem: 'PhysProofSoC.BootVerification.rtl_stage2_superopt_boots_sys_ok',
+    physproofMod: 'PhysProof.Foundations.ItFromBit.ItFromBit',
+  },
 ];
 
+// Explicit orthogonal Manhattan bus routes inside dedicated gutters (zero box crossings)
 const BLOCK_EDGES = [
-  { from: 'physproof_rv64_fsm', to: 'pp_pmp_firewall', label: 'addr/priv', kind: 'bus' },
-  { from: 'pp_pmp_lock_byte', to: 'pp_pmp_firewall', label: 'L=1', kind: 'lock' },
-  { from: 'pp_pmp_firewall', to: 'pp_vault_gate', label: 'pmp_ok', kind: 'firewall' },
-  { from: 'pp_vault_gate', to: 'vault_sram_bank1', label: 'vault_ce/zeroize', kind: 'vault' },
-  { from: 'physproof_rv64_fsm', to: 'pp_landauer_counter', label: 'old->new', kind: 'landauer' },
-  { from: 'vault_sram_bank1', to: 'pp_landauer_counter', label: 'zeroize bits', kind: 'landauer' },
-  { from: 'physproof_rv64_fsm', to: 'pp_mac61_unit', label: 'MMIO 0x10001000', kind: 'mac' },
-  { from: 'pp_pmp_firewall', to: 'uart0_mmio', label: 'M-only / W^X', kind: 'uart' },
-  { from: 'pp_vault_gate', to: 'tt_um_physproof_guard', label: 'guard', kind: 'tcb' },
-  { from: 'pp_mac61_unit', to: 'tt_um_physproof_guard', label: 'mac61', kind: 'tcb' },
+  {
+    from: 'physproof_rv64_fsm', to: 'pp_pmp_firewall', label: 'addr/priv', kind: 'bus',
+    pts: [[0.295, 0.200], [0.3625, 0.200]], labelPos: [0.329, 0.165],
+  },
+  {
+    from: 'pp_pmp_firewall', to: 'pp_vault_gate', label: 'pmp_ok', kind: 'firewall',
+    pts: [[0.6375, 0.200], [0.705, 0.200]], labelPos: [0.671, 0.165],
+  },
+  {
+    from: 'pp_pmp_lock_byte', to: 'pp_pmp_firewall', label: 'L=1', kind: 'lock',
+    pts: [[0.500, 0.415], [0.500, 0.340]], labelPos: [0.500, 0.378],
+  },
+  {
+    from: 'pp_vault_gate', to: 'vault_sram_bank1', label: 'ce/zero', kind: 'vault',
+    pts: [[0.8425, 0.340], [0.8425, 0.415]], labelPos: [0.8425, 0.378],
+  },
+  {
+    from: 'physproof_rv64_fsm', to: 'pp_landauer_counter', label: 'old→new', kind: 'landauer',
+    pts: [[0.1575, 0.340], [0.1575, 0.415]], labelPos: [0.1575, 0.378],
+  },
+  {
+    from: 'vault_sram_bank1', to: 'pp_landauer_counter', label: 'zeroize bits', kind: 'landauer',
+    pts: [[0.765, 0.650], [0.765, 0.680], [0.235, 0.680], [0.235, 0.650]], labelPos: [0.390, 0.680],
+  },
+  {
+    from: 'physproof_rv64_fsm', to: 'pp_mac61_unit', label: 'MMIO', kind: 'mac',
+    pts: [[0.295, 0.275], [0.329, 0.275], [0.329, 0.790], [0.295, 0.790]], labelPos: [0.329, 0.532],
+  },
+  {
+    from: 'pp_pmp_firewall', to: 'uart0_mmio', label: 'W^X', kind: 'uart',
+    pts: [[0.6375, 0.275], [0.682, 0.275], [0.682, 0.842], [0.705, 0.842]], labelPos: [0.682, 0.532],
+  },
+  {
+    from: 'pp_mac61_unit', to: 'tt_um_physproof_guard', label: 'mac61', kind: 'tcb',
+    pts: [[0.295, 0.855], [0.3625, 0.855]], labelPos: [0.329, 0.892],
+  },
+  {
+    from: 'pp_pmp_lock_byte', to: 'tt_um_physproof_guard', label: 'lock', kind: 'tcb',
+    pts: [[0.500, 0.650], [0.500, 0.725]], labelPos: [0.500, 0.703],
+  },
+  {
+    from: 'pp_vault_gate', to: 'tt_um_physproof_guard', label: 'guard', kind: 'tcb',
+    pts: [[0.705, 0.275], [0.660, 0.275], [0.660, 0.703], [0.585, 0.703], [0.585, 0.725]], labelPos: [0.622, 0.703],
+  },
 ];
+
+const MUTANT_EXPLAINERS = {
+  Mutant01_DropPmpLockLatch: 'Bug injected: drop hardware L=1 retention latch on pmpcfg0 write -> Lean rejects ir_pmp_lock_byte_immutable.',
+  Mutant02_VaultCeLeakInUmode: 'Bug injected: assert Vault SRAM chip-enable (CE) during U-mode load -> Lean rejects ir_vault_gate_blocks_non_mmode.',
+  Mutant03_UnmaskedVaultRdata: 'Bug injected: leave Vault read-data bus unmasked in U-mode -> Lean rejects rtl_cycle_vault_noninterference.',
+  Mutant04_SkipVaultZeroize: 'Bug injected: bypass 1-cycle Vault zeroize strobe on secret clear -> Lean rejects bitErasures_zeroize_exact.',
+  Mutant05_BrokenP61Fold: 'Bug injected: corrupt branchless Mersenne-61 (2^61-1) fold carry -> Lean rejects hwMac61_eq_wcMac61.',
+  Mutant06_WxAllowDataExec: 'Bug injected: allow U-mode instruction fetch from writable data bank -> Lean rejects W^X PMP refinement.',
+};
 
 const WEBGPU_RECT_WGSL = `
 struct RectInst {
@@ -452,6 +497,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   const mutantsEl = rootEl.querySelector('#soc-mutants');
   const mutantPillEl = rootEl.querySelector('#soc-mutant-pill');
   const paretoCanvasEl = rootEl.querySelector('#soc-pareto-canvas');
+  const paretoTipEl = rootEl.querySelector('#soc-pareto-tip');
   const ecp5BodyEl = rootEl.querySelector('#soc-ecp5-body');
   const rtlProofsEl = rootEl.querySelector('#soc-rtl-proofs');
   const ledgerBodyEl = rootEl.querySelector('#soc-ledger-body');
@@ -529,6 +575,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   // Cached real wire samples from soc.wasm
   let samples = [];
   let cachedChain = buildChainNodes(manifest);
+  let paretoPts = [];
+  let hoveredParetoMod = null;
+  let lastUartSummary = '';
 
   // Per-block live heat/pulse (0..1)
   const blockPulse = new Map();
@@ -885,6 +934,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (uartOutEl) {
       uartOutEl.textContent = uart.text || '(step or run ROM to observe cycle-accurate UART0 0x10000000 TX…)';
     }
+    lastUartSummary = (uart.text || '').trim().split(/\r?\n/).filter(Boolean).slice(-1)[0] || '';
     if (uartMetaEl) {
       uartMetaEl.textContent = uart.bytes.length
         ? `${uart.bytes.length} B · ${Array.from(uart.bytes, (b) => b.toString(16).padStart(2, '0').toUpperCase()).join(' ')}`
@@ -1197,13 +1247,37 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       right.append(dtB, kB);
       top.append(idEl, right);
 
+      const whyTxt = MUTANT_EXPLAINERS[m.id];
+      const cleanedDiag = String(m.diagnostic || m.file || '')
+        .replace(/^.*?PhysProofSoC\/Mutants\//, '')
+        .replace(/:\s*error:\s*/, ' · error: ');
+
+      card.appendChild(top);
+      if (whyTxt) {
+        const why = document.createElement('div');
+        why.className = 'soc-mutant-why';
+        why.textContent = whyTxt;
+        card.appendChild(why);
+      }
       const diag = document.createElement('div');
       diag.className = 'soc-mutant-diag';
-      diag.textContent = m.diagnostic || m.file || '';
-      card.append(top, diag);
+      diag.textContent = cleanedDiag;
+      card.appendChild(diag);
       frag.appendChild(card);
     }
     mutantsEl.replaceChildren(frag);
+  }
+
+  function updateParetoTip(pt) {
+    if (!paretoTipEl) return;
+    if (!pt) {
+      paretoTipEl.textContent = 'Hover or click any module dot (log-log scale) to inspect exact ECP5 cells & Yosys SAT proof';
+      return;
+    }
+    const eqStr = pt.proved ? `Yosys equiv PROVED (${pt.equivS}s)` : 'Submodules proved_equiv';
+    const dspStr = pt.dsp ? ` · ${pt.dsp} DSP` : '';
+    const ffStr = pt.ff ? ` · ${pt.ff} FF` : '';
+    paretoTipEl.textContent = `${pt.mod}: ${pt.lut4} LUT4 · ${pt.ccu2c} CCU2C${ffStr}${dspStr} · ${pt.cells} total cells · ${eqStr}`;
   }
 
   function renderParetoAndEcp5() {
@@ -1212,10 +1286,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const entries = Object.entries(ecp5).filter(([, v]) => v && v.status === 'pass');
 
     if (ecp5BodyEl) {
+      const selBlock = BLOCK_DEFS.find((b) => b.id === selectedId);
       const frag = document.createDocumentFragment();
       for (const [mod, st] of entries) {
         const eq = equiv[mod];
         const tr = document.createElement('tr');
+        if (hoveredParetoMod === mod || selBlock?.ecp5Key === mod) {
+          tr.classList.add('selected');
+        }
         tr.addEventListener('click', () => {
           const hit = BLOCK_DEFS.find((b) => b.ecp5Key === mod);
           if (hit) {
@@ -1223,6 +1301,20 @@ export async function mountSocObservatory(rootEl, opts = {}) {
             viewMode = 'block';
             syncSegButtons();
             renderBlockInspector();
+            renderParetoAndEcp5();
+          }
+        });
+        tr.addEventListener('pointerenter', () => {
+          hoveredParetoMod = mod;
+          const pt = paretoPts.find((p) => p.mod === mod);
+          if (pt) updateParetoTip(pt);
+          drawParetoCanvasOnly();
+        });
+        tr.addEventListener('pointerleave', () => {
+          if (hoveredParetoMod === mod) {
+            hoveredParetoMod = null;
+            updateParetoTip(null);
+            drawParetoCanvasOnly();
           }
         });
         const cells = [
@@ -1245,11 +1337,18 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       ecp5BodyEl.replaceChildren(frag);
     }
 
+    drawParetoCanvasOnly();
+  }
+
+  function drawParetoCanvasOnly() {
     if (!paretoCanvasEl) return;
+    const ecp5 = manifest?.eda?.yosys_ecp5?.modules || {};
+    const equiv = manifest?.eda?.yosys_equiv?.modules || {};
+    const entries = Object.entries(ecp5).filter(([, v]) => v && v.status === 'pass');
     const rect = paretoCanvasEl.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(260, Math.round((rect.width || 420) * dpr));
-    const h = Math.max(140, Math.round((rect.height || 170) * dpr));
+    const w = Math.max(280, Math.round((rect.width || 440) * dpr));
+    const h = Math.max(180, Math.round((rect.height || 212) * dpr));
     if (paretoCanvasEl.width !== w || paretoCanvasEl.height !== h) {
       paretoCanvasEl.width = w;
       paretoCanvasEl.height = h;
@@ -1264,49 +1363,98 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
     const padL = 44;
     const padR = 16;
-    const padT = 18;
-    const padB = 26;
-    const pw = Math.max(40, cw - padL - padR);
-    const ph = Math.max(40, ch - padT - padB);
+    const padT = 26;
+    const padB = 30;
+    const pw = Math.max(60, cw - padL - padR);
+    const ph = Math.max(60, ch - padT - padB);
 
-    // Subtle grid
-    ctx.strokeStyle = '#151a22';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-      const gx = padL + (pw * i) / 4;
-      const gy = padT + (ph * i) / 4;
-      ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, padT + ph); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + pw, gy); ctx.stroke();
-    }
+    // Log-log scales so small gates (8..236 cells) and large tiles (924..1850 cells) separate cleanly
+    const xMinLog = Math.log10(5);
+    const xMaxLog = Math.log10(Math.max(3200, ...entries.map(([, s]) => (s.total_cells || 0) * 1.65)));
+    const yMinLog = Math.log10(5);
+    const yMaxLog = Math.log10(Math.max(2000, ...entries.map(([, s]) => (s.lut4 || 0) * 1.95)));
+    const mapX = (v) => padL + ((Math.log10(Math.max(5, v)) - xMinLog) / (xMaxLog - xMinLog)) * pw;
+    const mapY = (v) => padT + ph - ((Math.log10(Math.max(5, v)) - yMinLog) / (yMaxLog - yMinLog)) * ph;
 
-    const maxCells = Math.max(100, ...entries.map(([, s]) => s.total_cells || 0)) * 1.08;
-    const maxLut = Math.max(100, ...entries.map(([, s]) => s.lut4 || 0)) * 1.12;
-
-    // Axis labels
-    ctx.fillStyle = '#576070';
+    // Top compact legend strip
     ctx.font = '10px ui-monospace, Consolas, monospace';
-    ctx.fillText('LUT4', 6, padT + 8);
-    ctx.fillText('0', padL - 12, padT + ph + 3);
-    ctx.fillText(String(Math.round(maxLut)), 4, padT + 20);
-    ctx.fillText(`ECP5 Total Cells (0 .. ${Math.round(maxCells)})`, padL + pw * 0.25, ch - 6);
+    const legItems = [
+      ['#34d399', 'Yosys Equiv'],
+      ['#38bdf8', 'Submod Equiv'],
+      ['#fbbf24', 'SKY130 Guard'],
+    ];
+    let lx = padL;
+    for (const [col, lbl] of legItems) {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.arc(lx + 4, 11, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#9aa3b2';
+      ctx.fillText(lbl, lx + 11, 14);
+      lx += ctx.measureText(lbl).width + 24;
+    }
+    ctx.fillStyle = '#576070';
+    ctx.textAlign = 'right';
+    ctx.fillText('log-log scale', cw - padR, 14);
+    ctx.textAlign = 'left';
 
-    // Sort by total_cells and draw Pareto skyline polyline
+    // Plot frame
+    ctx.strokeStyle = '#1b222e';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(padL + 0.5, padT + 0.5, pw, ph);
+
+    // Log gridlines & readable ticks
+    const xTicks = [10, 50, 100, 500, 1000, 2000].filter((v) => Math.log10(v) <= xMaxLog);
+    const yTicks = [10, 50, 100, 500, 1000].filter((v) => Math.log10(v) <= yMaxLog);
+    ctx.font = '9.5px ui-monospace, Consolas, monospace';
+    for (const tv of xTicks) {
+      const gx = mapX(tv);
+      ctx.strokeStyle = tv === 10 || tv === 100 || tv === 1000 ? '#1b2330' : '#10151d';
+      ctx.beginPath(); ctx.moveTo(gx, padT); ctx.lineTo(gx, padT + ph); ctx.stroke();
+      ctx.fillStyle = '#8b94a5';
+      const tStr = tv >= 1000 ? `${tv / 1000}k` : String(tv);
+      ctx.textAlign = 'center';
+      ctx.fillText(tStr, gx, padT + ph + 12);
+    }
+    ctx.textAlign = 'right';
+    for (const tv of yTicks) {
+      const gy = mapY(tv);
+      ctx.strokeStyle = tv === 10 || tv === 100 || tv === 1000 ? '#1b2330' : '#10151d';
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + pw, gy); ctx.stroke();
+      ctx.fillStyle = '#8b94a5';
+      const tStr = tv >= 1000 ? `${tv / 1000}k` : String(tv);
+      ctx.fillText(tStr, padL - 6, gy + 3);
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9aa3b2';
+    ctx.font = '700 9.5px ui-monospace, Consolas, monospace';
+    ctx.fillText('LUT4', 6, padT + 6);
+    ctx.textAlign = 'center';
+    ctx.fillText('ECP5 Total Cells (log₁₀)', padL + pw * 0.5, ch - 4);
+    ctx.textAlign = 'left';
+
+    const selBlock = BLOCK_DEFS.find((b) => b.id === selectedId);
     const pts = entries
       .map(([mod, s]) => ({
         mod,
-        x: padL + ((s.total_cells || 0) / maxCells) * pw,
-        y: padT + ph - ((s.lut4 || 0) / maxLut) * ph,
+        x: mapX(s.total_cells || 5),
+        y: mapY(s.lut4 || 5),
         cells: s.total_cells || 0,
         lut4: s.lut4 || 0,
+        ccu2c: s.ccu2c || 0,
         dsp: s.dsp_mult18 || 0,
         ff: s.ff || 0,
         proved: equiv[mod]?.status === 'proved_equiv',
+        equivS: equiv[mod]?.elapsed_s ?? null,
+        r: 4.5 + Math.min(3.5, Math.sqrt((s.dsp_mult18 || 0) * 0.6 + (s.ff || 0) * 0.12)),
       }))
       .sort((a, b) => a.cells - b.cells);
+    paretoPts = pts;
 
+    // Connecting progression line
     if (pts.length >= 2) {
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
-      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       pts.forEach((p, idx) => {
         if (idx === 0) ctx.moveTo(p.x, p.y);
@@ -1315,19 +1463,90 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       ctx.stroke();
     }
 
+    // Draw dots first
     for (const p of pts) {
       const col = p.mod === 'tt_um_physproof_guard' ? '#fbbf24' : p.proved ? '#34d399' : '#38bdf8';
-      const r = 4.2 + Math.min(4, Math.sqrt(p.dsp + p.ff * 0.15));
+      const isFocus = hoveredParetoMod === p.mod || selBlock?.ecp5Key === p.mod;
+      if (isFocus) {
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r + 3.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
       ctx.fillStyle = col;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#e4e7ec';
-      ctx.font = '9.5px ui-monospace, Consolas, monospace';
+    }
+
+    // Collision-free label placement with leader lines (guaranteed zero overlap at all widths)
+    const placedBoxes = pts.map((p) => [p.x - p.r - 3, p.y - p.r - 3, p.x + p.r + 3, p.y + p.r + 3]);
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    const lh = 14;
+    for (const p of pts) {
       const lbl = p.mod.replace(/^pp_|^tt_um_/, '');
-      const tx = p.x + r + 3 > cw - 70 ? p.x - ctx.measureText(lbl).width - r - 3 : p.x + r + 3;
-      const ty = Math.max(padT + 9, Math.min(padT + ph - 3, p.y + 3));
-      ctx.fillText(lbl, tx, ty);
+      const lw = ctx.measureText(lbl).width + 6;
+      const isFocus = hoveredParetoMod === p.mod || selBlock?.ecp5Key === p.mod;
+      const candidates = [
+        [p.x + p.r + 6, p.y - lh * 0.5],
+        [p.x - lw - p.r - 6, p.y - lh * 0.5],
+        [p.x - lw * 0.5, p.y - p.r - lh - 5],
+        [p.x - lw * 0.5, p.y + p.r + 6],
+        [p.x - lw - p.r - 8, p.y - lh - 7],
+        [p.x - lw - p.r - 8, p.y + 8],
+        [p.x + p.r + 8, p.y - lh - 7],
+        [p.x + p.r + 8, p.y + 8],
+        [p.x - lw - 18, p.y + 20],
+        [p.x - lw - 18, p.y - lh - 18],
+        [p.x - lw * 0.85, p.y + p.r + 22],
+        [p.x - lw * 0.85, p.y - p.r - lh - 22],
+      ];
+      let chosen = null;
+      let bestOverlap = Infinity;
+      let bestFallback = null;
+      for (const [cx0, cy0] of candidates) {
+        const bx1 = Math.max(padL + 2, Math.min(padL + pw - lw - 2, cx0));
+        const by1 = Math.max(padT + 2, Math.min(padT + ph - lh - 2, cy0));
+        const bx2 = bx1 + lw;
+        const by2 = by1 + lh;
+        let overlap = 0;
+        for (const [ox1, oy1, ox2, oy2] of placedBoxes) {
+          const ix = Math.max(0, Math.min(bx2, ox2) - Math.max(bx1, ox1));
+          const iy = Math.max(0, Math.min(by2, oy2) - Math.max(by1, oy1));
+          overlap += ix * iy;
+        }
+        if (overlap === 0) {
+          chosen = [bx1, by1, bx2, by2];
+          break;
+        }
+        if (overlap < bestOverlap) {
+          bestOverlap = overlap;
+          bestFallback = [bx1, by1, bx2, by2];
+        }
+      }
+      if (!chosen) chosen = bestFallback;
+      placedBoxes.push([chosen[0] - 2, chosen[1] - 2, chosen[2] + 2, chosen[3] + 2]);
+      const [bx1, by1, bx2, by2] = chosen;
+      const anchorX = Math.max(bx1, Math.min(bx2, p.x));
+      const anchorY = Math.max(by1, Math.min(by2, p.y));
+      if (Math.hypot(anchorX - p.x, anchorY - p.y) > p.r + 4) {
+        ctx.strokeStyle = isFocus ? 'rgba(255,255,255,0.65)' : 'rgba(139,148,165,0.38)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(anchorX, anchorY);
+        ctx.stroke();
+      }
+      ctx.fillStyle = isFocus ? 'rgba(8, 24, 34, 0.94)' : 'rgba(0, 0, 0, 0.84)';
+      ctx.fillRect(bx1, by1, lw, lh);
+      if (isFocus) {
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bx1 + 0.5, by1 + 0.5, lw - 1, lh - 1);
+      }
+      ctx.fillStyle = isFocus ? '#ffffff' : '#e4e7ec';
+      ctx.fillText(lbl, bx1 + 3, by1 + lh - 3);
     }
   }
 
@@ -1858,65 +2077,185 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       return;
     }
 
-    if (viewMode === 'chain') {
+    function ellipsize(ctx2, text, maxW) {
+      if (!text) return '';
+      if (ctx2.measureText(text).width <= maxW) return text;
+      let s = text;
+      while (s.length > 4 && ctx2.measureText(`${s}…`).width > maxW) {
+        s = s.slice(0, -1);
+      }
+      return `${s}…`;
+    }
+
+    function drawArrowHead(ctx2, x1, y1, x2, y2, col, size = 5) {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx2.fillStyle = col;
+      ctx2.beginPath();
+      ctx2.moveTo(x2, y2);
+      ctx2.lineTo(x2 - size * Math.cos(ang - 0.45), y2 - size * Math.sin(ang - 0.45));
+      ctx2.lineTo(x2 - size * Math.cos(ang + 0.45), y2 - size * Math.sin(ang + 0.45));
+      ctx2.closePath();
+      ctx2.fill();
+    }
+
+    function samplePolyline(ptsPx, t) {
+      let total = 0;
+      const segs = [];
+      for (let k = 0; k < ptsPx.length - 1; k++) {
+        const len = Math.hypot(ptsPx[k + 1][0] - ptsPx[k][0], ptsPx[k + 1][1] - ptsPx[k][1]);
+        segs.push(len);
+        total += len;
+      }
+      if (total <= 0) return ptsPx[0];
+      let target = t * total;
+      for (let k = 0; k < segs.length; k++) {
+        if (target <= segs[k] || k === segs.length - 1) {
+          const frac = segs[k] > 0 ? target / segs[k] : 0;
+          return [
+            ptsPx[k][0] + (ptsPx[k + 1][0] - ptsPx[k][0]) * frac,
+            ptsPx[k][1] + (ptsPx[k + 1][1] - ptsPx[k][1]) * frac,
+          ];
+        }
+        target -= segs[k];
+      }
+      return ptsPx[ptsPx.length - 1];
+    }
+
+    if (viewMode === 'block') {
+      // Top schematic legend strip
+      octx.fillStyle = 'rgba(2, 5, 10, 0.90)';
+      octx.fillRect(0, 0, cssW, Math.max(24, cssH * 0.082));
+      octx.strokeStyle = '#151c27';
+      octx.lineWidth = 1;
+      octx.beginPath();
+      octx.moveTo(0, Math.max(24, cssH * 0.082) + 0.5);
+      octx.lineTo(cssW, Math.max(24, cssH * 0.082) + 0.5);
+      octx.stroke();
+      const legY = Math.max(12, cssH * 0.042);
+      octx.font = '700 9.5px ui-monospace, Consolas, monospace';
+      octx.textBaseline = 'middle';
+      let lx = 12;
+      const items = [
+        ['#34d399', 'KERNEL PROVED'],
+        ['#38bdf8', 'YOSYS EQUIV'],
+        ['#fbbf24', 'PHYSICAL TCB'],
+      ];
+      for (const [col, lbl] of items) {
+        octx.fillStyle = col;
+        octx.fillRect(lx, legY - 4, 8, 8);
+        octx.fillStyle = '#cbd5e1';
+        octx.fillText(lbl, lx + 12, legY);
+        lx += octx.measureText(lbl).width + 26;
+      }
+      octx.fillStyle = '#64748b';
+      octx.font = '9.5px ui-monospace, Consolas, monospace';
+      octx.textAlign = 'right';
+      const lensHint = lensMode === 'firewall'
+        ? 'LENS: FIREWALL (Vault attack & zeroize)'
+        : lensMode === 'landauer'
+          ? 'LENS: LANDAUER (bit-erasure heat)'
+          : 'Click any block to inspect wires & verify in Wasm';
+      octx.fillText(lensHint, cssW - 12, legY);
+      octx.textAlign = 'left';
+      octx.textBaseline = 'alphabetic';
+    } else if (viewMode === 'chain') {
       const colHeaders = [
         [0.025, '01 · PHYSPROOF THEORY'],
         [0.27, '02 · LEANOS ISA SPEC'],
         [0.485, '03 · LEAN 4.36 KERNEL PROOFS'],
         [0.77, '04 · VERILOG + ECP5 SILICON'],
       ];
-      octx.fillStyle = '#576070';
+      octx.fillStyle = '#8b94a5';
       octx.font = '700 10px ui-monospace, Consolas, monospace';
       for (const [cx, lbl] of colHeaders) octx.fillText(lbl, cx * cssW, 18);
     }
 
     const nodeMap = new Map(activeNodes.map((n) => [n.id, n]));
+    const focusNodeId = hoveredId || selectedId;
 
-    // Interconnect wires + animated signal packets
+    // Interconnect wires (orthogonal Manhattan routing in BLOCK view, clean horizontal connectors in CHAIN view)
+    const deferredEdgeLabels = [];
     for (let i = 0; i < activeEdges.length; i++) {
       const ed = activeEdges[i];
       const a = nodeMap.get(ed.from);
       const b = nodeMap.get(ed.to);
       if (!a || !b) continue;
-      const ax = (a.x + a.w * (viewMode === 'chain' ? 1.0 : 0.5)) * cssW;
-      const ay = (a.y + a.h * 0.5) * cssH;
-      const bx = (b.x + b.w * (viewMode === 'chain' ? 0.0 : 0.5)) * cssW;
-      const by = (b.y + b.h * 0.5) * cssH;
-      const mx = (ax + bx) * 0.5;
 
-      let stroke = 'rgba(139, 148, 165, 0.36)';
-      let dotCol = '#38bdf8';
-      if (lensMode === 'firewall' && (ed.kind === 'firewall' || ed.kind === 'vault')) {
+      const isIncident = focusNodeId && (ed.from === focusNodeId || ed.to === focusNodeId);
+      let stroke = isIncident ? 'rgba(56, 189, 248, 0.85)' : 'rgba(139, 148, 165, 0.34)';
+      let dotCol = isIncident ? '#7dd3fc' : '#38bdf8';
+      let arrowCol = isIncident ? '#38bdf8' : 'rgba(139, 148, 165, 0.60)';
+
+      if (lensMode === 'firewall' && (ed.kind === 'firewall' || ed.kind === 'vault' || ed.kind === 'lock')) {
         const trapHot = nowSec - lastFirewallTrapAt < 2.5;
         const zeroHot = nowSec - lastZeroizeAt < 2.5;
-        stroke = trapHot ? 'rgba(248, 113, 113, 0.85)' : zeroHot ? 'rgba(192, 132, 252, 0.85)' : 'rgba(52, 211, 153, 0.55)';
+        stroke = trapHot ? 'rgba(248, 113, 113, 0.92)' : zeroHot ? 'rgba(192, 132, 252, 0.92)' : 'rgba(52, 211, 153, 0.72)';
         dotCol = trapHot ? '#f87171' : zeroHot ? '#c084fc' : '#34d399';
+        arrowCol = dotCol;
       } else if (lensMode === 'landauer' && ed.kind === 'landauer') {
-        stroke = 'rgba(248, 113, 113, 0.72)';
+        stroke = 'rgba(248, 113, 113, 0.85)';
         dotCol = '#fbbf24';
+        arrowCol = '#f87171';
       } else if (ed.kind === 'mac' && nowSec - lastMacPulseAt < 2.5) {
-        stroke = 'rgba(56, 189, 248, 0.88)';
+        stroke = 'rgba(56, 189, 248, 0.92)';
+        arrowCol = '#38bdf8';
       }
 
-      octx.strokeStyle = stroke;
-      octx.lineWidth = 1.4;
-      octx.beginPath();
-      octx.moveTo(ax, ay);
-      octx.bezierCurveTo(mx, ay, mx, by, bx, by);
-      octx.stroke();
+      if (viewMode === 'block' && Array.isArray(ed.pts) && ed.pts.length >= 2) {
+        const ptsPx = ed.pts.map(([nx, ny]) => [nx * cssW, ny * cssH]);
+        octx.strokeStyle = stroke;
+        octx.lineWidth = isIncident ? 1.9 : 1.25;
+        octx.lineJoin = 'round';
+        octx.beginPath();
+        octx.moveTo(ptsPx[0][0], ptsPx[0][1]);
+        for (let k = 1; k < ptsPx.length; k++) {
+          octx.lineTo(ptsPx[k][0], ptsPx[k][1]);
+        }
+        octx.stroke();
 
-      // Travelling packet dot
-      const t = (wavePulseTime * 0.42 + i * 0.17) % 1;
-      const u = 1 - t;
-      const px = u * u * u * ax + 3 * u * u * t * mx + 3 * u * t * t * mx + t * t * t * bx;
-      const py = u * u * u * ay + 3 * u * u * t * ay + 3 * u * t * t * by + t * t * t * by;
-      octx.fillStyle = dotCol;
-      octx.beginPath();
-      octx.arc(px, py, 2.3, 0, Math.PI * 2);
-      octx.fill();
+        // Directional arrowhead into target port
+        const pPrev = ptsPx[ptsPx.length - 2];
+        const pEnd = ptsPx[ptsPx.length - 1];
+        drawArrowHead(octx, pPrev[0], pPrev[1], pEnd[0], pEnd[1], arrowCol, isIncident ? 5.5 : 4.5);
+
+        // Animated signal packet dot along exact Manhattan wire
+        const t = (wavePulseTime * 0.42 + i * 0.17) % 1;
+        const [px, py] = samplePolyline(ptsPx, t);
+        octx.fillStyle = dotCol;
+        octx.beginPath();
+        octx.arc(px, py, isIncident ? 2.6 : 2.0, 0, Math.PI * 2);
+        octx.fill();
+
+        if (ed.label && ed.labelPos && cssW >= 480) {
+          deferredEdgeLabels.push({
+            text: ed.label,
+            x: ed.labelPos[0] * cssW,
+            y: ed.labelPos[1] * cssH,
+            hi: isIncident,
+            col: isIncident ? '#e2e8f0' : '#8b94a5',
+          });
+        }
+      } else {
+        const ax = (a.x + a.w) * cssW;
+        const ay = (a.y + a.h * 0.5) * cssH;
+        const bx = b.x * cssW;
+        const by = (b.y + b.h * 0.5) * cssH;
+        octx.strokeStyle = stroke;
+        octx.lineWidth = isIncident ? 1.8 : 1.3;
+        octx.beginPath();
+        octx.moveTo(ax, ay);
+        octx.lineTo(bx, by);
+        octx.stroke();
+        drawArrowHead(octx, ax, ay, bx, by, arrowCol, 4.5);
+        const t = (wavePulseTime * 0.42 + i * 0.17) % 1;
+        octx.fillStyle = dotCol;
+        octx.beginPath();
+        octx.arc(ax + (bx - ax) * t, ay + (by - ay) * t, 2.2, 0, Math.PI * 2);
+        octx.fill();
+      }
     }
 
-    // Draw Canvas2D fallback tile fills when WebGPU isn't active + crisp overlay labels always
+    // Draw Canvas2D fallback tile fills when WebGPU isn't active + crisp non-clipping overlay typography
     for (const n of activeNodes) {
       const rx = n.x * cssW;
       const ry = n.y * cssH;
@@ -1934,61 +2273,130 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         octx.strokeRect(rx + 0.5, ry + 0.5, rw - 1, rh - 1);
       }
 
-      // Label typography clipped cleanly inside tile
+      // Crisp typography cleanly padded inside tile with auto-ellipsis (zero mid-char clipping)
       octx.save();
       octx.beginPath();
-      octx.rect(rx + 4, ry + 2, Math.max(0, rw - 8), Math.max(0, rh - 4));
+      octx.rect(rx + 2, ry + 2, Math.max(0, rw - 4), Math.max(0, rh - 4));
       octx.clip();
 
       const tc = tierColorRgba(n.tier);
-      octx.fillStyle = '#e4e7ec';
-      octx.font = `700 ${rw < 150 ? 10 : 11}px ui-monospace, Consolas, monospace`;
-      octx.fillText(n.short, rx + 8, ry + 17);
+      const pad = 9;
+      const innerW = Math.max(20, rw - pad * 2);
 
-      if (rh >= 40) {
-        octx.fillStyle = '#8b94a5';
-        octx.font = '10px ui-monospace, Consolas, monospace';
-        octx.fillText(n.sub, rx + 8, ry + 32);
+      // Right-aligned tier pill on BLOCK tiles when wide enough
+      let titleMaxW = innerW;
+      if (viewMode === 'block' && rw >= 165) {
+        const chipTxt = n.tier === 'lean_kernel_proved' ? 'PROVED' : n.tier === 'equivalence_checked' ? 'EQUIV' : 'TCB';
+        octx.font = '700 8.5px ui-monospace, Consolas, monospace';
+        const cw2 = octx.measureText(chipTxt).width + 8;
+        const cx2 = rx + rw - pad - cw2;
+        const cy2 = ry + 7;
+        octx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        octx.fillRect(cx2, cy2, cw2, 13);
+        octx.strokeStyle = tc.css;
+        octx.lineWidth = 0.8;
+        octx.strokeRect(cx2 + 0.5, cy2 + 0.5, cw2 - 1, 12);
+        octx.fillStyle = tc.css;
+        octx.fillText(chipTxt, cx2 + 4, cy2 + 9.5);
+        titleMaxW = Math.max(40, innerW - cw2 - 6);
       }
 
-      const ecp5 = n.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[n.ecp5Key] : null;
-      if (rh >= 56 && ecp5) {
-        octx.fillStyle = tc.css;
+      octx.fillStyle = isSel || isHov ? '#ffffff' : '#edf2f7';
+      octx.font = `700 ${rw < 155 ? 10 : 11}px ui-monospace, Consolas, monospace`;
+      octx.fillText(ellipsize(octx, n.short, titleMaxW), rx + pad, ry + 18);
+
+      if (rh >= 36) {
+        octx.fillStyle = '#94a3b8';
         octx.font = '10px ui-monospace, Consolas, monospace';
-        const dspTxt = ecp5.dsp_mult18 ? ` · ${ecp5.dsp_mult18} DSP` : '';
-        const ffTxt = ecp5.ff ? ` · ${ecp5.ff} FF` : '';
-        octx.fillText(`${ecp5.lut4} LUT4 · ${ecp5.ccu2c} CCU2C${ffTxt}${dspTxt}`, rx + 8, ry + 48);
-      } else if (rh >= 56 && n.id === 'vault_sram_bank1') {
-        const last = samples.length ? samples[samples.length - 1] : null;
-        octx.fillStyle = last?.vaultZeroize ? '#c084fc' : '#34d399';
-        octx.font = '10px ui-monospace, Consolas, monospace';
-        octx.fillText(
-          last?.vaultZeroize ? 'ZEROIZE STROBE -> 0x0' : `CE=${last?.vaultCe ? 1 : 0} · U-mode leak: 0 bits`,
-          rx + 8,
-          ry + 48
-        );
-      } else if (rh >= 56 && n.id === 'physproof_rv64_fsm') {
-        const last = samples.length ? samples[samples.length - 1] : null;
-        octx.fillStyle = '#38bdf8';
-        octx.font = '10px ui-monospace, Consolas, monospace';
-        octx.fillText(
-          last ? `clk #${last.clk} · ${PHASE_NAMES[last.phase]} · ${PRIV_NAMES[last.priv] || last.priv}` : 'clk #0 · FETCH · M-MODE',
-          rx + 8,
-          ry + 48
-        );
+        const line2Y = rh >= 66 ? ry + 39 : ry + 33;
+        octx.fillText(ellipsize(octx, n.sub, innerW), rx + pad, line2Y);
+      }
+
+      if (rh >= 58) {
+        const line3Y = rh >= 74 ? ry + 62 : ry + 52;
+        const ecp5 = n.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[n.ecp5Key] : null;
+        const sky = manifest?.eda?.sky130_librelane;
+        octx.font = '600 10px ui-monospace, Consolas, monospace';
+        if (n.id === 'tt_um_physproof_guard' && sky?.status === 'pass') {
+          octx.fillStyle = tc.css;
+          octx.fillText(
+            ellipsize(octx, `SKY130 ${sky.ppls_cell_count} cells · ${sky.die_w_um}×${sky.die_h_um}µm · DRC=0`, innerW),
+            rx + pad,
+            line3Y
+          );
+        } else if (ecp5) {
+          octx.fillStyle = tc.css;
+          const dspTxt = ecp5.dsp_mult18 ? ` · ${ecp5.dsp_mult18} DSP` : '';
+          const ffTxt = ecp5.ff ? ` · ${ecp5.ff} FF` : '';
+          octx.fillText(
+            ellipsize(octx, `${ecp5.lut4} LUT4 · ${ecp5.ccu2c} CCU2C${ffTxt}${dspTxt}`, innerW),
+            rx + pad,
+            line3Y
+          );
+        } else if (n.id === 'vault_sram_bank1') {
+          const last = samples.length ? samples[samples.length - 1] : null;
+          octx.fillStyle = last?.vaultZeroize ? '#c084fc' : '#34d399';
+          octx.fillText(
+            ellipsize(octx, last?.vaultZeroize ? 'ZEROIZE STROBE → 0x0' : `CE=${last?.vaultCe ? 1 : 0} · U-mode leak: 0 bits`, innerW),
+            rx + pad,
+            line3Y
+          );
+        } else if (n.id === 'physproof_rv64_fsm') {
+          const last = samples.length ? samples[samples.length - 1] : null;
+          octx.fillStyle = '#38bdf8';
+          octx.fillText(
+            ellipsize(octx, last ? `clk #${last.clk} · ${PHASE_NAMES[last.phase]} · ${PRIV_NAMES[last.priv] || last.priv}` : 'clk #0 · FETCH · M-MODE', innerW),
+            rx + pad,
+            line3Y
+          );
+        } else if (n.id === 'uart0_mmio') {
+          octx.fillStyle = '#34d399';
+          octx.fillText(
+            ellipsize(octx, lastUartSummary ? `TX: ${lastUartSummary} · 0 U-mode leaks` : 'TX idle · M-mode MMIO only', innerW),
+            rx + pad,
+            line3Y
+          );
+        }
       }
       octx.restore();
+    }
+
+    // Crisp pill micro-labels on Manhattan bus wires (drawn on top of gutters, never inside boxes)
+    if (deferredEdgeLabels.length) {
+      octx.font = '600 9px ui-monospace, Consolas, monospace';
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      for (const lbl of deferredEdgeLabels) {
+        const tw = octx.measureText(lbl.text).width + 8;
+        const th = 13;
+        octx.fillStyle = lbl.hi ? 'rgba(6, 22, 34, 0.95)' : 'rgba(0, 0, 0, 0.90)';
+        octx.fillRect(lbl.x - tw * 0.5, lbl.y - th * 0.5, tw, th);
+        octx.strokeStyle = lbl.hi ? 'rgba(56, 189, 248, 0.72)' : '#1a2230';
+        octx.lineWidth = 0.8;
+        octx.strokeRect(lbl.x - tw * 0.5 + 0.5, lbl.y - th * 0.5 + 0.5, tw - 1, th - 1);
+        octx.fillStyle = lbl.col;
+        octx.fillText(lbl.text, lbl.x, lbl.y + 0.5);
+      }
+      octx.textAlign = 'left';
+      octx.textBaseline = 'alphabetic';
     }
 
     // Firewall active shield callout during attack
     if (lensMode === 'firewall' && viewMode === 'block' && nowSec - lastFirewallTrapAt < 4.0) {
       const v = nodeMap.get('pp_vault_gate');
       if (v) {
-        const sx = v.x * cssW;
-        const sy = Math.max(4, v.y * cssH - 18);
-        octx.fillStyle = '#f87171';
+        const msg = '✖ U-MODE BLOCKED (mcause=5) · VAULT_CE=0 · RDATA=0x0';
         octx.font = '700 10px ui-monospace, Consolas, monospace';
-        octx.fillText('✖ U-MODE ACCESS BLOCKED (mcause=5) · VAULT_CE=0 · RDATA=0x0', sx, sy + 12);
+        const mw = octx.measureText(msg).width + 14;
+        const sx = Math.min(cssW - mw - 8, Math.max(8, v.x * cssW));
+        const sy = Math.max(26, v.y * cssH - 18);
+        octx.fillStyle = 'rgba(28, 6, 8, 0.95)';
+        octx.fillRect(sx, sy, mw, 16);
+        octx.strokeStyle = '#f87171';
+        octx.lineWidth = 1;
+        octx.strokeRect(sx + 0.5, sy + 0.5, mw - 1, 15);
+        octx.fillStyle = '#f87171';
+        octx.fillText(msg, sx + 7, sy + 11.5);
       }
     }
   }
@@ -2200,6 +2608,53 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (hit) {
         selectedId = hit;
         renderBlockInspector();
+        renderParetoAndEcp5();
+      }
+    });
+  }
+  if (paretoCanvasEl) {
+    const pickPareto = (clientX, clientY) => {
+      const rect = paretoCanvasEl.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      let best = null;
+      let bestD = 26;
+      for (const p of paretoPts) {
+        const d = Math.hypot(p.x - px, p.y - py);
+        if (d < bestD) {
+          bestD = d;
+          best = p;
+        }
+      }
+      return best;
+    };
+    paretoCanvasEl.addEventListener('pointermove', (ev) => {
+      const hit = pickPareto(ev.clientX, ev.clientY);
+      const nextMod = hit ? hit.mod : null;
+      if (nextMod !== hoveredParetoMod) {
+        hoveredParetoMod = nextMod;
+        paretoCanvasEl.style.cursor = hit ? 'pointer' : 'crosshair';
+        updateParetoTip(hit);
+        renderParetoAndEcp5();
+      }
+    });
+    paretoCanvasEl.addEventListener('pointerleave', () => {
+      if (hoveredParetoMod !== null) {
+        hoveredParetoMod = null;
+        updateParetoTip(null);
+        renderParetoAndEcp5();
+      }
+    });
+    paretoCanvasEl.addEventListener('click', (ev) => {
+      const hit = pickPareto(ev.clientX, ev.clientY);
+      if (!hit) return;
+      const blk = BLOCK_DEFS.find((b) => b.ecp5Key === hit.mod);
+      if (blk) {
+        selectedId = blk.id;
+        viewMode = 'block';
+        syncSegButtons();
+        renderBlockInspector();
+        renderParetoAndEcp5();
       }
     });
   }

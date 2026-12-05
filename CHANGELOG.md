@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.4] - 2026-12-05
+
+### Added
+- **Graph View `SILICON` Lens & RTL Beacons (`public/graph.js`, `public/index.html`, `public/app.css`):**
+  - Added a dedicated 4th color lens (`SILICON`, `LENS_SILICON = 3`) in `#graph-lens-group` across both WebGPU WGSL shaders (`EDGE_WGSL`, `NODE_WGSL`) and Canvas2D fallback highlighting all 13 `PhysProof-SoC` RTL theory modules in luminous cyan, their 127-module upstream proof cone in emerald with animated directional flow particles, and collision-culled `SoC · ...` callout badges.
+  - Added persistent cyan hexagonal Silicon beacons across all lenses, `13 soc` HUD telemetry count, and `silicon`/`soc`/`rtl`/block-name search indexing in `#graph-search`.
+
+### Changed
+- **Pinned In-Browser Kernel Verifier Output & Consistent Right-Side Docking (`public/index.html`, `public/kernel_ui.js`, `public/app.css`):**
+  - Pinned `#kernel-result` (live progress & `✓ KERNEL VERIFIED IN BROWSER` certificate) to the top of `#kernel-drawer` above the scrollable proof card list with a `✕` dismiss button and active/verified card highlighting so results are immediately visible without scrolling.
+  - Locked `.kernel-drawer { order: 3; }` so the verifier drawer docks consistently on the right edge across all tabs (including `#soc`).
+- **Silicon Observatory 3×3 Schematic, Manhattan Bus Routing, Log-Log Pareto & Legibility Overhaul (`public/soc_ui.js`, `public/index.html`, `public/app.css`):**
+  - Rebuilt `#soc-stage` `BLOCK` view into an evenly proportioned 3×3 schematic with `PROVED` / `EQUIV` / `TCB` tier chips, auto-ellipsized 3-line typography (zero clipped text or dead whitespace), explicit orthogonal Manhattan bus routes inside dedicated gutters, directional arrowheads, dark-pill signal labels (`addr/priv`, `pmp_ok`, `L=1`, `ce/zero`, `old→new`, `zeroize bits`, `MMIO`, `W^X`, `mac61`, `lock`, `guard`), and interactive hover/selection wire highlighting.
+  - Switched the Yosys ECP5 PPA Pareto chart to log-log axes (`5..3200` cells × `5..2000` LUT4) with collision-free leader-line label placement, interactive hover/click readout strip (`#soc-pareto-tip`), and synchronized ECP5 table row highlighting.
+  - Removed flex-shrink crushing on `.soc-ecp5-wrap` and `.soc-ledger-wrap` (`flex: 0 0 auto; overflow-y: visible`) so all 7 ECP5 rows and all 8 `SOC-001..SOC-008` ledger entries render at full legibility without tiny nested scrollboxes, added `@container` stacking for `.soc-view` when side drawers open, and added clean 1-line explainers + path-stripped diagnostics to all 6 Adversarial HW Mutant Kill-Feed cards.
+
+### Fixed
+- **End-to-End Lazy Module Cache-Busting (`public/app.js`, `public/kernel_ui.js`, `src/worker.ts`):**
+  - Propagated `ASSET_REV` (`0.10.4`) from `/app.js?v=...` via `import.meta.url` to all lazy dynamic `import()` modules (`graph.js`, `soc_ui.js`, `kernel_ui.js`, `riscv_ui.js`, `log_wasm.js`) and `kernel_worker.js`, and bumped `ROOT_CACHE_PATH` to `/__edge_root_v4`, eliminating stale cached `graph.js` legend/shape mismatches after deploys.
+
 ## [0.10.3] - 2026-12-05
 
 ### Added

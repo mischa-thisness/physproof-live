@@ -346,6 +346,7 @@
             <button class="fbtn active" data-lens="status" type="button" title="Local epistemic status">STATUS</button>
             <button class="fbtn" data-lens="blast" type="button" title="Transitive purity &amp; sorry/axiom blast radius">BLAST</button>
             <button class="fbtn" data-lens="heat" type="button" title="Live trace activity &amp; Colab compile heat">HEAT</button>
+            <button class="fbtn" data-lens="silicon" type="button" title="PhysProof-SoC RTL silicon theory modules &amp; upstream proof cone">SILICON</button>
           </div>
           <button id="graph-more-toggle" class="btn g-more-btn" type="button" aria-expanded="false" title="More graph controls">CTRLS</button>
         </div>
@@ -429,10 +430,10 @@
           <button id="kernel-close" class="btn" type="button" aria-label="Close verifier">✕</button>
         </div>
       </div>
+      <div id="kernel-result" class="k-result k-result-pinned" aria-live="polite"></div>
       <div class="kernel-body">
         <p class="k-intro">Independently typecheck exported <code>lean4export</code> v3.1.0 proof closures directly on your CPU via upstream Rust <code>nanoda_lib</code> compiled to WebAssembly (running in a dedicated Web Worker, 0 dropped frames at 240Hz).</p>
         <div id="kernel-list" class="k-list"></div>
-        <div id="kernel-result" class="k-result"></div>
       </div>
     </aside>
 
@@ -764,10 +765,11 @@ LIMIT 50</pre>
 
           <div class="tel-sec-hdr">
             <span>REAL YOSYS ECP5 PPA PARETO FRONTIER &amp; GATE EQUIV</span>
-            <span class="pill c-live">ULX3S-85F · REAL STAT -JSON</span>
+            <span class="pill c-live">ULX3S-85F · LOG-LOG · REAL STAT</span>
           </div>
           <div class="soc-pareto-wrap">
-            <canvas id="soc-pareto-canvas" class="soc-pareto-canvas" height="175"></canvas>
+            <canvas id="soc-pareto-canvas" class="soc-pareto-canvas" height="212"></canvas>
+            <div id="soc-pareto-tip" class="soc-pareto-tip">Hover or click any module dot to inspect exact ECP5 cells &amp; Yosys SAT proof</div>
           </div>
           <div class="tel-tbl-wrap soc-ecp5-wrap">
             <table class="tel-tbl">

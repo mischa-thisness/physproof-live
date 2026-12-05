@@ -1418,7 +1418,7 @@ test('PhysProof-SoC v0.1 manifest (soc.json) + 12.5 KB soc.wasm cycle-accurate R
   assert.ok(htmlSrc.includes('id="rv-view-rtl"'), 'RISC-V tab must expose [VIEW RTL DIE] toggle');
   assert.ok(htmlSrc.includes('id="live-col-soc"'), 'LIVE FEEDS drawer must include room=soc stream');
   assert.ok(appSrc.includes('socController?.setPaused(!isSoc)'), 'switchView must pause #soc when hidden');
-  assert.ok(appSrc.includes("import('/soc_ui.js')"), '#soc observatory must remain strictly lazy-loaded');
+  assert.ok(appSrc.includes("import(assetUrl('/soc_ui.js'))") || appSrc.includes("import('/soc_ui.js')"), '#soc observatory must remain strictly lazy-loaded');
   assert.ok(workerSrc.includes("pathname === '/soc.json'") && workerSrc.includes("pathname === '/soc.wasm'"));
 });
 
@@ -1453,4 +1453,32 @@ test('v0.10.3 Observatory UX invariants: collapsible HUD, live preset pulse, 6-s
   // 6. Asset cache-busting prevents HTML/JS/CSS version skew
   assert.ok(workerSrc.includes('ASSET_REV') && workerSrc.includes('/app.js?v=${ASSET_REV}'));
   assert.ok(!headersSrc.includes('/*.js\n  Cache-Control: public, max-age=300, stale-while-revalidate=86400'));
+});
+
+test('v0.10.4 Observatory polish invariants: pinned kernel results, aligned 3x3 Silicon schematic, log-log Pareto, Graph Silicon lens & lazy cache-busting', () => {
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const socSrc = fs.readFileSync(path.join(ROOT, 'public', 'soc_ui.js'), 'utf8');
+
+  // 1. #kernel-result is pinned ABOVE #kernel-list in #kernel-drawer and drawer docks consistently on right
+  const resPos = htmlSrc.indexOf('id="kernel-result"');
+  const listPos = htmlSrc.indexOf('id="kernel-list"');
+  assert.ok(resPos > 0 && listPos > resPos, '#kernel-result must be pinned above #kernel-list');
+  assert.ok(cssSrc.includes('.k-result-pinned') && cssSrc.includes('.kernel-drawer {\n  order: 3;'));
+
+  // 2. Silicon Observatory tables expand cleanly (flex: 0 0 auto) with container-query responsiveness
+  assert.ok(cssSrc.includes('container-type: inline-size;') && cssSrc.includes('.soc-ecp5-wrap,\n.soc-ledger-wrap {\n  flex: 0 0 auto;'));
+
+  // 3. Silicon schematic uses explicit Manhattan routing + log-log Pareto + readable mutant explainers
+  assert.ok(socSrc.includes('MUTANT_EXPLAINERS') && socSrc.includes('Math.log10(') && socSrc.includes('drawArrowHead'));
+  assert.ok(htmlSrc.includes('id="soc-pareto-tip"'));
+
+  // 4. Graph view exposes dedicated SILICON lens + siliconDirectIds/siliconConeIds
+  assert.ok(htmlSrc.includes('data-lens="silicon"'), 'Graph toolbar must include SILICON lens button');
+  assert.ok(graphSrc.includes('LENS_SILICON') && graphSrc.includes('siliconDirectIds') && graphSrc.includes('siliconConeIds'));
+
+  // 5. Lazy dynamic imports inherit ?v=ASSET_REV from app.js import.meta.url
+  assert.ok(appSrc.includes('const ASSET_V = new URL(import.meta.url)') && appSrc.includes("import(assetUrl('/graph.js'))"));
 });

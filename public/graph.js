@@ -36,6 +36,7 @@ const LAYOUT_DEBT = 2;
 const LENS_STATUS = 0;
 const LENS_BLAST = 1;
 const LENS_HEAT = 2;
+const LENS_SILICON = 3;
 
 const EDGE_SEGS = 4; // Quadratic Bezier segments per edge (8 vertices/edge)
 const PARTICLE_COUNT = 768;
@@ -204,6 +205,12 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
   let d_cone = state[dst_id].x;
   let live_heat = max(state[src_id].y, state[dst_id].y);
   let trail_heat = max(state[src_id].w, state[dst_id].w);
+  let s_bits = u32(state[src_id].z + 0.5);
+  let d_bits = u32(state[dst_id].z + 0.5);
+  let s_si_dir = (s_bits & 64u) != 0u;
+  let d_si_dir = (d_bits & 64u) != 0u;
+  let s_si_any = (s_bits & 192u) != 0u;
+  let d_si_any = (d_bits & 192u) != 0u;
 
   var col = vec4<f32>(0.20, 0.28, 0.40, 0.24);
   if (view.layout_mode > 0.5 && view.layout_mode < 1.5) {
@@ -224,10 +231,21 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
     if (view.layout_mode > 0.5 && view.layout_mode < 1.5 && abs(ns.y - nd.y) > 0.22) {
       col.a = col.a * 0.55;
     }
-  } else if (view.lens_mode > 1.5) {
+  } else if (view.lens_mode > 1.5 && view.lens_mode < 2.5) {
     // HEAT lens
     let h = max(trail_heat, max(epist[src_id].z, epist[dst_id].z));
     col = vec4<f32>(0.14 + h * 0.20, 0.20 + h * 0.54, 0.30 + h * 0.67, 0.10 + h * 0.45);
+  } else if (view.lens_mode > 2.5) {
+    // SILICON lens: highlight PhysProof-SoC RTL theory modules & their upstream proof cone
+    if (s_si_any && d_si_any) {
+      if (s_si_dir || d_si_dir) {
+        col = vec4<f32>(0.13, 0.85, 0.96, 0.76);
+      } else {
+        col = vec4<f32>(0.20, 0.83, 0.60, 0.42);
+      }
+    } else {
+      col = vec4<f32>(0.08, 0.11, 0.16, 0.04);
+    }
   }
 
   if (view.has_sel > 0.5) {
@@ -409,10 +427,13 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let is_match = (z_bits & 2u) != 0u;
   let is_pillar = (z_bits & 4u) != 0u;
   let shape_id = (z_bits >> 3u) & 7u;
+  let is_si_dir = (z_bits & 64u) != 0u;
+  let is_si_cone = (z_bits & 128u) != 0u;
   let trail = st.w;
 
   var base_col = vec3<f32>(0.20, 0.83, 0.60);
   var r_mult = 1.0;
+  var alpha = 0.92;
 
   if (view.lens_mode < 0.5) {
     // STATUS lens
@@ -437,7 +458,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     } else {
       base_col = vec3<f32>(0.18, 0.84, 0.58);
     }
-  } else {
+  } else if (view.lens_mode < 2.5) {
     // HEAT lens (session trail + Colab compile heat)
     let h = clamp(max(trail, ep.z), 0.0, 1.0);
     if (h < 0.04) {
@@ -448,9 +469,23 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
       base_col = mix(vec3<f32>(0.22, 0.74, 0.97), vec3<f32>(0.99, 0.82, 0.28), (h - 0.45) / 0.55);
     }
     r_mult = 0.88 + h * 1.15;
+  } else {
+    // SILICON lens (PhysProof-SoC direct RTL modules + upstream theorem proof cone)
+    if (is_si_dir) {
+      base_col = vec3<f32>(0.13, 0.88, 0.98);
+      r_mult = 1.65;
+      alpha = 1.0;
+    } else if (is_si_cone) {
+      base_col = vec3<f32>(0.20, 0.83, 0.60);
+      r_mult = 1.12;
+      alpha = 0.92;
+    } else {
+      base_col = vec3<f32>(0.15, 0.20, 0.28);
+      r_mult = 0.82;
+      alpha = 0.14;
+    }
   }
 
-  var alpha = 0.92;
   let shape_boost = select(1.24, 1.0, shape_id == 0u);
   var r_px = max(2.8, n.radius * r_mult * shape_boost * clamp(sqrt(view.zoom), 0.88, 2.4));
 
@@ -877,10 +912,39 @@ export async function mountGraphBlueprinter({
     hudBlastEl.textContent = `${taintedTotal} tainted · ↑${maxBlast} ${leafTop}`;
     if (fullTop) hudBlastEl.title = `Top blast root: ${fullTop} (↓${maxBlast} downstream modules)`;
   }
+  // Index PhysProof-SoC Silicon RTL grounded modules & their full transitive upstream proof cone
+  const siliconDirectIds = new Set();
+  const siliconConeIds = new Set();
+  if (siliconMap) {
+    for (const [modPath] of siliconMap.entries()) {
+      const id = pathToId.get(modPath);
+      if (id != null) siliconDirectIds.add(id);
+    }
+    const qSi = [...siliconDirectIds];
+    while (qSi.length) {
+      const cur = qSi.pop();
+      for (const dep of outAdj[cur]) {
+        if (!siliconDirectIds.has(dep) && !siliconConeIds.has(dep)) {
+          siliconConeIds.add(dep);
+          qSi.push(dep);
+        }
+      }
+    }
+  }
+  const siliconEdges = [];
+  for (let i = 0; i < edgeCount; i++) {
+    const s = edgesU32[i * 2];
+    const d = edgesU32[i * 2 + 1];
+    if ((siliconDirectIds.has(s) || siliconConeIds.has(s)) && (siliconDirectIds.has(d) || siliconConeIds.has(d))) {
+      siliconEdges.push(i);
+    }
+  }
+
   if (hudPillarsEl) {
     const kPureTags = allTags.filter((t) => t.tier === 'kernel_pure').length;
-    const nanoSuffix = proofMap?.size ? ` · ${proofMap.size} nanoda` : '';
-    hudPillarsEl.textContent = `${allTags.length} tags · ${kPureTags} pure${nanoSuffix}`;
+    const nanoSuffix = proofMap?.size ? ` · ${proofMap.size} wasm` : '';
+    const siSuffix = siliconDirectIds.size ? ` · ${siliconDirectIds.size} soc` : '';
+    hudPillarsEl.textContent = `${allTags.length} tags · ${kPureTags} pure${nanoSuffix}${siSuffix}`;
   }
 
   // Sector metadata for RADIAL outer arc labels
@@ -967,6 +1031,8 @@ export async function mountGraphBlueprinter({
         : Boolean(searchMatchMask[i]) && (activeShapeFilter < 0 || nodeShapes[i] === activeShapeFilter);
       if (isMatch) bits |= 2;
       if (pillarIds.has(i)) bits |= 4;
+      if (siliconDirectIds.has(i)) bits |= 64;
+      else if (siliconConeIds.has(i)) bits |= 128;
       stateF32[i * 4 + 2] = bits;
     }
     stateDirty = true;
@@ -1020,6 +1086,20 @@ export async function mountGraphBlueprinter({
           particleF32[pIdx * 4 + 3] = 1; // emerald downstream
           pIdx++;
         }
+      }
+    } else if (lensMode === LENS_SILICON) {
+      // Flow luminous cyan/emerald particles up the PhysProof -> PhysProof-SoC RTL proof cone
+      const pool = siliconEdges.length ? siliconEdges : fallbackAmbientEdges;
+      const n = Math.min(420, PARTICLE_COUNT);
+      for (let k = 0; k < n; k++) {
+        const eIdx = pool[k % pool.length];
+        const s = edgesU32[eIdx * 2];
+        const d = edgesU32[eIdx * 2 + 1];
+        particleU32[pIdx * 4] = eIdx;
+        particleF32[pIdx * 4 + 1] = (k * 0.6180339) % 1;
+        particleF32[pIdx * 4 + 2] = 0.24 + ((k * 13) % 9) * 0.022;
+        particleF32[pIdx * 4 + 3] = siliconDirectIds.has(s) || siliconDirectIds.has(d) ? 0 : 1; // cyan direct / emerald cone
+        pIdx++;
       }
     } else if (lensMode === LENS_BLAST) {
       // Flow particles outward from top sorry/axiom culprits along contagion edges
@@ -1788,7 +1868,11 @@ export async function mountGraphBlueprinter({
   }
 
   function setLens(name) {
-    lensMode = name === 'blast' ? LENS_BLAST : name === 'heat' ? LENS_HEAT : LENS_STATUS;
+    lensMode =
+      name === 'blast' ? LENS_BLAST
+        : name === 'heat' ? LENS_HEAT
+          : name === 'silicon' ? LENS_SILICON
+            : LENS_STATUS;
     if (lensGroupEl) {
       for (const b of lensGroupEl.querySelectorAll('.fbtn')) {
         b.classList.toggle('active', b.dataset.lens === name);
@@ -1800,7 +1884,9 @@ export async function mountGraphBlueprinter({
           ? 'COLOR · BLAST LENS (TRANSITIVE TAINT)'
           : lensMode === LENS_HEAT
             ? 'COLOR · HEAT LENS (LIVE & COLAB)'
-            : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
+            : lensMode === LENS_SILICON
+              ? 'COLOR · SILICON LENS (PHYSPROOF-SOC RTL)'
+              : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
     }
     if (hudLegendEl) {
       const items =
@@ -1818,12 +1904,19 @@ export async function mountGraphBlueprinter({
                 ['c-pure', '●', 'warm recent', 'edited ≤7d'],
                 ['', '●', 'cool / idle', 'unchanged'],
               ]
-            : [
-                ['c-pure', '●', 'pure', '0 local sorry/ax'],
-                ['c-sorry', '●', 'sorry', 'open proof'],
-                ['c-ax', '●', 'axiom', 'custom axiom'],
-                ['c-live', '●', 'live burst', 'active trace'],
-              ];
+            : lensMode === LENS_SILICON
+              ? [
+                  ['c-live', '⬡', 'RTL direct', `${siliconDirectIds.size} SoC tiles`],
+                  ['c-pure', '●', 'proof cone', `${siliconConeIds.size} upstream`],
+                  ['c-pillar', '◆', 'PP-XXXX', 'pillar milestone'],
+                  ['', '●', 'context', 'outside SoC cone'],
+                ]
+              : [
+                  ['c-pure', '●', 'pure', '0 local sorry/ax'],
+                  ['c-sorry', '●', 'sorry', 'open proof'],
+                  ['c-ax', '●', 'axiom', 'custom axiom'],
+                  ['c-live', '⬡', 'silicon RTL', `${siliconDirectIds.size} SoC modules`],
+                ];
       const frag = document.createDocumentFragment();
       for (const [cls, sym, txt, sub] of items) {
         const sp = document.createElement('span');
@@ -1873,7 +1966,9 @@ export async function mountGraphBlueprinter({
       for (let i = 0; i < rows.length && i < nodeCount; i++) {
         const modTags = tagsByModId.get(i);
         const tagHay = modTags ? modTags.map((t) => `${t.id} ${t.label} ${t.group} ${t.tier}`).join(' ') : '';
-        const hay = `${rows[i].path} ${rows[i].desc} ${tagHay}`.toLowerCase();
+        const silMeta = siliconMap?.get(rows[i].path);
+        const silHay = silMeta ? `silicon soc rtl ${silMeta.block} ${silMeta.label}` : '';
+        const hay = `${rows[i].path} ${rows[i].desc} ${tagHay} ${silHay}`.toLowerCase();
         if (terms.every((t) => hay.includes(t))) {
           searchMatchMask[i] = 1;
           searchMatches.push(i);
@@ -2264,6 +2359,16 @@ export async function mountGraphBlueprinter({
           const ht = Math.max(stateF32[s * 4 + 3], stateF32[d * 4 + 3], epistF32[s * 4 + 2], epistF32[d * 4 + 2]);
           if (ht < 0.08) stroke = 'rgba(34, 48, 68, 0.12)';
           else stroke = `rgba(56, 189, 248, ${(0.18 + ht * 0.45).toFixed(2)})`;
+        } else if (lensMode === LENS_SILICON) {
+          const sSi = siliconDirectIds.has(s) || siliconConeIds.has(s);
+          const dSi = siliconDirectIds.has(d) || siliconConeIds.has(d);
+          if (sSi && dSi) {
+            stroke = siliconDirectIds.has(s) || siliconDirectIds.has(d)
+              ? 'rgba(34, 211, 238, 0.72)'
+              : 'rgba(52, 211, 153, 0.42)';
+          } else {
+            continue;
+          }
         }
         const [p0x, p0y] = toPx(x0, y0);
         const [p1x, p1y] = toPx(x1, y1);
@@ -2317,6 +2422,7 @@ export async function mountGraphBlueprinter({
         const epColab = epistF32[i * 4 + 2];
         let col = '#34d399';
         let rMult = 1;
+        let alpha = 0.92;
         if (lensMode === LENS_STATUS) {
           if (flags & FLAG_SORRY) col = '#fbbf24';
           else if (flags & FLAG_AXIOM) col = '#f87171';
@@ -2329,13 +2435,16 @@ export async function mountGraphBlueprinter({
           else if (epClass === 1) col = '#a67d26';
           else if (epClass === 5) col = '#55657e';
           else col = '#30d494';
-        } else {
+        } else if (lensMode === LENS_HEAT) {
           const ht = Math.min(1, Math.max(trail, epColab));
           col = ht < 0.05 ? '#263448' : ht < 0.45 ? '#38bdf8' : '#fbbf24';
           rMult = 0.85 + ht * 1.1;
+        } else {
+          if (siliconDirectIds.has(i)) { col = '#22d3ee'; rMult = 1.65; alpha = 1.0; }
+          else if (siliconConeIds.has(i)) { col = '#34d399'; rMult = 1.12; alpha = 0.92; }
+          else { col = '#263448'; rMult = 0.82; alpha = 0.14; }
         }
 
-        let alpha = 0.92;
         const isMatched = (stateF32[i * 4 + 2] & 2) !== 0;
         if (hasSearch) alpha = isMatched ? 1 : 0.14;
         if (selectedId >= 0) alpha = i === selectedId ? 1 : cone > 0 ? 0.96 : hasSearch ? alpha : 0.13;
@@ -2524,10 +2633,27 @@ export async function mountGraphBlueprinter({
         const id = pathToId.get(modPath);
         if (id == null) continue;
         const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
-        o2d.strokeStyle = '#34d399';
+        o2d.strokeStyle = lensMode === LENS_SILICON && !siliconDirectIds.has(id) ? 'rgba(52,211,153,0.22)' : '#34d399';
         o2d.lineWidth = 1.5 * dpr;
         traceNodeShape2d(o2d, px, py, 8.2 * dpr, SHAPE_HEX);
         o2d.stroke();
+      }
+    }
+    if (siliconDirectIds.size > 0) {
+      for (const sid of siliconDirectIds) {
+        const [px, py] = toPx(curPos[sid * 2], curPos[sid * 2 + 1]);
+        if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
+        const dimmed = selectedId >= 0 && sid !== selectedId && stateF32[sid * 4] === 0;
+        o2d.strokeStyle = dimmed ? 'rgba(34,211,238,0.24)' : '#22d3ee';
+        o2d.lineWidth = (lensMode === LENS_SILICON ? 2.0 : 1.5) * dpr;
+        traceNodeShape2d(o2d, px, py, (lensMode === LENS_SILICON ? 10.2 : 8.5) * dpr, SHAPE_HEX);
+        o2d.stroke();
+        if (lensMode === LENS_SILICON && !dimmed) {
+          o2d.strokeStyle = 'rgba(52, 211, 153, 0.55)';
+          o2d.lineWidth = 1.1 * dpr;
+          traceNodeShape2d(o2d, px, py, 14.5 * dpr, SHAPE_HEX);
+          o2d.stroke();
+        }
       }
     }
     if (hasSearch) {
@@ -2600,6 +2726,17 @@ export async function mountGraphBlueprinter({
       for (const mid of searchMatches.slice(0, 12)) {
         if (mid === focusId) continue;
         tryLabel(mid, shortModName(rows[mid].path), 'rgba(255,255,255,0.65)', '#ffffff', false);
+      }
+    }
+    // Priority 1.5: Always label PhysProof-SoC Silicon RTL modules when SILICON lens is active
+    if (lensMode === LENS_SILICON && siliconDirectIds.size > 0) {
+      o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      for (const sid of siliconDirectIds) {
+        if (sid === focusId) continue;
+        const silMeta = siliconMap?.get(rows[sid]?.path);
+        const leaf = (rows[sid]?.path || '').split('.').slice(-1)[0] || '';
+        const lbl = silMeta ? `SoC · ${silMeta.label} (${leaf})` : `SoC · ${leaf}`;
+        tryLabel(sid, lbl, '#22d3ee', '#e0f2fe', false);
       }
     }
     // Priority 2: Meso zoom (>= 1.25) -> PP-XXXX pillars, top debt culprits, major hubs
