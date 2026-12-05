@@ -34,6 +34,46 @@
       "raw_bytes": 5703385
     },
     {
+      "key": "leanos_stage3_sv39_opt",
+      "tier": "Lean OS \u00b7 Stage 3",
+      "module": "LeanOS.Stage3Sv39Ipc",
+      "decl": "LeanOS.Stage3Sv39Ipc.stage3_superopt_boots_ok",
+      "summary": "193-insn superopt Stage-3 RV64GC ROM: live 3-level Sv39 (23 walks, ASID 1->2), 7-entry locked PMP, RV64M F_{2^61-1} Wegman-Carter IPC MAC + 1-bit tamper reject + Page Fault (mcause=13) + Vault PMP trap (mcause=5) -> IPC_MAC_REJ_MMU_OK.",
+      "url": "/proof-leanos_stage3_sv39_opt.ndjson.gz",
+      "gz_bytes": 1331806,
+      "raw_bytes": 8630512
+    },
+    {
+      "key": "leanos_stage3_vault_pmp",
+      "tier": "Lean OS \u00b7 Stage 3",
+      "module": "LeanOS.Stage3Sv39Ipc",
+      "decl": "LeanOS.Stage3Sv39Ipc.stage3_booted_pmp_blocks_adversarial_vault_pte",
+      "summary": "Stage-3 Defense-in-Depth: even with a live adversarial Domain-B Sv39 PTE mapping VA 0x1000 -> PA 0x8000_1000, hardware-locked PMP1 blocks Vault exfiltration (mcause=5) while cross-domain VA 0x3000 traps Sv39 (mcause=13).",
+      "url": "/proof-leanos_stage3_vault_pmp.ndjson.gz",
+      "gz_bytes": 2053994,
+      "raw_bytes": 13215539
+    },
+    {
+      "key": "leanos_p61_rv64_mac",
+      "tier": "Lean OS \u00b7 Stage 3 Crypto",
+      "module": "LeanOS.P61Rv64Mac",
+      "decl": "LeanOS.P61Rv64Mac.wcMac61Routine_universal_unique_key",
+      "summary": "Constant-time branchless RV64M F_{2^61-1} Wegman-Carter MAC (21 insns / 84 B): exact 1/(2^61-1) forgery bound & unconditional 1-bit tamper rejection lifted directly onto bare-metal RV64GC machine words.",
+      "url": "/proof-leanos_p61_rv64_mac.ndjson.gz",
+      "gz_bytes": 3006699,
+      "raw_bytes": 19693668
+    },
+    {
+      "key": "leanos_rustc_validation",
+      "tier": "Lean OS \u00b7 Compiler TCB",
+      "module": "LeanOS.RustcValidation",
+      "decl": "LeanOS.RustcValidation.rustc_stage1_contract_end_to_end",
+      "summary": "Closing the TCB: 10/10 real rustc 1.100.0 (riscv64gc-unknown-none-elf) compiled firmware functions (90 insns / 360 B, 0 relocs) universally translation-validated in Lean 4.",
+      "url": "/proof-leanos_rustc_validation.ndjson.gz",
+      "gz_bytes": 2694060,
+      "raw_bytes": 17651119
+    },
+    {
       "key": "leanos_microkernel_opt",
       "tier": "Lean OS \u00b7 Stage 2",
       "module": "LeanOS.Microkernel",

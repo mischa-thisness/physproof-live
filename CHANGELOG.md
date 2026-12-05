@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-05
+
+### Added
+- **Stage-3 `lean-os v0.4.0` 8-ROM Cockpit & 15-Proof `nanoda_lib` Wasm Coverage (`public/data/lean-os.json`, `public/data/proofs.json`, `tests/wasm_and_worker.test.mjs`, `.github/workflows/ci.yml`):**
+  - Synced `public/data/lean-os.json` (`stage: 3`) with `stage3_superopt` (`772 B · 302 cyc`, default ROM) and `stage3_baseline` (`1,100 B · 328 cyc`) booting live 3-level Sv39 (`23` walks, `ASID 1 -> 2`), 7-entry hardware-locked PMP (`pmp6` read-only page-table arena), constant-time RV64M $\mathbb{F}_{2^{61}-1}$ Wegman–Carter IPC MAC with 1-bit tamper rejection, cross-domain `VA 0x3000` Load Page Fault (`mcause=13`), and adversarial Vault PTE defense-in-depth (`mcause=5`, `mtval=0x1000`) emitting `IPC_MAC_REJ_MMU_OK\n` byte-identically to Lean 4 and QEMU `virt`.
+  - Expanded `public/data/proofs.json` to **15** independently Wasm-verifiable `lean4export v3.1.0` proof closures (`3` `PhysProof` + `12` `lean-os`), adding `leanos_stage3_sv39_opt` (`2,852` decls), `leanos_stage3_vault_pmp` (`3,156` decls), `leanos_p61_rv64_mac` (`3,714` decls), and `leanos_rustc_validation` (`3,438` decls) — all verified with `0` errors and strictly `[Classical.choice, Quot.sound, propext]`.
+  - Extended `tests/wasm_and_worker.test.mjs` to assert byte-identical execution of all 8 verified ROMs and `proof_key` parity across all 15 proofs.
+
 ## [0.9.1] - 2026-12-05
 
 ### Added

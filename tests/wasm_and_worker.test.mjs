@@ -408,21 +408,34 @@ test('riscv.wasm Stage-1 hardware PMP lock (L=1), W^X, CSR privilege, and mtvec 
   assert.equal(disassembleRv64(ECALL), 'ecall');
 });
 
-test('riscv.wasm boots all 6 verified lean-os.json ROMs (Phase 1 + Stage 1 + Stage 2 microkernel) byte-identically', async () => {
+test('riscv.wasm boots all 8 verified lean-os.json ROMs (Phase 1 + Stage 1 + Stage 2 + Stage 3 Sv39/IPC) byte-identically', async () => {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'public', 'data', 'lean-os.json'), 'utf8')
+  );
+  const proofsManifest = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8')
   );
   const rBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
   const { instance } = await WebAssembly.instantiate(rBytes);
   const e = instance.exports;
 
+  assert.equal(manifest.stage, 3, 'lean-os.json must advertise stage 3');
   assert.ok(manifest.roms.baseline, 'baseline ROM missing from lean-os.json');
   assert.ok(manifest.roms.superopt, 'superopt ROM missing from lean-os.json');
   assert.ok(manifest.roms.isolation, 'isolation ROM missing from lean-os.json');
   assert.ok(manifest.roms.isolation_superopt, 'isolation_superopt ROM missing from lean-os.json');
   assert.ok(manifest.roms.microkernel, 'microkernel ROM missing from lean-os.json');
   assert.ok(manifest.roms.microkernel_superopt, 'microkernel_superopt ROM missing from lean-os.json');
-  assert.ok(Array.isArray(manifest.security_theorems) && manifest.security_theorems.length >= 10);
+  assert.ok(manifest.roms.stage3_baseline, 'stage3_baseline ROM missing from lean-os.json');
+  assert.ok(manifest.roms.stage3_superopt, 'stage3_superopt ROM missing from lean-os.json');
+  assert.ok(Array.isArray(manifest.security_theorems) && manifest.security_theorems.length >= 16);
+  const proofKeys = new Set(proofsManifest.proofs.map((p) => p.key));
+  assert.equal(proofsManifest.proofs.length, 15, 'proofs.json must expose 15 total proofs (3 PhysProof + 12 lean-os)');
+  for (const thm of manifest.security_theorems) {
+    if (thm.proof_key) {
+      assert.ok(proofKeys.has(thm.proof_key), `Missing proof_key ${thm.proof_key} in proofs.json`);
+    }
+  }
   assert.ok(
     manifest.roms.isolation_superopt.bytes < manifest.roms.isolation.bytes &&
       manifest.roms.isolation_superopt.cycles_to_wfi < manifest.roms.isolation.cycles_to_wfi,
@@ -432,6 +445,11 @@ test('riscv.wasm boots all 6 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
     manifest.roms.microkernel_superopt.bytes < manifest.roms.microkernel.bytes &&
       manifest.roms.microkernel_superopt.cycles_to_wfi < manifest.roms.microkernel.cycles_to_wfi,
     'microkernel_superopt must be strictly smaller and faster than microkernel baseline'
+  );
+  assert.ok(
+    manifest.roms.stage3_superopt.bytes < manifest.roms.stage3_baseline.bytes &&
+      manifest.roms.stage3_superopt.cycles_to_wfi < manifest.roms.stage3_baseline.cycles_to_wfi,
+    'stage3_superopt must be strictly smaller and faster than stage3_baseline'
   );
 
   function hexWordsToU8(words) {
@@ -453,6 +471,8 @@ test('riscv.wasm boots all 6 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
     'isolation_superopt',
     'microkernel',
     'microkernel_superopt',
+    'stage3_baseline',
+    'stage3_superopt',
   ]) {
     const spec = manifest.roms[key];
     const mBytes = hexWordsToU8(spec.words);
@@ -467,11 +487,26 @@ test('riscv.wasm boots all 6 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
       const uBytes = hexWordsToU8(spec.umode_words);
       new Uint8Array(e.memory.buffer, e.dram_ptr() + uOff, uBytes.length).set(uBytes);
     }
+    if (Array.isArray(spec.domain_b_words) && spec.domain_b_words.length) {
+      const bOff = parseInt(spec.domain_b_offset, 16) >>> 0;
+      const bBytes = hexWordsToU8(spec.domain_b_words);
+      new Uint8Array(e.memory.buffer, e.dram_ptr() + bOff, bBytes.length).set(bBytes);
+    }
 
     const ran = e.step(Math.max(128, spec.cycles_to_wfi * 4));
-    const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 416);
+    const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 440);
     const pmpcfg0 = dv.getBigUint64(312, true);
-    const pmpaddrs = [0, 1, 2, 3].map((i) => dv.getBigUint64(320 + i * 8, true));
+    const pmpaddrs = [
+      dv.getBigUint64(320, true),
+      dv.getBigUint64(328, true),
+      dv.getBigUint64(336, true),
+      dv.getBigUint64(344, true),
+      dv.getBigUint64(408, true),
+      dv.getBigUint64(416, true),
+      dv.getBigUint64(424, true),
+      dv.getBigUint64(432, true),
+    ];
+    const satp = dv.getBigUint64(352, true);
     const mepc = dv.getBigUint64(288, true);
     const mcause = dv.getBigUint64(296, true);
     const mtval = dv.getBigUint64(304, true);
@@ -479,6 +514,7 @@ test('riscv.wasm boots all 6 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
     const halted = dv.getUint32(384, true);
     const trapped = dv.getUint32(388, true);
     const ulen = dv.getUint32(392, true);
+    const mmuWalks = dv.getUint32(404, true);
     const uart = new TextDecoder().decode(new Uint8Array(e.memory.buffer, e.uart_ptr(), ulen));
 
     assert.equal(ran, spec.cycles_to_wfi, `${key}: cycles_to_wfi mismatch`);
@@ -486,7 +522,19 @@ test('riscv.wasm boots all 6 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
     assert.equal(trapped, 0, `${key}: expected clean execution without unhandled trap`);
     assert.equal(privMode, 3, `${key}: expected M-mode at halt`);
 
-    if (key.startsWith('isolation') || key.startsWith('microkernel')) {
+    if (key.startsWith('stage3')) {
+      assert.equal(uart, spec.expected_uart, `${key}: UART mismatch`);
+      assert.equal(pmpcfg0, BigInt(spec.expected_pmpcfg0), `${key}: pmpcfg0 mismatch`);
+      for (let i = 0; i < 8; i++) {
+        assert.equal(pmpaddrs[i], BigInt(spec.expected_pmpaddrs[i]), `${key}: pmpaddr${i} mismatch`);
+      }
+      assert.equal(satp, BigInt(spec.expected_satp), `${key}: satp mismatch`);
+      assert.equal(mmuWalks, spec.expected_mmu_walks, `${key}: mmuWalks mismatch`);
+      assert.equal(mcause, BigInt(spec.expected_mcause), `${key}: mcause mismatch`);
+      assert.equal(mtval, BigInt(spec.expected_mtval), `${key}: mtval mismatch`);
+      const vaultMem = new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 0x20);
+      assert.equal(vaultMem[0], 0xa5, `${key}: Secret Vault canary must remain 0xA5`);
+    } else if (key.startsWith('isolation') || key.startsWith('microkernel')) {
       assert.equal(uart, spec.expected_uart, `${key}: UART mismatch`);
       assert.equal(pmpcfg0, BigInt(spec.expected_pmpcfg0), `${key}: pmpcfg0 mismatch`);
       for (let i = 0; i < 4; i++) {

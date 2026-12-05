@@ -15,7 +15,7 @@ on:
       lean_os_tag:
         description: "mischa-thisness/lean-os release tag containing leanos_*.ndjson.gz assets"
         type: string
-        default: "v0.3.0"
+        default: "v0.4.0"
 
 permissions:
   contents: read
