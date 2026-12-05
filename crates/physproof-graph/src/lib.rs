@@ -1,7 +1,7 @@
 #![no_std]
 #![no_main]
 
-use core::arch::wasm32::{memory_grow, memory_size, unreachable};
+use core::arch::wasm32::*;
 use core::panic::PanicInfo;
 
 // Bare-metal #![no_std] DAG analytics, transitive closure, multi-layout geometry, cone BFS & hit-test kernel.
@@ -878,7 +878,8 @@ pub unsafe extern "C" fn compute_cone(center_id: i32) -> u32 {
     }
 }
 
-/// 240Hz spatial node hit-test in world coordinates `(wx, wy)` against `cur_pos_ptr()`.
+/// SIMD128 240Hz spatial node hit-test in world coordinates `(wx, wy)` against `cur_pos_ptr()`.
+/// Evaluates 4 candidate nodes per iteration using `f32x4` vector arithmetic.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn pick_node(wx: f32, wy: f32, hit_r: f32) -> i32 {
     unsafe {
@@ -887,13 +888,48 @@ pub unsafe extern "C" fn pick_node(wx: f32, wy: f32, hit_r: f32) -> i32 {
         let radii = G.radii_ptr as *const f32;
         let mut best: i32 = -1;
         let mut best_d2 = hit_r * hit_r;
+
+        let v_wx = f32x4_splat(wx);
+        let v_wy = f32x4_splat(wy);
+        let v_hitr = f32x4_splat(hit_r);
+        let v_scale = f32x4_splat(0.004);
+
         let mut i = 0usize;
+        while i + 4 <= v {
+            let p0 = v128_load(pos.add(i * 2) as *const v128);       // [x0, y0, x1, y1]
+            let p1 = v128_load(pos.add(i * 2 + 4) as *const v128);   // [x2, y2, x3, y3]
+            let xs = i32x4_shuffle::<0, 2, 4, 6>(p0, p1);
+            let ys = i32x4_shuffle::<1, 3, 5, 7>(p0, p1);
+            let dx = f32x4_sub(xs, v_wx);
+            let dy = f32x4_sub(ys, v_wy);
+            let d2 = f32x4_add(f32x4_mul(dx, dx), f32x4_mul(dy, dy));
+            let rad = v128_load(radii.add(i) as *const v128);
+            let lim = f32x4_add(v_hitr, f32x4_mul(rad, v_scale));
+            let lim2 = f32x4_mul(lim, lim);
+            let hit_mask = v128_and(f32x4_le(d2, lim2), f32x4_lt(d2, f32x4_splat(best_d2)));
+            if v128_any_true(hit_mask) {
+                let mut m = i32x4_bitmask(hit_mask) as u32;
+                while m != 0 {
+                    let lane = m.trailing_zeros() as usize;
+                    let idx = i + lane;
+                    let sdx = *pos.add(idx * 2) - wx;
+                    let sdy = *pos.add(idx * 2 + 1) - wy;
+                    let sd2 = sdx * sdx + sdy * sdy;
+                    let lim_s = hit_r + *radii.add(idx) * 0.004;
+                    if sd2 <= lim_s * lim_s && sd2 < best_d2 {
+                        best_d2 = sd2;
+                        best = idx as i32;
+                    }
+                    m &= m - 1;
+                }
+            }
+            i += 4;
+        }
         while i < v {
             let dx = *pos.add(i * 2) - wx;
             let dy = *pos.add(i * 2 + 1) - wy;
             let d2 = dx * dx + dy * dy;
-            let extra = *radii.add(i) * 0.004;
-            let lim = hit_r + extra;
+            let lim = hit_r + *radii.add(i) * 0.004;
             if d2 <= lim * lim && d2 < best_d2 {
                 best_d2 = d2;
                 best = i as i32;
@@ -901,6 +937,56 @@ pub unsafe extern "C" fn pick_node(wx: f32, wy: f32, hit_r: f32) -> i32 {
             i += 1;
         }
         best
+    }
+}
+
+/// SIMD128 layout morph step: lerps `cur_pos` toward selected layout (`0=RADIAL`, `1=LAYERS`, `2=DEBT`)
+/// 4 floats per instruction. Snaps to exact target when delta < 2e-4 and returns `1` if still moving, `0` if settled.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn step_layout(layout_mode: u32, lerp_k: f32) -> u32 {
+    unsafe {
+        let total = G.node_count * 2;
+        if total == 0 {
+            return 0;
+        }
+        let cur = G.cur_pos_ptr as *mut f32;
+        let target = match layout_mode {
+            1 => G.layers_xy_ptr as *const f32,
+            2 => G.debt_xy_ptr as *const f32,
+            _ => G.radial_xy_ptr as *const f32,
+        };
+        if cur.is_null() || target.is_null() {
+            return 0;
+        }
+        let vk = f32x4_splat(lerp_k);
+        let veps = f32x4_splat(2e-4);
+        let mut moving_vec = i32x4_splat(0);
+        let mut i = 0usize;
+        while i + 4 <= total {
+            let c = v128_load(cur.add(i) as *const v128);
+            let t = v128_load(target.add(i) as *const v128);
+            let diff = f32x4_sub(t, c);
+            let abs_diff = f32x4_abs(diff);
+            let gt = f32x4_gt(abs_diff, veps);
+            moving_vec = v128_or(moving_vec, gt);
+            let next = v128_bitselect(f32x4_add(c, f32x4_mul(diff, vk)), t, gt);
+            v128_store(cur.add(i) as *mut v128, next);
+            i += 4;
+        }
+        let mut moving = v128_any_true(moving_vec);
+        while i < total {
+            let c = *cur.add(i);
+            let t = *target.add(i);
+            let diff = t - c;
+            if diff > 2e-4 || diff < -2e-4 {
+                *cur.add(i) = c + diff * lerp_k;
+                moving = true;
+            } else {
+                *cur.add(i) = t;
+            }
+            i += 1;
+        }
+        if moving { 1 } else { 0 }
     }
 }
 

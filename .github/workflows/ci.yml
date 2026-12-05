@@ -45,8 +45,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Rust wasm32 target
-        run: rustup target add wasm32-unknown-unknown
+      - name: Install Rust wasm32 target & Binaryen wasm-opt
+        run: |
+          rustup target add wasm32-unknown-unknown
+          sudo apt-get update -qq && sudo apt-get install -y -qq binaryen || true
 
       - name: Install Node devDependencies
         run: npm ci

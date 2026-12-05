@@ -21,7 +21,11 @@
  */
 
 import { crc32HexWasm, validatePpl2Wasm, validatePplgWasm } from './edge_wasm';
-import { LiveTraceRoom, type IngestBatch } from './live_trace_room';
+import {
+  LiveTraceRoom,
+  type ArchiveManifest,
+  type IngestBatch,
+} from './live_trace_room';
 import {
   TelemetryHub,
   type ClientTelemetryPayload,
@@ -31,7 +35,98 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const EARLY_HINTS_LINK = '</physproof.bin>; rel=preload; as=fetch; crossorigin';
+const EARLY_HINTS_LINK = [
+  '</app.css>; rel=preload; as=style',
+  '</app.js>; rel=preload; as=script; crossorigin=anonymous',
+  '</physproof.bin>; rel=preload; as=fetch; crossorigin=anonymous',
+].join(', ');
+
+const STATIC_EXT_RE =
+  /\.(?:woff2?|ttf|otf|wasm|js|mjs|css|json|bin|svg|ico|png|jpe?g|webp|map|gz|ndjson|txt|xml)$/i;
+
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise<T>((resolve) => {
+    const t = setTimeout(() => resolve(fallback), ms);
+    promise
+      .then((v) => {
+        clearTimeout(t);
+        resolve(v);
+      })
+      .catch(() => {
+        clearTimeout(t);
+        resolve(fallback);
+      });
+  });
+}
+
+function escapeHtml(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function fmtComma(n: number): string {
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function fmtCompact(n: number): string {
+  return n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(Math.round(n));
+}
+
+function getEdgeCache(): Cache | null {
+  try {
+    return (caches as unknown as { default?: Cache }).default ?? null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function withEdgeCache(
+  cacheUrl: string,
+  request: Request,
+  ctx: ExecutionContext,
+  producer: () => Promise<Response>,
+  bypass = false
+): Promise<Response> {
+  const cache = !bypass && (request.method === 'GET' || request.method === 'HEAD') ? getEdgeCache() : null;
+  const cacheKey = new Request(cacheUrl, { method: 'GET' });
+  if (cache) {
+    try {
+      const hit = await cache.match(cacheKey);
+      if (hit) {
+        const h = new Headers(hit.headers);
+        h.set('X-Edge-Cache', 'HIT');
+        return new Response(request.method === 'HEAD' ? null : hit.body, {
+          status: hit.status,
+          headers: h,
+        });
+      }
+    } catch (_) {}
+  }
+
+  const res = await producer();
+  if (cache && res.status === 200) {
+    const h = new Headers(res.headers);
+    h.set('X-Edge-Cache', 'MISS');
+    const toStore = new Response(res.clone().body, { status: 200, headers: h });
+    ctx.waitUntil(cache.put(cacheKey, toStore).catch(() => {}));
+    return new Response(request.method === 'HEAD' ? null : res.body, {
+      status: 200,
+      headers: h,
+    });
+  }
+  return res;
+}
+
+async function purgeEdgeCache(origin: string, paths: string[]): Promise<void> {
+  const cache = getEdgeCache();
+  if (!cache) return;
+  await Promise.all(
+    paths.map((p) => cache.delete(new Request(`${origin}${p}`, { method: 'GET' })).catch(() => false))
+  );
+}
 
 const ACCEPT_CH = [
   'Sec-CH-UA',
@@ -186,67 +281,157 @@ async function readLiveMeta(request: Request, env: Env): Promise<{ meta: unknown
   return { meta: await res.json(), source: 'assets' };
 }
 
-async function readLatestBuildR2(env: Env, key = 'builds/latest.json'): Promise<unknown> {
+async function readLatestBuildHeaderR2(env: Env, key = 'builds/latest.json'): Promise<unknown> {
   try {
     const obj = await env.CORPUS_R2.get(key);
-    if (obj) return await obj.json();
+    if (obj) {
+      const full = (await obj.json()) as Record<string, unknown>;
+      // Strip large 300+ sample arrays from 1-RTT HTML payload (lazy-loaded on #telemetry / #live)
+      return {
+        run_id: full.run_id,
+        status: full.status,
+        target: full.target,
+        started_at: full.started_at,
+        updated_at: full.updated_at,
+        finished_at: full.finished_at,
+        host: full.host,
+        summary: full.summary,
+        sample_count: Array.isArray(full.samples) ? full.samples.length : 0,
+        module_count: Array.isArray(full.modules) ? full.modules.length : 0,
+        recent_runs: full.recent_runs,
+      };
+    }
   } catch (_) {}
   return null;
 }
 
-async function handleRootHtml(request: Request, env: Env): Promise<Response> {
-  const liveStub = env.LIVE_TRACE.getByName('main');
-  const leanOsStub = env.LIVE_TRACE.getByName('lean-os');
-  const [htmlRes, wasmRes, metaPack, liveState, liveBuild, leanOsState, leanOsBuild] =
-    await Promise.all([
-      env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
-      env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
-      readLiveMeta(request, env),
-      liveStub.getStatus().catch(() => null),
-      liveStub.getBuildSnapshot().catch(() => null),
-      leanOsStub.getStatus().catch(() => null),
-      leanOsStub.getBuildSnapshot().catch(() => null),
-    ]);
-  const [buildSnap, buildLeanOsSnap] = await Promise.all([
-    liveBuild ? Promise.resolve(liveBuild) : readLatestBuildR2(env, 'builds/latest.json'),
-    leanOsBuild ? Promise.resolve(leanOsBuild) : readLatestBuildR2(env, 'builds/lean-os-latest.json'),
-  ]);
+interface MetaSsrShape {
+  head_sha?: string;
+  toolchain?: string;
+  mathlib_rev?: string;
+  stats?: {
+    project_modules?: number;
+    total_modules?: number;
+    pure_pct?: number;
+    trans_pure_pct?: number;
+    total_sorrys?: number;
+    total_custom_axioms?: number;
+    total_loc?: number;
+    total_decls?: number;
+    total_theorems?: number;
+    vendored_modules?: number;
+  };
+}
 
-  const [htmlText, wasmBuf] = await Promise.all([htmlRes.text(), wasmRes.arrayBuffer()]);
-  const wasmB64 = bytesToBase64(new Uint8Array(wasmBuf));
+function ssrInjectHeaderMetrics(html: string, metaRaw: unknown, colo: string, proto: string): string {
+  const m = (metaRaw || {}) as MetaSsrShape;
+  const s = m.stats || {};
+  const sha = m.head_sha ? escapeHtml(m.head_sha.slice(0, 10)) : '…';
+  const tc = m.toolchain ? escapeHtml(m.toolchain.replace('leanprover/lean4:', 'lean ')) : 'lean4';
+  const ml = m.mathlib_rev ? escapeHtml(`mathlib ${m.mathlib_rev.slice(0, 7)}`) : 'mathlib';
+  const edgeLbl = escapeHtml(`${colo} · ${proto}`);
+  const mods = fmtComma(s.project_modules ?? s.total_modules ?? 0);
+  const pureStr =
+    typeof s.trans_pure_pct === 'number'
+      ? `${(s.pure_pct ?? 0).toFixed(1)}% / ${s.trans_pure_pct.toFixed(1)}%⊤`
+      : `${(s.pure_pct ?? 0).toFixed(1)}%`;
+  const sorryStr = fmtComma(s.total_sorrys ?? 0);
+  const axStr = fmtComma(s.total_custom_axioms ?? 0);
+  const locStr = fmtComma(s.total_loc ?? 0);
+  const declsStr =
+    typeof s.total_theorems === 'number' && s.total_theorems > 0
+      ? `${fmtCompact(s.total_theorems)}t / ${fmtCompact(s.total_decls ?? 0)}`
+      : fmtComma(s.total_decls ?? 0);
+  const vendStr = fmtComma(s.vendored_modules ?? 0);
 
-  const bootPayload = escapeJsonForScript(
-    JSON.stringify({
-      meta: metaPack.meta,
-      metaSource: metaPack.source,
-      wasmB64,
-      wasmBytes: wasmBuf.byteLength,
-      live: liveState,
-      liveLeanOs: leanOsState,
-      build: buildSnap,
-      buildLeanOs: buildLeanOsSnap,
-      edge: {
-        colo: (request.cf as Record<string, unknown> | undefined)?.colo || 'DEV',
-        httpProtocol: (request.cf as Record<string, unknown> | undefined)?.httpProtocol || 'HTTP/1.1',
-      },
-    })
+  return html
+    .replace('id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">…<', `id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">${sha}<`)
+    .replace('id="toolchain" class="pill pill-muted hide-md">lean4<', `id="toolchain" class="pill pill-muted hide-md">${tc}<`)
+    .replace('id="mathlib-pin" class="pill pill-muted hide-md">mathlib<', `id="mathlib-pin" class="pill pill-muted hide-md">${ml}<`)
+    .replace('id="edge-pill" class="pill pill-muted hide-md">edge<', `id="edge-pill" class="pill pill-muted hide-md">${edgeLbl}<`)
+    .replace('id="stat-modules">—<', `id="stat-modules">${mods}<`)
+    .replace('id="stat-pure">—<', `id="stat-pure">${pureStr}<`)
+    .replace('id="stat-sorry">—<', `id="stat-sorry">${sorryStr}<`)
+    .replace('id="stat-axioms">—<', `id="stat-axioms">${axStr}<`)
+    .replace('id="stat-loc">—<', `id="stat-loc">${locStr}<`)
+    .replace('id="stat-decls">—<', `id="stat-decls">${declsStr}<`)
+    .replace('id="stat-vendored">—<', `id="stat-vendored">${vendStr}<`);
+}
+
+async function handleRootHtml(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypass = url.searchParams.has('nocache');
+  const cacheUrl = `${url.origin}/__edge_root_v2`;
+
+  return withEdgeCache(
+    cacheUrl,
+    request,
+    ctx,
+    async () => {
+      const liveStub = env.LIVE_TRACE.getByName('main');
+      const leanOsStub = env.LIVE_TRACE.getByName('lean-os');
+      const [htmlRes, wasmRes, metaPack, liveState, liveBuild, leanOsState, leanOsBuild] =
+        await Promise.all([
+          env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
+          env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
+          readLiveMeta(request, env),
+          withTimeout(liveStub.getStatus(), 350, null),
+          withTimeout(liveStub.getBuildHeader(), 350, null),
+          withTimeout(leanOsStub.getStatus(), 350, null),
+          withTimeout(leanOsStub.getBuildHeader(), 350, null),
+        ]);
+      const [buildSnap, buildLeanOsSnap] = await Promise.all([
+        liveBuild ? Promise.resolve(liveBuild) : readLatestBuildHeaderR2(env, 'builds/latest.json'),
+        leanOsBuild
+          ? Promise.resolve(leanOsBuild)
+          : readLatestBuildHeaderR2(env, 'builds/lean-os-latest.json'),
+      ]);
+
+      const [htmlText, wasmBuf] = await Promise.all([htmlRes.text(), wasmRes.arrayBuffer()]);
+      const wasmB64 = bytesToBase64(new Uint8Array(wasmBuf));
+      const cf = (request.cf as Record<string, unknown> | undefined) || {};
+      const colo = typeof cf.colo === 'string' && cf.colo ? cf.colo : 'DEV';
+      const httpProtocol =
+        typeof cf.httpProtocol === 'string' && cf.httpProtocol ? cf.httpProtocol : 'HTTP/3';
+
+      const bootPayload = escapeJsonForScript(
+        JSON.stringify({
+          meta: metaPack.meta,
+          metaSource: metaPack.source,
+          wasmB64,
+          wasmBytes: wasmBuf.byteLength,
+          live: liveState,
+          liveLeanOs: leanOsState,
+          build: buildSnap,
+          buildLeanOs: buildLeanOsSnap,
+          edge: { colo, httpProtocol },
+        })
+      );
+
+      // Zero-CLS SSR: inject real header/HUD values before byte 1 reaches the browser!
+      const ssrHtml = ssrInjectHeaderMetrics(htmlText, metaPack.meta, colo, httpProtocol);
+      const injected = ssrHtml.replace(
+        '<!--PPL_BOOT-->',
+        `<script id="ppl-boot" type="application/json">${bootPayload}</script>`
+      );
+
+      const headers = new Headers(htmlRes.headers);
+      headers.set('Content-Type', 'text/html; charset=utf-8');
+      headers.set('Cache-Control', 'public, max-age=15, stale-while-revalidate=300');
+      headers.set('Accept-CH', ACCEPT_CH);
+      headers.set('Vary', 'Accept-Encoding');
+      headers.set('Link', EARLY_HINTS_LINK);
+      headers.set('X-Corpus-Source', metaPack.source);
+      for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+
+      return new Response(injected, { status: 200, headers });
+    },
+    bypass
   );
-
-  const injected = htmlText.replace(
-    '<!--PPL_BOOT-->',
-    `<script id="ppl-boot" type="application/json">${bootPayload}</script>`
-  );
-
-  const headers = new Headers(htmlRes.headers);
-  headers.set('Content-Type', 'text/html; charset=utf-8');
-  headers.set('Cache-Control', 'public, max-age=15, stale-while-revalidate=300');
-  headers.set('Accept-CH', ACCEPT_CH);
-  headers.set('Vary', 'Accept-Encoding, Sec-CH-UA, Sec-CH-UA-Platform');
-  headers.set('Link', EARLY_HINTS_LINK);
-  headers.set('X-Corpus-Source', metaPack.source);
-  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
-
-  return new Response(injected, { status: 200, headers });
 }
 
 /**
@@ -270,6 +455,37 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
         async start(controller) {
           let cursor = afterSeq ?? 0;
           try {
+            // Zero-copy R2 archive fast path when exporting from #1 (scales to millions of events at <2ms CPU)
+            if (cursor === 0) {
+              try {
+                const mObj = await env.CORPUS_R2.get(`archive/live/${room}/manifest.json`);
+                if (mObj) {
+                  const manifest = (await mObj.json()) as ArchiveManifest;
+                  if (Array.isArray(manifest?.chunks) && manifest.chunks.length > 0) {
+                    const sortedChunks = manifest.chunks
+                      .slice()
+                      .sort((a, b) => a.min_seq - b.min_seq);
+                    for (const ch of sortedChunks) {
+                      const cObj = await env.CORPUS_R2.get(ch.key);
+                      if (!cObj?.body) {
+                        cursor = 0;
+                        break;
+                      }
+                      const reader = cObj.body.getReader();
+                      while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        if (value) controller.enqueue(value);
+                      }
+                      cursor = ch.max_seq;
+                    }
+                  }
+                }
+              } catch (_) {
+                cursor = 0;
+              }
+            }
+            // Append only the unsealed DO SQLite tail
             while (true) {
               const page = await stub.getEventsPage({ after_seq: cursor, limit: 1500 });
               if (!page.events.length) break;
@@ -307,6 +523,36 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
         async start(controller) {
           let cursor = afterSeq ?? 0;
           try {
+            // Zero-copy R2 archive fast path when exporting from #1 (avoids DO SQLite & JSON re-encoding)
+            if (cursor === 0) {
+              try {
+                const mObj = await env.CORPUS_R2.get('archive/telemetry/manifest.json');
+                if (mObj) {
+                  const manifest = (await mObj.json()) as ArchiveManifest;
+                  if (Array.isArray(manifest?.chunks) && manifest.chunks.length > 0) {
+                    const sortedChunks = manifest.chunks
+                      .slice()
+                      .sort((a, b) => a.min_seq - b.min_seq);
+                    for (const ch of sortedChunks) {
+                      const cObj = await env.CORPUS_R2.get(ch.key);
+                      if (!cObj?.body) {
+                        cursor = 0;
+                        break;
+                      }
+                      const reader = cObj.body.getReader();
+                      while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        if (value) controller.enqueue(value);
+                      }
+                      cursor = ch.max_seq;
+                    }
+                  }
+                }
+              } catch (_) {
+                cursor = 0;
+              }
+            }
             while (true) {
               const page = await stub.getEventsPage({
                 after_seq: cursor,
@@ -446,151 +692,213 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
   return jsonResponse({ error: 'unknown_log_type' }, 400);
 }
 
-async function handleBinaryCorpus(request: Request, env: Env): Promise<Response> {
-  try {
-    const obj = await env.CORPUS_R2.get('head/physproof.bin');
-    if (obj) {
-      return new Response(obj.body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/x-protobuf',
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
-          'Use-As-Dictionary': 'match="/physproof.bin"',
-          ETag: obj.httpEtag,
-          'X-Corpus-Source': 'r2',
-          ...SECURITY_HEADERS,
-        },
-      });
+async function handleBinaryCorpus(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  return withEdgeCache(`${url.origin}/physproof.bin`, request, ctx, async () => {
+    try {
+      const obj = await env.CORPUS_R2.get('head/physproof.bin');
+      if (obj) {
+        return new Response(obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/x-protobuf',
+            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            'Use-As-Dictionary': 'match="/physproof.bin"',
+            ETag: obj.httpEtag,
+            'X-Corpus-Source': 'r2',
+            ...SECURITY_HEADERS,
+          },
+        });
+      }
+    } catch (err) {
+      console.error(JSON.stringify({ event: 'r2_bin_fallback', error: String(err) }));
     }
-  } catch (err) {
-    console.error(JSON.stringify({ event: 'r2_bin_fallback', error: String(err) }));
-  }
 
-  const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/physproof.bin', request.url)));
-  const headers = new Headers(assetRes.headers);
-  headers.set('Content-Type', 'application/x-protobuf');
-  headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-  headers.set('Use-As-Dictionary', 'match="/physproof.bin"');
-  headers.set('X-Corpus-Source', 'assets');
-  return new Response(assetRes.body, { status: assetRes.status, headers });
-}
-
-async function handleGraphBinary(request: Request, env: Env): Promise<Response> {
-  try {
-    const obj = await env.CORPUS_R2.get('head/graph.bin');
-    if (obj) {
-      return new Response(obj.body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/x-protobuf',
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
-          ETag: obj.httpEtag,
-          'X-Corpus-Source': 'r2',
-          ...SECURITY_HEADERS,
-        },
-      });
-    }
-  } catch (_) {}
-  const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/graph.bin', request.url)));
-  const headers = new Headers(assetRes.headers);
-  headers.set('Content-Type', 'application/x-protobuf');
-  headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-  headers.set('X-Corpus-Source', 'assets');
-  return new Response(assetRes.body, { status: assetRes.status, headers });
-}
-
-async function handleTagsManifest(request: Request, env: Env): Promise<Response> {
-  try {
-    const obj = await env.CORPUS_R2.get('head/tags.json');
-    if (obj) {
-      return new Response(obj.body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
-          ETag: obj.httpEtag,
-          'X-Corpus-Source': 'r2',
-          ...SECURITY_HEADERS,
-        },
-      });
-    }
-  } catch (_) {}
-  return env.ASSETS.fetch(new Request(new URL('/data/tags.json', request.url)));
-}
-
-async function handlePlainManifest(request: Request, env: Env): Promise<Response> {
-  try {
-    const obj = await env.CORPUS_R2.get('head/plain.json');
-    if (obj) {
-      return new Response(obj.body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
-          ETag: obj.httpEtag,
-          'X-Corpus-Source': 'r2',
-          ...SECURITY_HEADERS,
-        },
-      });
-    }
-  } catch (_) {}
-  return env.ASSETS.fetch(new Request(new URL('/data/plain.json', request.url)));
-}
-
-async function handleProofsManifest(request: Request, env: Env): Promise<Response> {
-  try {
-    const obj = await env.CORPUS_R2.get('proofs/manifest.json');
-    if (obj) {
-      return new Response(obj.body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
-          'X-Corpus-Source': 'r2',
-          ...SECURITY_HEADERS,
-        },
-      });
-    }
-  } catch (_) {}
-  return env.ASSETS.fetch(new Request(new URL('/data/proofs.json', request.url)));
-}
-
-async function handleProofBlob(key: string, env: Env): Promise<Response> {
-  const safe = key.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-  if (!safe) return jsonResponse({ error: 'invalid_proof_key' }, 400);
-  const obj = await env.CORPUS_R2.get(`proofs/${safe}.ndjson.gz`);
-  if (!obj) return jsonResponse({ error: 'proof_not_found' }, 404);
-  return new Response(obj.body, {
-    status: 200,
-    headers: {
-      'Content-Type': 'application/gzip',
-      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-      ETag: obj.httpEtag,
-      ...SECURITY_HEADERS,
-    },
+    const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/physproof.bin', request.url)));
+    const headers = new Headers(assetRes.headers);
+    headers.set('Content-Type', 'application/x-protobuf');
+    headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+    headers.set('Use-As-Dictionary', 'match="/physproof.bin"');
+    headers.set('X-Corpus-Source', 'assets');
+    return new Response(assetRes.body, { status: assetRes.status, headers });
   });
 }
 
-async function handleLeanOsManifest(request: Request, env: Env): Promise<Response> {
+async function handleGraphBinary(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  return withEdgeCache(`${url.origin}/graph.bin`, request, ctx, async () => {
+    try {
+      const obj = await env.CORPUS_R2.get('head/graph.bin');
+      if (obj) {
+        return new Response(obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/x-protobuf',
+            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            ETag: obj.httpEtag,
+            'X-Corpus-Source': 'r2',
+            ...SECURITY_HEADERS,
+          },
+        });
+      }
+    } catch (_) {}
+    const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/graph.bin', request.url)));
+    const headers = new Headers(assetRes.headers);
+    headers.set('Content-Type', 'application/x-protobuf');
+    headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+    headers.set('X-Corpus-Source', 'assets');
+    return new Response(assetRes.body, { status: assetRes.status, headers });
+  });
+}
+
+async function handleTagsManifest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  return withEdgeCache(`${url.origin}/tags.json`, request, ctx, async () => {
+    try {
+      const obj = await env.CORPUS_R2.get('head/tags.json');
+      if (obj) {
+        return new Response(obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            ETag: obj.httpEtag,
+            'X-Corpus-Source': 'r2',
+            ...SECURITY_HEADERS,
+          },
+        });
+      }
+    } catch (_) {}
+    return env.ASSETS.fetch(new Request(new URL('/data/tags.json', request.url)));
+  });
+}
+
+async function handlePlainManifest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  return withEdgeCache(`${url.origin}/plain.json`, request, ctx, async () => {
+    try {
+      const obj = await env.CORPUS_R2.get('head/plain.json');
+      if (obj) {
+        return new Response(obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            ETag: obj.httpEtag,
+            'X-Corpus-Source': 'r2',
+            ...SECURITY_HEADERS,
+          },
+        });
+      }
+    } catch (_) {}
+    return env.ASSETS.fetch(new Request(new URL('/data/plain.json', request.url)));
+  });
+}
+
+async function handleProofsManifest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypass = url.searchParams.has('nocache') || url.searchParams.has('v');
+  return withEdgeCache(
+    `${url.origin}/proofs.json`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('proofs/manifest.json');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      return env.ASSETS.fetch(new Request(new URL('/data/proofs.json', request.url)));
+    },
+    bypass
+  );
+}
+
+async function handleProofBlob(
+  key: string,
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const safe = key.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  if (!safe) return jsonResponse({ error: 'invalid_proof_key' }, 400);
+  const url = new URL(request.url);
+  return withEdgeCache(`${url.origin}/proof-${safe}.ndjson.gz`, request, ctx, async () => {
+    const obj = await env.CORPUS_R2.get(`proofs/${safe}.ndjson.gz`);
+    if (!obj) return jsonResponse({ error: 'proof_not_found' }, 404);
+    return new Response(obj.body, {
+      status: 200,
+      headers: {
+        'Content-Type': 'application/gzip',
+        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+        ETag: obj.httpEtag,
+        ...SECURITY_HEADERS,
+      },
+    });
+  });
+}
+
+async function handleLeanOsManifest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
   const url = new URL(request.url);
   const bypassCache = url.searchParams.has('v') || url.searchParams.has('nocache');
-  try {
-    const obj = await env.CORPUS_R2.get('riscv/lean-os.json');
-    if (obj) {
-      return new Response(obj.body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': bypassCache
-            ? 'no-store'
-            : 'public, max-age=60, stale-while-revalidate=3600',
-          'X-Corpus-Source': 'r2',
-          ...SECURITY_HEADERS,
-        },
-      });
-    }
-  } catch (_) {}
-  return env.ASSETS.fetch(new Request(new URL('/data/lean-os.json', request.url)));
+  return withEdgeCache(
+    `${url.origin}/lean-os.json`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('riscv/lean-os.json');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': bypassCache
+                ? 'no-store'
+                : 'public, max-age=60, stale-while-revalidate=3600',
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      return env.ASSETS.fetch(new Request(new URL('/data/lean-os.json', request.url)));
+    },
+    bypassCache
+  );
 }
 
 async function handleRootWebSocket(request: Request, env: Env): Promise<Response> {
@@ -726,8 +1034,10 @@ async function handleTelemetryIngest(
   const sid = (payload.sid || crypto.randomUUID()).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   const kind = (payload.kind || 'boot').slice(0, 16);
 
-  try {
-    env.ANALYTICS.writeDataPoint({
+  // Write every substantive telemetry event to Workers Analytics Engine (skip 0-delta idle keepalives)
+  if (kind !== 'heartbeat') {
+    try {
+      env.ANALYTICS.writeDataPoint({
       indexes: [sid],
       blobs: [
         kind,
@@ -774,8 +1084,9 @@ async function handleTelemetryIngest(
         payload.hdr ? 1 : 0,
       ],
     });
-  } catch (err) {
-    console.error(JSON.stringify({ event: 'analytics_engine_write_err', error: String(err) }));
+    } catch (err) {
+      console.error(JSON.stringify({ event: 'analytics_engine_write_err', error: String(err) }));
+    }
   }
 
   const hub = env.TELEMETRY_HUB.getByName('global');
@@ -898,6 +1209,7 @@ async function handleSyncUpload(
         customMetadata: { crc32: crc },
       });
     }
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/physproof.bin', '/__edge_root_v2']));
     return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, crc32: crc, sha });
   }
 
@@ -912,6 +1224,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/x-protobuf' },
       customMetadata: { crc32: crc },
     });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/graph.bin']));
     return jsonResponse({ ok: true, file: 'graph.bin', bytes: buf.byteLength, crc32: crc });
   }
 
@@ -921,6 +1234,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('proofs/manifest.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/proofs.json']));
     return jsonResponse({ ok: true, file: 'proofs/manifest.json', bytes: text.length });
   }
 
@@ -932,6 +1246,8 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put(target, buf, {
       httpMetadata: { contentType: 'application/gzip' },
     });
+    const kName = target.slice('proofs/'.length, -'.ndjson.gz'.length);
+    ctx.waitUntil(purgeEdgeCache(url.origin, [`/proof-${kName}.ndjson.gz`]));
     return jsonResponse({ ok: true, file: target, bytes: buf.byteLength });
   }
 
@@ -963,15 +1279,18 @@ async function handleSyncUpload(
       .filter(Boolean)
       .join(' · ');
     ctx.waitUntil(
-      env.LIVE_TRACE.getByName('lean-os')
-        .ingest({
-          session_id: 'lean-os-sync',
-          active: true,
-          active_module: 'LeanOS.BootProof',
-          model: 'Lean 4 + QEMU',
-          events: [{ kind: 'lean', module: 'LeanOS.BootProof', text: summary }],
-        })
-        .catch((err) => console.error(JSON.stringify({ event: 'lean_os_sync_notify_err', error: String(err) })))
+      Promise.all([
+        purgeEdgeCache(url.origin, ['/lean-os.json']),
+        env.LIVE_TRACE.getByName('lean-os')
+          .ingest({
+            session_id: 'lean-os-sync',
+            active: true,
+            active_module: 'LeanOS.BootProof',
+            model: 'Lean 4 + QEMU',
+            events: [{ kind: 'lean', module: 'LeanOS.BootProof', text: summary }],
+          })
+          .catch((err) => console.error(JSON.stringify({ event: 'lean_os_sync_notify_err', error: String(err) }))),
+      ])
     );
     return jsonResponse({ ok: true, file: 'riscv/lean-os.json', bytes: text.length });
   }
@@ -985,6 +1304,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('head/tags.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/tags.json']));
     return jsonResponse({ ok: true, file: 'tags.json', count: parsed.count ?? 0, bytes: text.length });
   }
 
@@ -997,6 +1317,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('head/plain.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/plain.json']));
     return jsonResponse({ ok: true, file: 'plain.json', count: parsed.count ?? 0, bytes: text.length });
   }
 
@@ -1009,6 +1330,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('head/meta.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/__edge_root_v2']));
     return jsonResponse({ ok: true, file: 'meta.json', head_sha: parsed.head_sha });
   }
 
@@ -1021,32 +1343,32 @@ export default {
     const { pathname } = url;
 
     if (pathname === '/physproof.bin') {
-      return handleBinaryCorpus(request, env);
+      return handleBinaryCorpus(request, env, ctx);
     }
 
     if (pathname === '/graph.bin') {
-      return handleGraphBinary(request, env);
+      return handleGraphBinary(request, env, ctx);
     }
 
     if (pathname === '/tags.json') {
-      return handleTagsManifest(request, env);
+      return handleTagsManifest(request, env, ctx);
     }
 
     if (pathname === '/plain.json') {
-      return handlePlainManifest(request, env);
+      return handlePlainManifest(request, env, ctx);
     }
 
     if (pathname === '/proofs.json') {
-      return handleProofsManifest(request, env);
+      return handleProofsManifest(request, env, ctx);
     }
 
     if (pathname === '/lean-os.json') {
-      return handleLeanOsManifest(request, env);
+      return handleLeanOsManifest(request, env, ctx);
     }
 
     const proofMatch = pathname.match(/^\/proof-([a-zA-Z0-9_-]{1,64})\.ndjson\.gz$/);
     if (proofMatch) {
-      return handleProofBlob(proofMatch[1], env);
+      return handleProofBlob(proofMatch[1], request, env, ctx);
     }
 
     if (pathname === '/favicon.ico') {
@@ -1080,12 +1402,24 @@ export default {
       if (url.searchParams.has('log')) {
         return handleLogQuery(request, env);
       }
-      return handleRootHtml(request, env);
+      return handleRootHtml(request, env, ctx);
     }
 
     // Serve static assets (/app.css, /app.js, /telemetry.js, /*.wasm, /fonts/*, /llms.txt, /robots.txt)
     const assetRes = await env.ASSETS.fetch(request);
     if (assetRes.status !== 404) return assetRes;
+
+    // Never redirect missing static assets (.woff2, .wasm, .js, .css, .json, /fonts/*) into a 7-RPC HTML render!
+    if (STATIC_EXT_RE.test(pathname) || pathname.startsWith('/fonts/') || pathname.startsWith('/data/')) {
+      return new Response('Not Found', {
+        status: 404,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=60',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
 
     // Clean redirect for any legacy subpaths back into the single root app
     if (pathname === '/live') return Response.redirect(new URL('/#live', request.url), 302);

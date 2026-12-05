@@ -1,11 +1,31 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 
 const root = path.resolve(import.meta.dirname, '..');
+const ISA_FEATURES = '+simd128,+bulk-memory,+nontrapping-fptoint,+sign-ext';
 
-function buildCrate({ dir, artifact, outPath, rustflags }) {
+function findWasmOpt() {
+  const candidates = [
+    process.env.WASM_OPT,
+    path.join(os.homedir(), '.local', 'bin', process.platform === 'win32' ? 'wasm-opt.exe' : 'wasm-opt'),
+    'wasm-opt',
+  ].filter(Boolean);
+  for (const bin of candidates) {
+    const chk = spawnSync(bin, ['--version'], { stdio: 'pipe' });
+    if (chk.status === 0) return bin;
+  }
+  return null;
+}
+
+const wasmOptBin = findWasmOpt();
+if (wasmOptBin) {
+  console.log(`Using wasm-opt: ${wasmOptBin}`);
+}
+
+function buildCrate({ dir, artifact, outPath, rustflags, wasmOptLevel = '-O3' }) {
   const manifest = path.join(root, 'crates', dir, 'Cargo.toml');
   if (!fs.existsSync(manifest)) return;
   const outSrc = path.join(
@@ -29,20 +49,53 @@ function buildCrate({ dir, artifact, outPath, rustflags }) {
   const outDst = path.join(root, outPath);
   fs.mkdirSync(path.dirname(outDst), { recursive: true });
   fs.copyFileSync(outSrc, outDst);
+
+  let optNote = '';
+  if (wasmOptBin && wasmOptLevel) {
+    const preLen = fs.statSync(outDst).size;
+    const tmpOpt = `${outDst}.opt.wasm`;
+    const optRes = spawnSync(
+      wasmOptBin,
+      [
+        wasmOptLevel,
+        '--enable-simd',
+        '--enable-bulk-memory',
+        '--enable-nontrapping-float-to-int',
+        '--enable-sign-ext',
+        '--enable-mutable-globals',
+        '--strip-debug',
+        '--strip-producers',
+        outDst,
+        '-o',
+        tmpOpt,
+      ],
+      { cwd: root, stdio: 'pipe' }
+    );
+    if (optRes.status === 0 && fs.existsSync(tmpOpt)) {
+      fs.renameSync(tmpOpt, outDst);
+      const postLen = fs.statSync(outDst).size;
+      const pct = preLen > 0 ? (((preLen - postLen) / preLen) * 100).toFixed(1) : '0.0';
+      optNote = ` (wasm-opt ${wasmOptLevel}: -${pct}%)`;
+    } else {
+      try { fs.unlinkSync(tmpOpt); } catch (_) {}
+    }
+  }
+
   const raw = fs.readFileSync(outDst);
   const br = zlib.brotliCompressSync(raw, {
     params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 },
   });
-  console.log(`Built ${outPath}: ${raw.length} B raw | ${br.length} B Brotli-11`);
+  console.log(`Built ${outPath}: ${raw.length} B raw | ${br.length} B Brotli-11${optNote}`);
 }
 
-// 1. Inlined 1-RTT PPL2 index search core (#![no_std], SIMD128, fixed 2 MiB imported memory)
+// 1. Inlined 1-RTT PPL3 index search & O(n) LSD Radix sort core (#![no_std], SIMD128, fixed 2 MiB imported memory)
 buildCrate({
   dir: 'physproof-wasm',
   artifact: 'physproof_wasm.wasm',
   outPath: path.join('public', 'physproof.wasm'),
+  wasmOptLevel: '-Oz',
   rustflags: [
-    '-C target-feature=+simd128,+bulk-memory',
+    `-C target-feature=${ISA_FEATURES}`,
     '-C link-arg=--import-memory',
     '-C link-arg=--initial-memory=2097152',
     '-C link-arg=--max-memory=2097152',
@@ -52,41 +105,47 @@ buildCrate({
   ].join(' '),
 });
 
-// 2. Cloudflare Worker Edge bare-metal Wasm core (#![no_std]: PPL2/PPLG validation, CRC32, quantiles)
+// 2. Cloudflare Worker Edge bare-metal Wasm core (#![no_std]: PPL2/PPL3/PPLG validation, nibble-LUT CRC32, O(n) Quickselect quantiles)
 buildCrate({
   dir: 'physproof-edge',
   artifact: 'physproof_edge.wasm',
   outPath: path.join('src', 'edge.wasm'),
-  rustflags: '-C target-feature=+bulk-memory -C link-arg=-zstack-size=16384',
+  wasmOptLevel: '-Oz',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
 
-// 3. Forever append-only log & telemetry SIMD128 engine (#![no_std], growable linear memory)
+// 3. Forever append-only log & telemetry SIMD128 engine (#![no_std], push_batch, O(n) merge, Quickselect quantiles)
 buildCrate({
   dir: 'physproof-log',
   artifact: 'physproof_log.wasm',
   outPath: path.join('public', 'log.wasm'),
-  rustflags: '-C target-feature=+simd128,+bulk-memory -C link-arg=-zstack-size=16384',
+  wasmOptLevel: '-O3',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
 
-// 4. Bare-metal DAG analytics, blast-radius closure, layout & 240Hz hit-test core (#![no_std])
+// 4. Bare-metal DAG analytics, blast-radius closure, SIMD128 layout morph & 240Hz hit-test core (#![no_std])
 buildCrate({
   dir: 'physproof-graph',
   artifact: 'physproof_graph.wasm',
   outPath: path.join('public', 'graph.wasm'),
-  rustflags: '-C target-feature=+bulk-memory -C link-arg=-zstack-size=16384',
+  wasmOptLevel: '-O3',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
 
-// 5. Lazy-loaded in-browser Lean 4 independent kernel (upstream nanoda_lib)
+// 5. Lazy-loaded in-browser Lean 4 independent kernel (upstream nanoda_lib, optimized for wire size + speed)
 buildCrate({
   dir: 'physproof-kernel',
   artifact: 'physproof_kernel.wasm',
   outPath: path.join('public', 'kernel.wasm'),
-  rustflags: '-C link-arg=-zstack-size=8388608',
+  wasmOptLevel: '-Oz',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=8388608`,
 });
 
-// 6. Lazy-loaded in-browser RISC-V rv64gc emulator + native disassembler + PMP decoder (#![no_std])
+// 6. Lazy-loaded in-browser RISC-V rv64gc emulator + cached 8-entry PMP + native disassembler (#![no_std])
 buildCrate({
   dir: 'physproof-riscv',
   artifact: 'physproof_riscv.wasm',
   outPath: path.join('public', 'riscv.wasm'),
+  wasmOptLevel: '-O3',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });

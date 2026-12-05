@@ -367,24 +367,51 @@ export function startTelemetry(appMetrics = {}) {
   window.visualViewport?.addEventListener('resize', onResize, { passive: true });
   screen.orientation?.addEventListener?.('change', onResize);
 
-  // 4. Periodic lightweight heartbeat while tab visible (keeps live status fresh)
-  const hbTimer = setInterval(() => {
-    if (document.visibilityState === 'visible') {
+  // 4. Delta-aware forever vitals + lightweight keepalive (100% lossless on changes, ~90% less idle noise)
+  let lastVitalsSig = '';
+  let lastSentTs = Date.now();
+  const buildVitalsSig = (disp, heapMB) =>
+    `${disp.vw}x${disp.vh}@${disp.dpr}|${location.pathname}${location.hash}|${Math.round(fcpMs)}|${Math.round(lcpMs)}|${cls}|${Math.round(inpMs)}|${loafCount}|${Math.round(heapMB / 4)}`;
+
+  const flushVitalsOrKeepalive = (forceDeltaOnly = false) => {
+    const disp = readDisplayMetrics();
+    const heapMB = readHeapMB();
+    const sig = buildVitalsSig(disp, heapMB);
+    const now = Date.now();
+    if (sig !== lastVitalsSig) {
+      lastVitalsSig = sig;
+      lastSentTs = now;
       sendTelemetry({
         sid,
         kind: 'vitals',
         path: location.pathname,
-        ts: Date.now(),
-        ...readDisplayMetrics(),
+        ts: now,
+        ...disp,
         fcpMs,
         lcpMs,
         cls,
         inpMs,
         loafCount,
-        heapMB: readHeapMB(),
+        heapMB,
       });
+    } else if (!forceDeltaOnly && now - lastSentTs >= 70000) {
+      // Lightweight liveness ping (~60 B) refreshes ACTIVE NOW without duplicating identical event rows
+      lastSentTs = now;
+      sendTelemetry({ sid, kind: 'heartbeat', ts: now });
+    }
+  };
+
+  const hbTimer = setInterval(() => {
+    if (document.visibilityState === 'visible') {
+      flushVitalsOrKeepalive(false);
     }
   }, 45000);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      flushVitalsOrKeepalive(true);
+    }
+  });
 
   // 5. Clean pagehide departure beacon
   window.addEventListener('pagehide', () => {

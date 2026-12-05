@@ -527,15 +527,25 @@ export async function mountGraphBlueprinter({
   onOpenInIndex,
   onOpenLiveFeed,
 }) {
-  const [res, tagsDoc, graphWasmBuf] = await Promise.all([
+  const [res, tagsDoc, graphWasmMod] = await Promise.all([
     fetch('/graph.bin').then((r) => (r.ok ? r : fetch('/data/graph.bin'))),
     fetch('/tags.json')
       .then((r) => (r.ok ? r : fetch('/data/tags.json')))
       .then((r) => (r.ok ? r.json() : { tags: [] }))
       .catch(() => ({ tags: [] })),
-    fetch('/graph.wasm')
-      .then((r) => (r.ok ? r.arrayBuffer() : null))
-      .catch(() => null),
+    (async () => {
+      try {
+        if (typeof WebAssembly.compileStreaming === 'function') {
+          try {
+            return await WebAssembly.compileStreaming(fetch('/graph.wasm'));
+          } catch (_) {}
+        }
+        const r = await fetch('/graph.wasm');
+        return r.ok ? await WebAssembly.compile(await r.arrayBuffer()) : null;
+      } catch (_) {
+        return null;
+      }
+    })(),
   ]);
 
   const bin = await res.arrayBuffer();
@@ -550,9 +560,9 @@ export async function mountGraphBlueprinter({
   const edgesOff = dv.getUint32(24, true);
 
   let graphWasm = null;
-  if (graphWasmBuf) {
+  if (graphWasmMod) {
     try {
-      const { instance } = await WebAssembly.instantiate(graphWasmBuf);
+      const instance = await WebAssembly.instantiate(graphWasmMod);
       const ge = instance.exports;
       const pPtr = ge.alloc_pplg(bin.byteLength);
       if (pPtr) {
@@ -1400,20 +1410,65 @@ export async function mountGraphBlueprinter({
     inspectorEl.replaceChildren(frag);
   }
 
-  // Screen <-> world transforms
+  // Cached viewport + callout dimensions updated via ResizeObserver (ZERO getBoundingClientRect/offsetWidth in 240Hz rAF!)
+  let cachedDims = { w: 1, h: 1, dpr: 1, cssW: 1, cssH: 1 };
+  let cachedCalloutW = 300;
+  let cachedCalloutH = 68;
+  let paused = false;
+  let rafId = 0;
+  let lastOverlayTs = 0;
+  let lastCamKey = '';
+  let layoutMoving = true;
+
+  // Pre-allocated WebGPU uniform scratch buffers (ZERO per-frame ArrayBuffer allocations!)
+  const cParamsBuf = new ArrayBuffer(16);
+  const cParamsU32 = new Uint32Array(cParamsBuf, 0, 1);
+  const cParamsF32 = new Float32Array(cParamsBuf, 4, 3);
+  const pParamsBuf = new ArrayBuffer(16);
+  const pParamsU32 = new Uint32Array(pParamsBuf, 0, 1);
+  const pParamsF32 = new Float32Array(pParamsBuf, 4, 3);
+  const vParamsF32 = new Float32Array(12);
+
   function resizeCanvases() {
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, Math.round(rect.width * dpr));
-    const h = Math.max(1, Math.round(rect.height * dpr));
+    const cssW = Math.max(1, rect.width);
+    const cssH = Math.max(1, rect.height);
+    const w = Math.max(1, Math.round(cssW * dpr));
+    const h = Math.max(1, Math.round(cssH * dpr));
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
       overlayCanvas.width = w;
       overlayCanvas.height = h;
+      lastOverlayTs = 0;
     }
-    return { w, h, dpr, cssW: Math.max(1, rect.width), cssH: Math.max(1, rect.height) };
+    cachedDims = { w, h, dpr, cssW, cssH };
+    return cachedDims;
   }
+
+  let canvasRO = null;
+  let calloutRO = null;
+  if (typeof ResizeObserver !== 'undefined') {
+    canvasRO = new ResizeObserver(() => {
+      if (!paused) resizeCanvases();
+    });
+    canvasRO.observe(canvas);
+    if (calloutEl) {
+      calloutRO = new ResizeObserver((entries) => {
+        const cr = entries[0]?.contentRect;
+        if (cr && cr.width > 0) {
+          cachedCalloutW = cr.width;
+          cachedCalloutH = cr.height || 68;
+        }
+      });
+      calloutRO.observe(calloutEl);
+    }
+  }
+  const onWinResize = () => {
+    if (!paused) resizeCanvases();
+  };
+  window.addEventListener('resize', onWinResize, { passive: true });
 
   function screenToWorld(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
@@ -2335,14 +2390,14 @@ export async function mountGraphBlueprinter({
       }
     }
 
-    // 6. Position Floating Anchored Live Callout on Desktop
-    if (calloutEl && !calloutEl.hidden && activeCalloutEvent?.nodeId >= 0 && !window.matchMedia('(max-width: 767px)').matches) {
+    // 6. Position Floating Anchored Live Callout on Desktop (uses ResizeObserver-cached dims: ZERO layout reflow!)
+    if (calloutEl && !calloutEl.hidden && activeCalloutEvent?.nodeId >= 0 && cssW > 767) {
       const id = activeCalloutEvent.nodeId;
       const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
       const cssX = px / dpr;
       const cssY = py / dpr;
-      const cw = calloutEl.offsetWidth || 300;
-      const ch = calloutEl.offsetHeight || 68;
+      const cw = cachedCalloutW || 300;
+      const ch = cachedCalloutH || 68;
       let tx = cssX + 18;
       let ty = cssY - ch * 0.5;
       if (tx + cw > cssW - 12) tx = cssX - cw - 18;
@@ -2352,8 +2407,28 @@ export async function mountGraphBlueprinter({
     }
   }
 
+  function scheduleNextFrame() {
+    if (!running || paused || document.hidden || rafId) return;
+    rafId = requestAnimationFrame(frame);
+  }
+
+  const onVisibilityChange = () => {
+    if (document.hidden) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    } else if (running && !paused) {
+      lastFrameTs = performance.now();
+      lastOverlayTs = 0;
+      scheduleNextFrame();
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   function frame(ts) {
-    if (!running) return;
+    rafId = 0;
+    if (!running || paused || document.hidden) return;
     const dt = Math.min(0.05, Math.max(0.001, (ts - lastFrameTs) / 1000));
     lastFrameTs = ts;
 
@@ -2405,23 +2480,40 @@ export async function mountGraphBlueprinter({
       }
     }
 
-    // Mirror smooth layout morph & pulse decay on CPU (keeps picking, overlay labels & 2D fallback 100% synced!)
+    // SIMD128 layout morph in graph.wasm (4 floats/op) + convergence detection
     const lerpK = Math.min(0.35, Math.max(0.05, dt * 8.5));
-    const pulseDecay = Math.pow(0.32, dt);
-    const heatDecay = Math.pow(0.992, dt);
-    for (let i = 0; i < nodeCount; i++) {
-      const tx = targetPos[i * 2];
-      const ty = targetPos[i * 2 + 1];
-      curPos[i * 2] += (tx - curPos[i * 2]) * lerpK;
-      curPos[i * 2 + 1] += (ty - curPos[i * 2 + 1]) * lerpK;
-      if (!gpuCtx) {
+    if (homeDirty) layoutMoving = true;
+    if (layoutMoving) {
+      if (graphWasm && typeof graphWasm.step_layout === 'function') {
+        layoutMoving = graphWasm.step_layout(layoutMode, lerpK) !== 0;
+      } else {
+        let moved = false;
+        for (let i = 0; i < nodeCount; i++) {
+          const dx = targetPos[i * 2] - curPos[i * 2];
+          const dy = targetPos[i * 2 + 1] - curPos[i * 2 + 1];
+          if (Math.abs(dx) > 2e-4 || Math.abs(dy) > 2e-4) {
+            curPos[i * 2] += dx * lerpK;
+            curPos[i * 2 + 1] += dy * lerpK;
+            moved = true;
+          } else {
+            curPos[i * 2] = targetPos[i * 2];
+            curPos[i * 2 + 1] = targetPos[i * 2 + 1];
+          }
+        }
+        layoutMoving = moved;
+      }
+    }
+    if (!gpuCtx) {
+      const pulseDecay = Math.pow(0.32, dt);
+      const heatDecay = Math.pow(0.992, dt);
+      for (let i = 0; i < nodeCount; i++) {
         stateF32[i * 4 + 1] *= pulseDecay;
         stateF32[i * 4 + 3] *= heatDecay;
         nodeHeat[i] = stateF32[i * 4 + 3];
       }
     }
 
-    const { w, h, dpr, cssW, cssH } = resizeCanvases();
+    const { w, h, dpr, cssW, cssH } = cachedDims;
     const aspect = w / Math.max(1, h);
 
     if (gpuCtx) {
@@ -2448,23 +2540,31 @@ export async function mountGraphBlueprinter({
         particlesDirty = false;
       }
 
-      const cParams = new ArrayBuffer(16);
-      new Uint32Array(cParams, 0, 1)[0] = nodeCount;
-      new Float32Array(cParams, 4, 3).set([relaxEnabled ? 1.0 : 0.0, ts * 0.001, dt]);
-      device.queue.writeBuffer(computeParamBuf, 0, cParams);
+      cParamsU32[0] = nodeCount;
+      cParamsF32[0] = relaxEnabled ? 1.0 : 0.0;
+      cParamsF32[1] = ts * 0.001;
+      cParamsF32[2] = dt;
+      device.queue.writeBuffer(computeParamBuf, 0, cParamsBuf);
 
-      const pParams = new ArrayBuffer(16);
-      new Uint32Array(pParams, 0, 1)[0] = PARTICLE_COUNT;
-      new Float32Array(pParams, 4, 3).set([dt, ts * 0.001, 0]);
-      device.queue.writeBuffer(particleParamBuf, 0, pParams);
+      pParamsU32[0] = PARTICLE_COUNT;
+      pParamsF32[0] = dt;
+      pParamsF32[1] = ts * 0.001;
+      pParamsF32[2] = 0;
+      device.queue.writeBuffer(particleParamBuf, 0, pParamsBuf);
 
-      const vParams = new Float32Array([
-        panX, panY, zoom, aspect,
-        selectedId >= 0 ? 1.0 : 0.0,
-        ts * 0.001, w, h,
-        layoutMode, lensMode, hasSearch ? 1.0 : 0.0, 0,
-      ]);
-      device.queue.writeBuffer(viewBuf, 0, vParams);
+      vParamsF32[0] = panX;
+      vParamsF32[1] = panY;
+      vParamsF32[2] = zoom;
+      vParamsF32[3] = aspect;
+      vParamsF32[4] = selectedId >= 0 ? 1.0 : 0.0;
+      vParamsF32[5] = ts * 0.001;
+      vParamsF32[6] = w;
+      vParamsF32[7] = h;
+      vParamsF32[8] = layoutMode;
+      vParamsF32[9] = lensMode;
+      vParamsF32[10] = hasSearch ? 1.0 : 0.0;
+      vParamsF32[11] = 0;
+      device.queue.writeBuffer(viewBuf, 0, vParamsF32);
 
       const enc = device.createCommandEncoder();
       const cpass = enc.beginComputePass();
@@ -2499,7 +2599,15 @@ export async function mountGraphBlueprinter({
       device.queue.submit([enc.finish()]);
     }
 
-    drawOverlay(w, h, dpr, cssW, cssH, dt);
+    // Throttle Canvas2D text-measurement overlay to 30Hz when WebGPU is active & camera is static
+    // (immediate redraw on pan/zoom/hover/selection/layout-morph -> zero 240Hz measureText LoAFs!)
+    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${w}x${h}`;
+    const overlayDirty = !gpuCtx || layoutMoving || dragging || camTarget !== null || camKey !== lastCamKey;
+    if (overlayDirty || ts - lastOverlayTs >= 33) {
+      drawOverlay(w, h, dpr, cssW, cssH, dt);
+      lastOverlayTs = ts;
+      lastCamKey = camKey;
+    }
 
     frames++;
     if (ts - fpsTs >= 600) {
@@ -2510,7 +2618,7 @@ export async function mountGraphBlueprinter({
         statusEl.textContent = `${backendName} · ${nodeCount.toLocaleString()}n · ${edgeCount.toLocaleString()}e · ${fps} FPS`;
       }
     }
-    requestAnimationFrame(frame);
+    scheduleNextFrame();
   }
 
   // Ingestion APIs from LiveTraceRoom & Colab Build Telemetry
@@ -2667,9 +2775,27 @@ export async function mountGraphBlueprinter({
   rebuildParticles();
   updateInspector(-1, null);
   syncScrubberUi();
-  requestAnimationFrame(frame);
+  scheduleNextFrame();
 
   return {
+    setPaused(nextPaused) {
+      const p = Boolean(nextPaused);
+      if (paused === p) return;
+      paused = p;
+      if (paused) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        resizeCanvases();
+        lastFrameTs = performance.now();
+        fpsTs = lastFrameTs;
+        frames = 0;
+        lastOverlayTs = 0;
+        scheduleNextFrame();
+      }
+    },
     pulseModule(modPath) {
       animateEventOnGraph({ seq: 0, ts: Date.now(), kind: 'thinking', module: modPath, text: 'Active module pulse' }, { followCamera: followEnabled, paintCallout: false });
     },
@@ -2713,6 +2839,15 @@ export async function mountGraphBlueprinter({
     },
     destroy() {
       running = false;
+      paused = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('resize', onWinResize);
+      canvasRO?.disconnect();
+      calloutRO?.disconnect();
     },
   };
 }

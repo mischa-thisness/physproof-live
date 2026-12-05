@@ -9,8 +9,8 @@ description = "Bare-metal Rust no_std WebAssembly DAG analytics, transitive blas
 crate-type = ["cdylib"]
 
 [profile.release]
-opt-level = "z"
-lto = true
+opt-level = "s"
+lto = "fat"
 codegen-units = 1
 panic = "abort"
 strip = "symbols"

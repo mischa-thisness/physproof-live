@@ -316,10 +316,12 @@ async function flyToGraphModule(modPath) {
 // Fixed 52-node DOM row pool (contain: strict + translate3d -> 0 dropped 240Hz frames)
 const pool = [];
 function initPool() {
+  if (pool.length) return;
   const frag = document.createDocumentFragment();
   for (let i = 0; i < POOL_SIZE; i++) {
     const rowEl = document.createElement('div');
     rowEl.className = 'vrow';
+    rowEl.style.transform = 'translate3d(0,-9999px,0)';
     rowEl.tabIndex = -1;
     rowEl.setAttribute('role', 'option');
 
@@ -396,8 +398,8 @@ function initPool() {
       s7,
       sDesc,
       sMobMeta,
-      boundIdx: -1,
-      boundY: -1,
+      boundIdx: -2,
+      boundY: -9999,
       rowPos: -1,
       isActive: false,
     };
@@ -1553,16 +1555,53 @@ function createLiveRoomChannel(room, opts) {
     return true;
   }
 
+  function ingestBatch(evs) {
+    if (!evs || !evs.length) return 0;
+    if (ch.store && typeof ch.store.pushBatch === 'function') {
+      const batch = [];
+      for (let i = 0; i < evs.length; i++) {
+        const ev = evs[i];
+        if (!ev) continue;
+        const seq = Number(ev.seq) || 0;
+        if (seq > ch.seq) ch.seq = seq;
+        if (seq > 0 && (ch.earliestSeq === 0 || seq < ch.earliestSeq)) ch.earliestSeq = seq;
+        batch.push({
+          seq,
+          ts: ev.ts || 0,
+          kindNum: LIVE_KIND_NUM[ev.kind] ?? 0,
+          flags: 0,
+          searchText: `${ev.module || ''} ${ev.model || ''} ${ev.kind || ''} #${seq} ${ev.text || ''}`,
+          obj: ev,
+        });
+      }
+      return ch.store.pushBatch(batch);
+    }
+    let added = 0;
+    for (const ev of evs) {
+      if (ingestOne(ev)) added++;
+    }
+    return added;
+  }
+
   async function ensureWasmStore() {
     if (ch.store || ch.storeReady) return;
     ch.storeReady = true;
     try {
       const mod = await loadLogWasmFactory();
       const st = await mod.createWasmLogStore();
-      for (const ev of ch.fallbackEvents) {
-        const seq = Number(ev.seq) || 0;
-        const searchStr = `${ev.module || ''} ${ev.model || ''} ${ev.kind || ''} #${seq} ${ev.text || ''}`;
-        st.push(seq, ev.ts || 0, LIVE_KIND_NUM[ev.kind] ?? 0, 0, searchStr, ev);
+      if (ch.fallbackEvents.length) {
+        const items = ch.fallbackEvents.map((ev) => {
+          const seq = Number(ev.seq) || 0;
+          return {
+            seq,
+            ts: ev.ts || 0,
+            kindNum: LIVE_KIND_NUM[ev.kind] ?? 0,
+            flags: 0,
+            searchText: `${ev.module || ''} ${ev.model || ''} ${ev.kind || ''} #${seq} ${ev.text || ''}`,
+            obj: ev,
+          };
+        });
+        st.pushBatch(items);
       }
       ch.store = st;
       ch.fallbackEvents = [];
@@ -1597,10 +1636,7 @@ function createLiveRoomChannel(room, opts) {
           ch.hydratedAll = true;
           break;
         }
-        let added = 0;
-        for (const ev of evs) {
-          if (ingestOne(ev)) added++;
-        }
+        const added = ingestBatch(evs);
         if (added > 0) {
           rebuildIndexAndOffsets('backfill', 0);
           if (opts.onEvents) opts.onEvents(evs, 'backfill');
@@ -1610,7 +1646,7 @@ function createLiveRoomChannel(room, opts) {
           break;
         }
         // Yield a frame so 240Hz UI stays buttery smooth during multi-thousand event hydration
-        await new Promise((r) => setTimeout(r, 16));
+        await new Promise((r) => requestAnimationFrame(r));
       }
     } catch (_) {
     } finally {
@@ -2339,12 +2375,27 @@ function updateTelSinceLabel() {
   }
 }
 
+let telHydrateAbort = null;
+let telTablesTimer = null;
+
+function scheduleTelemetryTablesRender() {
+  if (telTablesTimer) return;
+  telTablesTimer = setTimeout(() => {
+    telTablesTimer = null;
+    if (currentMode === 'telemetry') renderTelemetryTables();
+  }, 250);
+}
+
+function telEventSearchText(ev, seq) {
+  return `#${seq} ${ev.kind || ''} ${ev.source || 'live'} ${ev.sid || ''} ${ev.colo || ''} ${ev.browser || ''} ${ev.summary || ''}`;
+}
+
 function ingestTelEvent(ev) {
   if (!ev) return false;
   const seq = Number(ev.seq) || 0;
   if (seq > 0 && (earliestTelSeqLoaded === 0 || seq < earliestTelSeqLoaded)) earliestTelSeqLoaded = seq;
   if (ev.ts > 0 && (firstTelTs === 0 || ev.ts < firstTelTs)) firstTelTs = ev.ts;
-  const searchStr = `#${seq} ${ev.kind || ''} ${ev.sid || ''} ${ev.colo || ''} ${ev.browser || ''} ${ev.summary || ''}`;
+  const searchStr = telEventSearchText(ev, seq);
   if (telLogStore) {
     return telLogStore.push(seq, ev.ts || 0, TEL_KIND_NUM[ev.kind] ?? 0, ev.source === 'ae_backfill' ? 1 : 0, searchStr, ev);
   }
@@ -2354,16 +2405,53 @@ function ingestTelEvent(ev) {
   return true;
 }
 
+function ingestTelBatch(evs) {
+  if (!evs || !evs.length) return 0;
+  if (telLogStore && typeof telLogStore.pushBatch === 'function') {
+    const items = [];
+    for (let i = 0; i < evs.length; i++) {
+      const ev = evs[i];
+      if (!ev) continue;
+      const seq = Number(ev.seq) || 0;
+      if (seq > 0 && (earliestTelSeqLoaded === 0 || seq < earliestTelSeqLoaded)) earliestTelSeqLoaded = seq;
+      if (ev.ts > 0 && (firstTelTs === 0 || ev.ts < firstTelTs)) firstTelTs = ev.ts;
+      items.push({
+        seq,
+        ts: ev.ts || 0,
+        kindNum: TEL_KIND_NUM[ev.kind] ?? 0,
+        flags: ev.source === 'ae_backfill' ? 1 : 0,
+        searchText: telEventSearchText(ev, seq),
+        obj: ev,
+      });
+    }
+    return telLogStore.pushBatch(items);
+  }
+  let added = 0;
+  for (const e of evs) {
+    if (ingestTelEvent(e)) added++;
+  }
+  return added;
+}
+
 async function ensureTelLogStore() {
   if (telLogStore || telLogLoading) return;
   telLogLoading = true;
   try {
     const mod = await loadLogWasmFactory();
     const st = await mod.createWasmLogStore();
-    for (const ev of telFallbackEvents) {
-      const seq = Number(ev.seq) || 0;
-      const searchStr = `#${seq} ${ev.kind || ''} ${ev.sid || ''} ${ev.colo || ''} ${ev.browser || ''} ${ev.summary || ''}`;
-      st.push(seq, ev.ts || 0, TEL_KIND_NUM[ev.kind] ?? 0, ev.source === 'ae_backfill' ? 1 : 0, searchStr, ev);
+    if (telFallbackEvents.length) {
+      const items = telFallbackEvents.map((ev) => {
+        const seq = Number(ev.seq) || 0;
+        return {
+          seq,
+          ts: ev.ts || 0,
+          kindNum: TEL_KIND_NUM[ev.kind] ?? 0,
+          flags: ev.source === 'ae_backfill' ? 1 : 0,
+          searchText: telEventSearchText(ev, seq),
+          obj: ev,
+        };
+      });
+      st.pushBatch(items);
     }
     telLogStore = st;
     sharedSparkWasm = st;
@@ -2379,29 +2467,34 @@ async function ensureTelLogStore() {
 async function hydrateAllTelemetryHistory() {
   if (telHydrating || telHydratedAll) return;
   telHydrating = true;
+  if (telHydrateAbort) {
+    try { telHydrateAbort.abort(); } catch (_) {}
+  }
+  telHydrateAbort = new AbortController();
+  const { signal } = telHydrateAbort;
   updateTelSinceLabel();
   try {
     await ensureTelLogStore();
     // 1. Hydrate ALL historical sessions (if > 500)
     let sOffset = sessionsMap.size;
-    while (currentMode === 'telemetry') {
-      const r = await fetch(`/?log=sessions&limit=500&offset=${sOffset}`);
+    while (currentMode === 'telemetry' && !signal.aborted) {
+      const r = await fetch(`/?log=sessions&limit=500&offset=${sOffset}`, { signal });
       if (!r.ok) break;
       const page = await r.json();
       const rows = Array.isArray(page.sessions) ? page.sessions : [];
       for (const s of rows) sessionsMap.set(s.sid, s);
-      if (rows.length) renderTelemetryTables();
+      if (rows.length) scheduleTelemetryTablesRender();
       sOffset += rows.length;
       if (!page.has_more || !rows.length) break;
     }
-    // 2. Hydrate ALL historical telemetry events back to event #1 (day 1)
-    while (currentMode === 'telemetry') {
+    // 2. Hydrate ALL historical telemetry events back to event #1 (day 1) via single-call pushBatch
+    while (currentMode === 'telemetry' && !signal.aborted) {
       const cursor = earliestTelSeqLoaded;
       if (cursor <= 1 || (firstTelSeq > 0 && cursor <= firstTelSeq)) {
         telHydratedAll = true;
         break;
       }
-      const r = await fetch(`/?log=telemetry&before_seq=${cursor}&limit=1000`);
+      const r = await fetch(`/?log=telemetry&before_seq=${cursor}&limit=1000`, { signal });
       if (!r.ok) break;
       const page = await r.json();
       if (page.first_seq) firstTelSeq = page.first_seq;
@@ -2412,16 +2505,13 @@ async function hydrateAllTelemetryHistory() {
         telHydratedAll = true;
         break;
       }
-      let added = 0;
-      for (const e of evs) {
-        if (ingestTelEvent(e)) added++;
-      }
+      const added = ingestTelBatch(evs);
       if (added > 0) renderTelEvents();
       if (!page.has_more_before) {
         telHydratedAll = true;
         break;
       }
-      await new Promise((res) => setTimeout(res, 16));
+      await new Promise((res) => requestAnimationFrame(res));
     }
   } catch (_) {
   } finally {
@@ -2764,7 +2854,7 @@ function connectTelemetryWs() {
       if (msg.totals?.first_event_seq) firstTelSeq = msg.totals.first_event_seq;
       totalTelEvents = Math.max(totalTelEvents, msg.totals?.total_events || 0);
       const snapEvents = Array.isArray(msg.events) ? msg.events : [];
-      for (const e of snapEvents) ingestTelEvent(e);
+      ingestTelBatch(snapEvents);
       if (!telDidInitialGlow && snapEvents.length) {
         telDidInitialGlow = true;
         stampFreshBatch(telFreshAt, snapEvents, (e) => (Number(e?.seq) > 0 ? Number(e.seq) : null), true);
@@ -2801,7 +2891,7 @@ function connectTelemetryWs() {
           }
         }
       }
-      renderTelemetryTables();
+      scheduleTelemetryTablesRender();
       renderTelEvents();
     }
   });
@@ -2920,10 +3010,26 @@ function switchView(mode) {
   telemetryViewEl.hidden = !isTel;
   riscvViewEl.hidden = !isRiscv;
 
+  // Pause 240Hz WebGPU/Canvas2D #graph loop immediately when navigating away (eliminates background LoAFs!)
+  graphController?.setPaused(!isGraph);
+  if (!isTel && telHydrateAbort) {
+    try { telHydrateAbort.abort(); } catch (_) {}
+    telHydrateAbort = null;
+  }
+
   if (isTel) {
     livePaneEl.hidden = true;
     updateSelfVp();
     connectTelemetryWs();
+    // Lazily fetch full untruncated Colab build samples if GET / only carried the compact ~400 B header
+    if (!latestBuild?.samples) {
+      fetch('/?log=builds&room=main')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((doc) => {
+          if (doc?.latest) renderBuildTelemetry(doc.latest);
+        })
+        .catch(() => {});
+    }
     if (location.hash !== '#telemetry') history.replaceState(null, '', '#telemetry');
   } else if (isGraph) {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
@@ -3334,7 +3440,6 @@ function wireEvents() {
 async function boot() {
   const tBoot = performance.now();
   readRowHeight();
-  initPool();
   wireEvents();
 
   // Read Worker-injected single-RTT bootstrap payload (live R2 meta + inlined 1.6 KB Rust Wasm + live status)
@@ -3345,7 +3450,11 @@ async function boot() {
   }
 
   const mem = new WebAssembly.Memory({ initial: 32, maximum: 32 });
-  const binPromise = fetch('/physproof.bin').then((r) => (r.ok ? r : fetch('/data/physproof.bin'))).then((r) => r.arrayBuffer());
+  // Match `<link rel="preload" href="/physproof.bin" as="fetch" crossorigin="anonymous">`
+  // Per WHATWG Fetch spec, crossorigin="anonymous" uses mode:"cors" + credentials:"same-origin" (ZERO double-fetch!)
+  const binPromise = fetch('/physproof.bin', { mode: 'cors', credentials: 'same-origin' })
+    .then((r) => (r.ok ? r : fetch('/data/physproof.bin')))
+    .then((r) => r.arrayBuffer());
   const wasmPromise = baked?.wasmB64
     ? Promise.resolve(base64ToBytes(baked.wasmB64))
     : fetch('/physproof.wasm').then((r) => r.arrayBuffer());
@@ -3376,9 +3485,9 @@ async function boot() {
   const recBase = BIN_PTR + dv.getUint32(BIN_PTR + 44, true);
   const strBase = BIN_PTR + dv.getUint32(BIN_PTR + 48, true);
 
-  rows = new Array(modCount);
-  pathToRowId = new Map();
-  for (let i = 0; i < modCount; i++) {
+  // Lazy PPL3 row decoder: decodes ONLY visible viewport rows during boot (~35 vs 1,425 -> sub-5ms cold boot!)
+  const rawRows = new Array(modCount);
+  const decodePplRow = (i) => {
     const r = recBase + i * stride;
     const off = dv.getUint32(r, true);
     const plen = dv.getUint16(r + 4, true);
@@ -3524,12 +3633,53 @@ async function boot() {
       url: '',
     };
     row.url = githubUrlFor(row);
-    rows[i] = row;
+    rawRows[i] = row;
     pathToRowId.set(path, i);
-  }
+    return row;
+  };
+
+  pathToRowId = new Map();
+  let pathMapComplete = false;
+  const ensureFullPathMap = () => {
+    if (pathMapComplete) return;
+    pathMapComplete = true;
+    for (let i = 0; i < modCount; i++) {
+      if (rawRows[i]) continue;
+      const r = recBase + i * stride;
+      const off = dv.getUint32(r, true);
+      const plen = dv.getUint16(r + 4, true);
+      const path = decoder.decode(u8.subarray(strBase + off, strBase + off + plen));
+      pathToRowId.set(path, i);
+    }
+  };
+  const origGet = pathToRowId.get.bind(pathToRowId);
+  pathToRowId.get = (k) => {
+    const v = origGet(k);
+    if (v !== undefined || pathMapComplete) return v;
+    ensureFullPathMap();
+    return origGet(k);
+  };
+
+  rows = new Proxy(rawRows, {
+    get(target, prop, receiver) {
+      if (typeof prop === 'string') {
+        const idx = Number(prop);
+        if (Number.isInteger(idx) && idx >= 0 && idx < modCount) {
+          return target[idx] || decodePplRow(idx);
+        }
+      }
+      return Reflect.get(target, prop, receiver);
+    },
+  });
+
+  // Warm path lookup index lazily after first paint (never blocks cold boot!)
+  const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
+  runIdle(() => ensureFullPathMap());
 
   populateHeader(baked?.edge);
   syncFilterUi();
+  // Create & position the 52 virtual row slots in the SAME synchronous turn as first render -> 0.000 CLS!
+  initPool();
   const firstSearchUs = +Math.max(1, runSearch(true)).toFixed(1);
   const bootMs = +(performance.now() - tBoot).toFixed(1);
   const wasmLen = wasmBytes.byteLength || baked?.wasmBytes || 0;

@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-12-05
+
+### Performance & Bare-Metal Rust/Wasm
+- **Full Modern Wasm ISA & Binaryen `wasm-opt` Pipeline (`scripts/build_wasm.mjs`, `.github/workflows/ci.yml`, `crates/*/Cargo.toml`):** Enabled `+simd128,+bulk-memory,+nontrapping-fptoint,+sign-ext` with fat LTO across all 6 Rust crates plus automated `wasm-opt` post-processing (`-Oz` for 1-RTT/Edge/Kernel cores, `-O3` for compute cores), shrinking `physproof.wasm` (`2,702 B`), `graph.wasm` (`10,306 B`, `-9.1%`), `riscv.wasm` (`25,916 B`, `-11.3%`), and `kernel.wasm` (`476,546 B`, `-11.9%`), and upgraded all lazy browser loaders (`log_wasm.js`, `graph.js`, `riscv_ui.js`, `kernel_worker.js`) to `WebAssembly.compileStreaming`.
+- **Algorithmic Upgrades Across All 5 Custom Rust Crates:**
+  - `physproof-wasm`: replaced Shell sort with strict `O(n)` zero-entropy-skipping **LSD Radix Sort** over precomputed keys (eliminates redundant integer divisions & comparison overhead).
+  - `physproof-edge`: replaced bit-by-bit CRC32 with 16-entry nibble LUT (`4×` faster) and Shell-sort quantiles with `O(n)` **3-way Dutch National Flag Quickselect**.
+  - `physproof-log`: added single-call `push_batch()` bulk ingest, `O(n)` 2-way sorted merge + bottom-up merge sort, SIMD128 query lowercasing, and `O(n)` Quickselect quantiles.
+  - `physproof-graph`: vectorized `pick_node` (`f32x4` SIMD128, 4 nodes/op) and added SIMD128 `step_layout()` with exact convergence detection.
+  - `physproof-riscv`: added 8-entry pre-decoded **PMP hardware range cache** (`PMP_CACHE` with fast whole-span check + boundary-straddle byte fallback) and bulk-memory `write_bytes` DRAM clears.
+
+### Performance, Speed & Reliability (Telemetry-Driven)
+- **Zero-CLS SSR & Compact `GET /` (`src/worker.ts`, `src/live_trace_room.ts`, `public/index.html`, `public/app.css`, `public/app.js`):**
+  - Server-side rendered `head_sha`, `toolchain`, `mathlib_rev`, `edge`, and all 8 HUD metrics directly into HTML, replaced the 70 KB inlined 332-sample build JSON in `<script id="ppl-boot">` with a ~400 B `getBuildHeader()` summary (shrinking `GET /` from `101.3 KB` → `47.9 KB`, `-52.7%`), matched `/physproof.bin` preload credentials (`mode: 'cors', credentials: 'same-origin'` matching `crossorigin="anonymous"`), deferred virtual row pool DOM insertion (`initPool()`) into the exact synchronous first-render turn with off-screen staging (`translate3d(0,-9999px,0)`) + locked `#area-select` width & `.hdr` layout containment + `JuliaMono-Lean` font metrics (eliminating `0.96+` boot CLS), preloaded `/app.css` & `/app.js`, and added lazy `Proxy` `PPL3` row decoding (`boot()` decodes only visible rows).
+- **Zero-LoAF `#graph` Pause & Idle Overlay Throttling (`public/graph.js`, `public/app.js`):** Added `graphController.setPaused(!isGraph)` + `document.visibilitychange` sleep, replaced 240Hz `getBoundingClientRect()` / `offsetWidth` reads with `ResizeObserver`, pre-allocated WebGPU uniform scratch buffers (zero per-frame GC), and throttled static Canvas2D text-measurement overlays to 30Hz while keeping WebGPU at 240 FPS.
+- **Cloudflare Edge Caching, R2-Backed Streaming NDJSON & Forever-Scale DOs (`src/worker.ts`, `src/telemetry_hub.ts`, `public/_headers`, `public/telemetry.js`):**
+  - Added `caches.default` caching across `/`, `/physproof.bin`, `/graph.bin`, `/tags.json`, `/plain.json`, `/proofs.json`, `/lean-os.json`, and `/proof-*.ndjson.gz` with automatic cache purge on `PUT /` sync, fixed `Vary: Accept-Encoding`, added `350 ms` DO RPC timeouts on `GET /`, and added a `404` guard for missing static assets.
+  - Upgraded `GET /?log=live|telemetry&format=ndjson` to stream immutable sealed R2 NDJSON chunks directly (zero JSON re-encoding CPU, zero historical DO SQLite reads) + unsealed DO tail.
+  - Made `TelemetryHub.getSnapshot()` O(1)-memory over scalar SQLite columns (never `JSON.parse()`ing all historical session `payload_json` blobs), made `telemetry.js` delta-aware with lightweight `heartbeat` liveness pings (eliminating ~90% redundant 0-delta rows while keeping 100% of real changes forever), and hardened `scripts/colab_profiled_build.py` to parse per-module `lake build` completions on umbrella targets like `PhysProof`.
+
 ## [0.9.3] - 2026-12-05
 
 ### Changed

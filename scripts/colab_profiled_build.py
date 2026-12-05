@@ -376,9 +376,90 @@ try:
     summary["cache_mbps"] = round(host.get("egress_mbps", 0.0) / 8.0, 1)
     emit({"type": "summary", "summary": summary})
 
-    # Step 2: Targeted forced non-cached profiled compile of each module (without clobbering .lake/build)
+    # Step 2: Targeted profiled compile OR streaming multi-module `lake build` for umbrella targets (e.g. `PhysProof`)
+    def is_umbrella_target(mod_name, rel_path):
+        full = os.path.join(ROOT, rel_path)
+        if not os.path.isfile(full):
+            return True
+        try:
+            lines = [ln.strip() for ln in open(full, "r", encoding="utf-8", errors="ignore").splitlines() if ln.strip() and not ln.strip().startswith("--")]
+            import_lines = sum(1 for ln in lines if ln.startswith("import "))
+            return len(lines) >= 8 and import_lines >= int(len(lines) * 0.85)
+        except Exception:
+            return False
+
+    built_re = re.compile(r"(?:\[\d+/\d+\]\s+)?Built\s+([A-Za-z0-9_.'-]+)(?:\s+\(([\d.]+)(ms|s)\))?")
+    building_re = re.compile(r"(?:\[\d+/\d+\]\s+)?Building\s+([A-Za-z0-9_.'-]+)")
+
     for mod in TARGETS:
         rel_file = mod.replace(".", "/") + ".lean"
+        if is_umbrella_target(mod, rel_file):
+            emit({"type": "log", "module": mod, "text": f"$ lake build {mod}"})
+            t_m0 = time.perf_counter()
+            mod_starts = {}
+            proc = subprocess.Popen(
+                ["lake", "build", mod],
+                cwd=ROOT,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                bufsize=1,
+            )
+            assert proc.stdout is not None
+            for raw_ln in proc.stdout:
+                ln = raw_ln.rstrip()
+                if not ln.strip():
+                    continue
+                emit({"type": "log", "module": mod, "text": ln})
+                mb = building_re.search(ln)
+                if mb:
+                    mod_starts[mb.group(1)] = time.perf_counter()
+                md = built_re.search(ln)
+                if md:
+                    m_name = md.group(1)
+                    if md.group(2):
+                        dur_ms = round(float(md.group(2)) * (1000.0 if md.group(3) == "s" else 1.0), 1)
+                    elif m_name in mod_starts:
+                        dur_ms = round((time.perf_counter() - mod_starts[m_name]) * 1000.0, 1)
+                    else:
+                        dur_ms = 0.0
+                    summary["modules_built"] += 1
+                    emit({
+                        "type": "module",
+                        "module_info": {
+                            "ts": int(time.time() * 1000),
+                            "module": m_name,
+                            "phase": "lake-build",
+                            "elapsed_ms": dur_ms,
+                            "elab_ms": 0.0,
+                            "kernel_ms": 0.0,
+                            "heartbeats": 0,
+                            "axioms": [],
+                            "status": "ok",
+                        },
+                    })
+            rc_m = proc.wait()
+            if rc_m != 0:
+                overall_rc = rc_m
+            # If lake build was fully warm (0 newly built modules), still record a summary module row
+            if summary["modules_built"] == 0:
+                summary["modules_built"] += 1
+                emit({
+                    "type": "module",
+                    "module_info": {
+                        "ts": int(time.time() * 1000),
+                        "module": mod,
+                        "phase": "lake-build-warm",
+                        "elapsed_ms": round((time.perf_counter() - t_m0) * 1000.0, 1),
+                        "elab_ms": 0.0,
+                        "kernel_ms": 0.0,
+                        "heartbeats": 0,
+                        "axioms": [],
+                        "status": "ok" if rc_m == 0 else "failed",
+                    },
+                })
+            continue
+
         emit({"type": "log", "module": mod, "text": f"$ lake env lean -Dprofiler=true -Dprofiler.threshold=10 {rel_file}"})
         t_m0 = time.perf_counter()
         rc_m, out_m = run_cmd(

@@ -317,16 +317,28 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     throw new Error('Failed to load lean-os.json manifest');
   };
 
-  const [wasmBuf, initialManifest] = await Promise.all([
-    fetch('/riscv.wasm').then((r) => {
+  const [wasmPack, initialManifest] = await Promise.all([
+    (async () => {
+      if (typeof WebAssembly.compileStreaming === 'function') {
+        try {
+          const r = await fetch('/riscv.wasm');
+          if (!r.ok) throw new Error(`HTTP ${r.status} fetching /riscv.wasm`);
+          const cl = parseInt(r.headers.get('content-length') || '0', 10) || 25916;
+          const mod = await WebAssembly.compileStreaming(Promise.resolve(r));
+          return { mod, byteLength: cl };
+        } catch (_) {}
+      }
+      const r = await fetch('/riscv.wasm');
       if (!r.ok) throw new Error(`HTTP ${r.status} fetching /riscv.wasm`);
-      return r.arrayBuffer();
-    }),
+      const buf = await r.arrayBuffer();
+      return { mod: await WebAssembly.compile(buf), byteLength: buf.byteLength };
+    })(),
     fetchManifest(0),
   ]);
 
   let manifest = initialManifest;
-  const { instance } = await WebAssembly.instantiate(wasmBuf);
+  const wasmBuf = { byteLength: wasmPack.byteLength };
+  const instance = await WebAssembly.instantiate(wasmPack.mod);
   const e = instance.exports;
 
   let activeRomKey = 'superopt';

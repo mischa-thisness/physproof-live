@@ -5,6 +5,12 @@ let cachedWasmModule = null;
 
 async function getWasmModule() {
   if (!cachedWasmModule) {
+    if (typeof WebAssembly.compileStreaming === 'function') {
+      try {
+        cachedWasmModule = await WebAssembly.compileStreaming(fetch('/kernel.wasm'));
+        return cachedWasmModule;
+      } catch (_) {}
+    }
     const res = await fetch('/kernel.wasm');
     if (!res.ok) throw new Error(`Failed to fetch /kernel.wasm (HTTP ${res.status})`);
     const bytes = await res.arrayBuffer();

@@ -9,8 +9,8 @@ description = "Zero-truncation bare-metal Rust no_std Wasm SIMD128 forever log s
 crate-type = ["cdylib"]
 
 [profile.release]
-opt-level = "z"
-lto = true
+opt-level = "s"
+lto = "fat"
 codegen-units = 1
 panic = "abort"
 strip = "symbols"

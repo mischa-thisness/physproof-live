@@ -1195,3 +1195,140 @@ test('Live feeds render newest-first at top with phase-locked glow-dissolve arri
   assert.ok(htmlSrc.includes('id="live-jump-start"') && htmlSrc.includes('↓ #1'), 'Live bar must label oldest jump as ↓ #1');
   assert.ok(htmlSrc.includes('id="tel-jump-live"') && htmlSrc.includes('id="tel-jump-oldest"'), 'Telemetry bar must provide ↑ LIVE and ↓ #1 jump buttons');
 });
+
+test('log.wasm single-call push_batch, O(n) 2-way merge & Quickselect quantiles handle 10,000 events cleanly', async () => {
+  const { createWasmLogStore } = await import('../public/log_wasm.js');
+  // Load log.wasm locally via Node fs + WebAssembly.instantiate to test push_batch directly
+  const wasmBytes = fs.readFileSync(path.join(ROOT, 'public', 'log.wasm'));
+  const { instance } = await WebAssembly.instantiate(wasmBytes);
+  const e = instance.exports;
+  const enc = new TextEncoder();
+
+  const sendBatch = (seqList) => {
+    const encoded = seqList.map((s) => ({
+      seq: s,
+      bytes: enc.encode(`#seq=${s} ${s === 42 ? 'SPECIAL_DAY1_MARKER' : 'PhysProof.Kernel.Check'}`),
+    }));
+    let totalBytes = 0;
+    let totalText = 0;
+    for (const item of encoded) {
+      totalBytes += 24 + item.bytes.length;
+      totalText += item.bytes.length;
+    }
+    const ptr = e.scratch_ptr(totalBytes);
+    assert.ok(ptr > 0);
+    const u8 = new Uint8Array(e.memory.buffer, ptr, totalBytes);
+    const dv = new DataView(e.memory.buffer, ptr, totalBytes);
+    let off = 0;
+    for (const item of encoded) {
+      dv.setUint32(off, item.seq, true);
+      dv.setUint32(off + 4, (item.seq * 1000) >>> 0, true);
+      dv.setUint32(off + 8, 0, true);
+      dv.setUint32(off + 12, item.seq % 4, true);
+      dv.setUint32(off + 16, item.bytes.length, true);
+      dv.setUint32(off + 20, item.seq, true);
+      off += 24;
+      u8.set(item.bytes, off);
+      off += item.bytes.length;
+    }
+    return e.push_batch(encoded.length, totalText);
+  };
+
+  // Ingest tail [5001..10000] then backfill head [1..5000] (triggers O(n) 2-way sorted merge)
+  const t0 = performance.now();
+  sendBatch(Array.from({ length: 5000 }, (_, i) => i + 5001));
+  sendBatch(Array.from({ length: 5000 }, (_, i) => i + 1));
+  const ingestMs = performance.now() - t0;
+
+  assert.equal(e.record_count(), 10000);
+  assert.equal(e.min_seq(), 1);
+  assert.equal(e.max_seq(), 10000);
+  assert.equal(e.filter(0, 0, 0), 10000);
+  const asc = new Uint32Array(e.memory.buffer, e.matches_ptr(), 10000);
+  assert.equal(asc[0], 1);
+  assert.equal(asc[4999], 5000);
+  assert.equal(asc[5000], 5001);
+  assert.equal(asc[9999], 10000);
+
+  // SIMD query lowercasing + match
+  const q = enc.encode('SPECIAL_DAY1_MARKER');
+  new Uint8Array(e.memory.buffer, e.query_ptr(), q.length).set(q);
+  assert.equal(e.filter(q.length, 0, 0), 1);
+  assert.equal(new Uint32Array(e.memory.buffer, e.matches_ptr(), 1)[0], 42);
+
+  // Quickselect quantiles exact parity on duplicate-heavy distribution
+  const sample = [100, 100, 100, 10, 20, 30, 100, 500, 100, 999, 0, -5, NaN];
+  const nPtr = e.num_buf_ptr(sample.length);
+  new Float64Array(e.memory.buffer, nPtr, sample.length).set(sample);
+  assert.equal(e.quantiles(sample.length), 10);
+  const qOut = new Float64Array(e.memory.buffer, e.quant_out_ptr(), 6);
+  const sorted = sample.filter((x) => x > 0 && Number.isFinite(x)).sort((a, b) => a - b);
+  assert.equal(qOut[0], sorted[0]);
+  assert.equal(qOut[1], sorted[Math.floor(sorted.length / 2)]);
+  assert.equal(qOut[2], sorted[Math.floor(((sorted.length - 1) * 95) / 100)]);
+  assert.equal(qOut[4], sorted[sorted.length - 1]);
+  assert.ok(ingestMs < 250, `Expected fast 10k push_batch, took ${ingestMs.toFixed(1)} ms`);
+  assert.equal(typeof createWasmLogStore, 'function');
+});
+
+test('graph.wasm SIMD128 step_layout converges & SIMD128 pick_node hits exact coordinates', async () => {
+  const gWasm = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
+  const gBin = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  const { instance } = await WebAssembly.instantiate(gWasm);
+  const e = instance.exports;
+  const gNodes = new DataView(gBin.buffer, gBin.byteOffset, gBin.byteLength).getUint32(8, true);
+  const pPtr = e.alloc_pplg(gBin.length);
+  new Uint8Array(e.memory.buffer, pPtr, gBin.length).set(gBin);
+  assert.equal(e.load_pplg(gBin.length), gNodes);
+  const lb = new Float32Array(e.memory.buffer, e.lane_bounds_ptr(), 18);
+  for (let l = 0; l < 9; l++) { lb[l * 2] = -0.9 + l * 0.2; lb[l * 2 + 1] = -0.7 + l * 0.2; }
+  assert.equal(e.analyze_and_layout(9), gNodes);
+
+  // Morph from RADIAL (initial cur_pos) to LAYERS (mode 1) until step_layout returns 0 (converged)
+  let steps = 0;
+  let moving = 1;
+  while (moving && steps < 200) {
+    moving = e.step_layout(1, 0.35);
+    steps++;
+  }
+  assert.equal(moving, 0, 'SIMD128 step_layout must converge to 0');
+  assert.ok(steps > 1 && steps < 60, `Expected smooth convergence in <60 steps, got ${steps}`);
+
+  const cur = new Float32Array(e.memory.buffer, e.cur_pos_ptr(), gNodes * 2);
+  const target = new Float32Array(e.memory.buffer, e.layers_xy_ptr(), gNodes * 2);
+  assert.ok(Math.abs(cur[0] - target[0]) < 1e-4 && Math.abs(cur[1] - target[1]) < 1e-4);
+
+  // SIMD128 pick_node across last node (tail scalar lane) and node 12 (SIMD lane)
+  assert.ok(e.pick_node(cur[24], cur[25], 0.05) >= 0);
+  assert.ok(e.pick_node(cur[(gNodes - 1) * 2], cur[(gNodes - 1) * 2 + 1], 0.05) >= 0);
+});
+
+test('Production telemetry optimization invariants: edge cache, SSR, zero-reflow graph pause, lazy boot, delta heartbeat', () => {
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const telSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry.js'), 'utf8');
+  const hubSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
+
+  assert.ok(workerSrc.includes('withEdgeCache'), 'Worker must cache R2 & root HTML in caches.default');
+  assert.ok(workerSrc.includes('ssrInjectHeaderMetrics'), 'Worker must SSR header/HUD metrics for zero CLS');
+  assert.ok(workerSrc.includes('getBuildHeader'), 'Worker GET / must inline compact build header, not 300+ samples');
+  assert.ok(workerSrc.includes('STATIC_EXT_RE'), 'Worker must return 404 for missing static assets instead of redirecting to /');
+  assert.ok(workerSrc.includes('archive/telemetry/manifest.json'), 'Worker NDJSON export must stream raw R2 archive chunks');
+
+  assert.ok(graphSrc.includes('setPaused('), 'graph.js must expose setPaused() to stop 240Hz rAF when hidden');
+  assert.ok(graphSrc.includes('ResizeObserver'), 'graph.js must cache canvas/callout dims via ResizeObserver');
+  assert.ok(graphSrc.includes('step_layout'), 'graph.js must use SIMD128 graph.wasm step_layout');
+
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  assert.ok(appSrc.includes("fetch('/physproof.bin', { mode: 'cors', credentials: 'same-origin' })"), 'app.js must match crossorigin=anonymous preload (mode:cors, credentials:same-origin)');
+  assert.ok(appSrc.includes("rowEl.style.transform = 'translate3d(0,-9999px,0)'"), 'initPool must stage unused row slots off-screen to prevent boot CLS');
+  assert.match(appSrc, /populateHeader\(baked\?\.edge\);[\s\S]{0,200}initPool\(\);[\s\S]{0,120}runSearch\(true\)/, 'initPool must run synchronously with first runSearch so rows paint already positioned (0.000 CLS)');
+  assert.ok(cssSrc.includes('#area-select {'), 'app.css must lock #area-select width so area <option> hydration never wraps .controls');
+  assert.ok(appSrc.includes('new Proxy(rawRows'), 'app.js must lazily decode PPL3 rows on demand for sub-5ms boot');
+  assert.ok(appSrc.includes('graphController?.setPaused(!isGraph)'), 'switchView must pause #graph when hidden');
+  assert.ok(appSrc.includes('pushBatch'), 'app.js hydration must use single-call log.wasm pushBatch');
+
+  assert.ok(telSrc.includes("kind: 'heartbeat'"), 'telemetry.js must emit lightweight idle keepalives instead of duplicate vitals');
+  assert.ok(hubSrc.includes("kind === 'heartbeat'"), 'TelemetryHub must refresh liveness without duplicating 0-delta rows');
+});

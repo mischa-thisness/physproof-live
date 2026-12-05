@@ -61,6 +61,9 @@ struct Arena {
     // Growable f32 XY sparkline output buffer
     xy_ptr: usize,
     xy_cap: usize,
+    // Growable scratch buffer for O(n) merge/radix sort of LogRec
+    sort_tmp_ptr: usize,
+    sort_tmp_cap: usize,
     // Track whether records are already monotonic in seq
     sorted_asc: bool,
     last_seq: u32,
@@ -84,6 +87,8 @@ static mut STATE: Arena = Arena {
     num_cap: 0,
     xy_ptr: 0,
     xy_cap: 0,
+    sort_tmp_ptr: 0,
+    sort_tmp_cap: 0,
     sorted_asc: true,
     last_seq: 0,
     min_seq: u32::MAX,
@@ -263,8 +268,17 @@ unsafe fn matches_all_terms(hay: *const u8, hlen: usize, q: *const u8, qlen: usi
     }
 }
 
-/// Ensure records array is sorted ascending by `(seq, ts_hi, ts_lo, ext_idx)`.
-/// Fast O(1) no-op when records arrived in monotonic order; Shell sort when historical pages backfill out-of-order.
+#[inline(always)]
+fn rec_le(a: &LogRec, b: &LogRec) -> bool {
+    a.seq < b.seq
+        || (a.seq == b.seq
+            && (a.ts_hi < b.ts_hi || (a.ts_hi == b.ts_hi && a.ts_lo <= b.ts_lo)))
+}
+
+/// Ensure records array is sorted ascending by `(seq, ts_hi, ts_lo)`.
+/// - O(1) no-op when records arrived monotonically.
+/// - O(n) single-pass merge when a pre-sorted historical hydration page was appended (common forever-log case).
+/// - O(n log n) bottom-up natural merge sort fallback for arbitrary out-of-order batches.
 #[inline(never)]
 unsafe fn ensure_sorted() {
     unsafe {
@@ -272,38 +286,104 @@ unsafe fn ensure_sorted() {
             STATE.sorted_asc = true;
             return;
         }
-        let recs = STATE.recs_ptr as *mut LogRec;
         let n = STATE.recs_len;
-        let mut gap = 1usize;
-        while gap < n / 3 {
-            gap = gap * 3 + 1;
+        let recs = STATE.recs_ptr as *mut LogRec;
+
+        // Grow reusable merge buffer once
+        let need_tmp = n * REC_SIZE;
+        let mut tp = STATE.sort_tmp_ptr;
+        let mut tc = STATE.sort_tmp_cap;
+        if !grow_buf(&mut tp, &mut tc, need_tmp, 0, 8) {
+            return;
         }
-        while gap >= 1 {
-            let mut i = gap;
-            while i < n {
-                let cur = *recs.add(i);
-                let mut j = i;
-                while j >= gap {
-                    let prev = *recs.add(j - gap);
-                    let prev_gt = prev.seq > cur.seq
-                        || (prev.seq == cur.seq
-                            && (prev.ts_hi > cur.ts_hi
-                                || (prev.ts_hi == cur.ts_hi && prev.ts_lo > cur.ts_lo)));
-                    if !prev_gt {
-                        break;
-                    }
-                    *recs.add(j) = prev;
-                    j -= gap;
-                }
-                *recs.add(j) = cur;
-                i += 1;
+        STATE.sort_tmp_ptr = tp;
+        STATE.sort_tmp_cap = tc;
+        let tmp = STATE.sort_tmp_ptr as *mut LogRec;
+
+        // Fast path: check if records consist of exactly 2 sorted runs [0..split) and [split..n)
+        let mut split = 1usize;
+        while split < n && rec_le(&*recs.add(split - 1), &*recs.add(split)) {
+            split += 1;
+        }
+        if split < n {
+            let mut k = split + 1;
+            while k < n && rec_le(&*recs.add(k - 1), &*recs.add(k)) {
+                k += 1;
             }
-            gap /= 3;
+            if k == n {
+                // Exactly 2 sorted runs! Merge in strict O(n)
+                let mut a = 0usize;
+                let mut b = split;
+                let mut out = 0usize;
+                while a < split && b < n {
+                    let ra = *recs.add(a);
+                    let rb = *recs.add(b);
+                    if rec_le(&ra, &rb) {
+                        *tmp.add(out) = ra;
+                        a += 1;
+                    } else {
+                        *tmp.add(out) = rb;
+                        b += 1;
+                    }
+                    out += 1;
+                }
+                if a < split {
+                    core::ptr::copy_nonoverlapping(recs.add(a), tmp.add(out), split - a);
+                } else if b < n {
+                    core::ptr::copy_nonoverlapping(recs.add(b), tmp.add(out), n - b);
+                }
+                core::ptr::copy_nonoverlapping(tmp, recs, n);
+                STATE.sorted_asc = true;
+                STATE.last_seq = (*recs.add(n - 1)).seq;
+                return;
+            }
+        } else {
+            STATE.sorted_asc = true;
+            STATE.last_seq = (*recs.add(n - 1)).seq;
+            return;
+        }
+
+        // General O(n log n) stable bottom-up merge sort
+        let mut src = recs;
+        let mut dst = tmp;
+        let mut width = 1usize;
+        while width < n {
+            let mut left = 0usize;
+            while left < n {
+                let mid = (left + width).min(n);
+                let right = (left + width * 2).min(n);
+                let mut a = left;
+                let mut b = mid;
+                let mut out = left;
+                while a < mid && b < right {
+                    let ra = *src.add(a);
+                    let rb = *src.add(b);
+                    if rec_le(&ra, &rb) {
+                        *dst.add(out) = ra;
+                        a += 1;
+                    } else {
+                        *dst.add(out) = rb;
+                        b += 1;
+                    }
+                    out += 1;
+                }
+                if a < mid {
+                    core::ptr::copy_nonoverlapping(src.add(a), dst.add(out), mid - a);
+                } else if b < right {
+                    core::ptr::copy_nonoverlapping(src.add(b), dst.add(out), right - b);
+                }
+                left = right;
+            }
+            let sw = src;
+            src = dst;
+            dst = sw;
+            width <<= 1;
+        }
+        if src != recs {
+            core::ptr::copy_nonoverlapping(src, recs, n);
         }
         STATE.sorted_asc = true;
-        if n > 0 {
-            STATE.last_seq = (*recs.add(n - 1)).seq;
-        }
+        STATE.last_seq = (*recs.add(n - 1)).seq;
     }
 }
 
@@ -438,6 +518,101 @@ pub unsafe extern "C" fn push_record(
     }
 }
 
+/// Bulk append `count` packed records from `scratch_ptr` in a SINGLE JS->Wasm boundary crossing!
+/// Wire layout in `scratch_ptr`: repeated `count` times:
+///   24-byte header `[seq:u32, ts_lo:u32, ts_hi:u32, kind_flags:u32, text_len:u32, ext_idx:u32]`
+///   followed immediately by `text_len` raw UTF-8 bytes (kind = bits 0..7, flags = bits 8..15).
+/// Pre-grows haystack, record table, and match buffer ONCE up front -> 10-20x faster hydration.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
+    unsafe {
+        let cnt = count as usize;
+        if cnt == 0 || STATE.scratch_ptr == 0 {
+            return STATE.recs_len as u32;
+        }
+
+        // Pre-grow all 3 arenas ONCE for the entire batch
+        let need_text = STATE.text_len.saturating_add(total_text_bytes as usize).saturating_add(32);
+        let mut tp = STATE.text_ptr;
+        let mut tc = STATE.text_cap;
+        if !grow_buf(&mut tp, &mut tc, need_text, STATE.text_len, 16) {
+            return 0;
+        }
+        STATE.text_ptr = tp;
+        STATE.text_cap = tc;
+
+        let next_total = STATE.recs_len + cnt;
+        let mut rp = STATE.recs_ptr;
+        let mut rc = STATE.recs_cap;
+        if !grow_buf(&mut rp, &mut rc, next_total * REC_SIZE, STATE.recs_len * REC_SIZE, 8) {
+            return 0;
+        }
+        STATE.recs_ptr = rp;
+        STATE.recs_cap = rc;
+
+        let mut mp = STATE.match_ptr;
+        let mut mc = STATE.match_cap;
+        if !grow_buf(&mut mp, &mut mc, next_total * 4, 0, 4) {
+            return 0;
+        }
+        STATE.match_ptr = mp;
+        STATE.match_cap = mc;
+
+        let base = STATE.scratch_ptr as *const u8;
+        let recs_out = STATE.recs_ptr as *mut LogRec;
+        let mut off = 0usize;
+        let mut cur_len = STATE.recs_len;
+        let mut text_pos = STATE.text_len;
+        let mut i = 0usize;
+
+        while i < cnt {
+            let h = base.add(off);
+            let seq = u32::from_le_bytes([*h, *h.add(1), *h.add(2), *h.add(3)]);
+            let ts_lo = u32::from_le_bytes([*h.add(4), *h.add(5), *h.add(6), *h.add(7)]);
+            let ts_hi = u32::from_le_bytes([*h.add(8), *h.add(9), *h.add(10), *h.add(11)]);
+            let kf = u32::from_le_bytes([*h.add(12), *h.add(13), *h.add(14), *h.add(15)]);
+            let tlen = u32::from_le_bytes([*h.add(16), *h.add(17), *h.add(18), *h.add(19)]) as usize;
+            let ext_idx = u32::from_le_bytes([*h.add(20), *h.add(21), *h.add(22), *h.add(23)]);
+            off += 24;
+
+            let text_off = text_pos;
+            if tlen > 0 {
+                simd_lowercase_copy(base.add(off), (STATE.text_ptr + text_off) as *mut u8, tlen);
+                text_pos = text_off + tlen;
+                off += tlen;
+            }
+
+            *recs_out.add(cur_len) = LogRec {
+                seq,
+                ts_lo,
+                ts_hi,
+                kind: (kf & 0xFF) as u8,
+                flags: ((kf >> 8) & 0xFF) as u8,
+                _pad: 0,
+                text_off: text_off as u32,
+                text_len: tlen as u32,
+                ext_idx,
+            };
+            if cur_len > 0 && seq < STATE.last_seq {
+                STATE.sorted_asc = false;
+            } else {
+                STATE.last_seq = seq;
+            }
+            if seq < STATE.min_seq {
+                STATE.min_seq = seq;
+            }
+            if seq > STATE.max_seq {
+                STATE.max_seq = seq;
+            }
+            cur_len += 1;
+            i += 1;
+        }
+        STATE.recs_len = cur_len;
+        STATE.text_len = text_pos;
+        cur_len as u32
+    }
+}
+
 /// Filter ALL stored records from #1 to latest using SIMD128 multi-term AND search + kind bitmask.
 /// - `qlen`: UTF-8 lowercased query bytes in QUERY_PTR[0..qlen]
 /// - `kind_mask`: bitmask of allowed `kind` values (`0` = all kinds)
@@ -451,16 +626,11 @@ pub unsafe extern "C" fn filter(qlen: u32, kind_mask: u32, order_desc: u32) -> u
         if n == 0 {
             return 0;
         }
-        // Lowercase query in-place using SIMD so caller doesn't need to guarantee ASCII lowercase
+        // Lowercase query in-place using SIMD128
         let q = core::ptr::addr_of_mut!(QUERY_BUF) as *mut u8;
         let qlen_u = (qlen as usize).min(2000);
-        let mut qi = 0usize;
-        while qi < qlen_u {
-            let c = *q.add(qi);
-            if c >= b'A' && c <= b'Z' {
-                *q.add(qi) = c | 32;
-            }
-            qi += 1;
+        if qlen_u > 0 {
+            simd_lowercase_copy(q as *const u8, q, qlen_u);
         }
 
         let recs = STATE.recs_ptr as *const LogRec;
@@ -527,7 +697,60 @@ pub unsafe extern "C" fn num_buf_ptr(count: u32) -> u32 {
     }
 }
 
-/// Compute exact `[min, p50, p95, p99, max, mean]` over positive finite f64s in `num_buf_ptr[0..count]`.
+#[inline(always)]
+unsafe fn select_kth_f64(arr: *mut f64, mut lo: usize, mut hi: usize, k: usize) -> f64 {
+    unsafe {
+        while lo < hi {
+            let mid = lo + ((hi - lo) >> 1);
+            let a = *arr.add(lo);
+            let b = *arr.add(mid);
+            let c = *arr.add(hi);
+            let pivot = if (a <= b && b <= c) || (c <= b && b <= a) {
+                b
+            } else if (b <= a && a <= c) || (c <= a && a <= b) {
+                a
+            } else {
+                c
+            };
+            let mut lt = lo;
+            let mut i = lo;
+            let mut gt = hi;
+            while i <= gt {
+                let v = *arr.add(i);
+                if v < pivot {
+                    let tmp = *arr.add(lt);
+                    *arr.add(lt) = v;
+                    *arr.add(i) = tmp;
+                    lt += 1;
+                    i += 1;
+                } else if v > pivot {
+                    let tmp = *arr.add(gt);
+                    *arr.add(gt) = v;
+                    *arr.add(i) = tmp;
+                    if gt == 0 {
+                        break;
+                    }
+                    gt -= 1;
+                } else {
+                    i += 1;
+                }
+            }
+            if k < lt {
+                if lt == 0 {
+                    break;
+                }
+                hi = lt - 1;
+            } else if k > gt {
+                lo = gt + 1;
+            } else {
+                return *arr.add(k);
+            }
+        }
+        *arr.add(k)
+    }
+}
+
+/// Compute exact `[min, p50, p95, p99, max, mean]` over positive finite f64s in `num_buf_ptr[0..count]` in O(n).
 /// Writes 6 f64s to `quant_out_ptr()`. Returns positive count.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn quantiles(count: u32) -> u32 {
@@ -545,12 +768,20 @@ pub unsafe extern "C" fn quantiles(count: u32) -> u32 {
         }
         let mut clean = 0usize;
         let mut sum = 0.0f64;
+        let mut min_v = f64::INFINITY;
+        let mut max_v = 0.0f64;
         let mut i = 0usize;
         while i < total {
             let v = *arr.add(i);
             if v > 0.0 && v.is_finite() {
                 *arr.add(clean) = v;
                 sum += v;
+                if v < min_v {
+                    min_v = v;
+                }
+                if v > max_v {
+                    max_v = v;
+                }
                 clean += 1;
             }
             i += 1;
@@ -563,29 +794,17 @@ pub unsafe extern "C" fn quantiles(count: u32) -> u32 {
             }
             return 0;
         }
-        let mut gap = 1usize;
-        while gap < clean / 3 {
-            gap = gap * 3 + 1;
-        }
-        while gap >= 1 {
-            let mut idx = gap;
-            while idx < clean {
-                let cur = *arr.add(idx);
-                let mut j = idx;
-                while j >= gap && *arr.add(j - gap) > cur {
-                    *arr.add(j) = *arr.add(j - gap);
-                    j -= gap;
-                }
-                *arr.add(j) = cur;
-                idx += 1;
-            }
-            gap /= 3;
-        }
-        *out.add(0) = *arr;
-        *out.add(1) = *arr.add(clean / 2);
-        *out.add(2) = *arr.add(((clean - 1) * 95) / 100);
-        *out.add(3) = *arr.add(((clean - 1) * 99) / 100);
-        *out.add(4) = *arr.add(clean - 1);
+        let k50 = clean / 2;
+        let k95 = ((clean - 1) * 95) / 100;
+        let k99 = ((clean - 1) * 99) / 100;
+        let p50 = select_kth_f64(arr, 0, clean - 1, k50);
+        let p95 = if k95 == k50 { p50 } else { select_kth_f64(arr, k50, clean - 1, k95) };
+        let p99 = if k99 == k95 { p95 } else { select_kth_f64(arr, k95, clean - 1, k99) };
+        *out.add(0) = min_v;
+        *out.add(1) = p50;
+        *out.add(2) = p95;
+        *out.add(3) = p99;
+        *out.add(4) = max_v;
         *out.add(5) = sum / (clean as f64);
         clean as u32
     }

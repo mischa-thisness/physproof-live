@@ -148,30 +148,92 @@ pub unsafe extern "C" fn validate_pplg(len: u32) -> u32 {
     }
 }
 
-/// IEEE 802.3 CRC32 over `scratch_base()[0..len]` (streaming-friendly via `seed` = previous crc or 0).
+// Compact 16-entry nibble IEEE 802.3 CRC32 LUT (64 bytes in .rodata, 4x faster than bit-by-bit
+// while keeping src/edge.wasm tiny for sub-millisecond Cloudflare Worker AOT cold start).
+const CRC32_NIB: [u32; 16] = [
+    0x0000_0000, 0x1DB7_1064, 0x3B6E_20C8, 0x26D9_30AC,
+    0x76DC_4190, 0x6B6B_51F4, 0x4DB2_6158, 0x5005_713C,
+    0xEDB8_8320, 0xF00F_9344, 0xD6D6_A3E8, 0xCB61_B38C,
+    0x9B64_C2B0, 0x86D3_D2D4, 0xA00A_E278, 0xBDBDF21C,
+];
+
+/// Fast half-byte (nibble) LUT IEEE 802.3 CRC32 over `scratch_base()[0..len]`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn crc32(len: u32, seed: u32) -> u32 {
     unsafe {
         let base = scratch_base() as *const u8;
+        let lut = CRC32_NIB.as_ptr();
         let mut crc = !seed;
         let mut i = 0usize;
         let n = len as usize;
         while i < n {
-            crc ^= *base.add(i) as u32;
-            let mut b = 0;
-            while b < 8 {
-                let mask = (crc & 1).wrapping_neg();
-                crc = (crc >> 1) ^ (0xEDB8_8320u32 & mask);
-                b += 1;
-            }
+            let b = *base.add(i) as u32;
+            crc = *lut.add(((crc ^ b) & 0x0F) as usize) ^ (crc >> 4);
+            crc = *lut.add(((crc ^ (b >> 4)) & 0x0F) as usize) ^ (crc >> 4);
             i += 1;
         }
         !crc
     }
 }
 
-/// In-place Shell sort on `f64` values at `scratch_base()[0..count*8]` (filtering > 0) and write
-/// 6 summary f64 metrics `[min, p50, p95, p99, max, mean]` starting at `scratch_base() + count*8`.
+/// 3-way Dutch National Flag Quickselect (`O(n)` average, immune to all-equal inputs).
+#[inline(always)]
+unsafe fn select_kth(arr: *mut f64, mut lo: usize, mut hi: usize, k: usize) -> f64 {
+    unsafe {
+        while lo < hi {
+            // Median-of-three pivot
+            let mid = lo + ((hi - lo) >> 1);
+            let a = *arr.add(lo);
+            let b = *arr.add(mid);
+            let c = *arr.add(hi);
+            let pivot = if (a <= b && b <= c) || (c <= b && b <= a) {
+                b
+            } else if (b <= a && a <= c) || (c <= a && a <= b) {
+                a
+            } else {
+                c
+            };
+
+            let mut lt = lo;
+            let mut i = lo;
+            let mut gt = hi;
+            while i <= gt {
+                let v = *arr.add(i);
+                if v < pivot {
+                    let tmp = *arr.add(lt);
+                    *arr.add(lt) = v;
+                    *arr.add(i) = tmp;
+                    lt += 1;
+                    i += 1;
+                } else if v > pivot {
+                    let tmp = *arr.add(gt);
+                    *arr.add(gt) = v;
+                    *arr.add(i) = tmp;
+                    if gt == 0 {
+                        break;
+                    }
+                    gt -= 1;
+                } else {
+                    i += 1;
+                }
+            }
+            if k < lt {
+                if lt == 0 {
+                    break;
+                }
+                hi = lt - 1;
+            } else if k > gt {
+                lo = gt + 1;
+            } else {
+                return *arr.add(k);
+            }
+        }
+        *arr.add(k)
+    }
+}
+
+/// Exact O(n) Quickselect quantiles on `f64` values at `scratch_base()[0..count*8]` (filtering > 0)
+/// and write 6 summary f64 metrics `[min, p50, p95, p99, max, mean]` starting at `scratch_base() + count*8`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn quantiles_f64(count: u32) -> u32 {
     unsafe {
@@ -179,12 +241,20 @@ pub unsafe extern "C" fn quantiles_f64(count: u32) -> u32 {
         let total = count as usize;
         let mut clean = 0usize;
         let mut sum = 0.0f64;
+        let mut min_v = f64::INFINITY;
+        let mut max_v = 0.0f64;
         let mut i = 0usize;
         while i < total {
             let v = *arr.add(i);
             if v > 0.0 && v.is_finite() {
                 *arr.add(clean) = v;
                 sum += v;
+                if v < min_v {
+                    min_v = v;
+                }
+                if v > max_v {
+                    max_v = v;
+                }
                 clean += 1;
             }
             i += 1;
@@ -198,33 +268,25 @@ pub unsafe extern "C" fn quantiles_f64(count: u32) -> u32 {
             }
             return 0;
         }
-        let mut gap = 1usize;
-        while gap < clean / 3 {
-            gap = gap * 3 + 1;
-        }
-        while gap >= 1 {
-            let mut idx = gap;
-            while idx < clean {
-                let cur = *arr.add(idx);
-                let mut j = idx;
-                while j >= gap && *arr.add(j - gap) > cur {
-                    *arr.add(j) = *arr.add(j - gap);
-                    j -= gap;
-                }
-                *arr.add(j) = cur;
-                idx += 1;
-            }
-            gap /= 3;
-        }
-        let p_at = |num: usize, den: usize| -> f64 {
-            let pos = ((clean - 1) * num) / den;
-            *arr.add(pos)
+        let k50 = clean / 2;
+        let k95 = ((clean - 1) * 95) / 100;
+        let k99 = ((clean - 1) * 99) / 100;
+        let p50 = select_kth(arr, 0, clean - 1, k50);
+        let p95 = if k95 == k50 {
+            p50
+        } else {
+            select_kth(arr, k50, clean - 1, k95)
         };
-        *out.add(0) = *arr;                  // min
-        *out.add(1) = *arr.add(clean / 2);   // p50 (median)
-        *out.add(2) = p_at(95, 100);         // p95
-        *out.add(3) = p_at(99, 100);         // p99
-        *out.add(4) = *arr.add(clean - 1);   // max
+        let p99 = if k99 == k95 {
+            p95
+        } else {
+            select_kth(arr, k95, clean - 1, k99)
+        };
+        *out.add(0) = min_v;                 // min
+        *out.add(1) = p50;                   // p50 (median)
+        *out.add(2) = p95;                   // p95
+        *out.add(3) = p99;                   // p99
+        *out.add(4) = max_v;                 // max
         *out.add(5) = sum / (clean as f64);  // mean
         clean as u32
     }

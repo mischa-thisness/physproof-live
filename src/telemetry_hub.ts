@@ -357,6 +357,16 @@ export class TelemetryHub extends DurableObject<Env> {
       .exec<StoredSessionRow>('SELECT * FROM sessions WHERE sid = ?', sid)
       .toArray()[0];
 
+    // Lightweight idle keepalive: refresh active liveness timestamp without duplicating 0-delta rows
+    if (kind === 'heartbeat' && existing) {
+      this.ctx.storage.sql.exec(
+        'UPDATE sessions SET last_seen = ?, active = 1 WHERE sid = ?',
+        now,
+        sid
+      );
+      return { ok: true, sid, seq: 0, should_archive: false };
+    }
+
     let mergedClient: Record<string, unknown> = {};
     if (existing) {
       try {
@@ -1008,9 +1018,35 @@ export class TelemetryHub extends DurableObject<Env> {
 
   async getSnapshot() {
     const now = Date.now();
-    // Aggregate exact all-time totals & quantiles across EVERY session in SQLite (NO LIMIT!)
-    const allRows = this.ctx.storage.sql
-      .exec<StoredSessionRow>('SELECT * FROM sessions ORDER BY last_seen DESC')
+    // Aggregate exact all-time totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY
+    // (never reads or JSON.parse()s historical payload_json blobs across thousands of forever sessions!)
+    const scalarRows = this.ctx.storage.sql
+      .exec<{
+        last_seen: number;
+        active: number;
+        hz: number;
+        form_factor: string;
+        browser: string;
+        os: string;
+        cpu_arch: string;
+        gpu_summary: string;
+        webgpu: number;
+        colo: string;
+        country: string;
+        http_proto: string;
+        ttfb_ms: number;
+        cold_boot_ms: number;
+        wasm_us: number;
+      }>(
+        'SELECT last_seen, active, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us FROM sessions'
+      )
+      .toArray();
+
+    const initialRows = this.ctx.storage.sql
+      .exec<StoredSessionRow>(
+        'SELECT * FROM sessions ORDER BY last_seen DESC LIMIT ?',
+        SNAPSHOT_INITIAL_SESSIONS
+      )
       .toArray();
     const bounds = this.readBounds();
 
@@ -1021,12 +1057,30 @@ export class TelemetryHub extends DurableObject<Env> {
       )
       .toArray();
 
-    const allFormatted = allRows.map((r) => this.formatSession(r, now));
-    const activeCount = allFormatted.filter((x) => x.live).length;
+    const totalSessions = scalarRows.length;
+    const total = totalSessions || 1;
+    let activeCount = 0;
+    let h3Count = 0;
+    let webgpuCount = 0;
+    let highHzCount = 0;
+    const ttfbVals = new Array<number>(totalSessions);
+    const bootVals = new Array<number>(totalSessions);
+    const wasmVals = new Array<number>(totalSessions);
 
-    const tally = (fn: (x: (typeof allFormatted)[number]) => string) => {
+    for (let i = 0; i < totalSessions; i++) {
+      const r = scalarRows[i];
+      if (r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS) activeCount += 1;
+      if (r.http_proto === 'HTTP/3') h3Count += 1;
+      if (r.webgpu === 1) webgpuCount += 1;
+      if (r.hz >= 100) highHzCount += 1;
+      ttfbVals[i] = r.ttfb_ms;
+      bootVals[i] = r.cold_boot_ms;
+      wasmVals[i] = r.wasm_us;
+    }
+
+    const tally = (fn: (x: (typeof scalarRows)[number]) => string) => {
       const m = new Map<string, number>();
-      for (const sItem of allFormatted) {
+      for (const sItem of scalarRows) {
         const key = fn(sItem) || 'unknown';
         m.set(key, (m.get(key) || 0) + 1);
       }
@@ -1035,13 +1089,12 @@ export class TelemetryHub extends DurableObject<Env> {
         .map(([label, count]) => ({ label, count }));
     };
 
-    // Bare-metal Rust Wasm quantile calculation across all sessions
-    const ttfbQ = quantilesWasm(allFormatted.map((x) => x.ttfb_ms));
-    const bootQ = quantilesWasm(allFormatted.map((x) => x.cold_boot_ms));
-    const wasmQ = quantilesWasm(allFormatted.map((x) => x.wasm_us));
+    // Bare-metal Rust Wasm O(n) Quickselect quantile calculation across all sessions
+    const ttfbQ = quantilesWasm(ttfbVals);
+    const bootQ = quantilesWasm(bootVals);
+    const wasmQ = quantilesWasm(wasmVals);
 
-    const total = allFormatted.length || 1;
-    const initialSessions = allFormatted.slice(0, SNAPSHOT_INITIAL_SESSIONS);
+    const initialSessions = initialRows.map((r) => this.formatSession(r, now));
     const minEvSeq = events.length ? events[events.length - 1].seq : 0;
 
     return {
@@ -1049,7 +1102,7 @@ export class TelemetryHub extends DurableObject<Env> {
       dashboard_viewers: this.ctx.getWebSockets().length,
       totals: {
         active_sessions: activeCount,
-        total_sessions: allFormatted.length,
+        total_sessions: totalSessions,
         total_events: bounds.total_events,
         first_event_seq: bounds.first_seq,
         latest_event_seq: bounds.latest_seq,
@@ -1059,9 +1112,9 @@ export class TelemetryHub extends DurableObject<Env> {
         median_boot_ms: bootQ.p50,
         p95_boot_ms: bootQ.p95,
         median_wasm_us: wasmQ.p50,
-        http3_pct: Math.round((100 * allFormatted.filter((x) => x.http_proto === 'HTTP/3').length) / total),
-        webgpu_pct: Math.round((100 * allFormatted.filter((x) => x.webgpu).length) / total),
-        high_hz_pct: Math.round((100 * allFormatted.filter((x) => x.hz >= 100).length) / total),
+        http3_pct: Math.round((100 * h3Count) / total),
+        webgpu_pct: Math.round((100 * webgpuCount) / total),
+        high_hz_pct: Math.round((100 * highHzCount) / total),
       },
       breakdowns: {
         browsers: tally((x) => x.browser),
@@ -1072,7 +1125,7 @@ export class TelemetryHub extends DurableObject<Env> {
         protocols: tally((x) => x.http_proto),
         refresh_rates: tally((x) => (x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured')),
       },
-      has_more_sessions: allFormatted.length > initialSessions.length,
+      has_more_sessions: totalSessions > initialSessions.length,
       has_more_events: events.length > 0 && bounds.first_seq > 0 && minEvSeq > bounds.first_seq,
       sessions: initialSessions,
       events,

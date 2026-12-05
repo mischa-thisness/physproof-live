@@ -9,7 +9,11 @@
   src: url("/fonts/juliamono-lean-bmp.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
+  size-adjust: 100%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
   unicode-range: U+00A7, U+00AB-00AC, U+00B0-00B3, U+00B5, U+00B7, U+00B9, U+00BB-00BE, U+00C3, U+00C5, U+00C9-00CA, U+00D7, U+00DC, U+00DF, U+00E1-00E4, U+00E8-00EA, U+00ED-00EE, U+00F1, U+00F3-00F4, U+00F6-00F8, U+00FA, U+00FC-00FD, U+0100-0101, U+0107, U+010C-010D, U+0117, U+011D, U+0121, U+0124, U+0127, U+0142, U+0144, U+0151, U+015D, U+0161, U+017E, U+019B, U+0233, U+02B0, U+02B2, U+02B8, U+02E2-02E3, U+0302-0304, U+0307-0308, U+0391-03A9, U+03B1-03C9, U+03D5-03D6, U+15EE, U+1D2C, U+1D2E, U+1D34, U+1D38-1D3A, U+1D3F-1D40, U+1D43, U+1D47-1D49, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D60, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1E21, U+1E56-1E57, U+1E59, U+1E8B, U+1FB1, U+2013-2014, U+2016, U+2019, U+201C-201D, U+2020, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2045-2046, U+2070-209C, U+20D7, U+2100-214F, U+2190-21FE, U+2200-22FF, U+2308-230B, U+239B-23A6, U+23F3, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+2550, U+25A0-25A1, U+25B6, U+25B8, U+25BC, U+25C0-25C1, U+25C3, U+25CF, U+2609, U+266F, U+26A0, U+2705, U+2713, U+2717, U+27C0-27FE, U+2964, U+2980-2998, U+29F8, U+2A01-2A02, U+2A05-2A06, U+2B1D, U+2C7C, U+3008-3009, U+5DEE;
 }
 
@@ -18,7 +22,11 @@
   src: url("/fonts/juliamono-lean-smp.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
+  size-adjust: 100%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
   unicode-range: U+1D403, U+1D414, U+1D41E, U+1D49C, U+1D49F, U+1D4A2, U+1D4A9, U+1D4AB, U+1D4AE, U+1D4B0, U+1D4D5-1D4D6, U+1D4D8, U+1D4DD, U+1D4DF, U+1D4E1-1D4E2, U+1D4E4, U+1D520, U+1D524-1D525, U+1D52C-1D52D, U+1D530, U+1D532, U+1D538, U+1D53C, U+1D542, U+1D555, U+1D55C, U+1D7D9;
 }
 
@@ -87,11 +95,12 @@ a:hover { color: var(--live); }
   white-space: nowrap;
 }
 
-/* Header & Telemetry HUD */
+/* Header & Telemetry HUD (explicit min-heights + layout containment prevent boot CLS) */
 .hdr {
   flex: 0 0 auto;
   border-bottom: 1px solid var(--rule);
   background: var(--bg);
+  contain: layout style;
   padding-top: env(safe-area-inset-top);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
@@ -255,6 +264,13 @@ a:hover { color: var(--live); }
   padding: 5px 8px;
   font: inherit;
   font-size: 12px;
+}
+
+/* Fixed stable width prevents .controls from wrapping when 35+ area <option>s populate during boot (0.000 CLS) */
+#area-select {
+  width: 152px;
+  max-width: 152px;
+  text-overflow: ellipsis;
 }
 
 .flag-group {

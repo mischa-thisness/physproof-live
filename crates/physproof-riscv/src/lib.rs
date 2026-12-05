@@ -4,11 +4,12 @@
 //! emulator executing the byte-identical Lean 4 `bv_decide`-verified `lean-os` reset-vector ROMs
 //! directly in the browser.
 
+use core::arch::wasm32::unreachable;
 use core::panic::PanicInfo;
 
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
-    loop {}
+    unreachable()
 }
 
 pub const RESET_PC: u64 = 0x8000_0000;
@@ -112,6 +113,72 @@ static mut DRAM: [u8; DRAM_SIZE] = [0; DRAM_SIZE];
 static mut UART_TX: [u8; UART_BUF_CAP] = [0; UART_BUF_CAP];
 static mut MSCRATCH: u64 = 0;
 
+/// Pre-decoded 8-entry PMP hardware bounds cache (rebuilt ONLY on `reset()` or `pmpcfg0`/`pmpaddr*` CSR writes).
+/// Eliminates per-byte trailing_zeros/NAPOT bit decoding on every instruction fetch & load/store.
+#[derive(Copy, Clone)]
+struct PmpDecoded {
+    lo: u64,
+    hi: u64,
+    cfg: u8,
+    active: bool,
+    full_range: bool,
+}
+
+const EMPTY_PMP: PmpDecoded = PmpDecoded {
+    lo: 0,
+    hi: 0,
+    cfg: 0,
+    active: false,
+    full_range: false,
+};
+
+static mut PMP_CACHE: [PmpDecoded; 8] = [EMPTY_PMP; 8];
+static mut PMP_ANY_ACTIVE: bool = false;
+
+#[inline(never)]
+unsafe fn rebuild_pmp_cache() {
+    let mut prev_addr: u64 = 0;
+    let mut any = false;
+    for i in 0..8usize {
+        let pmp = pmp_addr_at(i);
+        let cfg = ((SNAP.pmpcfg0 >> (i * 8)) & 0xFF) as u8;
+        let a_mode = (cfg >> 3) & 0x3;
+        let dec = match a_mode {
+            1 => {
+                // TOR: [prev_addr << 2, pmp << 2)
+                let lo = prev_addr << 2;
+                let hi = pmp << 2;
+                PmpDecoded { lo, hi, cfg, active: lo < hi, full_range: false }
+            }
+            2 => {
+                // NA4: 4-byte naturally aligned region
+                let lo = pmp << 2;
+                let hi = lo.saturating_add(4);
+                PmpDecoded { lo, hi, cfg, active: lo < hi, full_range: false }
+            }
+            3 => {
+                // NAPOT: naturally aligned power-of-two region
+                let ones = (!pmp).trailing_zeros() as u64;
+                if ones >= 53 {
+                    PmpDecoded { lo: 0, hi: u64::MAX, cfg, active: true, full_range: true }
+                } else {
+                    let size = 1u64 << (ones + 3);
+                    let lo = (pmp & !((1u64 << ones) - 1)) << 2;
+                    let hi = lo.saturating_add(size);
+                    PmpDecoded { lo, hi, cfg, active: lo < hi, full_range: false }
+                }
+            }
+            _ => EMPTY_PMP,
+        };
+        if dec.active {
+            any = true;
+        }
+        PMP_CACHE[i] = dec;
+        prev_addr = pmp;
+    }
+    PMP_ANY_ACTIVE = any;
+}
+
 #[inline(always)]
 fn sext(val: u32, bits: u32) -> u64 {
     let shift = 64 - bits;
@@ -182,45 +249,54 @@ unsafe fn write_csr(csr: u16, val: u64) {
                 }
             }
             SNAP.pmpcfg0 = next;
+            rebuild_pmp_cache();
         }
         CSR_PMPADDR0 => {
             if !pmp_addr_locked(0) {
                 SNAP.pmpaddr0 = val & 0x003F_FFFF_FFFF_FFFF;
+                rebuild_pmp_cache();
             }
         }
         CSR_PMPADDR1 => {
             if !pmp_addr_locked(1) {
                 SNAP.pmpaddr1 = val & 0x003F_FFFF_FFFF_FFFF;
+                rebuild_pmp_cache();
             }
         }
         CSR_PMPADDR2 => {
             if !pmp_addr_locked(2) {
                 SNAP.pmpaddr2 = val & 0x003F_FFFF_FFFF_FFFF;
+                rebuild_pmp_cache();
             }
         }
         CSR_PMPADDR3 => {
             if !pmp_addr_locked(3) {
                 SNAP.pmpaddr3 = val & 0x003F_FFFF_FFFF_FFFF;
+                rebuild_pmp_cache();
             }
         }
         CSR_PMPADDR4 => {
             if !pmp_addr_locked(4) {
                 SNAP.pmpaddr4 = val & 0x003F_FFFF_FFFF_FFFF;
+                rebuild_pmp_cache();
             }
         }
         CSR_PMPADDR5 => {
             if !pmp_addr_locked(5) {
                 SNAP.pmpaddr5 = val & 0x003F_FFFF_FFFF_FFFF;
+                rebuild_pmp_cache();
             }
         }
         CSR_PMPADDR6 => {
             if !pmp_addr_locked(6) {
                 SNAP.pmpaddr6 = val & 0x003F_FFFF_FFFF_FFFF;
+                rebuild_pmp_cache();
             }
         }
         CSR_PMPADDR7 => {
             if !pmp_addr_locked(7) {
                 SNAP.pmpaddr7 = val & 0x003F_FFFF_FFFF_FFFF;
+                rebuild_pmp_cache();
             }
         }
         CSR_SATP => SNAP.satp = val,
@@ -242,63 +318,58 @@ unsafe fn pmp_addr_at(idx: usize) -> u64 {
     }
 }
 
-/// Checks full 8-entry PMP (`pmpcfg0` bytes 0..7 + `pmpaddr0..pmpaddr7`) for physical byte `paddr`
-/// under an explicit privilege mode (`priv_mode`: 3=M, 1=S, 0=U).
-/// Lowest-numbered matching entry wins per RISC-V Privileged Spec v1.12 §3.7.1.
+/// Checks cached 8-entry PMP bounds for physical byte `paddr` under explicit `priv_mode`.
 #[inline(always)]
 unsafe fn pmp_allow_byte(priv_mode: u32, paddr: u64, access_mask: u8) -> bool {
-    let mut prev_addr: u64 = 0;
     for i in 0..8usize {
-        let pmp = pmp_addr_at(i);
-        let cfg = ((SNAP.pmpcfg0 >> (i * 8)) & 0xFF) as u8;
-        let a_mode = (cfg >> 3) & 0x3;
-        let matched = match a_mode {
-            1 => {
-                // TOR: [prev_addr << 2, pmp << 2)
-                let low = prev_addr << 2;
-                let high = pmp << 2;
-                low <= paddr && paddr < high
-            }
-            2 => {
-                // NA4: 4-byte naturally aligned region
-                let base = pmp << 2;
-                paddr >= base && paddr < base.saturating_add(4)
-            }
-            3 => {
-                // NAPOT: naturally aligned power-of-two region
-                let ones = (!pmp).trailing_zeros() as u64;
-                if ones >= 53 {
-                    true
-                } else {
-                    let size = 1u64 << (ones + 3);
-                    let base = (pmp & !((1u64 << ones) - 1)) << 2;
-                    paddr >= base && paddr < base.saturating_add(size)
-                }
-            }
-            _ => false, // OFF (0)
-        };
-        if matched {
-            if priv_mode == 3 && (cfg & 0x80) == 0 {
+        let e = PMP_CACHE[i];
+        if !e.active {
+            continue;
+        }
+        if e.full_range || (paddr >= e.lo && paddr < e.hi) {
+            if priv_mode == 3 && (e.cfg & 0x80) == 0 {
                 return true;
             }
-            return (cfg & access_mask) == access_mask;
+            return (e.cfg & access_mask) == access_mask;
         }
-        prev_addr = pmp;
     }
-    // No PMP entry matched: M-mode allowed, S/U-mode denied.
     priv_mode == 3
 }
 
-/// Checks PMP coverage for every byte of physical access `[paddr, paddr + width)`.
+/// Checks PMP coverage for every byte of physical access `[paddr, paddr + width)` using cached PMP ranges.
+/// Fast path resolves whole-span matches in O(entries) with zero per-byte looping; straddling accesses fall back to byte checks.
 #[inline(always)]
 unsafe fn pmp_allow(priv_mode: u32, paddr: u64, access_mask: u8, width: u64) -> bool {
     SNAP.pmp_checks = SNAP.pmp_checks.wrapping_add(1);
+    let Some(end) = paddr.checked_add(width) else {
+        return false;
+    };
+    if !PMP_ANY_ACTIVE {
+        return priv_mode == 3;
+    }
+    let mut straddles = false;
+    for i in 0..8usize {
+        let e = PMP_CACHE[i];
+        if !e.active {
+            continue;
+        }
+        if e.full_range || (paddr >= e.lo && end <= e.hi) {
+            if priv_mode == 3 && (e.cfg & 0x80) == 0 {
+                return true;
+            }
+            return (e.cfg & access_mask) == access_mask;
+        }
+        if paddr < e.hi && end > e.lo {
+            straddles = true;
+            break;
+        }
+    }
+    if !straddles {
+        return priv_mode == 3;
+    }
     let mut off = 0u64;
     while off < width {
-        let Some(addr) = paddr.checked_add(off) else {
-            return false;
-        };
-        if !pmp_allow_byte(priv_mode, addr, access_mask) {
+        if !pmp_allow_byte(priv_mode, paddr + off, access_mask) {
             return false;
         }
         off += 1;
@@ -550,6 +621,8 @@ pub unsafe extern "C" fn reset() {
     SNAP.uart_len = 0;
     SNAP.pmp_checks = 0;
     SNAP.mmu_walks = 0;
+    PMP_CACHE = [EMPTY_PMP; 8];
+    PMP_ANY_ACTIVE = false;
 }
 
 #[no_mangle]
@@ -569,19 +642,16 @@ pub unsafe extern "C" fn snapshot_ptr() -> *const CpuSnapshot {
 
 #[no_mangle]
 pub unsafe extern "C" fn clear_dram() {
-    let base = (&raw mut DRAM).cast::<u8>();
-    for i in 0..DRAM_SIZE {
-        *base.add(i) = 0;
-    }
+    core::ptr::write_bytes((&raw mut DRAM).cast::<u8>(), 0, DRAM_SIZE);
     SNAP.rom_len = 0;
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn set_rom_len(len: u32) {
     let clamped = (len as usize).min(DRAM_SIZE);
-    let base = (&raw mut DRAM).cast::<u8>();
-    for i in clamped..DRAM_SIZE {
-        *base.add(i) = 0;
+    let rem = DRAM_SIZE - clamped;
+    if rem > 0 {
+        core::ptr::write_bytes((&raw mut DRAM).cast::<u8>().add(clamped), 0, rem);
     }
     SNAP.rom_len = clamped as u32;
 }

@@ -6,10 +6,13 @@ use core::panic::PanicInfo;
 
 // Fixed linear memory layout inside imported 2 MiB (32 pages, non-growing) WebAssembly.Memory.
 // Address 0x00000..0x000FF is intentionally reserved so pointers are strictly non-null in LLVM IR.
-const QUERY_PTR: usize = 0x00100; // 768 B UTF-8 lowercased query scratch
-const OUT_PTR: usize = 0x00400;   // up to 2048 u32 matched module indices (8 KiB)
-const BIN_PTR: usize = 0x03000;   // PPL2 packed binary corpus (~258 KiB)
-const LOWER_PTR: usize = 0x80000; // SIMD128 lowercased UTF-8 string pool shadow
+const QUERY_PTR: usize = 0x00100;   // 768 B UTF-8 lowercased query scratch
+const OUT_PTR: usize = 0x00400;     // up to 2816 u32 matched module indices
+const BIN_PTR: usize = 0x03000;     // PPL3 packed binary corpus (~272 KiB)
+const LOWER_PTR: usize = 0x80000;   // SIMD128 lowercased UTF-8 string pool shadow
+const RADIX_A: usize = 0x100000;    // 4096 x u64 (32 KiB) LSD radix ping buffer
+const RADIX_B: usize = 0x108000;    // 4096 x u64 (32 KiB) LSD radix pong buffer
+const RADIX_CNT: usize = 0x110000;  // 256 x u32 (1 KiB) counting histogram
 
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
@@ -226,8 +229,9 @@ unsafe fn sort_key(rec_base: usize, idx: u32, sort_mode: u32, is_v3: bool) -> u3
     }
 }
 
-/// In-place Shell sort on OUT_PTR[0..n] by sort_key (`sort_dir`: 0=desc, 1=asc; tie-break by idx).
-/// Zero heap allocation, ~10-25 us for 1,425 elements.
+/// Strict O(n) stable LSD Radix Sort on OUT_PTR[0..n] by precomputed sort_key
+/// (`sort_dir`: 0=desc, 1=asc; preserves ascending `idx` tie-breaking automatically).
+/// Skips zero-entropy bytes so 1-byte keys (depth/age/churn) finish in a single counting pass (~4-12 us).
 #[inline(never)]
 unsafe fn sort_hits(rec_base: usize, out: *mut u32, n: usize, sort_mode: u32, sort_dir: u32, is_v3: bool) {
     unsafe {
@@ -247,34 +251,73 @@ unsafe fn sort_hits(rec_base: usize, out: *mut u32, n: usize, sort_mode: u32, so
             return;
         }
         let asc = sort_dir == 1;
-        let mut gap = 1usize;
-        while gap < n / 3 {
-            gap = gap * 3 + 1;
+        let cap = n.min(4096);
+        let mut src = RADIX_A as *mut u64;
+        let mut dst = RADIX_B as *mut u64;
+        let cnt = RADIX_CNT as *mut u32;
+
+        // Precompute sort_key ONCE per hit (eliminates O(n^1.3) key recomputation & divisions)
+        let first_idx = *out.add(0);
+        let first_raw = sort_key(rec_base, first_idx, sort_mode, is_v3);
+        let first_ord = if asc { first_raw } else { !first_raw };
+        *src.add(0) = ((first_ord as u64) << 16) | ((first_idx as u64) & 0xFFFF);
+
+        let mut or_diff = 0u32;
+        let mut i = 1usize;
+        while i < cap {
+            let idx = *out.add(i);
+            let raw = sort_key(rec_base, idx, sort_mode, is_v3);
+            let k_ord = if asc { raw } else { !raw };
+            or_diff |= k_ord ^ first_ord;
+            *src.add(i) = ((k_ord as u64) << 16) | ((idx as u64) & 0xFFFF);
+            i += 1;
         }
-        while gap >= 1 {
-            let mut i = gap;
-            while i < n {
-                let cur = *out.add(i);
-                let cur_k = sort_key(rec_base, cur, sort_mode, is_v3);
-                let mut j = i;
-                while j >= gap {
-                    let prev = *out.add(j - gap);
-                    let prev_k = sort_key(rec_base, prev, sort_mode, is_v3);
-                    let ordered = if asc {
-                        prev_k < cur_k || (prev_k == cur_k && prev <= cur)
-                    } else {
-                        prev_k > cur_k || (prev_k == cur_k && prev <= cur)
-                    };
-                    if ordered {
-                        break;
-                    }
-                    *out.add(j) = prev;
-                    j -= gap;
+
+        // All keys equal -> input is already sorted by ascending idx!
+        if or_diff == 0 {
+            return;
+        }
+
+        // Stable 8-bit LSD radix passes only over bytes that actually vary
+        let mut byte_idx = 0u32;
+        while byte_idx < 4 {
+            if ((or_diff >> (byte_idx * 8)) & 0xFF) != 0 {
+                core::ptr::write_bytes(cnt, 0, 256);
+                let shift = 16 + byte_idx * 8;
+                let mut j = 0usize;
+                while j < cap {
+                    let b = ((*src.add(j) >> shift) & 0xFF) as usize;
+                    *cnt.add(b) += 1;
+                    j += 1;
                 }
-                *out.add(j) = cur;
-                i += 1;
+                let mut sum = 0u32;
+                let mut b = 0usize;
+                while b < 256 {
+                    let c = *cnt.add(b);
+                    *cnt.add(b) = sum;
+                    sum += c;
+                    b += 1;
+                }
+                j = 0;
+                while j < cap {
+                    let v = *src.add(j);
+                    let bucket = ((v >> shift) & 0xFF) as usize;
+                    let pos = *cnt.add(bucket) as usize;
+                    *cnt.add(bucket) = (pos + 1) as u32;
+                    *dst.add(pos) = v;
+                    j += 1;
+                }
+                let tmp = src;
+                src = dst;
+                dst = tmp;
             }
-            gap /= 3;
+            byte_idx += 1;
+        }
+
+        let mut k = 0usize;
+        while k < cap {
+            *out.add(k) = (*src.add(k) & 0xFFFF) as u32;
+            k += 1;
         }
     }
 }

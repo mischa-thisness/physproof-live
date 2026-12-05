@@ -510,6 +510,61 @@ export class LiveTraceRoom extends DurableObject<Env> {
     return this.readBuildSnapshot(runId);
   }
 
+  /**
+   * Compact build header (~400 B, zero sample array) for 1-RTT GET / HTML boot payload.
+   * Full untruncated samples & modules load lazily on #telemetry / #live via WS or /?log=builds.
+   */
+  async getBuildHeader(): Promise<{
+    run_id: string;
+    status: string;
+    target: string;
+    started_at: number;
+    updated_at: number;
+    finished_at: number;
+    host: BuildHostInfo;
+    summary: BuildSummaryInfo;
+    sample_count: number;
+    module_count: number;
+    recent_runs: BuildRunSummary[];
+  } | null> {
+    const latest = this.ctx.storage.sql
+      .exec<{
+        run_id: string;
+        status: string;
+        target: string;
+        started_at: number;
+        updated_at: number;
+        finished_at: number;
+        host_json: string;
+        summary_json: string;
+      }>('SELECT * FROM build_runs ORDER BY updated_at DESC LIMIT 1')
+      .toArray()[0];
+    if (!latest) return null;
+    let host: BuildHostInfo = {};
+    let summary: BuildSummaryInfo = {};
+    try { host = JSON.parse(latest.host_json) as BuildHostInfo; } catch (_) {}
+    try { summary = JSON.parse(latest.summary_json) as BuildSummaryInfo; } catch (_) {}
+    const sc = this.ctx.storage.sql
+      .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_samples WHERE run_id = ?', latest.run_id)
+      .one().c;
+    const mc = this.ctx.storage.sql
+      .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_modules WHERE run_id = ?', latest.run_id)
+      .one().c;
+    return {
+      run_id: latest.run_id,
+      status: latest.status,
+      target: latest.target,
+      started_at: latest.started_at,
+      updated_at: latest.updated_at,
+      finished_at: latest.finished_at,
+      host,
+      summary,
+      sample_count: sc,
+      module_count: mc,
+      recent_runs: this.readAllRunSummaries(),
+    };
+  }
+
   async getAllBuildRuns(): Promise<BuildRunSummary[]> {
     return this.readAllRunSummaries();
   }

@@ -1,18 +1,22 @@
-// Thin syscall wrapper around bare-metal #![no_std] SIMD128 `public/log.wasm` (6 KB raw / 2.5 KB Br-11).
-// Provides an unbounded, zero-truncation forever log store with microsecond SIMD128 search,
-// exact quantiles, and peak-preserving sparkline projection.
+// Thin syscall wrapper around bare-metal #![no_std] SIMD128 `public/log.wasm` (9 KB raw / 3.3 KB Br-11).
+// Provides an unbounded, zero-truncation forever log store with single-call push_batch(),
+// microsecond SIMD128 search, O(n) Quickselect quantiles, and peak-preserving sparkline projection.
 
 const textEnc = new TextEncoder();
 let compiledModulePromise = null;
 
 function getLogWasmModule() {
   if (!compiledModulePromise) {
-    compiledModulePromise = fetch('/log.wasm')
-      .then((r) => {
-        if (!r.ok) throw new Error(`log.wasm HTTP ${r.status}`);
-        return r.arrayBuffer();
-      })
-      .then((buf) => WebAssembly.compile(buf));
+    compiledModulePromise = (async () => {
+      if (typeof WebAssembly.compileStreaming === 'function') {
+        try {
+          return await WebAssembly.compileStreaming(fetch('/log.wasm'));
+        } catch (_) {}
+      }
+      const r = await fetch('/log.wasm');
+      if (!r.ok) throw new Error(`log.wasm HTTP ${r.status}`);
+      return WebAssembly.compile(await r.arrayBuffer());
+    })();
   }
   return compiledModulePromise;
 }
@@ -41,6 +45,68 @@ export async function createWasmLogStore() {
     const tsHi = Math.floor(tsNum / 0x100000000) >>> 0;
     e.push_record(seq >>> 0, tsLo, tsHi, kindNum >>> 0, flags >>> 0, encoded.byteLength, extIdx);
     return true;
+  }
+
+  /**
+   * Bulk-append an array of `{ seq, ts, kindNum, flags, searchText, obj }` in ONE JS->Wasm call.
+   * Returns number of new (non-duplicate) records inserted.
+   */
+  function pushBatch(items) {
+    if (!items || !items.length) return 0;
+    if (typeof e.push_batch !== 'function') {
+      let added = 0;
+      for (const it of items) {
+        if (push(it.seq, it.ts, it.kindNum, it.flags, it.searchText, it.obj)) added++;
+      }
+      return added;
+    }
+
+    const prepared = [];
+    let totalBytes = 0;
+    let totalTextBytes = 0;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const seq = Number(it.seq) || 0;
+      if (seq > 0 && seqSet.has(seq)) continue;
+      if (seq > 0) seqSet.add(seq);
+      const extIdx = records.length;
+      records.push(it.obj);
+      const encoded = it.searchText ? textEnc.encode(it.searchText) : null;
+      const tlen = encoded ? encoded.byteLength : 0;
+      prepared.push({
+        seq: seq >>> 0,
+        tsNum: Number(it.ts) || 0,
+        kf: ((it.kindNum >>> 0) & 0xff) | (((it.flags >>> 0) & 0xff) << 8),
+        encoded,
+        tlen,
+        extIdx,
+      });
+      totalBytes += 24 + tlen;
+      totalTextBytes += tlen;
+    }
+    if (!prepared.length) return 0;
+
+    const sPtr = e.scratch_ptr(totalBytes);
+    if (!sPtr) throw new Error('log_wasm_oom');
+    const u8 = new Uint8Array(e.memory.buffer, sPtr, totalBytes);
+    const dv = new DataView(e.memory.buffer, sPtr, totalBytes);
+    let off = 0;
+    for (let i = 0; i < prepared.length; i++) {
+      const p = prepared[i];
+      dv.setUint32(off, p.seq, true);
+      dv.setUint32(off + 4, p.tsNum >>> 0, true);
+      dv.setUint32(off + 8, Math.floor(p.tsNum / 0x100000000) >>> 0, true);
+      dv.setUint32(off + 12, p.kf, true);
+      dv.setUint32(off + 16, p.tlen, true);
+      dv.setUint32(off + 20, p.extIdx, true);
+      off += 24;
+      if (p.encoded && p.tlen > 0) {
+        u8.set(p.encoded, off);
+        off += p.tlen;
+      }
+    }
+    e.push_batch(prepared.length, totalTextBytes);
+    return prepared.length;
   }
 
   function filter(query = '', kindMask = 0, orderDesc = false) {
@@ -92,6 +158,7 @@ export async function createWasmLogStore() {
 
   return {
     push,
+    pushBatch,
     filter,
     quantiles,
     projectSparkline,
