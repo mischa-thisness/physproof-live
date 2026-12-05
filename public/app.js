@@ -35,6 +35,12 @@ const paneDotEl = el('pane-dot');
 const telDotEl = el('tel-dot');
 const liveStatusEl = el('live-status-text');
 const liveRateEl = el('live-rate');
+const liveRigStripEl = el('live-rig-strip');
+const rigBadgeEl = el('rig-badge');
+const rigHostEl = el('rig-host');
+const rigCuEl = el('rig-cu');
+const rigMetricsEl = el('rig-metrics');
+const liveRigSparkEl = el('live-rig-spark');
 
 // Telemetry panel DOM refs
 const sessionsBody = el('sessions-body');
@@ -45,6 +51,18 @@ const evStreamEl = el('ev-stream');
 const evCountEl = el('ev-count');
 const selfVpEl = el('self-vp');
 const telWsStateEl = el('tel-ws-state');
+const buildRunBadgeEl = el('build-run-badge');
+const buildSpecGridEl = el('build-spec-grid');
+const buildModulesBodyEl = el('build-modules-body');
+const buildProfilerTopEl = el('build-profiler-top');
+const buildSparkCpuEl = el('build-spark-cpu');
+const buildSparkRamEl = el('build-spark-ram');
+const buildSparkIoEl = el('build-spark-io');
+const spCpuValEl = el('sp-cpu-val');
+const spRamValEl = el('sp-ram-val');
+const spIoValEl = el('sp-io-val');
+
+let latestBuild = null;
 
 let wasmInstance = null;
 let queryView = null;
@@ -418,6 +436,224 @@ function queueLiveEvents(events, reset = false) {
   }
 }
 
+function drawSparkline(canvas, seriesList, maxVal) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#020305';
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle horizontal guide lines
+  ctx.strokeStyle = '#12161e';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, Math.round(h * 0.5) + 0.5);
+  ctx.lineTo(w, Math.round(h * 0.5) + 0.5);
+  ctx.stroke();
+
+  let top = maxVal || 1;
+  if (!maxVal) {
+    for (const s of seriesList) {
+      for (const v of s.vals) if (v > top) top = v;
+    }
+    top = Math.max(top * 1.15, 1);
+  }
+
+  for (const s of seriesList) {
+    const vals = s.vals;
+    if (!vals || vals.length < 2) continue;
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    const step = w / Math.max(1, vals.length - 1);
+    for (let i = 0; i < vals.length; i++) {
+      const x = i * step;
+      const clamped = Math.max(0, Math.min(top, vals[i]));
+      const y = h - 3 - (clamped / top) * (h - 6);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+}
+
+function renderBuildTelemetry(build) {
+  if (!build) return;
+  latestBuild = build;
+  const h = build.host || {};
+  const sm = build.summary || {};
+  const samples = Array.isArray(build.samples) ? build.samples : [];
+  const last = samples.length ? samples[samples.length - 1] : null;
+  const isRunning = build.status === 'running';
+
+  // 1. Live drawer compact rig strip
+  if (liveRigStripEl) {
+    liveRigStripEl.hidden = false;
+    rigBadgeEl.textContent = isRunning ? 'COLAB LIVE' : (build.status || 'DONE').toUpperCase();
+    rigBadgeEl.className = isRunning ? 'badge badge-live' : 'badge';
+    const hostBits = [
+      h.runtime_tier || h.machine_type || 'Google Colab',
+      h.cpu_cores ? `${h.cpu_cores}c` : '',
+      h.ram_total_gb ? `${h.ram_total_gb}GB` : '',
+      h.gcp_zone || h.gcp_region || '',
+      h.asn ? `${h.asn}` : '',
+    ].filter(Boolean);
+    rigHostEl.textContent = hostBits.join(' · ') || build.target || 'Colab Build Rig';
+    const cuRate = sm.cu_per_hr || h.cu_per_hr || 0.26;
+    const cuUsed = sm.cu_consumed != null ? `${Number(sm.cu_consumed).toFixed(4)} CU` : `${cuRate} CU/hr`;
+    const elap = sm.elapsed_s ? `${Number(sm.elapsed_s).toFixed(1)}s` : '';
+    rigCuEl.textContent = [elap, cuUsed].filter(Boolean).join(' · ');
+
+    if (last) {
+      const diskIo = (last.disk_r_mbs || 0) + (last.disk_w_mbs || 0);
+      const netIo = (last.net_rx_mbs || 0) + (last.net_tx_mbs || 0);
+      rigMetricsEl.textContent =
+        `CPU ${last.cpu_pct.toFixed(0)}% · RAM ${last.ram_used_gb.toFixed(1)}/${last.ram_total_gb.toFixed(0)}GB · IO ${diskIo.toFixed(1)}MB/s · NET ${netIo.toFixed(1)}MB/s`;
+    } else {
+      rigMetricsEl.textContent = sm.cache_status || build.target || 'awaiting 500ms samples…';
+    }
+    if (samples.length >= 2) {
+      const ramPct = samples.map((x) => (x.ram_total_gb > 0 ? (100 * x.ram_used_gb) / x.ram_total_gb : 0));
+      drawSparkline(
+        liveRigSparkEl,
+        [
+          { vals: samples.map((x) => x.cpu_pct), color: '#38bdf8' },
+          { vals: ramPct, color: '#34d399' },
+        ],
+        100
+      );
+    }
+  }
+
+  // 2. Full TELEMETRY tab panel
+  if (buildRunBadgeEl) {
+    const badgeParts = [
+      build.run_id,
+      (build.status || 'done').toUpperCase(),
+      sm.elapsed_s ? `${Number(sm.elapsed_s).toFixed(1)}s` : '',
+      sm.cu_consumed != null ? `${Number(sm.cu_consumed).toFixed(4)} CU ($${Number(sm.usd_consumed || 0).toFixed(4)})` : '',
+    ].filter(Boolean);
+    buildRunBadgeEl.textContent = badgeParts.join(' · ');
+  }
+
+  if (samples.length) {
+    const peakCpu = Math.max(...samples.map((x) => x.cpu_pct));
+    const peakRam = Math.max(...samples.map((x) => x.ram_used_gb));
+    const ramCap = last.ram_total_gb || h.ram_total_gb || 51;
+    const peakIo = Math.max(...samples.map((x) => (x.disk_r_mbs || 0) + (x.disk_w_mbs || 0) + (x.net_rx_mbs || 0) + (x.net_tx_mbs || 0)));
+    spCpuValEl.textContent = `now ${last.cpu_pct.toFixed(1)}% · peak ${peakCpu.toFixed(0)}% · load ${last.load1.toFixed(2)}`;
+    spRamValEl.textContent = `now ${last.ram_used_gb.toFixed(2)}/${ramCap.toFixed(1)} GB · peak ${peakRam.toFixed(2)} GB`;
+    spIoValEl.textContent = `disk ${(last.disk_r_mbs + last.disk_w_mbs).toFixed(1)} · net ${(last.net_rx_mbs + last.net_tx_mbs).toFixed(1)} · peak ${peakIo.toFixed(1)} MB/s`;
+
+    drawSparkline(buildSparkCpuEl, [{ vals: samples.map((x) => x.cpu_pct), color: '#38bdf8' }], 100);
+    drawSparkline(buildSparkRamEl, [{ vals: samples.map((x) => x.ram_used_gb), color: '#34d399' }], ramCap);
+    drawSparkline(
+      buildSparkIoEl,
+      [
+        { vals: samples.map((x) => (x.disk_r_mbs || 0) + (x.disk_w_mbs || 0)), color: '#fbbf24' },
+        { vals: samples.map((x) => (x.net_rx_mbs || 0) + (x.net_tx_mbs || 0)), color: '#38bdf8' },
+      ],
+      0
+    );
+  }
+
+  if (buildSpecGridEl) {
+    const specs = [
+      ['GOOGLE COLAB TIER / MACHINE', `${h.provider || 'Google Colab'} · ${h.runtime_tier || 'CPU High-RAM'} · ${h.machine_type || '—'}`],
+      ['CPU MODEL / ARCH / CORES', `${h.cpu_model || '—'} (${h.cpu_arch || 'x86_64'}, ${h.cpu_cores || '—'}vCPU @ ${h.cpu_mhz || '—'} MHz · ${h.cpu_cache || '—'})`],
+      ['RAM / SWAP / ACCELERATOR', `${h.ram_total_gb || '—'} GB RAM (${h.ram_avail_gb || '—'} GB avail) · Swap ${h.swap_total_gb ?? 0} GB · ${h.accelerator || 'None (CPU High-RAM)'}`],
+      ['DISK / FS / THROUGHPUT', `${h.disk_fs || '—'} · ${h.disk_free_gb || '—'}/${h.disk_total_gb || '—'} GB free · R ${h.disk_read_mbs || '—'} / W ${h.disk_write_mbs || '—'} MB/s`],
+      ['OS / KERNEL / LEAN 4', `${h.distro || 'Ubuntu'} · ${h.kernel || '—'} · ${h.lean_version || 'lean4'}`],
+      ['GCP ZONE / ASN / EGRESS', `${h.gcp_zone || h.gcp_region || '—'} (${h.country || '—'}) · ${h.asn || '—'} ${h.as_org || ''} · CF ${h.edge_colo || '—'} · ${h.egress_rtt_ms ?? '—'}ms / ${h.egress_mbps ?? '—'} Mbps`],
+      ['LAKE CACHE & CU BURN', `${sm.cache_status || '—'} (${sm.cache_elapsed_s ?? '—'}s · ${sm.cache_mbps ?? '—'} MB/s) · ${sm.cu_per_hr || h.cu_per_hr || 0.26} CU/hr · ${samples.length}×500ms samples`],
+      ['BUILD TARGET / HEAD', `${build.target || '—'} · sha ${(sm.head_sha || meta?.head_sha || '').slice(0, 10)} · exit ${sm.exit_code ?? (isRunning ? '…' : 0)}`],
+    ];
+    const frag = document.createDocumentFragment();
+    for (const [k, v] of specs) {
+      const cell = document.createElement('div');
+      cell.className = 'build-spec-cell';
+      const ek = document.createElement('span');
+      ek.className = 'sk';
+      ek.textContent = k;
+      const ev = document.createElement('span');
+      ev.className = 'sv';
+      ev.textContent = v;
+      cell.append(ek, ev);
+      frag.appendChild(cell);
+    }
+    buildSpecGridEl.replaceChildren(frag);
+  }
+
+  if (buildModulesBodyEl) {
+    const mods = Array.isArray(build.modules) ? build.modules : [];
+    const mFrag = document.createDocumentFragment();
+    if (!mods.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 8;
+      td.textContent = 'No profiled module telemetry recorded yet.';
+      tr.appendChild(td);
+      mFrag.appendChild(tr);
+    } else {
+      for (const m of mods) {
+        const tr = document.createElement('tr');
+        const tdMod = document.createElement('td');
+        tdMod.textContent = m.module;
+        tdMod.title = m.module;
+        const tdPh = document.createElement('td');
+        tdPh.textContent = (m.phase || 'compile').toUpperCase();
+        const tdWall = document.createElement('td');
+        tdWall.className = 'num';
+        tdWall.textContent = m.elapsed_ms ? `${(m.elapsed_ms / 1000).toFixed(2)}s` : '—';
+        const tdElab = document.createElement('td');
+        tdElab.className = 'num';
+        tdElab.textContent = m.elab_ms ? `${m.elab_ms.toFixed(0)}ms` : '—';
+        const tdKern = document.createElement('td');
+        tdKern.className = 'num c-pure';
+        tdKern.textContent = m.kernel_ms ? `${m.kernel_ms.toFixed(0)}ms` : '—';
+        const tdHb = document.createElement('td');
+        tdHb.className = 'num';
+        tdHb.textContent = m.heartbeats ? fmtNum(m.heartbeats) : '—';
+        const tdAx = document.createElement('td');
+        const axList = Array.isArray(m.axioms) ? m.axioms : [];
+        const std = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+        const hasCustom = axList.some((a) => !std.has(a));
+        tdAx.className = axList.length ? (hasCustom ? 'ax-custom' : 'ax-ok') : '';
+        tdAx.textContent = axList.length ? axList.join(', ') : 'standard/none';
+        tdAx.title = tdAx.textContent;
+        const tdSt = document.createElement('td');
+        tdSt.className = m.status === 'ok' ? 'c-pure' : m.status === 'failed' ? 'c-ax' : 'c-live';
+        tdSt.textContent = (m.status || 'ok').toUpperCase();
+        tr.append(tdMod, tdPh, tdWall, tdElab, tdKern, tdHb, tdAx, tdSt);
+        mFrag.appendChild(tr);
+      }
+    }
+    buildModulesBodyEl.replaceChildren(mFrag);
+  }
+
+  if (buildProfilerTopEl) {
+    const top = Array.isArray(sm.profiler_top) ? sm.profiler_top : [];
+    const pFrag = document.createDocumentFragment();
+    if (top.length) {
+      const lbl = document.createElement('span');
+      lbl.textContent = 'LEAN PROFILER HOTSPOTS:';
+      pFrag.appendChild(lbl);
+      for (const item of top.slice(0, 10)) {
+        const chip = document.createElement('span');
+        chip.className = 'prof-chip';
+        const st = document.createElement('strong');
+        st.textContent = `${Number(item.ms).toFixed(1)}ms `;
+        chip.append(st, document.createTextNode(item.item));
+        pFrag.appendChild(chip);
+      }
+    }
+    buildProfilerTopEl.replaceChildren(pFrag);
+  }
+}
+
 function connectLiveWs() {
   if (liveWs && (liveWs.readyState === WebSocket.OPEN || liveWs.readyState === WebSocket.CONNECTING)) {
     return;
@@ -444,6 +680,7 @@ function connectLiveWs() {
     let msg;
     try { msg = JSON.parse(ev.data); } catch (_) { return; }
     if (msg.session) updateLiveHeader(msg.session);
+    if (msg.build) renderBuildTelemetry(msg.build);
     if (msg.type === 'reset') {
       queueLiveEvents(msg.events || [], true);
     } else if (msg.type === 'hello') {
@@ -762,8 +999,11 @@ function connectTelemetryWs() {
       sessionsMap = new Map((msg.sessions || []).map((s) => [s.sid, s]));
       telEvents = msg.events || [];
       totalTelEvents = msg.totals?.total_events || telEvents.length;
+      if (msg.build) renderBuildTelemetry(msg.build);
       renderTelemetryTables();
       renderTelEvents();
+    } else if (msg.type === 'build') {
+      if (msg.build) renderBuildTelemetry(msg.build);
     } else if (msg.type === 'update') {
       if (msg.session) sessionsMap.set(msg.session.sid, msg.session);
       if (msg.event) {
@@ -976,6 +1216,7 @@ async function boot() {
   const [wasmBytes, binBuf, metaJson] = await Promise.all([wasmPromise, binPromise, metaPromise]);
   meta = metaJson;
   if (baked?.live) updateLiveHeader(baked.live);
+  if (baked?.build) renderBuildTelemetry(baked.build);
 
   const { instance } = await WebAssembly.instantiate(wasmBytes, { env: { memory: mem } });
   wasmInstance = instance;

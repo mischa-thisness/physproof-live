@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import type { BuildSnapshot } from './live_trace_room';
 
 export interface EdgeContext {
   colo: string;
@@ -202,9 +203,45 @@ export class TelemetryHub extends DurableObject<Env> {
           colo TEXT NOT NULL,
           summary TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS kv_state (
+          k TEXT PRIMARY KEY,
+          v TEXT NOT NULL
+        );
       `);
       this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     });
+  }
+
+  async recordBuild(build: BuildSnapshot): Promise<{ ok: true }> {
+    this.ctx.storage.sql.exec(
+      `INSERT INTO kv_state (k, v) VALUES ('latest_build', ?)
+       ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+      JSON.stringify(build)
+    );
+    const viewers = this.ctx.getWebSockets();
+    if (viewers.length > 0) {
+      const frame = JSON.stringify({ type: 'build', now: Date.now(), build });
+      for (const ws of viewers) {
+        try {
+          ws.send(frame);
+        } catch (_) {
+          try { ws.close(1011, 'send_failed'); } catch (_) {}
+        }
+      }
+    }
+    return { ok: true };
+  }
+
+  private readLatestBuild(): BuildSnapshot | null {
+    const row = this.ctx.storage.sql
+      .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'latest_build'")
+      .toArray()[0];
+    if (!row) return null;
+    try {
+      return JSON.parse(row.v) as BuildSnapshot;
+    } catch (_) {
+      return null;
+    }
   }
 
   async record(
@@ -494,6 +531,7 @@ export class TelemetryHub extends DurableObject<Env> {
       },
       sessions,
       events,
+      build: this.readLatestBuild(),
     };
   }
 

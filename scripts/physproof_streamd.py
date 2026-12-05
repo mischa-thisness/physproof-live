@@ -33,10 +33,10 @@ SCRUB_RULES: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"[A-Za-z]:\\Users\\[^\\\s\"'`]+", re.IGNORECASE), "<home>"),
     (re.compile(r"/Users/[A-Za-z0-9._-]+"), "<home>"),
     (re.compile(r"/home/[A-Za-z0-9._-]+"), "<home>"),
-    (re.compile(r"\b(?:ghp_|gho_|github_pat_|cfut_|op_service_account_|crsr_|whsec_|sk-)[A-Za-z0-9_.-]{10,}"), "[REDACTED_TOKEN]"),
+    (re.compile(r"\b(?:ghp_|gho_|github_pat_|cfut_|op_service_account_|crsr_|whsec_|sk-|ya29\.)[A-Za-z0-9_.-]{10,}"), "[REDACTED_TOKEN]"),
     (re.compile(r"Bearer\s+[A-Za-z0-9._~+/=-]{16,}", re.IGNORECASE), "Bearer [REDACTED]"),
     (re.compile(r"\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[REDACTED_EMAIL]"),
-    (re.compile(r"\b(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})\b"), "[REDACTED_IP]"),
+    (re.compile(r"\b(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})\b"), "[REDACTED_IP]"),
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----"), "[REDACTED_KEY]"),
 ]
 
@@ -64,6 +64,16 @@ def scrub_text(text: str, extra_terms: list[str] | None = None) -> str:
         for term in extra_terms:
             out = re.sub(re.escape(term), "[REDACTED]", out, flags=re.IGNORECASE)
     return out
+
+
+def scrub_obj(obj: Any, extra_terms: list[str] | None = None) -> Any:
+    if isinstance(obj, str):
+        return scrub_text(obj, extra_terms)
+    if isinstance(obj, list):
+        return [scrub_obj(x, extra_terms) for x in obj]
+    if isinstance(obj, dict):
+        return {k: scrub_obj(v, extra_terms) for k, v in obj.items()}
+    return obj
 
 
 def detect_module(text: str) -> str:
@@ -254,10 +264,19 @@ def main() -> int:
     parser.add_argument("--model", default="Gemini")
     parser.add_argument("--active", action="store_true", help="Mark session active on --emit")
     parser.add_argument("--clear", action="store_true", help="Clear room replay buffer before emitting")
+    parser.add_argument("--build-json", type=Path, help="Send a scrubbed structured build telemetry payload JSON file")
     args = parser.parse_args()
 
     extra = load_extra_redactions(args.redact_file)
     token = resolve_token(args.token)
+
+    if args.build_json:
+        raw = json.loads(args.build_json.read_text(encoding="utf-8"))
+        clean_payload = scrub_obj(raw, extra)
+        clean_payload.setdefault("session_id", args.session)
+        res = post_batch(args.endpoint, token, clean_payload)
+        print(json.dumps(res))
+        return 0
 
     if args.emit is not None:
         clean = scrub_text(args.emit, extra)

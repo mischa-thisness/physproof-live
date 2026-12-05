@@ -106,6 +106,17 @@
         <span class="live-title"><span class="dot" id="pane-dot"></span> ANTIGRAVITY LIVE TRACE // LEAN BUILD</span>
         <span id="live-status-text" class="pill pill-muted">STANDBY</span>
       </div>
+      <div id="live-rig-strip" class="live-rig-strip" hidden aria-label="Live Colab Build Telemetry">
+        <div class="rig-row">
+          <span id="rig-badge" class="badge badge-live">COLAB</span>
+          <span id="rig-host" class="rig-txt">—</span>
+          <span id="rig-cu" class="rig-cu">—</span>
+        </div>
+        <div class="rig-row">
+          <span id="rig-metrics" class="rig-metrics">CPU — · RAM — · IO —</span>
+          <canvas id="live-rig-spark" class="rig-spark" width="160" height="22"></canvas>
+        </div>
+      </div>
       <div id="live-feed" class="live-feed" role="log" aria-live="off"></div>
       <div class="live-ftr">
         <span>wss://physproof.thisness.us/?ch=live · DO Hibernation</span>
@@ -127,6 +138,46 @@
       </div>
       <div class="tel-grid">
         <div class="tel-left">
+          <div class="tel-sec-hdr">
+            <span>GOOGLE COLAB BUILD RIG &amp; LEAN 4 COMPILE TELEMETRY <small>(500ms CPU/RAM/IO · Lean profiler · #print axioms · zero-PII)</small></span>
+            <span id="build-run-badge" class="pill pill-muted">NO RUN YET</span>
+          </div>
+          <div id="build-panel" class="build-panel">
+            <div class="build-sparks">
+              <div class="spark-box">
+                <div class="spark-hdr"><span>CPU % &amp; LOAD</span><span id="sp-cpu-val" class="c-live">—</span></div>
+                <canvas id="build-spark-cpu" class="build-canvas" width="280" height="54"></canvas>
+              </div>
+              <div class="spark-box">
+                <div class="spark-hdr"><span>MEMORY (GB)</span><span id="sp-ram-val" class="c-pure">—</span></div>
+                <canvas id="build-spark-ram" class="build-canvas" width="280" height="54"></canvas>
+              </div>
+              <div class="spark-box">
+                <div class="spark-hdr"><span>DISK + NET IO (MB/s)</span><span id="sp-io-val" class="c-sorry">—</span></div>
+                <canvas id="build-spark-io" class="build-canvas" width="280" height="54"></canvas>
+              </div>
+            </div>
+            <div id="build-spec-grid" class="build-spec-grid"></div>
+            <div class="tel-tbl-wrap build-mod-wrap">
+              <table class="tel-tbl">
+                <thead>
+                  <tr>
+                    <th>LEAN MODULE</th>
+                    <th>PHASE</th>
+                    <th class="num">WALL</th>
+                    <th class="num">ELAB</th>
+                    <th class="num">KERNEL</th>
+                    <th class="num">HEARTBEATS</th>
+                    <th>#PRINT AXIOMS</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="build-modules-body"></tbody>
+              </table>
+            </div>
+            <div id="build-profiler-top" class="build-prof-bar"></div>
+          </div>
+
           <div class="tel-sec-hdr">
             <span>LIVE BROWSERS &amp; VIEWPORTS <small>(updates live on resize · click row to inspect all Cloudflare + hardware fields)</small></span>
             <span id="self-vp" class="pill pill-muted">this window: —</span>

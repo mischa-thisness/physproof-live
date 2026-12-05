@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-05
+
+### Added
+- **Exhaustive Google Colab Build Rig & Lean 4 Compile Telemetry (`src/live_trace_room.ts`, `src/telemetry_hub.ts`, `scripts/colab_profiled_build.py`):** SQLite + R2 (`builds/latest.json`) persistence and live WebSocket broadcast of scrubbed Google Colab server hardware specs (CPU model/cores/cache/MHz, RAM/swap, disk filesystem & seq R/W throughput, Linux kernel/distro, GCP region/ASN/egress RTT & Mbps), 500ms-sampled CPU/RAM/Disk/Net utilization sparklines, `lake exe cache get` metrics, per-module Lean 4 `-Dprofiler=true` elaboration vs kernel typecheck timing & heartbeats, `#print axioms` verification output, and Colab CU burn rate inside both `LIVE` and `TELEMETRY`.
+- **End-to-End GitHub Webhook Dispatch:** Wired `GITHUB_DISPATCH_TOKEN` secret on Cloudflare Worker so `mischa-thisness/PhysProof` pushes trigger automatic CI R2 corpus re-sync.
+- **GPU-Aligned DAG Binary Extraction (`scripts/extract_physproof.py`):** Added compact `PPLG` binary (`public/data/graph.bin`, 47.8 KB, 1,422 nodes, 3,125 directed internal import edges) ready for Phase 3 WebGPU visual blueprinting.
+- **Hardened Zero-PII Scrubber (`scripts/physproof_streamd.py`):** Added recursive JSON object scrubbing (`scrub_obj`), `172.16-31.x.x` RFC1918 IP redaction, and Google OAuth (`ya29.*`) token scrubbing.
+
 ## [0.4.0] - 2026-12-04
 
 ### Changed

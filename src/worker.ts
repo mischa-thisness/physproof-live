@@ -155,15 +155,24 @@ async function readLiveMeta(request: Request, env: Env): Promise<{ meta: unknown
   return { meta: await res.json(), source: 'assets' };
 }
 
+async function readLatestBuildR2(env: Env): Promise<unknown> {
+  try {
+    const obj = await env.CORPUS_R2.get('builds/latest.json');
+    if (obj) return await obj.json();
+  } catch (_) {}
+  return null;
+}
+
 async function handleRootHtml(request: Request, env: Env): Promise<Response> {
-  const [htmlRes, wasmRes, metaPack, liveState] = await Promise.all([
+  const liveStub = env.LIVE_TRACE.getByName('main');
+  const [htmlRes, wasmRes, metaPack, liveState, liveBuild] = await Promise.all([
     env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
     env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
     readLiveMeta(request, env),
-    env.LIVE_TRACE.getByName('main')
-      .getStatus()
-      .catch(() => null),
+    liveStub.getStatus().catch(() => null),
+    liveStub.getBuildSnapshot().catch(() => null),
   ]);
+  const buildSnap = liveBuild || (await readLatestBuildR2(env));
 
   const [htmlText, wasmBuf] = await Promise.all([htmlRes.text(), wasmRes.arrayBuffer()]);
   const wasmB64 = bytesToBase64(new Uint8Array(wasmBuf));
@@ -175,6 +184,7 @@ async function handleRootHtml(request: Request, env: Env): Promise<Response> {
       wasmB64,
       wasmBytes: wasmBuf.byteLength,
       live: liveState,
+      build: buildSnap,
       edge: {
         colo: (request.cf as Record<string, unknown> | undefined)?.colo || 'DEV',
         httpProtocol: (request.cf as Record<string, unknown> | undefined)?.httpProtocol || 'HTTP/1.1',
@@ -239,7 +249,11 @@ async function handleRootWebSocket(request: Request, env: Env): Promise<Response
   return env.LIVE_TRACE.getByName(room).fetch(request);
 }
 
-async function handleLiveIngest(request: Request, env: Env): Promise<Response> {
+async function handleLiveIngest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
   const expected = (env as unknown as Record<string, string | undefined>).LIVE_INGEST_TOKEN;
   if (!expected) return jsonResponse({ error: 'live_ingest_token_not_configured' }, 503);
   const auth = request.headers.get('Authorization') || '';
@@ -257,7 +271,29 @@ async function handleLiveIngest(request: Request, env: Env): Promise<Response> {
   const room =
     (url.searchParams.get('room') || 'main').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
   const res = await env.LIVE_TRACE.getByName(room).ingest(batch);
-  return jsonResponse(res, 200, { 'Cache-Control': 'no-store' });
+  if (res.build) {
+    const snap = res.build;
+    const shouldArchive =
+      batch.build?.status === 'completed' ||
+      batch.build?.status === 'failed' ||
+      Boolean(batch.build?.host) ||
+      Boolean(batch.build?.modules?.length);
+    ctx.waitUntil(
+      Promise.all([
+        env.TELEMETRY_HUB.getByName('global')
+          .recordBuild(snap)
+          .catch((err) => console.error(JSON.stringify({ event: 'telemetry_build_err', error: String(err) }))),
+        shouldArchive
+          ? env.CORPUS_R2.put('builds/latest.json', JSON.stringify(snap), {
+              httpMetadata: { contentType: 'application/json; charset=utf-8' },
+            }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_archive_err', error: String(err) })))
+          : Promise.resolve(),
+      ])
+    );
+  }
+  return jsonResponse({ ok: res.ok, latest_seq: res.latest_seq, viewers: res.viewers }, 200, {
+    'Cache-Control': 'no-store',
+  });
 }
 
 async function handleTelemetryIngest(
@@ -472,7 +508,7 @@ export default {
           return handleGitHubWebhook(request, env, ctx);
         }
         if (request.headers.get('X-PhysProof-Op') === 'ingest') {
-          return handleLiveIngest(request, env);
+          return handleLiveIngest(request, env, ctx);
         }
         return handleTelemetryIngest(request, env, ctx);
       }

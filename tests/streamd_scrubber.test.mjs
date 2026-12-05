@@ -11,10 +11,13 @@ import json, sys
 sys.path.insert(0, r'${path.join(ROOT, 'scripts')}')
 import physproof_streamd as s
 
-dirty = ("Read C:" + "\\\\Use" + "rs\\\\Alice\\\\secret.lean and /Use" + "rs/bob/key with ghp" + "_1234567890abcdef123456 at 100.100.42.9 mail foo@example.com")
+dirty = ("Read C:" + "\\\\Use" + "rs\\\\Alice\\\\secret.lean and /Use" + "rs/bob/key with ghp" + "_1234567890abcdef123456 and ya29" + ".a0AfH6SMBxyz12345 at 100.100.42.9 and 172.28.0.12 mail foo@example.com")
 clean = s.scrub_text(dirty, ["SecretWord"])
 assert "Alice" not in clean and "bob" not in clean
-assert "ghp_" not in clean and "100.100.42.9" not in clean and "foo@example.com" not in clean
+assert "ghp_" not in clean and "ya29." not in clean and "100.100.42.9" not in clean and "172.28.0.12" not in clean and "foo@example.com" not in clean
+
+nested = s.scrub_obj({"host": {"note": "172.28.0.12 alice@" + "example.org"}, "arr": ["10.0.0.5"]}, [])
+assert "172.28.0.12" not in nested["host"]["note"] and "example.org" not in nested["host"]["note"] and "10.0.0.5" not in nested["arr"][0]
 
 # Allowlist must reject SYSTEM_MESSAGE and USER_INPUT
 assert s.parse_transcript_line(json.dumps({"type": "SYSTEM_MESSAGE", "thinking": "secret"}), []) == []

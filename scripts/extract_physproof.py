@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import struct
@@ -224,10 +225,16 @@ def main() -> None:
         )
 
     known = {m["path"]: idx for idx, m in enumerate(modules)}
-    for m in modules:
+    edges: list[tuple[int, int]] = []
+    for src_idx, m in enumerate(modules):
+        seen_dst: set[int] = set()
         for imp in mod_imports.get(m["path"], ()):
             if imp in known:
-                modules[known[imp]]["imports_in"] += 1
+                dst_idx = known[imp]
+                if dst_idx != src_idx and dst_idx not in seen_dst:
+                    seen_dst.add(dst_idx)
+                    modules[dst_idx]["imports_in"] += 1
+                    edges.append((src_idx, dst_idx))
 
     area_counts = Counter(m["area"] for m in modules)
     areas = [a for a, _ in area_counts.most_common()]
@@ -322,6 +329,75 @@ def main() -> None:
     bin_sha256 = hashlib.sha256(bin_blob).hexdigest()
     (out_dir / "physproof.bin").write_bytes(bin_blob)
 
+    # Compact GPU-ready PPLG binary DAG (16B aligned node records + 8B directed edges)
+    # Deterministic area-sector concentric blueprint: high-fan-in core modules near center,
+    # leaf validation modules along outer rings.
+    area_members: dict[int, list[int]] = {i: [] for i in range(len(areas))}
+    for idx, m in enumerate(modules):
+        area_members[area_to_id[m["area"]]].append(idx)
+
+    total_n = max(1, len(modules))
+    sector_start: dict[int, float] = {}
+    sector_span: dict[int, float] = {}
+    cursor_ang = 0.0
+    gap = 0.035
+    usable_tau = max(0.5, 2.0 * math.pi - gap * len(areas))
+    for aid in range(len(areas)):
+        frac = len(area_members[aid]) / total_n
+        span = max(0.06, usable_tau * frac)
+        sector_start[aid] = cursor_ang
+        sector_span[aid] = span
+        cursor_ang += span + gap
+
+    coords: list[tuple[float, float, float]] = [(0.0, 0.0, 2.5)] * len(modules)
+    for aid, mems in area_members.items():
+        # Sort highest imports_in first so foundational core modules sit nearer center
+        mems_sorted = sorted(mems, key=lambda i: (-modules[i]["imports_in"], modules[i]["path"]))
+        count = max(1, len(mems_sorted))
+        a0 = sector_start[aid]
+        sp = sector_span[aid]
+        rings = max(2, int(math.ceil(math.sqrt(count * 0.7))))
+        for rank, idx in enumerate(mems_sorted):
+            ring_f = (rank / max(1, count - 1)) if count > 1 else 0.35
+            r = 0.14 + 0.78 * (ring_f ** 0.72)
+            # Golden-angle sub-distribution inside sector prevents radial overlap
+            sub = ((rank * 0.61803398875) % 1.0)
+            theta = a0 + sp * (0.08 + 0.84 * sub)
+            x = r * math.cos(theta)
+            y = r * math.sin(theta)
+            rad = min(7.5, max(1.8, 1.35 + 0.55 * math.log2(modules[idx]["loc"] + 8)))
+            coords[idx] = (x, y, rad)
+
+    g_nodes_buf = bytearray()
+    for idx, m in enumerate(modules):
+        x, y, rad = coords[idx]
+        flags = (
+            (1 if m["pure"] else 0)
+            | (2 if m["sorrys"] else 0)
+            | (4 if m["axioms"] else 0)
+            | (8 if m["vendored"] else 0)
+        )
+        g_nodes_buf.extend(struct.pack("<ffHHf", x, y, area_to_id[m["area"]], flags, rad))
+    g_edges_buf = bytearray()
+    for s_id, d_id in edges:
+        g_edges_buf.extend(struct.pack("<II", s_id, d_id))
+
+    g_nodes_off = 32
+    g_edges_off = g_nodes_off + len(g_nodes_buf)
+    g_hdr = struct.pack(
+        "<4sIIIIIII",
+        b"PPLG",
+        1,
+        len(modules),
+        len(edges),
+        len(areas),
+        g_nodes_off,
+        g_edges_off,
+        0,
+    )
+    graph_blob = bytes(g_hdr) + bytes(g_nodes_buf) + bytes(g_edges_buf)
+    (out_dir / "graph.bin").write_bytes(graph_blob)
+
     meta = {
         "schema": "ppl2",
         "repo": "mischa-thisness/PhysProof",
@@ -374,7 +450,8 @@ def main() -> None:
     print(
         f"Extracted {len(modules)} modules ({total_loc:,} LOC, {total_decls:,} decls, "
         f"{pure_count}/{proj_count} pure [{meta['stats']['pure_pct']}%]) -> "
-        f"physproof.bin ({len(bin_blob):,} B, sha256:{bin_sha256[:12]}) in {dt:.2f}s"
+        f"physproof.bin ({len(bin_blob):,} B, sha256:{bin_sha256[:12]}), "
+        f"graph.bin ({len(graph_blob):,} B, {len(edges):,} edges) in {dt:.2f}s"
     )
 
 
