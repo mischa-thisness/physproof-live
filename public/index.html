@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Bare-metal live index and kernel telemetry for mischa-thisness/PhysProof — standalone Lean 4 + Mathlib formalization of mathematical physics." />
+  <title>PhysProof — Live Kernel Index</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/app.css" />
+  <link rel="preload" href="/physproof.wasm" as="fetch" crossorigin="anonymous" />
+</head>
+<body>
+  <header class="hdr" role="banner">
+    <div class="hdr-top">
+      <div class="brand">
+        <a class="brand-name" href="/">PHYSPROOF</a>
+        <span class="sep hide-sm">/</span>
+        <a id="repo-link" class="mono-link hide-sm" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">mischa-thisness/PhysProof</a>
+        <span id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">…</span>
+        <span id="toolchain" class="pill pill-muted hide-sm">lean4</span>
+        <span id="mathlib-pin" class="pill pill-muted hide-sm">mathlib</span>
+        <span class="pill pill-muted hide-sm">CC0-1.0</span>
+      </div>
+      <div class="hdr-actions">
+        <button id="copy-build" class="btn hide-sm" type="button" title="Copy reproducible build command">
+          <code id="build-cmd">lake exe cache get &amp;&amp; lake build</code>
+        </button>
+        <button id="live-toggle" class="btn btn-live" type="button" aria-pressed="false" title="Toggle Phase 2 Live Thinking Trace & Build Feed (L)">
+          <span class="dot" id="live-dot"></span><span id="live-label">LIVE</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hud" id="hud" aria-label="Kernel Telemetry Summary">
+      <div class="hud-cell"><span class="k">MODULES</span><span class="v" id="stat-modules">—</span></div>
+      <div class="hud-cell"><span class="k">PURE</span><span class="v c-pure" id="stat-pure">—</span></div>
+      <div class="hud-cell"><span class="k">SORRY</span><span class="v c-sorry" id="stat-sorry">—</span></div>
+      <div class="hud-cell"><span class="k">AXIOMS</span><span class="v c-ax" id="stat-axioms">—</span></div>
+      <div class="hud-cell hide-watch"><span class="k">LOC</span><span class="v" id="stat-loc">—</span></div>
+      <div class="hud-cell hide-watch"><span class="k">DECLS</span><span class="v" id="stat-decls">—</span></div>
+      <div class="hud-cell hide-sm"><span class="k">VENDORED</span><span class="v" id="stat-vendored">—</span></div>
+      <div class="hud-cell hide-sm"><span class="k">WASM</span><span class="v" id="stat-perf">—</span></div>
+    </div>
+
+    <div class="controls" role="search">
+      <div class="search-wrap">
+        <label class="sr-only" for="q">Filter modules</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter 1,422 modules… (/ or Ctrl+F, multi-term AND)" />
+        <span id="match-count" class="match-count" aria-live="polite"></span>
+      </div>
+      <div class="filters">
+        <label class="sr-only" for="area-select">Area</label>
+        <select id="area-select" class="sel hide-watch" aria-label="Filter by area">
+          <option value="-1">All areas</option>
+        </select>
+        <div class="flag-group" role="group" aria-label="Kernel status filter">
+          <button class="fbtn active" data-flag="0" type="button">All</button>
+          <button class="fbtn" data-flag="1" type="button">Pure</button>
+          <button class="fbtn" data-flag="2" type="button">Sorry</button>
+          <button class="fbtn" data-flag="4" type="button">Axiom</button>
+          <button class="fbtn hide-watch" data-flag="8" type="button">Vendor</button>
+        </div>
+        <label class="sr-only" for="sort-select">Sort order</label>
+        <select id="sort-select" class="sel hide-watch" aria-label="Sort modules">
+          <option value="0">Sort: Path</option>
+          <option value="1">Sort: LOC ↓</option>
+          <option value="2">Sort: Decls ↓</option>
+          <option value="3">Sort: Imports In ↓</option>
+          <option value="5">Sort: Debt First</option>
+          <option value="4">Sort: Newest</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <!-- Watch (<320px) area quick-drilldown bar -->
+    <nav id="watch-areas" class="watch-areas" aria-label="Areas"></nav>
+
+    <section class="index-pane" aria-label="PhysProof Module Index">
+      <div class="tbl-hdr" role="row" aria-hidden="true">
+        <span data-sort="0" class="th-sort">MODULE</span>
+        <span data-sort="1" class="th-sort num">LOC</span>
+        <span data-sort="2" class="th-sort num">DECLS</span>
+        <span data-sort="3" class="th-sort num">IN/OUT</span>
+        <span data-sort="5" class="th-sort">STATUS</span>
+        <span data-sort="4" class="th-sort num hide-md">AGE</span>
+        <span class="hide-sm">DESCRIPTION</span>
+      </div>
+      <div id="viewport" class="viewport" tabindex="0" role="listbox" aria-label="Filtered Lean modules">
+        <div id="spacer" class="spacer"></div>
+      </div>
+    </section>
+
+    <aside id="live-pane" class="live-pane" hidden aria-label="Live Thinking Trace and Build Stream">
+      <div class="live-hdr">
+        <span class="live-title"><span class="dot" id="pane-dot"></span> ANTIGRAVITY LIVE TRACE // LEAN BUILD</span>
+        <span id="live-status-text" class="pill pill-muted">STANDBY</span>
+      </div>
+      <div id="live-feed" class="live-feed" role="log" aria-live="off"></div>
+      <div class="live-ftr">
+        <span>Phase 2 Cloudflare Durable Objects WebSocket slot</span>
+        <span id="live-rate">0 tok/s</span>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="ftr" role="contentinfo">
+    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> open GitHub · <kbd>L</kbd> live trace</span>
+    <span><a href="/llms.txt">llms.txt</a> · <a href="/api/head">api/head</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
+  </footer>
+
+  <noscript>
+    <div class="noscript-box">
+      <p><strong>PhysProof</strong> — Standalone Lean 4 + Mathlib formalization of mathematical physics.</p>
+      <p>Browse source directly on GitHub: <a href="https://github.com/mischa-thisness/PhysProof">github.com/mischa-thisness/PhysProof</a> · Machine metadata: <a href="/data/meta.json">/data/meta.json</a></p>
+    </div>
+  </noscript>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

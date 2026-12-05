@@ -1,0 +1,84 @@
+name: CI — Build Rust Wasm, Verify & Deploy Staging
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  repository_dispatch:
+    types: [physproof-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout physproof-live
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Rust wasm32 target
+        run: rustup target add wasm32-unknown-unknown
+
+      - name: Install Node devDependencies
+        run: npm ci
+
+      - name: Generate Cloudflare Worker binding types
+        run: npm run types
+
+      - name: Build Rust no_std SIMD128 Wasm & run full verification gate
+        run: npm run verify
+
+  sync-corpus:
+    if: github.event_name == 'repository_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout physproof-live
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Checkout mischa-thisness/PhysProof
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mischa-thisness/PhysProof
+          path: _physproof_src
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Extract fresh PPL2 binary & publish to Worker R2 sync endpoint
+        env:
+          SYNC_TOKEN: ${{ secrets.PHYSPROOF_SYNC_TOKEN }}
+          SYNC_URL: ${{ vars.PHYSPROOF_SYNC_URL }}
+        run: |
+          python scripts/extract_physproof.py --physproof-dir _physproof_src --out-dir _fresh
+          if [ -n "$SYNC_TOKEN" ] && [ -n "$SYNC_URL" ]; then
+            SHA=$(python -c "import json; print(json.load(open('_fresh/meta.json'))['head_sha'])")
+            curl -fsS -X PUT -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @_fresh/physproof.bin "$SYNC_URL/api/sync/corpus?file=physproof.bin&sha=$SHA"
+            curl -fsS -X PUT -H "Authorization: Bearer $SYNC_TOKEN" --data-binary @_fresh/meta.json "$SYNC_URL/api/sync/corpus?file=meta.json&sha=$SHA"
+          fi

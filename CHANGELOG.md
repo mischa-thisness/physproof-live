@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to `physproof-live` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-04
+
+### Added
+- Bare-metal Rust `#![no_std]` WebAssembly SIMD128 (`wasm32-unknown-unknown`) search and filter kernel (`crates/physproof-wasm/`, ~1.5 KB raw / ~800 B Brotli).
+- Deterministic `PhysProof` binary corpus extractor (`scripts/extract_physproof.py`) emitting zero-copy `PPL2` packed binary (`public/data/physproof.bin`) and `public/data/meta.json` across all 1,422 Lean modules (1,369 project + 53 vendored `lean-quantuminfo`).
+- Precision Telemetry Instrument OLED `#000000` Watch-to-TV frontend (`public/index.html`, `public/app.css`, `public/app.js`) with fixed 52-node `contain: strict` `translate3d` virtualization (zero dropped frames at 240Hz), keyboard/D-pad spatial navigation, `/` and `Ctrl+F` instant Wasm filtering, and pre-wired Phase 2 `/live` thinking-trace panel.
+- Lazy `unicode-range` Lean 4 / Mathlib math typography shards (`JuliaMono v0.63.2` subsetted strictly to the exact 382 non-ASCII codepoints used in `PhysProof`).
+- Cloudflare Workers + Workers Static Assets + R2 edge runtime (`src/worker.ts`, `cloudflare.config.ts`) with HTTP/3, 103 Early Hints, `application/x-protobuf` compression, RFC 9842 `Use-As-Dictionary` support, and HMAC-SHA256 verified GitHub `push` webhook sync endpoint.
+- Automated privacy/PII guard (`scripts/privacy_scan.py`), unit tests, and GitHub Actions CI workflow.

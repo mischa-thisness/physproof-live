@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Zero-PII, zero-hardcoded-path, and zero-secret repository scanner for physproof-live."""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+SKIP_DIRS = {
+    ".git",
+    "node_modules",
+    "target",
+    ".cloudflare",
+    ".wrangler",
+    "dist",
+    "__pycache__",
+}
+
+SKIP_EXTS = {".wasm", ".bin", ".woff2", ".png", ".jpg", ".ico", ".lock"}
+
+PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("Windows user home path", re.compile(r"[A-Za-z]:\\Users\\[^\\\s\"']+", re.IGNORECASE)),
+    ("macOS user home path", re.compile(r"/Users/[A-Za-z0-9._-]+/")),
+    ("Linux user home path", re.compile(r"/home/[A-Za-z0-9._-]+/")),
+    ("Personal Gmail/email", re.compile(r"[A-Za-z0-9._%+-]+@gmail\.com", re.IGNORECASE)),
+    ("Cloudflare/GitHub token", re.compile(r"\b(?:ghp_|gho_|github_pat_|cfut_|op_service_account)[A-Za-z0-9_-]{12,}")),
+    ("Private key block", re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----")),
+]
+
+
+def main() -> int:
+    findings: list[str] = []
+    scanned = 0
+    for p in ROOT.rglob("*"):
+        if any(part in SKIP_DIRS for part in p.parts):
+            continue
+        if not p.is_file() or p.suffix.lower() in SKIP_EXTS:
+            continue
+        if p.name == "privacy_scan.py":
+            continue
+        scanned += 1
+        try:
+            text = p.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        for label, rx in PATTERNS:
+            for m in rx.finditer(text):
+                line_no = text.count("\n", 0, m.start()) + 1
+                findings.append(f"{rel}:{line_no}: [{label}] matched `{m.group(0)[:48]}`")
+
+    if findings:
+        print("PRIVACY SCAN FAILED:", file=sys.stderr)
+        for f in findings:
+            print("  -", f, file=sys.stderr)
+        return 1
+
+    print(f"Privacy scan passed cleanly ({scanned} text files checked, 0 findings).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

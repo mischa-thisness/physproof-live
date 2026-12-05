@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "physproof-live",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/webhook/*", "/live", "/favicon.ico"]
+  },
+  "r2_buckets": [
+    {
+      "binding": "CORPUS_R2",
+      "bucket_name": "physproof-live-corpus"
+    }
+  ],
+  "vars": {
+    "PHYSPROOF_REPO": "mischa-thisness/PhysProof",
+    "PHASE": "phase-1"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  }
+}

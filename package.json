@@ -1,0 +1,28 @@
+{
+  "name": "physproof-live",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Bare-metal live index & verification observatory for PhysProof (Rust no_std Wasm SIMD128 + 240Hz GPU-composited DOM + Cloudflare Workers/R2).",
+  "homepage": "https://physproof.thisness.us",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mischa-thisness/physproof-live.git"
+  },
+  "scripts": {
+    "build:wasm": "node scripts/build_wasm.mjs",
+    "extract": "python scripts/extract_physproof.py",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "check:privacy": "python scripts/privacy_scan.py",
+    "verify": "npm run build:wasm && npm run check && npm test && npm run check:privacy"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "wrangler": "^4.14.0"
+  }
+}
