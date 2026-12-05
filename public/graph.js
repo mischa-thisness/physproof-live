@@ -9,8 +9,8 @@ const FLAG_VENDOR = 8;
 function makeComputeWgsl(useSubgroups) {
   const enableLine = useSubgroups ? 'enable subgroups;\n' : '';
   const sgLine = useSubgroups
-    ? 'let active_lane = select(0u, 1u, (state[i].y > 0.05)); let sg_hits = subgroupAdd(active_lane); if (sg_hits > 64u && i == 0u) { state[0].z = f32(sg_hits); }'
-    : '';
+    ? 'let safe_i = min(i, params.count - 1u); let active_lane = select(0u, 1u, (state[safe_i].y > 0.05) & in_bounds); let sg_hits = subgroupAdd(active_lane);'
+    : 'let sg_hits = 0u;';
   return `${enableLine}
 struct Node {
   x: f32,
@@ -32,7 +32,9 @@ struct Params {
 @compute @workgroup_size(64)
 fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let i = gid.x;
-  if (i >= params.count) { return; }
+  let in_bounds = i < params.count;
+  ${sgLine}
+  if (!in_bounds) { return; }
   var n = nodes[i];
   let h = home[i];
   if (params.relax > 0.5) {
@@ -63,7 +65,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   nodes[i] = n;
   // Smooth decay of live pulse ring on channel .y
   state[i].y = max(0.0, state[i].y * 0.985);
-  ${sgLine}
+  if (sg_hits > 0u && i == 0u) { state[0].w = f32(sg_hits); }
 }
 `;
 }
@@ -110,7 +112,7 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
   let d_cone = state[dst_id].x;
   let live_heat = max(state[src_id].y, state[dst_id].y);
 
-  var col = vec4<f32>(0.13, 0.18, 0.25, 0.22);
+  var col = vec4<f32>(0.22, 0.30, 0.42, 0.36);
   if (view.has_sel > 0.5) {
     if ((s_cone > 0.5 && s_cone < 1.5) && (d_cone > 0.5 && d_cone < 1.5)) {
       col = vec4<f32>(0.22, 0.74, 0.97, 0.78); // upstream cone (cyan)
@@ -180,8 +182,8 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   else if ((flags & 4u) != 0u) { base_col = vec3<f32>(0.97, 0.44, 0.44); } // axiom red
   else if ((flags & 8u) != 0u) { base_col = vec3<f32>(0.45, 0.52, 0.64); } // vendor slate
 
-  var alpha = 0.92;
-  var r_px = n.radius * clamp(sqrt(view.zoom), 0.8, 2.4);
+  var alpha = 0.94;
+  var r_px = max(2.8, n.radius * clamp(sqrt(view.zoom), 0.9, 2.5));
   if (view.has_sel > 0.5) {
     if (is_focus) {
       base_col = vec3<f32>(1.0, 1.0, 1.0);
@@ -491,9 +493,12 @@ export async function mountGraphBlueprinter({
         const device = await adapter.requestDevice({
           requiredFeatures: subgroupsEnabled ? ['subgroups'] : [],
         });
-        const ctx = canvas.getContext('webgpu');
         const format = navigator.gpu.getPreferredCanvasFormat();
-        ctx.configure({ device, format, alphaMode: 'opaque' });
+        device.addEventListener('uncapturederror', (ev) => {
+          console.warn('WebGPU fallback:', ev.error?.message || ev.error);
+          gpuCtx = null;
+          backendName = '2D Canvas Fallback';
+        });
 
         const nodeBuf = device.createBuffer({
           size: nodeCount * 16,
@@ -529,7 +534,12 @@ export async function mountGraphBlueprinter({
         });
 
         const computeMod = device.createShaderModule({ code: makeComputeWgsl(subgroupsEnabled) });
-        const computePipe = device.createComputePipeline({
+        const compInfo = await computeMod.getCompilationInfo();
+        const compErr = compInfo.messages.find((m) => m.type === 'error');
+        if (compErr) {
+          throw new Error(`WGSL compute error: ${compErr.message}`);
+        }
+        const computePipe = await device.createComputePipelineAsync({
           layout: 'auto',
           compute: { module: computeMod, entryPoint: 'main' },
         });
@@ -549,7 +559,9 @@ export async function mountGraphBlueprinter({
         };
 
         const edgeMod = device.createShaderModule({ code: EDGE_WGSL });
-        const edgePipe = device.createRenderPipeline({
+        const edgeErr = (await edgeMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
+        if (edgeErr) throw new Error(`WGSL edge error: ${edgeErr.message}`);
+        const edgePipe = await device.createRenderPipelineAsync({
           layout: 'auto',
           vertex: { module: edgeMod, entryPoint: 'vs' },
           fragment: { module: edgeMod, entryPoint: 'fs', targets: [{ format, blend }] },
@@ -566,7 +578,9 @@ export async function mountGraphBlueprinter({
         });
 
         const nodeMod = device.createShaderModule({ code: NODE_WGSL });
-        const nodePipe = device.createRenderPipeline({
+        const nodeErr = (await nodeMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
+        if (nodeErr) throw new Error(`WGSL node error: ${nodeErr.message}`);
+        const nodePipe = await device.createRenderPipelineAsync({
           layout: 'auto',
           vertex: { module: nodeMod, entryPoint: 'vs' },
           fragment: { module: nodeMod, entryPoint: 'fs', targets: [{ format, blend }] },
@@ -581,10 +595,14 @@ export async function mountGraphBlueprinter({
           ],
         });
 
+        resizeCanvases();
+        const ctx = canvas.getContext('webgpu');
+        ctx.configure({ device, format, alphaMode: 'opaque' });
         backendName = subgroupsEnabled ? 'WebGPU WGSL + enable subgroups;' : 'WebGPU WGSL';
         gpuCtx = { device, ctx, stateBuf, computeParamBuf, viewBuf, computePipe, computeBG, edgePipe, edgeBG, nodePipe, nodeBG };
       }
-    } catch (_) {
+    } catch (err) {
+      console.warn('WebGPU init skipped:', err?.message || err);
       gpuCtx = null;
     }
   }
