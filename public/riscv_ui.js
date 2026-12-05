@@ -87,19 +87,28 @@ function hexWordsToBytes(words) {
 }
 
 export async function mountRiscvCockpit(rootEl) {
-  const [wasmBuf, manifest] = await Promise.all([
+  const fetchManifest = (bust) => {
+    const qs = bust ? `?v=${encodeURIComponent(String(bust))}` : '';
+    return fetch(`/lean-os.json${qs}`)
+      .then((r) => (r.ok ? r : fetch('/data/lean-os.json')))
+      .then((r) => r.json());
+  };
+
+  const [wasmBuf, initialManifest] = await Promise.all([
     fetch('/riscv.wasm').then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status} fetching /riscv.wasm`);
       return r.arrayBuffer();
     }),
-    fetch('/lean-os.json').then((r) => (r.ok ? r : fetch('/data/lean-os.json'))).then((r) => r.json()),
+    fetchManifest(0),
   ]);
 
+  let manifest = initialManifest;
   const { instance } = await WebAssembly.instantiate(wasmBuf);
   const e = instance.exports;
 
   let activeRomKey = 'superopt';
   let activeWords = [];
+  let activeMaxSteps = 64;
   let prevRegs = new BigUint64Array(32);
   let autoTimer = null;
 
@@ -155,18 +164,30 @@ export async function mountRiscvCockpit(rootEl) {
     }
   }
 
+  function syncRomButtons() {
+    const opt = manifest?.roms?.superopt;
+    const base = manifest?.roms?.baseline;
+    if (opt && btnSuperopt) {
+      btnSuperopt.textContent = `SUPEROPT ROM (${opt.bytes} B · ${opt.cycles_to_wfi} cyc)`;
+    }
+    if (base && btnBaseline) {
+      btnBaseline.textContent = `BASELINE ROM (${base.bytes} B · ${base.cycles_to_wfi} cyc)`;
+    }
+  }
+
   function loadRom(key) {
     stopAuto();
-    activeRomKey = key;
-    const spec = manifest.roms[key];
+    activeRomKey = manifest?.roms?.[key] ? key : 'superopt';
+    const spec = manifest.roms[activeRomKey];
     activeWords = spec.words;
+    activeMaxSteps = Math.max(64, (spec.cycles_to_wfi || 64) * 4);
     const bytes = hexWordsToBytes(activeWords);
     e.reset();
     new Uint8Array(e.memory.buffer, e.dram_ptr(), bytes.length).set(bytes);
     e.set_rom_len(bytes.length);
     prevRegs = new BigUint64Array(32);
-    btnBaseline.classList.toggle('active', key === 'baseline');
-    btnSuperopt.classList.toggle('active', key === 'superopt');
+    btnBaseline.classList.toggle('active', activeRomKey === 'baseline');
+    btnSuperopt.classList.toggle('active', activeRomKey === 'superopt');
     render(false);
   }
 
@@ -294,7 +315,7 @@ export async function mountRiscvCockpit(rootEl) {
   });
   btnRun.addEventListener('click', () => {
     stopAuto();
-    e.step(64);
+    e.step(activeMaxSteps);
     render(true);
   });
   btnAuto.addEventListener('click', () => {
@@ -314,11 +335,28 @@ export async function mountRiscvCockpit(rootEl) {
   });
   btnReset.addEventListener('click', () => loadRom(activeRomKey));
 
+  async function reloadManifest(bust = Date.now()) {
+    try {
+      const fresh = await fetchManifest(bust);
+      if (!fresh?.roms?.superopt || !fresh?.roms?.baseline) return false;
+      manifest = fresh;
+      syncRomButtons();
+      renderSuperoptPanel();
+      loadRom(activeRomKey);
+      e.step(activeMaxSteps);
+      render(true);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  syncRomButtons();
   renderSuperoptPanel();
   loadRom('superopt');
   // Execute the verified ROM once on mount so visitors immediately see live "OK" + PMP CSRs!
-  e.step(64);
+  e.step(activeMaxSteps);
   render(true);
 
-  return { destroy: stopAuto, loadRom };
+  return { destroy: stopAuto, loadRom, reloadManifest };
 }

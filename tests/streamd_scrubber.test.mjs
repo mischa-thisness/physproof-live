@@ -32,6 +32,13 @@ evs = s.parse_transcript_line(json.dumps({
 assert len(evs) == 1
 assert evs[0]["kind"] == "thinking"
 assert evs[0]["module"] == "PhysProof.Physics.Classical.Hamiltonian"
+
+# Lean OS module/file detection and multi-room URL routing
+assert s.detect_module("Proving LeanOS.BootProof.superopt_equiv_baseline") == "LeanOS.BootProof.superopt_equiv_baseline"
+assert s.detect_module("Checking LeanOS/Rv64Isa.lean") == "LeanOS.Rv64Isa"
+assert s.detect_module("Updated firmware/src/lib.rs PMP mask") == "firmware/src/lib.rs"
+assert s.build_room_endpoint("https://physproof.thisness.us/", "main") == "https://physproof.thisness.us/"
+assert s.build_room_endpoint("https://physproof.thisness.us/", "lean-os") == "https://physproof.thisness.us/?room=lean-os"
 print("SCRUBBER_OK")
 `;
   const out = execFileSync('python', ['-c', py], { encoding: 'utf8' });

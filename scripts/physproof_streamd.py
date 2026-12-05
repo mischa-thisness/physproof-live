@@ -23,6 +23,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -42,6 +43,9 @@ SCRUB_RULES: list[tuple[re.Pattern[str], str]] = [
 
 LEAN_MODULE_RE = re.compile(r"\b(PhysProof(?:\.[A-Za-z0-9_]+)+)\b")
 LEAN_PATH_RE = re.compile(r"PhysProof[/\\]([A-Za-z0-9_/\\]+)\.lean")
+LEAN_OS_MODULE_RE = re.compile(r"\b(LeanOS(?:\.[A-Za-z0-9_]+)+)\b")
+LEAN_OS_PATH_RE = re.compile(r"LeanOS[/\\]([A-Za-z0-9_/\\]+)\.lean")
+LEAN_OS_RUST_RE = re.compile(r"\b(firmware[/\\]src[/\\][A-Za-z0-9_./-]+\.rs)\b")
 
 
 def load_extra_redactions(redact_file: Path | None) -> list[str]:
@@ -83,7 +87,26 @@ def detect_module(text: str) -> str:
     m2 = LEAN_PATH_RE.search(text)
     if m2:
         return "PhysProof." + m2.group(1).replace("\\", ".").replace("/", ".")
+    m3 = LEAN_OS_MODULE_RE.search(text)
+    if m3:
+        return m3.group(1)
+    m4 = LEAN_OS_PATH_RE.search(text)
+    if m4:
+        return "LeanOS." + m4.group(1).replace("\\", ".").replace("/", ".")
+    m5 = LEAN_OS_RUST_RE.search(text)
+    if m5:
+        return m5.group(1).replace("\\", "/")
     return ""
+
+
+def build_room_endpoint(endpoint: str, room: str) -> str:
+    safe_room = re.sub(r"[^a-zA-Z0-9_-]", "", (room or "main"))[:32] or "main"
+    parsed = urllib.parse.urlsplit(endpoint)
+    q = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+    q = [(k, v) for k, v in q if k != "room"]
+    if safe_room != "main":
+        q.append(("room", safe_room))
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path or "/", urllib.parse.urlencode(q), parsed.fragment))
 
 
 def resolve_token(cli_token: str | None) -> str:
@@ -252,8 +275,9 @@ def tail_transcript(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Zero-PII live Antigravity thought-trace & Lean build shipper")
     parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
+    parser.add_argument("--room", default="main", help="Target LiveTraceRoom ('main' for PhysProof Lean source, 'lean-os' for Lean OS)")
     parser.add_argument("--token", help="Ingest Bearer token (defaults to PHYSPROOF_LIVE_TOKEN or 1Password Bot)")
-    parser.add_argument("--session", default="physproof-main")
+    parser.add_argument("--session", default="", help="Session ID (defaults to physproof-main or lean-os-live)")
     parser.add_argument("--redact-file", type=Path, help="Optional newline-delimited extra redaction terms")
     parser.add_argument("--transcript", type=Path, help="Path to Antigravity transcript_full.jsonl to tail")
     parser.add_argument("--from-start", action="store_true", help="Replay existing transcript entries from start")
@@ -269,22 +293,24 @@ def main() -> int:
 
     extra = load_extra_redactions(args.redact_file)
     token = resolve_token(args.token)
+    endpoint = build_room_endpoint(args.endpoint, args.room)
+    session_id = args.session or ("lean-os-live" if args.room == "lean-os" else "physproof-main")
 
     if args.build_json:
         raw = json.loads(args.build_json.read_text(encoding="utf-8"))
         clean_payload = scrub_obj(raw, extra)
-        clean_payload.setdefault("session_id", args.session)
-        res = post_batch(args.endpoint, token, clean_payload)
+        clean_payload.setdefault("session_id", session_id)
+        res = post_batch(endpoint, token, clean_payload)
         print(json.dumps(res))
         return 0
 
     if args.emit is not None:
         clean = scrub_text(args.emit, extra)
         res = post_batch(
-            args.endpoint,
+            endpoint,
             token,
             {
-                "session_id": args.session,
+                "session_id": session_id,
                 "active": args.active,
                 "active_module": args.module or detect_module(clean),
                 "model": args.model,
@@ -296,10 +322,10 @@ def main() -> int:
         return 0
 
     if args.cmd:
-        return stream_command(args.cmd, args.endpoint, token, args.session, extra)
+        return stream_command(args.cmd, endpoint, token, session_id, extra)
 
     if args.transcript:
-        tail_transcript(args.transcript, args.endpoint, token, args.session, extra, from_end=not args.from_start)
+        tail_transcript(args.transcript, endpoint, token, session_id, extra, from_end=not args.from_start)
         return 0
 
     parser.print_help()

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-05
+
+### Added
+- **Parallel Dual Live Feeds (`#live` `PARALLEL | PHYSPROOF | LEAN OS`, `src/worker.ts`, `public/app.js`, `public/index.html`, `public/app.css`):** Upgraded the Live panel to stream BOTH **PhysProof Lean Source** (`?ch=live&room=main`) and **Lean OS // RV64GC** (`?ch=live&room=lean-os`) simultaneously side by side over independent hibernatable `LiveTraceRoom` Durable Object WebSockets, with per-stream status/viewer pills, rig strips, rate counters, header/RISC-V live pulse indicators, and hash deep-links (`#live`, `#live-physproof`, `#live-lean-os`).
+- **Live `lean-os` Manifest Push & Auto-Reload (`src/worker.ts`, `public/riscv_ui.js`):** Uploading `riscv/lean-os.json` via `PUT /` now automatically broadcasts a `manifest_updated` event to the `lean-os` `LiveTraceRoom` so open `#riscv` cockpits hot-reload newly verified ROMs, superopt traces, and dynamic ROM byte/cycle button labels with zero page reload.
+- **Multi-Room Zero-PII Shipper (`scripts/physproof_streamd.py`, `tests/streamd_scrubber.test.mjs`):** Added `--room <main|lean-os>` routing and `LeanOS.*` / `firmware/src/*.rs` module detection alongside `PhysProof.*`.
+
 ## [0.6.1] - 2026-12-05
 
 ### Changed

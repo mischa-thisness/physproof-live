@@ -4,9 +4,9 @@
  * Entire application lives directly on `https://physproof.thisness.us/`:
  * - GET / (browser)           -> HTML shell with live R2 metadata + latest Colab build + inlined 1.6 KB Rust Wasm (1 RTT!)
  *                                + 103 Early Hints Link preload for `/physproof.bin` + full Accept-CH Client Hints
- * - GET / (Upgrade: websocket)-> Multiplexed root WebSocket (`wss://physproof.thisness.us/?ch=live|telemetry`)
+ * - GET / (Upgrade: websocket)-> Multiplexed root WebSocket (`wss://physproof.thisness.us/?ch=live&room=main|lean-os` or `?ch=telemetry`)
  * - POST / (X-GitHub-Event)   -> Constant-time HMAC-SHA256 verified GitHub push sync -> repository_dispatch
- * - POST / (X-PhysProof-Op)   -> Constant-time Bearer-authenticated live trace & build ingest -> LiveTraceRoom + TelemetryHub + R2
+ * - POST / (X-PhysProof-Op)   -> Constant-time Bearer-authenticated live trace & build ingest (`?room=main|lean-os`) -> LiveTraceRoom + TelemetryHub + R2
  * - POST / (default JSON)     -> Passive browser/viewport/GPU telemetry -> Workers Analytics Engine + TelemetryHub DO
  * - PUT /                     -> Constant-time Bearer-authenticated R2 publisher (`X-PhysProof-File`)
  * - GET /physproof.bin        -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
@@ -159,9 +159,9 @@ async function readLiveMeta(request: Request, env: Env): Promise<{ meta: unknown
   return { meta: await res.json(), source: 'assets' };
 }
 
-async function readLatestBuildR2(env: Env): Promise<unknown> {
+async function readLatestBuildR2(env: Env, key = 'builds/latest.json'): Promise<unknown> {
   try {
-    const obj = await env.CORPUS_R2.get('builds/latest.json');
+    const obj = await env.CORPUS_R2.get(key);
     if (obj) return await obj.json();
   } catch (_) {}
   return null;
@@ -169,14 +169,21 @@ async function readLatestBuildR2(env: Env): Promise<unknown> {
 
 async function handleRootHtml(request: Request, env: Env): Promise<Response> {
   const liveStub = env.LIVE_TRACE.getByName('main');
-  const [htmlRes, wasmRes, metaPack, liveState, liveBuild] = await Promise.all([
-    env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
-    env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
-    readLiveMeta(request, env),
-    liveStub.getStatus().catch(() => null),
-    liveStub.getBuildSnapshot().catch(() => null),
+  const leanOsStub = env.LIVE_TRACE.getByName('lean-os');
+  const [htmlRes, wasmRes, metaPack, liveState, liveBuild, leanOsState, leanOsBuild] =
+    await Promise.all([
+      env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
+      env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
+      readLiveMeta(request, env),
+      liveStub.getStatus().catch(() => null),
+      liveStub.getBuildSnapshot().catch(() => null),
+      leanOsStub.getStatus().catch(() => null),
+      leanOsStub.getBuildSnapshot().catch(() => null),
+    ]);
+  const [buildSnap, buildLeanOsSnap] = await Promise.all([
+    liveBuild ? Promise.resolve(liveBuild) : readLatestBuildR2(env, 'builds/latest.json'),
+    leanOsBuild ? Promise.resolve(leanOsBuild) : readLatestBuildR2(env, 'builds/lean-os-latest.json'),
   ]);
-  const buildSnap = liveBuild || (await readLatestBuildR2(env));
 
   const [htmlText, wasmBuf] = await Promise.all([htmlRes.text(), wasmRes.arrayBuffer()]);
   const wasmB64 = bytesToBase64(new Uint8Array(wasmBuf));
@@ -188,7 +195,9 @@ async function handleRootHtml(request: Request, env: Env): Promise<Response> {
       wasmB64,
       wasmBytes: wasmBuf.byteLength,
       live: liveState,
+      liveLeanOs: leanOsState,
       build: buildSnap,
+      buildLeanOs: buildLeanOsSnap,
       edge: {
         colo: (request.cf as Record<string, unknown> | undefined)?.colo || 'DEV',
         httpProtocol: (request.cf as Record<string, unknown> | undefined)?.httpProtocol || 'HTTP/1.1',
@@ -301,6 +310,8 @@ async function handleProofBlob(key: string, env: Env): Promise<Response> {
 }
 
 async function handleLeanOsManifest(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const bypassCache = url.searchParams.has('v') || url.searchParams.has('nocache');
   try {
     const obj = await env.CORPUS_R2.get('riscv/lean-os.json');
     if (obj) {
@@ -308,7 +319,9 @@ async function handleLeanOsManifest(request: Request, env: Env): Promise<Respons
         status: 200,
         headers: {
           'Content-Type': 'application/json; charset=utf-8',
-          'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
+          'Cache-Control': bypassCache
+            ? 'no-store'
+            : 'public, max-age=60, stale-while-revalidate=3600',
           'X-Corpus-Source': 'r2',
           ...SECURITY_HEADERS,
         },
@@ -358,20 +371,25 @@ async function handleLiveIngest(
       batch.build?.status === 'failed' ||
       Boolean(batch.build?.host) ||
       Boolean(batch.build?.modules?.length);
+    const r2Key = room === 'main' ? 'builds/latest.json' : `builds/${room}-latest.json`;
     ctx.waitUntil(
       Promise.all([
-        env.TELEMETRY_HUB.getByName('global')
-          .recordBuild(snap)
-          .catch((err) => console.error(JSON.stringify({ event: 'telemetry_build_err', error: String(err) }))),
+        room === 'main'
+          ? env.TELEMETRY_HUB.getByName('global')
+              .recordBuild(snap)
+              .catch((err) =>
+                console.error(JSON.stringify({ event: 'telemetry_build_err', error: String(err) }))
+              )
+          : Promise.resolve(),
         shouldArchive
-          ? env.CORPUS_R2.put('builds/latest.json', JSON.stringify(snap), {
+          ? env.CORPUS_R2.put(r2Key, JSON.stringify(snap), {
               httpMetadata: { contentType: 'application/json; charset=utf-8' },
             }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_archive_err', error: String(err) })))
           : Promise.resolve(),
       ])
     );
   }
-  return jsonResponse({ ok: res.ok, latest_seq: res.latest_seq, viewers: res.viewers }, 200, {
+  return jsonResponse({ ok: res.ok, room, latest_seq: res.latest_seq, viewers: res.viewers }, 200, {
     'Cache-Control': 'no-store',
   });
 }
@@ -519,7 +537,11 @@ async function handleGitHubWebhook(
   return jsonResponse({ ok: true, queued: true, head_sha: pushRecord.head_sha }, 202);
 }
 
-async function handleSyncUpload(request: Request, env: Env): Promise<Response> {
+async function handleSyncUpload(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
   const expected = (env as unknown as Record<string, string | undefined>).SYNC_TOKEN;
   if (!expected) return jsonResponse({ error: 'sync_token_not_configured' }, 503);
   const auth = request.headers.get('Authorization') || '';
@@ -583,10 +605,42 @@ async function handleSyncUpload(request: Request, env: Env): Promise<Response> {
 
   if (target === 'riscv/lean-os.json') {
     const text = await request.text();
-    JSON.parse(text);
+    const parsed = JSON.parse(text) as {
+      lean_version?: string;
+      sorrys?: number;
+      qemu_uart?: string;
+      roms?: {
+        baseline?: { insns?: number; bytes?: number; cycles_to_wfi?: number };
+        superopt?: { insns?: number; bytes?: number; cycles_to_wfi?: number };
+      };
+      superopt_trace?: unknown[];
+    };
     await env.CORPUS_R2.put('riscv/lean-os.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
+    const base = parsed.roms?.baseline;
+    const opt = parsed.roms?.superopt;
+    const summary = [
+      'manifest_updated riscv/lean-os.json',
+      parsed.lean_version ? `Lean ${parsed.lean_version}` : '',
+      typeof parsed.sorrys === 'number' ? `${parsed.sorrys} sorry` : '',
+      opt?.bytes ? `superopt ${opt.bytes} B (${opt.insns ?? '?'} insns / ${opt.cycles_to_wfi ?? '?'} cyc)` : '',
+      base?.bytes ? `baseline ${base.bytes} B (${base.insns ?? '?'} insns / ${base.cycles_to_wfi ?? '?'} cyc)` : '',
+      parsed.qemu_uart ? `QEMU "${parsed.qemu_uart.trim()}"` : '',
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    ctx.waitUntil(
+      env.LIVE_TRACE.getByName('lean-os')
+        .ingest({
+          session_id: 'lean-os-sync',
+          active: true,
+          active_module: 'LeanOS.BootProof',
+          model: 'Lean 4 + QEMU',
+          events: [{ kind: 'lean', module: 'LeanOS.BootProof', text: summary }],
+        })
+        .catch((err) => console.error(JSON.stringify({ event: 'lean_os_sync_notify_err', error: String(err) })))
+    );
     return jsonResponse({ ok: true, file: 'riscv/lean-os.json', bytes: text.length });
   }
 
@@ -650,7 +704,7 @@ export default {
         return handleTelemetryIngest(request, env, ctx);
       }
       if (request.method === 'PUT') {
-        return handleSyncUpload(request, env);
+        return handleSyncUpload(request, env, ctx);
       }
       return handleRootHtml(request, env);
     }

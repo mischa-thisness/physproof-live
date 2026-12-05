@@ -34,13 +34,15 @@
         <div class="mode-group" role="tablist" aria-label="App view">
           <button id="tab-index" class="btn mode-btn active" type="button" role="tab" aria-selected="true" title="Module Index (1)">INDEX</button>
           <button id="tab-graph" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="WebGPU 1,422-Module Dependency DAG &amp; Thought-Trace Blueprinter (2 / G)">GRAPH</button>
-          <button id="live-toggle" class="btn btn-live mode-btn" type="button" role="tab" aria-pressed="false" aria-selected="false" title="Live Thinking Trace &amp; Build Stream (3 / L)">
+          <button id="live-toggle" class="btn btn-live mode-btn" type="button" role="tab" aria-pressed="false" aria-selected="false" title="Parallel Live Feeds: PhysProof Lean Source + Lean OS (3 / L)">
             <span class="dot" id="live-dot"></span><span id="live-label">LIVE</span>
           </button>
           <button id="tab-telemetry" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Cloudflare Edge, Browser &amp; Colab Build Telemetry (4 / T)">
             <span class="dot" id="tel-dot"></span><span>TELEMETRY</span>
           </button>
-          <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified lean-os RISC-V rv64gc Wasm Emulator &amp; Superopt Cockpit (5 / R)">RISC-V</button>
+          <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified lean-os RISC-V rv64gc Wasm Emulator &amp; Superopt Cockpit (5 / R)">
+            <span class="dot" id="riscv-dot"></span><span>RISC-V</span>
+          </button>
         </div>
       </div>
     </div>
@@ -106,25 +108,71 @@
       </div>
     </section>
 
-    <aside id="live-pane" class="live-pane" hidden aria-label="Live Thinking Trace and Build Stream">
+    <aside id="live-pane" class="live-pane is-parallel" hidden aria-label="Parallel Live Feeds: PhysProof Lean Source and Lean OS">
       <div class="live-hdr">
-        <span class="live-title"><span class="dot" id="pane-dot"></span> ANTIGRAVITY LIVE TRACE // LEAN BUILD</span>
-        <span id="live-status-text" class="pill pill-muted">STANDBY</span>
-      </div>
-      <div id="live-rig-strip" class="live-rig-strip" hidden aria-label="Live Colab Build Telemetry">
-        <div class="rig-row">
-          <span id="rig-badge" class="badge badge-live">COLAB</span>
-          <span id="rig-host" class="rig-txt">—</span>
-          <span id="rig-cu" class="rig-cu">—</span>
-        </div>
-        <div class="rig-row">
-          <span id="rig-metrics" class="rig-metrics">CPU — · RAM — · IO —</span>
-          <canvas id="live-rig-spark" class="rig-spark" width="160" height="22"></canvas>
+        <span class="live-title"><span class="dot" id="pane-dot"></span> LIVE FEEDS</span>
+        <div class="live-hdr-ctrls">
+          <div id="live-mode-group" class="flag-group live-mode-group" role="group" aria-label="Live feed layout">
+            <button class="fbtn active" data-live-mode="parallel" type="button" title="Stream PhysProof Lean source and Lean OS side by side">PARALLEL</button>
+            <button class="fbtn" data-live-mode="main" type="button" title="PhysProof Lean source feed only">PHYSPROOF</button>
+            <button class="fbtn" data-live-mode="lean-os" type="button" title="Lean OS firmware &amp; rv64gc feed only">LEAN OS</button>
+          </div>
+          <span id="live-status-text" class="pill pill-muted">STANDBY</span>
         </div>
       </div>
-      <div id="live-feed" class="live-feed" role="log" aria-live="off"></div>
+
+      <div id="live-streams" class="live-streams" data-mode="parallel">
+        <!-- Parallel Feed 1: PhysProof Lean 4 + Mathlib Source (room=main) -->
+        <section id="live-col-main" class="live-col" aria-label="PhysProof Lean Source Live Feed">
+          <div class="live-col-hdr">
+            <span class="live-col-title"><span class="dot" id="pane-dot-main"></span> PHYSPROOF LEAN</span>
+            <span id="live-status-main" class="pill pill-muted">STANDBY</span>
+          </div>
+          <div id="live-rig-strip" class="live-rig-strip" hidden aria-label="Live PhysProof Colab Build Telemetry">
+            <div class="rig-row">
+              <span id="rig-badge" class="badge badge-live">COLAB</span>
+              <span id="rig-host" class="rig-txt">—</span>
+              <span id="rig-cu" class="rig-cu">—</span>
+            </div>
+            <div class="rig-row">
+              <span id="rig-metrics" class="rig-metrics">CPU — · RAM — · IO —</span>
+              <canvas id="live-rig-spark" class="rig-spark" width="140" height="22"></canvas>
+            </div>
+          </div>
+          <div id="live-feed" class="live-feed" role="log" aria-live="off"></div>
+          <div class="live-col-ftr">
+            <span>?ch=live&amp;room=main</span>
+            <span id="live-rate-main">0 ev/s</span>
+          </div>
+        </section>
+
+        <!-- Parallel Feed 2: Lean OS RV64GC Firmware + Aeneas + bv_decide + QEMU (room=lean-os) -->
+        <section id="live-col-lean-os" class="live-col" aria-label="Lean OS Live Feed">
+          <div class="live-col-hdr">
+            <span class="live-col-title"><span class="dot" id="pane-dot-lean-os"></span> LEAN OS // RV64GC</span>
+            <span id="live-status-lean-os" class="pill pill-muted">STANDBY</span>
+          </div>
+          <div id="lean-os-rig-strip" class="live-rig-strip" hidden aria-label="Live Lean OS Build Telemetry">
+            <div class="rig-row">
+              <span id="lo-rig-badge" class="badge badge-live">LEAN-OS</span>
+              <span id="lo-rig-host" class="rig-txt">—</span>
+              <span id="lo-rig-cu" class="rig-cu">—</span>
+            </div>
+            <div class="rig-row">
+              <span id="lo-rig-metrics" class="rig-metrics">CPU — · RAM — · IO —</span>
+              <canvas id="lo-rig-spark" class="rig-spark" width="140" height="22"></canvas>
+            </div>
+          </div>
+          <div id="live-feed-lean-os" class="live-feed" role="log" aria-live="off"></div>
+          <div class="live-col-ftr">
+            <span>?ch=live&amp;room=lean-os</span>
+            <span id="live-rate-lean-os">0 ev/s</span>
+          </div>
+        </section>
+      </div>
+
       <div class="live-ftr">
-        <span>wss://physproof.thisness.us/?ch=live · DO Hibernation</span>
+        <span>wss://physproof.thisness.us/?ch=live&amp;room=main|lean-os · DO Hibernation</span>
         <span id="live-rate">0 ev/s</span>
       </div>
     </aside>
@@ -174,6 +222,9 @@
           <button id="rv-run" class="btn btn-verify" type="button">RUN TO WFI</button>
           <button id="rv-auto" class="btn" type="button" aria-pressed="false">AUTO-STEP</button>
           <button id="rv-reset" class="btn" type="button">RESET</button>
+          <button id="rv-live-toggle" class="btn btn-live" type="button" title="Toggle Parallel Live Feeds alongside RISC-V cockpit">
+            <span class="dot" id="rv-live-dot"></span><span id="rv-live-label">LIVE FEED</span>
+          </button>
         </div>
         <span id="rv-status" class="pill pill-muted">LOADING riscv.wasm…</span>
       </div>

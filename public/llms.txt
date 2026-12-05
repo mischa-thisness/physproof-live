@@ -9,7 +9,7 @@ Pure single-URL bare-metal WebAssembly observatory, live Google Colab compiler t
 
 ## Single-URL Architecture (`https://physproof.thisness.us/`)
 - `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `GRAPH` | `LIVE` | `TELEMETRY` | `RISC-V` + `VERIFY KERNEL` drawer, zero page reloads, strict no-`unsafe-inline` CSP) with live R2 metadata, latest build rig telemetry, and inlined `1,665 B` Rust `#![no_std]` SIMD128 Wasm kernel baked into the initial response
-- `GET /` (`Upgrade: websocket`) — Multiplexed root WebSocket (`?ch=live` for LiveTraceRoom DO thought traces, `lake build` & 500ms Colab telemetry; `?ch=telemetry` for TelemetryHub DO live viewports, Cloudflare analytics & Colab profiler runs)
+- `GET /` (`Upgrade: websocket`) — Multiplexed root WebSocket (`?ch=live&room=main` for PhysProof Lean source + Colab telemetry; `?ch=live&room=lean-os` for Lean OS RV64GC firmware + `bv_decide` + QEMU live feed in parallel; `?ch=telemetry` for TelemetryHub DO live viewports & Cloudflare analytics)
 - `GET /physproof.bin` — Zero-copy `PPL2` packed binary module index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
 - `GET /graph.bin` — GPU-aligned `PPLG` import dependency DAG (`1,422` nodes, `3,125` directed internal edges) for the lazy WebGPU/WebGL2 blueprinter
 - `GET /proofs.json` & `GET /proof-<key>.ndjson.gz` — Curated `lean4export v3.1.0` proof closures verified client-side in a Web Worker by upstream Rust `nanoda_lib v0.4.33` (`/kernel.wasm`, `140.6 KB` Brotli-11)
