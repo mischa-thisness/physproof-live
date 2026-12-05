@@ -160,30 +160,93 @@ unsafe fn matches_all_terms(hay: *const u8, hlen: usize, q: *const u8, qlen: usi
 }
 
 #[inline(always)]
-unsafe fn sort_key(rec_base: usize, idx: u32, sort_mode: u32) -> u32 {
+unsafe fn sort_key(rec_base: usize, idx: u32, sort_mode: u32, is_v3: bool) -> u32 {
     unsafe {
-        let r = rec_base + (idx as usize) * 24;
+        let stride = if is_v3 { 32 } else { 24 };
+        let r = rec_base + (idx as usize) * stride;
+        if !is_v3 {
+            return match sort_mode {
+                1 => rd_u32(r + 8),
+                2 => rd_u16(r + 12) as u32,
+                3 => rd_u8(r + 19) as u32,
+                4 => 255u32.saturating_sub(rd_u8(r + 21) as u32),
+                5 => ((rd_u8(r + 16) as u32) << 16) | ((rd_u8(r + 17) as u32) << 8),
+                _ => 0,
+            };
+        }
         match sort_mode {
-            1 => rd_u32(r + 8),                           // LOC descending
-            2 => rd_u16(r + 12) as u32,                   // Decls descending
-            3 => rd_u8(r + 19) as u32,                    // Reverse imports (in-degree) descending
-            4 => 255u32.saturating_sub(rd_u8(r + 21) as u32), // Most recently modified (lowest age)
+            1 => rd_u32(r + 8),                                      // LOC desc
+            2 => rd_u16(r + 12) as u32,                              // Decls desc
+            3 => rd_u8(r + 27) as u32,                               // Imports In (rev-deps) desc
+            4 => 255u32.saturating_sub(rd_u8(r + 28) as u32),        // Newest (lowest age_days)
             5 => {
-                // Honesty debt first: sorrys (high), custom axioms (mid), pure (0)
-                let s = rd_u8(r + 16) as u32;
-                let a = rd_u8(r + 17) as u32;
-                (s << 16) | (a << 8)
+                // Honesty debt first: root sorrys -> root axioms -> transitive taint (fewest hops first) -> pure
+                let s = rd_u8(r + 24) as u32;
+                let a = rd_u8(r + 25) as u32;
+                let flags = rd_u16(r + 18) as u32;
+                let hop = (rd_u8(r + 31) & 0x0f) as u32;
+                let taint_score = if (flags & 32) != 0 && s == 0 && a == 0 {
+                    16u32.saturating_sub(hop)
+                } else {
+                    0
+                };
+                (s << 16) | (a << 8) | taint_score
+            }
+            6 => {
+                // Blast radius desc: root culprits by downstream blast_size, then tainted by closeness
+                let blast = rd_u16(r + 20) as u32;
+                let flags = rd_u16(r + 18) as u32;
+                let hop = (rd_u8(r + 31) & 0x0f) as u32;
+                if (flags & (2 | 4)) != 0 {
+                    (2u32 << 20) | (blast << 4) | 15
+                } else if (flags & 32) != 0 {
+                    (1u32 << 20) | 16u32.saturating_sub(hop)
+                } else {
+                    0
+                }
+            }
+            7 => rd_u8(r + 29) as u32,                               // Proof Depth (L0..L255) desc
+            8 => rd_u16(r + 16) as u32,                              // Theorems+Lemmas desc
+            9 => {
+                // Theorem density ratio (0..1000) desc; tie-break by theorems
+                let thms = rd_u16(r + 16) as u32;
+                let decls = rd_u16(r + 12) as u32;
+                if decls == 0 { 0 } else { ((thms.saturating_mul(1000) / decls) << 12) | (thms & 0xfff) }
+            }
+            10 => rd_u8(r + 30) as u32,                              // Git Churn (commits) desc
+            11 => {
+                // PP-XXXX Pillars first, then theorems desc
+                let flags = rd_u16(r + 18) as u32;
+                let is_pillar = if (flags & 256) != 0 { 1u32 } else { 0u32 };
+                let thms = rd_u16(r + 16) as u32;
+                (is_pillar << 20) | thms
             }
             _ => 0,
         }
     }
 }
 
-/// In-place Shell sort on OUT_PTR[0..n] descending by sort_key (tie-breaking by idx ascending).
-/// Zero heap allocation, ~10-20 us for 1,422 elements.
+/// In-place Shell sort on OUT_PTR[0..n] by sort_key (`sort_dir`: 0=desc, 1=asc; tie-break by idx).
+/// Zero heap allocation, ~10-25 us for 1,425 elements.
 #[inline(never)]
-unsafe fn sort_hits(rec_base: usize, out: *mut u32, n: usize, sort_mode: u32) {
+unsafe fn sort_hits(rec_base: usize, out: *mut u32, n: usize, sort_mode: u32, sort_dir: u32, is_v3: bool) {
     unsafe {
+        if sort_mode == 0 {
+            if sort_dir == 1 {
+                // Reverse path order (Z-A) in O(n)
+                let mut l = 0usize;
+                let mut r = n.saturating_sub(1);
+                while l < r {
+                    let tmp = *out.add(l);
+                    *out.add(l) = *out.add(r);
+                    *out.add(r) = tmp;
+                    l += 1;
+                    r -= 1;
+                }
+            }
+            return;
+        }
+        let asc = sort_dir == 1;
         let mut gap = 1usize;
         while gap < n / 3 {
             gap = gap * 3 + 1;
@@ -192,12 +255,17 @@ unsafe fn sort_hits(rec_base: usize, out: *mut u32, n: usize, sort_mode: u32) {
             let mut i = gap;
             while i < n {
                 let cur = *out.add(i);
-                let cur_k = sort_key(rec_base, cur, sort_mode);
+                let cur_k = sort_key(rec_base, cur, sort_mode, is_v3);
                 let mut j = i;
                 while j >= gap {
                     let prev = *out.add(j - gap);
-                    let prev_k = sort_key(rec_base, prev, sort_mode);
-                    if prev_k > cur_k || (prev_k == cur_k && prev <= cur) {
+                    let prev_k = sort_key(rec_base, prev, sort_mode, is_v3);
+                    let ordered = if asc {
+                        prev_k < cur_k || (prev_k == cur_k && prev <= cur)
+                    } else {
+                        prev_k > cur_k || (prev_k == cur_k && prev <= cur)
+                    };
+                    if ordered {
                         break;
                     }
                     *out.add(j) = prev;
@@ -211,19 +279,23 @@ unsafe fn sort_hits(rec_base: usize, out: *mut u32, n: usize, sort_mode: u32) {
     }
 }
 
-/// Filter + optional sort across all modules in PPL2 linear memory.
-/// - `qlen`: UTF-8 lowercased query byte length at QUERY_PTR (supports multi-term space AND)
-/// - `area_filter`: -1 for all areas, or 0..area_count-1
-/// - `flag_mask`: bit0=pure, bit1=has_sorry, bit2=has_axiom, bit3=vendored (0=all)
-/// - `sort_mode`: 0=path(A-Z), 1=LOC desc, 2=decls desc, 3=in-degree desc, 4=newest, 5=debt first
+/// Full PPL3 SIMD128 filter + sort with composable AND/NOT bitmasks, depth bounds, phase filter, and asc/desc.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn search(
+pub unsafe extern "C" fn search_v3(
     qlen: u32,
     area_filter: i32,
-    flag_mask: u32,
+    req_flags: u32,
+    forbid_flags: u32,
+    min_depth: u32,
+    max_depth: u32,
+    phase_filter: i32,
     sort_mode: u32,
+    sort_dir: u32,
 ) -> u32 {
     unsafe {
+        let ver = rd_u32(BIN_PTR + 4);
+        let is_v3 = ver >= 3;
+        let stride = if is_v3 { 32usize } else { 24usize };
         let mod_count = rd_u32(BIN_PTR + 8);
         let rec_base = BIN_PTR + rd_u32(BIN_PTR + 44) as usize;
         let q = QUERY_PTR as *const u8;
@@ -234,14 +306,37 @@ pub unsafe extern "C" fn search(
         let mut hits = 0u32;
         let mut i = 0u32;
         while i < mod_count {
-            let r = rec_base + (i as usize) * 24;
+            let r = rec_base + (i as usize) * stride;
             if area_filter >= 0 && (rd_u16(r + 14) as i32) != area_filter {
                 i += 1;
                 continue;
             }
-            if flag_mask != 0 && ((rd_u8(r + 20) as u32) & flag_mask) != flag_mask {
+            let flags = if is_v3 {
+                rd_u16(r + 18) as u32
+            } else {
+                rd_u8(r + 20) as u32
+            };
+            if req_flags != 0 && (flags & req_flags) != req_flags {
                 i += 1;
                 continue;
+            }
+            if forbid_flags != 0 && (flags & forbid_flags) != 0 {
+                i += 1;
+                continue;
+            }
+            if is_v3 {
+                let d = rd_u8(r + 29) as u32;
+                if d < min_depth || d > max_depth {
+                    i += 1;
+                    continue;
+                }
+                if phase_filter >= 0 {
+                    let phase_nib = ((rd_u8(r + 31) >> 4) & 0x0f) as i32;
+                    if phase_nib != phase_filter + 1 {
+                        i += 1;
+                        continue;
+                    }
+                }
             }
             if qlen_u > 0 {
                 let off = rd_u32(r) as usize;
@@ -255,9 +350,20 @@ pub unsafe extern "C" fn search(
             hits += 1;
             i += 1;
         }
-        if sort_mode != 0 && hits > 1 {
-            sort_hits(rec_base, out, hits as usize, sort_mode);
+        if hits > 1 && (sort_mode != 0 || sort_dir != 0) {
+            sort_hits(rec_base, out, hits as usize, sort_mode, sort_dir, is_v3);
         }
         hits
     }
+}
+
+/// Legacy v2 entrypoint (forwards to search_v3 for full backward compatibility).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn search(
+    qlen: u32,
+    area_filter: i32,
+    flag_mask: u32,
+    sort_mode: u32,
+) -> u32 {
+    unsafe { search_v3(qlen, area_filter, flag_mask, 0, 0, 255, -1, sort_mode, 0) }
 }

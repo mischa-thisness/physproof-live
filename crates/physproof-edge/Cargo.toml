@@ -1,0 +1,16 @@
+[package]
+name = "physproof-edge"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Bare-metal Rust no_std WebAssembly core running natively inside Cloudflare Workers for binary PPL2/PPLG validation, archive CRC32 checksums, and telemetry quantile math."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

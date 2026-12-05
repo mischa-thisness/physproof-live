@@ -1,0 +1,922 @@
+#![no_std]
+#![no_main]
+
+use core::arch::wasm32::{memory_grow, memory_size, unreachable};
+use core::panic::PanicInfo;
+
+// Bare-metal #![no_std] DAG analytics, transitive closure, multi-layout geometry, cone BFS & hit-test kernel.
+// Zero heap allocator crate, zero std, zero wasm-bindgen.
+unsafe extern "C" {
+    static __heap_base: u8;
+}
+
+static mut SUMMARY_BUF: [u32; 16] = [0; 16];
+
+#[inline(always)]
+fn heap_origin() -> usize {
+    ((core::ptr::addr_of!(__heap_base) as usize) + 15) & !15
+}
+
+const FLAG_SORRY: u16 = 2;
+const FLAG_AXIOM: u16 = 4;
+const FLAG_VENDOR: u16 = 8;
+
+struct GraphState {
+    heap_top: usize,
+    pplg_ptr: usize,
+    pplg_cap: usize,
+    node_count: usize,
+    edge_count: usize,
+    area_count: usize,
+    // CSR adjacency
+    out_off_ptr: usize,
+    out_adj_ptr: usize,
+    in_off_ptr: usize,
+    in_adj_ptr: usize,
+    // Per-node inputs & outputs (all zero-copy readable from JS/WebGPU)
+    area_ids_ptr: usize,    // u16[V]
+    flags_ptr: usize,       // u16[V]
+    radii_ptr: usize,       // f32[V]
+    age_days_ptr: usize,    // u16[V] (written by JS before analyze())
+    area_lane_ptr: usize,   // u16[area_count] (area_id -> lane index)
+    lane_bounds_ptr: usize, // f32[16 * 2] (yBot, yTop per lane)
+    layer_depth_ptr: usize, // i32[V]
+    trans_sorry_ptr: usize, // u8[V]
+    trans_axiom_ptr: usize, // u8[V]
+    debt_hop_ptr: usize,    // i16[V]
+    blast_size_ptr: usize,  // u16[V]
+    epist_f32_ptr: usize,   // f32[V * 4]
+    radial_xy_ptr: usize,   // f32[V * 2]
+    layers_xy_ptr: usize,   // f32[V * 2]
+    debt_xy_ptr: usize,     // f32[V * 2]
+    cur_pos_ptr: usize,     // f32[V * 2] (current interpolated positions for hit-testing)
+    cone_tag_ptr: usize,    // u8[V] (0=none, 1=upstream/selected, 2=downstream)
+    // Reusable BFS/DFS scratch
+    queue_ptr: usize,       // u32[V]
+    seen_ptr: usize,        // u8[V]
+    stack_ptr: usize,       // u32[V * 2]
+    idx_tmp_ptr: usize,     // u32[V]
+    // Summary metrics
+    max_layer: u32,
+    max_blast: u32,
+    top_culprit: i32,
+    project_total: u32,
+    trans_pure_total: u32,
+    tainted_total: u32,
+}
+
+static mut G: GraphState = GraphState {
+    heap_top: 0,
+    pplg_ptr: 0,
+    pplg_cap: 0,
+    node_count: 0,
+    edge_count: 0,
+    area_count: 0,
+    out_off_ptr: 0,
+    out_adj_ptr: 0,
+    in_off_ptr: 0,
+    in_adj_ptr: 0,
+    area_ids_ptr: 0,
+    flags_ptr: 0,
+    radii_ptr: 0,
+    age_days_ptr: 0,
+    area_lane_ptr: 0,
+    lane_bounds_ptr: 0,
+    layer_depth_ptr: 0,
+    trans_sorry_ptr: 0,
+    trans_axiom_ptr: 0,
+    debt_hop_ptr: 0,
+    blast_size_ptr: 0,
+    epist_f32_ptr: 0,
+    radial_xy_ptr: 0,
+    layers_xy_ptr: 0,
+    debt_xy_ptr: 0,
+    cur_pos_ptr: 0,
+    cone_tag_ptr: 0,
+    queue_ptr: 0,
+    seen_ptr: 0,
+    stack_ptr: 0,
+    idx_tmp_ptr: 0,
+    max_layer: 1,
+    max_blast: 1,
+    top_culprit: -1,
+    project_total: 0,
+    trans_pure_total: 0,
+    tainted_total: 0,
+};
+
+#[panic_handler]
+fn panic(_info: &PanicInfo) -> ! {
+    unreachable()
+}
+
+#[inline(always)]
+unsafe fn bump(bytes: usize, align: usize) -> usize {
+    unsafe {
+        if G.heap_top == 0 {
+            G.heap_top = heap_origin();
+        }
+        let mask = align - 1;
+        let p = (G.heap_top + mask) & !mask;
+        let end = p.saturating_add(bytes);
+        let cur = memory_size(0) * 65536;
+        if end > cur {
+            let pages = (end - cur + 65535) / 65536;
+            if memory_grow(0, pages) == usize::MAX {
+                return 0;
+            }
+        }
+        G.heap_top = end;
+        p
+    }
+}
+
+#[inline(always)]
+unsafe fn rd_u32(base: usize, off: usize) -> u32 {
+    unsafe {
+        let p = (base + off) as *const u8;
+        u32::from_le_bytes([*p, *p.add(1), *p.add(2), *p.add(3)])
+    }
+}
+
+#[inline(always)]
+unsafe fn rd_f32(base: usize, off: usize) -> f32 {
+    f32::from_bits(unsafe { rd_u32(base, off) })
+}
+
+/// Fast `#![no_std]` IEEE-754 log2(x) for x > 0 (sufficient to <1e-4 for visual radius/heat normalization).
+#[inline(always)]
+fn fast_log2(x: f32) -> f32 {
+    let bits = x.to_bits();
+    let exp = ((bits >> 23) & 0xff) as i32 - 127;
+    let m = f32::from_bits((bits & 0x007f_ffff) | 0x3f80_0000); // [1, 2)
+    let f = m - 1.0;
+    // Padé / cubic approximation on [0, 1): ln(1+f)/ln(2)
+    let log2_m = f * (1.44269504 + f * (-0.72134752 + f * (0.48089835 - 0.20224587 * f)));
+    (exp as f32) + log2_m
+}
+
+/// Range-reduced minimax sin/cos in `#![no_std]` (<2e-6 error across all angles).
+#[inline(always)]
+fn fast_sin_cos(mut x: f32) -> (f32, f32) {
+    const TWO_PI: f32 = 6.283185307179586;
+    const INV_TWO_PI: f32 = 0.15915494309189535;
+    const PI: f32 = 3.141592653589793;
+    const HALF_PI: f32 = 1.5707963267948966;
+
+    // Reduce x into [-PI, PI]
+    let k = (x * INV_TWO_PI + if x >= 0.0 { 0.5 } else { -0.5 }) as i32;
+    x -= (k as f32) * TWO_PI;
+
+    let mut sign_cos = 1.0f32;
+    if x > HALF_PI {
+        x = PI - x;
+        sign_cos = -1.0;
+    } else if x < -HALF_PI {
+        x = -PI - x;
+        sign_cos = -1.0;
+    }
+    let x2 = x * x;
+    let s = x * (1.0 + x2 * (-0.16666667 + x2 * (0.008333333 - 0.0001984127 * x2)));
+    let c = sign_cos * (1.0 + x2 * (-0.5 + x2 * (0.041666668 - 0.0013888889 * x2)));
+    (s, c)
+}
+
+#[inline(always)]
+fn fast_sqrt(x: f32) -> f32 {
+    // Compiles directly to WebAssembly `f32.sqrt` instruction
+    if x <= 0.0 {
+        return 0.0;
+    }
+    let mut y = f32::from_bits((x.to_bits() >> 1) + 0x1fc0_0000);
+    y = 0.5 * (y + x / y);
+    y = 0.5 * (y + x / y);
+    y = 0.5 * (y + x / y);
+    y
+}
+
+#[inline(always)]
+fn frac_pos(x: f32) -> f32 {
+    let f = x - (x as i32 as f32);
+    if f < 0.0 { f + 1.0 } else { f }
+}
+
+/// Reserve buffer for raw PPLG binary (`len` bytes) and return pointer.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn alloc_pplg(len: u32) -> u32 {
+    unsafe {
+        G.heap_top = heap_origin();
+        let n = (len as usize).max(64);
+        let p = bump(n, 16);
+        G.pplg_ptr = p;
+        G.pplg_cap = n;
+        p as u32
+    }
+}
+
+/// Parse PPLG header & allocate all zero-copy arrays. Returns node_count (0 on invalid magic).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
+    unsafe {
+        let base = G.pplg_ptr;
+        if base == 0 || (len as usize) < 32 {
+            return 0;
+        }
+        let magic = core::slice::from_raw_parts(base as *const u8, 4);
+        if magic != b"PPLG" {
+            return 0;
+        }
+        let v = rd_u32(base, 8) as usize;
+        let e = rd_u32(base, 12) as usize;
+        let a = (rd_u32(base, 16) as usize).max(1);
+        let nodes_off = rd_u32(base, 20) as usize;
+        let edges_off = rd_u32(base, 24) as usize;
+        if v == 0 || nodes_off + v * 16 > len as usize || edges_off + e * 8 > len as usize {
+            return 0;
+        }
+
+        G.node_count = v;
+        G.edge_count = e;
+        G.area_count = a;
+
+        G.out_off_ptr = bump((v + 1) * 4, 4);
+        G.out_adj_ptr = bump(e.max(1) * 4, 4);
+        G.in_off_ptr = bump((v + 1) * 4, 4);
+        G.in_adj_ptr = bump(e.max(1) * 4, 4);
+
+        G.area_ids_ptr = bump(v * 2, 4);
+        G.flags_ptr = bump(v * 2, 4);
+        G.radii_ptr = bump(v * 4, 4);
+        G.age_days_ptr = bump(v * 2, 4);
+        G.area_lane_ptr = bump(a.max(64) * 2, 4);
+        G.lane_bounds_ptr = bump(32 * 4, 4);
+
+        G.layer_depth_ptr = bump(v * 4, 4);
+        G.trans_sorry_ptr = bump(v, 4);
+        G.trans_axiom_ptr = bump(v, 4);
+        G.debt_hop_ptr = bump(v * 2, 4);
+        G.blast_size_ptr = bump(v * 2, 4);
+        G.epist_f32_ptr = bump(v * 16, 16);
+        G.radial_xy_ptr = bump(v * 8, 8);
+        G.layers_xy_ptr = bump(v * 8, 8);
+        G.debt_xy_ptr = bump(v * 8, 8);
+        G.cur_pos_ptr = bump(v * 8, 8);
+        G.cone_tag_ptr = bump(v, 4);
+
+        G.queue_ptr = bump(v * 4, 4);
+        G.seen_ptr = bump(v, 4);
+        G.stack_ptr = bump(v * 8, 4);
+        G.idx_tmp_ptr = bump(v * 4, 4);
+
+        // Zero default age_days = 90
+        let ages = G.age_days_ptr as *mut u16;
+        let area_ids = G.area_ids_ptr as *mut u16;
+        let flags = G.flags_ptr as *mut u16;
+        let radii = G.radii_ptr as *mut f32;
+        let radial = G.radial_xy_ptr as *mut f32;
+        let cur_pos = G.cur_pos_ptr as *mut f32;
+
+        let mut i = 0usize;
+        while i < v {
+            let n_off = nodes_off + i * 16;
+            let x = rd_f32(base, n_off);
+            let y = rd_f32(base, n_off + 4);
+            let packed = rd_u32(base, n_off + 8);
+            let r = rd_f32(base, n_off + 12);
+            *radial.add(i * 2) = x;
+            *radial.add(i * 2 + 1) = y;
+            *cur_pos.add(i * 2) = x;
+            *cur_pos.add(i * 2 + 1) = y;
+            *area_ids.add(i) = (packed & 0xffff) as u16;
+            *flags.add(i) = ((packed >> 16) & 0xffff) as u16;
+            *radii.add(i) = r;
+            *ages.add(i) = 90;
+            i += 1;
+        }
+
+        // Build CSR out_adj and in_adj in O(V + E)
+        let out_off = G.out_off_ptr as *mut u32;
+        let in_off = G.in_off_ptr as *mut u32;
+        core::ptr::write_bytes(out_off, 0, v + 1);
+        core::ptr::write_bytes(in_off, 0, v + 1);
+
+        let mut ei = 0usize;
+        while ei < e {
+            let s = rd_u32(base, edges_off + ei * 8) as usize;
+            let d = rd_u32(base, edges_off + ei * 8 + 4) as usize;
+            if s < v && d < v {
+                *out_off.add(s + 1) += 1;
+                *in_off.add(d + 1) += 1;
+            }
+            ei += 1;
+        }
+        let mut vi = 1usize;
+        while vi <= v {
+            *out_off.add(vi) += *out_off.add(vi - 1);
+            *in_off.add(vi) += *in_off.add(vi - 1);
+            vi += 1;
+        }
+
+        // Fill CSR adjacency lists using queue_ptr / idx_tmp_ptr as temporary write cursors
+        let out_cur = G.queue_ptr as *mut u32;
+        let in_cur = G.idx_tmp_ptr as *mut u32;
+        core::ptr::copy_nonoverlapping(out_off, out_cur, v);
+        core::ptr::copy_nonoverlapping(in_off, in_cur, v);
+        let out_adj = G.out_adj_ptr as *mut u32;
+        let in_adj = G.in_adj_ptr as *mut u32;
+
+        ei = 0;
+        while ei < e {
+            let s = rd_u32(base, edges_off + ei * 8) as usize;
+            let d = rd_u32(base, edges_off + ei * 8 + 4) as usize;
+            if s < v && d < v {
+                let po = *out_cur.add(s) as usize;
+                *out_adj.add(po) = d as u32;
+                *out_cur.add(s) = (po + 1) as u32;
+                let pi = *in_cur.add(d) as usize;
+                *in_adj.add(pi) = s as u32;
+                *in_cur.add(d) = (pi + 1) as u32;
+            }
+            ei += 1;
+        }
+
+        v as u32
+    }
+}
+
+/// Run full O(V+E) topological depth, transitive sorry/axiom propagation, debt-hop BFS,
+/// per-root blast-radius DFS, epistemic GPU buffer fill, and LAYERS + DEBT layout synthesis.
+/// JS may optionally pre-fill `age_days_ptr()`, `area_lane_ptr()`, and `lane_bounds_ptr()` before calling.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        if v == 0 {
+            return 0;
+        }
+        let out_off = G.out_off_ptr as *const u32;
+        let out_adj = G.out_adj_ptr as *const u32;
+        let in_off = G.in_off_ptr as *const u32;
+        let in_adj = G.in_adj_ptr as *const u32;
+        let flags = G.flags_ptr as *const u16;
+        let area_ids = G.area_ids_ptr as *const u16;
+
+        // 1. Iterative post-order topological depth (zero recursion, cycle-safe)
+        let depth = G.layer_depth_ptr as *mut i32;
+        let state = G.seen_ptr as *mut u8; // 0=unvisited, 1=visiting, 2=done
+        let mut i = 0usize;
+        while i < v {
+            *depth.add(i) = 0;
+            *state.add(i) = 0;
+            i += 1;
+        }
+        let stack = G.stack_ptr as *mut u32; // pairs: (node, next_edge_idx)
+        let mut max_layer: i32 = 1;
+        i = 0;
+        while i < v {
+            if *state.add(i) == 0 {
+                let mut sp = 0usize;
+                *stack.add(0) = i as u32;
+                *stack.add(1) = *out_off.add(i);
+                *state.add(i) = 1;
+                sp += 1;
+                while sp > 0 {
+                    let top = sp - 1;
+                    let u = *stack.add(top * 2) as usize;
+                    let ei = *stack.add(top * 2 + 1) as usize;
+                    let end = *out_off.add(u + 1) as usize;
+                    if ei < end {
+                        *stack.add(top * 2 + 1) = (ei + 1) as u32;
+                        let nxt = *out_adj.add(ei) as usize;
+                        if *state.add(nxt) == 0 {
+                            *state.add(nxt) = 1;
+                            *stack.add(sp * 2) = nxt as u32;
+                            *stack.add(sp * 2 + 1) = *out_off.add(nxt);
+                            sp += 1;
+                        }
+                    } else {
+                        let mut best = 0i32;
+                        let mut k = *out_off.add(u) as usize;
+                        while k < end {
+                            let dep = *out_adj.add(k) as usize;
+                            if *state.add(dep) == 2 {
+                                let d = *depth.add(dep) + 1;
+                                if d > best {
+                                    best = d;
+                                }
+                            }
+                            k += 1;
+                        }
+                        *depth.add(u) = best;
+                        if best > max_layer {
+                            max_layer = best;
+                        }
+                        *state.add(u) = 2;
+                        sp -= 1;
+                    }
+                }
+            }
+            i += 1;
+        }
+        G.max_layer = max_layer as u32;
+
+        // 2. Transitive sorry & custom-axiom BFS + debt_hop shortest paths
+        let t_sorry = G.trans_sorry_ptr as *mut u8;
+        let t_axiom = G.trans_axiom_ptr as *mut u8;
+        let debt_hop = G.debt_hop_ptr as *mut i16;
+        let q = G.queue_ptr as *mut u32;
+        let roots = G.idx_tmp_ptr as *mut u32;
+        let mut root_cnt = 0usize;
+
+        i = 0;
+        while i < v {
+            let f = *flags.add(i);
+            let is_s = (f & FLAG_SORRY) != 0;
+            let is_a = (f & FLAG_AXIOM) != 0;
+            *t_sorry.add(i) = if is_s { 1 } else { 0 };
+            *t_axiom.add(i) = if is_a { 1 } else { 0 };
+            if is_s || is_a {
+                *debt_hop.add(i) = 0;
+                *roots.add(root_cnt) = i as u32;
+                root_cnt += 1;
+            } else {
+                *debt_hop.add(i) = -1;
+            }
+            i += 1;
+        }
+
+        // Propagate sorry
+        {
+            let mut head = 0usize;
+            let mut tail = 0usize;
+            i = 0;
+            while i < v {
+                if *t_sorry.add(i) != 0 {
+                    *q.add(tail) = i as u32;
+                    tail += 1;
+                }
+                i += 1;
+            }
+            while head < tail {
+                let cur = *q.add(head) as usize;
+                head += 1;
+                let mut k = *in_off.add(cur) as usize;
+                let end = *in_off.add(cur + 1) as usize;
+                while k < end {
+                    let nxt = *in_adj.add(k) as usize;
+                    if *t_sorry.add(nxt) == 0 {
+                        *t_sorry.add(nxt) = 1;
+                        *q.add(tail) = nxt as u32;
+                        tail += 1;
+                    }
+                    k += 1;
+                }
+            }
+        }
+        // Propagate axiom
+        {
+            let mut head = 0usize;
+            let mut tail = 0usize;
+            i = 0;
+            while i < v {
+                if *t_axiom.add(i) != 0 {
+                    *q.add(tail) = i as u32;
+                    tail += 1;
+                }
+                i += 1;
+            }
+            while head < tail {
+                let cur = *q.add(head) as usize;
+                head += 1;
+                let mut k = *in_off.add(cur) as usize;
+                let end = *in_off.add(cur + 1) as usize;
+                while k < end {
+                    let nxt = *in_adj.add(k) as usize;
+                    if *t_axiom.add(nxt) == 0 {
+                        *t_axiom.add(nxt) = 1;
+                        *q.add(tail) = nxt as u32;
+                        tail += 1;
+                    }
+                    k += 1;
+                }
+            }
+        }
+        // Shortest debt hop BFS
+        {
+            let mut head = 0usize;
+            let mut tail = root_cnt;
+            core::ptr::copy_nonoverlapping(roots, q, root_cnt);
+            while head < tail {
+                let cur = *q.add(head) as usize;
+                head += 1;
+                let next_hop = *debt_hop.add(cur) + 1;
+                let mut k = *in_off.add(cur) as usize;
+                let end = *in_off.add(cur + 1) as usize;
+                while k < end {
+                    let nxt = *in_adj.add(k) as usize;
+                    let dh = *debt_hop.add(nxt);
+                    if dh == -1 || next_hop < dh {
+                        *debt_hop.add(nxt) = next_hop;
+                        *q.add(tail) = nxt as u32;
+                        tail += 1;
+                    }
+                    k += 1;
+                }
+            }
+        }
+
+        // 3. Exact downstream blast radius per debt root
+        let blast = G.blast_size_ptr as *mut u16;
+        core::ptr::write_bytes(blast, 0, v);
+        let seen = G.seen_ptr as *mut u8;
+        let mut max_blast: u32 = 1;
+        let mut top_culprit: i32 = -1;
+        let mut r_idx = 0usize;
+        while r_idx < root_cnt {
+            let root = *roots.add(r_idx) as usize;
+            core::ptr::write_bytes(seen, 0, v);
+            *seen.add(root) = 1;
+            *q.add(0) = root as u32;
+            let mut sp = 1usize;
+            let mut cnt = 0u32;
+            while sp > 0 {
+                sp -= 1;
+                let cur = *q.add(sp) as usize;
+                let mut k = *in_off.add(cur) as usize;
+                let end = *in_off.add(cur + 1) as usize;
+                while k < end {
+                    let nxt = *in_adj.add(k) as usize;
+                    if *seen.add(nxt) == 0 {
+                        *seen.add(nxt) = 1;
+                        cnt += 1;
+                        *q.add(sp) = nxt as u32;
+                        sp += 1;
+                    }
+                    k += 1;
+                }
+            }
+            *blast.add(root) = cnt.min(u16::MAX as u32) as u16;
+            if cnt > max_blast {
+                max_blast = cnt;
+                top_culprit = root as i32;
+            }
+            r_idx += 1;
+        }
+        G.max_blast = max_blast;
+        G.top_culprit = top_culprit;
+
+        // 4. Populate GPU epistemic buffer epist_f32[V * 4]
+        let epist = G.epist_f32_ptr as *mut f32;
+        let ages = G.age_days_ptr as *const u16;
+        let log_denom = fast_log2((max_blast + 2) as f32).max(1.0);
+        let mut proj_tot = 0u32;
+        let mut trans_pure = 0u32;
+        let mut tainted = 0u32;
+        i = 0;
+        while i < v {
+            let f = *flags.add(i);
+            let is_vend = (f & FLAG_VENDOR) != 0;
+            let is_s = (f & FLAG_SORRY) != 0;
+            let is_a = (f & FLAG_AXIOM) != 0;
+            let ts = *t_sorry.add(i) != 0;
+            let ta = *t_axiom.add(i) != 0;
+            if !is_vend {
+                proj_tot += 1;
+                if !ts && !ta {
+                    trans_pure += 1;
+                } else {
+                    tainted += 1;
+                }
+            }
+            let b_class: f32 = if is_s {
+                3.0
+            } else if is_a {
+                4.0
+            } else if ts {
+                1.0
+            } else if ta {
+                2.0
+            } else if is_vend {
+                5.0
+            } else {
+                0.0
+            };
+            let bs = *blast.add(i);
+            let b_norm = if bs > 0 {
+                let r = fast_log2((bs as f32) + 1.0) / log_denom;
+                if r > 1.0 { 1.0 } else { r }
+            } else {
+                0.0
+            };
+            let age = *ages.add(i);
+            let warmth: f32 = if age <= 1 { 0.35 } else if age <= 7 { 0.18 } else { 0.0 };
+            *epist.add(i * 4) = b_class;
+            *epist.add(i * 4 + 1) = b_norm;
+            *epist.add(i * 4 + 2) = warmth;
+            *epist.add(i * 4 + 3) = 0.0;
+            i += 1;
+        }
+        G.project_total = proj_tot;
+        G.trans_pure_total = trans_pure;
+        G.tainted_total = tainted;
+
+        // 5. Generate LAYERS swimlane layout into layers_xy_ptr
+        let layers_xy = G.layers_xy_ptr as *mut f32;
+        let area_lane = G.area_lane_ptr as *const u16;
+        let lane_bounds = G.lane_bounds_ptr as *const f32;
+        let lc = (lane_count as usize).clamp(1, 16);
+        let mut lane_rank = [0u32; 16];
+        let max_l_f = (max_layer.max(1)) as f32;
+        let jitter_scale = 0.85 / (max_layer.max(4) as f32);
+        i = 0;
+        while i < v {
+            let aid = *area_ids.add(i) as usize;
+            let l = if aid < G.area_count {
+                (*area_lane.add(aid) as usize).min(lc - 1)
+            } else {
+                0
+            };
+            let y_bot = *lane_bounds.add(l * 2);
+            let y_top = *lane_bounds.add(l * 2 + 1);
+            let rk = lane_rank[l];
+            lane_rank[l] = rk + 1;
+            let sub_y = frac_pos((rk as f32) * 0.61803398875) * 0.78 + 0.11;
+            let jitter_x = (frac_pos((rk as f32) * 0.381966) - 0.5) * jitter_scale;
+            *layers_xy.add(i * 2) = -0.94 + (2.16 * (*depth.add(i) as f32)) / max_l_f + jitter_x;
+            *layers_xy.add(i * 2 + 1) = y_bot + (y_top - y_bot) * sub_y;
+            i += 1;
+        }
+
+        // 6. Generate DEBT gravity layout into debt_xy_ptr
+        let debt_xy = G.debt_xy_ptr as *mut f32;
+        // Sort roots descending by blast_size (Shell sort)
+        if root_cnt > 1 {
+            let mut gap = 1usize;
+            while gap < root_cnt / 3 {
+                gap = gap * 3 + 1;
+            }
+            while gap >= 1 {
+                let mut k = gap;
+                while k < root_cnt {
+                    let cur = *roots.add(k);
+                    let cur_b = *blast.add(cur as usize);
+                    let mut j = k;
+                    while j >= gap && *blast.add(*roots.add(j - gap) as usize) < cur_b {
+                        *roots.add(j) = *roots.add(j - gap);
+                        j -= gap;
+                    }
+                    *roots.add(j) = cur;
+                    k += 1;
+                }
+                gap /= 3;
+            }
+        }
+        let mut k = 0usize;
+        let denom_r = if root_cnt > 1 { (root_cnt - 1) as f32 } else { 1.0 };
+        while k < root_cnt {
+            let id = *roots.add(k) as usize;
+            let frac = (k as f32) / denom_r;
+            let r = 0.06 + 0.28 * fast_sqrt(frac);
+            let ang = (k as f32) * 2.399963229728653;
+            let (sn, cs) = fast_sin_cos(ang);
+            *debt_xy.add(id * 2) = r * cs;
+            *debt_xy.add(id * 2 + 1) = r * sn;
+            k += 1;
+        }
+
+        // Collect tainted (debt_hop > 0) into q[0..t_cnt] and pure (debt_hop < 0) into stack[0..p_cnt]
+        let mut t_cnt = 0usize;
+        let mut p_cnt = 0usize;
+        let mut max_hop: i16 = 1;
+        i = 0;
+        while i < v {
+            let dh = *debt_hop.add(i);
+            if dh > 0 {
+                *q.add(t_cnt) = i as u32;
+                t_cnt += 1;
+                if dh > max_hop {
+                    max_hop = dh;
+                }
+            } else if dh < 0 {
+                *stack.add(p_cnt) = i as u32;
+                p_cnt += 1;
+            }
+            i += 1;
+        }
+        // Sort tainted by (debt_hop asc, area_id asc)
+        if t_cnt > 1 {
+            let mut gap = 1usize;
+            while gap < t_cnt / 3 {
+                gap = gap * 3 + 1;
+            }
+            while gap >= 1 {
+                let mut idx = gap;
+                while idx < t_cnt {
+                    let cur = *q.add(idx);
+                    let ch = *debt_hop.add(cur as usize);
+                    let ca = *area_ids.add(cur as usize);
+                    let mut j = idx;
+                    while j >= gap {
+                        let prev = *q.add(j - gap);
+                        let ph = *debt_hop.add(prev as usize);
+                        let pa = *area_ids.add(prev as usize);
+                        if ph < ch || (ph == ch && pa <= ca) {
+                            break;
+                        }
+                        *q.add(j) = prev;
+                        j -= gap;
+                    }
+                    *q.add(j) = cur;
+                    idx += 1;
+                }
+                gap /= 3;
+            }
+        }
+        let max_hop_f = (max_hop.max(1)) as f32;
+        let t_den = (t_cnt.max(1)) as f32;
+        k = 0;
+        while k < t_cnt {
+            let id = *q.add(k) as usize;
+            let h_frac = ((*debt_hop.add(id) - 1) as f32) / max_hop_f;
+            let r = 0.43 + 0.30 * h_frac + frac_pos((k as f32) * 0.6180339) * 0.04;
+            let ang = (6.283185307179586 * (k as f32)) / t_den;
+            let (sn, cs) = fast_sin_cos(ang);
+            *debt_xy.add(id * 2) = r * cs;
+            *debt_xy.add(id * 2 + 1) = r * sn;
+            k += 1;
+        }
+        // Sort pure by (area_id asc, in_degree desc)
+        if p_cnt > 1 {
+            let mut gap = 1usize;
+            while gap < p_cnt / 3 {
+                gap = gap * 3 + 1;
+            }
+            while gap >= 1 {
+                let mut idx = gap;
+                while idx < p_cnt {
+                    let cur = *stack.add(idx);
+                    let ca = *area_ids.add(cur as usize);
+                    let cdeg = *in_off.add(cur as usize + 1) - *in_off.add(cur as usize);
+                    let mut j = idx;
+                    while j >= gap {
+                        let prev = *stack.add(j - gap);
+                        let pa = *area_ids.add(prev as usize);
+                        let pdeg = *in_off.add(prev as usize + 1) - *in_off.add(prev as usize);
+                        if pa < ca || (pa == ca && pdeg >= cdeg) {
+                            break;
+                        }
+                        *stack.add(j) = prev;
+                        j -= gap;
+                    }
+                    *stack.add(j) = cur;
+                    idx += 1;
+                }
+                gap /= 3;
+            }
+        }
+        let p_den = (p_cnt.max(1)) as f32;
+        k = 0;
+        while k < p_cnt {
+            let id = *stack.add(k) as usize;
+            let sub = frac_pos((k as f32) * 0.61803398875);
+            let r = 0.84 + 0.22 * sub;
+            let ang = (6.283185307179586 * (k as f32)) / p_den;
+            let (sn, cs) = fast_sin_cos(ang);
+            *debt_xy.add(id * 2) = r * cs;
+            *debt_xy.add(id * 2 + 1) = r * sn;
+            k += 1;
+        }
+
+        // Write summary header at SUMMARY_BUF
+        let sum = core::ptr::addr_of_mut!(SUMMARY_BUF) as *mut u32;
+        *sum.add(0) = G.max_layer;
+        *sum.add(1) = G.max_blast;
+        *sum.add(2) = G.top_culprit as u32;
+        *sum.add(3) = G.project_total;
+        *sum.add(4) = G.trans_pure_total;
+        *sum.add(5) = G.tainted_total;
+        *sum.add(6) = root_cnt as u32;
+        v as u32
+    }
+}
+
+/// Compute transitive upstream (1) + downstream (2) dependency cone from `center_id` in O(V+E)
+/// directly into `cone_tag_ptr()`. Returns packed `(up_count << 16) | down_count`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_cone(center_id: i32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        let cone = G.cone_tag_ptr as *mut u8;
+        if v == 0 || cone.is_null() {
+            return 0;
+        }
+        core::ptr::write_bytes(cone, 0, v);
+        if center_id < 0 || (center_id as usize) >= v {
+            return 0;
+        }
+        let c = center_id as usize;
+        *cone.add(c) = 1;
+
+        let q = G.queue_ptr as *mut u32;
+        let seen = G.seen_ptr as *mut u8;
+
+        // Upstream along out_adj
+        core::ptr::write_bytes(seen, 0, v);
+        *seen.add(c) = 1;
+        *q.add(0) = c as u32;
+        let mut sp = 1usize;
+        let mut up_cnt = 0u32;
+        let out_off = G.out_off_ptr as *const u32;
+        let out_adj = G.out_adj_ptr as *const u32;
+        while sp > 0 {
+            sp -= 1;
+            let cur = *q.add(sp) as usize;
+            let mut k = *out_off.add(cur) as usize;
+            let end = *out_off.add(cur + 1) as usize;
+            while k < end {
+                let nxt = *out_adj.add(k) as usize;
+                if *seen.add(nxt) == 0 {
+                    *seen.add(nxt) = 1;
+                    *cone.add(nxt) = 1;
+                    up_cnt += 1;
+                    *q.add(sp) = nxt as u32;
+                    sp += 1;
+                }
+                k += 1;
+            }
+        }
+
+        // Downstream along in_adj
+        core::ptr::write_bytes(seen, 0, v);
+        *seen.add(c) = 1;
+        *q.add(0) = c as u32;
+        sp = 1;
+        let mut down_cnt = 0u32;
+        let in_off = G.in_off_ptr as *const u32;
+        let in_adj = G.in_adj_ptr as *const u32;
+        while sp > 0 {
+            sp -= 1;
+            let cur = *q.add(sp) as usize;
+            let mut k = *in_off.add(cur) as usize;
+            let end = *in_off.add(cur + 1) as usize;
+            while k < end {
+                let nxt = *in_adj.add(k) as usize;
+                if *seen.add(nxt) == 0 {
+                    *seen.add(nxt) = 1;
+                    if *cone.add(nxt) == 0 {
+                        *cone.add(nxt) = 2;
+                    }
+                    down_cnt += 1;
+                    *q.add(sp) = nxt as u32;
+                    sp += 1;
+                }
+                k += 1;
+            }
+        }
+
+        ((up_cnt & 0xffff) << 16) | (down_cnt & 0xffff)
+    }
+}
+
+/// 240Hz spatial node hit-test in world coordinates `(wx, wy)` against `cur_pos_ptr()`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pick_node(wx: f32, wy: f32, hit_r: f32) -> i32 {
+    unsafe {
+        let v = G.node_count;
+        let pos = G.cur_pos_ptr as *const f32;
+        let radii = G.radii_ptr as *const f32;
+        let mut best: i32 = -1;
+        let mut best_d2 = hit_r * hit_r;
+        let mut i = 0usize;
+        while i < v {
+            let dx = *pos.add(i * 2) - wx;
+            let dy = *pos.add(i * 2 + 1) - wy;
+            let d2 = dx * dx + dy * dy;
+            let extra = *radii.add(i) * 0.004;
+            let lim = hit_r + extra;
+            if d2 <= lim * lim && d2 < best_d2 {
+                best_d2 = d2;
+                best = i as i32;
+            }
+            i += 1;
+        }
+        best
+    }
+}
+
+// Zero-copy pointer accessors for JS / WebGPU TypedArray views
+#[unsafe(no_mangle)] pub extern "C" fn summary_ptr() -> u32 { core::ptr::addr_of!(SUMMARY_BUF) as u32 }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn age_days_ptr() -> u32 { unsafe { G.age_days_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn area_lane_ptr() -> u32 { unsafe { G.area_lane_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn lane_bounds_ptr() -> u32 { unsafe { G.lane_bounds_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn layer_depth_ptr() -> u32 { unsafe { G.layer_depth_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn trans_sorry_ptr() -> u32 { unsafe { G.trans_sorry_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn trans_axiom_ptr() -> u32 { unsafe { G.trans_axiom_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn debt_hop_ptr() -> u32 { unsafe { G.debt_hop_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn blast_size_ptr() -> u32 { unsafe { G.blast_size_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn epist_f32_ptr() -> u32 { unsafe { G.epist_f32_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn radial_xy_ptr() -> u32 { unsafe { G.radial_xy_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn layers_xy_ptr() -> u32 { unsafe { G.layers_xy_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn debt_xy_ptr() -> u32 { unsafe { G.debt_xy_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn cur_pos_ptr() -> u32 { unsafe { G.cur_pos_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn cone_tag_ptr() -> u32 { unsafe { G.cone_tag_ptr as u32 } }

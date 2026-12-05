@@ -1,6 +1,6 @@
 # PhysProof Live (https://physproof.thisness.us/)
 
-Pure single-URL bare-metal WebAssembly observatory, live Google Colab compiler telemetry dashboard, in-browser Lean 4 independent kernel verifier, WebGPU dependency DAG blueprinter, and verified RISC-V `rv64gc` emulator for `mischa-thisness/PhysProof` and `mischa-thisness/lean-os`.
+Pure single-URL bare-metal WebAssembly observatory (6 Rust→Wasm cores, zero frameworks, zero `wasm-bindgen`), forever append-only live thought-trace & Lean build feeds, full-history telemetry archive, in-browser Lean 4 independent kernel verifier, WebGPU dependency DAG blueprinter, and verified RISC-V `rv64gc` emulator for `mischa-thisness/PhysProof` and `mischa-thisness/lean-os`.
 
 ## Primary Sources
 - Lean 4 Corpus (CC0-1.0): https://github.com/mischa-thisness/PhysProof
@@ -8,11 +8,14 @@ Pure single-URL bare-metal WebAssembly observatory, live Google Colab compiler t
 - Verified RISC-V Firmware & OS Track (MIT): https://github.com/mischa-thisness/lean-os
 
 ## Single-URL Architecture (`https://physproof.thisness.us/`)
-- `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `GRAPH` | `LIVE` | `TELEMETRY` | `RISC-V` + `VERIFY KERNEL` drawer, zero page reloads, strict no-`unsafe-inline` CSP) with live R2 metadata, latest build rig telemetry, and inlined `1,665 B` Rust `#![no_std]` SIMD128 Wasm kernel baked into the initial response
-- `GET /` (`Upgrade: websocket`) — Multiplexed root WebSocket (`?ch=live&room=main` for PhysProof Lean source + Colab telemetry; `?ch=live&room=lean-os` for Lean OS RV64GC firmware + `bv_decide` + QEMU live feed in parallel; `?ch=telemetry` for TelemetryHub DO live viewports & Cloudflare analytics)
-- `GET /physproof.bin` — Zero-copy `PPL2` packed binary module index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
-- `GET /graph.bin` — GPU-aligned `PPLG` import dependency DAG (`1,422` nodes, `3,125` directed internal edges) for the lazy WebGPU/WebGL2 blueprinter
+- `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `GRAPH` | `LIVE` | `TELEMETRY` | `RISC-V` + `VERIFY KERNEL` drawer, zero page reloads, strict no-`unsafe-inline` CSP) with live R2 metadata, latest build rig telemetry, and inlined `2,714 B` (`1,277 B` Brotli-11) Rust `#![no_std]` SIMD128 `PPL3` Wasm kernel baked into the initial response
+- `GET /?log=live|telemetry|sessions|builds|archive[&format=ndjson]` — Forever append-only log cursor pagination and full streaming NDJSON downloads from event #1 (backed by DO SQLite + immutable R2 CRC32 chunks validated in `edge.wasm`)
+- `GET /` (`Upgrade: websocket`) — Multiplexed root WebSocket (`?ch=live&room=main`, `?ch=live&room=lean-os`, `?ch=telemetry`)
+- `GET /physproof.bin` — Zero-copy `PPL3` 32-byte aligned binary module index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
+- `GET /graph.bin` + `/graph.wasm` — GPU-aligned `PPLG` import dependency DAG + `#![no_std]` Rust Wasm analytics/layout/hit-test core (`10.4 KB` raw / `3.4 KB` Br-11) driving WebGPU/WebGL2
+- `GET /log.wasm` — `#![no_std]` growable SIMD128 forever log & telemetry search/quantile/sparkline engine (`6.3 KB` raw / `2.6 KB` Br-11)
+- `GET /plain.json` & `GET /tags.json` — Lazy `/- PLAIN` human explanations + permanent `PP-XXXX` citations
 - `GET /proofs.json` & `GET /proof-<key>.ndjson.gz` — Curated `lean4export v3.1.0` proof closures verified client-side in a Web Worker by upstream Rust `nanoda_lib v0.4.33` (`/kernel.wasm`, `140.6 KB` Brotli-11)
-- `GET /lean-os.json` & `/riscv.wasm` — Byte-identical `lean-os` baseline & `bv_decide`-superoptimized RV64GC ROMs executed client-side in `#![no_std]` Rust Wasm (`8,734 B` raw / `2,538 B` Brotli-11)
-- `POST /` — Passive browser/viewport/GPU telemetry (`Workers Analytics Engine`), live trace & Colab build ingest (`X-PhysProof-Op: ingest`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event` -> `repository_dispatch`)
-- `PUT /` — Bearer-authenticated R2 publisher (`X-PhysProof-File`)
+- `GET /lean-os.json` & `/riscv.wasm` — Byte-identical `lean-os` Stage-1/2/3 RV64GC ROMs executed + disassembled client-side in `#![no_std]` Rust Wasm (`28.9 KB` raw / `6.4 KB` Br-11)
+- `POST /` — Passive browser/viewport/GPU telemetry (`Workers Analytics Engine` + forever `TelemetryHub` DO + R2 archive), live trace & Colab build ingest (`X-PhysProof-Op: ingest`), day-1 backfill (`telemetry-backfill`), archive seal (`archive-flush`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event` -> `repository_dispatch`)
+- `PUT /` — Bearer-authenticated R2 publisher (`X-PhysProof-File`) with bare-metal `edge.wasm` (`1,464 B` raw / `834 B` Br-11) binary validation & CRC32 tagging

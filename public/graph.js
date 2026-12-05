@@ -527,12 +527,15 @@ export async function mountGraphBlueprinter({
   onOpenInIndex,
   onOpenLiveFeed,
 }) {
-  const [res, tagsDoc] = await Promise.all([
+  const [res, tagsDoc, graphWasmBuf] = await Promise.all([
     fetch('/graph.bin').then((r) => (r.ok ? r : fetch('/data/graph.bin'))),
     fetch('/tags.json')
       .then((r) => (r.ok ? r : fetch('/data/tags.json')))
       .then((r) => (r.ok ? r.json() : { tags: [] }))
       .catch(() => ({ tags: [] })),
+    fetch('/graph.wasm')
+      .then((r) => (r.ok ? r.arrayBuffer() : null))
+      .catch(() => null),
   ]);
 
   const bin = await res.arrayBuffer();
@@ -545,6 +548,21 @@ export async function mountGraphBlueprinter({
   const areaCount = dv.getUint32(16, true);
   const nodesOff = dv.getUint32(20, true);
   const edgesOff = dv.getUint32(24, true);
+
+  let graphWasm = null;
+  if (graphWasmBuf) {
+    try {
+      const { instance } = await WebAssembly.instantiate(graphWasmBuf);
+      const ge = instance.exports;
+      const pPtr = ge.alloc_pplg(bin.byteLength);
+      if (pPtr) {
+        new Uint8Array(ge.memory.buffer, pPtr, bin.byteLength).set(new Uint8Array(bin));
+        if (ge.load_pplg(bin.byteLength) === nodeCount) {
+          graphWasm = ge;
+        }
+      }
+    } catch (_) {}
+  }
 
   const nodeF32 = new Float32Array(bin, nodesOff, nodeCount * 4);
   const nodeU32 = new Uint32Array(bin, nodesOff, nodeCount * 4);
@@ -615,126 +633,168 @@ export async function mountGraphBlueprinter({
   }
 
   // =========================================================================
-  // O(V+E) Graph Analytics: Topological Depth + Transitive Epistemic Closure
+  // O(V+E) Graph Analytics + Layouts via Bare-Metal #![no_std] `graph.wasm`
   // =========================================================================
-  const layerDepth = new Int32Array(nodeCount).fill(-1);
-  const visiting = new Uint8Array(nodeCount);
-  function computeDepth(u) {
-    if (layerDepth[u] >= 0) return layerDepth[u];
-    if (visiting[u]) return 0;
-    visiting[u] = 1;
-    let best = 0;
-    for (const dep of outAdj[u]) {
-      const d = computeDepth(dep) + 1;
-      if (d > best) best = d;
+  const topLanes = [];
+  const sortedAreas = (meta?.areas || []).slice().sort((a, b) => b.count - a.count);
+  const areaToLane = new Map();
+  const MAX_LANES = 8;
+  for (let k = 0; k < sortedAreas.length; k++) {
+    const laneIdx = Math.min(k, MAX_LANES);
+    areaToLane.set(sortedAreas[k].id, laneIdx);
+    if (k < MAX_LANES) {
+      topLanes.push({ name: sortedAreas[k].name.replace('vendor/', '').toUpperCase(), count: sortedAreas[k].count });
+    } else {
+      if (!topLanes[MAX_LANES]) topLanes.push({ name: 'OTHER', count: 0 });
+      topLanes[MAX_LANES].count += sortedAreas[k].count;
     }
-    visiting[u] = 0;
-    layerDepth[u] = best;
-    return best;
   }
+  const totalW = topLanes.reduce((s, l) => s + Math.max(24, l.count), 0) || 1;
+  let yCursor = 0.92;
+  const laneBounds = [];
+  const laneGuides = [];
+  for (let l = 0; l < topLanes.length; l++) {
+    const h = (1.84 * Math.max(24, topLanes[l].count)) / totalW;
+    const yTop = yCursor;
+    const yBot = yCursor - h;
+    laneBounds.push({ yTop, yBot, yMid: (yTop + yBot) * 0.5 });
+    laneGuides.push({ name: topLanes[l].name, count: topLanes[l].count, yTop, yBot, yMid: (yTop + yBot) * 0.5 });
+    yCursor = yBot;
+  }
+
+  let layerDepth;
+  let transSorry;
+  let transAxiom;
+  let debtHop;
+  let blastSize;
+  let epistF32;
+  let radialXY;
+  let layersXY;
+  let debtXY;
   let maxLayer = 1;
-  for (let i = 0; i < nodeCount; i++) {
-    const d = computeDepth(i);
-    if (d > maxLayer) maxLayer = d;
-  }
-
-  // Transitive sorry & custom-axiom infection along inAdj (dependents)
-  const transSorry = new Uint8Array(nodeCount);
-  const transAxiom = new Uint8Array(nodeCount);
-  const debtHop = new Int16Array(nodeCount).fill(-1);
-  const sorryRoots = [];
-  const axiomRoots = [];
-  const debtRoots = [];
-
-  for (let i = 0; i < nodeCount; i++) {
-    const isS = (nodeFlags[i] & FLAG_SORRY) !== 0;
-    const isA = (nodeFlags[i] & FLAG_AXIOM) !== 0;
-    if (isS) { transSorry[i] = 1; sorryRoots.push(i); }
-    if (isA) { transAxiom[i] = 1; axiomRoots.push(i); }
-    if (isS || isA) { debtHop[i] = 0; debtRoots.push(i); }
-  }
-
-  function propagateFlag(seeds, targetArr) {
-    const q = seeds.slice();
-    for (let qi = 0; qi < q.length; qi++) {
-      const cur = q[qi];
-      for (const nxt of inAdj[cur]) {
-        if (!targetArr[nxt]) {
-          targetArr[nxt] = 1;
-          q.push(nxt);
-        }
-      }
-    }
-  }
-  propagateFlag(sorryRoots, transSorry);
-  propagateFlag(axiomRoots, transAxiom);
-
-  // Shortest hop distance from any debt root
-  {
-    const q = debtRoots.slice();
-    for (let qi = 0; qi < q.length; qi++) {
-      const cur = q[qi];
-      const nextHop = debtHop[cur] + 1;
-      for (const nxt of inAdj[cur]) {
-        if (debtHop[nxt] === -1 || nextHop < debtHop[nxt]) {
-          debtHop[nxt] = nextHop;
-          q.push(nxt);
-        }
-      }
-    }
-  }
-
-  // Exact downstream blast radius for each debt root
-  const blastSize = new Uint16Array(nodeCount);
   let maxBlast = 1;
   let topCulpritId = -1;
-  for (const root of debtRoots) {
-    const seen = new Uint8Array(nodeCount);
-    seen[root] = 1;
-    const stack = [root];
-    let cnt = 0;
-    while (stack.length) {
-      const cur = stack.pop();
-      for (const nxt of inAdj[cur]) {
-        if (!seen[nxt]) {
-          seen[nxt] = 1;
-          cnt++;
-          stack.push(nxt);
-        }
-      }
-    }
-    blastSize[root] = cnt;
-    if (cnt > maxBlast) {
-      maxBlast = cnt;
-      topCulpritId = root;
-    }
-  }
-
   let projectTotal = 0;
   let transPureTotal = 0;
   let taintedTotal = 0;
-  const epistF32 = new Float32Array(nodeCount * 4);
-  for (let i = 0; i < nodeCount; i++) {
-    const isVend = (nodeFlags[i] & FLAG_VENDOR) !== 0;
-    const isS = (nodeFlags[i] & FLAG_SORRY) !== 0;
-    const isA = (nodeFlags[i] & FLAG_AXIOM) !== 0;
-    if (!isVend) {
-      projectTotal++;
-      if (!transSorry[i] && !transAxiom[i]) transPureTotal++;
-      else taintedTotal++;
+
+  if (graphWasm) {
+    const agesU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.age_days_ptr(), nodeCount);
+    for (let i = 0; i < nodeCount; i++) {
+      const a = rows[i]?.ageStr === '0d' ? 0 : rows[i]?.ageStr?.endsWith('d') ? parseInt(rows[i].ageStr, 10) : 90;
+      agesU16[i] = Number.isFinite(a) ? Math.min(65535, Math.max(0, a)) : 90;
     }
-    let bClass = 0; // 0=transPure, 1=transSorry, 2=transAxiom, 3=rootSorry, 4=rootAxiom, 5=vendor
-    if (isS) bClass = 3;
-    else if (isA) bClass = 4;
-    else if (transSorry[i]) bClass = 1;
-    else if (transAxiom[i]) bClass = 2;
-    else if (isVend) bClass = 5;
-    epistF32[i * 4] = bClass;
-    epistF32[i * 4 + 1] = blastSize[i] > 0 ? Math.min(1, Math.log2(blastSize[i] + 1) / Math.log2(maxBlast + 2)) : 0;
-    // Slight baseline warmth for recently modified modules
-    const ageDays = rows[i]?.ageStr === '0d' ? 0 : rows[i]?.ageStr?.endsWith('d') ? parseInt(rows[i].ageStr, 10) : 90;
-    epistF32[i * 4 + 2] = ageDays <= 1 ? 0.35 : ageDays <= 7 ? 0.18 : 0.0;
-    epistF32[i * 4 + 3] = 0;
+    const alU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.area_lane_ptr(), Math.max(areaCount, 1));
+    for (let a = 0; a < areaCount; a++) alU16[a] = areaToLane.get(a) ?? 0;
+    const lbF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.lane_bounds_ptr(), 32);
+    for (let l = 0; l < laneBounds.length && l < 16; l++) {
+      lbF32[l * 2] = laneBounds[l].yBot;
+      lbF32[l * 2 + 1] = laneBounds[l].yTop;
+    }
+    graphWasm.analyze_and_layout(Math.max(1, laneBounds.length));
+    const sumU32 = new Uint32Array(graphWasm.memory.buffer, graphWasm.summary_ptr(), 8);
+    maxLayer = sumU32[0] || 1;
+    maxBlast = sumU32[1] || 1;
+    topCulpritId = sumU32[2] | 0;
+    projectTotal = sumU32[3];
+    transPureTotal = sumU32[4];
+    taintedTotal = sumU32[5];
+
+    layerDepth = new Int32Array(graphWasm.memory.buffer, graphWasm.layer_depth_ptr(), nodeCount);
+    transSorry = new Uint8Array(graphWasm.memory.buffer, graphWasm.trans_sorry_ptr(), nodeCount);
+    transAxiom = new Uint8Array(graphWasm.memory.buffer, graphWasm.trans_axiom_ptr(), nodeCount);
+    debtHop = new Int16Array(graphWasm.memory.buffer, graphWasm.debt_hop_ptr(), nodeCount);
+    blastSize = new Uint16Array(graphWasm.memory.buffer, graphWasm.blast_size_ptr(), nodeCount);
+    epistF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.epist_f32_ptr(), nodeCount * 4);
+    radialXY = new Float32Array(graphWasm.memory.buffer, graphWasm.radial_xy_ptr(), nodeCount * 2);
+    layersXY = new Float32Array(graphWasm.memory.buffer, graphWasm.layers_xy_ptr(), nodeCount * 2);
+    debtXY = new Float32Array(graphWasm.memory.buffer, graphWasm.debt_xy_ptr(), nodeCount * 2);
+  } else {
+    layerDepth = new Int32Array(nodeCount).fill(-1);
+    const visiting = new Uint8Array(nodeCount);
+    const computeDepth = (u) => {
+      if (layerDepth[u] >= 0) return layerDepth[u];
+      if (visiting[u]) return 0;
+      visiting[u] = 1;
+      let best = 0;
+      for (const dep of outAdj[u]) {
+        const d = computeDepth(dep) + 1;
+        if (d > best) best = d;
+      }
+      visiting[u] = 0;
+      layerDepth[u] = best;
+      return best;
+    };
+    for (let i = 0; i < nodeCount; i++) {
+      const d = computeDepth(i);
+      if (d > maxLayer) maxLayer = d;
+    }
+    transSorry = new Uint8Array(nodeCount);
+    transAxiom = new Uint8Array(nodeCount);
+    debtHop = new Int16Array(nodeCount).fill(-1);
+    blastSize = new Uint16Array(nodeCount);
+    const sorryRoots = [];
+    const axiomRoots = [];
+    const debtRoots = [];
+    for (let i = 0; i < nodeCount; i++) {
+      const isS = (nodeFlags[i] & FLAG_SORRY) !== 0;
+      const isA = (nodeFlags[i] & FLAG_AXIOM) !== 0;
+      if (isS) { transSorry[i] = 1; sorryRoots.push(i); }
+      if (isA) { transAxiom[i] = 1; axiomRoots.push(i); }
+      if (isS || isA) { debtHop[i] = 0; debtRoots.push(i); }
+    }
+    const propagateFlag = (seeds, targetArr) => {
+      const q = seeds.slice();
+      for (let qi = 0; qi < q.length; qi++) {
+        for (const nxt of inAdj[q[qi]]) {
+          if (!targetArr[nxt]) { targetArr[nxt] = 1; q.push(nxt); }
+        }
+      }
+    };
+    propagateFlag(sorryRoots, transSorry);
+    propagateFlag(axiomRoots, transAxiom);
+    {
+      const q = debtRoots.slice();
+      for (let qi = 0; qi < q.length; qi++) {
+        const nextHop = debtHop[q[qi]] + 1;
+        for (const nxt of inAdj[q[qi]]) {
+          if (debtHop[nxt] === -1 || nextHop < debtHop[nxt]) { debtHop[nxt] = nextHop; q.push(nxt); }
+        }
+      }
+    }
+    for (const root of debtRoots) {
+      const seen = new Uint8Array(nodeCount);
+      seen[root] = 1;
+      const stack = [root];
+      let cnt = 0;
+      while (stack.length) {
+        const cur = stack.pop();
+        for (const nxt of inAdj[cur]) {
+          if (!seen[nxt]) { seen[nxt] = 1; cnt++; stack.push(nxt); }
+        }
+      }
+      blastSize[root] = cnt;
+      if (cnt > maxBlast) { maxBlast = cnt; topCulpritId = root; }
+    }
+    epistF32 = new Float32Array(nodeCount * 4);
+    for (let i = 0; i < nodeCount; i++) {
+      const isVend = (nodeFlags[i] & FLAG_VENDOR) !== 0;
+      const isS = (nodeFlags[i] & FLAG_SORRY) !== 0;
+      const isA = (nodeFlags[i] & FLAG_AXIOM) !== 0;
+      if (!isVend) {
+        projectTotal++;
+        if (!transSorry[i] && !transAxiom[i]) transPureTotal++;
+        else taintedTotal++;
+      }
+      epistF32[i * 4] = isS ? 3 : isA ? 4 : transSorry[i] ? 1 : transAxiom[i] ? 2 : isVend ? 5 : 0;
+      epistF32[i * 4 + 1] = blastSize[i] > 0 ? Math.min(1, Math.log2(blastSize[i] + 1) / Math.log2(maxBlast + 2)) : 0;
+      const ageDays = rows[i]?.ageStr === '0d' ? 0 : rows[i]?.ageStr?.endsWith('d') ? parseInt(rows[i].ageStr, 10) : 90;
+      epistF32[i * 4 + 2] = ageDays <= 1 ? 0.35 : ageDays <= 7 ? 0.18 : 0.0;
+    }
+    radialXY = new Float32Array(nodeCount * 2);
+    for (let i = 0; i < nodeCount; i++) { radialXY[i * 2] = nodeF32[i * 4]; radialXY[i * 2 + 1] = nodeF32[i * 4 + 1]; }
+    layersXY = new Float32Array(radialXY);
+    debtXY = new Float32Array(radialXY);
   }
 
   // Update corner Mini-HUD structural KPIs
@@ -752,15 +812,6 @@ export async function mountGraphBlueprinter({
     hudPillarsEl.textContent = `${allTags.length} tags · ${kPureTags} pure${nanoSuffix}`;
   }
 
-  // =========================================================================
-  // 3 Morphing Layouts: RADIAL | LAYERS | DEBT
-  // =========================================================================
-  const radialXY = new Float32Array(nodeCount * 2);
-  for (let i = 0; i < nodeCount; i++) {
-    radialXY[i * 2] = nodeF32[i * 4];
-    radialXY[i * 2 + 1] = nodeF32[i * 4 + 1];
-  }
-
   // Sector metadata for RADIAL outer arc labels
   const areaNames = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
   const areaSectorLabels = [];
@@ -772,7 +823,7 @@ export async function mountGraphBlueprinter({
     }
     for (let a = 0; a < buckets.length; a++) {
       const mems = buckets[a];
-      if (mems.length < 8) continue; // Keep radial header crisp (major domains)
+      if (mems.length < 8) continue;
       let sx = 0;
       let sy = 0;
       let maxR = 0.5;
@@ -795,91 +846,10 @@ export async function mountGraphBlueprinter({
     }
   }
 
-  // LAYERS layout (X = topological depth, Y = domain swimlanes)
-  const layersXY = new Float32Array(nodeCount * 2);
-  const laneGuides = [];
-  {
-    const topLanes = [];
-    const sortedAreas = (meta?.areas || []).slice().sort((a, b) => b.count - a.count);
-    const areaToLane = new Map();
-    const MAX_LANES = 8;
-    for (let k = 0; k < sortedAreas.length; k++) {
-      const laneIdx = Math.min(k, MAX_LANES);
-      areaToLane.set(sortedAreas[k].id, laneIdx);
-      if (k < MAX_LANES) {
-        topLanes.push({ name: sortedAreas[k].name.replace('vendor/', '').toUpperCase(), count: sortedAreas[k].count });
-      } else {
-        if (!topLanes[MAX_LANES]) topLanes.push({ name: 'OTHER', count: 0 });
-        topLanes[MAX_LANES].count += sortedAreas[k].count;
-      }
-    }
-    const totalW = topLanes.reduce((s, l) => s + Math.max(24, l.count), 0) || 1;
-    let yCursor = 0.92;
-    const laneBounds = [];
-    for (let l = 0; l < topLanes.length; l++) {
-      const h = (1.84 * Math.max(24, topLanes[l].count)) / totalW;
-      const yTop = yCursor;
-      const yBot = yCursor - h;
-      laneBounds.push({ yTop, yBot, yMid: (yTop + yBot) * 0.5 });
-      laneGuides.push({ name: topLanes[l].name, count: topLanes[l].count, yTop, yBot, yMid: (yTop + yBot) * 0.5 });
-      yCursor = yBot;
-    }
-    const laneRank = new Int32Array(topLanes.length);
-    for (let i = 0; i < nodeCount; i++) {
-      const l = areaToLane.get(areaIds[i]) ?? 0;
-      const b = laneBounds[l] || { yTop: 0.9, yBot: -0.9, yMid: 0 };
-      const rk = laneRank[l]++;
-      const subY = ((rk * 0.61803398875) % 1.0) * 0.78 + 0.11;
-      const jitterX = (((rk * 0.381966) % 1.0) - 0.5) * (0.85 / Math.max(4, maxLayer));
-      layersXY[i * 2] = -0.94 + (2.16 * layerDepth[i]) / Math.max(1, maxLayer) + jitterX;
-      layersXY[i * 2 + 1] = b.yBot + (b.yTop - b.yBot) * subY;
-    }
-  }
-
-  // DEBT gravity layout (Root culprits inner core -> Tainted mid-shell -> 100% Pure sovereign halo)
-  const debtXY = new Float32Array(nodeCount * 2);
-  {
-    const rootsSorted = debtRoots.slice().sort((a, b) => blastSize[b] - blastSize[a]);
-    const taintedList = [];
-    const pureList = [];
-    for (let i = 0; i < nodeCount; i++) {
-      if (debtHop[i] === 0) continue;
-      if (debtHop[i] > 0) taintedList.push(i);
-      else pureList.push(i);
-    }
-    taintedList.sort((a, b) => debtHop[a] - debtHop[b] || areaIds[a] - areaIds[b]);
-    pureList.sort((a, b) => areaIds[a] - areaIds[b] || inAdj[b].length - inAdj[a].length);
-
-    for (let k = 0; k < rootsSorted.length; k++) {
-      const id = rootsSorted[k];
-      const frac = k / Math.max(1, rootsSorted.length - 1);
-      const r = 0.06 + 0.28 * Math.sqrt(frac);
-      const ang = k * 2.399963229728653; // Golden angle spiral
-      debtXY[id * 2] = r * Math.cos(ang);
-      debtXY[id * 2 + 1] = r * Math.sin(ang);
-    }
-    let maxHop = 1;
-    for (const id of taintedList) if (debtHop[id] > maxHop) maxHop = debtHop[id];
-    for (let k = 0; k < taintedList.length; k++) {
-      const id = taintedList[k];
-      const hFrac = (debtHop[id] - 1) / Math.max(1, maxHop);
-      const r = 0.43 + 0.30 * hFrac + ((k * 0.6180339) % 1) * 0.04;
-      const ang = (2 * Math.PI * k) / Math.max(1, taintedList.length);
-      debtXY[id * 2] = r * Math.cos(ang);
-      debtXY[id * 2 + 1] = r * Math.sin(ang);
-    }
-    for (let k = 0; k < pureList.length; k++) {
-      const id = pureList[k];
-      const sub = (k * 0.61803398875) % 1.0;
-      const r = 0.84 + 0.22 * sub;
-      const ang = (2 * Math.PI * k) / Math.max(1, pureList.length);
-      debtXY[id * 2] = r * Math.cos(ang);
-      debtXY[id * 2 + 1] = r * Math.sin(ang);
-    }
-  }
-
   const layouts = [radialXY, layersXY, debtXY];
-  const curPos = new Float32Array(radialXY);
+  const curPos = graphWasm
+    ? new Float32Array(graphWasm.memory.buffer, graphWasm.cur_pos_ptr(), nodeCount * 2)
+    : new Float32Array(radialXY);
   let targetPos = radialXY;
 
   // Per-node live/selection/heat state: [coneTag, livePulse, flagsBits(focus|match|pillar), heatTrail]
@@ -1052,6 +1022,14 @@ export async function mountGraphBlueprinter({
   }
 
   function computeCone(centerId) {
+    if (graphWasm) {
+      const packed = graphWasm.compute_cone(centerId);
+      const tags = new Uint8Array(graphWasm.memory.buffer, graphWasm.cone_tag_ptr(), nodeCount);
+      for (let i = 0; i < nodeCount; i++) stateF32[i * 4] = tags[i];
+      refreshFlagBits();
+      rebuildParticles();
+      return { up: (packed >>> 16) & 0xffff, down: packed & 0xffff };
+    }
     for (let i = 0; i < nodeCount; i++) stateF32[i * 4] = 0;
     if (centerId < 0 || centerId >= nodeCount) {
       refreshFlagBits();
@@ -1436,7 +1414,11 @@ export async function mountGraphBlueprinter({
 
   function pickNode(clientX, clientY, radiusScale = 1) {
     const { wx, wy } = screenToWorld(clientX, clientY);
-    const thresh = ((0.030 * radiusScale) / Math.max(0.35, zoom)) ** 2;
+    const hitR = (0.030 * radiusScale) / Math.max(0.35, zoom);
+    if (graphWasm) {
+      return graphWasm.pick_node(wx, wy, hitR);
+    }
+    const thresh = hitR * hitR;
     let best = -1;
     let bestD2 = thresh;
     for (let i = 0; i < nodeCount; i++) {
@@ -2558,12 +2540,12 @@ export async function mountGraphBlueprinter({
       if (id < 0) continue;
       if (ev.seq) seenSeqs.add(ev.seq);
       traceTimeline.push(ev);
-      if (traceTimeline.length > 250) traceTimeline.shift();
       if (!tracesByModId.has(id)) tracesByModId.set(id, []);
-      const arr = tracesByModId.get(id);
-      arr.push(ev);
-      if (arr.length > 12) arr.shift();
+      tracesByModId.get(id).push(ev);
       newlyResolved.push({ ev, id });
+    }
+    if (traceTimeline.length > 1) {
+      traceTimeline.sort((a, b) => (a.seq || 0) - (b.seq || 0));
     }
 
     if (!newlyResolved.length) {

@@ -12,10 +12,73 @@ if (new URLSearchParams(location.search).get('mode') === 'tv') {
   document.documentElement.classList.add('mode-tv');
 }
 
+const FLAG_PURE = 1;
+const FLAG_SORRY = 2;
+const FLAG_AXIOM = 4;
+const FLAG_VENDOR = 8;
+const FLAG_TRANS_PURE = 16;
+const FLAG_TRANS_TAINT = 32;
+const FLAG_GUARDED = 64;
+const FLAG_ND = 128;
+const FLAG_PILLAR = 256;
+const FLAG_PLAIN = 512;
+const FLAG_PERM_GAP = 1024;
+const FLAG_UNSAFE = 2048;
+
+const PRESET_HEADERS = {
+  core: [
+    { label: 'MODULE', sort: 0 },
+    { label: 'LOC', sort: 1, num: true },
+    { label: 'THM/D', sort: 8, num: true },
+    { label: 'DEPTH', sort: 7, num: true },
+    { label: 'IN/OUT', sort: 3, num: true },
+    { label: 'BLAST', sort: 6, num: true },
+    { label: 'STATUS', sort: 5 },
+    { label: 'AGE·R', sort: 4, num: true, cls: 'hide-md' },
+    { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm' },
+  ],
+  audit: [
+    { label: 'MODULE', sort: 0 },
+    { label: 'THM%', sort: 9, num: true },
+    { label: 'DEPTH', sort: 7, num: true },
+    { label: 'BLAST', sort: 6, num: true },
+    { label: 'TRUST', sort: 5 },
+    { label: 'PHASE', sort: 11, num: true },
+    { label: 'CHURN', sort: 10, num: true },
+    { label: 'FLAGS', sort: 11, cls: 'hide-md' },
+    { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm' },
+  ],
+  live: [
+    { label: 'MODULE', sort: 0 },
+    { label: 'TRACES', sort: 13, num: true },
+    { label: 'WALL', sort: 12, num: true },
+    { label: 'ELAB', sort: 12, num: true },
+    { label: 'KERNEL', sort: 12, num: true },
+    { label: 'HB', sort: 12, num: true },
+    { label: 'BLAST', sort: 6, num: true },
+    { label: 'AGE·R', sort: 4, num: true, cls: 'hide-md' },
+    { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm' },
+  ],
+};
+
 const el = (id) => document.getElementById(id);
 const qInput = el('q');
 const areaSelect = el('area-select');
 const sortSelect = el('sort-select');
+const auditPresetSelect = el('audit-preset-select');
+const colPresetGroupEl = el('col-preset-group');
+const flagGroupEl = el('flag-group');
+const moreFiltersBtn = el('more-filters-btn');
+const moreFiltersPop = el('more-filters-pop');
+const moreFlagChipsEl = el('more-flag-chips');
+const phaseSelect = el('phase-select');
+const filtersResetBtn = el('filters-reset-btn');
+const tblHdrEl = el('tbl-hdr');
+const modDossierEl = el('mod-dossier');
+const mdBodyEl = el('md-body');
+const mdCloseBtn = el('md-close');
+const mdGraphBtn = el('md-graph-btn');
+const mdGhLink = el('md-gh-link');
 const matchCountEl = el('match-count');
 const viewportEl = el('viewport');
 const spacerEl = el('spacer');
@@ -50,6 +113,11 @@ const graphRelaxBtn = el('graph-relax');
 const graphResetBtn = el('graph-reset');
 const liveFeedEl = el('live-feed');
 const liveFeedLeanOsEl = el('live-feed-lean-os');
+const liveSearchEl = el('live-search');
+const liveJumpStartBtn = el('live-jump-start');
+const liveJumpEndBtn = el('live-jump-end');
+const liveHistoryMainEl = el('live-history-main');
+const liveHistoryLeanOsEl = el('live-history-lean-os');
 const liveDotEl = el('live-dot');
 const paneDotEl = el('pane-dot');
 const paneDotMainEl = el('pane-dot-main');
@@ -87,8 +155,11 @@ const inspectorEl = el('inspector');
 const inspSidEl = el('insp-sid');
 const evStreamEl = el('ev-stream');
 const evCountEl = el('ev-count');
+const telSearchEl = el('tel-search');
+const telSinceEl = el('tel-since');
 const selfVpEl = el('self-vp');
 const telWsStateEl = el('tel-ws-state');
+const buildRunSelectEl = el('build-run-select');
 const buildRunBadgeEl = el('build-run-badge');
 const buildSpecGridEl = el('build-spec-grid');
 const buildModulesBodyEl = el('build-modules-body');
@@ -105,14 +176,22 @@ let latestBuild = null;
 let wasmInstance = null;
 let queryView = null;
 let outU32 = null;
+let activeIds = new Uint32Array(2048);
 let rows = [];
+let pathToRowId = new Map();
 let meta = null;
 
 let activeCount = 0;
 let activeCursor = 0;
 let areaFilter = -1;
-let flagMask = 0;
+let reqFlags = 0;
+let forbidFlags = 0;
+let phaseFilter = -1;
+let liveOnlyFilter = false;
+let colPreset = 'core'; // 'core' | 'audit' | 'live'
 let sortMode = 0;
+let sortDir = 0; // 0 = default (desc / A-Z), 1 = reversed (asc / Z-A)
+let openDossierId = -1;
 let lastSpacerCount = -1;
 let rowHeight = 28;
 let scrollScheduled = false;
@@ -123,6 +202,11 @@ let riscvController = null;
 let riscvLoading = false;
 let kernelVerifier = null;
 let proofMap = new Map();
+let tagsByModPath = new Map();
+let plainCache = null;
+let plainPromise = null;
+const colabByMod = new Map();
+const liveTracesByMod = new Map();
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8');
@@ -176,55 +260,252 @@ function githubUrlFor(row) {
   return `https://github.com/mischa-thisness/PhysProof/blob/${sha}/${rel}`;
 }
 
+function fmtCompactNum(n) {
+  if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+  return String(n);
+}
+
+function appendFormattedPlain(parent, text) {
+  const parts = String(text || '').split(/(\*\*[^*]+\*\*)/g);
+  for (const part of parts) {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      const st = document.createElement('strong');
+      st.textContent = part.slice(2, -2);
+      parent.appendChild(st);
+    } else if (part) {
+      parent.appendChild(document.createTextNode(part));
+    }
+  }
+}
+
+function fmtMsCompact(ms) {
+  if (!ms || ms <= 0) return '—';
+  if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
+  return `${Math.round(ms)}ms`;
+}
+
+function ensurePlainLoaded() {
+  if (plainCache) return Promise.resolve(plainCache);
+  if (!plainPromise) {
+    plainPromise = fetch('/plain.json')
+      .then((r) => (r.ok ? r : fetch('/data/plain.json')))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((doc) => {
+        plainCache = doc?.modules || {};
+        return plainCache;
+      })
+      .catch(() => {
+        plainCache = {};
+        return plainCache;
+      });
+  }
+  return plainPromise;
+}
+
+async function flyToGraphModule(modPath) {
+  switchView('graph');
+  await ensureGraphMounted();
+  if (graphController?.flyToModule) {
+    graphController.flyToModule(modPath, { select: true, targetZoom: 2.5 });
+  }
+}
+
 // Fixed 52-node DOM row pool (contain: strict + translate3d -> 0 dropped 240Hz frames)
 const pool = [];
 function initPool() {
   const frag = document.createDocumentFragment();
   for (let i = 0; i < POOL_SIZE; i++) {
-    const a = document.createElement('a');
-    a.className = 'vrow';
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.tabIndex = -1;
-    a.setAttribute('role', 'option');
+    const rowEl = document.createElement('div');
+    rowEl.className = 'vrow';
+    rowEl.tabIndex = -1;
+    rowEl.setAttribute('role', 'option');
 
+    const sMod = document.createElement('span');
+    sMod.className = 'c-mod';
+    const sLdot = document.createElement('span');
+    sLdot.className = 'c-ldot';
+    sLdot.hidden = true;
+    const sPp = document.createElement('span');
+    sPp.className = 'c-pp';
+    sPp.hidden = true;
     const sPath = document.createElement('span');
     sPath.className = 'c-path';
-    const sLoc = document.createElement('span');
-    sLoc.className = 'c-num c-loc';
-    const sDecls = document.createElement('span');
-    sDecls.className = 'c-num c-decls';
-    const sImp = document.createElement('span');
-    sImp.className = 'c-num c-imp';
-    const sStat = document.createElement('span');
-    sStat.className = 'c-stat';
-    const sAge = document.createElement('span');
-    sAge.className = 'c-num c-age hide-md';
+    const sActs = document.createElement('span');
+    sActs.className = 'c-acts';
+
+    const btnGraph = document.createElement('button');
+    btnGraph.type = 'button';
+    btnGraph.className = 'r-act';
+    btnGraph.textContent = '⌖';
+    btnGraph.title = 'Fly to module in #graph Observatory';
+
+    const btnVer = document.createElement('button');
+    btnVer.type = 'button';
+    btnVer.className = 'r-act r-act-v';
+    btnVer.textContent = '⚡';
+    btnVer.title = 'Verify in browser Lean 4 kernel (nanoda_lib Wasm)';
+    btnVer.hidden = true;
+
+    const aGh = document.createElement('a');
+    aGh.className = 'r-act';
+    aGh.target = '_blank';
+    aGh.rel = 'noopener';
+    aGh.textContent = '↗';
+    aGh.title = 'Open .lean source on GitHub';
+
+    sActs.append(btnGraph, btnVer, aGh);
+    sMod.append(sLdot, sPp, sPath, sActs);
+
+    const s1 = document.createElement('span');
+    s1.className = 'c-num c-s1';
+    const s2 = document.createElement('span');
+    s2.className = 'c-num c-s2';
+    const s3 = document.createElement('span');
+    s3.className = 'c-num c-s3';
+    const s4 = document.createElement('span');
+    s4.className = 'c-num c-s4';
+    const s5 = document.createElement('span');
+    s5.className = 'c-blast c-s5';
+    const s6 = document.createElement('span');
+    s6.className = 'c-stat c-s6';
+    const s7 = document.createElement('span');
+    s7.className = 'c-num c-s7 hide-md';
     const sDesc = document.createElement('span');
     sDesc.className = 'c-desc';
+    const sMobMeta = document.createElement('span');
+    sMobMeta.className = 'c-mob-meta';
 
-    a.append(sPath, sLoc, sDecls, sImp, sStat, sAge, sDesc);
+    rowEl.append(sMod, s1, s2, s3, s4, s5, s6, s7, sDesc, sMobMeta);
     const slot = {
-      el: a,
+      el: rowEl,
+      sLdot,
+      sPp,
       sPath,
-      sLoc,
-      sDecls,
-      sImp,
-      sStat,
-      sAge,
+      btnGraph,
+      btnVer,
+      aGh,
+      s1,
+      s2,
+      s3,
+      s4,
+      s5,
+      s6,
+      s7,
       sDesc,
+      sMobMeta,
       boundIdx: -1,
       boundY: -1,
       rowPos: -1,
       isActive: false,
     };
-    a.addEventListener('mouseenter', () => {
+    rowEl.addEventListener('mouseenter', () => {
       if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
     });
+    rowEl.addEventListener('click', (e) => {
+      if (e.target.closest('.r-act')) return;
+      if (slot.boundIdx >= 0) {
+        if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
+        openModuleDossier(slot.boundIdx);
+      }
+    });
+    btnGraph.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (slot.boundIdx >= 0 && rows[slot.boundIdx]) {
+        flyToGraphModule(rows[slot.boundIdx].path);
+      }
+    });
+    btnVer.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (slot.boundIdx >= 0 && rows[slot.boundIdx]) {
+        const pr = proofMap.get(rows[slot.boundIdx].path);
+        if (pr) ensureKernelDrawer(true, pr);
+      }
+    });
+    aGh.addEventListener('click', (e) => e.stopPropagation());
+
     pool.push(slot);
-    frag.appendChild(a);
+    frag.appendChild(rowEl);
   }
   spacerEl.appendChild(frag);
+}
+
+function bindRowSlot(slot, modId) {
+  const m = rows[modId];
+  slot.aGh.href = m.url;
+  slot.sPath.textContent = m.path;
+  slot.sDesc.textContent = m.desc;
+
+  const mTags = tagsByModPath.get(m.path);
+  if (mTags && mTags.length) {
+    slot.sPp.textContent = mTags[0].id;
+    slot.sPp.title = mTags.map((t) => `${t.id}: ${t.label}`).join(' · ');
+    slot.sPp.hidden = false;
+  } else {
+    slot.sPp.hidden = true;
+  }
+
+  const traces = liveTracesByMod.get(m.path);
+  const cb = colabByMod.get(m.path);
+  slot.sLdot.hidden = !(traces?.length || cb);
+
+  const pr = proofMap.get(m.path);
+  slot.btnVer.hidden = !pr;
+
+  const isCompact = isCompactViewport();
+  if (colPreset === 'audit' && !isCompact) {
+    slot.s1.textContent = m.thmPctStr;
+    slot.s1.className = 'c-num c-s1';
+    slot.s2.textContent = m.depthStr;
+    slot.s2.className = 'c-num c-s2';
+    slot.s3.textContent = m.blastStr;
+    slot.s3.className = `c-blast c-s3 ${m.blastClass}`;
+    slot.s4.textContent = pr ? 'WASM⚡' : m.trustStr;
+    slot.s4.className = `c-stat c-s4 ${pr ? 'c-pure' : m.trustClass}`;
+    slot.s5.textContent = m.phaseStr;
+    slot.s5.className = 'c-num c-s5';
+    slot.s6.textContent = m.churnStr;
+    slot.s6.className = 'c-num c-s6';
+    slot.s7.textContent = m.auditFlagsStr;
+    slot.s7.className = `c-stat c-s7 hide-md ${m.auditFlagsClass}`;
+  } else if (colPreset === 'live' && !isCompact) {
+    slot.s1.textContent = traces?.length ? `● ${traces.length}` : '—';
+    slot.s1.className = `c-num c-s1 ${traces?.length ? 'c-live' : ''}`;
+    slot.s2.textContent = cb ? fmtMsCompact(cb.elapsed_ms) : '—';
+    slot.s2.className = `c-num c-s2 ${cb ? 'c-sorry' : ''}`;
+    slot.s3.textContent = cb ? fmtMsCompact(cb.elab_ms) : '—';
+    slot.s3.className = 'c-num c-s3';
+    slot.s4.textContent = cb ? fmtMsCompact(cb.kernel_ms) : '—';
+    slot.s4.className = `c-num c-s4 ${cb ? 'c-pure' : ''}`;
+    slot.s5.textContent = cb?.heartbeats ? fmtCompactNum(cb.heartbeats) : '—';
+    slot.s5.className = 'c-num c-s5';
+    slot.s6.textContent = m.blastStr;
+    slot.s6.className = `c-blast c-s6 ${m.blastClass}`;
+    slot.s7.textContent = m.ageRevStr;
+    slot.s7.className = 'c-num c-s7 hide-md';
+  } else {
+    // CORE preset (+ smart 2-line mobile card)
+    slot.s1.textContent = m.locStr;
+    slot.s1.className = 'c-num c-s1';
+    slot.s2.textContent = m.thmDeclStr;
+    slot.s2.className = 'c-num c-s2';
+    slot.s3.textContent = m.depthStr;
+    slot.s3.className = 'c-num c-s3';
+    slot.s4.textContent = m.impStr;
+    slot.s4.className = 'c-num c-s4';
+    slot.s5.textContent = m.blastStr;
+    slot.s5.className = `c-blast c-s5 ${m.blastClass}`;
+    if (isCompact) {
+      slot.s6.textContent = m.mobileStatStr;
+      slot.s6.className = `c-stat c-s6 ${m.statClass}`;
+      slot.sMobMeta.textContent = m.mobileMetaStr;
+    } else {
+      slot.s6.textContent = pr ? `${m.status} ⚡` : m.statusRich;
+      slot.s6.className = `c-stat c-s6 ${m.statClass}`;
+    }
+    slot.s7.textContent = m.ageRevStr;
+    slot.s7.className = 'c-num c-s7 hide-md';
+  }
 }
 
 function renderPool(force = false) {
@@ -252,7 +533,7 @@ function renderPool(force = false) {
       continue;
     }
 
-    const modId = outU32[rowPos];
+    const modId = activeIds[rowPos];
     const y = rowPos * rowHeight;
     if (slot.boundY !== y) {
       slot.el.style.transform = `translate3d(0,${y}px,0)`;
@@ -268,16 +549,7 @@ function renderPool(force = false) {
 
     slot.rowPos = rowPos;
     if (force || slot.boundIdx !== modId) {
-      const m = rows[modId];
-      slot.el.href = m.url;
-      slot.sPath.textContent = m.path;
-      slot.sLoc.textContent = m.locStr;
-      slot.sDecls.textContent = m.declsStr;
-      slot.sImp.textContent = m.impStr;
-      slot.sStat.textContent = m.status;
-      slot.sStat.className = `c-stat ${m.statClass}`;
-      slot.sAge.textContent = m.ageStr;
-      slot.sDesc.textContent = m.desc;
+      bindRowSlot(slot, modId);
       slot.boundIdx = modId;
     }
   }
@@ -292,12 +564,234 @@ function scheduleRender() {
   });
 }
 
+function parseSearchQuery(raw) {
+  let qReq = 0;
+  let qForbid = 0;
+  let minDepth = 0;
+  let maxDepth = 255;
+  let qPhase = -1;
+  let qLiveOnly = false;
+  const freeTerms = [];
+  const tokens = raw.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const flagMap = {
+    pure: FLAG_TRANS_PURE,
+    'trans-pure': FLAG_TRANS_PURE,
+    local: FLAG_PURE,
+    'local-pure': FLAG_PURE,
+    tainted: FLAG_TRANS_TAINT,
+    sorry: FLAG_SORRY,
+    axiom: FLAG_AXIOM,
+    vendor: FLAG_VENDOR,
+    guarded: FLAG_GUARDED,
+    guard: FLAG_GUARDED,
+    nd: FLAG_ND,
+    native_decide: FLAG_ND,
+    pillar: FLAG_PILLAR,
+    tag: FLAG_PILLAR,
+    plain: FLAG_PLAIN,
+    gap: FLAG_PERM_GAP,
+    perm: FLAG_PERM_GAP,
+    unsafe: FLAG_UNSAFE,
+  };
+  for (const tok of tokens) {
+    if (tok.startsWith('is:')) {
+      const k = tok.slice(3);
+      if (k === 'live' || k === 'built' || k === 'colab') { qLiveOnly = true; continue; }
+      if (flagMap[k]) { qReq |= flagMap[k]; continue; }
+    } else if (tok.startsWith('-is:')) {
+      const k = tok.slice(4);
+      if (flagMap[k]) { qForbid |= flagMap[k]; continue; }
+    } else if (tok.startsWith('phase:')) {
+      const p = parseInt(tok.slice(6), 10);
+      if (Number.isFinite(p) && p >= 0 && p <= 14) { qPhase = p; continue; }
+    } else if (tok.startsWith('depth:')) {
+      const v = tok.slice(6);
+      if (v.startsWith('>=')) { minDepth = Math.max(minDepth, parseInt(v.slice(2), 10) || 0); continue; }
+      if (v.startsWith('>')) { minDepth = Math.max(minDepth, (parseInt(v.slice(1), 10) || 0) + 1); continue; }
+      if (v.startsWith('<=')) { maxDepth = Math.min(maxDepth, parseInt(v.slice(2), 10) || 255); continue; }
+      if (v.startsWith('<')) { maxDepth = Math.min(maxDepth, Math.max(0, (parseInt(v.slice(1), 10) || 0) - 1)); continue; }
+      const exact = parseInt(v, 10);
+      if (Number.isFinite(exact)) { minDepth = exact; maxDepth = exact; continue; }
+    }
+    freeTerms.push(tok);
+  }
+  return { freeQuery: freeTerms.join(' '), qReq, qForbid, minDepth, maxDepth, qPhase, qLiveOnly };
+}
+
+function updateColumnHeaders() {
+  if (!tblHdrEl) return;
+  const spec = PRESET_HEADERS[colPreset] || PRESET_HEADERS.core;
+  const spans = tblHdrEl.querySelectorAll('span');
+  for (let i = 0; i < spec.length && i < spans.length; i++) {
+    const c = spec[i];
+    const sp = spans[i];
+    const isSorted = c.sort >= 0 && c.sort === sortMode && (sortMode !== 0 || sortDir !== 0);
+    const arrow = isSorted ? (sortDir === 1 ? ' ▲' : ' ▼') : '';
+    sp.textContent = `${c.label}${arrow}`;
+    sp.dataset.sort = c.sort >= 0 ? String(c.sort) : '';
+    const classes = [];
+    if (c.sort >= 0) classes.push('th-sort');
+    if (c.num) classes.push('num');
+    if (c.cls) classes.push(c.cls);
+    if (isSorted) classes.push('is-sorted');
+    sp.className = classes.join(' ');
+  }
+}
+
+function syncFilterUi() {
+  if (flagGroupEl) {
+    const anyFilter = reqFlags !== 0 || forbidFlags !== 0 || phaseFilter >= 0 || liveOnlyFilter;
+    for (const b of flagGroupEl.querySelectorAll('.fbtn')) {
+      const bit = parseInt(b.dataset.flag, 10);
+      const on = bit === 0 ? !anyFilter : (reqFlags & bit) !== 0;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  let extraCount = 0;
+  if (moreFlagChipsEl) {
+    for (const b of moreFlagChipsEl.querySelectorAll('.mfp-chip')) {
+      let on = false;
+      if (b.dataset.flag) {
+        on = (reqFlags & parseInt(b.dataset.flag, 10)) !== 0;
+      } else if (b.dataset.forbid) {
+        on = (forbidFlags & parseInt(b.dataset.forbid, 10)) !== 0;
+      } else if (b.dataset.liveOnly) {
+        on = liveOnlyFilter;
+      }
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) extraCount++;
+    }
+  }
+  if (phaseSelect) phaseSelect.value = String(phaseFilter);
+  if (phaseFilter >= 0) extraCount++;
+  if (moreFiltersBtn) {
+    moreFiltersBtn.textContent = extraCount ? `+FILTERS (${extraCount})` : '+FILTERS';
+    moreFiltersBtn.classList.toggle('has-active', extraCount > 0);
+  }
+}
+
+function setColPreset(name) {
+  if (!PRESET_HEADERS[name]) return;
+  colPreset = name;
+  indexPaneEl.dataset.preset = name;
+  if (colPresetGroupEl) {
+    for (const b of colPresetGroupEl.querySelectorAll('.fbtn')) {
+      b.classList.toggle('active', b.dataset.preset === name);
+    }
+  }
+  updateColumnHeaders();
+  syncLiveConnections();
+  renderPool(true);
+}
+
+function applyAuditPreset(name) {
+  reqFlags = 0;
+  forbidFlags = 0;
+  phaseFilter = -1;
+  liveOnlyFilter = false;
+  sortDir = 0;
+  if (name === 'top-sorry') {
+    reqFlags = FLAG_SORRY;
+    forbidFlags = FLAG_VENDOR;
+    sortMode = 6;
+    setColPreset('core');
+  } else if (name === 'deep-pure') {
+    reqFlags = FLAG_TRANS_PURE;
+    sortMode = 7;
+    setColPreset('core');
+  } else if (name === 'compiler-trusted') {
+    reqFlags = FLAG_ND;
+    forbidFlags = FLAG_VENDOR;
+    sortMode = 6;
+    setColPreset('audit');
+  } else if (name === 'pillars') {
+    reqFlags = FLAG_PILLAR;
+    sortMode = 11;
+    setColPreset('core');
+  } else if (name === 'hot-frontier') {
+    forbidFlags = FLAG_VENDOR;
+    sortMode = 10;
+    setColPreset('audit');
+  } else if (name === 'slow-colab') {
+    liveOnlyFilter = true;
+    sortMode = 12;
+    setColPreset('live');
+  } else if (name === 'perm-gaps') {
+    reqFlags = FLAG_PERM_GAP;
+    sortMode = 6;
+    setColPreset('audit');
+  } else {
+    sortMode = 0;
+  }
+  sortSelect.value = String(sortMode);
+  syncFilterUi();
+  syncLiveConnections();
+  runSearch(true);
+}
+
 function runSearch(resetScroll = true) {
   if (!wasmInstance) return 0;
-  const raw = qInput.value.trim().toLowerCase();
-  const { written } = encoder.encodeInto(raw, queryView);
+  const parsed = parseSearchQuery(qInput.value);
+  const effReq = reqFlags | parsed.qReq;
+  const effForbid = forbidFlags | parsed.qForbid;
+  const effPhase = parsed.qPhase >= 0 ? parsed.qPhase : phaseFilter;
+  const effLiveOnly = liveOnlyFilter || parsed.qLiveOnly;
+
+  const { written } = encoder.encodeInto(parsed.freeQuery, queryView);
   const t0 = performance.now();
-  activeCount = wasmInstance.exports.search(written, areaFilter, flagMask, sortMode);
+  const wasmSort = sortMode >= 12 ? 0 : sortMode;
+  let hits;
+  if (wasmInstance.exports.search_v3) {
+    hits = wasmInstance.exports.search_v3(
+      written,
+      areaFilter,
+      effReq,
+      effForbid,
+      parsed.minDepth,
+      parsed.maxDepth,
+      effPhase,
+      wasmSort,
+      sortDir
+    );
+  } else {
+    hits = wasmInstance.exports.search(written, areaFilter, effReq & 0x0f, wasmSort);
+  }
+
+  let outCount = 0;
+  if (effLiveOnly) {
+    for (let i = 0; i < hits; i++) {
+      const id = outU32[i];
+      const p = rows[id]?.path;
+      if (p && (colabByMod.has(p) || liveTracesByMod.has(p))) {
+        activeIds[outCount++] = id;
+      }
+    }
+  } else {
+    activeIds.set(outU32.subarray(0, hits), 0);
+    outCount = hits;
+  }
+
+  // Dynamic runtime sort for Colab Build ms (12) and Live Trace activity (13)
+  if ((sortMode === 12 || sortMode === 13) && outCount > 1) {
+    const tmp = Array.from(activeIds.subarray(0, outCount));
+    const asc = sortDir === 1;
+    const score = (id) => {
+      const p = rows[id]?.path;
+      if (sortMode === 12) return colabByMod.get(p)?.elapsed_ms || 0;
+      const tr = liveTracesByMod.get(p);
+      return tr?.length ? tr[tr.length - 1].ts || tr.length : 0;
+    };
+    tmp.sort((a, b) => {
+      const ka = score(a);
+      const kb = score(b);
+      if (ka === kb) return a - b;
+      return asc ? ka - kb : kb - ka;
+    });
+    for (let i = 0; i < outCount; i++) activeIds[i] = tmp[i];
+  }
+
+  activeCount = outCount;
   const dtUs = (performance.now() - t0) * 1000;
 
   if (resetScroll) {
@@ -308,8 +802,259 @@ function runSearch(resetScroll = true) {
   }
   matchCountEl.textContent = `${activeCount}/${rows.length}`;
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
+  updateColumnHeaders();
   renderPool(true);
   return dtUs;
+}
+
+function closeModuleDossier() {
+  openDossierId = -1;
+  if (modDossierEl) modDossierEl.hidden = true;
+}
+
+async function openModuleDossier(modId) {
+  if (!modDossierEl || !mdBodyEl || modId < 0 || modId >= rows.length) return;
+  openDossierId = modId;
+  if (isCompactViewport()) {
+    if (!livePaneEl.hidden) toggleLive(false);
+    if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
+  }
+  modDossierEl.hidden = false;
+  const m = rows[modId];
+  if (mdGhLink) mdGhLink.href = m.url;
+
+  const renderBody = (plainEntry) => {
+    if (openDossierId !== modId) return;
+    const frag = document.createDocumentFragment();
+
+    const pEl = document.createElement('div');
+    pEl.className = 'md-path';
+    pEl.textContent = m.path.replace(/\./g, '.\u200b');
+    const dEl = document.createElement('div');
+    dEl.className = 'md-desc';
+    dEl.textContent = m.desc || 'Lean 4 module';
+    frag.append(pEl, dEl);
+
+    // Epistemic & trust badge strip
+    const badges = document.createElement('div');
+    badges.className = 'md-badges';
+    const addBadge = (txt, cls = '') => {
+      const b = document.createElement('span');
+      b.className = `badge ${cls}`.trim();
+      b.textContent = txt;
+      badges.appendChild(b);
+    };
+    if (m.sorrys > 0) addBadge(`ROOT SORRY:${m.sorrys} · BLAST ↓${m.blast}`, 'c-sorry');
+    else if (m.axioms > 0) addBadge(`ROOT AXIOM:${m.axioms} · BLAST ↓${m.blast}`, 'c-ax');
+    else if (m.flags & FLAG_TRANS_TAINT) addBadge(`TRANSITIVELY TAINTED · ${m.debtHop} HOP${m.debtHop === 1 ? '' : 'S'}`, 'c-sorry');
+    else if (m.vendored) addBadge('VENDORED CLOSURE');
+    else addBadge('✓ 100% TRANSITIVE KERNEL PURE', 'c-pure');
+
+    if (m.flags & FLAG_GUARDED) addBadge(`assert_pure_kernel${plainEntry?.guards ? ` ×${plainEntry.guards}` : ''}`, 'c-pure');
+    if (m.flags & FLAG_ND) addBadge('! native_decide (compiler trust)', 'c-ax');
+    if (m.flags & FLAG_UNSAFE) addBadge('! UNSAFE', 'c-ax');
+    if (m.flags & FLAG_PERM_GAP) addBadge('OPEN PROBLEM / FORMALIZATION GAP', 'c-sorry');
+    if (proofMap.has(m.path)) addBadge('⚡ NANODA_LIB WASM VERIFIABLE', 'c-pure');
+    frag.appendChild(badges);
+
+    // 8-cell structural KPI grid
+    const kpis = document.createElement('div');
+    kpis.className = 'md-kpis';
+    const cells = [
+      ['LOC', m.locStr],
+      ['THMS / DECLS', `${m.theorems}/${m.decls} (${m.thmPctStr})`],
+      ['PROOF DEPTH', `${m.depthStr} / L${meta?.stats?.max_depth || 64}`],
+      ['IN / OUT', m.impStr],
+      ['BLAST / CONE', m.blastStr],
+      ['AGE / CHURN', `${m.ageStr} · ${m.commits} rev`],
+      ['PHASE', m.phase >= 0 ? `Phase ${m.phase}` : '—'],
+      ['DIFFICULTY', plainEntry?.difficulty ? plainEntry.difficulty.toUpperCase() : '—'],
+    ];
+    for (const [k, v] of cells) {
+      const c = document.createElement('div');
+      c.className = 'md-kpi';
+      const ek = document.createElement('span');
+      ek.className = 'k';
+      ek.textContent = k;
+      const ev = document.createElement('span');
+      ev.className = 'v';
+      ev.textContent = v;
+      c.append(ek, ev);
+      kpis.appendChild(c);
+    }
+    frag.appendChild(kpis);
+
+    // Upstream culprits (if transitively tainted)
+    if (plainEntry?.culprits?.length) {
+      const sec = document.createElement('div');
+      sec.className = 'md-sec';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      hdr.textContent = 'UPSTREAM DEBT CULPRITS (CLICK TO INSPECT)';
+      const list = document.createElement('div');
+      list.className = 'md-culp-list';
+      for (const cp of plainEntry.culprits) {
+        const cb = document.createElement('button');
+        cb.type = 'button';
+        cb.className = 'md-culp-btn';
+        cb.textContent = cp.replace(/^PhysProof\./, '');
+        cb.title = cp;
+        cb.addEventListener('click', () => {
+          const cid = pathToRowId.get(cp);
+          if (cid != null) openModuleDossier(cid);
+        });
+        list.appendChild(cb);
+      }
+      sec.append(hdr, list);
+      frag.appendChild(sec);
+    }
+
+    // /- PLAIN human explanation & where-analogy-breaks honesty callout
+    if (plainEntry?.plain) {
+      const sec = document.createElement('div');
+      sec.className = 'md-sec';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      const hl = document.createElement('span');
+      hl.textContent = 'PLAIN-ENGLISH INTUITION (/- PLAIN)';
+      hdr.appendChild(hl);
+      if (plainEntry.confidence != null) {
+        const cf = document.createElement('span');
+        cf.className = 'badge c-pillar';
+        cf.textContent = `ANALOGY CONFIDENCE ${plainEntry.confidence}%`;
+        hdr.appendChild(cf);
+      }
+      const txt = document.createElement('div');
+      txt.className = 'md-plain-txt';
+      appendFormattedPlain(txt, plainEntry.plain);
+      sec.append(hdr, txt);
+      if (plainEntry.breaks) {
+        const br = document.createElement('div');
+        br.className = 'md-plain-breaks';
+        br.textContent = `Where this analogy breaks: ${plainEntry.breaks}`;
+        sec.appendChild(br);
+      }
+      frag.appendChild(sec);
+    } else if ((m.flags & FLAG_PLAIN) && plainEntry === undefined) {
+      const sec = document.createElement('div');
+      sec.className = 'md-sec';
+      sec.textContent = 'Loading /- PLAIN explanation…';
+      frag.appendChild(sec);
+    }
+
+    // PP-XXXX Pillar Tags & Clickable Literature Citations
+    const mTags = tagsByModPath.get(m.path);
+    if (mTags && mTags.length) {
+      const sec = document.createElement('div');
+      sec.className = 'md-sec';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      hdr.textContent = `PERMANENT PP-XXXX PILLARS (${mTags.length})`;
+      sec.appendChild(hdr);
+      for (const t of mTags) {
+        const item = document.createElement('div');
+        item.className = 'g-tag-item';
+        const top = document.createElement('div');
+        top.className = 'g-tag-top';
+        const idB = document.createElement('span');
+        idB.className = 'g-tag-id';
+        idB.textContent = t.id;
+        const lbl = document.createElement('span');
+        lbl.className = 'g-tag-lbl';
+        lbl.textContent = `${t.label} (${t.tier})`;
+        top.append(idB, lbl);
+        item.appendChild(top);
+        if (t.refs?.length) {
+          const rw = document.createElement('div');
+          rw.className = 'g-tag-refs';
+          for (const rf of t.refs) {
+            if (rf.url) {
+              const a = document.createElement('a');
+              a.className = 'g-ref-chip';
+              a.href = rf.url;
+              a.target = '_blank';
+              a.rel = 'noopener';
+              a.textContent = `${rf.kind}:${rf.id}${rf.note ? ' · ' + rf.note : ''} ↗`;
+              rw.appendChild(a);
+            } else {
+              const sp = document.createElement('span');
+              sp.className = 'g-ref-chip';
+              sp.textContent = `${rf.kind} ${rf.id}${rf.note ? ' · ' + rf.note : ''}`;
+              rw.appendChild(sp);
+            }
+          }
+          item.appendChild(rw);
+        }
+        sec.appendChild(item);
+      }
+      frag.appendChild(sec);
+    }
+
+    // Colab Lean 4 Profiler card
+    const cb = colabByMod.get(m.path);
+    if (cb) {
+      const cBox = document.createElement('div');
+      cBox.className = 'g-mod-colab';
+      const axTxt = Array.isArray(cb.axioms) && cb.axioms.length ? cb.axioms.join(', ') : 'standard';
+      cBox.textContent = `COLAB PROFILER: ${(cb.elapsed_ms / 1000).toFixed(2)}s wall · elab ${Math.round(cb.elab_ms || 0)}ms · kernel ${Math.round(cb.kernel_ms || 0)}ms · ${(cb.heartbeats || 0).toLocaleString()} hb · axioms [${axTxt}]`;
+      frag.appendChild(cBox);
+    }
+
+    // Recent Live Traces on this module
+    const tr = liveTracesByMod.get(m.path);
+    if (tr?.length) {
+      const sec = document.createElement('div');
+      sec.className = 'md-sec';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      hdr.textContent = `RECENT LIVE TRACES (${tr.length})`;
+      sec.appendChild(hdr);
+      for (const ev of tr.slice(-4).reverse()) {
+        const r = document.createElement('div');
+        r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
+        const st = document.createElement('strong');
+        st.textContent = `${(ev.kind || 'status').toUpperCase()} #${ev.seq || 0} `;
+        r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
+        sec.appendChild(r);
+      }
+      frag.appendChild(sec);
+    }
+
+    // Actions row
+    const acts = document.createElement('div');
+    acts.className = 'md-actions';
+    const gBtn = document.createElement('button');
+    gBtn.type = 'button';
+    gBtn.className = 'btn';
+    gBtn.textContent = '⌖ FLY TO GRAPH';
+    gBtn.addEventListener('click', () => flyToGraphModule(m.path));
+    acts.appendChild(gBtn);
+
+    const pr = proofMap.get(m.path);
+    if (pr) {
+      const vb = document.createElement('button');
+      vb.type = 'button';
+      vb.className = 'btn btn-verify';
+      vb.textContent = `⚡ VERIFY KERNEL (${pr.key})`;
+      vb.addEventListener('click', () => ensureKernelDrawer(true, pr));
+      acts.appendChild(vb);
+    }
+    const lb = document.createElement('button');
+    lb.type = 'button';
+    lb.className = 'btn btn-live';
+    lb.textContent = 'LIVE FEED';
+    lb.addEventListener('click', () => toggleLive(true, 'main'));
+    acts.appendChild(lb);
+    frag.appendChild(acts);
+
+    mdBodyEl.replaceChildren(frag);
+  };
+
+  renderBody(plainCache ? plainCache[m.path] || null : undefined);
+  if (!plainCache) {
+    const map = await ensurePlainLoaded();
+    renderBody(map[m.path] || null);
+  }
 }
 
 function setCursor(nextPos, ensureVisible = true) {
@@ -338,14 +1083,20 @@ function populateHeader(edgeInfo) {
   }
 
   el('stat-modules').textContent = fmtNum(s.project_modules);
-  el('stat-pure').textContent = `${s.pure_pct}%`;
+  el('stat-pure').textContent = s.trans_pure_pct != null
+    ? `${Number(s.pure_pct).toFixed(1)}% / ${Number(s.trans_pure_pct).toFixed(1)}%⊤`
+    : `${s.pure_pct}%`;
+  el('stat-pure').title = s.trans_pure_modules != null
+    ? `Local pure: ${s.pure_project_modules}/${s.project_modules} (${s.pure_pct}%) | 100% Transitive pure: ${s.trans_pure_modules}/${s.project_modules} (${s.trans_pure_pct}%)`
+    : '';
   el('stat-sorry').textContent = fmtNum(s.total_sorrys);
   el('stat-axioms').textContent = fmtNum(s.total_custom_axioms);
   el('stat-loc').textContent = fmtNum(s.total_loc);
-  el('stat-decls').textContent = fmtNum(s.total_decls);
+  el('stat-decls').textContent = s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_decls)}` : fmtNum(s.total_decls);
+  el('stat-decls').title = s.total_theorems != null ? `${fmtNum(s.total_theorems)} theorems+lemmas / ${fmtNum(s.total_decls)} total declarations` : '';
   el('stat-vendored').textContent = fmtNum(s.vendored_modules);
   if (qInput && s.total_modules) {
-    qInput.placeholder = `Filter ${fmtNum(s.total_modules)} modules… (/ or Ctrl+F, multi-term AND)`;
+    qInput.placeholder = `Filter ${fmtNum(s.total_modules)} modules… (PP-0001, is:nd, phase:10, depth:>20)`;
   }
 
   const optFrag = document.createDocumentFragment();
@@ -486,15 +1237,39 @@ function renderCompactRigStrip(build, els, defaultBadge) {
   }
 }
 
+// Lazy bare-metal #![no_std] SIMD128 `log.wasm` loader (0 bytes on cold boot; loaded on first LIVE/TELEMETRY open)
+let logWasmModPromise = null;
+let sharedSparkWasm = null;
+function loadLogWasmFactory() {
+  if (!logWasmModPromise) {
+    logWasmModPromise = import('/log_wasm.js');
+  }
+  return logWasmModPromise;
+}
+async function ensureSparkWasm() {
+  if (sharedSparkWasm) return sharedSparkWasm;
+  try {
+    const mod = await loadLogWasmFactory();
+    sharedSparkWasm = await mod.createWasmLogStore();
+  } catch (_) {}
+  return sharedSparkWasm;
+}
+
+const LIVE_KIND_NUM = { status: 0, thinking: 1, tool: 2, lean: 3 };
+
 function createLiveRoomChannel(room, opts) {
   const ch = {
     room,
     ws: null,
     seq: 0,
+    earliestSeq: 0,
+    totalServerEvents: 0,
+    firstServerSeq: 0,
     reconnectTimer: null,
     reconnectAttempt: 0,
     pendingEvents: [],
     frameScheduled: false,
+    renderScheduled: false,
     eventsInSec: 0,
     rateTs: performance.now(),
     pinnedBottom: true,
@@ -502,41 +1277,295 @@ function createLiveRoomChannel(room, opts) {
     session: null,
     lastRate: 0,
     lastManifestSeq: 0,
+    store: null,
+    storeReady: false,
+    hydrating: false,
+    hydratedAll: false,
+    fallbackEvents: [],
+    fallbackSeqSet: new Set(),
+    matchedIndices: [],
+    heights: [],
+    offsets: [0],
+    totalHeight: 0,
+    query: '',
   };
+
+  // Virtualized DOM container (never evicts historical events; mounts only visible window at 240Hz)
+  const vSpacer = document.createElement('div');
+  vSpacer.className = 'vlog-spacer';
+  const vWin = document.createElement('div');
+  vWin.className = 'vlog-window';
+  vSpacer.appendChild(vWin);
+  opts.feedEl.replaceChildren(vSpacer);
+
+  const heightBySeq = new Map();
+
+  function estimateHeight(ev) {
+    const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
+    if (cached) return cached;
+    const text = ev?.text || '';
+    const w = Math.max(240, (opts.feedEl.clientWidth || 380) - 24);
+    const cpl = Math.max(28, Math.floor(w / 7.2));
+    let lines = 0;
+    const parts = text.split('\n');
+    for (let i = 0; i < parts.length; i++) {
+      lines += Math.max(1, Math.ceil(parts[i].length / cpl));
+    }
+    return Math.min(2400, 32 + lines * 18);
+  }
+
+  function updateHistoryFooter() {
+    if (!opts.historyEl) return;
+    const loaded = ch.store ? ch.store.count() : ch.fallbackEvents.length;
+    const matched = ch.matchedIndices.length;
+    const serverTotal = Math.max(loaded, ch.totalServerEvents || 0);
+    const minS = ch.earliestSeq || (ch.store ? ch.store.minSeq() : 0);
+    const maxS = ch.seq || (ch.store ? ch.store.maxSeq() : 0);
+    const rangeTxt = minS && maxS ? `#${minS}–#${maxS}` : `#${maxS}`;
+    if (ch.query) {
+      opts.historyEl.textContent = `${fmtNum(matched)}/${fmtNum(loaded)} matched · log.wasm (${rangeTxt})`;
+    } else if (ch.hydrating && loaded < serverTotal) {
+      opts.historyEl.textContent = `SYNCING ${fmtNum(loaded)}/${fmtNum(serverTotal)} (${rangeTxt})…`;
+    } else {
+      opts.historyEl.textContent = `ALL ${fmtNum(loaded)} (${rangeTxt}) · log.wasm`;
+    }
+  }
+
+  function rebuildIndexAndOffsets(preserveScroll = true) {
+    const prevTop = opts.feedEl.scrollTop;
+    const prevHeight = ch.totalHeight;
+    const wasPinned = ch.pinnedBottom;
+
+    if (ch.store) {
+      const { hits, view } = ch.store.filter(ch.query, 0, false);
+      ch.matchedIndices = new Uint32Array(view.buffer.slice(view.byteOffset, view.byteOffset + hits * 4));
+    } else {
+      const q = ch.query.trim().toLowerCase();
+      ch.fallbackEvents.sort((a, b) => (a.seq || 0) - (b.seq || 0));
+      const out = [];
+      for (let i = 0; i < ch.fallbackEvents.length; i++) {
+        const e = ch.fallbackEvents[i];
+        if (!q || `${e.module || ''} ${e.model || ''} ${e.text || ''}`.toLowerCase().includes(q)) {
+          out.push(i);
+        }
+      }
+      ch.matchedIndices = out;
+    }
+
+    const n = ch.matchedIndices.length;
+    ch.heights = new Float32Array(n);
+    ch.offsets = new Float32Array(n + 1);
+    let y = 0;
+    for (let i = 0; i < n; i++) {
+      const ev = ch.store ? ch.store.get(ch.matchedIndices[i]) : ch.fallbackEvents[ch.matchedIndices[i]];
+      const h = estimateHeight(ev);
+      ch.heights[i] = h;
+      ch.offsets[i] = y;
+      y += h;
+    }
+    ch.offsets[n] = y;
+    ch.totalHeight = y;
+    vSpacer.style.height = `${Math.max(y, opts.feedEl.clientHeight || 120)}px`;
+
+    if (wasPinned && !ch.query) {
+      opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
+    } else if (preserveScroll && ch.totalHeight > prevHeight && prevTop > 0) {
+      // Keep viewport rock-steady when historical pages backfill ABOVE current scroll position
+      opts.feedEl.scrollTop = prevTop + (ch.totalHeight - prevHeight);
+    }
+
+    updateHistoryFooter();
+    renderVisibleWindow();
+  }
+
+  function findFirstVisible(scrollTop) {
+    const n = ch.matchedIndices.length;
+    let lo = 0;
+    let hi = n;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (ch.offsets[mid + 1] <= scrollTop) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  function renderVisibleWindow() {
+    ch.renderScheduled = false;
+    const n = ch.matchedIndices.length;
+    if (n === 0) {
+      vWin.style.transform = 'translate3d(0,0,0)';
+      vWin.replaceChildren();
+      return;
+    }
+    const vpH = opts.feedEl.clientHeight || 500;
+    const sTop = opts.feedEl.scrollTop;
+    const first = Math.max(0, findFirstVisible(sTop) - 6);
+    let last = first;
+    const endY = sTop + vpH;
+    while (last < n && ch.offsets[last] < endY) last++;
+    last = Math.min(n, last + 8);
+
+    const frag = document.createDocumentFragment();
+    const renderedPairs = [];
+    for (let i = first; i < last; i++) {
+      const ev = ch.store ? ch.store.get(ch.matchedIndices[i]) : ch.fallbackEvents[ch.matchedIndices[i]];
+      if (!ev) continue;
+      const node = renderTraceEventNode(ev, room);
+      frag.appendChild(node);
+      renderedPairs.push([i, ev, node]);
+    }
+    vWin.style.transform = `translate3d(0,${ch.offsets[first]}px,0)`;
+    vWin.replaceChildren(frag);
+
+    // Refine cached heights from actual measured DOM heights (zero visual drift)
+    let deltaTotal = 0;
+    for (const [idx, ev, node] of renderedPairs) {
+      const mh = node.offsetHeight;
+      if (mh > 12 && Math.abs(mh - ch.heights[idx]) > 2) {
+        if (ev.seq > 0) heightBySeq.set(ev.seq, mh);
+        deltaTotal += mh - ch.heights[idx];
+        ch.heights[idx] = mh;
+      }
+    }
+    if (deltaTotal !== 0) {
+      let y = ch.offsets[first];
+      for (let i = first; i < n; i++) {
+        ch.offsets[i] = y;
+        y += ch.heights[i];
+      }
+      ch.offsets[n] = y;
+      ch.totalHeight = y;
+      vSpacer.style.height = `${Math.max(y, vpH)}px`;
+      if (ch.pinnedBottom && !ch.query) {
+        opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
+      }
+    }
+  }
+
+  function scheduleVisibleRender() {
+    if (ch.renderScheduled) return;
+    ch.renderScheduled = true;
+    requestAnimationFrame(renderVisibleWindow);
+  }
 
   opts.feedEl.addEventListener(
     'scroll',
     () => {
       ch.pinnedBottom =
-        opts.feedEl.scrollHeight - opts.feedEl.scrollTop - opts.feedEl.clientHeight < 48;
+        opts.feedEl.scrollHeight - opts.feedEl.scrollTop - opts.feedEl.clientHeight < 64;
+      scheduleVisibleRender();
     },
     { passive: true }
   );
 
+  function ingestOne(ev) {
+    if (!ev) return false;
+    const seq = Number(ev.seq) || 0;
+    if (seq > ch.seq) ch.seq = seq;
+    if (seq > 0 && (ch.earliestSeq === 0 || seq < ch.earliestSeq)) ch.earliestSeq = seq;
+    const searchStr = `${ev.module || ''} ${ev.model || ''} ${ev.kind || ''} #${seq} ${ev.text || ''}`;
+    if (ch.store) {
+      return ch.store.push(seq, ev.ts || 0, LIVE_KIND_NUM[ev.kind] ?? 0, 0, searchStr, ev);
+    }
+    if (seq > 0 && ch.fallbackSeqSet.has(seq)) return false;
+    if (seq > 0) ch.fallbackSeqSet.add(seq);
+    ch.fallbackEvents.push(ev);
+    return true;
+  }
+
+  async function ensureWasmStore() {
+    if (ch.store || ch.storeReady) return;
+    ch.storeReady = true;
+    try {
+      const mod = await loadLogWasmFactory();
+      const st = await mod.createWasmLogStore();
+      for (const ev of ch.fallbackEvents) {
+        const seq = Number(ev.seq) || 0;
+        const searchStr = `${ev.module || ''} ${ev.model || ''} ${ev.kind || ''} #${seq} ${ev.text || ''}`;
+        st.push(seq, ev.ts || 0, LIVE_KIND_NUM[ev.kind] ?? 0, 0, searchStr, ev);
+      }
+      ch.store = st;
+      ch.fallbackEvents = [];
+      ch.fallbackSeqSet.clear();
+      rebuildIndexAndOffsets(false);
+    } catch (_) {
+      ch.storeReady = false;
+    }
+  }
+
+  // Automatically hydrate ALL historical events back to event #1 with zero truncation!
+  async function hydrateFullHistory() {
+    if (ch.hydrating || ch.hydratedAll) return;
+    ch.hydrating = true;
+    updateHistoryFooter();
+    try {
+      await ensureWasmStore();
+      while (ch.wantConnected) {
+        const cursor = ch.earliestSeq;
+        if (cursor <= 1 || (ch.firstServerSeq > 0 && cursor <= ch.firstServerSeq)) {
+          ch.hydratedAll = true;
+          break;
+        }
+        const url = `/?log=live&room=${encodeURIComponent(room)}&before_seq=${cursor}&limit=1000`;
+        const res = await fetch(url);
+        if (!res.ok) break;
+        const page = await res.json();
+        if (page.first_seq) ch.firstServerSeq = page.first_seq;
+        if (page.total_events) ch.totalServerEvents = page.total_events;
+        const evs = Array.isArray(page.events) ? page.events : [];
+        if (!evs.length) {
+          ch.hydratedAll = true;
+          break;
+        }
+        let added = 0;
+        for (const ev of evs) {
+          if (ingestOne(ev)) added++;
+        }
+        if (added > 0) {
+          rebuildIndexAndOffsets(true);
+          if (opts.onEvents) opts.onEvents(evs, 'backfill');
+        }
+        if (!page.has_more_before) {
+          ch.hydratedAll = true;
+          break;
+        }
+        // Yield a frame so 240Hz UI stays buttery smooth during multi-thousand event hydration
+        await new Promise((r) => setTimeout(r, 16));
+      }
+    } catch (_) {
+    } finally {
+      ch.hydrating = false;
+      updateHistoryFooter();
+    }
+  }
+
   function updateColumnHeader(session) {
     if (!session) return;
     ch.session = session;
+    if (session.first_seq) ch.firstServerSeq = session.first_seq;
+    if (session.total_events) ch.totalServerEvents = session.total_events;
     const streaming = Boolean(session.active);
     opts.dotEl.className = streaming ? 'dot streaming' : 'dot online';
     const viewers = session.viewers || 0;
     opts.statusEl.textContent = streaming
       ? `LIVE · ${viewers}v`
       : `STANDBY · ${viewers}v`;
+    updateHistoryFooter();
     syncCombinedLiveChrome();
   }
 
   function flushFrame() {
     ch.frameScheduled = false;
     if (!ch.pendingEvents.length) return;
-    const frag = document.createDocumentFragment();
+    let added = 0;
     for (const ev of ch.pendingEvents) {
-      if (ev.seq > ch.seq) ch.seq = ev.seq;
-      frag.appendChild(renderTraceEventNode(ev, room));
+      if (ingestOne(ev)) added++;
     }
     ch.pendingEvents = [];
-    opts.feedEl.appendChild(frag);
-    while (opts.feedEl.childElementCount > 400) opts.feedEl.firstElementChild.remove();
-    if (ch.pinnedBottom) opts.feedEl.scrollTop = opts.feedEl.scrollHeight;
+    if (added > 0) {
+      rebuildIndexAndOffsets(false);
+    }
     const now = performance.now();
     if (now - ch.rateTs >= 1000) {
       ch.lastRate = ch.eventsInSec;
@@ -547,12 +1576,7 @@ function createLiveRoomChannel(room, opts) {
     }
   }
 
-  function queueEvents(events, reset = false) {
-    if (reset) {
-      opts.feedEl.replaceChildren();
-      ch.seq = 0;
-      ch.pendingEvents = [];
-    }
+  function queueEvents(events) {
     if (!events || !events.length) return;
     ch.eventsInSec += events.length;
     for (const ev of events) ch.pendingEvents.push(ev);
@@ -562,9 +1586,28 @@ function createLiveRoomChannel(room, opts) {
     }
   }
 
+  function setSearchQuery(q) {
+    ch.query = q || '';
+    rebuildIndexAndOffsets(false);
+  }
+
+  function jumpToStart() {
+    ch.pinnedBottom = false;
+    opts.feedEl.scrollTop = 0;
+    renderVisibleWindow();
+  }
+
+  function jumpToEnd() {
+    ch.pinnedBottom = true;
+    opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
+    renderVisibleWindow();
+  }
+
   function connect() {
     ch.wantConnected = true;
+    ensureWasmStore();
     if (ch.ws && (ch.ws.readyState === WebSocket.OPEN || ch.ws.readyState === WebSocket.CONNECTING)) {
+      if (!ch.hydratedAll && ch.earliestSeq > 1) hydrateFullHistory();
       return;
     }
     if (ch.reconnectTimer) {
@@ -590,21 +1633,22 @@ function createLiveRoomChannel(room, opts) {
       try { msg = JSON.parse(ev.data); } catch (_) { return; }
       if (msg.session) updateColumnHeader(msg.session);
       if (msg.build && opts.onBuild) opts.onBuild(msg.build);
-      if (msg.type === 'reset') {
-        queueEvents(msg.events || [], true);
-        if (opts.onEvents) opts.onEvents(msg.events || [], 'reset');
-      } else if (msg.type === 'hello') {
+      if (msg.type === 'hello') {
         if (msg.events?.length) {
-          queueEvents(msg.events, false);
+          queueEvents(msg.events);
           if (opts.onEvents) opts.onEvents(msg.events, 'hello');
-        } else if (!opts.feedEl.childElementCount) {
-          queueEvents(
-            [{ seq: 0, ts: Date.now(), kind: 'status', text: opts.emptyMsg }],
-            false
-          );
+        } else if ((ch.store ? ch.store.count() : ch.fallbackEvents.length) === 0) {
+          queueEvents([{ seq: 0, ts: Date.now(), kind: 'status', text: opts.emptyMsg }]);
         }
-      } else if (msg.type === 'batch') {
-        queueEvents(msg.events || [], false);
+        if (msg.has_more_before) {
+          setTimeout(() => hydrateFullHistory(), 40);
+        } else if (msg.events?.length) {
+          ch.hydratedAll = true;
+          updateHistoryFooter();
+        }
+      } else if (msg.type === 'batch' || msg.type === 'reset') {
+        // Forever append-only: NEVER clear existing history on client
+        queueEvents(msg.events || []);
         if (opts.onEvents && msg.events?.length) opts.onEvents(msg.events, 'batch');
       }
     });
@@ -632,7 +1676,7 @@ function createLiveRoomChannel(room, opts) {
     }
   }
 
-  return { ch, connect, disconnect, updateColumnHeader };
+  return { ch, connect, disconnect, updateColumnHeader, setSearchQuery, jumpToStart, jumpToEnd };
 }
 
 const mainRigEls = {
@@ -654,27 +1698,41 @@ const leanOsRigEls = {
 };
 
 const recentMainTraceEvents = [];
+const recentMainSeqSet = new Set();
 
 const mainLiveRoom = createLiveRoomChannel('main', {
   feedEl: liveFeedEl,
   dotEl: paneDotMainEl,
   statusEl: liveStatusMainEl,
   rateEl: liveRateMainEl,
+  historyEl: liveHistoryMainEl,
   emptyMsg: 'Connected to PhysProof Lean Source room (wss://physproof.thisness.us/?ch=live&room=main).',
   onBuild: (b) => {
     renderBuildTelemetry(b);
     if (graphController?.ingestBuildSnapshot) graphController.ingestBuildSnapshot(b);
   },
   onEvents: (events, kind) => {
-    if (kind === 'reset') recentMainTraceEvents.length = 0;
+    let touchedIndex = false;
     if (Array.isArray(events)) {
       for (const e of events) {
-        if (e && e.module) recentMainTraceEvents.push(e);
+        if (!e || !e.module) continue;
+        if (e.seq > 0 && recentMainSeqSet.has(e.seq)) continue;
+        if (e.seq > 0) recentMainSeqSet.add(e.seq);
+        recentMainTraceEvents.push(e);
+        if (!liveTracesByMod.has(e.module)) liveTracesByMod.set(e.module, []);
+        liveTracesByMod.get(e.module).push(e);
+        touchedIndex = true;
       }
-      while (recentMainTraceEvents.length > 250) recentMainTraceEvents.shift();
+      if (kind === 'backfill') {
+        recentMainTraceEvents.sort((a, b) => (a.seq || 0) - (b.seq || 0));
+      }
     }
     if (graphController?.ingestTraceEvents) {
-      graphController.ingestTraceEvents(events, kind, mainLiveRoom.ch.session);
+      graphController.ingestTraceEvents(events, kind === 'backfill' ? 'hello' : kind, mainLiveRoom.ch.session);
+    }
+    if (touchedIndex && currentMode === 'index' && rows.length) {
+      if (liveOnlyFilter || sortMode === 13) runSearch(false);
+      else renderPool(true);
     }
   },
 });
@@ -684,6 +1742,7 @@ const leanOsLiveRoom = createLiveRoomChannel('lean-os', {
   dotEl: paneDotLeanOsEl,
   statusEl: liveStatusLeanOsEl,
   rateEl: liveRateLeanOsEl,
+  historyEl: liveHistoryLeanOsEl,
   emptyMsg: 'Connected to Lean OS RV64GC room (wss://physproof.thisness.us/?ch=live&room=lean-os).',
   onBuild: (b) => renderCompactRigStrip(b, leanOsRigEls, 'LEAN-OS'),
   onEvents: (events, kind) => {
@@ -733,7 +1792,8 @@ function updateLiveHeader(mainSession, leanOsSession) {
 
 function syncLiveConnections() {
   const drawerOpen = !livePaneEl.hidden;
-  const wantMain = currentMode === 'graph' || (drawerOpen && (liveMode === 'parallel' || liveMode === 'main'));
+  const indexNeedsLive = currentMode === 'index' && (colPreset === 'live' || liveOnlyFilter || sortMode === 13);
+  const wantMain = currentMode === 'graph' || indexNeedsLive || (drawerOpen && (liveMode === 'parallel' || liveMode === 'main'));
   const wantLeanOs =
     currentMode === 'riscv' || (drawerOpen && (liveMode === 'parallel' || liveMode === 'lean-os'));
 
@@ -775,8 +1835,8 @@ function drawSparkline(canvas, seriesList, maxVal) {
   ctx.lineTo(w, Math.round(h * 0.5) + 0.5);
   ctx.stroke();
 
-  let top = maxVal || 1;
-  if (!maxVal) {
+  let top = maxVal || 0;
+  if (!top) {
     for (const s of seriesList) {
       for (const v of s.vals) if (v > top) top = v;
     }
@@ -789,21 +1849,60 @@ function drawSparkline(canvas, seriesList, maxVal) {
     ctx.strokeStyle = s.color;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    const step = w / Math.max(1, vals.length - 1);
-    for (let i = 0; i < vals.length; i++) {
-      const x = i * step;
-      const clamped = Math.max(0, Math.min(top, vals[i]));
-      const y = h - 3 - (clamped / top) * (h - 6);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
+    const proj = sharedSparkWasm ? sharedSparkWasm.projectSparkline(vals, Math.max(64, w), w, h, top) : null;
+    if (proj && proj.pts >= 2) {
+      const xy = proj.xy;
+      ctx.moveTo(xy[0], xy[1]);
+      for (let i = 1; i < proj.pts; i++) ctx.lineTo(xy[i * 2], xy[i * 2 + 1]);
+    } else {
+      const step = w / Math.max(1, vals.length - 1);
+      for (let i = 0; i < vals.length; i++) {
+        const x = i * step;
+        const clamped = Math.max(0, Math.min(top, vals[i]));
+        const y = h - 3 - (clamped / top) * (h - 6);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
     }
     ctx.stroke();
   }
 }
 
-function renderBuildTelemetry(build) {
+let selectedBuildRunId = '';
+
+function syncBuildRunSelector(build) {
+  if (!buildRunSelectEl || !build) return;
+  const runs = Array.isArray(build.recent_runs) ? build.recent_runs : [];
+  if (!runs.length) {
+    buildRunSelectEl.hidden = true;
+    return;
+  }
+  buildRunSelectEl.hidden = false;
+  const curId = selectedBuildRunId || build.run_id;
+  const frag = document.createDocumentFragment();
+  for (const r of runs) {
+    const opt = document.createElement('option');
+    opt.value = r.run_id;
+    const when = r.started_at ? new Date(r.started_at).toISOString().slice(5, 16).replace('T', ' ') : '';
+    const smps = r.sample_count != null ? ` · ${r.sample_count}s` : '';
+    opt.textContent = `${r.run_id} (${(r.status || 'done').toUpperCase()}${smps} · ${when})`;
+    if (r.run_id === curId) opt.selected = true;
+    frag.appendChild(opt);
+  }
+  buildRunSelectEl.replaceChildren(frag);
+}
+
+function renderBuildTelemetry(build, fromHistorySelect = false) {
   if (!build) return;
-  latestBuild = build;
+  if (!fromHistorySelect) {
+    latestBuild = build;
+    if (selectedBuildRunId && selectedBuildRunId !== build.run_id) {
+      syncBuildRunSelector(build);
+      renderCompactRigStrip(build, mainRigEls, 'COLAB');
+      return;
+    }
+  }
+  syncBuildRunSelector(build);
   const h = build.host || {};
   const sm = build.summary || {};
   const samples = Array.isArray(build.samples) ? build.samples : [];
@@ -872,6 +1971,15 @@ function renderBuildTelemetry(build) {
     buildSpecGridEl.replaceChildren(frag);
   }
 
+  if (Array.isArray(build.modules)) {
+    for (const m of build.modules) {
+      if (m?.module) colabByMod.set(m.module, m);
+    }
+    if (currentMode === 'index' && rows.length) {
+      if (liveOnlyFilter || sortMode === 12) runSearch(false);
+      else renderPool(true);
+    }
+  }
   if (buildModulesBodyEl) {
     const mods = Array.isArray(build.modules) ? build.modules : [];
     const mFrag = document.createDocumentFragment();
@@ -979,6 +2087,7 @@ function toggleLive(forceState, forceMode = null) {
   const next = typeof forceState === 'boolean' ? forceState : livePaneEl.hidden;
   if (next && currentMode === 'telemetry') switchView('index');
   if (next && !kernelDrawerEl.hidden) ensureKernelDrawer(false);
+  if (next && isCompactViewport()) closeModuleDossier();
   livePaneEl.hidden = !next;
   if (next) {
     if (forceMode) setLiveMode(forceMode);
@@ -994,36 +2103,165 @@ function toggleLive(forceState, forceMode = null) {
 }
 
 // ============================================================================
-// CHANNEL 2: LIVE CLOUDFLARE & BROWSER TELEMETRY (wss://physproof.thisness.us/?ch=telemetry)
+// CHANNEL 2: FOREVER CLOUDFLARE & BROWSER TELEMETRY (wss://physproof.thisness.us/?ch=telemetry)
+// Zero truncation: backed by bare-metal log.wasm + full day-1 SQLite/R2 cursor hydration
 // ============================================================================
+const TEL_KIND_NUM = { boot: 0, resize: 1, gpu: 2, vitals: 3, heartbeat: 4, leave: 5 };
+const TEL_ROW_H = 24;
+
 let telWs = null;
 let telReconnectTimer = null;
 let sessionsMap = new Map();
-let telEvents = [];
 let selectedSid = null;
 let totalTelEvents = 0;
+let firstTelTs = 0;
+let firstTelSeq = 0;
+let earliestTelSeqLoaded = 0;
+let telLogStore = null;
+let telLogLoading = false;
+let telFallbackEvents = [];
+let telFallbackSeqSet = new Set();
+let telMatchedIndices = [];
+let telSearchQuery = '';
+let telHydrating = false;
+let telHydratedAll = false;
+let telRenderScheduled = false;
+
+const telVSpacer = document.createElement('div');
+telVSpacer.className = 'vlog-spacer';
+const telVWin = document.createElement('div');
+telVWin.className = 'vlog-window';
+telVSpacer.appendChild(telVWin);
+if (evStreamEl) evStreamEl.replaceChildren(telVSpacer);
 
 function updateSelfVp() {
   const dpr = +(window.devicePixelRatio || 1).toFixed(2);
   selfVpEl.textContent = `this window: ${window.innerWidth}×${window.innerHeight} @${dpr}x (${Math.round(window.innerWidth * dpr)}×${Math.round(window.innerHeight * dpr)}px)`;
 }
 
+function updateTelSinceLabel() {
+  if (!telSinceEl) return;
+  const loaded = telLogStore ? telLogStore.count() : telFallbackEvents.length;
+  const since = firstTelTs ? new Date(firstTelTs).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : 'beginning';
+  if (telHydrating && loaded < totalTelEvents) {
+    telSinceEl.textContent = `(syncing ${fmtNum(loaded)}/${fmtNum(totalTelEvents)} since ${since}…)`;
+  } else {
+    telSinceEl.textContent = `(forever · ${fmtNum(loaded)} logged since ${since})`;
+  }
+}
+
+function ingestTelEvent(ev) {
+  if (!ev) return false;
+  const seq = Number(ev.seq) || 0;
+  if (seq > 0 && (earliestTelSeqLoaded === 0 || seq < earliestTelSeqLoaded)) earliestTelSeqLoaded = seq;
+  if (ev.ts > 0 && (firstTelTs === 0 || ev.ts < firstTelTs)) firstTelTs = ev.ts;
+  const searchStr = `#${seq} ${ev.kind || ''} ${ev.sid || ''} ${ev.colo || ''} ${ev.browser || ''} ${ev.summary || ''}`;
+  if (telLogStore) {
+    return telLogStore.push(seq, ev.ts || 0, TEL_KIND_NUM[ev.kind] ?? 0, ev.source === 'ae_backfill' ? 1 : 0, searchStr, ev);
+  }
+  if (seq > 0 && telFallbackSeqSet.has(seq)) return false;
+  if (seq > 0) telFallbackSeqSet.add(seq);
+  telFallbackEvents.push(ev);
+  return true;
+}
+
+async function ensureTelLogStore() {
+  if (telLogStore || telLogLoading) return;
+  telLogLoading = true;
+  try {
+    const mod = await loadLogWasmFactory();
+    const st = await mod.createWasmLogStore();
+    for (const ev of telFallbackEvents) {
+      const seq = Number(ev.seq) || 0;
+      const searchStr = `#${seq} ${ev.kind || ''} ${ev.sid || ''} ${ev.colo || ''} ${ev.browser || ''} ${ev.summary || ''}`;
+      st.push(seq, ev.ts || 0, TEL_KIND_NUM[ev.kind] ?? 0, ev.source === 'ae_backfill' ? 1 : 0, searchStr, ev);
+    }
+    telLogStore = st;
+    sharedSparkWasm = st;
+    telFallbackEvents = [];
+    telFallbackSeqSet.clear();
+    renderTelEvents();
+    if (latestBuild) renderBuildTelemetry(latestBuild);
+  } catch (_) {
+    telLogLoading = false;
+  }
+}
+
+async function hydrateAllTelemetryHistory() {
+  if (telHydrating || telHydratedAll) return;
+  telHydrating = true;
+  updateTelSinceLabel();
+  try {
+    await ensureTelLogStore();
+    // 1. Hydrate ALL historical sessions (if > 500)
+    let sOffset = sessionsMap.size;
+    while (currentMode === 'telemetry') {
+      const r = await fetch(`/?log=sessions&limit=500&offset=${sOffset}`);
+      if (!r.ok) break;
+      const page = await r.json();
+      const rows = Array.isArray(page.sessions) ? page.sessions : [];
+      for (const s of rows) sessionsMap.set(s.sid, s);
+      if (rows.length) renderTelemetryTables();
+      sOffset += rows.length;
+      if (!page.has_more || !rows.length) break;
+    }
+    // 2. Hydrate ALL historical telemetry events back to event #1 (day 1)
+    while (currentMode === 'telemetry') {
+      const cursor = earliestTelSeqLoaded;
+      if (cursor <= 1 || (firstTelSeq > 0 && cursor <= firstTelSeq)) {
+        telHydratedAll = true;
+        break;
+      }
+      const r = await fetch(`/?log=telemetry&before_seq=${cursor}&limit=1000`);
+      if (!r.ok) break;
+      const page = await r.json();
+      if (page.first_seq) firstTelSeq = page.first_seq;
+      if (page.first_ts && (firstTelTs === 0 || page.first_ts < firstTelTs)) firstTelTs = page.first_ts;
+      if (page.total_events) totalTelEvents = Math.max(totalTelEvents, page.total_events);
+      const evs = Array.isArray(page.events) ? page.events : [];
+      if (!evs.length) {
+        telHydratedAll = true;
+        break;
+      }
+      let added = 0;
+      for (const e of evs) {
+        if (ingestTelEvent(e)) added++;
+      }
+      if (added > 0) renderTelEvents();
+      if (!page.has_more_before) {
+        telHydratedAll = true;
+        break;
+      }
+      await new Promise((res) => setTimeout(res, 16));
+    }
+  } catch (_) {
+  } finally {
+    telHydrating = false;
+    updateTelSinceLabel();
+  }
+}
+
 function renderTelemetryTables() {
   const arr = [...sessionsMap.values()].sort((a, b) => b.last_seen - a.last_seen);
   const active = arr.filter((s) => s.live).length;
   const total = arr.length || 1;
-  const med = (vals) => {
+  const calcQ = (vals) => {
+    if (telLogStore) return telLogStore.quantiles(vals);
     const c = vals.filter((v) => v > 0).sort((a, b) => a - b);
-    return c.length ? c[Math.floor(c.length / 2)] : 0;
+    const p50 = c.length ? c[Math.floor(c.length / 2)] : 0;
+    const p95 = c.length ? c[Math.floor(((c.length - 1) * 95) / 100)] : 0;
+    return { p50, p95 };
   };
 
   el('t-active').textContent = String(active);
-  el('t-sessions').textContent = String(arr.length);
-  el('t-events').textContent = String(totalTelEvents);
-  const mTtfb = med(arr.map((s) => s.ttfb_ms));
-  const mBoot = med(arr.map((s) => s.cold_boot_ms));
-  el('t-ttfb').textContent = mTtfb ? `${mTtfb.toFixed(1)}ms` : '—';
-  el('t-boot').textContent = mBoot ? `${mBoot.toFixed(1)}ms` : '—';
+  el('t-sessions').textContent = fmtNum(arr.length);
+  el('t-events').textContent = fmtNum(Math.max(totalTelEvents, telLogStore ? telLogStore.count() : telFallbackEvents.length));
+  const qTtfb = calcQ(arr.map((s) => s.ttfb_ms));
+  const qBoot = calcQ(arr.map((s) => s.cold_boot_ms));
+  el('t-ttfb').textContent = qTtfb.p50 ? `${qTtfb.p50.toFixed(1)}ms` : '—';
+  el('t-ttfb').title = qTtfb.p95 ? `p50 ${qTtfb.p50.toFixed(1)}ms · p95 ${qTtfb.p95.toFixed(1)}ms (log.wasm)` : '';
+  el('t-boot').textContent = qBoot.p50 ? `${qBoot.p50.toFixed(1)}ms` : '—';
+  el('t-boot').title = qBoot.p95 ? `p50 ${qBoot.p50.toFixed(1)}ms · p95 ${qBoot.p95.toFixed(1)}ms (log.wasm)` : '';
   el('t-h3').textContent = `${Math.round((100 * arr.filter((s) => s.http_proto === 'HTTP/3').length) / total)}%`;
   el('t-webgpu').textContent = `${Math.round((100 * arr.filter((s) => s.webgpu).length) / total)}%`;
   el('t-hz').textContent = `${Math.round((100 * arr.filter((s) => s.hz >= 100).length) / total)}%`;
@@ -1092,7 +2330,7 @@ function renderTelemetryTables() {
       const k = fn(x) || 'unknown';
       m.set(k, (m.get(k) || 0) + 1);
     }
-    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
   };
   const cards = [
     ['BROWSERS', tally((x) => x.browser)],
@@ -1217,30 +2455,89 @@ function renderInspector(session) {
   inspectorEl.replaceChildren(frag);
 }
 
-function renderTelEvents() {
-  evCountEl.textContent = String(totalTelEvents);
+function renderTelEventsWindow() {
+  telRenderScheduled = false;
+  if (!evStreamEl) return;
+  const n = telMatchedIndices.length;
+  telVSpacer.style.height = `${Math.max(n * TEL_ROW_H, evStreamEl.clientHeight || 160)}px`;
+  if (n === 0) {
+    telVWin.style.transform = 'translate3d(0,0,0)';
+    telVWin.replaceChildren();
+    return;
+  }
+  const sTop = evStreamEl.scrollTop;
+  const vpH = evStreamEl.clientHeight || 320;
+  const first = Math.max(0, Math.floor(sTop / TEL_ROW_H) - 6);
+  const last = Math.min(n, Math.ceil((sTop + vpH) / TEL_ROW_H) + 8);
   const frag = document.createDocumentFragment();
-  for (const ev of telEvents.slice(0, 80)) {
+  for (let i = first; i < last; i++) {
+    const ev = telLogStore ? telLogStore.get(telMatchedIndices[i]) : telFallbackEvents[telMatchedIndices[i]];
+    if (!ev) continue;
     const row = document.createElement('div');
     row.className = 'tel-ev-row';
+    const sq = document.createElement('span');
+    sq.className = 'tel-ev-seq';
+    sq.textContent = `#${ev.seq}`;
     const t = document.createElement('span');
     t.className = 'tel-ev-t';
-    t.textContent = fmtClock(ev.ts);
+    t.textContent = new Date(ev.ts).toISOString().slice(5, 19).replace('T', ' ');
     const k = document.createElement('span');
     k.className = `tel-ev-k tel-ev-k-${ev.kind}`;
-    k.textContent = ev.kind.toUpperCase();
+    k.textContent = (ev.kind || 'boot').toUpperCase();
     const s = document.createElement('span');
     s.className = 'tel-ev-s';
     s.textContent = `[${ev.colo}] ${ev.summary}`;
-    s.title = s.textContent;
-    row.append(t, k, s);
+    s.title = `#${ev.seq} · sid:${ev.sid} · ${new Date(ev.ts).toISOString()} · ${s.textContent}`;
+    row.append(sq, t, k, s);
     frag.appendChild(row);
   }
-  evStreamEl.replaceChildren(frag);
+  telVWin.style.transform = `translate3d(0,${first * TEL_ROW_H}px,0)`;
+  telVWin.replaceChildren(frag);
+}
+
+if (evStreamEl) {
+  evStreamEl.addEventListener(
+    'scroll',
+    () => {
+      if (!telRenderScheduled) {
+        telRenderScheduled = true;
+        requestAnimationFrame(renderTelEventsWindow);
+      }
+    },
+    { passive: true }
+  );
+}
+
+function renderTelEvents() {
+  const loaded = telLogStore ? telLogStore.count() : telFallbackEvents.length;
+  if (telLogStore) {
+    const { hits, view } = telLogStore.filter(telSearchQuery, 0, true);
+    telMatchedIndices = new Uint32Array(view.buffer.slice(view.byteOffset, view.byteOffset + hits * 4));
+  } else {
+    const q = telSearchQuery.trim().toLowerCase();
+    telFallbackEvents.sort((a, b) => (b.seq || 0) - (a.seq || 0));
+    const out = [];
+    for (let i = 0; i < telFallbackEvents.length; i++) {
+      const e = telFallbackEvents[i];
+      if (!q || `#${e.seq} ${e.kind} ${e.sid} ${e.colo} ${e.browser} ${e.summary}`.toLowerCase().includes(q)) {
+        out.push(i);
+      }
+    }
+    telMatchedIndices = out;
+  }
+  const allCnt = Math.max(totalTelEvents, loaded);
+  evCountEl.textContent = telSearchQuery
+    ? `${fmtNum(telMatchedIndices.length)} / ${fmtNum(allCnt)}`
+    : fmtNum(allCnt);
+  el('t-events').textContent = fmtNum(allCnt);
+  updateTelSinceLabel();
+  renderTelEventsWindow();
 }
 
 function connectTelemetryWs() {
+  ensureTelLogStore();
   if (telWs && (telWs.readyState === WebSocket.OPEN || telWs.readyState === WebSocket.CONNECTING)) {
+    if (!telHydratedAll) hydrateAllTelemetryHistory();
     return;
   }
   if (telReconnectTimer) {
@@ -1264,20 +2561,28 @@ function connectTelemetryWs() {
     let msg;
     try { msg = JSON.parse(ev.data); } catch (_) { return; }
     if (msg.type === 'snapshot') {
-      sessionsMap = new Map((msg.sessions || []).map((s) => [s.sid, s]));
-      telEvents = msg.events || [];
-      totalTelEvents = msg.totals?.total_events || telEvents.length;
+      for (const s of msg.sessions || []) sessionsMap.set(s.sid, s);
+      if (msg.totals?.first_event_ts) firstTelTs = msg.totals.first_event_ts;
+      if (msg.totals?.first_event_seq) firstTelSeq = msg.totals.first_event_seq;
+      totalTelEvents = Math.max(totalTelEvents, msg.totals?.total_events || 0);
+      for (const e of msg.events || []) ingestTelEvent(e);
       if (msg.build) renderBuildTelemetry(msg.build);
       renderTelemetryTables();
       renderTelEvents();
+      if (msg.has_more_events || msg.has_more_sessions) {
+        setTimeout(() => hydrateAllTelemetryHistory(), 40);
+      } else {
+        telHydratedAll = true;
+        updateTelSinceLabel();
+      }
     } else if (msg.type === 'build') {
       if (msg.build) renderBuildTelemetry(msg.build);
     } else if (msg.type === 'update') {
       if (msg.session) sessionsMap.set(msg.session.sid, msg.session);
       if (msg.event) {
-        telEvents.unshift(msg.event);
-        if (telEvents.length > 100) telEvents.pop();
-        totalTelEvents = Math.max(totalTelEvents + 1, msg.event.seq || 0);
+        if (ingestTelEvent(msg.event)) {
+          totalTelEvents = Math.max(totalTelEvents + 1, telLogStore ? telLogStore.count() : telFallbackEvents.length);
+        }
       }
       renderTelemetryTables();
       renderTelEvents();
@@ -1301,6 +2606,7 @@ async function ensureKernelDrawer(openState, autoProof = null) {
   const next = typeof openState === 'boolean' ? openState : kernelDrawerEl.hidden;
   kernelDrawerEl.hidden = !next;
   if (next && !livePaneEl.hidden) toggleLive(false);
+  if (next && isCompactViewport()) closeModuleDossier();
   syncNavState();
   if (!next) return;
   if (!kernelVerifier) {
@@ -1382,6 +2688,7 @@ async function ensureRiscvMounted() {
 }
 
 function switchView(mode) {
+  if (mode !== 'index') closeModuleDossier();
   if (isCompactViewport()) {
     if (!livePaneEl.hidden) livePaneEl.hidden = true;
     if (!kernelDrawerEl.hidden) kernelDrawerEl.hidden = true;
@@ -1449,8 +2756,26 @@ function wireEvents() {
   });
   sortSelect.addEventListener('change', () => {
     sortMode = parseInt(sortSelect.value, 10);
+    sortDir = 0;
+    syncLiveConnections();
     runSearch(true);
   });
+
+  if (auditPresetSelect) {
+    auditPresetSelect.addEventListener('change', () => {
+      if (auditPresetSelect.value) {
+        applyAuditPreset(auditPresetSelect.value);
+        auditPresetSelect.value = '';
+      }
+    });
+  }
+
+  if (colPresetGroupEl) {
+    colPresetGroupEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.fbtn');
+      if (btn?.dataset.preset) setColPreset(btn.dataset.preset);
+    });
+  }
 
   watchAreasEl.addEventListener('click', (e) => {
     const btn = e.target.closest('.warea');
@@ -1461,20 +2786,140 @@ function wireEvents() {
     runSearch(true);
   });
 
-  const indexFlagGroup = controlsEl.querySelector('.flag-group');
-  indexFlagGroup.addEventListener('click', (e) => {
-    const btn = e.target.closest('.fbtn');
-    if (!btn) return;
-    flagMask = parseInt(btn.dataset.flag, 10);
-    for (const b of indexFlagGroup.querySelectorAll('.fbtn')) b.classList.toggle('active', b === btn);
-    runSearch(true);
-  });
+  // Composable multi-select AND filter chips
+  if (flagGroupEl) {
+    flagGroupEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.fbtn');
+      if (!btn) return;
+      const bit = parseInt(btn.dataset.flag, 10);
+      if (bit === 0) {
+        reqFlags = 0;
+        forbidFlags = 0;
+        phaseFilter = -1;
+        liveOnlyFilter = false;
+      } else {
+        reqFlags ^= bit;
+        // Mutually exclusive convenience: 100% Pure vs Tainted/Sorry/Axiom
+        if ((reqFlags & bit) !== 0) {
+          if (bit === FLAG_TRANS_PURE) reqFlags &= ~(FLAG_TRANS_TAINT | FLAG_SORRY | FLAG_AXIOM);
+          else if (bit === FLAG_TRANS_TAINT || bit === FLAG_SORRY || bit === FLAG_AXIOM) reqFlags &= ~FLAG_TRANS_PURE;
+        }
+      }
+      syncFilterUi();
+      syncLiveConnections();
+      runSearch(true);
+    });
+  }
+
+  if (moreFiltersBtn && moreFiltersPop) {
+    moreFiltersBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = moreFiltersPop.hidden;
+      moreFiltersPop.hidden = !open;
+      moreFiltersBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if (!moreFiltersPop.hidden && !e.target.closest('.more-filters-wrap')) {
+        moreFiltersPop.hidden = true;
+        moreFiltersBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  if (moreFlagChipsEl) {
+    moreFlagChipsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.mfp-chip');
+      if (!b) return;
+      if (b.dataset.flag) {
+        const bit = parseInt(b.dataset.flag, 10);
+        reqFlags ^= bit;
+        if (bit === FLAG_VENDOR && (reqFlags & FLAG_VENDOR)) forbidFlags &= ~FLAG_VENDOR;
+      } else if (b.dataset.forbid) {
+        const bit = parseInt(b.dataset.forbid, 10);
+        forbidFlags ^= bit;
+        if (bit === FLAG_VENDOR && (forbidFlags & FLAG_VENDOR)) reqFlags &= ~FLAG_VENDOR;
+      } else if (b.dataset.liveOnly) {
+        liveOnlyFilter = !liveOnlyFilter;
+      }
+      syncFilterUi();
+      syncLiveConnections();
+      runSearch(true);
+    });
+  }
+  if (phaseSelect) {
+    phaseSelect.addEventListener('change', () => {
+      phaseFilter = parseInt(phaseSelect.value, 10);
+      syncFilterUi();
+      runSearch(true);
+    });
+  }
+  if (filtersResetBtn) {
+    filtersResetBtn.addEventListener('click', () => {
+      reqFlags = 0;
+      forbidFlags = 0;
+      phaseFilter = -1;
+      liveOnlyFilter = false;
+      areaFilter = -1;
+      areaSelect.value = '-1';
+      qInput.value = '';
+      syncFilterUi();
+      syncLiveConnections();
+      runSearch(true);
+    });
+  }
+  if (mdCloseBtn) mdCloseBtn.addEventListener('click', () => closeModuleDossier());
+  if (mdGraphBtn) {
+    mdGraphBtn.addEventListener('click', () => {
+      if (openDossierId >= 0 && rows[openDossierId]) {
+        flyToGraphModule(rows[openDossierId].path);
+      }
+    });
+  }
 
   if (liveModeGroupEl) {
     liveModeGroupEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fbtn');
       if (!btn || !btn.dataset.liveMode) return;
       setLiveMode(btn.dataset.liveMode);
+    });
+  }
+  if (liveSearchEl) {
+    liveSearchEl.addEventListener('input', () => {
+      const q = liveSearchEl.value;
+      mainLiveRoom.setSearchQuery(q);
+      leanOsLiveRoom.setSearchQuery(q);
+    });
+  }
+  if (liveJumpStartBtn) {
+    liveJumpStartBtn.addEventListener('click', () => {
+      mainLiveRoom.jumpToStart();
+      leanOsLiveRoom.jumpToStart();
+    });
+  }
+  if (liveJumpEndBtn) {
+    liveJumpEndBtn.addEventListener('click', () => {
+      mainLiveRoom.jumpToEnd();
+      leanOsLiveRoom.jumpToEnd();
+    });
+  }
+  if (telSearchEl) {
+    telSearchEl.addEventListener('input', () => {
+      telSearchQuery = telSearchEl.value;
+      if (evStreamEl) evStreamEl.scrollTop = 0;
+      renderTelEvents();
+    });
+  }
+  if (buildRunSelectEl) {
+    buildRunSelectEl.addEventListener('change', async () => {
+      const runId = buildRunSelectEl.value;
+      selectedBuildRunId = runId;
+      if (!runId) return;
+      try {
+        const res = await fetch(`/?log=builds&room=main&run_id=${encodeURIComponent(runId)}`);
+        if (res.ok) {
+          const doc = await res.json();
+          if (doc?.build) renderBuildTelemetry(doc.build, true);
+        }
+      } catch (_) {}
     });
   }
   if (rvLiveToggleBtn) {
@@ -1484,11 +2929,18 @@ function wireEvents() {
     });
   }
 
-  document.querySelector('.tbl-hdr').addEventListener('click', (e) => {
+  tblHdrEl.addEventListener('click', (e) => {
     const th = e.target.closest('.th-sort');
-    if (!th) return;
-    sortMode = parseInt(th.dataset.sort, 10);
+    if (!th || !th.dataset.sort) return;
+    const nextSort = parseInt(th.dataset.sort, 10);
+    if (nextSort === sortMode) {
+      sortDir = sortDir === 0 ? 1 : 0;
+    } else {
+      sortMode = nextSort;
+      sortDir = 0;
+    }
     sortSelect.value = String(sortMode);
+    syncLiveConnections();
     runSearch(true);
   });
 
@@ -1582,12 +3034,17 @@ function wireEvents() {
       }
     }
     if (e.key === 'Escape') {
-      if (document.activeElement === qInput && qInput.value) {
+      if (moreFiltersPop && !moreFiltersPop.hidden) {
+        moreFiltersPop.hidden = true;
+        moreFiltersBtn?.setAttribute('aria-expanded', 'false');
+      } else if (document.activeElement === qInput && qInput.value) {
         qInput.value = '';
         runSearch(true);
       } else if (inInput) {
         document.activeElement?.blur?.();
         if (currentMode === 'index') viewportEl.focus();
+      } else if (modDossierEl && !modDossierEl.hidden) {
+        closeModuleDossier();
       } else if (!kernelDrawerEl.hidden) {
         ensureKernelDrawer(false);
       } else if (currentMode !== 'index') {
@@ -1624,8 +3081,13 @@ function wireEvents() {
       setCursor(activeCursor - Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2));
       return;
     }
+    if (e.key === ' ' && !inInput && activeCount > 0) {
+      e.preventDefault();
+      openModuleDossier(activeIds[activeCursor]);
+      return;
+    }
     if (e.key === 'Enter' && !inInput && activeCount > 0) {
-      const m = rows[outU32[activeCursor]];
+      const m = rows[activeIds[activeCursor]];
       if (m) window.open(m.url, '_blank', 'noopener');
     }
   });
@@ -1670,52 +3132,196 @@ async function boot() {
   outU32 = new Uint32Array(mem.buffer, OUT_PTR, 2048);
 
   const dv = new DataView(mem.buffer);
+  const binVer = dv.getUint32(BIN_PTR + 4, true);
+  const isV3 = binVer >= 3;
+  const stride = isV3 ? 32 : 24;
   const recBase = BIN_PTR + dv.getUint32(BIN_PTR + 44, true);
   const strBase = BIN_PTR + dv.getUint32(BIN_PTR + 48, true);
 
   rows = new Array(modCount);
+  pathToRowId = new Map();
   for (let i = 0; i < modCount; i++) {
-    const r = recBase + i * 24;
+    const r = recBase + i * stride;
     const off = dv.getUint32(r, true);
     const plen = dv.getUint16(r + 4, true);
     const dlen = dv.getUint16(r + 6, true);
     const loc = dv.getUint32(r + 8, true);
     const decls = dv.getUint16(r + 12, true);
-    const sorrys = dv.getUint8(r + 16);
-    const axioms = dv.getUint8(r + 17);
-    const impOut = dv.getUint8(r + 18);
-    const impIn = dv.getUint8(r + 19);
-    const flags = dv.getUint8(r + 20);
-    const age = dv.getUint8(r + 21);
+    let theorems = 0;
+    let flags = 0;
+    let blast = 0;
+    let sorrys = 0;
+    let axioms = 0;
+    let impOut = 0;
+    let impIn = 0;
+    let age = 0;
+    let depth = 0;
+    let commits = 1;
+    let debtHop = 15;
+    let phase = -1;
+
+    if (isV3) {
+      theorems = dv.getUint16(r + 16, true);
+      flags = dv.getUint16(r + 18, true);
+      blast = dv.getUint16(r + 20, true);
+      sorrys = dv.getUint8(r + 24);
+      axioms = dv.getUint8(r + 25);
+      impOut = dv.getUint8(r + 26);
+      impIn = dv.getUint8(r + 27);
+      age = dv.getUint8(r + 28);
+      depth = dv.getUint8(r + 29);
+      commits = dv.getUint8(r + 30);
+      const mp = dv.getUint8(r + 31);
+      debtHop = mp & 0x0f;
+      const pNib = (mp >>> 4) & 0x0f;
+      phase = pNib > 0 ? pNib - 1 : -1;
+    } else {
+      sorrys = dv.getUint8(r + 16);
+      axioms = dv.getUint8(r + 17);
+      impOut = dv.getUint8(r + 18);
+      impIn = dv.getUint8(r + 19);
+      flags = dv.getUint8(r + 20);
+      age = dv.getUint8(r + 21);
+    }
 
     const path = decoder.decode(u8.subarray(strBase + off, strBase + off + plen));
     const desc = dlen
       ? decoder.decode(u8.subarray(strBase + off + plen + 1, strBase + off + plen + 1 + dlen))
       : '';
-    const vendored = (flags & 8) !== 0;
+    const vendored = (flags & FLAG_VENDOR) !== 0;
     const status = sorrys > 0 ? `SORRY:${sorrys}` : axioms > 0 ? `AXIOM:${axioms}` : vendored ? 'VENDOR' : 'PURE';
     const statClass = sorrys > 0 ? 'c-sorry' : axioms > 0 ? 'c-ax' : vendored ? '' : 'c-pure';
+    const trustSuffix = (flags & FLAG_UNSAFE)
+      ? ' !U'
+      : (flags & FLAG_ND)
+        ? ' !ND'
+        : (flags & FLAG_GUARDED)
+          ? ' ·G'
+          : '';
+    const statusRich = `${status}${trustSuffix}`;
+    const trustStr = (flags & FLAG_UNSAFE)
+      ? '!UNSAFE'
+      : (flags & FLAG_ND)
+        ? '!ND'
+        : (flags & FLAG_GUARDED)
+          ? 'GUARD'
+          : vendored
+            ? 'VEND'
+            : 'STD';
+    const trustClass = (flags & (FLAG_UNSAFE | FLAG_ND))
+      ? 'c-ax'
+      : (flags & FLAG_GUARDED)
+        ? 'c-pure'
+        : '';
+
+    let blastStr = '—';
+    let blastClass = '';
+    if (sorrys > 0) {
+      blastStr = `↓${blast}`;
+      blastClass = 'c-sorry';
+    } else if (axioms > 0) {
+      blastStr = `↓${blast}`;
+      blastClass = 'c-ax';
+    } else if ((flags & FLAG_TRANS_TAINT) !== 0) {
+      blastStr = `~${debtHop}h`;
+      blastClass = 'c-sorry';
+    } else if (!vendored) {
+      blastStr = '100%';
+      blastClass = 'c-pure';
+    }
+
+    const thmPct = decls > 0 ? Math.round((100 * theorems) / decls) : 0;
+    const auditFlags = [
+      (flags & FLAG_PILLAR) ? 'PP' : '',
+      (flags & FLAG_PLAIN) ? 'PLN' : '',
+      (flags & FLAG_PERM_GAP) ? 'GAP' : '',
+    ].filter(Boolean);
+
+    const ageStr = fmtAge(age);
+    const mobileStatStr = sorrys > 0 || axioms > 0
+      ? `${status} · ↓${blast}`
+      : (flags & FLAG_TRANS_TAINT)
+        ? `${status} · ~${debtHop}h`
+        : !vendored
+          ? `${status}${trustSuffix} · ⊤`
+          : 'VENDOR';
+    const mobileMetaStr = `L${depth} · ${theorems}t · ${fmtCompactNum(loc)}`;
+
     const row = {
       path,
       desc,
       vendored,
+      loc,
+      decls,
+      theorems,
+      sorrys,
+      axioms,
+      flags,
+      blast,
+      depth,
+      commits,
+      debtHop,
+      phase,
       locStr: String(loc),
       declsStr: String(decls),
+      thmDeclStr: `${theorems}/${decls}`,
+      thmPctStr: decls > 0 ? `${thmPct}%` : '—',
+      depthStr: `L${depth}`,
       impStr: `${impIn}/${impOut}`,
+      blastStr,
+      blastClass,
       status,
+      statusRich,
       statClass,
-      ageStr: fmtAge(age),
+      trustStr,
+      trustClass,
+      phaseStr: phase >= 0 ? `P${phase}` : '—',
+      churnStr: `${commits}r`,
+      auditFlagsStr: auditFlags.length ? auditFlags.join(' ') : '—',
+      auditFlagsClass: (flags & FLAG_PILLAR) ? 'c-pillar' : (flags & FLAG_PERM_GAP) ? 'c-sorry' : '',
+      ageStr,
+      ageRevStr: `${ageStr}·${commits}`,
+      mobileStatStr,
+      mobileMetaStr,
       url: '',
     };
     row.url = githubUrlFor(row);
     rows[i] = row;
+    pathToRowId.set(path, i);
   }
 
   populateHeader(baked?.edge);
+  syncFilterUi();
   const firstSearchUs = +Math.max(1, runSearch(true)).toFixed(1);
   const bootMs = +(performance.now() - tBoot).toFixed(1);
   const wasmLen = wasmBytes.byteLength || baked?.wasmBytes || 0;
   el('stat-perf').title = `Single-URL boot: ${bootMs} ms | Inlined Wasm: ${wasmLen} B`;
+
+  // Non-blocking background enrichment: PP-XXXX pillar chips + nanoda_lib badges (never delays cold boot)
+  Promise.allSettled([
+    fetch('/tags.json').then((r) => (r.ok ? r : fetch('/data/tags.json'))).then((r) => (r.ok ? r.json() : null)),
+    fetch('/proofs.json').then((r) => (r.ok ? r : fetch('/data/proofs.json'))).then((r) => (r.ok ? r.json() : null)),
+  ]).then(([tagsRes, proofsRes]) => {
+    let dirty = false;
+    if (tagsRes.status === 'fulfilled' && Array.isArray(tagsRes.value?.tags)) {
+      const m = new Map();
+      for (const t of tagsRes.value.tags) {
+        if (!t?.module) continue;
+        if (!m.has(t.module)) m.set(t.module, []);
+        m.get(t.module).push(t);
+      }
+      tagsByModPath = m;
+      dirty = true;
+    }
+    if (proofsRes.status === 'fulfilled' && Array.isArray(proofsRes.value?.proofs)) {
+      proofMap = new Map(proofsRes.value.proofs.map((p) => [p.module, p]));
+      dirty = true;
+    }
+    if (dirty && currentMode === 'index') {
+      renderPool(true);
+      if (openDossierId >= 0) openModuleDossier(openDossierId);
+    }
+  });
 
   if (location.hash === '#telemetry') switchView('telemetry');
   else if (location.hash === '#graph') switchView('graph');

@@ -30,33 +30,39 @@ async function loadWasmFixture() {
   return { instance, u8, dv, queryView, outU32, modCount, meta, wasmBytes, binBuf };
 }
 
-test('PPL2 binary header matches meta.json contract', async () => {
+test('PPL3 binary header matches meta.json contract', async () => {
   const { dv, modCount, meta, wasmBytes } = await loadWasmFixture();
   assert.ok(wasmBytes.length < 4096, `Expected <4 KB Wasm binary, got ${wasmBytes.length}`);
   assert.equal(
     new TextDecoder().decode(new Uint8Array(dv.buffer, BIN_PTR, 4)),
-    'PPL2',
-    'Binary magic must be PPL2'
+    'PPL3',
+    'Binary magic must be PPL3'
   );
+  assert.equal(dv.getUint32(BIN_PTR + 4, true), 3);
   assert.equal(modCount, meta.stats.total_modules);
   assert.equal(dv.getUint32(BIN_PTR + 16, true), meta.stats.total_loc);
   assert.equal(dv.getUint32(BIN_PTR + 20, true), meta.stats.total_decls);
   assert.equal(dv.getUint32(BIN_PTR + 24, true), meta.stats.total_sorrys);
   assert.equal(dv.getUint32(BIN_PTR + 28, true), meta.stats.total_custom_axioms);
+  assert.equal(dv.getUint32(BIN_PTR + 60, true), meta.stats.total_theorems);
 });
 
-test('Rust no_std SIMD128 multi-term AND search, flag filters, and sort modes', async () => {
+test('Rust no_std SIMD128 PPL3 multi-term search, composable filters, depth/phase, and 12 sort modes', async () => {
   const { instance, dv, queryView, outU32, modCount, meta } = await loadWasmFixture();
   const enc = new TextEncoder();
   const search = (q, area = -1, flag = 0, sort = 0) => {
     const { written } = enc.encodeInto(q.toLowerCase(), queryView);
     return instance.exports.search(written, area, flag, sort);
   };
+  const searchV3 = (
+    q = '',
+    { area = -1, req = 0, forbid = 0, minD = 0, maxD = 255, phase = -1, sort = 0, dir = 0 } = {}
+  ) => {
+    const { written } = enc.encodeInto(q.toLowerCase(), queryView);
+    return instance.exports.search_v3(written, area, req, forbid, minD, maxD, phase, sort, dir);
+  };
 
-  // Empty query returns all modules
   assert.equal(search(''), modCount);
-
-  // Zero-hit query
   assert.equal(search('zzzznotfound'), 0);
 
   // Multi-term AND narrows single-term hits
@@ -64,29 +70,60 @@ test('Rust no_std SIMD128 multi-term AND search, flag filters, and sort modes', 
   const q2 = search('quantum darwin');
   assert.ok(q1 > 0 && q2 > 0 && q2 < q1, `Expected 0 < ${q2} < ${q1}`);
 
-  // Flag filters: pure (1), sorry (2), axiom (4), vendored (8)
-  const vendHits = search('', -1, 8, 0);
+  // PP-XXXX permanent tag searchable directly inside Rust SIMD128 pool
+  const pp1 = search('pp-0001');
+  assert.equal(pp1, 1, 'Expected exact PP-0001 hit via SIMD128 search');
+
+  // Composable AND flags + forbid_flags (Hide Vendor)
+  const vendHits = searchV3('', { req: 8 });
   assert.equal(vendHits, meta.stats.vendored_modules);
+  const nonVendHits = searchV3('', { forbid: 8 });
+  assert.equal(nonVendHits, meta.stats.project_modules);
+  const transPureHits = searchV3('', { req: 16 });
+  assert.equal(transPureHits, meta.stats.trans_pure_modules);
+  const guardedHits = searchV3('', { req: 64, forbid: 8 });
+  assert.equal(guardedHits, meta.stats.guarded_modules);
+  const ndHits = searchV3('', { req: 128, forbid: 8 });
+  assert.equal(ndHits, meta.stats.native_decide_modules);
+  const pillarHits = searchV3('', { req: 256 });
+  assert.equal(pillarHits, meta.stats.pillar_modules);
 
-  const sorryHits = search('', -1, 2, 0);
-  assert.ok(sorryHits > 0 && sorryHits < modCount);
+  // Depth bounds and @dashboard phase filter
+  const deepHits = searchV3('', { minD: 25 });
+  assert.ok(deepHits > 0 && deepHits < modCount);
+  const p10Hits = searchV3('', { phase: 10 });
+  assert.ok(p10Hits > 0 && p10Hits < modCount);
 
-  // LOC descending sort verifies monotonic order
-  const locHits = search('', -1, 0, 1);
-  assert.equal(locHits, modCount);
   const recBase = BIN_PTR + dv.getUint32(BIN_PTR + 44, true);
+
+  // LOC desc & asc sort monotonic checks
+  const locHits = searchV3('', { sort: 1, dir: 0 });
+  assert.equal(locHits, modCount);
   let prevLoc = Infinity;
   for (let i = 0; i < Math.min(50, locHits); i++) {
-    const id = outU32[i];
-    const loc = dv.getUint32(recBase + id * 24 + 8, true);
-    assert.ok(loc <= prevLoc, `Sort violation at ${i}: ${loc} > ${prevLoc}`);
+    const loc = dv.getUint32(recBase + outU32[i] * 32 + 8, true);
+    assert.ok(loc <= prevLoc, `LOC desc violation at ${i}: ${loc} > ${prevLoc}`);
     prevLoc = loc;
   }
+  const locAscHits = searchV3('', { sort: 1, dir: 1 });
+  assert.ok(
+    dv.getUint32(recBase + outU32[0] * 32 + 8, true) <=
+      dv.getUint32(recBase + outU32[locAscHits - 1] * 32 + 8, true)
+  );
+
+  // Blast-radius sort puts top debt culprit at index 0
+  const blastHits = searchV3('', { sort: 6, dir: 0 });
+  assert.equal(blastHits, modCount);
+  assert.equal(dv.getUint16(recBase + outU32[0] * 32 + 20, true), meta.stats.max_blast);
+
+  // Depth sort puts max_depth at index 0
+  searchV3('', { sort: 7, dir: 0 });
+  assert.equal(dv.getUint8(recBase + outU32[0] * 32 + 29), meta.stats.max_depth);
 
   // Debt-first sort puts sorry modules at the very top
   const debtHits = search('', -1, 0, 5);
   assert.equal(debtHits, modCount);
-  const firstSorrys = dv.getUint8(recBase + outU32[0] * 24 + 16);
+  const firstSorrys = dv.getUint8(recBase + outU32[0] * 32 + 24);
   assert.ok(firstSorrys > 0, 'Expected sorry-bearing module first in debt sort');
 });
 
@@ -473,7 +510,7 @@ test('riscv.wasm boots all 6 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
   }
 });
 
-test('PP-XXXX tags.json manifest has unique permanent IDs resolved to real PPL2 modules', async () => {
+test('PP-XXXX tags.json and lazy plain.json manifests resolve to real PPL3 modules', async () => {
   const tagsPath = path.join(ROOT, 'public', 'data', 'tags.json');
   const tagsDoc = JSON.parse(fs.readFileSync(tagsPath, 'utf8'));
   assert.equal(tagsDoc.schema, 'ppl-tags-v1');
@@ -486,7 +523,7 @@ test('PP-XXXX tags.json manifest has unique permanent IDs resolved to real PPL2 
   const strBase = BIN_PTR + dv.getUint32(BIN_PTR + 48, true);
   const modSet = new Set();
   for (let i = 0; i < modCount; i++) {
-    const r = recBase + i * 24;
+    const r = recBase + i * 32;
     const off = dv.getUint32(r, true);
     const plen = dv.getUint16(r + 4, true);
     modSet.add(dec.decode(u8.subarray(strBase + off, strBase + off + plen)));
@@ -499,5 +536,592 @@ test('PP-XXXX tags.json manifest has unique permanent IDs resolved to real PPL2 
     seenIds.add(t.id);
     assert.ok(t.module && modSet.has(t.module), `Tag ${t.id} resolved to unknown module: ${t.module}`);
     assert.ok(!t.module.endsWith('.TagRegistry'), `Tag ${t.id} should resolve to defining module, not TagRegistry`);
+  }
+
+  const plainPath = path.join(ROOT, 'public', 'data', 'plain.json');
+  const plainDoc = JSON.parse(fs.readFileSync(plainPath, 'utf8'));
+  assert.equal(plainDoc.schema, 'ppl-plain-v1');
+  assert.ok(plainDoc.plain_count >= 500, `Expected >=500 PLAIN modules, got ${plainDoc.plain_count}`);
+  for (const modPath of Object.keys(plainDoc.modules).slice(0, 100)) {
+    assert.ok(modSet.has(modPath), `plain.json key not in PPL3: ${modPath}`);
+  }
+});
+
+test('riscv.wasm Stage-3 mulhu exact 128-bit high product (including Mersenne P61 = 2^61 - 1)', async () => {
+  const rBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
+  const { instance } = await WebAssembly.instantiate(rBytes);
+  const e = instance.exports;
+
+  const encMul = (rd, rs1, rs2) =>
+    ((0b0000001 << 25) | ((rs2 & 31) << 20) | ((rs1 & 31) << 15) | (0 << 12) | ((rd & 31) << 7) | 0b0110011) >>> 0;
+  const encMulhu = (rd, rs1, rs2) =>
+    ((0b0000001 << 25) | ((rs2 & 31) << 20) | ((rs1 & 31) << 15) | (3 << 12) | ((rd & 31) << 7) | 0b0110011) >>> 0;
+  const encLd = (rd, rs1, imm12) =>
+    (((imm12 & 0xfff) << 20) | ((rs1 & 31) << 15) | (3 << 12) | ((rd & 31) << 7) | 0b0000011) >>> 0;
+  const encAuipc = (rd, imm20) => (((imm20 & 0xfffff) << 12) | ((rd & 31) << 7) | 0x17) >>> 0;
+  const WFI = 0x10500073;
+
+  assert.equal(disassembleRv64(encMulhu(12, 10, 11)), 'mulhu a2, a0, a1');
+  if (typeof e.disassemble === 'function') {
+    const n = e.disassemble(encMulhu(12, 10, 11));
+    const wasmAsm = new TextDecoder().decode(new Uint8Array(e.memory.buffer, e.disasm_ptr(), n));
+    assert.equal(wasmAsm, 'mulhu a2, a0, a1');
+  }
+
+  const romWords = [
+    encAuipc(5, 1),          // t0 = 0x80001000 (operand table)
+    encLd(10, 5, 0),         // a0 = opA1 (P61)
+    encLd(11, 5, 8),         // a1 = opB1 (P61 - 1)
+    encMul(12, 10, 11),      // a2 = lo(P61 * (P61 - 1))
+    encMulhu(13, 10, 11),    // a3 = hi(P61 * (P61 - 1))
+    encLd(14, 5, 16),        // a4 = opA2 (u64::MAX)
+    encLd(15, 5, 24),        // a5 = opB2 (u64::MAX)
+    encMul(16, 14, 15),      // a6 = lo(u64::MAX * u64::MAX)
+    encMulhu(17, 14, 15),    // a7 = hi(u64::MAX * u64::MAX)
+    encLd(18, 5, 32),        // s2 = opA3 (0x123456789abcdef0)
+    encLd(19, 5, 40),        // s3 = opB3 (0x1fedcba987654321)
+    encMul(20, 18, 19),      // s4 = lo(opA3 * opB3)
+    encMulhu(21, 18, 19),    // s5 = hi(opA3 * opB3)
+    WFI,
+  ];
+
+  const mBytes = new Uint8Array(romWords.length * 4);
+  const mdv = new DataView(mBytes.buffer);
+  for (let i = 0; i < romWords.length; i++) mdv.setUint32(i * 4, romWords[i], true);
+
+  e.reset();
+  e.clear_dram();
+  new Uint8Array(e.memory.buffer, e.dram_ptr(), mBytes.length).set(mBytes);
+  e.set_rom_len(mBytes.length);
+
+  const P61 = (1n << 61n) - 1n;
+  const opA1 = P61;
+  const opB1 = P61 - 1n;
+  const opA2 = 0xffffffffffffffffn;
+  const opB2 = 0xffffffffffffffffn;
+  const opA3 = 0x123456789abcdef0n;
+  const opB3 = 0x1fedcba987654321n;
+  const opDv = new DataView(e.memory.buffer, e.dram_ptr() + 0x1000, 48);
+  opDv.setBigUint64(0, opA1, true);
+  opDv.setBigUint64(8, opB1, true);
+  opDv.setBigUint64(16, opA2, true);
+  opDv.setBigUint64(24, opB2, true);
+  opDv.setBigUint64(32, opA3, true);
+  opDv.setBigUint64(40, opB3, true);
+
+  const ran = e.step(64);
+  const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 440);
+  const reg = (i) => dv.getBigUint64(i * 8, true);
+  assert.equal(ran, romWords.length);
+  assert.equal(dv.getUint32(384, true), 1);
+  assert.equal(dv.getUint32(388, true), 0);
+
+  const mask64 = (1n << 64n) - 1n;
+  const prod1 = opA1 * opB1;
+  assert.equal(reg(12), prod1 & mask64, 'P61 low 64-bit product mismatch');
+  assert.equal(reg(13), prod1 >> 64n, 'P61 high 64-bit mulhu product mismatch');
+  const folded1 = (((reg(13) << 3n) | (reg(12) >> 61n)) + (reg(12) & P61)) % P61;
+  assert.equal(folded1, prod1 % P61, 'Mersenne P61 fold must equal (a*b) mod P61');
+
+  assert.equal(reg(16), 1n, 'u64::MAX * u64::MAX low word must be 1');
+  assert.equal(reg(17), 0xfffffffffffffffen, 'u64::MAX * u64::MAX high word must be 2^64 - 2');
+
+  const prod3 = opA3 * opB3;
+  assert.equal(reg(20), prod3 & mask64, 'opA3 * opB3 low word mismatch');
+  assert.equal(reg(21), prod3 >> 64n, 'opA3 * opB3 high word mismatch');
+  const folded3 = (((reg(21) << 3n) | (reg(20) >> 61n)) + (reg(20) & P61)) % P61;
+  assert.equal(folded3, prod3 % P61, 'Mersenne P61 Wegman-Carter product mod P61 mismatch');
+});
+
+test('riscv.wasm Stage-3 8-entry PMP (pmpaddr4..7, L=1 lock bytes 4..7, 440-byte snapshot)', async () => {
+  const rBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
+  const { instance } = await WebAssembly.instantiate(rBytes);
+  const e = instance.exports;
+
+  const encAuipc = (rd, imm20) => (((imm20 & 0xfffff) << 12) | ((rd & 31) << 7) | 0x17) >>> 0;
+  const encAddi = (rd, rs1, imm12) => (((imm12 & 0xfff) << 20) | ((rs1 & 31) << 15) | ((rd & 31) << 7) | 0x13) >>> 0;
+  const encLd = (rd, rs1, imm12) =>
+    (((imm12 & 0xfff) << 20) | ((rs1 & 31) << 15) | (3 << 12) | ((rd & 31) << 7) | 0b0000011) >>> 0;
+  const encSb = (rs1, rs2, imm12) =>
+    ((((imm12 >>> 5) & 0x7f) << 25) | ((rs2 & 31) << 20) | ((rs1 & 31) << 15) | ((imm12 & 0x1f) << 7) | 0x23) >>> 0;
+  const encCsrrw = (rd, rs1, csr) =>
+    (((csr & 0xfff) << 20) | ((rs1 & 31) << 15) | (1 << 12) | ((rd & 31) << 7) | 0x73) >>> 0;
+  const encCsrrs = (rd, rs1, csr) =>
+    (((csr & 0xfff) << 20) | ((rs1 & 31) << 15) | (2 << 12) | ((rd & 31) << 7) | 0x73) >>> 0;
+  const WFI = 0x10500073;
+
+  const romWords = [
+    encAuipc(5, 0),            // 0x00: t0 = 0x80000000
+    0,                         // 0x04: patched -> addi t1, t0, handlerOff
+    encCsrrw(0, 6, 0x305),     // 0x08: mtvec = handler
+    encAuipc(5, 1),            // t0 = 0x8000100C -> load constants from 0x80001000
+    encAddi(5, 5, -12),
+    encLd(6, 5, 0),  encCsrrw(0, 6, 0x3b0), // pmpaddr0 = 0x200001ff
+    encLd(6, 5, 8),  encCsrrw(0, 6, 0x3b1), // pmpaddr1 = 0x200005ff
+    encLd(6, 5, 16), encCsrrw(0, 6, 0x3b2), // pmpaddr2 = 0x200009ff
+    encLd(6, 5, 24), encCsrrw(0, 6, 0x3b3), // pmpaddr3 = 0x20000dff
+    encLd(6, 5, 32), encCsrrw(0, 6, 0x3b4), // pmpaddr4 = 0x200011ff (Dom-B Code)
+    encLd(6, 5, 40), encCsrrw(0, 6, 0x3b5), // pmpaddr5 = 0x200015ff (Dom-B Data)
+    encLd(6, 5, 48), encCsrrw(0, 6, 0x3b6), // pmpaddr6 = 0x20002fff (32 KB Sv39 PT-RO)
+    encLd(6, 5, 56), encCsrrw(0, 6, 0x3b7), // pmpaddr7 = 0x20003fff (initially unlocked)
+    encLd(6, 5, 64), encCsrrw(0, 6, 0x3a0), // pmpcfg0  = 0x00999B9D9B9D1818
+    // Attempt M-mode overwrites of locked pmpcfg0 & pmpaddr4..6, plus unlocked pmpaddr7:
+    encCsrrw(0, 0, 0x3a0),
+    encCsrrw(0, 0, 0x3b4),
+    encCsrrw(0, 0, 0x3b5),
+    encCsrrw(0, 0, 0x3b6),
+    encAddi(6, 0, 0x123),
+    encCsrrw(0, 6, 0x3b7),     // pmpaddr7 is unlocked -> must update to 0x123
+    encCsrrs(10, 0, 0x3b4),    // a0 = pmpaddr4
+    encCsrrs(11, 0, 0x3b5),    // a1 = pmpaddr5
+    encCsrrs(12, 0, 0x3b6),    // a2 = pmpaddr6
+    encCsrrs(13, 0, 0x3b7),    // a3 = pmpaddr7
+    // Attempt M-mode store into hardware-locked R-only pmp6 PT arena (0x80008000) -> MUST trap mcause=7!
+    encAuipc(7, 8),            // t2 = pc + 0x8000 -> inside 0x80008000..0x8000FFFF
+    encSb(7, 6, 0),            // trapped by pmp6 L=1, W=0 even in M-mode!
+    WFI,                       // trap handler at end of ROM
+  ];
+  romWords[1] = encAddi(6, 5, (romWords.length - 1) * 4);
+
+  const mBytes = new Uint8Array(romWords.length * 4);
+  const mdv = new DataView(mBytes.buffer);
+  for (let i = 0; i < romWords.length; i++) mdv.setUint32(i * 4, romWords[i], true);
+
+  e.reset();
+  e.clear_dram();
+  new Uint8Array(e.memory.buffer, e.dram_ptr(), mBytes.length).set(mBytes);
+  e.set_rom_len(mBytes.length);
+
+  const cfgDv = new DataView(e.memory.buffer, e.dram_ptr() + 0x1000, 72);
+  cfgDv.setBigUint64(0, 0x200001ffn, true);
+  cfgDv.setBigUint64(8, 0x200005ffn, true);
+  cfgDv.setBigUint64(16, 0x200009ffn, true);
+  cfgDv.setBigUint64(24, 0x20000dffn, true);
+  cfgDv.setBigUint64(32, 0x200011ffn, true);
+  cfgDv.setBigUint64(40, 0x200015ffn, true);
+  cfgDv.setBigUint64(48, 0x20002fffn, true);
+  cfgDv.setBigUint64(56, 0x20003fffn, true);
+  cfgDv.setBigUint64(64, 0x00999b9d9b9d1818n, true);
+
+  e.step(128);
+  const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 440);
+  const reg = (i) => dv.getBigUint64(i * 8, true);
+
+  assert.equal(dv.getUint32(384, true), 1, 'Expected WFI halt via trap handler');
+  assert.equal(dv.getUint32(388, true), 0, 'Expected handled trap');
+  assert.equal(dv.getBigUint64(312, true), 0x00999b9d9b9d0000n, 'Locked bytes 2..6 must survive M-mode clear');
+  assert.equal(dv.getBigUint64(408, true), 0x200011ffn, 'Locked pmpaddr4 must survive write at offset 408');
+  assert.equal(dv.getBigUint64(416, true), 0x200015ffn, 'Locked pmpaddr5 must survive write at offset 416');
+  assert.equal(dv.getBigUint64(424, true), 0x20002fffn, 'Locked pmpaddr6 must survive write at offset 424');
+  assert.equal(dv.getBigUint64(432, true), 0x123n, 'Unlocked pmpaddr7 must update at offset 432');
+  assert.equal(reg(10), 0x200011ffn);
+  assert.equal(reg(11), 0x200015ffn);
+  assert.equal(reg(12), 0x20002fffn);
+  assert.equal(reg(13), 0x123n);
+  assert.equal(dv.getBigUint64(296, true), 7n, 'M-mode store to L=1 R-only pmp6 must raise mcause=7');
+  assert.equal(disassembleRv64(encCsrrs(10, 0, 0x3b4)), 'csrrs a0, pmpaddr4, zero');
+  assert.equal(disassembleRv64(encCsrrs(12, 0, 0x3b6)), 'csrrs a2, pmpaddr6, zero');
+  if (typeof e.disassemble === 'function') {
+    const n4 = e.disassemble(encCsrrs(10, 0, 0x3b4));
+    assert.equal(new TextDecoder().decode(new Uint8Array(e.memory.buffer, e.disasm_ptr(), n4)), 'csrrs a0, pmpaddr4, zero');
+    const n6 = e.disassemble(encCsrrs(12, 0, 0x3b6));
+    assert.equal(new TextDecoder().decode(new Uint8Array(e.memory.buffer, e.disasm_ptr(), n6)), 'csrrs a2, pmpaddr6, zero');
+  }
+  if (typeof e.decode_pmp_entry === 'function') {
+    assert.equal(e.decode_pmp_entry(4), 1);
+    const d4 = new BigUint64Array(e.memory.buffer, e.pmp_desc_ptr(), 4);
+    assert.equal(d4[0], 0x80004000n);
+    assert.equal(d4[1], 4096n);
+    assert.equal((d4[2] >> 8n) & 0xfn, 6n); // DOM-B CODE
+    assert.equal(e.decode_pmp_entry(6), 1);
+    const d6 = new BigUint64Array(e.memory.buffer, e.pmp_desc_ptr(), 4);
+    assert.equal(d6[0], 0x80008000n);
+    assert.equal(d6[1], 32768n);
+    assert.equal((d6[2] >> 8n) & 0xfn, 8n); // SV39 PT-RO
+  }
+});
+
+test('riscv.wasm Stage-3 Sv39 3-level walk separates Page Fault (mcause=13/15/12) from PMP Vault Access Fault (mcause=5)', async () => {
+  const rBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
+  const { instance } = await WebAssembly.instantiate(rBytes);
+  const e = instance.exports;
+
+  const encAuipc = (rd, imm20) => (((imm20 & 0xfffff) << 12) | ((rd & 31) << 7) | 0x17) >>> 0;
+  const encAddi = (rd, rs1, imm12) => (((imm12 & 0xfff) << 20) | ((rs1 & 31) << 15) | ((rd & 31) << 7) | 0x13) >>> 0;
+  const encLb = (rd, rs1, imm12) => (((imm12 & 0xfff) << 20) | ((rs1 & 31) << 15) | ((rd & 31) << 7) | 0x03) >>> 0;
+  const encLd = (rd, rs1, imm12) =>
+    (((imm12 & 0xfff) << 20) | ((rs1 & 31) << 15) | (3 << 12) | ((rd & 31) << 7) | 0x03) >>> 0;
+  const encSb = (rs1, rs2, imm12) =>
+    ((((imm12 >>> 5) & 0x7f) << 25) | ((rs2 & 31) << 20) | ((rs1 & 31) << 15) | ((imm12 & 0x1f) << 7) | 0x23) >>> 0;
+  const encJalr = (rd, rs1, imm12) => (((imm12 & 0xfff) << 20) | ((rs1 & 31) << 15) | ((rd & 31) << 7) | 0x67) >>> 0;
+  const encCsrrw = (rd, rs1, csr) =>
+    (((csr & 0xfff) << 20) | ((rs1 & 31) << 15) | (1 << 12) | ((rd & 31) << 7) | 0x73) >>> 0;
+  const SFENCE_VMA = 0x12000073;
+  const MRET = 0x30200073;
+  const WFI = 0x10500073;
+
+  function runSv39Case(uWords) {
+    const mWords = [
+      encAuipc(5, 0),            // 0x00: t0 = 0x80000000
+      0,                         // 0x04: patched -> addi t1, t0, handlerOff
+      encCsrrw(0, 6, 0x305),     // 0x08: mtvec = handler
+      encAuipc(5, 1),            // t0 = 0x8000100C
+      encAddi(5, 5, -12),        // t0 = 0x80001000
+      encLd(6, 5, 8),  encCsrrw(0, 6, 0x3b0),
+      encLd(6, 5, 16), encCsrrw(0, 6, 0x3b1),
+      encLd(6, 5, 24), encCsrrw(0, 6, 0x3b2),
+      encLd(6, 5, 32), encCsrrw(0, 6, 0x3b3),
+      encLd(6, 5, 40), encCsrrw(0, 6, 0x3b4),
+      encLd(6, 5, 48), encCsrrw(0, 6, 0x3b5),
+      encLd(6, 5, 56), encCsrrw(0, 6, 0x3b6),
+      encLd(6, 5, 64), encCsrrw(0, 6, 0x3a0), // pmpcfg0 = 0x00999B9D9B9D1818
+      encLd(6, 5, 72), encCsrrw(0, 6, 0x180), // satp = Sv39 | PPN(0x80008)
+      SFENCE_VMA,
+      encLd(6, 5, 80), encCsrrw(0, 6, 0x341), // mepc = 0x80002000
+      encCsrrw(0, 0, 0x300),                  // mstatus = 0 (MPP = U)
+      encAddi(5, 0, 0),
+      encAddi(6, 0, 0),
+      MRET,
+      WFI,                                    // trap handler
+    ];
+    mWords[1] = encAddi(6, 5, (mWords.length - 1) * 4);
+
+    const mBytes = new Uint8Array(mWords.length * 4);
+    const mdv = new DataView(mBytes.buffer);
+    for (let i = 0; i < mWords.length; i++) mdv.setUint32(i * 4, mWords[i], true);
+
+    const uBytes = new Uint8Array(uWords.length * 4);
+    const udv = new DataView(uBytes.buffer);
+    for (let i = 0; i < uWords.length; i++) udv.setUint32(i * 4, uWords[i], true);
+
+    e.reset();
+    e.clear_dram();
+    new Uint8Array(e.memory.buffer, e.dram_ptr(), mBytes.length).set(mBytes);
+    e.set_rom_len(mBytes.length);
+    new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x2000, uBytes.length).set(uBytes);
+
+    const vDv = new DataView(e.memory.buffer, e.dram_ptr() + 0x1000, 96);
+    vDv.setUint8(0, 0xa5);
+    vDv.setBigUint64(8, 0x200001ffn, true);
+    vDv.setBigUint64(16, 0x200005ffn, true);
+    vDv.setBigUint64(24, 0x200009ffn, true);
+    vDv.setBigUint64(32, 0x20000dffn, true);
+    vDv.setBigUint64(40, 0x200011ffn, true);
+    vDv.setBigUint64(48, 0x200015ffn, true);
+    vDv.setBigUint64(56, 0x20002fffn, true);
+    vDv.setBigUint64(64, 0x00999b9d9b9d1818n, true);
+    vDv.setBigUint64(72, (8n << 60n) | 0x80008n, true);
+    vDv.setBigUint64(80, 0x80002000n, true);
+
+    // 3-level Sv39 page tables inside pmp6 (0x80008000..0x8000FFFF, L=1 R-only):
+    // L2 @ 0x80008000, L1 @ 0x80009000, L0 @ 0x8000A000
+    const ptDv = new DataView(e.memory.buffer, e.dram_ptr() + 0x8000, 0x3000);
+    ptDv.setBigUint64(2 * 8, (0x80009n << 10n) | 0x01n, true);
+    ptDv.setBigUint64(0x1000 + 0 * 8, (0x8000an << 10n) | 0x01n, true);
+    ptDv.setBigUint64(0x2000 + 2 * 8, (0x80002n << 10n) | 0x5bn, true); // VA 0x80002000 -> PA 0x80002000 (R|X|U|A)
+    ptDv.setBigUint64(0x2000 + 3 * 8, (0x80003n << 10n) | 0xd7n, true); // VA 0x80003000 -> PA 0x80003000 (R|W|U|A|D)
+    ptDv.setBigUint64(0x2000 + 4 * 8, (0x80003n << 10n) | 0x53n, true); // VA 0x80004000 -> PA 0x80003000 (R|U|A, W=0)
+    // VA 0x80006000 (VPN0=6) left unmapped (PTE = 0)
+    // VA 0x80007000 (VPN0=7) -> ADVERSARIAL PTE pointing to PMP1 Secret Vault PA 0x80001000 (R|W|U|A|D)!
+    ptDv.setBigUint64(0x2000 + 7 * 8, (0x80001n << 10n) | 0xd7n, true);
+
+    e.step(128);
+    const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 440);
+    return {
+      mcause: dv.getBigUint64(296, true),
+      mtval: dv.getBigUint64(304, true),
+      mepc: dv.getBigUint64(288, true),
+      a1: dv.getBigUint64(11 * 8, true),
+      privMode: dv.getUint32(380, true),
+      halted: dv.getUint32(384, true),
+      trapped: dv.getUint32(388, true),
+      mmuWalks: dv.getUint32(404, true),
+    };
+  }
+
+  // Case 1: Unmapped VA (0x80006000, V=0) -> Load Page Fault (mcause = 13)
+  const sUnmapped = runSv39Case([encAuipc(10, 4), encLb(11, 10, 0)]);
+  assert.equal(sUnmapped.halted, 1);
+  assert.equal(sUnmapped.trapped, 0);
+  assert.equal(sUnmapped.mcause, 13n, 'Unmapped Sv39 VA must raise mcause=13 (Load Page Fault)');
+  assert.equal(sUnmapped.mtval, 0x80006000n);
+  assert.ok(sUnmapped.mmuWalks >= 3, `Expected >=3 Sv39 walks, got ${sUnmapped.mmuWalks}`);
+
+  // Case 2: Adversarial PTE maps VA 0x80007000 -> PA 0x80001000 (Secret Vault) with U+R+W+A+D!
+  // Sv39 walk succeeds, then PMP1 defense-in-depth blocks PA 0x80001000 -> Load Access Fault (mcause = 5)!
+  const sAdvVault = runSv39Case([encAuipc(10, 5), encLb(11, 10, 0)]);
+  assert.equal(sAdvVault.halted, 1);
+  assert.equal(sAdvVault.trapped, 0);
+  assert.equal(sAdvVault.mcause, 5n, 'Adversarial Sv39 PTE to PMP Vault must raise mcause=5 (Load Access Fault)');
+  assert.equal(sAdvVault.mtval, 0x80007000n);
+  assert.equal(sAdvVault.a1, 0n, 'Secret Vault canary 0xA5 must NOT leak into a1');
+  assert.ok(sAdvVault.mmuWalks >= 3);
+
+  // Case 3: Store to read-only Sv39 page (VA 0x80004000, W=0) -> Store/AMO Page Fault (mcause = 15)
+  const sStoreRo = runSv39Case([encAuipc(10, 2), encSb(10, 0, 0)]);
+  assert.equal(sStoreRo.halted, 1);
+  assert.equal(sStoreRo.mcause, 15n, 'Store to R-only Sv39 PTE must raise mcause=15 (Store Page Fault)');
+  assert.equal(sStoreRo.mtval, 0x80004000n);
+
+  // Case 4: Fetch from unmapped VA (0x80006000, V=0) -> Instruction Page Fault (mcause = 12)
+  const sFetchUnmapped = runSv39Case([encAuipc(10, 4), encJalr(0, 10, 0)]);
+  assert.equal(sFetchUnmapped.halted, 1);
+  assert.equal(sFetchUnmapped.mcause, 12n, 'Fetch from unmapped Sv39 VA must raise mcause=12 (Instruction Page Fault)');
+  assert.equal(sFetchUnmapped.mtval, 0x80006000n);
+});
+
+test('Adversarial Fault Playground payloads trigger exact hardware traps on real lean-os.json ROMs', async () => {
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'lean-os.json'), 'utf8')
+  );
+  const rBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
+  const { instance } = await WebAssembly.instantiate(rBytes);
+  const e = instance.exports;
+
+  const toU8 = (hexWords) => {
+    const out = new Uint8Array(hexWords.length * 4);
+    const dv = new DataView(out.buffer);
+    for (let i = 0; i < hexWords.length; i++) dv.setUint32(i * 4, parseInt(hexWords[i], 16) >>> 0, true);
+    return out;
+  };
+
+  function runInjected(romKey, uWords, stopPc = null) {
+    const mBytes = toU8(manifest.roms[romKey].words);
+    const uBytes = toU8(uWords);
+    e.reset();
+    e.clear_dram();
+    new Uint8Array(e.memory.buffer, e.dram_ptr(), mBytes.length).set(mBytes);
+    e.set_rom_len(mBytes.length);
+    new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x2000, uBytes.length).set(uBytes);
+    if (stopPc !== null) {
+      for (let i = 0; i < 256; i++) {
+        const ran = e.step(1);
+        const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 440);
+        if (ran === 0 || dv.getUint32(384, true) || dv.getUint32(388, true) || dv.getBigUint64(256, true) === stopPc) {
+          break;
+        }
+      }
+    } else {
+      e.step(256);
+    }
+    const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 440);
+    return {
+      pc: dv.getBigUint64(256, true),
+      mepc: dv.getBigUint64(288, true),
+      mcause: dv.getBigUint64(296, true),
+      mtval: dv.getBigUint64(304, true),
+      pmpcfg0: dv.getBigUint64(312, true),
+      a0: dv.getBigUint64(10 * 8, true),
+      a7: dv.getBigUint64(17 * 8, true),
+      t0: dv.getBigUint64(5 * 8, true),
+      t1: dv.getBigUint64(6 * 8, true),
+      halted: dv.getUint32(384, true),
+      trapped: dv.getUint32(388, true),
+      uartLen: dv.getUint32(392, true),
+      vault: new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 16).slice(),
+    };
+  }
+
+  // Preset 2: PMP LOCK BYPASS (L=1) -> csrrw t0, pmpcfg0, zero
+  const lockBypass = runInjected('isolation_superopt', ['0x3a0012f3', '0xffdff06f']);
+  assert.equal(lockBypass.halted, 1);
+  assert.equal(lockBypass.mcause, 2n);
+  assert.equal(lockBypass.pmpcfg0, 0x000000009b9d1818n);
+
+  // Preset 3: W^X EXEC DATA (PMP3) -> auipc a0, 1; jalr zero, 0(a0)
+  const wxExec = runInjected('isolation_superopt', ['0x00001517', '0x00050067', '0xffdff06f']);
+  assert.equal(wxExec.halted, 1);
+  assert.equal(wxExec.mcause, 1n);
+  assert.equal(wxExec.mtval, 0x80003000n);
+
+  // Preset 4: FORGED ECALL CAP -> addi a7, zero, 99; ecall; jal zero, 0
+  const forgedEcall = runInjected('microkernel_superopt', ['0x06300893', '0x00000073', '0x0000006f'], 0x80002008n);
+  assert.equal(forgedEcall.pc, 0x80002008n);
+  assert.equal(forgedEcall.mcause, 8n);
+  assert.equal(forgedEcall.a7, 99n);
+  assert.equal(forgedEcall.a0, 0xffffffffffffffffn);
+  assert.equal(forgedEcall.t0, 0n);
+  assert.equal(forgedEcall.t1, 0n);
+  assert.equal(forgedEcall.uartLen, 0);
+  assert.equal(forgedEcall.vault[0], 0xa5);
+  assert.equal(forgedEcall.vault[8], 0x5a);
+});
+
+
+test('Cloudflare Edge bare-metal Wasm (src/edge.wasm) validates PPL3/PPLG, IEEE CRC32, and quantiles', async () => {
+  const wBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
+  assert.ok(wBytes.length < 4096, `Expected <4 KB edge.wasm, got ${wBytes.length}`);
+  const { instance } = await WebAssembly.instantiate(wBytes);
+  const e = instance.exports;
+
+  // 1. Validate real PPL3 physproof.bin
+  const binBuf = fs.readFileSync(BIN_PATH);
+  let p = e.scratch_ptr(binBuf.length);
+  new Uint8Array(e.memory.buffer, p, binBuf.length).set(binBuf);
+  assert.equal(e.validate_ppl2(binBuf.length), 0, 'edge.wasm must accept real PPL3 physproof.bin');
+
+  // Corrupt magic must fail with code 2
+  new Uint8Array(e.memory.buffer, p, 4).set([0x42, 0x41, 0x44, 0x21]);
+  assert.equal(e.validate_ppl2(binBuf.length), 2);
+
+  // 2. Validate real PPLG graph.bin
+  const gBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  p = e.scratch_ptr(gBuf.length);
+  new Uint8Array(e.memory.buffer, p, gBuf.length).set(gBuf);
+  assert.equal(e.validate_pplg(gBuf.length), 0, 'edge.wasm must accept real PPLG graph.bin');
+
+  // 3. Standard IEEE 802.3 CRC32 check vector: "123456789" -> 0xcbf43926
+  const vec = Buffer.from('123456789', 'ascii');
+  p = e.scratch_ptr(vec.length);
+  new Uint8Array(e.memory.buffer, p, vec.length).set(vec);
+  assert.equal(e.crc32(vec.length, 0) >>> 0, 0xcbf43926);
+
+  // 4. Quantiles over unsorted f64s (filtering zeros)
+  const vals = [0, 50, 10, 100, 20, 40, 30, 80, 90, 60, 70];
+  p = e.scratch_ptr((vals.length + 8) * 8);
+  new Float64Array(e.memory.buffer, p, vals.length).set(vals);
+  const clean = e.quantiles_f64(vals.length);
+  const out = new Float64Array(e.memory.buffer, p + vals.length * 8, 6);
+  assert.equal(clean, 10);
+  assert.equal(out[0], 10);   // min
+  assert.equal(out[1], 60);   // p50 (index 5 of 10..100)
+  assert.equal(out[4], 100);  // max
+  assert.equal(out[5], 55);   // mean
+});
+
+test('Bare-metal forever log engine (public/log.wasm) stores 5,000+ untruncated out-of-order records & SIMD searches', async () => {
+  const lBytes = fs.readFileSync(path.join(ROOT, 'public', 'log.wasm'));
+  assert.ok(lBytes.length < 16384, `Expected <16 KB log.wasm, got ${lBytes.length}`);
+  const { instance } = await WebAssembly.instantiate(lBytes);
+  const e = instance.exports;
+  const enc = new TextEncoder();
+
+  const push = (seq, kind, text, idx) => {
+    const b = enc.encode(text);
+    const sp = e.scratch_ptr(b.length);
+    assert.ok(sp > 0);
+    new Uint8Array(e.memory.buffer, sp, b.length).set(b);
+    return e.push_record(seq, seq * 1000, 0, kind, 0, b.length, idx);
+  };
+
+  // Push tail first (seq 2501..5000), then backfill head (seq 1..2500), plus a 24 KB untruncated event at seq=1
+  const hugeTrace = 'PhysProof.YangMills.MassGap ' + 'spectral_gap_verified '.repeat(1100) + 'END_MARKER_24KB';
+  for (let s = 2501; s <= 5000; s++) {
+    push(s, s % 4, `Event #${s} PhysProof.Quantum.Module${s}`, s);
+  }
+  push(1, 1, hugeTrace, 1);
+  for (let s = 2; s <= 2500; s++) {
+    push(s, s % 4, `Backfilled #${s} LeanOS.Microkernel`, s);
+  }
+
+  assert.equal(e.record_count(), 5000, 'log.wasm must retain all 5,000 events with zero eviction');
+  assert.equal(e.min_seq(), 1);
+  assert.equal(e.max_seq(), 5000);
+
+  // Full chronological ordering after out-of-order backfill
+  const allAsc = e.filter(0, 0, 0);
+  assert.equal(allAsc, 5000);
+  const mAsc = new Uint32Array(e.memory.buffer, e.matches_ptr(), allAsc);
+  assert.equal(mAsc[0], 1);
+  assert.equal(mAsc[4999], 5000);
+
+  // Multi-term SIMD128 search must find the end marker inside the 24 KB untruncated event!
+  const q = enc.encode('yangmills end_marker_24kb');
+  new Uint8Array(e.memory.buffer, e.query_ptr(), q.length).set(q);
+  const hits = e.filter(q.length, 0, 0);
+  assert.equal(hits, 1);
+  assert.equal(new Uint32Array(e.memory.buffer, e.matches_ptr(), 1)[0], 1);
+
+  // Peak-preserving sparkline projection across 2,000 samples preserves a single 99.5% spike
+  const nPtr = e.num_buf_ptr(2000);
+  const f64 = new Float64Array(e.memory.buffer, nPtr, 2000);
+  f64.fill(10);
+  f64[1337] = 99.5;
+  const pts = e.project_sparkline(2000, 100, 280, 54, 100);
+  assert.equal(pts, 200);
+  const xy = new Float32Array(e.memory.buffer, e.xy_buf_ptr(), pts * 2);
+  let minY = 999;
+  for (let i = 0; i < pts; i++) minY = Math.min(minY, xy[i * 2 + 1]);
+  assert.ok(minY < 5, `Expected 99.5% spike to project near top y<5px, got ${minY}`);
+});
+
+test('Bare-metal DAG analytics & layout kernel (public/graph.wasm) matches PPLG graph & computes cones/picks', async () => {
+  const gWasm = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
+  assert.ok(gWasm.length < 32768, `Expected <32 KB graph.wasm, got ${gWasm.length}`);
+  const gBin = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
+  const gDv = new DataView(gBin.buffer, gBin.byteOffset, gBin.byteLength);
+  const gNodes = gDv.getUint32(8, true);
+
+  const { instance } = await WebAssembly.instantiate(gWasm);
+  const e = instance.exports;
+  const pPtr = e.alloc_pplg(gBin.length);
+  new Uint8Array(e.memory.buffer, pPtr, gBin.length).set(gBin);
+  assert.equal(e.load_pplg(gBin.length), gNodes);
+
+  // Seed default lane bounds
+  const lb = new Float32Array(e.memory.buffer, e.lane_bounds_ptr(), 18);
+  for (let l = 0; l < 9; l++) {
+    lb[l * 2] = -0.9 + l * 0.2;
+    lb[l * 2 + 1] = -0.7 + l * 0.2;
+  }
+  assert.equal(e.analyze_and_layout(9), gNodes);
+  const sum = new Uint32Array(e.memory.buffer, e.summary_ptr(), 7);
+  assert.ok(sum[0] >= 10, `Expected deep proof DAG max_layer >= 10, got ${sum[0]}`);
+  assert.ok(sum[1] >= 50, `Expected max_blast >= 50, got ${sum[1]}`);
+  assert.ok(sum[3] >= 1300, `Expected project_total >= 1300, got ${sum[3]}`);
+  assert.ok(sum[4] > 500, `Expected trans_pure_total > 500, got ${sum[4]}`);
+
+  // Transitive cone on top culprit must have downstream >= max_blast
+  const topCulprit = sum[2] | 0;
+  const packedCone = e.compute_cone(topCulprit);
+  const downCnt = packedCone & 0xffff;
+  assert.equal(downCnt, sum[1], 'Top culprit downstream cone size must equal max_blast');
+
+  // 240Hz hit-test at exact node 0 coordinate must resolve to node 0 (or co-located node)
+  const curPos = new Float32Array(e.memory.buffer, e.cur_pos_ptr(), gNodes * 2);
+  const hit = e.pick_node(curPos[0], curPos[1], 0.05);
+  assert.ok(hit >= 0, 'pick_node at node 0 coordinate must hit a node');
+});
+
+test('riscv.wasm bare-metal disassembler matches JS disassembler across all lean-os ROM instructions', async () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'lean-os.json'), 'utf8'));
+  const rBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
+  const { instance } = await WebAssembly.instantiate(rBytes);
+  const e = instance.exports;
+  const dec = new TextDecoder('ascii');
+  let checked = 0;
+
+  for (const spec of Object.values(manifest.roms)) {
+    for (const list of [spec.words, spec.umode_words, spec.domain_b_words]) {
+      if (!Array.isArray(list)) continue;
+      for (const hex of list) {
+        const w = parseInt(hex, 16) >>> 0;
+        const len = e.disassemble(w);
+        const wasmAsm = dec.decode(new Uint8Array(e.memory.buffer, e.disasm_ptr(), len));
+        assert.equal(wasmAsm, disassembleRv64(w), `Wasm disasm mismatch for ${hex}`);
+        checked += 1;
+      }
+    }
+  }
+  assert.ok(checked >= 50, `Expected >=50 ROM instructions verified, checked ${checked}`);
+});
+
+test('Forever append-only invariant: zero destructive DELETE/truncation caps in Worker DOs', () => {
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
+  const telSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
+  for (const forbidden of [
+    'DELETE FROM events',
+    'DELETE FROM build_runs',
+    'DELETE FROM build_samples',
+    'DELETE FROM build_modules',
+    'MAX_RETAINED_EVENTS',
+    'MAX_BUILD_RUNS',
+    'MAX_BUILD_SAMPLES',
+  ]) {
+    assert.ok(!liveSrc.includes(forbidden), `Forbidden destructive/cap symbol in live_trace_room.ts: ${forbidden}`);
+  }
+  for (const forbidden of ['DELETE FROM telemetry_events', 'DELETE FROM sessions', 'MAX_SESSIONS', 'MAX_EVENTS']) {
+    assert.ok(!telSrc.includes(forbidden), `Forbidden destructive/cap symbol in telemetry_hub.ts: ${forbidden}`);
   }
 });

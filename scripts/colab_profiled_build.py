@@ -366,7 +366,7 @@ try:
     t_c0 = time.perf_counter()
     rc_c, out_c = run_cmd(["lake", "exe", "cache", "get"], timeout=180)
     dt_c = round(time.perf_counter() - t_c0, 2)
-    for ln in out_c.splitlines()[:25]:
+    for ln in out_c.splitlines():
         if ln.strip():
             emit({"type": "log", "module": "", "text": ln.strip()})
     summary["cache_status"] = "warm (all Mathlib .oleans cached)" if rc_c == 0 else f"exit {rc_c}"
@@ -390,12 +390,10 @@ try:
         for item in top:
             all_hotspots[item["item"]] = round(all_hotspots.get(item["item"], 0.0) + item["ms"], 1)
 
-        # Print concise profiler excerpt to live stream
+        # Stream complete profiler output to forever live feed (zero truncation)
         prof_lines = [ln.rstrip() for ln in out_m.splitlines() if ln.strip()]
-        for ln in prof_lines[:18]:
+        for ln in prof_lines:
             emit({"type": "log", "module": mod, "text": ln})
-        if len(prof_lines) > 18:
-            emit({"type": "log", "module": mod, "text": f"... ({len(prof_lines) - 18} more profiler lines)"})
 
         # Run #print axioms + heartbeat probe via temp snippet importing the module
         probe_decls = AXIOM_PROBES.get(mod, [])
@@ -577,7 +575,6 @@ print("LAUNCHED", proc.pid)
                     "run_id": args.run_id,
                     "status": "running",
                     "target": target_label,
-                    "reset_run": True,
                 },
             },
             extra_redactions,
@@ -683,7 +680,7 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                         if mod:
                             active_mod = mod
                         if txt:
-                            events.append({"kind": "lean", "module": mod, "text": txt[:2048]})
+                            events.append({"kind": "lean", "module": mod, "text": txt})
                             print(f"[lean] {txt}", flush=True)
                     elif typ == "summary":
                         summary_update = obj.get("summary")
@@ -722,7 +719,7 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                         )
                         print(f"[done] {events[-1]['text']}", flush=True)
                 elif ln.strip():
-                    events.append({"kind": "lean", "text": ln[:2048]})
+                    events.append({"kind": "lean", "text": ln})
                     print(f"[raw] {ln}", flush=True)
 
             if events or samples or modules or host_update or summary_update or build_status:

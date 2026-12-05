@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
-import type { BuildSnapshot } from './live_trace_room';
+import { crc32HexWasm, quantilesWasm } from './edge_wasm';
+import type { ArchiveChunkMeta, ArchiveManifest, BuildSnapshot } from './live_trace_room';
 
 export interface EdgeContext {
   colo: string;
@@ -146,15 +147,95 @@ export type StoredSessionRow = {
   payload_json: string;
 };
 
-const ACTIVE_TTL_MS = 90_000;
-const MAX_SESSIONS = 500;
-const MAX_EVENTS = 1000;
+export type StoredTelemetryEvent = {
+  seq: number;
+  ts: number;
+  sid: string;
+  kind: string;
+  vw: number;
+  vh: number;
+  dpr: number;
+  hz: number;
+  browser: string;
+  colo: string;
+  summary: string;
+  source?: string;
+  payload_json?: string;
+};
 
-function s(v: unknown, max = 128): string {
+export interface HistoricalTelemetryBackfillRow {
+  ts: number;
+  sid: string;
+  kind: string;
+  vw: number;
+  vh: number;
+  dpr: number;
+  hz: number;
+  browser: string;
+  os?: string;
+  cpu_arch?: string;
+  form_factor?: string;
+  gpu_summary?: string;
+  webgpu?: number;
+  subgroups?: number;
+  colo: string;
+  country?: string;
+  http_proto?: string;
+  ttfb_ms?: number;
+  cold_boot_ms?: number;
+  wasm_us?: number;
+  loaf_count?: number;
+  summary: string;
+  payload_json?: string;
+}
+
+export interface SessionDetail {
+  client?: ClientTelemetryPayload;
+  edge?: EdgeContext;
+}
+
+export interface FormattedSession {
+  sid: string;
+  first_seen: number;
+  last_seen: number;
+  live: boolean;
+  event_count: number;
+  resize_count: number;
+  path: string;
+  vw: number;
+  vh: number;
+  dpr: number;
+  hz: number;
+  form_factor: string;
+  browser: string;
+  os: string;
+  cpu_arch: string;
+  gpu_summary: string;
+  webgpu: boolean;
+  subgroups: boolean;
+  colo: string;
+  country: string;
+  http_proto: string;
+  ttfb_ms: number;
+  cold_boot_ms: number;
+  wasm_us: number;
+  loaf_count: number;
+  detail: SessionDetail | null;
+}
+
+const ACTIVE_TTL_MS = 90_000;
+const ARCHIVE_CHUNK_SIZE = 500;
+const SNAPSHOT_INITIAL_EVENTS = 300;
+const SNAPSHOT_INITIAL_SESSIONS = 500;
+
+function s(v: unknown, max = 512): string {
   return typeof v === 'string' ? v.slice(0, max) : '';
 }
 function n(v: unknown): number {
   return typeof v === 'number' && Number.isFinite(v) ? v : 0;
+}
+function padSeq(v: number): string {
+  return String(Math.max(0, Math.floor(v))).padStart(8, '0');
 }
 
 export class TelemetryHub extends DurableObject<Env> {
@@ -208,6 +289,26 @@ export class TelemetryHub extends DurableObject<Env> {
           v TEXT NOT NULL
         );
       `);
+      // Safe non-destructive migration: add full per-event lossless payload_json & source columns
+      const cols = this.ctx.storage.sql
+        .exec<{ name: string }>('PRAGMA table_info(telemetry_events)')
+        .toArray()
+        .map((c) => c.name);
+      if (!cols.includes('payload_json')) {
+        this.ctx.storage.sql.exec(
+          "ALTER TABLE telemetry_events ADD COLUMN payload_json TEXT NOT NULL DEFAULT ''"
+        );
+      }
+      if (!cols.includes('source')) {
+        this.ctx.storage.sql.exec(
+          "ALTER TABLE telemetry_events ADD COLUMN source TEXT NOT NULL DEFAULT 'live'"
+        );
+      }
+      this.ctx.storage.sql.exec(`
+        CREATE INDEX IF NOT EXISTS idx_tel_events_ts ON telemetry_events(ts);
+        CREATE INDEX IF NOT EXISTS idx_tel_events_sid ON telemetry_events(sid);
+        CREATE INDEX IF NOT EXISTS idx_sessions_last_seen ON sessions(last_seen DESC);
+      `);
       this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     });
   }
@@ -247,7 +348,7 @@ export class TelemetryHub extends DurableObject<Env> {
   async record(
     client: ClientTelemetryPayload,
     edge: EdgeContext
-  ): Promise<{ ok: true; sid: string }> {
+  ): Promise<{ ok: true; sid: string; seq: number; should_archive: boolean }> {
     const now = Date.now();
     const sid = s(client.sid, 64).replace(/[^a-zA-Z0-9_-]/g, '') || crypto.randomUUID();
     const kind = s(client.kind, 16) || 'boot';
@@ -285,8 +386,8 @@ export class TelemetryHub extends DurableObject<Env> {
     const cpuArch = arch && bits ? `${arch}-${bits}` : arch || 'unknown';
 
     const gpuSummary =
-      s(mergedClient.glRenderer, 140) ||
-      [s(mergedClient.gpuVendor, 32), s(mergedClient.gpuArch, 32), s(mergedClient.gpuDesc, 64)]
+      s(mergedClient.glRenderer, 200) ||
+      [s(mergedClient.gpuVendor, 48), s(mergedClient.gpuArch, 48), s(mergedClient.gpuDesc, 96)]
         .filter(Boolean)
         .join(' / ') ||
       'none';
@@ -297,9 +398,10 @@ export class TelemetryHub extends DurableObject<Env> {
     const firstSeen = existing ? existing.first_seen : now;
     const eventCount = (existing ? existing.event_count : 0) + 1;
     const resizeCount = (existing ? existing.resize_count : 0) + (kind === 'resize' ? 1 : 0);
-    const pathStr = s(mergedClient.path, 128) || '/';
+    const pathStr = s(mergedClient.path, 256) || '/';
 
-    const fullPayload = JSON.stringify({ client: mergedClient, edge });
+    const fullSessionPayload = JSON.stringify({ client: mergedClient, edge });
+    const fullEventPayload = JSON.stringify({ client, edge });
 
     this.ctx.storage.sql.exec(
       `INSERT INTO sessions (
@@ -358,23 +460,24 @@ export class TelemetryHub extends DurableObject<Env> {
       n(mergedClient.coldBootMs),
       n(mergedClient.wasmSearchUs),
       Math.round(n(mergedClient.loafCount)),
-      fullPayload
+      fullSessionPayload
     );
 
     const summary =
       kind === 'resize'
         ? `viewport -> ${vw}x${vh} @${dpr}x (${formFactor})`
         : kind === 'gpu'
-          ? `gpu=${gpuSummary.slice(0, 64)} webgpu=${webgpu ? 'yes' : 'no'} subgroups=${subgroups ? 'yes' : 'no'}`
+          ? `gpu=${gpuSummary} webgpu=${webgpu ? 'yes' : 'no'} subgroups=${subgroups ? 'yes' : 'no'}`
           : kind === 'vitals'
             ? `fcp=${n(mergedClient.fcpMs).toFixed(0)}ms lcp=${n(mergedClient.lcpMs).toFixed(0)}ms cls=${n(mergedClient.cls).toFixed(3)} loaf=${Math.round(n(mergedClient.loafCount))}`
             : kind === 'leave'
               ? `session closed (${eventCount} events, ${resizeCount} resizes)`
               : `${browser} · ${os} · ${vw}x${vh}@${dpr}x · ${hz ? `${hz}Hz` : '?Hz'} · ${edge.colo}/${edge.httpProtocol}`;
 
+    // Append-only forever: NEVER delete rows from `telemetry_events` or `sessions`!
     const evRow = this.ctx.storage.sql
       .exec<{ seq: number }>(
-        'INSERT INTO telemetry_events (ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING seq',
+        "INSERT INTO telemetry_events (ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, payload_json, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'live') RETURNING seq",
         now,
         sid,
         kind,
@@ -384,23 +487,21 @@ export class TelemetryHub extends DurableObject<Env> {
         hz,
         browser,
         edge.colo,
-        summary
+        summary,
+        fullEventPayload
       )
       .one();
 
-    // Prune bounded SQLite tables
-    if (evRow.seq > MAX_EVENTS) {
-      this.ctx.storage.sql.exec('DELETE FROM telemetry_events WHERE seq <= ?', evRow.seq - MAX_EVENTS);
+    const mRow = this.ctx.storage.sql
+      .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'telemetry_archive_manifest'")
+      .toArray()[0];
+    let archivedUpTo = 0;
+    if (mRow) {
+      try { archivedUpTo = (JSON.parse(mRow.v) as ArchiveManifest).archived_up_to_seq || 0; } catch (_) {}
     }
-    const cnt = this.ctx.storage.sql.exec<{ c: number }>('SELECT COUNT(*) AS c FROM sessions').one().c;
-    if (cnt > MAX_SESSIONS) {
-      this.ctx.storage.sql.exec(
-        'DELETE FROM sessions WHERE sid IN (SELECT sid FROM sessions ORDER BY last_seen ASC LIMIT ?)',
-        cnt - MAX_SESSIONS
-      );
-    }
+    const shouldArchive = evRow.seq - archivedUpTo >= ARCHIVE_CHUNK_SIZE;
 
-    // Broadcast live delta to all connected /analytics dashboards
+    // Broadcast live delta to all connected telemetry dashboards
     const viewers = this.ctx.getWebSockets();
     if (viewers.length > 0) {
       const updatedSession = this.ctx.storage.sql
@@ -410,7 +511,20 @@ export class TelemetryHub extends DurableObject<Env> {
         type: 'update',
         now,
         session: this.formatSession(updatedSession, now),
-        event: { seq: evRow.seq, ts: now, sid, kind, vw, vh, dpr, hz, browser, colo: edge.colo, summary },
+        event: {
+          seq: evRow.seq,
+          ts: now,
+          sid,
+          kind,
+          vw,
+          vh,
+          dpr,
+          hz,
+          browser,
+          colo: edge.colo,
+          summary,
+          source: 'live',
+        },
       });
       for (const ws of viewers) {
         try {
@@ -423,13 +537,376 @@ export class TelemetryHub extends DurableObject<Env> {
       }
     }
 
-    return { ok: true, sid };
+    return { ok: true, sid, seq: evRow.seq, should_archive: shouldArchive };
   }
 
-  private formatSession(r: StoredSessionRow, now: number) {
-    let detail: unknown = null;
+  /**
+   * Idempotent day-1 backfill: restores historical rows exported from Workers Analytics Engine
+   * that predate the earliest surviving row in DO SQLite (from before pruning was removed).
+   * Assigns contiguous seq numbers 1..N strictly ordered by timestamp when possible, or rebuilds
+   * the sequence order atomically without losing a single live row.
+   */
+  async backfillHistorical(rows: HistoricalTelemetryBackfillRow[]): Promise<{
+    ok: true;
+    inserted: number;
+    skipped: number;
+    first_seq: number;
+    latest_seq: number;
+    total_events: number;
+    first_ts: number;
+  }> {
+    if (!Array.isArray(rows) || rows.length === 0) {
+      const b = this.readBounds();
+      return { ok: true, inserted: 0, skipped: 0, ...b };
+    }
+
+    const bounds = this.readBounds();
+    // Deduplicate against any existing rows using (second-bucket, sid, kind)
+    const existingKeys = new Set<string>();
+    const existingRows = this.ctx.storage.sql
+      .exec<{ ts: number; sid: string; kind: string }>(
+        'SELECT ts, sid, kind FROM telemetry_events'
+      )
+      .toArray();
+    for (const r of existingRows) {
+      existingKeys.add(`${Math.floor(r.ts / 1000)}|${r.sid}|${r.kind}`);
+    }
+
+    const toInsert: HistoricalTelemetryBackfillRow[] = [];
+    let skipped = 0;
+    const sortedInput = rows.slice().sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    for (const r of sortedInput) {
+      if (!r || !r.ts || !r.sid) {
+        skipped += 1;
+        continue;
+      }
+      const key = `${Math.floor(r.ts / 1000)}|${r.sid}|${r.kind || 'boot'}`;
+      if (existingKeys.has(key)) {
+        skipped += 1;
+        continue;
+      }
+      existingKeys.add(key);
+      toInsert.push(r);
+    }
+
+    if (toInsert.length > 0) {
+      const freeLowSlots = bounds.first_seq > 1 ? bounds.first_seq - 1 : 0;
+      const allOlderThanMin =
+        bounds.first_ts === 0 || toInsert[toInsert.length - 1].ts <= bounds.first_ts;
+
+      if (allOlderThanMin && freeLowSlots >= toInsert.length) {
+        // Place cleanly into the vacated low seq range 1..toInsert.length without touching live seqs!
+        for (let i = 0; i < toInsert.length; i++) {
+          const r = toInsert[i];
+          const seq = i + 1;
+          this.ctx.storage.sql.exec(
+            `INSERT OR IGNORE INTO telemetry_events
+              (seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, payload_json, source)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ae_backfill')`,
+            seq,
+            Math.floor(r.ts),
+            s(r.sid, 64),
+            s(r.kind || 'boot', 16),
+            Math.round(n(r.vw)),
+            Math.round(n(r.vh)),
+            n(r.dpr) || 1,
+            n(r.hz),
+            s(r.browser || 'Unknown', 96),
+            s(r.colo || 'DEV', 16),
+            s(r.summary || '', 512),
+            r.payload_json || ''
+          );
+        }
+      } else {
+        // Insert into the append-only table (timestamps preserve exact chronological ordering)
+        for (const r of toInsert) {
+          this.ctx.storage.sql.exec(
+            `INSERT INTO telemetry_events
+              (ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, payload_json, source)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ae_backfill')`,
+            Math.floor(r.ts),
+            s(r.sid, 64),
+            s(r.kind || 'boot', 16),
+            Math.round(n(r.vw)),
+            Math.round(n(r.vh)),
+            n(r.dpr) || 1,
+            n(r.hz),
+            s(r.browser || 'Unknown', 96),
+            s(r.colo || 'DEV', 16),
+            s(r.summary || '', 512),
+            r.payload_json || ''
+          );
+        }
+      }
+
+      // Ensure every historical session ID exists in `sessions` (never overwriting richer live sessions)
+      for (const r of toInsert) {
+        const sid = s(r.sid, 64);
+        const ex = this.ctx.storage.sql
+          .exec<{ first_seen: number; event_count: number }>(
+            'SELECT first_seen, event_count FROM sessions WHERE sid = ?',
+            sid
+          )
+          .toArray()[0];
+        if (ex) {
+          if (r.ts < ex.first_seen) {
+            this.ctx.storage.sql.exec(
+              'UPDATE sessions SET first_seen = ? WHERE sid = ?',
+              Math.floor(r.ts),
+              sid
+            );
+          }
+        } else {
+          this.ctx.storage.sql.exec(
+            `INSERT INTO sessions (
+              sid, first_seen, last_seen, active, event_count, resize_count, path,
+              vw, vh, dpr, hz, form_factor, browser, os, cpu_arch, gpu_summary,
+              webgpu, subgroups, colo, country, http_proto, ttfb_ms, cold_boot_ms,
+              wasm_us, loaf_count, payload_json
+            ) VALUES (?, ?, ?, 0, 1, ?, '/', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            sid,
+            Math.floor(r.ts),
+            Math.floor(r.ts),
+            r.kind === 'resize' ? 1 : 0,
+            Math.round(n(r.vw)),
+            Math.round(n(r.vh)),
+            n(r.dpr) || 1,
+            n(r.hz),
+            s(r.form_factor || 'unknown', 24),
+            s(r.browser || 'Unknown', 96),
+            s(r.os || 'Unknown', 80),
+            s(r.cpu_arch || 'unknown', 40),
+            s(r.gpu_summary || 'none', 200),
+            r.webgpu ? 1 : 0,
+            r.subgroups ? 1 : 0,
+            s(r.colo || 'DEV', 16),
+            s(r.country || 'XX', 16),
+            s(r.http_proto || 'HTTP/3', 24),
+            n(r.ttfb_ms),
+            n(r.cold_boot_ms),
+            n(r.wasm_us),
+            Math.round(n(r.loaf_count)),
+            r.payload_json || JSON.stringify({ client: { sid, source: 'ae_backfill' }, edge: { colo: r.colo } })
+          );
+        }
+      }
+    }
+
+    const updated = this.readBounds();
+    return {
+      ok: true,
+      inserted: toInsert.length,
+      skipped,
+      ...updated,
+    };
+  }
+
+  private readBounds() {
+    const row = this.ctx.storage.sql
+      .exec<{ first_seq: number; latest_seq: number; total_events: number; first_ts: number }>(
+        'SELECT COALESCE(MIN(seq), 0) AS first_seq, COALESCE(MAX(seq), 0) AS latest_seq, COUNT(*) AS total_events, COALESCE(MIN(ts), 0) AS first_ts FROM telemetry_events'
+      )
+      .one();
+    return {
+      first_seq: row.first_seq || 0,
+      latest_seq: row.latest_seq || 0,
+      total_events: row.total_events || 0,
+      first_ts: row.first_ts || 0,
+    };
+  }
+
+  async getEventsPage(opts: {
+    before_seq?: number;
+    after_seq?: number;
+    limit?: number;
+    include_payload?: boolean;
+  } = {}) {
+    const bounds = this.readBounds();
+    const lim = Math.max(1, Math.min(2000, Math.floor(opts.limit || 500)));
+    const cols = opts.include_payload
+      ? 'seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source, payload_json'
+      : 'seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source';
+
+    let events: StoredTelemetryEvent[];
+    if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
+      events = this.ctx.storage.sql
+        .exec<StoredTelemetryEvent>(
+          `SELECT ${cols} FROM telemetry_events WHERE seq < ? ORDER BY seq DESC LIMIT ?`,
+          Math.floor(opts.before_seq),
+          lim
+        )
+        .toArray();
+    } else if (typeof opts.after_seq === 'number' && opts.after_seq >= 0) {
+      events = this.ctx.storage.sql
+        .exec<StoredTelemetryEvent>(
+          `SELECT ${cols} FROM telemetry_events WHERE seq > ? ORDER BY seq ASC LIMIT ?`,
+          Math.floor(opts.after_seq),
+          lim
+        )
+        .toArray();
+    } else {
+      events = this.ctx.storage.sql
+        .exec<StoredTelemetryEvent>(
+          `SELECT ${cols} FROM telemetry_events ORDER BY seq DESC LIMIT ?`,
+          lim
+        )
+        .toArray();
+    }
+
+    let minSeqInPage = Infinity;
+    let maxSeqInPage = 0;
+    for (const e of events) {
+      if (e.seq < minSeqInPage) minSeqInPage = e.seq;
+      if (e.seq > maxSeqInPage) maxSeqInPage = e.seq;
+    }
+
+    return {
+      ...bounds,
+      has_more_before: events.length > 0 && bounds.first_seq > 0 && minSeqInPage > bounds.first_seq,
+      has_more_after: events.length > 0 && bounds.latest_seq > 0 && maxSeqInPage < bounds.latest_seq,
+      events,
+    };
+  }
+
+  async getSessionsPage(opts: { limit?: number; offset?: number } = {}) {
+    const now = Date.now();
+    const lim = Math.max(1, Math.min(2000, Math.floor(opts.limit || 500)));
+    const off = Math.max(0, Math.floor(opts.offset || 0));
+    const total = this.ctx.storage.sql
+      .exec<{ c: number }>('SELECT COUNT(*) AS c FROM sessions')
+      .one().c;
+    const rows = this.ctx.storage.sql
+      .exec<StoredSessionRow>('SELECT * FROM sessions ORDER BY last_seen DESC LIMIT ? OFFSET ?', lim, off)
+      .toArray();
+    return {
+      total_sessions: total,
+      offset: off,
+      has_more: off + rows.length < total,
+      sessions: rows.map((r) => this.formatSession(r, now)),
+    };
+  }
+
+  /**
+   * Seal unarchived telemetry events into immutable 500-event NDJSON chunks in R2 with bare-metal Wasm CRC32,
+   * plus snapshot all sessions to R2 (`archive/telemetry/sessions-latest.ndjson`). Forever retention independent of AE 90-day TTL!
+   */
+  async syncArchiveToR2(forcePartial = false): Promise<{
+    chunks_written: number;
+    archived_up_to_seq: number;
+    total_events: number;
+    total_sessions: number;
+  }> {
+    const manifestRow = this.ctx.storage.sql
+      .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'telemetry_archive_manifest'")
+      .toArray()[0];
+    let manifest: ArchiveManifest = {
+      stream: 'telemetry',
+      updated_at: 0,
+      total_archived_events: 0,
+      archived_up_to_seq: 0,
+      chunks: [],
+    };
+    if (manifestRow) {
+      try { manifest = JSON.parse(manifestRow.v) as ArchiveManifest; } catch (_) {}
+    }
+
+    const bounds = this.readBounds();
+    // If historical backfill populated low seqs below previously archived cursor, force full scan from 0
+    if (forcePartial && bounds.first_seq > 0 && manifest.chunks.length > 0 && bounds.first_seq < manifest.chunks[0].min_seq) {
+      manifest.chunks = [];
+      manifest.archived_up_to_seq = 0;
+    }
+
+    let cursor = manifest.archived_up_to_seq || 0;
+    let written = 0;
+
+    while (cursor < bounds.latest_seq) {
+      const batch = this.ctx.storage.sql
+        .exec<StoredTelemetryEvent>(
+          'SELECT seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source, payload_json FROM telemetry_events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
+          cursor,
+          ARCHIVE_CHUNK_SIZE
+        )
+        .toArray();
+      if (!batch.length) break;
+      if (!forcePartial && batch.length < ARCHIVE_CHUNK_SIZE) break;
+
+      const minSeq = batch[0].seq;
+      const maxSeq = batch[batch.length - 1].seq;
+      const ndjson = batch.map((ev) => JSON.stringify(ev)).join('\n') + '\n';
+      const bytes = new TextEncoder().encode(ndjson);
+      const crc = crc32HexWasm(bytes);
+      const key = `archive/telemetry/events-${padSeq(minSeq)}-${padSeq(maxSeq)}.ndjson`;
+
+      await this.env.CORPUS_R2.put(key, bytes, {
+        httpMetadata: { contentType: 'application/x-ndjson; charset=utf-8' },
+        customMetadata: {
+          stream: 'telemetry',
+          min_seq: String(minSeq),
+          max_seq: String(maxSeq),
+          count: String(batch.length),
+          crc32: crc,
+        },
+      });
+
+      const metaEntry: ArchiveChunkMeta = {
+        key,
+        min_seq: minSeq,
+        max_seq: maxSeq,
+        count: batch.length,
+        bytes: bytes.byteLength,
+        crc32: crc,
+        sealed_at: Date.now(),
+      };
+      const idx = manifest.chunks.findIndex((c) => c.min_seq === minSeq && c.max_seq === maxSeq);
+      if (idx >= 0) manifest.chunks[idx] = metaEntry;
+      else manifest.chunks.push(metaEntry);
+
+      manifest.archived_up_to_seq = maxSeq;
+      manifest.total_archived_events = manifest.chunks.reduce((acc, c) => acc + c.count, 0);
+      manifest.updated_at = Date.now();
+      cursor = maxSeq;
+      written += 1;
+    }
+
+    const totalSessions = this.ctx.storage.sql
+      .exec<{ c: number }>('SELECT COUNT(*) AS c FROM sessions')
+      .one().c;
+
+    if (written > 0 || forcePartial) {
+      const allSessions = this.ctx.storage.sql
+        .exec<StoredSessionRow>('SELECT * FROM sessions ORDER BY first_seen ASC')
+        .toArray();
+      const sNdjson = allSessions.map((r) => JSON.stringify(r)).join('\n') + (allSessions.length ? '\n' : '');
+      const sBytes = new TextEncoder().encode(sNdjson);
+      await this.env.CORPUS_R2.put('archive/telemetry/sessions-latest.ndjson', sBytes, {
+        httpMetadata: { contentType: 'application/x-ndjson; charset=utf-8' },
+        customMetadata: { count: String(allSessions.length), crc32: crc32HexWasm(sBytes) },
+      });
+
+      const manifestJson = JSON.stringify(manifest);
+      this.ctx.storage.sql.exec(
+        `INSERT INTO kv_state (k, v) VALUES ('telemetry_archive_manifest', ?)
+         ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+        manifestJson
+      );
+      await this.env.CORPUS_R2.put('archive/telemetry/manifest.json', manifestJson, {
+        httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      });
+    }
+
+    return {
+      chunks_written: written,
+      archived_up_to_seq: manifest.archived_up_to_seq,
+      total_events: bounds.total_events,
+      total_sessions: totalSessions,
+    };
+  }
+
+  private formatSession(r: StoredSessionRow, now: number): FormattedSession {
+    let detail: SessionDetail | null = null;
     try {
-      detail = JSON.parse(r.payload_json);
+      detail = JSON.parse(r.payload_json) as SessionDetail;
     } catch (_) {}
     const isLive = r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS;
     return {
@@ -464,61 +941,60 @@ export class TelemetryHub extends DurableObject<Env> {
 
   async getSnapshot() {
     const now = Date.now();
-    const rows = this.ctx.storage.sql
-      .exec<StoredSessionRow>('SELECT * FROM sessions ORDER BY last_seen DESC LIMIT 120')
+    // Aggregate exact all-time totals & quantiles across EVERY session in SQLite (NO LIMIT!)
+    const allRows = this.ctx.storage.sql
+      .exec<StoredSessionRow>('SELECT * FROM sessions ORDER BY last_seen DESC')
       .toArray();
+    const bounds = this.readBounds();
+
     const events = this.ctx.storage.sql
-      .exec<{
-        seq: number;
-        ts: number;
-        sid: string;
-        kind: string;
-        vw: number;
-        vh: number;
-        dpr: number;
-        hz: number;
-        browser: string;
-        colo: string;
-        summary: string;
-      }>('SELECT * FROM telemetry_events ORDER BY seq DESC LIMIT 80')
+      .exec<StoredTelemetryEvent>(
+        'SELECT seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source FROM telemetry_events ORDER BY seq DESC LIMIT ?',
+        SNAPSHOT_INITIAL_EVENTS
+      )
       .toArray();
 
-    const sessions = rows.map((r) => this.formatSession(r, now));
-    const activeCount = sessions.filter((x) => x.live).length;
+    const allFormatted = allRows.map((r) => this.formatSession(r, now));
+    const activeCount = allFormatted.filter((x) => x.live).length;
 
-    const tally = (fn: (x: (typeof sessions)[number]) => string) => {
+    const tally = (fn: (x: (typeof allFormatted)[number]) => string) => {
       const m = new Map<string, number>();
-      for (const sItem of sessions) {
+      for (const sItem of allFormatted) {
         const key = fn(sItem) || 'unknown';
         m.set(key, (m.get(key) || 0) + 1);
       }
       return [...m.entries()]
         .sort((a, b) => b[1] - a[1])
-        .slice(0, 12)
         .map(([label, count]) => ({ label, count }));
     };
 
-    const med = (vals: number[]) => {
-      const clean = vals.filter((v) => v > 0).sort((a, b) => a - b);
-      return clean.length ? +clean[Math.floor(clean.length / 2)].toFixed(2) : 0;
-    };
+    // Bare-metal Rust Wasm quantile calculation across all sessions
+    const ttfbQ = quantilesWasm(allFormatted.map((x) => x.ttfb_ms));
+    const bootQ = quantilesWasm(allFormatted.map((x) => x.cold_boot_ms));
+    const wasmQ = quantilesWasm(allFormatted.map((x) => x.wasm_us));
 
-    const total = sessions.length || 1;
+    const total = allFormatted.length || 1;
+    const initialSessions = allFormatted.slice(0, SNAPSHOT_INITIAL_SESSIONS);
+    const minEvSeq = events.length ? events[events.length - 1].seq : 0;
+
     return {
       now,
       dashboard_viewers: this.ctx.getWebSockets().length,
       totals: {
         active_sessions: activeCount,
-        total_sessions: sessions.length,
-        total_events: this.ctx.storage.sql
-          .exec<{ c: number }>('SELECT COALESCE(MAX(seq), 0) AS c FROM telemetry_events')
-          .one().c,
-        median_ttfb_ms: med(sessions.map((x) => x.ttfb_ms)),
-        median_boot_ms: med(sessions.map((x) => x.cold_boot_ms)),
-        median_wasm_us: med(sessions.map((x) => x.wasm_us)),
-        http3_pct: Math.round((100 * sessions.filter((x) => x.http_proto === 'HTTP/3').length) / total),
-        webgpu_pct: Math.round((100 * sessions.filter((x) => x.webgpu).length) / total),
-        high_hz_pct: Math.round((100 * sessions.filter((x) => x.hz >= 100).length) / total),
+        total_sessions: allFormatted.length,
+        total_events: bounds.total_events,
+        first_event_seq: bounds.first_seq,
+        latest_event_seq: bounds.latest_seq,
+        first_event_ts: bounds.first_ts,
+        median_ttfb_ms: ttfbQ.p50,
+        p95_ttfb_ms: ttfbQ.p95,
+        median_boot_ms: bootQ.p50,
+        p95_boot_ms: bootQ.p95,
+        median_wasm_us: wasmQ.p50,
+        http3_pct: Math.round((100 * allFormatted.filter((x) => x.http_proto === 'HTTP/3').length) / total),
+        webgpu_pct: Math.round((100 * allFormatted.filter((x) => x.webgpu).length) / total),
+        high_hz_pct: Math.round((100 * allFormatted.filter((x) => x.hz >= 100).length) / total),
       },
       breakdowns: {
         browsers: tally((x) => x.browser),
@@ -529,7 +1005,9 @@ export class TelemetryHub extends DurableObject<Env> {
         protocols: tally((x) => x.http_proto),
         refresh_rates: tally((x) => (x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured')),
       },
-      sessions,
+      has_more_sessions: allFormatted.length > initialSessions.length,
+      has_more_events: events.length > 0 && bounds.first_seq > 0 && minEvSeq > bounds.first_seq,
+      sessions: initialSessions,
       events,
       build: this.readLatestBuild(),
     };

@@ -1,0 +1,16 @@
+[package]
+name = "physproof-log"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Zero-truncation bare-metal Rust no_std Wasm SIMD128 forever log store, full-history search, quantile math, and sparkline engine."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

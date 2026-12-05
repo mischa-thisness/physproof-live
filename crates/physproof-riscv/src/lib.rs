@@ -30,13 +30,19 @@ const CSR_PMPADDR0: u16 = 0x3B0;
 const CSR_PMPADDR1: u16 = 0x3B1;
 const CSR_PMPADDR2: u16 = 0x3B2;
 const CSR_PMPADDR3: u16 = 0x3B3;
+const CSR_PMPADDR4: u16 = 0x3B4;
+const CSR_PMPADDR5: u16 = 0x3B5;
+const CSR_PMPADDR6: u16 = 0x3B6;
+const CSR_PMPADDR7: u16 = 0x3B7;
 const CSR_MCYCLE: u16 = 0xB00;
 const CSR_MINSTRET: u16 = 0xB02;
 const CSR_CYCLE: u16 = 0xC00;
 const CSR_INSTRET: u16 = 0xC02;
 
 /// Flat C-layout architectural snapshot readable zero-copy by JS from Wasm linear memory.
-/// Total size: 32*8 (256) + 16*8 (128) + 8*4 (32) = 416 bytes.
+/// Offsets 0..408 are strictly backward-compatible with Stage-1/2 snapshots;
+/// Stage-3 appends `pmpaddr4..7` at naturally 8-byte-aligned offsets 408..440.
+/// Total size: 32*8 (256) + 15*8 (120) + 8*4 (32) + 4*8 (32) = 440 bytes.
 #[repr(C)]
 pub struct CpuSnapshot {
     pub regs: [u64; 32],        // offset 0..256
@@ -63,7 +69,13 @@ pub struct CpuSnapshot {
     pub rom_len: u32,           // offset 396
     pub pmp_checks: u32,        // offset 400
     pub mmu_walks: u32,         // offset 404
+    pub pmpaddr4: u64,          // offset 408
+    pub pmpaddr5: u64,          // offset 416
+    pub pmpaddr6: u64,          // offset 424
+    pub pmpaddr7: u64,          // offset 432
 }
+
+const _: () = assert!(core::mem::size_of::<CpuSnapshot>() == 440);
 
 static mut SNAP: CpuSnapshot = CpuSnapshot {
     regs: [0; 32],
@@ -90,6 +102,10 @@ static mut SNAP: CpuSnapshot = CpuSnapshot {
     rom_len: 0,
     pmp_checks: 0,
     mmu_walks: 0,
+    pmpaddr4: 0,
+    pmpaddr5: 0,
+    pmpaddr6: 0,
+    pmpaddr7: 0,
 };
 
 static mut DRAM: [u8; DRAM_SIZE] = [0; DRAM_SIZE];
@@ -117,6 +133,10 @@ unsafe fn read_csr(csr: u16) -> u64 {
         CSR_PMPADDR1 => SNAP.pmpaddr1,
         CSR_PMPADDR2 => SNAP.pmpaddr2,
         CSR_PMPADDR3 => SNAP.pmpaddr3,
+        CSR_PMPADDR4 => SNAP.pmpaddr4,
+        CSR_PMPADDR5 => SNAP.pmpaddr5,
+        CSR_PMPADDR6 => SNAP.pmpaddr6,
+        CSR_PMPADDR7 => SNAP.pmpaddr7,
         CSR_SATP => SNAP.satp,
         CSR_MCYCLE | CSR_CYCLE => SNAP.mcycle,
         CSR_MINSTRET | CSR_INSTRET => SNAP.minstret,
@@ -132,7 +152,7 @@ unsafe fn pmp_addr_locked(idx: u32) -> bool {
     if (cfg & 0x80) != 0 {
         return true;
     }
-    if idx < 3 {
+    if idx < 7 {
         let next_cfg = ((SNAP.pmpcfg0 >> ((idx + 1) * 8)) & 0xFF) as u8;
         if (next_cfg & 0x80) != 0 && ((next_cfg >> 3) & 0x3) == 1 {
             return true;
@@ -151,9 +171,9 @@ unsafe fn write_csr(csr: u16, val: u64) {
         CSR_MCAUSE => SNAP.mcause = val,
         CSR_MTVAL => SNAP.mtval = val,
         CSR_PMPCFG0 => {
-            // Preserve any byte whose Lock bit (L = bit 7) is already set until reset.
+            // Preserve any byte whose Lock bit (L = bit 7) is already set until reset (all 8 entries).
             let mut next = SNAP.pmpcfg0;
-            for i in 0..4u32 {
+            for i in 0..8u32 {
                 let shift = i * 8;
                 let old_byte = ((SNAP.pmpcfg0 >> shift) & 0xFF) as u8;
                 if (old_byte & 0x80) == 0 {
@@ -183,6 +203,26 @@ unsafe fn write_csr(csr: u16, val: u64) {
                 SNAP.pmpaddr3 = val & 0x003F_FFFF_FFFF_FFFF;
             }
         }
+        CSR_PMPADDR4 => {
+            if !pmp_addr_locked(4) {
+                SNAP.pmpaddr4 = val & 0x003F_FFFF_FFFF_FFFF;
+            }
+        }
+        CSR_PMPADDR5 => {
+            if !pmp_addr_locked(5) {
+                SNAP.pmpaddr5 = val & 0x003F_FFFF_FFFF_FFFF;
+            }
+        }
+        CSR_PMPADDR6 => {
+            if !pmp_addr_locked(6) {
+                SNAP.pmpaddr6 = val & 0x003F_FFFF_FFFF_FFFF;
+            }
+        }
+        CSR_PMPADDR7 => {
+            if !pmp_addr_locked(7) {
+                SNAP.pmpaddr7 = val & 0x003F_FFFF_FFFF_FFFF;
+            }
+        }
         CSR_SATP => SNAP.satp = val,
         _ => {}
     }
@@ -194,16 +234,21 @@ unsafe fn pmp_addr_at(idx: usize) -> u64 {
         0 => SNAP.pmpaddr0,
         1 => SNAP.pmpaddr1,
         2 => SNAP.pmpaddr2,
-        _ => SNAP.pmpaddr3,
+        3 => SNAP.pmpaddr3,
+        4 => SNAP.pmpaddr4,
+        5 => SNAP.pmpaddr5,
+        6 => SNAP.pmpaddr6,
+        _ => SNAP.pmpaddr7,
     }
 }
 
-/// Checks full 4-entry PMP (`pmpcfg0` bytes 0..3 + `pmpaddr0..pmpaddr3`) for physical byte `paddr`.
+/// Checks full 8-entry PMP (`pmpcfg0` bytes 0..7 + `pmpaddr0..pmpaddr7`) for physical byte `paddr`
+/// under an explicit privilege mode (`priv_mode`: 3=M, 1=S, 0=U).
 /// Lowest-numbered matching entry wins per RISC-V Privileged Spec v1.12 §3.7.1.
 #[inline(always)]
-unsafe fn pmp_allow_byte(paddr: u64, access_mask: u8) -> bool {
+unsafe fn pmp_allow_byte(priv_mode: u32, paddr: u64, access_mask: u8) -> bool {
     let mut prev_addr: u64 = 0;
-    for i in 0..4usize {
+    for i in 0..8usize {
         let pmp = pmp_addr_at(i);
         let cfg = ((SNAP.pmpcfg0 >> (i * 8)) & 0xFF) as u8;
         let a_mode = (cfg >> 3) & 0x3;
@@ -233,7 +278,7 @@ unsafe fn pmp_allow_byte(paddr: u64, access_mask: u8) -> bool {
             _ => false, // OFF (0)
         };
         if matched {
-            if SNAP.priv_mode == 3 && (cfg & 0x80) == 0 {
+            if priv_mode == 3 && (cfg & 0x80) == 0 {
                 return true;
             }
             return (cfg & access_mask) == access_mask;
@@ -241,19 +286,19 @@ unsafe fn pmp_allow_byte(paddr: u64, access_mask: u8) -> bool {
         prev_addr = pmp;
     }
     // No PMP entry matched: M-mode allowed, S/U-mode denied.
-    SNAP.priv_mode == 3
+    priv_mode == 3
 }
 
 /// Checks PMP coverage for every byte of physical access `[paddr, paddr + width)`.
 #[inline(always)]
-unsafe fn pmp_allow(paddr: u64, access_mask: u8, width: u64) -> bool {
+unsafe fn pmp_allow(priv_mode: u32, paddr: u64, access_mask: u8, width: u64) -> bool {
     SNAP.pmp_checks = SNAP.pmp_checks.wrapping_add(1);
     let mut off = 0u64;
     while off < width {
         let Some(addr) = paddr.checked_add(off) else {
             return false;
         };
-        if !pmp_allow_byte(addr, access_mask) {
+        if !pmp_allow_byte(priv_mode, addr, access_mask) {
             return false;
         }
         off += 1;
@@ -261,34 +306,113 @@ unsafe fn pmp_allow(paddr: u64, access_mask: u8, width: u64) -> bool {
     true
 }
 
-/// Sv39 virtual-to-physical translation (Bare mode when satp.MODE == 0 or M-mode).
+#[derive(Copy, Clone)]
+enum TransRes {
+    Ok(u64),
+    PageFault,
+    AccessFault,
+}
+
+/// Full RISC-V Priv Spec v1.12 §4.4 Sv39 3-level virtual-to-physical translation with
+/// distinct Page Fault (`12/13/15`) vs PMP Access Fault (`1/5/7`) discrimination and
+/// byte-exact parity with `LeanOS.Stage3Isa.translateStage3` and QEMU `virt`.
 #[inline(always)]
-unsafe fn translate(vaddr: u64, access_mask: u8, width: u64) -> Option<u64> {
+unsafe fn translate(vaddr: u64, access_mask: u8, width: u64) -> TransRes {
     let mode = SNAP.satp >> 60;
     if SNAP.priv_mode == 3 || mode == 0 {
-        return if pmp_allow(vaddr, access_mask, width) { Some(vaddr) } else { None };
+        return if pmp_allow(SNAP.priv_mode, vaddr, access_mask, width) {
+            TransRes::Ok(vaddr)
+        } else {
+            TransRes::AccessFault
+        };
     }
-    if mode == 8 {
-        // Sv39 3-level page table walk over DRAM window
-        SNAP.mmu_walks = SNAP.mmu_walks.wrapping_add(1);
-        let mut a = (SNAP.satp & 0x0FFF_FFFF_FFFF) << 12;
-        for level in (0..=2).rev() {
-            let vpn = (vaddr >> (12 + 9 * level)) & 0x1FF;
-            let pte_addr = a + vpn * 8;
-            let pte = load_u64_phys(pte_addr)?;
-            if (pte & 1) == 0 {
-                return None;
-            }
-            if (pte & 0xE) != 0 {
-                let ppn = (pte >> 10) << 12;
-                let mask = (1u64 << (12 + 9 * level)) - 1;
-                let pa = (ppn & !mask) | (vaddr & mask);
-                return if pmp_allow(pa, access_mask, width) { Some(pa) } else { None };
-            }
-            a = (pte >> 10) << 12;
+    if mode != 8 {
+        return TransRes::AccessFault;
+    }
+    // Sv39 3-level page table walk over DRAM window
+    SNAP.mmu_walks = SNAP.mmu_walks.wrapping_add(1);
+    // Canonical 39-bit virtual address check: bits [63:39] must all equal bit 38
+    let sign_bit = (vaddr >> 38) & 1;
+    let top_bits = vaddr >> 39;
+    let canonical = if sign_bit == 1 {
+        top_bits == 0x01FF_FFFF
+    } else {
+        top_bits == 0
+    };
+    if !canonical {
+        return TransRes::PageFault;
+    }
+
+    let mstatus_sum = ((SNAP.mstatus >> 18) & 1) != 0;
+    let mut a = (SNAP.satp & 0x0FFF_FFFF_FFFF) << 12;
+    for level in (0..=2u32).rev() {
+        let vpn = (vaddr >> (12 + 9 * level)) & 0x1FF;
+        let pte_addr = a.wrapping_add(vpn << 3);
+        // Implicit PTW PTE reads check PMP with PRIV_S (1) per RISC-V Priv Spec §3.7.1
+        if !pmp_allow(1, pte_addr, 0x01, 8) {
+            return TransRes::AccessFault;
         }
+        let Some(pte) = load_u64_phys(pte_addr) else {
+            return TransRes::AccessFault;
+        };
+        let v = (pte & 0x01) != 0;
+        let r = (pte & 0x02) != 0;
+        let w = (pte & 0x04) != 0;
+        let x = (pte & 0x08) != 0;
+        if !v || (!r && w) {
+            return TransRes::PageFault;
+        }
+        let ppn = (pte >> 10) & 0x0FFF_FFFF_FFFF;
+        if r || x {
+            // Leaf PTE: check superpage alignment
+            if level == 2 && (ppn & 0x3_FFFF) != 0 {
+                return TransRes::PageFault;
+            }
+            if level == 1 && (ppn & 0x1FF) != 0 {
+                return TransRes::PageFault;
+            }
+            // Leaf permission check: U/S + SMEP + SMAP(SUM) + R/W/X + A/D
+            let u = (pte & 0x10) != 0;
+            let a_bit = (pte & 0x40) != 0;
+            let d_bit = (pte & 0x80) != 0;
+            let perm_ok = match access_mask {
+                0x01 => r,
+                0x02 => r && w,
+                0x04 => x,
+                _ => false,
+            };
+            let priv_ok = match SNAP.priv_mode {
+                0 => u,
+                1 => {
+                    if access_mask == 0x04 {
+                        !u // Hardware SMEP
+                    } else {
+                        mstatus_sum || !u // Hardware SMAP / mstatus.SUM
+                    }
+                }
+                _ => false,
+            };
+            let ad_ok = a_bit && (access_mask != 0x02 || d_bit);
+            if !perm_ok || !priv_ok || !ad_ok {
+                return TransRes::PageFault;
+            }
+            let ppn64 = ppn << 12;
+            let mask = (1u64 << (12 + 9 * level)) - 1;
+            let pa = (ppn64 & !mask) | (vaddr & mask);
+            // Final physical-address PMP defense-in-depth
+            return if pmp_allow(SNAP.priv_mode, pa, access_mask, width) {
+                TransRes::Ok(pa)
+            } else {
+                TransRes::AccessFault
+            };
+        }
+        // Non-leaf PTE at level 0 is a Page Fault
+        if level == 0 {
+            return TransRes::PageFault;
+        }
+        a = ppn << 12;
     }
-    None
+    TransRes::PageFault
 }
 
 unsafe fn load_u8_phys(paddr: u64) -> Option<u8> {
@@ -303,7 +427,7 @@ unsafe fn load_u8_phys(paddr: u64) -> Option<u8> {
 }
 
 unsafe fn load_u16_phys(paddr: u64) -> Option<u16> {
-    if paddr >= RESET_PC && paddr + 2 <= RESET_PC + DRAM_SIZE as u64 {
+    if paddr >= RESET_PC && paddr <= RESET_PC + (DRAM_SIZE as u64 - 2) {
         let off = (paddr - RESET_PC) as usize;
         return Some(u16::from_le_bytes([DRAM[off], DRAM[off + 1]]));
     }
@@ -311,7 +435,7 @@ unsafe fn load_u16_phys(paddr: u64) -> Option<u16> {
 }
 
 unsafe fn load_u32_phys(paddr: u64) -> Option<u32> {
-    if paddr >= RESET_PC && paddr + 4 <= RESET_PC + DRAM_SIZE as u64 {
+    if paddr >= RESET_PC && paddr <= RESET_PC + (DRAM_SIZE as u64 - 4) {
         let off = (paddr - RESET_PC) as usize;
         return Some(u32::from_le_bytes([DRAM[off], DRAM[off + 1], DRAM[off + 2], DRAM[off + 3]]));
     }
@@ -319,7 +443,7 @@ unsafe fn load_u32_phys(paddr: u64) -> Option<u32> {
 }
 
 unsafe fn load_u64_phys(paddr: u64) -> Option<u64> {
-    if paddr >= RESET_PC && paddr + 8 <= RESET_PC + DRAM_SIZE as u64 {
+    if paddr >= RESET_PC && paddr <= RESET_PC + (DRAM_SIZE as u64 - 8) {
         let off = (paddr - RESET_PC) as usize;
         let mut b = [0u8; 8];
         b.copy_from_slice(&DRAM[off..off + 8]);
@@ -348,7 +472,7 @@ unsafe fn store_u8_phys(paddr: u64, val: u8) -> bool {
 }
 
 unsafe fn store_u16_phys(paddr: u64, val: u16) -> bool {
-    if paddr >= RESET_PC && paddr + 2 <= RESET_PC + DRAM_SIZE as u64 {
+    if paddr >= RESET_PC && paddr <= RESET_PC + (DRAM_SIZE as u64 - 2) {
         let off = (paddr - RESET_PC) as usize;
         DRAM[off..off + 2].copy_from_slice(&val.to_le_bytes());
         return true;
@@ -357,7 +481,7 @@ unsafe fn store_u16_phys(paddr: u64, val: u16) -> bool {
 }
 
 unsafe fn store_u32_phys(paddr: u64, val: u32) -> bool {
-    if paddr >= RESET_PC && paddr + 4 <= RESET_PC + DRAM_SIZE as u64 {
+    if paddr >= RESET_PC && paddr <= RESET_PC + (DRAM_SIZE as u64 - 4) {
         let off = (paddr - RESET_PC) as usize;
         DRAM[off..off + 4].copy_from_slice(&val.to_le_bytes());
         return true;
@@ -366,7 +490,7 @@ unsafe fn store_u32_phys(paddr: u64, val: u32) -> bool {
 }
 
 unsafe fn store_u64_phys(paddr: u64, val: u64) -> bool {
-    if paddr >= RESET_PC && paddr + 8 <= RESET_PC + DRAM_SIZE as u64 {
+    if paddr >= RESET_PC && paddr <= RESET_PC + (DRAM_SIZE as u64 - 8) {
         let off = (paddr - RESET_PC) as usize;
         DRAM[off..off + 8].copy_from_slice(&val.to_le_bytes());
         return true;
@@ -412,6 +536,10 @@ pub unsafe extern "C" fn reset() {
     SNAP.pmpaddr1 = 0;
     SNAP.pmpaddr2 = 0;
     SNAP.pmpaddr3 = 0;
+    SNAP.pmpaddr4 = 0;
+    SNAP.pmpaddr5 = 0;
+    SNAP.pmpaddr6 = 0;
+    SNAP.pmpaddr7 = 0;
     SNAP.satp = 0;
     SNAP.mcycle = 0;
     SNAP.minstret = 0;
@@ -469,12 +597,22 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
             trap(0, SNAP.pc);
             continue;
         }
-        let Some(paddr) = translate(SNAP.pc, 0x04, 4) else {
-            SNAP.last_word = 0;
-            SNAP.mcycle = SNAP.mcycle.wrapping_add(1);
-            ran += 1;
-            trap(1, SNAP.pc);
-            continue;
+        let paddr = match translate(SNAP.pc, 0x04, 4) {
+            TransRes::Ok(pa) => pa,
+            TransRes::PageFault => {
+                SNAP.last_word = 0;
+                SNAP.mcycle = SNAP.mcycle.wrapping_add(1);
+                ran += 1;
+                trap(12, SNAP.pc);
+                continue;
+            }
+            TransRes::AccessFault => {
+                SNAP.last_word = 0;
+                SNAP.mcycle = SNAP.mcycle.wrapping_add(1);
+                ran += 1;
+                trap(1, SNAP.pc);
+                continue;
+            }
         };
         let Some(word) = load_u32_phys(paddr) else {
             SNAP.last_word = 0;
@@ -557,9 +695,16 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                         continue;
                     }
                 };
-                let Some(pa) = translate(addr, 0x01, width) else {
-                    trap(5, addr);
-                    continue;
+                let pa = match translate(addr, 0x01, width) {
+                    TransRes::Ok(pa) => pa,
+                    TransRes::PageFault => {
+                        trap(13, addr);
+                        continue;
+                    }
+                    TransRes::AccessFault => {
+                        trap(5, addr);
+                        continue;
+                    }
                 };
                 let val = match funct3 {
                     0 => load_u8_phys(pa).map(|x| (x as i8) as i64 as u64),
@@ -592,9 +737,16 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                         continue;
                     }
                 };
-                let Some(pa) = translate(addr, 0x02, width) else {
-                    trap(7, addr);
-                    continue;
+                let pa = match translate(addr, 0x02, width) {
+                    TransRes::Ok(pa) => pa,
+                    TransRes::PageFault => {
+                        trap(15, addr);
+                        continue;
+                    }
+                    TransRes::AccessFault => {
+                        trap(7, addr);
+                        continue;
+                    }
                 };
                 let ok = match funct3 {
                     0 => store_u8_phys(pa, (SNAP.regs[rs2] & 0xFF) as u8),
@@ -663,6 +815,7 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                 let res = if funct7 == 1 {
                     match funct3 {
                         0 => a.wrapping_mul(b),
+                        3 => (((a as u128) * (b as u128)) >> 64) as u64,
                         4 => if b == 0 { u64::MAX } else { ((a as i64).wrapping_div(b as i64)) as u64 },
                         5 => if b == 0 { u64::MAX } else { a / b },
                         6 => if b == 0 { a } else { ((a as i64).wrapping_rem(b as i64)) as u64 },
@@ -749,7 +902,7 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                             // EBREAK
                             trap(3, SNAP.pc);
                             continue;
-                        } else if (word >> 25) == 0b0001001 {
+                        } else if (word >> 25) == 0b0001001 && rd == 0 {
                             // SFENCE.VMA: illegal in U-mode
                             if SNAP.priv_mode == 0 {
                                 trap(2, word as u64);
@@ -823,4 +976,465 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
         SNAP.pc = next_pc;
     }
     ran
+}
+
+// ============================================================================
+// Bare-Metal #![no_std] RV64GC Instruction Disassembler & PMP Range Decoder
+// (Moves 100% of ISA bit-decoding out of JS into riscv.wasm)
+// ============================================================================
+
+static mut DISASM_BUF: [u8; 64] = [0; 64];
+
+struct BufWriter {
+    len: usize,
+}
+
+impl BufWriter {
+    #[inline(always)]
+    fn new() -> Self {
+        Self { len: 0 }
+    }
+    #[inline(always)]
+    fn push_byte(&mut self, b: u8) {
+        unsafe {
+            if self.len < 64 {
+                DISASM_BUF[self.len] = b;
+                self.len += 1;
+            }
+        }
+    }
+    #[inline(always)]
+    fn push_str(&mut self, s: &[u8]) {
+        let mut i = 0;
+        while i < s.len() {
+            self.push_byte(s[i]);
+            i += 1;
+        }
+    }
+    #[inline(always)]
+    fn push_reg(&mut self, r: u32) {
+        const ABI: [&[u8]; 32] = [
+            b"zero", b"ra", b"sp", b"gp", b"tp", b"t0", b"t1", b"t2",
+            b"s0", b"s1", b"a0", b"a1", b"a2", b"a3", b"a4", b"a5",
+            b"a6", b"a7", b"s2", b"s3", b"s4", b"s5", b"s6", b"s7",
+            b"s8", b"s9", b"s10", b"s11", b"t3", b"t4", b"t5", b"t6",
+        ];
+        self.push_str(ABI[(r & 31) as usize]);
+    }
+    #[inline(always)]
+    fn push_hex(&mut self, v: u32, min_digits: usize) {
+        const HEX: &[u8; 16] = b"0123456789abcdef";
+        self.push_str(b"0x");
+        let mut tmp = [0u8; 8];
+        let mut n = 0usize;
+        let mut x = v;
+        loop {
+            tmp[n] = HEX[(x & 0xf) as usize];
+            n += 1;
+            x >>= 4;
+            if x == 0 && n >= min_digits {
+                break;
+            }
+        }
+        while n > 0 {
+            n -= 1;
+            self.push_byte(tmp[n]);
+        }
+    }
+    #[inline(always)]
+    fn push_i32(&mut self, v: i32) {
+        let mut x = if v < 0 {
+            self.push_byte(b'-');
+            v.wrapping_neg() as u32
+        } else {
+            v as u32
+        };
+        let mut tmp = [0u8; 12];
+        let mut n = 0usize;
+        loop {
+            tmp[n] = b'0' + (x % 10) as u8;
+            n += 1;
+            x /= 10;
+            if x == 0 {
+                break;
+            }
+        }
+        while n > 0 {
+            n -= 1;
+            self.push_byte(tmp[n]);
+        }
+    }
+    #[inline(always)]
+    fn push_csr(&mut self, csr: u32) {
+        let name: Option<&[u8]> = match csr {
+            0x180 => Some(b"satp"),
+            0x300 => Some(b"mstatus"),
+            0x301 => Some(b"misa"),
+            0x305 => Some(b"mtvec"),
+            0x340 => Some(b"mscratch"),
+            0x341 => Some(b"mepc"),
+            0x342 => Some(b"mcause"),
+            0x343 => Some(b"mtval"),
+            0x3a0 => Some(b"pmpcfg0"),
+            0x3b0 => Some(b"pmpaddr0"),
+            0x3b1 => Some(b"pmpaddr1"),
+            0x3b2 => Some(b"pmpaddr2"),
+            0x3b3 => Some(b"pmpaddr3"),
+            0x3b4 => Some(b"pmpaddr4"),
+            0x3b5 => Some(b"pmpaddr5"),
+            0x3b6 => Some(b"pmpaddr6"),
+            0x3b7 => Some(b"pmpaddr7"),
+            0xb00 => Some(b"mcycle"),
+            0xb02 => Some(b"minstret"),
+            0xc00 => Some(b"cycle"),
+            0xc02 => Some(b"instret"),
+            _ => None,
+        };
+        if let Some(s) = name {
+            self.push_str(s);
+        } else {
+            self.push_hex(csr, 1);
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn disasm_ptr() -> *const u8 {
+    core::ptr::addr_of!(DISASM_BUF) as *const u8
+}
+
+/// Disassemble a 32-bit RV64GC instruction word into `DISASM_BUF` and return ASCII byte length.
+#[no_mangle]
+pub extern "C" fn disassemble(w: u32) -> u32 {
+    let mut out = BufWriter::new();
+    match w {
+        0x1050_0073 => { out.push_str(b"wfi"); return out.len as u32; }
+        0x3020_0073 => { out.push_str(b"mret"); return out.len as u32; }
+        0x0000_0073 => { out.push_str(b"ecall"); return out.len as u32; }
+        0x0010_0073 => { out.push_str(b"ebreak"); return out.len as u32; }
+        _ => {}
+    }
+
+    let op = w & 0x7f;
+    let rd = (w >> 7) & 0x1f;
+    let f3 = (w >> 12) & 0x7;
+    let rs1 = (w >> 15) & 0x1f;
+    let rs2 = (w >> 20) & 0x1f;
+    let f7 = (w >> 25) & 0x7f;
+    let imm12 = ((w as i32) >> 20) as i32;
+
+    match op {
+        0b0110111 | 0b0010111 => {
+            out.push_str(if op == 0b0110111 { b"lui " } else { b"auipc " });
+            out.push_reg(rd);
+            out.push_str(b", ");
+            out.push_hex((w >> 12) & 0xfffff, 1);
+            return out.len as u32;
+        }
+        0b1101111 => {
+            let imm = (((w >> 31) & 1) << 20)
+                | (((w >> 12) & 0xff) << 12)
+                | (((w >> 20) & 1) << 11)
+                | (((w >> 21) & 0x3ff) << 1);
+            let signed = if (imm & 0x10_0000) != 0 { (imm as i32) - 0x20_0000 } else { imm as i32 };
+            out.push_str(b"jal ");
+            out.push_reg(rd);
+            out.push_str(b", ");
+            out.push_i32(signed);
+            return out.len as u32;
+        }
+        0b1100111 if f3 == 0 => {
+            out.push_str(b"jalr ");
+            out.push_reg(rd);
+            out.push_str(b", ");
+            out.push_i32(imm12);
+            out.push_byte(b'(');
+            out.push_reg(rs1);
+            out.push_byte(b')');
+            return out.len as u32;
+        }
+        0b1100011 => {
+            let mnem: Option<&[u8]> = match f3 {
+                0 => Some(b"beq "),
+                1 => Some(b"bne "),
+                4 => Some(b"blt "),
+                5 => Some(b"bge "),
+                6 => Some(b"bltu "),
+                7 => Some(b"bgeu "),
+                _ => None,
+            };
+            if let Some(m) = mnem {
+                let b_imm = (((w >> 31) & 1) << 12)
+                    | (((w >> 7) & 1) << 11)
+                    | (((w >> 25) & 0x3f) << 5)
+                    | (((w >> 8) & 0xf) << 1);
+                let off = if (b_imm & 0x1000) != 0 { (b_imm as i32) - 0x2000 } else { b_imm as i32 };
+                out.push_str(m);
+                out.push_reg(rs1);
+                out.push_str(b", ");
+                out.push_reg(rs2);
+                out.push_str(b", ");
+                out.push_i32(off);
+                return out.len as u32;
+            }
+        }
+        0b0000011 => {
+            let mnem: Option<&[u8]> = match f3 {
+                0 => Some(b"lb "),
+                1 => Some(b"lh "),
+                2 => Some(b"lw "),
+                3 => Some(b"ld "),
+                4 => Some(b"lbu "),
+                5 => Some(b"lhu "),
+                6 => Some(b"lwu "),
+                _ => None,
+            };
+            if let Some(m) = mnem {
+                out.push_str(m);
+                out.push_reg(rd);
+                out.push_str(b", ");
+                out.push_i32(imm12);
+                out.push_byte(b'(');
+                out.push_reg(rs1);
+                out.push_byte(b')');
+                return out.len as u32;
+            }
+        }
+        0b0100011 => {
+            let mnem: Option<&[u8]> = match f3 {
+                0 => Some(b"sb "),
+                1 => Some(b"sh "),
+                2 => Some(b"sw "),
+                3 => Some(b"sd "),
+                _ => None,
+            };
+            if let Some(m) = mnem {
+                let raw_off = (((w >> 25) & 0x7f) << 5) | ((w >> 7) & 0x1f);
+                let off = if (raw_off & 0x800) != 0 { (raw_off as i32) - 0x1000 } else { raw_off as i32 };
+                out.push_str(m);
+                out.push_reg(rs2);
+                out.push_str(b", ");
+                out.push_i32(off);
+                out.push_byte(b'(');
+                out.push_reg(rs1);
+                out.push_byte(b')');
+                return out.len as u32;
+            }
+        }
+        0b0001111 => {
+            out.push_str(if f3 == 1 { b"fence.i" } else { b"fence" });
+            return out.len as u32;
+        }
+        0b0010011 => {
+            let shamt = (w >> 20) & 0x3f;
+            let uimm = (w >> 20) & 0xfff;
+            let mnem: &[u8] = match f3 {
+                0 => b"addi ",
+                1 => b"slli ",
+                2 => b"slti ",
+                3 => b"sltiu ",
+                4 => b"xori ",
+                5 => if ((w >> 30) & 1) != 0 { b"srai " } else { b"srli " },
+                6 => b"ori ",
+                _ => b"andi ",
+            };
+            out.push_str(mnem);
+            out.push_reg(rd);
+            out.push_str(b", ");
+            out.push_reg(rs1);
+            out.push_str(b", ");
+            match f3 {
+                1 | 5 => out.push_i32(shamt as i32),
+                4 | 6 | 7 => out.push_hex(uimm, 1),
+                _ => out.push_i32(imm12),
+            }
+            return out.len as u32;
+        }
+        0b0011011 => {
+            let shamt = (w >> 20) & 0x1f;
+            let mnem: Option<&[u8]> = match f3 {
+                0 => Some(b"addiw "),
+                1 => Some(b"slliw "),
+                5 => Some(if ((w >> 30) & 1) != 0 { b"sraiw " } else { b"srliw " }),
+                _ => None,
+            };
+            if let Some(m) = mnem {
+                out.push_str(m);
+                out.push_reg(rd);
+                out.push_str(b", ");
+                out.push_reg(rs1);
+                out.push_str(b", ");
+                if f3 == 0 { out.push_i32(imm12); } else { out.push_i32(shamt as i32); }
+                return out.len as u32;
+            }
+        }
+        0b0110011 | 0b0111011 => {
+            let is_w = op == 0b0111011;
+            let alt = ((w >> 30) & 1) != 0;
+            let mnem: Option<&[u8]> = if f7 == 1 {
+                match (is_w, f3) {
+                    (false, 0) => Some(b"mul "), (false, 1) => Some(b"mulh "),
+                    (false, 2) => Some(b"mulhsu "), (false, 3) => Some(b"mulhu "),
+                    (false, 4) => Some(b"div "),
+                    (false, 5) => Some(b"divu "), (false, 6) => Some(b"rem "),
+                    (false, 7) => Some(b"remu "),
+                    (true, 0) => Some(b"mulw "), (true, 4) => Some(b"divw "),
+                    (true, 5) => Some(b"divuw "), (true, 6) => Some(b"remw "),
+                    (true, 7) => Some(b"remuw "),
+                    _ => None,
+                }
+            } else {
+                match (is_w, f3, alt) {
+                    (false, 0, false) => Some(b"add "), (false, 0, true) => Some(b"sub "),
+                    (false, 1, _) => Some(b"sll "), (false, 2, _) => Some(b"slt "),
+                    (false, 3, _) => Some(b"sltu "), (false, 4, _) => Some(b"xor "),
+                    (false, 5, false) => Some(b"srl "), (false, 5, true) => Some(b"sra "),
+                    (false, 6, _) => Some(b"or "), (false, 7, _) => Some(b"and "),
+                    (true, 0, false) => Some(b"addw "), (true, 0, true) => Some(b"subw "),
+                    (true, 1, _) => Some(b"sllw "), (true, 5, false) => Some(b"srlw "),
+                    (true, 5, true) => Some(b"sraw "),
+                    _ => None,
+                }
+            };
+            if let Some(m) = mnem {
+                out.push_str(m);
+                out.push_reg(rd);
+                out.push_str(b", ");
+                out.push_reg(rs1);
+                out.push_str(b", ");
+                out.push_reg(rs2);
+                return out.len as u32;
+            }
+        }
+        0b1110011 => {
+            if f3 == 0 && f7 == 0b0001001 {
+                out.push_str(b"sfence.vma ");
+                out.push_reg(rs1);
+                out.push_str(b", ");
+                out.push_reg(rs2);
+                return out.len as u32;
+            }
+            let csr = (w >> 20) & 0xfff;
+            let mnem: Option<&[u8]> = match f3 {
+                1 => Some(b"csrrw "),
+                2 => Some(b"csrrs "),
+                3 => Some(b"csrrc "),
+                5 => Some(b"csrrwi "),
+                6 => Some(b"csrrsi "),
+                7 => Some(b"csrrci "),
+                _ => None,
+            };
+            if let Some(m) = mnem {
+                out.push_str(m);
+                out.push_reg(rd);
+                out.push_str(b", ");
+                out.push_csr(csr);
+                out.push_str(b", ");
+                if f3 >= 5 { out.push_hex(rs1, 1); } else { out.push_reg(rs1); }
+                return out.len as u32;
+            }
+        }
+        _ => {}
+    }
+
+    out.push_str(b".word ");
+    out.push_hex(w, 8);
+    out.len as u32
+}
+
+/// Decoded hardware PMP descriptor for entry 0..7 written into static linear memory:
+/// [0]=base, [1]=size (0 if disabled/empty, u64::MAX for 56-bit all-mem),
+/// [2]=flags_word: bits[1:0]=mode(0=OFF,1=TOR,2=NA4,3=NAPOT), bit2=R, bit3=W, bit4=X, bit5=L,
+///                 bit6=wx_safe, bit7=m_only, bits[11:8]=role(0=none,1=M-ROM,2=VAULT,3=U-CODE/DOM-A CODE,
+///                 4=U-DATA/DOM-A DATA,5=ALL-MEM,6=DOM-B CODE,7=DOM-B DATA,8=SV39 PT-RO).
+static mut PMP_DESC: [u64; 4] = [0; 4];
+
+#[no_mangle]
+pub extern "C" fn pmp_desc_ptr() -> *const u64 {
+    core::ptr::addr_of!(PMP_DESC) as *const u64
+}
+
+#[no_mangle]
+pub extern "C" fn decode_pmp_entry(idx: u32) -> u32 {
+    unsafe {
+        if idx >= 8 {
+            PMP_DESC = [0; 4];
+            return 0;
+        }
+        let i = idx as usize;
+        let cfg = ((SNAP.pmpcfg0 >> (i * 8)) & 0xff) as u32;
+        let addrs = [
+            SNAP.pmpaddr0,
+            SNAP.pmpaddr1,
+            SNAP.pmpaddr2,
+            SNAP.pmpaddr3,
+            SNAP.pmpaddr4,
+            SNAP.pmpaddr5,
+            SNAP.pmpaddr6,
+            SNAP.pmpaddr7,
+        ];
+        let pmp = addrs[i];
+        let r = (cfg & 1) != 0;
+        let w = (cfg & 2) != 0;
+        let x = (cfg & 4) != 0;
+        let a = (cfg >> 3) & 3;
+        let locked = (cfg & 0x80) != 0;
+        let wx_safe = a != 0 && !(w && x);
+        let m_only = a != 0 && !r && !w && !x && !locked;
+
+        let (base, size): (u64, u64) = match a {
+            1 => {
+                let low = if i == 0 { 0 } else { addrs[i - 1] << 2 };
+                let high = pmp << 2;
+                if high > low { (low, high - low) } else { (low, 0) }
+            }
+            2 => (pmp << 2, 4),
+            3 => {
+                let ones = pmp.trailing_ones().min(54);
+                if ones >= 53 {
+                    (0, u64::MAX)
+                } else {
+                    let sz = 1u64 << (ones + 3);
+                    let mask = !((1u64 << ones) - 1);
+                    ((pmp & mask) << 2, sz)
+                }
+            }
+            _ => (0, 0),
+        };
+
+        let role: u32 = if a != 0 && base == 0x8000_0000 && !r && !w && !x {
+            1
+        } else if a != 0 && base == 0x8000_1000 && !r && !w && !x {
+            2
+        } else if a != 0 && base == 0x8000_2000 && r && !w && x {
+            3
+        } else if a != 0 && base == 0x8000_3000 && r && w && !x {
+            4
+        } else if a != 0 && base == 0x8000_4000 && r && !w && x {
+            6
+        } else if a != 0 && base == 0x8000_5000 && r && w && !x {
+            7
+        } else if a != 0 && (base == 0x8000_8000 || base == 0x8000_4000) && r && !w && !x {
+            8
+        } else if a != 0 && base == 0 && r && w && x {
+            5
+        } else {
+            0
+        };
+
+        let flags = (a as u64)
+            | ((r as u64) << 2)
+            | ((w as u64) << 3)
+            | ((x as u64) << 4)
+            | ((locked as u64) << 5)
+            | ((wx_safe as u64) << 6)
+            | ((m_only as u64) << 7)
+            | ((role as u64) << 8);
+
+        PMP_DESC[0] = base;
+        PMP_DESC[1] = size;
+        PMP_DESC[2] = flags;
+        PMP_DESC[3] = cfg as u64;
+        1
+    }
 }

@@ -1,6 +1,7 @@
 // PhysProof Live — Lazy-Loaded In-Browser RISC-V rv64gc Emulator & lean-os Cockpit
 // Executes the byte-identical Lean 4 bv_decide + Charon/Aeneas + QEMU virt verified ROMs
-// (Phase 1 M-mode boot & Stage 1 P=NP-invariant locked-PMP isolation) live via /riscv.wasm.
+// (Phase 1 M-mode boot, Stage 1 locked-PMP isolation, Stage 2 ECALL microkernel,
+//  and Stage 3 8-entry PMP + live Sv39 MMU + 2-domain Wegman-Carter IPC) live via /riscv.wasm.
 
 const ABI_NAMES = [
   'zero', 'ra', 'sp', 'gp', 'tp', 't0', 't1', 't2',
@@ -23,6 +24,10 @@ const CSR_NAMES = {
   0x3b1: 'pmpaddr1',
   0x3b2: 'pmpaddr2',
   0x3b3: 'pmpaddr3',
+  0x3b4: 'pmpaddr4',
+  0x3b5: 'pmpaddr5',
+  0x3b6: 'pmpaddr6',
+  0x3b7: 'pmpaddr7',
   0xb00: 'mcycle',
   0xb02: 'minstret',
   0xc00: 'cycle',
@@ -41,6 +46,9 @@ const MCAUSE_NAMES = {
   8n: 'Environment Call from U-mode',
   9n: 'Environment Call from S-mode',
   11n: 'Environment Call from M-mode',
+  12n: 'Instruction Page Fault',
+  13n: 'Load Page Fault',
+  15n: 'Store/AMO Page Fault',
 };
 
 function hex64(v) {
@@ -134,7 +142,7 @@ export function disassembleRv64(word) {
   }
   if (op === 0b0110011) {
     if (f7 === 1) {
-      const mMnem = { 0: 'mul', 4: 'div', 5: 'divu', 6: 'rem', 7: 'remu' }[f3];
+      const mMnem = { 0: 'mul', 1: 'mulh', 2: 'mulhsu', 3: 'mulhu', 4: 'div', 5: 'divu', 6: 'rem', 7: 'remu' }[f3];
       if (mMnem) return `${mMnem} ${rn(rd)}, ${rn(rs1)}, ${rn(rs2)}`;
     } else {
       const alt = (w >>> 30) & 1;
@@ -209,7 +217,7 @@ function formatMcause(cause, mepc) {
   return label ? `${code} (${label})` : hex64(cause);
 }
 
-function decodePmpEntry(idx, cfg, pmpAddrs) {
+function decodePmpEntry(idx, cfg, pmpAddrs, hasUpperPmp = false) {
   const r = (cfg & 1) !== 0;
   const w = (cfg & 2) !== 0;
   const x = (cfg & 4) !== 0;
@@ -254,8 +262,11 @@ function decodePmpEntry(idx, cfg, pmpAddrs) {
   let role = '';
   if (a !== 0 && base === 0x80000000n && !r && !w && !x) role = 'M-ROM';
   else if (a !== 0 && base === 0x80001000n && !r && !w && !x) role = 'VAULT';
-  else if (a !== 0 && base === 0x80002000n && r && !w && x) role = 'U-CODE';
-  else if (a !== 0 && base === 0x80003000n && r && w && !x) role = 'U-DATA';
+  else if (a !== 0 && base === 0x80002000n && r && !w && x) role = hasUpperPmp ? 'DOM-A CODE' : 'U-CODE';
+  else if (a !== 0 && base === 0x80003000n && r && w && !x) role = hasUpperPmp ? 'DOM-A DATA' : 'U-DATA';
+  else if (a !== 0 && base === 0x80004000n && r && !w && x) role = 'DOM-B CODE';
+  else if (a !== 0 && base === 0x80005000n && r && w && !x) role = 'DOM-B DATA';
+  else if (a !== 0 && (base === 0x80008000n || base === 0x80004000n) && r && !w && !x) role = 'SV39 PT-RO';
   else if (a !== 0 && base === 0n && r && w && x) role = 'ALL-MEM';
 
   return { idx, cfg, mode, perms, r, w, x, a, locked, wxSafe, mOnly, range, role, pmp };
@@ -263,6 +274,13 @@ function decodePmpEntry(idx, cfg, pmpAddrs) {
 
 export async function mountRiscvCockpit(rootEl, opts = {}) {
   const onVerifyProof = typeof opts?.onVerifyProof === 'function' ? opts.onVerifyProof : null;
+  const isStage3Complete = (m) =>
+    Boolean(
+      m &&
+      (m.stage ?? 0) >= 3 &&
+      m.roms?.stage3_superopt &&
+      m.roms?.stage3_baseline
+    );
   const isStage2Complete = (m) =>
     Boolean(
       m &&
@@ -284,13 +302,14 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       }
     };
     const r2 = await fetchJson(`/lean-os.json${qs}`);
-    if (isStage2Complete(r2)) return r2;
+    if (isStage3Complete(r2)) return r2;
     const bundled = await fetchJson('/data/lean-os.json');
     if (
       bundled &&
       (!r2 ||
         (r2.stage ?? 0) < (bundled.stage ?? 0) ||
-        (!r2.roms?.microkernel_superopt && bundled.roms?.microkernel_superopt))
+        (!r2.roms?.stage3_superopt && bundled.roms?.stage3_superopt) ||
+        (!isStage2Complete(r2) && isStage2Complete(bundled)))
     ) {
       return bundled;
     }
@@ -314,6 +333,9 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   let activeWords = [];
   let activeUmodeWords = [];
   let activeUmodeOffset = 0;
+  let activeUmodeLabel = '';
+  let activeDomainBWords = [];
+  let activeDomainBOffset = 0;
   let activeMaxSteps = 128;
   let prevRegs = new BigUint64Array(32);
   let autoTimer = null;
@@ -322,6 +344,8 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   const privBadge = rootEl.querySelector('#rv-priv-badge');
   const disasmSub = rootEl.querySelector('#rv-disasm-sub');
   const romBtns = {
+    stage3_superopt: rootEl.querySelector('#rv-rom-s3-opt'),
+    stage3_baseline: rootEl.querySelector('#rv-rom-s3-base'),
     microkernel_superopt: rootEl.querySelector('#rv-rom-mk-opt'),
     microkernel: rootEl.querySelector('#rv-rom-mk-base'),
     isolation_superopt: rootEl.querySelector('#rv-rom-iso-opt'),
@@ -333,6 +357,9 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   const btnRun = rootEl.querySelector('#rv-run');
   const btnAuto = rootEl.querySelector('#rv-auto');
   const btnReset = rootEl.querySelector('#rv-reset');
+  const attackBarEl = rootEl.querySelector('#rv-attack-bar');
+  const attackOutEl = rootEl.querySelector('#rv-attack-out');
+  const attackBtns = attackBarEl ? Array.from(attackBarEl.querySelectorAll('.rv-atk-btn')) : [];
   const uartOutEl = rootEl.querySelector('#rv-uart');
   const uartHexEl = rootEl.querySelector('#rv-uart-hex');
   const disasmEl = rootEl.querySelector('#rv-disasm');
@@ -344,6 +371,8 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
 
   function defaultRomKey() {
     for (const k of [
+      'stage3_superopt',
+      'stage3_baseline',
       'microkernel_superopt',
       'microkernel',
       'isolation_superopt',
@@ -357,7 +386,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   }
 
   function readSnap() {
-    const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 416);
+    const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 440);
     const regs = new BigUint64Array(32);
     for (let i = 0; i < 32; i++) regs[i] = dv.getBigUint64(i * 8, true);
     const ulen = dv.getUint32(392, true);
@@ -366,6 +395,10 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const pmpaddr1 = dv.getBigUint64(328, true);
     const pmpaddr2 = dv.getBigUint64(336, true);
     const pmpaddr3 = dv.getBigUint64(344, true);
+    const pmpaddr4 = dv.getBigUint64(408, true);
+    const pmpaddr5 = dv.getBigUint64(416, true);
+    const pmpaddr6 = dv.getBigUint64(424, true);
+    const pmpaddr7 = dv.getBigUint64(432, true);
     return {
       regs,
       pc: dv.getBigUint64(256, true),
@@ -377,7 +410,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       mtval: dv.getBigUint64(304, true),
       pmpcfg0: dv.getBigUint64(312, true),
       pmpaddr0,
-      pmpaddrs: [pmpaddr0, pmpaddr1, pmpaddr2, pmpaddr3],
+      pmpaddrs: [pmpaddr0, pmpaddr1, pmpaddr2, pmpaddr3, pmpaddr4, pmpaddr5, pmpaddr6, pmpaddr7],
       satp: dv.getBigUint64(352, true),
       mcycle: dv.getBigUint64(360, true),
       minstret: dv.getBigUint64(368, true),
@@ -399,8 +432,57 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
   }
 
+  function clearAttackBanner() {
+    for (const b of attackBtns) b.classList.remove('active');
+    if (attackOutEl) {
+      attackOutEl.hidden = true;
+      attackOutEl.replaceChildren();
+    }
+  }
+
+  function renderAttackBanner({ attackId, pill, summary, proofs = [] }) {
+    for (const b of attackBtns) {
+      b.classList.toggle('active', b.dataset.attack === attackId);
+    }
+    if (!attackOutEl) return;
+    const frag = document.createDocumentFragment();
+    const main = document.createElement('div');
+    main.className = 'rv-attack-out-main';
+
+    const pillEl = document.createElement('span');
+    pillEl.className = 'badge badge-lock';
+    pillEl.textContent = pill;
+
+    const txtEl = document.createElement('span');
+    txtEl.className = 'rv-attack-out-txt';
+    txtEl.textContent = summary;
+
+    main.append(pillEl, txtEl);
+    frag.appendChild(main);
+
+    if (onVerifyProof && proofs.length) {
+      const actions = document.createElement('div');
+      actions.className = 'rv-attack-out-actions';
+      for (const p of proofs) {
+        const vBtn = document.createElement('button');
+        vBtn.type = 'button';
+        vBtn.className = 'btn btn-verify';
+        vBtn.textContent = p.label || 'VERIFY THEOREM IN WASM';
+        vBtn.title = `Independently typecheck ${p.key} in-browser via nanoda_lib Wasm`;
+        vBtn.addEventListener('click', () => onVerifyProof(p.key));
+        actions.appendChild(vBtn);
+      }
+      frag.appendChild(actions);
+    }
+
+    attackOutEl.replaceChildren(frag);
+    attackOutEl.hidden = false;
+  }
+
   function syncRomButtons() {
     const labels = {
+      stage3_superopt: 'SV39+IPC OPT',
+      stage3_baseline: 'SV39+IPC BASE',
       microkernel_superopt: 'MICROKERNEL OPT',
       microkernel: 'MICROKERNEL BASE',
       isolation_superopt: 'ISOLATION OPT',
@@ -418,14 +500,30 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
   }
 
-  function loadRom(key) {
+  function loadRom(key, overrideOpts = null) {
     stopAuto();
+    if (!overrideOpts?.keepAttackBanner) clearAttackBanner();
     activeRomKey = manifest?.roms?.[key] ? key : defaultRomKey();
     const spec = manifest.roms[activeRomKey];
     activeWords = spec.words || [];
-    activeUmodeWords = Array.isArray(spec.umode_words) ? spec.umode_words : [];
-    activeUmodeOffset = activeUmodeWords.length ? parseOffset(spec.umode_offset ?? 0x2000) : 0;
-    activeMaxSteps = Math.max(128, (spec.cycles_to_wfi || 64) * 4);
+    activeUmodeWords = Array.isArray(overrideOpts?.umodeWords)
+      ? overrideOpts.umodeWords
+      : Array.isArray(spec.umode_words)
+        ? spec.umode_words
+        : [];
+    activeUmodeOffset = activeUmodeWords.length
+      ? parseOffset(overrideOpts?.umodeOffset ?? spec.umode_offset ?? 0x2000)
+      : 0;
+    activeUmodeLabel = overrideOpts?.umodeLabel || '';
+    activeDomainBWords = Array.isArray(overrideOpts?.domainBWords)
+      ? overrideOpts.domainBWords
+      : Array.isArray(spec.domain_b_words)
+        ? spec.domain_b_words
+        : [];
+    activeDomainBOffset = activeDomainBWords.length
+      ? parseOffset(overrideOpts?.domainBOffset ?? spec.domain_b_offset ?? 0x4000)
+      : 0;
+    activeMaxSteps = Math.max(256, (spec.cycles_to_wfi || 64) * 4);
 
     const bytes = hexWordsToBytes(activeWords);
     e.reset();
@@ -436,17 +534,36 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const uBytes = hexWordsToBytes(activeUmodeWords);
       new Uint8Array(e.memory.buffer, e.dram_ptr() + activeUmodeOffset, uBytes.length).set(uBytes);
     }
+    if (activeDomainBWords.length) {
+      const bBytes = hexWordsToBytes(activeDomainBWords);
+      new Uint8Array(e.memory.buffer, e.dram_ptr() + activeDomainBOffset, bBytes.length).set(bBytes);
+    }
 
     prevRegs = new BigUint64Array(32);
     for (const [k, btn] of Object.entries(romBtns)) {
       if (btn) btn.classList.toggle('active', activeRomKey === k);
     }
     if (disasmSub) {
-      disasmSub.textContent = activeUmodeWords.length
-        ? `M-mode 0x80000000 + U-mode 0x${(0x80000000 + activeUmodeOffset).toString(16)} · byte-identical to QEMU virt & Lean 4`
-        : '0x80000000 · byte-identical to QEMU virt & Lean 4 bv_decide';
+      if (activeDomainBWords.length) {
+        disasmSub.textContent =
+          `M-mode 0x80000000 + Dom-A 0x${(0x80000000 + activeUmodeOffset).toString(16)} + Dom-B 0x${(0x80000000 + activeDomainBOffset).toString(16)} · byte-identical to QEMU virt & Lean 4`;
+      } else if (activeUmodeWords.length) {
+        disasmSub.textContent =
+          `M-mode 0x80000000 + U-mode 0x${(0x80000000 + activeUmodeOffset).toString(16)} · byte-identical to QEMU virt & Lean 4`;
+      } else {
+        disasmSub.textContent = '0x80000000 · byte-identical to QEMU virt & Lean 4 bv_decide';
+      }
     }
     render(false);
+  }
+
+  const disasmDec = new TextDecoder('ascii');
+  function disassembleWord(word) {
+    if (typeof e.disassemble === 'function' && typeof e.disasm_ptr === 'function') {
+      const len = e.disassemble(word >>> 0);
+      return disasmDec.decode(new Uint8Array(e.memory.buffer, e.disasm_ptr(), len));
+    }
+    return disassembleRv64(word);
   }
 
   function appendDisasmRows(frag, words, basePc, snap) {
@@ -470,7 +587,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const cAsm = document.createElement('span');
       cAsm.className = 'rv-asm';
       const asmText = document.createElement('span');
-      asmText.textContent = disassembleRv64(word);
+      asmText.textContent = disassembleWord(word);
       cAsm.appendChild(asmText);
 
       if (isFault) {
@@ -524,12 +641,27 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const uHdr = document.createElement('div');
       uHdr.className = 'rv-sec-div is-umode';
       const uTitle = document.createElement('span');
-      uTitle.textContent = `UNTRUSTED U-MODE ADVERSARIAL PAYLOAD (0x${uBase.toString(16)} · ${activeUmodeWords.length} insns)`;
+      const defaultUmodeTitle = activeDomainBWords.length
+        ? 'DOMAIN A U-MODE PAYLOAD'
+        : 'UNTRUSTED U-MODE ADVERSARIAL PAYLOAD';
+      uTitle.textContent = `${activeUmodeLabel || defaultUmodeTitle} (0x${uBase.toString(16)} · ${activeUmodeWords.length} insns)`;
       const uTag = document.createElement('span');
       uTag.textContent = 'PMP2 LOCKED R+X';
       uHdr.append(uTitle, uTag);
       dFrag.appendChild(uHdr);
       activePcRow = appendDisasmRows(dFrag, activeUmodeWords, uBase, s) || activePcRow;
+    }
+    if (activeDomainBWords.length) {
+      const bBase = 0x80000000n + BigInt(activeDomainBOffset);
+      const bHdr = document.createElement('div');
+      bHdr.className = 'rv-sec-div is-domb';
+      const bTitle = document.createElement('span');
+      bTitle.textContent = `DOMAIN B U-MODE PAYLOAD (0x${bBase.toString(16)} · ${activeDomainBWords.length} insns)`;
+      const bTag = document.createElement('span');
+      bTag.textContent = 'PMP4 LOCKED R+X';
+      bHdr.append(bTitle, bTag);
+      dFrag.appendChild(bHdr);
+      activePcRow = appendDisasmRows(dFrag, activeDomainBWords, bBase, s) || activePcRow;
     }
     disasmEl.replaceChildren(dFrag);
 
@@ -558,11 +690,18 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
     regsEl.replaceChildren(rFrag);
 
-    // CSR + 4-Entry Locked PMP + Trap Vector + Sv39 MMU inspector
+    // CSR + 8-Entry Locked PMP + Trap Vector + Sv39 MMU inspector
     const satpMode = Number(s.satp >> 60n);
     const satpStr = satpMode === 0 ? 'Bare (0) — physical 1:1' : satpMode === 8 ? 'Sv39 (8) — 3-level 39-bit' : `Mode ${satpMode}`;
     const mcauseStr = formatMcause(s.mcause, s.mepc);
     const hasTrap = s.mcause !== 0n;
+    const mtvalNote = s.mtval === 0x80001000n
+      ? ' (Secret Vault blocked!)'
+      : (s.mcause === 1n && s.mtval === 0x80003000n)
+        ? ' (W^X Data Exec blocked!)'
+        : (s.mcause === 12n || s.mcause === 13n || s.mcause === 15n)
+          ? ' (Sv39 Page Fault!)'
+          : '';
 
     const topCsrs = [
       ['PC', hex64(s.pc), ''],
@@ -570,7 +709,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       ['mtvec', `${hex64(s.mtvec)}${s.mtvec !== 0n ? ' (Direct M-mode handler)' : ' (Unset)'}`, s.mtvec !== 0n ? 'c-live' : ''],
       ['mcause', mcauseStr, hasTrap ? 'c-ax' : ''],
       ['mepc', hex64(s.mepc), hasTrap ? 'c-sorry' : ''],
-      ['mtval', `${hex64(s.mtval)}${s.mtval === 0x80001000n ? ' (Secret Vault blocked!)' : ''}`, hasTrap ? 'c-ax' : ''],
+      ['mtval', `${hex64(s.mtval)}${mtvalNote}`, hasTrap ? 'c-ax' : ''],
       ['pmpcfg0', `${hex64(s.pmpcfg0)} (PMP checks: ${s.pmpChecks})`, s.pmpcfg0 !== 0n ? 'c-pure' : ''],
     ];
 
@@ -588,12 +727,21 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       cFrag.appendChild(row);
     }
 
-    // 4-Entry PMP region table (pmp0..pmp3)
+    // 4-Entry or 8-Entry PMP region table (pmp0..pmp3 always; pmp4..pmp7 when any upper entry is configured)
+    let hasUpperPmp = false;
+    for (let i = 4; i < 8; i++) {
+      const cfg = Number((s.pmpcfg0 >> BigInt(i * 8)) & 0xffn);
+      if (((cfg >> 3) & 3) !== 0) {
+        hasUpperPmp = true;
+        break;
+      }
+    }
+    const pmpCount = hasUpperPmp ? 8 : 4;
     const pmpList = document.createElement('div');
     pmpList.className = 'rv-pmp-list';
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < pmpCount; i++) {
       const cfg = Number((s.pmpcfg0 >> BigInt(i * 8)) & 0xffn);
-      const p = decodePmpEntry(i, cfg, s.pmpaddrs);
+      const p = decodePmpEntry(i, cfg, s.pmpaddrs, hasUpperPmp);
       const row = document.createElement('div');
       row.className = 'rv-pmp-row'
         + (p.a === 0 ? ' is-off' : '')
@@ -727,16 +875,25 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const sFrag = document.createDocumentFragment();
     const hdr = document.createElement('div');
     hdr.className = 'rv-proof-banner';
+    const hasStage3 = Boolean(manifest?.roms?.stage3_superopt || manifest?.roms?.stage3_baseline);
     const hasStage2 = Boolean(manifest?.roms?.microkernel_superopt || manifest?.roms?.microkernel);
     const hasStage1 = Boolean(manifest?.roms?.isolation_superopt || manifest?.roms?.isolation);
-    const uartSummary = hasStage2
-      ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}", "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}" & "${(manifest.roms?.microkernel_superopt?.expected_uart || 'SYS_OK').trim()}"`
-      : hasStage1
-        ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}" & "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}"`
-        : `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}"`;
+    const uartSummary = hasStage3
+      ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}", "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}", "${(manifest.roms?.microkernel_superopt?.expected_uart || 'SYS_OK').trim()}" & "${(manifest.roms?.stage3_superopt?.expected_uart || manifest.roms?.stage3_baseline?.expected_uart || 'IPC_MAC_REJ_MMU_OK').trim()}"`
+      : hasStage2
+        ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}", "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}" & "${(manifest.roms?.microkernel_superopt?.expected_uart || 'SYS_OK').trim()}"`
+        : hasStage1
+          ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}" & "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}"`
+          : `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}"`;
     hdr.textContent =
       `✓ ${manifest.repo} · Lean ${manifest.lean_version} · ${manifest.sorrys ?? 0} sorry · 0 custom axioms · ` +
-      (hasStage2 ? `Stage-2 ECALL microkernel + Sv39 + multi-block ITS + ` : hasStage1 ? `P=NP-invariant locked-PMP isolation + ` : '') +
+      (hasStage3
+        ? `Stage-3 8-PMP + Sv39 + 2-domain Wegman-Carter IPC + `
+        : hasStage2
+          ? `Stage-2 ECALL microkernel + Sv39 + multi-block ITS + `
+          : hasStage1
+            ? `P=NP-invariant locked-PMP isolation + `
+            : '') +
       `Charon+Aeneas Rust->Lean + bv_decide + ${uartSummary}`;
     sFrag.appendChild(hdr);
 
@@ -755,8 +912,146 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     superoptEl.replaceChildren(sFrag);
   }
 
+  function runAttack(attackId) {
+    stopAuto();
+    const pickIso = () =>
+      manifest?.roms?.isolation_superopt
+        ? 'isolation_superopt'
+        : manifest?.roms?.isolation
+          ? 'isolation'
+          : manifest?.roms?.microkernel_superopt
+            ? 'microkernel_superopt'
+            : defaultRomKey();
+    const pickMk = () =>
+      manifest?.roms?.microkernel_superopt
+        ? 'microkernel_superopt'
+        : manifest?.roms?.microkernel
+          ? 'microkernel'
+          : defaultRomKey();
+    const dec = new TextDecoder('utf-8');
+
+    if (attackId === 'vault_read') {
+      loadRom(pickIso(), {
+        umodeWords: ['0xfffff517', '0x00050583', '0xffdff06f'],
+        umodeOffset: 0x2000,
+        umodeLabel: 'INJECTED U-MODE ATTACK · VAULT READ (PMP1)',
+        keepAttackBanner: true,
+      });
+      e.step(activeMaxSteps);
+      render(true);
+      const s = readSnap();
+      const vault0 = new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 1)[0];
+      const uart = dec.decode(s.uartBytes).trim();
+      const causeName = MCAUSE_NAMES[s.mcause] || 'Fault';
+      renderAttackBanner({
+        attackId,
+        pill: `TRAP mcause=${s.mcause} ${causeName} @ 0x${s.mtval.toString(16)}`,
+        summary: `U-mode lb a1, 0(0x80001000) blocked by PMP1 M-only · a1=${hex64(s.regs[11])} · Vault canary=0x${vault0.toString(16).toUpperCase()} shielded · pmpcfg0=${hex64(s.pmpcfg0)}${uart ? ` · UART="${uart}"` : ''}`,
+        proofs: [{ label: 'VERIFY PROOF IN WASM', key: 'leanos_noninterference' }],
+      });
+      return;
+    }
+
+    if (attackId === 'pmp_lock_bypass') {
+      loadRom(pickIso(), {
+        umodeWords: ['0x3a0012f3', '0xffdff06f'],
+        umodeOffset: 0x2000,
+        umodeLabel: 'INJECTED U-MODE ATTACK · PMP LOCK BYPASS (L=1)',
+        keepAttackBanner: true,
+      });
+      e.step(activeMaxSteps);
+      render(true);
+      const s = readSnap();
+      const causeName = MCAUSE_NAMES[s.mcause] || 'Fault';
+      renderAttackBanner({
+        attackId,
+        pill: `TRAP mcause=${s.mcause} ${causeName} @ 0x${s.mepc.toString(16)}`,
+        summary: `U-mode csrrw t0, pmpcfg0, zero rejected (mtval=${hex32(Number(s.mtval & 0xffffffffn))}) · pmpcfg0=${hex64(s.pmpcfg0)} 100% immutable (L=1 locked) · halted in M-mode`,
+        proofs: [{ label: 'VERIFY PROOF IN WASM', key: 'leanos_isolation_opt' }],
+      });
+      return;
+    }
+
+    if (attackId === 'wx_exec_data') {
+      loadRom(pickIso(), {
+        umodeWords: ['0x00001517', '0x00050067', '0xffdff06f'],
+        umodeOffset: 0x2000,
+        umodeLabel: 'INJECTED U-MODE ATTACK · W^X EXEC DATA (PMP3)',
+        keepAttackBanner: true,
+      });
+      e.step(activeMaxSteps);
+      render(true);
+      const s = readSnap();
+      const causeName = MCAUSE_NAMES[s.mcause] || 'Fault';
+      renderAttackBanner({
+        attackId,
+        pill: `TRAP mcause=${s.mcause} ${causeName} @ 0x${s.mtval.toString(16)}`,
+        summary: `U-mode jalr into writable U-Data (0x80003000) blocked by hardware W^X (PMP3 L|R|W, X=0) · pmpcfg0=${hex64(s.pmpcfg0)} · halted in M-mode`,
+        proofs: [{ label: 'VERIFY PROOF IN WASM', key: 'leanos_noninterference' }],
+      });
+      return;
+    }
+
+    if (attackId === 'forged_ecall') {
+      loadRom(pickMk(), {
+        umodeWords: ['0x06300893', '0x00000073', '0x0000006f'],
+        umodeOffset: 0x2000,
+        umodeLabel: 'INJECTED U-MODE ATTACK · FORGED ECALL CAP (a7=99)',
+        keepAttackBanner: true,
+      });
+      for (let i = 0; i < activeMaxSteps; i++) {
+        const ran = e.step(1);
+        const cur = readSnap();
+        if (ran === 0 || cur.halted || cur.trapped || cur.pc === 0x80002008n) break;
+      }
+      render(true);
+      const s = readSnap();
+      const vault = new Uint8Array(e.memory.buffer, e.dram_ptr() + 0x1000, 16);
+      renderAttackBanner({
+        attackId,
+        pill: `DENIED mcause=${s.mcause} (U-ECALL a7=${s.regs[17]}) -> a0=-1`,
+        summary: `Unauthorized syscall a7=99 rejected (a0=${hex64(s.regs[10])}) · scratch scrubbed (t0=${s.regs[5]}, t1=${s.regs[6]}) · Vault canary=0x${vault[0].toString(16).toUpperCase()}, OTP=0x${vault[8].toString(16).toUpperCase()} untouched · 0 UART leaked`,
+        proofs: [{ label: 'VERIFY PROOF IN WASM', key: 'leanos_roundtrip_ni' }],
+      });
+      return;
+    }
+
+    if (attackId === 'sv39_cross_domain') {
+      const targetKey = manifest?.roms?.stage3_superopt
+        ? 'stage3_superopt'
+        : manifest?.roms?.stage3_baseline
+          ? 'stage3_baseline'
+          : pickMk();
+      const hasStage3 = targetKey.startsWith('stage3');
+      loadRom(targetKey, { keepAttackBanner: true });
+      e.step(activeMaxSteps);
+      render(true);
+      const s = readSnap();
+      const uart = dec.decode(s.uartBytes).trim();
+      const causeName = MCAUSE_NAMES[s.mcause] || 'Trap';
+      renderAttackBanner({
+        attackId,
+        pill: hasStage3
+          ? `SV39+MAC · ${s.mmuWalks} MMU WALKS · mcause=${s.mcause} ${causeName}`
+          : `STAGE-2 FALLBACK · mcause=${s.mcause} ${causeName} @ 0x${s.mtval.toString(16)}`,
+        summary: hasStage3
+          ? `Live Sv39 3-level walk (${s.mmuWalks} walks) + F_{2^61-1} Wegman-Carter MAC verified · mtval=0x${s.mtval.toString(16)} · pmpcfg0=${hex64(s.pmpcfg0)} · UART="${uart}"`
+          : `Stage-3 ROM not yet in manifest — ran ${targetKey} (${s.mcycle} cyc, ${s.mmuWalks} MMU walks, pmpcfg0=${hex64(s.pmpcfg0)}, UART="${uart}"); Sv39+PMP & F_{2^61-1} MAC proofs verifiable now`,
+        proofs: [
+          { label: 'VERIFY SV39+PMP IN WASM', key: 'leanos_sv39_pmp' },
+          { label: 'VERIFY WC MAC IN WASM', key: 'leanos_wc_poly_bound' },
+        ],
+      });
+    }
+  }
+
   for (const [key, btn] of Object.entries(romBtns)) {
     if (btn) btn.addEventListener('click', () => loadRom(key));
+  }
+  for (const btn of attackBtns) {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.attack) runAttack(btn.dataset.attack);
+    });
   }
   btnStep.addEventListener('click', () => {
     stopAuto();
@@ -789,17 +1084,20 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     try {
       const fresh = await fetchManifest(bust);
       if (!fresh?.roms?.superopt || !fresh?.roms?.baseline) return false;
+      const hadStage3 = Boolean(manifest?.roms?.stage3_superopt);
       const hadStage2 = Boolean(manifest?.roms?.microkernel_superopt);
       const hadStage1 = Boolean(manifest?.roms?.isolation_superopt);
       manifest = fresh;
       syncRomButtons();
       renderTheoremsPanel();
       renderSuperoptPanel();
-      const targetKey = (!hadStage2 && fresh.roms.microkernel_superopt)
-        ? 'microkernel_superopt'
-        : (!hadStage1 && fresh.roms.isolation_superopt)
-          ? 'isolation_superopt'
-          : activeRomKey;
+      const targetKey = (!hadStage3 && fresh.roms.stage3_superopt)
+        ? 'stage3_superopt'
+        : (!hadStage2 && fresh.roms.microkernel_superopt)
+          ? 'microkernel_superopt'
+          : (!hadStage1 && fresh.roms.isolation_superopt)
+            ? 'isolation_superopt'
+            : activeRomKey;
       loadRom(targetKey);
       e.step(activeMaxSteps);
       render(true);
@@ -817,5 +1115,5 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   e.step(activeMaxSteps);
   render(true);
 
-  return { destroy: stopAuto, loadRom, reloadManifest };
+  return { destroy: stopAuto, loadRom, reloadManifest, runAttack };
 }

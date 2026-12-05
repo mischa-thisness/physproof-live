@@ -9,7 +9,7 @@ description = "Lazy-loaded bare-metal Rust no_std wasm32 RISC-V rv64gc emulator 
 crate-type = ["cdylib"]
 
 [profile.release]
-opt-level = "s"
+opt-level = "z"
 lto = true
 codegen-units = 1
 strip = true

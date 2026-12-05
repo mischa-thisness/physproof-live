@@ -61,7 +61,7 @@
     <div class="controls" id="index-controls" role="search">
       <div class="search-wrap">
         <label class="sr-only" for="q">Filter modules</label>
-        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter PhysProof modules… (/ or Ctrl+F, multi-term AND)" />
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter modules… (PP-0001, is:nd, phase:10, depth:&gt;20)" />
         <span id="match-count" class="match-count" aria-live="polite"></span>
       </div>
       <div class="filters">
@@ -69,21 +69,85 @@
         <select id="area-select" class="sel hide-watch" aria-label="Filter by area">
           <option value="-1">All areas</option>
         </select>
-        <div class="flag-group" role="group" aria-label="Kernel status filter">
-          <button class="fbtn active" data-flag="0" type="button">All</button>
-          <button class="fbtn" data-flag="1" type="button">Pure</button>
-          <button class="fbtn" data-flag="2" type="button">Sorry</button>
-          <button class="fbtn" data-flag="4" type="button">Axiom</button>
-          <button class="fbtn hide-watch" data-flag="8" type="button">Vendor</button>
+        <div id="col-preset-group" class="flag-group col-preset-group hide-sm" role="group" aria-label="Index column preset">
+          <button class="fbtn active" data-preset="core" type="button" title="Core structural + epistemic columns">CORE</button>
+          <button class="fbtn" data-preset="audit" type="button" title="Epistemic audit: theorem ratio, trust, phase, churn, PLAIN/GAP">AUDIT</button>
+          <button class="fbtn" data-preset="live" type="button" title="Live trace touches and Colab Lean 4 profiler timings">LIVE</button>
         </div>
+        <div id="flag-group" class="flag-group" role="group" aria-label="Composable epistemic filters">
+          <button class="fbtn active" data-flag="0" type="button" aria-pressed="true" title="Reset all flag filters">All</button>
+          <button class="fbtn" data-flag="16" type="button" aria-pressed="false" title="100% Transitive Kernel Pure (zero sorry/axiom anywhere upstream)">100% Pure</button>
+          <button class="fbtn" data-flag="32" type="button" aria-pressed="false" title="Transitively tainted by upstream sorry or custom axiom">Tainted</button>
+          <button class="fbtn" data-flag="2" type="button" aria-pressed="false" title="Direct sorry in file">Sorry</button>
+          <button class="fbtn" data-flag="4" type="button" aria-pressed="false" title="Direct custom axiom in file">Axiom</button>
+          <button class="fbtn hide-watch" data-flag="256" type="button" aria-pressed="false" title="Permanent PP-XXXX pillar modules">Pillars</button>
+        </div>
+        <div class="more-filters-wrap hide-watch">
+          <button id="more-filters-btn" class="btn" type="button" aria-expanded="false" aria-controls="more-filters-pop" title="Composable trust, metadata, and phase filters">+FILTERS</button>
+          <div id="more-filters-pop" class="more-filters-pop" hidden role="dialog" aria-label="Advanced epistemic filters">
+            <div class="mfp-sec">
+              <div class="mfp-hdr">COMPOSABLE AND FILTERS</div>
+              <div class="mfp-chips" id="more-flag-chips">
+                <button class="btn mfp-chip" data-flag="64" type="button" aria-pressed="false" title="Has assert_pure_kernel guard">Guarded (assert_pure_kernel)</button>
+                <button class="btn mfp-chip" data-flag="128" type="button" aria-pressed="false" title="Uses native_decide (compiler trust)">native_decide (!ND)</button>
+                <button class="btn mfp-chip" data-flag="1024" type="button" aria-pressed="false" title="Permanent open-problem or FORMALIZATION GAP marker">Perm / Gap</button>
+                <button class="btn mfp-chip" data-flag="512" type="button" aria-pressed="false" title="Has /- PLAIN human explanation">Has PLAIN</button>
+                <button class="btn mfp-chip" data-flag="1" type="button" aria-pressed="false" title="Zero local sorry/axiom (may still be transitively tainted)">Local Pure</button>
+                <button class="btn mfp-chip" data-flag="2048" type="button" aria-pressed="false" title="Contains unsafe keyword">Unsafe</button>
+                <button class="btn mfp-chip" data-flag="8" type="button" aria-pressed="false" title="Vendored dependency modules">Vendor Only</button>
+                <button class="btn mfp-chip" data-forbid="8" type="button" aria-pressed="false" title="Exclude vendored modules">Hide Vendor</button>
+                <button class="btn mfp-chip" data-live-only="1" type="button" aria-pressed="false" title="Touched by live agent or Colab profiler">Live / Colab</button>
+              </div>
+            </div>
+            <div class="mfp-sec mfp-row">
+              <label for="phase-select" class="mfp-lbl">PHASE</label>
+              <select id="phase-select" class="sel mfp-sel">
+                <option value="-1">Any phase</option>
+                <option value="0">Phase 0</option>
+                <option value="1">Phase 1</option>
+                <option value="2">Phase 2</option>
+                <option value="3">Phase 3</option>
+                <option value="4">Phase 4</option>
+                <option value="5">Phase 5</option>
+                <option value="6">Phase 6</option>
+                <option value="7">Phase 7</option>
+                <option value="8">Phase 8</option>
+                <option value="9">Phase 9</option>
+                <option value="10">Phase 10</option>
+                <option value="11">Phase 11</option>
+              </select>
+              <button id="filters-reset-btn" class="btn" type="button">RESET ALL</button>
+            </div>
+            <div class="mfp-hint">Query operators: <code>is:pure</code> <code>is:tainted</code> <code>is:guarded</code> <code>is:nd</code> <code>is:pillar</code> <code>is:plain</code> <code>is:gap</code> <code>-is:vendor</code> <code>phase:10</code> <code>depth:&gt;20</code></div>
+          </div>
+        </div>
+        <label class="sr-only" for="audit-preset-select">Audit preset</label>
+        <select id="audit-preset-select" class="sel hide-md" aria-label="1-click audit presets">
+          <option value="">Audit Views…</option>
+          <option value="top-sorry">Top Leverage Sorrys</option>
+          <option value="deep-pure">Deepest Pure Targets</option>
+          <option value="compiler-trusted">Compiler-Trusted (!ND)</option>
+          <option value="pillars">PP-XXXX Pillars</option>
+          <option value="hot-frontier">Hottest Frontier (Churn)</option>
+          <option value="slow-colab">Slowest Colab Builds</option>
+          <option value="perm-gaps">Open Problems / Gaps</option>
+        </select>
         <label class="sr-only" for="sort-select">Sort order</label>
         <select id="sort-select" class="sel hide-watch" aria-label="Sort modules">
           <option value="0">Sort: Path</option>
+          <option value="6">Sort: Blast Radius ↓</option>
+          <option value="5">Sort: Debt First</option>
+          <option value="7">Sort: Proof Depth ↓</option>
+          <option value="8">Sort: Theorems ↓</option>
+          <option value="9">Sort: Theorem Ratio ↓</option>
           <option value="1">Sort: LOC ↓</option>
           <option value="2">Sort: Decls ↓</option>
           <option value="3">Sort: Imports In ↓</option>
-          <option value="5">Sort: Debt First</option>
+          <option value="10">Sort: Git Churn ↓</option>
+          <option value="11">Sort: PP-XXXX Pillars</option>
           <option value="4">Sort: Newest</option>
+          <option value="12">Sort: Colab Build ↓</option>
+          <option value="13">Sort: Live Active</option>
         </select>
       </div>
     </div>
@@ -93,20 +157,34 @@
     <!-- Watch (<320px) area quick-drilldown bar -->
     <nav id="watch-areas" class="watch-areas" aria-label="Areas"></nav>
 
-    <section id="index-pane" class="index-pane" aria-label="PhysProof Module Index">
-      <div class="tbl-hdr" role="row" aria-hidden="true">
-        <span data-sort="0" class="th-sort">MODULE</span>
-        <span data-sort="1" class="th-sort num">LOC</span>
-        <span data-sort="2" class="th-sort num">DECLS</span>
-        <span data-sort="3" class="th-sort num">IN/OUT</span>
-        <span data-sort="5" class="th-sort">STATUS</span>
-        <span data-sort="4" class="th-sort num hide-md">AGE</span>
-        <span class="hide-sm">DESCRIPTION</span>
+    <section id="index-pane" class="index-pane" data-preset="core" aria-label="PhysProof Module Index">
+      <div class="tbl-hdr" id="tbl-hdr" role="row" aria-hidden="true">
+        <span data-sort="0" data-col="0" class="th-sort">MODULE</span>
+        <span data-sort="1" data-col="1" class="th-sort num">LOC</span>
+        <span data-sort="8" data-col="2" class="th-sort num">THM/D</span>
+        <span data-sort="7" data-col="3" class="th-sort num">DEPTH</span>
+        <span data-sort="3" data-col="4" class="th-sort num">IN/OUT</span>
+        <span data-sort="6" data-col="5" class="th-sort num">BLAST</span>
+        <span data-sort="5" data-col="6" class="th-sort">STATUS</span>
+        <span data-sort="4" data-col="7" class="th-sort num hide-md">AGE·R</span>
+        <span data-col="8" class="hide-sm">DESCRIPTION</span>
       </div>
       <div id="viewport" class="viewport" tabindex="0" role="listbox" aria-label="Filtered Lean modules">
         <div id="spacer" class="spacer"></div>
       </div>
     </section>
+
+    <aside id="mod-dossier" class="mod-dossier" hidden aria-label="Module Dossier">
+      <div class="live-hdr">
+        <span class="live-title"><span class="dot online" id="md-dot"></span> MODULE DOSSIER</span>
+        <div class="live-hdr-right">
+          <button id="md-graph-btn" class="btn" type="button" title="Fly to module in #graph Observatory (G)">⌖ GRAPH</button>
+          <a id="md-gh-link" class="btn" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">SOURCE ↗</a>
+          <button id="md-close" class="btn" type="button" aria-label="Close module dossier" title="Close dossier (Esc)">✕</button>
+        </div>
+      </div>
+      <div id="md-body" class="md-body"></div>
+    </aside>
 
     <aside id="live-pane" class="live-pane is-parallel" hidden aria-label="Parallel Live Feeds: PhysProof Lean Source and Lean OS">
       <div class="live-hdr">
@@ -124,12 +202,22 @@
         </div>
       </div>
 
+      <div class="live-search-bar" role="search">
+        <label class="sr-only" for="live-search">Search entire live feed history (Wasm SIMD128)</label>
+        <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search full forever feed history (log.wasm SIMD128)…" />
+        <button id="live-jump-start" class="btn btn-xs" type="button" title="Scroll to earliest event (#1)">↑ #1</button>
+        <button id="live-jump-end" class="btn btn-xs" type="button" title="Scroll to live head">↓ LIVE</button>
+      </div>
+
       <div id="live-streams" class="live-streams" data-mode="parallel">
         <!-- Parallel Feed 1: PhysProof Lean 4 + Mathlib Source (room=main) -->
         <section id="live-col-main" class="live-col" aria-label="PhysProof Lean Source Live Feed">
           <div class="live-col-hdr">
             <span class="live-col-title"><span class="dot" id="pane-dot-main"></span> PHYSPROOF LEAN</span>
-            <span id="live-status-main" class="pill pill-muted">STANDBY</span>
+            <span class="live-col-hdr-r">
+              <a class="btn btn-xs" href="/?log=live&amp;room=main&amp;format=ndjson" download title="Download entire PhysProof live feed as NDJSON">NDJSON</a>
+              <span id="live-status-main" class="pill pill-muted">STANDBY</span>
+            </span>
           </div>
           <div id="live-rig-strip" class="live-rig-strip" hidden aria-label="Live PhysProof Colab Build Telemetry">
             <div class="rig-row">
@@ -144,7 +232,7 @@
           </div>
           <div id="live-feed" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
-            <span>?ch=live&amp;room=main</span>
+            <span id="live-history-main">?ch=live&amp;room=main · forever log</span>
             <span id="live-rate-main">0 ev/s</span>
           </div>
         </section>
@@ -153,7 +241,10 @@
         <section id="live-col-lean-os" class="live-col" aria-label="Lean OS Live Feed">
           <div class="live-col-hdr">
             <span class="live-col-title"><span class="dot" id="pane-dot-lean-os"></span> LEAN OS // RV64GC</span>
-            <span id="live-status-lean-os" class="pill pill-muted">STANDBY</span>
+            <span class="live-col-hdr-r">
+              <a class="btn btn-xs" href="/?log=live&amp;room=lean-os&amp;format=ndjson" download title="Download entire Lean OS live feed as NDJSON">NDJSON</a>
+              <span id="live-status-lean-os" class="pill pill-muted">STANDBY</span>
+            </span>
           </div>
           <div id="lean-os-rig-strip" class="live-rig-strip" hidden aria-label="Live Lean OS Build Telemetry">
             <div class="rig-row">
@@ -168,14 +259,14 @@
           </div>
           <div id="live-feed-lean-os" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
-            <span>?ch=live&amp;room=lean-os</span>
+            <span id="live-history-lean-os">?ch=live&amp;room=lean-os · forever log</span>
             <span id="live-rate-lean-os">0 ev/s</span>
           </div>
         </section>
       </div>
 
       <div class="live-ftr">
-        <span>wss://physproof.thisness.us/?ch=live&amp;room=main|lean-os · DO Hibernation</span>
+        <span>wss://physproof.thisness.us/?ch=live · Forever Append-Only SQLite + R2 CRC32</span>
         <span id="live-rate">0 ev/s</span>
       </div>
     </aside>
@@ -286,6 +377,8 @@
       <div class="graph-bar">
         <div class="graph-ctrls">
           <div class="flag-group rv-rom-group" role="group" aria-label="Verified ROM selection">
+            <button id="rv-rom-s3-opt" class="fbtn" type="button" hidden>SV39+IPC OPT</button>
+            <button id="rv-rom-s3-base" class="fbtn" type="button" hidden>SV39+IPC BASE</button>
             <button id="rv-rom-mk-opt" class="fbtn active" type="button" hidden>MICROKERNEL OPT</button>
             <button id="rv-rom-mk-base" class="fbtn" type="button" hidden>MICROKERNEL BASE</button>
             <button id="rv-rom-iso-opt" class="fbtn" type="button" hidden>ISOLATION OPT</button>
@@ -302,6 +395,19 @@
           </button>
         </div>
         <span id="rv-status" class="pill pill-muted">LOADING riscv.wasm…</span>
+      </div>
+      <div id="rv-attack-bar" class="rv-attack-bar" role="region" aria-label="Adversarial Fault Playground">
+        <div class="rv-attack-row">
+          <span class="rv-attack-lbl">ADVERSARIAL FAULT INJECTOR:</span>
+          <div class="rv-attack-btns" role="group" aria-label="Adversarial attack presets">
+            <button id="rv-atk-vault" class="btn rv-atk-btn" data-attack="vault_read" type="button" title="Inject U-mode lb a1, 0(0x80001000) against PMP1 Secret Vault">VAULT READ (PMP1)</button>
+            <button id="rv-atk-lock" class="btn rv-atk-btn" data-attack="pmp_lock_bypass" type="button" title="Inject U-mode csrrw t0, pmpcfg0, zero to attempt hardware L=1 PMP bypass">PMP LOCK BYPASS (L=1)</button>
+            <button id="rv-atk-wx" class="btn rv-atk-btn" data-attack="wx_exec_data" type="button" title="Inject U-mode jalr into writable U-Data (0x80003000) to test hardware W^X">W^X EXEC DATA (PMP3)</button>
+            <button id="rv-atk-ecall" class="btn rv-atk-btn" data-attack="forged_ecall" type="button" title="Inject unauthorized U-mode ecall (a7=99) against Stage-2 Microkernel">FORGED ECALL CAP</button>
+            <button id="rv-atk-sv39" class="btn rv-atk-btn" data-attack="sv39_cross_domain" type="button" title="Run Stage-3 Sv39 Cross-Domain isolation and Wegman-Carter MAC verification">SV39 CROSS-DOMAIN / MAC</button>
+          </div>
+        </div>
+        <div id="rv-attack-out" class="rv-attack-out" hidden role="status" aria-live="polite"></div>
       </div>
       <div class="rv-grid">
         <div class="rv-col">
@@ -325,7 +431,7 @@
         </div>
         <aside class="rv-col rv-right">
           <div class="tel-sec-hdr">
-            <span>PRIVILEGED CSRs · 4-ENTRY LOCKED PMP · TRAP VECTOR INSPECTOR</span>
+            <span>PRIVILEGED CSRs · 8-ENTRY LOCKED PMP · SV39 MMU · TRAP INSPECTOR</span>
             <span id="rv-priv-badge" class="pill pill-muted">RV64GC M-MODE</span>
           </div>
           <div id="rv-csrs" class="rv-csrs"></div>
@@ -360,8 +466,12 @@
       <div class="tel-grid">
         <div class="tel-left">
           <div class="tel-sec-hdr">
-            <span>GOOGLE COLAB BUILD RIG &amp; LEAN 4 COMPILE TELEMETRY <small>(500ms CPU/RAM/IO · Lean profiler · #print axioms · zero-PII)</small></span>
-            <span id="build-run-badge" class="pill pill-muted">NO RUN YET</span>
+            <span>GOOGLE COLAB BUILD RIG &amp; LEAN 4 COMPILE TELEMETRY <small>(500ms CPU/RAM/IO · Lean profiler · #print axioms · forever run archive)</small></span>
+            <span class="tel-hdr-actions">
+              <label class="sr-only" for="build-run-select">Historical build run</label>
+              <select id="build-run-select" class="sel sel-xs" aria-label="Select historical build run"></select>
+              <span id="build-run-badge" class="pill pill-muted">NO RUN YET</span>
+            </span>
           </div>
           <div id="build-panel" class="build-panel">
             <div class="build-sparks">
@@ -429,8 +539,13 @@
           <div class="tel-cards" id="breakdowns"></div>
 
           <div class="tel-sec-hdr">
-            <span>WORKERS ANALYTICS ENGINE SQL (physproof_live_telemetry · 90-DAY RETENTION)</span>
-            <button id="copy-sql" class="btn" type="button">COPY SQL</button>
+            <span>FOREVER TELEMETRY ARCHIVE (DO SQLite + R2 CRC32 NDJSON · PLUS 90-DAY ANALYTICS ENGINE SQL)</span>
+            <span class="tel-hdr-actions">
+              <a class="btn btn-xs" href="/?log=telemetry&amp;format=ndjson" download title="Download complete telemetry event log from day 1">EVENTS NDJSON</a>
+              <a class="btn btn-xs" href="/?log=sessions&amp;format=ndjson" download title="Download all sessions ever recorded">SESSIONS NDJSON</a>
+              <a class="btn btn-xs" href="/?log=archive" target="_blank" rel="noopener" title="Inspect immutable R2 CRC32 archive manifests">R2 ARCHIVE</a>
+              <button id="copy-sql" class="btn btn-xs" type="button">COPY SQL</button>
+            </span>
           </div>
           <pre id="sql-snippet" class="tel-sql">SELECT
   blob3 AS browser,
@@ -459,8 +574,12 @@ LIMIT 50</pre>
           <div id="inspector" class="tel-inspector"></div>
 
           <div class="tel-sec-hdr">
-            <span>LIVE TELEMETRY STREAM</span>
+            <span>FOREVER TELEMETRY LOG <small id="tel-since">(loading full history…)</small></span>
             <span id="ev-count" class="pill pill-muted">0</span>
+          </div>
+          <div class="tel-search-bar" role="search">
+            <label class="sr-only" for="tel-search">Search full telemetry history (log.wasm SIMD128)</label>
+            <input id="tel-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Filter all telemetry events since day 1 (log.wasm)…" />
           </div>
           <div id="ev-stream" class="tel-ev-stream"></div>
         </aside>
@@ -469,7 +588,7 @@ LIMIT 50</pre>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> GitHub · <kbd>1</kbd> index · <kbd>2</kbd>/<kbd>G</kbd> graph · <kbd>3</kbd>/<kbd>L</kbd> live · <kbd>4</kbd>/<kbd>T</kbd> telemetry · <kbd>5</kbd>/<kbd>R</kbd> risc-v · <kbd>V</kbd> verify</span>
+    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd> index · <kbd>2</kbd>/<kbd>G</kbd> graph · <kbd>3</kbd>/<kbd>L</kbd> live · <kbd>4</kbd>/<kbd>T</kbd> telemetry · <kbd>5</kbd>/<kbd>R</kbd> risc-v · <kbd>V</kbd> verify</span>
     <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
 

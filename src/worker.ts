@@ -1,14 +1,17 @@
 /**
- * PhysProof Live — Pure Single-URL Bare-Metal Cloudflare Worker
+ * PhysProof Live — Pure Single-URL Bare-Metal Cloudflare Worker (with Edge Rust Wasm)
  *
  * Entire application lives directly on `https://physproof.thisness.us/`:
- * - GET / (browser)           -> HTML shell with live R2 metadata + latest Colab build + inlined 1.6 KB Rust Wasm (1 RTT!)
+ * - GET / (browser)           -> HTML shell with live R2 metadata + latest Colab build + inlined Rust Wasm (1 RTT!)
  *                                + 103 Early Hints Link preload for `/physproof.bin` + full Accept-CH Client Hints
+ * - GET /?log=...             -> Pure single-URL forever append-only log & archive API (JSON cursor pages or full NDJSON streams):
+ *                                `log=live&room=main|lean-os`, `log=telemetry`, `log=sessions`, `log=builds`, `log=archive`
  * - GET / (Upgrade: websocket)-> Multiplexed root WebSocket (`wss://physproof.thisness.us/?ch=live&room=main|lean-os` or `?ch=telemetry`)
  * - POST / (X-GitHub-Event)   -> Constant-time HMAC-SHA256 verified GitHub push sync -> repository_dispatch
- * - POST / (X-PhysProof-Op)   -> Constant-time Bearer-authenticated live trace & build ingest (`?room=main|lean-os`) -> LiveTraceRoom + TelemetryHub + R2
- * - POST / (default JSON)     -> Passive browser/viewport/GPU telemetry -> Workers Analytics Engine + TelemetryHub DO
- * - PUT /                     -> Constant-time Bearer-authenticated R2 publisher (`X-PhysProof-File`)
+ * - POST / (X-PhysProof-Op)   -> Constant-time Bearer-authenticated ingest (`ingest`), day-1 backfill (`telemetry-backfill`),
+ *                                and immutable R2 archive seal (`archive-flush`) -> LiveTraceRoom + TelemetryHub + R2
+ * - POST / (default JSON)     -> Passive browser/viewport/GPU telemetry -> Workers Analytics Engine + TelemetryHub DO (append-only forever) + R2 archive
+ * - PUT /                     -> Constant-time Bearer-authenticated R2 publisher (`X-PhysProof-File`) validated in bare-metal `edge.wasm`
  * - GET /physproof.bin        -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
  * - GET /graph.bin            -> R2 live PPLG GPU-aligned dependency DAG binary
  * - GET /tags.json            -> R2 permanent PP-XXXX pillar/landmark tags & literature citations
@@ -17,11 +20,13 @@
  * - GET /lean-os.json         -> R2 verified lean-os RV64GC ROMs & superoptimization trace manifest
  */
 
+import { crc32HexWasm, validatePpl2Wasm, validatePplgWasm } from './edge_wasm';
 import { LiveTraceRoom, type IngestBatch } from './live_trace_room';
 import {
   TelemetryHub,
   type ClientTelemetryPayload,
   type EdgeContext,
+  type HistoricalTelemetryBackfillRow,
 } from './telemetry_hub';
 
 export { LiveTraceRoom, TelemetryHub };
@@ -77,11 +82,21 @@ function escapeJsonForScript(raw: string): string {
   return raw.replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 }
 
+function sanitizeRoom(raw: string | null): string {
+  return (raw || 'main').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
+}
+
+function parseOptionalInt(raw: string | null): number | undefined {
+  if (raw === null || raw === '') return undefined;
+  const v = parseInt(raw, 10);
+  return Number.isFinite(v) ? v : undefined;
+}
+
 function extractEdgeContext(request: Request): EdgeContext {
   const cf = (request.cf || {}) as Record<string, unknown>;
   const str = (v: unknown) => (typeof v === 'string' ? v : '');
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
-  const h = (name: string) => (request.headers.get(name) || '').slice(0, 128);
+  const h = (name: string) => (request.headers.get(name) || '').slice(0, 256);
 
   return {
     colo: str(cf.colo) || 'DEV',
@@ -123,6 +138,17 @@ async function constantTimeEqual(a: string, b: string): Promise<boolean> {
   let diff = 0;
   for (let i = 0; i < ba.length; i++) diff |= ba[i] ^ bb[i];
   return diff === 0 && a.length === b.length;
+}
+
+async function requireIngestBearer(request: Request, env: Env): Promise<Response | null> {
+  const expected = (env as unknown as Record<string, string | undefined>).LIVE_INGEST_TOKEN;
+  if (!expected) return jsonResponse({ error: 'live_ingest_token_not_configured' }, 503);
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  if (!token || !(await constantTimeEqual(token, expected))) {
+    return jsonResponse({ error: 'unauthorized' }, 401);
+  }
+  return null;
 }
 
 async function verifyGitHubSignature(
@@ -223,6 +249,190 @@ async function handleRootHtml(request: Request, env: Env): Promise<Response> {
   return new Response(injected, { status: 200, headers });
 }
 
+/**
+ * Pure single-URL forever append-only log & archive query router (`GET /?log=...`).
+ * Zero truncation: supports cursor pagination AND full-history streaming NDJSON export from event #1.
+ */
+async function handleLogQuery(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const logType = url.searchParams.get('log') || '';
+  const format = url.searchParams.get('format') || 'json';
+  const beforeSeq = parseOptionalInt(url.searchParams.get('before_seq'));
+  const afterSeq = parseOptionalInt(url.searchParams.get('after_seq'));
+  const limit = parseOptionalInt(url.searchParams.get('limit'));
+
+  if (logType === 'live') {
+    const room = sanitizeRoom(url.searchParams.get('room'));
+    const stub = env.LIVE_TRACE.getByName(room);
+    if (format === 'ndjson') {
+      const enc = new TextEncoder();
+      const stream = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          let cursor = afterSeq ?? 0;
+          try {
+            while (true) {
+              const page = await stub.getEventsPage({ after_seq: cursor, limit: 1500 });
+              if (!page.events.length) break;
+              const chunk = page.events.map((e) => JSON.stringify(e)).join('\n') + '\n';
+              controller.enqueue(enc.encode(chunk));
+              cursor = page.events[page.events.length - 1].seq;
+              if (!page.has_more_after) break;
+            }
+            controller.close();
+          } catch (err) {
+            controller.error(err);
+          }
+        },
+      });
+      return new Response(stream, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/x-ndjson; charset=utf-8',
+          'Content-Disposition': `attachment; filename="physproof-live-${room}-full.ndjson"`,
+          'Cache-Control': 'no-store',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+    const page = await stub.getEventsPage({ before_seq: beforeSeq, after_seq: afterSeq, limit });
+    return jsonResponse({ room, ...page }, 200, { 'Cache-Control': 'no-store' });
+  }
+
+  if (logType === 'telemetry') {
+    const stub = env.TELEMETRY_HUB.getByName('global');
+    const includePayload = url.searchParams.get('include_payload') === '1' || format === 'ndjson';
+    if (format === 'ndjson') {
+      const enc = new TextEncoder();
+      const stream = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          let cursor = afterSeq ?? 0;
+          try {
+            while (true) {
+              const page = await stub.getEventsPage({
+                after_seq: cursor,
+                limit: 1500,
+                include_payload: true,
+              });
+              if (!page.events.length) break;
+              const chunk = page.events.map((e) => JSON.stringify(e)).join('\n') + '\n';
+              controller.enqueue(enc.encode(chunk));
+              cursor = page.events[page.events.length - 1].seq;
+              if (!page.has_more_after) break;
+            }
+            controller.close();
+          } catch (err) {
+            controller.error(err);
+          }
+        },
+      });
+      return new Response(stream, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/x-ndjson; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="physproof-telemetry-events-full.ndjson"',
+          'Cache-Control': 'no-store',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+    const page = await stub.getEventsPage({
+      before_seq: beforeSeq,
+      after_seq: afterSeq,
+      limit,
+      include_payload: includePayload,
+    });
+    return jsonResponse(page, 200, { 'Cache-Control': 'no-store' });
+  }
+
+  if (logType === 'sessions') {
+    const stub = env.TELEMETRY_HUB.getByName('global');
+    const offset = parseOptionalInt(url.searchParams.get('offset')) ?? 0;
+    if (format === 'ndjson') {
+      const enc = new TextEncoder();
+      const stream = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          let off = 0;
+          try {
+            while (true) {
+              const page = await stub.getSessionsPage({ limit: 500, offset: off });
+              if (!page.sessions.length) break;
+              const chunk = page.sessions.map((row) => JSON.stringify(row)).join('\n') + '\n';
+              controller.enqueue(enc.encode(chunk));
+              off += page.sessions.length;
+              if (!page.has_more) break;
+            }
+            controller.close();
+          } catch (err) {
+            controller.error(err);
+          }
+        },
+      });
+      return new Response(stream, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/x-ndjson; charset=utf-8',
+          'Content-Disposition': 'attachment; filename="physproof-telemetry-sessions-full.ndjson"',
+          'Cache-Control': 'no-store',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+    const page = await stub.getSessionsPage({ limit, offset });
+    return jsonResponse(page, 200, { 'Cache-Control': 'no-store' });
+  }
+
+  if (logType === 'builds') {
+    const room = sanitizeRoom(url.searchParams.get('room'));
+    const runId = (url.searchParams.get('run_id') || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 96);
+    const stub = env.LIVE_TRACE.getByName(room);
+    if (runId) {
+      const snap = await stub.getBuildSnapshot(runId);
+      if (snap) return jsonResponse({ room, build: snap }, 200, { 'Cache-Control': 'no-store' });
+      const r2Obj = await env.CORPUS_R2.get(`archive/builds/${room}/${runId}.json`);
+      if (r2Obj) {
+        return new Response(r2Obj.body, {
+          status: 200,
+          headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300', ...SECURITY_HEADERS },
+        });
+      }
+      return jsonResponse({ error: 'build_run_not_found' }, 404);
+    }
+    const [runs, latest] = await Promise.all([stub.getAllBuildRuns(), stub.getBuildSnapshot()]);
+    return jsonResponse({ room, total_runs: runs.length, runs, latest }, 200, { 'Cache-Control': 'no-store' });
+  }
+
+  if (logType === 'archive') {
+    const readJson = async (key: string) => {
+      try {
+        const obj = await env.CORPUS_R2.get(key);
+        return obj ? await obj.json() : null;
+      } catch (_) {
+        return null;
+      }
+    };
+    const [mainManifest, leanOsManifest, telemetryManifest] = await Promise.all([
+      readJson('archive/live/main/manifest.json'),
+      readJson('archive/live/lean-os/manifest.json'),
+      readJson('archive/telemetry/manifest.json'),
+    ]);
+    return jsonResponse(
+      {
+        retention: 'forever',
+        storage: 'Cloudflare Durable Objects SQLite (append-only) + R2 immutable CRC32 NDJSON archive',
+        manifests: {
+          live_main: mainManifest,
+          live_lean_os: leanOsManifest,
+          telemetry: telemetryManifest,
+        },
+      },
+      200,
+      { 'Cache-Control': 'no-store' }
+    );
+  }
+
+  return jsonResponse({ error: 'unknown_log_type' }, 400);
+}
+
 async function handleBinaryCorpus(request: Request, env: Env): Promise<Response> {
   try {
     const obj = await env.CORPUS_R2.get('head/physproof.bin');
@@ -295,6 +505,25 @@ async function handleTagsManifest(request: Request, env: Env): Promise<Response>
   return env.ASSETS.fetch(new Request(new URL('/data/tags.json', request.url)));
 }
 
+async function handlePlainManifest(request: Request, env: Env): Promise<Response> {
+  try {
+    const obj = await env.CORPUS_R2.get('head/plain.json');
+    if (obj) {
+      return new Response(obj.body, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          ETag: obj.httpEtag,
+          'X-Corpus-Source': 'r2',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+  } catch (_) {}
+  return env.ASSETS.fetch(new Request(new URL('/data/plain.json', request.url)));
+}
+
 async function handleProofsManifest(request: Request, env: Env): Promise<Response> {
   try {
     const obj = await env.CORPUS_R2.get('proofs/manifest.json');
@@ -357,8 +586,7 @@ async function handleRootWebSocket(request: Request, env: Env): Promise<Response
   if (channel === 'telemetry') {
     return env.TELEMETRY_HUB.getByName('global').fetch(request);
   }
-  const room =
-    (url.searchParams.get('room') || 'main').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
+  const room = sanitizeRoom(url.searchParams.get('room'));
   return env.LIVE_TRACE.getByName(room).fetch(request);
 }
 
@@ -367,13 +595,9 @@ async function handleLiveIngest(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
-  const expected = (env as unknown as Record<string, string | undefined>).LIVE_INGEST_TOKEN;
-  if (!expected) return jsonResponse({ error: 'live_ingest_token_not_configured' }, 503);
-  const auth = request.headers.get('Authorization') || '';
-  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  if (!token || !(await constantTimeEqual(token, expected))) {
-    return jsonResponse({ error: 'unauthorized' }, 401);
-  }
+  const authErr = await requireIngestBearer(request, env);
+  if (authErr) return authErr;
+
   let batch: IngestBatch;
   try {
     batch = (await request.json()) as IngestBatch;
@@ -381,37 +605,93 @@ async function handleLiveIngest(
     return jsonResponse({ error: 'invalid_json' }, 400);
   }
   const url = new URL(request.url);
-  const room =
-    (url.searchParams.get('room') || 'main').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
-  const res = await env.LIVE_TRACE.getByName(room).ingest(batch);
+  const room = sanitizeRoom(url.searchParams.get('room'));
+  const roomStub = env.LIVE_TRACE.getByName(room);
+  const res = await roomStub.ingest(batch);
+
+  const tasks: Array<Promise<unknown>> = [];
   if (res.build) {
     const snap = res.build;
-    const shouldArchive =
+    const snapJson = JSON.stringify(snap);
+    const shouldPersistBuild =
       batch.build?.status === 'completed' ||
       batch.build?.status === 'failed' ||
       Boolean(batch.build?.host) ||
       Boolean(batch.build?.modules?.length);
-    const r2Key = room === 'main' ? 'builds/latest.json' : `builds/${room}-latest.json`;
-    ctx.waitUntil(
-      Promise.all([
-        room === 'main'
-          ? env.TELEMETRY_HUB.getByName('global')
-              .recordBuild(snap)
-              .catch((err) =>
-                console.error(JSON.stringify({ event: 'telemetry_build_err', error: String(err) }))
-              )
-          : Promise.resolve(),
-        shouldArchive
-          ? env.CORPUS_R2.put(r2Key, JSON.stringify(snap), {
-              httpMetadata: { contentType: 'application/json; charset=utf-8' },
-            }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_archive_err', error: String(err) })))
-          : Promise.resolve(),
-      ])
+    const r2LatestKey = room === 'main' ? 'builds/latest.json' : `builds/${room}-latest.json`;
+    const r2PermKey = `archive/builds/${room}/${snap.run_id}.json`;
+    if (room === 'main') {
+      tasks.push(
+        env.TELEMETRY_HUB.getByName('global')
+          .recordBuild(snap)
+          .catch((err) =>
+            console.error(JSON.stringify({ event: 'telemetry_build_err', error: String(err) }))
+          )
+      );
+    }
+    if (shouldPersistBuild) {
+      const crc = crc32HexWasm(snapJson);
+      tasks.push(
+        env.CORPUS_R2.put(r2LatestKey, snapJson, {
+          httpMetadata: { contentType: 'application/json; charset=utf-8' },
+          customMetadata: { crc32: crc },
+        }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_latest_err', error: String(err) }))),
+        env.CORPUS_R2.put(r2PermKey, snapJson, {
+          httpMetadata: { contentType: 'application/json; charset=utf-8' },
+          customMetadata: { crc32: crc },
+        }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_perm_err', error: String(err) })))
+      );
+    }
+  }
+  if (res.should_archive) {
+    tasks.push(
+      roomStub
+        .syncArchiveToR2(room, false)
+        .catch((err) => console.error(JSON.stringify({ event: 'r2_live_archive_err', error: String(err) })))
     );
   }
-  return jsonResponse({ ok: res.ok, room, latest_seq: res.latest_seq, viewers: res.viewers }, 200, {
-    'Cache-Control': 'no-store',
-  });
+  if (tasks.length) {
+    ctx.waitUntil(Promise.all(tasks));
+  }
+
+  return jsonResponse(
+    { ok: res.ok, room, latest_seq: res.latest_seq, total_events: res.total_events, viewers: res.viewers },
+    200,
+    { 'Cache-Control': 'no-store' }
+  );
+}
+
+async function handleTelemetryBackfill(request: Request, env: Env): Promise<Response> {
+  const authErr = await requireIngestBearer(request, env);
+  if (authErr) return authErr;
+
+  let body: { rows?: HistoricalTelemetryBackfillRow[] };
+  try {
+    body = (await request.json()) as { rows?: HistoricalTelemetryBackfillRow[] };
+  } catch (_) {
+    return jsonResponse({ error: 'invalid_json' }, 400);
+  }
+  if (!Array.isArray(body.rows)) {
+    return jsonResponse({ error: 'missing_rows_array' }, 400);
+  }
+  const res = await env.TELEMETRY_HUB.getByName('global').backfillHistorical(body.rows);
+  return jsonResponse(res, 200, { 'Cache-Control': 'no-store' });
+}
+
+async function handleArchiveFlush(request: Request, env: Env): Promise<Response> {
+  const authErr = await requireIngestBearer(request, env);
+  if (authErr) return authErr;
+
+  const [mainArc, leanOsArc, telArc] = await Promise.all([
+    env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
+    env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
+    env.TELEMETRY_HUB.getByName('global').syncArchiveToR2(true),
+  ]);
+  return jsonResponse(
+    { ok: true, archived_at: Date.now(), live_main: mainArc, live_lean_os: leanOsArc, telemetry: telArc },
+    200,
+    { 'Cache-Control': 'no-store' }
+  );
 }
 
 async function handleTelemetryIngest(
@@ -420,7 +700,7 @@ async function handleTelemetryIngest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const contentLen = parseInt(request.headers.get('content-length') || '0', 10);
-  if (contentLen > 32768) return jsonResponse({ error: 'payload_too_large' }, 413);
+  if (contentLen > 131072) return jsonResponse({ error: 'payload_too_large' }, 413);
 
   let payload: ClientTelemetryPayload;
   try {
@@ -485,9 +765,15 @@ async function handleTelemetryIngest(
     console.error(JSON.stringify({ event: 'analytics_engine_write_err', error: String(err) }));
   }
 
+  const hub = env.TELEMETRY_HUB.getByName('global');
   ctx.waitUntil(
-    env.TELEMETRY_HUB.getByName('global')
+    hub
       .record({ ...payload, sid }, edge)
+      .then((res) => {
+        if (res.should_archive) {
+          return hub.syncArchiveToR2(false);
+        }
+      })
       .catch((err) => {
         console.error(JSON.stringify({ event: 'telemetry_hub_err', error: String(err) }));
       })
@@ -527,16 +813,22 @@ async function handleGitHubWebhook(
     repo: payload.repository?.full_name || env.PHYSPROOF_REPO,
     head_sha: payload.after || payload.head_commit?.id || '',
     received_at: new Date().toISOString(),
-    message: (payload.head_commit?.message || '').split('\n')[0].slice(0, 140),
+    message: (payload.head_commit?.message || '').split('\n')[0].slice(0, 200),
   };
 
   console.log(JSON.stringify({ event: 'github_push_received', ...pushRecord }));
 
   ctx.waitUntil(
     (async () => {
-      await env.CORPUS_R2.put('events/latest-push.json', JSON.stringify(pushRecord), {
-        httpMetadata: { contentType: 'application/json; charset=utf-8' },
-      });
+      const pushJson = JSON.stringify(pushRecord);
+      await Promise.all([
+        env.CORPUS_R2.put('events/latest-push.json', pushJson, {
+          httpMetadata: { contentType: 'application/json; charset=utf-8' },
+        }),
+        env.CORPUS_R2.put(`archive/pushes/${Date.now()}-${pushRecord.head_sha.slice(0, 12)}.json`, pushJson, {
+          httpMetadata: { contentType: 'application/json; charset=utf-8' },
+        }),
+      ]);
       const dispatchToken = (env as unknown as Record<string, string | undefined>)
         .GITHUB_DISPATCH_TOKEN;
       if (dispatchToken) {
@@ -578,29 +870,36 @@ async function handleSyncUpload(
 
   if (target === 'physproof.bin') {
     const buf = await request.arrayBuffer();
-    if (buf.byteLength < 64) return jsonResponse({ error: 'invalid_ppl2_size' }, 400);
-    const magic = new TextDecoder().decode(new Uint8Array(buf, 0, 4));
-    if (magic !== 'PPL2') return jsonResponse({ error: 'invalid_ppl2_magic' }, 400);
+    const errCode = validatePpl2Wasm(buf);
+    if (errCode !== 0) {
+      return jsonResponse({ error: 'invalid_ppl2_wasm_check', code: errCode }, 400);
+    }
+    const crc = crc32HexWasm(new Uint8Array(buf));
     await env.CORPUS_R2.put('head/physproof.bin', buf, {
       httpMetadata: { contentType: 'application/x-protobuf' },
+      customMetadata: { crc32: crc },
     });
     if (sha) {
       await env.CORPUS_R2.put(`snapshots/${sha}/physproof.bin`, buf, {
         httpMetadata: { contentType: 'application/x-protobuf' },
+        customMetadata: { crc32: crc },
       });
     }
-    return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, sha });
+    return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, crc32: crc, sha });
   }
 
   if (target === 'graph.bin') {
     const buf = await request.arrayBuffer();
-    if (buf.byteLength < 32) return jsonResponse({ error: 'invalid_pplg_size' }, 400);
-    const magic = new TextDecoder().decode(new Uint8Array(buf, 0, 4));
-    if (magic !== 'PPLG') return jsonResponse({ error: 'invalid_pplg_magic' }, 400);
+    const errCode = validatePplgWasm(buf);
+    if (errCode !== 0) {
+      return jsonResponse({ error: 'invalid_pplg_wasm_check', code: errCode }, 400);
+    }
+    const crc = crc32HexWasm(new Uint8Array(buf));
     await env.CORPUS_R2.put('head/graph.bin', buf, {
       httpMetadata: { contentType: 'application/x-protobuf' },
+      customMetadata: { crc32: crc },
     });
-    return jsonResponse({ ok: true, file: 'graph.bin', bytes: buf.byteLength });
+    return jsonResponse({ ok: true, file: 'graph.bin', bytes: buf.byteLength, crc32: crc });
   }
 
   if (target === 'proofs/manifest.json') {
@@ -676,10 +975,22 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'tags.json', count: parsed.count ?? 0, bytes: text.length });
   }
 
+  if (target === 'plain.json') {
+    const text = await request.text();
+    const parsed = JSON.parse(text) as { schema?: string; count?: number };
+    if (parsed.schema !== 'ppl-plain-v1') {
+      return jsonResponse({ error: 'invalid_plain_schema' }, 400);
+    }
+    await env.CORPUS_R2.put('head/plain.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+    });
+    return jsonResponse({ ok: true, file: 'plain.json', count: parsed.count ?? 0, bytes: text.length });
+  }
+
   if (target === 'meta.json') {
     const text = await request.text();
     const parsed = JSON.parse(text) as { schema?: string; head_sha?: string };
-    if (parsed.schema !== 'ppl2' || !parsed.head_sha) {
+    if ((parsed.schema !== 'ppl3' && parsed.schema !== 'ppl2') || !parsed.head_sha) {
       return jsonResponse({ error: 'invalid_meta_schema' }, 400);
     }
     await env.CORPUS_R2.put('head/meta.json', text, {
@@ -708,6 +1019,10 @@ export default {
       return handleTagsManifest(request, env);
     }
 
+    if (pathname === '/plain.json') {
+      return handlePlainManifest(request, env);
+    }
+
     if (pathname === '/proofs.json') {
       return handleProofsManifest(request, env);
     }
@@ -734,18 +1049,28 @@ export default {
         if (request.headers.has('X-GitHub-Event')) {
           return handleGitHubWebhook(request, env, ctx);
         }
-        if (request.headers.get('X-PhysProof-Op') === 'ingest') {
+        const op = request.headers.get('X-PhysProof-Op');
+        if (op === 'ingest') {
           return handleLiveIngest(request, env, ctx);
+        }
+        if (op === 'telemetry-backfill') {
+          return handleTelemetryBackfill(request, env);
+        }
+        if (op === 'archive-flush') {
+          return handleArchiveFlush(request, env);
         }
         return handleTelemetryIngest(request, env, ctx);
       }
       if (request.method === 'PUT') {
         return handleSyncUpload(request, env, ctx);
       }
+      if (url.searchParams.has('log')) {
+        return handleLogQuery(request, env);
+      }
       return handleRootHtml(request, env);
     }
 
-    // Serve static assets (/app.css, /app.js, /telemetry.js, /fonts/*, /llms.txt, /robots.txt)
+    // Serve static assets (/app.css, /app.js, /telemetry.js, /*.wasm, /fonts/*, /llms.txt, /robots.txt)
     const assetRes = await env.ASSETS.fetch(request);
     if (assetRes.status !== 404) return assetRes;
 

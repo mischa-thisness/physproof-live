@@ -1,0 +1,104 @@
+// Thin syscall wrapper around bare-metal #![no_std] SIMD128 `public/log.wasm` (6 KB raw / 2.5 KB Br-11).
+// Provides an unbounded, zero-truncation forever log store with microsecond SIMD128 search,
+// exact quantiles, and peak-preserving sparkline projection.
+
+const textEnc = new TextEncoder();
+let compiledModulePromise = null;
+
+function getLogWasmModule() {
+  if (!compiledModulePromise) {
+    compiledModulePromise = fetch('/log.wasm')
+      .then((r) => {
+        if (!r.ok) throw new Error(`log.wasm HTTP ${r.status}`);
+        return r.arrayBuffer();
+      })
+      .then((buf) => WebAssembly.compile(buf));
+  }
+  return compiledModulePromise;
+}
+
+export async function createWasmLogStore() {
+  const mod = await getLogWasmModule();
+  const inst = await WebAssembly.instantiate(mod);
+  const e = inst.exports;
+  const records = []; // original JS objects indexed by ext_idx
+  const seqSet = new Set();
+
+  function push(seq, ts, kindNum, flags, searchText, obj) {
+    if (seq > 0 && seqSet.has(seq)) return false;
+    if (seq > 0) seqSet.add(seq);
+    const extIdx = records.length;
+    records.push(obj);
+
+    const encoded = textEnc.encode(searchText || '');
+    const sPtr = e.scratch_ptr(encoded.byteLength);
+    if (!sPtr) throw new Error('log_wasm_oom');
+    if (encoded.byteLength > 0) {
+      new Uint8Array(e.memory.buffer, sPtr, encoded.byteLength).set(encoded);
+    }
+    const tsNum = Number(ts) || 0;
+    const tsLo = tsNum >>> 0;
+    const tsHi = Math.floor(tsNum / 0x100000000) >>> 0;
+    e.push_record(seq >>> 0, tsLo, tsHi, kindNum >>> 0, flags >>> 0, encoded.byteLength, extIdx);
+    return true;
+  }
+
+  function filter(query = '', kindMask = 0, orderDesc = false) {
+    const qPtr = e.query_ptr();
+    const qBytes = textEnc.encode(query.trim().slice(0, 1900));
+    if (qBytes.byteLength > 0) {
+      new Uint8Array(e.memory.buffer, qPtr, qBytes.byteLength).set(qBytes);
+    }
+    const hits = e.filter(qBytes.byteLength, kindMask >>> 0, orderDesc ? 1 : 0);
+    const mPtr = e.matches_ptr();
+    const view = hits > 0 ? new Uint32Array(e.memory.buffer, mPtr, hits) : new Uint32Array(0);
+    return { hits, view };
+  }
+
+  function quantiles(values) {
+    if (!values || !values.length) {
+      return { count: 0, min: 0, p50: 0, p95: 0, p99: 0, max: 0, mean: 0 };
+    }
+    const ptr = e.num_buf_ptr(values.length);
+    if (!ptr) return { count: 0, min: 0, p50: 0, p95: 0, p99: 0, max: 0, mean: 0 };
+    const f64 = new Float64Array(e.memory.buffer, ptr, values.length);
+    for (let i = 0; i < values.length; i++) f64[i] = Number.isFinite(values[i]) ? values[i] : 0;
+    const clean = e.quantiles(values.length);
+    const out = new Float64Array(e.memory.buffer, e.quant_out_ptr(), 6);
+    return {
+      count: clean,
+      min: out[0],
+      p50: out[1],
+      p95: out[2],
+      p99: out[3],
+      max: out[4],
+      mean: out[5],
+    };
+  }
+
+  function projectSparkline(values, maxBins, width, height, maxVal = 0) {
+    if (!values || values.length < 2) return null;
+    const ptr = e.num_buf_ptr(values.length);
+    if (!ptr) return null;
+    const f64 = new Float64Array(e.memory.buffer, ptr, values.length);
+    for (let i = 0; i < values.length; i++) f64[i] = Number.isFinite(values[i]) ? values[i] : 0;
+    const pts = e.project_sparkline(values.length, maxBins, width, height, maxVal);
+    if (!pts) return null;
+    return {
+      pts,
+      xy: new Float32Array(e.memory.buffer, e.xy_buf_ptr(), pts * 2),
+    };
+  }
+
+  return {
+    push,
+    filter,
+    quantiles,
+    projectSparkline,
+    get: (idx) => records[idx],
+    hasSeq: (seq) => seqSet.has(seq),
+    count: () => e.record_count(),
+    minSeq: () => e.min_seq(),
+    maxSeq: () => e.max_seq(),
+  };
+}

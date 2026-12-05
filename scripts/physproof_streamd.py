@@ -130,7 +130,7 @@ def resolve_token(cli_token: str | None) -> str:
     raise SystemExit("Missing ingest token: set PHYSPROOF_LIVE_TOKEN or pass --token")
 
 
-def post_batch(endpoint: str, token: str, payload: dict[str, Any]) -> dict[str, Any]:
+def _post_single_batch(endpoint: str, token: str, payload: dict[str, Any]) -> dict[str, Any]:
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(
         endpoint,
@@ -140,11 +140,50 @@ def post_batch(endpoint: str, token: str, payload: dict[str, Any]) -> dict[str, 
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json; charset=utf-8",
             "X-PhysProof-Op": "ingest",
-            "User-Agent": "physproof-streamd/0.4",
+            "User-Agent": "physproof-streamd/0.5",
         },
     )
-    with urllib.request.urlopen(req, timeout=10) as resp:
+    with urllib.request.urlopen(req, timeout=15) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def post_batch(endpoint: str, token: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Send an ingest batch without truncation, splitting oversized event lists across sequential POSTs."""
+    events = payload.get("events")
+    if not isinstance(events, list) or len(events) <= 1:
+        return _post_single_batch(endpoint, token, payload)
+
+    encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    if len(encoded) <= 512 * 1024:
+        return _post_single_batch(endpoint, token, payload)
+
+    # Split large event batches cleanly so zero bytes are ever dropped or truncated
+    base_meta = {k: v for k, v in payload.items() if k not in ("events", "build")}
+    last_res: dict[str, Any] = {"ok": True}
+    chunk: list[dict[str, Any]] = []
+    chunk_bytes = 0
+    first_chunk = True
+    for ev in events:
+        ev_sz = len(json.dumps(ev, ensure_ascii=False).encode("utf-8"))
+        if chunk and chunk_bytes + ev_sz > 400 * 1024:
+            sub = dict(base_meta)
+            sub["events"] = chunk
+            if not first_chunk:
+                sub.pop("clear", None)
+            last_res = _post_single_batch(endpoint, token, sub)
+            first_chunk = False
+            chunk = []
+            chunk_bytes = 0
+        chunk.append(ev)
+        chunk_bytes += ev_sz
+
+    final_sub = dict(base_meta)
+    final_sub["events"] = chunk
+    if not first_chunk:
+        final_sub.pop("clear", None)
+    if "build" in payload:
+        final_sub["build"] = payload["build"]
+    return _post_single_batch(endpoint, token, final_sub) if (chunk or "build" in payload) else last_res
 
 
 def parse_transcript_line(raw_line: str, extra_terms: list[str]) -> list[dict[str, Any]]:
@@ -167,7 +206,7 @@ def parse_transcript_line(raw_line: str, extra_terms: list[str]) -> list[dict[st
                 "kind": "thinking",
                 "model": model,
                 "module": detect_module(clean),
-                "text": clean[:4096],
+                "text": clean,
                 "ts": int(time.time() * 1000),
             }
         )
@@ -176,7 +215,7 @@ def parse_transcript_line(raw_line: str, extra_terms: list[str]) -> list[dict[st
     if isinstance(tool_calls, list) and tool_calls:
         names = [str(tc.get("name") or tc.get("tool") or "tool") for tc in tool_calls if isinstance(tc, dict)]
         if names:
-            summary = f"invoked: {', '.join(names[:8])}"
+            summary = f"invoked: {', '.join(names)}"
             events.append(
                 {
                     "kind": "tool",
@@ -221,7 +260,7 @@ def stream_command(cmd: str, endpoint: str, token: str, session_id: str, extra_t
                 {
                     "kind": "lean",
                     "module": detect_module(clean),
-                    "text": clean[:2048],
+                    "text": clean,
                     "ts": int(time.time() * 1000),
                 }
             )
@@ -287,7 +326,7 @@ def main() -> int:
     parser.add_argument("--module", default="")
     parser.add_argument("--model", default="Gemini")
     parser.add_argument("--active", action="store_true", help="Mark session active on --emit")
-    parser.add_argument("--clear", action="store_true", help="Clear room replay buffer before emitting")
+    parser.add_argument("--clear", action="store_true", help="Emit a non-destructive session marker (forever log is never cleared)")
     parser.add_argument("--build-json", type=Path, help="Send a scrubbed structured build telemetry payload JSON file")
     args = parser.parse_args()
 
