@@ -154,3 +154,36 @@ test('In-browser Lean 4 kernel (nanoda_lib kernel.wasm) typechecks real NDJSON v
   assert.deepEqual(report.axioms, []);
   assert.ok(ticks >= 1);
 });
+
+test('In-browser RISC-V rv64gc emulator (riscv.wasm) boots baseline and superopt ROMs printing OK', async () => {
+  const rBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
+  assert.ok(rBytes.length < 100 * 1024, `Expected <100 KB riscv.wasm, got ${rBytes.length}`);
+  const { instance } = await WebAssembly.instantiate(rBytes);
+  const e = instance.exports;
+  const superoptWords = [
+    0xfff00293, 0x3b029073, 0x3a0fd073, 0x10000537,
+    0x04f00593, 0x00b50023, 0x04b00593, 0x00b50023,
+    0x00a00593, 0x00b50023, 0x10500073, 0xffdff06f,
+  ];
+  const rom = new Uint8Array(superoptWords.length * 4);
+  const rdv = new DataView(rom.buffer);
+  for (let i = 0; i < superoptWords.length; i++) rdv.setUint32(i * 4, superoptWords[i], true);
+
+  e.reset();
+  new Uint8Array(e.memory.buffer, e.dram_ptr(), rom.length).set(rom);
+  e.set_rom_len(rom.length);
+  const ran = e.step(64);
+  const dv = new DataView(e.memory.buffer, e.snapshot_ptr(), 416);
+  const pmpcfg0 = dv.getBigUint64(312, true);
+  const pmpaddr0 = dv.getBigUint64(320, true);
+  const halted = dv.getUint32(384, true);
+  const trapped = dv.getUint32(388, true);
+  const ulen = dv.getUint32(392, true);
+  const uart = new TextDecoder().decode(new Uint8Array(e.memory.buffer, e.uart_ptr(), ulen));
+  assert.equal(ran, 11);
+  assert.equal(pmpcfg0, 0x1fn);
+  assert.equal(pmpaddr0, 0x003fffffffffffffn);
+  assert.equal(halted, 1);
+  assert.equal(trapped, 0);
+  assert.equal(uart, 'OK\n');
+});

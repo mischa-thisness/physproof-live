@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-05
+
+### Added
+- **Lazy-Loaded In-Browser RISC-V `rv64gc` Wasm Emulator (`crates/physproof-riscv/`, `public/riscv.wasm`, `public/riscv_ui.js`):** Bare-metal `#![no_std]` Rust→`wasm32-unknown-unknown` emulator (**`8,734 B` raw / `2,538 B` Brotli-11**) with RV64I + M + Zicsr + Privileged (`WFI`/`MRET`/`SFENCE.VMA`), PMP NAPOT protection checks, Sv39 3-level MMU walker, and NS16550A UART0 (`0x10000000`).
+- **Verified `lean-os` Cockpit (`#riscv` tab, `5`/`R`, `GET /lean-os.json`):** Executes the exact byte-identical reset-vector ROMs from sibling repo [`mischa-thisness/lean-os`](https://github.com/mischa-thisness/lean-os) (verified with real Charon + Aeneas, Lean 4 `bv_decide`, `0 sorry`, `0` custom axioms, and QEMU `virt`) live in Chrome with live UART `"OK\n"` console, PC-highlighted RV64GC disassembly, 32× 64-bit GPR delta bank, CSR/PMP/Sv39 MMU inspector, single-step/run/auto-step controls, baseline (68 B / 16 cyc) vs superoptimized (48 B / 11 cyc, `-31.25%` cycles) ROM switcher, and autonomous `Aeneas` + `bv_decide` superoptimization trace.
+- **Expanded CI Verification (`scripts/build_wasm.mjs`, `tests/wasm_and_worker.test.mjs`):** CI now builds and tests all 3 Wasm binaries (`physproof.wasm`, `kernel.wasm`, and `riscv.wasm` booting the verified superopt ROM and asserting `OK\n` + `pmpcfg0=0x1f` + `11` cycles).
+
 ## [0.5.0] - 2026-12-05
 
 ### Added

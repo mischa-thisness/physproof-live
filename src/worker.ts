@@ -296,6 +296,24 @@ async function handleProofBlob(key: string, env: Env): Promise<Response> {
   });
 }
 
+async function handleLeanOsManifest(request: Request, env: Env): Promise<Response> {
+  try {
+    const obj = await env.CORPUS_R2.get('riscv/lean-os.json');
+    if (obj) {
+      return new Response(obj.body, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
+          'X-Corpus-Source': 'r2',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+  } catch (_) {}
+  return env.ASSETS.fetch(new Request(new URL('/data/lean-os.json', request.url)));
+}
+
 async function handleRootWebSocket(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const channel = url.searchParams.get('ch') || 'live';
@@ -559,6 +577,15 @@ async function handleSyncUpload(request: Request, env: Env): Promise<Response> {
     return jsonResponse({ ok: true, file: target, bytes: buf.byteLength });
   }
 
+  if (target === 'riscv/lean-os.json') {
+    const text = await request.text();
+    JSON.parse(text);
+    await env.CORPUS_R2.put('riscv/lean-os.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+    });
+    return jsonResponse({ ok: true, file: 'riscv/lean-os.json', bytes: text.length });
+  }
+
   if (target === 'meta.json') {
     const text = await request.text();
     const parsed = JSON.parse(text) as { schema?: string; head_sha?: string };
@@ -589,6 +616,10 @@ export default {
 
     if (pathname === '/proofs.json') {
       return handleProofsManifest(request, env);
+    }
+
+    if (pathname === '/lean-os.json') {
+      return handleLeanOsManifest(request, env);
     }
 
     const proofMatch = pathname.match(/^\/proof-([a-zA-Z0-9_-]{1,64})\.ndjson\.gz$/);

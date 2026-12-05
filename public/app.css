@@ -530,7 +530,116 @@ kbd {
 
 .watch-areas { display: none; }
 .noscript-box { padding: 16px; border-top: 1px solid var(--rule); }
-.index-pane[hidden], .controls[hidden], .hud[hidden], .tel-view[hidden], .graph-view[hidden], .kernel-drawer[hidden] { display: none !important; }
+.index-pane[hidden], .controls[hidden], .hud[hidden], .tel-view[hidden], .graph-view[hidden], .kernel-drawer[hidden], .riscv-view[hidden] { display: none !important; }
+
+/* Phase 4: In-Browser RISC-V rv64gc Wasm Emulator & lean-os Cockpit */
+.riscv-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+.rv-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr);
+  overflow: hidden;
+}
+.rv-col {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.rv-right { border-left: 1px solid var(--rule-hi); }
+.rv-uart {
+  padding: 12px 14px;
+  min-height: 62px;
+  background: #020806;
+  color: var(--pure);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--rule);
+  white-space: pre-wrap;
+}
+.rv-disasm {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+}
+.rv-ins {
+  display: grid;
+  grid-template-columns: 98px 94px 1fr;
+  gap: 8px;
+  padding: 2px 6px;
+  border-bottom: 1px solid #101319;
+}
+.rv-ins.is-pc {
+  background: #081822;
+  outline: 1px solid var(--live);
+}
+.rv-addr { color: var(--ink-3); }
+.rv-word { color: var(--ink-2); }
+.rv-asm { color: var(--ink); font-weight: 600; }
+.rv-ins.is-pc .rv-asm { color: var(--live); }
+.rv-superopt {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+}
+.rv-proof-banner {
+  border: 1px solid var(--pure);
+  background: #04150e;
+  color: var(--pure);
+  padding: 6px 8px;
+  font-weight: 600;
+}
+.rv-cand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid #12161e;
+}
+.rv-cand-txt { color: var(--ink-2); word-break: break-word; }
+.rv-csrs {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 11px;
+}
+.rv-regs {
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 4px 10px;
+  font-size: 11px;
+}
+.rv-reg {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 6px;
+  border: 1px solid #12161e;
+}
+.rv-reg.changed {
+  border-color: var(--live);
+  background: #05131c;
+}
+.rv-rk { color: var(--ink-3); }
+.rv-rv { color: var(--ink-3); }
+.rv-rv.nz { color: var(--ink); font-weight: 600; }
+.rv-reg.changed .rv-rv { color: var(--live); }
+@media (max-width: 960px) {
+  .rv-grid { grid-template-columns: 1fr; overflow-y: auto; }
+  .rv-right { border-left: 0; border-top: 1px solid var(--rule-hi); }
+}
 
 /* Phase 3: WebGPU Dependency DAG Blueprinter */
 .graph-view {

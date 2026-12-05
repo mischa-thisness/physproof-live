@@ -79,3 +79,32 @@ if (fs.existsSync(kernelManifest)) {
   });
   console.log(`Built public/kernel.wasm: ${kRaw.length} B raw | ${kBr.length} B Brotli-11`);
 }
+
+// Build lazy-loaded in-browser RISC-V rv64gc emulator for lean-os
+const riscvManifest = path.join(root, 'crates', 'physproof-riscv', 'Cargo.toml');
+if (fs.existsSync(riscvManifest)) {
+  const rOutSrc = path.join(
+    root,
+    'crates',
+    'physproof-riscv',
+    'target',
+    'wasm32-unknown-unknown',
+    'release',
+    'physproof_riscv.wasm'
+  );
+  const rOutDst = path.join(root, 'public', 'riscv.wasm');
+  const rRes = spawnSync(
+    'cargo',
+    ['build', '--manifest-path', riscvManifest, '--target', 'wasm32-unknown-unknown', '--release'],
+    { cwd: root, stdio: 'inherit' }
+  );
+  if (rRes.status !== 0) {
+    process.exit(rRes.status ?? 1);
+  }
+  fs.copyFileSync(rOutSrc, rOutDst);
+  const rRaw = fs.readFileSync(rOutDst);
+  const rBr = zlib.brotliCompressSync(rRaw, {
+    params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 },
+  });
+  console.log(`Built public/riscv.wasm: ${rRaw.length} B raw | ${rBr.length} B Brotli-11`);
+}

@@ -40,6 +40,7 @@
           <button id="tab-telemetry" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Cloudflare Edge, Browser &amp; Colab Build Telemetry (4 / T)">
             <span class="dot" id="tel-dot"></span><span>TELEMETRY</span>
           </button>
+          <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified lean-os RISC-V rv64gc Wasm Emulator &amp; Superopt Cockpit (5 / R)">RISC-V</button>
         </div>
       </div>
     </div>
@@ -160,6 +161,57 @@
         <div id="kernel-result" class="k-result"></div>
       </div>
     </aside>
+
+    <!-- Lazy-Loaded Phase 4: In-Browser RISC-V rv64gc Wasm Emulator & lean-os Cockpit -->
+    <section id="riscv-view" class="riscv-view" hidden aria-label="Verified lean-os RISC-V rv64gc Emulator">
+      <div class="graph-bar">
+        <div class="graph-ctrls">
+          <div class="flag-group" role="group" aria-label="Verified ROM selection">
+            <button id="rv-rom-opt" class="fbtn active" type="button">SUPEROPT ROM (48 B · 11 cyc)</button>
+            <button id="rv-rom-base" class="fbtn" type="button">BASELINE ROM (68 B · 16 cyc)</button>
+          </div>
+          <button id="rv-step" class="btn" type="button">STEP</button>
+          <button id="rv-run" class="btn btn-verify" type="button">RUN TO WFI</button>
+          <button id="rv-auto" class="btn" type="button" aria-pressed="false">AUTO-STEP</button>
+          <button id="rv-reset" class="btn" type="button">RESET</button>
+        </div>
+        <span id="rv-status" class="pill pill-muted">LOADING riscv.wasm…</span>
+      </div>
+      <div class="rv-grid">
+        <div class="rv-col">
+          <div class="tel-sec-hdr">
+            <span>NS16550A UART0 SERIAL CONSOLE (MMIO 0x10000000)</span>
+            <span id="rv-uart-hex" class="pill pill-muted">0 bytes</span>
+          </div>
+          <pre id="rv-uart" class="rv-uart"></pre>
+
+          <div class="tel-sec-hdr">
+            <span>RV64GC RESET-VECTOR ROM DISASSEMBLY (0x80000000)</span>
+            <span class="pill pill-muted">byte-identical to QEMU virt &amp; Lean 4 bv_decide</span>
+          </div>
+          <div id="rv-disasm" class="rv-disasm"></div>
+
+          <div class="tel-sec-hdr">
+            <span>AUTONOMOUS AENEAS + BV_DECIDE SUPEROPTIMIZATION TRACE</span>
+            <a class="mono-link" href="https://github.com/mischa-thisness/lean-os" target="_blank" rel="noopener">mischa-thisness/lean-os</a>
+          </div>
+          <div id="rv-superopt" class="rv-superopt"></div>
+        </div>
+        <aside class="rv-col rv-right">
+          <div class="tel-sec-hdr">
+            <span>PRIVILEGED CSRs · PMP NAPOT · SV39 MMU INSPECTOR</span>
+            <span class="pill pill-muted">RV64GC M-MODE</span>
+          </div>
+          <div id="rv-csrs" class="rv-csrs"></div>
+
+          <div class="tel-sec-hdr">
+            <span>32× 64-BIT GENERAL PURPOSE REGISTERS (x0–x31)</span>
+            <span class="pill pill-muted">cyan = delta</span>
+          </div>
+          <div id="rv-regs" class="rv-regs"></div>
+        </aside>
+      </div>
+    </section>
 
     <!-- Native Single-URL Cloudflare & Live Browser/Viewport Telemetry Observatory -->
     <section id="telemetry-view" class="tel-view" hidden aria-label="Cloudflare and Browser Telemetry Observatory">
@@ -285,7 +337,7 @@ LIMIT 50</pre>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> GitHub · <kbd>1</kbd> index · <kbd>2</kbd>/<kbd>G</kbd> graph · <kbd>3</kbd>/<kbd>L</kbd> live · <kbd>4</kbd>/<kbd>T</kbd> telemetry · <kbd>V</kbd> verify kernel</span>
+    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> GitHub · <kbd>1</kbd> index · <kbd>2</kbd>/<kbd>G</kbd> graph · <kbd>3</kbd>/<kbd>L</kbd> live · <kbd>4</kbd>/<kbd>T</kbd> telemetry · <kbd>5</kbd>/<kbd>R</kbd> risc-v · <kbd>V</kbd> verify</span>
     <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
 

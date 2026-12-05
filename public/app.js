@@ -24,6 +24,7 @@ const hudEl = el('hud');
 const controlsEl = el('index-controls');
 const indexPaneEl = el('index-pane');
 const graphViewEl = el('graph-view');
+const riscvViewEl = el('riscv-view');
 const livePaneEl = el('live-pane');
 const kernelDrawerEl = el('kernel-drawer');
 const telemetryViewEl = el('telemetry-view');
@@ -32,6 +33,7 @@ const tabIndexBtn = el('tab-index');
 const tabGraphBtn = el('tab-graph');
 const liveToggleBtn = el('live-toggle');
 const tabTelBtn = el('tab-telemetry');
+const tabRiscvBtn = el('tab-riscv');
 const verifyToggleBtn = el('verify-toggle');
 const kernelCloseBtn = el('kernel-close');
 const kernelStatusEl = el('kernel-status');
@@ -92,9 +94,11 @@ let sortMode = 0;
 let lastSpacerCount = -1;
 let rowHeight = 28;
 let scrollScheduled = false;
-let currentMode = 'index'; // 'index' | 'graph' | 'telemetry'
+let currentMode = 'index'; // 'index' | 'graph' | 'telemetry' | 'riscv'
 let graphController = null;
 let graphLoading = false;
+let riscvController = null;
+let riscvLoading = false;
 let kernelVerifier = null;
 let proofMap = new Map();
 
@@ -1107,17 +1111,33 @@ async function ensureGraphMounted() {
   }
 }
 
+async function ensureRiscvMounted() {
+  if (riscvController || riscvLoading) return;
+  riscvLoading = true;
+  try {
+    const { mountRiscvCockpit } = await import('/riscv_ui.js');
+    riscvController = await mountRiscvCockpit(riscvViewEl);
+  } catch (err) {
+    const st = el('rv-status');
+    if (st) st.textContent = `RISC-V ERR: ${err.message || err}`;
+  } finally {
+    riscvLoading = false;
+  }
+}
+
 function switchView(mode) {
   currentMode = mode;
   const isIndex = mode === 'index';
   const isGraph = mode === 'graph';
   const isTel = mode === 'telemetry';
+  const isRiscv = mode === 'riscv';
   hudEl.hidden = !isIndex;
   controlsEl.hidden = !isIndex;
   indexPaneEl.hidden = !isIndex;
   watchAreasEl.style.display = isIndex ? '' : 'none';
   graphViewEl.hidden = !isGraph;
   telemetryViewEl.hidden = !isTel;
+  riscvViewEl.hidden = !isRiscv;
 
   if (isTel) {
     livePaneEl.hidden = true;
@@ -1131,9 +1151,13 @@ function switchView(mode) {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
     ensureGraphMounted();
     if (location.hash !== '#graph') history.replaceState(null, '', '#graph');
+  } else if (isRiscv) {
+    if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
+    ensureRiscvMounted();
+    if (location.hash !== '#riscv') history.replaceState(null, '', '#riscv');
   } else {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
-    if (location.hash === '#telemetry' || location.hash === '#graph') history.replaceState(null, '', '/');
+    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#riscv') history.replaceState(null, '', '/');
     renderPool(false);
   }
   tabIndexBtn.classList.toggle('active', isIndex);
@@ -1142,6 +1166,8 @@ function switchView(mode) {
   tabGraphBtn.setAttribute('aria-selected', isGraph ? 'true' : 'false');
   tabTelBtn.classList.toggle('active', isTel);
   tabTelBtn.setAttribute('aria-selected', isTel ? 'true' : 'false');
+  tabRiscvBtn.classList.toggle('active', isRiscv);
+  tabRiscvBtn.setAttribute('aria-selected', isRiscv ? 'true' : 'false');
 }
 
 function wireEvents() {
@@ -1221,6 +1247,7 @@ function wireEvents() {
     toggleLive();
   });
   tabTelBtn.addEventListener('click', () => switchView(currentMode === 'telemetry' ? 'index' : 'telemetry'));
+  tabRiscvBtn.addEventListener('click', () => switchView(currentMode === 'riscv' ? 'index' : 'riscv'));
   verifyToggleBtn.addEventListener('click', () => ensureKernelDrawer());
   kernelCloseBtn.addEventListener('click', () => ensureKernelDrawer(false));
   graphRelaxBtn.addEventListener('click', () => {
@@ -1233,6 +1260,7 @@ function wireEvents() {
   window.addEventListener('hashchange', () => {
     if (location.hash === '#telemetry') switchView('telemetry');
     else if (location.hash === '#graph') switchView('graph');
+    else if (location.hash === '#riscv') switchView('riscv');
     else if (location.hash === '#verify') ensureKernelDrawer(true);
     else if (location.hash === '#live') toggleLive(true);
     else switchView('index');
@@ -1274,6 +1302,11 @@ function wireEvents() {
     if (!inInput && (e.key === '4' || e.key.toLowerCase() === 't')) {
       e.preventDefault();
       switchView(currentMode === 'telemetry' ? 'index' : 'telemetry');
+      return;
+    }
+    if (!inInput && (e.key === '5' || e.key.toLowerCase() === 'r')) {
+      e.preventDefault();
+      switchView(currentMode === 'riscv' ? 'index' : 'riscv');
       return;
     }
     if (!inInput && e.key.toLowerCase() === 'v') { e.preventDefault(); ensureKernelDrawer(); return; }
@@ -1384,6 +1417,7 @@ async function boot() {
 
   if (location.hash === '#telemetry') switchView('telemetry');
   else if (location.hash === '#graph') switchView('graph');
+  else if (location.hash === '#riscv') switchView('riscv');
   else if (location.hash === '#verify') ensureKernelDrawer(true);
   else if (location.hash === '#live') toggleLive(true);
 
