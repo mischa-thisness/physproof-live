@@ -333,7 +333,7 @@ export async function mountGraphBlueprinter({
       inspectorEl.replaceChildren();
       const p = document.createElement('div');
       p.className = 'g-hint';
-      p.textContent = 'Hover or click any module node to isolate its exact upstream + downstream transitive dependency cone. Drag to pan · scroll to zoom.';
+      p.textContent = 'Tap or click any module node to isolate its exact upstream + downstream transitive dependency cone. Drag to pan · pinch or scroll to zoom.';
       inspectorEl.appendChild(p);
       return;
     }
@@ -414,9 +414,9 @@ export async function mountGraphBlueprinter({
     };
   }
 
-  function pickNode(clientX, clientY) {
+  function pickNode(clientX, clientY, radiusScale = 1) {
     const { wx, wy } = screenToWorld(clientX, clientY);
-    const thresh = (0.028 / Math.max(0.35, zoom)) ** 2;
+    const thresh = ((0.028 * radiusScale) / Math.max(0.35, zoom)) ** 2;
     let best = -1;
     let bestD2 = thresh;
     for (let i = 0; i < nodeCount; i++) {
@@ -431,31 +431,72 @@ export async function mountGraphBlueprinter({
     return best;
   }
 
-  // Pointer pan/zoom/click interactions
+  // Pointer pan/zoom/click interactions (mouse + single-finger pan + 2-finger pinch-zoom)
+  const activePointers = new Map();
   let dragging = false;
   let moved = false;
   let lastX = 0;
   let lastY = 0;
+  let lastPinchDist = 0;
+
+  function pinchGeometry() {
+    const pts = [...activePointers.values()];
+    const dx = pts[1].x - pts[0].x;
+    const dy = pts[1].y - pts[0].y;
+    return {
+      dist: Math.hypot(dx, dy),
+      mx: (pts[0].x + pts[1].x) * 0.5,
+      my: (pts[0].y + pts[1].y) * 0.5,
+    };
+  }
 
   canvas.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    moved = false;
-    lastX = e.clientX;
-    lastY = e.clientY;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     canvas.setPointerCapture(e.pointerId);
+    if (activePointers.size === 1) {
+      dragging = true;
+      moved = false;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      lastPinchDist = 0;
+    } else if (activePointers.size === 2) {
+      moved = true;
+      const g = pinchGeometry();
+      lastPinchDist = g.dist;
+      lastX = g.mx;
+      lastY = g.my;
+    }
   });
   canvas.addEventListener('pointermove', (e) => {
-    if (dragging) {
+    if (activePointers.has(e.pointerId)) {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (activePointers.size >= 2) {
+      const rect = canvas.getBoundingClientRect();
+      const g = pinchGeometry();
+      if (lastPinchDist > 4 && g.dist > 4) {
+        zoom = Math.max(0.4, Math.min(18, zoom * (g.dist / lastPinchDist)));
+      }
+      const dx = g.mx - lastX;
+      const dy = g.my - lastY;
+      const aspect = rect.width / Math.max(1, rect.height);
+      panX += ((dx / Math.max(1, rect.width)) * 2 * aspect) / zoom;
+      panY -= ((dy / Math.max(1, rect.height)) * 2) / zoom;
+      lastPinchDist = g.dist;
+      lastX = g.mx;
+      lastY = g.my;
+    } else if (dragging) {
       const rect = canvas.getBoundingClientRect();
       const dx = e.clientX - lastX;
       const dy = e.clientY - lastY;
-      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+      const slop = e.pointerType === 'touch' ? 6 : 2;
+      if (Math.abs(dx) + Math.abs(dy) > slop) moved = true;
       lastX = e.clientX;
       lastY = e.clientY;
       const aspect = rect.width / Math.max(1, rect.height);
       panX += ((dx / Math.max(1, rect.width)) * 2 * aspect) / zoom;
       panY -= ((dy / Math.max(1, rect.height)) * 2) / zoom;
-    } else {
+    } else if (e.pointerType !== 'touch') {
       const hit = pickNode(e.clientX, e.clientY);
       if (hit !== hoveredId) {
         hoveredId = hit;
@@ -464,15 +505,26 @@ export async function mountGraphBlueprinter({
       }
     }
   });
-  canvas.addEventListener('pointerup', (e) => {
-    if (dragging && !moved) {
-      const hit = pickNode(e.clientX, e.clientY);
+  function releasePointer(e, allowClick) {
+    if (allowClick && activePointers.size === 1 && dragging && !moved) {
+      const hit = pickNode(e.clientX, e.clientY, e.pointerType === 'touch' ? 1.65 : 1);
       selectedId = hit;
       const stats = computeCone(selectedId);
       updateInspector(selectedId, selectedId >= 0 ? stats : null);
     }
-    dragging = false;
-  });
+    activePointers.delete(e.pointerId);
+    if (activePointers.size === 1) {
+      const [rem] = activePointers.values();
+      lastX = rem.x;
+      lastY = rem.y;
+      lastPinchDist = 0;
+    } else if (activePointers.size === 0) {
+      dragging = false;
+      lastPinchDist = 0;
+    }
+  }
+  canvas.addEventListener('pointerup', (e) => releasePointer(e, true));
+  canvas.addEventListener('pointercancel', (e) => releasePointer(e, false));
   canvas.addEventListener(
     'wheel',
     (e) => {

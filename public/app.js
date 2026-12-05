@@ -35,7 +35,10 @@ const liveToggleBtn = el('live-toggle');
 const tabTelBtn = el('tab-telemetry');
 const tabRiscvBtn = el('tab-riscv');
 const verifyToggleBtn = el('verify-toggle');
+const liveCloseBtn = el('live-close');
 const kernelCloseBtn = el('kernel-close');
+const compactMq = window.matchMedia('(max-width: 767px)');
+const isCompactViewport = () => compactMq.matches;
 const kernelStatusEl = el('kernel-status');
 const kernelListEl = el('kernel-list');
 const kernelResultEl = el('kernel-result');
@@ -915,13 +918,47 @@ function renderBuildTelemetry(build) {
   }
 }
 
+function syncNavState() {
+  const compact = isCompactViewport();
+  const liveOpen = !livePaneEl.hidden;
+  const kernelOpen = !kernelDrawerEl.hidden;
+  const isIndexMode = currentMode === 'index';
+  const mobileOverlayOpen = compact && (liveOpen || kernelOpen);
+
+  // On compact viewports, hide index HUD/search chrome while LIVE or VERIFY overlays fill workspace
+  const showIndexChrome = isIndexMode && !mobileOverlayOpen;
+  hudEl.hidden = !showIndexChrome;
+  controlsEl.hidden = !showIndexChrome;
+  watchAreasEl.style.display = showIndexChrome ? '' : 'none';
+
+  const showBaseTabs = !mobileOverlayOpen;
+  const isIndex = showBaseTabs && isIndexMode;
+  const isGraph = showBaseTabs && currentMode === 'graph';
+  const isTel = showBaseTabs && currentMode === 'telemetry';
+  const isRiscv = showBaseTabs && currentMode === 'riscv';
+
+  tabIndexBtn.classList.toggle('active', isIndex);
+  tabIndexBtn.setAttribute('aria-selected', isIndex ? 'true' : 'false');
+  tabGraphBtn.classList.toggle('active', isGraph);
+  tabGraphBtn.setAttribute('aria-selected', isGraph ? 'true' : 'false');
+  tabTelBtn.classList.toggle('active', isTel);
+  tabTelBtn.setAttribute('aria-selected', isTel ? 'true' : 'false');
+  tabRiscvBtn.classList.toggle('active', isRiscv);
+  tabRiscvBtn.setAttribute('aria-selected', isRiscv ? 'true' : 'false');
+
+  liveToggleBtn.classList.toggle('active', liveOpen);
+  liveToggleBtn.setAttribute('aria-pressed', liveOpen ? 'true' : 'false');
+  liveToggleBtn.setAttribute('aria-selected', liveOpen ? 'true' : 'false');
+  if (rvLiveToggleBtn) rvLiveToggleBtn.classList.toggle('active', liveOpen);
+
+  verifyToggleBtn.setAttribute('aria-pressed', kernelOpen ? 'true' : 'false');
+}
+
 function toggleLive(forceState, forceMode = null) {
-  if (currentMode === 'telemetry') switchView('index');
   const next = typeof forceState === 'boolean' ? forceState : livePaneEl.hidden;
+  if (next && currentMode === 'telemetry') switchView('index');
+  if (next && !kernelDrawerEl.hidden) ensureKernelDrawer(false);
   livePaneEl.hidden = !next;
-  liveToggleBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
-  liveToggleBtn.classList.toggle('active', next);
-  if (rvLiveToggleBtn) rvLiveToggleBtn.classList.toggle('active', next);
   if (next) {
     if (forceMode) setLiveMode(forceMode);
     else syncLiveConnections();
@@ -932,6 +969,7 @@ function toggleLive(forceState, forceMode = null) {
       history.replaceState(null, '', '/');
     }
   }
+  syncNavState();
 }
 
 // ============================================================================
@@ -1241,9 +1279,9 @@ function connectTelemetryWs() {
 async function ensureKernelDrawer(openState, autoProof = null) {
   const next = typeof openState === 'boolean' ? openState : kernelDrawerEl.hidden;
   kernelDrawerEl.hidden = !next;
-  verifyToggleBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+  if (next && !livePaneEl.hidden) toggleLive(false);
+  syncNavState();
   if (!next) return;
-  if (!livePaneEl.hidden) toggleLive(false);
   if (!kernelVerifier) {
     const mod = await import('/kernel_ui.js');
     kernelVerifier = mod.createKernelVerifier({
@@ -1306,24 +1344,22 @@ async function ensureRiscvMounted() {
 }
 
 function switchView(mode) {
+  if (isCompactViewport()) {
+    if (!livePaneEl.hidden) livePaneEl.hidden = true;
+    if (!kernelDrawerEl.hidden) kernelDrawerEl.hidden = true;
+  }
   currentMode = mode;
   const isIndex = mode === 'index';
   const isGraph = mode === 'graph';
   const isTel = mode === 'telemetry';
   const isRiscv = mode === 'riscv';
-  hudEl.hidden = !isIndex;
-  controlsEl.hidden = !isIndex;
   indexPaneEl.hidden = !isIndex;
-  watchAreasEl.style.display = isIndex ? '' : 'none';
   graphViewEl.hidden = !isGraph;
   telemetryViewEl.hidden = !isTel;
   riscvViewEl.hidden = !isRiscv;
 
   if (isTel) {
     livePaneEl.hidden = true;
-    liveToggleBtn.classList.remove('active');
-    liveToggleBtn.setAttribute('aria-pressed', 'false');
-    if (rvLiveToggleBtn) rvLiveToggleBtn.classList.remove('active');
     updateSelfVp();
     connectTelemetryWs();
     if (location.hash !== '#telemetry') history.replaceState(null, '', '#telemetry');
@@ -1337,18 +1373,22 @@ function switchView(mode) {
     if (location.hash !== '#riscv') history.replaceState(null, '', '#riscv');
   } else {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
-    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#riscv') history.replaceState(null, '', '/');
+    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#riscv' || location.hash === '#live' || location.hash === '#live-physproof' || location.hash === '#live-lean-os' || location.hash === '#verify') {
+      history.replaceState(null, '', '/');
+    }
     renderPool(false);
   }
   syncLiveConnections();
-  tabIndexBtn.classList.toggle('active', isIndex);
-  tabIndexBtn.setAttribute('aria-selected', isIndex ? 'true' : 'false');
-  tabGraphBtn.classList.toggle('active', isGraph);
-  tabGraphBtn.setAttribute('aria-selected', isGraph ? 'true' : 'false');
-  tabTelBtn.classList.toggle('active', isTel);
-  tabTelBtn.setAttribute('aria-selected', isTel ? 'true' : 'false');
-  tabRiscvBtn.classList.toggle('active', isRiscv);
-  tabRiscvBtn.setAttribute('aria-selected', isRiscv ? 'true' : 'false');
+  syncNavState();
+}
+
+function openTabView(targetMode, toggleToIndex = true) {
+  const mobileOverlayOpen = isCompactViewport() && (!livePaneEl.hidden || !kernelDrawerEl.hidden);
+  if (mobileOverlayOpen) {
+    switchView(targetMode);
+    return;
+  }
+  switchView(toggleToIndex && currentMode === targetMode ? 'index' : targetMode);
 }
 
 function wireEvents() {
@@ -1356,6 +1396,7 @@ function wireEvents() {
   window.addEventListener('resize', () => {
     readRowHeight();
     lastSpacerCount = -1;
+    syncNavState();
     if (currentMode === 'telemetry') updateSelfVp();
     else renderPool(false);
   }, { passive: true });
@@ -1433,17 +1474,19 @@ function wireEvents() {
 
   el('brand-home').addEventListener('click', (e) => {
     e.preventDefault();
-    switchView('index');
     if (!livePaneEl.hidden) toggleLive(false);
+    if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
+    switchView('index');
   });
-  tabIndexBtn.addEventListener('click', () => switchView('index'));
-  tabGraphBtn.addEventListener('click', () => switchView(currentMode === 'graph' ? 'index' : 'graph'));
+  tabIndexBtn.addEventListener('click', () => openTabView('index', false));
+  tabGraphBtn.addEventListener('click', () => openTabView('graph', true));
   liveToggleBtn.addEventListener('click', () => {
     if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
     toggleLive();
   });
-  tabTelBtn.addEventListener('click', () => switchView(currentMode === 'telemetry' ? 'index' : 'telemetry'));
-  tabRiscvBtn.addEventListener('click', () => switchView(currentMode === 'riscv' ? 'index' : 'riscv'));
+  if (liveCloseBtn) liveCloseBtn.addEventListener('click', () => toggleLive(false));
+  tabTelBtn.addEventListener('click', () => openTabView('telemetry', true));
+  tabRiscvBtn.addEventListener('click', () => openTabView('riscv', true));
   verifyToggleBtn.addEventListener('click', () => ensureKernelDrawer());
   kernelCloseBtn.addEventListener('click', () => ensureKernelDrawer(false));
   graphRelaxBtn.addEventListener('click', () => {

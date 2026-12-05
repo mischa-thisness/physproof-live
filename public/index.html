@@ -17,11 +17,11 @@
     <div class="hdr-top">
       <div class="brand">
         <a class="brand-name" href="/" id="brand-home">PHYSPROOF</a>
-        <span class="sep hide-sm">/</span>
-        <a id="repo-link" class="mono-link hide-sm" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">mischa-thisness/PhysProof</a>
+        <span class="sep hide-md">/</span>
+        <a id="repo-link" class="mono-link hide-md" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">mischa-thisness/PhysProof</a>
         <span id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">…</span>
-        <span id="toolchain" class="pill pill-muted hide-sm">lean4</span>
-        <span id="mathlib-pin" class="pill pill-muted hide-sm">mathlib</span>
+        <span id="toolchain" class="pill pill-muted hide-md">lean4</span>
+        <span id="mathlib-pin" class="pill pill-muted hide-md">mathlib</span>
         <span id="edge-pill" class="pill pill-muted hide-md">edge</span>
       </div>
       <div class="hdr-actions">
@@ -31,7 +31,7 @@
         <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify PhysProof Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
           <span>VERIFY KERNEL</span>
         </button>
-        <div class="mode-group" role="tablist" aria-label="App view">
+        <nav class="mode-group" role="tablist" aria-label="App view">
           <button id="tab-index" class="btn mode-btn active" type="button" role="tab" aria-selected="true" title="Module Index (1)">INDEX</button>
           <button id="tab-graph" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="WebGPU 1,422-Module Dependency DAG &amp; Thought-Trace Blueprinter (2 / G)">GRAPH</button>
           <button id="live-toggle" class="btn btn-live mode-btn" type="button" role="tab" aria-pressed="false" aria-selected="false" title="Parallel Live Feeds: PhysProof Lean Source + Lean OS (3 / L)">
@@ -43,7 +43,7 @@
           <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified lean-os RISC-V rv64gc Wasm Emulator &amp; Superopt Cockpit (5 / R)">
             <span class="dot" id="riscv-dot"></span><span>RISC-V</span>
           </button>
-        </div>
+        </nav>
       </div>
     </div>
 
@@ -117,7 +117,10 @@
             <button class="fbtn" data-live-mode="main" type="button" title="PhysProof Lean source feed only">PHYSPROOF</button>
             <button class="fbtn" data-live-mode="lean-os" type="button" title="Lean OS firmware &amp; rv64gc feed only">LEAN OS</button>
           </div>
-          <span id="live-status-text" class="pill pill-muted">STANDBY</span>
+          <div class="live-hdr-right">
+            <span id="live-status-text" class="pill pill-muted">STANDBY</span>
+            <button id="live-close" class="btn" type="button" aria-label="Close live feeds" title="Close live feeds (Esc)">✕</button>
+          </div>
         </div>
       </div>
 
@@ -214,9 +217,11 @@
     <section id="riscv-view" class="riscv-view" hidden aria-label="Verified lean-os RISC-V rv64gc Emulator">
       <div class="graph-bar">
         <div class="graph-ctrls">
-          <div class="flag-group" role="group" aria-label="Verified ROM selection">
-            <button id="rv-rom-opt" class="fbtn active" type="button">SUPEROPT ROM (48 B · 11 cyc)</button>
-            <button id="rv-rom-base" class="fbtn" type="button">BASELINE ROM (68 B · 16 cyc)</button>
+          <div class="flag-group rv-rom-group" role="group" aria-label="Verified ROM selection">
+            <button id="rv-rom-iso-opt" class="fbtn active" type="button" hidden>ISOLATION OPT</button>
+            <button id="rv-rom-iso-base" class="fbtn" type="button" hidden>ISOLATION BASE</button>
+            <button id="rv-rom-opt" class="fbtn" type="button">SUPEROPT (48 B · 11 cyc)</button>
+            <button id="rv-rom-base" class="fbtn" type="button">BASELINE (68 B · 16 cyc)</button>
           </div>
           <button id="rv-step" class="btn" type="button">STEP</button>
           <button id="rv-run" class="btn btn-verify" type="button">RUN TO WFI</button>
@@ -237,8 +242,8 @@
           <pre id="rv-uart" class="rv-uart"></pre>
 
           <div class="tel-sec-hdr">
-            <span>RV64GC RESET-VECTOR ROM DISASSEMBLY (0x80000000)</span>
-            <span class="pill pill-muted">byte-identical to QEMU virt &amp; Lean 4 bv_decide</span>
+            <span>RV64GC ROM DISASSEMBLY</span>
+            <span id="rv-disasm-sub" class="pill pill-muted">0x80000000 · byte-identical to QEMU virt &amp; Lean 4</span>
           </div>
           <div id="rv-disasm" class="rv-disasm"></div>
 
@@ -250,10 +255,16 @@
         </div>
         <aside class="rv-col rv-right">
           <div class="tel-sec-hdr">
-            <span>PRIVILEGED CSRs · PMP NAPOT · SV39 MMU INSPECTOR</span>
-            <span class="pill pill-muted">RV64GC M-MODE</span>
+            <span>PRIVILEGED CSRs · 4-ENTRY LOCKED PMP · TRAP VECTOR INSPECTOR</span>
+            <span id="rv-priv-badge" class="pill pill-muted">RV64GC M-MODE</span>
           </div>
           <div id="rv-csrs" class="rv-csrs"></div>
+
+          <div id="rv-theorems-hdr" class="tel-sec-hdr" hidden>
+            <span>P=NP-INVARIANT FORMAL SECURITY THEOREMS (0 SORRY · 0 CUSTOM AXIOMS)</span>
+            <span class="pill c-pure">LEAN 4 KERNEL</span>
+          </div>
+          <div id="rv-theorems" class="rv-theorems" hidden></div>
 
           <div class="tel-sec-hdr">
             <span>32× 64-BIT GENERAL PURPOSE REGISTERS (x0–x31)</span>
