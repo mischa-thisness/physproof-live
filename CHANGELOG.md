@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-05
+
+### Fixed
+- **Zero-Overlap `#soc` Silicon Observatory Layout & Tab Isolation (`public/app.css`, `public/index.html`, `public/soc_ui.js`):**
+  - Added `.soc-view[hidden] { display: none !important; }` so `#soc-view` never renders behind `INDEX`/`GRAPH`/`LIVE`/`RISC-V`/`TELEMETRY` tabs when hidden.
+  - Resolved `.soc-stage` selector collision between the 5-stage conveyor cards and `#soc-stage` canvas container, collapsing the conveyor ribbon from 360 px to compact ~58 px so the full 9-tile microarchitecture canvas and 9-track Logic Analyzer fit cleanly above the fold.
+  - Docked the Live Silicon HUD (`.soc-hud-strip`) and selected-tile inspector (`#soc-block-inspector`) cleanly above and below `#soc-stage` so zero RTL tiles are obscured, and ensured `initWebGpu()` always updates `#soc-hud-backend` to `CANVAS2D` on fallback.
+
 ## [0.10.0] - 2026-12-05
 
 ### Added

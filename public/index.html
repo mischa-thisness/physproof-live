@@ -641,17 +641,17 @@ LIMIT 50</pre>
 
       <div class="soc-grid">
         <div class="soc-left">
-          <div class="soc-stage" id="soc-stage">
+          <aside class="soc-hud-strip" aria-label="Live Silicon HUD">
+            <div class="soc-hud-cell"><span class="ghud-k">RENDERER</span><span class="ghud-v c-live" id="soc-hud-backend">CANVAS2D</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">RTL CLOCK</span><span class="ghud-v" id="soc-hud-clk">clk #0</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">VAULT GATE</span><span class="ghud-v c-pure" id="soc-hud-vault">SHIELDED</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">LANDAUER</span><span class="ghud-v c-sorry" id="soc-hud-landauer">0 erase</span></div>
+          </aside>
+          <div id="soc-stage">
             <canvas id="soc-canvas" class="graph-canvas"></canvas>
             <canvas id="soc-overlay" class="graph-overlay"></canvas>
-            <aside class="graph-hud soc-mini-hud" aria-label="Live Silicon HUD">
-              <div class="ghud-row"><span class="ghud-k">RENDERER</span><span class="ghud-v c-live" id="soc-hud-backend">INIT…</span></div>
-              <div class="ghud-row"><span class="ghud-k">RTL CLOCK</span><span class="ghud-v" id="soc-hud-clk">clk #0</span></div>
-              <div class="ghud-row"><span class="ghud-k">VAULT GATE</span><span class="ghud-v c-pure" id="soc-hud-vault">SHIELDED</span></div>
-              <div class="ghud-row"><span class="ghud-k">LANDAUER</span><span class="ghud-v c-sorry" id="soc-hud-landauer">0 erase</span></div>
-            </aside>
-            <div id="soc-block-inspector" class="soc-block-inspector"></div>
           </div>
+          <div id="soc-block-inspector" class="soc-block-inspector"></div>
 
           <div class="tel-sec-hdr">
             <span>SOC.WASM 240HZ CYCLE-ACCURATE LOGIC ANALYZER <small>(click any clock cycle to inspect wires)</small></span>

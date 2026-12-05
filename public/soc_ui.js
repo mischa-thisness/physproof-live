@@ -552,13 +552,19 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   const gpuUniF32 = new Float32Array(4);
 
   async function initWebGpu() {
-    if (!navigator.gpu || !canvasEl) return false;
+    const setFallback = () => {
+      gpuReady = false;
+      gpuLabel = 'CANVAS2D';
+      if (hudBackendEl) hudBackendEl.textContent = gpuLabel;
+      return false;
+    };
+    if (!navigator.gpu || !canvasEl) return setFallback();
     try {
       const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
-      if (!adapter) return false;
+      if (!adapter) return setFallback();
       const device = await adapter.requestDevice();
       const ctx = canvasEl.getContext('webgpu');
-      if (!ctx) return false;
+      if (!ctx) return setFallback();
       const format = navigator.gpu.getPreferredCanvasFormat();
       ctx.configure({ device, format, alphaMode: 'opaque' });
 

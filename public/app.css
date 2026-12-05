@@ -2308,6 +2308,7 @@ html.mode-tv .vrow.is-active { outline-width: 3px; }
   width: 100%;
   background: #000;
 }
+.soc-view[hidden] { display: none !important; }
 .soc-bar {
   border-bottom: 1px solid var(--rule-hi);
 }
@@ -2364,35 +2365,44 @@ html.mode-tv .vrow.is-active { outline-width: 3px; }
 .soc-right {
   border-left: 1px solid var(--rule-hi);
 }
-.soc-stage {
+.soc-hud-strip {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+  background: #020408;
+  font-size: 10px;
+}
+.soc-hud-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.soc-hud-cell:last-child { border-right: 0; }
+#soc-stage {
   position: relative;
   flex: 0 0 auto;
-  height: 360px;
-  min-height: 280px;
+  height: 330px;
+  min-height: 260px;
   border-bottom: 1px solid var(--rule-hi);
   background: #000;
   overflow: hidden;
-}
-#soc-stage {
   padding: 0;
   border-right: 0;
 }
-.soc-mini-hud {
-  width: 268px;
-  top: 8px;
-  right: 8px;
-}
 .soc-block-inspector {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 8px;
-  background: rgba(0, 0, 0, 0.92);
-  border: 1px solid var(--rule-hi);
-  padding: 7px 10px;
+  flex: 0 0 auto;
+  background: #03060b;
+  border-bottom: 1px solid var(--rule-hi);
+  padding: 6px 10px;
   font-size: 11px;
-  z-index: 5;
-  max-width: min(640px, calc(100% - 16px));
 }
 .soc-wave-wrap {
   flex: 0 0 auto;
@@ -2498,7 +2508,7 @@ html.mode-tv .vrow.is-active { outline-width: 3px; }
 }
 @media (max-width: 767px) {
   .soc-conveyor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #soc-stage { height: 320px; }
-  .soc-mini-hud { display: none; }
-  .soc-block-inspector { max-width: calc(100% - 12px); left: 6px; right: 6px; bottom: 6px; padding: 6px 8px; }
+  .soc-hud-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #soc-stage { height: 290px; }
+  .soc-block-inspector { padding: 6px 8px; }
 }
