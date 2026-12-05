@@ -547,9 +547,71 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   let gpuBindGroup = null;
   let gpuReady = false;
   let gpuLabel = 'CANVAS2D';
-  const MAX_GPU_RECTS = 1024;
+  const MAX_GPU_RECTS = 32768;
   const gpuInstF32 = new Float32Array(MAX_GPU_RECTS * 16);
   const gpuUniF32 = new Float32Array(4);
+
+  // Interactive pan/zoom state for real SKY130 DIE view (1x..16x)
+  let dieZoom = 1;
+  let diePanX = 0;
+  let diePanY = 0;
+  let dieDragging = false;
+  let dieDragX = 0;
+  let dieDragY = 0;
+  let hoveredDieCell = null;
+
+  const DIE_MOD_NAMES = {
+    1: 'pp_vault_gate (Vault CE/WE)',
+    2: 'pp_pmp_lock_byte (PMP L=1)',
+    3: 'pp_mac61_unit (Mersenne-61 MAC)',
+    4: 'tt_um_physproof_guard (Wrapper/FF)',
+    5: 'OpenROAD CTS / IO Buffer',
+    6: 'SKY130 Tap / Decap / Diode',
+  };
+
+  function dieViewportRect(cssW, cssH) {
+    const padTop = 30;
+    const padBot = 28;
+    const padSide = 18;
+    const availW = Math.max(40, cssW - padSide * 2);
+    const availH = Math.max(40, cssH - padTop - padBot);
+    const aspect = dieData && dieData.dieHNm > 0 ? dieData.dieWNm / dieData.dieHNm : 1.25;
+    let baseW = availW;
+    let baseH = baseW / aspect;
+    if (baseH > availH) {
+      baseH = availH;
+      baseW = baseH * aspect;
+    }
+    const w = baseW * dieZoom;
+    const h = baseH * dieZoom;
+    const x = padSide + (availW - w) * 0.5 + diePanX;
+    const y = padTop + (availH - h) * 0.5 + diePanY;
+    return { x, y, w, h, padTop, padBot, padSide, availW, availH };
+  }
+
+  function dieCellColor(c) {
+    if (lensMode === 'firewall') {
+      if (c.modId === 1) return { fill: [0.97, 0.44, 0.44, 0.92], border: [1.0, 0.62, 0.62, 1.0] };
+      if (c.modId === 2) return { fill: [0.20, 0.83, 0.60, 0.92], border: [0.45, 0.96, 0.76, 1.0] };
+      if (c.modId === 3) return { fill: [0.10, 0.22, 0.30, 0.58], border: [0.20, 0.40, 0.52, 0.72] };
+      if (c.modId === 6) return { fill: [0.06, 0.07, 0.09, 0.35], border: [0.12, 0.14, 0.18, 0.42] };
+      return { fill: [0.12, 0.16, 0.22, 0.62], border: [0.24, 0.30, 0.38, 0.75] };
+    }
+    if (lensMode === 'landauer') {
+      const h = clamp01(c.heat || 0);
+      return {
+        fill: [0.12 + h * 0.86, 0.24 + (1 - Math.abs(h - 0.5) * 2) * 0.52, 0.42 * (1 - h), c.modId === 6 ? 0.32 : 0.88],
+        border: [0.22 + h * 0.78, 0.38 + (1 - h) * 0.38, 0.60 * (1 - h), c.modId === 6 ? 0.42 : 0.96],
+      };
+    }
+    // PROOF lens: real RTL module provenance + PhysicalTCB tier
+    if (c.modId === 1) return { fill: [0.20, 0.83, 0.60, 0.88], border: [0.43, 0.94, 0.74, 1.0] };
+    if (c.modId === 2) return { fill: [0.43, 0.91, 0.72, 0.90], border: [0.68, 0.98, 0.85, 1.0] };
+    if (c.modId === 3) return { fill: [0.13, 0.83, 0.93, 0.84], border: [0.40, 0.91, 0.98, 1.0] };
+    if (c.modId === 4) return { fill: [0.22, 0.74, 0.97, 0.80], border: [0.49, 0.83, 0.99, 0.98] };
+    if (c.modId === 5) return { fill: [0.51, 0.55, 0.97, 0.82], border: [0.65, 0.70, 0.99, 0.96] };
+    return { fill: [0.45, 0.34, 0.14, 0.34], border: [0.66, 0.50, 0.20, 0.48] };
+  }
 
   async function initWebGpu() {
     const setFallback = () => {
@@ -912,9 +974,15 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       },
       {
         num: '05',
-        title: 'YOSYS ECP5 + EQUIV',
-        metric: `${equivCnt}/${equivTot || 6} EQUIV · ${ecp5Tot || 7} TILES`,
-        sub: liveStreamStage || (dieData ? `SKY130 PPLS ${dieData.cellCount} cells` : 'SKY130 PPLS pending'),
+        title: eda?.sky130_librelane?.status === 'pass' ? 'ECP5 + SKY130 GDSII' : 'YOSYS ECP5 + EQUIV',
+        metric:
+          eda?.sky130_librelane?.status === 'pass'
+            ? `${equivCnt}/${equivTot || 6} EQ · ${eda.sky130_librelane.die_w_um}×${eda.sky130_librelane.die_h_um}µm`
+            : `${equivCnt}/${equivTot || 6} EQUIV · ${ecp5Tot || 7} TILES`,
+        sub:
+          eda?.sky130_librelane?.status === 'pass'
+            ? `SKY130 ${eda.sky130_librelane.ppls_cell_count} cells · DRC=${eda.sky130_librelane.magic_drc_errors ?? 0} LVS=${eda.sky130_librelane.netgen_lvs_errors ?? 0}`
+            : liveStreamStage || (dieData ? `SKY130 PPLS ${dieData.cellCount} cells` : 'SKY130 PPLS pending'),
         ok: eda?.yosys_equiv?.status === 'pass' && eda?.yosys_ecp5?.status === 'pass',
       },
     ];
@@ -951,6 +1019,82 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
   function renderBlockInspector() {
     if (!blockInspEl) return;
+    if (viewMode === 'die') {
+      const sky = manifest?.eda?.sky130_librelane;
+      const frag = document.createDocumentFragment();
+      const hdr = document.createElement('div');
+      hdr.className = 'g-mod-hdr';
+      const title = document.createElement('div');
+      title.className = 'g-mod-title';
+      title.textContent = sky?.design_name
+        ? `SKY130A Physical Silicon — ${sky.design_name}`
+        : 'SKY130A Physical Silicon Die (tt_um_physproof_guard)';
+      const badge = document.createElement('span');
+      if (dieData && sky?.status === 'pass') {
+        badge.className = 'badge c-pure';
+        badge.textContent = `GDSII + PPLS · DRC=${sky.magic_drc_errors ?? 0} · LVS=${sky.netgen_lvs_errors ?? 0}`;
+      } else if (dieData) {
+        badge.className = 'badge c-pure';
+        badge.textContent = `PPLS v${dieData.version} LIVE`;
+      } else {
+        badge.className = 'badge c-sorry';
+        badge.textContent = 'AWAITING SKY130 PPLS';
+      }
+      hdr.append(title, badge);
+      frag.appendChild(hdr);
+
+      if (sky?.status === 'pass') {
+        const sub = document.createElement('div');
+        sub.className = 'g-mod-desc';
+        sub.textContent = `${sky.flow || 'LibreLane'} · ${sky.pdk || 'sky130A'} (${sky.std_cell_library || 'sky130_fd_sc_hd'}) · ${sky.die_w_um}×${sky.die_h_um} µm (${sky.die_area_um2} µm²) · util ${sky.utilization_pct ?? '—'}% · wirelength ${sky.wirelength_um ?? '—'} µm`;
+        const ppa = document.createElement('div');
+        ppa.className = 'g-mod-colab';
+        const bd = sky.module_breakdown || {};
+        ppa.textContent = `REAL SIGN-OFF: ${sky.ppls_cell_count} placed cells (${sky.active_logic_cells} logic · ${sky.sequential_ff_count} FF · ${bd.cts_and_io ?? 0} CTS/IO · ${bd.physical_taps_decaps ?? 0} taps/decaps) · ${sky.routed_nets} nets · Fmax ${sky.fmax_mhz ?? '—'} MHz (WNS ${sky.setup_wns_ns ?? '—'} ns) · GDS ${(sky.gds_size_bytes ? (sky.gds_size_bytes / 1024).toFixed(1) + ' KB' : '—')} (${(sky.gds_sha256 || '').slice(0, 10)})`;
+        const modLine = document.createElement('div');
+        modLine.className = 'g-mod-meta';
+        modLine.textContent = `RTL PROVENANCE: pp_vault_gate=${bd.pp_vault_gate ?? 0} · pp_pmp_lock_byte=${bd.pp_pmp_lock_byte ?? 0} · pp_mac61_unit=${bd.pp_mac61_unit ?? 0} · wrapper=${bd.wrapper_logic ?? 0} · Scroll to zoom (1×–16×), drag to pan, double-click to reset`;
+        frag.append(sub, ppa, modLine);
+      } else if (dieData) {
+        const sub = document.createElement('div');
+        sub.className = 'g-mod-desc';
+        sub.textContent = `Real SKY130 PPLS v${dieData.version}: ${dieData.cellCount.toLocaleString()} placed std cells · ${dieData.wireCount.toLocaleString()} routed nets · ${(dieData.dieWNm / 1000).toFixed(1)}×${(dieData.dieHNm / 1000).toFixed(1)} µm. Scroll to zoom, drag to pan, double-click to reset.`;
+        frag.appendChild(sub);
+      } else {
+        const sub = document.createElement('div');
+        sub.className = 'g-mod-desc';
+        sub.textContent = 'Zero fake die geometry policy: GET /soc-die.bin returned 404 until LibreLane SKY130A publishes real placed standard cells.';
+        frag.appendChild(sub);
+      }
+
+      const acts = document.createElement('div');
+      acts.className = 'g-mod-actions';
+      if (dieData) {
+        const rz = document.createElement('button');
+        rz.type = 'button';
+        rz.className = 'btn';
+        rz.textContent = `RESET ZOOM (${dieZoom.toFixed(1)}×)`;
+        rz.addEventListener('click', () => {
+          dieZoom = 1;
+          diePanX = 0;
+          diePanY = 0;
+          renderBlockInspector();
+        });
+        acts.appendChild(rz);
+      }
+      if (onVerifyProof) {
+        const vb = document.createElement('button');
+        vb.type = 'button';
+        vb.className = 'btn btn-verify';
+        vb.textContent = '⚡ VERIFY VAULT GATE IN WASM';
+        vb.addEventListener('click', () => onVerifyProof('soc_vault_gate'));
+        acts.appendChild(vb);
+      }
+      frag.appendChild(acts);
+      blockInspEl.replaceChildren(frag);
+      return;
+    }
+
     const items = viewMode === 'chain' ? cachedChain.nodes : BLOCK_DEFS;
     const node = items.find((x) => x.id === selectedId) || items[0];
     if (!node) return;
@@ -1492,25 +1636,31 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (gpuReady && gpuDevice && gpuCtx && gpuPipeline) {
       let instCount = 0;
       if (viewMode === 'die' && dieData) {
+        const vp = dieViewportRect(cssW, cssH);
         const lim = Math.min(MAX_GPU_RECTS, dieData.cells.length);
         for (let i = 0; i < lim; i++) {
           const c = dieData.cells[i];
+          const sx = (vp.x + c.x * vp.w) / Math.max(1, cssW);
+          const sy = (vp.y + c.y * vp.h) / Math.max(1, cssH);
+          const sw = Math.max(1.0 / Math.max(1, cssW), (c.w * vp.w) / Math.max(1, cssW));
+          const sh = Math.max(1.0 / Math.max(1, cssH), (c.h * vp.h) / Math.max(1, cssH));
+          if (sx + sw < 0 || sx > 1 || sy + sh < 0 || sy > 1) continue;
           const base = instCount * 16;
-          gpuInstF32[base] = c.x;
-          gpuInstF32[base + 1] = c.y;
-          gpuInstF32[base + 2] = c.w;
-          gpuInstF32[base + 3] = c.h;
-          const col = c.trust === 1 ? [0.20, 0.83, 0.60, 1] : c.trust === 2 ? [0.22, 0.74, 0.97, 1] : [0.98, 0.75, 0.14, 1];
-          gpuInstF32[base + 4] = col[0] * 0.14;
-          gpuInstF32[base + 5] = col[1] * 0.14;
-          gpuInstF32[base + 6] = col[2] * 0.14;
-          gpuInstF32[base + 7] = 0.95;
-          gpuInstF32[base + 8] = col[0];
-          gpuInstF32[base + 9] = col[1];
-          gpuInstF32[base + 10] = col[2];
-          gpuInstF32[base + 11] = 1.0;
-          gpuInstF32[base + 12] = c.heat;
-          gpuInstF32[base + 13] = 0;
+          gpuInstF32[base] = sx;
+          gpuInstF32[base + 1] = sy;
+          gpuInstF32[base + 2] = sw;
+          gpuInstF32[base + 3] = sh;
+          const dc = dieCellColor(c);
+          gpuInstF32[base + 4] = dc.fill[0];
+          gpuInstF32[base + 5] = dc.fill[1];
+          gpuInstF32[base + 6] = dc.fill[2];
+          gpuInstF32[base + 7] = dc.fill[3];
+          gpuInstF32[base + 8] = dc.border[0];
+          gpuInstF32[base + 9] = dc.border[1];
+          gpuInstF32[base + 10] = dc.border[2];
+          gpuInstF32[base + 11] = dc.border[3];
+          gpuInstF32[base + 12] = c.heat * 0.2;
+          gpuInstF32[base + 13] = hoveredDieCell === c ? 1.0 : 0.0;
           instCount++;
         }
       } else {
@@ -1614,13 +1764,96 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         octx.fillStyle = '#38bdf8';
         octx.fillText('  Unlocks automatically when Sprint-2 LibreLane publishes PPLS /soc-die.bin.', bx + 16, by + 140);
       } else {
+        const vp = dieViewportRect(cssW, cssH);
+        // Die substrate frame & Canvas2D real std-cell fallback (when WebGPU isn't active)
+        octx.save();
+        octx.beginPath();
+        octx.rect(0, vp.padTop - 2, cssW, cssH - vp.padTop - vp.padBot + 4);
+        octx.clip();
+
+        octx.fillStyle = 'rgba(4, 10, 16, 0.92)';
+        octx.fillRect(vp.x, vp.y, vp.w, vp.h);
+
+        if (!gpuReady) {
+          for (let i = 0; i < dieData.cells.length; i++) {
+            const c = dieData.cells[i];
+            const rx = vp.x + c.x * vp.w;
+            const ry = vp.y + c.y * vp.h;
+            const rw = Math.max(1.2, c.w * vp.w);
+            const rh = Math.max(1.2, c.h * vp.h);
+            if (rx + rw < 0 || rx > cssW || ry + rh < vp.padTop - 4 || ry > cssH - vp.padBot + 4) continue;
+            const dc = dieCellColor(c);
+            octx.fillStyle = `rgba(${Math.round(dc.fill[0] * 255)},${Math.round(dc.fill[1] * 255)},${Math.round(dc.fill[2] * 255)},${dc.fill[3]})`;
+            octx.fillRect(rx, ry, rw, rh);
+            if (dieZoom >= 2.2 || c === hoveredDieCell) {
+              octx.strokeStyle = c === hoveredDieCell
+                ? '#ffffff'
+                : `rgba(${Math.round(dc.border[0] * 255)},${Math.round(dc.border[1] * 255)},${Math.round(dc.border[2] * 255)},0.65)`;
+              octx.lineWidth = c === hoveredDieCell ? 1.5 : 0.6;
+              octx.strokeRect(rx + 0.25, ry + 0.25, Math.max(0.5, rw - 0.5), Math.max(0.5, rh - 0.5));
+            }
+          }
+        } else if (hoveredDieCell) {
+          const rx = vp.x + hoveredDieCell.x * vp.w;
+          const ry = vp.y + hoveredDieCell.y * vp.h;
+          octx.strokeStyle = '#ffffff';
+          octx.lineWidth = 1.5;
+          octx.strokeRect(rx, ry, Math.max(2, hoveredDieCell.w * vp.w), Math.max(2, hoveredDieCell.h * vp.h));
+        }
+
+        // Crisp die boundary outline
+        octx.strokeStyle = '#34d399';
+        octx.lineWidth = 1.25;
+        octx.strokeRect(vp.x + 0.5, vp.y + 0.5, vp.w - 1, vp.h - 1);
+        octx.restore();
+
+        // Top telemetry header bar
+        octx.fillStyle = 'rgba(0, 0, 0, 0.86)';
+        octx.fillRect(0, 0, cssW, vp.padTop - 2);
         octx.fillStyle = '#34d399';
         octx.font = '700 11px ui-monospace, Consolas, monospace';
+        const wUm = (dieData.dieWNm / 1000).toFixed(1);
+        const hUm = (dieData.dieHNm / 1000).toFixed(1);
         octx.fillText(
-          `SKY130 REAL DIE (PPLS v${dieData.version}): ${dieData.cellCount.toLocaleString()} std cells · ${dieData.wireCount.toLocaleString()} nets · ${(dieData.dieWNm / 1000).toFixed(1)}×${(dieData.dieHNm / 1000).toFixed(1)} µm`,
-          14,
-          20
+          `SKY130A REAL DIE (PPLS v${dieData.version}): ${dieData.cellCount.toLocaleString()} std cells · ${dieData.wireCount.toLocaleString()} nets · ${wUm}×${hUm} µm · ${dieZoom.toFixed(1)}×`,
+          12,
+          18
         );
+
+        // Bottom legend + hovered cell micrometer inspector
+        octx.fillStyle = 'rgba(0, 0, 0, 0.88)';
+        octx.fillRect(0, cssH - vp.padBot, cssW, vp.padBot);
+        octx.font = '10px ui-monospace, Consolas, monospace';
+        if (hoveredDieCell) {
+          const cxUm = (hoveredDieCell.x * dieData.dieWNm / 1000).toFixed(2);
+          const cyUm = ((1 - hoveredDieCell.y - hoveredDieCell.h) * dieData.dieHNm / 1000).toFixed(2);
+          const cwUm = (hoveredDieCell.w * dieData.dieWNm / 1000).toFixed(2);
+          const chUm = (hoveredDieCell.h * dieData.dieHNm / 1000).toFixed(2);
+          octx.fillStyle = '#e4e7ec';
+          octx.fillText(
+            `CELL @ (${cxUm}, ${cyUm}) µm · ${cwUm}×${chUm} µm · ${DIE_MOD_NAMES[hoveredDieCell.modId] || 'SKY130 Cell'}`,
+            12,
+            cssH - 10
+          );
+        } else {
+          const legend = [
+            ['#34d399', 'VAULT GATE'],
+            ['#6ee7b7', 'PMP LOCK'],
+            ['#22d3ee', 'MAC61'],
+            ['#38bdf8', 'WRAPPER/FF'],
+            ['#818cf8', 'CTS/IO'],
+            ['#a88032', 'TAPS/DECAPS'],
+          ];
+          let lx = 12;
+          for (const [col, lbl] of legend) {
+            octx.fillStyle = col;
+            octx.fillRect(lx, cssH - 17, 8, 8);
+            octx.fillStyle = '#9aa3b2';
+            octx.fillText(lbl, lx + 11, cssH - 10);
+            lx += octx.measureText(lbl).width + 24;
+            if (lx > cssW - 90) break;
+          }
+        }
       }
       return;
     }
@@ -1882,13 +2115,87 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (onOpenLiveFeed) onOpenLiveFeed();
   });
 
+  function hitTestDieCell(clientX, clientY) {
+    if (!canvasEl || viewMode !== 'die' || !dieData) return null;
+    const rect = canvasEl.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    const vp = dieViewportRect(rect.width, rect.height);
+    if (px < vp.x || px > vp.x + vp.w || py < vp.y || py > vp.y + vp.h) return null;
+    const ux = (px - vp.x) / Math.max(1, vp.w);
+    const uy = (py - vp.y) / Math.max(1, vp.h);
+    for (let i = dieData.cells.length - 1; i >= 0; i--) {
+      const c = dieData.cells[i];
+      if (ux >= c.x && ux <= c.x + c.w && uy >= c.y && uy <= c.y + c.h) return c;
+    }
+    return null;
+  }
+
   if (canvasEl) {
+    canvasEl.addEventListener('pointerdown', (ev) => {
+      if (viewMode === 'die' && dieData) {
+        dieDragging = true;
+        dieDragX = ev.clientX;
+        dieDragY = ev.clientY;
+        canvasEl.style.cursor = 'grabbing';
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (dieDragging) {
+        dieDragging = false;
+        if (canvasEl) canvasEl.style.cursor = viewMode === 'die' && dieData ? 'grab' : 'default';
+      }
+    });
     canvasEl.addEventListener('pointermove', (ev) => {
+      if (viewMode === 'die' && dieData) {
+        if (dieDragging) {
+          diePanX += ev.clientX - dieDragX;
+          diePanY += ev.clientY - dieDragY;
+          dieDragX = ev.clientX;
+          dieDragY = ev.clientY;
+          return;
+        }
+        hoveredDieCell = hitTestDieCell(ev.clientX, ev.clientY);
+        canvasEl.style.cursor = 'grab';
+        return;
+      }
       const hit = hitTestNode(ev.clientX, ev.clientY);
       hoveredId = hit;
       canvasEl.style.cursor = hit ? 'pointer' : 'default';
     });
+    canvasEl.addEventListener('wheel', (ev) => {
+      if (viewMode !== 'die' || !dieData) return;
+      ev.preventDefault();
+      const rect = canvasEl.getBoundingClientRect();
+      const px = ev.clientX - rect.left;
+      const py = ev.clientY - rect.top;
+      const before = dieViewportRect(rect.width, rect.height);
+      const factor = ev.deltaY < 0 ? 1.25 : 0.8;
+      const nextZoom = Math.max(1, Math.min(16, dieZoom * factor));
+      if (Math.abs(nextZoom - dieZoom) < 0.001) return;
+      const ratio = nextZoom / dieZoom;
+      dieZoom = nextZoom;
+      if (dieZoom <= 1.01) {
+        dieZoom = 1;
+        diePanX = 0;
+        diePanY = 0;
+      } else {
+        const cx = before.x + before.w * 0.5;
+        const cy = before.y + before.h * 0.5;
+        diePanX += (px - cx) * (1 - ratio);
+        diePanY += (py - cy) * (1 - ratio);
+      }
+      renderBlockInspector();
+    }, { passive: false });
+    canvasEl.addEventListener('dblclick', () => {
+      if (viewMode !== 'die' || !dieData) return;
+      dieZoom = 1;
+      diePanX = 0;
+      diePanY = 0;
+      renderBlockInspector();
+    });
     canvasEl.addEventListener('click', (ev) => {
+      if (viewMode === 'die') return;
       const hit = hitTestNode(ev.clientX, ev.clientY);
       if (hit) {
         selectedId = hit;

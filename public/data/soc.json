@@ -2,17 +2,17 @@
   "schema": "physproof-soc-manifest/v1",
   "version": "0.1.1",
   "repo": "mischa-thisness/physproof-soc",
-  "head_sha": "8253aa77759d0f113bce43210425220b9bd6a008",
-  "generated_at_utc": "2026-12-05T21:20:10Z",
+  "head_sha": "4dc75e70a93baf084a1147e3b988cd5d4f0f9266",
+  "generated_at_utc": "2026-12-05T22:49:24Z",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "isa_target": "RV64I + Zicsr + 4-Entry Locked NAPOT PMP + CE-Gated Vault + F_{2^61-1} MAC61 + Landauer CSRs",
   "lean_build": {
     "passed": true,
-    "elapsed_s": 1.73
+    "elapsed_s": 81.201
   },
   "axiom_audit": {
     "passed": true,
-    "elapsed_s": 3.604,
+    "elapsed_s": 0.351,
     "theorem_count": 19,
     "theorems": [
       {
@@ -216,43 +216,43 @@
         "id": "Mutant01_DropPmpLockLatch",
         "file": "PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean",
         "killed_by_lean": true,
-        "elapsed_s": 2.998,
-        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant01_DropPmpLockLatch.lean:28:61: error: unsolved goals"
+        "elapsed_s": 0.401,
+        "diagnostic": "<home>/work/physproof-soc/physproof-soc/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean:28:61: error: unsolved goals"
       },
       {
         "id": "Mutant02_VaultCeLeakInUmode",
         "file": "PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean",
         "killed_by_lean": true,
-        "elapsed_s": 3.111,
-        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant02_VaultCeLeakInUmode.lean:36:70: error: unsolved goals"
+        "elapsed_s": 0.491,
+        "diagnostic": "<home>/work/physproof-soc/physproof-soc/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean:36:70: error: unsolved goals"
       },
       {
         "id": "Mutant03_UnmaskedVaultRdata",
         "file": "PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean",
         "killed_by_lean": true,
-        "elapsed_s": 3.114,
-        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant03_UnmaskedVaultRdata.lean:34:37: error: unsolved goals"
+        "elapsed_s": 0.456,
+        "diagnostic": "<home>/work/physproof-soc/physproof-soc/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean:34:37: error: unsolved goals"
       },
       {
         "id": "Mutant04_SkipVaultZeroize",
         "file": "PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean",
         "killed_by_lean": true,
-        "elapsed_s": 3.688,
-        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant04_SkipVaultZeroize.lean:26:55: error: unsolved goals"
+        "elapsed_s": 0.365,
+        "diagnostic": "<home>/work/physproof-soc/physproof-soc/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean:26:55: error: unsolved goals"
       },
       {
         "id": "Mutant05_BrokenP61Fold",
         "file": "PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean",
         "killed_by_lean": true,
-        "elapsed_s": 3.175,
-        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant05_BrokenP61Fold.lean:24:2: error: Tactic `decide` proved that the proposition"
+        "elapsed_s": 0.28,
+        "diagnostic": "<home>/work/physproof-soc/physproof-soc/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean:24:2: error: Tactic `decide` proved that the proposition"
       },
       {
         "id": "Mutant06_WxAllowDataExec",
         "file": "PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean",
         "killed_by_lean": true,
-        "elapsed_s": 3.138,
-        "diagnostic": "<home>\\Projects\\physproof-soc\\PhysProofSoC\\Mutants\\Mutant06_WxAllowDataExec.lean:26:2: error: Tactic `decide` proved that the proposition"
+        "elapsed_s": 0.352,
+        "diagnostic": "<home>/work/physproof-soc/physproof-soc/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean:26:2: error: Tactic `decide` proved that the proposition"
       }
     ]
   },
@@ -260,22 +260,22 @@
     "file": "rtl/physproof_soc.v",
     "bytes": 11440,
     "sha256": "e15401e7fb1f317a97f8c356bb86ef5d69ad0479aecf738a973746cfb2fa8f70",
-    "emit_elapsed_s": 1.502
+    "emit_elapsed_s": 0.171
   },
   "soc_wasm": {
     "status": "verified",
     "passed": true,
     "tests_passed": 4,
-    "test_elapsed_s": 0.081,
-    "wasm_build_elapsed_s": 0.037,
-    "wasm_size_bytes": 12549,
-    "wasm_sha256": "872c74b83823841e57346b6c5456d1b167a771e5a57f1ba86d0e664e14da8cfe",
+    "test_elapsed_s": 1.238,
+    "wasm_build_elapsed_s": 1.347,
+    "wasm_size_bytes": 13465,
+    "wasm_sha256": "f15b8d3414332d48447c2a850caaaf7bea7fa92ccda377dddc6434660ea10980",
     "wire_sample_stride": 56
   },
   "eda": {
     "verilator": {
       "status": "pass",
-      "elapsed_s": 0.391,
+      "elapsed_s": 0.404,
       "tops_checked": [
         "tt_um_physproof_guard",
         "pp_pmp_firewall",
@@ -285,7 +285,7 @@
     },
     "iverilog_tb": {
       "status": "pass",
-      "elapsed_s": 0.026,
+      "elapsed_s": 0.027,
       "output": "RTL_TB_OK: All 6 PhysProof-SoC v0.1 Verilog hardware gates passed!\n<home>/work/physproof-soc/physproof-soc/rtl/tb_physproof_soc.v:159: $finish called at 12000 (1ps)"
     },
     "yosys_ecp5": {
@@ -293,7 +293,7 @@
       "modules": {
         "pp_vault_gate": {
           "status": "pass",
-          "elapsed_s": 0.495,
+          "elapsed_s": 0.479,
           "lut4": 87,
           "ccu2c": 26,
           "ff": 0,
@@ -307,7 +307,7 @@
         },
         "pp_pmp_lock_byte": {
           "status": "pass",
-          "elapsed_s": 0.342,
+          "elapsed_s": 0.33,
           "lut4": 8,
           "ccu2c": 0,
           "ff": 0,
@@ -319,7 +319,7 @@
         },
         "pp_popcount8": {
           "status": "pass",
-          "elapsed_s": 0.363,
+          "elapsed_s": 0.358,
           "lut4": 23,
           "ccu2c": 0,
           "ff": 0,
@@ -333,7 +333,7 @@
         },
         "pp_landauer_counter": {
           "status": "pass",
-          "elapsed_s": 1.322,
+          "elapsed_s": 1.277,
           "lut4": 590,
           "ccu2c": 8,
           "ff": 0,
@@ -349,7 +349,7 @@
         },
         "pp_pmp_firewall": {
           "status": "pass",
-          "elapsed_s": 2.473,
+          "elapsed_s": 2.355,
           "lut4": 863,
           "ccu2c": 248,
           "ff": 0,
@@ -365,7 +365,7 @@
         },
         "pp_mac61_unit": {
           "status": "pass",
-          "elapsed_s": 1.613,
+          "elapsed_s": 1.516,
           "lut4": 892,
           "ccu2c": 370,
           "ff": 0,
@@ -381,7 +381,7 @@
         },
         "tt_um_physproof_guard": {
           "status": "pass",
-          "elapsed_s": 0.777,
+          "elapsed_s": 0.755,
           "lut4": 33,
           "ccu2c": 131,
           "ff": 62,
@@ -403,39 +403,88 @@
       "modules": {
         "pp_vault_gate": {
           "status": "proved_equiv",
-          "elapsed_s": 0.283,
+          "elapsed_s": 0.271,
           "compositional_submodules": []
         },
         "pp_pmp_lock_byte": {
           "status": "proved_equiv",
-          "elapsed_s": 0.098,
+          "elapsed_s": 0.093,
           "compositional_submodules": []
         },
         "pp_popcount8": {
           "status": "proved_equiv",
-          "elapsed_s": 0.104,
+          "elapsed_s": 0.094,
           "compositional_submodules": []
         },
         "pp_landauer_counter": {
           "status": "proved_equiv",
-          "elapsed_s": 28.54,
+          "elapsed_s": 28.232,
           "compositional_submodules": [
             "pp_popcount8"
           ]
         },
         "pp_pmp_entry": {
           "status": "proved_equiv",
-          "elapsed_s": 0.727,
+          "elapsed_s": 0.706,
           "compositional_submodules": []
         },
         "pp_pmp_firewall": {
           "status": "proved_equiv",
-          "elapsed_s": 0.239,
+          "elapsed_s": 0.237,
           "compositional_submodules": [
             "pp_pmp_entry"
           ]
         }
       }
+    },
+    "sky130_librelane": {
+      "status": "pass",
+      "generated_at_utc": "2026-12-05T22:53:15Z",
+      "flow": "LibreLane 3.0.17",
+      "pdk": "sky130A",
+      "std_cell_library": "sky130_fd_sc_hd",
+      "design_name": "tt_um_physproof_guard",
+      "clock_period_ns": 20.0,
+      "die_w_um": 185.515,
+      "die_h_um": 196.235,
+      "die_area_um2": 36404.54,
+      "core_area_um2": 30349.1,
+      "stdcell_area_um2": 14004.7,
+      "utilization_pct": 46.15,
+      "active_logic_cells": 1246,
+      "ppls_cell_count": 5692,
+      "stdcell_count_metric": 1761,
+      "total_placed_cells": 6562,
+      "filler_cells": 870,
+      "tap_decap_cells": 4360,
+      "cts_io_cells": 86,
+      "sequential_ff_count": 62,
+      "combinational_count": 1184,
+      "routed_nets": 1345,
+      "wirelength_um": 26968.0,
+      "setup_wns_ns": -14.5528,
+      "setup_tns_ns": -43.2868,
+      "hold_wns_ns": 0.1111,
+      "fmax_mhz": 28.94,
+      "total_power_mw": 5.3467,
+      "magic_drc_errors": 0,
+      "netgen_lvs_errors": 0,
+      "antenna_violations": 0,
+      "module_breakdown": {
+        "pp_vault_gate": 4,
+        "pp_pmp_lock_byte": 1,
+        "pp_mac61_unit": 1036,
+        "wrapper_logic": 205,
+        "cts_and_io": 86,
+        "physical_taps_decaps": 4360,
+        "filler": 870
+      },
+      "lef_exact_matches": 5692,
+      "lef_fallbacks": 0,
+      "gds_size_bytes": 3279922,
+      "gds_sha256": "4256c1d6b06c925bf19308435aea8c46c353062a020ac363c9e682ff301391f9",
+      "ppls_size_bytes": 159400,
+      "ppls_sha256": "f225302ccea3420a2fd1b88c3d6961ebfaab475ff232b7f58edad0b4363a2e2c"
     }
   },
   "pareto_frontier": [
@@ -447,7 +496,7 @@
       "ff": 0,
       "dsp_mult18": 0,
       "total_cells": 114,
-      "synth_s": 0.495,
+      "synth_s": 0.479,
       "equiv_status": "proved_equiv"
     },
     {
@@ -458,7 +507,7 @@
       "ff": 0,
       "dsp_mult18": 0,
       "total_cells": 8,
-      "synth_s": 0.342,
+      "synth_s": 0.33,
       "equiv_status": "proved_equiv"
     },
     {
@@ -469,7 +518,7 @@
       "ff": 0,
       "dsp_mult18": 0,
       "total_cells": 39,
-      "synth_s": 0.363,
+      "synth_s": 0.358,
       "equiv_status": "proved_equiv"
     },
     {
@@ -480,7 +529,7 @@
       "ff": 0,
       "dsp_mult18": 0,
       "total_cells": 924,
-      "synth_s": 1.322,
+      "synth_s": 1.277,
       "equiv_status": "proved_equiv"
     },
     {
@@ -491,7 +540,7 @@
       "ff": 0,
       "dsp_mult18": 0,
       "total_cells": 1372,
-      "synth_s": 2.473,
+      "synth_s": 2.355,
       "equiv_status": "proved_equiv"
     },
     {
@@ -502,7 +551,7 @@
       "ff": 0,
       "dsp_mult18": 16,
       "total_cells": 1850,
-      "synth_s": 1.613,
+      "synth_s": 1.516,
       "equiv_status": "submodules_verified"
     },
     {
@@ -513,7 +562,7 @@
       "ff": 62,
       "dsp_mult18": 4,
       "total_cells": 236,
-      "synth_s": 0.777,
+      "synth_s": 0.755,
       "equiv_status": "submodules_verified"
     }
   ],
@@ -1110,6 +1159,5 @@
       "physproof_module": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure",
       "leanos_module": "LeanOS.SecurityProof"
     }
-  ],
-  "eda_ci_run_id": 47568476162
+  ]
 }
