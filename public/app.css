@@ -358,12 +358,37 @@ a:hover { color: var(--live); }
   overflow-y: auto;
   padding: 10px 12px;
   contain: strict;
-  white-space: pre-wrap;
-  word-break: break-word;
   font-size: 12px;
   line-height: 1.5;
   color: var(--ink-2);
 }
+
+.ev {
+  padding: 5px 0;
+  border-bottom: 1px solid #12151b;
+}
+.ev-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  margin-bottom: 3px;
+}
+.ev-meta > span { white-space: nowrap; }
+.ev-tag { font-weight: 700; }
+.ev-body { white-space: pre-wrap; word-break: break-word; }
+.ev-thinking .ev-tag { color: var(--live); }
+.ev-thinking .ev-body { color: var(--ink); }
+.ev-tool .ev-tag { color: var(--sorry); }
+.ev-tool .ev-body { color: var(--ink-2); }
+.ev-lean .ev-tag { color: var(--pure); }
+.ev-lean .ev-body { color: var(--pure); }
+.ev-status .ev-tag { color: var(--ink-3); }
+.ev-mod { color: var(--live); cursor: pointer; white-space: normal !important; word-break: break-all; }
+.ev-mod:hover { text-decoration: underline; }
 
 /* Footer */
 .ftr {

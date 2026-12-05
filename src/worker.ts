@@ -1,14 +1,20 @@
 /**
- * PhysProof Live — Bare-Metal Cloudflare Worker
+ * PhysProof Live — Bare-Metal Cloudflare Worker (Phase 1 + Phase 2 Live Trace DO)
  *
- * Serves:
+ * Routes:
  * - Static Assets ($0 unlimited direct edge hits for /, /app.css, /app.js, /physproof.wasm, /fonts/*)
- * - GET /api/head        -> R2 live head metadata (falls back to Static Assets /data/meta.json)
- * - GET /api/index.bin   -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
- * - GET /api/live/status -> Phase 2 Durable Object WebSocket readiness probe
- * - POST /webhook/github -> Constant-time HMAC-SHA256 verified GitHub push ingest + dispatch trigger
- * - PUT /api/sync/corpus -> Constant-time Bearer-authenticated R2 corpus publisher (`physproof.bin` / `meta.json`)
+ * - GET /api/head          -> R2 live head metadata (falls back to Static Assets /data/meta.json)
+ * - GET /api/index.bin     -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
+ * - GET /api/live/status   -> Durable Object LiveTraceRoom live session & viewer status
+ * - GET /ws/live           -> WebSocket upgrade -> LiveTraceRoom DO (Hibernation API + SQLite replay)
+ * - POST /api/live/ingest  -> Constant-time Bearer-authenticated ingest from local physproof-streamd
+ * - POST /webhook/github   -> Constant-time HMAC-SHA256 verified GitHub push ingest + dispatch trigger
+ * - PUT /api/sync/corpus   -> Constant-time Bearer-authenticated R2 corpus publisher
  */
+
+import { LiveTraceRoom, type IngestBatch } from './live_trace_room';
+
+export { LiveTraceRoom };
 
 const EARLY_HINTS_LINK =
   '</physproof.wasm>; rel=preload; as=fetch; crossorigin, </api/index.bin>; rel=preload; as=fetch; crossorigin';
@@ -102,7 +108,6 @@ async function handleIndexBin(request: Request, env: Env): Promise<Response> {
       return new Response(obj.body, {
         status: 200,
         headers: {
-          // application/x-protobuf triggers automatic Cloudflare edge Zstd/Brotli compression
           'Content-Type': 'application/x-protobuf',
           'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
           'Use-As-Dictionary': 'match="/api/index.bin"',
@@ -126,27 +131,72 @@ async function handleIndexBin(request: Request, env: Env): Promise<Response> {
   return new Response(assetRes.body, { status: assetRes.status, headers });
 }
 
+function getRoomStub(env: Env, url: URL) {
+  const roomName = (url.searchParams.get('room') || 'main').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
+  return env.LIVE_TRACE.getByName(roomName);
+}
+
 async function handleLiveStatus(request: Request, env: Env): Promise<Response> {
-  const headRes = await handleHead(request, env);
+  const url = new URL(request.url);
+  const stub = getRoomStub(env, url);
+  const [liveState, headRes] = await Promise.all([stub.getStatus(), handleHead(request, env)]);
+
   let headSha = 'unknown';
   try {
     const meta = (await headRes.json()) as { head_sha?: string };
     if (meta.head_sha) headSha = meta.head_sha;
   } catch (_) {}
 
+  const wsProto = url.protocol === 'https:' ? 'wss:' : 'ws:';
+  const wsUrl = `${wsProto}//${url.host}/ws/live`;
+
   return jsonResponse(
     {
       status: 'ok',
-      phase: env.PHASE || 'phase-1',
-      mode: 'standby',
-      active: false,
-      ws_url: null,
+      phase: env.PHASE || 'phase-2',
+      mode: liveState.active ? 'streaming' : 'standby',
+      active: liveState.active,
+      ws_url: wsUrl,
       repo: env.PHYSPROOF_REPO || 'mischa-thisness/PhysProof',
       head_sha: headSha,
+      session: liveState,
     },
     200,
     { 'Cache-Control': 'no-store' }
   );
+}
+
+async function handleLiveWs(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const stub = getRoomStub(env, url);
+  return stub.fetch(request);
+}
+
+async function handleLiveIngest(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') {
+    return jsonResponse({ error: 'method_not_allowed' }, 405);
+  }
+  const expected = (env as unknown as Record<string, string | undefined>).LIVE_INGEST_TOKEN;
+  if (!expected) {
+    return jsonResponse({ error: 'live_ingest_token_not_configured' }, 503);
+  }
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  if (!token || !(await constantTimeEqual(token, expected))) {
+    return jsonResponse({ error: 'unauthorized' }, 401);
+  }
+
+  let batch: IngestBatch;
+  try {
+    batch = (await request.json()) as IngestBatch;
+  } catch (_) {
+    return jsonResponse({ error: 'invalid_json' }, 400);
+  }
+
+  const url = new URL(request.url);
+  const stub = getRoomStub(env, url);
+  const res = await stub.ingest(batch);
+  return jsonResponse(res, 200, { 'Cache-Control': 'no-store' });
 }
 
 async function handleGitHubWebhook(
@@ -289,6 +339,8 @@ export default {
     if (pathname === '/api/head') return handleHead(request, env);
     if (pathname === '/api/index.bin') return handleIndexBin(request, env);
     if (pathname === '/api/live/status') return handleLiveStatus(request, env);
+    if (pathname === '/api/live/ingest') return handleLiveIngest(request, env);
+    if (pathname === '/ws/live') return handleLiveWs(request, env);
     if (pathname === '/webhook/github') return handleGitHubWebhook(request, env, ctx);
     if (pathname === '/api/sync/corpus') return handleSyncUpload(request, env);
 

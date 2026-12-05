@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""physproof-streamd — Local Zero-PII Antigravity Thought Trace & Lean Build Shipper.
+
+Streams strictly sanitized model thinking traces (from an explicitly selected
+Antigravity transcript_full.jsonl) and/or live `lake build` / `bv_decide` command
+output to https://physproof.thisness.us/api/live/ingest (Cloudflare Durable Object).
+
+Security / Privacy Invariants:
+- Strict ALLOWLIST on transcript JSONL: ONLY `PLANNER_RESPONSE` records
+  (`thinking`, sanitized `tool_calls` names, `model`) are shipped.
+  `SYSTEM_MESSAGE` and `USER_INPUT` records are NEVER read or transmitted.
+- Deterministic zero-PII / zero-secret scrubber strips OS user home paths,
+  emails, private/Tailscale IPs, tokens/keys, and any optional local blocklist
+  lines from ~/.config/physproof-live/redact.txt BEFORE leaving the machine.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+DEFAULT_ENDPOINT = "https://physproof.thisness.us/api/live/ingest"
+
+SCRUB_RULES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"[A-Za-z]:\\Users\\[^\\\s\"'`]+", re.IGNORECASE), "<home>"),
+    (re.compile(r"/Users/[A-Za-z0-9._-]+"), "<home>"),
+    (re.compile(r"/home/[A-Za-z0-9._-]+"), "<home>"),
+    (re.compile(r"\b(?:ghp_|gho_|github_pat_|cfut_|op_service_account_|crsr_|whsec_|sk-)[A-Za-z0-9_.-]{10,}"), "[REDACTED_TOKEN]"),
+    (re.compile(r"Bearer\s+[A-Za-z0-9._~+/=-]{16,}", re.IGNORECASE), "Bearer [REDACTED]"),
+    (re.compile(r"\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[REDACTED_EMAIL]"),
+    (re.compile(r"\b(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3})\b"), "[REDACTED_IP]"),
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----"), "[REDACTED_KEY]"),
+]
+
+LEAN_MODULE_RE = re.compile(r"\b(PhysProof(?:\.[A-Za-z0-9_]+)+)\b")
+LEAN_PATH_RE = re.compile(r"PhysProof[/\\]([A-Za-z0-9_/\\]+)\.lean")
+
+
+def load_extra_redactions(redact_file: Path | None) -> list[str]:
+    terms: list[str] = []
+    candidates = [redact_file] if redact_file else [Path.home() / ".config" / "physproof-live" / "redact.txt"]
+    for p in candidates:
+        if p and p.is_file():
+            for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+                t = line.strip()
+                if t and not t.startswith("#"):
+                    terms.append(t)
+    return terms
+
+
+def scrub_text(text: str, extra_terms: list[str] | None = None) -> str:
+    out = text
+    for rx, repl in SCRUB_RULES:
+        out = rx.sub(repl, out)
+    if extra_terms:
+        for term in extra_terms:
+            out = re.sub(re.escape(term), "[REDACTED]", out, flags=re.IGNORECASE)
+    return out
+
+
+def detect_module(text: str) -> str:
+    m = LEAN_MODULE_RE.search(text)
+    if m:
+        return m.group(1)
+    m2 = LEAN_PATH_RE.search(text)
+    if m2:
+        return "PhysProof." + m2.group(1).replace("\\", ".").replace("/", ".")
+    return ""
+
+
+def resolve_token(cli_token: str | None) -> str:
+    if cli_token:
+        return cli_token.strip()
+    env_tok = os.environ.get("PHYSPROOF_LIVE_TOKEN") or os.environ.get("LIVE_INGEST_TOKEN")
+    if env_tok:
+        return env_tok.strip()
+    # Optional headless 1Password Bot fallback (zero Desktop prompts)
+    try:
+        cmd = (
+            ["cmd", "/c", "op item get tjhrnlioyoyucbjfqzt3b4pbne --vault Bot --fields LIVE_INGEST_TOKEN --reveal < NUL"]
+            if os.name == "nt"
+            else ["op", "item", "get", "tjhrnlioyoyucbjfqzt3b4pbne", "--vault", "Bot", "--fields", "LIVE_INGEST_TOKEN", "--reveal"]
+        )
+        out = subprocess.check_output(cmd, text=True, stderr=subprocess.DEVNULL, timeout=8).strip()
+        if out:
+            return out
+    except Exception:
+        pass
+    raise SystemExit("Missing ingest token: set PHYSPROOF_LIVE_TOKEN or pass --token")
+
+
+def post_batch(endpoint: str, token: str, payload: dict[str, Any]) -> dict[str, Any]:
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(
+        endpoint,
+        data=data,
+        method="POST",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": "physproof-streamd/0.2",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def parse_transcript_line(raw_line: str, extra_terms: list[str]) -> list[dict[str, Any]]:
+    """Strict allowlist parser: ONLY PLANNER_RESPONSE records pass."""
+    try:
+        obj = json.loads(raw_line)
+    except json.JSONDecodeError:
+        return []
+    if obj.get("type") != "PLANNER_RESPONSE":
+        return []
+
+    model = scrub_text(str(obj.get("model") or "Antigravity"), extra_terms)[:48]
+    events: list[dict[str, Any]] = []
+
+    thinking = obj.get("thinking")
+    if isinstance(thinking, str) and thinking.strip():
+        clean = scrub_text(thinking.strip(), extra_terms)
+        events.append(
+            {
+                "kind": "thinking",
+                "model": model,
+                "module": detect_module(clean),
+                "text": clean[:4096],
+                "ts": int(time.time() * 1000),
+            }
+        )
+
+    tool_calls = obj.get("tool_calls")
+    if isinstance(tool_calls, list) and tool_calls:
+        names = [str(tc.get("name") or tc.get("tool") or "tool") for tc in tool_calls if isinstance(tc, dict)]
+        if names:
+            summary = f"invoked: {', '.join(names[:8])}"
+            events.append(
+                {
+                    "kind": "tool",
+                    "model": model,
+                    "text": scrub_text(summary, extra_terms),
+                    "ts": int(time.time() * 1000),
+                }
+            )
+    return events
+
+
+def stream_command(cmd: str, endpoint: str, token: str, session_id: str, extra_terms: list[str]) -> int:
+    proc = subprocess.Popen(
+        cmd,
+        shell=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        bufsize=1,
+    )
+    assert proc.stdout is not None
+    buf: list[dict[str, Any]] = []
+    last_flush = time.monotonic()
+
+    post_batch(
+        endpoint,
+        token,
+        {
+            "session_id": session_id,
+            "active": True,
+            "events": [{"kind": "status", "text": f"$ {scrub_text(cmd, extra_terms)}"}],
+        },
+    )
+
+    for line in proc.stdout:
+        sys.stdout.write(line)
+        clean = scrub_text(line.rstrip("\r\n"), extra_terms)
+        if clean:
+            buf.append(
+                {
+                    "kind": "lean",
+                    "module": detect_module(clean),
+                    "text": clean[:2048],
+                    "ts": int(time.time() * 1000),
+                }
+            )
+        now = time.monotonic()
+        if buf and (len(buf) >= 12 or now - last_flush >= 0.08):
+            mod = next((e["module"] for e in reversed(buf) if e.get("module")), "")
+            post_batch(endpoint, token, {"session_id": session_id, "active": True, "active_module": mod, "events": buf})
+            buf.clear()
+            last_flush = now
+
+    rc = proc.wait()
+    buf.append({"kind": "status", "text": f"command exited with code {rc}"})
+    post_batch(endpoint, token, {"session_id": session_id, "active": False, "events": buf})
+    return rc
+
+
+def tail_transcript(
+    path: Path, endpoint: str, token: str, session_id: str, extra_terms: list[str], from_end: bool
+) -> None:
+    print(f"Tailing {path.name} -> {endpoint} (strict PLANNER_RESPONSE allowlist + zero-PII scrubber)")
+    with path.open("r", encoding="utf-8", errors="replace") as f:
+        if from_end:
+            f.seek(0, os.SEEK_END)
+        buf: list[dict[str, Any]] = []
+        last_flush = time.monotonic()
+        while True:
+            line = f.readline()
+            if line:
+                buf.extend(parse_transcript_line(line, extra_terms))
+            now = time.monotonic()
+            if buf and (len(buf) >= 8 or now - last_flush >= 0.15):
+                mod = next((e["module"] for e in reversed(buf) if e.get("module")), "")
+                mdl = next((e["model"] for e in reversed(buf) if e.get("model")), "")
+                post_batch(
+                    endpoint,
+                    token,
+                    {
+                        "session_id": session_id,
+                        "active": True,
+                        "active_module": mod,
+                        "model": mdl,
+                        "events": buf,
+                    },
+                )
+                buf.clear()
+                last_flush = now
+            elif not line:
+                time.sleep(0.05)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Zero-PII live Antigravity thought-trace & Lean build shipper")
+    parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
+    parser.add_argument("--token", help="Ingest Bearer token (defaults to PHYSPROOF_LIVE_TOKEN or 1Password Bot)")
+    parser.add_argument("--session", default="physproof-main")
+    parser.add_argument("--redact-file", type=Path, help="Optional newline-delimited extra redaction terms")
+    parser.add_argument("--transcript", type=Path, help="Path to Antigravity transcript_full.jsonl to tail")
+    parser.add_argument("--from-start", action="store_true", help="Replay existing transcript entries from start")
+    parser.add_argument("--cmd", help="Run a Lean/shell command and stream stdout/stderr live")
+    parser.add_argument("--emit", help="Emit a single sanitized status/thinking event and exit")
+    parser.add_argument("--kind", default="thinking", choices=["thinking", "tool", "lean", "status"])
+    parser.add_argument("--module", default="")
+    parser.add_argument("--model", default="Gemini")
+    parser.add_argument("--active", action="store_true", help="Mark session active on --emit")
+    parser.add_argument("--clear", action="store_true", help="Clear room replay buffer before emitting")
+    args = parser.parse_args()
+
+    extra = load_extra_redactions(args.redact_file)
+    token = resolve_token(args.token)
+
+    if args.emit is not None:
+        clean = scrub_text(args.emit, extra)
+        res = post_batch(
+            args.endpoint,
+            token,
+            {
+                "session_id": args.session,
+                "active": args.active,
+                "active_module": args.module or detect_module(clean),
+                "model": args.model,
+                "clear": args.clear,
+                "events": [{"kind": args.kind, "module": args.module or detect_module(clean), "model": args.model, "text": clean}],
+            },
+        )
+        print(json.dumps(res))
+        return 0
+
+    if args.cmd:
+        return stream_command(args.cmd, args.endpoint, token, args.session, extra)
+
+    if args.transcript:
+        tail_transcript(args.transcript, args.endpoint, token, args.session, extra, from_end=not args.from_start)
+        return 0
+
+    parser.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

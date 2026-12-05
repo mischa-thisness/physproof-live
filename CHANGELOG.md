@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
+### Added
+- **Phase 2 Live Trace Durable Object (`src/live_trace_room.ts`):** SQLite-backed `LiveTraceRoom` using Cloudflare's WebSocket Hibernation API (`$0` idle duration, `ping`/`pong` auto-response, `?since_seq=N` instant SQLite replay, constant-time Bearer `/api/live/ingest`, and single-string multi-viewer broadcast).
+- **Live 240Hz Thought-Trace UI (`public/app.js`, `public/app.css`):** Real-time WebSocket drawer with rAF-coalesced rendering, color-coded `THINKING` / `TOOL` / `LEAN` / `STATUS` frames, clickable active-module jump-to-index links, viewer count, and exponential-backoff auto-reconnect.
+- **Zero-PII Trace & Lean Build Shipper (`scripts/physproof_streamd.py`):** Strict `PLANNER_RESPONSE`-only allowlist tailer + live `lake build` command streamer with mandatory path/email/IP/token redaction before leaving the local workstation.
+- **Production Cutover:** Bound `https://physproof.thisness.us` directly to `physproof-live`, wired GitHub `push` webhook on `mischa-thisness/PhysProof`, and archived legacy `mischa-thisness/physproof-site`.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

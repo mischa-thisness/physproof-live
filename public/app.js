@@ -272,84 +272,210 @@ function populateHeader() {
   watchAreasEl.appendChild(wFrag);
 }
 
-// Phase 2 Live Thinking Trace & Build Feed slot (standby in Phase 1; WebSocket-ready for DO)
-let liveTextNode = null;
-async function checkLiveStatus() {
-  if (!liveTextNode) {
-    liveTextNode = document.createTextNode('');
-    liveFeedEl.appendChild(liveTextNode);
+// Phase 2 Live Thinking Trace & Build Feed (Cloudflare Durable Objects WebSocket + SQLite replay)
+let liveWs = null;
+let liveSeq = 0;
+let liveReconnectTimer = null;
+let liveReconnectAttempt = 0;
+let livePendingEvents = [];
+let liveFrameScheduled = false;
+let liveEventsInSec = 0;
+let liveRateTs = performance.now();
+let livePinnedBottom = true;
+
+liveFeedEl.addEventListener(
+  'scroll',
+  () => {
+    livePinnedBottom = liveFeedEl.scrollHeight - liveFeedEl.scrollTop - liveFeedEl.clientHeight < 48;
+  },
+  { passive: true }
+);
+
+function formatClock(ts) {
+  const d = new Date(ts);
+  return d.toISOString().slice(11, 19);
+}
+
+function renderTraceEventNode(ev) {
+  const wrap = document.createElement('div');
+  wrap.className = `ev ev-${ev.kind || 'status'}`;
+
+  const hdr = document.createElement('div');
+  hdr.className = 'ev-meta';
+
+  const tag = document.createElement('span');
+  tag.className = 'ev-tag';
+  tag.textContent = (ev.kind || 'status').toUpperCase();
+
+  const ts = document.createElement('span');
+  ts.textContent = `#${ev.seq} ${formatClock(ev.ts || Date.now())}`;
+
+  hdr.append(tag, ts);
+
+  if (ev.model) {
+    const mdl = document.createElement('span');
+    mdl.textContent = ev.model;
+    hdr.append(mdl);
   }
-  try {
-    const r = await fetch('/api/live/status');
-    if (r.ok) {
-      const st = await r.json();
-      liveStatusEl.textContent = st.mode?.toUpperCase() || 'STANDBY';
-      if (st.active && st.ws_url) {
-        liveDotEl.className = 'dot streaming';
-        paneDotEl.className = 'dot streaming';
-        connectLiveWs(st.ws_url);
-        return;
-      }
-      liveDotEl.className = 'dot online';
-      paneDotEl.className = 'dot online';
-      if (!liveTextNode.length) {
-        liveTextNode.appendData(
-          `[physproof-live] edge status: ${st.status || 'ok'} (${st.phase || 'phase-1'})\n` +
-          `[physproof-live] corpus HEAD: ${meta.head_sha.slice(0, 10)} (${meta.stats.total_modules} modules, ${fmtNum(meta.stats.total_loc)} LOC)\n` +
-          `[physproof-live] Phase 2 Durable Objects WebSocket stream is on standby.\n` +
-          `[physproof-live] Connect physproof-streamd to stream sanitized Antigravity thinking traces + live lake build / bv_decide output at 240Hz.\n`
-        );
-      }
-    }
-  } catch (_) {
-    liveStatusEl.textContent = 'LOCAL';
-    if (!liveTextNode.length) {
-      liveTextNode.appendData(
-        `[physproof-live] local static mode — Phase 2 Cloudflare DO WebSocket endpoint inactive.\n`
-      );
-    }
+  if (ev.module) {
+    const mod = document.createElement('span');
+    mod.className = 'ev-mod';
+    mod.textContent = ev.module;
+    mod.title = 'Filter index to this module';
+    mod.addEventListener('click', () => {
+      qInput.value = ev.module;
+      runSearch(true);
+    });
+    hdr.append(mod);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'ev-body';
+  body.textContent = ev.text || '';
+
+  wrap.append(hdr, body);
+  return wrap;
+}
+
+function updateLiveHeader(session) {
+  if (!session) return;
+  const streaming = Boolean(session.active);
+  liveDotEl.className = streaming ? 'dot streaming' : 'dot online';
+  paneDotEl.className = streaming ? 'dot streaming' : 'dot online';
+  const viewers = session.viewers || 0;
+  liveStatusEl.textContent = streaming
+    ? `LIVE · ${viewers} ${viewers === 1 ? 'VIEWER' : 'VIEWERS'}`
+    : `STANDBY · ${viewers} ${viewers === 1 ? 'VIEWER' : 'VIEWERS'}`;
+  el('live-label').textContent = streaming ? 'LIVE ●' : 'LIVE';
+}
+
+function flushLiveFrame() {
+  liveFrameScheduled = false;
+  if (!livePendingEvents.length) return;
+  const frag = document.createDocumentFragment();
+  for (const ev of livePendingEvents) {
+    if (ev.seq > liveSeq) liveSeq = ev.seq;
+    frag.appendChild(renderTraceEventNode(ev));
+  }
+  livePendingEvents = [];
+  liveFeedEl.appendChild(frag);
+  while (liveFeedEl.childElementCount > 400) {
+    liveFeedEl.firstElementChild.remove();
+  }
+  if (livePinnedBottom) {
+    liveFeedEl.scrollTop = liveFeedEl.scrollHeight;
+  }
+  const now = performance.now();
+  if (now - liveRateTs >= 1000) {
+    liveRateEl.textContent = `${liveEventsInSec} ev/s · seq ${liveSeq}`;
+    liveEventsInSec = 0;
+    liveRateTs = now;
   }
 }
 
-function connectLiveWs(wsUrl) {
-  const ws = new WebSocket(wsUrl);
-  let pending = '';
-  let scheduled = false;
-  let tokensInSec = 0;
-  let lastRateTs = performance.now();
+function queueLiveEvents(events, reset = false) {
+  if (reset) {
+    liveFeedEl.replaceChildren();
+    liveSeq = 0;
+    livePendingEvents = [];
+  }
+  if (!events || !events.length) return;
+  liveEventsInSec += events.length;
+  for (const ev of events) livePendingEvents.push(ev);
+  if (!liveFrameScheduled) {
+    liveFrameScheduled = true;
+    requestAnimationFrame(flushLiveFrame);
+  }
+}
+
+function connectLiveWs(baseWsUrl) {
+  if (liveWs && (liveWs.readyState === WebSocket.OPEN || liveWs.readyState === WebSocket.CONNECTING)) {
+    return;
+  }
+  if (liveReconnectTimer) {
+    clearTimeout(liveReconnectTimer);
+    liveReconnectTimer = null;
+  }
+  const url = liveSeq > 0 ? `${baseWsUrl}?since_seq=${liveSeq}` : baseWsUrl;
+  const ws = new WebSocket(url);
+  liveWs = ws;
+
+  let pingTimer = null;
+  ws.addEventListener('open', () => {
+    liveReconnectAttempt = 0;
+    pingTimer = setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) ws.send('ping');
+    }, 25000);
+  });
 
   ws.addEventListener('message', (ev) => {
-    pending += typeof ev.data === 'string' ? ev.data : decoder.decode(ev.data);
-    tokensInSec += 1;
-    if (!scheduled) {
-      scheduled = true;
-      requestAnimationFrame(() => {
-        scheduled = false;
-        if (pending) {
-          liveTextNode.appendData(pending);
-          if (liveTextNode.length > 64000) {
-            liveTextNode = document.createTextNode(liveTextNode.data.slice(-32000));
-            liveFeedEl.replaceChildren(liveTextNode);
-          }
-          liveFeedEl.scrollTop = liveFeedEl.scrollHeight;
-          pending = '';
-        }
-        const now = performance.now();
-        if (now - lastRateTs >= 1000) {
-          liveRateEl.textContent = `${tokensInSec} msg/s`;
-          tokensInSec = 0;
-          lastRateTs = now;
-        }
-      });
+    if (ev.data === 'pong') return;
+    let msg;
+    try {
+      msg = JSON.parse(ev.data);
+    } catch (_) {
+      return;
+    }
+    if (msg.session) updateLiveHeader(msg.session);
+    if (msg.type === 'reset') {
+      queueLiveEvents(msg.events || [], true);
+    } else if (msg.type === 'hello') {
+      if (msg.events && msg.events.length) {
+        queueLiveEvents(msg.events, false);
+      } else if (!liveFeedEl.childElementCount) {
+        queueLiveEvents(
+          [
+            {
+              seq: 0,
+              ts: Date.now(),
+              kind: 'status',
+              text: `Connected to LiveTraceRoom Durable Object (WebSocket Hibernation). Standing by for Antigravity thought traces & live lake build streams.`,
+            },
+          ],
+          false
+        );
+      }
+    } else if (msg.type === 'batch') {
+      queueLiveEvents(msg.events || [], false);
     }
   });
+
+  ws.addEventListener('close', () => {
+    if (pingTimer) clearInterval(pingTimer);
+    if (liveWs === ws) liveWs = null;
+    if (!livePaneEl.hidden) {
+      liveReconnectAttempt = Math.min(liveReconnectAttempt + 1, 6);
+      const delay = Math.min(15000, 500 * 2 ** liveReconnectAttempt);
+      liveStatusEl.textContent = 'RECONNECTING';
+      liveReconnectTimer = setTimeout(() => connectLiveWs(baseWsUrl), delay);
+    }
+  });
+}
+
+async function checkLiveStatus(connectSocket = false) {
+  try {
+    const r = await fetch('/api/live/status');
+    if (!r.ok) return;
+    const st = await r.json();
+    if (st.session) updateLiveHeader(st.session);
+    if (connectSocket && st.ws_url) {
+      connectLiveWs(st.ws_url);
+    }
+  } catch (_) {
+    if (connectSocket) liveStatusEl.textContent = 'OFFLINE';
+  }
 }
 
 function toggleLive(forceState) {
   const next = typeof forceState === 'boolean' ? forceState : livePaneEl.hidden;
   livePaneEl.hidden = !next;
   liveToggleBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
-  if (next) checkLiveStatus();
+  if (next) {
+    checkLiveStatus(true);
+  } else if (liveWs) {
+    liveWs.close(1000, 'drawer_closed');
+    liveWs = null;
+  }
 }
 
 function wireEvents() {
@@ -549,6 +675,8 @@ async function boot() {
 
   if (location.hash === '#live' || location.pathname === '/live') {
     toggleLive(true);
+  } else {
+    checkLiveStatus(false);
   }
 }
 

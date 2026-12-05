@@ -22,13 +22,28 @@ npm run verify          # Build Wasm + TypeScript check + unit tests + zero-PII 
 npm run dev             # Run local Cloudflare Worker + Static Assets server
 ```
 
+## Live Thought Trace & Lean Build Streaming (Phase 2)
+
+Stream sanitized Antigravity thinking traces and/or live `lake build` output to `https://physproof.thisness.us/live` via the SQLite-backed `LiveTraceRoom` Durable Object (`WebSocket Hibernation API`):
+
+```bash
+# Stream a live Lean build command
+python scripts/physproof_streamd.py --cmd "lake build PhysProof.Validation.HeadlineScopeLedger"
+
+# Tail an opted-in Antigravity transcript (strict PLANNER_RESPONSE allowlist + zero-PII scrubber)
+python scripts/physproof_streamd.py --transcript <path-to-transcript_full.jsonl>
+```
+
 ## Endpoints
 
 - `/` — Live bare-metal module index & kernel telemetry HUD
-- `/live` — Opens index with the Phase 2 live thinking-trace & build stream drawer active
+- `/live` — Opens index with the live 240Hz WebSocket thinking-trace & Lean build drawer
+- `/ws/live` — WebSocket upgrade to `LiveTraceRoom` Durable Object (Hibernation API + `?since_seq=N` SQLite replay)
+- `/api/live/status` — Live session status, viewer count, and active module
+- `/api/live/ingest` — Bearer-authenticated batch ingest endpoint for `physproof_streamd.py`
 - `/api/head` — Live JSON corpus header (`HEAD` SHA, toolchain, Mathlib pin, module/LOC/decl/sorry/axiom totals)
-- `/api/index.bin` — Zero-copy `PPL2` packed binary index (`application/x-protobuf`)
-- `/api/live/status` — Phase 2 live trace readiness probe
+- `/api/index.bin` — Zero-copy `PPL2` packed binary index (`application/x-protobuf`, `Use-As-Dictionary`)
+- `/webhook/github` — Constant-time HMAC-SHA256 verified GitHub `push` sync webhook
 - `/llms.txt` — Machine-readable summary for AI agents
 
 ## AI Authorship & Provenance
