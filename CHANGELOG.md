@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-05
+
+### Added
+- **Idempotent R2 Day-1 Telemetry Backfill Bootstrap (`src/telemetry_hub.ts`, `src/worker.ts`):** Added `TelemetryHub.ensureInitialBackfillAndArchive()` triggered automatically on `GET /?log=archive` (or `?log=archive&sync=1`) to import missing historical Workers Analytics Engine events (`archive/telemetry/ae-backfill-day1.json`) with `±3s` clock-skew deduplication, chronological low-slot placement (`seq 1..897` back to literal event #1 at `2026-12-05 07:24:30 UTC`), aggregated historical session statistics, and automatic CRC32-verified R2 chunk sealing across `live:main`, `live:lean-os`, and `telemetry`.
+
 ## [0.9.0] - 2026-12-05
 
 ### Added

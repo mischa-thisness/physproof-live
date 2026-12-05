@@ -410,11 +410,24 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
         return null;
       }
     };
-    const [mainManifest, leanOsManifest, telemetryManifest] = await Promise.all([
+    let [mainManifest, leanOsManifest, telemetryManifest] = await Promise.all([
       readJson('archive/live/main/manifest.json'),
       readJson('archive/live/lean-os/manifest.json'),
       readJson('archive/telemetry/manifest.json'),
     ]);
+    // Auto-seal initial immutable R2 archive & apply one-time day-1 backfill if not yet sealed
+    if (!mainManifest || !leanOsManifest || !telemetryManifest || url.searchParams.get('sync') === '1') {
+      await Promise.all([
+        env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
+        env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
+        env.TELEMETRY_HUB.getByName('global').ensureInitialBackfillAndArchive(),
+      ]);
+      [mainManifest, leanOsManifest, telemetryManifest] = await Promise.all([
+        readJson('archive/live/main/manifest.json'),
+        readJson('archive/live/lean-os/manifest.json'),
+        readJson('archive/telemetry/manifest.json'),
+      ]);
+    }
     return jsonResponse(
       {
         retention: 'forever',

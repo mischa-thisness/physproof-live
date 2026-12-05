@@ -561,15 +561,22 @@ export class TelemetryHub extends DurableObject<Env> {
     }
 
     const bounds = this.readBounds();
-    // Deduplicate against any existing rows using (second-bucket, sid, kind)
-    const existingKeys = new Set<string>();
+    // Deduplicate against already-stored rows using (sid, kind) within +-3s clock-skew window
+    // (Analytics Engine timestamps truncate to whole seconds and can skew +-1s vs DO Date.now()).
+    const existingBySidKind = new Map<string, number[]>();
     const existingRows = this.ctx.storage.sql
       .exec<{ ts: number; sid: string; kind: string }>(
         'SELECT ts, sid, kind FROM telemetry_events'
       )
       .toArray();
     for (const r of existingRows) {
-      existingKeys.add(`${Math.floor(r.ts / 1000)}|${r.sid}|${r.kind}`);
+      const k = `${r.sid}|${r.kind}`;
+      let arr = existingBySidKind.get(k);
+      if (!arr) {
+        arr = [];
+        existingBySidKind.set(k, arr);
+      }
+      arr.push(r.ts);
     }
 
     const toInsert: HistoricalTelemetryBackfillRow[] = [];
@@ -580,68 +587,94 @@ export class TelemetryHub extends DurableObject<Env> {
         skipped += 1;
         continue;
       }
-      const key = `${Math.floor(r.ts / 1000)}|${r.sid}|${r.kind || 'boot'}`;
-      if (existingKeys.has(key)) {
+      const k = `${r.sid}|${r.kind || 'boot'}`;
+      const existingTimes = existingBySidKind.get(k);
+      if (existingTimes && existingTimes.some((t) => Math.abs(t - r.ts) <= 3000)) {
         skipped += 1;
         continue;
       }
-      existingKeys.add(key);
       toInsert.push(r);
     }
 
     if (toInsert.length > 0) {
       const freeLowSlots = bounds.first_seq > 1 ? bounds.first_seq - 1 : 0;
-      const allOlderThanMin =
-        bounds.first_ts === 0 || toInsert[toInsert.length - 1].ts <= bounds.first_ts;
+      const olderRows =
+        bounds.first_ts > 0 ? toInsert.filter((r) => r.ts < bounds.first_ts) : toInsert;
+      const newerRows =
+        bounds.first_ts > 0 ? toInsert.filter((r) => r.ts >= bounds.first_ts) : [];
 
-      if (allOlderThanMin && freeLowSlots >= toInsert.length) {
-        // Place cleanly into the vacated low seq range 1..toInsert.length without touching live seqs!
-        for (let i = 0; i < toInsert.length; i++) {
-          const r = toInsert[i];
-          const seq = i + 1;
-          this.ctx.storage.sql.exec(
-            `INSERT OR IGNORE INTO telemetry_events
-              (seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, payload_json, source)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ae_backfill')`,
-            seq,
-            Math.floor(r.ts),
-            s(r.sid, 64),
-            s(r.kind || 'boot', 16),
-            Math.round(n(r.vw)),
-            Math.round(n(r.vh)),
-            n(r.dpr) || 1,
-            n(r.hz),
-            s(r.browser || 'Unknown', 96),
-            s(r.colo || 'DEV', 16),
-            s(r.summary || '', 512),
-            r.payload_json || ''
-          );
-        }
-      } else {
-        // Insert into the append-only table (timestamps preserve exact chronological ordering)
-        for (const r of toInsert) {
-          this.ctx.storage.sql.exec(
-            `INSERT INTO telemetry_events
-              (ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, payload_json, source)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ae_backfill')`,
-            Math.floor(r.ts),
-            s(r.sid, 64),
-            s(r.kind || 'boot', 16),
-            Math.round(n(r.vw)),
-            Math.round(n(r.vh)),
-            n(r.dpr) || 1,
-            n(r.hz),
-            s(r.browser || 'Unknown', 96),
-            s(r.colo || 'DEV', 16),
-            s(r.summary || '', 512),
-            r.payload_json || ''
-          );
-        }
+      const lowBatchCount = Math.min(olderRows.length, freeLowSlots);
+      // Place historical rows older than first_ts into vacated low seq slots 1..lowBatchCount
+      // so seq order matches exact chronological order back to day-1 event #1!
+      for (let i = 0; i < lowBatchCount; i++) {
+        const r = olderRows[i];
+        const seq = i + 1;
+        this.ctx.storage.sql.exec(
+          `INSERT OR IGNORE INTO telemetry_events
+            (seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, payload_json, source)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ae_backfill')`,
+          seq,
+          Math.floor(r.ts),
+          s(r.sid, 64),
+          s(r.kind || 'boot', 16),
+          Math.round(n(r.vw)),
+          Math.round(n(r.vh)),
+          n(r.dpr) || 1,
+          n(r.hz),
+          s(r.browser || 'Unknown', 96),
+          s(r.colo || 'DEV', 16),
+          s(r.summary || '', 512),
+          r.payload_json || ''
+        );
+      }
+
+      const overflowRows = olderRows.slice(lowBatchCount).concat(newerRows);
+      for (const r of overflowRows) {
+        this.ctx.storage.sql.exec(
+          `INSERT INTO telemetry_events
+            (ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, payload_json, source)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'ae_backfill')`,
+          Math.floor(r.ts),
+          s(r.sid, 64),
+          s(r.kind || 'boot', 16),
+          Math.round(n(r.vw)),
+          Math.round(n(r.vh)),
+          n(r.dpr) || 1,
+          n(r.hz),
+          s(r.browser || 'Unknown', 96),
+          s(r.colo || 'DEV', 16),
+          s(r.summary || '', 512),
+          r.payload_json || ''
+        );
       }
 
       // Ensure every historical session ID exists in `sessions` (never overwriting richer live sessions)
+      const histSessions = new Map<
+        string,
+        { firstTs: number; lastTs: number; count: number; resizes: number; latest: HistoricalTelemetryBackfillRow }
+      >();
       for (const r of toInsert) {
         const sid = s(r.sid, 64);
+        const cur = histSessions.get(sid);
+        if (!cur) {
+          histSessions.set(sid, {
+            firstTs: Math.floor(r.ts),
+            lastTs: Math.floor(r.ts),
+            count: 1,
+            resizes: r.kind === 'resize' ? 1 : 0,
+            latest: r,
+          });
+        } else {
+          if (r.ts < cur.firstTs) cur.firstTs = Math.floor(r.ts);
+          if (r.ts >= cur.lastTs) {
+            cur.lastTs = Math.floor(r.ts);
+            cur.latest = r;
+          }
+          cur.count += 1;
+          if (r.kind === 'resize') cur.resizes += 1;
+        }
+      }
+      for (const [sid, agg] of histSessions.entries()) {
         const ex = this.ctx.storage.sql
           .exec<{ first_seen: number; event_count: number }>(
             'SELECT first_seen, event_count FROM sessions WHERE sid = ?',
@@ -649,25 +682,27 @@ export class TelemetryHub extends DurableObject<Env> {
           )
           .toArray()[0];
         if (ex) {
-          if (r.ts < ex.first_seen) {
+          if (agg.firstTs < ex.first_seen) {
             this.ctx.storage.sql.exec(
               'UPDATE sessions SET first_seen = ? WHERE sid = ?',
-              Math.floor(r.ts),
+              agg.firstTs,
               sid
             );
           }
         } else {
+          const r = agg.latest;
           this.ctx.storage.sql.exec(
             `INSERT INTO sessions (
               sid, first_seen, last_seen, active, event_count, resize_count, path,
               vw, vh, dpr, hz, form_factor, browser, os, cpu_arch, gpu_summary,
               webgpu, subgroups, colo, country, http_proto, ttfb_ms, cold_boot_ms,
               wasm_us, loaf_count, payload_json
-            ) VALUES (?, ?, ?, 0, 1, ?, '/', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            ) VALUES (?, ?, ?, 0, ?, ?, '/', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             sid,
-            Math.floor(r.ts),
-            Math.floor(r.ts),
-            r.kind === 'resize' ? 1 : 0,
+            agg.firstTs,
+            agg.lastTs,
+            agg.count,
+            agg.resizes,
             Math.round(n(r.vw)),
             Math.round(n(r.vh)),
             n(r.dpr) || 1,
@@ -790,6 +825,38 @@ export class TelemetryHub extends DurableObject<Env> {
    * Seal unarchived telemetry events into immutable 500-event NDJSON chunks in R2 with bare-metal Wasm CRC32,
    * plus snapshot all sessions to R2 (`archive/telemetry/sessions-latest.ndjson`). Forever retention independent of AE 90-day TTL!
    */
+  /**
+   * One-time idempotent R2 day-1 backfill bootstrap: if `archive/telemetry/ae-backfill-day1.json`
+   * exists in R2 and `ae_backfill_v1` has not yet been applied, imports all missing historical
+   * Analytics Engine rows (back to 2026-12-05 07:24:30 UTC) and seals the initial R2 archive.
+   */
+  async ensureInitialBackfillAndArchive(): Promise<{
+    backfilled: number;
+    archived: { chunks_written: number; archived_up_to_seq: number; total_events: number; total_sessions: number };
+  }> {
+    let backfilled = 0;
+    const done = this.ctx.storage.sql
+      .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'ae_backfill_v1'")
+      .toArray()[0];
+    if (!done) {
+      const obj = await this.env.CORPUS_R2.get('archive/telemetry/ae-backfill-day1.json');
+      if (obj) {
+        const parsed = (await obj.json()) as { rows?: HistoricalTelemetryBackfillRow[] };
+        if (Array.isArray(parsed?.rows) && parsed.rows.length > 0) {
+          const res = await this.backfillHistorical(parsed.rows);
+          backfilled = res.inserted;
+          this.ctx.storage.sql.exec(
+            `INSERT INTO kv_state (k, v) VALUES ('ae_backfill_v1', ?)
+             ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+            JSON.stringify({ applied_at: Date.now(), inserted: res.inserted, skipped: res.skipped })
+          );
+        }
+      }
+    }
+    const archived = await this.syncArchiveToR2(true);
+    return { backfilled, archived };
+  }
+
   async syncArchiveToR2(forcePartial = false): Promise<{
     chunks_written: number;
     archived_up_to_seq: number;
