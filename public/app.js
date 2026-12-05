@@ -23,12 +23,26 @@ const watchAreasEl = el('watch-areas');
 const hudEl = el('hud');
 const controlsEl = el('index-controls');
 const indexPaneEl = el('index-pane');
+const graphViewEl = el('graph-view');
 const livePaneEl = el('live-pane');
+const kernelDrawerEl = el('kernel-drawer');
 const telemetryViewEl = el('telemetry-view');
 
 const tabIndexBtn = el('tab-index');
+const tabGraphBtn = el('tab-graph');
 const liveToggleBtn = el('live-toggle');
 const tabTelBtn = el('tab-telemetry');
+const verifyToggleBtn = el('verify-toggle');
+const kernelCloseBtn = el('kernel-close');
+const kernelStatusEl = el('kernel-status');
+const kernelListEl = el('kernel-list');
+const kernelResultEl = el('kernel-result');
+const graphCanvasEl = el('graph-canvas');
+const graphOverlayEl = el('graph-overlay');
+const graphStatusEl = el('graph-status');
+const graphInspectorEl = el('graph-inspector');
+const graphRelaxBtn = el('graph-relax');
+const graphResetBtn = el('graph-reset');
 const liveFeedEl = el('live-feed');
 const liveDotEl = el('live-dot');
 const paneDotEl = el('pane-dot');
@@ -78,7 +92,11 @@ let sortMode = 0;
 let lastSpacerCount = -1;
 let rowHeight = 28;
 let scrollScheduled = false;
-let currentMode = 'index'; // 'index' | 'telemetry'
+let currentMode = 'index'; // 'index' | 'graph' | 'telemetry'
+let graphController = null;
+let graphLoading = false;
+let kernelVerifier = null;
+let proofMap = new Map();
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8');
@@ -684,8 +702,12 @@ function connectLiveWs() {
     if (msg.type === 'reset') {
       queueLiveEvents(msg.events || [], true);
     } else if (msg.type === 'hello') {
-      if (msg.events?.length) queueLiveEvents(msg.events, false);
-      else if (!liveFeedEl.childElementCount) {
+      if (msg.events?.length) {
+        queueLiveEvents(msg.events, false);
+        if (graphController) {
+          for (const e of msg.events) if (e.module) graphController.pulseModule(e.module);
+        }
+      } else if (!liveFeedEl.childElementCount) {
         queueLiveEvents(
           [{ seq: 0, ts: Date.now(), kind: 'status', text: 'Connected to LiveTraceRoom DO on wss://physproof.thisness.us/?ch=live.' }],
           false
@@ -693,6 +715,9 @@ function connectLiveWs() {
       }
     } else if (msg.type === 'batch') {
       queueLiveEvents(msg.events || [], false);
+      if (graphController && msg.events) {
+        for (const e of msg.events) if (e.module) graphController.pulseModule(e.module);
+      }
     }
   });
 
@@ -1029,14 +1054,71 @@ function connectTelemetryWs() {
   });
 }
 
+async function ensureKernelDrawer(openState, autoProof = null) {
+  const next = typeof openState === 'boolean' ? openState : kernelDrawerEl.hidden;
+  kernelDrawerEl.hidden = !next;
+  verifyToggleBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+  if (!next) return;
+  if (!livePaneEl.hidden) toggleLive(false);
+  if (!kernelVerifier) {
+    const mod = await import('/kernel_ui.js');
+    kernelVerifier = mod.createKernelVerifier({
+      listEl: kernelListEl,
+      resultEl: kernelResultEl,
+      statusEl: kernelStatusEl,
+    });
+  }
+  const mf = await kernelVerifier.loadManifest();
+  proofMap = new Map((mf.proofs || []).map((p) => [p.module, p]));
+  if (autoProof) {
+    kernelVerifier.verifyProof(autoProof);
+  }
+}
+
+async function ensureGraphMounted() {
+  if (graphController || graphLoading) return;
+  graphLoading = true;
+  try {
+    try {
+      const pr = await fetch('/proofs.json');
+      if (pr.ok) {
+        const mf = await pr.json();
+        proofMap = new Map((mf.proofs || []).map((p) => [p.module, p]));
+      }
+    } catch (_) {}
+    const { mountGraphBlueprinter } = await import('/graph.js');
+    graphController = await mountGraphBlueprinter({
+      canvas: graphCanvasEl,
+      overlayCanvas: graphOverlayEl,
+      statusEl: graphStatusEl,
+      inspectorEl: graphInspectorEl,
+      rows,
+      meta,
+      proofMap,
+      onVerifyModule: (proof) => ensureKernelDrawer(true, proof),
+    });
+    if (latestBuild?.modules) {
+      for (const m of latestBuild.modules) if (m.module) graphController.pulseModule(m.module);
+    }
+  } catch (err) {
+    graphStatusEl.textContent = `GRAPH ERR: ${err.message || err}`;
+  } finally {
+    graphLoading = false;
+  }
+}
+
 function switchView(mode) {
   currentMode = mode;
+  const isIndex = mode === 'index';
+  const isGraph = mode === 'graph';
   const isTel = mode === 'telemetry';
-  hudEl.hidden = isTel;
-  controlsEl.hidden = isTel;
-  indexPaneEl.hidden = isTel;
-  watchAreasEl.style.display = isTel ? 'none' : '';
+  hudEl.hidden = !isIndex;
+  controlsEl.hidden = !isIndex;
+  indexPaneEl.hidden = !isIndex;
+  watchAreasEl.style.display = isIndex ? '' : 'none';
+  graphViewEl.hidden = !isGraph;
   telemetryViewEl.hidden = !isTel;
+
   if (isTel) {
     livePaneEl.hidden = true;
     liveToggleBtn.classList.remove('active');
@@ -1045,13 +1127,19 @@ function switchView(mode) {
     updateSelfVp();
     connectTelemetryWs();
     if (location.hash !== '#telemetry') history.replaceState(null, '', '#telemetry');
+  } else if (isGraph) {
+    if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
+    ensureGraphMounted();
+    if (location.hash !== '#graph') history.replaceState(null, '', '#graph');
   } else {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
-    if (location.hash === '#telemetry') history.replaceState(null, '', '/');
+    if (location.hash === '#telemetry' || location.hash === '#graph') history.replaceState(null, '', '/');
     renderPool(false);
   }
-  tabIndexBtn.classList.toggle('active', !isTel);
-  tabIndexBtn.setAttribute('aria-selected', !isTel ? 'true' : 'false');
+  tabIndexBtn.classList.toggle('active', isIndex);
+  tabIndexBtn.setAttribute('aria-selected', isIndex ? 'true' : 'false');
+  tabGraphBtn.classList.toggle('active', isGraph);
+  tabGraphBtn.setAttribute('aria-selected', isGraph ? 'true' : 'false');
   tabTelBtn.classList.toggle('active', isTel);
   tabTelBtn.setAttribute('aria-selected', isTel ? 'true' : 'false');
 }
@@ -1127,11 +1215,25 @@ function wireEvents() {
     if (!livePaneEl.hidden) toggleLive(false);
   });
   tabIndexBtn.addEventListener('click', () => switchView('index'));
-  liveToggleBtn.addEventListener('click', () => toggleLive());
+  tabGraphBtn.addEventListener('click', () => switchView(currentMode === 'graph' ? 'index' : 'graph'));
+  liveToggleBtn.addEventListener('click', () => {
+    if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
+    toggleLive();
+  });
   tabTelBtn.addEventListener('click', () => switchView(currentMode === 'telemetry' ? 'index' : 'telemetry'));
+  verifyToggleBtn.addEventListener('click', () => ensureKernelDrawer());
+  kernelCloseBtn.addEventListener('click', () => ensureKernelDrawer(false));
+  graphRelaxBtn.addEventListener('click', () => {
+    const next = graphRelaxBtn.getAttribute('aria-pressed') !== 'true';
+    graphRelaxBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+    graphController?.setRelax(next);
+  });
+  graphResetBtn.addEventListener('click', () => graphController?.resetView());
 
   window.addEventListener('hashchange', () => {
     if (location.hash === '#telemetry') switchView('telemetry');
+    else if (location.hash === '#graph') switchView('graph');
+    else if (location.hash === '#verify') ensureKernelDrawer(true);
     else if (location.hash === '#live') toggleLive(true);
     else switchView('index');
   });
@@ -1157,7 +1259,9 @@ function wireEvents() {
         runSearch(true);
       } else if (inInput) {
         viewportEl.focus();
-      } else if (currentMode === 'telemetry') {
+      } else if (!kernelDrawerEl.hidden) {
+        ensureKernelDrawer(false);
+      } else if (currentMode !== 'index') {
         switchView('index');
       } else if (!livePaneEl.hidden) {
         toggleLive(false);
@@ -1165,12 +1269,14 @@ function wireEvents() {
       return;
     }
     if (!inInput && e.key === '1') { e.preventDefault(); switchView('index'); return; }
-    if (!inInput && (e.key === '2' || e.key.toLowerCase() === 'l')) { e.preventDefault(); toggleLive(); return; }
-    if (!inInput && (e.key === '3' || e.key.toLowerCase() === 't')) {
+    if (!inInput && (e.key === '2' || e.key.toLowerCase() === 'g')) { e.preventDefault(); switchView(currentMode === 'graph' ? 'index' : 'graph'); return; }
+    if (!inInput && (e.key === '3' || e.key.toLowerCase() === 'l')) { e.preventDefault(); toggleLive(); return; }
+    if (!inInput && (e.key === '4' || e.key.toLowerCase() === 't')) {
       e.preventDefault();
       switchView(currentMode === 'telemetry' ? 'index' : 'telemetry');
       return;
     }
+    if (!inInput && e.key.toLowerCase() === 'v') { e.preventDefault(); ensureKernelDrawer(); return; }
     if (currentMode !== 'index') return;
     if (e.key === 'ArrowDown' || (!inInput && e.key === 'j')) { e.preventDefault(); setCursor(activeCursor + 1); return; }
     if (e.key === 'ArrowUp' || (!inInput && e.key === 'k')) { e.preventDefault(); setCursor(activeCursor - 1); return; }
@@ -1277,6 +1383,8 @@ async function boot() {
   el('stat-perf').title = `Single-URL boot: ${bootMs} ms | Inlined Wasm: ${wasmLen} B`;
 
   if (location.hash === '#telemetry') switchView('telemetry');
+  else if (location.hash === '#graph') switchView('graph');
+  else if (location.hash === '#verify') ensureKernelDrawer(true);
   else if (location.hash === '#live') toggleLive(true);
 
   startTelemetry({

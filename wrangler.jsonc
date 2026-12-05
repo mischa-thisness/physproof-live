@@ -15,7 +15,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/physproof.bin", "/favicon.ico"]
+    "run_worker_first": ["/", "/physproof.bin", "/graph.bin", "/proofs.json", "/proof-*.ndjson.gz", "/favicon.ico"]
   },
   "r2_buckets": [
     {

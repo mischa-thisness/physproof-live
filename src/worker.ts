@@ -238,6 +238,64 @@ async function handleBinaryCorpus(request: Request, env: Env): Promise<Response>
   return new Response(assetRes.body, { status: assetRes.status, headers });
 }
 
+async function handleGraphBinary(request: Request, env: Env): Promise<Response> {
+  try {
+    const obj = await env.CORPUS_R2.get('head/graph.bin');
+    if (obj) {
+      return new Response(obj.body, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/x-protobuf',
+          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          ETag: obj.httpEtag,
+          'X-Corpus-Source': 'r2',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+  } catch (_) {}
+  const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/graph.bin', request.url)));
+  const headers = new Headers(assetRes.headers);
+  headers.set('Content-Type', 'application/x-protobuf');
+  headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+  headers.set('X-Corpus-Source', 'assets');
+  return new Response(assetRes.body, { status: assetRes.status, headers });
+}
+
+async function handleProofsManifest(request: Request, env: Env): Promise<Response> {
+  try {
+    const obj = await env.CORPUS_R2.get('proofs/manifest.json');
+    if (obj) {
+      return new Response(obj.body, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
+          'X-Corpus-Source': 'r2',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+  } catch (_) {}
+  return env.ASSETS.fetch(new Request(new URL('/data/proofs.json', request.url)));
+}
+
+async function handleProofBlob(key: string, env: Env): Promise<Response> {
+  const safe = key.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  if (!safe) return jsonResponse({ error: 'invalid_proof_key' }, 400);
+  const obj = await env.CORPUS_R2.get(`proofs/${safe}.ndjson.gz`);
+  if (!obj) return jsonResponse({ error: 'proof_not_found' }, 404);
+  return new Response(obj.body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/gzip',
+      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+      ETag: obj.httpEtag,
+      ...SECURITY_HEADERS,
+    },
+  });
+}
+
 async function handleRootWebSocket(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const channel = url.searchParams.get('ch') || 'live';
@@ -470,6 +528,37 @@ async function handleSyncUpload(request: Request, env: Env): Promise<Response> {
     return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, sha });
   }
 
+  if (target === 'graph.bin') {
+    const buf = await request.arrayBuffer();
+    if (buf.byteLength < 32) return jsonResponse({ error: 'invalid_pplg_size' }, 400);
+    const magic = new TextDecoder().decode(new Uint8Array(buf, 0, 4));
+    if (magic !== 'PPLG') return jsonResponse({ error: 'invalid_pplg_magic' }, 400);
+    await env.CORPUS_R2.put('head/graph.bin', buf, {
+      httpMetadata: { contentType: 'application/x-protobuf' },
+    });
+    return jsonResponse({ ok: true, file: 'graph.bin', bytes: buf.byteLength });
+  }
+
+  if (target === 'proofs/manifest.json') {
+    const text = await request.text();
+    JSON.parse(text);
+    await env.CORPUS_R2.put('proofs/manifest.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+    });
+    return jsonResponse({ ok: true, file: 'proofs/manifest.json', bytes: text.length });
+  }
+
+  if (target && /^proofs\/[a-zA-Z0-9_-]{1,64}\.ndjson\.gz$/.test(target)) {
+    const buf = await request.arrayBuffer();
+    if (buf.byteLength < 32 || buf.byteLength > 20 * 1024 * 1024) {
+      return jsonResponse({ error: 'invalid_proof_size' }, 400);
+    }
+    await env.CORPUS_R2.put(target, buf, {
+      httpMetadata: { contentType: 'application/gzip' },
+    });
+    return jsonResponse({ ok: true, file: target, bytes: buf.byteLength });
+  }
+
   if (target === 'meta.json') {
     const text = await request.text();
     const parsed = JSON.parse(text) as { schema?: string; head_sha?: string };
@@ -492,6 +581,19 @@ export default {
 
     if (pathname === '/physproof.bin') {
       return handleBinaryCorpus(request, env);
+    }
+
+    if (pathname === '/graph.bin') {
+      return handleGraphBinary(request, env);
+    }
+
+    if (pathname === '/proofs.json') {
+      return handleProofsManifest(request, env);
+    }
+
+    const proofMatch = pathname.match(/^\/proof-([a-zA-Z0-9_-]{1,64})\.ndjson\.gz$/);
+    if (proofMatch) {
+      return handleProofBlob(proofMatch[1], env);
     }
 
     if (pathname === '/favicon.ico') {

@@ -46,3 +46,36 @@ const br = zlib.brotliCompressSync(raw, {
   params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 },
 });
 console.log(`Built public/physproof.wasm: ${raw.length} B raw | ${br.length} B Brotli-11`);
+
+// Build lazy-loaded in-browser Lean 4 independent kernel (upstream nanoda_lib)
+const kernelManifest = path.join(root, 'crates', 'physproof-kernel', 'Cargo.toml');
+if (fs.existsSync(kernelManifest)) {
+  const kOutSrc = path.join(
+    root,
+    'crates',
+    'physproof-kernel',
+    'target',
+    'wasm32-unknown-unknown',
+    'release',
+    'physproof_kernel.wasm'
+  );
+  const kOutDst = path.join(root, 'public', 'kernel.wasm');
+  const kRes = spawnSync(
+    'cargo',
+    ['build', '--manifest-path', kernelManifest, '--target', 'wasm32-unknown-unknown', '--release'],
+    {
+      cwd: root,
+      stdio: 'inherit',
+      env: { ...process.env, RUSTFLAGS: '-C link-arg=-zstack-size=8388608' },
+    }
+  );
+  if (kRes.status !== 0) {
+    process.exit(kRes.status ?? 1);
+  }
+  fs.copyFileSync(kOutSrc, kOutDst);
+  const kRaw = fs.readFileSync(kOutDst);
+  const kBr = zlib.brotliCompressSync(kRaw, {
+    params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 },
+  });
+  console.log(`Built public/kernel.wasm: ${kRaw.length} B raw | ${kBr.length} B Brotli-11`);
+}

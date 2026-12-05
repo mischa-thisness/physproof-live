@@ -160,6 +160,8 @@ a:hover { color: var(--live); }
 }
 
 .btn:hover { color: var(--ink); border-color: var(--ink-2); }
+.btn-verify { border-color: var(--pure); color: var(--pure); letter-spacing: 0.05em; }
+.btn-verify:hover, .btn-verify[aria-pressed="true"] { background: #071913; border-color: var(--pure); color: var(--pure); }
 .btn-live { display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.06em; }
 .btn-live[aria-pressed="true"] { border-color: var(--live); color: var(--live); }
 
@@ -528,7 +530,115 @@ kbd {
 
 .watch-areas { display: none; }
 .noscript-box { padding: 16px; border-top: 1px solid var(--rule); }
-.index-pane[hidden], .controls[hidden], .hud[hidden], .tel-view[hidden] { display: none !important; }
+.index-pane[hidden], .controls[hidden], .hud[hidden], .tel-view[hidden], .graph-view[hidden], .kernel-drawer[hidden] { display: none !important; }
+
+/* Phase 3: WebGPU Dependency DAG Blueprinter */
+.graph-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #000;
+}
+.graph-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--rule-hi);
+  background: #030508;
+  flex-wrap: wrap;
+}
+.graph-ctrls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.graph-ctrls .btn[aria-pressed="true"] { border-color: var(--live); color: var(--live); background: var(--bg-row-active); }
+.graph-stage {
+  flex: 1 1 auto;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+}
+.graph-canvas,
+.graph-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.graph-overlay { pointer-events: none; }
+.graph-inspector {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: min(560px, calc(100% - 24px));
+  background: rgba(0, 0, 0, 0.92);
+  border: 1px solid var(--rule-hi);
+  padding: 8px 12px;
+  font-size: 11px;
+  z-index: 4;
+}
+.g-hint { color: var(--ink-2); }
+.g-mod-title { color: var(--ink); font-weight: 700; font-size: 12px; margin-bottom: 2px; word-break: break-all; }
+.g-mod-desc { color: var(--ink-2); margin-bottom: 4px; }
+.g-mod-meta { color: var(--live); margin-bottom: 6px; font-size: 11px; }
+.g-mod-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Phase 3: In-Browser Lean 4 Kernel Verifier Slide-Over Drawer */
+.kernel-drawer {
+  flex: 0 0 min(46vw, 580px);
+  border-left: 1px solid var(--pure);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #000;
+  z-index: 15;
+}
+.k-hdr-right { display: inline-flex; align-items: center; gap: 6px; }
+.kernel-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 12px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.k-intro { color: var(--ink-2); font-size: 11px; line-height: 1.45; }
+.k-list { display: flex; flex-direction: column; gap: 8px; }
+.k-card {
+  border: 1px solid var(--rule-hi);
+  padding: 8px 10px;
+  background: #04070a;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.k-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.k-card-decl { color: var(--ink); font-weight: 700; font-size: 12px; word-break: break-all; }
+.k-card-desc { color: var(--ink-2); font-size: 11px; }
+.k-card-act { margin-top: 4px; display: flex; gap: 8px; }
+.k-prog { border: 1px solid var(--live); padding: 8px 10px; color: var(--live); background: #030910; }
+.k-cert { border: 1px solid var(--rule-hi); padding: 8px 10px; background: #020507; }
+.k-banner { padding: 5px 8px; font-weight: 700; font-size: 11px; letter-spacing: 0.05em; margin-bottom: 8px; }
+.k-ok { border: 1px solid var(--pure); color: var(--pure); background: #04150e; }
+.k-err { border: 1px solid var(--ax); color: var(--ax); background: #190505; }
+.k-ty-lbl { margin-top: 8px; font-size: 10px; letter-spacing: 0.07em; color: var(--ink-3); }
+.k-ty-pre {
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  background: #000;
+  color: var(--ink);
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 180px;
+  overflow-y: auto;
+}
 
 /* Native Single-URL Telemetry Observatory View */
 .tel-view {

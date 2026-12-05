@@ -1,0 +1,109 @@
+// Dedicated Web Worker running the lazy-loaded upstream nanoda_lib (wasm32) Lean 4 Kernel.
+// Keeps the 240Hz OLED UI main thread at 0% load while typechecking real lean4export v3.1.0 proofs.
+
+let cachedWasmModule = null;
+
+async function getWasmModule() {
+  if (!cachedWasmModule) {
+    const res = await fetch('/kernel.wasm');
+    if (!res.ok) throw new Error(`Failed to fetch /kernel.wasm (HTTP ${res.status})`);
+    const bytes = await res.arrayBuffer();
+    cachedWasmModule = await WebAssembly.compile(bytes);
+  }
+  return cachedWasmModule;
+}
+
+async function gunzipBytes(gzBuf) {
+  if (typeof DecompressionStream === 'undefined') {
+    throw new Error('Browser lacks native DecompressionStream(gzip)');
+  }
+  const ds = new DecompressionStream('gzip');
+  const stream = new Blob([gzBuf]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+self.onmessage = async (ev) => {
+  const { id, url, targetDecl } = ev.data || {};
+  const tStart = performance.now();
+  try {
+    self.postMessage({ id, type: 'stage', stage: 'fetching_wasm_and_proof' });
+    const [mod, proofRes] = await Promise.all([getWasmModule(), fetch(url)]);
+    if (!proofRes.ok) throw new Error(`Failed to fetch proof ${url} (HTTP ${proofRes.status})`);
+    const gzBuf = await proofRes.arrayBuffer();
+    const tFetch = performance.now();
+
+    self.postMessage({
+      id,
+      type: 'stage',
+      stage: 'decompressing',
+      gzBytes: gzBuf.byteLength,
+      fetchMs: +(tFetch - tStart).toFixed(1),
+    });
+
+    const rawBytes = url.endsWith('.gz') ? await gunzipBytes(gzBuf) : new Uint8Array(gzBuf);
+    const tDecomp = performance.now();
+
+    self.postMessage({
+      id,
+      type: 'stage',
+      stage: 'typechecking',
+      rawBytes: rawBytes.byteLength,
+      decompressMs: +(tDecomp - tFetch).toFixed(1),
+    });
+
+    let lastTick = 0;
+    const instance = await WebAssembly.instantiate(mod, {
+      env: {
+        on_progress(checked, total) {
+          const now = performance.now();
+          if (checked === total || now - lastTick >= 40) {
+            lastTick = now;
+            self.postMessage({ id, type: 'progress', checked, total });
+          }
+        },
+      },
+    });
+
+    const { memory, alloc, dealloc, verify_ndjson } = instance.exports;
+    const targetBytes = new TextEncoder().encode(targetDecl || '');
+
+    const dataPtr = alloc(rawBytes.byteLength);
+    const tgtPtr = alloc(Math.max(1, targetBytes.byteLength));
+    new Uint8Array(memory.buffer, dataPtr, rawBytes.byteLength).set(rawBytes);
+    if (targetBytes.byteLength > 0) {
+      new Uint8Array(memory.buffer, tgtPtr, targetBytes.byteLength).set(targetBytes);
+    }
+
+    const tCheck0 = performance.now();
+    const packed = verify_ndjson(dataPtr, rawBytes.byteLength, tgtPtr, targetBytes.byteLength);
+    const tCheck1 = performance.now();
+
+    const outPtr = Number(packed >> 32n);
+    const outLen = Number(packed & 0xffffffffn);
+    const jsonBytes = new Uint8Array(memory.buffer, outPtr, outLen).slice();
+    dealloc(dataPtr, rawBytes.byteLength);
+    dealloc(tgtPtr, Math.max(1, targetBytes.byteLength));
+    dealloc(outPtr, outLen);
+
+    const report = JSON.parse(new TextDecoder('utf-8').decode(jsonBytes));
+    self.postMessage({
+      id,
+      type: 'done',
+      report,
+      timings: {
+        fetchMs: +(tFetch - tStart).toFixed(1),
+        decompressMs: +(tDecomp - tFetch).toFixed(1),
+        verifyMs: +(tCheck1 - tCheck0).toFixed(1),
+        totalMs: +(tCheck1 - tStart).toFixed(1),
+        gzBytes: gzBuf.byteLength,
+        rawBytes: rawBytes.byteLength,
+      },
+    });
+  } catch (err) {
+    self.postMessage({
+      id,
+      type: 'error',
+      error: String(err && err.message ? err.message : err),
+    });
+  }
+};

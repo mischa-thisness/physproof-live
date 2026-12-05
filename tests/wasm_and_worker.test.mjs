@@ -95,3 +95,62 @@ test('Math Unicode font shards exist and stay compact', () => {
   assert.ok(bmp > 5000 && bmp < 90000, `Unexpected BMP WOFF2 size: ${bmp}`);
   assert.ok(smp > 500 && smp < 25000, `Unexpected SMP WOFF2 size: ${smp}`);
 });
+
+test('PPLG graph binary matches meta.json module count and valid edge endpoints', () => {
+  const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
+  const gBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  const dv = new DataView(gBuf.buffer, gBuf.byteOffset, gBuf.byteLength);
+  assert.equal(new TextDecoder().decode(gBuf.subarray(0, 4)), 'PPLG');
+  const nodeCount = dv.getUint32(8, true);
+  const edgeCount = dv.getUint32(12, true);
+  const edgesOff = dv.getUint32(24, true);
+  assert.equal(nodeCount, meta.stats.total_modules);
+  assert.ok(edgeCount > 1000, `Expected >1000 internal import edges, got ${edgeCount}`);
+  for (let i = 0; i < Math.min(200, edgeCount); i++) {
+    const s = dv.getUint32(edgesOff + i * 8, true);
+    const d = dv.getUint32(edgesOff + i * 8 + 4, true);
+    assert.ok(s < nodeCount && d < nodeCount && s !== d);
+  }
+});
+
+test('In-browser Lean 4 kernel (nanoda_lib kernel.wasm) typechecks real NDJSON v3.1.0 theorem', async () => {
+  const kBytes = fs.readFileSync(path.join(ROOT, 'public', 'kernel.wasm'));
+  let ticks = 0;
+  const { instance } = await WebAssembly.instantiate(kBytes, {
+    env: { on_progress: () => { ticks += 1; } },
+  });
+  // Minimal valid Lean 4 export format v3.1.0 NDJSON proving `theorem id_prop : ∀ (p : Prop), p → p := fun p h => h`
+  const ndjson = [
+    '{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.36.0-rc2"}}}',
+    '{"in":1,"str":{"pre":0,"str":"id_prop"}}',
+    '{"in":2,"str":{"pre":0,"str":"p"}}',
+    '{"in":3,"str":{"pre":0,"str":"h"}}',
+    '{"ie":0,"sort":0}',
+    '{"ie":1,"bvar":0}',
+    '{"ie":2,"bvar":1}',
+    '{"ie":3,"forallE":{"name":3,"type":1,"body":2,"binderInfo":"default"}}',
+    '{"ie":4,"forallE":{"name":2,"type":0,"body":3,"binderInfo":"default"}}',
+    '{"ie":5,"lam":{"name":3,"type":1,"body":1,"binderInfo":"default"}}',
+    '{"ie":6,"lam":{"name":2,"type":0,"body":5,"binderInfo":"default"}}',
+    '{"thm":{"name":1,"levelParams":[],"type":4,"value":6}}',
+  ].join('\n');
+  const raw = Buffer.from(ndjson, 'utf8');
+  const tgt = Buffer.from('id_prop', 'utf8');
+  const pData = instance.exports.alloc(raw.length);
+  const pTgt = instance.exports.alloc(tgt.length);
+  new Uint8Array(instance.exports.memory.buffer, pData, raw.length).set(raw);
+  new Uint8Array(instance.exports.memory.buffer, pTgt, tgt.length).set(tgt);
+  const packed = instance.exports.verify_ndjson(pData, raw.length, pTgt, tgt.length);
+  const outPtr = Number(packed >> 32n);
+  const outLen = Number(packed & 0xffffffffn);
+  const report = JSON.parse(
+    Buffer.from(new Uint8Array(instance.exports.memory.buffer, outPtr, outLen)).toString('utf8')
+  );
+  assert.equal(report.ok, true, `Kernel rejected valid proof: ${report.error}`);
+  assert.equal(report.decls_checked, 1);
+  assert.equal(report.theorems, 1);
+  assert.equal(report.target_found, true);
+  assert.equal(report.target_is_proof, true);
+  assert.deepEqual(report.axioms, []);
+  assert.ok(ticks >= 1);
+});

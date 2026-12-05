@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-05
+
+### Added
+- **Lazy-Loaded In-Browser Lean 4 Kernel (`crates/physproof-kernel/`, `public/kernel.wasm`, `public/kernel_worker.js`, `public/kernel_ui.js`):** Compiled unmodified upstream Rust **`nanoda_lib v0.4.33`** to `wasm32-unknown-unknown` (`140.6 KB` Brotli-11, 8 MiB stack, running in a dedicated Web Worker with zero main-thread jank at 240Hz). Verifies real `lean4export v3.1.0` NDJSON proof closures exported from Google Colab into Cloudflare R2 (`/proofs.json`, `/proof-*.ndjson.gz`) directly on the visitor's CPU in `<200 ms` (`PhysProof.GridAreaLaw.exists_flip` 1,639 decls, `PhysProof.gapDetectorDirect_eq_hasGap` 1,875 decls, `PhysProof.kernel_simulable_by_bf` 2,116 decls) with exact declaration counts, proof-term AST size, pretty-printed kernel type signatures, and axiom closure verification.
+- **Lazy-Loaded WebGPU (`WGSL` + `enable subgroups;`, WebGL2 fallback) Visual Blueprinter (`public/graph.js`, `GET /graph.bin`):** Renders the `1,422`-module, `3,125`-edge `PPLG` import dependency DAG at 240Hz inside the single-URL `#graph` view, with WGSL compute force-relaxation (`subgroupAdd` when supported), click-to-isolate exact upstream/downstream transitive dependency cones, kernel-verifiable theorem badges, and live `LiveTraceRoom` thought-trace pulsing arcs.
+- **Expanded CI Verification Gate (`scripts/build_wasm.mjs`, `tests/wasm_and_worker.test.mjs`):** CI now compiles and mechanically verifies BOTH `public/physproof.wasm` and `public/kernel.wasm` (including end-to-end `nanoda_lib` typechecking of a real Lean 4 v3.1.0 NDJSON theorem) plus `public/data/graph.bin`.
+
 ## [0.4.1] - 2026-12-05
 
 ### Added

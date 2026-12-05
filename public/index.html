@@ -28,12 +28,16 @@
         <button id="copy-build" class="btn hide-md" type="button" title="Copy reproducible build command">
           <code id="build-cmd">lake exe cache get &amp;&amp; lake build</code>
         </button>
+        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify PhysProof Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
+          <span>VERIFY KERNEL</span>
+        </button>
         <div class="mode-group" role="tablist" aria-label="App view">
           <button id="tab-index" class="btn mode-btn active" type="button" role="tab" aria-selected="true" title="Module Index (1)">INDEX</button>
-          <button id="live-toggle" class="btn btn-live mode-btn" type="button" role="tab" aria-pressed="false" aria-selected="false" title="Live Thinking Trace &amp; Build Stream (2 / L)">
+          <button id="tab-graph" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="WebGPU 1,422-Module Dependency DAG &amp; Thought-Trace Blueprinter (2 / G)">GRAPH</button>
+          <button id="live-toggle" class="btn btn-live mode-btn" type="button" role="tab" aria-pressed="false" aria-selected="false" title="Live Thinking Trace &amp; Build Stream (3 / L)">
             <span class="dot" id="live-dot"></span><span id="live-label">LIVE</span>
           </button>
-          <button id="tab-telemetry" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Cloudflare Edge &amp; Live Browser/Viewport Telemetry (3 / T)">
+          <button id="tab-telemetry" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Cloudflare Edge, Browser &amp; Colab Build Telemetry (4 / T)">
             <span class="dot" id="tel-dot"></span><span>TELEMETRY</span>
           </button>
         </div>
@@ -121,6 +125,39 @@
       <div class="live-ftr">
         <span>wss://physproof.thisness.us/?ch=live · DO Hibernation</span>
         <span id="live-rate">0 ev/s</span>
+      </div>
+    </aside>
+
+    <!-- Lazy-Loaded WebGPU (WGSL + enable subgroups;, WebGL2 fallback) 240Hz Dependency DAG Blueprinter -->
+    <section id="graph-view" class="graph-view" hidden aria-label="WebGPU Dependency DAG Blueprinter">
+      <div class="graph-bar">
+        <span id="graph-status" class="pill pill-muted">INITIALIZING WEBGPU…</span>
+        <div class="graph-ctrls">
+          <button id="graph-relax" class="btn" type="button" aria-pressed="false">GPU FORCE RELAX</button>
+          <button id="graph-reset" class="btn" type="button">RESET VIEW</button>
+          <span class="pill"><span class="c-pure">●</span> pure · <span class="c-sorry">●</span> sorry · <span class="c-ax">●</span> axiom · <span class="c-live">●</span> live trace</span>
+        </div>
+      </div>
+      <div class="graph-stage">
+        <canvas id="graph-canvas" class="graph-canvas"></canvas>
+        <canvas id="graph-overlay" class="graph-overlay"></canvas>
+        <div id="graph-inspector" class="graph-inspector"></div>
+      </div>
+    </section>
+
+    <!-- Lazy-Loaded In-Browser Lean 4 Kernel Verifier Slide-Over Drawer (nanoda_lib Wasm Web Worker) -->
+    <aside id="kernel-drawer" class="kernel-drawer" hidden aria-label="In-Browser Lean 4 Kernel Verifier">
+      <div class="live-hdr">
+        <span class="live-title"><span class="dot online"></span> IN-BROWSER LEAN 4 KERNEL // nanoda_lib WASM</span>
+        <div class="k-hdr-right">
+          <span id="kernel-status" class="pill pill-muted">READY</span>
+          <button id="kernel-close" class="btn" type="button" aria-label="Close verifier">✕</button>
+        </div>
+      </div>
+      <div class="kernel-body">
+        <p class="k-intro">Independently typecheck exported <code>lean4export</code> v3.1.0 proof closures directly on your CPU via upstream Rust <code>nanoda_lib</code> compiled to WebAssembly (running in a dedicated Web Worker, 0 dropped frames at 240Hz).</p>
+        <div id="kernel-list" class="k-list"></div>
+        <div id="kernel-result" class="k-result"></div>
       </div>
     </aside>
 
@@ -248,7 +285,7 @@ LIMIT 50</pre>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> GitHub · <kbd>1</kbd> index · <kbd>2</kbd>/<kbd>L</kbd> live · <kbd>3</kbd>/<kbd>T</kbd> telemetry</span>
+    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Enter</kbd> GitHub · <kbd>1</kbd> index · <kbd>2</kbd>/<kbd>G</kbd> graph · <kbd>3</kbd>/<kbd>L</kbd> live · <kbd>4</kbd>/<kbd>T</kbd> telemetry · <kbd>V</kbd> verify kernel</span>
     <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
 
