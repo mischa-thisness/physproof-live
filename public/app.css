@@ -347,6 +347,7 @@ a:hover { color: var(--live); }
 
 /* Phase 2 Dual Parallel Live Trace Drawer (PhysProof Lean Source || Lean OS) */
 .live-pane {
+  order: 2;
   flex: 0 0 min(44vw, 560px);
   border-left: 1px solid var(--rule-hi);
   display: flex;
@@ -355,7 +356,7 @@ a:hover { color: var(--live); }
   background: var(--bg);
 }
 .live-pane.is-parallel {
-  flex: 0 0 min(58vw, 880px);
+  flex: 0 0 min(56vw, 840px);
 }
 .live-pane[hidden] { display: none; }
 
@@ -617,12 +618,14 @@ kbd {
 /* Phase 4: In-Browser RISC-V rv64gc Wasm Emulator & lean-os Cockpit */
 .riscv-view {
   flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   width: 100%;
   overflow: hidden;
   background: #000;
+  container-type: inline-size;
 }
 .rv-grid {
   flex: 1 1 auto;
@@ -718,6 +721,10 @@ kbd {
 .rv-rv { color: var(--ink-3); }
 .rv-rv.nz { color: var(--ink); font-weight: 600; }
 .rv-reg.changed .rv-rv { color: var(--live); }
+@container (max-width: 780px) {
+  .rv-grid { grid-template-columns: 1fr; overflow-y: auto; }
+  .rv-right { border-left: 0; border-top: 1px solid var(--rule-hi); }
+}
 @media (max-width: 960px) {
   .rv-grid { grid-template-columns: 1fr; overflow-y: auto; }
   .rv-right { border-left: 0; border-top: 1px solid var(--rule-hi); }
