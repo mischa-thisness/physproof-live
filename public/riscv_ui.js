@@ -261,9 +261,17 @@ function decodePmpEntry(idx, cfg, pmpAddrs) {
   return { idx, cfg, mode, perms, r, w, x, a, locked, wxSafe, mOnly, range, role, pmp };
 }
 
-export async function mountRiscvCockpit(rootEl) {
-  const isStage1Complete = (m) =>
-    Boolean(m && (m.stage ?? 0) >= 1 && m.roms?.isolation_superopt && m.roms?.isolation);
+export async function mountRiscvCockpit(rootEl, opts = {}) {
+  const onVerifyProof = typeof opts?.onVerifyProof === 'function' ? opts.onVerifyProof : null;
+  const isStage2Complete = (m) =>
+    Boolean(
+      m &&
+      (m.stage ?? 0) >= 2 &&
+      m.roms?.microkernel_superopt &&
+      m.roms?.microkernel &&
+      m.roms?.isolation_superopt &&
+      m.roms?.isolation
+    );
 
   const fetchManifest = async (bust) => {
     const qs = bust ? `?v=${encodeURIComponent(String(bust))}` : '';
@@ -276,13 +284,13 @@ export async function mountRiscvCockpit(rootEl) {
       }
     };
     const r2 = await fetchJson(`/lean-os.json${qs}`);
-    if (isStage1Complete(r2)) return r2;
+    if (isStage2Complete(r2)) return r2;
     const bundled = await fetchJson('/data/lean-os.json');
     if (
       bundled &&
       (!r2 ||
         (r2.stage ?? 0) < (bundled.stage ?? 0) ||
-        (!r2.roms?.isolation_superopt && bundled.roms?.isolation_superopt))
+        (!r2.roms?.microkernel_superopt && bundled.roms?.microkernel_superopt))
     ) {
       return bundled;
     }
@@ -314,6 +322,8 @@ export async function mountRiscvCockpit(rootEl) {
   const privBadge = rootEl.querySelector('#rv-priv-badge');
   const disasmSub = rootEl.querySelector('#rv-disasm-sub');
   const romBtns = {
+    microkernel_superopt: rootEl.querySelector('#rv-rom-mk-opt'),
+    microkernel: rootEl.querySelector('#rv-rom-mk-base'),
     isolation_superopt: rootEl.querySelector('#rv-rom-iso-opt'),
     isolation: rootEl.querySelector('#rv-rom-iso-base'),
     superopt: rootEl.querySelector('#rv-rom-opt'),
@@ -333,7 +343,14 @@ export async function mountRiscvCockpit(rootEl) {
   const superoptEl = rootEl.querySelector('#rv-superopt');
 
   function defaultRomKey() {
-    for (const k of ['isolation_superopt', 'isolation', 'superopt', 'baseline']) {
+    for (const k of [
+      'microkernel_superopt',
+      'microkernel',
+      'isolation_superopt',
+      'isolation',
+      'superopt',
+      'baseline',
+    ]) {
       if (manifest?.roms?.[k]) return k;
     }
     return 'superopt';
@@ -384,6 +401,8 @@ export async function mountRiscvCockpit(rootEl) {
 
   function syncRomButtons() {
     const labels = {
+      microkernel_superopt: 'MICROKERNEL OPT',
+      microkernel: 'MICROKERNEL BASE',
       isolation_superopt: 'ISOLATION OPT',
       isolation: 'ISOLATION BASE',
       superopt: 'SUPEROPT',
@@ -682,6 +701,16 @@ export async function mountRiscvCockpit(rootEl) {
       sorryB.textContent = `${th.sorrys ?? 0} sorry · ${axCount ? `${axCount} std ax` : '0 ax'}`;
       badges.append(pnpB, sorryB);
 
+      if (th.proof_key && onVerifyProof) {
+        const vBtn = document.createElement('button');
+        vBtn.type = 'button';
+        vBtn.className = 'btn btn-verify';
+        vBtn.textContent = 'VERIFY WASM';
+        vBtn.title = 'Independently typecheck this theorem in-browser via nanoda_lib Wasm';
+        vBtn.addEventListener('click', () => onVerifyProof(th.proof_key));
+        badges.appendChild(vBtn);
+      }
+
       top.append(nameEl, badges);
 
       const propEl = document.createElement('div');
@@ -698,13 +727,16 @@ export async function mountRiscvCockpit(rootEl) {
     const sFrag = document.createDocumentFragment();
     const hdr = document.createElement('div');
     hdr.className = 'rv-proof-banner';
+    const hasStage2 = Boolean(manifest?.roms?.microkernel_superopt || manifest?.roms?.microkernel);
     const hasStage1 = Boolean(manifest?.roms?.isolation_superopt || manifest?.roms?.isolation);
-    const uartSummary = hasStage1
-      ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}" & "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}"`
-      : `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}"`;
+    const uartSummary = hasStage2
+      ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}", "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}" & "${(manifest.roms?.microkernel_superopt?.expected_uart || 'SYS_OK').trim()}"`
+      : hasStage1
+        ? `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}" & "${(manifest.roms?.isolation_superopt?.expected_uart || 'PMP_OK').trim()}"`
+        : `QEMU virt "${(manifest.qemu_uart || 'OK').trim()}"`;
     hdr.textContent =
       `✓ ${manifest.repo} · Lean ${manifest.lean_version} · ${manifest.sorrys ?? 0} sorry · 0 custom axioms · ` +
-      (hasStage1 ? `P=NP-invariant locked-PMP isolation + ` : '') +
+      (hasStage2 ? `Stage-2 ECALL microkernel + Sv39 + multi-block ITS + ` : hasStage1 ? `P=NP-invariant locked-PMP isolation + ` : '') +
       `Charon+Aeneas Rust->Lean + bv_decide + ${uartSummary}`;
     sFrag.appendChild(hdr);
 
@@ -757,14 +789,17 @@ export async function mountRiscvCockpit(rootEl) {
     try {
       const fresh = await fetchManifest(bust);
       if (!fresh?.roms?.superopt || !fresh?.roms?.baseline) return false;
+      const hadStage2 = Boolean(manifest?.roms?.microkernel_superopt);
       const hadStage1 = Boolean(manifest?.roms?.isolation_superopt);
       manifest = fresh;
       syncRomButtons();
       renderTheoremsPanel();
       renderSuperoptPanel();
-      const targetKey = (!hadStage1 && fresh.roms.isolation_superopt)
-        ? 'isolation_superopt'
-        : activeRomKey;
+      const targetKey = (!hadStage2 && fresh.roms.microkernel_superopt)
+        ? 'microkernel_superopt'
+        : (!hadStage1 && fresh.roms.isolation_superopt)
+          ? 'isolation_superopt'
+          : activeRomKey;
       loadRom(targetKey);
       e.step(activeMaxSteps);
       render(true);

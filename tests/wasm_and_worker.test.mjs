@@ -453,3 +453,32 @@ test('riscv.wasm boots all 4 verified lean-os.json ROMs (Phase 1 + Stage 1 isola
     }
   }
 });
+
+test('PP-XXXX tags.json manifest has unique permanent IDs resolved to real PPL2 modules', async () => {
+  const tagsPath = path.join(ROOT, 'public', 'data', 'tags.json');
+  const tagsDoc = JSON.parse(fs.readFileSync(tagsPath, 'utf8'));
+  assert.equal(tagsDoc.schema, 'ppl-tags-v1');
+  assert.ok(Array.isArray(tagsDoc.tags) && tagsDoc.tags.length >= 50, `Expected >=50 tags, got ${tagsDoc.tags?.length}`);
+  assert.equal(tagsDoc.count, tagsDoc.tags.length);
+
+  const { dv, u8, modCount } = await loadWasmFixture();
+  const dec = new TextDecoder('utf-8');
+  const recBase = BIN_PTR + dv.getUint32(BIN_PTR + 44, true);
+  const strBase = BIN_PTR + dv.getUint32(BIN_PTR + 48, true);
+  const modSet = new Set();
+  for (let i = 0; i < modCount; i++) {
+    const r = recBase + i * 24;
+    const off = dv.getUint32(r, true);
+    const plen = dv.getUint16(r + 4, true);
+    modSet.add(dec.decode(u8.subarray(strBase + off, strBase + off + plen)));
+  }
+
+  const seenIds = new Set();
+  for (const t of tagsDoc.tags) {
+    assert.match(t.id, /^PP-\d{4}$/, `Invalid tag id: ${t.id}`);
+    assert.ok(!seenIds.has(t.id), `Duplicate tag id: ${t.id}`);
+    seenIds.add(t.id);
+    assert.ok(t.module && modSet.has(t.module), `Tag ${t.id} resolved to unknown module: ${t.module}`);
+    assert.ok(!t.module.endsWith('.TagRegistry'), `Tag ${t.id} should resolve to defining module, not TagRegistry`);
+  }
+});

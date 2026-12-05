@@ -11,6 +11,7 @@
  * - PUT /                     -> Constant-time Bearer-authenticated R2 publisher (`X-PhysProof-File`)
  * - GET /physproof.bin        -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
  * - GET /graph.bin            -> R2 live PPLG GPU-aligned dependency DAG binary
+ * - GET /tags.json            -> R2 permanent PP-XXXX pillar/landmark tags & literature citations
  * - GET /proofs.json          -> R2 manifest of lean4export v3.1.0 proof closures for nanoda_lib kernel.wasm
  * - GET /proof-<k>.ndjson.gz  -> R2 gzipped lean4export v3.1.0 proof closure blob
  * - GET /lean-os.json         -> R2 verified lean-os RV64GC ROMs & superoptimization trace manifest
@@ -273,6 +274,25 @@ async function handleGraphBinary(request: Request, env: Env): Promise<Response> 
   headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
   headers.set('X-Corpus-Source', 'assets');
   return new Response(assetRes.body, { status: assetRes.status, headers });
+}
+
+async function handleTagsManifest(request: Request, env: Env): Promise<Response> {
+  try {
+    const obj = await env.CORPUS_R2.get('head/tags.json');
+    if (obj) {
+      return new Response(obj.body, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          ETag: obj.httpEtag,
+          'X-Corpus-Source': 'r2',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+  } catch (_) {}
+  return env.ASSETS.fetch(new Request(new URL('/data/tags.json', request.url)));
 }
 
 async function handleProofsManifest(request: Request, env: Env): Promise<Response> {
@@ -644,6 +664,18 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'riscv/lean-os.json', bytes: text.length });
   }
 
+  if (target === 'tags.json') {
+    const text = await request.text();
+    const parsed = JSON.parse(text) as { schema?: string; count?: number };
+    if (parsed.schema !== 'ppl-tags-v1') {
+      return jsonResponse({ error: 'invalid_tags_schema' }, 400);
+    }
+    await env.CORPUS_R2.put('head/tags.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+    });
+    return jsonResponse({ ok: true, file: 'tags.json', count: parsed.count ?? 0, bytes: text.length });
+  }
+
   if (target === 'meta.json') {
     const text = await request.text();
     const parsed = JSON.parse(text) as { schema?: string; head_sha?: string };
@@ -670,6 +702,10 @@ export default {
 
     if (pathname === '/graph.bin') {
       return handleGraphBinary(request, env);
+    }
+
+    if (pathname === '/tags.json') {
+      return handleTagsManifest(request, env);
     }
 
     if (pathname === '/proofs.json') {

@@ -20,6 +20,129 @@ import time
 from collections import Counter
 from pathlib import Path
 
+DECL_NAME_RE = re.compile(
+    r"^\s*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|class|inductive|opaque)\s+([A-Za-z_][A-Za-z0-9_.']*)",
+    re.MULTILINE,
+)
+NS_OPEN_RE = re.compile(r"^\s*namespace\s+([A-Za-z0-9_.]+)", re.MULTILINE)
+NS_END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_.]+))?\s*$", re.MULTILINE)
+TAG_RE = re.compile(r'^\s*add_to_phys_tag\s+"([^"]+)"\s+"([^"]+)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
+TIER_RE = re.compile(r'^\s*add_to_phys_tier\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
+LIT_REF_RE = re.compile(r'^\s*add_to_lit_ref\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+"([^"]*)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
+
+
+def ref_url(kind: str, ref_id: str) -> str:
+    k = kind.upper()
+    if k == "WIKIDATA":
+        return f"https://www.wikidata.org/wiki/{ref_id}"
+    if k == "DOI":
+        return f"https://doi.org/{ref_id}"
+    if k == "ARXIV":
+        return f"https://arxiv.org/abs/{ref_id}"
+    if k == "DLMF":
+        return f"https://dlmf.nist.gov/{ref_id}"
+    if k == "STACKS":
+        return f"https://stacks.math.columbia.edu/tag/{ref_id}"
+    return ""
+
+
+def index_file_decls(code: str, mod_name: str, full_map: dict[str, str], short_map: dict[str, list[str]]) -> None:
+    if mod_name.endswith(".TagRegistry"):
+        return
+    ns_stack: list[list[str]] = []
+    for line in code.splitlines():
+        m_ns = NS_OPEN_RE.match(line)
+        if m_ns:
+            ns_stack.append(m_ns.group(1).split("."))
+            continue
+        m_end = NS_END_RE.match(line)
+        if m_end and ns_stack:
+            end_name = m_end.group(1)
+            if not end_name:
+                ns_stack.pop()
+            else:
+                parts = end_name.split(".")
+                cur = ns_stack[-1]
+                if cur == parts or cur[-len(parts):] == parts:
+                    ns_stack.pop()
+            continue
+        m_decl = DECL_NAME_RE.match(line)
+        if m_decl:
+            raw_name = m_decl.group(1)
+            prefix = ".".join(seg for frame in ns_stack for seg in frame)
+            fqn = f"{prefix}.{raw_name}" if prefix and not raw_name.startswith("_root_.") else raw_name.removeprefix("_root_.")
+            full_map.setdefault(fqn, mod_name)
+            leaf = fqn.rsplit(".", 1)[-1]
+            short_map.setdefault(leaf, []).append(mod_name)
+
+
+def extract_tags(repo: Path, head_sha: str, full_map: dict[str, str], short_map: dict[str, list[str]], known_mods: set[str]) -> dict:
+    reg_path = repo / "PhysProof" / "Validation" / "TagRegistry.lean"
+    if not reg_path.is_file():
+        return {"schema": "ppl-tags-v1", "head_sha": head_sha, "count": 0, "tags": []}
+    code = strip_lean_comments_and_strings(reg_path.read_text(encoding="utf-8", errors="replace"))
+    # Keep string literals intact for tag/ref extraction while stripping comments
+    raw_src = reg_path.read_text(encoding="utf-8", errors="replace")
+    # Strip only comments (line -- and block /- ... -/)
+    no_comments = re.sub(r"/-.*?-/", "", raw_src, flags=re.DOTALL)
+    no_comments = re.sub(r"--[^\n]*", "", no_comments)
+
+    tiers: dict[str, tuple[str, str]] = {}
+    for m in TIER_RE.finditer(no_comments):
+        tiers[m.group(3)] = (m.group(1), m.group(2))
+
+    refs_by_decl: dict[str, list[dict[str, str]]] = {}
+    for m in LIT_REF_RE.finditer(no_comments):
+        kind, rid, note, decl = m.group(1), m.group(2), m.group(3), m.group(4)
+        entry: dict[str, str] = {"kind": kind, "id": rid, "note": note}
+        u = ref_url(kind, rid)
+        if u:
+            entry["url"] = u
+        refs_by_decl.setdefault(decl, []).append(entry)
+
+    def resolve_decl_module(decl: str) -> str:
+        if decl in full_map:
+            return full_map[decl]
+        # Suffix match on fully-qualified names
+        for k, v in full_map.items():
+            if k.endswith("." + decl) or decl.endswith("." + k):
+                return v
+        leaf = decl.rsplit(".", 1)[-1]
+        cands = short_map.get(leaf, [])
+        if len(cands) == 1:
+            return cands[0]
+        if len(cands) > 1:
+            # Prefer module whose path shares tokens with decl namespace
+            decl_toks = set(t.lower() for t in decl.split(".")[:-1])
+            best = max(cands, key=lambda m: sum(1 for t in m.split(".") if t.lower() in decl_toks))
+            return best
+        return "PhysProof.Validation.TagRegistry" if "PhysProof.Validation.TagRegistry" in known_mods else ""
+
+    tags = []
+    for m in TAG_RE.finditer(no_comments):
+        tid, label, decl = m.group(1), m.group(2), m.group(3)
+        tier, group = tiers.get(decl, ("kernel_pure", "general"))
+        mod = resolve_decl_module(decl)
+        tags.append(
+            {
+                "id": tid,
+                "label": label,
+                "decl": decl,
+                "module": mod,
+                "tier": tier,
+                "group": group,
+                "refs": refs_by_decl.get(decl, []),
+            }
+        )
+    return {
+        "schema": "ppl-tags-v1",
+        "head_sha": head_sha,
+        "count": len(tags),
+        "tags": tags,
+    }
+
+
 DECL_RE = re.compile(
     r"^\s*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
     r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque)\b",
@@ -183,6 +306,8 @@ def main() -> None:
     modules = []
     mod_imports: dict[str, list[str]] = {}
     non_ascii: Counter[str] = Counter()
+    decl_full_map: dict[str, str] = {}
+    decl_short_map: dict[str, list[str]] = {}
 
     for p, rel, mod_name, vendored in lean_files:
         src = p.read_text(encoding="utf-8", errors="replace")
@@ -192,6 +317,8 @@ def main() -> None:
         loc = src.count("\n") + (1 if src and not src.endswith("\n") else 0)
         desc = extract_description(src)
         code = strip_lean_comments_and_strings(src)
+        if not vendored:
+            index_file_decls(code, mod_name, decl_full_map, decl_short_map)
         decls = len(DECL_RE.findall(code))
         sorrys = len(SORRY_WORD_RE.findall(code))
         axioms = len(AXIOM_RE.findall(code))
@@ -429,6 +556,11 @@ def main() -> None:
         json.dumps(meta, separators=(",", ":"), ensure_ascii=False), encoding="utf-8"
     )
 
+    tags_payload = extract_tags(repo, head_sha, decl_full_map, decl_short_map, set(known.keys()))
+    (out_dir / "tags.json").write_text(
+        json.dumps(tags_payload, separators=(",", ":"), ensure_ascii=False), encoding="utf-8"
+    )
+
     if args.write_unicode_list:
         u_path = Path(args.write_unicode_list)
         u_path.parent.mkdir(parents=True, exist_ok=True)
@@ -451,7 +583,8 @@ def main() -> None:
         f"Extracted {len(modules)} modules ({total_loc:,} LOC, {total_decls:,} decls, "
         f"{pure_count}/{proj_count} pure [{meta['stats']['pure_pct']}%]) -> "
         f"physproof.bin ({len(bin_blob):,} B, sha256:{bin_sha256[:12]}), "
-        f"graph.bin ({len(graph_blob):,} B, {len(edges):,} edges) in {dt:.2f}s"
+        f"graph.bin ({len(graph_blob):,} B, {len(edges):,} edges), "
+        f"tags.json ({tags_payload['count']} PP-XXXX tags) in {dt:.2f}s"
     )
 
 

@@ -81,5 +81,6 @@ jobs:
             SHA=$(python -c "import json; print(json.load(open('_fresh/meta.json'))['head_sha'])")
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: physproof.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/physproof.bin "$SYNC_URL/"
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: graph.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/graph.bin "$SYNC_URL/"
+            curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: tags.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/tags.json "$SYNC_URL/"
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: meta.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/meta.json "$SYNC_URL/"
           fi

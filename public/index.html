@@ -180,20 +180,88 @@
       </div>
     </aside>
 
-    <!-- Lazy-Loaded WebGPU (WGSL + enable subgroups;, WebGL2 fallback) 240Hz Dependency DAG Blueprinter -->
-    <section id="graph-view" class="graph-view" hidden aria-label="WebGPU Dependency DAG Blueprinter">
-      <div class="graph-bar">
-        <span id="graph-status" class="pill pill-muted">INITIALIZING WEBGPU…</span>
-        <div class="graph-ctrls">
-          <button id="graph-relax" class="btn" type="button" aria-pressed="false">GPU FORCE RELAX</button>
-          <button id="graph-reset" class="btn" type="button">RESET VIEW</button>
-          <span class="pill"><span class="c-pure">●</span> pure · <span class="c-sorry">●</span> sorry · <span class="c-ax">●</span> axiom · <span class="c-live">●</span> live trace</span>
+    <!-- Lazy-Loaded WebGPU (WGSL + enable subgroups;, WebGL2/2D fallback) 240Hz Live Proof Observatory -->
+    <section id="graph-view" class="graph-view" hidden aria-label="WebGPU Live Proof Observatory">
+      <div class="graph-bar" id="graph-bar">
+        <div class="graph-bar-primary">
+          <div class="g-search-wrap">
+            <label class="sr-only" for="graph-search">Jump to module or PP-XXXX tag</label>
+            <input id="graph-search" class="g-search" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to module or PP-XXXX…" />
+            <span id="graph-search-cnt" class="g-search-cnt" aria-live="polite"></span>
+          </div>
+          <div id="graph-layout-group" class="flag-group g-seg" role="group" aria-label="Graph layout">
+            <button class="fbtn active" data-layout="radial" type="button" title="Domain sector radial blueprint">RADIAL</button>
+            <button class="fbtn" data-layout="layers" type="button" title="Topological proof depth stratification">LAYERS</button>
+            <button class="fbtn" data-layout="debt" type="button" title="Sorry &amp; axiom blast-radius gravity well">DEBT</button>
+          </div>
+          <div id="graph-lens-group" class="flag-group g-seg" role="group" aria-label="Color lens">
+            <button class="fbtn active" data-lens="status" type="button" title="Local epistemic status">STATUS</button>
+            <button class="fbtn" data-lens="blast" type="button" title="Transitive purity &amp; sorry/axiom blast radius">BLAST</button>
+            <button class="fbtn" data-lens="heat" type="button" title="Live trace activity &amp; Colab compile heat">HEAT</button>
+          </div>
+          <button id="graph-more-toggle" class="btn g-more-btn" type="button" aria-expanded="false" title="More graph controls">CTRLS</button>
+        </div>
+        <div class="graph-ctrls" id="graph-ctrls">
+          <button id="graph-follow" class="btn" type="button" aria-pressed="false" title="Auto-glide camera along live &amp; replayed trace events (F)">FOLLOW</button>
+          <button id="graph-relax" class="btn" type="button" aria-pressed="false" title="GPU compute force relaxation">RELAX</button>
+          <button id="graph-reset" class="btn" type="button" title="Reset camera &amp; cone">RESET</button>
+          <span id="graph-status" class="pill pill-muted">INITIALIZING WEBGPU…</span>
         </div>
       </div>
-      <div class="graph-stage">
+
+      <div class="graph-stage" id="graph-stage">
         <canvas id="graph-canvas" class="graph-canvas"></canvas>
         <canvas id="graph-overlay" class="graph-overlay"></canvas>
+
+        <!-- Live Corner Telemetry Mini-HUD -->
+        <aside id="graph-hud" class="graph-hud" aria-label="Live Proof Observatory Telemetry">
+          <div class="ghud-row">
+            <span class="ghud-k"><span class="dot" id="ghud-dot"></span> STREAM</span>
+            <span class="ghud-v" id="ghud-stream">STANDBY</span>
+          </div>
+          <div class="ghud-row ghud-detail">
+            <span class="ghud-k">TRANSITIVE PURE</span>
+            <span class="ghud-v c-pure" id="ghud-pure">—</span>
+          </div>
+          <div class="ghud-row ghud-detail">
+            <span class="ghud-k">DEBT BLAST</span>
+            <span class="ghud-v c-sorry" id="ghud-blast">—</span>
+          </div>
+          <div class="ghud-row ghud-detail">
+            <span class="ghud-k">PILLARS / KERNEL</span>
+            <span class="ghud-v c-pillar" id="ghud-pillars">—</span>
+          </div>
+          <div class="ghud-legend ghud-detail" id="ghud-legend">
+            <span><span class="c-pure">●</span> pure</span>
+            <span><span class="c-sorry">●</span> sorry</span>
+            <span><span class="c-ax">●</span> axiom</span>
+            <span><span class="c-live">●</span> live</span>
+            <span><span class="c-pillar">◆</span> PP-XXXX</span>
+          </div>
+        </aside>
+
+        <!-- Floating Anchored Live Trace Callout -->
+        <div id="graph-callout" class="graph-callout" hidden role="status" aria-live="polite">
+          <div class="gcall-hdr">
+            <span id="gcall-tag" class="gcall-tag">LIVE</span>
+            <span id="gcall-meta" class="gcall-meta"></span>
+            <button id="gcall-close" class="gcall-x" type="button" aria-label="Dismiss callout">✕</button>
+          </div>
+          <div id="gcall-mod" class="gcall-mod"></div>
+          <div id="gcall-txt" class="gcall-txt"></div>
+        </div>
+
+        <!-- Bottom-Left Rich Node Dossier / Mobile Bottom Sheet -->
         <div id="graph-inspector" class="graph-inspector"></div>
+
+        <!-- Bottom Docked Live & Standby Replay Scrubber -->
+        <div id="graph-scrubber" class="graph-scrubber" aria-label="Live Trace and Colab Build Replay">
+          <button id="gscrub-play" class="btn gscrub-btn" type="button" aria-pressed="false" title="Play / Pause trace replay (Space)">▶ PLAY</button>
+          <button id="gscrub-speed" class="btn gscrub-btn" type="button" title="Replay speed">2×</button>
+          <input id="gscrub-range" class="gscrub-range" type="range" min="0" max="0" value="0" aria-label="Scrub trace timeline" />
+          <span id="gscrub-info" class="gscrub-info">CONNECTING LIVE TRACE…</span>
+          <button id="gscrub-live" class="btn btn-live gscrub-btn" type="button" title="Jump to live head">LIVE</button>
+        </div>
       </div>
     </section>
 
@@ -218,7 +286,9 @@
       <div class="graph-bar">
         <div class="graph-ctrls">
           <div class="flag-group rv-rom-group" role="group" aria-label="Verified ROM selection">
-            <button id="rv-rom-iso-opt" class="fbtn active" type="button" hidden>ISOLATION OPT</button>
+            <button id="rv-rom-mk-opt" class="fbtn active" type="button" hidden>MICROKERNEL OPT</button>
+            <button id="rv-rom-mk-base" class="fbtn" type="button" hidden>MICROKERNEL BASE</button>
+            <button id="rv-rom-iso-opt" class="fbtn" type="button" hidden>ISOLATION OPT</button>
             <button id="rv-rom-iso-base" class="fbtn" type="button" hidden>ISOLATION BASE</button>
             <button id="rv-rom-opt" class="fbtn" type="button">SUPEROPT (48 B · 11 cyc)</button>
             <button id="rv-rom-base" class="fbtn" type="button">BASELINE (68 B · 16 cyc)</button>

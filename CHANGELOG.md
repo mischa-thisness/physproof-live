@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-05
+
+### Added
+- **Live Proof Observatory (`#graph` High-Intensity Telemetry Cinema, `public/graph.js`, `public/index.html`, `public/app.css`, `public/app.js`):**
+  - **3 Smoothly Morphing GPU Layouts (`RADIAL` | `LAYERS` | `DEBT`):** Labeled domain-sector radial blueprint, left-to-right topological proof-depth stratification by domain swimlane (`L0` foundations → targets), and sorry/axiom blast-radius gravity well (root culprits sized by downstream impact at center, transitively tainted shells in mid-orbit, 100% transitive-pure halo on the outer ring).
+  - **3 Analytical Color Lenses (`STATUS` | `BLAST` | `HEAT`):** Local epistemic status, exact O(V+E) transitive sorry/axiom contamination & blast radius, and live trace + Colab compile heatmap.
+  - **WebGPU Curved Bundled Edges, Compute Flow Particles & Topological Ripples:** Quadratic Bezier bundled edges, 768 WGSL compute directional flow particles (upstream cyan → selected → downstream emerald, blast-radius amber, ambient `PP-XXXX` pillar flow), persistent decaying thermal trails, live trace comets, and cascading hop-by-hop shockwave ripples on live `LEAN` events (with full WebGL2/2D fallback parity).
+  - **Full Bi-Directional `LIVE` ↔ `#graph` Coupling & Standby Replay Scrubber:** `#graph` now auto-subscribes to `LiveTraceRoom` (`room=main`), auto-paints the last 200 events + Colab build hotspots on Standby, anchors a live floating callout card on the active node, supports opt-in `FOLLOW` camera autopilot (`F`), flies directly to modules clicked in `#live-feed`, surfaces recent traces + Colab profiler metrics inside the node dossier, and adds a docked `PLAY`/`PAUSE`/`1×–8×`/scrub timeline bar (`Space`).
+  - **3-Tier Semantic Zoom, In-Graph Search & Adaptive Mobile Chrome:** Collision-culled domain/pillar/module labels, instant module & `PP-XXXX` fly-to search (`/` / `Ctrl+F`), top-right telemetry mini-HUD, and canvas-first mobile chrome with collapsible controls and a dismissible `<=44%` node dossier bottom sheet.
+- **Lazy `PP-XXXX` Pillar & Citation Pipeline (`scripts/extract_physproof.py`, `src/worker.ts`, `wrangler.jsonc`, `.github/workflows/ci.yml`, `public/data/tags.json`, `tests/wasm_and_worker.test.mjs`):** Deterministically extracts all 51 permanent `PP-XXXX` tags, `kernel_pure`/`frontier` tiers, and clickable `DOI`/`WIKIDATA`/`ARXIV`/`DLMF`/`STACKS` citations from `TagRegistry.lean` into lazy-loaded `GET /tags.json` (`15.6 KB` raw, zero impact on `<20 ms` cold boot) with automatic R2 sync on `PhysProof` push and a new `10/10` unit test gate.
+
 ## [0.7.0] - 2026-12-05
 
 ### Added

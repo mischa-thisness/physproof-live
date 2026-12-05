@@ -413,8 +413,13 @@ function renderTraceEventNode(ev, room) {
         switchView('riscv');
       });
     } else {
-      mod.title = 'Jump to module in index';
+      mod.title = 'Jump to module (flies camera in Graph, filters in Index)';
       mod.addEventListener('click', () => {
+        if (currentMode === 'graph' && graphController) {
+          if (isCompactViewport() && !livePaneEl.hidden) toggleLive(false);
+          graphController.flyToModule(ev.module, { select: true, targetZoom: 2.5 });
+          return;
+        }
         switchView('index');
         qInput.value = ev.module;
         runSearch(true);
@@ -587,6 +592,7 @@ function createLiveRoomChannel(room, opts) {
       if (msg.build && opts.onBuild) opts.onBuild(msg.build);
       if (msg.type === 'reset') {
         queueEvents(msg.events || [], true);
+        if (opts.onEvents) opts.onEvents(msg.events || [], 'reset');
       } else if (msg.type === 'hello') {
         if (msg.events?.length) {
           queueEvents(msg.events, false);
@@ -647,16 +653,28 @@ const leanOsRigEls = {
   spark: loRigSparkEl,
 };
 
+const recentMainTraceEvents = [];
+
 const mainLiveRoom = createLiveRoomChannel('main', {
   feedEl: liveFeedEl,
   dotEl: paneDotMainEl,
   statusEl: liveStatusMainEl,
   rateEl: liveRateMainEl,
   emptyMsg: 'Connected to PhysProof Lean Source room (wss://physproof.thisness.us/?ch=live&room=main).',
-  onBuild: (b) => renderBuildTelemetry(b),
-  onEvents: (events) => {
-    if (graphController) {
-      for (const e of events) if (e.module) graphController.pulseModule(e.module);
+  onBuild: (b) => {
+    renderBuildTelemetry(b);
+    if (graphController?.ingestBuildSnapshot) graphController.ingestBuildSnapshot(b);
+  },
+  onEvents: (events, kind) => {
+    if (kind === 'reset') recentMainTraceEvents.length = 0;
+    if (Array.isArray(events)) {
+      for (const e of events) {
+        if (e && e.module) recentMainTraceEvents.push(e);
+      }
+      while (recentMainTraceEvents.length > 250) recentMainTraceEvents.shift();
+    }
+    if (graphController?.ingestTraceEvents) {
+      graphController.ingestTraceEvents(events, kind, mainLiveRoom.ch.session);
     }
   },
 });
@@ -702,6 +720,9 @@ function syncCombinedLiveChrome() {
   if (riscvDotEl) riscvDotEl.className = loOn ? 'dot streaming' : 'dot online';
   if (rvLiveDotEl) rvLiveDotEl.className = loOn ? 'dot streaming' : anyOn ? 'dot online' : 'dot';
   if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE ●' : 'LIVE FEED';
+  if (graphController?.updateStreamSession && mainLiveRoom.ch.session) {
+    graphController.updateStreamSession(mainLiveRoom.ch.session);
+  }
 }
 
 function updateLiveHeader(mainSession, leanOsSession) {
@@ -712,7 +733,7 @@ function updateLiveHeader(mainSession, leanOsSession) {
 
 function syncLiveConnections() {
   const drawerOpen = !livePaneEl.hidden;
-  const wantMain = drawerOpen && (liveMode === 'parallel' || liveMode === 'main');
+  const wantMain = currentMode === 'graph' || (drawerOpen && (liveMode === 'parallel' || liveMode === 'main'));
   const wantLeanOs =
     currentMode === 'riscv' || (drawerOpen && (liveMode === 'parallel' || liveMode === 'lean-os'));
 
@@ -1293,7 +1314,10 @@ async function ensureKernelDrawer(openState, autoProof = null) {
   const mf = await kernelVerifier.loadManifest();
   proofMap = new Map((mf.proofs || []).map((p) => [p.module, p]));
   if (autoProof) {
-    kernelVerifier.verifyProof(autoProof);
+    const target = typeof autoProof === 'string'
+      ? (mf.proofs || []).find((p) => p.key === autoProof || p.decl === autoProof)
+      : autoProof;
+    if (target) kernelVerifier.verifyProof(target);
   }
 }
 
@@ -1318,9 +1342,21 @@ async function ensureGraphMounted() {
       meta,
       proofMap,
       onVerifyModule: (proof) => ensureKernelDrawer(true, proof),
+      onOpenInIndex: (modPath) => {
+        switchView('index');
+        qInput.value = modPath;
+        runSearch(true);
+      },
+      onOpenLiveFeed: () => toggleLive(true, 'main'),
     });
+    if (mainLiveRoom.ch.session) {
+      graphController.updateStreamSession(mainLiveRoom.ch.session);
+    }
     if (latestBuild?.modules) {
-      for (const m of latestBuild.modules) if (m.module) graphController.pulseModule(m.module);
+      graphController.ingestBuildSnapshot(latestBuild);
+    }
+    if (recentMainTraceEvents.length) {
+      graphController.ingestTraceEvents(recentMainTraceEvents, 'hello', mainLiveRoom.ch.session);
     }
   } catch (err) {
     graphStatusEl.textContent = `GRAPH ERR: ${err.message || err}`;
@@ -1334,7 +1370,9 @@ async function ensureRiscvMounted() {
   riscvLoading = true;
   try {
     const { mountRiscvCockpit } = await import('/riscv_ui.js');
-    riscvController = await mountRiscvCockpit(riscvViewEl);
+    riscvController = await mountRiscvCockpit(riscvViewEl, {
+      onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+    });
   } catch (err) {
     const st = el('rv-status');
     if (st) st.textContent = `RISC-V ERR: ${err.message || err}`;
@@ -1508,9 +1546,14 @@ function wireEvents() {
   });
 
   window.addEventListener('keydown', (e) => {
-    const inInput = document.activeElement === qInput;
+    const activeTag = document.activeElement?.tagName;
+    const inInput = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
       e.preventDefault();
+      if (currentMode === 'graph' && graphController?.focusSearch) {
+        graphController.focusSearch();
+        return;
+      }
       if (currentMode !== 'index') switchView('index');
       qInput.focus();
       qInput.select();
@@ -1518,16 +1561,33 @@ function wireEvents() {
     }
     if (!inInput && e.key === '/') {
       e.preventDefault();
+      if (currentMode === 'graph' && graphController?.focusSearch) {
+        graphController.focusSearch();
+        return;
+      }
       if (currentMode !== 'index') switchView('index');
       qInput.focus();
       return;
     }
+    if (currentMode === 'graph' && !inInput) {
+      if (e.key === ' ') {
+        e.preventDefault();
+        graphController?.togglePlay();
+        return;
+      }
+      if (e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        el('graph-follow')?.click();
+        return;
+      }
+    }
     if (e.key === 'Escape') {
-      if (inInput && qInput.value) {
+      if (document.activeElement === qInput && qInput.value) {
         qInput.value = '';
         runSearch(true);
       } else if (inInput) {
-        viewportEl.focus();
+        document.activeElement?.blur?.();
+        if (currentMode === 'index') viewportEl.focus();
       } else if (!kernelDrawerEl.hidden) {
         ensureKernelDrawer(false);
       } else if (currentMode !== 'index') {
