@@ -156,6 +156,8 @@ const inspSidEl = el('insp-sid');
 const evStreamEl = el('ev-stream');
 const evCountEl = el('ev-count');
 const telSearchEl = el('tel-search');
+const telJumpLiveBtn = el('tel-jump-live');
+const telJumpOldestBtn = el('tel-jump-oldest');
 const telSinceEl = el('tel-since');
 const selfVpEl = el('self-vp');
 const telWsStateEl = el('tel-ws-state');
@@ -1000,7 +1002,7 @@ async function openModuleDossier(modId) {
       frag.appendChild(cBox);
     }
 
-    // Recent Live Traces on this module
+    // Recent Live Traces on this module (newest at top)
     const tr = liveTracesByMod.get(m.path);
     if (tr?.length) {
       const sec = document.createElement('div');
@@ -1012,6 +1014,7 @@ async function openModuleDossier(modId) {
       for (const ev of tr.slice(-4).reverse()) {
         const r = document.createElement('div');
         r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
+        if (ev.seq > 0) applyFreshGlow(r, mainTraceFreshAt, ev.seq, 'ev-fresh');
         const st = document.createElement('strong');
         st.textContent = `${(ev.kind || 'status').toUpperCase()} #${ev.seq || 0} `;
         r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
@@ -1232,7 +1235,8 @@ function renderCompactRigStrip(build, els, defaultBadge) {
         { vals: samples.map((x) => x.cpu_pct), color: '#38bdf8' },
         { vals: ramPct, color: '#34d399' },
       ],
-      100
+      100,
+      isRunning
     );
   }
 }
@@ -1255,6 +1259,60 @@ async function ensureSparkWasm() {
   return sharedSparkWasm;
 }
 
+const FRESH_GLOW_MS = 4200;
+const mainTraceFreshAt = new Map();
+
+function applyFreshGlow(node, freshMap, key, cls = 'ev-fresh') {
+  if (!freshMap || key == null) return false;
+  const bornAt = freshMap.get(key);
+  if (bornAt === undefined) return false;
+  const age = performance.now() - bornAt;
+  if (age < FRESH_GLOW_MS) {
+    node.classList.add(cls);
+    node.style.setProperty('--fresh-delay', `-${Math.max(0, Math.round(age))}ms`);
+    const onEnd = (e) => {
+      if (e.animationName === 'live-glow-dissolve' || e.animationName === 'live-row-dissolve') {
+        node.classList.remove(cls);
+        node.style.removeProperty('--fresh-delay');
+        freshMap.delete(key);
+        node.removeEventListener('animationend', onEnd);
+      }
+    };
+    node.addEventListener('animationend', onEnd);
+    return true;
+  }
+  freshMap.delete(key);
+  return false;
+}
+
+function stampFreshBatch(freshMap, evList, keyFn, isInitial = false) {
+  if (!evList || !evList.length) return;
+  const now = performance.now();
+  const sorted = [...evList].sort((a, b) => (Number(a.seq) || 0) - (Number(b.seq) || 0));
+  if (isInitial) {
+    const wallNow = Date.now();
+    const recent = sorted.filter((e) => e.ts && wallNow - e.ts < 15000).slice(-3);
+    if (recent.length) {
+      for (let i = 0; i < recent.length; i++) {
+        const k = keyFn(recent[i]);
+        if (k != null) freshMap.set(k, now - (recent.length - 1 - i) * 160);
+      }
+    } else {
+      const head = sorted[sorted.length - 1];
+      const k = keyFn(head);
+      if (k != null) freshMap.set(k, now - 700);
+    }
+    return;
+  }
+  const n = sorted.length;
+  for (let i = 0; i < n; i++) {
+    const k = keyFn(sorted[i]);
+    if (k == null) continue;
+    const stagger = Math.min(480, (n - 1 - i) * 130);
+    freshMap.set(k, now - stagger);
+  }
+}
+
 const LIVE_KIND_NUM = { status: 0, thinking: 1, tool: 2, lean: 3 };
 
 function createLiveRoomChannel(room, opts) {
@@ -1272,7 +1330,10 @@ function createLiveRoomChannel(room, opts) {
     renderScheduled: false,
     eventsInSec: 0,
     rateTs: performance.now(),
-    pinnedBottom: true,
+    pinnedTop: true,
+    unseenLive: 0,
+    freshAt: new Map(),
+    didInitialGlow: false,
     wantConnected: false,
     session: null,
     lastRate: 0,
@@ -1290,7 +1351,7 @@ function createLiveRoomChannel(room, opts) {
     query: '',
   };
 
-  // Virtualized DOM container (never evicts historical events; mounts only visible window at 240Hz)
+  // Virtualized DOM container (newest at top, pushing older entries downward; mounts visible window at 240Hz)
   const vSpacer = document.createElement('div');
   vSpacer.className = 'vlog-spacer';
   const vWin = document.createElement('div');
@@ -1304,14 +1365,14 @@ function createLiveRoomChannel(room, opts) {
     const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
     if (cached) return cached;
     const text = ev?.text || '';
-    const w = Math.max(240, (opts.feedEl.clientWidth || 380) - 24);
+    const w = Math.max(240, (opts.feedEl.clientWidth || 380) - 34);
     const cpl = Math.max(28, Math.floor(w / 7.2));
     let lines = 0;
     const parts = text.split('\n');
     for (let i = 0; i < parts.length; i++) {
       lines += Math.max(1, Math.ceil(parts[i].length / cpl));
     }
-    return Math.min(2400, 32 + lines * 18);
+    return Math.min(2400, 36 + lines * 18);
   }
 
   function updateHistoryFooter() {
@@ -1321,7 +1382,7 @@ function createLiveRoomChannel(room, opts) {
     const serverTotal = Math.max(loaded, ch.totalServerEvents || 0);
     const minS = ch.earliestSeq || (ch.store ? ch.store.minSeq() : 0);
     const maxS = ch.seq || (ch.store ? ch.store.maxSeq() : 0);
-    const rangeTxt = minS && maxS ? `#${minS}–#${maxS}` : `#${maxS}`;
+    const rangeTxt = minS && maxS ? `#${maxS}→#${minS}` : `#${maxS}`;
     if (ch.query) {
       opts.historyEl.textContent = `${fmtNum(matched)}/${fmtNum(loaded)} matched · log.wasm (${rangeTxt})`;
     } else if (ch.hydrating && loaded < serverTotal) {
@@ -1331,17 +1392,16 @@ function createLiveRoomChannel(room, opts) {
     }
   }
 
-  function rebuildIndexAndOffsets(preserveScroll = true) {
+  function rebuildIndexAndOffsets(reason = 'sync', prevMaxSeq = 0) {
     const prevTop = opts.feedEl.scrollTop;
-    const prevHeight = ch.totalHeight;
-    const wasPinned = ch.pinnedBottom;
+    const wasPinned = ch.pinnedTop;
 
     if (ch.store) {
-      const { hits, view } = ch.store.filter(ch.query, 0, false);
+      const { hits, view } = ch.store.filter(ch.query, 0, true);
       ch.matchedIndices = new Uint32Array(view.buffer.slice(view.byteOffset, view.byteOffset + hits * 4));
     } else {
       const q = ch.query.trim().toLowerCase();
-      ch.fallbackEvents.sort((a, b) => (a.seq || 0) - (b.seq || 0));
+      ch.fallbackEvents.sort((a, b) => (b.seq || 0) - (a.seq || 0));
       const out = [];
       for (let i = 0; i < ch.fallbackEvents.length; i++) {
         const e = ch.fallbackEvents[i];
@@ -1356,22 +1416,29 @@ function createLiveRoomChannel(room, opts) {
     ch.heights = new Float32Array(n);
     ch.offsets = new Float32Array(n + 1);
     let y = 0;
+    let addedAboveH = 0;
     for (let i = 0; i < n; i++) {
       const ev = ch.store ? ch.store.get(ch.matchedIndices[i]) : ch.fallbackEvents[ch.matchedIndices[i]];
       const h = estimateHeight(ev);
       ch.heights[i] = h;
       ch.offsets[i] = y;
+      if (reason === 'live' && prevMaxSeq > 0 && (Number(ev?.seq) || 0) > prevMaxSeq) {
+        addedAboveH += h;
+      }
       y += h;
     }
     ch.offsets[n] = y;
     ch.totalHeight = y;
     vSpacer.style.height = `${Math.max(y, opts.feedEl.clientHeight || 120)}px`;
 
-    if (wasPinned && !ch.query) {
-      opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
-    } else if (preserveScroll && ch.totalHeight > prevHeight && prevTop > 0) {
-      // Keep viewport rock-steady when historical pages backfill ABOVE current scroll position
-      opts.feedEl.scrollTop = prevTop + (ch.totalHeight - prevHeight);
+    if (reason === 'search') {
+      opts.feedEl.scrollTop = 0;
+      ch.pinnedTop = true;
+    } else if (wasPinned && !ch.query) {
+      opts.feedEl.scrollTop = 0;
+    } else if (reason === 'live' && !ch.query && prevTop > 0 && addedAboveH > 0) {
+      // Keep scrolled reader anchored when live arrivals push in at top
+      opts.feedEl.scrollTop = prevTop + addedAboveH;
     }
 
     updateHistoryFooter();
@@ -1412,6 +1479,9 @@ function createLiveRoomChannel(room, opts) {
       const ev = ch.store ? ch.store.get(ch.matchedIndices[i]) : ch.fallbackEvents[ch.matchedIndices[i]];
       if (!ev) continue;
       const node = renderTraceEventNode(ev, room);
+      if (i === 0 && !ch.query) node.classList.add('ev-head');
+      const glowKey = ev.seq > 0 ? ev.seq : 'init';
+      applyFreshGlow(node, ch.freshAt, glowKey, 'ev-fresh');
       frag.appendChild(node);
       renderedPairs.push([i, ev, node]);
     }
@@ -1420,11 +1490,14 @@ function createLiveRoomChannel(room, opts) {
 
     // Refine cached heights from actual measured DOM heights (zero visual drift)
     let deltaTotal = 0;
+    let deltaAbove = 0;
     for (const [idx, ev, node] of renderedPairs) {
       const mh = node.offsetHeight;
       if (mh > 12 && Math.abs(mh - ch.heights[idx]) > 2) {
         if (ev.seq > 0) heightBySeq.set(ev.seq, mh);
-        deltaTotal += mh - ch.heights[idx];
+        const diff = mh - ch.heights[idx];
+        if (ch.offsets[idx] < sTop) deltaAbove += diff;
+        deltaTotal += diff;
         ch.heights[idx] = mh;
       }
     }
@@ -1437,8 +1510,10 @@ function createLiveRoomChannel(room, opts) {
       ch.offsets[n] = y;
       ch.totalHeight = y;
       vSpacer.style.height = `${Math.max(y, vpH)}px`;
-      if (ch.pinnedBottom && !ch.query) {
-        opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
+      if (ch.pinnedTop && !ch.query) {
+        opts.feedEl.scrollTop = 0;
+      } else if (deltaAbove !== 0 && sTop > 0) {
+        opts.feedEl.scrollTop = Math.max(0, sTop + deltaAbove);
       }
     }
   }
@@ -1452,8 +1527,12 @@ function createLiveRoomChannel(room, opts) {
   opts.feedEl.addEventListener(
     'scroll',
     () => {
-      ch.pinnedBottom =
-        opts.feedEl.scrollHeight - opts.feedEl.scrollTop - opts.feedEl.clientHeight < 64;
+      const atTop = opts.feedEl.scrollTop < 48;
+      ch.pinnedTop = atTop;
+      if (atTop && ch.unseenLive > 0) {
+        ch.unseenLive = 0;
+        syncLiveJumpChrome();
+      }
       scheduleVisibleRender();
     },
     { passive: true }
@@ -1488,7 +1567,7 @@ function createLiveRoomChannel(room, opts) {
       ch.store = st;
       ch.fallbackEvents = [];
       ch.fallbackSeqSet.clear();
-      rebuildIndexAndOffsets(false);
+      rebuildIndexAndOffsets('wasm', 0);
     } catch (_) {
       ch.storeReady = false;
     }
@@ -1523,7 +1602,7 @@ function createLiveRoomChannel(room, opts) {
           if (ingestOne(ev)) added++;
         }
         if (added > 0) {
-          rebuildIndexAndOffsets(true);
+          rebuildIndexAndOffsets('backfill', 0);
           if (opts.onEvents) opts.onEvents(evs, 'backfill');
         }
         if (!page.has_more_before) {
@@ -1558,13 +1637,32 @@ function createLiveRoomChannel(room, opts) {
   function flushFrame() {
     ch.frameScheduled = false;
     if (!ch.pendingEvents.length) return;
+    const prevMaxSeq = ch.seq;
+    const addedLive = [];
+    const addedHello = [];
     let added = 0;
-    for (const ev of ch.pendingEvents) {
-      if (ingestOne(ev)) added++;
+    for (const item of ch.pendingEvents) {
+      const ev = item.ev;
+      if (ingestOne(ev)) {
+        added++;
+        if (item.source === 'batch') addedLive.push(ev);
+        else addedHello.push(ev);
+      }
     }
     ch.pendingEvents = [];
     if (added > 0) {
-      rebuildIndexAndOffsets(false);
+      const keyFn = (e) => (Number(e?.seq) > 0 ? Number(e.seq) : 'init');
+      if (addedLive.length) {
+        stampFreshBatch(ch.freshAt, addedLive, keyFn, false);
+        if (!ch.pinnedTop && !ch.query) {
+          ch.unseenLive += addedLive.length;
+          syncLiveJumpChrome();
+        }
+      } else if (addedHello.length && !ch.didInitialGlow) {
+        ch.didInitialGlow = true;
+        stampFreshBatch(ch.freshAt, addedHello, keyFn, true);
+      }
+      rebuildIndexAndOffsets(addedLive.length ? 'live' : 'hello', prevMaxSeq);
     }
     const now = performance.now();
     if (now - ch.rateTs >= 1000) {
@@ -1576,10 +1674,10 @@ function createLiveRoomChannel(room, opts) {
     }
   }
 
-  function queueEvents(events) {
+  function queueEvents(events, source = 'batch') {
     if (!events || !events.length) return;
     ch.eventsInSec += events.length;
-    for (const ev of events) ch.pendingEvents.push(ev);
+    for (const ev of events) ch.pendingEvents.push({ ev, source });
     if (!ch.frameScheduled) {
       ch.frameScheduled = true;
       requestAnimationFrame(flushFrame);
@@ -1588,18 +1686,23 @@ function createLiveRoomChannel(room, opts) {
 
   function setSearchQuery(q) {
     ch.query = q || '';
-    rebuildIndexAndOffsets(false);
+    rebuildIndexAndOffsets('search', 0);
   }
 
+  // Jump to earliest historical event (#1 at bottom)
   function jumpToStart() {
-    ch.pinnedBottom = false;
-    opts.feedEl.scrollTop = 0;
+    ch.pinnedTop = false;
+    opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
+    syncLiveJumpChrome();
     renderVisibleWindow();
   }
 
+  // Jump to live head (newest events at top)
   function jumpToEnd() {
-    ch.pinnedBottom = true;
-    opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
+    ch.pinnedTop = true;
+    ch.unseenLive = 0;
+    opts.feedEl.scrollTop = 0;
+    syncLiveJumpChrome();
     renderVisibleWindow();
   }
 
@@ -1635,10 +1738,10 @@ function createLiveRoomChannel(room, opts) {
       if (msg.build && opts.onBuild) opts.onBuild(msg.build);
       if (msg.type === 'hello') {
         if (msg.events?.length) {
-          queueEvents(msg.events);
+          queueEvents(msg.events, 'hello');
           if (opts.onEvents) opts.onEvents(msg.events, 'hello');
         } else if ((ch.store ? ch.store.count() : ch.fallbackEvents.length) === 0) {
-          queueEvents([{ seq: 0, ts: Date.now(), kind: 'status', text: opts.emptyMsg }]);
+          queueEvents([{ seq: 0, ts: Date.now(), kind: 'status', text: opts.emptyMsg }], 'hello');
         }
         if (msg.has_more_before) {
           setTimeout(() => hydrateFullHistory(), 40);
@@ -1648,7 +1751,7 @@ function createLiveRoomChannel(room, opts) {
         }
       } else if (msg.type === 'batch' || msg.type === 'reset') {
         // Forever append-only: NEVER clear existing history on client
-        queueEvents(msg.events || []);
+        queueEvents(msg.events || [], 'batch');
         if (opts.onEvents && msg.events?.length) opts.onEvents(msg.events, 'batch');
       }
     });
@@ -1676,7 +1779,16 @@ function createLiveRoomChannel(room, opts) {
     }
   }
 
-  return { ch, connect, disconnect, updateColumnHeader, setSearchQuery, jumpToStart, jumpToEnd };
+  return {
+    ch,
+    connect,
+    disconnect,
+    updateColumnHeader,
+    setSearchQuery,
+    jumpToStart,
+    jumpToEnd,
+    refreshView: () => scheduleVisibleRender(),
+  };
 }
 
 const mainRigEls = {
@@ -1718,6 +1830,7 @@ const mainLiveRoom = createLiveRoomChannel('main', {
         if (!e || !e.module) continue;
         if (e.seq > 0 && recentMainSeqSet.has(e.seq)) continue;
         if (e.seq > 0) recentMainSeqSet.add(e.seq);
+        if (kind === 'batch' && e.seq > 0) mainTraceFreshAt.set(e.seq, performance.now());
         recentMainTraceEvents.push(e);
         if (!liveTracesByMod.has(e.module)) liveTracesByMod.set(e.module, []);
         liveTracesByMod.get(e.module).push(e);
@@ -1755,6 +1868,15 @@ const leanOsLiveRoom = createLiveRoomChannel('lean-os', {
     }
   },
 });
+
+function syncLiveJumpChrome() {
+  if (!liveJumpEndBtn) return;
+  let unseen = 0;
+  if (liveMode === 'parallel' || liveMode === 'main') unseen += mainLiveRoom.ch.unseenLive || 0;
+  if (liveMode === 'parallel' || liveMode === 'lean-os') unseen += leanOsLiveRoom.ch.unseenLive || 0;
+  liveJumpEndBtn.textContent = unseen > 0 ? `↑ LIVE (+${unseen})` : '↑ LIVE';
+  liveJumpEndBtn.classList.toggle('is-unread', unseen > 0);
+}
 
 function syncCombinedRate() {
   const totalRate = mainLiveRoom.ch.lastRate + leanOsLiveRoom.ch.lastRate;
@@ -1814,10 +1936,11 @@ function setLiveMode(mode) {
       b.classList.toggle('active', b.dataset.liveMode === mode);
     }
   }
+  syncLiveJumpChrome();
   syncLiveConnections();
 }
 
-function drawSparkline(canvas, seriesList, maxVal) {
+function drawSparkline(canvas, seriesList, maxVal, isLive = false) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -1849,11 +1972,15 @@ function drawSparkline(canvas, seriesList, maxVal) {
     ctx.strokeStyle = s.color;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
+    let endX = 0;
+    let endY = 0;
     const proj = sharedSparkWasm ? sharedSparkWasm.projectSparkline(vals, Math.max(64, w), w, h, top) : null;
     if (proj && proj.pts >= 2) {
       const xy = proj.xy;
       ctx.moveTo(xy[0], xy[1]);
       for (let i = 1; i < proj.pts; i++) ctx.lineTo(xy[i * 2], xy[i * 2 + 1]);
+      endX = xy[(proj.pts - 1) * 2];
+      endY = xy[(proj.pts - 1) * 2 + 1];
     } else {
       const step = w / Math.max(1, vals.length - 1);
       for (let i = 0; i < vals.length; i++) {
@@ -1862,13 +1989,31 @@ function drawSparkline(canvas, seriesList, maxVal) {
         const y = h - 3 - (clamped / top) * (h - 6);
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
+        endX = x;
+        endY = y;
       }
     }
     ctx.stroke();
+    if (isLive) {
+      ctx.save();
+      ctx.globalAlpha = 0.28;
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(Math.min(w - 3, endX), endY, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(Math.min(w - 3, endX), endY, 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
   }
 }
 
 let selectedBuildRunId = '';
+let seenBuildRunId = '';
+const seenBuildModKeys = new Map();
+const buildModFreshAt = new Map();
 
 function syncBuildRunSelector(build) {
   if (!buildRunSelectEl || !build) return;
@@ -1932,15 +2077,16 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
     spRamValEl.textContent = `now ${last.ram_used_gb.toFixed(2)}/${ramCap.toFixed(1)} GB · peak ${peakRam.toFixed(2)} GB`;
     spIoValEl.textContent = `disk ${(last.disk_r_mbs + last.disk_w_mbs).toFixed(1)} · net ${(last.net_rx_mbs + last.net_tx_mbs).toFixed(1)} · peak ${peakIo.toFixed(1)} MB/s`;
 
-    drawSparkline(buildSparkCpuEl, [{ vals: samples.map((x) => x.cpu_pct), color: '#38bdf8' }], 100);
-    drawSparkline(buildSparkRamEl, [{ vals: samples.map((x) => x.ram_used_gb), color: '#34d399' }], ramCap);
+    drawSparkline(buildSparkCpuEl, [{ vals: samples.map((x) => x.cpu_pct), color: '#38bdf8' }], 100, isRunning);
+    drawSparkline(buildSparkRamEl, [{ vals: samples.map((x) => x.ram_used_gb), color: '#34d399' }], ramCap, isRunning);
     drawSparkline(
       buildSparkIoEl,
       [
         { vals: samples.map((x) => (x.disk_r_mbs || 0) + (x.disk_w_mbs || 0)), color: '#fbbf24' },
         { vals: samples.map((x) => (x.net_rx_mbs || 0) + (x.net_tx_mbs || 0)), color: '#38bdf8' },
       ],
-      0
+      0,
+      isRunning
     );
   }
 
@@ -1981,7 +2127,32 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
     }
   }
   if (buildModulesBodyEl) {
-    const mods = Array.isArray(build.modules) ? build.modules : [];
+    const rawMods = Array.isArray(build.modules) ? build.modules : [];
+    // Newest / most recently compiled module at top, pushing older modules down
+    const mods = rawMods
+      .map((m, idx) => ({ m, idx }))
+      .sort((a, b) => (b.m.ts || b.m.id || 0) - (a.m.ts || a.m.id || 0) || b.idx - a.idx)
+      .map((x) => x.m);
+    const runKey = build.run_id || 'current';
+    const isSameRun = !fromHistorySelect && seenBuildRunId === runKey;
+    if (!isSameRun) {
+      seenBuildRunId = runKey;
+      seenBuildModKeys.clear();
+      buildModFreshAt.clear();
+    }
+    const nowMs = performance.now();
+    for (const m of mods) {
+      const mk = `${runKey}:${m.module}`;
+      const sig = `${m.status || 'ok'}:${m.elapsed_ms || 0}:${m.ts || m.id || 0}`;
+      const prevSig = seenBuildModKeys.get(mk);
+      if (isSameRun && prevSig !== sig) {
+        buildModFreshAt.set(mk, nowMs);
+      }
+      seenBuildModKeys.set(mk, sig);
+    }
+    if (!isSameRun && isRunning && mods.length) {
+      buildModFreshAt.set(`${runKey}:${mods[0].module}`, nowMs - 650);
+    }
     const mFrag = document.createDocumentFragment();
     if (!mods.length) {
       const tr = document.createElement('tr');
@@ -1993,6 +2164,11 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
     } else {
       for (const m of mods) {
         const tr = document.createElement('tr');
+        const mk = `${runKey}:${m.module}`;
+        if (applyFreshGlow(tr, buildModFreshAt, mk, 'tr-fresh')) {
+          if (m.status === 'ok') tr.classList.add('tr-fresh-pure');
+          else if (m.status === 'failed') tr.classList.add('tr-fresh-ax');
+        }
         const tdMod = document.createElement('td');
         tdMod.textContent = m.module;
         tdMod.title = m.module;
@@ -2092,6 +2268,8 @@ function toggleLive(forceState, forceMode = null) {
   if (next) {
     if (forceMode) setLiveMode(forceMode);
     else syncLiveConnections();
+    mainLiveRoom.refreshView();
+    leanOsLiveRoom.refreshView();
     if (currentMode === 'index' && location.hash !== '#live') history.replaceState(null, '', '#live');
   } else {
     syncLiveConnections();
@@ -2126,6 +2304,17 @@ let telSearchQuery = '';
 let telHydrating = false;
 let telHydratedAll = false;
 let telRenderScheduled = false;
+let telPinnedTop = true;
+let telUnseenLive = 0;
+let telDidInitialGlow = false;
+const telFreshAt = new Map();
+const sessionFreshAt = new Map();
+
+function syncTelJumpChrome() {
+  if (!telJumpLiveBtn) return;
+  telJumpLiveBtn.textContent = telUnseenLive > 0 ? `↑ LIVE (+${telUnseenLive})` : '↑ LIVE';
+  telJumpLiveBtn.classList.toggle('is-unread', telUnseenLive > 0);
+}
 
 const telVSpacer = document.createElement('div');
 telVSpacer.className = 'vlog-spacer';
@@ -2270,6 +2459,7 @@ function renderTelemetryTables() {
   for (const s of arr) {
     const tr = document.createElement('tr');
     if (s.sid === selectedSid) tr.className = 'selected';
+    applyFreshGlow(tr, sessionFreshAt, s.sid, 'tr-fresh');
     tr.addEventListener('click', () => {
       selectedSid = s.sid;
       renderTelemetryTables();
@@ -2474,7 +2664,9 @@ function renderTelEventsWindow() {
     const ev = telLogStore ? telLogStore.get(telMatchedIndices[i]) : telFallbackEvents[telMatchedIndices[i]];
     if (!ev) continue;
     const row = document.createElement('div');
-    row.className = 'tel-ev-row';
+    row.className = `tel-ev-row tel-kind-${ev.kind || 'boot'}`;
+    if (i === 0 && !telSearchQuery) row.classList.add('tel-ev-head');
+    if (ev.seq > 0) applyFreshGlow(row, telFreshAt, Number(ev.seq), 'ev-fresh');
     const sq = document.createElement('span');
     sq.className = 'tel-ev-seq';
     sq.textContent = `#${ev.seq}`;
@@ -2499,6 +2691,12 @@ if (evStreamEl) {
   evStreamEl.addEventListener(
     'scroll',
     () => {
+      const atTop = evStreamEl.scrollTop < 32;
+      telPinnedTop = atTop;
+      if (atTop && telUnseenLive > 0) {
+        telUnseenLive = 0;
+        syncTelJumpChrome();
+      }
       if (!telRenderScheduled) {
         telRenderScheduled = true;
         requestAnimationFrame(renderTelEventsWindow);
@@ -2565,7 +2763,12 @@ function connectTelemetryWs() {
       if (msg.totals?.first_event_ts) firstTelTs = msg.totals.first_event_ts;
       if (msg.totals?.first_event_seq) firstTelSeq = msg.totals.first_event_seq;
       totalTelEvents = Math.max(totalTelEvents, msg.totals?.total_events || 0);
-      for (const e of msg.events || []) ingestTelEvent(e);
+      const snapEvents = Array.isArray(msg.events) ? msg.events : [];
+      for (const e of snapEvents) ingestTelEvent(e);
+      if (!telDidInitialGlow && snapEvents.length) {
+        telDidInitialGlow = true;
+        stampFreshBatch(telFreshAt, snapEvents, (e) => (Number(e?.seq) > 0 ? Number(e.seq) : null), true);
+      }
       if (msg.build) renderBuildTelemetry(msg.build);
       renderTelemetryTables();
       renderTelEvents();
@@ -2578,10 +2781,24 @@ function connectTelemetryWs() {
     } else if (msg.type === 'build') {
       if (msg.build) renderBuildTelemetry(msg.build);
     } else if (msg.type === 'update') {
-      if (msg.session) sessionsMap.set(msg.session.sid, msg.session);
+      if (msg.session) {
+        sessionsMap.set(msg.session.sid, msg.session);
+        sessionFreshAt.set(msg.session.sid, performance.now());
+      }
       if (msg.event) {
         if (ingestTelEvent(msg.event)) {
+          const evSeq = Number(msg.event.seq) || 0;
+          if (evSeq > 0) telFreshAt.set(evSeq, performance.now());
           totalTelEvents = Math.max(totalTelEvents + 1, telLogStore ? telLogStore.count() : telFallbackEvents.length);
+          if (evStreamEl && !telSearchQuery) {
+            if (telPinnedTop) {
+              evStreamEl.scrollTop = 0;
+            } else {
+              evStreamEl.scrollTop += TEL_ROW_H;
+              telUnseenLive++;
+              syncTelJumpChrome();
+            }
+          }
         }
       }
       renderTelemetryTables();
@@ -2904,8 +3121,29 @@ function wireEvents() {
   if (telSearchEl) {
     telSearchEl.addEventListener('input', () => {
       telSearchQuery = telSearchEl.value;
+      telPinnedTop = true;
+      telUnseenLive = 0;
+      syncTelJumpChrome();
       if (evStreamEl) evStreamEl.scrollTop = 0;
       renderTelEvents();
+    });
+  }
+  if (telJumpLiveBtn) {
+    telJumpLiveBtn.addEventListener('click', () => {
+      telPinnedTop = true;
+      telUnseenLive = 0;
+      syncTelJumpChrome();
+      if (evStreamEl) evStreamEl.scrollTop = 0;
+      renderTelEventsWindow();
+    });
+  }
+  if (telJumpOldestBtn) {
+    telJumpOldestBtn.addEventListener('click', () => {
+      telPinnedTop = false;
+      if (evStreamEl) {
+        evStreamEl.scrollTop = Math.max(0, telMatchedIndices.length * TEL_ROW_H - evStreamEl.clientHeight);
+      }
+      renderTelEventsWindow();
     });
   }
   if (buildRunSelectEl) {

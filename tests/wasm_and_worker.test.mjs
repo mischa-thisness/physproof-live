@@ -1173,3 +1173,25 @@ test('Forever append-only invariant: zero destructive DELETE/truncation caps in 
     assert.ok(!telSrc.includes(forbidden), `Forbidden destructive/cap symbol in telemetry_hub.ts: ${forbidden}`);
   }
 });
+
+test('Live feeds render newest-first at top with phase-locked glow-dissolve arrivals', () => {
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+
+  assert.ok(appSrc.includes('ch.store.filter(ch.query, 0, true)'), 'Live room channel must query log.wasm descending (newest first)');
+  assert.ok(appSrc.includes('pinnedTop: true'), 'Live room channel must anchor to top (pinnedTop)');
+  assert.ok(!appSrc.includes('pinnedBottom'), 'Legacy bottom-pinning must be removed');
+  assert.ok(appSrc.includes("applyFreshGlow(node, ch.freshAt"), 'Live events must attach phase-locked glow dissolve');
+  assert.ok(appSrc.includes("applyFreshGlow(row, telFreshAt"), 'Telemetry events must attach phase-locked glow dissolve');
+  assert.ok(appSrc.includes("applyFreshGlow(tr, sessionFreshAt"), 'Live browser rows must attach glow dissolve');
+  assert.ok(appSrc.includes("applyFreshGlow(tr, buildModFreshAt"), 'Build module rows must attach glow dissolve');
+
+  assert.ok(cssSrc.includes('@keyframes live-glow-dissolve'), 'CSS must define live-glow-dissolve');
+  assert.ok(cssSrc.includes('@keyframes live-edge-dissolve'), 'CSS must define live-edge-dissolve');
+  assert.ok(cssSrc.includes('var(--fresh-delay, 0ms)'), 'Glow animation must use phase-locked --fresh-delay');
+
+  assert.ok(htmlSrc.includes('id="live-jump-end"') && htmlSrc.includes('↑ LIVE'), 'Live bar must label top jump as ↑ LIVE');
+  assert.ok(htmlSrc.includes('id="live-jump-start"') && htmlSrc.includes('↓ #1'), 'Live bar must label oldest jump as ↓ #1');
+  assert.ok(htmlSrc.includes('id="tel-jump-live"') && htmlSrc.includes('id="tel-jump-oldest"'), 'Telemetry bar must provide ↑ LIVE and ↓ #1 jump buttons');
+});

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-05
+
+### Changed
+- **Newest-First Live Feeds & Luminous Glow-Dissolve Arrivals (`public/index.html`, `public/app.css`, `public/app.js`, `public/graph.js`):**
+  - Flipped both parallel `LIVE FEEDS` (`main` PhysProof Lean + `lean-os` RV64GC) and the Colab `LEAN MODULE` build telemetry table so the most current entry always lands at the top (`orderDesc = true` in `log.wasm`) and pushes older entries downward, matching the newest-first `FOREVER TELEMETRY LOG` and `LIVE BROWSERS & VIEWPORTS` tables.
+  - Switched live scroll anchoring from `pinnedBottom` to `pinnedTop`, preserving exact scroll position (with zero visual jump) when scrolled down reading history while surfacing an `↑ LIVE (+N)` unread badge, and aligned `↑ LIVE` / `↓ #1` jump buttons across both `LIVE` and `TELEMETRY` search bars.
+  - Added GPU-composited per-kind luminous border + cell glow-dissolve animations (`4.2s` phosphor rail, hairline border, translucent left-edge wash, and `2.4s` receding white-hot top edge) with phase-locked `--fresh-delay` timing so virtualized 240Hz DOM re-mounts never blink or restart mid-fade, plus live-head dots on active Colab sparklines and `prefers-reduced-motion` support.
+
 ## [0.9.2] - 2026-12-05
 
 ### Added

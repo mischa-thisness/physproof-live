@@ -768,7 +768,7 @@ a:hover { color: var(--live); }
 .live-feed {
   flex: 1 1 auto;
   overflow-y: auto;
-  padding: 10px 12px;
+  padding: 8px 10px;
   contain: strict;
   font-size: 12px;
   line-height: 1.5;
@@ -776,8 +776,14 @@ a:hover { color: var(--live); }
 }
 
 .ev {
-  padding: 5px 0;
+  position: relative;
+  padding: 6px 8px;
   border-bottom: 1px solid #12151b;
+  border-left: 2px solid transparent;
+  --ev-glow: var(--live);
+}
+.ev-head {
+  border-left-color: color-mix(in srgb, var(--ev-glow) 34%, transparent);
 }
 .ev-meta {
   display: flex;
@@ -792,15 +798,123 @@ a:hover { color: var(--live); }
 .ev-meta > span { white-space: nowrap; }
 .ev-tag { font-weight: 700; }
 .ev-body { white-space: pre-wrap; word-break: break-word; }
+.ev-thinking { --ev-glow: var(--live); }
 .ev-thinking .ev-tag { color: var(--live); }
 .ev-thinking .ev-body { color: var(--ink); }
+.ev-tool { --ev-glow: var(--sorry); }
 .ev-tool .ev-tag { color: var(--sorry); }
 .ev-tool .ev-body { color: var(--ink-2); }
+.ev-lean { --ev-glow: var(--pure); }
 .ev-lean .ev-tag { color: var(--pure); }
 .ev-lean .ev-body { color: var(--pure); }
+.ev-status { --ev-glow: #94a3b8; }
 .ev-status .ev-tag { color: var(--ink-3); }
 .ev-mod { color: var(--live); cursor: pointer; white-space: normal !important; word-break: break-all; }
 .ev-mod:hover { text-decoration: underline; }
+
+/* Luminous arrival glow that ignites the cell & border then dissolves cleanly into #000 */
+@keyframes live-glow-dissolve {
+  0% { opacity: 1; }
+  14% { opacity: 0.92; }
+  42% { opacity: 0.48; }
+  74% { opacity: 0.16; }
+  100% { opacity: 0; }
+}
+@keyframes live-edge-dissolve {
+  0% { opacity: 1; transform: scaleX(1); }
+  30% { opacity: 0.86; transform: scaleX(0.94); }
+  100% { opacity: 0; transform: scaleX(0.14); }
+}
+@keyframes live-row-dissolve {
+  0% {
+    background-color: color-mix(in srgb, var(--ev-glow, var(--live)) 20%, #000);
+    box-shadow: inset 2px 0 0 var(--ev-glow, var(--live)), inset 0 0 0 1px color-mix(in srgb, var(--ev-glow, var(--live)) 58%, transparent);
+  }
+  28% {
+    background-color: color-mix(in srgb, var(--ev-glow, var(--live)) 11%, #000);
+    box-shadow: inset 2px 0 0 color-mix(in srgb, var(--ev-glow, var(--live)) 78%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--ev-glow, var(--live)) 30%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: inset 2px 0 0 transparent, inset 0 0 0 1px transparent;
+  }
+}
+
+.ev.ev-fresh::before,
+.tel-ev-row.ev-fresh::before,
+.g-trace-mini.ev-fresh::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--ev-glow) 76%, transparent);
+  border-left: 2px solid var(--ev-glow);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ev-glow) 22%, transparent) 0%,
+    color-mix(in srgb, var(--ev-glow) 9%, transparent) 42%,
+    color-mix(in srgb, var(--ev-glow) 2%, transparent) 85%,
+    transparent 100%
+  );
+  box-shadow:
+    inset 14px 0 24px -10px color-mix(in srgb, var(--ev-glow) 68%, transparent),
+    inset 0 0 14px -4px color-mix(in srgb, var(--ev-glow) 38%, transparent);
+  will-change: opacity;
+  animation: live-glow-dissolve 4.2s cubic-bezier(0.2, 0.85, 0.3, 1) var(--fresh-delay, 0ms) 1 forwards;
+}
+
+.ev.ev-fresh::after,
+.tel-ev-row.ev-fresh::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    var(--ev-glow) 22%,
+    color-mix(in srgb, var(--ev-glow) 36%, transparent) 72%,
+    transparent 100%
+  );
+  will-change: opacity, transform;
+  animation: live-edge-dissolve 2.4s cubic-bezier(0.16, 1, 0.3, 1) var(--fresh-delay, 0ms) 1 forwards;
+}
+
+.g-trace-mini {
+  position: relative;
+  --ev-glow: var(--live);
+}
+.g-trace-mini.kind-thinking { --ev-glow: var(--live); }
+.g-trace-mini.kind-tool { --ev-glow: var(--sorry); }
+.g-trace-mini.kind-lean { --ev-glow: var(--pure); }
+.g-trace-mini.kind-error { --ev-glow: var(--ax); }
+.g-trace-mini.kind-status { --ev-glow: #94a3b8; }
+
+.tel-tbl tr.tr-fresh {
+  --ev-glow: var(--live);
+  animation: live-row-dissolve 4.2s cubic-bezier(0.2, 0.85, 0.3, 1) var(--fresh-delay, 0ms) 1 forwards;
+}
+.tel-tbl tr.tr-fresh-pure { --ev-glow: var(--pure); }
+.tel-tbl tr.tr-fresh-ax { --ev-glow: var(--ax); }
+.tel-tbl tr.tr-fresh-sorry { --ev-glow: var(--sorry); }
+
+.btn-xs.is-unread {
+  color: var(--live);
+  border-color: var(--live);
+  background: color-mix(in srgb, var(--live) 14%, #000);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev.ev-fresh::after,
+  .tel-ev-row.ev-fresh::after {
+    animation-name: live-glow-dissolve;
+    transform: none;
+  }
+}
 
 /* Footer */
 .ftr {
@@ -2120,11 +2234,23 @@ html.mode-tv .vrow.is-active { outline-width: 3px; }
   position: relative;
 }
 .tel-ev-row {
+  position: relative;
   height: 24px;
   line-height: 24px;
-  padding: 0;
+  padding: 0 6px;
   align-items: center;
+  border-left: 2px solid transparent;
+  --ev-glow: var(--live);
 }
+.tel-ev-row.tel-ev-head {
+  border-left-color: color-mix(in srgb, var(--ev-glow) 34%, transparent);
+}
+.tel-ev-row.tel-kind-boot { --ev-glow: var(--pure); }
+.tel-ev-row.tel-kind-resize,
+.tel-ev-row.tel-kind-vitals { --ev-glow: var(--live); }
+.tel-ev-row.tel-kind-gpu { --ev-glow: var(--sorry); }
+.tel-ev-row.tel-kind-leave { --ev-glow: var(--ax); }
+.tel-ev-row.tel-kind-heartbeat { --ev-glow: #94a3b8; }
 .tel-ev-seq {
   color: var(--ink-3);
   font-size: 10px;

@@ -205,8 +205,8 @@
       <div class="live-search-bar" role="search">
         <label class="sr-only" for="live-search">Search entire live feed history (Wasm SIMD128)</label>
         <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search full forever feed history (log.wasm SIMD128)…" />
-        <button id="live-jump-start" class="btn btn-xs" type="button" title="Scroll to earliest event (#1)">↑ #1</button>
-        <button id="live-jump-end" class="btn btn-xs" type="button" title="Scroll to live head">↓ LIVE</button>
+        <button id="live-jump-end" class="btn btn-xs" type="button" title="Jump to newest live events at top">↑ LIVE</button>
+        <button id="live-jump-start" class="btn btn-xs" type="button" title="Scroll to earliest event (#1 at bottom)">↓ #1</button>
       </div>
 
       <div id="live-streams" class="live-streams" data-mode="parallel">
@@ -580,6 +580,8 @@ LIMIT 50</pre>
           <div class="tel-search-bar" role="search">
             <label class="sr-only" for="tel-search">Search full telemetry history (log.wasm SIMD128)</label>
             <input id="tel-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Filter all telemetry events since day 1 (log.wasm)…" />
+            <button id="tel-jump-live" class="btn btn-xs" type="button" title="Jump to newest telemetry events at top">↑ LIVE</button>
+            <button id="tel-jump-oldest" class="btn btn-xs" type="button" title="Scroll to earliest telemetry event (#1 at bottom)">↓ #1</button>
           </div>
           <div id="ev-stream" class="tel-ev-stream"></div>
         </aside>

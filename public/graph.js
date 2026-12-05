@@ -858,6 +858,8 @@ export async function mountGraphBlueprinter({
   const nodeHeat = new Float32Array(nodeCount);
   const colabModStats = new Map(); // modPath -> BuildModule
   const tracesByModId = new Map(); // modId -> recent events[]
+  const freshTraceAt = new Map(); // seq -> performance.now()
+  const FRESH_TRACE_MS = 4200;
 
   function refreshFlagBits() {
     for (let i = 0; i < nodeCount; i++) {
@@ -1322,6 +1324,18 @@ export async function mountGraphBlueprinter({
       for (const ev of recent.slice(-3).reverse()) {
         const row = document.createElement('div');
         row.className = `g-trace-mini ${kindClassName(ev)}`;
+        if (ev.seq > 0) {
+          const bornAt = freshTraceAt.get(ev.seq);
+          if (bornAt !== undefined) {
+            const age = performance.now() - bornAt;
+            if (age < FRESH_TRACE_MS) {
+              row.classList.add('ev-fresh');
+              row.style.setProperty('--fresh-delay', `-${Math.max(0, Math.round(age))}ms`);
+            } else {
+              freshTraceAt.delete(ev.seq);
+            }
+          }
+        }
         const st = document.createElement('strong');
         st.textContent = `${(ev.kind || 'status').toUpperCase()} #${ev.seq || 0} `;
         const txt = document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 120));
@@ -2539,6 +2553,7 @@ export async function mountGraphBlueprinter({
       const id = resolveModuleId(ev.module);
       if (id < 0) continue;
       if (ev.seq) seenSeqs.add(ev.seq);
+      if (kind === 'batch' && ev.seq) freshTraceAt.set(ev.seq, performance.now());
       traceTimeline.push(ev);
       if (!tracesByModId.has(id)) tracesByModId.set(id, []);
       tracesByModId.get(id).push(ev);
