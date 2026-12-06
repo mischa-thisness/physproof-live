@@ -8,7 +8,7 @@
   <a href="https://physproof.thisness.us/"><img src="https://img.shields.io/badge/LIVE_OBSERVATORY-physproof.thisness.us-10B981?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live Observatory" /></a>
   <a href="https://github.com/mischa-thisness/physproof-live/releases"><img src="https://img.shields.io/github/v/release/mischa-thisness/physproof-live?style=for-the-badge&color=06B6D4&label=RELEASE" alt="Latest Release" /></a>
   <a href="https://github.com/mischa-thisness/physproof-live/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mischa-thisness/physproof-live/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI Status" /></a>
-  <img src="https://img.shields.io/badge/RUST_no__std-7_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="7 Rust Wasm Cores" />
+  <img src="https://img.shields.io/badge/RUST_no__std-8_WASM_CORES-F97316?style=for-the-badge&logo=rust&logoColor=white" alt="8 Rust Wasm Cores" />
   <img src="https://img.shields.io/badge/DOM-240Hz_OLED_%23000-141418?style=for-the-badge" alt="240Hz OLED" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-71717A?style=for-the-badge" alt="MIT License" /></a>
 </p>
@@ -24,7 +24,7 @@ Large formal-verification corpora are notoriously hard to audit honestly. Static
 **PhysProof Live** treats formal verification as a **real-time precision telemetry instrument**:
 
 - **Don't trust the website — re-check the proofs on your own CPU.** Click `VERIFY KERNEL` (`V`) to download exported `lean4export v3.1.0` proof closures straight from R2 and independently typecheck them in a Web Worker using unmodified upstream Rust [**`nanoda_lib v0.4.33`**](https://github.com/ammkrn/nanoda_lib) compiled to WebAssembly (`kernel.wasm`).
-- **Bare-metal speed with zero frontend frameworks.** Seven zero-glue `#![no_std]` / Rust→Wasm cores (compiled with `+simd128,+bulk-memory,+nontrapping-fptoint,+sign-ext` and Binaryen `wasm-opt`) handle search, `O(n)` radix sorting, DAG blast-radius closure, forever log signal folding, RV64GC emulation, cycle-accurate RTL simulation, and edge CRC32 validation. Cold boot stays **`<20 ms`** on a single `GET /` round-trip with **`2,702 B`** (`1,293 B` Brotli-11) of inlined Rust SIMD128 Wasm.
+- **Bare-metal speed with zero frontend frameworks.** Eight zero-glue `#![no_std]` / Rust→Wasm cores (compiled with `+simd128,+bulk-memory,+nontrapping-fptoint,+sign-ext` and Binaryen `wasm-opt`) handle search, `O(n)` radix sorting, DAG blast-radius closure, forever log signal folding, RV64GC emulation, cycle-accurate RTL simulation, educational tooltip resolution/layout, and edge CRC32 validation. Cold boot stays **`<20 ms`** on a single `GET /` round-trip with **`2,702 B`** (`1,293 B` Brotli-11) of inlined Rust SIMD128 Wasm.
 - **Radically honest epistemic visibility.** Every module exposes local vs. transitive kernel purity, exact downstream `sorry`/axiom blast radius, `HeadlineScopeLedger` honest scope grades (`clauses`, `conditional_on`, `toy_model`, etc.), `PermanentSorryRegistry` gaps, and live proof-to-silicon lineage down to signed-off SKY130A standard cells.
 - **Forever append-only observability on `$0/mo` infrastructure.** Cloudflare Workers, SQLite Durable Objects (WebSocket Hibernation API), R2 immutable CRC32 NDJSON chunks, and Workers Analytics Engine archive every live proof trace, Colab compile rig sample, and edge telemetry event from event `#1` with zero truncation or destructive ring buffers.
 
@@ -54,7 +54,7 @@ Large formal-verification corpora are notoriously hard to audit honestly. Static
 </p>
 <!-- sovereign-studio:arch:end -->
 
-### Seven Rust → WebAssembly Cores (Zero `wasm-bindgen`, Zero Bundlers)
+### Eight Rust → WebAssembly Cores (Zero `wasm-bindgen`, Zero Bundlers)
 
 Every compute-intensive path runs in hand-tuned `wasm32-unknown-unknown` Rust binaries verified on every push in CI (`npm run verify`), leaving vanilla ES modules strictly as the thin DOM / WebSocket / WebGPU / Worker shim:
 
@@ -66,6 +66,7 @@ Every compute-intensive path runs in hand-tuned `wasm32-unknown-unknown` Rust bi
 | [`crates/physproof-graph/`](crates/physproof-graph/) | `public/graph.wasm` | `11,395 B` | `3,947 B` | Lazy (`#graph`) | `#![no_std]` CSR adjacency builder, iterative topological depth, transitive `sorry`/axiom BFS & downstream blast-radius DFS, SIMD128 `step_layout()` morphing (`RADIAL`/`LAYERS`/`DEBT`), `f32x4` vectorized 240Hz hit-testing |
 | [`crates/physproof-riscv/`](crates/physproof-riscv/) | `public/riscv.wasm` | `25,916 B` | `6,358 B` | Lazy (`#riscv`) | `#![no_std]` Stage-3 RV64GC emulator (`mulhu`, pre-decoded 8-entry locked PMP range cache, Sv39 3-level MMU, NS16550A UART0 `0x10000000`) + native RV64GC disassembler & PMP decoder |
 | [`physproof-soc`](https://github.com/mischa-thisness/physproof-soc) (synced) | `public/soc.wasm` | `16,578 B` | `6,099 B` | Lazy (`#soc`) | `#![no_std]` zero-`.bss` cycle-accurate 4-phase RTL digital twin (`fetch→decode→exec→wb`, Stage-3 Sv39 + `custom-0` parity) driving the 9-track 240Hz Logic Analyzer, Vault CE firewall attack simulation, and exact Landauer erasure counters |
+| [`crates/physproof-tips/`](crates/physproof-tips/) | `public/tips.wasm` | `109.1 KB` | `34.9 KB` | Lazy post-paint (`WebAssembly.compileStreaming`) | `#![no_std]` zero-pointer packed `.rodata` educational catalog (404 static + 32 RV64 ABI + dynamic PMP rules), SIMD128 `u8x16_eq` lookup, UTF-8 arrow normalizer, and integer viewport `layout_box()` powering native `popover="manual"` OLED tooltips |
 | [`crates/physproof-kernel/`](crates/physproof-kernel/) | `public/kernel.wasm` | `476.5 KB` | `141.3 KB` | Lazy Web Worker (`VERIFY KERNEL`) | Unmodified upstream Rust **`nanoda_lib v0.4.33`** independent Lean 4 dependent typechecker (`8 MiB` Wasm stack) verifying `lean4export v3.1.0` NDJSON closures client-side in `<250 ms` |
 
 ---
@@ -120,7 +121,7 @@ Zero sub-pages, zero `/api/*` or `/ws/*` subpaths — every HTTP, WebSocket, web
 
 ```bash
 npm ci
-npm run build:wasm      # Compile all 6 repo Rust->Wasm crates (+simd128 + wasm-opt)
+npm run build:wasm      # Compile all 7 repo Rust->Wasm crates (+simd128 + wasm-opt)
 npm run extract         # Extract PPL3 physproof.bin + PPLG graph.bin + tags.json + meta.json from ../PhysProof
 npm run types           # Regenerate Cloudflare Worker binding types (worker-configuration.d.ts)
 npm run verify          # Full gate: build:wasm + tsc --noEmit + 28 unit tests + zero-PII privacy_scan.py

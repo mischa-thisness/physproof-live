@@ -1824,3 +1824,96 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
   assert.ok(appSrc.includes('syncBuildInstanceTabs') && appSrc.includes('selectBuildRun') && appSrc.includes('buildSnapshotsByRunId'));
   assert.ok(liveDoSrc.includes('last_cpu_pct') && liveDoSrc.includes('last_ram_used_gb') && liveDoSrc.includes('r.host_json'));
 });
+
+test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP formatters, layout_box & thin Popover DOM shim', async () => {
+  const tipsWasmPath = path.join(ROOT, 'public', 'tips.wasm');
+  const tipsBytes = fs.readFileSync(tipsWasmPath);
+  assert.ok(tipsBytes.length > 50_000 && tipsBytes.length < 160_000, `Unexpected tips.wasm size: ${tipsBytes.length}`);
+
+  const { instance } = await WebAssembly.instantiate(tipsBytes);
+  const e = instance.exports;
+  const mem = new Uint8Array(e.memory.buffer);
+  const inBuf = new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap());
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+
+  const readRes = () => ({
+    title: dec.decode(mem.subarray(e.res_title_ptr(), e.res_title_ptr() + e.res_title_len())),
+    tag: dec.decode(mem.subarray(e.res_tag_ptr(), e.res_tag_ptr() + e.res_tag_len())),
+    body: dec.decode(mem.subarray(e.res_body_ptr(), e.res_body_ptr() + e.res_body_len())),
+    tone: e.res_tone(),
+  });
+  const resolve = (kind, str, flags = 0) => {
+    const { written } = enc.encodeInto(str, inBuf);
+    return e.resolve(kind, written, flags) ? readRes() : null;
+  };
+
+  // 1. Exhaustively validate EVERY packed .rodata entry straight inside public/tips.wasm
+  const total = e.entry_count();
+  assert.ok(total >= 400, `Expected >=400 packed tips.wasm entries, got ${total}`);
+  for (let i = 0; i < total; i++) {
+    assert.equal(e.select_entry(i), 1, `select_entry(${i}) failed`);
+    const r = readRes();
+    assert.ok(r.title.length >= 4, `Entry #${i} missing title`);
+    assert.ok(r.tone <= 5, `Entry #${i} invalid tone ${r.tone}`);
+    assert.ok(r.body.length >= 65 && r.body.length <= 420, `Entry #${i} ("${r.title}") body len ${r.body.length} out of 2-3 sentence range`);
+  }
+
+  // 2. Key static IDs across all 6 views resolve cleanly in Rust Wasm
+  for (const id of [
+    'tab-index', 'tab-graph', 'live-toggle', 'tab-telemetry', 'tab-riscv', 'tab-soc', 'verify-toggle',
+    'hud-cell-mods', 'hud-cell-pure', 'hud-cell-sorry', 'hud-cell-axioms', 'hud-cell-decls', 'hud-cell-pillars', 'hud-cell-engine',
+    'q', 'area-select', 'more-filters-btn', 'scope-select', 'audit-preset-select', 'sort-select',
+    'graph-follow', 'graph-relax', 'graph-reset', 'gscrub-play',
+    'rv-step', 'rv-run', 'rv-auto', 'rv-reset', 'rv-rom-s3-opt',
+    'soc-attack-btn', 'soc-zeroize-btn', 'soc-mac-btn', 'soc-step-1', 'soc-step-4', 'soc-run',
+    'build-run-select', 'copy-sql', 'shortcuts-btn',
+  ]) {
+    const r = resolve(1, id);
+    assert.ok(r && r.title.length >= 4 && r.body.length >= 65, `Missing tips.wasm KIND_ID for #${id}`);
+  }
+
+  // 3. Index column headers (stripping UTF-8 sort arrows ▼/▲ in Rust!) + all 29 HTML <th> headers
+  for (const hdr of ['MODULE', 'LOC', 'THM/D', 'THM%', 'DEPTH', 'IN/OUT', 'BLAST', 'STATUS', 'AGE·R', 'DESCRIPTION', 'TRUST', 'SCOPE', 'CHURN', 'FLAGS', 'TRACES', 'BUILD', 'WALL', 'LAST', 'ELAB', 'KERNEL', 'HB']) {
+    const r = resolve(4, `${hdr} ▼`);
+    assert.ok(r && r.title.length >= 4 && r.body.length >= 65, `Missing tips.wasm KIND_INDEX_COL for ${hdr}`);
+  }
+  for (const th of ['LEAN MODULE', 'PHASE', 'WALL', 'ELAB', 'KERNEL', 'HEARTBEATS', '#PRINT AXIOMS', 'STATUS', 'STATE', 'LIVE VIEWPORT', 'HZ', 'FORM', 'BROWSER', 'OS / ARCH', 'GPU / WEBGPU', 'EDGE POP · PROTO', 'BOOT / TTFB', 'ID', 'TIER', 'LAYER', 'CLAIM', 'HONEST SCOPE', 'RTL MODULE', 'LUT4', 'CCU2C', 'FF', 'DSP', 'CELLS', 'YOSYS EQUIV']) {
+    const r = resolve(5, th);
+    assert.ok(r && r.title.length >= 4 && r.body.length >= 65, `Missing tips.wasm KIND_TH for ${th}`);
+  }
+
+  // 4. Dynamic Rust formatters: Telemetry HUD, Silicon HUD, RV64 GPRs (0..31), Locked PMP rows, Badges, Section headers
+  assert.ok(resolve(6, 'MED TTFB')?.title.includes('Time to First Byte'));
+  assert.ok(resolve(7, 'VAULT GATE')?.body.includes('vault_ce'));
+  const gpr17 = resolve(19, 'x17/a7', 1);
+  assert.ok(gpr17 && gpr17.tone === 1 && gpr17.title === 'RISC-V Register x17 / a7' && gpr17.body.includes('ECALL'));
+  const pmp1 = resolve(20, 'pmp1\x1fSecret Vault', 3); // locked + M-only
+  assert.ok(pmp1 && pmp1.tone === 2 && pmp1.tag === 'PMP LOCKED (L=1)' && pmp1.body.includes('M-ONLY'));
+  assert.ok(resolve(12, '02')?.title.includes('Mutant'));
+  assert.ok(resolve(21, 'PP-0006')?.title.includes('PP-XXXX'));
+  assert.ok(resolve(23, 'REAL YOSYS ECP5 PPA PARETO FRONTIER & GATE EQUIV')?.title.includes('FPGA'));
+
+  // 5. Live footnote filter + integer viewport layout_box flipping & edge clamping in Rust
+  const { written: wStatic } = enc.encodeInto('HEAD commit', inBuf);
+  assert.equal(e.is_live_footnote(wStatic), 0);
+  const { written: wLive } = enc.encodeInto('p50 4.2ms · p95 11.8ms (log.wasm)', inBuf);
+  assert.equal(e.is_live_footnote(wLive), 1);
+
+  const packedBottom = e.layout_box(1350, 860, 80, 28, 376, 150, 1440, 900);
+  const bx = Number(packedBottom >> 32n) | 0;
+  const by = Number(packedBottom & 0xffffffffn) | 0;
+  assert.ok(bx >= 10 && bx + 376 <= 1430, `layout_box failed right clamp: x=${bx}`);
+  assert.ok(by >= 10 && by + 150 <= 860, `layout_box failed bottom-to-top flip: y=${by}`);
+
+  // 6. Verify public/tooltips.js is strictly a slim irreducible DOM binding shim + Popover top-layer
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const shimSrc = fs.readFileSync(path.join(ROOT, 'public', 'tooltips.js'), 'utf8');
+  assert.ok(shimSrc.length < 20_000, `public/tooltips.js must remain a thin DOM shim (<20 KB), got ${shimSrc.length} B`);
+  assert.ok(shimSrc.includes('/tips.wasm') && shimSrc.includes('compileStreaming') && shimSrc.includes('layout_box'));
+  assert.ok(htmlSrc.includes('id="ppl-tooltip"') && htmlSrc.includes('popover="manual"'));
+  assert.ok(cssSrc.includes('.ppl-tip') && cssSrc.includes('margin: 0;'));
+  assert.ok(appSrc.includes("import(assetUrl('/tooltips.js'))"), 'tooltips shim must remain strictly lazy-loaded');
+});

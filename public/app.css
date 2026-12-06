@@ -3205,3 +3205,138 @@ html.mode-tv .vrow.is-active { outline-width: 3px; }
   #soc-stage { height: 320px; }
   .soc-block-inspector { padding: 6px 8px; }
 }
+
+/* Precision OLED Educational Tooltip Card (Rust tips.wasm + Popover top-layer, zero shadows) */
+.ppl-tip {
+  --tip-accent: var(--rule-hi);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  z-index: 120;
+  pointer-events: none;
+  overflow: visible;
+  max-width: min(376px, calc(100vw - 20px));
+  padding: 8px 10px 9px;
+  background: #06090f;
+  border: 1px solid var(--rule-hi);
+  border-top: 2px solid var(--tip-accent);
+  outline: 1px solid #000000;
+  color: var(--ink);
+  font-family: var(--font);
+  opacity: 0;
+  transition: opacity 110ms ease-out;
+  contain: layout style;
+  will-change: transform, opacity;
+}
+.ppl-tip[hidden] { display: none !important; }
+.ppl-tip.is-visible { opacity: 1; }
+.ppl-tip[data-tone="live"] { --tip-accent: var(--live); border-color: #19384a; border-top-color: var(--live); }
+.ppl-tip[data-tone="pure"] { --tip-accent: var(--pure); border-color: #163b2d; border-top-color: var(--pure); }
+.ppl-tip[data-tone="sorry"] { --tip-accent: var(--sorry); border-color: #463512; border-top-color: var(--sorry); }
+.ppl-tip[data-tone="ax"] { --tip-accent: var(--ax); border-color: #471c1f; border-top-color: var(--ax); }
+.ppl-tip[data-tone="pillar"] { --tip-accent: var(--pillar); border-color: #36204a; border-top-color: var(--pillar); }
+
+.ppl-tip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.ppl-tip-head[hidden] { display: none !important; }
+.ppl-tip-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.ppl-tip-tag {
+  flex: 0 0 auto;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  border: 1px solid var(--rule-hi);
+  color: var(--tip-accent);
+  background: #020408;
+  white-space: nowrap;
+}
+.ppl-tip-tag[hidden] { display: none !important; }
+.ppl-tip[data-tone="neutral"] .ppl-tip-tag { color: var(--ink-2); }
+
+.ppl-tip-body {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #cdd4e0;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.ppl-tip-live {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid var(--rule);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.ppl-tip-live[hidden] { display: none !important; }
+
+/* Subtle hover cues signaling inspectable stats, headers, and hardware cells */
+.tel-tbl th:hover,
+.tbl-hdr > span:hover {
+  color: var(--ink);
+}
+.tel-hud .hud-cell:hover,
+#hud-cell-decls:hover,
+#hud-cell-engine:hover,
+.soc-hud-cell:hover,
+.build-kpi:hover,
+.build-spec-cell:hover,
+.spark-box:hover,
+.md-kpi:hover,
+.rv-reg:hover,
+.rv-pmp-row:hover,
+.soc-stage:hover,
+.ghud-row:hover {
+  background: #050911;
+}
+.tel-tbl th,
+.tbl-hdr > span,
+.tel-hud .hud-cell,
+#hud-cell-decls,
+#hud-cell-engine,
+.soc-hud-cell,
+.build-kpi,
+.build-spec-cell,
+.soc-stage,
+.md-kpi,
+.rv-reg,
+.rv-pmp-row {
+  cursor: help;
+}
+.tbl-hdr > span.th-sort,
+.hud-btn,
+.ghud-shape-btn,
+.build-inst-tab,
+.rig-inst-tab,
+.ev-fold,
+.ev-mod,
+.r-act,
+.c-sil {
+  cursor: pointer;
+}
+
+.mode-tv .ppl-tip {
+  max-width: min(480px, calc(100vw - 32px));
+  padding: 12px 14px;
+}
+.mode-tv .ppl-tip-title { font-size: 14px; }
+.mode-tv .ppl-tip-body { font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ppl-tip { transition: none; }
+}

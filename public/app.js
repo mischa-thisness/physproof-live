@@ -5293,9 +5293,36 @@ async function boot() {
     },
   });
 
-  // Warm path lookup index lazily after first paint (never blocks cold boot!)
+  // Warm path lookup index & lazy educational OLED tooltip engine after first paint (0ms cold-boot cost!)
+  let tooltipsPromise = null;
+  let initialHoverTarget = null;
+  const ensureTooltipsLoaded = () => {
+    if (!tooltipsPromise) {
+      tooltipsPromise = import(assetUrl('/tooltips.js'))
+        .then((mod) => {
+          if (typeof mod.initTooltips === 'function') mod.initTooltips(initialHoverTarget);
+        })
+        .catch(() => {
+          tooltipsPromise = null;
+        });
+    }
+    return tooltipsPromise;
+  };
+  document.addEventListener(
+    'pointerover',
+    (e) => {
+      if (e.pointerType !== 'touch' && e.target?.nodeType === 1) initialHoverTarget = e.target;
+      ensureTooltipsLoaded();
+    },
+    { once: true, passive: true }
+  );
+  document.addEventListener('focusin', () => ensureTooltipsLoaded(), { once: true, passive: true });
+
   const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
-  runIdle(() => ensureFullPathMap());
+  runIdle(() => {
+    ensureFullPathMap();
+    ensureTooltipsLoaded();
+  });
 
   populateHeader(baked?.edge);
   syncFilterUi();

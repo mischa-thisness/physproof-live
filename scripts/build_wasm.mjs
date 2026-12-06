@@ -149,3 +149,12 @@ buildCrate({
   wasmOptLevel: '-O3',
   rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
+
+// 7. Lazy-loaded bare-metal educational tooltip catalog, multi-domain resolver & viewport layout core (#![no_std])
+buildCrate({
+  dir: 'physproof-tips',
+  artifact: 'physproof_tips.wasm',
+  outPath: path.join('public', 'tips.wasm'),
+  wasmOptLevel: '-Oz',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
+});

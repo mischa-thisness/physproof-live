@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-12-05
+
+### Added
+- **8th Bare-Metal Rust Wasm Core — Educational Tooltip Engine (`crates/physproof-tips/` → `public/tips.wasm`, `public/tooltips.js`, `public/app.css`, `public/index.html`, `public/app.js`, `scripts/build_wasm.mjs`):**
+  - Compiled all **404** static educational entries, **32** RISC-V ABI register profiles, dynamic locked-PMP row formatting, UTF-8 sort-arrow normalization, live-footnote filtering, and integer viewport flip/clamp placement (`layout_box()`) into a zero-alloc, zero-pointer `#![no_std]` Rust SIMD128 WebAssembly binary (`public/tips.wasm`, `109.1 KB` raw / `34.9 KB` Brotli-11, compiled off-thread via `WebAssembly.compileStreaming` after first paint — `0 ms` cold-boot impact, zero V8 catalog heap objects).
+  - Reduced `public/tooltips.js` from `157.7 KB` to an irreducible `18.5 KB` (`4.6 KB` Brotli-11) DOM event, Popover API (`popover="manual"` top-layer), `title`-stashing, and `textContent` binding shim covering every column header, dashboard stat, button, filter, CSR, PMP rule, GPR register, conveyor stage, and badge across all 6 views and drawers with medium-level 2–3 sentence explanations + preserved live telemetry footers.
+
+### Changed
+- **Asset Cache-Busting Bump (`src/worker.ts`):** Bumped `ASSET_REV` to `0.12.5` and `ROOT_CACHE_PATH` to `/__edge_root_v10` so browsers fetch the new stylesheet, thin DOM shim, and `public/tips.wasm` cleanly.
+
 ## [0.12.1] - 2026-12-05
 
 ### Added

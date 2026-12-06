@@ -75,7 +75,7 @@
           <span class="v c-ax" id="stat-axioms">—</span>
           <span class="s" id="stat-axioms-sub">kernel-guarded · !ND</span>
         </button>
-        <div class="hud-cell hide-watch">
+        <div class="hud-cell hide-watch" id="hud-cell-decls">
           <span class="k">THEOREMS &amp; LOC</span>
           <span class="v" id="stat-decls">—</span>
           <span class="s"><span id="stat-loc">—</span> LOC</span>
@@ -85,7 +85,7 @@
           <span class="v c-pillar" id="stat-pillars">—</span>
           <span class="s" id="stat-pillars-sub">max depth · honest scope</span>
         </button>
-        <div class="hud-cell hud-engine hide-sm">
+        <div class="hud-cell hud-engine hide-sm" id="hud-cell-engine">
           <span class="k">WASM ENGINE</span>
           <span class="v" id="stat-perf">—</span>
           <span class="s" id="stat-engine-sub">PPL3 SIMD128</span>
@@ -856,6 +856,8 @@ LIMIT 50</pre>
       </div>
     </div>
   </div>
+
+  <div id="ppl-tooltip" class="ppl-tip" popover="manual" role="tooltip" hidden aria-hidden="true"></div>
 
   <noscript>
     <div class="noscript-box">
