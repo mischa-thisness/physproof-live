@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-05
+
+### Added
+- **PhysProof-SoC v0.2 Stage-3 Parity & 26-Proof Kernel Sync (`public/soc.wasm`, `public/soc_ui.js`, `public/data/soc.json`, `public/data/proofs.json`):** Upgraded the cycle-accurate RTL digital twin (`soc.wasm`, `16,578 B` raw / `6,099 B` Brotli-11) and `#soc` Logic Analyzer to full Stage-3 Sv39 + `custom-0` parity, expanding in-browser `nanoda_lib` kernel verification coverage to **26** `lean4export v3.1.0` proof closures (`3` PhysProof, `12` Lean OS, `11` PhysProof-SoC RTL).
+- **Sovereign Studio Visual Suite (`docs/assets/`):** Added custom 2× Retina artwork and live observatory media — squircle hardware icon (`docs/assets/icon.png`), 1600×520 hero banner (`docs/assets/hero-banner.png`), 1280×640 GitHub Social Preview card (`docs/assets/social-preview.png`), bare-metal verification pipeline schematic (`docs/assets/architecture.png`), and studio-framed 2× Retina captures of production `https://physproof.thisness.us/` (`docs/assets/showcase-live.png`, `docs/assets/showcase-views.png` covering `INDEX`, `VERIFY KERNEL`, `GRAPH`, `RISC-V`, and `SILICON`).
+
+### Changed
+- **Flagship Documentation Overhaul (`README.md`):** Rebuilt `README.md` into a comprehensive pitch and technical reference covering all 7 Rust→WebAssembly cores with measured raw and Brotli-11 byte sizes, all 6 zero-reload single-URL views plus the in-browser `nanoda_lib` kernel verifier, pure single-URL Cloudflare Worker/DO/R2 multiplexing, local development/streaming commands, and the full 4-repo formal verification ecosystem (`PhysProof`, `physproof-live`, `lean-os`, `physproof-soc`).
+
 ## [0.12.0] - 2026-12-05
 
 ### Added
@@ -288,3 +297,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lazy `unicode-range` Lean 4 / Mathlib math typography shards (`JuliaMono v0.63.2` subsetted strictly to the exact 382 non-ASCII codepoints used in `PhysProof`).
 - Cloudflare Workers + Workers Static Assets + R2 edge runtime (`src/worker.ts`, `cloudflare.config.ts`) with HTTP/3, 103 Early Hints, `application/x-protobuf` compression, RFC 9842 `Use-As-Dictionary` support, and HMAC-SHA256 verified GitHub `push` webhook sync endpoint.
 - Automated privacy/PII guard (`scripts/privacy_scan.py`), unit tests, and GitHub Actions CI workflow.
+
+[Unreleased]: https://github.com/mischa-thisness/physproof-live/compare/v0.12.1...HEAD
+[0.12.1]: https://github.com/mischa-thisness/physproof-live/releases/tag/v0.12.1
