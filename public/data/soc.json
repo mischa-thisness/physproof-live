@@ -635,7 +635,7 @@
       "layer": "Physical Silicon",
       "claim": "OpenROAD placement/routing, foundry lithography, analog ring-oscillator TRNG entropy, and EM/DPA side channels",
       "tier": "physical_tcb",
-      "lean_theorem": "(Explicit Physical TCB \u2014 outside formal proof)",
+      "lean_theorem": "(Explicit Physical TCB — outside formal proof)",
       "tool_gate": "LibreLane DRC/LVS/STA + NIST SP 800-90B on real FPGA/silicon",
       "honest_scope": "Not proved by Lean; empirically validated on real FPGA / SKY130 silicon"
     }
@@ -1114,50 +1114,145 @@
     {
       "theorem": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
       "block": "pp_vault_gate",
+      "label": "CE Vault Gate",
       "tier": "lean_kernel_proved",
       "proof_key": "soc_vault_gate",
       "physproof_module": "PhysProof.Foundations.ItFromBit.HardwareInTheLoop",
-      "leanos_module": "LeanOS.SecurityProof"
+      "leanos_module": "LeanOS.SecurityProof",
+      "pp_tag": null,
+      "primary": true
     },
     {
       "theorem": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
       "block": "pp_pmp_lock_byte",
+      "label": "Locked PMP ROM",
       "tier": "lean_kernel_proved",
       "proof_key": "soc_pmp_lock",
       "physproof_module": "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
-      "leanos_module": "LeanOS.SecurityProof"
+      "leanos_module": "LeanOS.SecurityProof",
+      "pp_tag": null,
+      "primary": true
     },
     {
       "theorem": "PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61",
       "block": "pp_mac61_unit",
+      "label": "ITS MAC61 Tile",
       "tier": "lean_kernel_proved",
       "proof_key": "soc_mac61_eq",
       "physproof_module": "PhysProof.Foundations.Metatheory.PvsNPCompiled",
-      "leanos_module": "LeanOS.ItsCrypto"
+      "leanos_module": "LeanOS.ItsCrypto",
+      "pp_tag": null,
+      "primary": true
     },
     {
       "theorem": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
       "block": "pp_landauer_counter",
+      "label": "Landauer CSR 0xBC0",
       "tier": "lean_kernel_proved",
       "proof_key": "soc_landauer_zeroize",
       "physproof_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
-      "leanos_module": "LeanOS.Microkernel"
+      "leanos_module": "LeanOS.Microkernel",
+      "pp_tag": null,
+      "primary": true
     },
     {
       "theorem": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
       "block": "physproof_rv64_fsm",
+      "label": "RV64I 4-Phase FSM",
       "tier": "lean_kernel_proved",
       "proof_key": "soc_inst_refines",
       "physproof_module": "PhysProof.Targets.DigitalPhysicsBootstrap",
-      "leanos_module": "LeanOS.Rv64Isa"
+      "leanos_module": "LeanOS.Rv64Isa",
+      "pp_tag": "PP-0016",
+      "primary": true
     },
     {
       "theorem": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
       "block": "vault_sram_bank1",
+      "label": "Vault Zeroize",
       "tier": "lean_kernel_proved",
       "proof_key": "soc_cycle_ni",
       "physproof_module": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure",
-      "leanos_module": "LeanOS.SecurityProof"
+      "leanos_module": "LeanOS.SecurityProof",
+      "pp_tag": null,
+      "primary": true
+    },
+    {
+      "theorem": "PhysProofSoC.BootVerification.rtl_stage2_superopt_boots_sys_ok",
+      "block": "uart0_mmio",
+      "label": "RTL Boot FSM",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_inst_refines",
+      "physproof_module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+      "leanos_module": "LeanOS.Microkernel",
+      "pp_tag": "PP-0015",
+      "primary": false
+    },
+    {
+      "theorem": "PhysProofSoC.RefinementProof.rtl_vault_zeroize_clears_slot",
+      "block": "vault_sram_bank1",
+      "label": "Vault Erasure",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_cycle_ni",
+      "physproof_module": "PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary",
+      "leanos_module": "LeanOS.Microkernel",
+      "pp_tag": null,
+      "primary": false
+    },
+    {
+      "theorem": "PhysProofSoC.LandauerTile.bitErasures_le_bitToggles",
+      "block": "pp_landauer_counter",
+      "label": "Landauer Tile",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_landauer_zeroize",
+      "physproof_module": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerFullRank",
+      "leanos_module": "LeanOS.Microkernel",
+      "pp_tag": null,
+      "primary": false
+    },
+    {
+      "theorem": "PhysProofSoC.LandauerTile.bitErasures_le_64",
+      "block": "pp_landauer_counter",
+      "label": "Landauer Tile",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_landauer_zeroize",
+      "physproof_module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+      "leanos_module": "LeanOS.Microkernel",
+      "pp_tag": null,
+      "primary": false
+    },
+    {
+      "theorem": "PhysProofSoC.LandauerTile.bitToggles_le_64",
+      "block": "pp_landauer_counter",
+      "label": "Landauer CSRs",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_landauer_zeroize",
+      "physproof_module": "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop",
+      "leanos_module": "LeanOS.Microkernel",
+      "pp_tag": null,
+      "primary": false
+    },
+    {
+      "theorem": "PhysProofSoC.LandauerTile.bitErasures_self",
+      "block": "pp_landauer_counter",
+      "label": "Clock/Erasure",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_landauer_zeroize",
+      "physproof_module": "PhysProof.Foundations.InformationThermodynamics.MargolusLevitin",
+      "leanos_module": "LeanOS.Microkernel",
+      "pp_tag": null,
+      "primary": false
+    },
+    {
+      "theorem": "PhysProofSoC.BootVerification.rtl_soc_tile_selftest_passes",
+      "block": "pp_landauer_counter",
+      "label": "Landauer Tile",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_landauer_zeroize",
+      "physproof_module": "PhysProof.Validation.LandauerTest",
+      "leanos_module": "LeanOS.Microkernel",
+      "pp_tag": null,
+      "primary": false
     }
   ]
 }

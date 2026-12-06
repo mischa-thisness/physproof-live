@@ -77,9 +77,6 @@ const BLOCK_DEFS = [
     x: 0.020, y: 0.105, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: null,
-    proofKey: 'soc_inst_refines',
-    theorem: 'PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure',
-    physproofMod: 'PhysProof.Targets.DigitalPhysicsBootstrap',
   },
   {
     id: 'pp_pmp_firewall',
@@ -89,9 +86,7 @@ const BLOCK_DEFS = [
     x: 0.3625, y: 0.105, w: 0.275, h: 0.235,
     tier: 'equivalence_checked',
     ecp5Key: 'pp_pmp_firewall',
-    proofKey: 'soc_inst_refines',
-    theorem: 'PhysProofSoC.RefinementProof.rtl_umode_inst_refines_stepSecure',
-    physproofMod: 'PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization',
+    chainBlockId: 'pp_pmp_lock_byte',
   },
   {
     id: 'pp_vault_gate',
@@ -101,9 +96,6 @@ const BLOCK_DEFS = [
     x: 0.705, y: 0.105, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: 'pp_vault_gate',
-    proofKey: 'soc_vault_gate',
-    theorem: 'PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode',
-    physproofMod: 'PhysProof.Foundations.ItFromBit.HardwareInTheLoop',
   },
   {
     id: 'pp_landauer_counter',
@@ -113,9 +105,6 @@ const BLOCK_DEFS = [
     x: 0.020, y: 0.415, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: 'pp_landauer_counter',
-    proofKey: 'soc_landauer_zeroize',
-    theorem: 'PhysProofSoC.LandauerTile.bitErasures_zeroize_exact',
-    physproofMod: 'PhysProof.Foundations.InformationThermodynamics.LandauerErasure',
   },
   {
     id: 'pp_pmp_lock_byte',
@@ -125,9 +114,6 @@ const BLOCK_DEFS = [
     x: 0.3625, y: 0.415, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: 'pp_pmp_lock_byte',
-    proofKey: 'soc_pmp_lock',
-    theorem: 'PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable',
-    physproofMod: 'PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization',
   },
   {
     id: 'vault_sram_bank1',
@@ -137,9 +123,6 @@ const BLOCK_DEFS = [
     x: 0.705, y: 0.415, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: null,
-    proofKey: 'soc_cycle_ni',
-    theorem: 'PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference',
-    physproofMod: 'PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure',
   },
   {
     id: 'pp_mac61_unit',
@@ -149,9 +132,6 @@ const BLOCK_DEFS = [
     x: 0.020, y: 0.725, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: 'pp_mac61_unit',
-    proofKey: 'soc_mac61_eq',
-    theorem: 'PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61',
-    physproofMod: 'PhysProof.Foundations.Metatheory.PvsNPCompiled',
   },
   {
     id: 'tt_um_physproof_guard',
@@ -161,9 +141,7 @@ const BLOCK_DEFS = [
     x: 0.3625, y: 0.725, w: 0.275, h: 0.235,
     tier: 'physical_tcb',
     ecp5Key: 'tt_um_physproof_guard',
-    proofKey: 'soc_vault_gate',
-    theorem: 'PhysProofSoC.SiliconScopeLedger.v01Ledger (SOC-008)',
-    physproofMod: 'PhysProof.Foundations.ItFromBit.HardwareInTheLoop',
+    chainBlockId: 'pp_vault_gate',
   },
   {
     id: 'uart0_mmio',
@@ -173,9 +151,6 @@ const BLOCK_DEFS = [
     x: 0.705, y: 0.725, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: null,
-    proofKey: 'soc_inst_refines',
-    theorem: 'PhysProofSoC.BootVerification.rtl_stage2_superopt_boots_sys_ok',
-    physproofMod: 'PhysProof.Foundations.ItFromBit.ItFromBit',
   },
 ];
 
@@ -332,18 +307,41 @@ function tierColorRgba(tier) {
   return { fill: [0.085, 0.060, 0.015, 0.95], border: [0.984, 0.749, 0.141, 1.0], css: '#fbbf24', tag: 'PHYSICAL TCB' };
 }
 
+function resolveBlockChainLinks(blockId, manifest) {
+  const chain = Array.isArray(manifest?.theorem_to_silicon_chain) ? manifest.theorem_to_silicon_chain : [];
+  const blk = BLOCK_DEFS.find((b) => b.id === blockId);
+  const direct = chain.filter((e) => e?.block === blockId);
+  const matched = direct.length
+    ? direct
+    : blk?.chainBlockId
+      ? chain.filter((e) => e?.block === blk.chainBlockId)
+      : [];
+  if (!matched.length) {
+    return { primary: null, edges: [], physproofMods: [], theorem: null, proofKey: null, ppTag: null };
+  }
+  const sorted = [...matched].sort((a, b) => (b.primary ? 1 : 0) - (a.primary ? 1 : 0));
+  const primary = sorted[0];
+  const mods = [];
+  for (const e of sorted) {
+    if (e.physproof_module && !mods.includes(e.physproof_module)) mods.push(e.physproof_module);
+  }
+  return {
+    primary,
+    edges: sorted,
+    physproofMods: mods,
+    physproofMod: mods[0] || null,
+    theorem: primary.theorem || null,
+    proofKey: primary.proof_key || null,
+    ppTag: primary.pp_tag || null,
+  };
+}
+
 function buildChainNodes(manifest) {
   const chain = Array.isArray(manifest?.theorem_to_silicon_chain) ? manifest.theorem_to_silicon_chain : [];
-  const items = chain.length
-    ? chain
-    : BLOCK_DEFS.slice(0, 6).map((b) => ({
-        theorem: b.theorem,
-        block: b.id,
-        tier: b.tier,
-        proof_key: b.proofKey,
-        physproof_module: b.physproofMod,
-        leanos_module: 'LeanOS.SecurityProof',
-      }));
+  if (!chain.length) {
+    return { nodes: [], edges: [] };
+  }
+  const items = chain;
 
   const nodes = [];
   const edges = [];
@@ -368,7 +366,7 @@ function buildChainNodes(manifest) {
       {
         id: id0,
         col: 0,
-        short: pShort,
+        short: it.pp_tag ? `${it.pp_tag} · ${pShort}` : pShort,
         sub: 'PhysProof Theory',
         title: it.physproof_module || pShort,
         x: 0.025, y, w: 0.21, h: rowH,
@@ -376,6 +374,7 @@ function buildChainNodes(manifest) {
         physproofMod: it.physproof_module || null,
         proofKey: it.proof_key || null,
         theorem: it.theorem,
+        ppTag: it.pp_tag || null,
         ecp5Key: blk?.ecp5Key || null,
         blockId: it.block,
       },
@@ -390,6 +389,7 @@ function buildChainNodes(manifest) {
         physproofMod: it.physproof_module || null,
         proofKey: it.proof_key || null,
         theorem: it.theorem,
+        ppTag: it.pp_tag || null,
         ecp5Key: blk?.ecp5Key || null,
         blockId: it.block,
       },
@@ -404,20 +404,22 @@ function buildChainNodes(manifest) {
         physproofMod: it.physproof_module || null,
         proofKey: it.proof_key || null,
         theorem: it.theorem,
+        ppTag: it.pp_tag || null,
         ecp5Key: blk?.ecp5Key || null,
         blockId: it.block,
       },
       {
         id: id3,
         col: 3,
-        short: it.block,
+        short: it.label || it.block,
         sub: blk?.ecp5Key ? 'Verilog + Yosys ECP5' : '4-Phase RTL + soc.wasm',
         title: blk?.title || it.block,
         x: 0.77, y, w: 0.205, h: rowH,
-        tier: blk?.tier || 'equivalence_checked',
+        tier: blk?.tier || it.tier || 'equivalence_checked',
         physproofMod: it.physproof_module || null,
         proofKey: it.proof_key || null,
         theorem: it.theorem,
+        ppTag: it.pp_tag || null,
         ecp5Key: blk?.ecp5Key || null,
         blockId: it.block,
       }
@@ -1148,6 +1150,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const items = viewMode === 'chain' ? cachedChain.nodes : BLOCK_DEFS;
     const node = items.find((x) => x.id === selectedId) || items[0];
     if (!node) return;
+    const chainLinks = viewMode === 'block' ? resolveBlockChainLinks(node.id, manifest) : null;
+    const resolvedTheorem = node.theorem || chainLinks?.theorem || '—';
+    const resolvedProofKey = node.proofKey || chainLinks?.proofKey || null;
+    const resolvedPhysproofMod = node.physproofMod || chainLinks?.physproofMod || null;
+    const resolvedMods = chainLinks?.physproofMods?.length ? chainLinks.physproofMods : (resolvedPhysproofMod ? [resolvedPhysproofMod] : []);
     const ecp5 = node.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[node.ecp5Key] : null;
     const eq = node.ecp5Key ? manifest?.eda?.yosys_equiv?.modules?.[node.ecp5Key] : null;
     const tc = tierColorRgba(node.tier);
@@ -1169,7 +1176,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
     const thmLine = document.createElement('div');
     thmLine.className = 'g-mod-meta';
-    thmLine.textContent = `THEOREM: ${node.theorem || '—'}`;
+    thmLine.textContent = `THEOREM: ${resolvedTheorem}${resolvedMods.length > 1 ? ` · ${resolvedMods.length} PhysProof modules` : ''}`;
     frag.append(hdr, sub, thmLine);
 
     if (ecp5) {
@@ -1182,29 +1189,29 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
     const acts = document.createElement('div');
     acts.className = 'g-mod-actions';
-    if (node.proofKey && onVerifyProof) {
+    if (resolvedProofKey && onVerifyProof) {
       const vb = document.createElement('button');
       vb.type = 'button';
       vb.className = 'btn btn-verify';
-      vb.textContent = `⚡ VERIFY RTL IN WASM (${node.proofKey})`;
-      vb.addEventListener('click', () => onVerifyProof(node.proofKey));
+      vb.textContent = `⚡ VERIFY RTL IN WASM (${resolvedProofKey})`;
+      vb.addEventListener('click', () => onVerifyProof(resolvedProofKey));
       acts.appendChild(vb);
     }
-    if (node.physproofMod && onOpenInIndex) {
+    if (resolvedPhysproofMod && onOpenInIndex) {
       const ib = document.createElement('button');
       ib.type = 'button';
       ib.className = 'btn';
       ib.textContent = 'PHYSPROOF INDEX';
-      ib.title = node.physproofMod;
-      ib.addEventListener('click', () => onOpenInIndex(node.physproofMod));
+      ib.title = resolvedPhysproofMod;
+      ib.addEventListener('click', () => onOpenInIndex(resolvedPhysproofMod));
       acts.appendChild(ib);
     }
-    if (node.physproofMod && onFlyToGraph) {
+    if (resolvedPhysproofMod && onFlyToGraph) {
       const gb = document.createElement('button');
       gb.type = 'button';
       gb.className = 'btn';
       gb.textContent = '⌖ GRAPH';
-      gb.addEventListener('click', () => onFlyToGraph(node.physproofMod));
+      gb.addEventListener('click', () => onFlyToGraph(resolvedPhysproofMod));
       acts.appendChild(gb);
     }
     if (onOpenRiscv) {
@@ -1566,11 +1573,17 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       badges.className = 'rv-pmp-badges';
       const blkB = document.createElement('span');
       blkB.className = 'badge badge-wx';
-      blkB.textContent = item.block;
+      blkB.textContent = item.label ? `${item.block} · ${item.label}` : item.block;
       const axB = document.createElement('span');
       axB.className = 'badge badge-lock';
       axB.textContent = '0 sorry · 3 std ax';
       badges.append(blkB, axB);
+      if (item.pp_tag) {
+        const ppB = document.createElement('span');
+        ppB.className = 'badge c-pillar';
+        ppB.textContent = item.pp_tag;
+        badges.appendChild(ppB);
+      }
       if (item.proof_key && onVerifyProof) {
         const vb = document.createElement('button');
         vb.type = 'button';

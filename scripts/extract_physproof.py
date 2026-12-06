@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic extractor for mischa-thisness/PhysProof -> PPL2 binary + meta.json.
+"""Deterministic extractor for mischa-thisness/PhysProof -> PPL3 + PPLG + tags.json + meta.json.
+
+Consumes pure-Lean metadata only (no legacy v1 CMS @dashboard/PLAIN comment parsing):
+  - 1-line `/-! ... -/` module docstrings
+  - `PhysProof/Validation/TagRegistry.lean` (`PP-XXXX` tags, tiers, `lit_ref` incl. RS/BHATIA/BIB)
+  - `PhysProof/Validation/HeadlineScopeLedger.lean` (honest 8-grade scope ledger)
+  - `PhysProof/Validation/PermanentSorryRegistry.lean` (compiler-checked permanent-gap registry,
+    with comment fallback ONLY when the registry file does not yet exist)
+  - `formalization.yaml` (v0.4 project/sources/related_formalizations/classification/review)
+  - `references.bib` (centralized BibTeX lookup table)
 
 Portable path resolution:
   1. --physproof-dir CLI flag
@@ -19,6 +28,57 @@ import subprocess
 import time
 from collections import Counter
 from pathlib import Path
+from typing import Any
+
+try:
+    import yaml as _pyyaml  # type: ignore
+except ImportError:
+    _pyyaml = None
+
+SCOPE_GRADES: tuple[str, ...] = (
+    "whole",
+    "more_general",
+    "clauses",
+    "special_case",
+    "conditional_on",
+    "toy_model",
+    "statement_only",
+    "refutes",
+)
+SCOPE_GRADE_TO_NIB: dict[str, int] = {g: i + 1 for i, g in enumerate(SCOPE_GRADES)}
+# When a single module carries multiple headline scopes, pick the most conservative / honest grade for its PPL3 nibble.
+SCOPE_CONSERVATIVE_ORDER: dict[str, int] = {
+    "toy_model": 0,
+    "statement_only": 1,
+    "conditional_on": 2,
+    "refutes": 3,
+    "special_case": 4,
+    "clauses": 5,
+    "whole": 6,
+    "more_general": 7,
+}
+
+LIT_WORK_LABELS: dict[str, str] = {
+    "STACKS": "Stacks Project",
+    "EGA": "EGA",
+    "SGA": "SGA",
+    "YM": "Clay Yang–Mills",
+    "GJ": "Glimm–Jaffe",
+    "OS": "Osterwalder–Schrader",
+    "SW": "Streater–Wightman",
+    "RS": "Reed–Simon",
+    "BHATIA": "Bhatia",
+    "BIB": "BibTeX",
+    "ITFROMBIT": "It from Bit",
+    "AWARENESS": "AWARENESS",
+    "ELEPHANT": "Elephant",
+    "WIKIDATA": "Wikidata",
+    "DLMF": "DLMF",
+    "ARXIV": "arXiv",
+    "DOI": "DOI",
+    "PDG": "PDG",
+    "CODATA": "CODATA",
+}
 
 DECL_NAME_RE = re.compile(
     r"^\s*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
@@ -30,118 +90,6 @@ NS_END_RE = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_.]+))?\s*$", re.MULTILINE)
 TAG_RE = re.compile(r'^\s*add_to_phys_tag\s+"([^"]+)"\s+"([^"]+)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
 TIER_RE = re.compile(r'^\s*add_to_phys_tier\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
 LIT_REF_RE = re.compile(r'^\s*add_to_lit_ref\s+([A-Za-z0-9_]+)\s+"([^"]+)"\s+"([^"]*)"\s+([A-Za-z0-9_.\']+)', re.MULTILINE)
-
-
-def ref_url(kind: str, ref_id: str) -> str:
-    k = kind.upper()
-    if k == "WIKIDATA":
-        return f"https://www.wikidata.org/wiki/{ref_id}"
-    if k == "DOI":
-        return f"https://doi.org/{ref_id}"
-    if k == "ARXIV":
-        return f"https://arxiv.org/abs/{ref_id}"
-    if k == "DLMF":
-        return f"https://dlmf.nist.gov/{ref_id}"
-    if k == "STACKS":
-        return f"https://stacks.math.columbia.edu/tag/{ref_id}"
-    return ""
-
-
-def index_file_decls(code: str, mod_name: str, full_map: dict[str, str], short_map: dict[str, list[str]]) -> None:
-    if mod_name.endswith(".TagRegistry"):
-        return
-    ns_stack: list[list[str]] = []
-    for line in code.splitlines():
-        m_ns = NS_OPEN_RE.match(line)
-        if m_ns:
-            ns_stack.append(m_ns.group(1).split("."))
-            continue
-        m_end = NS_END_RE.match(line)
-        if m_end and ns_stack:
-            end_name = m_end.group(1)
-            if not end_name:
-                ns_stack.pop()
-            else:
-                parts = end_name.split(".")
-                cur = ns_stack[-1]
-                if cur == parts or cur[-len(parts):] == parts:
-                    ns_stack.pop()
-            continue
-        m_decl = DECL_NAME_RE.match(line)
-        if m_decl:
-            raw_name = m_decl.group(1)
-            prefix = ".".join(seg for frame in ns_stack for seg in frame)
-            fqn = f"{prefix}.{raw_name}" if prefix and not raw_name.startswith("_root_.") else raw_name.removeprefix("_root_.")
-            full_map.setdefault(fqn, mod_name)
-            leaf = fqn.rsplit(".", 1)[-1]
-            short_map.setdefault(leaf, []).append(mod_name)
-
-
-def extract_tags(repo: Path, head_sha: str, full_map: dict[str, str], short_map: dict[str, list[str]], known_mods: set[str]) -> dict:
-    reg_path = repo / "PhysProof" / "Validation" / "TagRegistry.lean"
-    if not reg_path.is_file():
-        return {"schema": "ppl-tags-v1", "head_sha": head_sha, "count": 0, "tags": []}
-    code = strip_lean_comments_and_strings(reg_path.read_text(encoding="utf-8", errors="replace"))
-    # Keep string literals intact for tag/ref extraction while stripping comments
-    raw_src = reg_path.read_text(encoding="utf-8", errors="replace")
-    # Strip only comments (line -- and block /- ... -/)
-    no_comments = re.sub(r"/-.*?-/", "", raw_src, flags=re.DOTALL)
-    no_comments = re.sub(r"--[^\n]*", "", no_comments)
-
-    tiers: dict[str, tuple[str, str]] = {}
-    for m in TIER_RE.finditer(no_comments):
-        tiers[m.group(3)] = (m.group(1), m.group(2))
-
-    refs_by_decl: dict[str, list[dict[str, str]]] = {}
-    for m in LIT_REF_RE.finditer(no_comments):
-        kind, rid, note, decl = m.group(1), m.group(2), m.group(3), m.group(4)
-        entry: dict[str, str] = {"kind": kind, "id": rid, "note": note}
-        u = ref_url(kind, rid)
-        if u:
-            entry["url"] = u
-        refs_by_decl.setdefault(decl, []).append(entry)
-
-    def resolve_decl_module(decl: str) -> str:
-        if decl in full_map:
-            return full_map[decl]
-        # Suffix match on fully-qualified names
-        for k, v in full_map.items():
-            if k.endswith("." + decl) or decl.endswith("." + k):
-                return v
-        leaf = decl.rsplit(".", 1)[-1]
-        cands = short_map.get(leaf, [])
-        if len(cands) == 1:
-            return cands[0]
-        if len(cands) > 1:
-            # Prefer module whose path shares tokens with decl namespace
-            decl_toks = set(t.lower() for t in decl.split(".")[:-1])
-            best = max(cands, key=lambda m: sum(1 for t in m.split(".") if t.lower() in decl_toks))
-            return best
-        return "PhysProof.Validation.TagRegistry" if "PhysProof.Validation.TagRegistry" in known_mods else ""
-
-    tags = []
-    for m in TAG_RE.finditer(no_comments):
-        tid, label, decl = m.group(1), m.group(2), m.group(3)
-        tier, group = tiers.get(decl, ("kernel_pure", "general"))
-        mod = resolve_decl_module(decl)
-        tags.append(
-            {
-                "id": tid,
-                "label": label,
-                "decl": decl,
-                "module": mod,
-                "tier": tier,
-                "group": group,
-                "refs": refs_by_decl.get(decl, []),
-            }
-        )
-    return {
-        "schema": "ppl-tags-v1",
-        "head_sha": head_sha,
-        "count": len(tags),
-        "tags": tags,
-    }
-
 
 DECL_RE = re.compile(
     r"^\s*(?:(?:private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
@@ -162,15 +110,15 @@ SORRY_WORD_RE = re.compile(r"\bsorry\b")
 NATIVE_DECIDE_RE = re.compile(r"\bnative_decide\b")
 UNSAFE_WORD_RE = re.compile(r"\bunsafe\b")
 PURE_GUARD_RE = re.compile(r"\bassert_pure_kernel\b")
-DASHBOARD_DESC_RE = re.compile(r"^desc:\s*(.+)$", re.MULTILINE)
-DASHBOARD_LABEL_RE = re.compile(r"^label:\s*(.+)$", re.MULTILINE)
-DASHBOARD_PHASE_RE = re.compile(r"^phase:\s*(\d+)", re.MULTILINE)
-DASHBOARD_DIFF_RE = re.compile(r"^difficulty:\s*([A-Za-z0-9_-]+)", re.MULTILINE)
-PLAIN_BLOCK_RE = re.compile(r"/-\s*PLAIN\b(.*?)-/", re.DOTALL)
-PERM_GAP_RE = re.compile(r"FORMALIZATION GAP|PERMANENT_SORRY|permanent sorry|open problem", re.IGNORECASE)
+# Fallback ONLY when PhysProof/Validation/PermanentSorryRegistry.lean does not yet exist.
+PERM_GAP_FALLBACK_RE = re.compile(
+    r"FORMALIZATION GAP|PERMANENT_SORRY|permanent sorry|open problem",
+    re.IGNORECASE,
+)
 
 
 def strip_lean_comments_and_strings(src: str) -> str:
+    """Nesting-aware Lean 4 comment and string-literal stripper (preserves line count)."""
     out: list[str] = []
     i = 0
     n = len(src)
@@ -201,6 +149,8 @@ def strip_lean_comments_and_strings(src: str) -> str:
                 i += 1
                 while i < n:
                     if src[i] == "\\" and i + 1 < n:
+                        if src[i + 1] == "\n":
+                            out.append("\n")
                         i += 2
                     elif src[i] == '"':
                         out.append('"')
@@ -216,76 +166,753 @@ def strip_lean_comments_and_strings(src: str) -> str:
     return "".join(out)
 
 
-def extract_description(src: str) -> str:
-    m_block = re.search(r"/-\s*@dashboard\b(.*?)-/", src, re.DOTALL)
-    if m_block:
-        block = m_block.group(1)
-        m_desc = DASHBOARD_DESC_RE.search(block)
-        if m_desc and m_desc.group(1).strip():
-            return m_desc.group(1).strip()[:180]
-        m_lbl = DASHBOARD_LABEL_RE.search(block)
-        if m_lbl and m_lbl.group(1).strip():
-            return m_lbl.group(1).strip()[:180]
-    m_doc = re.search(r"/-!(.*?)-/", src, re.DOTALL)
-    if m_doc:
-        lines = [ln.strip() for ln in m_doc.group(1).splitlines() if ln.strip()]
-        for ln in lines:
-            if not ln.startswith("#"):
-                return ln[:180]
-        if lines:
-            return lines[0].lstrip("# ").strip()[:180]
+def strip_lean_comments_preserve_strings(src: str) -> str:
+    """Nesting-aware Lean 4 comment stripper that keeps string literals intact."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    depth = 0
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if depth > 0:
+            if ch == "/" and nxt == "-":
+                depth += 1
+                i += 2
+            elif ch == "-" and nxt == "/":
+                depth -= 1
+                i += 2
+            else:
+                if ch == "\n":
+                    out.append("\n")
+                i += 1
+        else:
+            if ch == "/" and nxt == "-":
+                depth = 1
+                i += 2
+            elif ch == "-" and nxt == "-":
+                while i < n and src[i] != "\n":
+                    i += 1
+            elif ch == '"':
+                out.append('"')
+                i += 1
+                while i < n:
+                    if src[i] == "\\" and i + 1 < n:
+                        out.append(src[i])
+                        out.append(src[i + 1])
+                        i += 2
+                    elif src[i] == '"':
+                        out.append('"')
+                        i += 1
+                        break
+                    else:
+                        out.append(src[i])
+                        i += 1
+            else:
+                out.append(ch)
+                i += 1
+    return "".join(out)
+
+
+def extract_module_docstring(src: str) -> str:
+    """Extract concise module summary directly from the first `/-! ... -/` module docstring.
+
+    Cleanly supports crisp 1-line `/-! ... -/` headers as well as multi-line Mathlib-style
+    module docstrings (e.g. vendored modules). Completely ignores legacy `/- @dashboard` / `/- PLAIN`.
+    """
+    i = 0
+    n = len(src)
+    blocks: list[str] = []
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if ch == "-" and nxt == "-":
+            while i < n and src[i] != "\n":
+                i += 1
+            continue
+        if ch == '"':
+            i += 1
+            while i < n:
+                if src[i] == "\\" and i + 1 < n:
+                    i += 2
+                elif src[i] == '"':
+                    i += 1
+                    break
+                else:
+                    i += 1
+            continue
+        if ch == "/" and nxt == "-":
+            is_mod_doc = i + 2 < n and src[i + 2] == "!"
+            start = i + 3 if is_mod_doc else i + 2
+            depth = 1
+            j = start
+            while j < n and depth > 0:
+                if src[j] == "/" and j + 1 < n and src[j + 1] == "-":
+                    depth += 1
+                    j += 2
+                elif src[j] == "-" and j + 1 < n and src[j + 1] == "/":
+                    depth -= 1
+                    if depth == 0:
+                        if is_mod_doc:
+                            blocks.append(src[start:j])
+                        j += 2
+                        break
+                    j += 2
+                else:
+                    j += 1
+            i = j
+            if blocks and not blocks[-1].lstrip().startswith("##"):
+                break
+            continue
+        i += 1
+
+    if not blocks:
+        return ""
+    # Prefer the first non-section-header `/-!` block; fall back to first `/-!` if all start with `##`.
+    chosen = next((b for b in blocks if not b.lstrip().startswith("##")), blocks[0])
+    raw = chosen.strip()
+    if not raw:
+        return ""
+    lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+    if not lines:
+        return ""
+    if len(lines) == 1:
+        line = re.sub(r"^#+\s*", "", lines[0]).strip()
+        return re.sub(r"\s+", " ", line)[:180]
+    for ln in lines:
+        if not ln.startswith("#"):
+            return re.sub(r"\s+", " ", ln)[:180]
+    return re.sub(r"\s+", " ", lines[0].lstrip("# ").strip())[:180]
+
+
+def _unescape_lean_string(raw: str) -> str:
+    # Lean 4 string line continuation: backslash + newline + leading spaces on next line
+    s = re.sub(r"\\\r?\n[ \t]*", "", raw)
+    s = s.replace('\\"', '"').replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _clean_bib_value(raw: str) -> str:
+    s = raw.strip()
+    if (s.startswith("{") and s.endswith("}")) or (s.startswith('"') and s.endswith('"')):
+        s = s[1:-1].strip()
+    # Clean common LaTeX escapes and protective braces
+    s = s.replace("--", "–").replace(r"\&", "&").replace(r"\%", "%").replace(r"\_", "_")
+    s = re.sub(r"\\['`\"^~=.uvHcdbrt]\{?([A-Za-z])\}?", r"\1", s)
+    s = re.sub(r"[{}]", "", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def extract_bibtex(repo: Path) -> tuple[dict[str, dict[str, str]], dict[str, str], dict[str, str]]:
+    """Parse root `references.bib` (or `docs/references.bib`) using stdlib only."""
+    bib_path = repo / "references.bib"
+    if not bib_path.is_file():
+        bib_path = repo / "docs" / "references.bib"
+    if not bib_path.is_file():
+        return {}, {}, {}
+
+    text = bib_path.read_text(encoding="utf-8", errors="replace")
+    entries: dict[str, dict[str, str]] = {}
+    doi_to_key: dict[str, str] = {}
+    arxiv_to_key: dict[str, str] = {}
+
+    i = 0
+    n = len(text)
+    while i < n:
+        at = text.find("@", i)
+        if at < 0:
+            break
+        m_hdr = re.match(r"@([A-Za-z]+)\s*([{(])\s*([^,\s}]+)\s*,", text[at:])
+        if not m_hdr:
+            i = at + 1
+            continue
+        etype = m_hdr.group(1).lower()
+        open_ch = m_hdr.group(2)
+        close_ch = "}" if open_ch == "{" else ")"
+        key = m_hdr.group(3).strip()
+        pos = at + m_hdr.end()
+        if etype in ("comment", "preamble", "string"):
+            # Skip non-citation directives
+            depth = 1
+            while pos < n and depth > 0:
+                if text[pos] == open_ch:
+                    depth += 1
+                elif text[pos] == close_ch:
+                    depth -= 1
+                pos += 1
+            i = pos
+            continue
+
+        # Parse comma-separated fields until matching close_ch
+        fields: dict[str, str] = {"type": etype}
+        while pos < n:
+            while pos < n and text[pos] in " \t\r\n,":
+                pos += 1
+            if pos >= n or text[pos] == close_ch:
+                pos += 1
+                break
+            m_f = re.match(r"([A-Za-z0-9_-]+)\s*=\s*", text[pos:])
+            if not m_f:
+                pos += 1
+                continue
+            fname = m_f.group(1).lower()
+            pos += m_f.end()
+            # Parse field value (may be concatenated with `#`)
+            val_parts: list[str] = []
+            while pos < n:
+                while pos < n and text[pos] in " \t\r\n":
+                    pos += 1
+                if pos >= n:
+                    break
+                if text[pos] == "{":
+                    start_v = pos
+                    depth = 1
+                    pos += 1
+                    while pos < n and depth > 0:
+                        if text[pos] == "\\" and pos + 1 < n:
+                            pos += 2
+                        elif text[pos] == "{":
+                            depth += 1
+                            pos += 1
+                        elif text[pos] == "}":
+                            depth -= 1
+                            pos += 1
+                        else:
+                            pos += 1
+                    val_parts.append(text[start_v:pos])
+                elif text[pos] == '"':
+                    start_v = pos
+                    pos += 1
+                    while pos < n:
+                        if text[pos] == "\\" and pos + 1 < n:
+                            pos += 2
+                        elif text[pos] == '"':
+                            pos += 1
+                            break
+                        else:
+                            pos += 1
+                    val_parts.append(text[start_v:pos])
+                else:
+                    start_v = pos
+                    while pos < n and text[pos] not in ",}" + close_ch + "#\r\n":
+                        pos += 1
+                    val_parts.append(text[start_v:pos].strip())
+                while pos < n and text[pos] in " \t\r\n":
+                    pos += 1
+                if pos < n and text[pos] == "#":
+                    pos += 1
+                    continue
+                break
+            cleaned = " ".join(_clean_bib_value(vp) for vp in val_parts if vp.strip()).strip()
+            if cleaned:
+                fields[fname] = cleaned
+
+        entry: dict[str, str] = {"type": etype}
+        for keep in ("title", "author", "editor", "year", "journal", "booktitle", "publisher", "doi", "eprint", "archiveprefix", "url", "note"):
+            if keep in fields:
+                entry[keep] = fields[keep]
+        if "url" not in entry:
+            if "doi" in entry:
+                entry["url"] = f"https://doi.org/{entry['doi']}"
+            elif "eprint" in entry and (entry.get("archiveprefix", "arXiv").lower() == "arxiv" or re.match(r"^\d{4}\.\d{4,5}", entry["eprint"])):
+                entry["url"] = f"https://arxiv.org/abs/{entry['eprint']}"
+        entries[key] = entry
+        if "doi" in entry:
+            doi_to_key[entry["doi"].lower()] = key
+        if "eprint" in entry:
+            arxiv_to_key[entry["eprint"].lower()] = key
+        i = pos
+
+    return entries, doi_to_key, arxiv_to_key
+
+
+def _parse_yaml_scalar(raw: str) -> Any:
+    s = raw.strip()
+    if s == "" or s in ("null", "~", "Null", "NULL"):
+        return None
+    if s in ("true", "True", "TRUE"):
+        return True
+    if s in ("false", "False", "FALSE"):
+        return False
+    if (s.startswith('"') and s.endswith('"')) or (s.startswith("'") and s.endswith("'")):
+        if s[0] == "'":
+            return s[1:-1].replace("''", "'")
+        try:
+            return json.loads(s)
+        except Exception:
+            return s[1:-1]
+    if s.startswith("[") and s.endswith("]"):
+        inner = s[1:-1].strip()
+        if not inner:
+            return []
+        parts: list[str] = []
+        cur: list[str] = []
+        quote = ""
+        for ch in inner:
+            if quote:
+                cur.append(ch)
+                if ch == quote:
+                    quote = ""
+            elif ch in ("'", '"'):
+                quote = ch
+                cur.append(ch)
+            elif ch == ",":
+                parts.append("".join(cur).strip())
+                cur = []
+            else:
+                cur.append(ch)
+        if cur:
+            parts.append("".join(cur).strip())
+        return [_parse_yaml_scalar(p) for p in parts if p]
+    if s == "{}":
+        return {}
+    if re.fullmatch(r"-?\d+", s):
+        return int(s)
+    if re.fullmatch(r"-?\d+\.\d+", s):
+        return float(s)
+    return s
+
+
+def _strip_yaml_comment(line: str) -> str:
+    quote = ""
+    i = 0
+    while i < len(line):
+        ch = line[i]
+        if quote:
+            if ch == "\\" and quote == '"' and i + 1 < len(line):
+                i += 2
+                continue
+            if ch == quote:
+                quote = ""
+        else:
+            if ch in ('"', "'"):
+                quote = ch
+            elif ch == "#" and (i == 0 or line[i - 1] in " \t"):
+                return line[:i].rstrip()
+        i += 1
+    return line.rstrip()
+
+
+def parse_yaml_compat(text: str) -> Any:
+    """Parse YAML via PyYAML when installed, else a deterministic stdlib YAML subset parser."""
+    if _pyyaml is not None:
+        return _pyyaml.safe_load(text)
+
+    # Preprocess into (indent, content) lines, ignoring blank/comment lines
+    raw_lines = text.splitlines()
+    lines: list[tuple[int, str]] = []
+    for ln in raw_lines:
+        stripped = _strip_yaml_comment(ln)
+        if not stripped.strip():
+            continue
+        indent = len(ln) - len(ln.lstrip(" "))
+        lines.append((indent, stripped[indent:]))
+
+    def parse_block(idx: int, min_indent: int) -> tuple[Any, int]:
+        if idx >= len(lines):
+            return None, idx
+        ind0, txt0 = lines[idx]
+        if ind0 < min_indent:
+            return None, idx
+        if txt0 == "-" or txt0.startswith("- "):
+            arr: list[Any] = []
+            while idx < len(lines) and lines[idx][0] == ind0 and (lines[idx][1] == "-" or lines[idx][1].startswith("- ")):
+                rest = lines[idx][1][1:].lstrip(" ") if len(lines[idx][1]) > 1 else ""
+                item_indent = ind0 + 2
+                idx += 1
+                if not rest:
+                    val, idx = parse_block(idx, ind0 + 1)
+                    arr.append(val)
+                elif re.match(r"^[A-Za-z0-9_.-]+\s*:", rest):
+                    # Inline mapping start on `- key: val`
+                    lines.insert(idx, (item_indent, rest))
+                    val, idx = parse_block(idx, item_indent)
+                    arr.append(val)
+                else:
+                    # Possibly wrapped scalar list item
+                    parts = [rest]
+                    while idx < len(lines) and lines[idx][0] > ind0 and not lines[idx][1].startswith("- ") and not re.match(r"^[A-Za-z0-9_.-]+\s*:", lines[idx][1]):
+                        parts.append(lines[idx][1])
+                        idx += 1
+                    arr.append(_parse_yaml_scalar(" ".join(parts)))
+            return arr, idx
+
+        obj: dict[str, Any] = {}
+        while idx < len(lines) and lines[idx][0] == ind0:
+            cur = lines[idx][1]
+            if cur == "-" or cur.startswith("- "):
+                break
+            m = re.match(r'^("[^"]+"|\'[^\']+\'|[A-Za-z0-9_.-]+)\s*:(.*)$', cur)
+            if not m:
+                idx += 1
+                continue
+            k = str(_parse_yaml_scalar(m.group(1)))
+            v_raw = m.group(2).strip()
+            idx += 1
+            if v_raw in ("|", "|-", "|+", ">", ">-", ">+"):
+                block_parts: list[str] = []
+                b_ind = None
+                while idx < len(lines) and lines[idx][0] > ind0:
+                    if b_ind is None:
+                        b_ind = lines[idx][0]
+                    block_parts.append(lines[idx][1])
+                    idx += 1
+                joiner = "\n" if v_raw.startswith("|") else " "
+                obj[k] = joiner.join(block_parts)
+            elif v_raw == "":
+                if idx < len(lines) and (lines[idx][0] > ind0 or (lines[idx][0] == ind0 and (lines[idx][1] == "-" or lines[idx][1].startswith("- ")))):
+                    val, idx = parse_block(idx, lines[idx][0])
+                    obj[k] = val
+                else:
+                    obj[k] = None
+            else:
+                # Handle wrapped plain or quoted multi-line scalar values
+                parts = [v_raw]
+                is_sq = v_raw.startswith("'") and not (len(v_raw) > 1 and v_raw.endswith("'"))
+                is_dq = v_raw.startswith('"') and not (len(v_raw) > 1 and v_raw.endswith('"'))
+                while idx < len(lines) and lines[idx][0] > ind0:
+                    nxt_txt = lines[idx][1]
+                    if not (is_sq or is_dq) and (nxt_txt.startswith("- ") or re.match(r"^[A-Za-z0-9_.-]+\s*:", nxt_txt)):
+                        break
+                    parts.append(nxt_txt)
+                    idx += 1
+                    if is_sq and nxt_txt.endswith("'"):
+                        break
+                    if is_dq and nxt_txt.endswith('"'):
+                        break
+                obj[k] = _parse_yaml_scalar(" ".join(parts))
+        return obj, idx
+
+    result, _ = parse_block(0, 0)
+    return result if isinstance(result, dict) else {}
+
+
+def extract_formalization_yaml(repo: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Parse `formalization.yaml` v0.4 into (full_payload_for_tags_json, compact_summary_for_meta_json)."""
+    fy_path = repo / "formalization.yaml"
+    if not fy_path.is_file():
+        return {}, {}
+    try:
+        doc = parse_yaml_compat(fy_path.read_text(encoding="utf-8", errors="replace"))
+    except Exception:
+        return {}, {}
+    if not isinstance(doc, dict):
+        return {}, {}
+
+    project = doc.get("project") if isinstance(doc.get("project"), dict) else {}
+    classification = doc.get("classification") if isinstance(doc.get("classification"), dict) else {}
+    sources_raw = doc.get("sources") if isinstance(doc.get("sources"), list) else []
+    related_raw = doc.get("related_formalizations") if isinstance(doc.get("related_formalizations"), list) else []
+    status = doc.get("status") if isinstance(doc.get("status"), dict) else {}
+    review = doc.get("review") if isinstance(doc.get("review"), dict) else {}
+    alignment = doc.get("alignment") if isinstance(doc.get("alignment"), dict) else {}
+
+    sources = []
+    for s in sources_raw:
+        if not isinstance(s, dict):
+            continue
+        item: dict[str, Any] = {"title": str(s.get("title", ""))}
+        for k in ("authors", "id", "type", "location", "relationship", "note"):
+            if s.get(k):
+                item[k] = s[k]
+        if item["title"]:
+            sources.append(item)
+
+    related = []
+    for r in related_raw:
+        if not isinstance(r, dict):
+            continue
+        item = {"id": str(r.get("id", ""))}
+        for k in ("relationship", "note"):
+            if r.get(k):
+                item[k] = r[k]
+        if item["id"]:
+            related.append(item)
+
+    arxiv_codes = [str(x) for x in (classification.get("arxiv") or []) if x]
+    msc_codes = [str(x) for x in (classification.get("msc2020") or []) if x]
+    axioms_list = status.get("axioms") if isinstance(status.get("axioms"), list) else []
+    main_results_list = status.get("main_results") if isinstance(status.get("main_results"), list) else []
+    align_stmts = alignment.get("statements") if isinstance(alignment.get("statements"), list) else (
+        alignment.get("tagged_results") if isinstance(alignment.get("tagged_results"), list) else []
+    )
+
+    full_payload: dict[str, Any] = {
+        "version": str(doc.get("version", "v0.4")),
+        "project": {
+            "name": str(project.get("name", "PhysProof")),
+            "description": str(project.get("description", "")),
+            "authors": [str(a) for a in (project.get("authors") or [])],
+            "license": str(project.get("license", "CC0-1.0")),
+        },
+        "classification": {
+            "arxiv": arxiv_codes,
+            "msc2020": msc_codes,
+        },
+        "sources": sources,
+        "related_formalizations": related,
+        "review": {
+            "status": str(review.get("status", "")),
+            "notes": str(review.get("notes", "")),
+        },
+        "status_summary": {
+            "scope": str(status.get("scope", "")),
+            "sorry_count": status.get("sorry_count"),
+            "sorry_in_definitions": status.get("sorry_in_definitions"),
+            "axioms_count": len(axioms_list),
+            "main_results_count": len(main_results_list),
+            "alignment_count": len(align_stmts),
+        },
+    }
+
+    compact_summary: dict[str, Any] = {
+        "version": full_payload["version"],
+        "license": full_payload["project"]["license"],
+        "arxiv": arxiv_codes,
+        "msc2020": msc_codes,
+        "sources_count": len(sources),
+        "related_count": len(related),
+        "review_status": full_payload["review"]["status"],
+        "sorry_count": status.get("sorry_count"),
+        "sorry_in_definitions": status.get("sorry_in_definitions"),
+        "axioms_count": len(axioms_list),
+        "main_results_count": len(main_results_list),
+    }
+    return full_payload, compact_summary
+
+
+def extract_permanent_sorry_modules(repo: Path) -> tuple[set[str], str]:
+    """Read permanent-gap module names directly from `PermanentSorryRegistry.lean` when present."""
+    reg_path = repo / "PhysProof" / "Validation" / "PermanentSorryRegistry.lean"
+    if not reg_path.is_file():
+        return set(), "comment_fallback"
+    raw = reg_path.read_text(encoding="utf-8", errors="replace")
+    code = strip_lean_comments_preserve_strings(raw)
+    m = re.search(
+        r"\bpermanentSorryModules\b[\s\S]*?:=\s*\[([\s\S]*?)\]",
+        code,
+    )
+    body = m.group(1) if m else code
+    mods: set[str] = set()
+    for nm in re.findall(r"`(PhysProof(?:\.[A-Za-z0-9_']+)+)", body):
+        mods.add(nm)
+    if not mods:
+        for nm in re.findall(r'"(PhysProof(?:\.[A-Za-z0-9_\']+)+)"', body):
+            mods.add(nm)
+    return mods, "PermanentSorryRegistry.lean"
+
+
+def ref_url(kind: str, ref_id: str, bib_map: dict[str, dict[str, str]] | None = None) -> str:
+    k = kind.upper()
+    if k == "WIKIDATA":
+        return f"https://www.wikidata.org/wiki/{ref_id}"
+    if k == "DOI":
+        return f"https://doi.org/{ref_id}"
+    if k == "ARXIV":
+        return f"https://arxiv.org/abs/{ref_id}"
+    if k == "DLMF":
+        return f"https://dlmf.nist.gov/{ref_id}"
+    if k == "STACKS":
+        return f"https://stacks.math.columbia.edu/tag/{ref_id}"
+    if k == "PDG":
+        return "https://pdg.lbl.gov/"
+    if k == "CODATA":
+        return "https://physics.nist.gov/cuu/Constants/"
+    if k == "BIB" and bib_map and ref_id in bib_map:
+        return bib_map[ref_id].get("url", "")
     return ""
 
 
-def extract_dashboard_meta(src: str) -> tuple[int, str]:
-    m_block = re.search(r"/-\s*@dashboard\b(.*?)-/", src, re.DOTALL)
-    if not m_block:
-        return -1, ""
-    block = m_block.group(1)
-    m_p = DASHBOARD_PHASE_RE.search(block)
-    phase = int(m_p.group(1)) if m_p else -1
-    m_d = DASHBOARD_DIFF_RE.search(block)
-    diff = m_d.group(1).strip().lower().replace("_", "-") if m_d else ""
-    return phase, diff
+def _bib_citation_brief(entry: dict[str, str]) -> str:
+    author = entry.get("author") or entry.get("editor") or ""
+    year = entry.get("year") or ""
+    title = entry.get("title") or ""
+    parts = [p for p in (author, f"({year})" if year else "", title) if p]
+    return " ".join(parts)[:200]
 
 
-def extract_plain_block(src: str) -> dict | None:
-    m = PLAIN_BLOCK_RE.search(src)
-    if not m:
-        return None
-    raw = m.group(1).strip()
-    if not raw:
-        return None
-    # Strip embedded inline SVG diagrams from prose before line parsing
-    raw = re.sub(r"<svg[\s\S]*?</svg>", "", raw, flags=re.IGNORECASE)
-    raw = re.sub(r"<svg\b[\s\S]*$", "", raw, flags=re.IGNORECASE)
-    conf = None
-    breaks = ""
-    prose_lines: list[str] = []
-    for ln in raw.splitlines():
-        s = ln.strip()
-        if not s:
+def index_file_decls(code: str, mod_name: str, full_map: dict[str, str], short_map: dict[str, list[str]]) -> None:
+    if mod_name.endswith(".TagRegistry") or mod_name.endswith(".HeadlineScopeLedger"):
+        return
+    ns_stack: list[list[str]] = []
+    for line in code.splitlines():
+        m_ns = NS_OPEN_RE.match(line)
+        if m_ns:
+            ns_stack.append(m_ns.group(1).split("."))
             continue
-        if s.lower().startswith("confidence:"):
-            try:
-                conf = int(re.search(r"\d+", s).group(0))
-            except Exception:
-                conf = None
-        elif s.lower().startswith("breaks:"):
-            breaks = s.split(":", 1)[1].strip()
-        elif s.startswith("<") and (s.startswith("<svg") or s.startswith("</svg") or s.startswith("<path") or s.startswith("<line") or s.startswith("<circle") or s.startswith("<rect") or s.startswith("<text")):
+        m_end = NS_END_RE.match(line)
+        if m_end and ns_stack:
+            end_name = m_end.group(1)
+            if not end_name:
+                ns_stack.pop()
+            else:
+                parts = end_name.split(".")
+                cur = ns_stack[-1]
+                if cur == parts or cur[-len(parts):] == parts:
+                    ns_stack.pop()
             continue
-        else:
-            prose_lines.append(s)
-    text = re.sub(r"\s+", " ", " ".join(prose_lines)).strip()
-    if not text:
-        return None
-    out: dict = {"text": text[:900]}
-    if conf is not None:
-        out["confidence"] = conf
-    if breaks:
-        out["breaks"] = breaks[:420]
-    return out
+        m_decl = DECL_NAME_RE.match(line)
+        if m_decl:
+            raw_name = m_decl.group(1)
+            prefix = ".".join(seg for frame in ns_stack for seg in frame)
+            fqn = f"{prefix}.{raw_name}" if prefix and not raw_name.startswith("_root_.") else raw_name.removeprefix("_root_.")
+            full_map.setdefault(fqn, mod_name)
+            leaf = fqn.rsplit(".", 1)[-1]
+            short_map.setdefault(leaf, []).append(mod_name)
+
+
+def make_decl_resolver(full_map: dict[str, str], short_map: dict[str, list[str]], known_mods: set[str]):
+    def resolve_decl_module(decl: str) -> str:
+        if decl in full_map:
+            return full_map[decl]
+        for k, v in full_map.items():
+            if k.endswith("." + decl) or decl.endswith("." + k):
+                return v
+        leaf = decl.rsplit(".", 1)[-1]
+        cands = short_map.get(leaf, [])
+        if len(cands) == 1:
+            return cands[0]
+        if len(cands) > 1:
+            decl_toks = set(t.lower() for t in decl.split(".")[:-1])
+            return max(cands, key=lambda m: sum(1 for t in m.split(".") if t.lower() in decl_toks))
+        return "PhysProof.Validation.TagRegistry" if "PhysProof.Validation.TagRegistry" in known_mods else ""
+    return resolve_decl_module
+
+
+def extract_headline_scopes(
+    repo: Path,
+    resolve_decl_module,
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]], dict[str, int]]:
+    """Parse real (non-#guard_msgs) `headline_scope` entries from `HeadlineScopeLedger.lean`."""
+    ledger_path = repo / "PhysProof" / "Validation" / "HeadlineScopeLedger.lean"
+    counts: dict[str, int] = {g: 0 for g in SCOPE_GRADES}
+    if not ledger_path.is_file():
+        return [], {}, {}, counts
+
+    raw = ledger_path.read_text(encoding="utf-8", errors="replace")
+    code = strip_lean_comments_preserve_strings(raw)
+
+    # Strip `#guard_msgs ... in headline_scope ... (axioms := [...])` negative control blocks first!
+    code = re.sub(
+        r"#guard_msgs(?:\s*\([^)]*\))?\s+in\s+headline_scope\b[\s\S]*?\(axioms\s*:=\s*\[[^\]]*\]\)",
+        "",
+        code,
+    )
+
+    hs_re = re.compile(
+        r"headline_scope\s+([A-Za-z0-9_.']+)\s+"
+        r'\(pillar\s*:=\s*"((?:\\.|[^"\\])*)"\)\s+'
+        r'\(source\s*:=\s*"((?:\\.|[^"\\])*)"\)\s+'
+        r'\(grade\s*:=\s*([a-z_]+)(?:\s+"((?:\\.|[^"\\])*)")?\)\s+'
+        r"\(axioms\s*:=\s*\[([^\]]*)\]\)",
+        re.DOTALL,
+    )
+
+    scopes: list[dict[str, Any]] = []
+    by_decl: dict[str, dict[str, Any]] = {}
+    by_mod: dict[str, list[dict[str, Any]]] = {}
+
+    for m in hs_re.finditer(code):
+        decl = m.group(1)
+        pillar = _unescape_lean_string(m.group(2))
+        source = _unescape_lean_string(m.group(3))
+        grade = m.group(4).strip()
+        detail = _unescape_lean_string(m.group(5) or "")
+        ax_raw = m.group(6)
+        axioms = [_unescape_lean_string(a) for a in re.findall(r'"((?:\\.|[^"\\])*)"', ax_raw)]
+        mod = resolve_decl_module(decl)
+        entry: dict[str, Any] = {
+            "decl": decl,
+            "module": mod,
+            "pillar": pillar,
+            "source": source,
+            "grade": grade,
+            "detail": detail,
+            "axioms": axioms,
+        }
+        scopes.append(entry)
+        by_decl[decl] = entry
+        if mod:
+            by_mod.setdefault(mod, []).append(entry)
+        if grade in counts:
+            counts[grade] += 1
+
+    return scopes, by_decl, by_mod, counts
+
+
+def extract_tags(
+    repo: Path,
+    head_sha: str,
+    resolve_decl_module,
+    scope_by_decl: dict[str, dict[str, Any]],
+    bib_map: dict[str, dict[str, str]],
+    doi_to_key: dict[str, str],
+    arxiv_to_key: dict[str, str],
+) -> dict[str, Any]:
+    reg_path = repo / "PhysProof" / "Validation" / "TagRegistry.lean"
+    if not reg_path.is_file():
+        return {"schema": "ppl-tags-v1", "head_sha": head_sha, "count": 0, "tags": []}
+
+    raw_src = reg_path.read_text(encoding="utf-8", errors="replace")
+    no_comments = strip_lean_comments_preserve_strings(raw_src)
+
+    tiers: dict[str, tuple[str, str]] = {}
+    for m in TIER_RE.finditer(no_comments):
+        tiers[m.group(3)] = (m.group(1), m.group(2))
+
+    refs_by_decl: dict[str, list[dict[str, str]]] = {}
+    for m in LIT_REF_RE.finditer(no_comments):
+        kind, rid, note, decl = m.group(1), m.group(2), m.group(3), m.group(4)
+        k_up = kind.upper()
+        entry: dict[str, str] = {"kind": k_up, "id": rid, "note": note}
+        if k_up in LIT_WORK_LABELS:
+            entry["work_label"] = LIT_WORK_LABELS[k_up]
+        u = ref_url(k_up, rid, bib_map)
+        if u:
+            entry["url"] = u
+        # Cross-link against references.bib for BIB / DOI / ARXIV citations
+        bkey = ""
+        if k_up == "BIB" and rid in bib_map:
+            bkey = rid
+        elif k_up == "DOI" and rid.lower() in doi_to_key:
+            bkey = doi_to_key[rid.lower()]
+        elif k_up == "ARXIV" and rid.lower() in arxiv_to_key:
+            bkey = arxiv_to_key[rid.lower()]
+        if bkey:
+            entry["bib_key"] = bkey
+            entry["citation"] = _bib_citation_brief(bib_map[bkey])
+        refs_by_decl.setdefault(decl, []).append(entry)
+
+    tags = []
+    for m in TAG_RE.finditer(no_comments):
+        tid, label, decl = m.group(1), m.group(2), m.group(3)
+        tier, group = tiers.get(decl, ("kernel_pure", "general"))
+        mod = resolve_decl_module(decl)
+        t_obj: dict[str, Any] = {
+            "id": tid,
+            "label": label,
+            "decl": decl,
+            "module": mod,
+            "tier": tier,
+            "group": group,
+            "refs": refs_by_decl.get(decl, []),
+        }
+        sc = scope_by_decl.get(decl)
+        if sc:
+            t_obj["scope"] = {
+                "grade": sc["grade"],
+                "detail": sc["detail"],
+                "pillar": sc["pillar"],
+                "axioms": sc["axioms"],
+            }
+        tags.append(t_obj)
+
+    return {
+        "schema": "ppl-tags-v1",
+        "head_sha": head_sha,
+        "count": len(tags),
+        "tags": tags,
+    }
 
 
 def get_git_info(repo: Path) -> tuple[str, int, str, dict[str, int], dict[str, int]]:
@@ -326,12 +953,12 @@ def resolve_physproof_dir(cli_dir: str | None) -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Extract PhysProof into PPL2 binary + meta.json")
+    parser = argparse.ArgumentParser(description="Extract PhysProof into PPL3 + PPLG + tags.json + meta.json")
     parser.add_argument("--physproof-dir", help="Path to local PhysProof repository")
     parser.add_argument(
         "--out-dir",
         default=str(Path(__file__).resolve().parent.parent / "public" / "data"),
-        help="Output directory for physproof.bin and meta.json",
+        help="Output directory for physproof.bin, graph.bin, tags.json, and meta.json",
     )
     parser.add_argument(
         "--write-unicode-list",
@@ -355,6 +982,10 @@ def main() -> None:
         if pkg.get("name") == "mathlib":
             mathlib_rev = pkg.get("rev", "")
             break
+
+    perm_sorry_mods, perm_sorry_source = extract_permanent_sorry_modules(repo)
+    bib_map, doi_to_key, arxiv_to_key = extract_bibtex(repo)
+    formalization_full, formalization_compact = extract_formalization_yaml(repo)
 
     lean_files: list[tuple[Path, str, str, bool]] = []
     for p in sorted((repo / "PhysProof").rglob("*.lean")):
@@ -381,7 +1012,7 @@ def main() -> None:
             if ord(ch) > 127:
                 non_ascii[ch] += 1
         loc = src.count("\n") + (1 if src and not src.endswith("\n") else 0)
-        desc = extract_description(src)
+        desc = extract_module_docstring(src)
         code = strip_lean_comments_and_strings(src)
         if not vendored:
             index_file_decls(code, mod_name, decl_full_map, decl_short_map)
@@ -392,9 +1023,10 @@ def main() -> None:
         guard_count = len(PURE_GUARD_RE.findall(code))
         has_nd = bool(NATIVE_DECIDE_RE.search(code))
         has_unsafe = bool(UNSAFE_WORD_RE.search(code))
-        has_perm_gap = bool(PERM_GAP_RE.search(src))
-        phase, difficulty = extract_dashboard_meta(src)
-        plain_obj = extract_plain_block(src)
+        if perm_sorry_source == "PermanentSorryRegistry.lean":
+            has_perm_gap = mod_name in perm_sorry_mods
+        else:
+            has_perm_gap = bool(PERM_GAP_FALLBACK_RE.search(src))
         imps = IMPORT_RE.findall(code)
         mod_imports[mod_name] = imps
 
@@ -427,9 +1059,6 @@ def main() -> None:
                 "native_decide": has_nd,
                 "unsafe_kw": has_unsafe,
                 "perm_gap": has_perm_gap,
-                "phase": phase,
-                "difficulty": difficulty,
-                "plain": plain_obj,
                 "commits": commits,
                 "age_days": age_days,
             }
@@ -544,9 +1173,11 @@ def main() -> None:
             max_blast = cnt
             top_blast_mod = modules[root]["path"]
 
-    # Extract PP-XXXX tags BEFORE packing PPL3 so pillar flags & search tokens are baked into binary
-    tags_payload = extract_tags(repo, head_sha, decl_full_map, decl_short_map, set(known.keys()))
-    tags_by_mod: dict[str, list[dict]] = {}
+    # Extract HeadlineScopeLedger + PP-XXXX tags BEFORE packing PPL3 so pillar/scope flags & tokens bake into binary
+    resolve_decl_module = make_decl_resolver(decl_full_map, decl_short_map, set(known.keys()))
+    scopes_list, scope_by_decl, scopes_by_mod, scope_counts = extract_headline_scopes(repo, resolve_decl_module)
+    tags_payload = extract_tags(repo, head_sha, resolve_decl_module, scope_by_decl, bib_map, doi_to_key, arxiv_to_key)
+    tags_by_mod: dict[str, list[dict[str, Any]]] = {}
     for t in tags_payload["tags"]:
         if t.get("module"):
             tags_by_mod.setdefault(t["module"], []).append(t)
@@ -570,7 +1201,9 @@ def main() -> None:
     guarded_count = sum(1 for m in modules if (not m["vendored"]) and m["guarded"])
     nd_count = sum(1 for m in modules if (not m["vendored"]) and m["native_decide"])
     pillar_mod_count = sum(1 for m in modules if m["path"] in tags_by_mod)
-    plain_mod_count = sum(1 for m in modules if m["plain"] is not None)
+    scoped_mod_count = sum(1 for m in modules if m["path"] in scopes_by_mod)
+    perm_gap_mod_count = sum(1 for m in modules if m["perm_gap"])
+    documented_proj_count = sum(1 for m in modules if (not m["vendored"]) and bool(m["desc"]))
 
     strings_buf = bytearray()
     area_table_buf = bytearray()
@@ -581,20 +1214,23 @@ def main() -> None:
         area_table_buf.extend(struct.pack("<IHHI", off, len(b), area_counts[a], 0))
 
     records_buf = bytearray()
-    plain_entries: dict[str, dict] = {}
+    dossiers: dict[str, dict[str, Any]] = {}
     for idx, m in enumerate(modules):
         m_tags = tags_by_mod.get(m["path"], [])
-        tag_tokens = ""
-        if m_tags:
-            toks = []
-            for t in m_tags:
-                toks.append(t["id"])
-                if t.get("label"):
-                    toks.append(t["label"])
-                for rf in t.get("refs", []):
-                    if rf.get("id"):
-                        toks.append(rf["id"])
-            tag_tokens = " ".join(toks)
+        m_scopes = scopes_by_mod.get(m["path"], [])
+        toks: list[str] = []
+        for t in m_tags:
+            toks.append(t["id"])
+            if t.get("label"):
+                toks.append(t["label"])
+            for rf in t.get("refs", []):
+                if rf.get("id"):
+                    toks.append(rf["id"])
+        for sc in m_scopes:
+            toks.append(sc["grade"])
+            if sc.get("pillar"):
+                toks.append(sc["pillar"])
+        tag_tokens = " ".join(toks)
 
         pb = m["path"].encode("utf-8")
         db = m["desc"].encode("utf-8")
@@ -623,13 +1259,20 @@ def main() -> None:
             | (64 if m["guarded"] else 0)
             | (128 if m["native_decide"] else 0)
             | (256 if m_tags else 0)
-            | (512 if m["plain"] is not None else 0)
+            | (512 if m_scopes else 0)  # FLAG_SCOPED (replaces retired FLAG_PLAIN)
             | (1024 if m["perm_gap"] else 0)
             | (2048 if m["unsafe_kw"] else 0)
         )
         hop_nib = 15 if debt_hop[idx] < 0 else min(14, debt_hop[idx])
-        phase_nib = 0 if m["phase"] < 0 else min(15, m["phase"] + 1)
-        meta_pack = (phase_nib << 4) | hop_nib
+        if m_scopes:
+            primary_grade = min(
+                (sc["grade"] for sc in m_scopes),
+                key=lambda g: SCOPE_CONSERVATIVE_ORDER.get(g, 99),
+            )
+            scope_nib = SCOPE_GRADE_TO_NIB.get(primary_grade, 0)
+        else:
+            scope_nib = 0
+        meta_pack = (scope_nib << 4) | hop_nib
 
         # 32-byte naturally aligned PPL3 record
         rec = struct.pack(
@@ -656,27 +1299,16 @@ def main() -> None:
         assert len(rec) == 32
         records_buf.extend(rec)
 
-        # Populate lazy plain.json dossier entry only for modules with rich prose/meta/culprits
         culps = culprits_by_mod.get(idx, [])
-        if m["plain"] or m["difficulty"] or m["phase"] >= 0 or m["guard_count"] > 0 or m["perm_gap"] or culps:
-            pe: dict = {}
-            if m["plain"]:
-                pe["plain"] = m["plain"]["text"]
-                if "confidence" in m["plain"]:
-                    pe["confidence"] = m["plain"]["confidence"]
-                if "breaks" in m["plain"]:
-                    pe["breaks"] = m["plain"]["breaks"]
-            if m["phase"] >= 0:
-                pe["phase"] = m["phase"]
-            if m["difficulty"]:
-                pe["difficulty"] = m["difficulty"]
+        if m["guard_count"] > 0 or m["perm_gap"] or culps:
+            de: dict[str, Any] = {}
             if m["guard_count"] > 0:
-                pe["guards"] = m["guard_count"]
+                de["guards"] = m["guard_count"]
             if m["perm_gap"]:
-                pe["perm_gap"] = True
+                de["perm_gap"] = True
             if culps:
-                pe["culprits"] = culps
-            plain_entries[m["path"]] = pe
+                de["culprits"] = culps
+            dossiers[m["path"]] = de
 
     while len(area_table_buf) % 16 != 0:
         area_table_buf.append(0)
@@ -717,8 +1349,6 @@ def main() -> None:
     (out_dir / "physproof.bin").write_bytes(bin_blob)
 
     # Compact GPU-ready PPLG binary DAG (16B aligned node records + 8B directed edges)
-    # Deterministic area-sector concentric blueprint: high-fan-in core modules near center,
-    # leaf validation modules along outer rings.
     area_members: dict[int, list[int]] = {i: [] for i in range(len(areas))}
     for idx, m in enumerate(modules):
         area_members[area_to_id[m["area"]]].append(idx)
@@ -738,16 +1368,13 @@ def main() -> None:
 
     coords: list[tuple[float, float, float]] = [(0.0, 0.0, 2.5)] * len(modules)
     for aid, mems in area_members.items():
-        # Sort highest imports_in first so foundational core modules sit nearer center
         mems_sorted = sorted(mems, key=lambda i: (-modules[i]["imports_in"], modules[i]["path"]))
         count = max(1, len(mems_sorted))
         a0 = sector_start[aid]
         sp = sector_span[aid]
-        rings = max(2, int(math.ceil(math.sqrt(count * 0.7))))
         for rank, idx in enumerate(mems_sorted):
             ring_f = (rank / max(1, count - 1)) if count > 1 else 0.35
             r = 0.14 + 0.78 * (ring_f ** 0.72)
-            # Golden-angle sub-distribution inside sector prevents radial overlap
             sub = ((rank * 0.61803398875) % 1.0)
             theta = a0 + sp * (0.08 + 0.84 * sub)
             x = r * math.cos(theta)
@@ -785,7 +1412,19 @@ def main() -> None:
     graph_blob = bytes(g_hdr) + bytes(g_nodes_buf) + bytes(g_edges_buf)
     (out_dir / "graph.bin").write_bytes(graph_blob)
 
-    meta = {
+    perm_gap_mod_list = sorted(m["path"] for m in modules if m["perm_gap"])
+    tags_payload["scopes"] = scopes_list
+    tags_payload["scope_counts"] = scope_counts
+    tags_payload["bib"] = bib_map
+    tags_payload["formalization"] = formalization_full
+    tags_payload["permanent_sorry_source"] = perm_sorry_source
+    tags_payload["permanent_sorry_modules"] = perm_gap_mod_list
+    tags_payload["dossiers"] = dossiers
+
+    tags_json = json.dumps(tags_payload, separators=(",", ":"), ensure_ascii=False)
+    (out_dir / "tags.json").write_text(tags_json, encoding="utf-8")
+
+    meta: dict[str, Any] = {
         "schema": "ppl3",
         "repo": "mischa-thisness/PhysProof",
         "repo_url": "https://github.com/mischa-thisness/PhysProof",
@@ -794,7 +1433,7 @@ def main() -> None:
         "head_msg": head_msg,
         "toolchain": toolchain,
         "mathlib_rev": mathlib_rev,
-        "license": "CC0-1.0",
+        "license": formalization_compact.get("license") or "CC0-1.0",
         "build_cmd": "lake exe cache get && lake build",
         "bin_bytes": len(bin_blob),
         "bin_sha256": bin_sha256[:16],
@@ -816,30 +1455,23 @@ def main() -> None:
             "guarded_modules": guarded_count,
             "native_decide_modules": nd_count,
             "pillar_modules": pillar_mod_count,
-            "plain_modules": plain_mod_count,
+            "scoped_modules": scoped_mod_count,
+            "scope_headlines": len(scopes_list),
+            "perm_gap_modules": perm_gap_mod_count,
+            "perm_gap_source": perm_sorry_source,
+            "documented_project_modules": documented_proj_count,
+            "bib_entries": len(bib_map),
             "max_depth": max_depth,
             "max_blast": max_blast,
             "top_blast_module": top_blast_mod,
         },
+        "scope_counts": scope_counts,
+        "formalization": formalization_compact,
         "areas": [{"id": i, "name": a, "count": area_counts[a]} for i, a in enumerate(areas)],
     }
     (out_dir / "meta.json").write_text(
         json.dumps(meta, separators=(",", ":"), ensure_ascii=False), encoding="utf-8"
     )
-
-    (out_dir / "tags.json").write_text(
-        json.dumps(tags_payload, separators=(",", ":"), ensure_ascii=False), encoding="utf-8"
-    )
-
-    plain_payload = {
-        "schema": "ppl-plain-v1",
-        "head_sha": head_sha,
-        "count": len(plain_entries),
-        "plain_count": plain_mod_count,
-        "modules": plain_entries,
-    }
-    plain_json = json.dumps(plain_payload, separators=(",", ":"), ensure_ascii=False)
-    (out_dir / "plain.json").write_text(plain_json, encoding="utf-8")
 
     if args.write_unicode_list:
         u_path = Path(args.write_unicode_list)
@@ -864,8 +1496,8 @@ def main() -> None:
         f"{pure_count}/{proj_count} local pure, {trans_pure_count}/{proj_count} trans-pure [{meta['stats']['trans_pure_pct']}%]) -> "
         f"physproof.bin PPL3 ({len(bin_blob):,} B, sha256:{bin_sha256[:12]}), "
         f"graph.bin ({len(graph_blob):,} B, {len(edges):,} edges), "
-        f"tags.json ({tags_payload['count']} PP-XXXX tags), "
-        f"plain.json ({len(plain_json):,} B, {plain_mod_count} PLAIN) in {dt:.2f}s"
+        f"tags.json ({len(tags_json):,} B, {tags_payload['count']} PP-XXXX tags, {len(scopes_list)} scopes, "
+        f"{len(bib_map)} bib, {perm_gap_mod_count} perm_gaps via {perm_sorry_source}) in {dt:.2f}s"
     )
 
 

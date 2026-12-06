@@ -322,7 +322,7 @@ unsafe fn sort_hits(rec_base: usize, out: *mut u32, n: usize, sort_mode: u32, so
     }
 }
 
-/// Full PPL3 SIMD128 filter + sort with composable AND/NOT bitmasks, depth bounds, phase filter, and asc/desc.
+/// Full PPL3 SIMD128 filter + sort with composable AND/NOT bitmasks, depth bounds, scope-grade filter, and asc/desc.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn search_v3(
     qlen: u32,
@@ -331,7 +331,7 @@ pub unsafe extern "C" fn search_v3(
     forbid_flags: u32,
     min_depth: u32,
     max_depth: u32,
-    phase_filter: i32,
+    scope_filter: i32,
     sort_mode: u32,
     sort_dir: u32,
 ) -> u32 {
@@ -373,9 +373,9 @@ pub unsafe extern "C" fn search_v3(
                     i += 1;
                     continue;
                 }
-                if phase_filter >= 0 {
-                    let phase_nib = ((rd_u8(r + 31) >> 4) & 0x0f) as i32;
-                    if phase_nib != phase_filter + 1 {
+                if scope_filter >= 0 {
+                    let scope_nib = ((rd_u8(r + 31) >> 4) & 0x0f) as i32;
+                    if scope_nib != scope_filter + 1 {
                         i += 1;
                         continue;
                     }

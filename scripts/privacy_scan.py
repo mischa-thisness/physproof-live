@@ -16,6 +16,8 @@ SKIP_DIRS = {
     ".wrangler",
     "dist",
     "__pycache__",
+    "_physproof_src",
+    "_fresh",
 }
 
 SKIP_EXTS = {".wasm", ".bin", ".woff2", ".png", ".jpg", ".ico", ".lock"}
@@ -38,7 +40,7 @@ def main() -> int:
             continue
         if not p.is_file() or p.suffix.lower() in SKIP_EXTS:
             continue
-        if p.name == "privacy_scan.py":
+        if p.name in ("privacy_scan.py", "check_lean_hygiene.py"):
             continue
         scanned += 1
         try:

@@ -5,9 +5,14 @@ import test from 'node:test';
 import { disassembleRv64 } from '../public/riscv_ui.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+const DATA_DIR = process.env.PHYSPROOF_DATA_DIR
+  ? path.resolve(process.env.PHYSPROOF_DATA_DIR)
+  : path.join(ROOT, 'public', 'data');
 const WASM_PATH = path.join(ROOT, 'public', 'physproof.wasm');
-const BIN_PATH = path.join(ROOT, 'public', 'data', 'physproof.bin');
-const META_PATH = path.join(ROOT, 'public', 'data', 'meta.json');
+const BIN_PATH = path.join(DATA_DIR, 'physproof.bin');
+const META_PATH = path.join(DATA_DIR, 'meta.json');
+const GRAPH_BIN_PATH = path.join(DATA_DIR, 'graph.bin');
+const TAGS_PATH = path.join(DATA_DIR, 'tags.json');
 
 const QUERY_PTR = 0x00100;
 const OUT_PTR = 0x00400;
@@ -47,7 +52,7 @@ test('PPL3 binary header matches meta.json contract', async () => {
   assert.equal(dv.getUint32(BIN_PTR + 60, true), meta.stats.total_theorems);
 });
 
-test('Rust no_std SIMD128 PPL3 multi-term search, composable filters, depth/phase, and 12 sort modes', async () => {
+test('Rust no_std SIMD128 PPL3 multi-term search, composable filters, depth/scope, and 12 sort modes', async () => {
   const { instance, dv, queryView, outU32, modCount, meta } = await loadWasmFixture();
   const enc = new TextEncoder();
   const search = (q, area = -1, flag = 0, sort = 0) => {
@@ -56,10 +61,10 @@ test('Rust no_std SIMD128 PPL3 multi-term search, composable filters, depth/phas
   };
   const searchV3 = (
     q = '',
-    { area = -1, req = 0, forbid = 0, minD = 0, maxD = 255, phase = -1, sort = 0, dir = 0 } = {}
+    { area = -1, req = 0, forbid = 0, minD = 0, maxD = 255, scope = -1, sort = 0, dir = 0 } = {}
   ) => {
     const { written } = enc.encodeInto(q.toLowerCase(), queryView);
-    return instance.exports.search_v3(written, area, req, forbid, minD, maxD, phase, sort, dir);
+    return instance.exports.search_v3(written, area, req, forbid, minD, maxD, scope, sort, dir);
   };
 
   assert.equal(search(''), modCount);
@@ -87,12 +92,21 @@ test('Rust no_std SIMD128 PPL3 multi-term search, composable filters, depth/phas
   assert.equal(ndHits, meta.stats.native_decide_modules);
   const pillarHits = searchV3('', { req: 256 });
   assert.equal(pillarHits, meta.stats.pillar_modules);
+  const scopedHits = searchV3('', { req: 512 });
+  assert.equal(scopedHits, meta.stats.scoped_modules);
+  assert.ok(scopedHits >= 10, `Expected >=10 HeadlineScopeLedger modules, got ${scopedHits}`);
 
-  // Depth bounds and @dashboard phase filter
+  // Depth bounds and honest HeadlineScopeLedger grade filter (high nibble of meta_pack)
   const deepHits = searchV3('', { minD: 25 });
   assert.ok(deepHits > 0 && deepHits < modCount);
-  const p10Hits = searchV3('', { phase: 10 });
-  assert.ok(p10Hits > 0 && p10Hits < modCount);
+  const toyHits = searchV3('', { scope: 5 }); // toy_model
+  const clauseHits = searchV3('', { scope: 2 }); // clauses
+  const condHits = searchV3('', { scope: 4 }); // conditional_on
+  const wholeHits = searchV3('', { scope: 0 }); // whole
+  assert.ok(toyHits > 0, `Expected >0 toy_model scoped modules, got ${toyHits}`);
+  assert.ok(clauseHits > 0, `Expected >0 clauses scoped modules, got ${clauseHits}`);
+  assert.ok(condHits > 0, `Expected >0 conditional_on scoped modules, got ${condHits}`);
+  assert.equal(wholeHits, 0, 'Expected 0 whole-graded headline modules in HeadlineScopeLedger');
 
   const recBase = BIN_PTR + dv.getUint32(BIN_PTR + 44, true);
 
@@ -136,7 +150,7 @@ test('Math Unicode font shards exist and stay compact', () => {
 
 test('PPLG graph binary matches meta.json module count and valid edge endpoints', () => {
   const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
-  const gBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  const gBuf = fs.readFileSync(GRAPH_BIN_PATH);
   const dv = new DataView(gBuf.buffer, gBuf.byteOffset, gBuf.byteLength);
   assert.equal(new TextDecoder().decode(gBuf.subarray(0, 4)), 'PPLG');
   const nodeCount = dv.getUint32(8, true);
@@ -558,9 +572,9 @@ test('riscv.wasm boots all 8 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
   }
 });
 
-test('PP-XXXX tags.json and lazy plain.json manifests resolve to real PPL3 modules', async () => {
-  const tagsPath = path.join(ROOT, 'public', 'data', 'tags.json');
-  const tagsDoc = JSON.parse(fs.readFileSync(tagsPath, 'utf8'));
+test('PP-XXXX tags.json, HeadlineScopeLedger grades, formalization.yaml & PermanentSorryRegistry resolve to real PPL3 modules', async () => {
+  const tagsDoc = JSON.parse(fs.readFileSync(TAGS_PATH, 'utf8'));
+  const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
   assert.equal(tagsDoc.schema, 'ppl-tags-v1');
   assert.ok(Array.isArray(tagsDoc.tags) && tagsDoc.tags.length >= 50, `Expected >=50 tags, got ${tagsDoc.tags?.length}`);
   assert.equal(tagsDoc.count, tagsDoc.tags.length);
@@ -586,13 +600,40 @@ test('PP-XXXX tags.json and lazy plain.json manifests resolve to real PPL3 modul
     assert.ok(!t.module.endsWith('.TagRegistry'), `Tag ${t.id} should resolve to defining module, not TagRegistry`);
   }
 
-  const plainPath = path.join(ROOT, 'public', 'data', 'plain.json');
-  const plainDoc = JSON.parse(fs.readFileSync(plainPath, 'utf8'));
-  assert.equal(plainDoc.schema, 'ppl-plain-v1');
-  assert.ok(plainDoc.plain_count >= 500, `Expected >=500 PLAIN modules, got ${plainDoc.plain_count}`);
-  for (const modPath of Object.keys(plainDoc.modules).slice(0, 100)) {
-    assert.ok(modSet.has(modPath), `plain.json key not in PPL3: ${modPath}`);
+  // Honest HeadlineScopeLedger grades (zero negative-control leakage)
+  assert.ok(Array.isArray(tagsDoc.scopes) && tagsDoc.scopes.length === 26, `Expected 26 HeadlineScopeLedger entries, got ${tagsDoc.scopes?.length}`);
+  assert.equal(tagsDoc.scope_counts.whole, 0);
+  assert.equal(tagsDoc.scope_counts.toy_model, 20);
+  assert.equal(tagsDoc.scope_counts.clauses, 5);
+  assert.equal(tagsDoc.scope_counts.conditional_on, 1);
+  for (const sc of tagsDoc.scopes) {
+    assert.ok(sc.module && modSet.has(sc.module), `Scope ${sc.decl} resolved to unknown module: ${sc.module}`);
   }
+
+  // formalization.yaml provenance & classification
+  assert.equal(tagsDoc.formalization?.version, 'v0.4');
+  assert.ok(Array.isArray(tagsDoc.formalization?.sources) && tagsDoc.formalization.sources.length >= 5);
+  assert.ok(Array.isArray(tagsDoc.formalization?.related_formalizations) && tagsDoc.formalization.related_formalizations.length >= 3);
+  assert.ok(Array.isArray(tagsDoc.formalization?.classification?.arxiv) && tagsDoc.formalization.classification.arxiv.length >= 4);
+
+  // PermanentSorryRegistry (or comment fallback on pre-Phase-1 snapshots)
+  assert.ok(
+    tagsDoc.permanent_sorry_source === 'PermanentSorryRegistry.lean' ||
+      tagsDoc.permanent_sorry_source === 'comment_fallback',
+    `Unexpected permanent_sorry_source: ${tagsDoc.permanent_sorry_source}`
+  );
+  assert.ok(Array.isArray(tagsDoc.permanent_sorry_modules) && tagsDoc.permanent_sorry_modules.length >= 10);
+  for (const pm of tagsDoc.permanent_sorry_modules) {
+    assert.ok(modSet.has(pm), `permanent_sorry_modules entry not in PPL3: ${pm}`);
+  }
+
+  // Dossiers (guards/culprits/perm_gap) & 1-line /-! coverage, with retired plain.json absent
+  assert.ok(tagsDoc.dossiers && typeof tagsDoc.dossiers === 'object');
+  for (const modPath of Object.keys(tagsDoc.dossiers).slice(0, 100)) {
+    assert.ok(modSet.has(modPath), `dossiers key not in PPL3: ${modPath}`);
+  }
+  assert.ok(meta.stats.documented_project_modules >= 1200, `Expected >=1200 /-! documented project modules, got ${meta.stats.documented_project_modules}`);
+  assert.equal(fs.existsSync(path.join(ROOT, 'public', 'data', 'plain.json')), false, 'Retired plain.json must not exist in public/data/');
 });
 
 test('riscv.wasm Stage-3 mulhu exact 128-bit high product (including Mersenne P61 = 2^61 - 1)', async () => {
@@ -1013,7 +1054,7 @@ test('Cloudflare Edge bare-metal Wasm (src/edge.wasm) validates PPL3/PPLG, IEEE 
   assert.equal(e.validate_ppl2(binBuf.length), 2);
 
   // 2. Validate real PPLG graph.bin
-  const gBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  const gBuf = fs.readFileSync(GRAPH_BIN_PATH);
   p = e.scratch_ptr(gBuf.length);
   new Uint8Array(e.memory.buffer, p, gBuf.length).set(gBuf);
   assert.equal(e.validate_pplg(gBuf.length), 0, 'edge.wasm must accept real PPLG graph.bin');
@@ -1096,7 +1137,7 @@ test('Bare-metal forever log engine (public/log.wasm) stores 5,000+ untruncated 
 test('Bare-metal DAG analytics & layout kernel (public/graph.wasm) matches PPLG graph & computes cones/picks', async () => {
   const gWasm = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
   assert.ok(gWasm.length < 32768, `Expected <32 KB graph.wasm, got ${gWasm.length}`);
-  const gBin = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  const gBin = fs.readFileSync(GRAPH_BIN_PATH);
   const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
   const gDv = new DataView(gBin.buffer, gBin.byteOffset, gBin.byteLength);
   const gNodes = gDv.getUint32(8, true);
@@ -1179,7 +1220,11 @@ test('Live feeds render newest-first at top with phase-locked glow-dissolve arri
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
 
-  assert.ok(appSrc.includes('ch.store.filter(ch.query, 0, true)'), 'Live room channel must query log.wasm descending (newest first)');
+  assert.ok(
+    appSrc.includes('ch.store.filterV2(parsed.freeQuery, incMask, excMask, true)') ||
+      appSrc.includes('ch.store.filter(ch.query, 0, true)'),
+    'Live room channel must query log.wasm descending (newest first)'
+  );
   assert.ok(appSrc.includes('pinnedTop: true'), 'Live room channel must anchor to top (pinnedTop)');
   assert.ok(!appSrc.includes('pinnedBottom'), 'Legacy bottom-pinning must be removed');
   assert.ok(appSrc.includes("applyFreshGlow(node, ch.freshAt"), 'Live events must attach phase-locked glow dissolve');
@@ -1273,7 +1318,7 @@ test('log.wasm single-call push_batch, O(n) 2-way merge & Quickselect quantiles 
 
 test('graph.wasm SIMD128 step_layout converges & SIMD128 pick_node hits exact coordinates', async () => {
   const gWasm = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
-  const gBin = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  const gBin = fs.readFileSync(GRAPH_BIN_PATH);
   const { instance } = await WebAssembly.instantiate(gWasm);
   const e = instance.exports;
   const gNodes = new DataView(gBin.buffer, gBin.byteOffset, gBin.byteLength).getUint32(8, true);
@@ -1354,8 +1399,10 @@ test('PhysProof-SoC v0.1 manifest (soc.json) + 12.5 KB soc.wasm cycle-accurate R
   assert.ok(socWasm.length < 32 * 1024, `Expected compact zero-bss soc.wasm <32 KB, got ${socWasm.length}`);
 
   const proofKeys = new Set(proofsDoc.proofs.map((p) => p.key));
+  assert.ok(socDoc.theorem_to_silicon_chain.length >= 13, `Expected >=13 unified theorem_to_silicon_chain edges, got ${socDoc.theorem_to_silicon_chain.length}`);
   for (const edge of socDoc.theorem_to_silicon_chain) {
     assert.ok(proofKeys.has(edge.proof_key), `Missing SoC proof_key ${edge.proof_key} in proofs.json`);
+    assert.ok(edge.physproof_module && edge.block && edge.label, `Incomplete Silicon chain edge: ${JSON.stringify(edge)}`);
   }
 
   const { instance } = await WebAssembly.instantiate(socWasm);
@@ -1481,4 +1528,279 @@ test('v0.10.4 Observatory polish invariants: pinned kernel results, aligned 3x3 
 
   // 5. Lazy dynamic imports inherit ?v=ASSET_REV from app.js import.meta.url
   assert.ok(appSrc.includes('const ASSET_V = new URL(import.meta.url)') && appSrc.includes("import(assetUrl('/graph.js'))"));
+});
+
+test('v0.11.0 pure-Lean metadata invariants: retired PLAIN/phase, dynamic Silicon links, CI R2 gate, hygiene & manifest scripts', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const os = await import('node:os');
+
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const socSrc = fs.readFileSync(path.join(ROOT, 'public', 'soc_ui.js'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
+
+  // 1. PLAIN, phase, difficulty, and hardcoded SILICON_THEORY_MAP / BLOCK_DEFS.physproofMod cleanly retired
+  assert.ok(!appSrc.includes('FLAG_PLAIN') && !appSrc.includes('SILICON_THEORY_MAP') && !appSrc.includes('/plain.json'));
+  assert.ok(!htmlSrc.includes('id="phase-select"') && htmlSrc.includes('id="scope-select"'));
+  assert.ok(!workerSrc.includes('/plain.json') && workerSrc.includes('/env-manifest.json'));
+  assert.ok(!socSrc.includes("physproofMod: 'PhysProof."), 'soc_ui.js BLOCK_DEFS must not hardcode PhysProof module paths');
+  assert.ok(appSrc.includes('populateSiliconTheoryMap') && graphSrc.includes('refreshSiliconMap'));
+
+  // 2. Production R2 deploy gate in sync-corpus runs check-jsonschema, check_lean_hygiene.py, and npm run verify on _fresh BEFORE PUT
+  const checkSchemaIdx = ciSrc.indexOf('check-jsonschema');
+  const hygieneIdx = ciSrc.indexOf('scripts/check_lean_hygiene.py');
+  const freshVerifyIdx = ciSrc.indexOf('PHYSPROOF_DATA_DIR: _fresh');
+  const firstPutIdx = ciSrc.indexOf('X-PhysProof-File: physproof.bin');
+  assert.ok(checkSchemaIdx > 0 && hygieneIdx > 0 && freshVerifyIdx > 0 && firstPutIdx > 0);
+  assert.ok(checkSchemaIdx < firstPutIdx && hygieneIdx < firstPutIdx && freshVerifyIdx < firstPutIdx, 'All safety gates must execute before R2 PUT');
+  assert.ok(!ciSrc.includes('X-PhysProof-File: plain.json'), 'sync-corpus must not upload retired plain.json');
+
+  // 3. End-to-end Python smoke test on clean synthetic pure-Lean repo (1-line /-!, PermanentSorryRegistry, RS/BHATIA/BIB, references.bib, formalization.yaml)
+  const pyBin = process.platform === 'win32' ? 'python' : 'python3';
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ppl-meta-test-'));
+  try {
+    const repoDir = path.join(tmpRoot, 'repo');
+    const outDir = path.join(tmpRoot, 'out');
+    fs.mkdirSync(path.join(repoDir, 'PhysProof', 'Validation'), { recursive: true });
+    fs.mkdirSync(path.join(repoDir, 'PhysProof', 'Physics'), { recursive: true });
+    fs.mkdirSync(path.join(repoDir, 'LICENSES'), { recursive: true });
+
+    fs.writeFileSync(path.join(repoDir, 'lean-toolchain'), 'leanprover/lean4:v4.36.0-rc2\n');
+    fs.writeFileSync(path.join(repoDir, 'lake-manifest.json'), JSON.stringify({ packages: [{ name: 'mathlib', rev: 'deadbeef1234' }] }));
+    fs.writeFileSync(path.join(repoDir, 'LICENSES', 'third-party-manifest.json'), JSON.stringify({ protected_files: [] }));
+    fs.writeFileSync(
+      path.join(repoDir, 'references.bib'),
+      '@book{ReedSimon1980,\n  author = {Michael Reed and Barry Simon},\n  title = {Methods of Modern Mathematical Physics I},\n  year = {1980},\n  doi = {10.1016/B978-0-12-585001-8.50007-6}\n}\n'
+    );
+    fs.writeFileSync(
+      path.join(repoDir, 'formalization.yaml'),
+      [
+        'version: v0.4',
+        'project:',
+        '  name: PhysProof',
+        '  authors: [Mischa]',
+        '  license: CC0-1.0',
+        'sources:',
+        '  - title: Methods of Modern Mathematical Physics I',
+        '    relationship: formalizes',
+        'related_formalizations:',
+        '  - id: https://github.com/mischa-thisness/lean-os',
+        '    relationship: independent',
+        'classification:',
+        '  arxiv: [math-ph]',
+        '  msc2020: [81T05]',
+        'automation:',
+        '  methods:',
+        '    - method: manual',
+        'review:',
+        '  status: agent-reviewed',
+      ].join('\n') + '\n'
+    );
+    fs.writeFileSync(
+      path.join(repoDir, 'PhysProof.lean'),
+      'import PhysProof.Physics.Demo\n\n/-! Root PhysProof barrel module. -/\n'
+    );
+    fs.writeFileSync(
+      path.join(repoDir, 'PhysProof', 'Physics', 'Demo.lean'),
+      [
+        '/-! Demo Physics Module — 1-line summary for Stone and Weyl landmarks. -/',
+        'namespace PhysProof',
+        'theorem demo_stone : True := trivial',
+        'theorem demo_open_gap : True := sorry',
+        'end PhysProof',
+      ].join('\n') + '\n'
+    );
+    fs.writeFileSync(
+      path.join(repoDir, 'PhysProof', 'Validation', 'PermanentSorryRegistry.lean'),
+      [
+        '/-! Permanent sorry module registry. -/',
+        'namespace PhysProof.Validation',
+        'def permanentSorryModules : List Name := [',
+        '  `PhysProof.Physics.Demo',
+        ']',
+        'end PhysProof.Validation',
+      ].join('\n') + '\n'
+    );
+    fs.writeFileSync(
+      path.join(repoDir, 'PhysProof', 'Validation', 'HeadlineScopeLedger.lean'),
+      [
+        '/-! Honest scope ledger for headline theorems. -/',
+        'headline_scope PhysProof.demo_stone',
+        '  (pillar := "yang-mills")',
+        '  (source := "Reed and Simon vol. I, VIII.7")',
+        '  (grade := clauses "generator bijection")',
+        '  (axioms := [])',
+        '/--',
+        'error: negative control',
+        '-/',
+        '#guard_msgs in',
+        'headline_scope PhysProof.demo_stone',
+        '  (pillar := "yang-mills") (source := "Control") (grade := whole) (axioms := [])',
+      ].join('\n') + '\n'
+    );
+    fs.writeFileSync(
+      path.join(repoDir, 'PhysProof', 'Validation', 'TagRegistry.lean'),
+      [
+        '/-! Permanent PP-XXXX tags and LitWork citations. -/',
+        'add_to_phys_tag "PP-0006" "Stone bijection" PhysProof.demo_stone',
+        'add_to_phys_tier kernel_pure "yang-mills" PhysProof.demo_stone',
+        'add_to_lit_ref RS "I VIII.7-8" "generator bijection" PhysProof.demo_stone',
+        'add_to_lit_ref BHATIA "VI.2.1" "eigenvalue bound" PhysProof.demo_stone',
+        'add_to_lit_ref BIB "ReedSimon1980" "Vol I" PhysProof.demo_stone',
+      ].join('\n') + '\n'
+    );
+    execFileSync('git', ['-C', repoDir, 'init', '-q']);
+    execFileSync('git', ['-C', repoDir, 'config', 'core.autocrlf', 'false']);
+    execFileSync('git', ['-C', repoDir, 'config', 'user.email', 'ci@example.invalid']);
+    execFileSync('git', ['-C', repoDir, 'config', 'user.name', 'CI']);
+    execFileSync('git', ['-C', repoDir, 'add', '.']);
+    execFileSync('git', ['-C', repoDir, 'commit', '-q', '-m', 'init']);
+
+    // 3a. Hygiene gate passes cleanly (exit 0) on clean pure-Lean tree
+    execFileSync(pyBin, [path.join(ROOT, 'scripts', 'check_lean_hygiene.py'), '--physproof-dir', repoDir], { stdio: 'pipe' });
+
+    // 3b. Extractor resolves 1-line /-!, PermanentSorryRegistry, HeadlineScopeLedger (skipping #guard_msgs), RS/BHATIA/BIB & references.bib
+    execFileSync(pyBin, [path.join(ROOT, 'scripts', 'extract_physproof.py'), '--physproof-dir', repoDir, '--out-dir', outDir], { stdio: 'pipe' });
+    const sMeta = JSON.parse(fs.readFileSync(path.join(outDir, 'meta.json'), 'utf8'));
+    const sTags = JSON.parse(fs.readFileSync(path.join(outDir, 'tags.json'), 'utf8'));
+    assert.equal(sMeta.stats.perm_gap_source, 'PermanentSorryRegistry.lean');
+    assert.equal(sMeta.stats.perm_gap_modules, 1);
+    assert.equal(sMeta.stats.bib_entries, 1);
+    assert.equal(sMeta.scope_counts.clauses, 1);
+    assert.equal(sMeta.scope_counts.whole, 0, '#guard_msgs negative control must not leak into scope_counts');
+    assert.deepEqual(sMeta.formalization.msc2020, ['81T05']);
+    const bibRef = sTags.tags[0].refs.find((r) => r.kind === 'BIB');
+    assert.equal(bibRef.url, 'https://doi.org/10.1016/B978-0-12-585001-8.50007-6');
+    assert.ok(bibRef.citation.includes('Reed'), 'BIB ref must attach parsed citation from references.bib');
+    assert.ok(sTags.tags[0].refs.some((r) => r.kind === 'RS' && r.work_label === 'Reed–Simon'));
+    assert.ok(sTags.tags[0].refs.some((r) => r.kind === 'BHATIA' && r.work_label === 'Bhatia'));
+
+    // 3c. Hygiene gate rejects legacy CMS / stray #check / non-#guard_msgs docstring (strict exit 1)
+    fs.appendFileSync(path.join(repoDir, 'PhysProof', 'Physics', 'Demo.lean'), '\n/- @dashboard\nphase: 10\n-/\n#check @Nat.add\n');
+    let rejected = false;
+    try {
+      execFileSync(pyBin, [path.join(ROOT, 'scripts', 'check_lean_hygiene.py'), '--physproof-dir', repoDir], { stdio: 'pipe' });
+    } catch (_) {
+      rejected = true;
+    }
+    assert.equal(rejected, true, 'check_lean_hygiene.py must fail strictly on CMS block + stray #check');
+
+    // 3d. sync_formalization_yaml.py emits valid v0.4 formalization.yaml + Tier-2 env-manifest.json
+    const envFixturePath = path.join(tmpRoot, 'env.json');
+    fs.writeFileSync(
+      envFixturePath,
+      JSON.stringify({
+        leanVersion: '4.36.0-rc2',
+        modules: { physproof: 4, vendored: 0 },
+        declarations: { reportableProjectDecls: 2, defsScannedForSorry: 0, directSorryTheoremsCount: 1, directSorryDefsCount: 0, transitiveSorryDefCarriersCount: 0 },
+        permanentSorryModules: ['PhysProof.Physics.Demo'],
+        axioms: {
+          liveProjectAxiomsCount: 0,
+          vendoredAxiomsCount: 1,
+          nativeDecideAuxCount: 0,
+          liveProjectAxioms: [],
+          vendoredAxioms: ['sandwichedRenyiEntropy_DPI_ax'],
+          nativeDecideAux: [],
+        },
+        headlineScopes: sTags.scopes,
+        tagDossiers: [
+          { tag: 'PP-0101', decl: 'PhysProof.demo_stone', module: 'PhysProof.Physics.Demo', comment: 'Demo landmark', tier: 'kernel_pure', axioms: [], headlineScope: null },
+        ],
+      })
+    );
+    const outYaml = path.join(tmpRoot, 'generated-formalization.yaml');
+    const outEnv = path.join(tmpRoot, 'env-manifest.json');
+    execFileSync(
+      pyBin,
+      [
+        path.join(ROOT, 'scripts', 'sync_formalization_yaml.py'),
+        '--env-json', envFixturePath,
+        '--physproof-dir', repoDir,
+        '--out-yaml', outYaml,
+        '--out-env-manifest', outEnv,
+        '--offline',
+      ],
+      { stdio: 'pipe' }
+    );
+    const yText = fs.readFileSync(outYaml, 'utf8');
+    assert.ok(yText.startsWith('# yaml-language-server: $schema='), 'formalization.yaml must start with $schema modeline');
+    assert.ok(yText.includes('sandwichedRenyiEntropy_DPI_ax'), 'status.axioms must include vendored axiom');
+    assert.ok(yText.includes('msc2020:'), 'classification must include msc2020');
+    const envOut = JSON.parse(fs.readFileSync(outEnv, 'utf8'));
+    assert.equal(envOut.schema, 'ppl-env-manifest-v1');
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, dimmed OLED glow, Index LIVE & VERIFY KERNEL polish', async () => {
+  const lBytes = fs.readFileSync(path.join(ROOT, 'public', 'log.wasm'));
+  assert.ok(lBytes.length < 16384, `Expected <16 KB log.wasm, got ${lBytes.length}`);
+  const { instance } = await WebAssembly.instantiate(lBytes);
+  const e = instance.exports;
+  const enc = new TextEncoder();
+
+  const samples = [
+    { seq: 1, kind: 1, text: 'Planning proof of Stone theorem.' }, // SUB_THINK (1)
+    { seq: 2, kind: 2, text: 'invoked: run_command' }, // SUB_TOOL (2)
+    { seq: 3, kind: 3, text: '⚠ [10/20] Ran PhysProof.Foo:irArts' }, // SUB_STEP (11)
+    { seq: 4, kind: 3, text: 'warning: PhysProof/Foo.lean:10:0: imports `Mathlib.Tactic` which is designed for use with the module system' }, // SUB_WARN (8)
+    { seq: 5, kind: 3, text: 'However, this tactic invocation changed the goal. Please use `change` instead.' }, // continuation -> SUB_HINT (10)
+    { seq: 6, kind: 3, text: 'Hint: Replace the deprecated name:' }, // SUB_HINT (10)
+    { seq: 7, kind: 3, text: '  [apply] simp only [Set.mem_Ioo] at hx' }, // SUB_HINT (10)
+    { seq: 8, kind: 3, text: 'Note: This linter can be disabled with `set_option linter.style.longLine false`' }, // SUB_NOTE (9)
+    { seq: 9, kind: 3, text: "warning: PhysProof/Foo.lean:42:0: declaration uses 'sorry'" }, // SUB_SORRY (6)
+    { seq: 10, kind: 3, text: '⚠ [11/20] Built PhysProof.Foo (24s)' }, // SUB_BUILT (4)
+    { seq: 11, kind: 3, text: "info: PhysProof/Audit.lean:1:0: 'PhysProof.bar' depends on axioms: [propext," }, // SUB_AXIOM (7)
+    { seq: 12, kind: 3, text: ' Classical.choice,' }, // axiom continuation -> SUB_AXIOM (7)
+    { seq: 13, kind: 3, text: 'error: PhysProof/Broken.lean:5:2: type mismatch' }, // SUB_ERROR (5)
+    { seq: 14, kind: 3, text: '  expected Nat, got Bool' }, // error continuation -> SUB_ERROR (5)
+  ];
+
+  samples.forEach((s, idx) => {
+    const raw = `${s.text}\x1fPhysProof.Foo Antigravity lean #${s.seq}`;
+    const b = enc.encode(raw);
+    const sp = e.scratch_ptr(b.length);
+    new Uint8Array(e.memory.buffer, sp, b.length).set(b);
+    e.push_record(s.seq, s.seq * 1000, 0, s.kind, 0, b.length, idx);
+  });
+
+  const subPtr = e.subtypes_ptr();
+  const subs = Array.from(new Uint8Array(e.memory.buffer, subPtr, samples.length));
+  assert.deepEqual(subs, [1, 2, 11, 8, 10, 10, 10, 9, 6, 4, 7, 7, 5, 5]);
+
+  // Exclude foldable noise (bits 8..11) -> leaves exactly the 8 signal records
+  const noiseMask = (1 << 8) | (1 << 9) | (1 << 10) | (1 << 11);
+  const sigHits = e.filter_v2(0, 0, noiseMask, 1);
+  assert.equal(sigHits, 8, 'Signal filter must exclude warn/note/hint/step while keeping sorry/built/axiom/error/think/tool');
+
+  // Searching raw text inside folded noise still matches 100% of forever history
+  const q = enc.encode('simp only');
+  new Uint8Array(e.memory.buffer, e.query_ptr(), q.length).set(q);
+  assert.equal(e.filter_v2(q.length, 0, 0, 1), 1);
+
+  // Verify UI invariants across HTML, CSS, app.js, graph.js, kernel_ui.js
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const kernelSrc = fs.readFileSync(path.join(ROOT, 'public', 'kernel_ui.js'), 'utf8');
+
+  assert.ok(htmlSrc.includes('id="live-filter-bar"') && htmlSrc.includes('id="live-view-mode"') && htmlSrc.includes('id="live-cat-chips"'));
+  assert.ok(htmlSrc.includes('id="live-tz-pill"') && htmlSrc.includes('id="shortcuts-pop"') && htmlSrc.includes('id="shortcuts-btn"'));
+  assert.ok(htmlSrc.includes('id="kernel-domain-group"') && htmlSrc.includes('id="kernel-verify-all"'));
+  assert.ok(cssSrc.includes('animation: live-glow-dissolve 2.6s') && cssSrc.includes('.ev-fold'));
+  assert.ok(appSrc.includes('d.getHours()') && appSrc.includes('LOCAL_TZ_SHORT') && appSrc.includes('effectiveRunStatus'));
+  assert.ok(appSrc.includes('recordBuiltDurationFromEvent') && appSrc.includes('renderFoldRowNode'));
+  assert.ok(graphSrc.includes('fmtLocalClock') && graphSrc.includes('isNoiseTraceEvent'));
+  assert.ok(kernelSrc.includes("'⚡ VERIFY'") && kernelSrc.includes('verifiedStats') && !kernelSrc.includes('VERIFY ON YOUR CPU (nanoda_lib Wasm)'));
+
+  // Active Colab instance tabs & enriched BuildRunSummary
+  const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
+  assert.ok(htmlSrc.includes('id="build-instance-tabs"') && htmlSrc.includes('id="rig-inst-tabs"'));
+  assert.ok(cssSrc.includes('.build-inst-tabs') && cssSrc.includes('.build-inst-tab.active'));
+  assert.ok(appSrc.includes('syncBuildInstanceTabs') && appSrc.includes('selectBuildRun') && appSrc.includes('buildSnapshotsByRunId'));
+  assert.ok(liveDoSrc.includes('last_cpu_pct') && liveDoSrc.includes('last_ram_used_gb') && liveDoSrc.includes('r.host_json'));
 });

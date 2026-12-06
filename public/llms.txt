@@ -15,7 +15,7 @@ Pure single-URL bare-metal WebAssembly observatory (7 Rust→Wasm cores, zero fr
 - `GET /physproof.bin` — Zero-copy `PPL3` 32-byte aligned binary module index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
 - `GET /graph.bin` + `/graph.wasm` — GPU-aligned `PPLG` import dependency DAG + `#![no_std]` Rust Wasm analytics/layout/hit-test core (`10.3 KB` raw / `3.5 KB` Br-11) driving WebGPU/WebGL2
 - `GET /log.wasm` — `#![no_std]` growable SIMD128 forever log & telemetry search/quantile/sparkline engine (`9.0 KB` raw / `3.4 KB` Br-11)
-- `GET /plain.json` & `GET /tags.json` — Lazy `/- PLAIN` human explanations + permanent `PP-XXXX` citations
+- `GET /tags.json` & `GET /env-manifest.json` — Permanent `PP-XXXX` citations, `HeadlineScopeLedger` honest scope grades, `formalization.yaml` provenance, `references.bib` lookup, and Tier-2 `#formalization_env_json` manifest
 - `GET /proofs.json` & `GET /proof-<key>.ndjson.gz` — 21 curated `lean4export v3.1.0` proof closures (3 PhysProof + 12 lean-os + 6 PhysProof-SoC RTL) verified client-side in a Web Worker by upstream Rust `nanoda_lib v0.4.33` (`/kernel.wasm`, `141.3 KB` Brotli-11)
 - `GET /lean-os.json` & `/riscv.wasm` — Byte-identical `lean-os` Stage-1/2/3 RV64GC ROMs executed + disassembled client-side in `#![no_std]` Rust Wasm (`25.9 KB` raw / `6.4 KB` Br-11)
 - `GET /soc.json`, `/soc.wasm` & `/soc-die.bin` — Verified PhysProof-SoC v0.1 RTL manifest (19 kernel theorems, 6/6 killed HW mutants, real Yosys Lattice ECP5 PPA & 6/6 `yosys equiv`, 8-entry `SiliconScopeLedger`), `#![no_std]` cycle-accurate 4-phase RTL twin (`12.5 KB` raw) driving the 240Hz Logic Analyzer & WebGPU `BLOCK`/`CHAIN` lenses (`PROOF`/`FIREWALL`/`LANDAUER`), and real SKY130 `PPLS` die geometry endpoint

@@ -7,6 +7,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-05
+
+### Added
+- **Bare-Metal Rust Semantic Live-Feed Classifier & Inline Noise Folding (`crates/physproof-log`, `public/log_wasm.js`, `public/app.js`, `public/index.html`, `public/app.css`):**
+  - Extended `#![no_std]` `log.wasm` (`13.6 KB` raw / `4.9 KB` Brotli-11) with deterministic zero-alloc semantic subtype classification (`STATUS`, `THINK`, `TOOL`, `LEAN`, `BUILT`, `ERROR`, `SORRY`, `AXIOM`, `WARN`, `NOTE`, `HINT`, `STEP`) including chronological multi-line diagnostic continuation resolution (for multi-paragraph linter explanations, `Hint:`/`[apply] simp only` blocks, fenced snippets, multi-line `#print axioms`, and multi-line Lean errors) plus `filter_v2()`, `subtypes_ptr()`, and `subtype_counts_ptr()`.
+  - Defaulted `LIVE FEEDS` to **Signal-first mode** with compact inline expandable fold rows (`▸ N folded · X warn · Y note · Z hint · W step`) while preserving 100% of forever append-only SQLite + R2 NDJSON history; added a shared filter bar (`SIGNAL | CLEAN | WARN/ERR | RAW` + composable `THINK | TOOL | BUILT | ERR/SORRY` chips) and search operators (`is:error`, `is:sorry`, `is:built`, `is:axiom`, `is:warn`, `is:note`, `is:hint`, `is:step`, `is:think`, `is:tool`, `-is:noise`).
+  - Added semantic subtype badges and quiet `⚠ warn` tagging on Lake `Built` milestones so warnings don't masquerade as uniform bright-green `LEAN` lines or errors.
+- **Active Google Colab Instance Tabs (`src/live_trace_room.ts`, `public/index.html`, `public/app.css`, `public/app.js`):**
+  - Enriched `BuildRunSummary` in `LiveTraceRoom.readAllRunSummaries()` with compact per-run host metadata (`cpu_model`, `cpu_cores`, `ram_total_gb`, `accelerator`, `edge_colo`, `country`, `cu_per_hr`) and indexed latest sample vitals (`last_cpu_pct`, `last_ram_used_gb`).
+  - Added live-updating **Active Colab Instance Tabs** (`#build-instance-tabs`) across the top of the Telemetry Build panel showing every concurrently running Colab VM in stable start-time order (`4e14 · Xeon 8c · IAD·US`, `567c · EPYC 8c · SIN·SG`) with live module counts, CPU %, RAM, elapsed time, and combined live CU/hr burn, plus an archived tab indicator when inspecting historical runs, anti-flicker per-run snapshot caching, and a compact multi-instance switcher (`#rig-inst-tabs`) in the Live Feeds drawer.
+- **Compact `?` Keyboard Shortcut Popover (`public/index.html`, `public/app.css`, `public/app.js`):**
+  - Added a `?` button in the footer and global `?` keybinding opening a compact keyboard-shortcut reference dialog without adding permanent header clutter.
+- **Upgraded `VERIFY KERNEL` Drawer Controls (`public/kernel_ui.js`, `public/index.html`, `public/app.css`):**
+  - Added project filter tabs (`ALL | PHYSPROOF | LEAN OS | SILICON`) with live counts and a sequential **`⚡ VERIFY ALL`** batch runner with stop/progress support.
+
+### Changed
+- **Local Timezone Synchronization Across All Views (`public/app.js`, `public/graph.js`, `public/index.html`):**
+  - Replaced hardcoded UTC `.toISOString()` displays across Live Feeds, Telemetry stream & "since" label, Colab Build module/run timelines, and `#graph` floating callouts with 24-hour local tabular time (`HH:MM:SS` / `MM-DD HH:MM:SS`), displaying the browser's local TZ badge in the Live footer while keeping exact UTC ISO + full local timestamps in hover tooltips.
+- **Subtle OLED Arrival Glow & Signal-Gated Live Cues (`public/app.css`, `public/app.js`, `public/graph.js`):**
+  - Dialed `.ev.ev-fresh`, `.tel-ev-row.ev-fresh`, `.g-trace-mini.ev-fresh`, and `.tel-tbl tr.tr-fresh` down to ~40% intensity (`2.6s` dissolve, ~28% border, ~8% wash, removed harsh `#ffffff` top-edge flash) and gated arrival glow + `#graph` floating callouts to Signal events so compiler chatter updates silently.
+- **Index `LIVE` Column Preset & Header Tooltips (`public/app.js`, `public/app.css`):**
+  - Adapted the Index `LIVE` preset to display `TRACES | BUILD | WALL | LAST | STATUS | BLAST | AGE·R` during standard unprofiled `lake build` runs (auto-switching to `WALL | ELAB | KERNEL | HB` when `-Dprofiler=true` metrics exist), parsing exact Lake `Built <Mod> (Ns)` durations directly from live traces, fixing empty-dash `c-sorry`/`c-pure` coloring, auto-sorting active/built modules to the top when clicking `LIVE`, and adding explanatory hover tooltips to every column header.
+- **Simplified `VERIFY KERNEL` Cards (`public/kernel_ui.js`, `public/app.css`):**
+  - Replaced verbose `"VERIFY ON YOUR CPU (nanoda_lib Wasm)"` buttons with compact **`⚡ VERIFY`** buttons that transition inline through `CHECKING N%…` → `✓ VERIFIED · Xms`, moved gzip→raw proof sizes beside the action row, and fixed narrow-drawer tier pill clipping.
+- **Honest Stale Colab Run Detection (`public/app.js`):**
+  - Marked historical Colab build runs with no heartbeat for >5 minutes as `STALLED` instead of `RUNNING` across the Telemetry Run Fleet KPI, run dropdown, and live rig strip.
+- **Cache-Busting Rev Bump (`src/worker.ts`, `public/log_wasm.js`):**
+  - Bumped `ASSET_REV` to `0.12.0` (`/__edge_root_v6`) and propagated `?v=` cache-busting into `public/log_wasm.js` fetches of `/log.wasm`.
+
+## [0.11.0] - 2026-12-05
+
+### Added
+- **Production R2 Deploy Safety Gate (`.github/workflows/ci.yml`, `tests/wasm_and_worker.test.mjs`, `scripts/privacy_scan.py`):**
+  - Gated `sync-corpus` R2 uploads behind upstream `formalization.yaml` JSON Schema validation (`check-jsonschema`), the new Lean 4 hygiene gate (`scripts/check_lean_hygiene.py`), and full `PHYSPROOF_DATA_DIR=_fresh npm run verify` against the newly extracted `_fresh/*` artifacts before any `PUT` to Cloudflare R2.
+- **Compiler-Driven 2-Tier Metadata & Hygiene Companion Scripts (`scripts/check_lean_hygiene.py`, `scripts/sync_formalization_yaml.py`):**
+  - Added `scripts/check_lean_hygiene.py` (nesting-aware Lean 4 lexer checking zero v1 CMS blocks / `<svg>`, crisp 1-line `/-! ... -/` module docstring on every project file, zero non-`#guard_msgs`/non-`@[env_linter]` `/--` docstrings, zero stray `#check`/`#print axioms`, zero redundant `set_option autoImplicit`/`relaxedAutoImplicit false`, zero dead `PhysProof-early` paths, zero contradictory in-house Apache-2.0 headers outside `LICENSES/third-party-manifest.json`, and zero PII/local paths; supports `--warn-only` and strict exit-1).
+  - Added `scripts/sync_formalization_yaml.py` generating strictly `v0.4`-valid `formalization.yaml` (with `$schema` modeline, `msc2020`, cleanly split `sources`, complete `related_formalizations`, 30 promoted pure-kernel landmarks in `status.main_results`, deduplicated 26 graded pillar headlines in `alignment.statements`, vendored axioms included in `status.axioms`, zero volatile counts in prose) plus Tier-2 `env-manifest.json` (`ppl-env-manifest-v1`), validated against `formalization.schema.json`.
+- **Honest Scope Grades, `formalization.yaml` & `references.bib` Ingestion (`scripts/extract_physproof.py`, `crates/physproof-wasm/src/lib.rs`, `src/worker.ts`, `public/app.js`, `public/graph.js`, `public/index.html`):**
+  - Enriched `PPL3` (repurposing bit 9 as `FLAG_SCOPED` and high nibble of byte 31 as honest 8-grade `HeadlineScopeLedger` grade for `<100 µs` Rust SIMD128 `scope:<grade>` / `is:scoped` filtering), `tags.json`, and `meta.json` with `HeadlineScopeLedger.lean` grades (`whole`, `more_general`, `clauses`, `special_case`, `conditional_on`, `toy_model`, `statement_only`, `refutes`), `formalization.yaml` provenance (`sources`, `related_formalizations`, `classification`), `references.bib` bibliographic lookup, `PermanentSorryRegistry.lean` permanent-gap resolution (with pre-cleanup comment fallback), and expanded `LitWork` support (`RS`, `BHATIA`, `BIB`, plus all 16 existing codes).
+  - Added `GET /env-manifest.json` and `PUT /` (`X-PhysProof-File: env-manifest.json`) Worker R2 routes (`wrangler.jsonc`, `src/worker.ts`) and bumped `ASSET_REV` to `0.11.0` (`/__edge_root_v5`).
+
+### Changed
+- **Dynamic Silicon↔Theory Cross-Links (`public/app.js`, `public/soc_ui.js`, `public/graph.js`, `public/data/soc.json`):**
+  - Eliminated hardcoded `SILICON_THEORY_MAP` in `public/app.js` and `BLOCK_DEFS.physproofMod` duplication in `public/soc_ui.js`; both views and `#graph` now derive all 13 Silicon↔Theory links dynamically from `/soc.json` (`theorem_to_silicon_chain`) with graceful pre-load handling and live `graphController.refreshSiliconMap()` hydration.
+
+### Removed
+- **Retired Legacy v1 CMS `PLAIN`, `phase`, `difficulty` & `/plain.json` (`scripts/extract_physproof.py`, `src/worker.ts`, `wrangler.jsonc`, `.github/workflows/ci.yml`, `public/app.js`, `public/index.html`, `public/data/plain.json`):**
+  - Removed all `/- @dashboard` and `/- PLAIN` parsing, retired `plain.json` / `FLAG_PLAIN` / `phase` / `difficulty` end-to-end, and standardized module descriptions directly on 1-line `/-! ... -/` module docstrings.
+
 ## [0.10.4] - 2026-12-05
 
 ### Added

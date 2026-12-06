@@ -912,40 +912,72 @@ export async function mountGraphBlueprinter({
     hudBlastEl.textContent = `${taintedTotal} tainted · ↑${maxBlast} ${leafTop}`;
     if (fullTop) hudBlastEl.title = `Top blast root: ${fullTop} (↓${maxBlast} downstream modules)`;
   }
-  // Index PhysProof-SoC Silicon RTL grounded modules & their full transitive upstream proof cone
+  // Index PhysProof-SoC Silicon RTL grounded modules & their full transitive upstream proof cone (dynamically refreshable)
   const siliconDirectIds = new Set();
   const siliconConeIds = new Set();
-  if (siliconMap) {
-    for (const [modPath] of siliconMap.entries()) {
-      const id = pathToId.get(modPath);
-      if (id != null) siliconDirectIds.add(id);
+  const siliconEdges = [];
+  const nodeShapes = new Uint8Array(nodeCount);
+  const shapeCounts = new Uint32Array(6);
+
+  function rebuildSiliconAndShapes(nextMap = siliconMap) {
+    if (nextMap && nextMap !== siliconMap) {
+      siliconMap = nextMap;
     }
-    const qSi = [...siliconDirectIds];
-    while (qSi.length) {
-      const cur = qSi.pop();
-      for (const dep of outAdj[cur]) {
-        if (!siliconDirectIds.has(dep) && !siliconConeIds.has(dep)) {
-          siliconConeIds.add(dep);
-          qSi.push(dep);
+    siliconDirectIds.clear();
+    siliconConeIds.clear();
+    siliconEdges.length = 0;
+    if (siliconMap) {
+      for (const [modPath] of siliconMap.entries()) {
+        const id = pathToId.get(modPath);
+        if (id != null) siliconDirectIds.add(id);
+      }
+      const qSi = [...siliconDirectIds];
+      while (qSi.length) {
+        const cur = qSi.pop();
+        for (const dep of outAdj[cur]) {
+          if (!siliconDirectIds.has(dep) && !siliconConeIds.has(dep)) {
+            siliconConeIds.add(dep);
+            qSi.push(dep);
+          }
         }
       }
     }
-  }
-  const siliconEdges = [];
-  for (let i = 0; i < edgeCount; i++) {
-    const s = edgesU32[i * 2];
-    const d = edgesU32[i * 2 + 1];
-    if ((siliconDirectIds.has(s) || siliconConeIds.has(s)) && (siliconDirectIds.has(d) || siliconConeIds.has(d))) {
-      siliconEdges.push(i);
+    for (let i = 0; i < edgeCount; i++) {
+      const s = edgesU32[i * 2];
+      const d = edgesU32[i * 2 + 1];
+      if ((siliconDirectIds.has(s) || siliconConeIds.has(s)) && (siliconDirectIds.has(d) || siliconConeIds.has(d))) {
+        siliconEdges.push(i);
+      }
+    }
+    if (hudPillarsEl) {
+      const kPureTags = allTags.filter((t) => t.tier === 'kernel_pure').length;
+      const nanoSuffix = proofMap?.size ? ` · ${proofMap.size} wasm` : '';
+      const siSuffix = siliconDirectIds.size ? ` · ${siliconDirectIds.size} soc` : '';
+      hudPillarsEl.textContent = `${allTags.length} tags · ${kPureTags} pure${nanoSuffix}${siSuffix}`;
+    }
+    shapeCounts.fill(0);
+    for (let i = 0; i < nodeCount; i++) {
+      const r = rows[i];
+      const rFlags = r?.flags || 0;
+      const gFlags = nodeFlags[i];
+      const p = r?.path || '';
+      let sh = SHAPE_CIRCLE;
+      if (pillarIds.has(i) || (rFlags & FLAG_PILLAR)) {
+        sh = SHAPE_DIAMOND;
+      } else if ((proofMap && proofMap.has(p)) || (siliconMap && siliconMap.has(p))) {
+        sh = SHAPE_HEX;
+      } else if ((gFlags & FLAG_SORRY) || (rFlags & FLAG_PERM_GAP)) {
+        sh = SHAPE_TRI;
+      } else if ((gFlags & FLAG_AXIOM) || (rFlags & (FLAG_ND | FLAG_UNSAFE))) {
+        sh = SHAPE_SQUARE;
+      } else if (gFlags & FLAG_VENDOR) {
+        sh = SHAPE_RING;
+      }
+      nodeShapes[i] = sh;
+      shapeCounts[sh]++;
     }
   }
-
-  if (hudPillarsEl) {
-    const kPureTags = allTags.filter((t) => t.tier === 'kernel_pure').length;
-    const nanoSuffix = proofMap?.size ? ` · ${proofMap.size} wasm` : '';
-    const siSuffix = siliconDirectIds.size ? ` · ${siliconDirectIds.size} soc` : '';
-    hudPillarsEl.textContent = `${allTags.length} tags · ${kPureTags} pure${nanoSuffix}${siSuffix}`;
-  }
+  rebuildSiliconAndShapes(siliconMap);
 
   // Sector metadata for RADIAL outer arc labels
   const areaNames = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
@@ -994,31 +1026,54 @@ export async function mountGraphBlueprinter({
   const colabModStats = new Map(); // modPath -> BuildModule
   const tracesByModId = new Map(); // modId -> recent events[]
   const freshTraceAt = new Map(); // seq -> performance.now()
-  const FRESH_TRACE_MS = 4200;
+  const FRESH_TRACE_MS = 2600;
 
-  // Compute orthogonal geometric shape dimension (6 shapes) from rich PPL3 flags + tags + proofMap + siliconMap
-  const nodeShapes = new Uint8Array(nodeCount);
-  const shapeCounts = new Uint32Array(6);
-  for (let i = 0; i < nodeCount; i++) {
-    const r = rows[i];
-    const rFlags = r?.flags || 0;
-    const gFlags = nodeFlags[i];
-    const p = r?.path || '';
-    let sh = SHAPE_CIRCLE;
-    if (pillarIds.has(i) || (rFlags & FLAG_PILLAR)) {
-      sh = SHAPE_DIAMOND;
-    } else if ((proofMap && proofMap.has(p)) || (siliconMap && siliconMap.has(p))) {
-      sh = SHAPE_HEX;
-    } else if ((gFlags & FLAG_SORRY) || (rFlags & FLAG_PERM_GAP)) {
-      sh = SHAPE_TRI;
-    } else if ((gFlags & FLAG_AXIOM) || (rFlags & (FLAG_ND | FLAG_UNSAFE))) {
-      sh = SHAPE_SQUARE;
-    } else if (gFlags & FLAG_VENDOR) {
-      sh = SHAPE_RING;
-    }
-    nodeShapes[i] = sh;
-    shapeCounts[sh]++;
+function fmtLocalClock(ts) {
+  const d = new Date(ts);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+function isNoiseTraceEvent(ev) {
+  if (!ev || ev.kind !== 'lean') return false;
+  const raw = String(ev.text || '');
+  const low = raw.trimStart().toLowerCase();
+  if (!low) return true;
+  if (
+    low.startsWith('error:') ||
+    low.startsWith('✖') ||
+    low.includes(': error:') ||
+    low.includes("declaration uses 'sorry'") ||
+    low.includes('declaration uses `sorry`') ||
+    low.includes('depends on axioms:') ||
+    low.includes('does not depend on any axioms') ||
+    low.includes('uncached pass') ||
+    low.includes('uncached audit') ||
+    low.includes('] built ') ||
+    low.startsWith('built ') ||
+    low.includes('manifest_updated')
+  ) {
+    return false;
   }
+  return (
+    low.startsWith('warning:') ||
+    low.startsWith('note:') ||
+    low.startsWith('hint:') ||
+    low.startsWith('[apply]') ||
+    low.startsWith('```') ||
+    low.includes('] ran ') ||
+    low.includes('] replayed ') ||
+    low.includes('] building ') ||
+    low.includes('this linter can be disabled') ||
+    low.includes('has been deprecated') ||
+    low.includes('designed for use with the module system') ||
+    low.includes('try this:') ||
+    (low.startsWith('info:') && low.includes(': `')) ||
+    raw.startsWith('  ')
+  );
+}
+
+  // Orthogonal geometric shape dimension (6 shapes) computed in rebuildSiliconAndShapes() above
   let activeShapeFilter = -1; // -1 = all, 0..5 = isolate shape
 
   function refreshFlagBits() {
@@ -1286,7 +1341,7 @@ export async function mountGraphBlueprinter({
     calloutEl.hidden = false;
     calloutEl.className = `graph-callout ${kindClassName(ev)}`;
     if (callTagEl) callTagEl.textContent = (ev.kind || 'status').toUpperCase();
-    const clock = ev.ts ? new Date(ev.ts).toISOString().slice(11, 19) : '';
+    const clock = ev.ts ? fmtLocalClock(ev.ts) : '';
     const bits = [ev.seq ? `#${ev.seq}` : '', clock, ev.model || ''].filter(Boolean);
     if (callMetaEl) callMetaEl.textContent = bits.join(' · ');
     if (callModEl) callModEl.textContent = ev.module || rows[nodeId]?.path || '';
@@ -1476,6 +1531,13 @@ export async function mountGraphBlueprinter({
         lbl.className = 'g-tag-lbl';
         lbl.textContent = `${t.label} (${t.tier})`;
         top.append(idBadge, lbl);
+        if (t.scope?.grade) {
+          const sb = document.createElement('span');
+          sb.className = `badge ${t.scope.grade === 'whole' || t.scope.grade === 'more_general' ? 'c-pure' : t.scope.grade === 'clauses' || t.scope.grade === 'special_case' ? 'c-pillar' : 'c-sorry'}`;
+          sb.textContent = t.scope.grade;
+          sb.title = t.scope.detail || '';
+          top.appendChild(sb);
+        }
         item.appendChild(top);
         if (t.refs && t.refs.length) {
           const refWrap = document.createElement('div');
@@ -1487,11 +1549,13 @@ export async function mountGraphBlueprinter({
               a.href = rf.url;
               a.target = '_blank';
               a.rel = 'noopener';
+              if (rf.citation) a.title = rf.citation;
               a.textContent = `${rf.kind}:${rf.id}${rf.note ? ' · ' + rf.note : ''} ↗`;
               refWrap.appendChild(a);
             } else {
               const sp = document.createElement('span');
               sp.className = 'g-ref-chip';
+              if (rf.citation) sp.title = rf.citation;
               sp.textContent = `${rf.kind} ${rf.id}${rf.note ? ' · ' + rf.note : ''}`;
               refWrap.appendChild(sp);
             }
@@ -3034,7 +3098,7 @@ export async function mountGraphBlueprinter({
       const id = resolveModuleId(ev.module);
       if (id < 0) continue;
       if (ev.seq) seenSeqs.add(ev.seq);
-      if (kind === 'batch' && ev.seq) freshTraceAt.set(ev.seq, performance.now());
+      if (kind === 'batch' && ev.seq && !isNoiseTraceEvent(ev)) freshTraceAt.set(ev.seq, performance.now());
       traceTimeline.push(ev);
       if (!tracesByModId.has(id)) tracesByModId.set(id, []);
       tracesByModId.get(id).push(ev);
@@ -3079,18 +3143,24 @@ export async function mountGraphBlueprinter({
         lastTraceNode = id;
       }
       replayCursor = total - 1;
-      const latestEv = traceTimeline[replayCursor];
-      const latestId = resolveModuleId(latestEv.module);
+      let chosenEv = traceTimeline[replayCursor];
+      for (let k = total - 1; k >= 0; k--) {
+        if (!isNoiseTraceEvent(traceTimeline[k])) {
+          chosenEv = traceTimeline[k];
+          break;
+        }
+      }
+      const latestId = resolveModuleId(chosenEv.module);
       if (latestId >= 0) {
         stateF32[latestId * 4 + 1] = 0.85;
-        showCallout(latestEv, latestId);
+        showCallout(chosenEv, latestId);
       }
     } else {
       // Live incoming batch
       const pinnedAtHead = !isPlaying && replayCursor >= traceTimeline.length - newlyResolved.length - 1;
       for (const { ev } of newlyResolved) {
         if (pinnedAtHead) {
-          animateEventOnGraph(ev, { followCamera: followEnabled, paintCallout: true });
+          animateEventOnGraph(ev, { followCamera: followEnabled, paintCallout: !isNoiseTraceEvent(ev) });
         }
       }
       if (pinnedAtHead) replayCursor = traceTimeline.length - 1;
@@ -3176,6 +3246,12 @@ export async function mountGraphBlueprinter({
     ingestTraceEvents,
     ingestBuildSnapshot,
     updateStreamSession,
+    refreshSiliconMap(nextMap) {
+      rebuildSiliconAndShapes(nextMap);
+      refreshFlagBits();
+      renderShapeLegend();
+      if (selectedId >= 0) updateInspector(selectedId, null);
+    },
     flyToModule(modPath, { select = true, targetZoom = 2.5 } = {}) {
       const id = resolveModuleId(modPath);
       if (id >= 0) {

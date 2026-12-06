@@ -3,6 +3,8 @@
 // microsecond SIMD128 search, O(n) Quickselect quantiles, and peak-preserving sparkline projection.
 
 const textEnc = new TextEncoder();
+const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
+const LOG_WASM_URL = ASSET_V ? `/log.wasm?v=${encodeURIComponent(ASSET_V)}` : '/log.wasm';
 let compiledModulePromise = null;
 
 function getLogWasmModule() {
@@ -10,10 +12,10 @@ function getLogWasmModule() {
     compiledModulePromise = (async () => {
       if (typeof WebAssembly.compileStreaming === 'function') {
         try {
-          return await WebAssembly.compileStreaming(fetch('/log.wasm'));
+          return await WebAssembly.compileStreaming(fetch(LOG_WASM_URL));
         } catch (_) {}
       }
-      const r = await fetch('/log.wasm');
+      const r = await fetch(LOG_WASM_URL);
       if (!r.ok) throw new Error(`log.wasm HTTP ${r.status}`);
       return WebAssembly.compile(await r.arrayBuffer());
     })();
@@ -121,6 +123,34 @@ export async function createWasmLogStore() {
     return { hits, view };
   }
 
+  function filterV2(query = '', subtypeMask = 0, excludeMask = 0, orderDesc = false) {
+    if (typeof e.filter_v2 !== 'function') {
+      return filter(query, 0, orderDesc);
+    }
+    const qPtr = e.query_ptr();
+    const qBytes = textEnc.encode(query.trim().slice(0, 1900));
+    if (qBytes.byteLength > 0) {
+      new Uint8Array(e.memory.buffer, qPtr, qBytes.byteLength).set(qBytes);
+    }
+    const hits = e.filter_v2(qBytes.byteLength, subtypeMask >>> 0, excludeMask >>> 0, orderDesc ? 1 : 0);
+    const mPtr = e.matches_ptr();
+    const view = hits > 0 ? new Uint32Array(e.memory.buffer, mPtr, hits) : new Uint32Array(0);
+    return { hits, view };
+  }
+
+  function subtypesView() {
+    if (typeof e.subtypes_ptr !== 'function' || !records.length) return null;
+    const ptr = e.subtypes_ptr();
+    if (!ptr) return null;
+    return new Uint8Array(e.memory.buffer, ptr, records.length);
+  }
+
+  function subtypeCounts() {
+    if (typeof e.subtype_counts_ptr !== 'function') return new Uint32Array(16);
+    const ptr = e.subtype_counts_ptr();
+    return new Uint32Array(e.memory.buffer, ptr, 16);
+  }
+
   function quantiles(values) {
     if (!values || !values.length) {
       return { count: 0, min: 0, p50: 0, p95: 0, p99: 0, max: 0, mean: 0 };
@@ -160,6 +190,9 @@ export async function createWasmLogStore() {
     push,
     pushBatch,
     filter,
+    filterV2,
+    subtypesView,
+    subtypeCounts,
     quantiles,
     projectSparkline,
     get: (idx) => records[idx],

@@ -17,6 +17,26 @@ unsafe extern "C" {
 
 static mut QUERY_BUF: [u8; 2048] = [0; 2048];
 static mut QUANT_OUT: [f64; 6] = [0.0; 6];
+static mut SUBTYPE_COUNTS: [u32; 16] = [0; 16];
+
+// Semantic event subtypes (bits 0..11 of subtype_mask in filter_v2)
+const SUB_STATUS: u8 = 0;
+const SUB_THINK: u8 = 1;
+const SUB_TOOL: u8 = 2;
+const SUB_LEAN: u8 = 3;
+const SUB_BUILT: u8 = 4;
+const SUB_ERROR: u8 = 5;
+const SUB_SORRY: u8 = 6;
+const SUB_AXIOM: u8 = 7;
+const SUB_WARN: u8 = 8;
+const SUB_NOTE: u8 = 9;
+const SUB_HINT: u8 = 10;
+const SUB_STEP: u8 = 11;
+
+const META_INDENT: u8 = 1;
+const META_FENCE: u8 = 2;
+const META_HEADER: u8 = 4;
+const META_BLANK: u8 = 8;
 
 #[inline(always)]
 fn heap_origin() -> usize {
@@ -31,7 +51,8 @@ struct LogRec {
     ts_hi: u32,
     kind: u8,
     flags: u8,
-    _pad: u16,
+    subtype: u8,
+    meta: u8,
     text_off: u32,
     text_len: u32,
     ext_idx: u32,
@@ -64,8 +85,13 @@ struct Arena {
     // Growable scratch buffer for O(n) merge/radix sort of LogRec
     sort_tmp_ptr: usize,
     sort_tmp_cap: usize,
-    // Track whether records are already monotonic in seq
+    // Growable u8 lookup array indexed by ext_idx -> resolved subtype
+    sub_ext_ptr: usize,
+    sub_ext_cap: usize,
+    max_ext_idx: usize,
+    // Track whether records are already monotonic in seq / classified
     sorted_asc: bool,
+    classified_dirty: bool,
     last_seq: u32,
     min_seq: u32,
     max_seq: u32,
@@ -89,7 +115,11 @@ static mut STATE: Arena = Arena {
     xy_cap: 0,
     sort_tmp_ptr: 0,
     sort_tmp_cap: 0,
+    sub_ext_ptr: 0,
+    sub_ext_cap: 0,
+    max_ext_idx: 0,
     sorted_asc: true,
+    classified_dirty: true,
     last_seq: 0,
     min_seq: u32::MAX,
     max_seq: 0,
@@ -387,6 +417,251 @@ unsafe fn ensure_sorted() {
     }
 }
 
+#[inline(never)]
+unsafe fn bytes_starts_with(hay: *const u8, hlen: usize, pat: &[u8]) -> bool {
+    let plen = pat.len();
+    if plen > hlen {
+        return false;
+    }
+    let mut i = 0usize;
+    unsafe {
+        while i < plen {
+            if *hay.add(i) != pat[i] {
+                return false;
+            }
+            i += 1;
+        }
+    }
+    true
+}
+
+#[inline(never)]
+unsafe fn bytes_contains(hay: *const u8, hlen: usize, pat: &[u8]) -> bool {
+    unsafe { simd_contains(hay, hlen, pat.as_ptr(), pat.len()) }
+}
+
+/// Deterministic zero-alloc semantic classifier for lowercased UTF-8 record body (`hay[0..body_len]`).
+/// If search text encodes `<raw_text>\x1f<meta_suffix>`, only `<raw_text>` before `\x1f` is inspected.
+#[inline(never)]
+unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
+    if kind == 0 {
+        return (SUB_STATUS, 0);
+    }
+    if kind == 1 {
+        return (SUB_THINK, 0);
+    }
+    if kind == 2 {
+        return (SUB_TOOL, 0);
+    }
+    if kind != 3 || tlen == 0 {
+        return (SUB_LEAN, 0);
+    }
+    unsafe {
+        // Slice raw message body up to 0x1F unit separator (if present)
+        let mut blen = 0usize;
+        while blen < tlen && *hay.add(blen) != 0x1f {
+            blen += 1;
+        }
+        let mut lead = 0usize;
+        while lead < blen && (*hay.add(lead) == b' ' || *hay.add(lead) == b'\t') {
+            lead += 1;
+        }
+        let mut meta = 0u8;
+        if lead >= 1 {
+            meta |= META_INDENT;
+        }
+        let tp = hay.add(lead);
+        let tl = blen - lead;
+        if tl == 0 {
+            return (SUB_LEAN, meta | META_BLANK);
+        }
+        if bytes_starts_with(tp, tl, b"```") {
+            meta |= META_FENCE;
+            return (SUB_HINT, meta);
+        }
+        // Mark known column-0 top-level line headers so indented/body continuations stay inside diagnostic blocks
+        let b0 = *tp;
+        if lead == 0
+            && (b0 == b'$'
+                || b0 == b'['
+                || b0 == b'\''
+                || bytes_starts_with(tp, tl, b"\xe2\x9a\xa0")
+                || bytes_starts_with(tp, tl, b"\xe2\x9c\x94")
+                || bytes_starts_with(tp, tl, b"\xe2\x9c\x96")
+                || bytes_starts_with(tp, tl, b"\xe2\x84\xb9")
+                || bytes_starts_with(tp, tl, b"info:")
+                || bytes_starts_with(tp, tl, b"error:")
+                || bytes_starts_with(tp, tl, b"warning:")
+                || bytes_starts_with(tp, tl, b"note:")
+                || bytes_starts_with(tp, tl, b"hint:")
+                || bytes_starts_with(tp, tl, b"built ")
+                || bytes_starts_with(tp, tl, b"building ")
+                || bytes_starts_with(tp, tl, b"ran ")
+                || bytes_starts_with(tp, tl, b"replayed ")
+                || bytes_starts_with(tp, tl, b"manifest_updated")
+                || bytes_starts_with(tp, tl, b"physproof")
+                || bytes_starts_with(tp, tl, b"leanos")
+                || bytes_starts_with(tp, tl, b"sky130")
+                || bytes_starts_with(tp, tl, b"cumulative "))
+        {
+            meta |= META_HEADER;
+        }
+        // 1. Errors (highest priority — Signal)
+        if bytes_starts_with(tp, tl, b"error:")
+            || bytes_starts_with(tp, tl, b"\xe2\x9c\x96")
+            || bytes_contains(tp, tl, b": error:")
+            || bytes_contains(tp, tl, b"build failed")
+            || bytes_contains(tp, tl, b"lake failed")
+            || bytes_contains(tp, tl, b"fatal error")
+        {
+            return (SUB_ERROR, meta);
+        }
+        // 2. Sorry warnings (promoted Signal)
+        if bytes_contains(tp, tl, b"declaration uses 'sorry'")
+            || bytes_contains(tp, tl, b"declaration uses `sorry`")
+        {
+            return (SUB_SORRY, meta);
+        }
+        // 3. Axiom probes, kernel audit passes & SKY130 signoff milestones (Signal)
+        if bytes_contains(tp, tl, b"depends on axioms:")
+            || bytes_contains(tp, tl, b"does not depend on any axioms")
+            || bytes_contains(tp, tl, b"uncached pass")
+            || bytes_contains(tp, tl, b"uncached audit")
+            || bytes_contains(tp, tl, b"sky130a ")
+            || bytes_contains(tp, tl, b"gdsii pass")
+        {
+            return (SUB_AXIOM, meta);
+        }
+        // 4. Built / Pass / Manifest milestones (Signal)
+        if bytes_contains(tp, tl, b"] built ")
+            || bytes_starts_with(tp, tl, b"built ")
+            || bytes_contains(tp, tl, b"build completed successfully")
+            || bytes_contains(tp, tl, b"manifest_updated")
+            || bytes_contains(tp, tl, b" pass:")
+        {
+            return (SUB_BUILT, meta);
+        }
+        // 5. Intermediate Lake/cache steps (Foldable Noise)
+        if bytes_contains(tp, tl, b"] ran ")
+            || bytes_contains(tp, tl, b"] replayed ")
+            || bytes_contains(tp, tl, b"] building ")
+            || bytes_starts_with(tp, tl, b"ran ")
+            || bytes_starts_with(tp, tl, b"replayed ")
+            || bytes_starts_with(tp, tl, b"building ")
+            || bytes_contains(tp, tl, b"attempting to download")
+            || bytes_contains(tp, tl, b"decompressed ")
+        {
+            return (SUB_STEP, meta);
+        }
+        // 6. Linter notes (Foldable Noise)
+        if bytes_starts_with(tp, tl, b"note:")
+            || bytes_contains(tp, tl, b"this linter can be disabled")
+        {
+            return (SUB_NOTE, meta);
+        }
+        // 7. Hints / Try this / [apply] simp / deprecation macro help (Foldable Noise)
+        if bytes_starts_with(tp, tl, b"hint:")
+            || bytes_contains(tp, tl, b"try this:")
+            || bytes_starts_with(tp, tl, b"[apply]")
+            || bytes_contains(tp, tl, b"[apply] simp")
+            || (bytes_starts_with(tp, tl, b"info:")
+                && (bytes_contains(tp, tl, b"try this") || bytes_contains(tp, tl, b": `")))
+            || bytes_starts_with(tp, tl, b"if you'd rather continue using")
+            || bytes_starts_with(tp, tl, b"open lean.parser")
+            || bytes_starts_with(tp, tl, b"macro \"")
+            || bytes_starts_with(tp, tl, b"`(tactic|")
+        {
+            return (SUB_HINT, meta);
+        }
+        // 8. Compiler warnings (Foldable Noise)
+        if bytes_starts_with(tp, tl, b"warning:")
+            || bytes_contains(tp, tl, b"has been deprecated")
+            || bytes_contains(tp, tl, b"designed for use with the module system")
+        {
+            return (SUB_WARN, meta);
+        }
+        (SUB_LEAN, meta)
+    }
+}
+
+/// Resolve multi-line continuations in chronological `seq` order, populate `sub_ext_ptr[ext_idx]`,
+/// and compute exact `SUBTYPE_COUNTS[0..16]`. Runs in O(n) only when dirty after inserts/sorts.
+#[inline(never)]
+unsafe fn ensure_classified() {
+    unsafe {
+        ensure_sorted();
+        if !STATE.classified_dirty {
+            return;
+        }
+        let n = STATE.recs_len;
+        let counts = core::ptr::addr_of_mut!(SUBTYPE_COUNTS) as *mut u32;
+        let mut c = 0usize;
+        while c < 16 {
+            *counts.add(c) = 0;
+            c += 1;
+        }
+        if n == 0 {
+            STATE.classified_dirty = false;
+            return;
+        }
+        let need_sub = STATE.max_ext_idx.saturating_add(1);
+        let mut sp = STATE.sub_ext_ptr;
+        let mut sc = STATE.sub_ext_cap;
+        if !grow_buf(&mut sp, &mut sc, need_sub, 0, 4) {
+            return;
+        }
+        STATE.sub_ext_ptr = sp;
+        STATE.sub_ext_cap = sc;
+
+        let recs = STATE.recs_ptr as *mut LogRec;
+        let text_base = STATE.text_ptr as *const u8;
+        let sub_out = STATE.sub_ext_ptr as *mut u8;
+
+        let mut in_fence = false;
+        let mut prev_sub = SUB_STATUS;
+        let mut i = 0usize;
+        while i < n {
+            let r = &mut *recs.add(i);
+            let (mut sub, meta) = classify_raw(
+                r.kind,
+                text_base.add(r.text_off as usize),
+                r.text_len as usize,
+            );
+            if r.kind == 3 {
+                let prev_noise = prev_sub >= SUB_WARN;
+                if (meta & META_FENCE) != 0 {
+                    in_fence = !in_fence;
+                } else if sub == SUB_LEAN {
+                    if in_fence || ((meta & META_BLANK) != 0 && prev_noise) {
+                        sub = SUB_HINT;
+                    } else if prev_sub == SUB_AXIOM && (meta & META_INDENT) != 0 {
+                        sub = SUB_AXIOM;
+                    } else if prev_sub == SUB_ERROR && (meta & META_HEADER) == 0 {
+                        sub = SUB_ERROR;
+                    } else if prev_noise && (meta & META_HEADER) == 0 {
+                        sub = SUB_HINT;
+                    }
+                }
+                prev_sub = sub;
+            } else {
+                in_fence = false;
+                prev_sub = sub;
+            }
+            r.subtype = sub;
+            r.meta = meta;
+            let idx = r.ext_idx as usize;
+            if idx < STATE.sub_ext_cap {
+                *sub_out.add(idx) = sub;
+            }
+            if (sub as usize) < 16 {
+                *counts.add(sub as usize) += 1;
+            }
+            i += 1;
+        }
+        STATE.classified_dirty = false;
+    }
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn query_ptr() -> u32 {
     core::ptr::addr_of!(QUERY_BUF) as u32
@@ -417,6 +692,22 @@ pub unsafe extern "C" fn max_seq() -> u32 {
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn matches_ptr() -> u32 {
     unsafe { STATE.match_ptr as u32 }
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn subtypes_ptr() -> u32 {
+    unsafe {
+        ensure_classified();
+        STATE.sub_ext_ptr as u32
+    }
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn subtype_counts_ptr() -> u32 {
+    unsafe {
+        ensure_classified();
+        core::ptr::addr_of!(SUBTYPE_COUNTS) as u32
+    }
 }
 
 /// Return pointer to scratch buffer guaranteed to hold at least `min_len` bytes.
@@ -496,12 +787,17 @@ pub unsafe extern "C" fn push_record(
             ts_hi,
             kind: kind as u8,
             flags: flags as u8,
-            _pad: 0,
+            subtype: kind as u8,
+            meta: 0,
             text_off: text_off as u32,
             text_len: tlen as u32,
             ext_idx,
         };
         *(STATE.recs_ptr as *mut LogRec).add(STATE.recs_len) = rec;
+        if (ext_idx as usize) > STATE.max_ext_idx {
+            STATE.max_ext_idx = ext_idx as usize;
+        }
+        STATE.classified_dirty = true;
         if STATE.recs_len > 0 && seq < STATE.last_seq {
             STATE.sorted_asc = false;
         } else {
@@ -588,11 +884,15 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
                 ts_hi,
                 kind: (kf & 0xFF) as u8,
                 flags: ((kf >> 8) & 0xFF) as u8,
-                _pad: 0,
+                subtype: (kf & 0xFF) as u8,
+                meta: 0,
                 text_off: text_off as u32,
                 text_len: tlen as u32,
                 ext_idx,
             };
+            if (ext_idx as usize) > STATE.max_ext_idx {
+                STATE.max_ext_idx = ext_idx as usize;
+            }
             if cur_len > 0 && seq < STATE.last_seq {
                 STATE.sorted_asc = false;
             } else {
@@ -609,6 +909,7 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
         }
         STATE.recs_len = cur_len;
         STATE.text_len = text_pos;
+        STATE.classified_dirty = true;
         cur_len as u32
     }
 }
@@ -663,6 +964,77 @@ pub unsafe extern "C" fn filter(qlen: u32, kind_mask: u32, order_desc: u32) -> u
                 i -= 1;
                 let r = *recs.add(i);
                 if kind_mask == 0 || ((kind_mask >> (r.kind as u32)) & 1) != 0 {
+                    if qlen_u == 0
+                        || matches_all_terms(
+                            text_base.add(r.text_off as usize),
+                            r.text_len as usize,
+                            q as *const u8,
+                            qlen_u,
+                        )
+                    {
+                        *out.add(hits) = r.ext_idx;
+                        hits += 1;
+                    }
+                }
+            }
+        }
+        hits as u32
+    }
+}
+
+/// Filter ALL stored records using SIMD128 multi-term AND search + semantic subtype include/exclude bitmasks.
+/// Automatically runs chronological multi-line classification (`ensure_classified`) when dirty.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn filter_v2(
+    qlen: u32,
+    subtype_mask: u32,
+    exclude_mask: u32,
+    order_desc: u32,
+) -> u32 {
+    unsafe {
+        ensure_classified();
+        let n = STATE.recs_len;
+        if n == 0 {
+            return 0;
+        }
+        let q = core::ptr::addr_of_mut!(QUERY_BUF) as *mut u8;
+        let qlen_u = (qlen as usize).min(2000);
+        if qlen_u > 0 {
+            simd_lowercase_copy(q as *const u8, q, qlen_u);
+        }
+
+        let recs = STATE.recs_ptr as *const LogRec;
+        let text_base = STATE.text_ptr as *const u8;
+        let out = STATE.match_ptr as *mut u32;
+        let mut hits = 0usize;
+
+        if order_desc == 0 {
+            let mut i = 0usize;
+            while i < n {
+                let r = *recs.add(i);
+                let bit = 1u32 << (r.subtype as u32);
+                if (subtype_mask == 0 || (subtype_mask & bit) != 0) && (exclude_mask & bit) == 0 {
+                    if qlen_u == 0
+                        || matches_all_terms(
+                            text_base.add(r.text_off as usize),
+                            r.text_len as usize,
+                            q as *const u8,
+                            qlen_u,
+                        )
+                    {
+                        *out.add(hits) = r.ext_idx;
+                        hits += 1;
+                    }
+                }
+                i += 1;
+            }
+        } else {
+            let mut i = n;
+            while i > 0 {
+                i -= 1;
+                let r = *recs.add(i);
+                let bit = 1u32 << (r.subtype as u32);
+                if (subtype_mask == 0 || (subtype_mask & bit) != 0) && (exclude_mask & bit) == 0 {
                     if qlen_u == 0
                         || matches_all_terms(
                             text_base.add(r.text_off as usize),

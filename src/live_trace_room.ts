@@ -112,8 +112,20 @@ export interface BuildRunSummary {
   finished_at: number;
   elapsed_s: number;
   cu_consumed: number;
+  cu_per_hr?: number;
   sample_count: number;
   module_count: number;
+  runtime_tier?: string;
+  accelerator?: string;
+  cpu_model?: string;
+  cpu_cores?: number;
+  ram_total_gb?: number;
+  edge_colo?: string;
+  country?: string;
+  gcp_zone?: string;
+  gcp_region?: string;
+  last_cpu_pct?: number;
+  last_ram_used_gb?: number;
 }
 
 export interface BuildSnapshot {
@@ -375,20 +387,27 @@ export class LiveTraceRoom extends DurableObject<Env> {
         started_at: number;
         updated_at: number;
         finished_at: number;
+        host_json: string;
         summary_json: string;
         sample_count: number;
         module_count: number;
+        last_cpu_pct: number | null;
+        last_ram_used_gb: number | null;
       }>(
-        `SELECT r.run_id, r.status, r.target, r.started_at, r.updated_at, r.finished_at, r.summary_json,
+        `SELECT r.run_id, r.status, r.target, r.started_at, r.updated_at, r.finished_at, r.host_json, r.summary_json,
                 (SELECT COUNT(*) FROM build_samples s WHERE s.run_id = r.run_id) AS sample_count,
-                (SELECT COUNT(*) FROM build_modules m WHERE m.run_id = r.run_id) AS module_count
+                (SELECT COUNT(*) FROM build_modules m WHERE m.run_id = r.run_id) AS module_count,
+                (SELECT s.cpu_pct FROM build_samples s WHERE s.run_id = r.run_id ORDER BY s.seq DESC LIMIT 1) AS last_cpu_pct,
+                (SELECT s.ram_used_gb FROM build_samples s WHERE s.run_id = r.run_id ORDER BY s.seq DESC LIMIT 1) AS last_ram_used_gb
          FROM build_runs r
          ORDER BY r.updated_at DESC`
       )
       .toArray();
 
     return rows.map((r) => {
+      let host: BuildHostInfo = {};
       let sm: BuildSummaryInfo = {};
+      try { host = JSON.parse(r.host_json) as BuildHostInfo; } catch (_) {}
       try { sm = JSON.parse(r.summary_json) as BuildSummaryInfo; } catch (_) {}
       return {
         run_id: r.run_id,
@@ -399,8 +418,20 @@ export class LiveTraceRoom extends DurableObject<Env> {
         finished_at: r.finished_at,
         elapsed_s: sm.elapsed_s || 0,
         cu_consumed: sm.cu_consumed || 0,
+        cu_per_hr: sm.cu_per_hr || host.cu_per_hr || 0,
         sample_count: r.sample_count || 0,
         module_count: r.module_count || 0,
+        runtime_tier: host.runtime_tier || '',
+        accelerator: host.accelerator || '',
+        cpu_model: host.cpu_model || '',
+        cpu_cores: host.cpu_cores || 0,
+        ram_total_gb: host.ram_total_gb || 0,
+        edge_colo: host.edge_colo || '',
+        country: host.country || '',
+        gcp_zone: host.gcp_zone || '',
+        gcp_region: host.gcp_region || '',
+        last_cpu_pct: typeof r.last_cpu_pct === 'number' ? r.last_cpu_pct : undefined,
+        last_ram_used_gb: typeof r.last_ram_used_gb === 'number' ? r.last_ram_used_gb : undefined,
       };
     });
   }

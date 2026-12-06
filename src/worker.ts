@@ -14,7 +14,8 @@
  * - PUT /                     -> Constant-time Bearer-authenticated R2 publisher (`X-PhysProof-File`) validated in bare-metal `edge.wasm`
  * - GET /physproof.bin        -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
  * - GET /graph.bin            -> R2 live PPLG GPU-aligned dependency DAG binary
- * - GET /tags.json            -> R2 permanent PP-XXXX pillar/landmark tags & literature citations
+ * - GET /tags.json            -> R2 permanent PP-XXXX tags, HeadlineScopeLedger grades, formalization.yaml & references.bib
+ * - GET /env-manifest.json    -> R2 Tier-2 compiler-generated #formalization_env_json snapshot (optional)
  * - GET /proofs.json          -> R2 manifest of lean4export v3.1.0 proof closures for nanoda_lib kernel.wasm
  * - GET /proof-<k>.ndjson.gz  -> R2 gzipped lean4export v3.1.0 proof closure blob
  * - GET /lean-os.json         -> R2 verified lean-os RV64GC ROMs & superoptimization trace manifest
@@ -38,8 +39,8 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.10.4';
-const ROOT_CACHE_PATH = '/__edge_root_v4';
+const ASSET_REV = '0.12.2';
+const ROOT_CACHE_PATH = '/__edge_root_v8';
 
 const EARLY_HINTS_LINK = [
   `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,
@@ -327,7 +328,11 @@ interface MetaSsrShape {
     guarded_modules?: number;
     native_decide_modules?: number;
     pillar_modules?: number;
-    plain_modules?: number;
+    scoped_modules?: number;
+    scope_headlines?: number;
+    perm_gap_modules?: number;
+    bib_entries?: number;
+    areas?: number;
     max_depth?: number;
     max_blast?: number;
     total_loc?: number;
@@ -374,9 +379,11 @@ function ssrInjectHeaderMetrics(html: string, metaRaw: unknown, colo: string, pr
       ? `${fmtComma(s.guarded_modules)} guarded · ${s.native_decide_modules ?? 0} !ND`
       : 'kernel-guarded · !ND';
   const pilSub =
-    typeof s.plain_modules === 'number'
-      ? `${fmtComma(s.plain_modules)} PLAIN docs`
-      : 'max depth · PLAIN docs';
+    typeof s.scope_headlines === 'number' && s.scope_headlines > 0
+      ? `${fmtComma(s.scope_headlines)} scoped · ${s.areas ?? 20} areas`
+      : typeof s.scoped_modules === 'number'
+        ? `${fmtComma(s.scoped_modules)} scoped · ${s.areas ?? 20} areas`
+        : 'max depth · honest scope';
 
   return html
     .replace('href="/app.css"', `href="/app.css?v=${ASSET_REV}"`)
@@ -398,7 +405,7 @@ function ssrInjectHeaderMetrics(html: string, metaRaw: unknown, colo: string, pr
     .replace('id="stat-decls">—<', `id="stat-decls">${declsStr}<`)
     .replace('id="stat-vendored">—<', `id="stat-vendored">${vendStr}<`)
     .replace('id="stat-pillars">—<', `id="stat-pillars">${pilStr}<`)
-    .replace('id="stat-pillars-sub">max depth · PLAIN docs<', `id="stat-pillars-sub">${pilSub}<`);
+    .replace('id="stat-pillars-sub">max depth · honest scope<', `id="stat-pillars-sub">${pilSub}<`);
 }
 
 async function handleRootHtml(
@@ -835,15 +842,15 @@ async function handleTagsManifest(
   });
 }
 
-async function handlePlainManifest(
+async function handleEnvManifest(
   request: Request,
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  return withEdgeCache(`${url.origin}/plain.json`, request, ctx, async () => {
+  return withEdgeCache(`${url.origin}/env-manifest.json`, request, ctx, async () => {
     try {
-      const obj = await env.CORPUS_R2.get('head/plain.json');
+      const obj = await env.CORPUS_R2.get('head/env-manifest.json');
       if (obj) {
         return new Response(obj.body, {
           status: 200,
@@ -857,7 +864,9 @@ async function handlePlainManifest(
         });
       }
     } catch (_) {}
-    return env.ASSETS.fetch(new Request(new URL('/data/plain.json', request.url)));
+    const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/env-manifest.json', request.url)));
+    if (assetRes.status !== 404) return assetRes;
+    return jsonResponse({ error: 'env_manifest_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
   });
 }
 
@@ -1566,17 +1575,19 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'tags.json', count: parsed.count ?? 0, bytes: text.length });
   }
 
-  if (target === 'plain.json') {
+  if (target === 'env-manifest.json') {
     const text = await request.text();
-    const parsed = JSON.parse(text) as { schema?: string; count?: number };
-    if (parsed.schema !== 'ppl-plain-v1') {
-      return jsonResponse({ error: 'invalid_plain_schema' }, 400);
+    const parsed = JSON.parse(text) as { schema?: string; leanVersion?: string };
+    if (parsed.schema !== 'ppl-env-manifest-v1' && !parsed.leanVersion) {
+      return jsonResponse({ error: 'invalid_env_manifest_schema' }, 400);
     }
-    await env.CORPUS_R2.put('head/plain.json', text, {
+    const crc = crc32HexWasm(text);
+    await env.CORPUS_R2.put('head/env-manifest.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/plain.json']));
-    return jsonResponse({ ok: true, file: 'plain.json', count: parsed.count ?? 0, bytes: text.length });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/env-manifest.json']));
+    return jsonResponse({ ok: true, file: 'env-manifest.json', bytes: text.length, crc32: crc });
   }
 
   if (target === 'meta.json') {
@@ -1612,8 +1623,8 @@ export default {
       return handleTagsManifest(request, env, ctx);
     }
 
-    if (pathname === '/plain.json') {
-      return handlePlainManifest(request, env, ctx);
+    if (pathname === '/env-manifest.json') {
+      return handleEnvManifest(request, env, ctx);
     }
 
     if (pathname === '/proofs.json') {
