@@ -1,8 +1,8 @@
-<!-- sovereign-studio:hero:start -->
+<!-- oled-neon:hero:start -->
 <p align="center">
   <img src="docs/assets/hero-banner.png" alt="PhysProof Live — BARE-METAL VERIFICATION OBSERVATORY" width="100%" />
 </p>
-<!-- sovereign-studio:hero:end -->
+<!-- oled-neon:hero:end -->
 
 <p align="center">
   <a href="https://physproof.thisness.us/"><img src="https://img.shields.io/badge/LIVE_OBSERVATORY-physproof.thisness.us-10B981?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live Observatory" /></a>
@@ -30,7 +30,7 @@ Large formal-verification corpora are notoriously hard to audit honestly. Static
 
 ---
 
-<!-- sovereign-studio:showcase:start -->
+<!-- oled-neon:showcase:start -->
 ## Live Observatory Showcase
 
 > Captured at 2× Retina directly from production [**https://physproof.thisness.us/**](https://physproof.thisness.us/) on pure `#000000` OLED chrome.
@@ -42,17 +42,17 @@ Large formal-verification corpora are notoriously hard to audit honestly. Static
 <p align="center">
   <img src="docs/assets/showcase-views.png" alt="PhysProof Live — Zero-Reload Cockpits: Verify Kernel, WebGPU Graph DAG, Stage-3 RISC-V, and PhysProof-SoC Silicon Observatory" width="100%" />
 </p>
-<!-- sovereign-studio:showcase:end -->
+<!-- oled-neon:showcase:end -->
 
 ---
 
-<!-- sovereign-studio:arch:start -->
+<!-- oled-neon:arch:start -->
 ## Architecture & Signal Flow
 
 <p align="center">
   <img src="docs/assets/architecture.png" alt="PhysProof Live Architecture and Signal Flow" width="100%" />
 </p>
-<!-- sovereign-studio:arch:end -->
+<!-- oled-neon:arch:end -->
 
 ### Eight Rust → WebAssembly Cores (Zero `wasm-bindgen`, Zero Bundlers)
 
