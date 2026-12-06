@@ -444,7 +444,7 @@ test('riscv.wasm boots all 8 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
   assert.ok(manifest.roms.stage3_superopt, 'stage3_superopt ROM missing from lean-os.json');
   assert.ok(Array.isArray(manifest.security_theorems) && manifest.security_theorems.length >= 16);
   const proofKeys = new Set(proofsManifest.proofs.map((p) => p.key));
-  assert.equal(proofsManifest.proofs.length, 21, 'proofs.json must expose 21 total proofs (3 PhysProof + 12 lean-os + 6 PhysProof-SoC RTL)');
+  assert.equal(proofsManifest.proofs.length, 26, 'proofs.json must expose 26 total proofs (3 PhysProof + 12 lean-os + 11 PhysProof-SoC RTL)');
   for (const thm of manifest.security_theorems) {
     if (thm.proof_key) {
       assert.ok(proofKeys.has(thm.proof_key), `Missing proof_key ${thm.proof_key} in proofs.json`);
@@ -1378,24 +1378,26 @@ test('Production telemetry optimization invariants: edge cache, SSR, zero-reflow
   assert.ok(hubSrc.includes("kind === 'heartbeat'"), 'TelemetryHub must refresh liveness without duplicating 0-delta rows');
 });
 
-test('PhysProof-SoC v0.1 manifest (soc.json) + 12.5 KB soc.wasm cycle-accurate RTL twin, Vault noninterference & 21-proof nanoda_lib links', async () => {
+test('PhysProof-SoC v0.2 manifest (soc.json) + soc.wasm cycle-accurate Stage-3/custom-0 RTL twin, Vault noninterference & 26-proof nanoda_lib links', async () => {
   const socDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'soc.json'), 'utf8'));
   const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
   const socWasm = fs.readFileSync(path.join(ROOT, 'public', 'soc.wasm'));
 
   assert.equal(socDoc.schema, 'physproof-soc-manifest/v1');
+  assert.equal(socDoc.version, '0.2.0');
   assert.equal(socDoc.axiom_audit.passed, true);
-  assert.equal(socDoc.axiom_audit.theorem_count, 19);
+  assert.equal(socDoc.axiom_audit.theorem_count, 31);
   assert.equal(socDoc.mutant_kill_feed.passed, true);
-  assert.equal(socDoc.mutant_kill_feed.killed_count, 6);
-  assert.equal(socDoc.mutant_kill_feed.total_count, 6);
+  assert.equal(socDoc.mutant_kill_feed.killed_count, 9);
+  assert.equal(socDoc.mutant_kill_feed.total_count, 9);
   assert.equal(socDoc.eda.verilator.status, 'pass');
   assert.equal(socDoc.eda.iverilog_tb.status, 'pass');
   assert.equal(socDoc.eda.yosys_ecp5.status, 'pass');
   assert.equal(socDoc.eda.yosys_equiv.status, 'pass');
-  assert.equal(Object.keys(socDoc.eda.yosys_ecp5.modules).length, 7);
-  assert.equal(Object.keys(socDoc.eda.yosys_equiv.modules).length, 6);
-  assert.equal(socDoc.silicon_scope_ledger.length, 8);
+  assert.equal(Object.keys(socDoc.eda.yosys_ecp5.modules).length, 9);
+  assert.equal(Object.keys(socDoc.eda.yosys_equiv.modules).length, 8);
+  assert.equal(socDoc.silicon_scope_ledger.length, 10);
+  assert.equal(Object.keys(socDoc.roms).length, 10);
   assert.ok(socWasm.length < 32 * 1024, `Expected compact zero-bss soc.wasm <32 KB, got ${socWasm.length}`);
 
   const proofKeys = new Set(proofsDoc.proofs.map((p) => p.key));
@@ -1417,6 +1419,9 @@ test('PhysProof-SoC v0.1 manifest (soc.json) + 12.5 KB soc.wasm cycle-accurate R
     }
     for (let i = 0; i < (spec.u_rom || []).length; i++) {
       e.soc_write_word(0x80002000n + BigInt(i * 4), parseInt(spec.u_rom[i], 16) >>> 0);
+    }
+    for (let i = 0; i < (spec.dom_b_rom || []).length; i++) {
+      e.soc_write_word(0x80004000n + BigInt(i * 4), parseInt(spec.dom_b_rom[i], 16) >>> 0);
     }
   };
   const readUart = () =>
@@ -1456,6 +1461,21 @@ test('PhysProof-SoC v0.1 manifest (soc.json) + 12.5 KB soc.wasm cycle-accurate R
   loadRom(socDoc.roms.boot_microkernel_superopt);
   e.soc_step_cycles(540);
   assert.equal(readUart(), 'SYS_OK\n');
+
+  // 4. Stage-3 Superopt Sv39 + 8-PMP -> IPC_MAC_REJ_MMU_OK\n (23 walks, mcause=5)
+  loadRom(socDoc.roms.boot_stage3_superopt);
+  e.soc_step_cycles(1220);
+  assert.equal(readUart(), 'IPC_MAC_REJ_MMU_OK\n');
+  assert.equal(BigInt(e.soc_mcause()), 5n);
+  assert.equal(BigInt(e.soc_mmu_walks()), 23n);
+
+  // 5. Verified custom-0 (pp.mac61 + M-mode pp.zeroize + U-mode pp.zeroize trap mcause=2) -> C0_OK\n
+  loadRom(socDoc.roms.custom0_selftest);
+  e.soc_step_cycles(280);
+  assert.equal(readUart(), 'C0_OK\n');
+  assert.equal(BigInt(e.soc_mcause()), 2n);
+  assert.equal(BigInt(e.soc_reg(11)), 0x0031000800000133n);
+  assert.equal(BigInt(e.soc_reg(15)), 6n);
 
   // 4. Verify lazy #soc wiring & cross-tab links in HTML/JS/Worker
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');

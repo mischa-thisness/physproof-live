@@ -19,9 +19,30 @@ const MCAUSE_LABELS = {
   8n: 'U-Mode ECALL',
   9n: 'S-Mode ECALL',
   11n: 'M-Mode ECALL',
+  12n: 'Fetch Page Fault (Sv39)',
+  13n: 'Load Page Fault (Sv39)',
+  15n: 'Store Page Fault (Sv39)',
 };
 
 const ROM_META = [
+  {
+    key: 'custom0_selftest',
+    label: 'CUSTOM-0 (PP.MAC61 / ZEROIZE)',
+    hint: '97-bit pp.mac61 + signed RV64M/W + M-mode pp.zeroize + U-mode pp.zeroize trap (mcause=2) -> C0_OK',
+    cycles: 280,
+  },
+  {
+    key: 'boot_stage3_superopt',
+    label: 'STAGE-3 SV39 + 8-PMP OPT',
+    hint: '193-insn Stage-3 RV64IMW: live 3-level Sv39 (23 walks), 8-PMP, IPC MAC + Page Fault (13) + Vault PMP trap (5) -> IPC_MAC_REJ_MMU_OK',
+    cycles: 1220,
+  },
+  {
+    key: 'boot_stage3_baseline',
+    label: 'STAGE-3 SV39 + 8-PMP BASE',
+    hint: '274-insn baseline Stage-3 Sv39 + 8-PMP + IPC MAC + Vault PMP trap -> IPC_MAC_REJ_MMU_OK',
+    cycles: 1320,
+  },
   {
     key: 'soc_tile_selftest',
     label: 'SOC TILE SELFTEST',
@@ -71,21 +92,21 @@ const ROM_META = [
 const BLOCK_DEFS = [
   {
     id: 'physproof_rv64_fsm',
-    title: 'RV64I + Zicsr 4-Phase FSM',
-    short: 'RV64I 4-PHASE FSM',
-    sub: 'FETCH→DECODE→EXEC→WB · 32×64 GPR',
+    title: 'RV64IMW + Sv39 4-Phase FSM',
+    short: 'RV64IMW+Sv39 FSM',
+    sub: 'FETCH→DECODE→EXEC→WB · custom-0',
     x: 0.020, y: 0.105, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: null,
   },
   {
     id: 'pp_pmp_firewall',
-    title: '4-Entry NAPOT PMP Firewall',
-    short: 'PMP FIREWALL',
-    sub: 'Priority Match · Default-Deny U · W^X',
+    title: '8-Entry NAPOT PMP Firewall',
+    short: '8-PMP FIREWALL',
+    sub: 'Priority 0..7 · Sv39 PTW · W^X',
     x: 0.3625, y: 0.105, w: 0.275, h: 0.235,
     tier: 'equivalence_checked',
-    ecp5Key: 'pp_pmp_firewall',
+    ecp5Key: 'pp_pmp_firewall8',
     chainBlockId: 'pp_pmp_lock_byte',
   },
   {
@@ -126,12 +147,13 @@ const BLOCK_DEFS = [
   },
   {
     id: 'pp_mac61_unit',
-    title: 'F_{2^61-1} Wegman-Carter MAC',
-    short: 'MAC61 ACCEL',
-    sub: '0x1000_1000 · Mersenne-61 Fold',
+    title: 'F_{2^61-1} MAC61 & custom-0 Decoder',
+    short: 'MAC61 / CUSTOM-0',
+    sub: 'pp.mac61 · pp.zeroize · 0x1000_1000',
     x: 0.020, y: 0.725, w: 0.275, h: 0.235,
     tier: 'lean_kernel_proved',
     ecp5Key: 'pp_mac61_unit',
+    extraChainBlocks: ['pp_custom0_dec'],
   },
   {
     id: 'tt_um_physproof_guard',
@@ -209,6 +231,9 @@ const MUTANT_EXPLAINERS = {
   Mutant04_SkipVaultZeroize: 'Bug injected: bypass 1-cycle Vault zeroize strobe on secret clear -> Lean rejects bitErasures_zeroize_exact.',
   Mutant05_BrokenP61Fold: 'Bug injected: corrupt branchless Mersenne-61 (2^61-1) fold carry -> Lean rejects hwMac61_eq_wcMac61.',
   Mutant06_WxAllowDataExec: 'Bug injected: allow U-mode instruction fetch from writable data bank -> Lean rejects W^X PMP refinement.',
+  Mutant07_DropPmpHighLockLatch: 'Bug injected: drop L=1 hardware retention latch on high PMP entries 4..7 -> Lean rejects writePmpCfg0Locked_preserves_locked8.',
+  Mutant08_Sv39BypassVaultPmpCheck: 'Bug injected: allow adversarial Sv39 PTE (VA 0x1000 -> PA 0x8000_1000) to bypass PMP1 -> Lean rejects Sv39 defense-in-depth.',
+  Mutant09_CustomZeroizeAllowedInUmode: 'Bug injected: omit M-mode privilege gate on custom-0 pp.zeroize decoder -> Lean rejects ir_custom0_zeroize_traps_non_mmode.',
 };
 
 const WEBGPU_RECT_WGSL = `
@@ -310,7 +335,8 @@ function tierColorRgba(tier) {
 function resolveBlockChainLinks(blockId, manifest) {
   const chain = Array.isArray(manifest?.theorem_to_silicon_chain) ? manifest.theorem_to_silicon_chain : [];
   const blk = BLOCK_DEFS.find((b) => b.id === blockId);
-  const direct = chain.filter((e) => e?.block === blockId);
+  const directIds = new Set([blockId, ...(Array.isArray(blk?.extraChainBlocks) ? blk.extraChainBlocks : [])]);
+  const direct = chain.filter((e) => directIds.has(e?.block));
   const matched = direct.length
     ? direct
     : blk?.chainBlockId
@@ -516,18 +542,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   }
 
   async function loadSocWasm() {
-    if (typeof WebAssembly.compileStreaming === 'function') {
-      try {
-        const r = await fetch('/soc.wasm');
-        if (r.ok) {
-          const cl = parseInt(r.headers.get('content-length') || '0', 10) || 12549;
-          const mod = await WebAssembly.compileStreaming(Promise.resolve(r));
-          const inst = await WebAssembly.instantiate(mod);
-          return { exports: inst.exports, byteLength: cl };
-        }
-      } catch (_) {}
-    }
-    const r = await fetch('/soc.wasm');
+    const rev = new URL(import.meta.url).searchParams.get('v');
+    const url = rev ? `/soc.wasm?v=${encodeURIComponent(rev)}` : '/soc.wasm';
+    const r = await fetch(url);
     if (!r.ok) throw new Error(`HTTP ${r.status} fetching /soc.wasm`);
     const buf = await r.arrayBuffer();
     const inst = await WebAssembly.instantiate(await WebAssembly.compile(buf));
@@ -760,6 +777,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         uartValid: (flags & 16) !== 0,
         halted: (flags & 32) !== 0,
         trapped: (flags & 64) !== 0,
+        sv39Active: (flags & 128) !== 0,
         pc: dv.getBigUint64(o + 8, true),
         vaultRdata: dv.getBigUint64(o + 16, true),
         mcause: dv.getBigUint64(o + 24, true),
@@ -839,13 +857,17 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     for (let i = 0; i < uWords.length; i++) {
       e.soc_write_word(0x80002000n + BigInt(i * 4), parseInt(uWords[i], 16) >>> 0);
     }
+    const bWords = Array.isArray(spec.dom_b_rom) ? spec.dom_b_rom : [];
+    for (let i = 0; i < bWords.length; i++) {
+      e.soc_write_word(0x80004000n + BigInt(i * 4), parseInt(bWords[i], 16) >>> 0);
+    }
     for (const b of BLOCK_DEFS) {
       blockPulse.set(b.id, 0);
       blockHeat.set(b.id, 0);
     }
     selectedWaveIdx = -1;
     if (runNow) {
-      const cyc = Math.max(80, Math.min(1000, Number(spec.cycles) || 200));
+      const cyc = Math.max(80, Math.min(2000, Number(spec.cycles) || 200));
       stepCycles(cyc);
     } else {
       readWireRing();
@@ -953,12 +975,15 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const macMsg = typeof e.soc_mac61_state === 'function' ? BigInt(e.soc_mac61_state(2)) : 0n;
       const macTag = typeof e.soc_mac61_state === 'function' ? BigInt(e.soc_mac61_state(3)) : 0n;
       const macOk = typeof e.soc_mac61_state === 'function' ? BigInt(e.soc_mac61_state(5)) : 0n;
+      const satp = typeof e.soc_satp === 'function' ? BigInt(e.soc_satp()) : 0n;
+      const mmuWalks = typeof e.soc_mmu_walks === 'function' ? BigInt(e.soc_mmu_walks()) : 0n;
       const causeLabel = MCAUSE_LABELS[mcause] || `Cause ${mcause}`;
 
       const rowsData = [
         ['PC / Phase', `${hex64(pc)} (${phase} · ${priv})`, ''],
         ['mcause / mtval', `${mcause} (${causeLabel}) @ ${hex64(mtval)}`, mcause !== 0n ? 'c-ax' : ''],
-        ['pmpcfg0', `${hex64(pmpcfg0)} (locks=${last ? last.pmpLock.toString(2).padStart(4, '0') : '0000'})`, pmpcfg0 !== 0n ? 'c-pure' : ''],
+        ['pmpcfg0', `${hex64(pmpcfg0)} (locks=${last ? last.pmpLock.toString(2).padStart(8, '0') : '00000000'})`, pmpcfg0 !== 0n ? 'c-pure' : ''],
+        ['Sv39 satp / PTW', `${hex64(satp)} · walks=${mmuWalks}`, mmuWalks > 0n ? 'c-pure' : ''],
         ['Vault [0x1000/+8]', `canary=${hex64(vaultCanary)} · slot8=${hex64(vaultSlot8)}`, vaultSlot8 === 0n && merasure > 0n ? 'c-pure' : ''],
         ['MAC61 Tile', `k1=${macK1} k2=${macK2} msg=${macMsg} -> tag=${macTag} (ok=${macOk})`, macOk === 1n ? 'c-pure' : ''],
         ['Landauer (0xBC0/1)', `merasure=${merasure} · mtoggle=${mtoggle} · E_min>=${landauerZj.toFixed(2)} zJ`, 'c-live'],
@@ -995,26 +1020,29 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const ecp5Mods = eda?.yosys_ecp5?.modules || {};
     const ecp5Tot = Object.keys(ecp5Mods).length;
 
+    const thmTot = ax.theorem_count ?? 31;
+    const thmPass = ax.passed ? thmTot : (ax.theorems || []).filter((t) => t?.pure_kernel).length;
+    const wasmTests = wm.tests_passed ?? 6;
     const stages = [
       {
         num: '01',
         title: 'LEAN 4.36 KERNEL',
-        metric: `${ax.theorem_count ?? 19}/19 THMS · 0 SORRY`,
+        metric: `${thmPass}/${thmTot} THMS · 0 SORRY`,
         sub: `${manifest?.lean_build?.elapsed_s ?? '—'}s build · ${ax.elapsed_s ?? '—'}s axioms`,
         ok: Boolean(ax.passed),
       },
       {
         num: '02',
         title: 'HW MUTANT SUITE',
-        metric: `${mut.killed_count ?? 6}/${mut.total_count ?? 6} KILLED`,
+        metric: `${mut.killed_count ?? 9}/${mut.total_count ?? 9} KILLED`,
         sub: '100% rejected by Lean kernel',
         ok: Boolean(mut.passed),
       },
       {
         num: '03',
         title: 'EMIT RTL + WASM',
-        metric: `${fmtBytes(rtl.bytes || 11440)} .v · ${fmtBytes(wasmBytesLen)} .wasm`,
-        sub: `${wm.tests_passed ?? 4}/4 Rust twin tests`,
+        metric: `${fmtBytes(rtl.bytes || 15914)} .v · ${fmtBytes(wasmBytesLen)} .wasm`,
+        sub: `${wasmTests}/${wasmTests} Rust twin tests`,
         ok: Boolean(wm.passed ?? true),
       },
       {
@@ -1029,8 +1057,8 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         title: eda?.sky130_librelane?.status === 'pass' ? 'ECP5 + SKY130 GDSII' : 'YOSYS ECP5 + EQUIV',
         metric:
           eda?.sky130_librelane?.status === 'pass'
-            ? `${equivCnt}/${equivTot || 6} EQ · ${eda.sky130_librelane.die_w_um}×${eda.sky130_librelane.die_h_um}µm`
-            : `${equivCnt}/${equivTot || 6} EQUIV · ${ecp5Tot || 7} TILES`,
+            ? `${equivCnt}/${equivTot || 8} EQ · ${eda.sky130_librelane.die_w_um}×${eda.sky130_librelane.die_h_um}µm`
+            : `${equivCnt}/${equivTot || 8} EQUIV · ${ecp5Tot || 9} TILES`,
         sub:
           eda?.sky130_librelane?.status === 'pass'
             ? `SKY130 ${eda.sky130_librelane.ppls_cell_count} cells · DRC=${eda.sky130_librelane.magic_drc_errors ?? 0} LVS=${eda.sky130_librelane.netgen_lvs_errors ?? 0}`
@@ -1728,11 +1756,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         for (let i = 0; i < vis.length; i++) {
           const s = vis[i];
           const x = lblW + i * stepX;
-          ctx.fillStyle = s.priv === 0 ? 'rgba(251,191,36,0.34)' : 'rgba(52,211,153,0.16)';
+          ctx.fillStyle = s.priv === 0 ? 'rgba(251,191,36,0.34)' : s.priv === 1 ? 'rgba(56,189,248,0.28)' : 'rgba(52,211,153,0.16)';
           ctx.fillRect(x + 0.5, yHi, Math.max(1, stepX - 1), yLo - yHi);
           if (stepX >= 10) {
-            ctx.fillStyle = s.priv === 0 ? '#fbbf24' : '#34d399';
-            ctx.fillText(s.priv === 0 ? 'U' : 'M', x + 2, yMid + 3);
+            ctx.fillStyle = s.priv === 0 ? '#fbbf24' : s.priv === 1 ? '#38bdf8' : '#34d399';
+            ctx.fillText(s.priv === 0 ? 'U' : s.priv === 1 ? 'S' : 'M', x + 2, yMid + 3);
           }
         }
       } else if (tr.type === 'bus') {
@@ -1777,7 +1805,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, ch); ctx.stroke();
       if (waveInfoEl) {
         waveInfoEl.textContent =
-          `clk #${s.clk} · ${PHASE_NAMES[s.phase]} · ${PRIV_NAMES[s.priv] || s.priv} · PC=${hex64(s.pc)} · IR=${hex32(s.ir)} · CE=${s.vaultCe ? 1 : 0} ZERO=${s.vaultZeroize ? 1 : 0} RDATA=${hex64(s.vaultRdata)} · Δerase=${s.erasureDelta} Δtog=${s.toggleDelta}`;
+          `clk #${s.clk} · ${PHASE_NAMES[s.phase]} · ${PRIV_NAMES[s.priv] || s.priv}${s.sv39Active ? ' · Sv39' : ''} · PC=${hex64(s.pc)} · IR=${hex32(s.ir)} · CE=${s.vaultCe ? 1 : 0} ZERO=${s.vaultZeroize ? 1 : 0} RDATA=${hex64(s.vaultRdata)} · Δerase=${s.erasureDelta} Δtog=${s.toggleDelta}`;
       }
     } else if (waveInfoEl) {
       waveInfoEl.textContent = '0 clock cycles sampled';

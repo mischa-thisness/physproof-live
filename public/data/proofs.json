@@ -195,23 +195,73 @@
     },
     {
       "key": "soc_cycle_ni",
-      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
-      "summary": "Cycle-accurate wire-level noninterference: arbitrary U-mode binaries leak 0 bits of the 4 KB Secret Vault across all clock cycles, UART, and Landauer CSRs.",
+      "summary": "Cycle-accurate wire-level noninterference under live 3-level Sv39 + 8-entry PMP + custom-0: U-mode binaries leak 0 bits of the 4 KB Secret Vault across all cycles, UART, mmuWalks, and Landauer CSRs.",
       "url": "/proof-soc_cycle_ni.ndjson.gz",
-      "gz_bytes": 2700094,
-      "raw_bytes": 17474634
+      "gz_bytes": 4463528,
+      "raw_bytes": 29194544
     },
     {
       "key": "soc_inst_refines",
-      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
-      "summary": "4-phase synchronous RTL FSM (fetch->decode->exec->wb) refines LeanOS.Rv64.stepSecure identically.",
+      "summary": "Backward-compatible 4-phase synchronous Stage-3 RTL FSM refines Stage-1/2 LeanOS.Rv64.stepSecure identically when satp=Bare and PMP4..7 are off.",
       "url": "/proof-soc_inst_refines.ndjson.gz",
-      "gz_bytes": 1895702,
-      "raw_bytes": 12586934
+      "gz_bytes": 3597475,
+      "raw_bytes": 23838065
+    },
+    {
+      "key": "soc_custom0_dec",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
+      "module": "PhysProofSoC.RtlIr",
+      "decl": "PhysProofSoC.RtlIr.ir_custom0_zeroize_traps_non_mmode",
+      "summary": "Verified custom-0 (0x0B) hardware decoder AST (pp_custom0_dec): pp.zeroize strobe is identically 0 and traps mcause=2 in U-mode and S-mode.",
+      "url": "/proof-soc_custom0_dec.ndjson.gz",
+      "gz_bytes": 3995479,
+      "raw_bytes": 25291966
+    },
+    {
+      "key": "soc_stage3_refines",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
+      "module": "PhysProofSoC.RefinementProof",
+      "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepStage3",
+      "summary": "4-phase synchronous RTL FSM (fetch->decode->exec->wb) refines LeanOS.Stage3Isa.stepStage3 (RV64IMW + Zicsr + S-mode/Sv39 + 8-entry PMP) identically.",
+      "url": "/proof-soc_stage3_refines.ndjson.gz",
+      "gz_bytes": 2386128,
+      "raw_bytes": 15896821
+    },
+    {
+      "key": "soc_sv39_vault_sep",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
+      "module": "PhysProofSoC.RefinementProof",
+      "decl": "PhysProofSoC.RefinementProof.rtl_sv39_separates_page_fault_from_vault_pmp_fault",
+      "summary": "Live 3-level Sv39 PTW separates unmapped Page Faults (mcause=13) from physical Vault PMP1 Access Fault (mcause=5, vault_ce=0, vault_rdata_bus=0 across all 4 cycles).",
+      "url": "/proof-soc_sv39_vault_sep.ndjson.gz",
+      "gz_bytes": 2680485,
+      "raw_bytes": 17235817
+    },
+    {
+      "key": "soc_custom0_mac61",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
+      "module": "PhysProofSoC.RefinementProof",
+      "decl": "PhysProofSoC.RefinementProof.rtl_custom0_mac61_eq_wcMac61",
+      "summary": "Verified custom-0 pp.mac61 instruction executes constant-time F_{2^61-1} Wegman-Carter MAC identically to LeanOS.ItsCrypto.wcMac61 in 1 instruction.",
+      "url": "/proof-soc_custom0_mac61.ndjson.gz",
+      "gz_bytes": 1748888,
+      "raw_bytes": 11181873
+    },
+    {
+      "key": "soc_custom0_zeroize_trap",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
+      "module": "PhysProofSoC.RefinementProof",
+      "decl": "PhysProofSoC.RefinementProof.rtl_custom0_zeroize_traps_non_mmode",
+      "summary": "Verified custom-0 pp.zeroize instruction unconditionally traps Illegal Instruction (mcause=2) with vault_zeroize_en=0 and unchanged Vault memory in U/S-mode.",
+      "url": "/proof-soc_custom0_zeroize_trap.ndjson.gz",
+      "gz_bytes": 2007976,
+      "raw_bytes": 12914950
     }
   ]
 }
