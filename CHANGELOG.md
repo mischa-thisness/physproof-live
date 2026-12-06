@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **8-Layer Full-Stack Architecture Map (`public/index.html`, `public/app.css`, `public/app.js`, `crates/physproof-tips/src/catalog.rs`):** Added a compact `STACK` (`0`) header popover mapping the complete L7↔L0 closed-loop PhysProof stack with direct view jumps across Physics, Kernel Verifier (26), OS (`#os`), Silicon (`#soc`), and Telemetry, plus `tips.wasm` entries for `#stack-toggle` and the footer `lean-os` link.
+- **Vendored `formalization.yaml` v0.4 Schema (`scripts/formalization.schema.json`, `.github/workflows/ci.yml`):** Eliminated the unpinned remote `raw.githubusercontent.com/.../main` schema fetch in `sync-corpus` CI by vendoring the v0.4 JSON schema locally.
 
 ### Changed
+- **Stack-Aligned `OS` Navigation (`#os` + `#riscv` Alias) & Copy Refresh (`public/index.html`, `public/app.js`, `public/llms.txt`, `public/tooltips.js`, `src/worker.ts`):** Relabeled the `RISC-V` tab to `OS` with `#os` as the canonical hash route while preserving `#riscv` as a permanent backward-compatible alias (keeping live `lean-os` WebSockets active on both and supporting `5`/`O`/`R` shortcuts), updated stale copy (`1,422` → full corpus, `21` → `26` Wasm proofs, `LIVE` tooltip including Silicon, `llms.txt` reflecting 26 proofs & PhysProof-SoC `v0.2.0`), and bumped `ASSET_REV` to `0.13.2` (`/__edge_root_v15`).
 - **OLED × Google Neon Visual Rebrand & Technical Copy Polish (`README.md`, `docs/assets/`, `llms.txt`, `SECURITY.md`, `mcp/README.md`, `skills/`):** Regenerated hero banner, GitHub social preview, luminous vector icon, architecture blueprint, and showcase frames in true `#000000` OLED Neon styling, and refined repo descriptions, badges, and docs to focus on concrete engineering specifications and technical differentiators.
 ## [0.13.0] - 2026-12-05
 

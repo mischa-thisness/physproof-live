@@ -230,7 +230,7 @@ function resolveElement(w, el) {
     }
     if (href === '/?log=archive') return queryWasm(w, KIND_ACTION, 'dl.archive');
     if (el.closest?.('footer.ftr')) {
-      const fk = href === '/llms.txt' ? 'ftr.llms' : href.includes('physproof-live') ? 'ftr.live' : href.includes('physproof-soc') ? 'ftr.soc' : href.includes('/PhysProof') ? 'ftr.physproof' : '';
+      const fk = href === '/llms.txt' ? 'ftr.llms' : href.includes('physproof-live') ? 'ftr.live' : href.includes('physproof-soc') ? 'ftr.soc' : href.includes('lean-os') || href.includes('physproof-system') ? 'ftr.leanos' : href.includes('/PhysProof') ? 'ftr.physproof' : '';
       if (fk && (r = queryWasm(w, KIND_ACTION, fk))) return r;
     }
   }

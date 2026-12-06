@@ -1998,7 +1998,7 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const telDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
-  assert.ok(workerSrc.includes("ASSET_REV = '0.13.1'"));
+  assert.ok(/ASSET_REV = '0\.13\.\d+'/.test(workerSrc), 'worker.ts must pin ASSET_REV 0.13.x');
   assert.ok(workerSrc.includes('s-maxage=30'), 'GET / must include s-maxage for shared edge caching');
   assert.ok(!workerSrc.includes("url.searchParams.has('v')"), '?v= cache-busting params must not bypass edge cache with no-store');
   assert.ok(workerSrc.includes("'Content-Type': 'application/x-protobuf'"), '/soc-die.bin must use compressible protobuf MIME');
@@ -2132,4 +2132,17 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   assert.ok(graphSrc.includes('SUBSECTOR_SHORT') && graphSrc.includes('LAYOUT_PILLARS') && graphSrc.includes('LAYOUT_SCALE') && graphSrc.includes('LENS_MASS') && graphSrc.includes('LENS_TRUST') && graphSrc.includes('LENS_CHURN'));
   assert.ok(graphSrc.includes('⚡ VERIFY KERNEL ('), 'Graph node dossier verify button must include ⚡ emoji');
   assert.ok(tipsJsSrc.includes("['sizeMetric', 'sizeMetric:']"), 'tooltips.js must map data-size-metric to tips.wasm');
+
+  // 5. Phase 0 Full-Stack Clarity: OS tab (#os canonical + #riscv alias), 8-layer stack map, llms.txt 26 proofs & vendored schema
+  assert.ok(htmlSrc.includes('id="tab-riscv"') && htmlSrc.includes('>OS</span>'), 'OS tab must keep #tab-riscv ID and display OS label');
+  assert.ok(htmlSrc.includes('id="stack-toggle"') && htmlSrc.includes('id="stack-pop"'), 'Header must expose 8-Layer Full-Stack Map popover');
+  assert.ok(appSrc.includes("location.hash === '#os' || location.hash === '#riscv'"), 'app.js must route both #os and #riscv alias');
+  assert.ok(appSrc.includes("history.replaceState(null, '', '#os')"), 'app.js must canonicalize OS view hash to #os');
+  assert.ok(hasTip(1, 'stack-toggle'), 'Missing tips.wasm KIND_ID entry for #stack-toggle');
+  assert.ok(hasTip(22, 'ftr.leanos'), 'Missing tips.wasm KIND_ACTION entry for ftr.leanos');
+  const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
+  assert.ok(llmsSrc.includes('26 curated') && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os'), 'llms.txt must reflect 26 proofs, SoC v0.2.0, and #os');
+  const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
+  assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'formalization.schema.json')), 'Vendored formalization.schema.json must exist');
+  assert.ok(ciSrc.includes('--schemafile scripts/formalization.schema.json'), 'CI must validate formalization.yaml against vendored schema');
 });

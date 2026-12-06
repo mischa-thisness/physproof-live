@@ -101,9 +101,9 @@ jobs:
           npm ci
           npm run types
 
-      - name: Validate PhysProof formalization.yaml against upstream v0.4 schema
+      - name: Validate PhysProof formalization.yaml against vendored v0.4 schema
         run: |
-          check-jsonschema --schemafile https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json _physproof_src/formalization.yaml
+          check-jsonschema --schemafile scripts/formalization.schema.json _physproof_src/formalization.yaml
 
       - name: Run Lean 4 anti-bloat hygiene gate on PhysProof
         run: |

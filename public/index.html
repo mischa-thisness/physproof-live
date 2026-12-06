@@ -30,20 +30,23 @@
         <button id="copy-build" class="btn hide-md" type="button" title="Copy reproducible build command">
           <code id="build-cmd">lake exe cache get &amp;&amp; lake build</code>
         </button>
-        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify PhysProof Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
+        <button id="stack-toggle" class="btn hide-md" type="button" aria-expanded="false" aria-controls="stack-pop" title="8-Layer Full-Stack Architecture Map (L0 Silicon Physics to L7 Observatory) (0)">
+          <span>STACK</span>
+        </button>
+        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify 26 Physics, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
           <span>⚡ VERIFY KERNEL</span>
         </button>
         <nav class="mode-group" role="tablist" aria-label="App view">
           <button id="tab-index" class="btn mode-btn active" type="button" role="tab" aria-selected="true" title="Module Index (1)">INDEX</button>
-          <button id="tab-graph" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="WebGPU 1,422-Module Dependency DAG &amp; Thought-Trace Blueprinter (2 / G)">GRAPH</button>
-          <button id="live-toggle" class="btn btn-live mode-btn" type="button" role="tab" aria-pressed="false" aria-selected="false" title="Parallel Live Feeds: PhysProof Lean Source + Lean OS (3 / L)">
+          <button id="tab-graph" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="WebGPU Full-Corpus Dependency DAG &amp; Thought-Trace Blueprinter (2 / G)">GRAPH</button>
+          <button id="live-toggle" class="btn btn-live mode-btn" type="button" role="tab" aria-pressed="false" aria-selected="false" title="Parallel Live Feeds: Physics + OS + Silicon (3 / L)">
             <span class="dot" id="live-dot"></span><span id="live-label">LIVE</span>
           </button>
           <button id="tab-telemetry" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Cloudflare Edge, Browser &amp; Colab Build Telemetry (4 / T)">
             <span class="dot" id="tel-dot"></span><span>TELEMETRY</span>
           </button>
-          <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified lean-os RISC-V rv64gc Wasm Emulator &amp; Superopt Cockpit (5 / R)">
-            <span class="dot" id="riscv-dot"></span><span>RISC-V</span>
+          <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified lean-os Firmware &amp; Stage-3 Microkernel — RV64GC Wasm Emulator (5 / O / R)">
+            <span class="dot" id="riscv-dot"></span><span>OS</span>
           </button>
           <button id="tab-soc" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified PhysProof-SoC RTL Silicon Observatory, WebGPU Lenses &amp; soc.wasm Logic Analyzer (6 / S)">
             <span class="dot" id="soc-dot"></span><span>SILICON</span>
@@ -861,9 +864,26 @@ LIMIT 50</pre>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd>–<kbd>6</kbd> views · <kbd>V</kbd> verify · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
-    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-soc" target="_blank" rel="noopener">PhysProof-SoC</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
+    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd>–<kbd>6</kbd> views · <kbd>V</kbd> verify · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
+    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/lean-os" target="_blank" rel="noopener">lean-os</a> · <a href="https://github.com/mischa-thisness/physproof-soc" target="_blank" rel="noopener">PhysProof-SoC</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
+
+  <div id="stack-pop" class="shortcuts-pop stack-pop" hidden role="dialog" aria-label="8-Layer Full-Stack Architecture Map">
+    <div class="sp-hdr">
+      <span>PHYSPROOF 8-LAYER CLOSED-LOOP STACK (L7 ↔ L0)</span>
+      <button id="stack-close" class="btn btn-xs" type="button" aria-label="Close stack map">✕</button>
+    </div>
+    <div class="stack-rows">
+      <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY</span></button>
+      <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n">Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0)</span></button>
+      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (26 proofs) · Aeneas · rustc TV</span></button>
+      <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n">Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">lean-os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC</span></button>
+      <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n">RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS)</span></button>
+      <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-soc (#soc) · Verilog-2005 · Yosys LEC · 9/9 mutants</span></button>
+      <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L1</span><span class="stack-n">Physical Silicon Layout &amp; Photomasks</span><span class="stack-d">SKY130A OpenPDK · LibreLane 3.0.17 · 5,692 cells · 0 DRC/LVS</span></button>
+      <div class="stack-row stack-row-tcb"><span class="stack-l">L0</span><span class="stack-n">Material Science, Device Physics &amp; Lab Reality</span><span class="stack-d">Physical TCB (SOC-008) · Landauer k_B T ln 2 · empirical falsification</span></div>
+    </div>
+  </div>
 
   <div id="shortcuts-pop" class="shortcuts-pop" hidden role="dialog" aria-label="Keyboard shortcuts">
     <div class="sp-hdr">
@@ -877,9 +897,10 @@ LIMIT 50</pre>
         <div class="sp-row"><kbd>2</kbd> / <kbd>G</kbd><span>WebGPU Proof Graph</span></div>
         <div class="sp-row"><kbd>3</kbd> / <kbd>L</kbd><span>Parallel Live Feeds drawer</span></div>
         <div class="sp-row"><kbd>4</kbd> / <kbd>T</kbd><span>Colab &amp; Edge Telemetry</span></div>
-        <div class="sp-row"><kbd>5</kbd> / <kbd>R</kbd><span>RISC-V rv64gc Emulator</span></div>
+        <div class="sp-row"><kbd>5</kbd> / <kbd>O</kbd> / <kbd>R</kbd><span>Firmware &amp; OS (RV64GC Emulator)</span></div>
         <div class="sp-row"><kbd>6</kbd> / <kbd>S</kbd><span>Silicon Observatory (SoC)</span></div>
-        <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier</span></div>
+        <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier (26)</span></div>
+        <div class="sp-row"><kbd>0</kbd><span>8-Layer Full-Stack Map</span></div>
       </div>
       <div class="sp-sec">
         <div class="sp-title">NAVIGATION &amp; SEARCH</div>

@@ -208,6 +208,9 @@ const liveTzPillEl = el('live-tz-pill');
 const shortcutsBtn = el('shortcuts-btn');
 const shortcutsPop = el('shortcuts-pop');
 const shortcutsCloseBtn = el('shortcuts-close');
+const stackToggleBtn = el('stack-toggle');
+const stackPop = el('stack-pop');
+const stackCloseBtn = el('stack-close');
 const liveHistoryMainEl = el('live-history-main');
 const liveHistoryLeanOsEl = el('live-history-lean-os');
 const liveHistorySocEl = el('live-history-soc');
@@ -2248,8 +2251,8 @@ function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = 
       mod.addEventListener('click', () => {
         switchView('soc');
       });
-    } else if (room === 'lean-os' || ev.module.startsWith('LeanOS.') || ev.module.startsWith('firmware/')) {
-      mod.title = 'Open Lean OS RISC-V cockpit';
+    } else if (room === 'lean-os' || ev.module.startsWith('LeanOS.') || ev.module.startsWith('PhysProofISA.') || ev.module.startsWith('firmware/')) {
+      mod.title = 'Open Lean OS Firmware & Stage-3 Microkernel (#os)';
       mod.addEventListener('click', () => {
         switchView('riscv');
       });
@@ -5215,14 +5218,14 @@ function switchView(mode) {
   } else if (isRiscv) {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
     ensureRiscvMounted();
-    if (location.hash !== '#riscv') history.replaceState(null, '', '#riscv');
+    if (location.hash !== '#os') history.replaceState(null, '', '#os');
   } else if (isSoc) {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
     ensureSocMounted();
     if (location.hash !== '#soc') history.replaceState(null, '', '#soc');
   } else {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
-    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#riscv' || location.hash === '#soc' || location.hash === '#live' || location.hash === '#live-physproof' || location.hash === '#live-lean-os' || location.hash === '#live-soc' || location.hash === '#verify') {
+    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#os' || location.hash === '#riscv' || location.hash === '#soc' || location.hash === '#live' || location.hash === '#live-physproof' || location.hash === '#live-lean-os' || location.hash === '#live-soc' || location.hash === '#verify') {
       history.replaceState(null, '', '/');
     }
     renderPool(false);
@@ -5428,15 +5431,42 @@ function wireEvents() {
     shortcutsPop.hidden = !open;
     shortcutsBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
   };
+  const setStackOpen = (open) => {
+    if (!stackPop) return;
+    stackPop.hidden = !open;
+    stackToggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
   if (shortcutsBtn && shortcutsPop) {
     shortcutsBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      setStackOpen(false);
       setShortcutsOpen(shortcutsPop.hidden);
     });
     shortcutsCloseBtn?.addEventListener('click', () => setShortcutsOpen(false));
     document.addEventListener('click', (e) => {
       if (!shortcutsPop.hidden && !e.target.closest('#shortcuts-pop') && !e.target.closest('#shortcuts-btn')) {
         setShortcutsOpen(false);
+      }
+    });
+  }
+  if (stackToggleBtn && stackPop) {
+    stackToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setShortcutsOpen(false);
+      setStackOpen(stackPop.hidden);
+    });
+    stackCloseBtn?.addEventListener('click', () => setStackOpen(false));
+    stackPop.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-stack-jump]');
+      if (!btn) return;
+      const target = btn.getAttribute('data-stack-jump');
+      setStackOpen(false);
+      if (target === 'verify') ensureKernelDrawer(true);
+      else if (target) switchView(target);
+    });
+    document.addEventListener('click', (e) => {
+      if (!stackPop.hidden && !e.target.closest('#stack-pop') && !e.target.closest('#stack-toggle')) {
+        setStackOpen(false);
       }
     });
   }
@@ -5630,7 +5660,7 @@ function wireEvents() {
   window.addEventListener('hashchange', () => {
     if (location.hash === '#telemetry') switchView('telemetry');
     else if (location.hash === '#graph') switchView('graph');
-    else if (location.hash === '#riscv') switchView('riscv');
+    else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
     else if (location.hash === '#soc') switchView('soc');
     else if (location.hash === '#verify') ensureKernelDrawer(true);
     else if (location.hash === '#live') toggleLive(true, 'parallel');
@@ -5677,7 +5707,9 @@ function wireEvents() {
       }
     }
     if (e.key === 'Escape') {
-      if (shortcutsPop && !shortcutsPop.hidden) {
+      if (stackPop && !stackPop.hidden) {
+        setStackOpen(false);
+      } else if (shortcutsPop && !shortcutsPop.hidden) {
         setShortcutsOpen(false);
       } else if (moreFiltersPop && !moreFiltersPop.hidden) {
         moreFiltersPop.hidden = true;
@@ -5699,7 +5731,8 @@ function wireEvents() {
       }
       return;
     }
-    if (!inInput && e.key === '?') { e.preventDefault(); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
+    if (!inInput && e.key === '?') { e.preventDefault(); setStackOpen(false); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
+    if (!inInput && e.key === '0') { e.preventDefault(); setShortcutsOpen(false); setStackOpen(stackPop ? stackPop.hidden : false); return; }
     if (!inInput && e.key === '1') { e.preventDefault(); switchView('index'); return; }
     if (!inInput && (e.key === '2' || e.key.toLowerCase() === 'g')) { e.preventDefault(); switchView(currentMode === 'graph' ? 'index' : 'graph'); return; }
     if (!inInput && (e.key === '3' || e.key.toLowerCase() === 'l')) { e.preventDefault(); toggleLive(); return; }
@@ -5708,7 +5741,7 @@ function wireEvents() {
       switchView(currentMode === 'telemetry' ? 'index' : 'telemetry');
       return;
     }
-    if (!inInput && (e.key === '5' || e.key.toLowerCase() === 'r')) {
+    if (!inInput && (e.key === '5' || e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'o')) {
       e.preventDefault();
       switchView(currentMode === 'riscv' ? 'index' : 'riscv');
       return;
@@ -6060,7 +6093,7 @@ async function boot() {
 
   if (location.hash === '#telemetry') switchView('telemetry');
   else if (location.hash === '#graph') switchView('graph');
-  else if (location.hash === '#riscv') switchView('riscv');
+  else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
   else if (location.hash === '#soc') switchView('soc');
   else if (location.hash === '#verify') ensureKernelDrawer(true);
   else if (location.hash === '#live') toggleLive(true, 'parallel');
