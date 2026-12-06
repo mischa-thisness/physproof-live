@@ -31,7 +31,7 @@
           <code id="build-cmd">lake exe cache get &amp;&amp; lake build</code>
         </button>
         <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify PhysProof Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
-          <span>VERIFY KERNEL</span>
+          <span>⚡ VERIFY KERNEL</span>
         </button>
         <nav class="mode-group" role="tablist" aria-label="App view">
           <button id="tab-index" class="btn mode-btn active" type="button" role="tab" aria-selected="true" title="Module Index (1)">INDEX</button>
@@ -55,40 +55,61 @@
     <div class="hud" id="hud" aria-label="Kernel Telemetry Summary">
       <div class="hud-cells" id="hud-cells">
         <button class="hud-cell hud-btn" id="hud-cell-mods" type="button" title="Reset filters and show all project + vendored modules">
-          <span class="k">MODULES</span>
-          <span class="v" id="stat-modules">—</span>
-          <span class="s" id="stat-modules-sub"><span id="stat-vendored">—</span> vendor</span>
+          <span class="hud-main">
+            <span class="k">MODULES</span>
+            <span class="v" id="stat-modules">—</span>
+            <span class="s" id="stat-modules-sub"><span id="stat-vendored">—</span> vendor</span>
+          </span>
+          <span class="hud-viz" id="hud-viz-mods" aria-hidden="true"></span>
         </button>
         <button class="hud-cell hud-btn" id="hud-cell-pure" type="button" title="Filter to 100% Transitive Kernel Pure modules (zero sorry/axiom anywhere upstream)">
-          <span class="k">KERNEL PURITY</span>
-          <span class="v c-pure" id="stat-pure">—</span>
-          <span class="hud-bar" aria-hidden="true"><i class="hb-pure" id="hb-pure"></i><i class="hb-taint" id="hb-taint"></i></span>
-          <span class="s" id="stat-pure-sub">local / transitive ⊤</span>
+          <span class="hud-main">
+            <span class="k">KERNEL PURITY</span>
+            <span class="v c-pure" id="stat-pure">—</span>
+            <span class="hud-bar" aria-hidden="true"><i class="hb-pure" id="hb-pure"></i><i class="hb-taint" id="hb-taint"></i></span>
+            <span class="s" id="stat-pure-sub">local / transitive ⊤</span>
+          </span>
+          <span class="hud-viz" id="hud-viz-pure" aria-hidden="true"></span>
         </button>
         <button class="hud-cell hud-btn" id="hud-cell-sorry" type="button" title="Show Top Leverage Sorrys sorted by downstream blast radius">
-          <span class="k">SORRY &amp; BLAST</span>
-          <span class="v c-sorry" id="stat-sorry">—</span>
-          <span class="s" id="stat-sorry-sub">open proof debt</span>
+          <span class="hud-main">
+            <span class="k">SORRY &amp; BLAST</span>
+            <span class="v c-sorry" id="stat-sorry">—</span>
+            <span class="s" id="stat-sorry-sub">open proof debt</span>
+          </span>
+          <span class="hud-viz" id="hud-viz-sorry" aria-hidden="true"></span>
         </button>
         <button class="hud-cell hud-btn" id="hud-cell-axioms" type="button" title="Filter to modules declaring custom axioms">
-          <span class="k">AXIOMS &amp; TRUST</span>
-          <span class="v c-ax" id="stat-axioms">—</span>
-          <span class="s" id="stat-axioms-sub">kernel-guarded · !ND</span>
+          <span class="hud-main">
+            <span class="k">AXIOMS &amp; TRUST</span>
+            <span class="v c-ax" id="stat-axioms">—</span>
+            <span class="s" id="stat-axioms-sub">kernel-guarded · !ND</span>
+          </span>
+          <span class="hud-viz" id="hud-viz-axioms" aria-hidden="true"></span>
         </button>
         <div class="hud-cell hide-watch" id="hud-cell-decls">
-          <span class="k">THEOREMS &amp; LOC</span>
-          <span class="v" id="stat-decls">—</span>
-          <span class="s"><span id="stat-loc">—</span> LOC</span>
+          <span class="hud-main">
+            <span class="k">THEOREMS &amp; LOC</span>
+            <span class="v" id="stat-decls">—</span>
+            <span class="s"><span id="stat-loc">—</span> LOC</span>
+          </span>
+          <span class="hud-viz" id="hud-viz-decls" aria-hidden="true"></span>
         </div>
         <button class="hud-cell hud-btn hide-sm" id="hud-cell-pillars" type="button" title="Filter to permanent PP-XXXX pillar modules">
-          <span class="k">DEPTH &amp; PILLARS</span>
-          <span class="v c-pillar" id="stat-pillars">—</span>
-          <span class="s" id="stat-pillars-sub">max depth · honest scope</span>
+          <span class="hud-main">
+            <span class="k">DEPTH &amp; PILLARS</span>
+            <span class="v c-pillar" id="stat-pillars">—</span>
+            <span class="s" id="stat-pillars-sub">max depth · honest scope</span>
+          </span>
+          <span class="hud-viz" id="hud-viz-pillars" aria-hidden="true"></span>
         </button>
         <div class="hud-cell hud-engine hide-sm" id="hud-cell-engine">
-          <span class="k">WASM ENGINE</span>
-          <span class="v" id="stat-perf">—</span>
-          <span class="s" id="stat-engine-sub">PPL3 SIMD128</span>
+          <span class="hud-main">
+            <span class="k">WASM ENGINE</span>
+            <span class="v" id="stat-perf">—</span>
+            <span class="s" id="stat-engine-sub">PPL3 SIMD128</span>
+          </span>
+          <span class="hud-viz" id="hud-viz-engine" aria-hidden="true"></span>
         </div>
         <button class="hud-toggle" id="hud-toggle" type="button" aria-expanded="true" title="Collapse telemetry bar to single line">▴</button>
       </div>
@@ -203,7 +224,13 @@
         <span data-sort="6" data-col="5" class="th-sort num">BLAST</span>
         <span data-sort="5" data-col="6" class="th-sort">STATUS</span>
         <span data-sort="4" data-col="7" class="th-sort num hide-md">AGE·R</span>
-        <span data-col="8" class="hide-sm">DESCRIPTION</span>
+        <span data-sort="5" data-col="8" class="th-sort c-w">TRUST</span>
+        <span data-sort="11" data-col="9" class="th-sort c-w">SCOPE</span>
+        <span data-sort="10" data-col="10" class="th-sort num c-w">CHURN</span>
+        <span data-sort="11" data-col="11" class="th-sort c-w">FLAGS</span>
+        <span data-sort="4" data-col="12" class="th-sort num c-w">AGE</span>
+        <span data-sort="13" data-col="13" class="th-sort num c-w">LIVE</span>
+        <span data-col="14" class="hide-sm">DESCRIPTION</span>
       </div>
       <div id="viewport" class="viewport" tabindex="0" role="listbox" aria-label="Filtered Lean modules">
         <div id="spacer" class="spacer"></div>
@@ -353,19 +380,29 @@
             <span id="graph-search-cnt" class="g-search-cnt" aria-live="polite"></span>
           </div>
           <div id="graph-layout-group" class="flag-group g-seg" role="group" aria-label="Graph layout">
-            <button class="fbtn active" data-layout="radial" type="button" title="Domain sector radial blueprint">RADIAL</button>
-            <button class="fbtn" data-layout="layers" type="button" title="Topological proof depth stratification">LAYERS</button>
+            <button class="fbtn active" data-layout="radial" type="button" title="Hierarchical domain &amp; sub-sector radial blueprint">RADIAL</button>
+            <button class="fbtn" data-layout="layers" type="button" title="Topological proof depth stratification (L0..LN)">LAYERS</button>
             <button class="fbtn" data-layout="debt" type="button" title="Sorry &amp; axiom blast-radius gravity well">DEBT</button>
+            <button class="fbtn" data-layout="pillars" type="button" title="PP-XXXX landmark constellation &amp; upstream/downstream support orbits">PILLARS</button>
+            <button class="fbtn" data-layout="scale" type="button" title="2D quantitative scatter: Proof Depth (X) vs log2 Lines of Code (Y)">SCALE</button>
           </div>
           <div id="graph-lens-group" class="flag-group g-seg" role="group" aria-label="Color lens">
             <button class="fbtn active" data-lens="status" type="button" title="Local epistemic status">STATUS</button>
             <button class="fbtn" data-lens="blast" type="button" title="Transitive purity &amp; sorry/axiom blast radius">BLAST</button>
             <button class="fbtn" data-lens="heat" type="button" title="Live trace activity &amp; Colab compile heat">HEAT</button>
             <button class="fbtn" data-lens="silicon" type="button" title="PhysProof-SoC RTL silicon theory modules &amp; upstream proof cone">SILICON</button>
+            <button class="fbtn" data-lens="mass" type="button" title="Lines of code (LOC) &amp; declaration density spectrum">MASS</button>
+            <button class="fbtn" data-lens="trust" type="button" title="Trust surface: Wasm verifiable, assert_pure_kernel guarded, scoped ledger, !ND/unsafe, permanent gaps">TRUST</button>
+            <button class="fbtn" data-lens="churn" type="button" title="Git commit churn &amp; frontier edit velocity">CHURN</button>
           </div>
           <button id="graph-more-toggle" class="btn g-more-btn" type="button" aria-expanded="false" title="More graph controls">CTRLS</button>
         </div>
         <div class="graph-ctrls" id="graph-ctrls">
+          <div id="graph-size-group" class="flag-group g-seg g-size-seg" role="group" aria-label="Node size metric">
+            <button class="fbtn active" data-size-metric="loc" type="button" title="Scale node diameter by Lines of Code (inner core &amp; ring encode declarations)">LOC</button>
+            <button class="fbtn" data-size-metric="decls" type="button" title="Scale node diameter by Declaration count (inner core &amp; ring encode LOC mass)">DECLS</button>
+            <button class="fbtn" data-size-metric="hub" type="button" title="Scale node diameter by import fan-in (structural hub gravity)">HUB</button>
+          </div>
           <button id="graph-follow" class="btn" type="button" aria-pressed="false" title="Auto-glide camera along live &amp; replayed trace events (F)">FOLLOW</button>
           <button id="graph-relax" class="btn" type="button" aria-pressed="false" title="GPU compute force relaxation">RELAX</button>
           <button id="graph-reset" class="btn" type="button" title="Reset camera &amp; cone">RESET</button>
@@ -407,7 +444,7 @@
               <span class="ghud-leg-hdr">SHAPE · ROLE &amp; TRUST <small>(click to isolate)</small></span>
               <div class="ghud-shapes" id="ghud-shapes"></div>
             </div>
-            <div class="ghud-leg-foot">Size = LOC mass · Expanding ring = live burst surge (decays)</div>
+            <div class="ghud-leg-foot" id="ghud-leg-foot">Diameter = LOC mass · Core/ring = declarations · Expanding ring = live burst</div>
           </div>
         </aside>
 

@@ -3,6 +3,9 @@
 // GPU Compute Flow Particles, Persistent Heat Trails, Topological LEAN Ripples, PP-XXXX Pillars,
 // 3-Tier Semantic Zoom, In-Graph Search, Anchored Live Callouts & Standby Trace Replay Scrubber.
 
+const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
+const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
 const FLAG_PURE = 1;
 const FLAG_SORRY = 2;
 const FLAG_AXIOM = 4;
@@ -32,11 +35,54 @@ const SHAPE_META = [
 const LAYOUT_RADIAL = 0;
 const LAYOUT_LAYERS = 1;
 const LAYOUT_DEBT = 2;
+const LAYOUT_PILLARS = 3;
+const LAYOUT_SCALE = 4;
 
 const LENS_STATUS = 0;
 const LENS_BLAST = 1;
 const LENS_HEAT = 2;
 const LENS_SILICON = 3;
+const LENS_MASS = 4;
+const LENS_TRUST = 5;
+const LENS_CHURN = 6;
+
+const SIZE_LOC = 0;
+const SIZE_DECLS = 1;
+const SIZE_HUB = 2;
+
+const SUBSECTOR_SHORT = {
+  'Physics.QFT.FreeField': 'QFT·FREE',
+  'Physics.QFT.Constructive': 'QFT·CONSTR',
+  'Physics.QFT.HKClustering': 'QFT·HK',
+  'Physics.QFT.Axioms': 'QFT·AXIOMS',
+  'Physics.Quantum': 'QUANTUM',
+  'Physics.CondensedMatter': 'COND.MAT',
+  'Physics.GUT': 'GUT',
+  'Physics.Cosmology': 'COSMO',
+  'Foundations.Complexity': 'COMPLEXITY',
+  'Foundations.QuantumDarwinism': 'Q-DARWIN',
+  'Foundations.Pregeometry': 'PREGEOM',
+  'Foundations.Metatheory': 'METATHEORY',
+  'Foundations.ItFromBit': 'IT-FROM-BIT',
+  'Foundations.Awareness': 'AWARENESS',
+  'Foundations.InformationTheory': 'INFO-TH',
+  'Foundations.ComputableAnalysis': 'COMP.ANAL',
+  'Foundations.InformationThermodynamics': 'INFO-THERM',
+  'Foundations.ProofEconomy': 'PROOF-ECON',
+  'Foundations.Cognition': 'COGNITION',
+  'Analysis.UnboundedOperator': 'UNBOUNDED',
+  'Analysis.ComplexAnalysis': 'COMPLEX',
+  'Analysis.ModularTheory': 'MODULAR',
+  'Analysis.Measure': 'MEASURE',
+  'Analysis.SpectralTheory': 'SPECTRAL',
+  'Analysis.CoulombForm': 'COULOMB',
+  'Validation.ParticlePhysics': 'PARTICLE',
+  'Validation.QuantumInfo': 'Q-INFO',
+  'Validation.CondensedMatter': 'COND.MAT',
+  'Validation.CosmologyGravity': 'COSMO/GR',
+  'Validation.QuantumGravity': 'Q-GRAV',
+  'Targets.Grid': 'GRID',
+};
 
 const EDGE_SEGS = 4; // Quadratic Bezier segments per edge (8 vertices/edge)
 const PARTICLE_COUNT = 768;
@@ -50,7 +96,7 @@ function makeComputeWgsl(useSubgroups) {
 struct Node {
   x: f32,
   y: f32,
-  meta: u32,
+  flags_meta: u32,
   radius: f32,
 };
 struct Params {
@@ -138,12 +184,12 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
 
 // View uniform (48 bytes = 12 f32s):
 // [0..1] pan.xy, [2] zoom, [3] aspect, [4] has_sel, [5] time, [6] vp_w, [7] vp_h,
-// [8] layout_mode, [9] lens_mode, [10] has_search, [11] reserved
+// [8] layout_mode, [9] lens_mode, [10] has_search, [11] size_mode
 const EDGE_WGSL = `
 struct Node {
   x: f32,
   y: f32,
-  meta: u32,
+  flags_meta: u32,
   radius: f32,
 };
 struct View {
@@ -157,13 +203,14 @@ struct View {
   layout_mode: f32,
   lens_mode: f32,
   has_search: f32,
-  pad: f32,
+  size_mode: f32,
 };
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> edges: array<vec2<u32>>;
 @group(0) @binding(2) var<storage, read> state: array<vec4<f32>>;
 @group(0) @binding(3) var<storage, read> epist: array<vec4<f32>>;
 @group(0) @binding(4) var<uniform> view: View;
+@group(0) @binding(5) var<storage, read> metrics: array<vec4<f32>>;
 
 struct VSOut {
   @builtin(position) pos: vec4<f32>,
@@ -175,8 +222,11 @@ fn bezier_pt(p0: vec2<f32>, p1: vec2<f32>, t: f32, layout_mode: f32) -> vec2<f32
   if (layout_mode > 0.5 && layout_mode < 1.5) {
     // Topological layers: lane-aligned horizontal sweep reduces spider-webbing
     c = vec2<f32>(p0.x * 0.35 + p1.x * 0.65, p0.y * 0.82 + p1.y * 0.18);
+  } else if (layout_mode > 3.5) {
+    // SCALE scatter: gentle upward bow keeps depth/LOC axes clean
+    c = c + vec2<f32>(0.0, 0.05);
   } else {
-    // Radial & Debt gravity: bundle smoothly toward center
+    // Radial, Debt & Pillar orbits: bundle smoothly toward center
     c = c * 0.72;
   }
   let u = 1.0 - t;
@@ -216,6 +266,8 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
   if (view.layout_mode > 0.5 && view.layout_mode < 1.5) {
     let cross_lane = abs(ns.y - nd.y) > 0.22;
     col.a = select(0.16, 0.08, cross_lane);
+  } else if (view.layout_mode > 3.5) {
+    col.a = 0.11;
   }
   if (view.lens_mode > 0.5 && view.lens_mode < 1.5) {
     // BLAST lens: highlight sorry/axiom contagion paths
@@ -235,7 +287,7 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
     // HEAT lens
     let h = max(trail_heat, max(epist[src_id].z, epist[dst_id].z));
     col = vec4<f32>(0.14 + h * 0.20, 0.20 + h * 0.54, 0.30 + h * 0.67, 0.10 + h * 0.45);
-  } else if (view.lens_mode > 2.5) {
+  } else if (view.lens_mode > 2.5 && view.lens_mode < 3.5) {
     // SILICON lens: highlight PhysProof-SoC RTL theory modules & their upstream proof cone
     if (s_si_any && d_si_any) {
       if (s_si_dir || d_si_dir) {
@@ -246,6 +298,27 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
     } else {
       col = vec4<f32>(0.08, 0.11, 0.16, 0.04);
     }
+  } else if (view.lens_mode > 3.5 && view.lens_mode < 4.5) {
+    // MASS lens: brighten edges connecting heavy LOC/decl modules
+    let mw = max(metrics[src_id].x, metrics[dst_id].x);
+    col = vec4<f32>(0.16 + mw * 0.65, 0.32 + mw * 0.38, 0.48 + mw * 0.36, 0.08 + mw * 0.26);
+  } else if (view.lens_mode > 4.5 && view.lens_mode < 5.5) {
+    // TRUST lens: tint edges toward guarded emerald / wasm cyan / warning coral
+    let st = metrics[src_id].z;
+    let dt = metrics[dst_id].z;
+    if ((st > 4.5 && st < 5.5) || (dt > 4.5 && dt < 5.5)) {
+      col = vec4<f32>(0.97, 0.44, 0.44, 0.30);
+    } else if ((st > 2.5 && st < 3.5) || (dt > 2.5 && dt < 3.5)) {
+      col = vec4<f32>(0.18, 0.84, 0.96, 0.32);
+    } else if (st > 0.5 && st < 2.5 && dt > 0.5 && dt < 2.5) {
+      col = vec4<f32>(0.20, 0.78, 0.58, 0.18);
+    } else {
+      col = vec4<f32>(0.14, 0.18, 0.25, 0.10);
+    }
+  } else if (view.lens_mode > 5.5) {
+    // CHURN lens: illuminate active frontier edges
+    let ch = max(metrics[src_id].w, metrics[dst_id].w);
+    col = vec4<f32>(0.16 + ch * 0.82, 0.24 + ch * 0.42, 0.42 - ch * 0.18, 0.07 + ch * 0.36);
   }
 
   if (view.has_sel > 0.5) {
@@ -278,7 +351,7 @@ const PARTICLE_RENDER_WGSL = `
 struct Node {
   x: f32,
   y: f32,
-  meta: u32,
+  flags_meta: u32,
   radius: f32,
 };
 struct Particle {
@@ -315,6 +388,8 @@ fn bezier_pt(p0: vec2<f32>, p1: vec2<f32>, t: f32, layout_mode: f32) -> vec2<f32
   var c = (p0 + p1) * 0.5;
   if (layout_mode > 0.5 && layout_mode < 1.5) {
     c = vec2<f32>(p0.x * 0.35 + p1.x * 0.65, p0.y * 0.82 + p1.y * 0.18);
+  } else if (layout_mode > 3.5) {
+    c = c + vec2<f32>(0.0, 0.05);
   } else {
     c = c * 0.72;
   }
@@ -379,7 +454,7 @@ const NODE_WGSL = `
 struct Node {
   x: f32,
   y: f32,
-  meta: u32,
+  flags_meta: u32,
   radius: f32,
 };
 struct View {
@@ -393,12 +468,14 @@ struct View {
   layout_mode: f32,
   lens_mode: f32,
   has_search: f32,
-  pad: f32,
+  size_mode: f32,
 };
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> state: array<vec4<f32>>;
 @group(0) @binding(2) var<storage, read> epist: array<vec4<f32>>;
 @group(0) @binding(3) var<uniform> view: View;
+@group(0) @binding(4) var<storage, read> metrics: array<vec4<f32>>;
+@group(0) @binding(5) var<storage, read> dyn_radii: array<f32>;
 
 struct VSOut {
   @builtin(position) pos: vec4<f32>,
@@ -407,6 +484,7 @@ struct VSOut {
   @location(2) pulse: f32,
   @location(3) heat: f32,
   @location(4) shape: f32,
+  @location(5) decl_d: f32,
 };
 
 @vertex
@@ -419,7 +497,8 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let n = nodes[iid];
   let st = state[iid];
   let ep = epist[iid];
-  let flags = (n.meta >> 16u) & 0xffffu;
+  let mt = metrics[iid];
+  let flags = (n.flags_meta >> 16u) & 0xffffu;
   let cone = st.x;
   let live = st.y;
   let z_bits = u32(st.z + 0.5);
@@ -440,15 +519,15 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     if ((flags & 2u) != 0u) { base_col = vec3<f32>(0.98, 0.75, 0.14); }
     else if ((flags & 4u) != 0u) { base_col = vec3<f32>(0.97, 0.44, 0.44); }
     else if ((flags & 8u) != 0u) { base_col = vec3<f32>(0.45, 0.52, 0.64); }
-    if (is_pillar) { r_mult = 1.28; }
+    if (is_pillar) { r_mult = 1.18; }
   } else if (view.lens_mode < 1.5) {
     // BLAST lens (ep.x: 0=transPure, 1=transSorry, 2=transAxiom, 3=rootSorry, 4=rootAxiom, 5=vendor)
     if (ep.x > 3.5 && ep.x < 4.5) {
       base_col = vec3<f32>(0.98, 0.34, 0.38);
-      r_mult = 1.25 + ep.y * 1.45;
+      r_mult = 1.20 + ep.y * 1.25;
     } else if (ep.x > 2.5 && ep.x < 3.5) {
       base_col = vec3<f32>(0.99, 0.76, 0.12);
-      r_mult = 1.25 + ep.y * 1.45;
+      r_mult = 1.20 + ep.y * 1.25;
     } else if (ep.x > 1.5 && ep.x < 2.5) {
       base_col = vec3<f32>(0.68, 0.30, 0.34);
     } else if (ep.x > 0.5 && ep.x < 1.5) {
@@ -468,31 +547,87 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     } else {
       base_col = mix(vec3<f32>(0.22, 0.74, 0.97), vec3<f32>(0.99, 0.82, 0.28), (h - 0.45) / 0.55);
     }
-    r_mult = 0.88 + h * 1.15;
-  } else {
+    r_mult = 0.88 + h * 0.95;
+  } else if (view.lens_mode < 3.5) {
     // SILICON lens (PhysProof-SoC direct RTL modules + upstream theorem proof cone)
     if (is_si_dir) {
       base_col = vec3<f32>(0.13, 0.88, 0.98);
-      r_mult = 1.65;
+      r_mult = 1.45;
       alpha = 1.0;
     } else if (is_si_cone) {
       base_col = vec3<f32>(0.20, 0.83, 0.60);
-      r_mult = 1.12;
+      r_mult = 1.08;
       alpha = 0.92;
     } else {
       base_col = vec3<f32>(0.15, 0.20, 0.28);
-      r_mult = 0.82;
+      r_mult = 0.78;
       alpha = 0.14;
+    }
+  } else if (view.lens_mode < 4.5) {
+    // MASS lens (LOC & Declaration Density Plasma/Viridis Spectrum)
+    let m = clamp(mt.x * 0.65 + mt.y * 0.35, 0.0, 1.0);
+    if (m < 0.28) {
+      base_col = mix(vec3<f32>(0.18, 0.24, 0.38), vec3<f32>(0.14, 0.62, 0.66), m / 0.28);
+    } else if (m < 0.62) {
+      base_col = mix(vec3<f32>(0.14, 0.62, 0.66), vec3<f32>(0.24, 0.84, 0.98), (m - 0.28) / 0.34);
+    } else if (m < 0.84) {
+      base_col = mix(vec3<f32>(0.24, 0.84, 0.98), vec3<f32>(0.99, 0.78, 0.22), (m - 0.62) / 0.22);
+    } else {
+      base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.45, 0.86), (m - 0.84) / 0.16);
+    }
+    r_mult = 0.92 + m * 0.36;
+  } else if (view.lens_mode < 5.5) {
+    // TRUST lens (0=std, 1=guarded, 2=scoped_ledger, 3=wasm, 4=perm_gap, 5=!ND/unsafe, 6=vendor)
+    let tc = mt.z;
+    if (tc > 5.5) {
+      base_col = vec3<f32>(0.38, 0.44, 0.54);
+      alpha = 0.65;
+    } else if (tc > 4.5) {
+      base_col = vec3<f32>(0.98, 0.36, 0.42);
+      r_mult = 1.38;
+      alpha = 1.0;
+    } else if (tc > 3.5) {
+      base_col = vec3<f32>(0.98, 0.75, 0.14);
+      r_mult = 1.28;
+      alpha = 1.0;
+    } else if (tc > 2.5) {
+      base_col = vec3<f32>(0.16, 0.88, 0.98);
+      r_mult = 1.42;
+      alpha = 1.0;
+    } else if (tc > 1.5) {
+      base_col = vec3<f32>(0.76, 0.52, 0.99);
+      r_mult = 1.24;
+      alpha = 1.0;
+    } else if (tc > 0.5) {
+      base_col = vec3<f32>(0.20, 0.83, 0.60);
+    } else {
+      base_col = vec3<f32>(0.36, 0.46, 0.60);
+      alpha = 0.72;
+    }
+  } else {
+    // CHURN lens (Git evolution & frontier velocity)
+    let ch = clamp(mt.w, 0.0, 1.0);
+    if (ch < 0.22) {
+      base_col = mix(vec3<f32>(0.16, 0.20, 0.34), vec3<f32>(0.20, 0.48, 0.76), ch / 0.22);
+      alpha = 0.62 + ch;
+    } else if (ch < 0.58) {
+      base_col = mix(vec3<f32>(0.20, 0.48, 0.76), vec3<f32>(0.22, 0.82, 0.96), (ch - 0.22) / 0.36);
+    } else {
+      base_col = mix(vec3<f32>(0.22, 0.82, 0.96), vec3<f32>(0.99, 0.64, 0.16), (ch - 0.58) / 0.42);
+      r_mult = 1.0 + (ch - 0.58) * 0.85;
     }
   }
 
-  let shape_boost = select(1.24, 1.0, shape_id == 0u);
-  var r_px = max(2.8, n.radius * r_mult * shape_boost * clamp(sqrt(view.zoom), 0.88, 2.4));
+  let shape_boost = select(1.16, 1.0, shape_id == 0u);
+  let base_rad = dyn_radii[iid];
+  // Secondary orthogonal dimensionality: Declarations when sized by LOC/HUB, LOC when sized by DECLS
+  let sec_dim = select(mt.y, mt.x, view.size_mode > 0.5 && view.size_mode < 1.5);
+  var r_px = max(2.2, base_rad * r_mult * shape_boost * clamp(sqrt(view.zoom), 0.76, 2.35));
 
   if (view.has_search > 0.5) {
     if (is_match) {
       base_col = vec3<f32>(1.0, 1.0, 1.0);
-      r_px = r_px * 1.45;
+      r_px = r_px * 1.38;
       alpha = 1.0;
     } else {
       alpha = 0.14;
@@ -501,10 +636,10 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   if (view.has_sel > 0.5) {
     if (is_focus) {
       base_col = vec3<f32>(1.0, 1.0, 1.0);
-      r_px = r_px * 1.65;
+      r_px = r_px * 1.48;
       alpha = 1.0;
     } else if (cone > 0.5) {
-      r_px = r_px * 1.16;
+      r_px = r_px * 1.12;
       alpha = 0.97;
     } else if (view.has_search < 0.5) {
       alpha = 0.13;
@@ -538,6 +673,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   out.pulse = live;
   out.heat = trail;
   out.shape = f32(shape_id);
+  out.decl_d = sec_dim;
   return out;
 }
 
@@ -567,11 +703,20 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
   }
 
   if (d > 1.0) { discard; }
-  let edge = smoothstep(1.0, 0.72, d) * inner_mask;
+  let edge = smoothstep(1.0, 0.74, d) * inner_mask;
   let rim = select(0.0, smoothstep(0.68, 0.90, d) * 0.35, sh != 0u && sh != 5u);
   let ring = select(0.0, smoothstep(0.56, 0.84, d) * (1.0 - smoothstep(0.84, 1.0, d)), in.pulse > 0.06);
   let halo = select(0.0, (1.0 - d) * 0.35 * in.heat, in.heat > 0.12);
-  let c = mix(in.col.rgb, vec3<f32>(0.72, 0.95, 1.0), clamp(ring * 0.95 + halo + rim, 0.0, 1.0));
+  // Orthogonal secondary dimensionality (Declaration density / LOC mass):
+  // - Luminous inner nucleus scales continuously with decl_d
+  // - Dense high-declaration modules (decl_d >= 0.54) gain a crisp concentric double-shell ring
+  let dd = clamp(in.decl_d, 0.0, 1.0);
+  let core_glow = select(0.0, smoothstep(0.54, 0.10, d) * dd * dd * 0.58, sh != 5u);
+  let has_shell = sh != 5u && dd > 0.54;
+  let shell_groov = select(1.0, 1.0 - 0.46 * smoothstep(0.54, 0.65, d) * (1.0 - smoothstep(0.70, 0.80, d)), has_shell);
+  let shell_hi = select(0.0, smoothstep(0.74, 0.88, d) * (1.0 - smoothstep(0.92, 1.0, d)) * ((dd - 0.54) / 0.46) * 0.55, has_shell);
+  let body_col = in.col.rgb * shell_groov;
+  let c = mix(body_col, vec3<f32>(0.84, 0.97, 1.0), clamp(ring * 0.95 + halo + rim + core_glow + shell_hi, 0.0, 1.0));
   return vec4<f32>(c, in.col.a * edge);
 }
 `;
@@ -614,25 +759,29 @@ export async function mountGraphBlueprinter({
   meta,
   proofMap,
   siliconMap,
+  tagsDocPromise = null,
   onVerifyModule,
   onOpenSilicon,
   onOpenInIndex,
   onOpenLiveFeed,
 }) {
+  const graphWasmUrl = assetUrl('/graph.wasm');
   const [res, tagsDoc, graphWasmMod] = await Promise.all([
     fetch('/graph.bin').then((r) => (r.ok ? r : fetch('/data/graph.bin'))),
-    fetch('/tags.json')
-      .then((r) => (r.ok ? r : fetch('/data/tags.json')))
-      .then((r) => (r.ok ? r.json() : { tags: [] }))
+    (tagsDocPromise
+      ? Promise.resolve(tagsDocPromise).then((d) => d || { tags: [] })
+      : fetch('/tags.json')
+          .then((r) => (r.ok ? r : fetch('/data/tags.json')))
+          .then((r) => (r.ok ? r.json() : { tags: [] })))
       .catch(() => ({ tags: [] })),
     (async () => {
       try {
         if (typeof WebAssembly.compileStreaming === 'function') {
           try {
-            return await WebAssembly.compileStreaming(fetch('/graph.wasm'));
+            return await WebAssembly.compileStreaming(fetch(graphWasmUrl));
           } catch (_) {}
         }
-        const r = await fetch('/graph.wasm');
+        const r = await fetch(graphWasmUrl);
         return r.ok ? await WebAssembly.compile(await r.arrayBuffer()) : null;
       } catch (_) {
         return null;
@@ -677,6 +826,8 @@ export async function mountGraphBlueprinter({
   const searchCntEl = el('graph-search-cnt');
   const layoutGroupEl = el('graph-layout-group');
   const lensGroupEl = el('graph-lens-group');
+  const sizeGroupEl = el('graph-size-group');
+  const legFootEl = el('ghud-leg-foot');
   const moreBtn = el('graph-more-toggle');
   const followBtn = el('graph-follow');
   const hudDotEl = el('ghud-dot');
@@ -722,8 +873,20 @@ export async function mountGraphBlueprinter({
   }
 
   const pathToId = new Map();
+  const suffixToId = new Map();
+  const resolvedModCache = new Map();
+  const nodePaths = new Array(nodeCount);
   for (let i = 0; i < rows.length && i < nodeCount; i++) {
-    pathToId.set(rows[i].path, i);
+    const p = rows[i].path;
+    nodePaths[i] = p;
+    pathToId.set(p, i);
+    // Index trailing dot-separated suffixes once for O(1) resolution without linear scans
+    let dot = p.indexOf('.');
+    while (dot >= 0) {
+      const suf = p.slice(dot + 1);
+      if (suf && !suffixToId.has(suf)) suffixToId.set(suf, i);
+      dot = p.indexOf('.', dot + 1);
+    }
   }
 
   // Index PP-XXXX pillar tags onto module IDs
@@ -737,6 +900,226 @@ export async function mountGraphBlueprinter({
     if (!tagsByModId.has(id)) tagsByModId.set(id, []);
     tagsByModId.get(id).push(tag);
   }
+
+  // =========================================================================
+  // Hierarchical Sub-Sectors + Rich Dimensional Metrics (LOC, Decls, Trust, Churn)
+  // =========================================================================
+  const areaNames = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
+  const subSectorOfNode = new Uint16Array(nodeCount);
+  const subSectorMeta = []; // [{ id, aid, areaName, label, isSub, count, a0, span, ang }]
+  const parentSectorMeta = []; // [{ aid, name, count, a0, span, ang, hasSubs }]
+  {
+    const byArea = new Map();
+    for (let i = 0; i < nodeCount; i++) {
+      const aid = areaIds[i];
+      if (!byArea.has(aid)) byArea.set(aid, []);
+      byArea.get(aid).push(i);
+    }
+    const orderedAreaIds = [...byArea.keys()].sort((a, b) => (byArea.get(b)?.length || 0) - (byArea.get(a)?.length || 0));
+    const subGroupsByArea = []; // [{ aid, areaName, total, groups: [{ key, label, members, isSub }] }]
+    let totalSubSlots = 0;
+    const MAX_SUB_SLOTS = 64;
+
+    for (const aid of orderedAreaIds) {
+      const mems = byArea.get(aid) || [];
+      const areaName = (areaNames.get(aid) || `Area ${aid}`).replace('vendor/', '');
+      const canSplit = mems.length >= 65 && !areaName.includes('vendor') && areaName !== 'Algebra' && areaName !== 'Geometry';
+      if (!canSplit) {
+        subGroupsByArea.push({
+          aid,
+          areaName,
+          total: mems.length,
+          groups: [{ key: areaName, label: areaName.toUpperCase(), members: mems, isSub: false }],
+        });
+        totalSubSlots += 1;
+        continue;
+      }
+      const buckets = new Map();
+      for (const id of mems) {
+        const p = rows[id]?.path || '';
+        const parts = p.split('.');
+        let subKey = `${areaName}.(core)`;
+        if (parts[0] === 'PhysProof' && parts.length >= 4) {
+          if (parts[1] === 'Physics' && parts[2] === 'QFT' && parts.length >= 5) {
+            subKey = `Physics.QFT.${parts[3]}`;
+          } else {
+            subKey = `${parts[1]}.${parts[2]}`;
+          }
+        }
+        if (!buckets.has(subKey)) buckets.set(subKey, []);
+        buckets.get(subKey).push(id);
+      }
+      const major = [];
+      const misc = [];
+      const sortedSubs = [...buckets.entries()].sort((a, b) => b[1].length - a[1].length);
+      for (const [k, arr] of sortedSubs) {
+        if (arr.length >= 9 && major.length < 11) {
+          const shortLbl =
+            SUBSECTOR_SHORT[k] ||
+            (k.endsWith('.(core)') ? `${areaName.slice(0, 3).toUpperCase()}·CORE` : k.split('.').slice(-1)[0].slice(0, 10).toUpperCase());
+          major.push({ key: k, label: shortLbl, members: arr, isSub: true });
+        } else {
+          for (const id of arr) misc.push(id);
+        }
+      }
+      if (misc.length > 0) {
+        major.push({
+          key: `${areaName}.Other`,
+          label: `${areaName.slice(0, 3).toUpperCase()}·MISC`,
+          members: misc,
+          isSub: major.length > 0,
+        });
+      }
+      if (major.length <= 1) {
+        subGroupsByArea.push({
+          aid,
+          areaName,
+          total: mems.length,
+          groups: [{ key: areaName, label: areaName.toUpperCase(), members: mems, isSub: false }],
+        });
+        totalSubSlots += 1;
+      } else {
+        subGroupsByArea.push({ aid, areaName, total: mems.length, groups: major });
+        totalSubSlots += major.length;
+      }
+    }
+
+    // Cap to MAX_SUB_SLOTS if future corpus ever grows past 64 sub-sectors
+    while (totalSubSlots > MAX_SUB_SLOTS) {
+      const biggest = subGroupsByArea.find((a) => a.groups.length > 2);
+      if (!biggest) break;
+      const tail = biggest.groups.pop();
+      biggest.groups[biggest.groups.length - 1].members.push(...tail.members);
+      totalSubSlots--;
+    }
+
+    const domainGap = 0.042;
+    const subGap = 0.014;
+    const totalDomainGaps = subGroupsByArea.length * domainGap;
+    let totalSubGaps = 0;
+    for (const a of subGroupsByArea) totalSubGaps += Math.max(0, a.groups.length - 1) * subGap;
+    const usableTau = Math.max(0.8, Math.PI * 2 - totalDomainGaps - totalSubGaps);
+    const weightSum = subGroupsByArea.reduce(
+      (acc, a) => acc + a.groups.reduce((s, g) => s + Math.max(6, g.members.length), 0),
+      0
+    ) || 1;
+
+    let angCursor = -Math.PI * 0.5;
+    let sid = 0;
+    for (const a of subGroupsByArea) {
+      const domStart = angCursor;
+      for (let gi = 0; gi < a.groups.length; gi++) {
+        const g = a.groups[gi];
+        const span = (usableTau * Math.max(6, g.members.length)) / weightSum;
+        const a0 = angCursor;
+        const mid = a0 + span * 0.5;
+        subSectorMeta.push({
+          id: sid,
+          aid: a.aid,
+          areaName: a.areaName.toUpperCase(),
+          label: g.label,
+          isSub: g.isSub,
+          count: g.members.length,
+          a0,
+          span,
+          ang: mid,
+        });
+        for (const nid of g.members) subSectorOfNode[nid] = sid;
+        sid++;
+        angCursor += span + (gi < a.groups.length - 1 ? subGap : 0);
+      }
+      const domSpan = angCursor - domStart;
+      if (a.total >= 8) {
+        parentSectorMeta.push({
+          aid: a.aid,
+          name: a.areaName.toUpperCase(),
+          count: a.total,
+          a0: domStart,
+          span: domSpan,
+          ang: domStart + domSpan * 0.5,
+          hasSubs: a.groups.length > 1,
+        });
+      }
+      angCursor += domainGap;
+    }
+  }
+
+  // Per-node quantitative metrics buffer for GPU shaders & Canvas2D:
+  // [0] loc_norm (0..1), [1] decl_norm (0..1), [2] trust_class (0..6), [3] churn_norm (0..1)
+  const metricsF32 = new Float32Array(nodeCount * 4);
+  let maxLocVal = 100;
+  let maxDeclVal = 20;
+  let maxCommitsVal = 4;
+  for (let i = 0; i < nodeCount; i++) {
+    const r = rows[i];
+    if (!r) continue;
+    if ((r.loc || 0) > maxLocVal) maxLocVal = r.loc;
+    if ((r.decls || 0) > maxDeclVal) maxDeclVal = r.decls;
+    if ((r.commits || 1) > maxCommitsVal) maxCommitsVal = r.commits;
+  }
+  const logLocMin = Math.log2(16);
+  const logLocSpan = Math.max(1, Math.log2(maxLocVal + 8) - logLocMin);
+  const logDeclDen = Math.max(1, Math.log2(maxDeclVal + 2));
+  const logCommitDen = Math.max(1, Math.log2(maxCommitsVal + 1));
+
+  function rebuildMetricsAndTrust() {
+    for (let i = 0; i < nodeCount; i++) {
+      const r = rows[i];
+      const loc = r?.loc || 0;
+      const decls = r?.decls || 0;
+      const commits = r?.commits || 1;
+      const age = typeof r?.age === 'number' ? r.age : 90;
+      const fl = r?.flags || 0;
+      const gfl = nodeFlags[i];
+
+      const locNorm = Math.max(0, Math.min(1, (Math.log2(Math.max(16, loc + 8)) - logLocMin) / logLocSpan));
+      const declNorm = Math.max(0, Math.min(1, Math.log2(decls + 1) / logDeclDen));
+
+      // trust_class: 0=std, 1=guarded, 2=scoped_ledger, 3=wasm, 4=perm_gap, 5=!ND/unsafe, 6=vendor
+      let tClass = 0;
+      if (gfl & FLAG_VENDOR) tClass = 6;
+      else if (fl & (FLAG_ND | FLAG_UNSAFE)) tClass = 5;
+      else if (fl & FLAG_PERM_GAP) tClass = 4;
+      else if (proofMap && proofMap.has(r?.path)) tClass = 3;
+      else if (fl & 512) tClass = 2; // FLAG_SCOPED
+      else if (fl & FLAG_GUARDED) tClass = 1;
+
+      const cBase = Math.log2(commits) / logCommitDen;
+      const recBoost = age <= 3 ? 0.32 : age <= 14 ? 0.16 : age <= 30 ? 0.06 : 0;
+      const churnNorm = Math.max(0, Math.min(1, cBase * 0.78 + recBoost));
+
+      metricsF32[i * 4] = locNorm;
+      metricsF32[i * 4 + 1] = declNorm;
+      metricsF32[i * 4 + 2] = tClass;
+      metricsF32[i * 4 + 3] = churnNorm;
+    }
+  }
+  rebuildMetricsAndTrust();
+
+  let sizeMode = SIZE_LOC;
+  let radiiDirty = true;
+  let metricsDirty = true;
+  function computeNodeRadii(mode) {
+    for (let i = 0; i < nodeCount; i++) {
+      const r = rows[i];
+      if (mode === SIZE_DECLS) {
+        const d = r?.decls || 0;
+        nodeRadii[i] = Math.min(16.0, Math.max(2.2, 1.35 + 0.82 * Math.pow(Math.max(1, d), 0.46)));
+      } else if (mode === SIZE_HUB) {
+        const deg = inAdj[i].length;
+        nodeRadii[i] = Math.min(16.0, Math.max(2.3, 2.1 + 1.85 * Math.sqrt(deg)));
+      } else {
+        // Default perceptual LOC mass curve: 179 LOC -> 4.8px, 1000 LOC -> 9.0px, 3000+ LOC -> 14..16px
+        const loc = r?.loc || 0;
+        nodeRadii[i] = Math.min(16.0, Math.max(2.1, 0.85 + 0.42 * Math.pow(Math.max(1, loc), 0.43)));
+      }
+    }
+    if (graphWasm && typeof graphWasm.radii_ptr === 'function') {
+      new Float32Array(graphWasm.memory.buffer, graphWasm.radii_ptr(), nodeCount).set(nodeRadii);
+    }
+    radiiDirty = true;
+  }
+  computeNodeRadii(SIZE_LOC);
 
   // =========================================================================
   // O(V+E) Graph Analytics + Layouts via Bare-Metal #![no_std] `graph.wasm`
@@ -777,6 +1160,8 @@ export async function mountGraphBlueprinter({
   let radialXY;
   let layersXY;
   let debtXY;
+  let pillarsXY;
+  let scaleXY;
   let maxLayer = 1;
   let maxBlast = 1;
   let topCulpritId = -1;
@@ -787,8 +1172,30 @@ export async function mountGraphBlueprinter({
   if (graphWasm) {
     const agesU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.age_days_ptr(), nodeCount);
     for (let i = 0; i < nodeCount; i++) {
-      const a = rows[i]?.ageStr === '0d' ? 0 : rows[i]?.ageStr?.endsWith('d') ? parseInt(rows[i].ageStr, 10) : 90;
+      const a = typeof rows[i]?.age === 'number'
+        ? rows[i].age
+        : rows[i]?.ageStr === '0d' ? 0 : rows[i]?.ageStr?.endsWith('d') ? parseInt(rows[i].ageStr, 10) : 90;
       agesU16[i] = Number.isFinite(a) ? Math.min(65535, Math.max(0, a)) : 90;
+    }
+    if (typeof graphWasm.loc_ptr === 'function') {
+      const locU32 = new Uint32Array(graphWasm.memory.buffer, graphWasm.loc_ptr(), nodeCount);
+      const declU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.decls_ptr(), nodeCount);
+      const pMask = new Uint8Array(graphWasm.memory.buffer, graphWasm.pillar_mask_ptr(), nodeCount);
+      const subU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.sub_sector_ptr(), nodeCount);
+      const sbF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.sub_bounds_ptr(), 128);
+      for (let i = 0; i < nodeCount; i++) {
+        locU32[i] = Math.max(1, rows[i]?.loc || 1);
+        declU16[i] = Math.min(65535, rows[i]?.decls || 0);
+        pMask[i] = pillarIds.has(i) || ((rows[i]?.flags || 0) & FLAG_PILLAR) ? 1 : 0;
+        subU16[i] = subSectorOfNode[i];
+      }
+      for (let s = 0; s < subSectorMeta.length && s < 64; s++) {
+        sbF32[s * 2] = subSectorMeta[s].a0;
+        sbF32[s * 2 + 1] = subSectorMeta[s].span;
+      }
+      if (typeof graphWasm.radii_ptr === 'function') {
+        new Float32Array(graphWasm.memory.buffer, graphWasm.radii_ptr(), nodeCount).set(nodeRadii);
+      }
     }
     const alU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.area_lane_ptr(), Math.max(areaCount, 1));
     for (let a = 0; a < areaCount; a++) alU16[a] = areaToLane.get(a) ?? 0;
@@ -805,6 +1212,7 @@ export async function mountGraphBlueprinter({
     projectTotal = sumU32[3];
     transPureTotal = sumU32[4];
     taintedTotal = sumU32[5];
+    if (sumU32[7] > 0) maxLocVal = sumU32[7];
 
     layerDepth = new Int32Array(graphWasm.memory.buffer, graphWasm.layer_depth_ptr(), nodeCount);
     transSorry = new Uint8Array(graphWasm.memory.buffer, graphWasm.trans_sorry_ptr(), nodeCount);
@@ -815,6 +1223,12 @@ export async function mountGraphBlueprinter({
     radialXY = new Float32Array(graphWasm.memory.buffer, graphWasm.radial_xy_ptr(), nodeCount * 2);
     layersXY = new Float32Array(graphWasm.memory.buffer, graphWasm.layers_xy_ptr(), nodeCount * 2);
     debtXY = new Float32Array(graphWasm.memory.buffer, graphWasm.debt_xy_ptr(), nodeCount * 2);
+    pillarsXY = typeof graphWasm.pillars_xy_ptr === 'function'
+      ? new Float32Array(graphWasm.memory.buffer, graphWasm.pillars_xy_ptr(), nodeCount * 2)
+      : radialXY;
+    scaleXY = typeof graphWasm.scale_xy_ptr === 'function'
+      ? new Float32Array(graphWasm.memory.buffer, graphWasm.scale_xy_ptr(), nodeCount * 2)
+      : radialXY;
   } else {
     layerDepth = new Int32Array(nodeCount).fill(-1);
     const visiting = new Uint8Array(nodeCount);
@@ -901,6 +1315,14 @@ export async function mountGraphBlueprinter({
     for (let i = 0; i < nodeCount; i++) { radialXY[i * 2] = nodeF32[i * 4]; radialXY[i * 2 + 1] = nodeF32[i * 4 + 1]; }
     layersXY = new Float32Array(radialXY);
     debtXY = new Float32Array(radialXY);
+    pillarsXY = new Float32Array(radialXY);
+    scaleXY = new Float32Array(nodeCount * 2);
+    const lMin = Math.log2(12);
+    const lSpan = Math.max(1, Math.log2(maxLocVal + 8) - lMin);
+    for (let i = 0; i < nodeCount; i++) {
+      scaleXY[i * 2] = -1.04 + (2.08 * layerDepth[i]) / Math.max(1, maxLayer);
+      scaleXY[i * 2 + 1] = -0.82 + 1.66 * Math.min(1, Math.max(0, (Math.log2((rows[i]?.loc || 4) + 8) - lMin) / lSpan));
+    }
   }
 
   // Update corner Mini-HUD structural KPIs
@@ -979,41 +1401,19 @@ export async function mountGraphBlueprinter({
   }
   rebuildSiliconAndShapes(siliconMap);
 
-  // Sector metadata for RADIAL outer arc labels
-  const areaNames = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
-  const areaSectorLabels = [];
-  {
-    const buckets = Array.from({ length: Math.max(areaCount, meta?.areas?.length || 0) }, () => []);
-    for (let i = 0; i < nodeCount; i++) {
-      const a = areaIds[i];
-      if (buckets[a]) buckets[a].push(i);
-    }
-    for (let a = 0; a < buckets.length; a++) {
-      const mems = buckets[a];
-      if (mems.length < 8) continue;
-      let sx = 0;
-      let sy = 0;
-      let maxR = 0.5;
-      for (const id of mems) {
-        const x = radialXY[id * 2];
-        const y = radialXY[id * 2 + 1];
-        const r = Math.hypot(x, y) || 1;
-        sx += x / r;
-        sy += y / r;
-        if (r > maxR) maxR = r;
-      }
-      const ang = Math.atan2(sy, sx);
-      areaSectorLabels.push({
-        aid: a,
-        name: (areaNames.get(a) || `Area ${a}`).replace('vendor/', '').toUpperCase(),
-        count: mems.length,
-        ang,
-        r: Math.min(1.06, maxR + 0.11),
-      });
-    }
-  }
+  // Sector metadata for RADIAL outer arc + sub-sector labels (computed cleanly from hierarchical subSectorMeta)
+  const areaSectorLabels = parentSectorMeta.map((p) => ({
+    aid: p.aid,
+    name: p.name,
+    count: p.count,
+    a0: p.a0,
+    span: p.span,
+    ang: p.ang,
+    hasSubs: p.hasSubs,
+    r: p.hasSubs ? 1.13 : 1.07,
+  }));
 
-  const layouts = [radialXY, layersXY, debtXY];
+  const layouts = [radialXY, layersXY, debtXY, pillarsXY, scaleXY];
   const curPos = graphWasm
     ? new Float32Array(graphWasm.memory.buffer, graphWasm.cur_pos_ptr(), nodeCount * 2)
     : new Float32Array(radialXY);
@@ -1227,14 +1627,14 @@ function isNoiseTraceEvent(ev) {
     const cssH = Math.max(1, rect.height || window.innerHeight || 700);
     const aspect = Math.max(0.35, cssW / cssH);
     const panYBias = 0.04; // Clearance above bottom replay scrubber
-    if (idx === LAYOUT_LAYERS) {
+    if (idx === LAYOUT_LAYERS || idx === LAYOUT_SCALE) {
       const fitX = aspect / 1.38;
       const fitY = 0.84;
-      return { panX: -0.02, panY: panYBias, zoom: Math.max(0.36, Math.min(fitX, fitY)) };
+      return { panX: idx === LAYOUT_LAYERS ? -0.02 : 0, panY: panYBias, zoom: Math.max(0.32, Math.min(fitX, fitY)) };
     }
-    const fitX = aspect / 1.18;
-    const fitY = idx === LAYOUT_DEBT ? 0.79 : 0.81;
-    return { panX: 0, panY: panYBias, zoom: Math.max(0.42, Math.min(fitX, fitY)) };
+    const fitX = aspect < 0.85 ? aspect / 1.48 : aspect / 1.28;
+    const fitY = idx === LAYOUT_DEBT || idx === LAYOUT_PILLARS ? 0.78 : 0.75;
+    return { panX: 0, panY: panYBias, zoom: Math.max(0.28, Math.min(fitX, fitY)) };
   }
 
   // Replay scrubber state
@@ -1245,18 +1645,20 @@ function isNoiseTraceEvent(ev) {
   let lastReplayStepTs = 0;
   let liveStreamActive = false;
 
-  // Smart module path resolver (handles exact, suffix, or .lean paths)
+  // Smart O(1) memoized module path resolver (caches both hits and -1 misses; zero Proxy/linear scans)
   function resolveModuleId(modPath) {
     if (!modPath) return -1;
-    const direct = pathToId.get(modPath);
-    if (direct != null) return direct;
-    const cleaned = modPath.replace(/\.lean$/i, '').replace(/[\\/]/g, '.');
-    const cHit = pathToId.get(cleaned);
-    if (cHit != null) return cHit;
-    for (let i = 0; i < rows.length && i < nodeCount; i++) {
-      if (rows[i].path.endsWith(`.${cleaned}`)) return i;
+    const cached = resolvedModCache.get(modPath);
+    if (cached !== undefined) return cached;
+    let id = pathToId.get(modPath);
+    if (id == null) {
+      const cleaned = modPath.replace(/\.lean$/i, '').replace(/[\\/]/g, '.');
+      id = pathToId.get(cleaned);
+      if (id == null) id = suffixToId.get(cleaned);
     }
-    return -1;
+    const res = id != null ? id : -1;
+    if (resolvedModCache.size < 8192) resolvedModCache.set(modPath, res);
+    return res;
   }
 
   function computeCone(centerId) {
@@ -1624,7 +2026,7 @@ function isNoiseTraceEvent(ev) {
       const vb = document.createElement('button');
       vb.type = 'button';
       vb.className = 'btn btn-verify';
-      vb.textContent = `VERIFY KERNEL (${proof.key})`;
+      vb.textContent = `⚡ VERIFY KERNEL (${proof.key})`;
       vb.addEventListener('click', () => onVerifyModule(proof));
       actions.appendChild(vb);
     }
@@ -1888,9 +2290,14 @@ function isNoiseTraceEvent(ev) {
 
   // Wire Graph Cockpit Controls
   function setLayout(name) {
-    const idx = name === 'layers' ? LAYOUT_LAYERS : name === 'debt' ? LAYOUT_DEBT : LAYOUT_RADIAL;
+    const idx =
+      name === 'layers' ? LAYOUT_LAYERS
+        : name === 'debt' ? LAYOUT_DEBT
+          : name === 'pillars' ? LAYOUT_PILLARS
+            : name === 'scale' ? LAYOUT_SCALE
+              : LAYOUT_RADIAL;
     layoutMode = idx;
-    targetPos = layouts[idx];
+    targetPos = layouts[idx] || radialXY;
     homeDirty = true;
     if (layoutGroupEl) {
       for (const b of layoutGroupEl.querySelectorAll('.fbtn')) {
@@ -1900,6 +2307,26 @@ function isNoiseTraceEvent(ev) {
     if (!followEnabled) {
       camTarget = defaultCameraForLayout(idx);
     }
+  }
+
+  function setSizeMetric(name) {
+    const next = name === 'decls' ? SIZE_DECLS : name === 'hub' ? SIZE_HUB : SIZE_LOC;
+    sizeMode = next;
+    computeNodeRadii(next);
+    if (sizeGroupEl) {
+      for (const b of sizeGroupEl.querySelectorAll('.fbtn')) {
+        b.classList.toggle('active', b.dataset.sizeMetric === name);
+      }
+    }
+    if (legFootEl) {
+      legFootEl.textContent =
+        next === SIZE_DECLS
+          ? 'Diameter = declarations · Core/ring = LOC mass · Ring = live burst'
+          : next === SIZE_HUB
+            ? 'Diameter = import fan-in · Core/ring = declarations · Ring = live burst'
+            : 'Diameter = LOC mass · Core/ring = declarations · Ring = live burst';
+    }
+    lastOverlayTs = 0;
   }
 
   function renderShapeLegend() {
@@ -1936,7 +2363,10 @@ function isNoiseTraceEvent(ev) {
       name === 'blast' ? LENS_BLAST
         : name === 'heat' ? LENS_HEAT
           : name === 'silicon' ? LENS_SILICON
-            : LENS_STATUS;
+            : name === 'mass' ? LENS_MASS
+              : name === 'trust' ? LENS_TRUST
+                : name === 'churn' ? LENS_CHURN
+                  : LENS_STATUS;
     if (lensGroupEl) {
       for (const b of lensGroupEl.querySelectorAll('.fbtn')) {
         b.classList.toggle('active', b.dataset.lens === name);
@@ -1950,7 +2380,13 @@ function isNoiseTraceEvent(ev) {
             ? 'COLOR · HEAT LENS (LIVE & COLAB)'
             : lensMode === LENS_SILICON
               ? 'COLOR · SILICON LENS (PHYSPROOF-SOC RTL)'
-              : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
+              : lensMode === LENS_MASS
+                ? 'COLOR · MASS LENS (LOC & DECLARATIONS)'
+                : lensMode === LENS_TRUST
+                  ? 'COLOR · TRUST SURFACE (GUARDS & SCOPE)'
+                  : lensMode === LENS_CHURN
+                    ? 'COLOR · CHURN LENS (GIT VELOCITY)'
+                    : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
     }
     if (hudLegendEl) {
       const items =
@@ -1975,12 +2411,33 @@ function isNoiseTraceEvent(ev) {
                   ['c-pillar', '◆', 'PP-XXXX', 'pillar milestone'],
                   ['', '●', 'context', 'outside SoC cone'],
                 ]
-              : [
-                  ['c-pure', '●', 'pure', '0 local sorry/ax'],
-                  ['c-sorry', '●', 'sorry', 'open proof'],
-                  ['c-ax', '●', 'axiom', 'custom axiom'],
-                  ['c-live', '⬡', 'silicon RTL', `${siliconDirectIds.size} SoC modules`],
-                ];
+              : lensMode === LENS_MASS
+                ? [
+                    ['c-pillar', '●', '3k+ LOC', 'mega monolith'],
+                    ['c-sorry', '●', '1k–3k LOC', 'heavy module'],
+                    ['c-live', '●', '300–1k LOC', 'core theory'],
+                    ['', '●', '<150 LOC', 'light helper'],
+                  ]
+                : lensMode === LENS_TRUST
+                  ? [
+                      ['c-live', '⬡', 'Wasm ⚡', 'nanoda_lib check'],
+                      ['c-pure', '●', 'guarded', 'assert_pure_kernel'],
+                      ['c-pillar', '●', 'scoped', 'HeadlineScopeLedger'],
+                      ['c-ax', '■', '!ND / gap', 'compiler / perm gap'],
+                    ]
+                  : lensMode === LENS_CHURN
+                    ? [
+                        ['c-sorry', '●', 'hot frontier', '20+ rev / ≤3d'],
+                        ['c-live', '●', 'active', '5–20 rev / ≤14d'],
+                        ['c-pure', '●', 'evolving', '2–5 revisions'],
+                        ['', '●', 'settled', 'stable bedrock'],
+                      ]
+                    : [
+                        ['c-pure', '●', 'pure', '0 local sorry/ax'],
+                        ['c-sorry', '●', 'sorry', 'open proof'],
+                        ['c-ax', '●', 'axiom', 'custom axiom'],
+                        ['c-live', '⬡', 'silicon RTL', `${siliconDirectIds.size} SoC modules`],
+                      ];
       const frag = document.createDocumentFragment();
       for (const [cls, sym, txt, sub] of items) {
         const sp = document.createElement('span');
@@ -2056,6 +2513,12 @@ function isNoiseTraceEvent(ev) {
     lensGroupEl.addEventListener('click', (e) => {
       const b = e.target.closest('.fbtn');
       if (b?.dataset.lens) setLens(b.dataset.lens);
+    });
+  }
+  if (sizeGroupEl) {
+    sizeGroupEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.fbtn');
+      if (b?.dataset.sizeMetric) setSizeMetric(b.dataset.sizeMetric);
     });
   }
   if (moreBtn && barEl) {
@@ -2157,11 +2620,18 @@ function isNoiseTraceEvent(ev) {
           backendName = '2D Canvas Fallback';
         });
 
+        const nodeInitBuf = bin.slice(nodesOff, nodesOff + nodeCount * 16);
+        const nodeInitF32 = new Float32Array(nodeInitBuf);
+        for (let i = 0; i < nodeCount; i++) {
+          nodeInitF32[i * 4] = radialXY[i * 2];
+          nodeInitF32[i * 4 + 1] = radialXY[i * 2 + 1];
+          nodeInitF32[i * 4 + 3] = nodeRadii[i];
+        }
         const nodeBuf = device.createBuffer({
           size: nodeCount * 16,
           usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
         });
-        device.queue.writeBuffer(nodeBuf, 0, bin, nodesOff, nodeCount * 16);
+        device.queue.writeBuffer(nodeBuf, 0, nodeInitBuf);
 
         const homeBuf = device.createBuffer({
           size: radialXY.byteLength,
@@ -2186,6 +2656,20 @@ function isNoiseTraceEvent(ev) {
           usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
         });
         device.queue.writeBuffer(epistBuf, 0, epistF32);
+
+        const metricsBuf = device.createBuffer({
+          size: metricsF32.byteLength,
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+        });
+        device.queue.writeBuffer(metricsBuf, 0, metricsF32);
+        metricsDirty = false;
+
+        const radiiBuf = device.createBuffer({
+          size: nodeRadii.byteLength,
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+        });
+        device.queue.writeBuffer(radiiBuf, 0, nodeRadii);
+        radiiDirty = false;
 
         const particleBuf = device.createBuffer({
           size: particleBufRaw.byteLength,
@@ -2251,6 +2735,7 @@ function isNoiseTraceEvent(ev) {
             { binding: 2, resource: { buffer: stateBuf } },
             { binding: 3, resource: { buffer: epistBuf } },
             { binding: 4, resource: { buffer: viewBuf } },
+            { binding: 5, resource: { buffer: metricsBuf } },
           ],
         });
 
@@ -2289,6 +2774,8 @@ function isNoiseTraceEvent(ev) {
             { binding: 1, resource: { buffer: stateBuf } },
             { binding: 2, resource: { buffer: epistBuf } },
             { binding: 3, resource: { buffer: viewBuf } },
+            { binding: 4, resource: { buffer: metricsBuf } },
+            { binding: 5, resource: { buffer: radiiBuf } },
           ],
         });
 
@@ -2297,7 +2784,7 @@ function isNoiseTraceEvent(ev) {
         ctx.configure({ device, format, alphaMode: 'opaque' });
         backendName = subgroupsEnabled ? 'WebGPU WGSL+SG' : 'WebGPU WGSL';
         gpuCtx = {
-          device, ctx, homeBuf, stateBuf, epistBuf, particleBuf,
+          device, ctx, homeBuf, stateBuf, epistBuf, metricsBuf, radiiBuf, particleBuf,
           computeParamBuf, particleParamBuf, viewBuf,
           computePipe, computeBG, pCompPipe, pCompBG,
           edgePipe, edgeBG, pRendPipe, pRendBG, nodePipe, nodeBG,
@@ -2383,20 +2870,37 @@ function isNoiseTraceEvent(ev) {
     }
   }
 
+  // Reused Canvas2D edge-stroke buckets (eliminates 3,179 per-frame stroke() calls & array allocations)
+  const edgeBuckets = new Map();
+  const HEAT_EDGE_COLORS = Array.from({ length: 16 }, (_, b) => `rgba(56, 189, 248, ${(0.18 + (b / 15) * 0.45).toFixed(2)})`);
+  const PARTICLE_PALETTES = [
+    Array.from({ length: 16 }, (_, b) => `rgba(56,189,248,${(0.9 * (0.35 + (0.65 * b) / 15)).toFixed(2)})`),
+    Array.from({ length: 16 }, (_, b) => `rgba(52,211,153,${(0.9 * (0.35 + (0.65 * b) / 15)).toFixed(2)})`),
+    Array.from({ length: 16 }, (_, b) => `rgba(192,132,252,${(0.75 * (0.35 + (0.65 * b) / 15)).toFixed(2)})`),
+    Array.from({ length: 16 }, (_, b) => `rgba(251,191,36,${(0.9 * (0.35 + (0.65 * b) / 15)).toFixed(2)})`),
+  ];
+
   function drawOverlay(w, h, dpr, cssW, cssH, dt) {
     if (!o2d) return;
     o2d.clearRect(0, 0, w, h);
     const aspect = w / Math.max(1, h);
-    const toPx = (wx, wy) => [
-      (((wx + panX) * zoom) / aspect * 0.5 + 0.5) * w,
-      (0.5 - (wy + panY) * zoom * 0.5) * h,
-    ];
+    const sxMul = (zoom / aspect) * 0.5 * w;
+    const syMul = zoom * 0.5 * h;
+    const halfW = 0.5 * w;
+    const halfH = 0.5 * h;
+    const toPxX = (wx) => (wx + panX) * sxMul + halfW;
+    const toPxY = (wy) => halfH - (wy + panY) * syMul;
+    const toPx = (wx, wy) => [toPxX(wx), toPxY(wy)];
 
-    // 1. Full-parity 2D fallback renderer when WebGPU is unavailable
+    // 1. Full-parity 2D fallback renderer when WebGPU is unavailable (zero per-edge allocations, batched strokes)
     if (!gpuCtx) {
       o2d.fillStyle = '#000000';
       o2d.fillRect(0, 0, w, h);
       o2d.lineWidth = Math.max(1, dpr * 0.75);
+      for (const arr of edgeBuckets.values()) arr.length = 0;
+      const isLayers = layoutMode === LAYOUT_LAYERS;
+      const isScale = layoutMode === LAYOUT_SCALE;
+
       for (let i = 0; i < edgeCount; i++) {
         const s = edgesU32[i * 2];
         const d = edgesU32[i * 2 + 1];
@@ -2406,9 +2910,9 @@ function isNoiseTraceEvent(ev) {
         const y1 = curPos[s * 2 + 1];
         const sc = stateF32[s * 4];
         const dc = stateF32[d * 4];
-        let stroke = layoutMode === LAYOUT_LAYERS
+        let stroke = isLayers
           ? (Math.abs(y1 - y0) > 0.22 ? 'rgba(48, 66, 92, 0.08)' : 'rgba(48, 66, 92, 0.16)')
-          : 'rgba(48, 66, 92, 0.22)';
+          : isScale ? 'rgba(48, 66, 92, 0.11)' : 'rgba(48, 66, 92, 0.22)';
         if (selectedId >= 0) {
           if (sc === 1 && dc === 1) stroke = 'rgba(56, 189, 248, 0.78)';
           else if (sc === 2 && (dc === 2 || dc === 1)) stroke = 'rgba(52, 211, 153, 0.78)';
@@ -2422,7 +2926,7 @@ function isNoiseTraceEvent(ev) {
         } else if (lensMode === LENS_HEAT) {
           const ht = Math.max(stateF32[s * 4 + 3], stateF32[d * 4 + 3], epistF32[s * 4 + 2], epistF32[d * 4 + 2]);
           if (ht < 0.08) stroke = 'rgba(34, 48, 68, 0.12)';
-          else stroke = `rgba(56, 189, 248, ${(0.18 + ht * 0.45).toFixed(2)})`;
+          else stroke = HEAT_EDGE_COLORS[Math.min(15, Math.max(0, (ht * 15) | 0))];
         } else if (lensMode === LENS_SILICON) {
           const sSi = siliconDirectIds.has(s) || siliconConeIds.has(s);
           const dSi = siliconDirectIds.has(d) || siliconConeIds.has(d);
@@ -2433,23 +2937,45 @@ function isNoiseTraceEvent(ev) {
           } else {
             continue;
           }
+        } else if (lensMode === LENS_MASS) {
+          const mw = Math.max(metricsF32[s * 4], metricsF32[d * 4]);
+          stroke = mw > 0.72 ? 'rgba(251, 191, 36, 0.24)' : mw > 0.45 ? 'rgba(56, 189, 248, 0.18)' : 'rgba(42, 62, 86, 0.10)';
+        } else if (lensMode === LENS_TRUST) {
+          const stc = metricsF32[s * 4 + 2];
+          const dtc = metricsF32[d * 4 + 2];
+          if (stc === 5 || dtc === 5) stroke = 'rgba(248, 113, 113, 0.28)';
+          else if (stc === 3 || dtc === 3) stroke = 'rgba(34, 211, 238, 0.28)';
+          else stroke = 'rgba(42, 92, 74, 0.14)';
+        } else if (lensMode === LENS_CHURN) {
+          const ch = Math.max(metricsF32[s * 4 + 3], metricsF32[d * 4 + 3]);
+          stroke = ch > 0.62 ? 'rgba(251, 163, 40, 0.30)' : ch > 0.30 ? 'rgba(56, 189, 248, 0.18)' : 'rgba(36, 48, 70, 0.09)';
         }
-        const [p0x, p0y] = toPx(x0, y0);
-        const [p1x, p1y] = toPx(x1, y1);
+        const p0x = toPxX(x0);
+        const p0y = toPxY(y0);
+        const p1x = toPxX(x1);
+        const p1y = toPxY(y1);
         if ((p0x < -40 && p1x < -40) || (p0x > w + 40 && p1x > w + 40) || (p0y < -40 && p1y < -40) || (p0y > h + 40 && p1y > h + 40)) continue;
         let cx = (x0 + x1) * 0.5;
         let cy = (y0 + y1) * 0.5;
-        if (layoutMode === LAYOUT_LAYERS) { cx = x0 * 0.35 + x1 * 0.65; cy = y0 * 0.82 + y1 * 0.18; }
+        if (isLayers) { cx = x0 * 0.35 + x1 * 0.65; cy = y0 * 0.82 + y1 * 0.18; }
+        else if (isScale) { cy += 0.05; }
         else { cx *= 0.72; cy *= 0.72; }
-        const [cpx, cpy] = toPx(cx, cy);
+        let bucket = edgeBuckets.get(stroke);
+        if (!bucket) { bucket = []; edgeBuckets.set(stroke, bucket); }
+        bucket.push(p0x, p0y, toPxX(cx), toPxY(cy), p1x, p1y);
+      }
+      for (const [stroke, pts] of edgeBuckets.entries()) {
+        if (!pts.length) continue;
         o2d.strokeStyle = stroke;
         o2d.beginPath();
-        o2d.moveTo(p0x, p0y);
-        o2d.quadraticCurveTo(cpx, cpy, p1x, p1y);
+        for (let j = 0; j < pts.length; j += 6) {
+          o2d.moveTo(pts[j], pts[j + 1]);
+          o2d.quadraticCurveTo(pts[j + 2], pts[j + 3], pts[j + 4], pts[j + 5]);
+        }
         o2d.stroke();
       }
 
-      // 2D fallback directional flow particles
+      // 2D fallback directional flow particles (zero allocations)
       for (let k = 0; k < PARTICLE_COUNT; k++) {
         const sp = particleF32[k * 4 + 2];
         if (sp <= 0) continue;
@@ -2458,16 +2984,26 @@ function isNoiseTraceEvent(ev) {
         const eIdx = particleU32[k * 4];
         const s = edgesU32[eIdx * 2];
         const d = edgesU32[eIdx * 2 + 1];
-        const [wx, wy] = bezierCpu(curPos[d * 2], curPos[d * 2 + 1], curPos[s * 2], curPos[s * 2 + 1], t);
-        const [px, py] = toPx(wx, wy);
+        const x0 = curPos[d * 2];
+        const y0 = curPos[d * 2 + 1];
+        const x1 = curPos[s * 2];
+        const y1 = curPos[s * 2 + 1];
+        let cx = (x0 + x1) * 0.5;
+        let cy = (y0 + y1) * 0.5;
+        if (isLayers) { cx = x0 * 0.35 + x1 * 0.65; cy = y0 * 0.82 + y1 * 0.18; }
+        else if (isScale) { cy += 0.05; }
+        else { cx *= 0.72; cy *= 0.72; }
+        const u = 1 - t;
+        const uu = u * u;
+        const ut2 = 2 * u * t;
+        const tt = t * t;
+        const px = toPxX(uu * x0 + ut2 * cx + tt * x1);
+        const py = toPxY(uu * y0 + ut2 * cy + tt * y1);
         if (px < -8 || px > w + 8 || py < -8 || py > h + 8) continue;
-        const pk = particleF32[k * 4 + 3];
-        const fade = 0.35 + 0.65 * Math.sin(t * Math.PI);
-        o2d.fillStyle =
-          pk === 0 ? `rgba(56,189,248,${(0.9 * fade).toFixed(2)})`
-            : pk === 1 ? `rgba(52,211,153,${(0.9 * fade).toFixed(2)})`
-              : pk === 2 ? `rgba(192,132,252,${(0.75 * fade).toFixed(2)})`
-                : `rgba(251,191,36,${(0.9 * fade).toFixed(2)})`;
+        const pk = particleF32[k * 4 + 3] | 0;
+        const pal = PARTICLE_PALETTES[pk] || PARTICLE_PALETTES[3];
+        const bin = Math.min(15, Math.max(0, (Math.sin(t * Math.PI) * 15) | 0));
+        o2d.fillStyle = pal[bin];
         o2d.beginPath();
         o2d.arc(px, py, (pk === 2 ? 2.1 : 2.7) * dpr, 0, Math.PI * 2);
         o2d.fill();
@@ -2475,7 +3011,8 @@ function isNoiseTraceEvent(ev) {
 
       // 2D fallback nodes
       for (let i = 0; i < nodeCount; i++) {
-        const [px, py] = toPx(curPos[i * 2], curPos[i * 2 + 1]);
+        const px = toPxX(curPos[i * 2]);
+        const py = toPxY(curPos[i * 2 + 1]);
         if (px < -16 || px > w + 16 || py < -16 || py > h + 16) continue;
         const flags = nodeFlags[i];
         const cone = stateF32[i * 4];
@@ -2503,17 +3040,35 @@ function isNoiseTraceEvent(ev) {
           const ht = Math.min(1, Math.max(trail, epColab));
           col = ht < 0.05 ? '#263448' : ht < 0.45 ? '#38bdf8' : '#fbbf24';
           rMult = 0.85 + ht * 1.1;
+        } else if (lensMode === LENS_SILICON) {
+          if (siliconDirectIds.has(i)) { col = '#22d3ee'; rMult = 1.45; alpha = 1.0; }
+          else if (siliconConeIds.has(i)) { col = '#34d399'; rMult = 1.08; alpha = 0.92; }
+          else { col = '#263448'; rMult = 0.78; alpha = 0.14; }
+        } else if (lensMode === LENS_MASS) {
+          const mv = metricsF32[i * 4] * 0.65 + metricsF32[i * 4 + 1] * 0.35;
+          col = mv < 0.28 ? '#2b4f6e' : mv < 0.62 ? '#22c7e8' : mv < 0.84 ? '#fbbf24' : '#f472b6';
+          rMult = 0.92 + mv * 0.36;
+        } else if (lensMode === LENS_TRUST) {
+          const tc = metricsF32[i * 4 + 2];
+          if (tc === 6) { col = '#61708a'; alpha = 0.65; }
+          else if (tc === 5) { col = '#f85a68'; rMult = 1.38; alpha = 1.0; }
+          else if (tc === 4) { col = '#fbbf24'; rMult = 1.28; alpha = 1.0; }
+          else if (tc === 3) { col = '#22d3ee'; rMult = 1.42; alpha = 1.0; }
+          else if (tc === 2) { col = '#c084fc'; rMult = 1.24; alpha = 1.0; }
+          else if (tc === 1) { col = '#34d399'; }
+          else { col = '#5c7599'; alpha = 0.72; }
         } else {
-          if (siliconDirectIds.has(i)) { col = '#22d3ee'; rMult = 1.65; alpha = 1.0; }
-          else if (siliconConeIds.has(i)) { col = '#34d399'; rMult = 1.12; alpha = 0.92; }
-          else { col = '#263448'; rMult = 0.82; alpha = 0.14; }
+          const ch = metricsF32[i * 4 + 3];
+          col = ch < 0.22 ? '#2a3d66' : ch < 0.58 ? '#38bdf8' : '#fb923c';
+          if (ch >= 0.58) rMult = 1.0 + (ch - 0.58) * 0.85;
         }
 
         const isMatched = (stateF32[i * 4 + 2] & 2) !== 0;
         if (hasSearch) alpha = isMatched ? 1 : 0.14;
         if (selectedId >= 0) alpha = i === selectedId ? 1 : cone > 0 ? 0.96 : hasSearch ? alpha : 0.13;
         const sh = nodeShapes[i];
-        const rad = Math.max(2.4, nodeRadii[i] * rMult * (sh === SHAPE_CIRCLE ? 1 : 1.15) * Math.min(2.2, Math.max(0.8, Math.sqrt(zoom))) * dpr * 0.65);
+        const rad = Math.max(2.1, nodeRadii[i] * rMult * (sh === SHAPE_CIRCLE ? 1 : 1.12) * Math.min(2.2, Math.max(0.76, Math.sqrt(zoom))) * dpr * 0.62);
+        const secDim = sizeMode === SIZE_DECLS ? metricsF32[i * 4] : metricsF32[i * 4 + 1];
 
         if (trail > 0.12 && alpha > 0.2) {
           o2d.globalAlpha = Math.min(0.42, trail * 0.45);
@@ -2535,6 +3090,20 @@ function isNoiseTraceEvent(ev) {
           o2d.fillStyle = drawCol;
           traceNodeShape2d(o2d, px, py, drawR, sh);
           o2d.fill();
+          // Orthogonal secondary dimensionality (Declaration density / LOC): luminous core + double-shell ring
+          if (secDim > 0.45 && drawR >= 3.0 * dpr) {
+            o2d.fillStyle = 'rgba(224, 247, 255, 0.55)';
+            o2d.beginPath();
+            o2d.arc(px, py, drawR * (0.24 + secDim * 0.20), 0, Math.PI * 2);
+            o2d.fill();
+          }
+          if (secDim > 0.54 && drawR >= 4.2 * dpr) {
+            o2d.strokeStyle = 'rgba(206, 244, 255, 0.55)';
+            o2d.lineWidth = Math.max(0.8, 0.9 * dpr);
+            o2d.beginPath();
+            o2d.arc(px, py, drawR * 0.86, 0, Math.PI * 2);
+            o2d.stroke();
+          }
         }
       }
       o2d.globalAlpha = 1;
@@ -2544,13 +3113,85 @@ function isNoiseTraceEvent(ev) {
     o2d.save();
     o2d.font = `600 ${Math.round(10 * dpr)}px ui-monospace, monospace`;
     if (layoutMode === LAYOUT_RADIAL) {
+      // Subtle radial sub-sector divider rays + parent domain bracket arcs + crisp 2-tier labels
+      const [cx0, cy0] = toPx(0, 0);
+      const [rSubArcX] = toPx(0.985, 0);
+      const rSubArcPx = Math.abs(rSubArcX - cx0);
+      o2d.lineWidth = 1;
+      o2d.setLineDash([3 * dpr, 4 * dpr]);
+      o2d.strokeStyle = 'rgba(139, 148, 165, 0.16)';
+      for (const ss of subSectorMeta) {
+        if (!ss.isSub) continue;
+        const [xIn, yIn] = toPx(0.20 * Math.cos(ss.a0), 0.20 * Math.sin(ss.a0));
+        const [xOut, yOut] = toPx(0.98 * Math.cos(ss.a0), 0.98 * Math.sin(ss.a0));
+        o2d.beginPath();
+        o2d.moveTo(xIn, yIn);
+        o2d.lineTo(xOut, yOut);
+        o2d.stroke();
+      }
+      o2d.setLineDash([]);
+
+      // Subtle outer domain arc brackets for multi-subcategory domains (PHYSICS, FOUNDATIONS, ANALYSIS, VALIDATION, TARGETS)
+      o2d.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+      o2d.lineWidth = Math.max(1, 1.1 * dpr);
+      for (const sec of areaSectorLabels) {
+        if (!sec.hasSubs) continue;
+        // Canvas Y is flipped relative to world Y, so world angle `a` maps to canvas angle `-a`
+        o2d.beginPath();
+        o2d.arc(cx0, cy0, rSubArcPx * 1.07, -sec.a0 - sec.span, -sec.a0, false);
+        o2d.stroke();
+      }
+
+      // Collision-free 2-tier labels: place macro domain headers first, then largest sub-sectors that fit cleanly
+      const placedBoxes = [];
+      const padBox = 3 * dpr;
+      const tryPlaceBox = (cx, cy, tw, th) => {
+        const x1 = cx - tw * 0.5 - padBox;
+        const y1 = cy - th * 0.5 - padBox;
+        const x2 = cx + tw * 0.5 + padBox;
+        const y2 = cy + th * 0.5 + padBox;
+        for (let b = 0; b < placedBoxes.length; b++) {
+          const o = placedBoxes[b];
+          if (x1 < o[2] && x2 > o[0] && y1 < o[3] && y2 > o[1]) return false;
+        }
+        placedBoxes.push([x1, y1, x2, y2]);
+        return true;
+      };
+      const isNarrow = cachedDims.cssW < 640;
+
+      // Outer macro domain headers (clamped gently inside viewport edges so portrait mobile never slices them)
       o2d.textAlign = 'center';
       o2d.textBaseline = 'middle';
-      for (const sec of areaSectorLabels) {
-        const [sx, sy] = toPx(sec.r * Math.cos(sec.ang), sec.r * Math.sin(sec.ang));
-        if (sx < -60 || sx > w + 60 || sy < -20 || sy > h + 20) continue;
-        o2d.fillStyle = 'rgba(139, 148, 165, 0.72)';
-        o2d.fillText(`${sec.name} ${sec.count}`, sx, sy);
+      const domFs = Math.round((isNarrow ? 9.5 : 10.5) * dpr);
+      o2d.font = `700 ${domFs}px ui-monospace, monospace`;
+      const sortedDomains = areaSectorLabels.slice().sort((a, b) => b.count - a.count);
+      for (const sec of sortedDomains) {
+        const [rawX, rawY] = toPx(sec.r * Math.cos(sec.ang), sec.r * Math.sin(sec.ang));
+        if (rawX < -80 || rawX > w + 80 || rawY < -24 || rawY > h + 24) continue;
+        const txt = `${sec.name} ${sec.count}`;
+        const tw = o2d.measureText(txt).width;
+        const sx = Math.max(tw * 0.5 + 6 * dpr, Math.min(w - tw * 0.5 - 6 * dpr, rawX));
+        const sy = Math.max(domFs + 4 * dpr, Math.min(h - 44 * dpr, rawY));
+        if (!tryPlaceBox(sx, sy, tw, domFs + 2 * dpr)) continue;
+        o2d.fillStyle = sec.hasSubs ? 'rgba(226, 232, 240, 0.90)' : 'rgba(148, 163, 184, 0.78)';
+        o2d.fillText(txt, sx, sy);
+      }
+
+      // Inner-rim subcategory labels (largest first; automatic collision culling prevents any overlap)
+      const subFs = Math.round((isNarrow ? 8.0 : 8.8) * dpr);
+      o2d.font = `600 ${subFs}px ui-monospace, monospace`;
+      const minSpan = isNarrow && zoom < 0.65 ? 0.14 : 0.042;
+      const sortedSubs = subSectorMeta.filter((ss) => ss.isSub && ss.span >= minSpan).sort((a, b) => b.count - a.count);
+      for (const ss of sortedSubs) {
+        const [rawX, rawY] = toPx(1.015 * Math.cos(ss.ang), 1.015 * Math.sin(ss.ang));
+        if (rawX < -60 || rawX > w + 60 || rawY < -20 || rawY > h + 20) continue;
+        const txt = `${ss.label} ${ss.count}`;
+        const tw = o2d.measureText(txt).width;
+        const sx = Math.max(tw * 0.5 + 4 * dpr, Math.min(w - tw * 0.5 - 4 * dpr, rawX));
+        const sy = Math.max(subFs + 4 * dpr, Math.min(h - 42 * dpr, rawY));
+        if (!tryPlaceBox(sx, sy, tw, subFs + 2 * dpr)) continue;
+        o2d.fillStyle = 'rgba(125, 211, 252, 0.78)';
+        o2d.fillText(txt, sx, sy);
       }
     } else if (layoutMode === LAYOUT_LAYERS) {
       // Horizontal domain swimlanes + vertical topological depth strata
@@ -2618,6 +3259,73 @@ function isNoiseTraceEvent(ev) {
         o2d.setLineDash([]);
         o2d.fillStyle = col;
         o2d.fillText(lbl, cx, cy - rPx - 4 * dpr);
+      }
+    } else if (layoutMode === LAYOUT_PILLARS) {
+      const [cx, cy] = toPx(0, 0);
+      const ringSpecs = [
+        [0.46, 'PP-XXXX PILLAR CONSTELLATION', 'rgba(192, 132, 252, 0.62)'],
+        [0.88, 'DOWNSTREAM DEPENDENTS', 'rgba(52, 211, 153, 0.34)'],
+        [1.06, 'UNATTACHED SATELLITES', 'rgba(148, 163, 184, 0.28)'],
+      ];
+      o2d.textAlign = 'center';
+      o2d.textBaseline = 'bottom';
+      for (const [radW, lbl, col] of ringSpecs) {
+        const [rx] = toPx(radW, 0);
+        const rPx = Math.abs(rx - cx);
+        o2d.strokeStyle = col;
+        o2d.lineWidth = radW === 0.46 ? 1.3 * dpr : 1;
+        o2d.setLineDash([4 * dpr, 4 * dpr]);
+        o2d.beginPath();
+        o2d.arc(cx, cy, rPx, 0, Math.PI * 2);
+        o2d.stroke();
+        o2d.setLineDash([]);
+        o2d.fillStyle = col;
+        o2d.fillText(lbl, cx, cy - rPx - 4 * dpr);
+      }
+      o2d.fillStyle = 'rgba(56, 189, 248, 0.45)';
+      o2d.textBaseline = 'middle';
+      o2d.fillText('UPSTREAM PROOF BEDROCK', cx, cy);
+    } else if (layoutMode === LAYOUT_SCALE) {
+      // Quantitative 2D scatter axes: X = Topological Proof Depth (L0..maxLayer), Y = log2(LOC)
+      const logMin = Math.log2(12);
+      const logSpan = Math.max(1, Math.log2(maxLocVal + 8) - logMin);
+      const locTicks = [30, 100, 300, 1000, 3000];
+      o2d.lineWidth = 1;
+      o2d.textAlign = 'left';
+      o2d.textBaseline = 'bottom';
+      for (const lt of locTicks) {
+        if (lt > maxLocVal * 1.15) continue;
+        const yn = Math.min(1, Math.max(0, (Math.log2(lt + 8) - logMin) / logSpan));
+        const wy = -0.82 + 1.66 * yn;
+        const [, gy] = toPx(0, wy);
+        o2d.strokeStyle = lt === 1000 ? 'rgba(251, 191, 36, 0.24)' : 'rgba(48, 55, 68, 0.48)';
+        o2d.beginPath();
+        o2d.moveTo(0, gy);
+        o2d.lineTo(w, gy);
+        o2d.stroke();
+        o2d.fillStyle = lt === 1000 ? 'rgba(251, 191, 36, 0.80)' : 'rgba(148, 163, 184, 0.72)';
+        const lbl = lt >= 1000 ? `${lt / 1000}k LOC` : `${lt} LOC`;
+        o2d.fillText(lbl, 10 * dpr, gy - 3 * dpr);
+      }
+      o2d.textAlign = 'center';
+      o2d.textBaseline = 'bottom';
+      const axisY = h - 46 * dpr;
+      const dSteps = [0, Math.round(maxLayer * 0.25), Math.round(maxLayer * 0.5), Math.round(maxLayer * 0.75), maxLayer];
+      for (const st of dSteps) {
+        const wx = -1.04 + (2.08 * st) / Math.max(1, maxLayer);
+        const [gx] = toPx(wx, 0);
+        o2d.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+        o2d.beginPath();
+        o2d.moveTo(gx, 0);
+        o2d.lineTo(gx, h);
+        o2d.stroke();
+        const lbl = st === 0 ? 'L0 LEAVES' : st === maxLayer ? `L${st} DEEPEST` : `L${st}`;
+        const tw = o2d.measureText(lbl).width;
+        const lx = Math.max(tw * 0.5 + 8 * dpr, Math.min(w - tw * 0.5 - 8 * dpr, gx));
+        o2d.fillStyle = 'rgba(0, 0, 0, 0.78)';
+        o2d.fillRect(lx - tw * 0.5 - 4 * dpr, axisY - 13 * dpr, tw + 8 * dpr, 15 * dpr);
+        o2d.fillStyle = 'rgba(56, 189, 248, 0.82)';
+        o2d.fillText(lbl, lx, axisY);
       }
     }
     o2d.restore();
@@ -2803,8 +3511,8 @@ function isNoiseTraceEvent(ev) {
         tryLabel(sid, lbl, '#22d3ee', '#e0f2fe', false);
       }
     }
-    // Priority 2: Meso zoom (>= 1.25) -> PP-XXXX pillars, top debt culprits, major hubs
-    if (zoom >= 1.22) {
+    // Priority 2: Meso zoom (>= 1.22, or always in PILLARS layout) -> PP-XXXX pillars, top debt culprits, major hubs
+    if (zoom >= 1.22 || layoutMode === LAYOUT_PILLARS) {
       o2d.font = `${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
       for (const id of mesoLabelIds) {
         if (id === focusId) continue;
@@ -2955,7 +3663,7 @@ function isNoiseTraceEvent(ev) {
 
     if (gpuCtx) {
       const {
-        device, ctx, homeBuf, stateBuf, epistBuf, particleBuf,
+        device, ctx, homeBuf, stateBuf, epistBuf, metricsBuf, radiiBuf, particleBuf,
         computeParamBuf, particleParamBuf, viewBuf,
         computePipe, computeBG, pCompPipe, pCompBG,
         edgePipe, edgeBG, pRendPipe, pRendBG, nodePipe, nodeBG,
@@ -2971,6 +3679,14 @@ function isNoiseTraceEvent(ev) {
       if (epistDirty) {
         device.queue.writeBuffer(epistBuf, 0, epistF32);
         epistDirty = false;
+      }
+      if (metricsDirty) {
+        device.queue.writeBuffer(metricsBuf, 0, metricsF32);
+        metricsDirty = false;
+      }
+      if (radiiDirty) {
+        device.queue.writeBuffer(radiiBuf, 0, nodeRadii);
+        radiiDirty = false;
       }
       if (particlesDirty) {
         device.queue.writeBuffer(particleBuf, 0, particleBufRaw);
@@ -3000,7 +3716,7 @@ function isNoiseTraceEvent(ev) {
       vParamsF32[8] = layoutMode;
       vParamsF32[9] = lensMode;
       vParamsF32[10] = hasSearch ? 1.0 : 0.0;
-      vParamsF32[11] = 0;
+      vParamsF32[11] = sizeMode;
       device.queue.writeBuffer(viewBuf, 0, vParamsF32);
 
       const enc = device.createCommandEncoder();
@@ -3036,11 +3752,11 @@ function isNoiseTraceEvent(ev) {
       device.queue.submit([enc.finish()]);
     }
 
-    // Throttle Canvas2D text-measurement overlay to 30Hz when WebGPU is active & camera is static
-    // (immediate redraw on pan/zoom/hover/selection/layout-morph -> zero 240Hz measureText LoAFs!)
-    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${activeShapeFilter}|${w}x${h}`;
-    const overlayDirty = !gpuCtx || layoutMoving || dragging || camTarget !== null || burstRings.length > 0 || camKey !== lastCamKey;
-    if (overlayDirty || ts - lastOverlayTs >= 33) {
+    // Only redraw Canvas2D label/HUD overlay when WebGPU is absent or visual state actually changed (0Hz idle overlay cost!)
+    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${sizeMode}|${activeShapeFilter}|${w}x${h}`;
+    const hasAnimOverlay = traceArcs.length > 0 || burstRings.length > 0 || activeCalloutEvent !== null;
+    const overlayDirty = !gpuCtx || layoutMoving || dragging || camTarget !== null || camKey !== lastCamKey;
+    if (overlayDirty || (hasAnimOverlay && ts - lastOverlayTs >= 33)) {
       drawOverlay(w, h, dpr, cssW, cssH, dt);
       lastOverlayTs = ts;
       lastCamKey = camKey;
@@ -3092,19 +3808,25 @@ function isNoiseTraceEvent(ev) {
     }
 
     const newlyResolved = [];
+    let needsSort = false;
+    let maxExistingSeq = traceTimeline.length ? (traceTimeline[traceTimeline.length - 1].seq || 0) : 0;
     for (const ev of events) {
       if (!ev || !ev.module) continue;
       if (ev.seq && seenSeqs.has(ev.seq)) continue;
       const id = resolveModuleId(ev.module);
       if (id < 0) continue;
       if (ev.seq) seenSeqs.add(ev.seq);
+      const pk = pulseKindForEvent(ev);
       if (kind === 'batch' && ev.seq && !isNoiseTraceEvent(ev)) freshTraceAt.set(ev.seq, performance.now());
+      const seqNum = ev.seq || 0;
+      if (seqNum < maxExistingSeq) needsSort = true;
+      else maxExistingSeq = seqNum;
       traceTimeline.push(ev);
       if (!tracesByModId.has(id)) tracesByModId.set(id, []);
       tracesByModId.get(id).push(ev);
-      newlyResolved.push({ ev, id });
+      newlyResolved.push({ ev, id, pk });
     }
-    if (traceTimeline.length > 1) {
+    if (needsSort && traceTimeline.length > 1) {
       traceTimeline.sort((a, b) => (a.seq || 0) - (b.seq || 0));
     }
 
@@ -3114,22 +3836,23 @@ function isNoiseTraceEvent(ev) {
     }
 
     if (kind === 'hello' || kind === 'reset') {
-      // Auto-paint the last session's glowing heat trail + last 12 exploration arcs without hijacking camera
+      // Paint glowing heat trail incrementally across newly resolved events (O(new) instead of O(total)!)
       const total = traceTimeline.length;
       const now = performance.now();
-      for (let k = 0; k < total; k++) {
-        const ev = traceTimeline[k];
-        const id = resolveModuleId(ev.module);
-        if (id < 0) continue;
-        const recency = 0.25 + 0.75 * ((k + 1) / total);
-        nodeHeat[id] = Math.min(1.0, Math.max(nodeHeat[id], recency * 0.85));
-        stateF32[id * 4 + 3] = nodeHeat[id];
-        epistF32[id * 4 + 3] = pulseKindForEvent(ev);
+      const batchLen = newlyResolved.length;
+      for (let k = 0; k < batchLen; k++) {
+        const { id, pk } = newlyResolved[k];
+        const recency = 0.25 + 0.75 * ((k + 1) / batchLen);
+        if (recency * 0.85 > nodeHeat[id]) {
+          nodeHeat[id] = Math.min(1.0, recency * 0.85);
+          stateF32[id * 4 + 3] = nodeHeat[id];
+        }
+        epistF32[id * 4 + 3] = pk;
       }
       stateDirty = true;
       epistDirty = true;
 
-      // Seed recent exploration trail arcs
+      // Seed recent exploration trail arcs (tail 14 only)
       traceArcs.length = 0;
       lastTraceNode = -1;
       const tailStart = Math.max(0, total - 14);
@@ -3262,6 +3985,7 @@ function isNoiseTraceEvent(ev) {
     },
     setLayout,
     setLens,
+    setSizeMetric,
     setFollow,
     setRelax(enabled) {
       relaxEnabled = Boolean(enabled);

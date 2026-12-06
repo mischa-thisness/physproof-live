@@ -3,6 +3,9 @@
 // (Phase 1 M-mode boot, Stage 1 locked-PMP isolation, Stage 2 ECALL microkernel,
 //  and Stage 3 8-entry PMP + live Sv39 MMU + 2-domain Wegman-Carter IPC) live via /riscv.wasm.
 
+const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
+const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
 const ABI_NAMES = [
   'zero', 'ra', 'sp', 'gp', 'tp', 't0', 't1', 't2',
   's0', 's1', 'a0', 'a1', 'a2', 'a3', 'a4', 'a5',
@@ -319,16 +322,17 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
 
   const [wasmPack, initialManifest] = await Promise.all([
     (async () => {
+      const wasmUrl = assetUrl('/riscv.wasm');
       if (typeof WebAssembly.compileStreaming === 'function') {
         try {
-          const r = await fetch('/riscv.wasm');
+          const r = await fetch(wasmUrl);
           if (!r.ok) throw new Error(`HTTP ${r.status} fetching /riscv.wasm`);
           const cl = parseInt(r.headers.get('content-length') || '0', 10) || 25916;
           const mod = await WebAssembly.compileStreaming(Promise.resolve(r));
           return { mod, byteLength: cl };
         } catch (_) {}
       }
-      const r = await fetch('/riscv.wasm');
+      const r = await fetch(wasmUrl);
       if (!r.ok) throw new Error(`HTTP ${r.status} fetching /riscv.wasm`);
       const buf = await r.arrayBuffer();
       return { mod: await WebAssembly.compile(buf), byteLength: buf.byteLength };
@@ -569,10 +573,12 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         disasmSub.textContent = '0x80000000 · byte-identical to QEMU virt & Lean 4 bv_decide';
       }
     }
+    rebuildDisasmDom();
     render(false);
   }
 
   const disasmDec = new TextDecoder('ascii');
+  const utf8Dec = new TextDecoder('utf-8');
   function disassembleWord(word) {
     if (typeof e.disassemble === 'function' && typeof e.disasm_ptr === 'function') {
       const len = e.disassemble(word >>> 0);
@@ -581,15 +587,37 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     return disassembleRv64(word);
   }
 
-  function appendDisasmRows(frag, words, basePc, snap) {
-    let pcRowEl = null;
+  // Persistent DOM refs: build disassembly once per ROM load & 32 GPR cells once per mount (zero rebuild on STEP/RUN)
+  const disasmRowByAddr = new Map();
+  let activePcRowEl = null;
+  let activeFaultEntry = null;
+  const gprCells = [];
+
+  function initGprCells() {
+    if (gprCells.length || !regsEl) return;
+    const rFrag = document.createDocumentFragment();
+    for (let i = 0; i < 32; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'rv-reg';
+      const k = document.createElement('span');
+      k.className = 'rv-rk';
+      k.textContent = `x${i}/${ABI_NAMES[i]}`;
+      const v = document.createElement('span');
+      v.className = 'rv-rv';
+      v.textContent = hex64(0n);
+      cell.append(k, v);
+      rFrag.appendChild(cell);
+      gprCells.push({ cell, v, lastVal: 0n, lastCls: 'rv-reg', lastVCls: 'rv-rv' });
+    }
+    regsEl.replaceChildren(rFrag);
+  }
+
+  function appendDisasmRows(frag, words, basePc) {
     for (let i = 0; i < words.length; i++) {
       const addr = basePc + BigInt(i * 4);
       const word = parseInt(words[i], 16) >>> 0;
-      const isPc = addr === snap.pc;
-      const isFault = snap.mcause !== 0n && addr === snap.mepc;
       const row = document.createElement('div');
-      row.className = 'rv-ins' + (isPc ? ' is-pc' : '') + (isFault ? ' is-fault' : '');
+      row.className = 'rv-ins';
 
       const cAddr = document.createElement('span');
       cAddr.className = 'rv-addr';
@@ -605,40 +633,17 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       asmText.textContent = disassembleWord(word);
       cAsm.appendChild(asmText);
 
-      if (isFault) {
-        const tag = document.createElement('span');
-        tag.className = 'rv-fault-tag';
-        tag.textContent = `TRAP mcause=${snap.mcause}`;
-        cAsm.appendChild(tag);
-      }
-
       row.append(cAddr, cWord, cAsm);
       frag.appendChild(row);
-      if (isPc) pcRowEl = row;
+      disasmRowByAddr.set(addr, { row, cAsm, faultTag: null });
     }
-    return pcRowEl;
   }
 
-  function render(highlightDelta = true) {
-    const s = readSnap();
-    const privStr = s.privMode === 3 ? 'M-MODE' : s.privMode === 1 ? 'S-MODE' : 'U-MODE';
-    const stateStr = s.trapped ? 'TRAPPED' : s.halted ? 'WFI HALTED' : 'READY';
-    statusPill.textContent = `${stateStr} · ${privStr} · PC ${hex64(s.pc).slice(0, 12)}… · ${s.mcycle} cyc · riscv.wasm ${(wasmBuf.byteLength / 1024).toFixed(1)} KB`;
-    if (privBadge) {
-      privBadge.textContent = `RV64GC ${privStr}`;
-      privBadge.className = s.privMode === 0 ? 'pill c-sorry' : 'pill c-pure';
-    }
-
-    // UART0 console
-    const txt = new TextDecoder('utf-8').decode(s.uartBytes);
-    uartOutEl.textContent = txt || '(awaiting UART0 0x10000000 TX bytes…)';
-    uartHexEl.textContent = s.uartBytes.length
-      ? Array.from(s.uartBytes, (b) => b.toString(16).padStart(2, '0').toUpperCase()).join(' ')
-      : '0 bytes emitted';
-
-    // Disassembly listing with M-mode + Untrusted U-mode sections and live PC/fault markers
+  function rebuildDisasmDom() {
+    disasmRowByAddr.clear();
+    activePcRowEl = null;
+    activeFaultEntry = null;
     const dFrag = document.createDocumentFragment();
-    let activePcRow = null;
     if (activeUmodeWords.length) {
       const mHdr = document.createElement('div');
       mHdr.className = 'rv-sec-div';
@@ -649,7 +654,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       mHdr.append(mTitle, mTag);
       dFrag.appendChild(mHdr);
     }
-    activePcRow = appendDisasmRows(dFrag, activeWords, 0x80000000n, s) || activePcRow;
+    appendDisasmRows(dFrag, activeWords, 0x80000000n);
 
     if (activeUmodeWords.length) {
       const uBase = 0x80000000n + BigInt(activeUmodeOffset);
@@ -664,7 +669,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       uTag.textContent = 'PMP2 LOCKED R+X';
       uHdr.append(uTitle, uTag);
       dFrag.appendChild(uHdr);
-      activePcRow = appendDisasmRows(dFrag, activeUmodeWords, uBase, s) || activePcRow;
+      appendDisasmRows(dFrag, activeUmodeWords, uBase);
     }
     if (activeDomainBWords.length) {
       const bBase = 0x80000000n + BigInt(activeDomainBOffset);
@@ -676,40 +681,98 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       bTag.textContent = 'PMP4 LOCKED R+X';
       bHdr.append(bTitle, bTag);
       dFrag.appendChild(bHdr);
-      activePcRow = appendDisasmRows(dFrag, activeDomainBWords, bBase, s) || activePcRow;
+      appendDisasmRows(dFrag, activeDomainBWords, bBase);
     }
     disasmEl.replaceChildren(dFrag);
+  }
 
-    if (activePcRow) {
-      const top = activePcRow.offsetTop;
-      const bottom = top + activePcRow.offsetHeight;
+  function render(highlightDelta = true) {
+    const s = readSnap();
+    const privStr = s.privMode === 3 ? 'M-MODE' : s.privMode === 1 ? 'S-MODE' : 'U-MODE';
+    const stateStr = s.trapped ? 'TRAPPED' : s.halted ? 'WFI HALTED' : 'READY';
+    statusPill.textContent = `${stateStr} · ${privStr} · PC ${hex64(s.pc).slice(0, 12)}… · ${s.mcycle} cyc · riscv.wasm ${(wasmBuf.byteLength / 1024).toFixed(1)} KB`;
+    if (privBadge) {
+      privBadge.textContent = `RV64GC ${privStr}`;
+      privBadge.className = s.privMode === 0 ? 'pill c-sorry' : 'pill c-pure';
+    }
+
+    // UART0 console
+    const txt = utf8Dec.decode(s.uartBytes);
+    uartOutEl.textContent = txt || '(awaiting UART0 0x10000000 TX bytes…)';
+    uartHexEl.textContent = s.uartBytes.length
+      ? Array.from(s.uartBytes, (b) => b.toString(16).padStart(2, '0').toUpperCase()).join(' ')
+      : '0 bytes emitted';
+
+    // O(1) in-place PC & fault marker update (zero DOM node recreation per step!)
+    const nextPcEntry = disasmRowByAddr.get(s.pc) || null;
+    const nextPcRow = nextPcEntry ? nextPcEntry.row : null;
+    if (activePcRowEl && activePcRowEl !== nextPcRow) {
+      activePcRowEl.classList.remove('is-pc');
+    }
+    if (nextPcRow && nextPcRow !== activePcRowEl) {
+      nextPcRow.classList.add('is-pc');
+    }
+    activePcRowEl = nextPcRow;
+
+    const nextFaultEntry = s.mcause !== 0n ? disasmRowByAddr.get(s.mepc) || null : null;
+    if (activeFaultEntry && activeFaultEntry !== nextFaultEntry) {
+      activeFaultEntry.row.classList.remove('is-fault');
+      if (activeFaultEntry.faultTag) {
+        activeFaultEntry.faultTag.remove();
+        activeFaultEntry.faultTag = null;
+      }
+    }
+    if (nextFaultEntry) {
+      nextFaultEntry.row.classList.add('is-fault');
+      if (!nextFaultEntry.faultTag) {
+        const tag = document.createElement('span');
+        tag.className = 'rv-fault-tag';
+        nextFaultEntry.cAsm.appendChild(tag);
+        nextFaultEntry.faultTag = tag;
+      }
+      const tagTxt = `TRAP mcause=${s.mcause}`;
+      if (nextFaultEntry.faultTag.textContent !== tagTxt) {
+        nextFaultEntry.faultTag.textContent = tagTxt;
+      }
+    }
+    activeFaultEntry = nextFaultEntry;
+
+    if (activePcRowEl) {
+      const top = activePcRowEl.offsetTop;
+      const bottom = top + activePcRowEl.offsetHeight;
       if (top < disasmEl.scrollTop || bottom > disasmEl.scrollTop + disasmEl.clientHeight) {
         disasmEl.scrollTop = Math.max(0, top - Math.floor(disasmEl.clientHeight / 3));
       }
     }
 
-    // 32x 64-bit GPR bank (positioned directly beside live disassembly)
-    const rFrag = document.createDocumentFragment();
+    // 32x 64-bit GPR bank updated in-place (zero node recreation on STEP/AUTO-STEP)
+    initGprCells();
     let changedCnt = 0;
     let nonZeroCnt = 0;
     for (let i = 0; i < 32; i++) {
-      const changed = highlightDelta && s.regs[i] !== prevRegs[i];
-      const nz = s.regs[i] !== 0n;
+      const val = s.regs[i];
+      const changed = highlightDelta && val !== prevRegs[i];
+      const nz = val !== 0n;
       if (changed) changedCnt++;
       if (nz) nonZeroCnt++;
       const hideZero = regsNonZeroOnly && !nz && !changed;
-      const cell = document.createElement('div');
-      cell.className = 'rv-reg' + (changed ? ' changed' : '') + (hideZero ? ' is-hidden' : '');
-      const k = document.createElement('span');
-      k.className = 'rv-rk';
-      k.textContent = `x${i}/${ABI_NAMES[i]}`;
-      const v = document.createElement('span');
-      v.className = nz ? 'rv-rv nz' : 'rv-rv';
-      v.textContent = hex64(s.regs[i]);
-      cell.append(k, v);
-      rFrag.appendChild(cell);
+      const g = gprCells[i];
+      if (!g) continue;
+      const cls = 'rv-reg' + (changed ? ' changed' : '') + (hideZero ? ' is-hidden' : '');
+      if (g.lastCls !== cls) {
+        g.cell.className = cls;
+        g.lastCls = cls;
+      }
+      const vCls = nz ? 'rv-rv nz' : 'rv-rv';
+      if (g.lastVCls !== vCls) {
+        g.v.className = vCls;
+        g.lastVCls = vCls;
+      }
+      if (g.lastVal !== val) {
+        g.v.textContent = hex64(val);
+        g.lastVal = val;
+      }
     }
-    regsEl.replaceChildren(rFrag);
     if (regDeltaEl) {
       regDeltaEl.textContent = changedCnt > 0
         ? `${changedCnt} Δ · ${nonZeroCnt}/32 non-zero`

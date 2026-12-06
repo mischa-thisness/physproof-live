@@ -173,7 +173,7 @@ function resolveElement(w, el) {
   for (const [k, pre] of [
     ['preset', 'preset:'], ['flag', 'flag:'], ['forbid', 'forbid:'], ['liveOnly', 'liveOnly:'],
     ['liveMode', 'liveMode:'], ['lfMode', 'lfMode:'], ['lfCat', 'lfCat:'], ['layout', 'layout:'],
-    ['lens', 'lens:'], ['kDom', 'kDom:'], ['attack', 'attack:'], ['socView', 'socView:'], ['socLens', 'socLens:'],
+    ['lens', 'lens:'], ['sizeMetric', 'sizeMetric:'], ['kDom', 'kDom:'], ['attack', 'attack:'], ['socView', 'socView:'], ['socLens', 'socLens:'],
   ]) {
     if (ds[k] && (r = queryWasm(w, KIND_ATTR, pre + ds[k]))) return r;
   }

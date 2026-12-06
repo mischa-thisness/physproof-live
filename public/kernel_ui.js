@@ -5,10 +5,24 @@ const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
 let worker = null;
 let reqSeq = 0;
+const pendingReqs = new Map();
 
 function ensureWorker() {
   if (!worker) {
     worker = new Worker(assetUrl('/kernel_worker.js'), { type: 'module' });
+    worker.addEventListener('message', (ev) => {
+      const msg = ev.data;
+      if (!msg || msg.id == null) return;
+      const entry = pendingReqs.get(msg.id);
+      if (entry) entry.onMsg(msg);
+    });
+    worker.addEventListener('error', (ev) => {
+      const errMsg = ev?.message || 'Kernel Web Worker crashed';
+      for (const [id, entry] of pendingReqs.entries()) {
+        pendingReqs.delete(id);
+        entry.onMsg({ id, type: 'error', error: errMsg });
+      }
+    });
   }
   return worker;
 }
@@ -19,6 +33,14 @@ function fmtBytes(n) {
   return `${n} B`;
 }
 
+export function fmtMs(ms) {
+  const v = Number(ms);
+  if (!Number.isFinite(v) || v < 0) return '0ms';
+  if (v >= 1000) return `${(v / 1000).toFixed(2)}s`;
+  if (v >= 10) return `${Math.round(v)}ms`;
+  return `${v.toFixed(1)}ms`;
+}
+
 function proofDomain(item) {
   const mod = String(item?.module || '');
   const key = String(item?.key || '');
@@ -27,7 +49,7 @@ function proofDomain(item) {
   return 'physproof';
 }
 
-export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl = null, verifyAllBtn = null }) {
+export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl = null, verifyAllBtn = null, manifestPromise = null }) {
   let manifest = null;
   let activeReq = 0;
   let activeKey = null;
@@ -105,9 +127,10 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
         const banner = document.createElement('div');
         banner.className = okCount === targets.length && !stopped ? 'k-banner k-ok' : 'k-banner k-err';
         const sp = document.createElement('span');
+        const totStr = fmtMs(totalMs);
         sp.textContent = stopped
-          ? `BATCH STOPPED · ${okCount}/${targets.length} verified (${totalDecls.toLocaleString()} decls · ${totalMs}ms CPU)`
-          : `✓ BATCH VERIFIED ${okCount}/${targets.length} CLOSURES ON YOUR CPU (${totalDecls.toLocaleString()} decls · ${totalMs}ms)`;
+          ? `BATCH STOPPED · ${okCount}/${targets.length} verified (${totalDecls.toLocaleString()} decls · ${totStr} CPU)`
+          : `✓ BATCH VERIFIED ${okCount}/${targets.length} CLOSURES ON YOUR CPU (${totalDecls.toLocaleString()} decls · ${totStr})`;
         const xBtn = document.createElement('button');
         xBtn.type = 'button';
         xBtn.className = 'k-banner-x';
@@ -119,16 +142,24 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
         banner.append(sp, xBtn);
         cert.appendChild(banner);
         renderResult([cert]);
-        statusEl.textContent = `${okCount}/${targets.length} OK · ${totalMs}ms`;
+        statusEl.textContent = `${okCount}/${targets.length} OK · ${totStr}`;
       }
     });
   }
 
   async function loadManifest() {
     if (manifest) return manifest;
-    const res = await fetch('/proofs.json');
-    if (!res.ok) throw new Error(`No proof manifest available (HTTP ${res.status})`);
-    manifest = await res.json();
+    if (manifestPromise) {
+      try {
+        const shared = await manifestPromise;
+        if (shared) manifest = shared;
+      } catch (_) {}
+    }
+    if (!manifest) {
+      const res = await fetch('/proofs.json');
+      if (!res.ok) throw new Error(`No proof manifest available (HTTP ${res.status})`);
+      manifest = await res.json();
+    }
     syncDomainCounts();
     renderProofList();
     return manifest;
@@ -147,7 +178,7 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
         btn.textContent = busyPct >= 0 ? `CHECKING ${busyPct}%…` : 'LOADING…';
       } else if (done) {
         btn.className = 'btn btn-verify k-verify-btn is-done';
-        btn.textContent = `✓ VERIFIED · ${done.ms}ms`;
+        btn.textContent = `✓ VERIFIED · ${fmtMs(done.ms)}`;
       } else {
         btn.className = 'btn btn-verify k-verify-btn';
         btn.textContent = '⚡ VERIFY';
@@ -248,105 +279,116 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
     renderResult([progBox]);
 
     return new Promise((resolve) => {
-      w.onmessage = (ev) => {
-        const msg = ev.data;
-        if (!msg || msg.id !== activeReq) return;
-        if (msg.type === 'stage') {
-          if (msg.stage === 'decompressing') {
-            statusEl.textContent = 'DECOMPRESSING';
-            progTxt.textContent = `Fetched ${fmtBytes(msg.gzBytes)} in ${msg.fetchMs}ms · streaming gunzip…`;
-          } else if (msg.stage === 'typechecking') {
-            statusEl.textContent = 'TYPECHECKING';
-            syncCardHighlights(0);
-            progTxt.textContent = `Decompressed ${fmtBytes(msg.rawBytes)} NDJSON in ${msg.decompressMs}ms · running nanoda_lib kernel…`;
-          }
-        } else if (msg.type === 'progress') {
-          const pct = msg.total ? Math.round((100 * msg.checked) / msg.total) : 0;
-          statusEl.textContent = `CHECKING ${pct}%`;
-          syncCardHighlights(pct);
-          progTxt.textContent = `Independent Rust kernel checking declaration ${msg.checked.toLocaleString()} / ${msg.total.toLocaleString()} (${pct}%)…`;
-        } else if (msg.type === 'done') {
-          const r = msg.report;
-          const t = msg.timings;
-          statusEl.textContent = r.ok ? `VERIFIED · ${t.verifyMs}ms` : 'FAILED';
-          if (r.ok && activeKey) {
-            verifiedStats.set(activeKey, { ms: t.verifyMs, decls: r.decls_checked });
-          }
-          syncCardHighlights(null);
-
-          const cert = document.createElement('div');
-          cert.className = 'k-cert';
-
-          const banner = document.createElement('div');
-          banner.className = r.ok ? 'k-banner k-ok' : 'k-banner k-err';
-          const bannerTxt = document.createElement('span');
-          bannerTxt.textContent = r.ok
-            ? `✓ KERNEL VERIFIED IN BROWSER (${r.decls_checked.toLocaleString()} declarations, 0 errors)`
-            : `✗ KERNEL REJECTED: ${r.error || 'unknown error'}`;
-          const clearBtn = document.createElement('button');
-          clearBtn.type = 'button';
-          clearBtn.className = 'k-banner-x';
-          clearBtn.title = 'Dismiss pinned verification certificate';
-          clearBtn.setAttribute('aria-label', 'Dismiss certificate');
-          clearBtn.textContent = '✕';
-          clearBtn.addEventListener('click', () => {
-            renderResult([]);
-            statusEl.textContent = 'READY';
-          });
-          banner.append(bannerTxt, clearBtn);
-          cert.appendChild(banner);
-
-          cert.append(
-            kvRow('Target Theorem', r.target_name || item.decl, r.target_found ? 'c-pure' : 'c-sorry'),
-            kvRow('Independent Kernel', r.engine),
-            kvRow('Lean / Export Format', `${r.lean_version} · ${r.exporter} (v${r.format_version})`),
-            kvRow(
-              'Visitor CPU Timing',
-              `check ${t.verifyMs}ms · gunzip ${t.decompressMs}ms · fetch ${t.fetchMs}ms · total ${t.totalMs}ms`,
-              'c-live'
-            ),
-            kvRow('Wire / NDJSON Size', `${fmtBytes(t.gzBytes)} gzip -> ${fmtBytes(t.rawBytes)} raw`),
-            kvRow(
-              'Declarations Verified',
-              `${r.decls_checked.toLocaleString()} total (${r.theorems} thm · ${r.definitions} def · ${r.inductives} ind · ${r.constructors} ctor · ${r.recursors} rec · ${r.quots} quot)`
-            ),
-            kvRow(
-              'Kernel DAG Nodes',
-              `${r.expr_nodes.toLocaleString()} exprs · ${r.level_nodes.toLocaleString()} levels · ${r.name_nodes.toLocaleString()} names`
-            ),
-            kvRow(
-              'Target Proof Audit',
-              `is_proof=${r.target_is_proof} · AST DAG=${r.target_ast_nodes.toLocaleString()} nodes · WHNF checks=${r.target_whnf_steps}`
-            ),
-            kvRow(
-              'Axiom Closure',
-              r.axioms.length ? r.axioms.join(', ') : '0 axioms (pure intuitionistic)',
-              r.standard_axioms_only ? 'c-pure' : 'c-ax'
-            )
-          );
-
-          if (r.target_type) {
-            const tyLbl = document.createElement('div');
-            tyLbl.className = 'k-ty-lbl';
-            tyLbl.textContent = 'KERNEL-VERIFIED TYPE SIGNATURE (pretty-printed by nanoda_lib):';
-            const pre = document.createElement('pre');
-            pre.className = 'k-ty-pre';
-            pre.textContent = r.target_type;
-            cert.append(tyLbl, pre);
-          }
-
-          renderResult([cert]);
-          resolve({ ok: r.ok, decls: r.decls_checked, verifyMs: t.verifyMs });
-        } else if (msg.type === 'error') {
-          statusEl.textContent = 'ERROR';
-          syncCardHighlights(null);
-          const errBox = document.createElement('div');
-          errBox.className = 'k-banner k-err';
-          errBox.textContent = `Verification error: ${msg.error}`;
-          renderResult([errBox]);
-          resolve({ ok: false, error: msg.error });
+      // Resolve any superseded in-flight request cleanly so callers never hang
+      for (const [oldId, oldEntry] of pendingReqs.entries()) {
+        if (oldId !== myId) {
+          pendingReqs.delete(oldId);
+          oldEntry.resolve({ ok: false, superseded: true });
         }
-      };
+      }
+      pendingReqs.set(myId, {
+        resolve,
+        onMsg(msg) {
+          if (msg.id !== activeReq) return;
+          if (msg.type === 'stage') {
+            if (msg.stage === 'decompressing') {
+              statusEl.textContent = 'DECOMPRESSING';
+              progTxt.textContent = `Fetched ${fmtBytes(msg.gzBytes)} in ${fmtMs(msg.fetchMs)} · streaming gunzip…`;
+            } else if (msg.stage === 'typechecking') {
+              statusEl.textContent = 'TYPECHECKING';
+              syncCardHighlights(0);
+              progTxt.textContent = `Decompressed ${fmtBytes(msg.rawBytes)} NDJSON in ${fmtMs(msg.decompressMs)} · running nanoda_lib kernel…`;
+            }
+          } else if (msg.type === 'progress') {
+            const pct = msg.total ? Math.round((100 * msg.checked) / msg.total) : 0;
+            statusEl.textContent = `CHECKING ${pct}%`;
+            syncCardHighlights(pct);
+            progTxt.textContent = `Independent Rust kernel checking declaration ${msg.checked.toLocaleString()} / ${msg.total.toLocaleString()} (${pct}%)…`;
+          } else if (msg.type === 'done') {
+            pendingReqs.delete(myId);
+            const r = msg.report;
+            const t = msg.timings;
+            statusEl.textContent = r.ok ? `VERIFIED · ${fmtMs(t.verifyMs)}` : 'FAILED';
+            if (r.ok && activeKey) {
+              verifiedStats.set(activeKey, { ms: t.verifyMs, decls: r.decls_checked });
+            }
+            syncCardHighlights(null);
+
+            const cert = document.createElement('div');
+            cert.className = 'k-cert';
+
+            const banner = document.createElement('div');
+            banner.className = r.ok ? 'k-banner k-ok' : 'k-banner k-err';
+            const bannerTxt = document.createElement('span');
+            bannerTxt.textContent = r.ok
+              ? `✓ KERNEL VERIFIED IN BROWSER (${r.decls_checked.toLocaleString()} declarations, 0 errors)`
+              : `✗ KERNEL REJECTED: ${r.error || 'unknown error'}`;
+            const clearBtn = document.createElement('button');
+            clearBtn.type = 'button';
+            clearBtn.className = 'k-banner-x';
+            clearBtn.title = 'Dismiss pinned verification certificate';
+            clearBtn.setAttribute('aria-label', 'Dismiss certificate');
+            clearBtn.textContent = '✕';
+            clearBtn.addEventListener('click', () => {
+              renderResult([]);
+              statusEl.textContent = 'READY';
+            });
+            banner.append(bannerTxt, clearBtn);
+            cert.appendChild(banner);
+
+            cert.append(
+              kvRow('Target Theorem', r.target_name || item.decl, r.target_found ? 'c-pure' : 'c-sorry'),
+              kvRow('Independent Kernel', r.engine),
+              kvRow('Lean / Export Format', `${r.lean_version} · ${r.exporter} (v${r.format_version})`),
+              kvRow(
+                'Visitor CPU Timing',
+                `check ${fmtMs(t.verifyMs)} · gunzip ${fmtMs(t.decompressMs)} · fetch ${fmtMs(t.fetchMs)} · total ${fmtMs(t.totalMs)}`,
+                'c-live'
+              ),
+              kvRow('Wire / NDJSON Size', `${fmtBytes(t.gzBytes)} gzip -> ${fmtBytes(t.rawBytes)} raw`),
+              kvRow(
+                'Declarations Verified',
+                `${r.decls_checked.toLocaleString()} total (${r.theorems} thm · ${r.definitions} def · ${r.inductives} ind · ${r.constructors} ctor · ${r.recursors} rec · ${r.quots} quot)`
+              ),
+              kvRow(
+                'Kernel DAG Nodes',
+                `${r.expr_nodes.toLocaleString()} exprs · ${r.level_nodes.toLocaleString()} levels · ${r.name_nodes.toLocaleString()} names`
+              ),
+              kvRow(
+                'Target Proof Audit',
+                `is_proof=${r.target_is_proof} · AST DAG=${r.target_ast_nodes.toLocaleString()} nodes · WHNF checks=${r.target_whnf_steps}`
+              ),
+              kvRow(
+                'Axiom Closure',
+                r.axioms.length ? r.axioms.join(', ') : '0 axioms (pure intuitionistic)',
+                r.standard_axioms_only ? 'c-pure' : 'c-ax'
+              )
+            );
+
+            if (r.target_type) {
+              const tyLbl = document.createElement('div');
+              tyLbl.className = 'k-ty-lbl';
+              tyLbl.textContent = 'KERNEL-VERIFIED TYPE SIGNATURE (pretty-printed by nanoda_lib):';
+              const pre = document.createElement('pre');
+              pre.className = 'k-ty-pre';
+              pre.textContent = r.target_type;
+              cert.append(tyLbl, pre);
+            }
+
+            renderResult([cert]);
+            resolve({ ok: r.ok, decls: r.decls_checked, verifyMs: t.verifyMs });
+          } else if (msg.type === 'error') {
+            pendingReqs.delete(myId);
+            statusEl.textContent = 'ERROR';
+            syncCardHighlights(null);
+            const errBox = document.createElement('div');
+            errBox.className = 'k-banner k-err';
+            errBox.textContent = `Verification error: ${msg.error}`;
+            renderResult([errBox]);
+            resolve({ ok: false, error: msg.error });
+          }
+        },
+      });
 
       w.postMessage({ id: myId, url: item.url, targetDecl: item.decl });
     });

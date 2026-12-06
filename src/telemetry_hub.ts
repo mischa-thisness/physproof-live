@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { crc32HexWasm, quantilesWasm } from './edge_wasm';
-import type { ArchiveChunkMeta, ArchiveManifest, BuildSnapshot } from './live_trace_room';
+import type { ArchiveChunkMeta, ArchiveManifest, BuildDelta, BuildSnapshot } from './live_trace_room';
 
 export interface EdgeContext {
   colo: string;
@@ -322,6 +322,49 @@ export class TelemetryHub extends DurableObject<Env> {
     const viewers = this.ctx.getWebSockets();
     if (viewers.length > 0) {
       const frame = JSON.stringify({ type: 'build', now: Date.now(), build });
+      for (const ws of viewers) {
+        try {
+          ws.send(frame);
+        } catch (_) {
+          try { ws.close(1011, 'send_failed'); } catch (_) {}
+        }
+      }
+    }
+    return { ok: true };
+  }
+
+  async recordBuildDelta(delta: BuildDelta): Promise<{ ok: true }> {
+    const cur = this.readLatestBuild();
+    if (cur && cur.run_id === delta.run_id) {
+      cur.status = delta.status || cur.status;
+      cur.target = delta.target || cur.target;
+      cur.updated_at = delta.updated_at || cur.updated_at;
+      cur.finished_at = delta.finished_at || cur.finished_at;
+      if (delta.host) cur.host = { ...cur.host, ...delta.host };
+      if (delta.summary) cur.summary = { ...cur.summary, ...delta.summary };
+      if (delta.samples?.length) cur.samples.push(...delta.samples);
+      if (delta.modules?.length) cur.modules.push(...delta.modules);
+      if (Array.isArray(cur.recent_runs)) {
+        const rr = cur.recent_runs.find((r) => r.run_id === delta.run_id);
+        if (rr) {
+          rr.status = cur.status;
+          rr.updated_at = cur.updated_at;
+          rr.finished_at = cur.finished_at;
+          rr.sample_count = cur.samples.length;
+          rr.module_count = cur.modules.length;
+          if (typeof delta.last_cpu_pct === 'number') rr.last_cpu_pct = delta.last_cpu_pct;
+          if (typeof delta.last_ram_used_gb === 'number') rr.last_ram_used_gb = delta.last_ram_used_gb;
+        }
+      }
+      this.ctx.storage.sql.exec(
+        `INSERT INTO kv_state (k, v) VALUES ('latest_build', ?)
+         ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+        JSON.stringify(cur)
+      );
+    }
+    const viewers = this.ctx.getWebSockets();
+    if (viewers.length > 0) {
+      const frame = JSON.stringify({ type: 'build_delta', now: Date.now(), build_delta: delta });
       for (const ws of viewers) {
         try {
           ws.send(frame);

@@ -34,31 +34,39 @@ struct GraphState {
     in_off_ptr: usize,
     in_adj_ptr: usize,
     // Per-node inputs & outputs (all zero-copy readable from JS/WebGPU)
-    area_ids_ptr: usize,    // u16[V]
-    flags_ptr: usize,       // u16[V]
-    radii_ptr: usize,       // f32[V]
-    age_days_ptr: usize,    // u16[V] (written by JS before analyze())
-    area_lane_ptr: usize,   // u16[area_count] (area_id -> lane index)
-    lane_bounds_ptr: usize, // f32[16 * 2] (yBot, yTop per lane)
-    layer_depth_ptr: usize, // i32[V]
-    trans_sorry_ptr: usize, // u8[V]
-    trans_axiom_ptr: usize, // u8[V]
-    debt_hop_ptr: usize,    // i16[V]
-    blast_size_ptr: usize,  // u16[V]
-    epist_f32_ptr: usize,   // f32[V * 4]
-    radial_xy_ptr: usize,   // f32[V * 2]
-    layers_xy_ptr: usize,   // f32[V * 2]
-    debt_xy_ptr: usize,     // f32[V * 2]
-    cur_pos_ptr: usize,     // f32[V * 2] (current interpolated positions for hit-testing)
-    cone_tag_ptr: usize,    // u8[V] (0=none, 1=upstream/selected, 2=downstream)
+    area_ids_ptr: usize,         // u16[V]
+    flags_ptr: usize,            // u16[V]
+    radii_ptr: usize,            // f32[V]
+    age_days_ptr: usize,         // u16[V] (written by JS before analyze())
+    loc_ptr: usize,              // u32[V] (optional: written by JS before analyze())
+    decls_ptr: usize,            // u16[V] (optional: written by JS before analyze())
+    pillar_mask_ptr: usize,      // u8[V]  (optional: 1 for PP-XXXX pillars)
+    sub_sector_ptr: usize,       // u16[V] (optional: sub-sector index for hierarchical RADIAL)
+    sub_bounds_ptr: usize,       // f32[64 * 2] (theta_start, theta_span per sub-sector)
+    area_lane_ptr: usize,        // u16[area_count] (area_id -> lane index)
+    lane_bounds_ptr: usize,      // f32[16 * 2] (yBot, yTop per lane)
+    layer_depth_ptr: usize,      // i32[V]
+    trans_sorry_ptr: usize,      // u8[V]
+    trans_axiom_ptr: usize,      // u8[V]
+    debt_hop_ptr: usize,         // i16[V]
+    blast_size_ptr: usize,       // u16[V]
+    epist_f32_ptr: usize,        // f32[V * 4]
+    radial_xy_ptr: usize,        // f32[V * 2]
+    layers_xy_ptr: usize,        // f32[V * 2]
+    debt_xy_ptr: usize,          // f32[V * 2]
+    pillars_xy_ptr: usize,       // f32[V * 2]
+    scale_xy_ptr: usize,         // f32[V * 2]
+    cur_pos_ptr: usize,          // f32[V * 2] (current interpolated positions for hit-testing)
+    cone_tag_ptr: usize,         // u8[V] (0=none, 1=upstream/selected, 2=downstream)
     // Reusable BFS/DFS scratch
-    queue_ptr: usize,       // u32[V]
-    seen_ptr: usize,        // u8[V]
-    stack_ptr: usize,       // u32[V * 2]
-    idx_tmp_ptr: usize,     // u32[V]
+    queue_ptr: usize,            // u32[V]
+    seen_ptr: usize,             // u8[V]
+    stack_ptr: usize,            // u32[V * 2]
+    idx_tmp_ptr: usize,          // u32[V]
     // Summary metrics
     max_layer: u32,
     max_blast: u32,
+    max_loc: u32,
     top_culprit: i32,
     project_total: u32,
     trans_pure_total: u32,
@@ -80,6 +88,11 @@ static mut G: GraphState = GraphState {
     flags_ptr: 0,
     radii_ptr: 0,
     age_days_ptr: 0,
+    loc_ptr: 0,
+    decls_ptr: 0,
+    pillar_mask_ptr: 0,
+    sub_sector_ptr: 0,
+    sub_bounds_ptr: 0,
     area_lane_ptr: 0,
     lane_bounds_ptr: 0,
     layer_depth_ptr: 0,
@@ -91,6 +104,8 @@ static mut G: GraphState = GraphState {
     radial_xy_ptr: 0,
     layers_xy_ptr: 0,
     debt_xy_ptr: 0,
+    pillars_xy_ptr: 0,
+    scale_xy_ptr: 0,
     cur_pos_ptr: 0,
     cone_tag_ptr: 0,
     queue_ptr: 0,
@@ -99,6 +114,7 @@ static mut G: GraphState = GraphState {
     idx_tmp_ptr: 0,
     max_layer: 1,
     max_blast: 1,
+    max_loc: 1000,
     top_culprit: -1,
     project_total: 0,
     trans_pure_total: 0,
@@ -246,8 +262,13 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
 
         G.area_ids_ptr = bump(v * 2, 4);
         G.flags_ptr = bump(v * 2, 4);
-        G.radii_ptr = bump(v * 4, 4);
+        G.radii_ptr = bump(v * 4, 16);
         G.age_days_ptr = bump(v * 2, 4);
+        G.loc_ptr = bump(v * 4, 4);
+        G.decls_ptr = bump(v * 2, 4);
+        G.pillar_mask_ptr = bump(v, 4);
+        G.sub_sector_ptr = bump(v * 2, 4);
+        G.sub_bounds_ptr = bump(64 * 2 * 4, 4);
         G.area_lane_ptr = bump(a.max(64) * 2, 4);
         G.lane_bounds_ptr = bump(32 * 4, 4);
 
@@ -257,10 +278,12 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         G.debt_hop_ptr = bump(v * 2, 4);
         G.blast_size_ptr = bump(v * 2, 4);
         G.epist_f32_ptr = bump(v * 16, 16);
-        G.radial_xy_ptr = bump(v * 8, 8);
-        G.layers_xy_ptr = bump(v * 8, 8);
-        G.debt_xy_ptr = bump(v * 8, 8);
-        G.cur_pos_ptr = bump(v * 8, 8);
+        G.radial_xy_ptr = bump(v * 8, 16);
+        G.layers_xy_ptr = bump(v * 8, 16);
+        G.debt_xy_ptr = bump(v * 8, 16);
+        G.pillars_xy_ptr = bump(v * 8, 16);
+        G.scale_xy_ptr = bump(v * 8, 16);
+        G.cur_pos_ptr = bump(v * 8, 16);
         G.cone_tag_ptr = bump(v, 4);
 
         G.queue_ptr = bump(v * 4, 4);
@@ -268,13 +291,19 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         G.stack_ptr = bump(v * 8, 4);
         G.idx_tmp_ptr = bump(v * 4, 4);
 
-        // Zero default age_days = 90
+        // Zero default metadata
         let ages = G.age_days_ptr as *mut u16;
+        let locs = G.loc_ptr as *mut u32;
+        let decls = G.decls_ptr as *mut u16;
+        let pmask = G.pillar_mask_ptr as *mut u8;
+        let sub_sec = G.sub_sector_ptr as *mut u16;
         let area_ids = G.area_ids_ptr as *mut u16;
         let flags = G.flags_ptr as *mut u16;
         let radii = G.radii_ptr as *mut f32;
         let radial = G.radial_xy_ptr as *mut f32;
         let cur_pos = G.cur_pos_ptr as *mut f32;
+
+        core::ptr::write_bytes(G.sub_bounds_ptr as *mut u8, 0, 64 * 8);
 
         let mut i = 0usize;
         while i < v {
@@ -291,6 +320,10 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
             *flags.add(i) = ((packed >> 16) & 0xffff) as u16;
             *radii.add(i) = r;
             *ages.add(i) = 90;
+            *locs.add(i) = 250;
+            *decls.add(i) = 20;
+            *pmask.add(i) = 0;
+            *sub_sec.add(i) = 0xffff;
             i += 1;
         }
 
@@ -899,6 +932,307 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
             k += 1;
         }
 
+        // 7. Optional Hierarchical Sub-Sector RADIAL layout (clusters large domains into angular sub-wedges)
+        let sub_sec = G.sub_sector_ptr as *const u16;
+        let sub_bounds = G.sub_bounds_ptr as *const f32;
+        let locs = G.loc_ptr as *const u32;
+        let mut has_sub_sectors = false;
+        let mut max_loc = 100u32;
+        i = 0;
+        while i < v {
+            let l = *locs.add(i);
+            if l > max_loc {
+                max_loc = l;
+            }
+            if *sub_sec.add(i) < 64 {
+                has_sub_sectors = true;
+            }
+            i += 1;
+        }
+        G.max_loc = max_loc;
+
+        if has_sub_sectors {
+            let radial_xy = G.radial_xy_ptr as *mut f32;
+            let cur_pos = G.cur_pos_ptr as *mut f32;
+            // Sort node indices in `q` by (sub_sector asc, imports_in desc, loc desc)
+            i = 0;
+            while i < v {
+                *q.add(i) = i as u32;
+                i += 1;
+            }
+            if v > 1 {
+                let mut gap = 1usize;
+                while gap < v / 3 {
+                    gap = gap * 3 + 1;
+                }
+                while gap >= 1 {
+                    let mut idx = gap;
+                    while idx < v {
+                        let cur = *q.add(idx);
+                        let cu = cur as usize;
+                        let cs = *sub_sec.add(cu);
+                        let cin = *in_off.add(cu + 1) - *in_off.add(cu);
+                        let cloc = *locs.add(cu);
+                        let mut j = idx;
+                        while j >= gap {
+                            let prev = *q.add(j - gap);
+                            let pu = prev as usize;
+                            let ps = *sub_sec.add(pu);
+                            let pin = *in_off.add(pu + 1) - *in_off.add(pu);
+                            let ploc = *locs.add(pu);
+                            if ps < cs || (ps == cs && (pin > cin || (pin == cin && ploc >= cloc))) {
+                                break;
+                            }
+                            *q.add(j) = prev;
+                            j -= gap;
+                        }
+                        *q.add(j) = cur;
+                        idx += 1;
+                    }
+                    gap /= 3;
+                }
+            }
+            let mut cur_i = 0usize;
+            while cur_i < v {
+                let s0 = *sub_sec.add(*q.add(cur_i) as usize);
+                let mut end = cur_i + 1;
+                while end < v && *sub_sec.add(*q.add(end) as usize) == s0 {
+                    end += 1;
+                }
+                if s0 < 64 {
+                    let a0 = *sub_bounds.add((s0 as usize) * 2);
+                    let sp = *sub_bounds.add((s0 as usize) * 2 + 1);
+                    if sp > 0.001 {
+                        let cnt = end - cur_i;
+                        let denom = if cnt > 1 { (cnt - 1) as f32 } else { 1.0 };
+                        let mut rk = 0usize;
+                        while rk < cnt {
+                            let u = *q.add(cur_i + rk) as usize;
+                            let ring_f = if cnt > 1 { (rk as f32) / denom } else { 0.42 };
+                            let r = 0.15 + 0.79 * fast_sqrt(ring_f * fast_sqrt(ring_f).max(0.08));
+                            let sub_t = frac_pos((rk as f32) * 0.61803398875);
+                            let theta = a0 + sp * (0.06 + 0.88 * sub_t);
+                            let (sn, cs) = fast_sin_cos(theta);
+                            let x = r * cs;
+                            let y = r * sn;
+                            *radial_xy.add(u * 2) = x;
+                            *radial_xy.add(u * 2 + 1) = y;
+                            *cur_pos.add(u * 2) = x;
+                            *cur_pos.add(u * 2 + 1) = y;
+                            rk += 1;
+                        }
+                    }
+                }
+                cur_i = end;
+            }
+        }
+
+        // 8. Generate PILLARS constellation layout into pillars_xy_ptr
+        //    Places PP-XXXX pillars (or top hubs) on a depth-ordered inner ring and orbits supporting
+        //    upstream modules inside and downstream consumers outside around their nearest pillar.
+        {
+            let pillars_xy = G.pillars_xy_ptr as *mut f32;
+            let pmask = G.pillar_mask_ptr as *const u8;
+            let mut p_cnt = 0usize;
+            i = 0;
+            while i < v {
+                if *pmask.add(i) != 0 {
+                    *roots.add(p_cnt) = i as u32;
+                    p_cnt += 1;
+                }
+                i += 1;
+            }
+            // Fallback to top-24 highest-in-degree hubs when no pillar mask provided
+            if p_cnt == 0 {
+                i = 0;
+                while i < v {
+                    *q.add(i) = i as u32;
+                    i += 1;
+                }
+                let take = v.min(24);
+                let mut m = 0usize;
+                while m < take {
+                    let mut best_j = m;
+                    let mut best_deg = *in_off.add(*q.add(m) as usize + 1) - *in_off.add(*q.add(m) as usize);
+                    let mut j = m + 1;
+                    while j < v {
+                        let d = *in_off.add(*q.add(j) as usize + 1) - *in_off.add(*q.add(j) as usize);
+                        if d > best_deg {
+                            best_deg = d;
+                            best_j = j;
+                        }
+                        j += 1;
+                    }
+                    let tmp = *q.add(m);
+                    *q.add(m) = *q.add(best_j);
+                    *q.add(best_j) = tmp;
+                    *roots.add(m) = *q.add(m);
+                    m += 1;
+                }
+                p_cnt = take;
+            }
+            // Sort pillars by (area_id asc, depth asc, loc desc) so related pillars sit adjacently
+            if p_cnt > 1 {
+                let mut gap = 1usize;
+                while gap < p_cnt / 3 {
+                    gap = gap * 3 + 1;
+                }
+                while gap >= 1 {
+                    let mut idx = gap;
+                    while idx < p_cnt {
+                        let cur = *roots.add(idx);
+                        let cu = cur as usize;
+                        let ca = *area_ids.add(cu);
+                        let cd = *depth.add(cu);
+                        let mut j = idx;
+                        while j >= gap {
+                            let prev = *roots.add(j - gap);
+                            let pu = prev as usize;
+                            let pa = *area_ids.add(pu);
+                            let pd = *depth.add(pu);
+                            if pa < ca || (pa == ca && pd <= cd) {
+                                break;
+                            }
+                            *roots.add(j) = prev;
+                            j -= gap;
+                        }
+                        *roots.add(j) = cur;
+                        idx += 1;
+                    }
+                    gap /= 3;
+                }
+            }
+
+            // Assign each node to its nearest pillar via multi-source BFS (stack[u*2]=slot, stack[u*2+1]=hop|dir)
+            let owner = G.stack_ptr as *mut u32;
+            i = 0;
+            while i < v {
+                *owner.add(i * 2) = 0xffff_ffff;
+                *owner.add(i * 2 + 1) = 0;
+                i += 1;
+            }
+            let p_den = (p_cnt.max(1)) as f32;
+            let mut head = 0usize;
+            let mut tail = 0usize;
+            let mut pk = 0usize;
+            while pk < p_cnt {
+                let u = *roots.add(pk) as usize;
+                let ang = (6.283185307179586 * (pk as f32)) / p_den;
+                let (sn, cs) = fast_sin_cos(ang);
+                *pillars_xy.add(u * 2) = 0.46 * cs;
+                *pillars_xy.add(u * 2 + 1) = 0.46 * sn;
+                *owner.add(u * 2) = pk as u32;
+                *owner.add(u * 2 + 1) = 0; // hop 0 = pillar itself
+                *q.add(tail) = u as u32;
+                tail += 1;
+                pk += 1;
+            }
+            while head < tail {
+                let cur = *q.add(head) as usize;
+                head += 1;
+                let slot = *owner.add(cur * 2);
+                let cur_meta = *owner.add(cur * 2 + 1);
+                let cur_hop = cur_meta & 0xffff;
+                let cur_dir = cur_meta >> 16; // 0=root, 1=upstream(inner), 2=downstream(outer)
+                // Upstream dependencies along out_adj (dir = 1)
+                let mut e = *out_off.add(cur) as usize;
+                let e_end = *out_off.add(cur + 1) as usize;
+                while e < e_end {
+                    let dep = *out_adj.add(e) as usize;
+                    if *owner.add(dep * 2) == 0xffff_ffff {
+                        let ndir = if cur_dir == 0 { 1u32 } else { cur_dir };
+                        *owner.add(dep * 2) = slot;
+                        *owner.add(dep * 2 + 1) = (ndir << 16) | (cur_hop + 1).min(32);
+                        *q.add(tail) = dep as u32;
+                        tail += 1;
+                    }
+                    e += 1;
+                }
+                // Downstream consumers along in_adj (dir = 2)
+                e = *in_off.add(cur) as usize;
+                let i_end = *in_off.add(cur + 1) as usize;
+                while e < i_end {
+                    let src = *in_adj.add(e) as usize;
+                    if *owner.add(src * 2) == 0xffff_ffff {
+                        let ndir = if cur_dir == 0 { 2u32 } else { cur_dir };
+                        *owner.add(src * 2) = slot;
+                        *owner.add(src * 2 + 1) = (ndir << 16) | (cur_hop + 1).min(32);
+                        *q.add(tail) = src as u32;
+                        tail += 1;
+                    }
+                    e += 1;
+                }
+            }
+            // Place non-pillar nodes smoothly in inner (upstream) / outer (downstream) / halo (unattached) bands
+            let sector_ang = 6.283185307179586 / p_den;
+            let mut unattached_cnt = 0usize;
+            i = 0;
+            while i < v {
+                if *owner.add(i * 2) == 0xffff_ffff {
+                    unattached_cnt += 1;
+                }
+                i += 1;
+            }
+            let mut unatt_k = 0usize;
+            let unatt_den = (unattached_cnt.max(1)) as f32;
+            i = 0;
+            while i < v {
+                let slot = *owner.add(i * 2);
+                let meta = *owner.add(i * 2 + 1);
+                let hop = meta & 0xffff;
+                if slot != 0xffff_ffff && hop == 0 {
+                    // Already placed on pillar ring
+                } else if slot != 0xffff_ffff {
+                    let dir = meta >> 16;
+                    let base_ang = (6.283185307179586 * (slot as f32)) / p_den;
+                    let spread = (frac_pos((i as f32) * 0.61803398875) - 0.5) * sector_ang * 0.84;
+                    let jitter_r = frac_pos((i as f32) * 0.38196601125);
+                    let hop_f = ((hop.min(8) as f32) - 1.0) / 7.0;
+                    let r = if dir == 1 {
+                        // Upstream support: inner orbital disc (0.10 .. 0.38)
+                        0.38 - 0.26 * hop_f - 0.03 * jitter_r
+                    } else {
+                        // Downstream dependents: outer orbital cone (0.55 .. 0.90)
+                        0.55 + 0.31 * hop_f + 0.05 * jitter_r
+                    };
+                    let (sn, cs) = fast_sin_cos(base_ang + spread);
+                    *pillars_xy.add(i * 2) = r * cs;
+                    *pillars_xy.add(i * 2 + 1) = r * sn;
+                } else {
+                    // Detached / satellite modules on quiet outer halo (0.98 .. 1.08)
+                    let ang = (6.283185307179586 * (unatt_k as f32)) / unatt_den;
+                    let r = 0.98 + 0.09 * frac_pos((unatt_k as f32) * 0.61803398875);
+                    let (sn, cs) = fast_sin_cos(ang);
+                    *pillars_xy.add(i * 2) = r * cs;
+                    *pillars_xy.add(i * 2 + 1) = r * sn;
+                    unatt_k += 1;
+                }
+                i += 1;
+            }
+        }
+
+        // 9. Generate SCALE quantitative scatter layout into scale_xy_ptr
+        //    X = Topological Proof Depth (L0..max_layer), Y = log2(LOC) (small helpers -> massive files)
+        {
+            let scale_xy = G.scale_xy_ptr as *mut f32;
+            let log_min = fast_log2(12.0);
+            let log_span = (fast_log2((max_loc as f32) + 8.0) - log_min).max(1.0);
+            let max_d_f = (max_layer.max(1)) as f32;
+            i = 0;
+            while i < v {
+                let d = *depth.add(i) as f32;
+                let l = (*locs.add(i)).max(4) as f32;
+                let jx = (frac_pos((i as f32) * 0.61803398875) - 0.5) * 0.026;
+                let jy = (frac_pos((i as f32) * 0.38196601125) - 0.5) * 0.024;
+                let x = -1.04 + (2.08 * d) / max_d_f + jx;
+                let y_norm = ((fast_log2(l + 8.0) - log_min) / log_span).clamp(0.0, 1.0);
+                let y = -0.82 + 1.66 * y_norm + jy;
+                *scale_xy.add(i * 2) = x;
+                *scale_xy.add(i * 2 + 1) = y;
+                i += 1;
+            }
+        }
+
         // Write summary header at SUMMARY_BUF
         let sum = core::ptr::addr_of_mut!(SUMMARY_BUF) as *mut u32;
         *sum.add(0) = G.max_layer;
@@ -908,6 +1242,7 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
         *sum.add(4) = G.trans_pure_total;
         *sum.add(5) = G.tainted_total;
         *sum.add(6) = root_cnt as u32;
+        *sum.add(7) = G.max_loc;
         v as u32
     }
 }
@@ -1052,7 +1387,7 @@ pub unsafe extern "C" fn pick_node(wx: f32, wy: f32, hit_r: f32) -> i32 {
     }
 }
 
-/// SIMD128 layout morph step: lerps `cur_pos` toward selected layout (`0=RADIAL`, `1=LAYERS`, `2=DEBT`)
+/// SIMD128 layout morph step: lerps `cur_pos` toward selected layout (`0=RADIAL`, `1=LAYERS`, `2=DEBT`, `3=PILLARS`, `4=SCALE`)
 /// 4 floats per instruction. Snaps to exact target when delta < 2e-4 and returns `1` if still moving, `0` if settled.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn step_layout(layout_mode: u32, lerp_k: f32) -> u32 {
@@ -1065,6 +1400,8 @@ pub unsafe extern "C" fn step_layout(layout_mode: u32, lerp_k: f32) -> u32 {
         let target = match layout_mode {
             1 => G.layers_xy_ptr as *const f32,
             2 => G.debt_xy_ptr as *const f32,
+            3 => G.pillars_xy_ptr as *const f32,
+            4 => G.scale_xy_ptr as *const f32,
             _ => G.radial_xy_ptr as *const f32,
         };
         if cur.is_null() || target.is_null() {
@@ -1104,7 +1441,13 @@ pub unsafe extern "C" fn step_layout(layout_mode: u32, lerp_k: f32) -> u32 {
 
 // Zero-copy pointer accessors for JS / WebGPU TypedArray views
 #[unsafe(no_mangle)] pub extern "C" fn summary_ptr() -> u32 { core::ptr::addr_of!(SUMMARY_BUF) as u32 }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn radii_ptr() -> u32 { unsafe { G.radii_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn age_days_ptr() -> u32 { unsafe { G.age_days_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn loc_ptr() -> u32 { unsafe { G.loc_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn decls_ptr() -> u32 { unsafe { G.decls_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn pillar_mask_ptr() -> u32 { unsafe { G.pillar_mask_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn sub_sector_ptr() -> u32 { unsafe { G.sub_sector_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn sub_bounds_ptr() -> u32 { unsafe { G.sub_bounds_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn area_lane_ptr() -> u32 { unsafe { G.area_lane_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn lane_bounds_ptr() -> u32 { unsafe { G.lane_bounds_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn layer_depth_ptr() -> u32 { unsafe { G.layer_depth_ptr as u32 } }
@@ -1116,5 +1459,7 @@ pub unsafe extern "C" fn step_layout(layout_mode: u32, lerp_k: f32) -> u32 {
 #[unsafe(no_mangle)] pub unsafe extern "C" fn radial_xy_ptr() -> u32 { unsafe { G.radial_xy_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn layers_xy_ptr() -> u32 { unsafe { G.layers_xy_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn debt_xy_ptr() -> u32 { unsafe { G.debt_xy_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn pillars_xy_ptr() -> u32 { unsafe { G.pillars_xy_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn scale_xy_ptr() -> u32 { unsafe { G.scale_xy_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn cur_pos_ptr() -> u32 { unsafe { G.cur_pos_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn cone_tag_ptr() -> u32 { unsafe { G.cone_tag_ptr as u32 } }

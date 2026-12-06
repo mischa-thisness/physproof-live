@@ -74,6 +74,23 @@ const siliconTheoryMap = new Map();
 let socManifestPromise = null;
 
 const PRESET_HEADERS = {
+  wide: [
+    { label: 'MODULE', sort: 0, tip: 'Lean 4 module path (click row for full dossier)' },
+    { label: 'LOC', sort: 1, num: true, tip: 'Non-empty lines of Lean code' },
+    { label: 'THM/D', sort: 8, num: true, tip: 'Theorems+lemmas / total declarations' },
+    { label: 'THM%', sort: 9, num: true, tip: 'Share of declarations that are theorems or lemmas' },
+    { label: 'DEPTH', sort: 7, num: true, tip: 'Topological proof depth from leaf modules' },
+    { label: 'IN/OUT', sort: 3, num: true, tip: 'Imported-by count / direct import count' },
+    { label: 'BLAST', sort: 6, num: true, tip: '100% pure, ~Nh hops from upstream debt, or ↓N downstream blast radius' },
+    { label: 'STATUS', sort: 5, tip: 'Local purity, sorry/axiom count, guard (·G), native_decide (!ND), or Wasm verifier (⚡)' },
+    { label: 'TRUST', sort: 5, cls: 'c-w', tip: 'Trust surface: WASM⚡, GUARD (assert_pure_kernel), STD, !ND, !UNSAFE' },
+    { label: 'SCOPE', sort: 11, cls: 'c-w', tip: 'Honest HeadlineScopeLedger grade (CLAUSES, COND, TOY, etc.)' },
+    { label: 'CHURN', sort: 10, num: true, cls: 'c-w', tip: 'Git commit count touching this module' },
+    { label: 'FLAGS', sort: 11, cls: 'c-w', tip: 'Permanent PP-XXXX pillar, Scoped ledger entry, or Formalization GAP' },
+    { label: 'AGE', sort: 4, num: true, cls: 'c-w', tip: 'Days since last Git commit touching this module' },
+    { label: 'LIVE', sort: 13, num: true, cls: 'c-w', tip: 'Live trace touches or latest Google Colab build duration' },
+    { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm', tip: '1-line /-! module docstring' },
+  ],
   core: [
     { label: 'MODULE', sort: 0, tip: 'Lean 4 module path (click row for full dossier)' },
     { label: 'LOC', sort: 1, num: true, tip: 'Non-empty lines of Lean code' },
@@ -278,7 +295,13 @@ let reqFlags = 0;
 let forbidFlags = 0;
 let scopeFilter = -1;
 let liveOnlyFilter = false;
-let colPreset = 'core'; // 'core' | 'audit' | 'live'
+let colPreset = 'core'; // effective preset: 'wide' | 'core' | 'audit' | 'live'
+let userColPreset = 'core'; // narrow/cramped viewport preset: 'core' | 'audit' | 'live'
+let wideAuto = false;
+let forceLiveProfiler = false;
+const WIDE_INDEX_MIN_PX = 1480;
+let searchLatencyHist = [];
+let coldBootMsLast = 0;
 let sortMode = 0;
 let sortDir = 0; // 0 = default (desc / A-Z), 1 = reversed (asc / Z-A)
 let openDossierId = -1;
@@ -372,14 +395,18 @@ function fmtAge(days) {
   return `${Math.floor(days / 365)}y`;
 }
 
-const LOCAL_TZ_SHORT = (() => {
-  try {
-    const parts = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(new Date());
-    return parts.find((p) => p.type === 'timeZoneName')?.value || 'LOCAL';
-  } catch (_) {
-    return 'LOCAL';
+let LOCAL_TZ_SHORT = '';
+function getLocalTzShort() {
+  if (!LOCAL_TZ_SHORT) {
+    try {
+      const parts = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(new Date());
+      LOCAL_TZ_SHORT = parts.find((p) => p.type === 'timeZoneName')?.value || 'LOCAL';
+    } catch (_) {
+      LOCAL_TZ_SHORT = 'LOCAL';
+    }
   }
-})();
+  return LOCAL_TZ_SHORT;
+}
 
 function pad2(n) {
   return String(n).padStart(2, '0');
@@ -404,7 +431,7 @@ function fmtLocalYmdHm(ts) {
 
 function fmtFullLocalUtc(ts) {
   const d = new Date(ts);
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${fmtClock(ts)} ${LOCAL_TZ_SHORT} (UTC ${d.toISOString()})`;
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${fmtClock(ts)} ${getLocalTzShort()} (UTC ${d.toISOString()})`;
 }
 
 function fmtAgo(ts) {
@@ -464,6 +491,23 @@ function hydrateTagsManifest(doc) {
     formalizationMeta = doc.formalization;
   }
   return true;
+}
+
+let proofsManifestPromise = null;
+function ensureProofsManifestLoaded() {
+  if (!proofsManifestPromise) {
+    proofsManifestPromise = fetch('/proofs.json')
+      .then((r) => (r.ok ? r : fetch('/data/proofs.json')))
+      .then((r) => (r.ok ? r.json() : null))
+      .then((mf) => {
+        if (Array.isArray(mf?.proofs)) {
+          proofMap = new Map(mf.proofs.map((p) => [p.module, p]));
+        }
+        return mf;
+      })
+      .catch(() => null);
+  }
+  return proofsManifestPromise;
 }
 
 function ensureTagsManifestLoaded() {
@@ -605,12 +649,24 @@ function initPool() {
     s6.className = 'c-stat c-s6';
     const s7 = document.createElement('span');
     s7.className = 'c-num c-s7 hide-md';
+    const s8 = document.createElement('span');
+    s8.className = 'c-stat c-w c-s8';
+    const s9 = document.createElement('span');
+    s9.className = 'c-stat c-w c-s9';
+    const s10 = document.createElement('span');
+    s10.className = 'c-num c-w c-s10';
+    const s11 = document.createElement('span');
+    s11.className = 'c-stat c-w c-s11';
+    const s12 = document.createElement('span');
+    s12.className = 'c-num c-w c-s12';
+    const s13 = document.createElement('span');
+    s13.className = 'c-num c-w c-s13';
     const sDesc = document.createElement('span');
     sDesc.className = 'c-desc';
     const sMobMeta = document.createElement('span');
     sMobMeta.className = 'c-mob-meta';
 
-    rowEl.append(sMod, s1, s2, s3, s4, s5, s6, s7, sDesc, sMobMeta);
+    rowEl.append(sMod, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, sDesc, sMobMeta);
     const slot = {
       el: rowEl,
       sLdot,
@@ -627,6 +683,12 @@ function initPool() {
       s5,
       s6,
       s7,
+      s8,
+      s9,
+      s10,
+      s11,
+      s12,
+      s13,
       sDesc,
       sMobMeta,
       boundIdx: -2,
@@ -703,7 +765,50 @@ function bindRowSlot(slot, modId) {
   slot.btnVer.hidden = !pr;
 
   const isCompact = isCompactViewport();
-  if (colPreset === 'audit' && !isCompact) {
+  if (colPreset === 'wide' && !isCompact) {
+    const bw = builtWallByMod.get(m.path);
+    const wallMs = cb?.elapsed_ms > 0 ? cb.elapsed_ms : bw?.ms || 0;
+    slot.s1.textContent = m.locStr;
+    slot.s1.className = 'c-num c-s1';
+    slot.s2.textContent = m.thmDeclStr;
+    slot.s2.className = 'c-num c-s2';
+    slot.s3.textContent = m.thmPctStr;
+    slot.s3.className = 'c-num c-s3';
+    slot.s4.textContent = m.depthStr;
+    slot.s4.className = 'c-num c-s4';
+    slot.s5.textContent = m.impStr;
+    slot.s5.className = 'c-num c-s5';
+    slot.s6.textContent = m.blastStr;
+    slot.s6.className = `c-blast c-s6 ${m.blastClass}`;
+    slot.s7.textContent = pr ? `${m.status} ⚡` : m.statusRich;
+    slot.s7.className = `c-stat c-s7 ${m.statClass}`;
+    slot.s8.textContent = pr ? 'WASM⚡' : m.trustStr;
+    slot.s8.className = `c-stat c-w c-s8 ${pr ? 'c-pure' : m.trustClass}`;
+    slot.s9.textContent = m.scopeStr;
+    slot.s9.className = `c-stat c-w c-s9 ${m.scopeClass}`;
+    slot.s10.textContent = m.churnStr;
+    slot.s10.className = 'c-num c-w c-s10';
+    slot.s11.textContent = m.auditFlagsStr;
+    slot.s11.className = `c-stat c-w c-s11 ${m.auditFlagsClass}`;
+    slot.s12.textContent = m.ageStr;
+    slot.s12.className = 'c-num c-w c-s12';
+    if (cb?.status === 'failed') {
+      slot.s13.textContent = 'FAIL';
+      slot.s13.className = 'c-num c-w c-s13 c-ax';
+    } else if (wallMs > 0 && traces?.length) {
+      slot.s13.textContent = `●${traces.length} ${fmtMsCompact(wallMs)}`;
+      slot.s13.className = 'c-num c-w c-s13 c-live';
+    } else if (wallMs > 0) {
+      slot.s13.textContent = `✓ ${fmtMsCompact(wallMs)}`;
+      slot.s13.className = 'c-num c-w c-s13 c-pure';
+    } else if (traces?.length) {
+      slot.s13.textContent = `● ${traces.length}`;
+      slot.s13.className = 'c-num c-w c-s13 c-live';
+    } else {
+      slot.s13.textContent = '—';
+      slot.s13.className = 'c-num c-w c-s13';
+    }
+  } else if (colPreset === 'audit' && !isCompact) {
     slot.s1.textContent = m.thmPctStr;
     slot.s1.className = 'c-num c-s1';
     slot.s2.textContent = m.depthStr;
@@ -784,6 +889,7 @@ function bindRowSlot(slot, modId) {
 }
 
 function renderPool(force = false) {
+  if (!pool.length) return;
   if (lastSpacerCount !== activeCount) {
     spacerEl.style.height = `${activeCount * rowHeight}px`;
     lastSpacerCount = activeCount;
@@ -902,9 +1008,17 @@ function updateColumnHeaders() {
       ? PRESET_HEADERS.liveProfiled
       : PRESET_HEADERS[colPreset] || PRESET_HEADERS.core;
   const spans = tblHdrEl.querySelectorAll('span');
-  for (let i = 0; i < spec.length && i < spans.length; i++) {
-    const c = spec[i];
+  const isWide = colPreset === 'wide';
+  // In 9-col presets, spans 0..7 map to spec[0..7], spans 8..13 are .c-w (hidden by CSS), span 14 maps to DESCRIPTION (spec[8]).
+  for (let i = 0; i < spans.length; i++) {
     const sp = spans[i];
+    if (!isWide && i >= 8 && i <= 13) {
+      sp.className = 'c-w';
+      continue;
+    }
+    const specIdx = isWide ? i : (i === 14 ? 8 : i);
+    const c = spec[specIdx];
+    if (!c) continue;
     const isSorted = c.sort >= 0 && c.sort === sortMode && (sortMode !== 0 || sortDir !== 0);
     const arrow = isSorted ? (sortDir === 1 ? ' ▲' : ' ▼') : '';
     sp.textContent = `${c.label}${arrow}`;
@@ -913,7 +1027,7 @@ function updateColumnHeaders() {
     const classes = [];
     if (c.sort >= 0) classes.push('th-sort');
     if (c.num) classes.push('num');
-    if (c.cls) classes.push('cls' in c ? c.cls : '');
+    if (c.cls) classes.push(c.cls);
     if (isSorted) classes.push('is-sorted');
     sp.className = classes.join(' ');
   }
@@ -952,13 +1066,65 @@ function syncFilterUi() {
   }
 }
 
-function setColPreset(name, autoSortLive = false) {
-  if (!PRESET_HEADERS[name]) return;
-  colPreset = name;
-  indexPaneEl.dataset.preset = name;
+function computeEffectiveColPreset() {
+  if (wideAuto && !isCompactViewport() && !(forceLiveProfiler && hasProfiledColabData())) {
+    return 'wide';
+  }
+  return userColPreset;
+}
+
+function syncResponsiveIndexPreset(forceRender = false) {
+  const paneW = indexPaneEl && !indexPaneEl.hidden ? indexPaneEl.clientWidth : window.innerWidth;
+  const nextWide = !isCompactViewport() && paneW >= WIDE_INDEX_MIN_PX;
+  const prevPreset = colPreset;
+  wideAuto = nextWide;
+  if (!nextWide) forceLiveProfiler = false;
+  colPreset = computeEffectiveColPreset();
+  indexPaneEl.dataset.preset = colPreset;
+  if (controlsEl) {
+    controlsEl.classList.toggle('is-wide-cols', colPreset === 'wide');
+  }
   if (colPresetGroupEl) {
     for (const b of colPresetGroupEl.querySelectorAll('.fbtn')) {
-      b.classList.toggle('active', b.dataset.preset === name);
+      b.classList.toggle('active', b.dataset.preset === (colPreset === 'wide' ? '' : colPreset));
+    }
+  }
+  if (forceRender || prevPreset !== colPreset) {
+    updateColumnHeaders();
+    renderPool(true);
+  }
+}
+
+function setColPreset(name, autoSortLive = false) {
+  if (!PRESET_HEADERS[name] || name === 'wide') return;
+  if (wideAuto && !isCompactViewport()) {
+    if (name === 'live') {
+      if (hasProfiledColabData()) {
+        forceLiveProfiler = !forceLiveProfiler;
+        userColPreset = forceLiveProfiler ? 'live' : 'core';
+      } else {
+        forceLiveProfiler = false;
+        // All LIVE columns are already visible in wide mode — jump straight to Live Active sort
+        sortMode = 13;
+        sortDir = 0;
+        if (sortSelect) sortSelect.value = '13';
+      }
+    } else {
+      forceLiveProfiler = false;
+      userColPreset = name;
+    }
+  } else {
+    forceLiveProfiler = false;
+    userColPreset = name;
+  }
+  colPreset = computeEffectiveColPreset();
+  indexPaneEl.dataset.preset = colPreset;
+  if (controlsEl) {
+    controlsEl.classList.toggle('is-wide-cols', colPreset === 'wide');
+  }
+  if (colPresetGroupEl) {
+    for (const b of colPresetGroupEl.querySelectorAll('.fbtn')) {
+      b.classList.toggle('active', b.dataset.preset === (colPreset === 'wide' ? '' : colPreset));
     }
   }
   if (autoSortLive && name === 'live' && sortMode === 0) {
@@ -1098,6 +1264,7 @@ function runSearch(resetScroll = true) {
   }
   matchCountEl.textContent = `${activeCount}/${rows.length}`;
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
+  recordEngineLatencySample(dtUs);
   updateColumnHeaders();
   renderPool(true);
   return dtUs;
@@ -1452,6 +1619,297 @@ function setCursor(nextPos, ensureVisible = true) {
     else if (bottom > vpBottom) viewportEl.scrollTop = bottom - viewportEl.clientHeight;
   }
   renderPool(false);
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs = {}) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+  return n;
+}
+
+function mountHudViz(containerId, svgNode, captionText) {
+  const box = el(containerId);
+  if (!box) return;
+  const cap = document.createElement('span');
+  cap.className = 'hud-viz-cap';
+  cap.textContent = captionText;
+  box.replaceChildren(svgNode, cap);
+}
+
+function recordEngineLatencySample(dtUs) {
+  const v = Math.max(10, Math.min(2000, Math.round(dtUs || 40)));
+  searchLatencyHist.push(v);
+  if (searchLatencyHist.length > 24) searchLatencyHist.shift();
+  renderEngineHudViz();
+}
+
+function renderEngineHudViz() {
+  const box = el('hud-viz-engine');
+  if (!box) return;
+  const samples = searchLatencyHist.length ? searchLatencyHist : [45];
+  const W = 96;
+  const H = 23;
+  const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+  svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+  const maxV = Math.max(120, ...samples);
+  if (samples.length === 1) {
+    const bw = 6;
+    const h = Math.max(3, Math.round((samples[0] / maxV) * (H - 4)));
+    svg.appendChild(svgEl('rect', { x: W - bw - 2, y: H - 1 - h, width: bw, height: h, class: 'hsvg-bar-live' }));
+  } else {
+    const pts = [];
+    const n = samples.length;
+    for (let i = 0; i < n; i++) {
+      const x = +(2 + ((W - 4) * i) / (n - 1)).toFixed(1);
+      const y = +(H - 2 - ((H - 5) * samples[i]) / maxV).toFixed(1);
+      pts.push([x, y]);
+    }
+    const lineD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
+    const areaD = `${lineD} L${pts[n - 1][0]} ${H - 1} L${pts[0][0]} ${H - 1} Z`;
+    svg.appendChild(svgEl('path', { d: areaD, class: 'hsvg-area-live' }));
+    svg.appendChild(svgEl('path', { d: lineD, class: 'hsvg-line-live' }));
+    const last = pts[n - 1];
+    svg.appendChild(svgEl('circle', { cx: last[0], cy: last[1], r: 2, class: 'hsvg-dot-live' }));
+  }
+  const bootTxt = coldBootMsLast > 0 ? `boot ${coldBootMsLast.toFixed(0)}ms` : '1-RTT boot';
+  mountHudViz('hud-viz-engine', svg, `${bootTxt} · 8 wasm cores`);
+}
+
+function renderHudMicroViz(allRows) {
+  if (!allRows || !allRows.length) return;
+  const W = 96;
+  const H = 23;
+  const proj = [];
+  let maxAge = 1;
+  let totalRev = 0;
+  let recent14 = 0;
+  let permGaps = 0;
+  let guarded = 0;
+  let ndCnt = 0;
+  let axUnsafe = 0;
+  let stdOnly = 0;
+  let maxDepth = 1;
+  const locs = [];
+  const depths = [];
+  const debtHops = new Uint32Array(10); // 0=root, 1..8, 9=9+
+  const hopList = [];
+  const areaPure = new Map(); // areaId -> { total, pure }
+
+  for (let i = 0; i < allRows.length; i++) {
+    const r = allRows[i];
+    if (!r || r.vendored) continue;
+    proj.push(r);
+    const age = r.age || 0;
+    if (age > maxAge) maxAge = age;
+    if (age <= 14) recent14++;
+    totalRev += r.commits || 1;
+    if (r.flags & FLAG_PERM_GAP) permGaps++;
+    if (r.flags & (FLAG_AXIOM | FLAG_UNSAFE)) axUnsafe++;
+    else if (r.flags & FLAG_ND) ndCnt++;
+    else if (r.flags & FLAG_GUARDED) guarded++;
+    else stdOnly++;
+    if (r.depth > maxDepth) maxDepth = r.depth;
+    locs.push(r.loc || 0);
+    depths.push(r.depth || 0);
+    if ((r.flags & (FLAG_SORRY | FLAG_AXIOM)) !== 0) {
+      debtHops[0]++;
+    } else if ((r.flags & FLAG_TRANS_TAINT) !== 0 && r.debtHop < 15) {
+      debtHops[Math.min(9, r.debtHop)]++;
+      hopList.push(r.debtHop);
+    }
+    const aStat = areaPure.get(r.areaId) || { total: 0, pure: 0 };
+    aStat.total++;
+    if (r.flags & FLAG_TRANS_PURE) aStat.pure++;
+    areaPure.set(r.areaId, aStat);
+  }
+  const nProj = Math.max(1, proj.length);
+  locs.sort((a, b) => a - b);
+  depths.sort((a, b) => a - b);
+  hopList.sort((a, b) => a - b);
+  const medLoc = locs[locs.length >> 1] || 0;
+  const medDepth = depths[depths.length >> 1] || 0;
+  const p90Depth = depths[Math.min(depths.length - 1, Math.floor(depths.length * 0.9))] || 0;
+  const medHop = hopList.length ? hopList[hopList.length >> 1] : 0;
+
+  // 1. MODULES — 16-bin Change-Over-Time Activity Sparkline (oldest -> today)
+  {
+    const B = 16;
+    const bins = new Float64Array(B);
+    const span = Math.max(14, maxAge);
+    for (const r of proj) {
+      const age = Math.min(span, r.age || 0);
+      const b = Math.min(B - 1, Math.floor(((span - age) / span) * (B - 1)));
+      bins[b] += 1 + Math.log2(1 + (r.commits || 1)) * 0.4;
+    }
+    const maxB = Math.max(1, ...bins);
+    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+    const pts = [];
+    for (let i = 0; i < B; i++) {
+      const x = +(1 + ((W - 2) * i) / (B - 1)).toFixed(1);
+      const y = +(H - 2 - ((H - 4) * Math.sqrt(bins[i] / maxB))).toFixed(1);
+      pts.push([x, y]);
+    }
+    const lineD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
+    const areaD = `${lineD} L${W - 1} ${H - 1} L1 ${H - 1} Z`;
+    svg.appendChild(svgEl('path', { d: areaD, class: 'hsvg-area-live' }));
+    svg.appendChild(svgEl('path', { d: lineD, class: 'hsvg-line-live' }));
+    svg.appendChild(svgEl('circle', { cx: pts[B - 1][0], cy: pts[B - 1][1], r: 1.8, class: 'hsvg-dot-live' }));
+    mountHudViz('hud-viz-mods', svg, `${recent14} ≤14d · ${fmtCompactNum(totalRev)} rev`);
+  }
+
+  // 2. KERNEL PURITY — Top-10 Project Areas Transitive Purity Stacked Bars
+  {
+    const topAreas = [...areaPure.entries()]
+      .sort((a, b) => b[1].total - a[1].total)
+      .slice(0, 10);
+    let fullPureAreas = 0;
+    for (const [, st] of areaPure.entries()) {
+      if (st.total > 0 && st.pure === st.total) fullPureAreas++;
+    }
+    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+    const slotW = W / Math.max(1, topAreas.length);
+    const bw = Math.max(4, slotW - 2.4);
+    for (let i = 0; i < topAreas.length; i++) {
+      const st = topAreas[i][1];
+      const frac = st.total > 0 ? st.pure / st.total : 0;
+      const x = +(i * slotW + 1.2).toFixed(1);
+      const fullH = H - 3;
+      const pureH = Math.max(1, Math.round(fullH * frac));
+      const taintH = Math.max(0, fullH - pureH);
+      if (taintH > 0) {
+        svg.appendChild(svgEl('rect', { x, y: 1, width: bw.toFixed(1), height: taintH, class: 'hsvg-bar-sorry-dim' }));
+      }
+      svg.appendChild(svgEl('rect', { x, y: 1 + taintH, width: bw.toFixed(1), height: pureH, class: 'hsvg-bar-pure' }));
+    }
+    mountHudViz('hud-viz-pure', svg, `${fullPureAreas}/${areaPure.size} areas 100%⊤`);
+  }
+
+  // 3. SORRY & BLAST — Debt-Hop Propagation Histogram (hop 0 roots -> hop 9+)
+  {
+    const maxH = Math.max(1, ...debtHops);
+    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+    const slotW = W / debtHops.length;
+    const bw = Math.max(4, slotW - 2);
+    for (let i = 0; i < debtHops.length; i++) {
+      const v = debtHops[i];
+      if (!v) continue;
+      const bh = Math.max(2, Math.round((H - 3) * Math.sqrt(v / maxH)));
+      const x = +(i * slotW + 1).toFixed(1);
+      svg.appendChild(svgEl('rect', {
+        x,
+        y: H - 1 - bh,
+        width: bw.toFixed(1),
+        height: bh,
+        class: i === 0 ? 'hsvg-bar-sorry' : 'hsvg-bar-sorry-dim',
+      }));
+    }
+    mountHudViz('hud-viz-sorry', svg, `${permGaps} perm · med ~${medHop}h`);
+  }
+
+  // 4. AXIOMS & TRUST — Trust Surface Spectrum (GUARD / STD / !ND / AX + Wasm count)
+  {
+    const wasmCnt = proofMap?.size || 0;
+    const guardPct = Math.round((100 * guarded) / nProj);
+    const segs = [
+      [guarded, 'hsvg-bar-pure'],
+      [stdOnly, 'hsvg-bar-muted'],
+      [ndCnt, 'hsvg-bar-sorry'],
+      [axUnsafe, 'hsvg-bar-ax'],
+    ];
+    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    // Top proportional trust ribbon + 4 log-scaled comparison bars below
+    let cx = 0;
+    for (const [val, cls] of segs) {
+      if (!val) continue;
+      const sw = Math.max(2, (W * val) / nProj);
+      svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 5, class: cls }));
+      cx += sw;
+    }
+    const barSpecs = [
+      [guarded, 'hsvg-bar-pure'],
+      [stdOnly, 'hsvg-bar'],
+      [wasmCnt, 'hsvg-bar-live'],
+      [ndCnt + axUnsafe, 'hsvg-bar-ax'],
+    ];
+    const maxLog = Math.log2(nProj + 1);
+    const slotW = W / barSpecs.length;
+    for (let i = 0; i < barSpecs.length; i++) {
+      const [val, cls] = barSpecs[i];
+      const bh = val > 0 ? Math.max(2, Math.round(((H - 9) * Math.log2(val + 1)) / maxLog)) : 1;
+      svg.appendChild(svgEl('rect', {
+        x: (i * slotW + 2).toFixed(1),
+        y: H - 1 - bh,
+        width: (slotW - 4).toFixed(1),
+        height: bh,
+        class: cls,
+      }));
+    }
+    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+    mountHudViz('hud-viz-axioms', svg, `${guardPct}% guard${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
+  }
+
+  // 5. THEOREMS & LOC — 14-bin Log2 LOC Distribution Histogram
+  {
+    const B = 14;
+    const bins = new Uint32Array(B);
+    for (const loc of locs) {
+      const lv = Math.log2(Math.max(8, loc)); // ~3 .. ~13
+      const idx = Math.max(0, Math.min(B - 1, Math.floor(((lv - 3) / 10) * B)));
+      bins[idx]++;
+    }
+    const maxB = Math.max(1, ...bins);
+    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+    const slotW = W / B;
+    const bw = Math.max(3, slotW - 1.6);
+    for (let i = 0; i < B; i++) {
+      if (!bins[i]) continue;
+      const bh = Math.max(2, Math.round(((H - 3) * bins[i]) / maxB));
+      svg.appendChild(svgEl('rect', {
+        x: (i * slotW + 0.8).toFixed(1),
+        y: H - 1 - bh,
+        width: bw.toFixed(1),
+        height: bh,
+        class: i >= 9 ? 'hsvg-bar-live' : 'hsvg-bar',
+      }));
+    }
+    const thmPct = meta?.stats?.total_decls ? Math.round((100 * (meta.stats.total_theorems || 0)) / meta.stats.total_decls) : 0;
+    mountHudViz('hud-viz-decls', svg, `${thmPct}% thm · med ${medLoc} LOC`);
+  }
+
+  // 6. DEPTH & PILLARS — 16-bin Topological Proof Depth Pyramid (L0 -> L66)
+  {
+    const B = 16;
+    const bins = new Uint32Array(B);
+    const dSpan = Math.max(1, maxDepth);
+    for (const d of depths) {
+      const idx = Math.min(B - 1, Math.floor((d / dSpan) * (B - 1)));
+      bins[idx]++;
+    }
+    const maxB = Math.max(1, ...bins);
+    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+    const slotW = W / B;
+    const bw = Math.max(3, slotW - 1.4);
+    for (let i = 0; i < B; i++) {
+      if (!bins[i]) continue;
+      const bh = Math.max(2, Math.round((H - 3) * Math.sqrt(bins[i] / maxB)));
+      svg.appendChild(svgEl('rect', {
+        x: (i * slotW + 0.7).toFixed(1),
+        y: H - 1 - bh,
+        width: bw.toFixed(1),
+        height: bh,
+        class: 'hsvg-bar-pillar',
+      }));
+    }
+    mountHudViz('hud-viz-pillars', svg, `med L${medDepth} · p90 L${p90Depth}`);
+  }
+
+  renderEngineHudViz();
 }
 
 function populateHeader(edgeInfo) {
@@ -1941,6 +2399,10 @@ const FRESH_GLOW_MS = 2600;
 const mainTraceFreshAt = new Map();
 
 function applyFreshGlow(node, freshMap, key, cls = 'ev-fresh') {
+  if (node._freshOnEnd) {
+    node.removeEventListener('animationend', node._freshOnEnd);
+    node._freshOnEnd = null;
+  }
   if (!freshMap || key == null) return false;
   const bornAt = freshMap.get(key);
   if (bornAt === undefined) return false;
@@ -1954,8 +2416,10 @@ function applyFreshGlow(node, freshMap, key, cls = 'ev-fresh') {
         node.style.removeProperty('--fresh-delay');
         freshMap.delete(key);
         node.removeEventListener('animationend', onEnd);
+        if (node._freshOnEnd === onEnd) node._freshOnEnd = null;
       }
     };
+    node._freshOnEnd = onEnd;
     node.addEventListener('animationend', onEnd);
     return true;
   }
@@ -2020,6 +2484,7 @@ function createLiveRoomChannel(room, opts) {
     storeReady: false,
     hydrating: false,
     hydratedAll: false,
+    hydrateAbort: null,
     fallbackEvents: [],
     fallbackSeqSet: new Set(),
     matchedIndices: [],
@@ -2031,6 +2496,10 @@ function createLiveRoomChannel(room, opts) {
     offsets: [0],
     totalHeight: 0,
     query: '',
+    renderVer: 0,
+    lastWinFirst: -1,
+    lastWinLast: -1,
+    lastWinVer: -1,
   };
 
   // Virtualized DOM container (newest at top, pushing older entries downward; mounts visible window at 240Hz)
@@ -2052,11 +2521,18 @@ function createLiveRoomChannel(room, opts) {
     const text = ev?.text || '';
     const w = Math.max(240, (opts.feedEl.clientWidth || 380) - 34);
     const cpl = Math.max(28, Math.floor(w / 7.2));
+    // Zero-allocation newline scan (avoids creating millions of split('\n') arrays across 94k+ events)
     let lines = 0;
-    const parts = text.split('\n');
-    for (let i = 0; i < parts.length; i++) {
-      lines += Math.max(1, Math.ceil(parts[i].length / cpl));
+    let lineLen = 0;
+    for (let i = 0; i < text.length; i++) {
+      if (text.charCodeAt(i) === 10) {
+        lines += Math.max(1, Math.ceil(lineLen / cpl));
+        lineLen = 0;
+      } else {
+        lineLen++;
+      }
     }
+    lines += Math.max(1, Math.ceil(lineLen / cpl));
     return Math.min(2400, 36 + lines * 18);
   }
 
@@ -2072,6 +2548,8 @@ function createLiveRoomChannel(room, opts) {
       opts.historyEl.textContent = `${fmtNum(matched)}/${fmtNum(loaded)} shown · ${liveViewMode.toUpperCase()} (${rangeTxt})`;
     } else if (ch.hydrating && loaded < serverTotal) {
       opts.historyEl.textContent = `SYNCING ${fmtNum(loaded)}/${fmtNum(serverTotal)} (${rangeTxt})…`;
+    } else if (!ch.hydratedAll && loaded < serverTotal) {
+      opts.historyEl.textContent = `${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded (${rangeTxt}) · scroll or search for #1`;
     } else if (liveViewMode === 'signal' && ch.foldedCount > 0) {
       opts.historyEl.textContent = `ALL ${fmtNum(loaded)} (${fmtNum(ch.signalCount)} signal · ${fmtNum(ch.foldedCount)} folded)`;
     } else {
@@ -2220,6 +2698,7 @@ function createLiveRoomChannel(room, opts) {
     ch.displayItems = items;
     ch.signalCount = signalCount;
     ch.foldedCount = foldedCount;
+    ch.renderVer++;
 
     const n = items.length;
     ch.heights = new Float32Array(n);
@@ -2254,7 +2733,7 @@ function createLiveRoomChannel(room, opts) {
     }
 
     updateHistoryFooter();
-    renderVisibleWindow();
+    if (!livePaneEl.hidden) renderVisibleWindow(true);
   }
 
   function findFirstVisible(scrollTop) {
@@ -2269,12 +2748,16 @@ function createLiveRoomChannel(room, opts) {
     return lo;
   }
 
-  function renderVisibleWindow() {
+  function renderVisibleWindow(force = false) {
     ch.renderScheduled = false;
+    if (livePaneEl.hidden) return;
     const n = ch.displayItems.length;
     if (n === 0) {
       vWin.style.transform = 'translate3d(0,0,0)';
       vWin.replaceChildren();
+      ch.lastWinFirst = -1;
+      ch.lastWinLast = -1;
+      ch.lastWinVer = ch.renderVer;
       return;
     }
     const vpH = opts.feedEl.clientHeight || 500;
@@ -2284,6 +2767,14 @@ function createLiveRoomChannel(room, opts) {
     const endY = sTop + vpH;
     while (last < n && ch.offsets[last] < endY) last++;
     last = Math.min(n, last + 8);
+
+    // Skip DOM rebuild & layout read when scrolled within already-mounted buffer window
+    if (!force && ch.lastWinVer === ch.renderVer && ch.lastWinFirst === first && ch.lastWinLast === last) {
+      return;
+    }
+    ch.lastWinFirst = first;
+    ch.lastWinLast = last;
+    ch.lastWinVer = ch.renderVer;
 
     const frag = document.createDocumentFragment();
     const renderedPairs = [];
@@ -2347,11 +2838,17 @@ function createLiveRoomChannel(room, opts) {
   opts.feedEl.addEventListener(
     'scroll',
     () => {
-      const atTop = opts.feedEl.scrollTop < 48;
+      const sTop = opts.feedEl.scrollTop;
+      const atTop = sTop < 48;
       ch.pinnedTop = atTop;
       if (atTop && ch.unseenLive > 0) {
         ch.unseenLive = 0;
         syncLiveJumpChrome();
+      }
+      // On-demand lossless paging: when scrolling near bottom of loaded history, pull 2 more 1,000-event pages
+      if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected && ch.totalHeight > 0) {
+        const rem = ch.totalHeight - (sTop + (opts.feedEl.clientHeight || 500));
+        if (rem < 900) hydrateFullHistory(2);
       }
       scheduleVisibleRender();
     },
@@ -2430,21 +2927,29 @@ function createLiveRoomChannel(room, opts) {
     }
   }
 
-  // Automatically hydrate ALL historical events back to event #1 with zero truncation!
-  async function hydrateFullHistory() {
+  // Demand-driven lossless hydration back to event #1 (zero truncation; coalesces rebuilds to avoid O(N^2) LoAFs!)
+  async function hydrateFullHistory(maxPages = Infinity) {
     if (ch.hydrating || ch.hydratedAll) return;
     ch.hydrating = true;
+    if (ch.hydrateAbort) {
+      try { ch.hydrateAbort.abort(); } catch (_) {}
+    }
+    ch.hydrateAbort = new AbortController();
+    const { signal } = ch.hydrateAbort;
     updateHistoryFooter();
+    let pagesFetched = 0;
+    let pendingAdded = 0;
+    let pendingBackfillEvs = [];
     try {
       await ensureWasmStore();
-      while (ch.wantConnected) {
+      while (ch.wantConnected && !signal.aborted && pagesFetched < maxPages) {
         const cursor = ch.earliestSeq;
         if (cursor <= 1 || (ch.firstServerSeq > 0 && cursor <= ch.firstServerSeq)) {
           ch.hydratedAll = true;
           break;
         }
         const url = `/?log=live&room=${encodeURIComponent(room)}&before_seq=${cursor}&limit=1000`;
-        const res = await fetch(url);
+        const res = await fetch(url, { signal });
         if (!res.ok) break;
         const page = await res.json();
         if (page.first_seq) ch.firstServerSeq = page.first_seq;
@@ -2455,9 +2960,21 @@ function createLiveRoomChannel(room, opts) {
           break;
         }
         const added = ingestBatch(evs);
+        pagesFetched++;
         if (added > 0) {
-          rebuildIndexAndOffsets('backfill', 0);
-          if (opts.onEvents) opts.onEvents(evs, 'backfill');
+          pendingAdded += added;
+          if (opts.onEvents) pendingBackfillEvs.push(...evs);
+          // Coalesce O(N) UI index rebuilds every 5 pages (5,000 events) instead of every single 1k page
+          if (pagesFetched % 5 === 0) {
+            rebuildIndexAndOffsets('backfill', 0);
+            if (opts.onEvents && pendingBackfillEvs.length) {
+              opts.onEvents(pendingBackfillEvs, 'backfill');
+              pendingBackfillEvs = [];
+            }
+            pendingAdded = 0;
+          } else {
+            updateHistoryFooter();
+          }
         }
         if (!page.has_more_before) {
           ch.hydratedAll = true;
@@ -2465,6 +2982,12 @@ function createLiveRoomChannel(room, opts) {
         }
         // Yield a frame so 240Hz UI stays buttery smooth during multi-thousand event hydration
         await new Promise((r) => requestAnimationFrame(r));
+      }
+      if (pendingAdded > 0) {
+        rebuildIndexAndOffsets('backfill', 0);
+      }
+      if (opts.onEvents && pendingBackfillEvs.length) {
+        opts.onEvents(pendingBackfillEvs, 'backfill');
       }
     } catch (_) {
     } finally {
@@ -2494,16 +3017,33 @@ function createLiveRoomChannel(room, opts) {
     const prevMaxSeq = ch.seq;
     const addedLive = [];
     const addedHello = [];
+    const batch = ch.pendingEvents;
+    ch.pendingEvents = [];
+
     let added = 0;
-    for (const item of ch.pendingEvents) {
-      const ev = item.ev;
-      if (ingestOne(ev)) {
-        added++;
+    if (batch.length > 1 && ch.store) {
+      const rawEvs = [];
+      for (let i = 0; i < batch.length; i++) {
+        const item = batch[i];
+        const ev = item.ev;
+        if (!ev) continue;
+        const seq = Number(ev.seq) || 0;
+        if (seq > 0 && ch.store.hasSeq(seq)) continue;
+        rawEvs.push(ev);
         if (item.source === 'batch') addedLive.push(ev);
         else addedHello.push(ev);
       }
+      if (rawEvs.length) added = ingestBatch(rawEvs);
+    } else {
+      for (const item of batch) {
+        const ev = item.ev;
+        if (ingestOne(ev)) {
+          added++;
+          if (item.source === 'batch') addedLive.push(ev);
+          else addedHello.push(ev);
+        }
+      }
     }
-    ch.pendingEvents = [];
     if (added > 0) {
       const keyFn = (e) => (Number(e?.seq) > 0 ? Number(e.seq) : 'init');
       if (addedLive.length) {
@@ -2547,14 +3087,21 @@ function createLiveRoomChannel(room, opts) {
   function setSearchQuery(q) {
     ch.query = q || '';
     rebuildIndexAndOffsets('search', 0);
+    // Searching full forever history automatically pulls any unhydrated older pages back to #1
+    if (ch.query.trim() && !ch.hydratedAll && ch.wantConnected) {
+      hydrateFullHistory(Infinity);
+    }
   }
 
-  // Jump to earliest historical event (#1 at bottom)
-  function jumpToStart() {
+  // Jump to earliest historical event (#1 at bottom) — hydrates full history if not yet loaded
+  async function jumpToStart() {
     ch.pinnedTop = false;
+    if (!ch.hydratedAll && ch.wantConnected) {
+      await hydrateFullHistory(Infinity);
+    }
     opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
     syncLiveJumpChrome();
-    renderVisibleWindow();
+    renderVisibleWindow(true);
   }
 
   // Jump to live head (newest events at top)
@@ -2563,14 +3110,13 @@ function createLiveRoomChannel(room, opts) {
     ch.unseenLive = 0;
     opts.feedEl.scrollTop = 0;
     syncLiveJumpChrome();
-    renderVisibleWindow();
+    renderVisibleWindow(true);
   }
 
   function connect() {
     ch.wantConnected = true;
     ensureWasmStore();
     if (ch.ws && (ch.ws.readyState === WebSocket.OPEN || ch.ws.readyState === WebSocket.CONNECTING)) {
-      if (!ch.hydratedAll && ch.earliestSeq > 1) hydrateFullHistory();
       return;
     }
     if (ch.reconnectTimer) {
@@ -2596,6 +3142,7 @@ function createLiveRoomChannel(room, opts) {
       try { msg = JSON.parse(ev.data); } catch (_) { return; }
       if (msg.session) updateColumnHeader(msg.session);
       if (msg.build && opts.onBuild) opts.onBuild(msg.build);
+      else if (msg.build_delta && opts.onBuildDelta) opts.onBuildDelta(msg.build_delta);
       if (msg.type === 'hello') {
         if (msg.events?.length) {
           queueEvents(msg.events, 'hello');
@@ -2604,7 +3151,13 @@ function createLiveRoomChannel(room, opts) {
           queueEvents([{ seq: 0, ts: Date.now(), kind: 'status', text: opts.emptyMsg }], 'hello');
         }
         if (msg.has_more_before) {
-          setTimeout(() => hydrateFullHistory(), 40);
+          // Small rooms (<=1,500 total) auto-complete in 1 fetch; massive 94k+ rooms demand-page on scroll/search/↓#1
+          const srvTotal = Number(msg.session?.total_events || ch.totalServerEvents || 0);
+          if (srvTotal > 0 && srvTotal <= 1500) {
+            setTimeout(() => hydrateFullHistory(2), 40);
+          } else {
+            updateHistoryFooter();
+          }
         } else if (msg.events?.length) {
           ch.hydratedAll = true;
           updateHistoryFooter();
@@ -2629,6 +3182,10 @@ function createLiveRoomChannel(room, opts) {
 
   function disconnect(reason = 'closed') {
     ch.wantConnected = false;
+    if (ch.hydrateAbort) {
+      try { ch.hydrateAbort.abort(); } catch (_) {}
+      ch.hydrateAbort = null;
+    }
     if (ch.reconnectTimer) {
       clearTimeout(ch.reconnectTimer);
       ch.reconnectTimer = null;
@@ -2684,8 +3241,11 @@ const mainLiveRoom = createLiveRoomChannel('main', {
     renderBuildTelemetry(b);
     if (graphController?.ingestBuildSnapshot) graphController.ingestBuildSnapshot(b);
   },
+  onBuildDelta: (delta) => applyBuildDelta(delta, false),
   onEvents: (events, kind) => {
     let touchedIndex = false;
+    let needsSort = false;
+    let maxSeq = recentMainTraceEvents.length ? (recentMainTraceEvents[recentMainTraceEvents.length - 1].seq || 0) : 0;
     if (Array.isArray(events)) {
       for (const e of events) {
         if (!e) continue;
@@ -2696,12 +3256,15 @@ const mainLiveRoom = createLiveRoomChannel('main', {
         if (kind === 'batch' && e.seq > 0 && classifyEventFallback(e) < SUB_WARN) {
           mainTraceFreshAt.set(e.seq, performance.now());
         }
+        const sVal = e.seq || 0;
+        if (sVal < maxSeq) needsSort = true;
+        else maxSeq = sVal;
         recentMainTraceEvents.push(e);
         if (!liveTracesByMod.has(e.module)) liveTracesByMod.set(e.module, []);
         liveTracesByMod.get(e.module).push(e);
         touchedIndex = true;
       }
-      if (kind === 'backfill') {
+      if (needsSort && kind === 'backfill') {
         recentMainTraceEvents.sort((a, b) => (a.seq || 0) - (b.seq || 0));
       }
     }
@@ -2723,7 +3286,11 @@ const leanOsLiveRoom = createLiveRoomChannel('lean-os', {
   rateEl: liveRateLeanOsEl,
   historyEl: liveHistoryLeanOsEl,
   emptyMsg: 'Connected to Lean OS RV64GC room (wss://physproof.thisness.us/?ch=live&room=lean-os).',
-  onBuild: (b) => renderCompactRigStrip(b, leanOsRigEls, 'LEAN-OS'),
+  onBuild: (b) => {
+    latestLeanOsBuild = b;
+    if (!livePaneEl.hidden) renderCompactRigStrip(b, leanOsRigEls, 'LEAN-OS');
+  },
+  onBuildDelta: (delta) => applyBuildDelta(delta, true),
   onEvents: (events, kind) => {
     if (kind !== 'batch' || !riscvController?.reloadManifest) return;
     for (const e of events) {
@@ -2782,10 +3349,11 @@ function syncCombinedRate() {
 let colLiveBurstTimer = null;
 function pulseIndexLivePreset() {
   syncIndexLivePresetChrome();
-  if (!colPresetLiveBtn) return;
+  if (!colPresetLiveBtn || currentMode !== 'index') return;
   colPresetLiveBtn.classList.remove('is-live-burst');
-  void colPresetLiveBtn.offsetWidth;
-  colPresetLiveBtn.classList.add('is-live-burst');
+  requestAnimationFrame(() => {
+    colPresetLiveBtn.classList.add('is-live-burst');
+  });
   if (colLiveBurstTimer) clearTimeout(colLiveBurstTimer);
   colLiveBurstTimer = setTimeout(() => {
     colPresetLiveBtn.classList.remove('is-live-burst');
@@ -2807,6 +3375,9 @@ function syncIndexLivePresetChrome() {
     colPresetLiveBtn.title = liveHot
       ? `LIVE activity streaming (${touchedCount} touched modules) — click for live trace & Colab profiler columns`
       : 'Live trace touches and Colab Lean 4 profiler timings';
+  }
+  if (colPresetGroupEl) {
+    colPresetGroupEl.classList.toggle('has-live-pill', liveHot || hasProfiledColabData());
   }
   if (colLiveDotEl) {
     colLiveDotEl.className = liveHot ? 'dot streaming' : touchedCount > 0 ? 'dot online' : 'dot';
@@ -2881,52 +3452,9 @@ function setLiveMode(mode) {
   liveStreamsEl.dataset.mode = mode;
   livePaneEl.classList.toggle('is-parallel', mode === 'parallel');
   if (liveTzPillEl) {
-    liveTzPillEl.textContent = LOCAL_TZ_SHORT;
-    liveTzPillEl.title = `All timestamps synced to your local timezone (${LOCAL_TZ_SHORT}); exact UTC ISO shown on hover`;
-  }
-  const refilterAllLiveRooms = () => {
-    mainLiveRoom.refilter();
-    leanOsLiveRoom.refilter();
-    socLiveRoom.refilter();
-  };
-  if (liveViewModeEl) {
-    liveViewModeEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.fbtn');
-      if (!btn?.dataset.lfMode) return;
-      liveViewMode = btn.dataset.lfMode;
-      for (const b of liveViewModeEl.querySelectorAll('.fbtn')) {
-        b.classList.toggle('active', b.dataset.lfMode === liveViewMode);
-      }
-      refilterAllLiveRooms();
-    });
-  }
-  if (liveCatChipsEl) {
-    liveCatChipsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.lf-chip');
-      if (!btn?.dataset.lfCat) return;
-      const cat = btn.dataset.lfCat;
-      if (liveCatFilters.has(cat)) liveCatFilters.delete(cat);
-      else liveCatFilters.add(cat);
-      btn.setAttribute('aria-pressed', liveCatFilters.has(cat) ? 'true' : 'false');
-      refilterAllLiveRooms();
-    });
-  }
-  const setShortcutsOpen = (open) => {
-    if (!shortcutsPop) return;
-    shortcutsPop.hidden = !open;
-    shortcutsBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
-  };
-  if (shortcutsBtn && shortcutsPop) {
-    shortcutsBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setShortcutsOpen(shortcutsPop.hidden);
-    });
-    shortcutsCloseBtn?.addEventListener('click', () => setShortcutsOpen(false));
-    document.addEventListener('click', (e) => {
-      if (!shortcutsPop.hidden && !e.target.closest('#shortcuts-pop') && !e.target.closest('#shortcuts-btn')) {
-        setShortcutsOpen(false);
-      }
-    });
+    const tz = getLocalTzShort();
+    liveTzPillEl.textContent = tz;
+    liveTzPillEl.title = `All timestamps synced to your local timezone (${tz}); exact UTC ISO shown on hover`;
   }
   if (liveModeGroupEl) {
     for (const b of liveModeGroupEl.querySelectorAll('.fbtn')) {
@@ -3010,9 +3538,69 @@ function drawSparkline(canvas, seriesList, maxVal, isLive = false) {
 let selectedBuildRunId = '';
 let seenBuildRunId = '';
 let buildFetchSeq = 0;
+let latestLeanOsBuild = null;
+let lastBuildRunsSig = '';
 const buildSnapshotsByRunId = new Map();
 const seenBuildModKeys = new Map();
 const buildModFreshAt = new Map();
+
+function applyBuildDelta(delta, isLeanOs = false) {
+  if (!delta || !delta.run_id) return;
+  if (isLeanOs) {
+    if (latestLeanOsBuild && latestLeanOsBuild.run_id === delta.run_id) {
+      latestLeanOsBuild.status = delta.status || latestLeanOsBuild.status;
+      latestLeanOsBuild.updated_at = delta.updated_at || latestLeanOsBuild.updated_at;
+      if (delta.summary) latestLeanOsBuild.summary = { ...(latestLeanOsBuild.summary || {}), ...delta.summary };
+      if (Array.isArray(delta.samples) && delta.samples.length) {
+        if (!Array.isArray(latestLeanOsBuild.samples)) latestLeanOsBuild.samples = [];
+        latestLeanOsBuild.samples.push(...delta.samples);
+      }
+      if (!livePaneEl.hidden) renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'LEAN-OS');
+    }
+    return;
+  }
+  let snap = buildSnapshotsByRunId.get(delta.run_id);
+  if (!snap && latestBuild && latestBuild.run_id === delta.run_id) {
+    snap = latestBuild;
+    if (!Array.isArray(snap.samples)) snap.samples = [];
+    if (!Array.isArray(snap.modules)) snap.modules = [];
+    buildSnapshotsByRunId.set(delta.run_id, snap);
+  }
+  if (!snap) {
+    if (currentMode === 'telemetry' || !livePaneEl.hidden) selectBuildRun(delta.run_id);
+    return;
+  }
+  snap.status = delta.status || snap.status;
+  snap.target = delta.target || snap.target;
+  snap.updated_at = delta.updated_at || snap.updated_at;
+  snap.finished_at = delta.finished_at || snap.finished_at;
+  if (delta.host) snap.host = { ...(snap.host || {}), ...delta.host };
+  if (delta.summary) snap.summary = { ...(snap.summary || {}), ...delta.summary };
+  if (Array.isArray(delta.samples) && delta.samples.length) {
+    if (!Array.isArray(snap.samples)) snap.samples = [];
+    snap.samples.push(...delta.samples);
+  }
+  if (Array.isArray(delta.modules) && delta.modules.length) {
+    if (!Array.isArray(snap.modules)) snap.modules = [];
+    snap.modules.push(...delta.modules);
+  }
+  if (Array.isArray(snap.recent_runs)) {
+    const rr = snap.recent_runs.find((r) => r.run_id === delta.run_id);
+    if (rr) {
+      rr.status = snap.status;
+      rr.updated_at = snap.updated_at;
+      rr.finished_at = snap.finished_at;
+      rr.sample_count = snap.samples?.length || rr.sample_count;
+      rr.module_count = snap.modules?.length || rr.module_count;
+      if (typeof delta.last_cpu_pct === 'number') rr.last_cpu_pct = delta.last_cpu_pct;
+      if (typeof delta.last_ram_used_gb === 'number') rr.last_ram_used_gb = delta.last_ram_used_gb;
+    }
+  }
+  renderBuildTelemetry(snap, false);
+  if (delta.modules?.length && graphController?.ingestBuildSnapshot) {
+    graphController.ingestBuildSnapshot(snap);
+  }
+}
 
 function shortRunId(runId) {
   const s = String(runId || '');
@@ -3218,14 +3806,23 @@ function syncBuildInstanceTabs(build) {
 }
 
 function syncBuildRunSelector(build) {
-  if (!buildRunSelectEl || !build) return;
+  if (!buildRunSelectEl || !build || currentMode !== 'telemetry') return;
   const runs = Array.isArray(build.recent_runs) ? build.recent_runs : [];
   if (!runs.length) {
     buildRunSelectEl.hidden = true;
+    lastBuildRunsSig = '';
     return;
   }
   buildRunSelectEl.hidden = false;
   const curId = selectedBuildRunId || build.run_id;
+  // Skip tearing down all <option> nodes when run list metadata is unchanged (prevents FlatTreeChange style recalcs!)
+  let sig = curId;
+  for (let i = 0; i < runs.length; i++) {
+    const r = runs[i];
+    sig += `|${r.run_id}:${effectiveRunStatus(r)}:${r.sample_count ?? ''}`;
+  }
+  if (sig === lastBuildRunsSig) return;
+  lastBuildRunsSig = sig;
   const frag = document.createDocumentFragment();
   for (const r of runs) {
     const opt = document.createElement('option');
@@ -3446,7 +4043,33 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
     }
   }
   currentRenderedBuild = build;
+  if (Array.isArray(build.modules)) {
+    let modAdded = false;
+    for (const m of build.modules) {
+      if (m?.module) {
+        if (!colabByMod.has(m.module)) modAdded = true;
+        colabByMod.set(m.module, m);
+      }
+    }
+    syncIndexLivePresetChrome();
+    if (colPreset === 'live') updateColumnHeaders();
+    if (currentMode === 'index' && rows.length && (modAdded || colPreset === 'live' || colPreset === 'wide' || liveOnlyFilter || sortMode === 12 || sortMode === 13)) {
+      if (liveOnlyFilter || sortMode === 12 || sortMode === 13) runSearch(false);
+      else renderPool(true);
+    }
+  }
+
+  const telVisible = currentMode === 'telemetry';
+  const liveVisible = !livePaneEl.hidden;
+  // Skip expensive DOM + 4-canvas sparkline rebuilds when neither #telemetry nor #live is visible!
+  if (!telVisible && !liveVisible) return;
+
   syncBuildInstanceTabs(build);
+  if (liveVisible) {
+    renderCompactRigStrip(build, mainRigEls, 'COLAB');
+  }
+  if (!telVisible) return;
+
   syncBuildRunSelector(build);
   const h = build.host || {};
   const sm = build.summary || {};
@@ -3482,9 +4105,15 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
   let peakDiskW = 0;
   let peakNetRx = 0;
   let peakNetTx = 0;
+  let peakIo = 0;
   let totalDiskMb = 0;
   let totalNetMb = 0;
   const ramCap = last?.ram_total_gb || h.ram_total_gb || 51;
+
+  const cpuSeries = samples.length ? new Float64Array(samples.length) : null;
+  const ramSeries = samples.length ? new Float64Array(samples.length) : null;
+  const diskIoSeries = samples.length ? new Float64Array(samples.length) : null;
+  const netIoSeries = samples.length ? new Float64Array(samples.length) : null;
 
   if (samples.length) {
     let sumCpu = 0;
@@ -3492,22 +4121,31 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
     for (let i = 0; i < samples.length; i++) {
       const s = samples[i];
       const dtS = i > 0 && s.ts && samples[i - 1].ts ? Math.min(5, Math.max(0.1, (s.ts - samples[i - 1].ts) / 1000)) : 0.5;
-      sumCpu += s.cpu_pct || 0;
-      if ((s.cpu_pct || 0) > peakCpu) peakCpu = s.cpu_pct || 0;
-      if ((s.cpu_pct || 0) >= 80) satSamples++;
-      sumRam += s.ram_used_gb || 0;
-      if ((s.ram_used_gb || 0) > peakRam) peakRam = s.ram_used_gb || 0;
+      const cpu = s.cpu_pct || 0;
+      const ram = s.ram_used_gb || 0;
+      cpuSeries[i] = cpu;
+      ramSeries[i] = ram;
+      sumCpu += cpu;
+      if (cpu > peakCpu) peakCpu = cpu;
+      if (cpu >= 80) satSamples++;
+      sumRam += ram;
+      if (ram > peakRam) peakRam = ram;
       if ((s.load1 || 0) > peakLoad) peakLoad = s.load1 || 0;
       const dr = s.disk_r_mbs || 0;
       const dw = s.disk_w_mbs || 0;
       const nr = s.net_rx_mbs || 0;
       const nt = s.net_tx_mbs || 0;
+      const dTot = dr + dw;
+      const nTot = nr + nt;
+      diskIoSeries[i] = dTot;
+      netIoSeries[i] = nTot;
+      if (dTot + nTot > peakIo) peakIo = dTot + nTot;
       if (dr > peakDiskR) peakDiskR = dr;
       if (dw > peakDiskW) peakDiskW = dw;
       if (nr > peakNetRx) peakNetRx = nr;
       if (nt > peakNetTx) peakNetTx = nt;
-      totalDiskMb += (dr + dw) * dtS;
-      totalNetMb += (nr + nt) * dtS;
+      totalDiskMb += dTot * dtS;
+      totalNetMb += nTot * dtS;
     }
     avgCpu = sumCpu / samples.length;
     avgRam = sumRam / samples.length;
@@ -3518,9 +4156,6 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
   const modPerMin = derivedElapsedS > 5 && mods.length ? (mods.length / (derivedElapsedS / 60)) : 0;
   const stdAxioms = new Set(['propext', 'Classical.choice', 'Quot.sound']);
   const customAxMods = mods.filter((m) => Array.isArray(m.axioms) && m.axioms.some((a) => !stdAxioms.has(a))).length;
-
-  // 1. Live drawer compact rig strip (PhysProof main room)
-  renderCompactRigStrip(build, mainRigEls, 'COLAB');
 
   // 2. Full TELEMETRY tab panel
   if (buildRunBadgeEl) {
@@ -3534,18 +4169,17 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
   }
 
   if (samples.length) {
-    const peakIo = Math.max(...samples.map((x) => (x.disk_r_mbs || 0) + (x.disk_w_mbs || 0) + (x.net_rx_mbs || 0) + (x.net_tx_mbs || 0)));
     spCpuValEl.textContent = `now ${last.cpu_pct.toFixed(1)}% · avg ${avgCpu.toFixed(0)}% · peak ${peakCpu.toFixed(0)}% · load ${last.load1.toFixed(2)}`;
     spRamValEl.textContent = `now ${last.ram_used_gb.toFixed(2)}/${ramCap.toFixed(1)} GB · peak ${peakRam.toFixed(2)} GB`;
     spIoValEl.textContent = `disk ${(last.disk_r_mbs + last.disk_w_mbs).toFixed(1)} · net ${(last.net_rx_mbs + last.net_tx_mbs).toFixed(1)} · peak ${peakIo.toFixed(1)} MB/s`;
 
-    drawSparkline(buildSparkCpuEl, [{ vals: samples.map((x) => x.cpu_pct), color: '#38bdf8' }], 100, isRunning);
-    drawSparkline(buildSparkRamEl, [{ vals: samples.map((x) => x.ram_used_gb), color: '#34d399' }], ramCap, isRunning);
+    drawSparkline(buildSparkCpuEl, [{ vals: cpuSeries, color: '#38bdf8' }], 100, isRunning);
+    drawSparkline(buildSparkRamEl, [{ vals: ramSeries, color: '#34d399' }], ramCap, isRunning);
     drawSparkline(
       buildSparkIoEl,
       [
-        { vals: samples.map((x) => (x.disk_r_mbs || 0) + (x.disk_w_mbs || 0)), color: '#fbbf24' },
-        { vals: samples.map((x) => (x.net_rx_mbs || 0) + (x.net_tx_mbs || 0)), color: '#38bdf8' },
+        { vals: diskIoSeries, color: '#fbbf24' },
+        { vals: netIoSeries, color: '#38bdf8' },
       ],
       0,
       isRunning
@@ -3678,17 +4312,6 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
     buildSpecGridEl.replaceChildren(frag);
   }
 
-  if (Array.isArray(build.modules)) {
-    for (const m of build.modules) {
-      if (m?.module) colabByMod.set(m.module, m);
-    }
-    syncIndexLivePresetChrome();
-    if (colPreset === 'live') updateColumnHeaders();
-    if (currentMode === 'index' && rows.length) {
-      if (liveOnlyFilter || sortMode === 12 || sortMode === 13) runSearch(false);
-      else renderPool(true);
-    }
-  }
   renderBuildModulesTable(build, fromHistorySelect);
 
   if (buildProfilerTopEl) {
@@ -3761,6 +4384,8 @@ function toggleLive(forceState, forceMode = null) {
   if (next) {
     if (forceMode) setLiveMode(forceMode);
     else syncLiveConnections();
+    if (latestBuild) renderBuildTelemetry(latestBuild, false);
+    if (latestLeanOsBuild) renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'LEAN-OS');
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();
     socLiveRoom.refreshView();
@@ -3825,7 +4450,7 @@ function updateSelfVp() {
 function updateTelSinceLabel() {
   if (!telSinceEl) return;
   const loaded = telLogStore ? telLogStore.count() : telFallbackEvents.length;
-  const since = firstTelTs ? `${fmtLocalYmdHm(firstTelTs)} ${LOCAL_TZ_SHORT}` : 'beginning';
+  const since = firstTelTs ? `${fmtLocalYmdHm(firstTelTs)} ${getLocalTzShort()}` : 'beginning';
   if (telHydrating && loaded < totalTelEvents) {
     telSinceEl.textContent = `(syncing ${fmtNum(loaded)}/${fmtNum(totalTelEvents)} since ${since}…)`;
   } else {
@@ -3946,6 +4571,8 @@ async function hydrateAllTelemetryHistory() {
       if (!page.has_more || !rows.length) break;
     }
     // 2. Hydrate ALL historical telemetry events back to event #1 (day 1) via single-call pushBatch
+    let telPages = 0;
+    let telPendingAdded = 0;
     while (currentMode === 'telemetry' && !signal.aborted) {
       const cursor = earliestTelSeqLoaded;
       if (cursor <= 1 || (firstTelSeq > 0 && cursor <= firstTelSeq)) {
@@ -3964,13 +4591,23 @@ async function hydrateAllTelemetryHistory() {
         break;
       }
       const added = ingestTelBatch(evs);
-      if (added > 0) renderTelEvents();
+      telPages++;
+      if (added > 0) {
+        telPendingAdded += added;
+        if (telPages % 3 === 0) {
+          renderTelEvents();
+          telPendingAdded = 0;
+        } else {
+          updateTelSinceLabel();
+        }
+      }
       if (!page.has_more_before) {
         telHydratedAll = true;
         break;
       }
       await new Promise((res) => requestAnimationFrame(res));
     }
+    if (telPendingAdded > 0) renderTelEvents();
   } catch (_) {
   } finally {
     telHydrating = false;
@@ -4193,47 +4830,83 @@ function renderInspector(session) {
   inspectorEl.replaceChildren(frag);
 }
 
+// Fixed 64-slot reusable DOM pool for #telemetry event stream (zero node create/destroy on scroll!)
+const TEL_POOL_SIZE = 64;
+const telPool = [];
+let telLastSpacerH = -1;
+function initTelPool() {
+  if (telPool.length || !telVWin) return;
+  const frag = document.createDocumentFragment();
+  for (let p = 0; p < TEL_POOL_SIZE; p++) {
+    const row = document.createElement('div');
+    row.className = 'tel-ev-row';
+    row.style.transform = 'translate3d(0,-9999px,0)';
+    const sq = document.createElement('span');
+    sq.className = 'tel-ev-seq';
+    const t = document.createElement('span');
+    t.className = 'tel-ev-t';
+    const k = document.createElement('span');
+    k.className = 'tel-ev-k';
+    const s = document.createElement('span');
+    s.className = 'tel-ev-s';
+    row.append(sq, t, k, s);
+    telPool.push({ row, sq, t, k, s, boundSeq: -1, boundY: -9999, boundIdx: -1 });
+    frag.appendChild(row);
+  }
+  telVWin.style.transform = 'translate3d(0,0,0)';
+  telVWin.replaceChildren(frag);
+}
+
 function renderTelEventsWindow() {
   telRenderScheduled = false;
   if (!evStreamEl) return;
+  initTelPool();
   const n = telMatchedIndices.length;
-  telVSpacer.style.height = `${Math.max(n * TEL_ROW_H, evStreamEl.clientHeight || 160)}px`;
-  if (n === 0) {
-    telVWin.style.transform = 'translate3d(0,0,0)';
-    telVWin.replaceChildren();
-    return;
+  const spH = Math.max(n * TEL_ROW_H, evStreamEl.clientHeight || 160);
+  if (spH !== telLastSpacerH) {
+    telVSpacer.style.height = `${spH}px`;
+    telLastSpacerH = spH;
   }
   const sTop = evStreamEl.scrollTop;
-  const vpH = evStreamEl.clientHeight || 320;
-  const first = Math.max(0, Math.floor(sTop / TEL_ROW_H) - 6);
-  const last = Math.min(n, Math.ceil((sTop + vpH) / TEL_ROW_H) + 8);
-  const frag = document.createDocumentFragment();
-  for (let i = first; i < last; i++) {
+  const first = Math.max(0, Math.floor(sTop / TEL_ROW_H) - 4);
+  for (let p = 0; p < TEL_POOL_SIZE; p++) {
+    const slot = telPool[p];
+    const i = first + p;
+    if (i >= n) {
+      if (slot.boundY !== -9999) {
+        slot.row.style.transform = 'translate3d(0,-9999px,0)';
+        slot.boundY = -9999;
+        slot.boundSeq = -1;
+        slot.boundIdx = -1;
+      }
+      continue;
+    }
     const ev = telLogStore ? telLogStore.get(telMatchedIndices[i]) : telFallbackEvents[telMatchedIndices[i]];
     if (!ev) continue;
-    const row = document.createElement('div');
-    row.className = `tel-ev-row tel-kind-${ev.kind || 'boot'}`;
-    if (i === 0 && !telSearchQuery) row.classList.add('tel-ev-head');
-    if (ev.seq > 0) applyFreshGlow(row, telFreshAt, Number(ev.seq), 'ev-fresh');
-    const sq = document.createElement('span');
-    sq.className = 'tel-ev-seq';
-    sq.textContent = `#${ev.seq}`;
-    const t = document.createElement('span');
-    t.className = 'tel-ev-t';
-    t.textContent = fmtDateClock(ev.ts, true);
-    t.title = fmtFullLocalUtc(ev.ts);
-    const k = document.createElement('span');
-    k.className = `tel-ev-k tel-ev-k-${ev.kind}`;
-    k.textContent = (ev.kind || 'boot').toUpperCase();
-    const s = document.createElement('span');
-    s.className = 'tel-ev-s';
-    s.textContent = `[${ev.colo}] ${ev.summary}`;
-    s.title = `#${ev.seq} · sid:${ev.sid} · ${fmtFullLocalUtc(ev.ts)} · ${s.textContent}`;
-    row.append(sq, t, k, s);
-    frag.appendChild(row);
+    const y = i * TEL_ROW_H;
+    if (slot.boundY !== y) {
+      slot.row.style.transform = `translate3d(0,${y}px,0)`;
+      slot.boundY = y;
+    }
+    const seqVal = Number(ev.seq) || 0;
+    if (slot.boundSeq !== seqVal || slot.boundIdx !== i) {
+      const row = slot.row;
+      row.className = `tel-ev-row tel-kind-${ev.kind || 'boot'}${i === 0 && !telSearchQuery ? ' tel-ev-head' : ''}`;
+      if (!(seqVal > 0 && applyFreshGlow(row, telFreshAt, seqVal, 'ev-fresh'))) {
+        row.style.removeProperty('--fresh-delay');
+      }
+      slot.sq.textContent = `#${ev.seq}`;
+      slot.t.textContent = fmtDateClock(ev.ts, true);
+      slot.t.title = fmtFullLocalUtc(ev.ts);
+      slot.k.className = `tel-ev-k tel-ev-k-${ev.kind}`;
+      slot.k.textContent = (ev.kind || 'boot').toUpperCase();
+      const sTxt = `[${ev.colo}] ${ev.summary}`;
+      slot.s.textContent = sTxt;
+      slot.s.title = `#${ev.seq} · sid:${ev.sid} · ${fmtFullLocalUtc(ev.ts)} · ${sTxt}`;
+      slot.boundSeq = seqVal;
+      slot.boundIdx = i;
+    }
   }
-  telVWin.style.transform = `translate3d(0,${first * TEL_ROW_H}px,0)`;
-  telVWin.replaceChildren(frag);
 }
 
 if (evStreamEl) {
@@ -4329,6 +5002,8 @@ function connectTelemetryWs() {
       }
     } else if (msg.type === 'build') {
       if (msg.build) renderBuildTelemetry(msg.build);
+    } else if (msg.type === 'build_delta') {
+      if (msg.build_delta) applyBuildDelta(msg.build_delta, false);
     } else if (msg.type === 'update') {
       if (msg.session) {
         sessionsMap.set(msg.session.sid, msg.session);
@@ -4383,6 +5058,7 @@ async function ensureKernelDrawer(openState, autoProof = null) {
       statusEl: kernelStatusEl,
       domainGroupEl: el('kernel-domain-group'),
       verifyAllBtn: el('kernel-verify-all'),
+      manifestPromise: ensureProofsManifestLoaded(),
     });
   }
   const mf = await kernelVerifier.loadManifest();
@@ -4401,9 +5077,7 @@ async function ensureGraphMounted() {
   try {
     try {
       await Promise.allSettled([
-        fetch('/proofs.json').then((r) => (r.ok ? r.json() : null)).then((mf) => {
-          if (mf?.proofs) proofMap = new Map(mf.proofs.map((p) => [p.module, p]));
-        }),
+        ensureProofsManifestLoaded(),
         ensureSocManifestLoaded(),
       ]);
     } catch (_) {}
@@ -4417,6 +5091,7 @@ async function ensureGraphMounted() {
       meta,
       proofMap,
       siliconMap: siliconTheoryMap,
+      tagsDocPromise: ensureTagsManifestLoaded(),
       onVerifyModule: (proof) => ensureKernelDrawer(true, proof),
       onOpenSilicon: (blockId) => openSiliconView(blockId, 'block'),
       onOpenInIndex: (modPath) => {
@@ -4464,6 +5139,7 @@ async function ensureSocMounted() {
   try {
     const { mountSocObservatory } = await import(assetUrl('/soc_ui.js'));
     socController = await mountSocObservatory(socViewEl, {
+      socDocPromise: ensureSocManifestLoaded(),
       onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
       onOpenLiveFeed: () => toggleLive(true, 'soc'),
       onOpenInIndex: (modPath) => {
@@ -4517,7 +5193,9 @@ function switchView(mode) {
     connectTelemetryWs();
     // Lazily fetch full untruncated Colab build samples if GET / only carried the compact ~400 B header
     const activeSnap = selectedBuildRunId ? buildSnapshotsByRunId.get(selectedBuildRunId) : latestBuild;
-    if (!activeSnap?.samples) {
+    if (activeSnap?.samples) {
+      renderBuildTelemetry(activeSnap, Boolean(selectedBuildRunId));
+    } else {
       const bUrl = selectedBuildRunId
         ? `/?log=builds&room=main&run_id=${encodeURIComponent(selectedBuildRunId)}`
         : '/?log=builds&room=main';
@@ -4564,10 +5242,22 @@ function openTabView(targetMode, toggleToIndex = true) {
 
 function wireEvents() {
   viewportEl.addEventListener('scroll', scheduleRender, { passive: true });
+  if (typeof ResizeObserver !== 'undefined' && indexPaneEl) {
+    let lastPaneW = 0;
+    const idxRo = new ResizeObserver((entries) => {
+      const w = Math.round(entries[0]?.contentRect?.width || 0);
+      if (w > 0 && w !== lastPaneW) {
+        lastPaneW = w;
+        syncResponsiveIndexPreset(false);
+      }
+    });
+    idxRo.observe(indexPaneEl);
+  }
   window.addEventListener('resize', () => {
     readRowHeight();
     lastSpacerCount = -1;
     syncNavState();
+    syncResponsiveIndexPreset(false);
     if (currentMode === 'telemetry') updateSelfVp();
     else renderPool(false);
   }, { passive: true });
@@ -4702,8 +5392,9 @@ function wireEvents() {
   }
 
   if (liveTzPillEl) {
-    liveTzPillEl.textContent = LOCAL_TZ_SHORT;
-    liveTzPillEl.title = `All timestamps synced to your local timezone (${LOCAL_TZ_SHORT}); exact UTC ISO shown on hover`;
+    const tz = getLocalTzShort();
+    liveTzPillEl.textContent = tz;
+    liveTzPillEl.title = `All timestamps synced to your local timezone (${tz}); exact UTC ISO shown on hover`;
   }
   const refilterAllLiveRooms = () => {
     mainLiveRoom.refilter();
@@ -5110,6 +5801,7 @@ async function boot() {
     const dlen = dv.getUint16(r + 6, true);
     const loc = dv.getUint32(r + 8, true);
     const decls = dv.getUint16(r + 12, true);
+    const areaId = dv.getUint16(r + 14, true);
     let theorems = 0;
     let flags = 0;
     let blast = 0;
@@ -5217,6 +5909,8 @@ async function boot() {
       path,
       desc,
       vendored,
+      areaId,
+      age,
       loc,
       decls,
       theorems,
@@ -5320,23 +6014,31 @@ async function boot() {
 
   const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
   runIdle(() => {
-    ensureFullPathMap();
-    ensureTooltipsLoaded();
+    // Decode remaining rows once post-paint and unwrap Proxy so hot loops in #graph/#index run on dense V8 array!
+    for (let i = 0; i < modCount; i++) {
+      if (!rawRows[i]) decodePplRow(i);
+    }
+    pathMapComplete = true;
+    rows = rawRows;
+    renderHudMicroViz(rawRows);
   });
 
   populateHeader(baked?.edge);
   syncFilterUi();
   // Create & position the 52 virtual row slots in the SAME synchronous turn as first render -> 0.000 CLS!
   initPool();
+  syncResponsiveIndexPreset(false);
   const firstSearchUs = +Math.max(1, runSearch(true)).toFixed(1);
   const bootMs = +(performance.now() - tBoot).toFixed(1);
+  coldBootMsLast = bootMs;
   const wasmLen = wasmBytes.byteLength || baked?.wasmBytes || 0;
   el('stat-perf').title = `Single-URL boot: ${bootMs} ms | Inlined Wasm: ${wasmLen} B`;
+  renderEngineHudViz();
 
   // Non-blocking background enrichment: PP-XXXX tags, scopes, BibTeX, nanoda_lib badges & dynamic /soc.json Silicon links
   Promise.allSettled([
     ensureTagsManifestLoaded(),
-    fetch('/proofs.json').then((r) => (r.ok ? r : fetch('/data/proofs.json'))).then((r) => (r.ok ? r.json() : null)),
+    ensureProofsManifestLoaded(),
     ensureSocManifestLoaded(),
   ]).then(([tagsRes, proofsRes, socRes]) => {
     let dirty = false;
@@ -5344,8 +6046,8 @@ async function boot() {
       dirty = true;
     }
     if (proofsRes.status === 'fulfilled' && Array.isArray(proofsRes.value?.proofs)) {
-      proofMap = new Map(proofsRes.value.proofs.map((p) => [p.module, p]));
       dirty = true;
+      if (pathMapComplete) renderHudMicroViz(rawRows);
     }
     if (socRes.status === 'fulfilled' && socRes.value) {
       dirty = true;

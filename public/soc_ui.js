@@ -495,6 +495,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   const onOpenInIndex = typeof opts?.onOpenInIndex === 'function' ? opts.onOpenInIndex : null;
   const onFlyToGraph = typeof opts?.onFlyToGraph === 'function' ? opts.onFlyToGraph : null;
   const onOpenRiscv = typeof opts?.onOpenRiscv === 'function' ? opts.onOpenRiscv : null;
+  const sharedSocDocPromise = opts?.socDocPromise || null;
 
   const statusEl = rootEl.querySelector('#soc-status');
   const viewGroupEl = rootEl.querySelector('#soc-view-group');
@@ -562,7 +563,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   }
 
   const [initialManifest, wasmPack, initialDie] = await Promise.all([
-    fetchManifest(0),
+    sharedSocDocPromise
+      ? Promise.resolve(sharedSocDocPromise).then((d) => d || fetchManifest(0)).catch(() => fetchManifest(0))
+      : fetchManifest(0),
     loadSocWasm(),
     probeDieBinary(),
   ]);
@@ -614,6 +617,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   let gpuUniBuf = null;
   let gpuBindGroup = null;
   let gpuReady = false;
+  let gpuInitDone = false;
   let gpuLabel = 'CANVAS2D';
   const MAX_GPU_RECTS = 32768;
   const gpuInstF32 = new Float32Array(MAX_GPU_RECTS * 16);
@@ -684,6 +688,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   async function initWebGpu() {
     const setFallback = () => {
       gpuReady = false;
+      gpuInitDone = true;
       gpuLabel = 'CANVAS2D';
       if (hudBackendEl) hudBackendEl.textContent = gpuLabel;
       return false;
@@ -700,7 +705,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
       const mod = device.createShaderModule({ code: WEBGPU_RECT_WGSL });
       const info = await mod.getCompilationInfo();
-      if (info.messages.some((m) => m.type === 'error')) return false;
+      if (info.messages.some((m) => m.type === 'error')) return setFallback();
 
       const pipeline = await device.createRenderPipelineAsync({
         layout: 'auto',
@@ -741,14 +746,13 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       gpuCtx = ctx;
       gpuPipeline = pipeline;
       gpuReady = true;
+      gpuInitDone = true;
       gpuLabel = 'WEBGPU WGSL';
       if (hudBackendEl) hudBackendEl.textContent = gpuLabel;
+      requestRender();
       return true;
     } catch (_) {
-      gpuReady = false;
-      gpuLabel = 'CANVAS2D';
-      if (hudBackendEl) hudBackendEl.textContent = gpuLabel;
-      return false;
+      return setFallback();
     }
   }
 
@@ -838,7 +842,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     blockPulse.set('physproof_rv64_fsm', Math.max(blockPulse.get('physproof_rv64_fsm') || 0, 0.45));
   }
 
-  function loadRom(romKey, runNow = false) {
+  function loadRom(romKey, runNow = false, silentPulse = false) {
     autoRunning = false;
     if (btnAuto) btnAuto.setAttribute('aria-pressed', 'false');
     const roms = manifest?.roms || {};
@@ -868,14 +872,15 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     selectedWaveIdx = -1;
     if (runNow) {
       const cyc = Math.max(80, Math.min(2000, Number(spec.cycles) || 200));
-      stepCycles(cyc);
+      stepCycles(cyc, silentPulse);
     } else {
       readWireRing();
       syncAllReadouts();
+      requestRender();
     }
   }
 
-  function stepCycles(n) {
+  function stepCycles(n, silentPulse = false) {
     e.soc_step_cycles(n >>> 0);
     readWireRing();
     // Scan recent window for pulse events so multi-cycle runs light up Firewall/Zeroize/MAC61
@@ -885,19 +890,23 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     let maxT = 0;
     for (const s of tail) {
       if (s.vaultZeroize) {
-        lastZeroizeAt = nowSec;
-        blockPulse.set('vault_sram_bank1', 1.0);
-        blockPulse.set('pp_vault_gate', 1.0);
-        blockPulse.set('pp_landauer_counter', 1.0);
+        if (!silentPulse) {
+          lastZeroizeAt = nowSec;
+          blockPulse.set('vault_sram_bank1', 1.0);
+          blockPulse.set('pp_vault_gate', 1.0);
+          blockPulse.set('pp_landauer_counter', 1.0);
+        }
         blockHeat.set('vault_sram_bank1', 1.0);
       }
       if (s.mac61Active) {
-        lastMacPulseAt = nowSec;
-        blockPulse.set('pp_mac61_unit', 1.0);
+        if (!silentPulse) {
+          lastMacPulseAt = nowSec;
+          blockPulse.set('pp_mac61_unit', 1.0);
+        }
         blockHeat.set('pp_mac61_unit', 0.85);
       }
-      if (s.uartValid) blockPulse.set('uart0_mmio', 0.9);
-      if (s.mcause === 5n || s.mcause === 1n || s.mcause === 7n) {
+      if (!silentPulse && s.uartValid) blockPulse.set('uart0_mmio', 0.9);
+      if (!silentPulse && (s.mcause === 5n || s.mcause === 1n || s.mcause === 7n)) {
         lastFirewallTrapAt = nowSec;
         blockPulse.set('pp_pmp_firewall', 1.0);
         blockPulse.set('pp_vault_gate', 1.0);
@@ -909,8 +918,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       blockHeat.set('physproof_rv64_fsm', Math.min(1, 0.25 + maxT / 48));
       blockHeat.set('pp_landauer_counter', Math.min(1, 0.2 + maxE / 24));
     }
-    updateBlockActivityFromSamples(nowSec);
+    if (!silentPulse) updateBlockActivityFromSamples(nowSec);
     syncAllReadouts();
+    requestRender();
   }
 
   function syncAllReadouts() {
@@ -1159,6 +1169,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           diePanX = 0;
           diePanY = 0;
           renderBlockInspector();
+          requestRender();
         });
         acts.appendChild(rz);
       }
@@ -1337,6 +1348,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
             syncSegButtons();
             renderBlockInspector();
             renderParetoAndEcp5();
+            requestRender();
           }
         });
         tr.addEventListener('pointerenter', () => {
@@ -1841,6 +1853,72 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     return { fill, border, pulse: Math.max(pulse, viewMode === 'chain' ? 0.18 : 0) };
   }
 
+  const textWidthCache = new Map();
+  function measureCachedWidth(ctx2, text) {
+    const key = `${ctx2.font}|${text}`;
+    let w = textWidthCache.get(key);
+    if (w === undefined) {
+      w = ctx2.measureText(text).width;
+      if (textWidthCache.size >= 512) textWidthCache.clear();
+      textWidthCache.set(key, w);
+    }
+    return w;
+  }
+
+  const ellipsizeCache = new Map();
+  function ellipsize(ctx2, text, maxW) {
+    if (!text) return '';
+    const wKey = Math.round(maxW);
+    const cacheKey = `${ctx2.font}|${wKey}|${text}`;
+    const hit = ellipsizeCache.get(cacheKey);
+    if (hit !== undefined) return hit;
+    let res = text;
+    if (measureCachedWidth(ctx2, text) > maxW) {
+      let s = text;
+      while (s.length > 4 && ctx2.measureText(`${s}…`).width > maxW) {
+        s = s.slice(0, -1);
+      }
+      res = `${s}…`;
+    }
+    if (ellipsizeCache.size >= 512) ellipsizeCache.clear();
+    ellipsizeCache.set(cacheKey, res);
+    return res;
+  }
+
+  function drawArrowHead(ctx2, x1, y1, x2, y2, col, size = 5) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx2.fillStyle = col;
+    ctx2.beginPath();
+    ctx2.moveTo(x2, y2);
+    ctx2.lineTo(x2 - size * Math.cos(ang - 0.45), y2 - size * Math.sin(ang - 0.45));
+    ctx2.lineTo(x2 - size * Math.cos(ang + 0.45), y2 - size * Math.sin(ang + 0.45));
+    ctx2.closePath();
+    ctx2.fill();
+  }
+
+  function samplePolyline(ptsPx, t) {
+    let total = 0;
+    const segs = [];
+    for (let k = 0; k < ptsPx.length - 1; k++) {
+      const len = Math.hypot(ptsPx[k + 1][0] - ptsPx[k][0], ptsPx[k + 1][1] - ptsPx[k][1]);
+      segs.push(len);
+      total += len;
+    }
+    if (total <= 0) return ptsPx[0];
+    let target = t * total;
+    for (let k = 0; k < segs.length; k++) {
+      if (target <= segs[k] || k === segs.length - 1) {
+        const frac = segs[k] > 0 ? target / segs[k] : 0;
+        return [
+          ptsPx[k][0] + (ptsPx[k + 1][0] - ptsPx[k][0]) * frac,
+          ptsPx[k][1] + (ptsPx[k + 1][1] - ptsPx[k][1]) * frac,
+        ];
+      }
+      target -= segs[k];
+    }
+    return ptsPx[ptsPx.length - 1];
+  }
+
   let cachedStage = { w: 1, h: 1, cssW: 1, cssH: 1, dpr: 1 };
   function resizeStage() {
     if (!canvasEl || !overlayEl) return cachedStage;
@@ -1972,7 +2050,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       }
       pass.end();
       gpuDevice.queue.submit([encoder.finish()]);
-    } else if (canvasEl) {
+    } else if (gpuInitDone && canvasEl) {
       const c2 = canvasEl.getContext('2d');
       if (c2) {
         c2.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1985,16 +2063,20 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     octx.setTransform(dpr, 0, 0, dpr, 0, 0);
     octx.clearRect(0, 0, cssW, cssH);
 
-    // Subtle precision blueprint grid
+    // Subtle precision blueprint grid (single batched path stroke)
     octx.strokeStyle = 'rgba(29, 33, 41, 0.45)';
     octx.lineWidth = 1;
     const gStep = 36;
+    octx.beginPath();
     for (let x = gStep; x < cssW; x += gStep) {
-      octx.beginPath(); octx.moveTo(x + 0.5, 0); octx.lineTo(x + 0.5, cssH); octx.stroke();
+      octx.moveTo(x + 0.5, 0);
+      octx.lineTo(x + 0.5, cssH);
     }
     for (let y = gStep; y < cssH; y += gStep) {
-      octx.beginPath(); octx.moveTo(0, y + 0.5); octx.lineTo(cssW, y + 0.5); octx.stroke();
+      octx.moveTo(0, y + 0.5);
+      octx.lineTo(cssW, y + 0.5);
     }
+    octx.stroke();
 
     if (viewMode === 'die') {
       if (!dieData) {
@@ -2118,50 +2200,6 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       return;
     }
 
-    function ellipsize(ctx2, text, maxW) {
-      if (!text) return '';
-      if (ctx2.measureText(text).width <= maxW) return text;
-      let s = text;
-      while (s.length > 4 && ctx2.measureText(`${s}…`).width > maxW) {
-        s = s.slice(0, -1);
-      }
-      return `${s}…`;
-    }
-
-    function drawArrowHead(ctx2, x1, y1, x2, y2, col, size = 5) {
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      ctx2.fillStyle = col;
-      ctx2.beginPath();
-      ctx2.moveTo(x2, y2);
-      ctx2.lineTo(x2 - size * Math.cos(ang - 0.45), y2 - size * Math.sin(ang - 0.45));
-      ctx2.lineTo(x2 - size * Math.cos(ang + 0.45), y2 - size * Math.sin(ang + 0.45));
-      ctx2.closePath();
-      ctx2.fill();
-    }
-
-    function samplePolyline(ptsPx, t) {
-      let total = 0;
-      const segs = [];
-      for (let k = 0; k < ptsPx.length - 1; k++) {
-        const len = Math.hypot(ptsPx[k + 1][0] - ptsPx[k][0], ptsPx[k + 1][1] - ptsPx[k][1]);
-        segs.push(len);
-        total += len;
-      }
-      if (total <= 0) return ptsPx[0];
-      let target = t * total;
-      for (let k = 0; k < segs.length; k++) {
-        if (target <= segs[k] || k === segs.length - 1) {
-          const frac = segs[k] > 0 ? target / segs[k] : 0;
-          return [
-            ptsPx[k][0] + (ptsPx[k + 1][0] - ptsPx[k][0]) * frac,
-            ptsPx[k][1] + (ptsPx[k + 1][1] - ptsPx[k][1]) * frac,
-          ];
-        }
-        target -= segs[k];
-      }
-      return ptsPx[ptsPx.length - 1];
-    }
-
     if (viewMode === 'block') {
       // Top schematic legend strip
       octx.fillStyle = 'rgba(2, 5, 10, 0.90)';
@@ -2186,7 +2224,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         octx.fillRect(lx, legY - 4, 8, 8);
         octx.fillStyle = '#cbd5e1';
         octx.fillText(lbl, lx + 12, legY);
-        lx += octx.measureText(lbl).width + 26;
+        lx += measureCachedWidth(octx, lbl) + 26;
       }
       octx.fillStyle = '#64748b';
       octx.font = '9.5px ui-monospace, Consolas, monospace';
@@ -2329,7 +2367,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (viewMode === 'block' && rw >= 165) {
         const chipTxt = n.tier === 'lean_kernel_proved' ? 'PROVED' : n.tier === 'equivalence_checked' ? 'EQUIV' : 'TCB';
         octx.font = '700 8.5px ui-monospace, Consolas, monospace';
-        const cw2 = octx.measureText(chipTxt).width + 8;
+        const cw2 = measureCachedWidth(octx, chipTxt) + 8;
         const cx2 = rx + rw - pad - cw2;
         const cy2 = ry + 7;
         octx.fillStyle = 'rgba(0, 0, 0, 0.55)';
@@ -2408,7 +2446,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
       for (const lbl of deferredEdgeLabels) {
-        const tw = octx.measureText(lbl.text).width + 8;
+        const tw = measureCachedWidth(octx, lbl.text) + 8;
         const th = 13;
         octx.fillStyle = lbl.hi ? 'rgba(6, 22, 34, 0.95)' : 'rgba(0, 0, 0, 0.90)';
         octx.fillRect(lbl.x - tw * 0.5, lbl.y - th * 0.5, tw, th);
@@ -2442,19 +2480,47 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     }
   }
 
-  function tick(nowMs) {
-    if (paused) {
-      rafId = 0;
-      return;
+  function needsAnimFrame(nowSec) {
+    if (autoRunning || dieDragging) return true;
+    for (const v of blockPulse.values()) {
+      if (v > 0.005) return true;
     }
-    renderStageFrame(nowMs);
+    if (lensMode === 'firewall' && (nowSec - lastFirewallTrapAt < 4.0 || nowSec - lastZeroizeAt < 2.6)) {
+      return true;
+    }
+    if (nowSec - lastZeroizeAt < 2.6 || nowSec - lastMacPulseAt < 2.6) {
+      return true;
+    }
+    return false;
+  }
+
+  let lastAnimDrawMs = 0;
+  let dirtyRender = true;
+  function tick(nowMs) {
+    rafId = 0;
+    if (paused) return;
+    const nowSec = nowMs * 0.001;
+    const animActive = needsAnimFrame(nowSec);
+    // Throttle passive glow-decay animation frames to ~30fps while keeping interactive redraws instantaneous
+    if (dirtyRender || autoRunning || dieDragging || nowMs - lastAnimDrawMs >= 33) {
+      dirtyRender = false;
+      lastAnimDrawMs = nowMs;
+      renderStageFrame(nowMs);
+    }
+    if (animActive && !paused) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function requestRender() {
+    dirtyRender = true;
+    if (paused || rafId) return;
+    lastTs = performance.now();
     rafId = requestAnimationFrame(tick);
   }
 
   function startLoop() {
-    if (paused || rafId) return;
-    lastTs = performance.now();
-    rafId = requestAnimationFrame(tick);
+    requestRender();
   }
 
   function hitTestNode(clientX, clientY) {
@@ -2512,6 +2578,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       }
       syncSegButtons();
       renderBlockInspector();
+      requestRender();
     });
   }
   if (lensGroupEl) {
@@ -2520,6 +2587,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (!btn?.dataset.socLens) return;
       lensMode = btn.dataset.socLens;
       syncSegButtons();
+      requestRender();
     });
   }
   btnStep1?.addEventListener('click', () => { autoRunning = false; btnAuto?.setAttribute('aria-pressed', 'false'); stepCycles(1); });
@@ -2534,6 +2602,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (Number(e.soc_halted()) !== 0) loadRom(activeRomKey, false);
     autoRunning = !autoRunning;
     btnAuto.setAttribute('aria-pressed', autoRunning ? 'true' : 'false');
+    if (autoRunning) requestRender();
   });
   btnReset?.addEventListener('click', () => loadRom(activeRomKey, false));
   btnAttack?.addEventListener('click', () => {
@@ -2580,6 +2649,13 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     return null;
   }
 
+  const onWinPointerUp = () => {
+    if (dieDragging) {
+      dieDragging = false;
+      if (canvasEl) canvasEl.style.cursor = viewMode === 'die' && dieData ? 'grab' : 'default';
+      requestRender();
+    }
+  };
   if (canvasEl) {
     canvasEl.addEventListener('pointerdown', (ev) => {
       if (viewMode === 'die' && dieData) {
@@ -2587,14 +2663,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         dieDragX = ev.clientX;
         dieDragY = ev.clientY;
         canvasEl.style.cursor = 'grabbing';
+        requestRender();
       }
     });
-    window.addEventListener('pointerup', () => {
-      if (dieDragging) {
-        dieDragging = false;
-        if (canvasEl) canvasEl.style.cursor = viewMode === 'die' && dieData ? 'grab' : 'default';
-      }
-    });
+    window.addEventListener('pointerup', onWinPointerUp);
     canvasEl.addEventListener('pointermove', (ev) => {
       if (viewMode === 'die' && dieData) {
         if (dieDragging) {
@@ -2602,15 +2674,23 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           diePanY += ev.clientY - dieDragY;
           dieDragX = ev.clientX;
           dieDragY = ev.clientY;
+          requestRender();
           return;
         }
-        hoveredDieCell = hitTestDieCell(ev.clientX, ev.clientY);
+        const nextCell = hitTestDieCell(ev.clientX, ev.clientY);
         canvasEl.style.cursor = 'grab';
+        if (nextCell !== hoveredDieCell) {
+          hoveredDieCell = nextCell;
+          requestRender();
+        }
         return;
       }
       const hit = hitTestNode(ev.clientX, ev.clientY);
-      hoveredId = hit;
       canvasEl.style.cursor = hit ? 'pointer' : 'default';
+      if (hit !== hoveredId) {
+        hoveredId = hit;
+        requestRender();
+      }
     });
     canvasEl.addEventListener('wheel', (ev) => {
       if (viewMode !== 'die' || !dieData) return;
@@ -2635,6 +2715,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         diePanY += (py - cy) * (1 - ratio);
       }
       renderBlockInspector();
+      requestRender();
     }, { passive: false });
     canvasEl.addEventListener('dblclick', () => {
       if (viewMode !== 'die' || !dieData) return;
@@ -2642,6 +2723,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       diePanX = 0;
       diePanY = 0;
       renderBlockInspector();
+      requestRender();
     });
     canvasEl.addEventListener('click', (ev) => {
       if (viewMode === 'die') return;
@@ -2650,6 +2732,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         selectedId = hit;
         renderBlockInspector();
         renderParetoAndEcp5();
+        requestRender();
       }
     });
   }
@@ -2696,6 +2779,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         syncSegButtons();
         renderBlockInspector();
         renderParetoAndEcp5();
+        requestRender();
       }
     });
   }
@@ -2720,6 +2804,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         resizeStage();
         drawWaveform();
         renderParetoAndEcp5();
+        requestRender();
       }
     });
     ro.observe(canvasEl);
@@ -2729,11 +2814,12 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       resizeStage();
       drawWaveform();
       renderParetoAndEcp5();
+      requestRender();
     }
   };
   window.addEventListener('resize', onResize, { passive: true });
 
-  // Initial mount
+  // Initial mount: initialize WebGPU BEFORE first canvas draw so getContext('2d') never locks out WebGPU!
   resizeStage();
   renderConveyor();
   renderMutants();
@@ -2742,9 +2828,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   renderLedger();
   renderBlockInspector();
   syncSegButtons();
-  // Run native `soc_tile_selftest` immediately so visitors see real MAC61 + Vault Zeroize + Landauer waveform on open!
-  loadRom('soc_tile_selftest', true);
-  initWebGpu();
+  await initWebGpu();
+  // Run native `soc_tile_selftest` cleanly on mount (silentPulse=true -> 1 crisp GPU frame, 0 idle rAF ticks!)
+  loadRom('soc_tile_selftest', true, true);
   startLoop();
 
   async function reloadManifest(bust = Date.now()) {
@@ -2760,6 +2846,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       renderRtlProofCards();
       renderLedger();
       renderBlockInspector();
+      requestRender();
       return true;
     } catch (_) {
       return false;
@@ -2783,6 +2870,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (blockId) selectedId = blockId;
     syncSegButtons();
     renderBlockInspector();
+    requestRender();
   }
 
   return {
@@ -2799,7 +2887,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         resizeStage();
         drawWaveform();
         renderParetoAndEcp5();
-        startLoop();
+        requestRender();
       }
     },
     reloadManifest,
@@ -2811,6 +2899,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       if (rafId) cancelAnimationFrame(rafId);
       ro?.disconnect();
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('pointerup', onWinPointerUp);
     },
   };
 }

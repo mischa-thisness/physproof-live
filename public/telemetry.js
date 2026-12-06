@@ -111,6 +111,19 @@ function readNetInfo() {
   };
 }
 
+function detectWasmSimd() {
+  try {
+    return (
+      typeof WebAssembly !== 'undefined' &&
+      WebAssembly.validate(
+        new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])
+      )
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
 async function readBrowserIdentity() {
   const ua = navigator.userAgent || '';
   const fb = parseFallbackUA(ua);
@@ -126,7 +139,7 @@ async function readBrowserIdentity() {
     tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
     cores: navigator.hardwareConcurrency || 0,
     ramGB: navigator.deviceMemory || 0,
-    wasmSimd: true,
+    wasmSimd: detectWasmSimd(),
     sharedArrayBuffer: typeof SharedArrayBuffer !== 'undefined',
     offscreenCanvas: typeof OffscreenCanvas !== 'undefined',
     webTransport: typeof WebTransport !== 'undefined',
@@ -207,12 +220,12 @@ async function probeGPU() {
     glMaxTex: 0,
   };
 
-  // 1. WebGL2 renderer string (1x1 offscreen canvas, released immediately)
+  // 1. WebGL2 renderer string (1x1 offscreen canvas, default adapter to avoid waking dGPU on passive INDEX visits)
   try {
     const c = document.createElement('canvas');
     c.width = 1;
     c.height = 1;
-    const gl = c.getContext('webgl2', { powerPreference: 'high-performance' });
+    const gl = c.getContext('webgl2');
     if (gl) {
       out.webgl2 = true;
       out.glMaxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 0;
@@ -223,11 +236,11 @@ async function probeGPU() {
     }
   } catch (_) {}
 
-  // 2. WebGPU adapter probe (passive, never blocks boot)
+  // 2. WebGPU adapter probe (passive, default adapter, never blocks boot)
   if (navigator.gpu?.requestAdapter) {
     const t0 = performance.now();
     try {
-      const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+      const adapter = await navigator.gpu.requestAdapter();
       out.gpuInitMs = +(performance.now() - t0).toFixed(1);
       if (adapter) {
         out.webgpu = true;
@@ -271,17 +284,38 @@ export function startTelemetry(appMetrics = {}) {
   let fcpMs = 0;
   let lcpMs = 0;
   let cls = 0;
+  let clsSessionVal = 0;
+  let clsSessionStart = 0;
+  let clsLastEntryTs = 0;
   let inpMs = 0;
+  let bootSent = false;
+  const interactionDurations = new Map(); // interactionId -> max duration
+
+  function recomputeInp() {
+    if (!interactionDurations.size) return;
+    const vals = Array.from(interactionDurations.values()).sort((a, b) => b - a);
+    const idx = Math.min(vals.length - 1, Math.floor(interactionDurations.size / 50));
+    inpMs = +vals[idx].toFixed(1);
+  }
 
   // Observe Core Web Vitals + Long Animation Frames (LoAF) passively
   if (typeof PerformanceObserver !== 'undefined') {
-    const observe = (type, fn) => {
+    const observe = (type, fn, extraOpts = null) => {
       try {
         const obs = new PerformanceObserver((list) => {
           for (const e of list.getEntries()) fn(e);
         });
-        obs.observe({ type, buffered: true });
-      } catch (_) {}
+        obs.observe(extraOpts ? { type, buffered: true, ...extraOpts } : { type, buffered: true });
+      } catch (_) {
+        if (extraOpts) {
+          try {
+            const obs = new PerformanceObserver((list) => {
+              for (const e of list.getEntries()) fn(e);
+            });
+            obs.observe({ type, buffered: true });
+          } catch (_) {}
+        }
+      }
     };
     observe('paint', (e) => {
       if (e.name === 'first-contentful-paint') fcpMs = +e.startTime.toFixed(1);
@@ -289,12 +323,31 @@ export function startTelemetry(appMetrics = {}) {
     observe('largest-contentful-paint', (e) => {
       lcpMs = +e.startTime.toFixed(1);
     });
+    // W3C max 5s session window (1s gap) CLS instead of unbounded cumulative sum
     observe('layout-shift', (e) => {
-      if (!e.hadRecentInput) cls = +(cls + e.value).toFixed(4);
+      if (e.hadRecentInput) return;
+      const t = e.startTime || 0;
+      if (clsSessionVal > 0 && (t - clsLastEntryTs >= 1000 || t - clsSessionStart >= 5000)) {
+        clsSessionVal = 0;
+      }
+      if (clsSessionVal === 0) clsSessionStart = t;
+      clsSessionVal += e.value;
+      clsLastEntryTs = t;
+      if (clsSessionVal > cls) cls = +clsSessionVal.toFixed(4);
     });
-    observe('event', (e) => {
-      if (e.interactionId && e.duration > inpMs) inpMs = +e.duration.toFixed(1);
-    });
+    // True W3C 98th-percentile INP with 16ms threshold (default 104ms misses 240Hz regressions!)
+    observe(
+      'event',
+      (e) => {
+        if (!e.interactionId) return;
+        const prev = interactionDurations.get(e.interactionId) || 0;
+        if (e.duration > prev) {
+          interactionDurations.set(e.interactionId, e.duration);
+          recomputeInp();
+        }
+      },
+      { durationThreshold: 16 }
+    );
     observe('long-animation-frame', () => {
       loafCount += 1;
     });
@@ -309,6 +362,7 @@ export function startTelemetry(appMetrics = {}) {
     const nav = readNavTiming();
     const net = readNetInfo();
     const fontsLoaded = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family);
+    bootSent = true;
     sendTelemetry({
       sid,
       kind: 'boot',
@@ -323,6 +377,7 @@ export function startTelemetry(appMetrics = {}) {
       fcpMs,
       lcpMs,
       cls,
+      inpMs,
       loafCount,
       heapMB: readHeapMB(),
       fontsLoaded,
@@ -381,11 +436,15 @@ export function startTelemetry(appMetrics = {}) {
     if (sig !== lastVitalsSig) {
       lastVitalsSig = sig;
       lastSentTs = now;
+      const fallbackBoot = bootSent
+        ? {}
+        : { ...parseFallbackUA(navigator.userAgent || ''), ...readNavTiming(), ...appMetrics };
       sendTelemetry({
         sid,
         kind: 'vitals',
         path: location.pathname,
         ts: now,
+        ...fallbackBoot,
         ...disp,
         fcpMs,
         lcpMs,
@@ -413,9 +472,12 @@ export function startTelemetry(appMetrics = {}) {
     }
   });
 
-  // 5. Clean pagehide departure beacon
+  // 5. Clean pagehide departure beacon (include fallback identity + nav timing if user leaves before boot finishes)
   window.addEventListener('pagehide', () => {
     clearInterval(hbTimer);
+    const fallbackBoot = bootSent
+      ? {}
+      : { ...parseFallbackUA(navigator.userAgent || ''), ...readNavTiming(), ...appMetrics };
     sendTelemetry(
       {
         sid,
@@ -429,6 +491,7 @@ export function startTelemetry(appMetrics = {}) {
         inpMs,
         loafCount,
         heapMB: readHeapMB(),
+        ...fallbackBoot,
         ...readDisplayMetrics(),
       },
       true

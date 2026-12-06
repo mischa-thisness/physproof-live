@@ -1379,7 +1379,7 @@ def main() -> None:
             theta = a0 + sp * (0.08 + 0.84 * sub)
             x = r * math.cos(theta)
             y = r * math.sin(theta)
-            rad = min(7.5, max(1.8, 1.35 + 0.55 * math.log2(modules[idx]["loc"] + 8)))
+            rad = min(16.0, max(2.1, 0.85 + 0.42 * (max(1, modules[idx]["loc"]) ** 0.43)))
             coords[idx] = (x, y, rad)
 
     g_nodes_buf = bytearray()
@@ -1422,7 +1422,8 @@ def main() -> None:
     tags_payload["dossiers"] = dossiers
 
     tags_json = json.dumps(tags_payload, separators=(",", ":"), ensure_ascii=False)
-    (out_dir / "tags.json").write_text(tags_json, encoding="utf-8")
+    with (out_dir / "tags.json").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(tags_json)
 
     meta: dict[str, Any] = {
         "schema": "ppl3",
@@ -1469,26 +1470,25 @@ def main() -> None:
         "formalization": formalization_compact,
         "areas": [{"id": i, "name": a, "count": area_counts[a]} for i, a in enumerate(areas)],
     }
-    (out_dir / "meta.json").write_text(
-        json.dumps(meta, separators=(",", ":"), ensure_ascii=False), encoding="utf-8"
-    )
+    with (out_dir / "meta.json").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(meta, separators=(",", ":"), ensure_ascii=False))
 
     if args.write_unicode_list:
         u_path = Path(args.write_unicode_list)
         u_path.parent.mkdir(parents=True, exist_ok=True)
         bmp = sorted(ord(ch) for ch in non_ascii if ord(ch) <= 0xFFFF)
         smp = sorted(ord(ch) for ch in non_ascii if ord(ch) > 0xFFFF)
-        u_path.write_text(
-            json.dumps(
-                {
-                    "unique_total": len(non_ascii),
-                    "bmp": [f"U+{cp:04X}" for cp in bmp],
-                    "smp": [f"U+{cp:04X}" for cp in smp],
-                },
-                indent=2,
-            ),
-            encoding="utf-8",
-        )
+        with u_path.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(
+                json.dumps(
+                    {
+                        "unique_total": len(non_ascii),
+                        "bmp": [f"U+{cp:04X}" for cp in bmp],
+                        "smp": [f"U+{cp:04X}" for cp in smp],
+                    },
+                    indent=2,
+                )
+            )
 
     dt = time.perf_counter() - t0
     print(

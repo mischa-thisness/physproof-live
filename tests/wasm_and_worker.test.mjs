@@ -633,6 +633,22 @@ test('PP-XXXX tags.json, HeadlineScopeLedger grades, formalization.yaml & Perman
     assert.ok(modSet.has(modPath), `dossiers key not in PPL3: ${modPath}`);
   }
   assert.ok(meta.stats.documented_project_modules >= 1200, `Expected >=1200 /-! documented project modules, got ${meta.stats.documented_project_modules}`);
+  if (!process.env.PHYSPROOF_DATA_DIR) {
+    assert.equal(meta.stats.documented_project_modules, meta.stats.project_modules, 'Committed public/data snapshot must have 100% 1-line /-! coverage');
+    assert.equal(tagsDoc.permanent_sorry_source, 'PermanentSorryRegistry.lean');
+    assert.ok(meta.stats.bib_entries >= 100, `Expected >=100 references.bib entries, got ${meta.stats.bib_entries}`);
+    assert.ok(Array.isArray(tagsDoc.formalization?.classification?.msc2020) && tagsDoc.formalization.classification.msc2020.length >= 6);
+    assert.ok((meta.formalization?.main_results_count ?? 0) >= 25);
+    const envManifestPath = path.join(ROOT, 'public', 'data', 'env-manifest.json');
+    const envRaw = fs.readFileSync(envManifestPath, 'utf8');
+    assert.ok(!envRaw.includes('\r'), 'public/data/env-manifest.json must use LF line endings');
+    const envDoc = JSON.parse(envRaw);
+    assert.equal(envDoc.schema, 'ppl-env-manifest-v1');
+    assert.ok(envDoc.modules?.physproof >= 1300, `Expected >=1300 physproof modules in env-manifest.json, got ${envDoc.modules?.physproof}`);
+    assert.ok(Array.isArray(envDoc.permanentSorryModules) && envDoc.permanentSorryModules.length >= 10);
+    assert.ok(Array.isArray(envDoc.headlineScopes) && envDoc.headlineScopes.length === 26);
+    assert.ok(Array.isArray(envDoc.axioms?.vendoredAxioms) && envDoc.axioms.vendoredAxioms.includes('sandwichedRenyiEntropy_DPI_ax'));
+  }
   assert.equal(fs.existsSync(path.join(ROOT, 'public', 'data', 'plain.json')), false, 'Retired plain.json must not exist in public/data/');
 });
 
@@ -1745,10 +1761,13 @@ test('v0.11.0 pure-Lean metadata invariants: retired PLAIN/phase, dynamic Silico
       { stdio: 'pipe' }
     );
     const yText = fs.readFileSync(outYaml, 'utf8');
+    assert.ok(!yText.includes('\r'), 'sync_formalization_yaml.py must emit LF-only YAML');
     assert.ok(yText.startsWith('# yaml-language-server: $schema='), 'formalization.yaml must start with $schema modeline');
     assert.ok(yText.includes('sandwichedRenyiEntropy_DPI_ax'), 'status.axioms must include vendored axiom');
     assert.ok(yText.includes('msc2020:'), 'classification must include msc2020');
-    const envOut = JSON.parse(fs.readFileSync(outEnv, 'utf8'));
+    const envText = fs.readFileSync(outEnv, 'utf8');
+    assert.ok(!envText.includes('\r'), 'sync_formalization_yaml.py must emit LF-only env-manifest.json');
+    const envOut = JSON.parse(envText);
     assert.equal(envOut.schema, 'ppl-env-manifest-v1');
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
@@ -1916,4 +1935,195 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
   assert.ok(htmlSrc.includes('id="ppl-tooltip"') && htmlSrc.includes('popover="manual"'));
   assert.ok(cssSrc.includes('.ppl-tip') && cssSrc.includes('margin: 0;'));
   assert.ok(appSrc.includes("import(assetUrl('/tooltips.js'))"), 'tooltips shim must remain strictly lazy-loaded');
+});
+
+test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental log.wasm, build_delta, pooled DOM, demand-driven #soc & W3C vitals', async () => {
+  // 1. log.wasm incremental classification across monotonic appends + full reclassification on out-of-order backfill
+  const lBytes = fs.readFileSync(path.join(ROOT, 'public', 'log.wasm'));
+  assert.ok(lBytes.length < 16384, `Expected <16 KB log.wasm, got ${lBytes.length}`);
+  const { instance } = await WebAssembly.instantiate(lBytes);
+  const e = instance.exports;
+  const enc = new TextEncoder();
+  const pushOne = (seq, kind, text, idx) => {
+    const raw = `${text}\x1fPhysProof.Demo #${seq}`;
+    const b = enc.encode(raw);
+    const sp = e.scratch_ptr(b.length);
+    new Uint8Array(e.memory.buffer, sp, b.length).set(b);
+    e.push_record(seq, seq * 1000, 0, kind, 0, b.length, idx);
+  };
+  pushOne(2, 3, 'error: PhysProof/Demo.lean:1:0: type mismatch', 0); // SUB_ERROR (5)
+  assert.equal(new Uint8Array(e.memory.buffer, e.subtypes_ptr(), 1)[0], 5);
+  // Monotonic append continuing previous error block across incremental boundary!
+  pushOne(3, 3, '  expected Nat, got Bool', 1); // continuation -> SUB_ERROR (5)
+  pushOne(4, 3, 'Built PhysProof.Demo (1.2s)', 2); // SUB_BUILT (4)
+  let subs = Array.from(new Uint8Array(e.memory.buffer, e.subtypes_ptr(), 3));
+  assert.deepEqual(subs, [5, 5, 4], 'Incremental classification must preserve multi-line continuation state');
+  let cnts = new Uint32Array(e.memory.buffer, e.subtype_counts_ptr(), 16);
+  assert.equal(cnts[5], 2);
+  assert.equal(cnts[4], 1);
+  // Out-of-order historical backfill (seq 1 before seq 2) triggers full re-sort & re-classification
+  pushOne(1, 1, 'Planning proof step', 3); // SUB_THINK (1)
+  subs = Array.from(new Uint8Array(e.memory.buffer, e.subtypes_ptr(), 4));
+  assert.deepEqual(subs, [5, 5, 4, 1], 'Backfill re-sort must preserve ext_idx subtype mapping');
+  cnts = new Uint32Array(e.memory.buffer, e.subtype_counts_ptr(), 16);
+  assert.equal(cnts[1], 1);
+  assert.equal(cnts[5], 2);
+  assert.equal(cnts[4], 1);
+
+  // 2. Graph WebGPU WGSL reserved keyword fix, O(1) module resolution, batched 2D edges, shared tags
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  assert.ok(!/\bmeta:\s*u32\b/.test(graphSrc), 'graph.js WGSL must never use reserved keyword `meta: u32`');
+  assert.ok(graphSrc.includes('flags_meta: u32'), 'graph.js WGSL must declare flags_meta: u32');
+  assert.ok(graphSrc.includes('resolvedModCache') && graphSrc.includes('suffixToId'), 'graph.js must cache module resolution in O(1)');
+  assert.ok(graphSrc.includes('edgeBuckets') && graphSrc.includes('tagsDocPromise'), 'graph.js must batch 2D edges and share tagsDocPromise');
+  assert.ok(graphSrc.includes("assetUrl('/graph.wasm')"), 'graph.js must version /graph.wasm');
+
+  // 3. App.js: no duplicate listeners in setLiveMode, no forced offsetWidth reflow, build_delta, telPool, lazy TZ & tooltips
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const setLiveIdx = appSrc.indexOf('function setLiveMode(');
+  const setLiveEnd = appSrc.indexOf('\nfunction ', setLiveIdx + 20);
+  const setLiveBody = appSrc.slice(setLiveIdx, setLiveEnd);
+  assert.ok(!setLiveBody.includes('addEventListener('), 'setLiveMode() must never re-attach DOM listeners on mode switch');
+  assert.ok(!appSrc.includes('colPresetLiveBtn.offsetWidth'), 'pulseIndexLivePreset() must not force synchronous offsetWidth reflow');
+  assert.ok(appSrc.includes('applyBuildDelta') && appSrc.includes('initTelPool') && appSrc.includes('getLocalTzShort'));
+  assert.ok(appSrc.includes('lastBuildRunsSig') && appSrc.includes('hydrateFullHistory(maxPages = Infinity)') && appSrc.includes('hydrateAbort'));
+
+  // 4. Worker & DOs: build_delta, s-maxage, ?v= cacheable, /soc-die.bin compressible, ASSET_REV 0.13.1
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
+  const telDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
+  assert.ok(workerSrc.includes("ASSET_REV = '0.13.1'"));
+  assert.ok(workerSrc.includes('s-maxage=30'), 'GET / must include s-maxage for shared edge caching');
+  assert.ok(!workerSrc.includes("url.searchParams.has('v')"), '?v= cache-busting params must not bypass edge cache with no-store');
+  assert.ok(workerSrc.includes("'Content-Type': 'application/x-protobuf'"), '/soc-die.bin must use compressible protobuf MIME');
+  assert.ok(liveDoSrc.includes('build_delta') && telDoSrc.includes('recordBuildDelta') && workerSrc.includes('res.build_delta'));
+
+  // 5. SoC demand-driven rAF + ellipsize cache, RISC-V in-place DOM, Kernel worker dispatcher, Telemetry W3C vitals, CSS CLS guards
+  const socSrc = fs.readFileSync(path.join(ROOT, 'public', 'soc_ui.js'), 'utf8');
+  const rvSrc = fs.readFileSync(path.join(ROOT, 'public', 'riscv_ui.js'), 'utf8');
+  const kUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'kernel_ui.js'), 'utf8');
+  const kWkrSrc = fs.readFileSync(path.join(ROOT, 'public', 'kernel_worker.js'), 'utf8');
+  const telJsSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  assert.ok(socSrc.includes('needsAnimFrame') && socSrc.includes('requestRender') && socSrc.includes('ellipsizeCache') && socSrc.includes('gpuInitDone'));
+  assert.ok(socSrc.includes("if (info.messages.some((m) => m.type === 'error')) return setFallback();"));
+  assert.ok(rvSrc.includes('disasmRowByAddr') && rvSrc.includes('initGprCells') && rvSrc.includes("assetUrl('/riscv.wasm')"));
+  assert.ok(kUiSrc.includes('pendingReqs') && kUiSrc.includes('manifestPromise') && kWkrSrc.includes('KERNEL_WASM_URL'));
+  assert.ok(telJsSrc.includes('clsSessionVal') && telJsSrc.includes('durationThreshold: 16') && telJsSrc.includes('detectWasmSimd'));
+  assert.ok(!telJsSrc.includes("powerPreference: 'high-performance'"), 'Passive boot telemetry must not wake discrete GPUs');
+  assert.ok(cssSrc.includes('min-height: 68px;') && cssSrc.includes('min-height: 38px;') && cssSrc.includes('min-height: 640px;'));
+  assert.ok(!/min\([^)]*fr\)/.test(cssSrc), 'CSS min() must never contain invalid `fr` flex units');
+});
+
+test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kernel timings, sub-sector graph.wasm (PILLARS/SCALE) & tips.wasm entries', async () => {
+  // 1. kernel_ui.js fmtMs() eliminates IEEE-754 float trails (e.g. 4424.900000000000ms -> 4.42s)
+  const { fmtMs } = await import('../public/kernel_ui.js');
+  assert.equal(fmtMs(4424.9000000000005), '4.42s');
+  assert.equal(fmtMs(1000), '1.00s');
+  assert.equal(fmtMs(210.345), '210ms');
+  assert.equal(fmtMs(4.234), '4.2ms');
+  assert.equal(fmtMs(0), '0.0ms');
+
+  // 2. graph.wasm hierarchical sub-sectors, PILLARS (3) & SCALE (4) layouts, radii_ptr & SUMMARY_BUF[7] max_loc
+  const gWasm = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
+  assert.ok(gWasm.length < 32768, `Expected <32 KB graph.wasm, got ${gWasm.length}`);
+  const gBin = fs.readFileSync(GRAPH_BIN_PATH);
+  const gNodes = new DataView(gBin.buffer, gBin.byteOffset, gBin.byteLength).getUint32(8, true);
+  const { instance: gInst } = await WebAssembly.instantiate(gWasm);
+  const ge = gInst.exports;
+
+  const pPtr = ge.alloc_pplg(gBin.length);
+  new Uint8Array(ge.memory.buffer, pPtr, gBin.length).set(gBin);
+  assert.equal(ge.load_pplg(gBin.length), gNodes);
+
+  const locs = new Uint32Array(ge.memory.buffer, ge.loc_ptr(), gNodes);
+  const decls = new Uint16Array(ge.memory.buffer, ge.decls_ptr(), gNodes);
+  const pilMask = new Uint8Array(ge.memory.buffer, ge.pillar_mask_ptr(), gNodes);
+  const subSec = new Uint16Array(ge.memory.buffer, ge.sub_sector_ptr(), gNodes);
+  const subBounds = new Float32Array(ge.memory.buffer, ge.sub_bounds_ptr(), 8);
+  for (let i = 0; i < gNodes; i++) {
+    locs[i] = 40 + ((i * 73) % 2400);
+    decls[i] = 5 + ((i * 19) % 140);
+    pilMask[i] = i % 25 === 0 ? 1 : 0;
+    subSec[i] = i < 40 ? (i < 20 ? 0 : 1) : 0xffff;
+  }
+  subBounds[0] = 0.0; subBounds[1] = 0.4;
+  subBounds[2] = 0.45; subBounds[3] = 0.85;
+  const lb = new Float32Array(ge.memory.buffer, ge.lane_bounds_ptr(), 18);
+  for (let l = 0; l < 9; l++) { lb[l * 2] = -0.9 + l * 0.2; lb[l * 2 + 1] = -0.7 + l * 0.2; }
+
+  assert.equal(ge.analyze_and_layout(9), gNodes);
+  const sum = new Uint32Array(ge.memory.buffer, ge.summary_ptr(), 8);
+  assert.ok(sum[7] >= 2000 && sum[7] <= 2440, `Expected SUMMARY_BUF[7] max_loc ~2400, got ${sum[7]}`);
+
+  const pilXy = new Float32Array(ge.memory.buffer, ge.pillars_xy_ptr(), gNodes * 2);
+  const scaleXy = new Float32Array(ge.memory.buffer, ge.scale_xy_ptr(), gNodes * 2);
+  const radXy = new Float32Array(ge.memory.buffer, ge.radial_xy_ptr(), gNodes * 2);
+  let minScaleY = Infinity;
+  let maxScaleY = -Infinity;
+  for (let i = 0; i < gNodes; i++) {
+    assert.ok(Number.isFinite(pilXy[i * 2]) && Number.isFinite(pilXy[i * 2 + 1]), `Non-finite PILLARS coord at ${i}`);
+    assert.ok(Number.isFinite(scaleXy[i * 2]) && Number.isFinite(scaleXy[i * 2 + 1]), `Non-finite SCALE coord at ${i}`);
+    minScaleY = Math.min(minScaleY, scaleXy[i * 2 + 1]);
+    maxScaleY = Math.max(maxScaleY, scaleXy[i * 2 + 1]);
+  }
+  assert.ok(maxScaleY - minScaleY > 1.0, 'SCALE layout Y axis must span log2(LOC) vertical range');
+  // Sub-sector 0 nodes should sit inside angular wedge [0, 0.4]
+  for (let i = 0; i < 20; i++) {
+    let ang = Math.atan2(radXy[i * 2 + 1], radXy[i * 2]);
+    if (ang < 0) ang += Math.PI * 2;
+    assert.ok(ang >= -0.05 && ang <= 0.45, `Sub-sector 0 node ${i} escaped wedge: ang=${ang}`);
+  }
+  // Morph cleanly to PILLARS (3) and SCALE (4)
+  for (const mode of [3, 4]) {
+    let steps = 0;
+    let moving = 1;
+    while (moving && steps < 200) {
+      moving = ge.step_layout(mode, 0.35);
+      steps++;
+    }
+    assert.equal(moving, 0, `step_layout(${mode}) must converge to 0`);
+  }
+
+  // 3. tips.wasm covers all new layouts, lenses, size metrics, wide columns, and legend keys
+  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
+  const { instance: tInst } = await WebAssembly.instantiate(tipsBytes);
+  const te = tInst.exports;
+  const tIn = new Uint8Array(te.memory.buffer, te.in_ptr(), te.in_cap());
+  const enc = new TextEncoder();
+  const hasTip = (kind, key) => {
+    const { written } = enc.encodeInto(key, tIn);
+    return te.resolve(kind, written, 0) === 1;
+  };
+  assert.ok(te.entry_count() >= 426, `Expected >=426 tips.wasm entries, got ${te.entry_count()}`);
+  for (const attr of ['layout:pillars', 'layout:scale', 'lens:mass', 'lens:trust', 'lens:churn', 'sizeMetric:loc', 'sizeMetric:decls', 'sizeMetric:hub']) {
+    assert.ok(hasTip(2, attr), `Missing tips.wasm KIND_ATTR entry for ${attr}`);
+  }
+  for (const col of ['AGE', 'LIVE']) {
+    assert.ok(hasTip(4, col), `Missing tips.wasm KIND_INDEX_COL entry for ${col}`);
+  }
+  for (const leg of ['3k+ LOC', '1k–3k LOC', '300–1k LOC', '<150 LOC', 'Wasm ⚡', 'guarded', 'scoped', '!ND / gap', 'hot frontier', 'active', 'evolving', 'settled']) {
+    assert.ok(hasTip(15, leg), `Missing tips.wasm KIND_GRAPH_LEGEND entry for ${leg}`);
+  }
+
+  // 4. DOM/CSS/JS invariants: wide unified table, strict-CSP HUD micro-viz, ⚡ VERIFY KERNEL, graph size & modes
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const tipsJsSrc = fs.readFileSync(path.join(ROOT, 'public', 'tooltips.js'), 'utf8');
+
+  for (const id of ['hud-viz-mods', 'hud-viz-pure', 'hud-viz-sorry', 'hud-viz-axioms', 'hud-viz-decls', 'hud-viz-pillars', 'hud-viz-engine']) {
+    assert.ok(htmlSrc.includes(`id="${id}"`), `Missing HUD micro-viz container #${id}`);
+  }
+  assert.ok(htmlSrc.includes('⚡ VERIFY KERNEL'), 'Top bar button must include ⚡ VERIFY KERNEL');
+  assert.ok(htmlSrc.includes('data-layout="pillars"') && htmlSrc.includes('data-layout="scale"'));
+  assert.ok(htmlSrc.includes('data-lens="mass"') && htmlSrc.includes('data-lens="trust"') && htmlSrc.includes('data-lens="churn"'));
+  assert.ok(htmlSrc.includes('id="graph-size-group"') && htmlSrc.includes('data-size-metric="decls"') && htmlSrc.includes('data-size-metric="hub"'));
+  assert.ok(cssSrc.includes('.index-pane[data-preset="wide"]') && cssSrc.includes('.controls.is-wide-cols') && cssSrc.includes('.hud-viz'));
+  assert.ok(appSrc.includes('WIDE_INDEX_MIN_PX') && appSrc.includes('syncResponsiveIndexPreset') && appSrc.includes('renderHudMicroViz'));
+  assert.ok(graphSrc.includes('SUBSECTOR_SHORT') && graphSrc.includes('LAYOUT_PILLARS') && graphSrc.includes('LAYOUT_SCALE') && graphSrc.includes('LENS_MASS') && graphSrc.includes('LENS_TRUST') && graphSrc.includes('LENS_CHURN'));
+  assert.ok(graphSrc.includes('⚡ VERIFY KERNEL ('), 'Graph node dossier verify button must include ⚡ emoji');
+  assert.ok(tipsJsSrc.includes("['sizeMetric', 'sizeMetric:']"), 'tooltips.js must map data-size-metric to tips.wasm');
 });

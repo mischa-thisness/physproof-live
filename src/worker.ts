@@ -39,8 +39,8 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.12.5';
-const ROOT_CACHE_PATH = '/__edge_root_v10';
+const ASSET_REV = '0.13.1';
+const ROOT_CACHE_PATH = '/__edge_root_v14';
 
 const EARLY_HINTS_LINK = [
   `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,
@@ -474,7 +474,7 @@ async function handleRootHtml(
 
       const headers = new Headers(htmlRes.headers);
       headers.set('Content-Type', 'text/html; charset=utf-8');
-      headers.set('Cache-Control', 'public, max-age=15, stale-while-revalidate=300');
+      headers.set('Cache-Control', 'public, max-age=15, s-maxage=30, stale-while-revalidate=300');
       headers.set('Accept-CH', ACCEPT_CH);
       headers.set('Vary', 'Accept-Encoding');
       headers.set('Link', EARLY_HINTS_LINK);
@@ -876,7 +876,7 @@ async function handleProofsManifest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypass = url.searchParams.has('nocache') || url.searchParams.has('v');
+  const bypass = url.searchParams.has('nocache');
   return withEdgeCache(
     `${url.origin}/proofs.json`,
     request,
@@ -932,7 +932,7 @@ async function handleLeanOsManifest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypassCache = url.searchParams.has('v') || url.searchParams.has('nocache');
+  const bypassCache = url.searchParams.has('nocache');
   return withEdgeCache(
     `${url.origin}/lean-os.json`,
     request,
@@ -966,7 +966,7 @@ async function handleSocManifest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypassCache = url.searchParams.has('v') || url.searchParams.has('nocache');
+  const bypassCache = url.searchParams.has('nocache');
   return withEdgeCache(
     `${url.origin}/soc.json`,
     request,
@@ -1001,7 +1001,7 @@ async function handleSocWasm(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypassCache = url.searchParams.has('v') || url.searchParams.has('nocache');
+  const bypassCache = url.searchParams.has('nocache');
   return withEdgeCache(
     `${url.origin}/soc.wasm`,
     request,
@@ -1041,7 +1041,7 @@ async function handleSocDieBinary(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypassCache = url.searchParams.has('v') || url.searchParams.has('nocache');
+  const bypassCache = url.searchParams.has('nocache');
   return withEdgeCache(
     `${url.origin}/soc-die.bin`,
     request,
@@ -1053,7 +1053,7 @@ async function handleSocDieBinary(
           return new Response(obj.body, {
             status: 200,
             headers: {
-              'Content-Type': 'application/octet-stream',
+              'Content-Type': 'application/x-protobuf',
               'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
@@ -1134,6 +1134,14 @@ async function handleLiveIngest(
         }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_perm_err', error: String(err) })))
       );
     }
+  } else if (res.build_delta && room === 'main') {
+    tasks.push(
+      env.TELEMETRY_HUB.getByName('global')
+        .recordBuildDelta(res.build_delta)
+        .catch((err) =>
+          console.error(JSON.stringify({ event: 'telemetry_build_delta_err', error: String(err) }))
+        )
+    );
   }
   if (res.should_archive) {
     tasks.push(

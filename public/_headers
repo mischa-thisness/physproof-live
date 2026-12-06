@@ -12,13 +12,16 @@
   Use-As-Dictionary: match="/physproof.bin"
 
 /*.js
-  Cache-Control: public, max-age=60, must-revalidate
+  Cache-Control: public, max-age=300, must-revalidate
 
 /*.css
-  Cache-Control: public, max-age=60, must-revalidate
+  Cache-Control: public, max-age=300, must-revalidate
 
 /*.wasm
-  Cache-Control: public, max-age=300, must-revalidate
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/favicon.svg
+  Cache-Control: public, max-age=86400
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

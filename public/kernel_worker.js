@@ -1,17 +1,20 @@
 // Dedicated Web Worker running the lazy-loaded upstream nanoda_lib (wasm32) Lean 4 Kernel.
 // Keeps the 240Hz OLED UI main thread at 0% load while typechecking real lean4export v3.1.0 proofs.
 
+const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
+const KERNEL_WASM_URL = ASSET_V ? `/kernel.wasm?v=${encodeURIComponent(ASSET_V)}` : '/kernel.wasm';
+
 let cachedWasmModule = null;
 
 async function getWasmModule() {
   if (!cachedWasmModule) {
     if (typeof WebAssembly.compileStreaming === 'function') {
       try {
-        cachedWasmModule = await WebAssembly.compileStreaming(fetch('/kernel.wasm'));
+        cachedWasmModule = await WebAssembly.compileStreaming(fetch(KERNEL_WASM_URL));
         return cachedWasmModule;
       } catch (_) {}
     }
-    const res = await fetch('/kernel.wasm');
+    const res = await fetch(KERNEL_WASM_URL);
     if (!res.ok) throw new Error(`Failed to fetch /kernel.wasm (HTTP ${res.status})`);
     const bytes = await res.arrayBuffer();
     cachedWasmModule = await WebAssembly.compile(bytes);

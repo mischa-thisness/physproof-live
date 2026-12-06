@@ -153,6 +153,32 @@ export interface BuildSnapshot {
   recent_runs: BuildRunSummary[];
 }
 
+export interface BuildDelta {
+  run_id: string;
+  status: string;
+  target: string;
+  started_at: number;
+  updated_at: number;
+  finished_at: number;
+  host?: BuildHostInfo;
+  summary?: BuildSummaryInfo;
+  samples: Array<Required<BuildSampleInput> & { seq: number }>;
+  modules: Array<{
+    id: number;
+    ts: number;
+    module: string;
+    phase: string;
+    elapsed_ms: number;
+    elab_ms: number;
+    kernel_ms: number;
+    heartbeats: number;
+    axioms: string[];
+    status: string;
+  }>;
+  last_cpu_pct?: number;
+  last_ram_used_gb?: number;
+}
+
 export interface IngestBatch {
   session_id?: string;
   active?: boolean;
@@ -600,7 +626,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
     return this.readAllRunSummaries();
   }
 
-  private recordBuildIngest(b: BuildIngestPayload, now: number): BuildSnapshot | null {
+  private recordBuildIngest(
+    b: BuildIngestPayload,
+    now: number,
+    needFullSnapshot: boolean
+  ): { full: BuildSnapshot | null; delta: BuildDelta } | null {
     const runId = (b.run_id || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 96);
     if (!runId) return null;
 
@@ -660,24 +690,49 @@ export class LiveTraceRoom extends DurableObject<Env> {
     );
 
     const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+    const insertedSamples: BuildDelta['samples'] = [];
+    const insertedModules: BuildDelta['modules'] = [];
 
     if (Array.isArray(b.samples)) {
       for (const smp of b.samples) {
         if (!smp || typeof smp !== 'object') continue;
-        this.ctx.storage.sql.exec(
-          `INSERT INTO build_samples (run_id, ts, cpu_pct, ram_used_gb, ram_total_gb, disk_r_mbs, disk_w_mbs, net_rx_mbs, net_tx_mbs, load1)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          runId,
-          typeof smp.ts === 'number' && smp.ts > 0 ? Math.floor(smp.ts) : now,
-          num(smp.cpu_pct),
-          num(smp.ram_used_gb),
-          num(smp.ram_total_gb),
-          num(smp.disk_r_mbs),
-          num(smp.disk_w_mbs),
-          num(smp.net_rx_mbs),
-          num(smp.net_tx_mbs),
-          num(smp.load1)
-        );
+        const tsVal = typeof smp.ts === 'number' && smp.ts > 0 ? Math.floor(smp.ts) : now;
+        const cpuPct = num(smp.cpu_pct);
+        const ramUsed = num(smp.ram_used_gb);
+        const ramTotal = num(smp.ram_total_gb);
+        const diskR = num(smp.disk_r_mbs);
+        const diskW = num(smp.disk_w_mbs);
+        const netRx = num(smp.net_rx_mbs);
+        const netTx = num(smp.net_tx_mbs);
+        const load1 = num(smp.load1);
+        const row = this.ctx.storage.sql
+          .exec<{ seq: number }>(
+            `INSERT INTO build_samples (run_id, ts, cpu_pct, ram_used_gb, ram_total_gb, disk_r_mbs, disk_w_mbs, net_rx_mbs, net_tx_mbs, load1)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING seq`,
+            runId,
+            tsVal,
+            cpuPct,
+            ramUsed,
+            ramTotal,
+            diskR,
+            diskW,
+            netRx,
+            netTx,
+            load1
+          )
+          .one();
+        insertedSamples.push({
+          seq: row.seq,
+          ts: tsVal,
+          cpu_pct: cpuPct,
+          ram_used_gb: ramUsed,
+          ram_total_gb: ramTotal,
+          disk_r_mbs: diskR,
+          disk_w_mbs: diskW,
+          net_rx_mbs: netRx,
+          net_tx_mbs: netTx,
+          load1,
+        });
       }
     }
 
@@ -687,24 +742,61 @@ export class LiveTraceRoom extends DurableObject<Env> {
         const axioms = Array.isArray(m.axioms)
           ? m.axioms.filter((a): a is string => typeof a === 'string')
           : [];
-        this.ctx.storage.sql.exec(
-          `INSERT INTO build_modules (run_id, ts, module, phase, elapsed_ms, elab_ms, kernel_ms, heartbeats, axioms_json, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          runId,
-          typeof m.ts === 'number' && m.ts > 0 ? Math.floor(m.ts) : now,
-          m.module,
-          m.phase || 'compile',
-          num(m.elapsed_ms),
-          num(m.elab_ms),
-          num(m.kernel_ms),
-          Math.max(0, Math.floor(num(m.heartbeats))),
-          JSON.stringify(axioms),
-          m.status || 'ok'
-        );
+        const tsVal = typeof m.ts === 'number' && m.ts > 0 ? Math.floor(m.ts) : now;
+        const phase = m.phase || 'compile';
+        const elapsedMs = num(m.elapsed_ms);
+        const elabMs = num(m.elab_ms);
+        const kernelMs = num(m.kernel_ms);
+        const hb = Math.max(0, Math.floor(num(m.heartbeats)));
+        const st = m.status || 'ok';
+        const row = this.ctx.storage.sql
+          .exec<{ id: number }>(
+            `INSERT INTO build_modules (run_id, ts, module, phase, elapsed_ms, elab_ms, kernel_ms, heartbeats, axioms_json, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+            runId,
+            tsVal,
+            m.module,
+            phase,
+            elapsedMs,
+            elabMs,
+            kernelMs,
+            hb,
+            JSON.stringify(axioms),
+            st
+          )
+          .one();
+        insertedModules.push({
+          id: row.id,
+          ts: tsVal,
+          module: m.module,
+          phase,
+          elapsed_ms: elapsedMs,
+          elab_ms: elabMs,
+          kernel_ms: kernelMs,
+          heartbeats: hb,
+          axioms,
+          status: st,
+        });
       }
     }
 
-    return this.readBuildSnapshot(runId);
+    const lastSmp = insertedSamples.length ? insertedSamples[insertedSamples.length - 1] : null;
+    const delta: BuildDelta = {
+      run_id: runId,
+      status,
+      target,
+      started_at: startedAt,
+      updated_at: now,
+      finished_at: finishedAt,
+      ...(b.host ? { host: mergedHost as BuildHostInfo } : {}),
+      ...(b.summary ? { summary: mergedSummary as BuildSummaryInfo } : {}),
+      samples: insertedSamples,
+      modules: insertedModules,
+      ...(lastSmp ? { last_cpu_pct: lastSmp.cpu_pct, last_ram_used_gb: lastSmp.ram_used_gb } : {}),
+    };
+
+    const full = needFullSnapshot || !existing ? this.readBuildSnapshot(runId) : null;
+    return { full, delta };
   }
 
   /**
@@ -844,6 +936,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     viewers: number;
     should_archive: boolean;
     build?: BuildSnapshot | null;
+    build_delta?: BuildDelta | null;
   }> {
     const now = Date.now();
     const prev = this.readSessionState();
@@ -916,8 +1009,18 @@ export class LiveTraceRoom extends DurableObject<Env> {
     }
 
     let buildSnap: BuildSnapshot | null = null;
+    let buildDelta: BuildDelta | null = null;
     if (batch.build && typeof batch.build === 'object') {
-      buildSnap = this.recordBuildIngest(batch.build, now);
+      const needFull =
+        batch.build.status === 'completed' ||
+        batch.build.status === 'failed' ||
+        Boolean(batch.build.host) ||
+        Boolean(batch.build.modules?.length);
+      const bRes = this.recordBuildIngest(batch.build, now, needFull);
+      if (bRes) {
+        buildSnap = bRes.full;
+        buildDelta = bRes.delta;
+      }
     }
 
     const state = this.readSessionState();
@@ -932,11 +1035,12 @@ export class LiveTraceRoom extends DurableObject<Env> {
     }
     const shouldArchive = state.latest_seq - archivedUpTo >= ARCHIVE_CHUNK_SIZE;
 
+    // Send lightweight O(delta) build_delta on 500ms sample ticks instead of re-sending 95 KB+ full snapshots!
     const frame = JSON.stringify({
       type: 'batch',
       session: state,
       events: inserted,
-      ...(buildSnap ? { build: buildSnap } : {}),
+      ...(buildSnap ? { build: buildSnap } : buildDelta ? { build_delta: buildDelta } : {}),
     });
 
     // Single pre-encoded string broadcast across all hibernatable viewer sockets
@@ -957,6 +1061,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       viewers: state.viewers,
       should_archive: shouldArchive,
       ...(buildSnap ? { build: buildSnap } : {}),
+      ...(buildDelta ? { build_delta: buildDelta } : {}),
     };
   }
 

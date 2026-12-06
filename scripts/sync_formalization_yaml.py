@@ -685,17 +685,16 @@ def main() -> int:
     yaml_lines = [MODELINE] + dump_yaml(doc)
     yaml_text = "\n".join(yaml_lines) + "\n"
     out_yaml.parent.mkdir(parents=True, exist_ok=True)
-    out_yaml.write_text(yaml_text, encoding="utf-8")
+    with out_yaml.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(yaml_text)
 
     env_manifest_out = None
     if args.out_env_manifest:
         em = build_env_manifest(env_data, phys_dir)
         env_manifest_out = Path(args.out_env_manifest).resolve()
         env_manifest_out.parent.mkdir(parents=True, exist_ok=True)
-        env_manifest_out.write_text(
-            json.dumps(em, separators=(",", ":"), ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
+        with env_manifest_out.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(em, separators=(",", ":"), ensure_ascii=False) + "\n")
 
     # Always run built-in structural validation + optional disk path verification + external check-jsonschema
     builtin_errs = validate_v04_builtin(doc)

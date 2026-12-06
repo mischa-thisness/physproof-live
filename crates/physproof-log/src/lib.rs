@@ -89,9 +89,12 @@ struct Arena {
     sub_ext_ptr: usize,
     sub_ext_cap: usize,
     max_ext_idx: usize,
-    // Track whether records are already monotonic in seq / classified
+    // Track whether records are already monotonic in seq / incrementally classified
     sorted_asc: bool,
     classified_dirty: bool,
+    classified_len: usize,
+    last_in_fence: bool,
+    last_prev_sub: u8,
     last_seq: u32,
     min_seq: u32,
     max_seq: u32,
@@ -120,6 +123,9 @@ static mut STATE: Arena = Arena {
     max_ext_idx: 0,
     sorted_asc: true,
     classified_dirty: true,
+    classified_len: 0,
+    last_in_fence: false,
+    last_prev_sub: SUB_STATUS,
     last_seq: 0,
     min_seq: u32::MAX,
     max_seq: 0,
@@ -364,6 +370,8 @@ unsafe fn ensure_sorted() {
                 }
                 core::ptr::copy_nonoverlapping(tmp, recs, n);
                 STATE.sorted_asc = true;
+                STATE.classified_len = 0;
+                STATE.classified_dirty = true;
                 STATE.last_seq = (*recs.add(n - 1)).seq;
                 return;
             }
@@ -413,6 +421,8 @@ unsafe fn ensure_sorted() {
             core::ptr::copy_nonoverlapping(src, recs, n);
         }
         STATE.sorted_asc = true;
+        STATE.classified_len = 0;
+        STATE.classified_dirty = true;
         STATE.last_seq = (*recs.add(n - 1)).seq;
     }
 }
@@ -585,29 +595,36 @@ unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
 }
 
 /// Resolve multi-line continuations in chronological `seq` order, populate `sub_ext_ptr[ext_idx]`,
-/// and compute exact `SUBTYPE_COUNTS[0..16]`. Runs in O(n) only when dirty after inserts/sorts.
+/// and compute exact `SUBTYPE_COUNTS[0..16]`.
+/// - O(delta) incremental classification on monotonic live appends (`classified_len..n`).
+/// - Full O(n) re-classification automatically triggered when out-of-order backfill re-sorts records.
 #[inline(never)]
 unsafe fn ensure_classified() {
     unsafe {
         ensure_sorted();
-        if !STATE.classified_dirty {
+        let n = STATE.recs_len;
+        if !STATE.classified_dirty && STATE.classified_len == n {
             return;
         }
-        let n = STATE.recs_len;
         let counts = core::ptr::addr_of_mut!(SUBTYPE_COUNTS) as *mut u32;
-        let mut c = 0usize;
-        while c < 16 {
-            *counts.add(c) = 0;
-            c += 1;
-        }
         if n == 0 {
+            let mut c = 0usize;
+            while c < 16 {
+                *counts.add(c) = 0;
+                c += 1;
+            }
+            STATE.classified_len = 0;
+            STATE.last_in_fence = false;
+            STATE.last_prev_sub = SUB_STATUS;
             STATE.classified_dirty = false;
             return;
         }
+        let incremental = STATE.classified_len > 0 && STATE.classified_len <= n;
         let need_sub = STATE.max_ext_idx.saturating_add(1);
         let mut sp = STATE.sub_ext_ptr;
         let mut sc = STATE.sub_ext_cap;
-        if !grow_buf(&mut sp, &mut sc, need_sub, 0, 4) {
+        let preserve = if incremental { sc } else { 0 };
+        if !grow_buf(&mut sp, &mut sc, need_sub, preserve, 4) {
             return;
         }
         STATE.sub_ext_ptr = sp;
@@ -617,9 +634,23 @@ unsafe fn ensure_classified() {
         let text_base = STATE.text_ptr as *const u8;
         let sub_out = STATE.sub_ext_ptr as *mut u8;
 
-        let mut in_fence = false;
-        let mut prev_sub = SUB_STATUS;
-        let mut i = 0usize;
+        let mut in_fence: bool;
+        let mut prev_sub: u8;
+        let mut i: usize;
+        if incremental {
+            in_fence = STATE.last_in_fence;
+            prev_sub = STATE.last_prev_sub;
+            i = STATE.classified_len;
+        } else {
+            let mut c = 0usize;
+            while c < 16 {
+                *counts.add(c) = 0;
+                c += 1;
+            }
+            in_fence = false;
+            prev_sub = SUB_STATUS;
+            i = 0;
+        }
         while i < n {
             let r = &mut *recs.add(i);
             let (mut sub, meta) = classify_raw(
@@ -658,6 +689,9 @@ unsafe fn ensure_classified() {
             }
             i += 1;
         }
+        STATE.classified_len = n;
+        STATE.last_in_fence = in_fence;
+        STATE.last_prev_sub = prev_sub;
         STATE.classified_dirty = false;
     }
 }
@@ -798,7 +832,7 @@ pub unsafe extern "C" fn push_record(
             STATE.max_ext_idx = ext_idx as usize;
         }
         STATE.classified_dirty = true;
-        if STATE.recs_len > 0 && seq < STATE.last_seq {
+        if STATE.recs_len > 0 && !rec_le(&*(STATE.recs_ptr as *const LogRec).add(STATE.recs_len - 1), &rec) {
             STATE.sorted_asc = false;
         } else {
             STATE.last_seq = seq;
@@ -878,7 +912,7 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
                 off += tlen;
             }
 
-            *recs_out.add(cur_len) = LogRec {
+            let rec = LogRec {
                 seq,
                 ts_lo,
                 ts_hi,
@@ -890,10 +924,11 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
                 text_len: tlen as u32,
                 ext_idx,
             };
+            *recs_out.add(cur_len) = rec;
             if (ext_idx as usize) > STATE.max_ext_idx {
                 STATE.max_ext_idx = ext_idx as usize;
             }
-            if cur_len > 0 && seq < STATE.last_seq {
+            if cur_len > 0 && !rec_le(&*recs_out.add(cur_len - 1), &rec) {
                 STATE.sorted_asc = false;
             } else {
                 STATE.last_seq = seq;
