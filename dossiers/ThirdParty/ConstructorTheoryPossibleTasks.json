@@ -1,0 +1,90 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.ConstructorTheory.PossibleTasks",
+  "fingerprints": {
+    "decl_sig_sha256": "394249624aebcdf4a542d982ffe5191e9c64ca81e491b3666e1091eb9122ec0c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2024",
+      "commit": "61ed363f081fb42dc9522c8d155cd0b524d95828",
+      "source_path": "arxiv/2401.05364/Papers/arxiv_2401_05364/PossibleTasks.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Deutsch's Constructor Theory of possible physical tasks inside symmetric monoidal process categories, proving that possible tasks form a symmetric monoidal subcategory closed under sequential and parallel composition.",
+    "formal_envelope": "Symmetric monoidal process theory C equipped with ChoiceOfSubstrates, state-relation morphisms, constructor-witnessed task achievability, and coherence isomorphisms, ported from Google DeepMind formal-papers-2024 (Gogioso et al., EPTCS 397).",
+    "proof_engine": "Mathlib category-theory monoidal coherence algebra establishing associators, unitors, sequential task composition (comp), and parallel task tensoring (tensor) across 98 declarations (26/81 constructive propositions)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 98 decls, 81 theorems, 185,171 DAG nodes). Apache-2.0 port from google-deepmind/formal-papers-2024 (Copyright 2026 Google LLC, commit 61ed363f) grounded in categorical process theories."
+  },
+  "literature": {
+    "bib_keys": [
+      "Deutsch2013",
+      "Gogioso2023"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Deutsch2013",
+        "ref": "Synthese 190(18), 4331-4359 (2013)",
+        "role": "Proposed Constructor Theory formulating physical laws as counterfactual principles separating possible from impossible state-transformation tasks."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Gogioso2023",
+        "ref": "EPTCS 397, 144-169 (2023), arXiv:2401.05364 (Google DeepMind formal-papers-2024 port)",
+        "role": "Direct categorical process-theoretic formalization defining substrates, constructor-induced tasks, and symmetric monoidal closure of possible tasks."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Gogioso2023",
+          "ref": "EPTCS 397 (2023), sequential and parallel constructor composition",
+          "role": "Resolves informal constructor-reuse ambiguity via explicit monoidal process-theory witnesses."
+        }
+      ]
+    },
+    "hypothesis_delta": "Embeds constructor theory inside a concrete symmetric monoidal category with chosen substrate state sets rather than informal set-theoretic attributes, making resource-preserving catalyst/constructor reuse mathematically explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "None (Mathlib4 provides symmetric monoidal categories, not Gogioso's constructor-theory possible-tasks subcategory).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "Ported verbatim under Apache-2.0 from google-deepmind/formal-papers-2024 (arXiv:2401.05364) into PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abstract categorical metatheory of physical process theories and counterfactual task composition; empirical predictions require instantiating C with a concrete physical theory (e.g., quantum CPTP channels or thermodynamic processes).",
+      "where_idealization_breaks": [
+        "Does not encode quantitative error tolerances or thermodynamic dissipation costs unless paired with a concrete metric/entropic substrate theory.",
+        "Exact catalyst/constructor restoration (zero wear) is an asymptotic idealization violated by finite-cycle physical machines."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Instantiate ChoiceOfSubstrates with PhysProof's finite classical/quantum Landauer erasure channels to connect constructor-theoretic impossibility with thermodynamic heat floors."
+}

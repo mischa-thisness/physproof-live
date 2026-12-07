@@ -4,6 +4,14 @@
   "lean_version": "4.36.0",
   "profiled_count": 143,
   "modules": {
+    "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate": {
+      "elab_ms": 4525,
+      "kernel_ms": 53600,
+      "heartbeats": 26156250,
+      "wall_ms": 60485,
+      "import_ms": 2360,
+      "rc": 0
+    },
     "PhysProof.Algebra.LieGroup.OctonionAutomorphism": {
       "elab_ms": 68856,
       "kernel_ms": 6730,
@@ -172,6 +180,14 @@
       "import_ms": 3310,
       "rc": 0
     },
+    "PhysProof.Foundations.Complexity.CookLevin.StackDSL": {
+      "elab_ms": 3093,
+      "kernel_ms": 176,
+      "heartbeats": 1471050,
+      "wall_ms": 6159,
+      "import_ms": 2890,
+      "rc": 0
+    },
     "PhysProof.Foundations.Complexity.QMAToffoli": {
       "elab_ms": 66041,
       "kernel_ms": 1120,
@@ -241,6 +257,22 @@
       "heartbeats": 3208500,
       "wall_ms": 17630,
       "import_ms": 10500,
+      "rc": 0
+    },
+    "PhysProof.Foundations.ItFromBit.Brainfuck": {
+      "elab_ms": 2001,
+      "kernel_ms": 359,
+      "heartbeats": 1062000,
+      "wall_ms": 3069,
+      "import_ms": 709,
+      "rc": 0
+    },
+    "PhysProof.Foundations.ItFromBit.Compiler": {
+      "elab_ms": 2679,
+      "kernel_ms": 784,
+      "heartbeats": 1558350,
+      "wall_ms": 4168,
+      "import_ms": 705,
       "rc": 0
     },
     "PhysProof.Foundations.ItFromBit.GapCorrectness": {
@@ -339,11 +371,12 @@
       "rc": 0
     },
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing": {
-      "elab_ms": 90000,
-      "kernel_ms": 0,
-      "heartbeats": 0,
-      "wall_ms": 90000,
-      "timeout": true
+      "elab_ms": 36035,
+      "kernel_ms": 2410,
+      "heartbeats": 17300250,
+      "wall_ms": 42285,
+      "import_ms": 3840,
+      "rc": 0
     },
     "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation": {
       "elab_ms": 25351,
@@ -385,11 +418,11 @@
       "rc": 0
     },
     "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy": {
-      "elab_ms": 1669,
-      "kernel_ms": 141,
-      "heartbeats": 814500,
-      "wall_ms": 4910,
-      "import_ms": 3100,
+      "elab_ms": 1950,
+      "kernel_ms": 126,
+      "heartbeats": 934200,
+      "wall_ms": 5346,
+      "import_ms": 3270,
       "rc": 0
     },
     "PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity": {
@@ -503,11 +536,12 @@
       "timeout": true
     },
     "PhysProof.Physics.QFT.FreeField.FockSpace": {
-      "elab_ms": 90000,
-      "kernel_ms": 0,
-      "heartbeats": 0,
-      "wall_ms": 90000,
-      "timeout": true
+      "elab_ms": 37789,
+      "kernel_ms": 11000,
+      "heartbeats": 21955050,
+      "wall_ms": 54809,
+      "import_ms": 6020,
+      "rc": 0
     },
     "PhysProof.Physics.QFT.FreeField.FreeScalarJointAnalyticity": {
       "elab_ms": 90000,
@@ -560,6 +594,14 @@
       "heartbeats": 17772750,
       "wall_ms": 55495,
       "import_ms": 16000,
+      "rc": 0
+    },
+    "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument": {
+      "elab_ms": 6628,
+      "kernel_ms": 1740,
+      "heartbeats": 3765600,
+      "wall_ms": 11688,
+      "import_ms": 3320,
       "rc": 0
     },
     "PhysProof.Physics.Quantum.UniversalCloningBound": {
@@ -649,6 +691,14 @@
       "import_ms": 6860,
       "rc": 0
     },
+    "PhysProof.ThirdParty.DeepMind.AQFTDHR.Parastatistics": {
+      "elab_ms": 10166,
+      "kernel_ms": 18100,
+      "heartbeats": 12719700,
+      "wall_ms": 32786,
+      "import_ms": 4520,
+      "rc": 0
+    },
     "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.BCHTwoOperators": {
       "elab_ms": 60000,
       "kernel_ms": 0,
@@ -657,11 +707,11 @@
       "timeout": true
     },
     "PhysProof.ThirdParty.DeepMind.ConstructorTheory.PossibleTasks": {
-      "elab_ms": 9776,
-      "kernel_ms": 2140,
-      "heartbeats": 5362200,
-      "wall_ms": 14356,
-      "import_ms": 2440,
+      "elab_ms": 9125,
+      "kernel_ms": 1800,
+      "heartbeats": 4916250,
+      "wall_ms": 13255,
+      "import_ms": 2330,
       "rc": 0
     },
     "PhysProof.ThirdParty.DeepMind.GaugePiThree.ConnectionAffineWitnesses": {
@@ -678,6 +728,14 @@
       "heartbeats": 0,
       "wall_ms": 60000,
       "timeout": true
+    },
+    "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.Limitations": {
+      "elab_ms": 17007,
+      "kernel_ms": 10800,
+      "heartbeats": 12513150,
+      "wall_ms": 34407,
+      "import_ms": 6600,
+      "rc": 1
     },
     "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.NoFourValentIrred": {
       "elab_ms": 39206,
@@ -859,6 +917,14 @@
       "import_ms": 3730,
       "rc": 0
     },
+    "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.ThermodynamicLimit": {
+      "elab_ms": 12195,
+      "kernel_ms": 3570,
+      "heartbeats": 7094250,
+      "wall_ms": 20365,
+      "import_ms": 4600,
+      "rc": 0
+    },
     "PhysProof.Validation.AwarenessTest": {
       "elab_ms": 4808,
       "kernel_ms": 1010,
@@ -924,11 +990,11 @@
       "rc": 0
     },
     "PhysProof.Validation.LandauerLadderTest": {
-      "elab_ms": 12097,
-      "kernel_ms": 2500,
-      "heartbeats": 6568650,
-      "wall_ms": 21047,
-      "import_ms": 6450,
+      "elab_ms": 11103,
+      "kernel_ms": 3060,
+      "heartbeats": 6373350,
+      "wall_ms": 17463,
+      "import_ms": 3300,
       "rc": 0
     },
     "PhysProof.Validation.LandauerTest": {

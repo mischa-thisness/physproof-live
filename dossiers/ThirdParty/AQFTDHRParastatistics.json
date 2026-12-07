@@ -1,0 +1,91 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.Parastatistics",
+  "fingerprints": {
+    "decl_sig_sha256": "c6fc97ffda84ba7ebef5cf600a9914fa5f04847312dbf2fdddb9c8a050a35231",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2023",
+      "commit": "817f46184552b72ec77ee6943dfce191d9fe96c6",
+      "source_path": "arxiv/2306.08449/Papers/arxiv_2306_08449/Parastatistics.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the Doplicher-Haag-Roberts (DHR) parastatistics classification for covariant cohomological superselection sectors, proving quantization of statistical phase (±1) and positive-integer statistical dimension d via signed tensor-power projectors.",
+    "formal_envelope": "Covariant 1-cocycles (CovariantCocycle) over nets of local operator algebras with finite statistics and normalized positive left inverses, ported under Apache-2.0 from Google DeepMind formal-papers-2023 (arXiv:2306.08449).",
+    "proof_engine": "Symmetric monoidal C*-category and left-inverse tensor-power calculus proving unitary invariance of statistical phase/dimension, vanishing of the (d+1)-fold antisymmetric projector, and determinant subobject existence (exists_simple_det_subobject)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 93 decls, 80 theorems, 125,416 DAG nodes). Apache-2.0 port from google-deepmind/formal-papers-2023 (Copyright 2026 Google LLC, commit 817f4618) preserving Lean 4.36 module structure verbatim."
+  },
+  "literature": {
+    "bib_keys": [
+      "DoplicherHaagRoberts1971",
+      "Haag1996",
+      "CiolliRuzziVasselli2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DoplicherHaagRoberts1971",
+        "ref": "Commun. Math. Phys. 23, 199-230 (1971)",
+        "role": "Original DHR superselection theory classifying particle statistics into integer-order para-Bose and para-Fermi sectors in d >= 3+1 dimensions."
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliRuzziVasselli2024",
+        "ref": "Commun. Math. Phys. 405 (2024), arXiv:2306.08449 (Google DeepMind formal-papers-2023 port)",
+        "role": "Direct source formalizing covariant-cohomology DHR cocycles, statistical dimension quantization, and determinant subobjects."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Haag1996",
+          "ref": "Local Quantum Physics, 2nd ed. (Springer, 1996), Ch. IV",
+          "role": "Canonical algebraic QFT monograph unifying DHR superselection sectors, braid/permutation statistics, and Doplicher-Roberts reconstruction."
+        }
+      ]
+    },
+    "hypothesis_delta": "Formulates DHR superselection theory via covariant 1-cocycles on curved/general spacetime posets rather than flat Minkowski double-cone localized endomorphisms, enabling cohomology-based parastatistics without global Haag duality.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "None (Mathlib4 lacks algebraic QFT nets and DHR superselection statistics).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "Ported verbatim under Apache-2.0 from google-deepmind/formal-papers-2023 (arXiv:2306.08449) into PhysProof's Lean 4.36 corpus."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abstract algebraic quantum field theory in >= 3+1 spacetime dimensions where permutation-group symmetry governs sector braiding; no direct laboratory observable encoded here.",
+      "where_idealization_breaks": [
+        "In 1+1D and 2+1D topological phases, braid-group representations replace the symmetric group, allowing fractional anyonic statistics outside integer para-Bose/para-Fermi quantization.",
+        "Assumes finite-statistics covariant cocycles; infinite-statistics infraparticle sectors (e.g., QED Gauss-law tail) violate finite statistical dimension."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Bridge DHR statistical dimension d = 1 (ordinary Bose/Fermi sectors) to PhysProof's in-house free Fock space CCR/CAR classification."
+}

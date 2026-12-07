@@ -1,0 +1,86 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.Compiler",
+  "fingerprints": {
+    "decl_sig_sha256": "9a2f260c36dc3e636de98b5eae7b65b4c4607ecd703130840057916e1ae00a4f",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Implements a 100% kernel-computable, zero-axiom compiler translating arbitrary register machines into structured Brainfuck programs via modular tape-layout and dispatch-loop combinators.",
+    "formal_envelope": "Purely executable Lean 4 functions (17/17 computable data definitions, zero axioms including zero propext/Classical.choice) lowering halt, increment, and decrement-or-branch instructions into BFInstruction lists.",
+    "proof_engine": "Constructive functional code generation (bfClear, bfMoveR, bfCopyR, compileDispatchPrefix, compileInstruction, compile) consumed downstream by TuringComplete.lean for small-step semantic simulation proofs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero-axiom pure computable kernel artifact (axiom closure is strictly empty [], 0 sorry, 0 native_decide, 17/17 data_computable). Correctness of the emitted bytecode is proved downstream in TuringComplete.lean under the <= 256 trace bound."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "ShepherdsonSturgis1963",
+      "Muller1993"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Ann. of Math. 74(3), 437-455 (1961)",
+        "role": "Introduced register/counter machines as a minimal universal computation substrate."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10(2), 217-255 (1963) + Müller (1993) Brainfuck v2 ISA",
+        "role": "Direct translation of finite register-machine instructions (inc, dec-or-branch, halt) into Brainfuck control-flow dispatch loops."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Muller1993",
+          "ref": "Brainfuck v2 Specification (1993)",
+          "role": "Target 8-opcode tape architecture for zero-dependency constructive codegen."
+        }
+      ]
+    },
+    "hypothesis_delta": "Emits an explicit flat program-counter dispatch table encoding each instruction index as a unary byte flag, prioritizing compositional verification simplicity over tape-length compactness.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "None (Mathlib4 lacks an executable register-machine-to-Brainfuck compiler).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "Zero-axiom executable Lean 4 compiler artifact verified downstream in TuringComplete.lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Purely mathematical/computational compiler function over inductive RegisterMachine and List BFInstruction values; no physical laboratory observable.",
+      "where_idealization_breaks": [
+        "Unary program-counter dispatch encodes instruction indices in single UInt8 cells, capping compiled machines at <= 256 instructions when simulated on 8-bit cells.",
+        "Codegen optimizes for proof compositionality rather than physical cycle count or instruction-cache footprint."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B2a",
+    "status": "candidate",
+    "target_layer": "os",
+    "target_symbol": "LeanOS.RustcValidation.rv64_stage1_pmpcfg0_words",
+    "rationale": "Funnel A #11 (17/17 = 100% kernel-computable, empty axiom closure []): the modular zero-axiom lowering combinator pattern (compileDispatchPrefix, compileInstruction, compile) is directly transferable to verified deterministic RISC-V machine-word emitters in LeanOS.RustcValidation.",
+    "lean_sketch": "def compilePolicyToRv64 (policy : List PmpRegion) : List (BitVec 32) :=\n  policy.flatMap compilePmpRegionWords\n-- zero-axiom executable lowering matching rv64_stage1_pmpcfg0_words"
+  },
+  "open_next_step": "Prove total length and tape-footprint upper bounds directly on Compiler.compile so downstream Kolmogorov-complexity bounds avoid re-expanding macro primitives."
+}

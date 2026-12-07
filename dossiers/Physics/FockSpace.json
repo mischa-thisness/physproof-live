@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockSpace",
+  "fingerprints": {
+    "decl_sig_sha256": "72901ed759c8f9bb36a9b4f9dcd38222a01f2f8afc9b33ddc4fc9f6da2433bf8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs both symmetric (bosonic) and antisymmetric (fermionic) Hilbert Fock spaces over arbitrary complex Hilbert spaces, proving canonical commutation/anticommutation relations (CCR/CAR) and the Pauli exclusion principle from first principles.",
+    "formal_envelope": "Separable or arbitrary complex Hilbert space h, L2 direct sums of completed symmetric/exterior tensor powers, unbounded bosonic Segal/Weyl operators with domain witnesses, and bounded fermionic creation/annihilation operators.",
+    "proof_engine": "6,052-line pure-kernel functional analysis combining Hilbert tensor products, permanent/determinant inner products, explicit domain-escape counterexamples, and exact algebraic proofs of CAR (car), pauli_exclusion, and annihilation_sq."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.BoseFockSpace.DomainEscaper.esc_creComp_not_memℓp",
+      "PhysProof.BoseFockSpace.DomainEscaper.segalFn_not_additive"
+    ],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 371 reportable decls, blast radius 133, tags PP-0107/0108/0109). Two built-in adversarial domain guards explicitly prove that naive unbounded bosonic creation/Segal operators escape l2 domains and fail naive additivity outside dense cores."
+  },
+  "literature": {
+    "bib_keys": [
+      "Fock1932",
+      "Pauli1925",
+      "ReedSimon1980",
+      "Napolitano2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Fock1932",
+        "ref": "Z. Phys. 75, 622-647 (1932) + Pauli, Z. Phys. 31, 765-783 (1925)",
+        "role": "Introduced symmetric/antisymmetric multi-particle configuration spaces (second quantization) and the fermionic exclusion principle."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1980",
+        "ref": "Methods of Modern Mathematical Physics, Vol. I (1980), Ch. II.4 (Boson and Fermion Fock Spaces)",
+        "role": "Direct functional-analytic blueprint for completed symmetric/antisymmetric Hilbert Fock spaces, CCR/CAR algebra, and unbounded Segal domain analysis."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Napolitano2022",
+          "ref": "Symmetry 14(5), 893 (2022)",
+          "role": "Modern underground LNGS VIP-2 X-ray test constraining Pauli exclusion violation for electrons to β²/2 ≤ 6.8 × 10⁻⁴²."
+        }
+      ]
+    },
+    "hypothesis_delta": "Constructs both Bose and Fermi Fock spaces over arbitrary complex Hilbert spaces without assuming separability or finite-mode cutoffs; explicitly isolates the dense finite-particle domain obstruction for unbounded bosonic operators via DomainEscaper.",
+    "ecosystem_parity": {
+      "novelty_class": "first_known_formalization",
+      "mathlib4": "None (Mathlib4 has finite exterior/symmetric algebras and l2 spaces, but no completed Bose/Fermi Hilbert Fock spaces with CAR/CCR and Segal domain guards).",
+      "physlib_physlean": "None (PhysLean covers algebraic Wick contractions without full infinite-dimensional Hilbert Fock space completions and domain-escape proofs).",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "First comprehensive 6,052-line pure-kernel Lean 4 construction of both Bose and Fermi Fock spaces with CCR/CAR, Pauli exclusion, and domain-escape counterexamples."
+    }
+  },
+  "empirical": {
+    "tier": "E1",
+    "modality": "direct_experiment",
+    "observable": "Pauli-forbidden 2p -> 1s atomic X-ray transition probability parameter β²/2 in copper (~7.7 keV shifted K_α line)",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "VIP-2 (LNGS underground) open-system electron Pauli Exclusion Principle X-ray test",
+        "bib_key": "Napolitano2022",
+        "citation_key": "doi:10.3390/sym14050893",
+        "year": 2022,
+        "method_apparatus": "Direct current injected into high-purity copper target monitored by silicon drift detectors (SDDs) at Gran Sasso underground laboratory (LNGS)",
+        "measured_value": "β²/2 ≤ 6.8 × 10⁻⁴² (90% CL Bayesian) and β²/2 ≤ 7.1 × 10⁻⁴² (90% CL frequentist CL_s); exact CAR predicts β²/2 = 0",
+        "error_budget": {
+          "stat_1sigma": "Poisson counting statistics in the 7.729 keV region of interest over > 10^7 s live time",
+          "sys_1sigma": "±3% SDD energy-scale calibration, active veto efficiency, and copper target self-absorption",
+          "theory_or_model_err": "Random-walk conduction-electron capture-time modeling (refined close-encounter diffusion model)"
+        },
+        "agreement_sigma": "Null detection (0σ excess) consistent with exact fermionic CAR (a†(f)² = 0 / pauli_exclusion)",
+        "falsifies_rivals": [
+          "Quon / parastatistics electron models with open-system PEP violation β²/2 > 7.1 × 10⁻⁴²"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": false
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free relativistic or non-relativistic non-interacting identical bosons and fermions in flat-space QFT; exact CAR a†(f)² = 0 holds for all spin-1/2 fields.",
+      "where_idealization_breaks": [
+        "Interacting QFTs in 3+1 dimensions encounter Haag's theorem (inequivalent representations outside free Fock space).",
+        "Composite quasiparticles in 2+1D condensed-matter systems can obey fractional anyonic braid statistics rather than strict Bose/Fermi exchange."
+      ],
+      "missing_omnibus_upgrade": {
+        "status": "open",
+        "target_validation_module": "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
+        "new_citations": [
+          "doi:10.3390/sym14050893"
+        ],
+        "bridge_theorem_sketch": "Register vip2_2022_pauli_exclusion_bound (Napolitano 2022, 10.3390/sym14050893) in a new Validation module and prove an atomic theorem coupling FermiFockSpace.pauli_exclusion (β²/2 = 0) into vip2_2022_pauli_exclusion_bound.interval.",
+        "auto_clear_when": "Engine 2A emits >= 1 verified E3 witness coupling PhysProof.Physics.QFT.FreeField.FockSpace.pauli_exclusion to a locked Omnibus Measurement."
+      }
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Register the VIP-2 LNGS Pauli-exclusion upper limit (Napolitano 2022) in PhysProof/Validation and couple FermiFockSpace.pauli_exclusion directly to achieve E3."
+}

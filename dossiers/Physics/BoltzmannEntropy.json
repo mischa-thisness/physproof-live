@@ -1,0 +1,152 @@
+{
+  "module": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "fd131b34b888b9b9de3c874d7dafcabf28b577f188dd030d6cd0b41f16cfef0e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the finite-dimensional quantum Boltzmann entropy S_QB(t) = Σ_a p_a(t) log d_a over orthogonal macrostate coarse-grainings and proves its exact periodicity, non-negativity, and zero-entropy boundary conditions.",
+    "formal_envelope": "Finite-dimensional Hilbert space C^D with orthogonal Hermitian macrostate projectors M_a of positive rank d_a summing to the identity, evolving under a commensurate-spectrum unitary Hamiltonian.",
+    "proof_engine": "Finite Hermitian matrix quadratic-form algebra proving probability conservation (pa_sum), real expectation values (qform_isReal), non-negativity (SQB_nonneg), minimal/concentrated vanishing, and exact temporal periodicity (SQB_periodic)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). HeadlineScopeLedger grades PhysProof.CyclicUniverse.SQB_periodic as 'clauses' (PP-0024): it proves exact periodicity under commensurate finite spectra, while physical de Sitter coarse-graining dynamics and recurrence timescales are established in sibling CyclicUniverse modules."
+  },
+  "literature": {
+    "bib_keys": [
+      "CarrollDiachenkoDulani2026",
+      "Planck2018VI",
+      "GibbonsHawking1977",
+      "EganLineweaver2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GibbonsHawking1977",
+        "ref": "Phys. Rev. D 15(10), 2738-2751 (1977)",
+        "role": "Established the finite de Sitter cosmological horizon entropy S_dS = A / (4 G ℏ) motivating finite-dimensional Hilbert-space cosmology."
+      },
+      "direct_formalized_source": {
+        "bib_key": "CarrollDiachenkoDulani2026",
+        "ref": "arXiv:2602.07157 (2026), §III (Quantum Boltzmann Entropy)",
+        "role": "Direct source of the orthogonal-projector macrostate coarse-graining S_QB = Σ_a p_a log d_a and exact periodicity under commensurate spectra."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Planck2018VI",
+          "ref": "Astron. Astrophys. 641, A6 (2020)",
+          "role": "Precision ΛCDM cosmological-constant measurement anchoring log10(S_dS / k_B) ≈ 122 ± 1."
+        },
+        {
+          "bib_key": "EganLineweaver2010",
+          "ref": "Astrophys. J. 710(2), 1825-1834 (2010)",
+          "role": "Observational entropy budget of the observable universe (~10^104 k_B) setting the low-entropy macrostate baseline."
+        }
+      ]
+    },
+    "hypothesis_delta": "Assumes an exact finite-dimensional Hilbert space C^D with strictly commensurate energy eigenvalues E_k = n_k ω; physical near-commensurate de Sitter spectra yield almost-periodic quantum recurrences rather than exact periods.",
+    "ecosystem_parity": {
+      "novelty_class": "first_known_formalization",
+      "mathlib4": "None (Mathlib4 lacks macrostate projector coarse-grainings and quantum Boltzmann entropy).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "First formalization of Carroll-Diachenko-Dulani (2026) §III quantum Boltzmann entropy periodicity."
+    }
+  },
+  "empirical": {
+    "tier": "E2",
+    "modality": "observational_astrophysics",
+    "observable": "Macrostate cosmological entropy hierarchy: observable-universe entropy log10(S_obs / k_B) vs de Sitter horizon ceiling log10(S_dS / k_B)",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+        "measurement_decl": "PhysProof.de_sitter_entropy_log10",
+        "omnibus_test": "PhysProof.DeSitterEntropyTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      },
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+        "measurement_decl": "PhysProof.observable_universe_entropy_log10",
+        "omnibus_test": "PhysProof.UniverseEntropyTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      }
+    ],
+    "benchmarks": [
+      {
+        "experiment": "Planck 2018 (VI) ΛCDM de Sitter cosmological horizon entropy ceiling",
+        "bib_key": "Planck2018VI",
+        "citation_key": "doi:10.1051/0004-6361/201833910",
+        "year": 2020,
+        "method_apparatus": "Planck satellite full-mission CMB temperature, polarization, and lensing power spectra (TT,TE,EE+lowE+lensing)",
+        "measured_value": "log10(S_dS / k_B) = 122 ± 1 (derived from Ω_Λ and H_0 via S_dS = 3π / (Λ G ℏ))",
+        "error_budget": {
+          "stat_1sigma": "±0.02 dex from Planck ΛCDM Ω_Λ and H_0 posteriors",
+          "sys_1sigma": "±0.05 dex from Hubble-tension H_0 systematics",
+          "theory_or_model_err": "±1 dex order-of-magnitude allowance for cosmological constant vs dark-energy w(z) equation of state"
+        },
+        "agreement_sigma": "Anchors Hilbert-space log-dimension upper envelope log D ≤ S_dS (indirect_downstream)",
+        "falsifies_rivals": [
+          "Models requiring observable entropy to exceed the de Sitter horizon holographic bound"
+        ],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Egan & Lineweaver (2010) observable-universe entropy census",
+        "bib_key": "EganLineweaver2010",
+        "citation_key": "doi:10.1088/0004-637x/710/2/1825",
+        "year": 2010,
+        "method_apparatus": "Supermassive black-hole mass-function synthesis plus CMB, neutrino, and baryon entropy inventory",
+        "measured_value": "log10(S_obs / k_B) = 104 ± 1 (dominated by SMBH Bekenstein-Hawking entropy)",
+        "error_budget": {
+          "stat_1sigma": "±0.4 dex from galaxy SMBH mass-function uncertainty",
+          "sys_1sigma": "±0.8 dex from high-mass SMBH tail and dark-matter halo accounting",
+          "theory_or_model_err": "Assumes Bekenstein-Hawking horizon entropy applies to astrophysical SMBHs"
+        },
+        "agreement_sigma": "Strictly below de Sitter ceiling by ~18 orders of magnitude (indirect_downstream)",
+        "falsifies_rivals": [
+          "Thermal equilibrium maximum-entropy initial state of the observable universe"
+        ],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed finite-dimensional quantum cosmology with positive cosmological constant Λ > 0 and orthogonal macrostate coarse-grainings of dimension d_a ≤ D.",
+      "where_idealization_breaks": [
+        "Exact periodicity requires strictly commensurate energy spectra; generic non-commensurate Hamiltonians exhibit quasi-periodic Poincaré recurrences over double-exponential timescales.",
+        "Dynamical dark energy (w ≠ -1) or vacuum decay alters or removes the asymptotic de Sitter horizon entropy bound."
+      ],
+      "missing_omnibus_upgrade": {
+        "status": "open",
+        "target_validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+        "new_citations": [],
+        "bridge_theorem_sketch": "Import BoltzmannEntropy in CyclicUniverseTest.lean and prove an atomic ceiling theorem showing SQB C α E t ≤ Real.log D and coupling log10 D against de_sitter_entropy_log10 and observable_universe_entropy_log10.",
+        "auto_clear_when": "Engine 2A emits >= 1 verified E3 witness coupling PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy to de_sitter_entropy_log10 or observable_universe_entropy_log10."
+      }
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Prove the upper-bound lemma SQB ≤ log D and wire an atomic coupling theorem into CyclicUniverseTest.lean against de_sitter_entropy_log10 (Funnel B #1)."
+}

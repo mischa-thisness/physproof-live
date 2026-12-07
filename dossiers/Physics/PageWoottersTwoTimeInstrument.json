@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument",
+  "fingerprints": {
+    "decl_sig_sha256": "c7e293833d8b433199e0a004260fff44ed6befdb9f17e6b596e4280e986c524f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the two-qubit photonic Page-Wootters two-time clock instrument (initial clock projection, product quartz-plate evolution, and final projective readout) and verifies exact phase-averaged conditional interference fringes.",
+    "formal_envelope": "Four-dimensional two-qubit density matrices (Fin 2 × Fin 2) with exact phase integration over φ ∈ [0, 2π], proving conditional_HV = (1 + 2 cos² δ)/4, conditional_VV = (1 + 2 sin² δ)/4, and explicit protocol-order controls.",
+    "proof_engine": "Explicit matrix trace algebra and periodic trigonometric interval integrals proving normalization, averaging-order non-commutativity (averaging_order_control), and an algebraic discrepancy in Moreva arXiv:1310.4691v1 Eq. 11 at δ = 0."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Notable scientific audit result: theorem moreva_v1_eq11_disagrees_at_zero formally catches a normalization/algebra discrepancy in Moreva et al. arXiv:1310.4691v1 Appendix Eq. 11 at δ = 0, paired with averaging_order_control and initial_measurement_changes_protocol."
+  },
+  "literature": {
+    "bib_keys": [
+      "PageWootters1983",
+      "Moreva2014"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PageWootters1983",
+        "ref": "Phys. Rev. D 27(12), 2885-2892 (1983)",
+        "role": "Original timeless conditional-probability formulation of quantum evolution from an entangled clock-system state."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Moreva2014",
+        "ref": "Phys. Rev. A 89, 052122 (2014) / arXiv:1310.4691v1 Appendix Eqs. 7-13",
+        "role": "Direct source for the two-photon polarization clock-system instrument, quartz-plate phase delay δ, and internal-vs-external observer protocols."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Moreva2014",
+          "ref": "Phys. Rev. A 89, 052122 (2014), experimental internal/external visibility protocol",
+          "role": "Demonstrates both stationary global state fidelity (external super-observer) and oscillatory conditional clock evolution (internal observer)."
+        }
+      ]
+    },
+    "hypothesis_delta": "Models the exact noiseless two-qubit entangled polarization state and ideal projective measurements; formally shows that the exact instrument yields (1 + 2 cos² δ)/4 at δ = 0 rather than the unnormalized arXiv v1 Appendix Eq. 11 expression.",
+    "ecosystem_parity": {
+      "novelty_class": "first_known_formalization",
+      "mathlib4": "None (Mathlib4 lacks Page-Wootters two-time quantum clock instruments).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "First kernel-verified Lean 4 derivation of the Moreva 2014 two-time Page-Wootters instrument including formal detection of the arXiv v1 Eq. 11 discrepancy."
+    }
+  },
+  "empirical": {
+    "tier": "E2",
+    "modality": "direct_experiment",
+    "observable": "Conditional two-photon coincidence probabilities P(V|H; δ), P(V|V; δ), external visibility V_ext, and internal stationarity fidelity",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "omnibus_test": "PhysProof.Moreva2014ExternalVisibilityTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
+        "measurement_decl": "PhysProof.moreva_2014_internal_stationarity_fidelity",
+        "omnibus_test": "PhysProof.Moreva2014InternalStationarityTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      }
+    ],
+    "benchmarks": [
+      {
+        "experiment": "Moreva et al. (2014) entangled two-photon Page-Wootters time emergence experiment",
+        "bib_key": "Moreva2014",
+        "citation_key": "doi:10.1103/physreva.89.052122",
+        "year": 2014,
+        "method_apparatus": "Type-II SPDC polarization-entangled photon pairs passed through birefringent quartz plates with dual-mode internal/external coincidence readout",
+        "measured_value": "V_ext = 0.85 ± 0.10 (internal conditional evolution visibility) and stationarity fidelity 0.95 ± 0.05 (external global observer)",
+        "error_budget": {
+          "stat_1sigma": "±0.05 from photon coincidence counting statistics across quartz-plate thickness steps",
+          "sys_1sigma": "±0.09 from polarizing beam-splitter extinction ratio and quartz-plate phase calibration",
+          "theory_or_model_err": "Finite spectral bandwidth decoherence vs monochromatic two-qubit model"
+        },
+        "agreement_sigma": "Consistent within 1.5σ of ideal noiseless Page-Wootters visibility ceiling",
+        "falsifies_rivals": [
+          "Naive factorizable clock-system states unable to exhibit simultaneous global stationarity and conditional evolution"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Idealized two-qubit polarization-entangled clock-system state with uniform phase averaging over a two-level clock under lossless projective measurements.",
+      "where_idealization_breaks": [
+        "Real SPDC sources have finite spectral bandwidth and detector dark counts that reduce fringe visibility below the ideal noiseless ceiling.",
+        "Two-level clocks have periodic ambiguity (T = π); macroscopic arrows of time require high-dimensional clocks and decoherence."
+      ],
+      "missing_omnibus_upgrade": {
+        "status": "open",
+        "target_validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
+        "new_citations": [],
+        "bridge_theorem_sketch": "Import PageWoottersTwoTimeInstrument in PageWoottersTimeEmergenceTest.lean and couple the exact conditional_HV / conditional_VV fringe contrast directly to moreva_2014_external_visibility in an atomic pure-kernel theorem.",
+        "auto_clear_when": "Engine 2A emits >= 1 verified E3 witness coupling PageWoottersTwoTimeInstrument to moreva_2014_external_visibility in PageWoottersTimeEmergenceTest."
+      }
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Connect PageWoottersTwoTimeInstrument.conditional_HV and conditional_VV directly into PageWoottersTimeEmergenceTest.lean to upgrade E2 -> E3 (Funnel B top-10 match, overlap 59.8)."
+}

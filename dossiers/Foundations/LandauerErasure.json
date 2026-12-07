@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "045518f28108e06b4ea7a75e0605a0b8cf323e84b4b413a6c1493f1fc8e0c7d8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "16b96df185a36e856fd82f7a9ab93f603fe178b19843186859db3dd3620387e3"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -79,11 +79,54 @@
     }
   },
   "empirical": {
-    "tier": "E2",
+    "tier": "E3",
     "modality": "direct_experiment",
     "observable": "Mean dissipated heat Q / (k_B T) per erased bit as a function of erasure error ε and cycle duration τ",
-    "e3_kernel_witnesses": [],
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_jun2014_lower_edge_cleared_by_reeb_wolf",
+        "theory_decl": "PhysProof.LandauerErasure.landauer_bit_erasure_bound",
+        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
+        "citation_key": "doi:10.1103/physrevlett.113.190601"
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_gaudenzi2018_swap_witness_mem_interval",
+        "theory_decl": "PhysProof.LandauerErasure.swap_bathHeat",
+        "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
+        "citation_key": "doi:10.1038/s41567-018-0070-7"
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_hong2016_swap_witness_mem_interval",
+        "theory_decl": "PhysProof.LandauerErasure.swap_bathHeat",
+        "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
+        "citation_key": "doi:10.1126/sciadv.1501492"
+      }
+    ],
     "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
+        "omnibus_test": "PhysProof.LandauerJun2014AsymptoticTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": true
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
+        "omnibus_test": "PhysProof.LandauerHong2016Test",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": true
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
+        "omnibus_test": "PhysProof.LandauerGaudenzi2018Test",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": true
+      },
       {
         "validation_module": "PhysProof.Validation.LandauerTest",
         "measurement_decl": "PhysProof.landauer_erasure_jun",
@@ -95,20 +138,6 @@
         "validation_module": "PhysProof.Validation.LandauerTest",
         "measurement_decl": "PhysProof.landauer_erasure_berut",
         "omnibus_test": "PhysProof.LandauerBerutTest",
-        "discharge_cert": null,
-        "e3_predicate_satisfied": false
-      },
-      {
-        "validation_module": "PhysProof.Validation.LandauerLadderTest",
-        "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
-        "omnibus_test": "PhysProof.LandauerHong2016Test",
-        "discharge_cert": null,
-        "e3_predicate_satisfied": false
-      },
-      {
-        "validation_module": "PhysProof.Validation.LandauerLadderTest",
-        "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
-        "omnibus_test": "PhysProof.LandauerGaudenzi2018Test",
         "discharge_cert": null,
         "e3_predicate_satisfied": false
       }
@@ -237,13 +266,13 @@
         "Quantum coherence between energy eigenstates requires the full density-matrix von Neumann / quantum relative entropy formulation rather than classical FinDist."
       ],
       "missing_omnibus_upgrade": {
-        "status": "open",
+        "status": "cleared",
         "target_validation_module": "PhysProof.Validation.LandauerLadderTest",
         "new_citations": [
           "doi:10.1103/physrevlett.126.170601",
           "doi:10.1103/physrevlett.120.210601"
         ],
-        "bridge_theorem_sketch": "Import PhysProof.Foundations.InformationThermodynamics.LandauerErasure in LandauerLadderTest.lean, register Dago 2021 (10.1103/physrevlett.126.170601) and Yan 2018 (10.1103/physrevlett.120.210601) in Omnibus, and prove an atomic coupling theorem combining landauer_bit_erasure_bound with landauer_erasure_jun / dago2021_landauer.",
+        "bridge_theorem_sketch": "Discharged in Phase 1.5 via three atomic pure-kernel theorems in LandauerLadderTest.lean (landauer_jun2014_lower_edge_cleared_by_reeb_wolf, landauer_gaudenzi2018_swap_witness_mem_interval, landauer_hong2016_swap_witness_mem_interval) coupling LandauerErasure directly to locked Omnibus Measurements.",
         "auto_clear_when": "Engine 2A emits >= 1 verified E3 witness coupling PhysProof.Foundations.InformationThermodynamics.LandauerErasure to a locked Omnibus Measurement in LandauerLadderTest."
       }
     }
@@ -256,5 +285,5 @@
     "rationale": "Verified proof-to-transistor grounding in PhysProof-SoC (SiliconScopeLedger.theoremToSiliconChain, proof_key soc_landauer_zeroize): hardware Landauer erasure counter CSR 0xBC0 (pp_landauer_counter / CSR_MERASURE) counts exact bit erasures on Vault slot zeroization, tying register-transfer bit transitions directly to LandauerErasure.landauer_bit_erasure_bound.",
     "lean_sketch": null
   },
-  "open_next_step": "Phase 1.5 post-gate: connect LandauerErasure directly into LandauerLadderTest.lean + Omnibus.lean with Dago 2021 and Yan 2018 measurements to discharge E2 -> E3 in the kernel."
+  "open_next_step": "Phase 1.5 E3 closure complete (dual B3 Silicon + E3 Direct Experiment across Jun 2014, Hong 2016, Gaudenzi 2018); optionally register Dago 2021 (1% cantilever) and Yan 2018 (trapped-ion quantum) as additional precision ladder witnesses."
 }

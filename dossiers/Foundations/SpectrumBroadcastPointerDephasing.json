@@ -1,0 +1,141 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing",
+  "fingerprints": {
+    "decl_sig_sha256": "919c056405495c4b8c87516946fb9a5a5fffe40229ae496bca220852bd188405",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes projective pointer-basis dephasing, zero-safe conditional environmental states, and exact von Neumann dephasing-gap control establishing Spectrum Broadcast Structure (SBS) objectivity.",
+    "formal_envelope": "Finite-dimensional bipartite/multipartite Hermitian density matrices over ι × d with projective pointer projectors pointerProjection, dephasing channel pointerDephase, dephasingGap = S(Δ(ρ)) - S(ρ), and FixedPointerSBS3.",
+    "proof_engine": "Finite-dimensional Hermitian matrix spectral algebra and vendored QuantumInfo von Neumann entropy lemmas, paired with four explicit concrete controls (coherent_control, parity_control, mixed_control, inactive_control)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 0 vendored axioms after sandwichedRenyiEntropy_DPI_ax retirement). Includes explicit concrete witness coherent_gap (dephasingGap = binEntropy(9/25)) and four control theorems separating genuine SBS from coherent, parity, mixed, and inactive environments."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "HorodeckiKorbiczHorodecki2015",
+      "Chen2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nature Physics 5, 181-188 (2009)",
+        "role": "Introduced Quantum Darwinism: emergence of objective classical pointer states via redundant proliferation of information into environmental fragments."
+      },
+      "direct_formalized_source": {
+        "bib_key": "HorodeckiKorbiczHorodecki2015",
+        "ref": "Phys. Rev. A 91, 032122 (2015)",
+        "role": "Formalized Spectrum Broadcast Structure (SBS) as the exact state-level criterion for strong objectivity via pointer dephasing and orthogonal fragment records."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Chen2019",
+          "ref": "Science Bulletin 64, 580-585 (2019)",
+          "role": "Six-photon experimental realization measuring branching-state fidelities and pointer-basis relative-entropy coherence suppression."
+        }
+      ]
+    },
+    "hypothesis_delta": "Operates on finite-dimensional exact projective pointer dephasing with zero-safe conditional states rather than infinite-dimensional continuous-variable bath models, providing exact closed-form dephasing-gap evaluations.",
+    "ecosystem_parity": {
+      "novelty_class": "first_known_formalization",
+      "mathlib4": "None (Mathlib4 lacks Quantum Darwinism / Spectrum Broadcast Structure formalizations).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "First kernel-verified Lean 4 formalization of Spectrum Broadcast Structure pointer dephasing and dephasing-gap controls."
+    }
+  },
+  "empirical": {
+    "tier": "E2",
+    "modality": "direct_experiment",
+    "observable": "Multipartite branching-state fidelity F_SBS and pointer-basis relative-entropy coherence C(ρ_S) = S(Δ(ρ_S)) - S(ρ_S)",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityA",
+        "omnibus_test": "PhysProof.QDPhotonicObjectivityTestA",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "omnibus_test": "PhysProof.QDPhotonicObjectivityTestB",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+        "measurement_decl": "PhysProof.qdPhotonicPointerCoherenceA",
+        "omnibus_test": null,
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+        "measurement_decl": "PhysProof.qdPhotonicPointerCoherenceB",
+        "omnibus_test": null,
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      }
+    ],
+    "benchmarks": [
+      {
+        "experiment": "Chen et al. (2019) six-photon photonic Quantum Darwinism branching-state experiment",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Six-photon linear-optical simulator preparing system + 5-photon environment branching states under two coupling angles (θ→A, θ→B)",
+        "measured_value": "F_A = 0.859 ± 0.002, F_B = 0.703 ± 0.004; pointer-basis coherence C_A = 0.001 ± 0.004, C_B = 0.020 ± 0.006",
+        "error_budget": {
+          "stat_1sigma": "±0.002 to ±0.006 from multi-photon coincidence tomography Monte Carlo resampling",
+          "sys_1sigma": "±0.005 from wave-plate retardance and Hong-Ou-Mandel indistinguishability imperfections",
+          "theory_or_model_err": "Ideal pure-state GHZ-like branching vs experimental mixed-state decoherence"
+        },
+        "agreement_sigma": "Pointer coherence suppressed to < 0.026 bits; branching fidelity exceeds 0.5 biseparability bound by > 50σ",
+        "falsifies_rivals": [
+          "Biseparable non-branching environmental states without redundant pointer encoding"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional system coupled to independent environmental fragments with negligible inter-environment interaction and projective pointer basis.",
+      "where_idealization_breaks": [
+        "Intra-environment scrambling interactions degrade record orthogonality and destroy exact Spectrum Broadcast Structure.",
+        "Finite non-zero pointer coherence C(ρ_S) > 0 yields only approximate ε-SBS rather than exact FixedPointerSBS3."
+      ],
+      "missing_omnibus_upgrade": {
+        "status": "open",
+        "target_validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+        "new_citations": [],
+        "bridge_theorem_sketch": "Import SpectrumBroadcastPointerDephasing in QuantumDarwinismTest.lean and prove an atomic coupling theorem tying dephasingGap (coherent_gap) directly to qdPhotonicPointerCoherenceA / qdPhotonicPointerCoherenceB.",
+        "auto_clear_when": "Engine 2A emits >= 1 verified E3 witness coupling SpectrumBroadcastPointerDephasing to an Omnibus Measurement in QuantumDarwinismTest."
+      }
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Connect SpectrumBroadcastPointerDephasing.dephasingGap directly into QuantumDarwinismTest.lean against qdPhotonicPointerCoherenceA/B to discharge E2 -> E3 (Funnel B overlap 43.7)."
+}

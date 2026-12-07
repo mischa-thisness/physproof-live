@@ -1,0 +1,90 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.ThermodynamicLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "9e6e1b044739e15a03ee021d44d03df939856863aa2bba9c8b89d564298220ae",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arxiv/2508.15907/Papers/arxiv_2508_15907/ThermodynamicLimit.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves existence, uniqueness, exponential decay of correlations, local indistinguishability, and the exact Kubo-Martin-Schwinger (KMS) equilibrium condition for the thermodynamic-limit Gibbs state of weakly interacting quantum lattice spin systems.",
+    "formal_envelope": "D-dimensional integer lattice quasi-local C*-algebra of q-level spins with finite-range R weakly coupled interactions at arbitrary inverse temperature β > 0, ported from Google DeepMind formal-papers-2025 (arXiv:2508.15907).",
+    "proof_engine": "Cluster-expansion Cauchy convergence over finite-volume exhaustions establishing thermodynamicLimitState_unique, exponential decay (thermodynamicLimitState_DoC), local indistinguishability (thermodynamicLimitState_LI), and isKMSState_thermodynamicLimitState."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 30 decls, 27 theorems, 97,811 DAG nodes). Apache-2.0 port from google-deepmind/formal-papers-2025 (Copyright 2026 Google LLC, commit dbf49932) giving uniform-in-temperature KMS uniqueness."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "Adhikari2025"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Operator Algebras and Quantum Statistical Mechanics, Vol. 1-2 (Springer, 1987/1997)",
+        "role": "Foundational C*-algebraic framework defining quasi-local spin algebras, thermodynamic limits, and the KMS thermal equilibrium condition."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Adhikari2025",
+        "ref": "arXiv:2508.15907 (2025), Corollary on Thermodynamic Limit & KMS State (Google DeepMind formal-papers-2025 port)",
+        "role": "Direct source establishing uniform-in-temperature locality, exponential correlation decay, and unique KMS thermodynamic-limit Gibbs states."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Adhikari2025",
+          "ref": "arXiv:2508.15907v1, Theorems on Local Indistinguishability & Decay of Correlations (2025)",
+          "role": "Extends high-temperature cluster expansions to uniform-in-temperature weak-interaction locality bounds."
+        }
+      ]
+    },
+    "hypothesis_delta": "Requires finite-range interactions with coupling strength below the uniform-in-temperature analyticity threshold relative to the gapped unperturbed on-site Hamiltonian; excludes strongly coupled phase-transition regimes.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "None (Mathlib4 lacks quasi-local C*-algebra spin lattices and KMS equilibrium states).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "Ported verbatim under Apache-2.0 from google-deepmind/formal-papers-2025 (arXiv:2508.15907) into PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weakly interacting finite-range quantum lattice spin Hamiltonians on Z^D with gapped non-degenerate on-site terms in the single-phase analytic regime.",
+      "where_idealization_breaks": [
+        "Strong coupling beyond the cluster-expansion radius permits spontaneous symmetry breaking, multiple extremal KMS states, and power-law critical correlations.",
+        "Long-range power-law interactions (e.g., dipolar 1/r^3 or Coulomb forces) lie outside the finite-range R interaction assumption."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Connect isKMSState_thermodynamicLimitState with PhysProof's in-house Tomita-Takesaki modular KMS theorems in Analysis/ModularTheory."
+}

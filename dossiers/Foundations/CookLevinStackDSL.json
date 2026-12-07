@@ -1,0 +1,90 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.StackDSL",
+  "fingerprints": {
+    "decl_sig_sha256": "e77091b51b37f9028f9fa21f933a7450f1b14403d27c427b723640d3f3452c53",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/RankGraph/Store.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Provides a compositional finite-stack imperative DSL that compiles directly into Mathlib multi-stack Turing machines (Turing.TM2) with exact step-counted execution trace equivalence.",
+    "formal_envelope": "Parameterized over finite stack index types K and state types S, defining primitives (Prim), structured control-flow (Code), operational big-step traces (Code.Exec), and compiled TM2 machines with polynomial step tracking.",
+    "proof_engine": "Structural induction over compiled TM2 label maps (Exec.trace, machine_init, machine_halt) adapted under Apache-2.0 from openai/math for PhysProof's Cook-Levin NP-completeness chain."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 25/28 data declarations computable). Third-party Apache-2.0 port from OpenAI openai/math (commit adc7f124), scoped cleanly into PhysProof.CookLevin.StackDSL."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Proc. 3rd ACM STOC, 151-158 (1971)",
+        "role": "Established polynomial-time Turing-machine computation encoding into Boolean satisfiability (Cook-Levin theorem)."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "openai/math commit adc7f124 (RankGraph/Store.lean, lines 7-247)",
+        "role": "Direct Apache-2.0 upstream source for the StackDSL-to-TM2 compiler and exact step-counted Exec.trace theorem."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "OpenAIMath2026",
+          "ref": "Lean 4 Mathlib Turing.TM2 structured compilation layer (2026)",
+          "role": "Eliminates hand-wired TM2 state graphs by compiling compositional stack programs with machine-checked step counts."
+        }
+      ]
+    },
+    "hypothesis_delta": "Targets Mathlib's multi-stack Turing.TM2 model with Boolean stack alphabets rather than single-tape deterministic Turing machines, enabling clean modular composition for polynomial-time reductions.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib4 provides Turing.TM2 semantics and basic combinators, but not this structured imperative StackDSL compiler.",
+      "physlib_physlean": "None.",
+      "coq_rocq": "Coq Library of Undecidability Proofs / Complexity (Forster & Kunze) formalizes multi-tape TM composition for Cook-Levin.",
+      "isabelle_afp": "AFP Cook_Levin formalizes single-tape TM polynomial-time reductions directly without a stack DSL.",
+      "other_lean": "Upstream Apache-2.0 port from openai/math (adc7f124) integrated into PhysProof's Cook-Levin reduction pipeline."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Purely mathematical/complexity-theoretic compiler refinement between a structured stack DSL and Mathlib Turing.TM2 machines; no physical laboratory observable.",
+      "where_idealization_breaks": [
+        "Boolean stacks are unbounded in depth with unit-cost push/pop steps, abstracting away physical memory hierarchy latency.",
+        "Only captures deterministic sequential execution without hardware interrupts or speculative side effects."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B1",
+    "status": "candidate",
+    "target_layer": "os",
+    "target_symbol": "LeanOS.FirmwareRefinement.rust_stage1_pmpcfg0_eq_spec",
+    "rationale": "Funnel A #22 (25/28 computable): the label-mapped compositional trace refinement theorem (Exec.trace) exemplifies the abstract structured-DSL-to-flat-machine lowering pattern used when proving stage-1 firmware refinement in LeanOS.FirmwareRefinement.",
+    "lean_sketch": "theorem dsl_to_rv64_step_trace {prog : FirmwareDSL} {s t : RegState} {n : Nat}\n    (h : FirmwareExec prog s n t) :\n    Rv64Trace (compileFirmware prog) s n t := by\n  -- analogous to StackDSL.Exec.trace label-disjoint composition\n  sorry"
+  },
+  "open_next_step": "Audit whether noncomputable StackDSL.computation can be made computable via explicit fuel bounds to reach 28/28 kernel-computable declarations."
+}
