@@ -142,7 +142,15 @@ export function createTelemetryUi(ctx) {
     }
   }
 
-  function renderAgentRadar(allArr, humanCount, agentCount, botCount, allCount, agentBreakPairs) {
+  function renderAgentRadar(
+    allArr,
+    humanCount,
+    agentCount,
+    botCount,
+    allCount,
+    agentBreakPairs,
+    effectiveCohort = 'human'
+  ) {
     const denom = Math.max(1, humanCount + agentCount + botCount);
     const hPct = Math.round((100 * humanCount) / denom);
     const aPct = Math.round((100 * agentCount) / denom);
@@ -237,12 +245,23 @@ export function createTelemetryUi(ctx) {
 
     if (radarRecentBodyEl) {
       const rFrag = document.createDocumentFragment();
-      const recent = nonHuman.slice(0, 6);
+      const filteredNonHuman =
+        effectiveCohort === 'bots'
+          ? nonHuman.filter((s) => getSessionActorClass(s) === 'bot')
+          : effectiveCohort === 'agents'
+            ? nonHuman.filter((s) => getSessionActorClass(s) === 'agent')
+            : nonHuman;
+      const recent = filteredNonHuman.slice(0, 6);
       if (!recent.length) {
         const tr = document.createElement('tr');
         const td = document.createElement('td');
         td.colSpan = 7;
-        td.textContent = 'No AI agent or bot sessions recorded yet.';
+        td.textContent =
+          effectiveCohort === 'bots'
+            ? 'No automated / headless bot sessions recorded yet.'
+            : effectiveCohort === 'agents'
+              ? 'No AI agent sessions recorded yet.'
+              : 'No AI agent or bot sessions recorded yet.';
         tr.appendChild(td);
         rFrag.appendChild(tr);
       } else {
@@ -299,7 +318,8 @@ export function createTelemetryUi(ctx) {
           tdSig.title = Array.isArray(s.agent_signals) ? s.agent_signals.join(' · ') : sigs;
 
           const tdEdge = document.createElement('td');
-          tdEdge.textContent = `${s.colo || '—'} · ${s.country || '—'} · ${s.http_proto || 'HTTP'}`;
+          tdEdge.textContent = `${s.colo || '—'} · ${s.country || '—'}`;
+          tdEdge.title = `${s.colo || '—'} · ${s.country || '—'} · ${s.http_proto || 'HTTP'}`;
 
           const tdSeen = document.createElement('td');
           tdSeen.className = 'num';
@@ -593,7 +613,15 @@ export function createTelemetryUi(ctx) {
     const snapAgentPairs = Array.isArray(lastTelSnapshot?.agent_breakdowns?.agents)
       ? lastTelSnapshot.agent_breakdowns.agents.map((x) => [x.label, x.count])
       : null;
-    renderAgentRadar(allArr, totalHumanSessions, totalAgentSessions, totalGenericBots, totalAllSessions, snapAgentPairs);
+    renderAgentRadar(
+      allArr,
+      totalHumanSessions,
+      totalAgentSessions,
+      totalGenericBots,
+      totalAllSessions,
+      snapAgentPairs,
+      effectiveCohort
+    );
     if (el('t-agents')) el('t-agents').textContent = fmtNum(totalAgentSessions);
     if (el('t-agents-sub')) el('t-agents-sub').textContent = `${fmtNum(totalGenericBots)} bots · ${fmtNum(totalHumanSessions)} human`;
 
@@ -768,12 +796,36 @@ export function createTelemetryUi(ctx) {
       ? fromSnapPairs(snapCohortBreakdowns.actor_classes)
       : tally((x) => getSessionActorClass(x));
 
+    const mcpToolPairs = (() => {
+      const m = new Map();
+      const addMcpPath = (ep) => {
+        if (typeof ep !== 'string') return;
+        const match = ep.match(/^\/mcp\/((?:tool|res|method):[a-zA-Z0-9_/:.-]+)$/);
+        if (match) m.set(match[1], (m.get(match[1]) || 0) + 1);
+      };
+      for (const s of arr) {
+        const eps = Array.isArray(s.endpoints) && s.endpoints.length
+          ? s.endpoints
+          : Array.isArray(s.detail?.client?.endpoints) && s.detail.client.endpoints.length
+            ? s.detail.client.endpoints
+            : [s.path || ''];
+        for (const ep of eps) addMcpPath(ep);
+      }
+      if (!m.size && useSnapTotals && snapCohortBreakdowns && Array.isArray(snapCohortBreakdowns.mcp_tools)) {
+        return fromSnapPairs(snapCohortBreakdowns.mcp_tools);
+      }
+      return [...m.entries()].sort((a, b) => b[1] - a[1]);
+    })();
+
     const cards = useSnapTotals && snapCohortBreakdowns
       ? [
           ...(effectiveCohort !== 'human' && (agentPairs.length || effectiveCohort === 'agents')
             ? [
                 ['AI AGENTS', agentPairs.length ? agentPairs : [['none recorded yet', 0]]],
                 ['AGENT KINDS', agentKindPairs.length ? agentKindPairs : [['none recorded yet', 0]]],
+                ...(mcpToolPairs.length || effectiveCohort === 'agents'
+                  ? [['TOP MCP TOOLS', mcpToolPairs.length ? mcpToolPairs : [['no tool calls yet', 0]]]]
+                  : []),
               ]
             : []),
           ...(effectiveCohort === 'all' ? [['ACTOR MIX', actorMixPairs]] : []),
@@ -790,6 +842,9 @@ export function createTelemetryUi(ctx) {
             ? [
                 ['AI AGENTS', agentPairs.length ? agentPairs : [['none recorded yet', 0]]],
                 ['AGENT KINDS', agentKindPairs.length ? agentKindPairs : [['none recorded yet', 0]]],
+                ...(mcpToolPairs.length || effectiveCohort === 'agents'
+                  ? [['TOP MCP TOOLS', mcpToolPairs.length ? mcpToolPairs : [['no tool calls yet', 0]]]]
+                  : []),
               ]
             : []),
           ...(effectiveCohort === 'all' ? [['ACTOR MIX', actorMixPairs]] : []),
@@ -1200,10 +1255,10 @@ export function createTelemetryUi(ctx) {
     }
   }
 
-  function hydrateAgentsPop() {
-    if (lastTelSnapshot) {
+  function hydrateAgentsPop(forceRefresh = false) {
+    if (!forceRefresh && lastTelSnapshot) {
       renderAgentsPopLive(lastTelSnapshot);
-    } else if (!agentsPopLoaded) {
+    } else if (forceRefresh || !agentsPopLoaded) {
       agentsPopLoaded = true;
       fetch('/?log=telemetry-summary')
         .then((r) => (r.ok ? r.json() : null))

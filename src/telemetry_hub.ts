@@ -1634,6 +1634,10 @@ export class TelemetryHub extends DurableObject<Env> {
                 : 'none'
           ).filter((x) => x.label !== 'none'),
           agent_kinds: tally((x) => x.agent_kind || 'none').filter((x) => x.label !== 'none'),
+          mcp_tools: tally((x) => {
+            const m = typeof x.path === 'string' ? x.path.match(/^\/mcp\/((?:tool|res|method):[a-zA-Z0-9_/:.-]+)$/) : null;
+            return m ? m[1] : 'none';
+          }).filter((x) => x.label !== 'none'),
         },
       };
     };

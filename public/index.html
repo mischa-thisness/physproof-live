@@ -1116,8 +1116,8 @@ LIMIT 50</pre>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd>–<kbd>8</kbd> views · <kbd>V</kbd> verify · <kbd>A</kbd> MCP · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
-    <span><button id="ftr-agents-btn" class="ftr-link-btn" type="button" title="Open Read-Only Remote MCP &amp; Agent Interoperability Hub (A)">MCP / Agents</button> · <a href="/llms.txt">llms.txt</a> · <a href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a> · <a href="/.well-known/api-catalog" target="_blank" rel="noopener">API Catalog</a> · <a href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
+    <span><kbd>/</kbd> search · <kbd>↑↓</kbd> nav · <kbd>Space</kbd> dossier · <kbd>1–8</kbd> views · <kbd>V</kbd> verify · <kbd>A</kbd> MCP · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
+    <span><button id="ftr-agents-btn" class="ftr-link-btn" type="button" title="Open Read-Only Remote MCP &amp; Agent Interoperability Hub (A)">MCP / Agents</button> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full</a> · <a href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a> · <a href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
 
   <div id="agents-pop" class="shortcuts-pop stack-pop agents-pop" hidden role="dialog" aria-label="Agent Interoperability and Read-Only Remote MCP Hub">
@@ -1132,6 +1132,7 @@ LIMIT 50</pre>
       <div class="ag-pop-row">
         <span class="ag-pop-k">REMOTE MCP</span>
         <code class="ag-pop-code">https://mcp.physproof.thisness.us/</code>
+        <button id="ag-test-mcp" class="btn btn-xs btn-agents" type="button" title="Execute live read-only JSON-RPC 2.0 tools/call (physproof_overview) against /mcp">▶ TEST LIVE</button>
         <button id="ag-copy-mcp-url" class="btn btn-xs" type="button">COPY URL</button>
         <button id="ag-copy-mcp-json" class="btn btn-xs btn-verify" type="button">COPY MCP JSON</button>
       </div>
@@ -1148,8 +1149,11 @@ LIMIT 50</pre>
         <a class="btn btn-xs" href="/.well-known/search?q=Landauer" target="_blank" rel="noopener">SEARCH ↗</a>
       </div>
     </div>
+    <pre id="ag-mcp-test-out" class="ag-mcp-test-out" hidden></pre>
     <div class="ag-pop-links">
       <a class="ag-chip-link" href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a>
+      <a class="ag-chip-link" href="/llms-full.txt" target="_blank" rel="noopener">/llms-full.txt</a>
+      <a class="ag-chip-link" href="/.well-known/mcp/server.json" target="_blank" rel="noopener">server.json (Registry)</a>
       <a class="ag-chip-link" href="/.well-known/mcp/server-card.json" target="_blank" rel="noopener">server-card.json</a>
       <a class="ag-chip-link" href="/.well-known/api-catalog" target="_blank" rel="noopener">api-catalog (RFC 9727)</a>
       <a class="ag-chip-link" href="/.well-known/agent-skills/index.json" target="_blank" rel="noopener">agent-skills (SHA-256)</a>
@@ -1157,6 +1161,7 @@ LIMIT 50</pre>
       <a class="ag-chip-link" href="/openapi.json" target="_blank" rel="noopener">openapi.json</a>
       <a class="ag-chip-link" href="/meta.json" target="_blank" rel="noopener">/meta.json</a>
       <a class="ag-chip-link" href="/?log=status" target="_blank" rel="noopener">?log=status</a>
+      <a class="ag-chip-link" href="/?log=live&amp;room=main&amp;format=sse&amp;follow=0&amp;limit=10" target="_blank" rel="noopener">?log=live (SSE)</a>
       <a class="ag-chip-link" href="/?log=telemetry-summary" target="_blank" rel="noopener">?log=telemetry-summary</a>
       <a class="ag-chip-link" href="/robots.txt" target="_blank" rel="noopener">/robots.txt</a>
       <a class="ag-chip-link" href="/sitemap.xml" target="_blank" rel="noopener">/sitemap.xml</a>

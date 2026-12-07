@@ -34,6 +34,7 @@ import {
   buildLiveStatusSnapshot,
   buildTelemetrySummarySnapshot,
   handleDiscoveryRoute,
+  handleLlmsFullText,
   handleMcpRequest,
   handleRootAgentNegotiation,
   negotiateRootFormat,
@@ -61,10 +62,10 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.15.0';
-const ROOT_CACHE_PATH = '/__edge_root_v29';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v29';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v29';
+const ASSET_REV = '0.15.1';
+const ROOT_CACHE_PATH = '/__edge_root_v30';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v30';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v30';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -371,7 +372,8 @@ function maybeRecordEdgeAgent(
   request: Request,
   url: URL,
   env: Env,
-  ctx: ExecutionContext
+  ctx: ExecutionContext,
+  mcpAction = ''
 ): void {
   const method = request.method;
   const hasMcpHeader =
@@ -390,7 +392,11 @@ function maybeRecordEdgeAgent(
 
   const accessMode: EdgeContext['accessMode'] = isMcpPath ? 'mcp' : 'edge-http';
   const edge = extractEdgeContext(request, accessMode);
-  const targetPath = buildSafeTelemetryTarget(url);
+  const firstMcpToken = (mcpAction || '').split(',')[0].trim();
+  const safeMcpToken = /^(?:tool|res|method):[a-zA-Z0-9_/:.-]{1,64}$/.test(firstMcpToken)
+    ? firstMcpToken
+    : '';
+  const targetPath = isMcpPath && safeMcpToken ? `/mcp/${safeMcpToken}` : buildSafeTelemetryTarget(url);
 
   // Never log same-origin browser subresource fetches unless explicit agent protocol headers are sent
   const hasExplicitAgentHeader = Boolean(
@@ -880,6 +886,133 @@ async function handleLogQuery(
   if (logType === 'live') {
     const room = sanitizeRoom(url.searchParams.get('room'));
     const stub = env.LIVE_TRACE.getByName(room);
+    if (format === 'sse') {
+      const enc = new TextEncoder();
+      const lastEvId = parseOptionalInt(request.headers.get('Last-Event-ID'));
+      const startAfter = afterSeq ?? lastEvId;
+      const follow = url.searchParams.get('follow') !== '0';
+      const sseLimit = Math.max(1, Math.min(200, limit ?? 30));
+      const durationMs =
+        Math.max(1, Math.min(25, parseOptionalInt(url.searchParams.get('duration')) ?? 20)) * 1000;
+      let activeWs: WebSocket | null = null;
+      let kaTimer: ReturnType<typeof setInterval> | null = null;
+      let endTimer: ReturnType<typeof setTimeout> | null = null;
+      let closed = false;
+
+      const cleanup = () => {
+        if (kaTimer) {
+          clearInterval(kaTimer);
+          kaTimer = null;
+        }
+        if (endTimer) {
+          clearTimeout(endTimer);
+          endTimer = null;
+        }
+        if (activeWs) {
+          try {
+            activeWs.close(1000, 'sse_end');
+          } catch (_) {}
+          activeWs = null;
+        }
+      };
+
+      const stream = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          const safeEnqueue = (chunk: string) => {
+            if (closed) return;
+            try {
+              controller.enqueue(enc.encode(chunk));
+            } catch (_) {
+              closed = true;
+              cleanup();
+            }
+          };
+          const safeClose = () => {
+            if (closed) return;
+            closed = true;
+            cleanup();
+            try {
+              controller.close();
+            } catch (_) {}
+          };
+
+          try {
+            safeEnqueue('retry: 2000\n');
+            const [status, page] = await Promise.all([
+              withTimeout(stub.getStatus(), 500, null),
+              withTimeout(stub.getEventsPage({ after_seq: startAfter, limit: sseLimit }), 800, null),
+            ]);
+            if (status) {
+              safeEnqueue(`event: status\ndata: ${JSON.stringify({ room, ...status })}\n\n`);
+            }
+            let lastSeq = startAfter ?? 0;
+            if (page && Array.isArray(page.events)) {
+              for (const ev of page.events) {
+                safeEnqueue(`id: ${ev.seq}\nevent: trace\ndata: ${JSON.stringify(ev)}\n\n`);
+                if (ev.seq > lastSeq) lastSeq = ev.seq;
+              }
+            }
+            if (!follow || closed) {
+              safeClose();
+              return;
+            }
+            const wsRes = await stub.fetch(
+              new Request(`https://do.internal/?since_seq=${lastSeq}`, {
+                headers: { Upgrade: 'websocket' },
+              })
+            );
+            const ws = (wsRes as unknown as { webSocket?: WebSocket }).webSocket;
+            if (!ws) {
+              safeClose();
+              return;
+            }
+            activeWs = ws;
+            ws.accept();
+            ws.addEventListener('message', (msgEv) => {
+              if (closed || typeof msgEv.data !== 'string' || msgEv.data === 'pong') return;
+              try {
+                const msg = JSON.parse(msgEv.data) as {
+                  type?: string;
+                  events?: Array<{ seq: number }>;
+                  build_delta?: unknown;
+                };
+                if ((msg.type === 'batch' || msg.type === 'hello') && Array.isArray(msg.events)) {
+                  for (const ev of msg.events) {
+                    if (typeof ev?.seq === 'number' && ev.seq > lastSeq) {
+                      lastSeq = ev.seq;
+                      safeEnqueue(`id: ${ev.seq}\nevent: trace\ndata: ${JSON.stringify(ev)}\n\n`);
+                    }
+                  }
+                }
+                if (msg.build_delta) {
+                  safeEnqueue(`event: build_delta\ndata: ${JSON.stringify(msg.build_delta)}\n\n`);
+                }
+              } catch (_) {}
+            });
+            ws.addEventListener('close', safeClose);
+            ws.addEventListener('error', safeClose);
+            kaTimer = setInterval(() => safeEnqueue(': keepalive\n\n'), 10_000);
+            endTimer = setTimeout(safeClose, durationMs);
+          } catch (_) {
+            safeClose();
+          }
+        },
+        cancel() {
+          closed = true;
+          cleanup();
+        },
+      });
+      return new Response(stream, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/event-stream; charset=utf-8',
+          'Cache-Control': 'no-cache, no-transform',
+          'X-Accel-Buffering': 'no',
+          ...SECURITY_HEADERS,
+          ...READONLY_AGENT_HEADERS,
+        },
+      });
+    }
     if (format === 'ndjson') {
       const enc = new TextEncoder();
       const stream = new ReadableStream<Uint8Array>({
@@ -2058,7 +2191,9 @@ async function handleSyncUpload(
         customMetadata: { crc32: crc },
       });
     }
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/physproof.bin', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
+    ctx.waitUntil(
+      purgeEdgeCache(url.origin, ['/physproof.bin', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH])
+    );
     return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, crc32: crc, sha });
   }
 
@@ -2083,7 +2218,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('proofs/manifest.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/proofs.json', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/proofs.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
     return jsonResponse({ ok: true, file: 'proofs/manifest.json', bytes: text.length });
   }
 
@@ -2129,7 +2264,7 @@ async function handleSyncUpload(
       .join(' · ');
     ctx.waitUntil(
       Promise.all([
-        purgeEdgeCache(url.origin, ['/lean-os.json', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
+        purgeEdgeCache(url.origin, ['/lean-os.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
         env.LIVE_TRACE.getByName('lean-os')
           .ingest({
             session_id: 'lean-os-sync',
@@ -2180,7 +2315,7 @@ async function handleSyncUpload(
       .join(' · ');
     ctx.waitUntil(
       Promise.all([
-        purgeEdgeCache(url.origin, ['/soc.json', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
+        purgeEdgeCache(url.origin, ['/soc.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
         env.LIVE_TRACE.getByName('soc')
           .ingest({
             session_id: 'physproof-soc-sync',
@@ -2236,7 +2371,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('head/tags.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/tags.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/tags.json', '/llms-full.txt']));
     return jsonResponse({ ok: true, file: 'tags.json', count: parsed.count ?? 0, bytes: text.length });
   }
 
@@ -2270,7 +2405,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/chronicle.json', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/chronicle.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
     return jsonResponse({
       ok: true,
       file: 'chronicle.json',
@@ -2333,7 +2468,9 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('head/meta.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/meta.json', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
+    ctx.waitUntil(
+      purgeEdgeCache(url.origin, ['/meta.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH])
+    );
     return jsonResponse({ ok: true, file: 'meta.json', head_sha: parsed.head_sha });
   }
 
@@ -2367,6 +2504,17 @@ async function dispatchFetch(
       status: 204,
       headers: { ...READONLY_CORS_HEADERS, 'Access-Control-Max-Age': '86400' },
     });
+  }
+
+  if (pathname === '/llms-full.txt') {
+    const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+    return withEdgeCache(
+      `${url.origin}/llms-full.txt`,
+      request,
+      ctx,
+      () => handleLlmsFullText(request, env),
+      bypass
+    );
   }
 
   if (pathname === '/meta.json') {
@@ -2485,10 +2633,10 @@ async function dispatchFetch(
     });
   }
 
-  // Serve static assets (/app.css, /app.js, /telemetry.js, /*.wasm, /fonts/*, /llms.txt, /robots.txt)
+  // Serve static assets (/app.css, /app.js, /telemetry.js, /*.wasm, /fonts/*, /llms.txt, /robots.txt, /control-cert.json)
   const assetRes = await env.ASSETS.fetch(request);
   if (assetRes.status !== 404) {
-    if (pathname === '/llms.txt' || pathname === '/robots.txt') {
+    if (pathname === '/llms.txt' || pathname === '/robots.txt' || pathname === '/control-cert.json') {
       return withReadonlyAgentHeaders(assetRes);
     }
     return assetRes;
@@ -2519,7 +2667,7 @@ export default {
     // Zero-latency passive edge telemetry for non-JS AI agents, MCP clients & external API readers.
     // Strictly gated post-routing on valid 2xx/304 responses + allowlisted routes + non-scanner paths.
     if (res.status >= 200 && (res.status < 300 || res.status === 304)) {
-      maybeRecordEdgeAgent(request, url, env, ctx);
+      maybeRecordEdgeAgent(request, url, env, ctx, res.headers.get('X-MCP-Action') || '');
     }
     return res;
   },

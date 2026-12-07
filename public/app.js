@@ -216,6 +216,8 @@ const agentsCloseBtn = el('agents-close');
 const ftrAgentsBtn = el('ftr-agents-btn');
 const telOpenAgentsBtn = el('tel-open-agents');
 const agPopOpenTelBtn = el('ag-pop-open-tel');
+const agTestMcpBtn = el('ag-test-mcp');
+const agMcpTestOutEl = el('ag-mcp-test-out');
 const agCopyMcpUrlBtn = el('ag-copy-mcp-url');
 const agCopyMcpJsonBtn = el('ag-copy-mcp-json');
 const agCopyMdCurlBtn = el('ag-copy-md-curl');
@@ -2704,6 +2706,61 @@ function wireEvents() {
       JSON.stringify({ mcpServers: { physproof: { url: 'https://mcp.physproof.thisness.us/' } } }, null, 2)
     );
     wireCopyBtn(agCopyMdCurlBtn, 'curl -H "Accept: text/markdown" https://physproof.thisness.us/');
+    if (agTestMcpBtn && agMcpTestOutEl) {
+      agTestMcpBtn.addEventListener('click', async () => {
+        const orig = agTestMcpBtn.textContent;
+        agTestMcpBtn.disabled = true;
+        agTestMcpBtn.textContent = 'RUNNING…';
+        agMcpTestOutEl.hidden = false;
+        agMcpTestOutEl.className = 'ag-mcp-test-out';
+        agMcpTestOutEl.textContent = 'POST /mcp · JSON-RPC 2.0 tools/call physproof_overview…';
+        const t0 = performance.now();
+        try {
+          const res = await fetch('/mcp', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+              'MCP-Protocol-Version': '2025-11-25',
+            },
+            body: JSON.stringify({
+              jsonrpc: '2.0',
+              id: 1,
+              method: 'tools/call',
+              params: { name: 'physproof_overview', arguments: {} },
+            }),
+          });
+          const ms = (performance.now() - t0).toFixed(1);
+          const actionHdr = res.headers.get('X-MCP-Action') || 'tool:physproof_overview';
+          const doc = await res.json();
+          const sc = doc?.result?.structuredContent;
+          if (!res.ok || doc?.error || doc?.result?.isError) {
+            throw new Error(doc?.error?.message || `HTTP ${res.status}`);
+          }
+          const lean = sc?.lean_corpus || {};
+          const soc = sc?.silicon_rtl || {};
+          const os = sc?.riscv_os || {};
+          const tel = sc?.telemetry || {};
+          const summaryLines = [
+            `✓ HTTP ${res.status} · ${ms} ms · X-MCP-Action: ${actionHdr} · read-only`,
+            `  Lean 4: ${lean.modules ?? '?'} modules · ${lean.pure_pct ?? '?'}% pure · ${lean.sorrys ?? '?'} sorrys · ${sc?.kernel_proofs?.count ?? '?'} nanoda_lib proofs`,
+            `  Silicon: ${soc.kernel_theorems ?? '?'} thms · ${soc.mutants_killed ?? '?'}/${soc.mutants_total ?? '?'} mutants · OS: ${os.stage || '?'} (${os.sorrys ?? 0} sorry)`,
+            `  Telemetry: ${tel.agent_sessions ?? '?'} AI agents · ${tel.human_sessions ?? '?'} humans · ${tel.total_sessions ?? '?'} total sessions`,
+            `  Endpoints: /llms-full.txt · /.well-known/mcp/server.json · /?log=live&room=main&format=sse`,
+          ];
+          agMcpTestOutEl.className = 'ag-mcp-test-out is-ok';
+          agMcpTestOutEl.textContent = summaryLines.join('\n');
+          ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop(true));
+        } catch (err) {
+          const ms = (performance.now() - t0).toFixed(1);
+          agMcpTestOutEl.className = 'ag-mcp-test-out is-err';
+          agMcpTestOutEl.textContent = `✗ MCP test failed (${ms} ms): ${String(err)}`;
+        } finally {
+          agTestMcpBtn.disabled = false;
+          agTestMcpBtn.textContent = orig;
+        }
+      });
+    }
     document.addEventListener('click', (e) => {
       if (
         !agentsPop.hidden &&

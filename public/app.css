@@ -1723,11 +1723,21 @@ a:hover { color: var(--live); }
   flex: 0 0 auto;
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
   padding: 5px 14px;
   border-top: 1px solid var(--rule);
   font-size: 11px;
   color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+@media (max-width: 1440px) {
+  .ftr {
+    font-size: 10px;
+    padding: 4px 10px;
+    gap: 8px;
+  }
 }
 kbd {
   border: 1px solid var(--rule-hi);
@@ -1815,6 +1825,27 @@ kbd {
   flex-wrap: wrap;
   gap: 4px;
   margin-bottom: 8px;
+}
+.ag-mcp-test-out {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border: 1px solid #16374b;
+  background: #01060b;
+  color: var(--ink);
+  font-size: 10px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 155px;
+  overflow-y: auto;
+}
+.ag-mcp-test-out.is-ok {
+  border-color: #164e3a;
+  color: var(--pure);
+}
+.ag-mcp-test-out.is-err {
+  border-color: var(--ax);
+  color: var(--ax);
 }
 .ag-chip-link {
   display: inline-flex;
@@ -3230,12 +3261,18 @@ a.g-ref-chip:hover { border-color: var(--live); color: var(--ink); }
 #telemetry-view .radar-recent-wrap {
   min-height: 0;
 }
+#tel-agent-radar .tel-tbl th,
+#tel-agent-radar .tel-tbl td {
+  padding: 3px 6px;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
 .radar-sig-cell {
-  max-width: 240px;
+  max-width: 170px;
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--ink-3);
-  font-size: 10.5px;
+  font-size: 10px;
 }
 .badge-bot {
   margin-left: 5px;
