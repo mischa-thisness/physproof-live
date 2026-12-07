@@ -173,6 +173,7 @@ const graphViewEl = el('graph-view');
 const riscvViewEl = el('riscv-view');
 const socViewEl = el('soc-view');
 const journalViewEl = el('journal-view');
+const controlViewEl = el('control-view');
 const livePaneEl = el('live-pane');
 const kernelDrawerEl = el('kernel-drawer');
 const telemetryViewEl = el('telemetry-view');
@@ -190,6 +191,7 @@ const tabTelBtn = el('tab-telemetry');
 const tabRiscvBtn = el('tab-riscv');
 const tabSocBtn = el('tab-soc');
 const tabJournalBtn = el('tab-journal');
+const tabControlBtn = el('tab-control');
 const verifyToggleBtn = el('verify-toggle');
 const liveCloseBtn = el('live-close');
 const kernelCloseBtn = el('kernel-close');
@@ -335,6 +337,8 @@ let journalController = null;
 let journalLoading = false;
 let telHistoryHydrated = false;
 let customModuleSet = null; // { label: string, paths: Set<string> } | null
+let controlController = null;
+let controlLoading = false;
 let kernelVerifier = null;
 let proofMap = new Map();
 let tagsByModPath = new Map();
@@ -5363,6 +5367,7 @@ function syncNavState() {
   const isRiscv = showBaseTabs && currentMode === 'riscv';
   const isSoc = showBaseTabs && currentMode === 'soc';
   const isJournal = showBaseTabs && currentMode === 'journal';
+  const isControl = showBaseTabs && currentMode === 'control';
 
   tabIndexBtn.classList.toggle('active', isIndex);
   tabIndexBtn.setAttribute('aria-selected', isIndex ? 'true' : 'false');
@@ -5379,6 +5384,10 @@ function syncNavState() {
   if (tabJournalBtn) {
     tabJournalBtn.classList.toggle('active', isJournal);
     tabJournalBtn.setAttribute('aria-selected', isJournal ? 'true' : 'false');
+  }
+  if (tabControlBtn) {
+    tabControlBtn.classList.toggle('active', isControl);
+    tabControlBtn.setAttribute('aria-selected', isControl ? 'true' : 'false');
   }
 
   liveToggleBtn.classList.toggle('active', liveOpen);
@@ -6406,6 +6415,27 @@ async function hydrateTelemetryHistoryCurves() {
   }
 }
 
+async function ensureControlMounted() {
+  if (controlController || controlLoading || !controlViewEl) return;
+  controlLoading = true;
+  try {
+    const { mountControlLab } = await import(assetUrl('/control_ui.js'));
+    controlController = await mountControlLab(controlViewEl, {
+      onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+      onOpenInIndex: (modPath) => {
+        switchView('index');
+        qInput.value = modPath;
+        runSearch(true);
+      },
+    });
+  } catch (err) {
+    const st = el('ctrl-status');
+    if (st) st.textContent = `CONTROL ERR: ${err.message || err}`;
+  } finally {
+    controlLoading = false;
+  }
+}
+
 function switchView(mode) {
   if (mode !== 'index') closeModuleDossier();
   if (isCompactViewport()) {
@@ -6419,16 +6449,19 @@ function switchView(mode) {
   const isRiscv = mode === 'riscv';
   const isSoc = mode === 'soc';
   const isJournal = mode === 'journal';
+  const isControl = mode === 'control';
   indexPaneEl.hidden = !isIndex;
   graphViewEl.hidden = !isGraph;
   telemetryViewEl.hidden = !isTel;
   riscvViewEl.hidden = !isRiscv;
   if (socViewEl) socViewEl.hidden = !isSoc;
   if (journalViewEl) journalViewEl.hidden = !isJournal;
+  if (controlViewEl) controlViewEl.hidden = !isControl;
 
   // Pause 240Hz WebGPU/Canvas2D loops immediately when navigating away (eliminates background LoAFs!)
   graphController?.setPaused(!isGraph);
   socController?.setPaused(!isSoc);
+  controlController?.setPaused(!isControl);
   if (!isTel && telHydrateAbort) {
     try { telHydrateAbort.abort(); } catch (_) {}
     telHydrateAbort = null;
@@ -6480,9 +6513,13 @@ function switchView(mode) {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
     ensureJournalMounted();
     if (location.hash !== '#journal') history.replaceState(null, '', '#journal');
+  } else if (isControl) {
+    if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
+    ensureControlMounted();
+    if (location.hash !== '#control') history.replaceState(null, '', '#control');
   } else {
     if (telWs) { telWs.close(1000, 'mode_switch'); telWs = null; }
-    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#os' || location.hash === '#riscv' || location.hash === '#soc' || location.hash === '#journal' || location.hash === '#live' || location.hash === '#live-physproof' || location.hash === '#live-lean-os' || location.hash === '#live-soc' || location.hash === '#verify') {
+    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#os' || location.hash === '#riscv' || location.hash === '#soc' || location.hash === '#journal' || location.hash === '#control' || location.hash === '#live' || location.hash === '#live-physproof' || location.hash === '#live-lean-os' || location.hash === '#live-soc' || location.hash === '#verify') {
       history.replaceState(null, '', '/');
     }
     renderPool(false);
@@ -6958,6 +6995,7 @@ function wireEvents() {
   if (telOpenJournalBtn) {
     telOpenJournalBtn.addEventListener('click', () => openJournalFocus({ sectionId: 'journal-history' }));
   }
+  if (tabControlBtn) tabControlBtn.addEventListener('click', () => openTabView('control', true));
   verifyToggleBtn.addEventListener('click', () => ensureKernelDrawer());
   kernelCloseBtn.addEventListener('click', () => ensureKernelDrawer(false));
   graphRelaxBtn.addEventListener('click', () => {
@@ -6972,7 +7010,7 @@ function wireEvents() {
     else if (location.hash === '#graph') switchView('graph');
     else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
     else if (location.hash === '#soc') switchView('soc');
-    else if (location.hash === '#journal') switchView('journal');
+    else if (location.hash === '#journal' || location.hash === '#control') switchView('journal');
     else if (location.hash === '#verify') ensureKernelDrawer(true);
     else if (location.hash === '#live') toggleLive(true, 'parallel');
     else if (location.hash === '#live-physproof') toggleLive(true, 'main');
@@ -7065,6 +7103,11 @@ function wireEvents() {
     if (!inInput && (e.key === '7' || e.key.toLowerCase() === 'j')) {
       e.preventDefault();
       switchView(currentMode === 'journal' ? 'index' : 'journal');
+      return;
+    }
+    if (!inInput && (e.key === '8' || e.key.toLowerCase() === 'c')) {
+      e.preventDefault();
+      switchView(currentMode === 'control' ? 'index' : 'control');
       return;
     }
     if (!inInput && e.key.toLowerCase() === 'v') { e.preventDefault(); ensureKernelDrawer(); return; }
@@ -7403,7 +7446,7 @@ async function boot() {
   else if (location.hash === '#graph') switchView('graph');
   else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
   else if (location.hash === '#soc') switchView('soc');
-  else if (location.hash === '#journal') switchView('journal');
+  else if (location.hash === '#journal' || location.hash === '#control') switchView('journal');
   else if (location.hash === '#verify') ensureKernelDrawer(true);
   else if (location.hash === '#live') toggleLive(true, 'parallel');
   else if (location.hash === '#live-physproof') toggleLive(true, 'main');

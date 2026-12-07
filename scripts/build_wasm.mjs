@@ -158,3 +158,24 @@ buildCrate({
   wasmOptLevel: '-Oz',
   rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
+
+// 8. Lazy-loaded offline-first 240Hz Symplectic Mechanics & Negative-Control Wasm lab (#![no_std], < 64 KB)
+buildCrate({
+  dir: 'physproof-control',
+  artifact: 'physproof_control.wasm',
+  outPath: path.join('public', 'control.wasm'),
+  wasmOptLevel: '-O3',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
+});
+
+// Hard guard: verify control.wasm magic bytes and < 512 KiB cap (target < 64 KB)
+{
+  const ctrlPath = path.join(root, 'public', 'control.wasm');
+  const raw = fs.readFileSync(ctrlPath);
+  if (raw.length < 8 || raw[0] !== 0x00 || raw[1] !== 0x61 || raw[2] !== 0x73 || raw[3] !== 0x6d) {
+    throw new Error(`Invalid Wasm magic header in ${ctrlPath}`);
+  }
+  if (raw.length >= 512 * 1024) {
+    throw new Error(`control.wasm exceeded 512 KiB cap: ${raw.length} B`);
+  }
+}

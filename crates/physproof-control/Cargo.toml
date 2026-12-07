@@ -1,0 +1,16 @@
+[package]
+name = "physproof-control"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Lazy-loaded bare-metal Rust no_std wasm32 symplectic integrator laboratory (240Hz Stormer-Verlet, Yoshida-4, RK4, Explicit Euler, and Adaptive-h negative control on conservative 2D Duffing and Harmonic Oscillator)"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"

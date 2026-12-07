@@ -302,6 +302,86 @@
       "url": "/proof-system_custom0_lowering.ndjson.gz",
       "gz_bytes": 3347221,
       "raw_bytes": 21861689
+    },
+    {
+      "key": "symplectic_stormer_verlet",
+      "tier": "PhysProof · Track 5A (<500ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.stormerVerlet_symplectic_kernel",
+      "summary": "Pure-kernel Störmer-Verlet (kick-drift-kick) canonical 2-form symplecticity closure (PP-0030 companion).",
+      "url": "/proof-symplectic_stormer_verlet.ndjson.gz",
+      "gz_bytes": 1558241,
+      "raw_bytes": 9917101
+    },
+    {
+      "key": "symplectic_verlet_shadow",
+      "tier": "PhysProof · Track 5A (<500ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.verletHO_shadow_iterate_kernel",
+      "summary": "Exact closed-form modified (shadow) Hamiltonian invariance for harmonic Störmer-Verlet across all k ∈ ℕ (PP-0032 companion).",
+      "url": "/proof-symplectic_verlet_shadow.ndjson.gz",
+      "gz_bytes": 1553626,
+      "raw_bytes": 9888635
+    },
+    {
+      "key": "symplectic_yoshida_3stage",
+      "tier": "PhysProof · Track 5A (<500ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.yoshida3Stage_symplectic_kernel",
+      "summary": "Yoshida 3-stage symmetric Verlet composition canonical symplecticity closure (PP-0031 companion).",
+      "url": "/proof-symplectic_yoshida_3stage.ndjson.gz",
+      "gz_bytes": 1559697,
+      "raw_bytes": 9924514
+    },
+    {
+      "key": "symplectic_cayley_midpoint",
+      "tier": "PhysProof · Track 5A (<500ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.cayley_midpoint_det_eq_kernel",
+      "summary": "Implicit midpoint / Cayley transform numerator-denominator determinant identity (PP-0140 companion).",
+      "url": "/proof-symplectic_cayley_midpoint.ndjson.gz",
+      "gz_bytes": 1551811,
+      "raw_bytes": 9877037
+    },
+    {
+      "key": "symplectic_discrete_noether",
+      "tier": "PhysProof · Track 5A (<200ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.discrete_noether_telescoping_kernel",
+      "summary": "Discrete Noether telescoping momentum conservation under DEL + L_d symmetry (PP-0033 companion).",
+      "url": "/proof-symplectic_discrete_noether.ndjson.gz",
+      "gz_bytes": 649009,
+      "raw_bytes": 4051730
+    },
+    {
+      "key": "symplectic_ctrl_euler_blowup",
+      "tier": "PhysProof · 5A Neg Control",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.explicitEulerHO_energy_iterate_kernel",
+      "summary": "Negative Control 1: Explicit Euler exact geometric energy blowup H_k = (1 + h²ω²)^k H_0 (PP-0142 companion).",
+      "url": "/proof-symplectic_ctrl_euler_blowup.ndjson.gz",
+      "gz_bytes": 1573822,
+      "raw_bytes": 10018338
+    },
+    {
+      "key": "symplectic_ctrl_rk4_nonsymp",
+      "tier": "PhysProof · 5A Neg Control",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.rk4_non_symplectic_witness_kernel",
+      "summary": "Negative Control 2: Classical RK4 non-symplecticity witness (569/576 < 1, 0 axioms, ~5ms) (PP-0143 companion).",
+      "url": "/proof-symplectic_ctrl_rk4_nonsymp.ndjson.gz",
+      "gz_bytes": 22461,
+      "raw_bytes": 145988
+    },
+    {
+      "key": "symplectic_ctrl_adaptive_h",
+      "tier": "PhysProof · 5A Neg Control",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.adaptive_step_breaks_symplectic_kernel",
+      "summary": "Negative Control 3: State-dependent adaptive-h(q) Verlet breaks symplecticity (det = 9/4 != 1, 0 axioms, ~7ms) (PP-0144 companion).",
+      "url": "/proof-symplectic_ctrl_adaptive_h.ndjson.gz",
+      "gz_bytes": 33656,
+      "raw_bytes": 218177
     }
   ]
 }

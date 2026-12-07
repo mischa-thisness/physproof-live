@@ -33,7 +33,7 @@
         <button id="stack-toggle" class="btn hide-md" type="button" aria-expanded="false" aria-controls="stack-pop" title="8-Layer Full-Stack Architecture Map (L0 Silicon Physics to L7 Observatory) (0)">
           <span>STACK</span>
         </button>
-        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify 30 Physics, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
+        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify 38 Physics, Symplectic, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
           <span>⚡ VERIFY KERNEL</span>
         </button>
         <nav class="mode-group" role="tablist" aria-label="App view">
@@ -52,6 +52,7 @@
             <span class="dot" id="soc-dot"></span><span>SILICON</span>
           </button>
           <button id="tab-journal" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Epistemic Chronicle, 4×5 E×B Verification Frontier Matrix &amp; L6→L0 Proof Threads (7 / J)">JOURNAL</button>
+          <button id="tab-control" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Offline-First 240Hz Symplectic Mechanics &amp; Control Lab (control.wasm Canvas2D + nanoda_lib) (8 / C)">CONTROL</button>
         </nav>
       </div>
     </div>
@@ -967,6 +968,105 @@ LIMIT 50</pre>
         </section>
       </div>
     </section>
+
+    <section id="control-view" class="control-view" hidden aria-label="Symplectic Mechanics and Control Laboratory">
+      <div class="ctrl-toolbar">
+        <div class="ctrl-toolbar-left">
+          <label class="sr-only" for="ctrl-sys-select">Hamiltonian system</label>
+          <select id="ctrl-sys-select" class="sel sel-xs" aria-label="Select Hamiltonian system">
+            <option value="0">2D Double-Well Duffing: H = ½p² − ½q² + ¼q⁴</option>
+            <option value="1">Harmonic Oscillator: H = ½p² + ½ω²q² (Exact H̃)</option>
+          </select>
+          <div id="ctrl-preset-group" class="ctrl-presets" role="group" aria-label="Initial condition presets"></div>
+          <label class="ctrl-slider-wrap" for="ctrl-h-slider">
+            <span id="ctrl-h-val" class="pill">h=0.14</span>
+            <input id="ctrl-h-slider" type="range" min="0.04" max="0.50" step="0.01" value="0.14" aria-label="Integrator step size h" />
+          </label>
+          <div class="ctrl-play-btns">
+            <button id="ctrl-play-btn" class="btn btn-xs btn-verify" type="button" aria-pressed="true">PAUSE</button>
+            <button id="ctrl-step-btn" class="btn btn-xs" type="button">+1 STEP</button>
+            <button id="ctrl-reset-btn" class="btn btn-xs" type="button">RESET</button>
+            <button id="ctrl-open-index" class="btn btn-xs hide-md" type="button" title="Browse Track 5A Lean modules in Index">LEAN MODULES</button>
+          </div>
+        </div>
+        <span id="ctrl-status" class="pill pill-muted">LOADING control.wasm…</span>
+      </div>
+
+      <div class="ctrl-grid">
+        <div class="ctrl-left">
+          <aside class="ctrl-hud-strip" aria-label="Live Symplectic Telemetry">
+            <div class="soc-hud-cell"><span class="ghud-k">ENGINE</span><span class="ghud-v c-pure">control.wasm (3.0 KB)</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">STEPS / TIME</span><span class="ghud-v"><span id="ctrl-hud-step">0</span> · <span id="ctrl-hud-time">t=0.0</span></span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">VERLET max|ΔH|</span><span class="ghud-v c-pure" id="ctrl-hud-verlet-dh">0.00e+0</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">SHADOW max|ΔH̃|</span><span class="ghud-v c-live" id="ctrl-hud-shadow-dh">0.00e+0</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">CANVAS2D</span><span class="ghud-v c-pure" id="ctrl-hud-fps">60 FPS</span></div>
+          </aside>
+
+          <div class="tel-sec-hdr">
+            <span>240HZ PHASE-SPACE PORTRAIT (q, p) · SYMPLECTIC vs NON-SYMPLECTIC CONTROLS</span>
+            <div id="ctrl-trace-group" class="flag-group" role="group" aria-label="Toggle integrator traces"></div>
+          </div>
+          <div class="ctrl-phase-wrap">
+            <canvas id="ctrl-phase-canvas" class="ctrl-phase-canvas"></canvas>
+          </div>
+
+          <div class="tel-sec-hdr">
+            <span>DUAL-TRACE OSCILLOSCOPE · EXACT H(t) vs MODIFIED SHADOW HAMILTONIAN H̃₂(t)</span>
+            <span class="pill c-live">ZERO DO WRITES · LOCAL WASM</span>
+          </div>
+          <div class="ctrl-osc-wrap">
+            <canvas id="ctrl-osc-canvas" class="ctrl-osc-canvas"></canvas>
+          </div>
+
+          <div class="tel-sec-hdr">
+            <span>LIVE INTEGRATOR ENERGY DRIFT TELEMETRY</span>
+            <span class="pill">LOCKSTEP f64</span>
+          </div>
+          <div class="tel-tbl-wrap">
+            <table class="tel-tbl">
+              <thead>
+                <tr>
+                  <th>INTEGRATOR</th>
+                  <th>CLASS</th>
+                  <th class="num">(q, p)</th>
+                  <th class="num">ΔH(t)</th>
+                  <th class="num">max|ΔH|</th>
+                  <th class="num">max|ΔH̃|</th>
+                </tr>
+              </thead>
+              <tbody id="ctrl-metrics-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="ctrl-right">
+          <div class="tel-sec-hdr">
+            <span>1-CLICK IN-BROWSER NANODA_LIB KERNEL PROOFS (TRACK 5A)</span>
+            <button id="ctrl-verify-all" class="btn btn-xs btn-verify" type="button">⚡ VERIFY ALL 8</button>
+          </div>
+          <div id="ctrl-verify-banner" class="ctrl-verify-banner" hidden></div>
+          <div id="ctrl-proof-list" class="ctrl-proof-list"></div>
+
+          <div class="tel-sec-hdr">
+            <span>TRACK 5A HONEST SCOPE LEDGER (CONSERVATIVE ONLY · NO BEA OVERCLAIM)</span>
+            <span class="pill c-pure">PP-0030..0033</span>
+          </div>
+          <div class="tel-tbl-wrap">
+            <table class="tel-tbl">
+              <thead>
+                <tr>
+                  <th>TAG</th>
+                  <th>GRADE</th>
+                  <th>THEOREM</th>
+                  <th>HONEST SCOPE</th>
+                </tr>
+              </thead>
+              <tbody id="ctrl-ledger-body"></tbody>
+            </table>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer class="ftr" role="contentinfo">
@@ -1023,7 +1123,8 @@ LIMIT 50</pre>
         <div class="sp-row"><kbd>5</kbd> / <kbd>O</kbd> / <kbd>R</kbd><span>Firmware &amp; OS (RV64GC Emulator)</span></div>
         <div class="sp-row"><kbd>6</kbd> / <kbd>S</kbd><span>Silicon Observatory (SoC)</span></div>
         <div class="sp-row"><kbd>7</kbd> / <kbd>J</kbd><span>Epistemic Chronicle (#journal)</span></div>
-        <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier (30)</span></div>
+        <div class="sp-row"><kbd>8</kbd> / <kbd>C</kbd><span>Symplectic &amp; Control Lab (Offline Wasm)</span></div>
+        <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier (38)</span></div>
         <div class="sp-row"><kbd>0</kbd><span>8-Layer Full-Stack Map</span></div>
       </div>
       <div class="sp-sec">

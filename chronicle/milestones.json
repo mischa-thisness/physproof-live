@@ -55,7 +55,7 @@
         "native_decide": 24,
         "unused_physics_hyp": 20,
         "val_404_dois": 0,
-        "wasm_proofs": 30
+        "wasm_proofs": 38
       },
       "deltas": {
         "dual_b3_e3": 1,
@@ -69,7 +69,7 @@
         "native_decide": 0,
         "unused_physics_hyp": -1,
         "val_404_dois": -1,
-        "wasm_proofs": 0
+        "wasm_proofs": 8
       },
       "touched_modules": {
         "added": [

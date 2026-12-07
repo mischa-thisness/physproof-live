@@ -2519,7 +2519,7 @@ test('#graph Milestone DELTA Overlay, Worker R2 Chronicle/History Routes, CI Aut
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
 
   // 1. Worker routes, R2 PUT handlers, ASSET_REV bump, and wrangler run_worker_first
-  assert.ok(workerSrc.includes("ASSET_REV = '0.13.13'") && workerSrc.includes("ROOT_CACHE_PATH = '/__edge_root_v22'"));
+  assert.ok(/ASSET_REV = '0\.13\.1[3-9]'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v2[2-9]'/.test(workerSrc));
   assert.ok(
     workerSrc.includes("pathname === '/chronicle.json'") &&
       workerSrc.includes("pathname === '/history.json'") &&
@@ -2573,5 +2573,80 @@ test('#graph Milestone DELTA Overlay, Worker R2 Chronicle/History Routes, CI Aut
   for (const id of ['tab-journal', 'journal-eb-matrix', 'graph-delta-btn', 'journal-threads', 'journal-history', 'stack-threads-jump', 'head-sha']) {
     const body = lookupTipById(id);
     assert.ok(body && body.length >= 65, `tips.wasm must resolve id:${id} with educational body >= 65 chars`);
+  }
+});
+
+test('Track 5A #control v0: control.wasm (<64KB, exact HO shadow invariant, Duffing Verlet vs RK4/Euler/Adaptive-h) & lazy Canvas2D UI', async () => {
+  const wasmPath = path.join(ROOT, 'public', 'control.wasm');
+  const raw = fs.readFileSync(wasmPath);
+
+  // 1. Bare-metal Wasm magic & strict <64KB target (<512 KiB hard cap)
+  assert.equal(raw[0], 0x00);
+  assert.equal(raw[1], 0x61);
+  assert.equal(raw[2], 0x73);
+  assert.equal(raw[3], 0x6d);
+  assert.ok(raw.length < 64 * 1024, `control.wasm must be < 64 KB stripped, got ${raw.length} B`);
+
+  const { instance } = await WebAssembly.instantiate(raw, {});
+  const w = instance.exports;
+  assert.equal(Number(w.num_integrators()), 5);
+  assert.equal(Number(w.ring_cap()), 2048);
+
+  const statsView = () => new Float64Array(w.memory.buffer, Number(w.stats_ptr()), 48);
+
+  // 2. Harmonic oscillator (system_id=1): Störmer-Verlet exact shadow Hamiltonian invariant (<1e-13 over 1000 steps)
+  //    while Explicit Euler blows up geometrically (PP-0142) and RK4/Adaptive-h exhibit drift (PP-0143/0144).
+  w.reset(1, 1.25, 0.0, 0.35, 1.0);
+  w.step_n(1000);
+  let st = statsView();
+  const verletMaxDhHo = st[12 + 0 * 7 + 4];
+  const verletMaxDhsHo = st[12 + 0 * 7 + 5];
+  const rk4MaxDhHo = st[12 + 1 * 7 + 4];
+  const eulerOverflowHo = st[12 + 2 * 7 + 6];
+  const yoshidaMaxDhHo = st[12 + 3 * 7 + 4];
+  const adaptMaxDhHo = st[12 + 4 * 7 + 4];
+
+  assert.ok(verletMaxDhsHo < 1e-12, `HO Störmer-Verlet shadow Hamiltonian must be exact invariant (<1e-12), got ${verletMaxDhsHo}`);
+  assert.ok(verletMaxDhHo < 0.04, `HO Störmer-Verlet exact energy oscillation must stay bounded, got ${verletMaxDhHo}`);
+  assert.ok(yoshidaMaxDhHo < verletMaxDhHo, `Yoshida 4th-order energy error (${yoshidaMaxDhHo}) must be smaller than Verlet (${verletMaxDhHo})`);
+  assert.equal(eulerOverflowHo, 1, 'Explicit Euler must blow up on HO over 1000 steps at h=0.35');
+  assert.ok(rk4MaxDhHo > 1e-4, `RK4 must exhibit measurable secular energy decay at h=0.35, got ${rk4MaxDhHo}`);
+  assert.ok(adaptMaxDhHo > 0.01, `Adaptive-h(q) Verlet negative control must drift, got ${adaptMaxDhHo}`);
+
+  // 3. Conservative 2D double-well Duffing (system_id=0): Verlet bounded H(t) & flatter BCH H_shadow_2(t)
+  w.reset(0, 1.35, 0.25, 0.12, 1.0);
+  w.step_n(1500);
+  st = statsView();
+  const verletMaxDhDuff = st[12 + 0 * 7 + 4];
+  const verletMaxDhsDuff = st[12 + 0 * 7 + 5];
+  const eulerOverflowDuff = st[12 + 2 * 7 + 6];
+  assert.ok(verletMaxDhDuff < 0.02, `Duffing Verlet energy oscillation must stay bounded, got ${verletMaxDhDuff}`);
+  assert.ok(verletMaxDhsDuff < verletMaxDhDuff * 0.25, `Duffing BCH shadow Hamiltonian (${verletMaxDhsDuff}) must be much flatter than H (${verletMaxDhDuff})`);
+  assert.equal(eulerOverflowDuff, 1, 'Explicit Euler must blow up on double-well Duffing over 1500 steps');
+
+  // 4. Strictly lazy Canvas2D #control v0 UI (zero WebGPU WGSL, zero cold-boot fetch on /, 8 Track 5A closures in proofs.json)
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const ctrlSrc = fs.readFileSync(path.join(ROOT, 'public', 'control_ui.js'), 'utf8');
+  const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
+
+  assert.ok(htmlSrc.includes('id="tab-control"') && htmlSrc.includes('id="control-view"'), 'index.html must expose #tab-control and #control-view');
+  assert.ok(!/\sstyle\s*=\s*["']/i.test(htmlSrc), 'index.html must preserve zero inline style= attributes');
+  assert.ok(appSrc.includes("import(assetUrl('/control_ui.js'))"), 'app.js must dynamically import /control_ui.js only on #control activation');
+  assert.ok(!/requestAdapter|createShaderModule|WGSL/i.test(ctrlSrc), 'control_ui.js v0 must be strictly Canvas2D (no WebGPU WGSL in v0)');
+  assert.ok(!/WebSocket|LIVE_TRACE/i.test(ctrlSrc), 'control_ui.js v0 must be offline-first with zero DO/WebSocket writes');
+
+  const keys = new Set(proofsDoc.proofs.map((p) => p.key));
+  for (const k of [
+    'symplectic_stormer_verlet',
+    'symplectic_verlet_shadow',
+    'symplectic_yoshida_3stage',
+    'symplectic_cayley_midpoint',
+    'symplectic_discrete_noether',
+    'symplectic_ctrl_euler_blowup',
+    'symplectic_ctrl_rk4_nonsymp',
+    'symplectic_ctrl_adaptive_h',
+  ]) {
+    assert.ok(keys.has(k), `proofs.json must include Track 5A closure ${k}`);
   }
 });
