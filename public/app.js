@@ -509,8 +509,8 @@ function ensureDossierShardLoaded(areaName) {
   if (!dossierShardCache.has(slug)) {
     dossierShardCache.set(
       slug,
-      fetch(`/dossier-${slug}.json`)
-        .then((r) => (r.ok ? r : fetch(`/data/dossier-${slug}.json`)))
+      fetch(assetUrl(`/dossier-${slug}.json`))
+        .then((r) => (r.ok ? r : fetch(assetUrl(`/data/dossier-${slug}.json`))))
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null)
     );

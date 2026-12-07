@@ -339,30 +339,47 @@ def build_metadata_v2_and_pplg(
     """
     n_mods = len(modules)
     now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    default_data_dir = Path(__file__).resolve().parent.parent / "public" / "data"
 
-    # 1. Load Engine 2A raw JSON (or existing v2 env-manifest.json fallback)
+    # 1. Load Engine 2A raw JSON (or existing v2 env-manifest.json fallback in out_dir or public/data)
     env_raw: dict[str, Any] = {}
-    if env_raw_path and env_raw_path.is_file():
-        env_raw = json.loads(env_raw_path.read_text(encoding="utf-8"))
-    elif (out_dir / "env-manifest.json").is_file():
-        cand = json.loads((out_dir / "env-manifest.json").read_text(encoding="utf-8"))
-        if isinstance(cand, dict):
-            env_raw = cand
+    for ep_cand in (env_raw_path, out_dir / "env-manifest.json", default_data_dir / "env-manifest.json"):
+        if ep_cand and ep_cand.is_file():
+            cand = json.loads(ep_cand.read_text(encoding="utf-8"))
+            if isinstance(cand, dict) and cand.get("moduleMetrics"):
+                env_raw = cand
+                break
 
     raw_mod_metrics: dict[str, Any] = env_raw.get("moduleMetrics") or {}
     emp_dump: dict[str, Any] = env_raw.get("empiricalDump") or {}
 
+    # 1b. If using a compacted env-manifest.json (missing declSigs/semanticEdges), preserve
+    # decl_names and semantic_edges from existing compiled dossier-*.json shards so CI `--out-dir _fresh`
+    # runs remain 100% lossless!
+    prev_shard_kt: dict[str, dict[str, Any]] = {}
+    for sdir in (out_dir, default_data_dir):
+        if sdir.is_dir():
+            for sp in sorted(sdir.glob("dossier-*.json")):
+                try:
+                    sdoc = json.loads(sp.read_text(encoding="utf-8"))
+                    for mp, ment in (sdoc.get("modules") or {}).items():
+                        if mp not in prev_shard_kt and isinstance(ment, dict) and isinstance(ment.get("kernel_truth"), dict):
+                            prev_shard_kt[mp] = ment["kernel_truth"]
+                except Exception:
+                    pass
+
     # 2. Load Engine 2B build-profile.json
     build_profiles: dict[str, dict[str, Any]] = {}
-    bp_file = build_profile_path or (out_dir / "build-profile.json")
-    if bp_file and bp_file.is_file():
-        bp_doc = json.loads(bp_file.read_text(encoding="utf-8"))
-        if isinstance(bp_doc.get("modules"), dict):
-            build_profiles = bp_doc["modules"]
+    for bp_file in (build_profile_path, out_dir / "build-profile.json", default_data_dir / "build-profile.json"):
+        if bp_file and bp_file.is_file():
+            bp_doc = json.loads(bp_file.read_text(encoding="utf-8"))
+            if isinstance(bp_doc.get("modules"), dict):
+                build_profiles = bp_doc["modules"]
+                break
 
     # 3. Load citation_lock.json
     lock_doc: dict[str, Any] = {}
-    for lp in (citation_lock_path, repo / "citation_lock.json", out_dir / "citation-lock.json"):
+    for lp in (citation_lock_path, repo / "citation_lock.json", out_dir / "citation-lock.json", default_data_dir / "citation-lock.json"):
         if lp and lp.is_file():
             lock_doc = json.loads(lp.read_text(encoding="utf-8"))
             break
@@ -370,9 +387,10 @@ def build_metadata_v2_and_pplg(
 
     # 4. Load soc.json (B3 verified hardware chain)
     soc_doc: dict[str, Any] = {}
-    sf = soc_json_path or (out_dir / "soc.json")
-    if sf and sf.is_file():
-        soc_doc = json.loads(sf.read_text(encoding="utf-8"))
+    for sf in (soc_json_path, out_dir / "soc.json", default_data_dir / "soc.json"):
+        if sf and sf.is_file():
+            soc_doc = json.loads(sf.read_text(encoding="utf-8"))
+            break
     b3_soc_by_mod: dict[str, dict[str, Any]] = {}
     for edge in soc_doc.get("theorem_to_silicon_chain") or []:
         pm = edge.get("physproof_module") or edge.get("physproofModule")
@@ -381,12 +399,13 @@ def build_metadata_v2_and_pplg(
 
     # 5. Load proofs.json (for calibrating nanoda_closure_est_kb)
     proofs_by_mod: dict[str, dict[str, Any]] = {}
-    pf = proofs_json_path or (out_dir / "proofs.json")
-    if pf and pf.is_file():
-        pdoc = json.loads(pf.read_text(encoding="utf-8"))
-        for pr in pdoc.get("proofs") or []:
-            if pr.get("module"):
-                proofs_by_mod[str(pr["module"])] = pr
+    for pf in (proofs_json_path, out_dir / "proofs.json", default_data_dir / "proofs.json"):
+        if pf and pf.is_file():
+            pdoc = json.loads(pf.read_text(encoding="utf-8"))
+            for pr in pdoc.get("proofs") or []:
+                if pr.get("module"):
+                    proofs_by_mod[str(pr["module"])] = pr
+            break
 
     # 6. Load LICENSES/third-party-manifest.json
     third_party = load_third_party_manifest(repo)
@@ -493,7 +512,8 @@ def build_metadata_v2_and_pplg(
     kb_ratios: list[float] = []
     for pmod, prec in proofs_by_mod.items():
         rm = raw_mod_metrics.get(pmod) or {}
-        dag = int((rm.get("proofMass") or {}).get("exprDagNodes") or 0)
+        pm_c = rm.get("proofMass") or {}
+        dag = int(pm_c.get("exprDagNodes") or pm_c.get("expr_dag_nodes") or 0)
         raw_b = int(prec.get("raw_bytes") or 0)
         if dag > 10 and raw_b > 0:
             kb_ratios.append((raw_b / 1024.0) / dag)
@@ -545,12 +565,13 @@ def build_metadata_v2_and_pplg(
         bp = build_profiles.get(mpath) or {}
 
         # Decl names & signatures
+        prev_kt = prev_shard_kt.get(mpath) or {}
         decl_sigs = rm.get("declSigs") or []
         if decl_sigs:
             decl_names = [str(row[0]) for row in decl_sigs if isinstance(row, list) and row]
             decl_sig_sha = sha256_canonical(decl_sigs)
         else:
-            decl_names = [str(x) for x in (rm.get("declNames") or [])]
+            decl_names = [str(x) for x in (rm.get("declNames") or prev_kt.get("decl_names") or [])]
             decl_sig_sha = (rm.get("fingerprints") or {}).get("decl_sig_sha256") or sha256_canonical(decl_names)
 
         axioms_list = sorted({str(a) for a in (rm.get("axioms") or [])})
@@ -605,15 +626,15 @@ def build_metadata_v2_and_pplg(
             "empirical_links_sha256": emp_sha,
         }
 
-        # Constructivity (two-axis — supports both nested rm['constructivity'] and Engine 2A top-level fields)
+        # Constructivity (two-axis — supports raw Engine 2A camelCase & compact env-manifest snake_case)
         con_raw = rm.get("constructivity") if isinstance(rm.get("constructivity"), dict) else rm
-        data_comp = int(con_raw.get("dataComputable") or 0)
-        data_tot = int(con_raw.get("dataTotal") or 0)
-        prop_con = int(con_raw.get("propConstructive") or 0)
-        prop_tot = int(con_raw.get("propTotal") or 0)
-        uses_nd = bool(con_raw.get("usesNativeDecide", m["native_decide"]))
-        fin_ratio = float(con_raw.get("finiteDomainRatio") or 0.0)
-        extract_class = str(con_raw.get("extractClass") or ("sorry_gap" if m["sorrys"] > 0 else "classical_prop"))
+        data_comp = int(con_raw.get("dataComputable") if con_raw.get("dataComputable") is not None else (con_raw.get("data_computable") or 0))
+        data_tot = int(con_raw.get("dataTotal") if con_raw.get("dataTotal") is not None else (con_raw.get("data_total") or 0))
+        prop_con = int(con_raw.get("propConstructive") if con_raw.get("propConstructive") is not None else (con_raw.get("prop_constructive") or 0))
+        prop_tot = int(con_raw.get("propTotal") if con_raw.get("propTotal") is not None else (con_raw.get("prop_total") or 0))
+        uses_nd = bool(con_raw.get("usesNativeDecide") if con_raw.get("usesNativeDecide") is not None else con_raw.get("uses_native_decide", m["native_decide"]))
+        fin_ratio = float(con_raw.get("finiteDomainRatio") if con_raw.get("finiteDomainRatio") is not None else (con_raw.get("finite_domain_ratio") or 0.0))
+        extract_class = str(con_raw.get("extractClass") or con_raw.get("extract_class") or ("sorry_gap" if m["sorrys"] > 0 else "classical_prop"))
         constructive_pct = 255 if data_tot == 0 else min(100, int(round(100.0 * data_comp / data_tot)))
         constructivity = {
             "data_computable": data_comp,
@@ -626,29 +647,29 @@ def build_metadata_v2_and_pplg(
             "constructive_pct": constructive_pct,
         }
 
-        # Algebraic signature & Proof mass (supports Engine 2A `finite`/`analysis`/`computability`/`empirical`)
+        # Algebraic signature & Proof mass (supports raw Engine 2A camelCase & compact snake_case)
         alg_raw = rm.get("algebraicSig") or {}
         def _clean_bucket(d: Any) -> dict[str, int]:
             if not isinstance(d, dict):
                 return {}
             return {k: int(v) for k, v in d.items() if k != "total" and int(v) > 0}
         algebraic_sig = {
-            "finite_extractable": _clean_bucket(alg_raw.get("finite") or alg_raw.get("finiteExtractable")),
-            "analysis_physics": _clean_bucket(alg_raw.get("analysis") or alg_raw.get("analysisPhysics")),
-            "computability_logic": _clean_bucket(alg_raw.get("computability") or alg_raw.get("computabilityLogic")),
-            "empirical_metrology": _clean_bucket(alg_raw.get("empirical") or alg_raw.get("empiricalMetrology")),
+            "finite_extractable": _clean_bucket(alg_raw.get("finite") or alg_raw.get("finiteExtractable") or alg_raw.get("finite_extractable")),
+            "analysis_physics": _clean_bucket(alg_raw.get("analysis") or alg_raw.get("analysisPhysics") or alg_raw.get("analysis_physics")),
+            "computability_logic": _clean_bucket(alg_raw.get("computability") or alg_raw.get("computabilityLogic") or alg_raw.get("computability_logic")),
+            "empirical_metrology": _clean_bucket(alg_raw.get("empirical") or alg_raw.get("empiricalMetrology") or alg_raw.get("empirical_metrology")),
         }
         pm_raw = rm.get("proofMass") or {}
-        dag_nodes = int(pm_raw.get("exprDagNodes") or 0)
-        stmt_nodes = int(pm_raw.get("stmtNodes") or 0)
-        p_ratio = float(pm_raw.get("proofToStmtRatio") or 0.0)
-        max_univ = int(pm_raw.get("maxUniverse") or 0)
+        dag_nodes = int(pm_raw.get("exprDagNodes") if pm_raw.get("exprDagNodes") is not None else (pm_raw.get("expr_dag_nodes") or 0))
+        stmt_nodes = int(pm_raw.get("stmtNodes") if pm_raw.get("stmtNodes") is not None else (pm_raw.get("stmt_nodes") or 0))
+        p_ratio = float(pm_raw.get("proofToStmtRatio") if pm_raw.get("proofToStmtRatio") is not None else (pm_raw.get("proof_to_stmt_ratio") or 0.0))
+        max_univ = int(pm_raw.get("maxUniverse") if pm_raw.get("maxUniverse") is not None else (pm_raw.get("max_universe") or 0))
         if mpath in proofs_by_mod and proofs_by_mod[mpath].get("raw_bytes"):
             nanoda_kb = max(1, int(round(proofs_by_mod[mpath]["raw_bytes"] / 1024.0)))
         elif dag_nodes > 0:
             nanoda_kb = max(1, int(round(dag_nodes * kb_per_dag_node)))
         else:
-            nanoda_kb = int(pm_raw.get("nanodaClosureEstKb") or 0)
+            nanoda_kb = int(pm_raw.get("nanodaClosureEstKb") if pm_raw.get("nanodaClosureEstKb") is not None else (pm_raw.get("nanoda_closure_est_kb") or 0))
         proof_mass = {
             "expr_dag_nodes": dag_nodes,
             "stmt_nodes": stmt_nodes,
@@ -668,18 +689,20 @@ def build_metadata_v2_and_pplg(
             "profiled": bool(bp),
         }
 
-        # Semantic edges
-        sem_edges = rm.get("semanticEdges") or []
+        # Semantic edges (preserves from raw Engine 2A or previous compiled shard on compact round-trip)
+        sem_edges = rm.get("semanticEdges") or prev_kt.get("semantic_edges") or []
         for se in sem_edges:
             tgt = str(se.get("target") or "")
             if tgt:
-                sem_edge_lookup[(mpath, tgt)] = (int(se.get("constUses") or 0), int(se.get("typeUses") or 0))
+                cu = int(se.get("constUses") if se.get("constUses") is not None else (se.get("const_uses") or 0))
+                tu = int(se.get("typeUses") if se.get("typeUses") is not None else (se.get("type_uses") or 0))
+                sem_edge_lookup[(mpath, tgt)] = (cu, tu)
 
         # Epistemic audit
         ea_raw = rm.get("epistemicAudit") or {}
-        adv_guards = [str(x) for x in (ea_raw.get("adversarialGuards") or [])]
-        probe_premises = [str(x) for x in (ea_raw.get("probePremises") or [])]
-        degen_signals = ea_raw.get("degenerateSignals") or []
+        adv_guards = [str(x) for x in (ea_raw.get("adversarialGuards") or ea_raw.get("adversarial_guards") or [])]
+        probe_premises = [str(x) for x in (ea_raw.get("probePremises") or ea_raw.get("probe_premises") or [])]
+        degen_signals = ea_raw.get("degenerateSignals") or ea_raw.get("degenerate_signals") or []
         epistemic_audit = {
             "adversarial_guards": adv_guards,
             "probe_premises": probe_premises,

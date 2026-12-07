@@ -111,11 +111,11 @@ jobs:
 
       - name: Extract fresh PPL3 + PPLG v2 + tags.json + meta.json + dossier shards
         run: |
-          python scripts/extract_physproof.py --physproof-dir _physproof_src --out-dir _fresh
+          python scripts/extract_physproof.py --physproof-dir _physproof_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json
 
       - name: Verify 12-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
         run: |
-          python scripts/verify_dossiers.py --physproof-dir _physproof_src --env-manifest public/data/env-manifest.json --citation-lock _physproof_src/citation_lock.json
+          python scripts/verify_dossiers.py --physproof-dir _physproof_src --env-manifest _fresh/env-manifest.json --citation-lock _physproof_src/citation_lock.json
 
       - name: Gate R2 upload behind full npm run verify against _fresh artifacts
         env:
