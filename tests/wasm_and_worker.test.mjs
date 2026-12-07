@@ -2900,7 +2900,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(Number(mdRes.headers.get('X-Markdown-Tokens')) > 100);
   const mdBody = await mdRes.text();
   assert.ok(mdBody.includes('# PhysProof Live — Real-Time Agent Briefing'));
-  assert.ok(mdBody.includes('38 curated') && mdBody.includes('Claude-User (2)'));
+  assert.ok(mdBody.includes('40 curated') && mdBody.includes('Claude-User (2)'));
 
   const jsonRes = await handleRootAgentNegotiation(
     'json',
@@ -2909,7 +2909,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   );
   assert.equal(jsonRes.status, 200);
   const jsonBody = await jsonRes.json();
-  assert.equal(jsonBody.kernel_proofs.count, 38);
+  assert.equal(jsonBody.kernel_proofs.count, 40);
   assert.ok(jsonBody.epistemic_chronicle.vertical_threads_count >= 3);
   assert.ok(jsonBody.silicon_rtl.kernel_theorems >= 31);
   assert.ok(jsonBody.riscv_os.security_theorems_count >= 18);

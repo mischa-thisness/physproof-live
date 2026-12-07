@@ -34,6 +34,86 @@
       "raw_bytes": 5703385
     },
     {
+      "key": "symplectic_stormer_verlet",
+      "tier": "PhysProof \u00b7 Track 5A (<500ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.stormerVerlet_symplectic_kernel",
+      "summary": "Pure-kernel St\u00f6rmer-Verlet (kick-drift-kick) canonical 2-form symplecticity closure (PP-0030 companion).",
+      "url": "/proof-symplectic_stormer_verlet.ndjson.gz",
+      "gz_bytes": 1558241,
+      "raw_bytes": 9917101
+    },
+    {
+      "key": "symplectic_verlet_shadow",
+      "tier": "PhysProof \u00b7 Track 5A (<500ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.verletHO_shadow_iterate_kernel",
+      "summary": "Exact closed-form modified (shadow) Hamiltonian invariance for harmonic St\u00f6rmer-Verlet across all k \u2208 \u2115 (PP-0032 companion).",
+      "url": "/proof-symplectic_verlet_shadow.ndjson.gz",
+      "gz_bytes": 1553626,
+      "raw_bytes": 9888635
+    },
+    {
+      "key": "symplectic_yoshida_3stage",
+      "tier": "PhysProof \u00b7 Track 5A (<500ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.yoshida3Stage_symplectic_kernel",
+      "summary": "Yoshida 3-stage symmetric Verlet composition canonical symplecticity closure (PP-0031 companion).",
+      "url": "/proof-symplectic_yoshida_3stage.ndjson.gz",
+      "gz_bytes": 1559697,
+      "raw_bytes": 9924514
+    },
+    {
+      "key": "symplectic_cayley_midpoint",
+      "tier": "PhysProof \u00b7 Track 5A (<500ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.cayley_midpoint_det_eq_kernel",
+      "summary": "Implicit midpoint / Cayley transform numerator-denominator determinant identity (PP-0140 companion).",
+      "url": "/proof-symplectic_cayley_midpoint.ndjson.gz",
+      "gz_bytes": 1551811,
+      "raw_bytes": 9877037
+    },
+    {
+      "key": "symplectic_discrete_noether",
+      "tier": "PhysProof \u00b7 Track 5A (<200ms)",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.discrete_noether_telescoping_kernel",
+      "summary": "Discrete Noether telescoping momentum conservation under DEL + L_d symmetry (PP-0033 companion).",
+      "url": "/proof-symplectic_discrete_noether.ndjson.gz",
+      "gz_bytes": 649009,
+      "raw_bytes": 4051730
+    },
+    {
+      "key": "symplectic_ctrl_euler_blowup",
+      "tier": "PhysProof \u00b7 5A Neg Control",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.explicitEulerHO_energy_iterate_kernel",
+      "summary": "Negative Control 1: Explicit Euler exact geometric energy blowup H_k = (1 + h\u00b2\u03c9\u00b2)^k H_0 (PP-0142 companion).",
+      "url": "/proof-symplectic_ctrl_euler_blowup.ndjson.gz",
+      "gz_bytes": 1573822,
+      "raw_bytes": 10018338
+    },
+    {
+      "key": "symplectic_ctrl_rk4_nonsymp",
+      "tier": "PhysProof \u00b7 5A Neg Control",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.rk4_non_symplectic_witness_kernel",
+      "summary": "Negative Control 2: Classical RK4 non-symplecticity witness (569/576 < 1, 0 axioms, ~5ms) (PP-0143 companion).",
+      "url": "/proof-symplectic_ctrl_rk4_nonsymp.ndjson.gz",
+      "gz_bytes": 22461,
+      "raw_bytes": 145988
+    },
+    {
+      "key": "symplectic_ctrl_adaptive_h",
+      "tier": "PhysProof \u00b7 5A Neg Control",
+      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
+      "decl": "PhysProof.Symplectic.KernelClosures.adaptive_step_breaks_symplectic_kernel",
+      "summary": "Negative Control 3: State-dependent adaptive-h(q) Verlet breaks symplecticity (det = 9/4 != 1, 0 axioms, ~7ms) (PP-0144 companion).",
+      "url": "/proof-symplectic_ctrl_adaptive_h.ndjson.gz",
+      "gz_bytes": 33656,
+      "raw_bytes": 218177
+    },
+    {
       "key": "leanos_stage3_sv39_opt",
       "tier": "PhysProof OS \u00b7 Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",
@@ -61,7 +141,7 @@
       "summary": "Constant-time branchless RV64M F_{2^61-1} Wegman-Carter MAC (21 insns / 84 B): exact 1/(2^61-1) forgery bound & unconditional 1-bit tamper rejection lifted directly onto bare-metal RV64GC machine words.",
       "url": "/proof-leanos_p61_rv64_mac.ndjson.gz",
       "gz_bytes": 3007258,
-      "raw_bytes": 19695055
+      "raw_bytes": 19695053
     },
     {
       "key": "leanos_rustc_validation",
@@ -70,8 +150,8 @@
       "decl": "PhysProofOS.RustcValidation.rustc_stage1_contract_end_to_end",
       "summary": "Closing the TCB: 10/10 real rustc 1.100.0 (riscv64gc-unknown-none-elf) compiled firmware functions (90 insns / 360 B, 0 relocs) universally translation-validated in Lean 4.",
       "url": "/proof-leanos_rustc_validation.ndjson.gz",
-      "gz_bytes": 2694361,
-      "raw_bytes": 17651862
+      "gz_bytes": 2902817,
+      "raw_bytes": 19075539
     },
     {
       "key": "leanos_rustc_crypto",
@@ -80,28 +160,38 @@
       "decl": "PhysProofOS.RustcCryptoValidation.rustc_crypto_bundle_valid",
       "summary": "Closing the Crypto Compiler TCB: live rustc 1.100.0 RV64GC rv64_vault_otp_seal_byte (2 insns) + rv64_wc_mac_block (48 insns, 0 branches/div/mem) universally translation-validated against PhysProofISA.ItsCrypto.",
       "url": "/proof-leanos_rustc_crypto.ndjson.gz",
-      "gz_bytes": 3008644,
-      "raw_bytes": 19764730
+      "gz_bytes": 3009740,
+      "raw_bytes": 19771263
     },
     {
       "key": "leanos_const_time",
-      "tier": "PhysProof OS \u00b7 Constant-Time",
-      "module": "PhysProofOS.ConstTime",
-      "decl": "PhysProofOS.ConstTime.checkBlockCt_trace_sound",
-      "summary": "Architectural constant-time taint verifier over PhysProofISA.Stage3Isa: secret-independent control flow, memory addresses, div/rem operands, and indirect jumps across straight-line and public-bound loops.",
+      "tier": "PhysProof ISA \u00b7 Constant-Time",
+      "module": "PhysProofISA.ConstTime",
+      "decl": "PhysProofISA.ConstTime.checkBlockCt_trace_sound",
+      "summary": "Architectural constant-time taint verifier hoisted to PhysProofISA.ConstTime over Stage3Isa: secret-independent control flow, memory addresses, div/rem operands, and indirect jumps across straight-line blocks, leaf functions, and public-bound loops.",
       "url": "/proof-leanos_const_time.ndjson.gz",
-      "gz_bytes": 2777159,
-      "raw_bytes": 18270007
+      "gz_bytes": 2783673,
+      "raw_bytes": 18307344
     },
     {
       "key": "leanos_superopt_equiv",
       "tier": "PhysProof OS \u00b7 Superopt & CT",
       "module": "PhysProofOS.SuperoptEquiv",
       "decl": "PhysProofOS.SuperoptEquiv.superopt_ct_headline_bundle",
-      "summary": "Universal RV64GC superopt & CT bundle: 12->6 branchless Sv39 PTE leaf (-50% size, CT upgrade over rustc 1.100.0), CT certification of OTP/wc_mac_block/Horner loop, and 4/4 kernel-rejected mutants.",
+      "summary": "Universal C-ABI frame-preserving RV64GC superopt & CT bundle: 12->6 branchless Sv39 PTE leaf (-50% size, CT upgrade over rustc 1.100.0), callee-saved/memory-invariance proofs, CT certification of OTP/wc_mac_block/Horner loop, and 6/6 kernel-rejected mutants.",
       "url": "/proof-leanos_superopt_equiv.ndjson.gz",
-      "gz_bytes": 3808965,
-      "raw_bytes": 25091216
+      "gz_bytes": 3676060,
+      "raw_bytes": 24194334
+    },
+    {
+      "key": "leanos_superopt_certs",
+      "tier": "PhysProof OS \u00b7 Superopt & CT",
+      "module": "PhysProofOS.SuperoptCerts",
+      "decl": "PhysProofOS.SuperoptCerts.superopt_certs_headline_bundle",
+      "summary": "Offline template-guided RV64I superoptimizer pure-Lean 4 certificates: 4 synthesized branchless CT kernels (encode_pmp_napot_4k 6->5, syscall_authorized 12->5, syscall_required_cap 9->7, stage1_pmpcfg0_is_wx_locked 25->12; 64->35 total, -45.3%) under LeafFuncEquiv + static checkBlockCtOk + 3 kernel-killed mutants (full dynamic LeafFuncAbiCtEquiv CI-gated).",
+      "url": "/proof-leanos_superopt_certs.ndjson.gz",
+      "gz_bytes": 3793335,
+      "raw_bytes": 24929224
     },
     {
       "key": "leanos_microkernel_opt",
@@ -294,94 +384,24 @@
       "raw_bytes": 12915148
     },
     {
+      "key": "soc_rtl_const_time",
+      "tier": "PhysProof-SoC \u00b7 RTL CT",
+      "module": "PhysProofSoC.RtlConstTime",
+      "decl": "PhysProofSoC.RtlConstTime.rtl_ct_wasm_bundle",
+      "summary": "Cycle-accurate RTL constant-time bridge (PhysProofISA.ConstTime -> RefinementProof -> SocCore): 4-cycle custom-0 pp.mac61 noninterference across all digital control/address wires + fixed-latency RTL vs early-exit multiplier mutant counterexample.",
+      "url": "/proof-soc_rtl_const_time.ndjson.gz",
+      "gz_bytes": 2383089,
+      "raw_bytes": 15616060
+    },
+    {
       "key": "system_custom0_lowering",
       "tier": "PhysProof System \u00b7 Integration",
       "module": "PhysProofSystem.Custom0Lowering",
       "decl": "PhysProofSystem.Custom0Lowering.custom0_mac61_lowers_rustc_wc_mac_block",
       "summary": "Cross-layer custom-0 lowering theorem: 1-instruction silicon pp.mac61 (4 B) universally refines 48-instruction rustc 1.100.0 RV64GC rv64_wc_mac_block (192 B, 48x compression) over F_{2^61-1}.",
       "url": "/proof-system_custom0_lowering.ndjson.gz",
-      "gz_bytes": 3347221,
-      "raw_bytes": 21861689
-    },
-    {
-      "key": "symplectic_stormer_verlet",
-      "tier": "PhysProof · Track 5A (<500ms)",
-      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
-      "decl": "PhysProof.Symplectic.KernelClosures.stormerVerlet_symplectic_kernel",
-      "summary": "Pure-kernel Störmer-Verlet (kick-drift-kick) canonical 2-form symplecticity closure (PP-0030 companion).",
-      "url": "/proof-symplectic_stormer_verlet.ndjson.gz",
-      "gz_bytes": 1558241,
-      "raw_bytes": 9917101
-    },
-    {
-      "key": "symplectic_verlet_shadow",
-      "tier": "PhysProof · Track 5A (<500ms)",
-      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
-      "decl": "PhysProof.Symplectic.KernelClosures.verletHO_shadow_iterate_kernel",
-      "summary": "Exact closed-form modified (shadow) Hamiltonian invariance for harmonic Störmer-Verlet across all k ∈ ℕ (PP-0032 companion).",
-      "url": "/proof-symplectic_verlet_shadow.ndjson.gz",
-      "gz_bytes": 1553626,
-      "raw_bytes": 9888635
-    },
-    {
-      "key": "symplectic_yoshida_3stage",
-      "tier": "PhysProof · Track 5A (<500ms)",
-      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
-      "decl": "PhysProof.Symplectic.KernelClosures.yoshida3Stage_symplectic_kernel",
-      "summary": "Yoshida 3-stage symmetric Verlet composition canonical symplecticity closure (PP-0031 companion).",
-      "url": "/proof-symplectic_yoshida_3stage.ndjson.gz",
-      "gz_bytes": 1559697,
-      "raw_bytes": 9924514
-    },
-    {
-      "key": "symplectic_cayley_midpoint",
-      "tier": "PhysProof · Track 5A (<500ms)",
-      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
-      "decl": "PhysProof.Symplectic.KernelClosures.cayley_midpoint_det_eq_kernel",
-      "summary": "Implicit midpoint / Cayley transform numerator-denominator determinant identity (PP-0140 companion).",
-      "url": "/proof-symplectic_cayley_midpoint.ndjson.gz",
-      "gz_bytes": 1551811,
-      "raw_bytes": 9877037
-    },
-    {
-      "key": "symplectic_discrete_noether",
-      "tier": "PhysProof · Track 5A (<200ms)",
-      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
-      "decl": "PhysProof.Symplectic.KernelClosures.discrete_noether_telescoping_kernel",
-      "summary": "Discrete Noether telescoping momentum conservation under DEL + L_d symmetry (PP-0033 companion).",
-      "url": "/proof-symplectic_discrete_noether.ndjson.gz",
-      "gz_bytes": 649009,
-      "raw_bytes": 4051730
-    },
-    {
-      "key": "symplectic_ctrl_euler_blowup",
-      "tier": "PhysProof · 5A Neg Control",
-      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
-      "decl": "PhysProof.Symplectic.KernelClosures.explicitEulerHO_energy_iterate_kernel",
-      "summary": "Negative Control 1: Explicit Euler exact geometric energy blowup H_k = (1 + h²ω²)^k H_0 (PP-0142 companion).",
-      "url": "/proof-symplectic_ctrl_euler_blowup.ndjson.gz",
-      "gz_bytes": 1573822,
-      "raw_bytes": 10018338
-    },
-    {
-      "key": "symplectic_ctrl_rk4_nonsymp",
-      "tier": "PhysProof · 5A Neg Control",
-      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
-      "decl": "PhysProof.Symplectic.KernelClosures.rk4_non_symplectic_witness_kernel",
-      "summary": "Negative Control 2: Classical RK4 non-symplecticity witness (569/576 < 1, 0 axioms, ~5ms) (PP-0143 companion).",
-      "url": "/proof-symplectic_ctrl_rk4_nonsymp.ndjson.gz",
-      "gz_bytes": 22461,
-      "raw_bytes": 145988
-    },
-    {
-      "key": "symplectic_ctrl_adaptive_h",
-      "tier": "PhysProof · 5A Neg Control",
-      "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
-      "decl": "PhysProof.Symplectic.KernelClosures.adaptive_step_breaks_symplectic_kernel",
-      "summary": "Negative Control 3: State-dependent adaptive-h(q) Verlet breaks symplecticity (det = 9/4 != 1, 0 axioms, ~7ms) (PP-0144 companion).",
-      "url": "/proof-symplectic_ctrl_adaptive_h.ndjson.gz",
-      "gz_bytes": 33656,
-      "raw_bytes": 218177
+      "gz_bytes": 3348035,
+      "raw_bytes": 21867283
     }
   ]
 }
