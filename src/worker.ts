@@ -99,7 +99,8 @@ async function withEdgeCache(
   bypass = false
 ): Promise<Response> {
   const cache = !bypass && (request.method === 'GET' || request.method === 'HEAD') ? getEdgeCache() : null;
-  const cacheKey = new Request(cacheUrl, { method: 'GET' });
+  const revSep = cacheUrl.includes('?') ? '&' : '?';
+  const cacheKey = new Request(`${cacheUrl}${revSep}_rev=${ASSET_REV}`, { method: 'GET' });
   if (cache) {
     try {
       const hit = await cache.match(cacheKey);
@@ -132,7 +133,10 @@ async function purgeEdgeCache(origin: string, paths: string[]): Promise<void> {
   const cache = getEdgeCache();
   if (!cache) return;
   await Promise.all(
-    paths.map((p) => cache.delete(new Request(`${origin}${p}`, { method: 'GET' })).catch(() => false))
+    paths.flatMap((p) => [
+      cache.delete(new Request(`${origin}${p}`, { method: 'GET' })).catch(() => false),
+      cache.delete(new Request(`${origin}${p}${p.includes('?') ? '&' : '?'}_rev=${ASSET_REV}`, { method: 'GET' })).catch(() => false),
+    ])
   );
 }
 
