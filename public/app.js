@@ -1,8 +1,6 @@
 // PhysProof Live — Pure Single-URL Bare-Metal Rust no_std Wasm SIMD128 App
 // One URL (`https://physproof.thisness.us/`): INDEX | LIVE | TELEMETRY with zero page reloads.
 
-import { startTelemetry } from './telemetry.js';
-
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
@@ -262,7 +260,12 @@ const telSearchEl = el('tel-search');
 const telJumpLiveBtn = el('tel-jump-live');
 const telJumpOldestBtn = el('tel-jump-oldest');
 const telSinceEl = el('tel-since');
+const telCohortGroupEl = el('tel-cohort-group');
+const telCohortHumanBtn = el('tel-cohort-human');
+const telCohortAllBtn = el('tel-cohort-all');
+const telBotBadgeEl = el('tel-bot-badge');
 const selfVpEl = el('self-vp');
+const isPageVisible = () => document.visibilityState === 'visible';
 const telWsStateEl = el('tel-ws-state');
 const buildRunSelectEl = el('build-run-select');
 const buildRunBadgeEl = el('build-run-badge');
@@ -3097,6 +3100,10 @@ function createLiveRoomChannel(room, opts) {
     pendingEvents: [],
     frameScheduled: false,
     renderScheduled: false,
+    flushTimer: null,
+    dirtyFlush: false,
+    dirtyHeader: false,
+    indexDirty: false,
     eventsInSec: 0,
     rateTs: performance.now(),
     pinnedTop: true,
@@ -3112,6 +3119,8 @@ function createLiveRoomChannel(room, opts) {
     hydrating: false,
     hydratedAll: false,
     hydrateAbort: null,
+    hydratePromise: null,
+    targetPages: 0,
     fallbackEvents: [],
     fallbackSeqSet: new Set(),
     matchedIndices: [],
@@ -3556,8 +3565,13 @@ function createLiveRoomChannel(room, opts) {
 
   // Demand-driven lossless hydration back to event #1 (zero truncation; coalesces rebuilds to avoid O(N^2) LoAFs!)
   async function hydrateFullHistory(maxPages = Infinity) {
-    if (ch.hydrating || ch.hydratedAll) return;
+    if (ch.hydratedAll) return;
+    if (ch.hydrating && ch.hydratePromise) {
+      ch.targetPages = Math.max(ch.targetPages, maxPages);
+      return ch.hydratePromise;
+    }
     ch.hydrating = true;
+    ch.targetPages = maxPages;
     if (ch.hydrateAbort) {
       try { ch.hydrateAbort.abort(); } catch (_) {}
     }
@@ -3567,60 +3581,76 @@ function createLiveRoomChannel(room, opts) {
     let pagesFetched = 0;
     let pendingAdded = 0;
     let pendingBackfillEvs = [];
-    try {
-      await ensureWasmStore();
-      while (ch.wantConnected && !signal.aborted && pagesFetched < maxPages) {
-        const cursor = ch.earliestSeq;
-        if (cursor <= 1 || (ch.firstServerSeq > 0 && cursor <= ch.firstServerSeq)) {
-          ch.hydratedAll = true;
-          break;
-        }
-        const url = `/?log=live&room=${encodeURIComponent(room)}&before_seq=${cursor}&limit=1000`;
-        const res = await fetch(url, { signal });
-        if (!res.ok) break;
-        const page = await res.json();
-        if (page.first_seq) ch.firstServerSeq = page.first_seq;
-        if (page.total_events) ch.totalServerEvents = page.total_events;
-        const evs = Array.isArray(page.events) ? page.events : [];
-        if (!evs.length) {
-          ch.hydratedAll = true;
-          break;
-        }
-        const added = ingestBatch(evs);
-        pagesFetched++;
-        if (added > 0) {
-          pendingAdded += added;
-          if (opts.onEvents) pendingBackfillEvs.push(...evs);
-          // Coalesce O(N) UI index rebuilds every 5 pages (5,000 events) instead of every single 1k page
-          if (pagesFetched % 5 === 0) {
-            rebuildIndexAndOffsets('backfill', 0);
-            if (opts.onEvents && pendingBackfillEvs.length) {
-              opts.onEvents(pendingBackfillEvs, 'backfill');
-              pendingBackfillEvs = [];
+    const run = (async () => {
+      try {
+        await ensureWasmStore();
+        while (ch.wantConnected && !signal.aborted && pagesFetched < ch.targetPages) {
+          const cursor = ch.earliestSeq;
+          if (cursor <= 1 || (ch.firstServerSeq > 0 && cursor <= ch.firstServerSeq)) {
+            ch.hydratedAll = true;
+            break;
+          }
+          const url = `/?log=live&room=${encodeURIComponent(room)}&before_seq=${cursor}&limit=1000`;
+          const res = await fetch(url, { signal });
+          if (!res.ok) break;
+          const page = await res.json();
+          if (page.first_seq) ch.firstServerSeq = page.first_seq;
+          if (page.total_events) ch.totalServerEvents = page.total_events;
+          const evs = Array.isArray(page.events) ? page.events : [];
+          if (!evs.length) {
+            ch.hydratedAll = true;
+            break;
+          }
+          const added = ingestBatch(evs);
+          pagesFetched++;
+          if (added > 0) {
+            pendingAdded += added;
+            if (opts.onEvents) pendingBackfillEvs.push(...evs);
+            // Coalesce O(N) UI index rebuilds every 5 pages (5,000 events) instead of every single 1k page
+            if (pagesFetched % 5 === 0) {
+              if (livePaneEl.hidden) {
+                ch.indexDirty = true;
+              } else {
+                ch.indexDirty = false;
+                rebuildIndexAndOffsets('backfill', 0);
+              }
+              if (opts.onEvents && pendingBackfillEvs.length) {
+                opts.onEvents(pendingBackfillEvs, 'backfill');
+                pendingBackfillEvs = [];
+              }
+              pendingAdded = 0;
+            } else {
+              updateHistoryFooter();
             }
-            pendingAdded = 0;
+          }
+          if (!page.has_more_before) {
+            ch.hydratedAll = true;
+            break;
+          }
+          // Yield a macrotask so 240Hz UI stays buttery smooth during multi-thousand event hydration
+          await new Promise((r) => setTimeout(r, 16));
+        }
+      } catch (_) {
+      } finally {
+        if (pendingAdded > 0) {
+          if (livePaneEl.hidden) {
+            ch.indexDirty = true;
           } else {
-            updateHistoryFooter();
+            ch.indexDirty = false;
+            rebuildIndexAndOffsets('backfill', 0);
           }
         }
-        if (!page.has_more_before) {
-          ch.hydratedAll = true;
-          break;
+        if (opts.onEvents && pendingBackfillEvs.length) {
+          opts.onEvents(pendingBackfillEvs, 'backfill');
         }
-        // Yield a frame so 240Hz UI stays buttery smooth during multi-thousand event hydration
-        await new Promise((r) => requestAnimationFrame(r));
+        ch.hydrating = false;
+        ch.hydratePromise = null;
+        ch.targetPages = 0;
+        updateHistoryFooter();
       }
-      if (pendingAdded > 0) {
-        rebuildIndexAndOffsets('backfill', 0);
-      }
-      if (opts.onEvents && pendingBackfillEvs.length) {
-        opts.onEvents(pendingBackfillEvs, 'backfill');
-      }
-    } catch (_) {
-    } finally {
-      ch.hydrating = false;
-      updateHistoryFooter();
-    }
+    })();
+    ch.hydratePromise = run;
+    return run;
   }
 
   function updateColumnHeader(session) {
@@ -3628,6 +3658,11 @@ function createLiveRoomChannel(room, opts) {
     ch.session = session;
     if (session.first_seq) ch.firstServerSeq = session.first_seq;
     if (session.total_events) ch.totalServerEvents = session.total_events;
+    if (!isPageVisible()) {
+      ch.dirtyHeader = true;
+      return;
+    }
+    ch.dirtyHeader = false;
     const streaming = Boolean(session.active);
     opts.dotEl.className = streaming ? 'dot streaming' : 'dot online';
     const viewers = session.viewers || 0;
@@ -3640,6 +3675,11 @@ function createLiveRoomChannel(room, opts) {
 
   function flushFrame() {
     ch.frameScheduled = false;
+    if (!isPageVisible()) {
+      if (ch.pendingEvents.length) ch.dirtyFlush = true;
+      return;
+    }
+    ch.dirtyFlush = false;
     if (!ch.pendingEvents.length) return;
     const prevMaxSeq = ch.seq;
     const addedLive = [];
@@ -3689,7 +3729,13 @@ function createLiveRoomChannel(room, opts) {
           stampFreshBatch(ch.freshAt, signalHello, keyFn, true);
         }
       }
-      rebuildIndexAndOffsets(addedLive.length ? 'live' : 'hello', prevMaxSeq);
+      if (livePaneEl.hidden) {
+        // Defer expensive filter/fold/offset rebuilds while #live drawer is closed; rebuilt once on open!
+        ch.indexDirty = true;
+      } else {
+        ch.indexDirty = false;
+        rebuildIndexAndOffsets(addedLive.length ? 'live' : 'hello', prevMaxSeq);
+      }
     }
     const now = performance.now();
     if (now - ch.rateTs >= 1000) {
@@ -3705,7 +3751,45 @@ function createLiveRoomChannel(room, opts) {
     if (!events || !events.length) return;
     ch.eventsInSec += events.length;
     for (const ev of events) ch.pendingEvents.push({ ev, source });
-    if (!ch.frameScheduled) {
+    if (!isPageVisible()) {
+      ch.dirtyFlush = true;
+      return;
+    }
+    if (source === 'hello') {
+      if (ch.flushTimer) {
+        clearTimeout(ch.flushTimer);
+        ch.flushTimer = null;
+      }
+      if (!ch.frameScheduled) {
+        ch.frameScheduled = true;
+        requestAnimationFrame(flushFrame);
+      }
+      return;
+    }
+    // Coalesce high-frequency live WS batches (120ms + rAF) to prevent >50ms LoAF stalls during rapid builds
+    if (!ch.flushTimer && !ch.frameScheduled) {
+      ch.flushTimer = setTimeout(() => {
+        ch.flushTimer = null;
+        if (!isPageVisible()) {
+          ch.dirtyFlush = true;
+          return;
+        }
+        if (!ch.frameScheduled) {
+          ch.frameScheduled = true;
+          requestAnimationFrame(flushFrame);
+        }
+      }, 120);
+    }
+  }
+
+  function flushOnVisible() {
+    if (!isPageVisible()) return;
+    if (ch.dirtyHeader && ch.session) updateColumnHeader(ch.session);
+    if ((ch.dirtyFlush || ch.pendingEvents.length) && !ch.frameScheduled) {
+      if (ch.flushTimer) {
+        clearTimeout(ch.flushTimer);
+        ch.flushTimer = null;
+      }
       ch.frameScheduled = true;
       requestAnimationFrame(flushFrame);
     }
@@ -3809,6 +3893,10 @@ function createLiveRoomChannel(room, opts) {
 
   function disconnect(reason = 'closed') {
     ch.wantConnected = false;
+    if (ch.flushTimer) {
+      clearTimeout(ch.flushTimer);
+      ch.flushTimer = null;
+    }
     if (ch.hydrateAbort) {
       try { ch.hydrateAbort.abort(); } catch (_) {}
       ch.hydrateAbort = null;
@@ -3829,10 +3917,31 @@ function createLiveRoomChannel(room, opts) {
     disconnect,
     updateColumnHeader,
     setSearchQuery,
-    refilter: () => rebuildIndexAndOffsets('search', 0),
+    refilter: () => {
+      ch.indexDirty = false;
+      rebuildIndexAndOffsets('search', 0);
+    },
     jumpToStart,
     jumpToEnd,
-    refreshView: () => scheduleVisibleRender(),
+    flushOnVisible,
+    refreshView: () => {
+      if (ch.dirtyHeader && ch.session && isPageVisible()) updateColumnHeader(ch.session);
+      if (ch.pendingEvents.length && isPageVisible() && !ch.frameScheduled) {
+        if (ch.flushTimer) {
+          clearTimeout(ch.flushTimer);
+          ch.flushTimer = null;
+        }
+        ch.frameScheduled = true;
+        requestAnimationFrame(flushFrame);
+        return;
+      }
+      if (ch.indexDirty) {
+        ch.indexDirty = false;
+        rebuildIndexAndOffsets('sync', 0);
+        return;
+      }
+      scheduleVisibleRender();
+    },
   };
 }
 
@@ -3857,6 +3966,37 @@ const leanOsRigEls = {
 const recentMainTraceEvents = [];
 const recentMainSeqSet = new Set();
 
+let indexLiveTimer = null;
+let indexLiveDirty = false;
+let indexLiveNeedsSearch = false;
+let indexLiveNeedsPulse = false;
+
+function flushIndexLiveRefresh() {
+  if (!indexLiveDirty || !isPageVisible()) return;
+  const needsSearch = indexLiveNeedsSearch;
+  const needsPulse = indexLiveNeedsPulse;
+  indexLiveDirty = false;
+  indexLiveNeedsSearch = false;
+  indexLiveNeedsPulse = false;
+  if (needsPulse) pulseIndexLivePreset();
+  if (currentMode === 'index' && rows.length) {
+    if (needsSearch) runSearch(false);
+    else renderPool(true);
+  }
+}
+
+function scheduleIndexLiveRefresh(needsSearch = false, pulse = false) {
+  indexLiveDirty = true;
+  if (needsSearch) indexLiveNeedsSearch = true;
+  if (pulse) indexLiveNeedsPulse = true;
+  if (!isPageVisible()) return;
+  if (indexLiveTimer) return;
+  indexLiveTimer = setTimeout(() => {
+    indexLiveTimer = null;
+    requestAnimationFrame(flushIndexLiveRefresh);
+  }, 140);
+}
+
 const mainLiveRoom = createLiveRoomChannel('main', {
   feedEl: liveFeedEl,
   dotEl: paneDotMainEl,
@@ -3865,7 +4005,7 @@ const mainLiveRoom = createLiveRoomChannel('main', {
   historyEl: liveHistoryMainEl,
   emptyMsg: 'Connected to PhysProof Lean Source room (wss://physproof.thisness.us/?ch=live&room=main).',
   onBuild: (b) => {
-    renderBuildTelemetry(b);
+    scheduleBuildTelemetryRender(b, false);
     if (graphController?.ingestBuildSnapshot) graphController.ingestBuildSnapshot(b);
   },
   onBuildDelta: (delta) => applyBuildDelta(delta, false),
@@ -3898,10 +4038,8 @@ const mainLiveRoom = createLiveRoomChannel('main', {
     if (graphController?.ingestTraceEvents) {
       graphController.ingestTraceEvents(events, kind === 'backfill' ? 'hello' : kind, mainLiveRoom.ch.session);
     }
-    if (touchedIndex && kind === 'batch') pulseIndexLivePreset();
-    if (touchedIndex && currentMode === 'index' && rows.length) {
-      if (liveOnlyFilter || sortMode === 13) runSearch(false);
-      else renderPool(true);
+    if (touchedIndex) {
+      scheduleIndexLiveRefresh(liveOnlyFilter || sortMode === 13, kind === 'batch');
     }
   },
 });
@@ -3915,7 +4053,7 @@ const leanOsLiveRoom = createLiveRoomChannel('lean-os', {
   emptyMsg: 'Connected to Lean OS RV64GC room (wss://physproof.thisness.us/?ch=live&room=lean-os).',
   onBuild: (b) => {
     latestLeanOsBuild = b;
-    if (!livePaneEl.hidden) renderCompactRigStrip(b, leanOsRigEls, 'LEAN-OS');
+    scheduleLeanOsRigRender();
   },
   onBuildDelta: (delta) => applyBuildDelta(delta, true),
   onEvents: (events, kind) => {
@@ -4167,9 +4305,81 @@ let seenBuildRunId = '';
 let buildFetchSeq = 0;
 let latestLeanOsBuild = null;
 let lastBuildRunsSig = '';
+let lastBuildModRenderSig = '';
+let lastBuildSpecRenderSig = '';
+let lastBuildProfRenderSig = '';
+let buildRenderTimer = null;
+let buildRenderDirty = false;
+let pendingBuildSnap = null;
+let leanOsRigTimer = null;
+let leanOsRigDirty = false;
 const buildSnapshotsByRunId = new Map();
+const bgBuildFetching = new Set();
 const seenBuildModKeys = new Map();
 const buildModFreshAt = new Map();
+
+function flushLeanOsRigRender() {
+  if (!leanOsRigDirty || !isPageVisible() || livePaneEl.hidden || !latestLeanOsBuild) return;
+  leanOsRigDirty = false;
+  renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'LEAN-OS');
+}
+
+function scheduleLeanOsRigRender() {
+  leanOsRigDirty = true;
+  if (!isPageVisible() || livePaneEl.hidden) return;
+  if (leanOsRigTimer) return;
+  leanOsRigTimer = setTimeout(() => {
+    leanOsRigTimer = null;
+    requestAnimationFrame(flushLeanOsRigRender);
+  }, 150);
+}
+
+function flushBuildTelemetryRender() {
+  if (!buildRenderDirty || !isPageVisible() || !pendingBuildSnap) return;
+  if (currentMode !== 'telemetry' && livePaneEl.hidden) return;
+  const snap = pendingBuildSnap;
+  buildRenderDirty = false;
+  renderBuildTelemetry(snap, false);
+}
+
+function scheduleBuildTelemetryRender(build, fromHistorySelect = false) {
+  if (!build) return;
+  if (build.run_id && Array.isArray(build.samples)) {
+    buildSnapshotsByRunId.set(build.run_id, build);
+  }
+  if (!fromHistorySelect) {
+    latestBuild = build;
+  }
+  if (Array.isArray(build.modules) && build.modules.length) {
+    let modAdded = false;
+    for (const m of build.modules) {
+      if (m?.module) {
+        if (!colabByMod.has(m.module)) modAdded = true;
+        colabByMod.set(m.module, m);
+      }
+    }
+    if (modAdded || currentMode === 'index') {
+      scheduleIndexLiveRefresh(liveOnlyFilter || sortMode === 12 || sortMode === 13, false);
+    }
+  }
+  if (fromHistorySelect) {
+    if (buildRenderTimer) {
+      clearTimeout(buildRenderTimer);
+      buildRenderTimer = null;
+    }
+    buildRenderDirty = false;
+    renderBuildTelemetry(build, true);
+    return;
+  }
+  pendingBuildSnap = build;
+  buildRenderDirty = true;
+  if (!isPageVisible() || (currentMode !== 'telemetry' && livePaneEl.hidden)) return;
+  if (buildRenderTimer) return;
+  buildRenderTimer = setTimeout(() => {
+    buildRenderTimer = null;
+    requestAnimationFrame(flushBuildTelemetryRender);
+  }, 150);
+}
 
 function applyBuildDelta(delta, isLeanOs = false) {
   if (!delta || !delta.run_id) return;
@@ -4182,19 +4392,45 @@ function applyBuildDelta(delta, isLeanOs = false) {
         if (!Array.isArray(latestLeanOsBuild.samples)) latestLeanOsBuild.samples = [];
         latestLeanOsBuild.samples.push(...delta.samples);
       }
-      if (!livePaneEl.hidden) renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'LEAN-OS');
+      scheduleLeanOsRigRender();
     }
     return;
   }
   let snap = buildSnapshotsByRunId.get(delta.run_id);
-  if (!snap && latestBuild && latestBuild.run_id === delta.run_id) {
+  if (!snap && latestBuild && latestBuild.run_id === delta.run_id && Array.isArray(latestBuild.samples)) {
     snap = latestBuild;
-    if (!Array.isArray(snap.samples)) snap.samples = [];
     if (!Array.isArray(snap.modules)) snap.modules = [];
     buildSnapshotsByRunId.set(delta.run_id, snap);
   }
   if (!snap) {
-    if (currentMode === 'telemetry' || !livePaneEl.hidden) selectBuildRun(delta.run_id);
+    if ((currentMode === 'telemetry' || !livePaneEl.hidden) && !bgBuildFetching.has(delta.run_id)) {
+      const targetRunId = delta.run_id;
+      bgBuildFetching.add(targetRunId);
+      fetch(`/?log=builds&room=main&run_id=${encodeURIComponent(targetRunId)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((doc) => {
+          const fetched = doc?.build;
+          if (!fetched) return;
+          if (
+            (!Array.isArray(fetched.recent_runs) || !fetched.recent_runs.length) &&
+            Array.isArray(latestBuild?.recent_runs) &&
+            latestBuild.recent_runs.length
+          ) {
+            fetched.recent_runs = latestBuild.recent_runs;
+          }
+          if (!fetched.total_runs && latestBuild?.total_runs) {
+            fetched.total_runs = latestBuild.total_runs;
+          }
+          buildSnapshotsByRunId.set(fetched.run_id, fetched);
+          if (!selectedBuildRunId || selectedBuildRunId === fetched.run_id) {
+            scheduleBuildTelemetryRender(fetched, false);
+          } else if (currentRenderedBuild || latestBuild) {
+            syncBuildInstanceTabs(currentRenderedBuild || latestBuild);
+          }
+        })
+        .catch(() => {})
+        .finally(() => bgBuildFetching.delete(targetRunId));
+    }
     return;
   }
   snap.status = delta.status || snap.status;
@@ -4223,7 +4459,7 @@ function applyBuildDelta(delta, isLeanOs = false) {
       if (typeof delta.last_ram_used_gb === 'number') rr.last_ram_used_gb = delta.last_ram_used_gb;
     }
   }
-  renderBuildTelemetry(snap, false);
+  scheduleBuildTelemetryRender(snap, false);
   if (delta.modules?.length && graphController?.ingestBuildSnapshot) {
     graphController.ingestBuildSnapshot(snap);
   }
@@ -4273,6 +4509,16 @@ async function selectBuildRun(runId) {
     if (!res.ok || reqId !== buildFetchSeq || selectedBuildRunId !== runId) return;
     const doc = await res.json();
     if (doc?.build) {
+      if (
+        (!Array.isArray(doc.build.recent_runs) || !doc.build.recent_runs.length) &&
+        Array.isArray(latestBuild?.recent_runs) &&
+        latestBuild.recent_runs.length
+      ) {
+        doc.build.recent_runs = latestBuild.recent_runs;
+      }
+      if (!doc.build.total_runs && latestBuild?.total_runs) {
+        doc.build.total_runs = latestBuild.total_runs;
+      }
       buildSnapshotsByRunId.set(doc.build.run_id, doc.build);
       renderBuildTelemetry(doc.build, true);
     }
@@ -4281,20 +4527,25 @@ async function selectBuildRun(runId) {
 
 function syncBuildInstanceTabs(build) {
   const runs = Array.isArray(build?.recent_runs) ? build.recent_runs : [];
+  const totalArchivedRuns = Math.max(runs.length, Number(build?.total_runs) || 0);
   const curId = selectedBuildRunId || build?.run_id || '';
   const liveRuns = runs
     .filter((r) => effectiveRunStatus(r) === 'running')
     .sort((a, b) => (a.started_at || 0) - (b.started_at || 0) || a.run_id.localeCompare(b.run_id));
 
-  // 1. Telemetry tab: Active Colab Instance Tabs bar
+  // 1. Telemetry tab: Active Colab Instance Tabs bar (kept visible at reserved 42px min-height -> 0.000 CLS)
   if (buildInstanceTabsEl) {
     const curRunSummary = runs.find((r) => r.run_id === curId) || null;
     const viewingArchived = Boolean(curRunSummary && effectiveRunStatus(curRunSummary) !== 'running');
+    buildInstanceTabsEl.hidden = false;
     if (!liveRuns.length && !viewingArchived) {
-      buildInstanceTabsEl.hidden = true;
-      buildInstanceTabsEl.replaceChildren();
+      const sum = document.createElement('div');
+      sum.className = 'build-inst-summary';
+      sum.textContent = totalArchivedRuns > 0
+        ? `0 LIVE · ${fmtNum(totalArchivedRuns)} archived`
+        : '0 LIVE · awaiting active Colab instances';
+      buildInstanceTabsEl.replaceChildren(sum);
     } else {
-      buildInstanceTabsEl.hidden = false;
       const frag = document.createDocumentFragment();
       const nowMs = Date.now();
       let totalCuHr = 0;
@@ -4388,7 +4639,7 @@ function syncBuildInstanceTabs(build) {
         cuEl.textContent = `${totalCuHr.toFixed(2)} CU/hr ($${(totalCuHr * 0.1).toFixed(3)}/hr)`;
         sum.append(stEl, document.createTextNode(' · '), cuEl);
       } else {
-        sum.textContent = `0 LIVE · ${runs.length} archived`;
+        sum.textContent = `0 LIVE · ${fmtNum(totalArchivedRuns)} archived`;
       }
       frag.appendChild(sum);
       buildInstanceTabsEl.replaceChildren(frag);
@@ -4648,6 +4899,17 @@ function renderBuildModulesTable(build, fromHistorySelect = false) {
 
 function renderBuildTelemetry(build, fromHistorySelect = false) {
   if (!build) return;
+  if (
+    fromHistorySelect &&
+    (!Array.isArray(build.recent_runs) || !build.recent_runs.length) &&
+    Array.isArray(latestBuild?.recent_runs) &&
+    latestBuild.recent_runs.length
+  ) {
+    build.recent_runs = latestBuild.recent_runs;
+  }
+  if (!build.total_runs && latestBuild?.total_runs) {
+    build.total_runs = latestBuild.total_runs;
+  }
   if (build.run_id && Array.isArray(build.samples)) {
     buildSnapshotsByRunId.set(build.run_id, build);
   }
@@ -4892,72 +5154,85 @@ function renderBuildTelemetry(build, fromHistorySelect = false) {
       : isRunning
         ? 'live stream (in progress)'
         : 'completed';
-    const specs = [
-      ['GOOGLE COLAB TIER / MACHINE', `${h.provider || 'Google Colab'} · ${h.runtime_tier || 'CPU High-RAM'} · ${h.machine_type || '—'}`],
-      ['CPU MODEL / ARCH / CORES', `${h.cpu_model || '—'} (${h.cpu_arch || 'x86_64'}, ${h.cpu_cores || '—'}vCPU @ ${h.cpu_mhz || '—'} MHz · ${h.cpu_cache || '—'})`],
-      ['RAM / SWAP / ACCELERATOR', `${h.ram_total_gb || '—'} GB RAM (${h.ram_avail_gb || '—'} GB avail) · Swap ${h.swap_total_gb ?? 0} GB · ${h.accelerator || 'None (CPU High-RAM)'}`],
-      ['DISK / FS / THROUGHPUT', `${h.disk_fs || '—'} · ${h.disk_free_gb || '—'}/${h.disk_total_gb || '—'} GB free · ${diskRateStr}`],
-      ['OS / KERNEL / LEAN 4', `${h.distro || 'Ubuntu'} · ${h.kernel || '—'} · ${h.lean_version || 'lean4'}`],
-      ['GCP ZONE / ASN / EGRESS', `${h.gcp_zone || h.gcp_region || '—'} (${h.country || '—'}) · ${h.asn || '—'} ${h.as_org || ''} · CF ${h.edge_colo || '—'}${h.egress_rtt_ms != null ? ` · ${h.egress_rtt_ms}ms / ${h.egress_mbps ?? '—'} Mbps` : ''}`],
-      ['LAKE CACHE & CU RATE', `${cacheStr} · ${cuPerHr} CU/hr · ${samples.length} samples`],
-    ];
-    const frag = document.createDocumentFragment();
-    for (const [k, v] of specs) {
-      const cell = document.createElement('div');
-      cell.className = 'build-spec-cell';
-      const ek = document.createElement('span');
-      ek.className = 'sk';
-      ek.textContent = k;
-      const ev = document.createElement('span');
-      ev.className = 'sv';
-      ev.textContent = v;
-      cell.append(ek, ev);
-      frag.appendChild(cell);
-    }
-    // Dedicated unclipped BUILD TARGET / HEAD cell spanning nicely with wrapped target chips
-    const tgtCell = document.createElement('div');
-    tgtCell.className = 'build-spec-cell is-wide';
-    const tK = document.createElement('span');
-    tK.className = 'sk';
     const headSha = (sm.head_sha || meta?.head_sha || '').slice(0, 10);
     const exitLbl = sm.exit_code != null ? `exit ${sm.exit_code}` : isRunning ? 'RUNNING' : 'exit 0';
-    tK.textContent = `BUILD TARGETS · HEAD ${headSha || '—'} · ${exitLbl}`;
-    const chips = document.createElement('div');
-    chips.className = 'build-target-chips';
-    const rawTargets = String(build.target || 'PhysProof')
-      .split(/\s*\+\s*|\s+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    for (const tg of rawTargets) {
-      const ch = document.createElement('span');
-      ch.className = 'build-target-chip';
-      ch.textContent = tg;
-      chips.appendChild(ch);
+    const specSig = `${build.run_id || ''}|${effBuildStatus}|${exitLbl}|${headSha}|${build.target || ''}|${h.machine_type || ''}|${h.edge_colo || ''}|${cacheStr}|${Math.floor(samples.length / 20)}`;
+    if (fromHistorySelect || specSig !== lastBuildSpecRenderSig) {
+      lastBuildSpecRenderSig = specSig;
+      const specs = [
+        ['GOOGLE COLAB TIER / MACHINE', `${h.provider || 'Google Colab'} · ${h.runtime_tier || 'CPU High-RAM'} · ${h.machine_type || '—'}`],
+        ['CPU MODEL / ARCH / CORES', `${h.cpu_model || '—'} (${h.cpu_arch || 'x86_64'}, ${h.cpu_cores || '—'}vCPU @ ${h.cpu_mhz || '—'} MHz · ${h.cpu_cache || '—'})`],
+        ['RAM / SWAP / ACCELERATOR', `${h.ram_total_gb || '—'} GB RAM (${h.ram_avail_gb || '—'} GB avail) · Swap ${h.swap_total_gb ?? 0} GB · ${h.accelerator || 'None (CPU High-RAM)'}`],
+        ['DISK / FS / THROUGHPUT', `${h.disk_fs || '—'} · ${h.disk_free_gb || '—'}/${h.disk_total_gb || '—'} GB free · ${diskRateStr}`],
+        ['OS / KERNEL / LEAN 4', `${h.distro || 'Ubuntu'} · ${h.kernel || '—'} · ${h.lean_version || 'lean4'}`],
+        ['GCP ZONE / ASN / EGRESS', `${h.gcp_zone || h.gcp_region || '—'} (${h.country || '—'}) · ${h.asn || '—'} ${h.as_org || ''} · CF ${h.edge_colo || '—'}${h.egress_rtt_ms != null ? ` · ${h.egress_rtt_ms}ms / ${h.egress_mbps ?? '—'} Mbps` : ''}`],
+        ['LAKE CACHE & CU RATE', `${cacheStr} · ${cuPerHr} CU/hr · ${samples.length} samples`],
+      ];
+      const frag = document.createDocumentFragment();
+      for (const [k, v] of specs) {
+        const cell = document.createElement('div');
+        cell.className = 'build-spec-cell';
+        const ek = document.createElement('span');
+        ek.className = 'sk';
+        ek.textContent = k;
+        const ev = document.createElement('span');
+        ev.className = 'sv';
+        ev.textContent = v;
+        cell.append(ek, ev);
+        frag.appendChild(cell);
+      }
+      // Dedicated unclipped BUILD TARGET / HEAD cell spanning nicely with wrapped target chips
+      const tgtCell = document.createElement('div');
+      tgtCell.className = 'build-spec-cell is-wide';
+      const tK = document.createElement('span');
+      tK.className = 'sk';
+      tK.textContent = `BUILD TARGETS · HEAD ${headSha || '—'} · ${exitLbl}`;
+      const chips = document.createElement('div');
+      chips.className = 'build-target-chips';
+      const rawTargets = String(build.target || 'PhysProof')
+        .split(/\s*\+\s*|\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      for (const tg of rawTargets) {
+        const ch = document.createElement('span');
+        ch.className = 'build-target-chip';
+        ch.textContent = tg;
+        chips.appendChild(ch);
+      }
+      tgtCell.append(tK, chips);
+      frag.appendChild(tgtCell);
+      buildSpecGridEl.replaceChildren(frag);
     }
-    tgtCell.append(tK, chips);
-    frag.appendChild(tgtCell);
-    buildSpecGridEl.replaceChildren(frag);
   }
 
-  renderBuildModulesTable(build, fromHistorySelect);
+  const lastMod = mods.length ? mods[mods.length - 1] : null;
+  const modSig = `${build.run_id || ''}|${buildModFilter}|${mods.length}|${lastMod ? `${lastMod.module}:${lastMod.status}:${lastMod.elapsed_ms || 0}:${lastMod.ts || lastMod.id || 0}` : ''}|${effBuildStatus}`;
+  if (fromHistorySelect || modSig !== lastBuildModRenderSig) {
+    lastBuildModRenderSig = modSig;
+    renderBuildModulesTable(build, fromHistorySelect);
+  }
 
   if (buildProfilerTopEl) {
     const top = Array.isArray(sm.profiler_top) ? sm.profiler_top : [];
-    const pFrag = document.createDocumentFragment();
-    if (top.length) {
-      const lbl = document.createElement('span');
-      lbl.textContent = 'LEAN PROFILER HOTSPOTS:';
-      pFrag.appendChild(lbl);
-      for (const item of top.slice(0, 10)) {
-        const chip = document.createElement('span');
-        chip.className = 'prof-chip';
-        const st = document.createElement('strong');
-        st.textContent = `${Number(item.ms).toFixed(1)}ms `;
-        chip.append(st, document.createTextNode(item.item));
-        pFrag.appendChild(chip);
+    const profSig = `${build.run_id || ''}|${top.length}|${top[0]?.item || ''}:${top[0]?.ms || ''}`;
+    if (fromHistorySelect || profSig !== lastBuildProfRenderSig) {
+      lastBuildProfRenderSig = profSig;
+      const pFrag = document.createDocumentFragment();
+      if (top.length) {
+        const lbl = document.createElement('span');
+        lbl.textContent = 'LEAN PROFILER HOTSPOTS:';
+        pFrag.appendChild(lbl);
+        for (const item of top.slice(0, 10)) {
+          const chip = document.createElement('span');
+          chip.className = 'prof-chip';
+          const st = document.createElement('strong');
+          st.textContent = `${Number(item.ms).toFixed(1)}ms `;
+          chip.append(st, document.createTextNode(item.item));
+          pFrag.appendChild(chip);
+        }
       }
+      buildProfilerTopEl.replaceChildren(pFrag);
     }
-    buildProfilerTopEl.replaceChildren(pFrag);
   }
 }
 
@@ -5049,12 +5324,56 @@ let telMatchedIndices = [];
 let telSearchQuery = '';
 let telHydrating = false;
 let telHydratedAll = false;
+let telHasMoreSessions = false;
+let telSessionsHydrated = false;
 let telRenderScheduled = false;
 let telPinnedTop = true;
 let telUnseenLive = 0;
 let telDidInitialGlow = false;
+let telCohort = 'human'; // 'human' | 'all'
+let telCohortUserPicked = false;
+let lastTelSnapshot = null;
 const telFreshAt = new Map();
 const sessionFreshAt = new Map();
+
+const BOT_UA_RE = /(?:HeadlessChrome|googlebot|bingbot|yandexbot|bytespider|gptbot|claudebot|crawler|spider|lighthouse|pagespeed|curl\/|wget\/|python-requests|\bbot\b)/i;
+const BOT_GPU_RE = /SwiftShader|Microsoft Basic Render Driver/i;
+const BOT_CLOUD_ORG_RE = /COLLYER QUAY|ACEVILLE|Tencent|Meta Platforms|Amazon Data Services|Amazon\.com|Google Cloud|DigitalOcean|Hetzner|OVH|Linode|Alibaba|ByteDance|Huawei Cloud/i;
+
+function isBotSession(s) {
+  if (!s) return false;
+  if (typeof s.is_bot === 'boolean') return s.is_bot;
+  const c = s.detail?.client || {};
+  const e = s.detail?.edge || {};
+  const ua = String(c.ua || '');
+  const browser = String(s.browser || c.browser || '');
+  if (BOT_UA_RE.test(browser) || BOT_UA_RE.test(ua)) return true;
+  const gpu = String(s.gpu_summary || c.glRenderer || '');
+  if (BOT_GPU_RE.test(gpu)) return true;
+  const asOrg = String(e.asOrg || '');
+  if ((!s.webgpu || gpu === 'none' || gpu === '') && asOrg && BOT_CLOUD_ORG_RE.test(asOrg)) {
+    return true;
+  }
+  return false;
+}
+
+function syncTelCohortUi(effectiveCohort, humanCount, allCount, botCount) {
+  const isHuman = effectiveCohort === 'human';
+  if (telCohortHumanBtn) {
+    telCohortHumanBtn.classList.toggle('active', isHuman);
+    telCohortHumanBtn.setAttribute('aria-pressed', isHuman ? 'true' : 'false');
+  }
+  if (telCohortAllBtn) {
+    telCohortAllBtn.classList.toggle('active', !isHuman);
+    telCohortAllBtn.setAttribute('aria-pressed', !isHuman ? 'true' : 'false');
+  }
+  if (telBotBadgeEl) {
+    telBotBadgeEl.textContent = isHuman
+      ? `${fmtNum(botCount)} bot filtered`
+      : `${fmtNum(allCount)} total · ${fmtNum(botCount)} bot`;
+    telBotBadgeEl.title = `${fmtNum(humanCount)} human sessions · ${fmtNum(botCount)} automated/headless bot sessions`;
+  }
+}
 
 function syncTelJumpChrome() {
   if (!telJumpLiveBtn) return;
@@ -5077,23 +5396,57 @@ function updateSelfVp() {
 function updateTelSinceLabel() {
   if (!telSinceEl) return;
   const loaded = telLogStore ? telLogStore.count() : telFallbackEvents.length;
+  const total = Math.max(totalTelEvents, loaded);
   const since = firstTelTs ? `${fmtLocalYmdHm(firstTelTs)} ${getLocalTzShort()}` : 'beginning';
-  if (telHydrating && loaded < totalTelEvents) {
-    telSinceEl.textContent = `(syncing ${fmtNum(loaded)}/${fmtNum(totalTelEvents)} since ${since}…)`;
+  if (telHydrating && loaded < total) {
+    telSinceEl.textContent = `(syncing ${fmtNum(loaded)}/${fmtNum(total)} since ${since}…)`;
+  } else if (!telHydratedAll && loaded < total) {
+    telSinceEl.textContent = `(loaded ${fmtNum(loaded)}/${fmtNum(total)} since ${since} · scroll/search for #1)`;
   } else {
     telSinceEl.textContent = `(forever · ${fmtNum(loaded)} logged since ${since})`;
   }
 }
 
 let telHydrateAbort = null;
+let telHydratePromise = null;
+let telTargetPages = 0;
 let telTablesTimer = null;
+let telTablesDirty = false;
+let telEventsTimer = null;
+let telEventsDirty = false;
 
 function scheduleTelemetryTablesRender() {
+  telTablesDirty = true;
+  if (currentMode !== 'telemetry' || !isPageVisible()) return;
   if (telTablesTimer) return;
   telTablesTimer = setTimeout(() => {
     telTablesTimer = null;
-    if (currentMode === 'telemetry') renderTelemetryTables();
+    if (currentMode === 'telemetry' && isPageVisible()) {
+      requestAnimationFrame(() => {
+        if (currentMode === 'telemetry' && isPageVisible()) {
+          telTablesDirty = false;
+          renderTelemetryTables();
+        }
+      });
+    }
   }, 250);
+}
+
+function scheduleTelEventsRender() {
+  telEventsDirty = true;
+  if (currentMode !== 'telemetry' || !isPageVisible()) return;
+  if (telEventsTimer) return;
+  telEventsTimer = setTimeout(() => {
+    telEventsTimer = null;
+    if (currentMode === 'telemetry' && isPageVisible()) {
+      requestAnimationFrame(() => {
+        if (currentMode === 'telemetry' && isPageVisible()) {
+          telEventsDirty = false;
+          renderTelEvents();
+        }
+      });
+    }
+  }, 120);
 }
 
 function telEventSearchText(ev, seq) {
@@ -5174,77 +5527,125 @@ async function ensureTelLogStore() {
   }
 }
 
-async function hydrateAllTelemetryHistory() {
-  if (telHydrating || telHydratedAll) return;
+// Demand-driven lossless hydration back to telemetry event #1 (zero auto-fetch storm on #telemetry open!)
+async function hydrateAllTelemetryHistory(maxPages = Infinity) {
+  if (telHydrating && telHydratePromise) {
+    telTargetPages = Math.max(telTargetPages, maxPages);
+    return telHydratePromise;
+  }
+  const needSessions = telHasMoreSessions && !telSessionsHydrated;
+  const needEvents = maxPages > 0 && !telHydratedAll;
+  if (!needSessions && !needEvents) return;
   telHydrating = true;
+  telTargetPages = maxPages;
   if (telHydrateAbort) {
     try { telHydrateAbort.abort(); } catch (_) {}
   }
   telHydrateAbort = new AbortController();
   const { signal } = telHydrateAbort;
   updateTelSinceLabel();
-  try {
-    await ensureTelLogStore();
-    // 1. Hydrate ALL historical sessions (if > 500)
-    let sOffset = sessionsMap.size;
-    while (currentMode === 'telemetry' && !signal.aborted) {
-      const r = await fetch(`/?log=sessions&limit=500&offset=${sOffset}`, { signal });
-      if (!r.ok) break;
-      const page = await r.json();
-      const rows = Array.isArray(page.sessions) ? page.sessions : [];
-      for (const s of rows) sessionsMap.set(s.sid, s);
-      if (rows.length) scheduleTelemetryTablesRender();
-      sOffset += rows.length;
-      if (!page.has_more || !rows.length) break;
-    }
-    // 2. Hydrate ALL historical telemetry events back to event #1 (day 1) via single-call pushBatch
-    let telPages = 0;
-    let telPendingAdded = 0;
-    while (currentMode === 'telemetry' && !signal.aborted) {
-      const cursor = earliestTelSeqLoaded;
-      if (cursor <= 1 || (firstTelSeq > 0 && cursor <= firstTelSeq)) {
-        telHydratedAll = true;
-        break;
-      }
-      const r = await fetch(`/?log=telemetry&before_seq=${cursor}&limit=1000`, { signal });
-      if (!r.ok) break;
-      const page = await r.json();
-      if (page.first_seq) firstTelSeq = page.first_seq;
-      if (page.first_ts && (firstTelTs === 0 || page.first_ts < firstTelTs)) firstTelTs = page.first_ts;
-      if (page.total_events) totalTelEvents = Math.max(totalTelEvents, page.total_events);
-      const evs = Array.isArray(page.events) ? page.events : [];
-      if (!evs.length) {
-        telHydratedAll = true;
-        break;
-      }
-      const added = ingestTelBatch(evs);
-      telPages++;
-      if (added > 0) {
-        telPendingAdded += added;
-        if (telPages % 3 === 0) {
-          renderTelEvents();
-          telPendingAdded = 0;
-        } else {
-          updateTelSinceLabel();
+  let telPendingAdded = 0;
+  const run = (async () => {
+    try {
+      await ensureTelLogStore();
+      // 1. Hydrate remaining sessions ONLY when server reported has_more_sessions (> 500)
+      if (needSessions) {
+        let sOffset = sessionsMap.size;
+        while (currentMode === 'telemetry' && !signal.aborted) {
+          const r = await fetch(`/?log=sessions&limit=500&offset=${sOffset}`, { signal });
+          if (!r.ok) break;
+          const page = await r.json();
+          const rows = Array.isArray(page.sessions) ? page.sessions : [];
+          for (const s of rows) sessionsMap.set(s.sid, s);
+          if (rows.length) scheduleTelemetryTablesRender();
+          sOffset += rows.length;
+          if (!page.has_more || !rows.length) {
+            telSessionsHydrated = true;
+            telHasMoreSessions = false;
+            break;
+          }
+          await new Promise((res) => setTimeout(res, 16));
         }
       }
-      if (!page.has_more_before) {
-        telHydratedAll = true;
-        break;
+      // 2. Demand-driven pagination through forever telemetry events (scroll pulls 2 pages; search / ↓#1 pulls all)
+      // Compare against telTargetPages dynamically so in-flight maxPages=0 or 2 runs upgrade seamlessly to Infinity!
+      let telPages = 0;
+      while (currentMode === 'telemetry' && !signal.aborted && telPages < telTargetPages && !telHydratedAll) {
+        const cursor = earliestTelSeqLoaded;
+        if (cursor <= 1 || (firstTelSeq > 0 && cursor <= firstTelSeq)) {
+          telHydratedAll = true;
+          break;
+        }
+        const r = await fetch(`/?log=telemetry&before_seq=${cursor}&limit=1000`, { signal });
+        if (!r.ok) break;
+        const page = await r.json();
+        if (page.first_seq) firstTelSeq = page.first_seq;
+        if (page.first_ts && (firstTelTs === 0 || page.first_ts < firstTelTs)) firstTelTs = page.first_ts;
+        if (page.total_events) totalTelEvents = Math.max(totalTelEvents, page.total_events);
+        const evs = Array.isArray(page.events) ? page.events : [];
+        if (!evs.length) {
+          telHydratedAll = true;
+          break;
+        }
+        const added = ingestTelBatch(evs);
+        telPages++;
+        if (added > 0) {
+          telPendingAdded += added;
+          if (telPages % 3 === 0) {
+            renderTelEvents();
+            telPendingAdded = 0;
+          } else {
+            updateTelSinceLabel();
+          }
+        }
+        if (!page.has_more_before) {
+          telHydratedAll = true;
+          break;
+        }
+        // Yield macrotask between pages so click/scroll INP never stalls
+        await new Promise((res) => setTimeout(res, 16));
       }
-      await new Promise((res) => requestAnimationFrame(res));
+    } catch (_) {
+    } finally {
+      if (telPendingAdded > 0) renderTelEvents();
+      telHydrating = false;
+      telHydratePromise = null;
+      telTargetPages = 0;
+      updateTelSinceLabel();
     }
-    if (telPendingAdded > 0) renderTelEvents();
-  } catch (_) {
-  } finally {
-    telHydrating = false;
-    updateTelSinceLabel();
-  }
+  })();
+  telHydratePromise = run;
+  return run;
 }
 
 function renderTelemetryTables() {
-  const arr = [...sessionsMap.values()].sort((a, b) => b.last_seen - a.last_seen);
-  const active = arr.filter((s) => s.live).length;
+  const allArr = [...sessionsMap.values()].sort((a, b) => b.last_seen - a.last_seen);
+  const humanArr = allArr.filter((s) => !isBotSession(s));
+  const botCountLoaded = allArr.length - humanArr.length;
+  const effectiveCohort =
+    !telCohortUserPicked && telCohort === 'human' && humanArr.length === 0 && allArr.length > 0
+      ? 'all'
+      : telCohort;
+  const arr = effectiveCohort === 'human' ? humanArr : allArr;
+  const snapAllTotals = lastTelSnapshot?.totals || null;
+  const snapCohortTotals =
+    effectiveCohort === 'human' ? lastTelSnapshot?.human_totals || null : snapAllTotals;
+  const snapCohortBreakdowns =
+    effectiveCohort === 'human'
+      ? lastTelSnapshot?.human_breakdowns || null
+      : lastTelSnapshot?.breakdowns || null;
+  const useSnapTotals = Boolean(telHasMoreSessions && snapCohortTotals);
+  const totalBotSessions = Math.max(botCountLoaded, Number(snapAllTotals?.bot_sessions) || 0);
+  const totalAllSessions = Math.max(allArr.length, Number(snapAllTotals?.total_sessions) || 0);
+  const totalHumanSessions = Math.max(humanArr.length, Number(lastTelSnapshot?.human_totals?.total_sessions) || 0);
+  syncTelCohortUi(effectiveCohort, totalHumanSessions, totalAllSessions, totalBotSessions);
+
+  const active = useSnapTotals
+    ? Number(snapCohortTotals.active_sessions) || 0
+    : arr.filter((s) => s.live).length;
+  const shownSessions = useSnapTotals
+    ? Number(snapCohortTotals.total_sessions) || arr.length
+    : arr.length;
   const total = arr.length || 1;
   const calcQ = (vals) => {
     if (telLogStore) return telLogStore.quantiles(vals);
@@ -5255,22 +5656,36 @@ function renderTelemetryTables() {
   };
 
   el('t-active').textContent = String(active);
-  el('t-sessions').textContent = fmtNum(arr.length);
+  el('t-sessions').textContent = fmtNum(shownSessions);
+  el('t-sessions').title = `${fmtNum(totalHumanSessions)} human · ${fmtNum(totalBotSessions)} bot (${effectiveCohort.toUpperCase()} cohort)`;
   el('t-events').textContent = fmtNum(Math.max(totalTelEvents, telLogStore ? telLogStore.count() : telFallbackEvents.length));
-  const qTtfb = calcQ(arr.map((s) => s.ttfb_ms));
-  const qBoot = calcQ(arr.map((s) => s.cold_boot_ms));
+
+  const qTtfb = useSnapTotals
+    ? { p50: Number(snapCohortTotals.median_ttfb_ms) || 0, p95: Number(snapCohortTotals.p95_ttfb_ms) || 0 }
+    : calcQ(arr.map((s) => s.ttfb_ms));
+  const qBoot = useSnapTotals
+    ? { p50: Number(snapCohortTotals.median_boot_ms) || 0, p95: Number(snapCohortTotals.p95_boot_ms) || 0 }
+    : calcQ(arr.map((s) => s.cold_boot_ms));
   el('t-ttfb').textContent = qTtfb.p50 ? `${qTtfb.p50.toFixed(1)}ms` : '—';
   el('t-ttfb').title = qTtfb.p95 ? `p50 ${qTtfb.p50.toFixed(1)}ms · p95 ${qTtfb.p95.toFixed(1)}ms (log.wasm)` : '';
   el('t-boot').textContent = qBoot.p50 ? `${qBoot.p50.toFixed(1)}ms` : '—';
   el('t-boot').title = qBoot.p95 ? `p50 ${qBoot.p50.toFixed(1)}ms · p95 ${qBoot.p95.toFixed(1)}ms (log.wasm)` : '';
-  el('t-h3').textContent = `${Math.round((100 * arr.filter((s) => s.http_proto === 'HTTP/3').length) / total)}%`;
-  el('t-webgpu').textContent = `${Math.round((100 * arr.filter((s) => s.webgpu).length) / total)}%`;
-  el('t-hz').textContent = `${Math.round((100 * arr.filter((s) => s.hz >= 100).length) / total)}%`;
+  el('t-h3').textContent = useSnapTotals
+    ? `${Number(snapCohortTotals.http3_pct) || 0}%`
+    : `${arr.length ? Math.round((100 * arr.filter((s) => s.http_proto === 'HTTP/3').length) / total) : 0}%`;
+  el('t-webgpu').textContent = useSnapTotals
+    ? `${Number(snapCohortTotals.webgpu_pct) || 0}%`
+    : `${arr.length ? Math.round((100 * arr.filter((s) => s.webgpu).length) / total) : 0}%`;
+  el('t-hz').textContent = useSnapTotals
+    ? `${Number(snapCohortTotals.high_hz_pct) || 0}%`
+    : `${arr.length ? Math.round((100 * arr.filter((s) => s.hz >= 100).length) / total) : 0}%`;
 
   const frag = document.createDocumentFragment();
   for (const s of arr) {
+    const bot = isBotSession(s);
     const tr = document.createElement('tr');
-    if (s.sid === selectedSid) tr.className = 'selected';
+    if (s.sid === selectedSid) tr.classList.add('selected');
+    if (bot && effectiveCohort === 'all') tr.classList.add('is-bot-row');
     applyFreshGlow(tr, sessionFreshAt, s.sid, 'tr-fresh');
     tr.addEventListener('click', () => {
       selectedSid = s.sid;
@@ -5283,6 +5698,13 @@ function renderTelemetryTables() {
     stSpan.className = s.live ? 'badge badge-live' : 'badge';
     stSpan.textContent = s.live ? `LIVE · ${fmtAgo(s.last_seen)}` : `IDLE · ${fmtAgo(s.last_seen)}`;
     tdState.appendChild(stSpan);
+    if (bot && effectiveCohort === 'all') {
+      const botPill = document.createElement('span');
+      botPill.className = 'badge badge-bot';
+      botPill.textContent = 'BOT';
+      botPill.title = 'Detected automated / headless bot session';
+      tdState.appendChild(botPill);
+    }
 
     const tdVp = document.createElement('td');
     tdVp.className = s.live ? 'vp-flash' : '';
@@ -5319,11 +5741,16 @@ function renderTelemetryTables() {
   }
   sessionsBody.replaceChildren(frag);
 
-  if (!selectedSid && arr.length > 0) {
+  const selectedInCohort = selectedSid ? arr.find((x) => x.sid === selectedSid) : null;
+  if (selectedInCohort) {
+    renderInspector(selectedInCohort);
+  } else if (arr.length > 0) {
     selectedSid = arr[0].sid;
     renderInspector(arr[0]);
-  } else if (selectedSid && sessionsMap.has(selectedSid)) {
-    renderInspector(sessionsMap.get(selectedSid));
+  } else {
+    selectedSid = null;
+    inspSidEl.textContent = 'no sessions in cohort';
+    inspectorEl.replaceChildren();
   }
 
   const tally = (fn) => {
@@ -5334,15 +5761,26 @@ function renderTelemetryTables() {
     }
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   };
-  const cards = [
-    ['BROWSERS', tally((x) => x.browser)],
-    ['OS & ARCH', tally((x) => `${x.os} (${x.cpu_arch})`)],
-    ['FORM FACTORS', tally((x) => x.form_factor)],
-    ['REFRESH RATES', tally((x) => (x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured'))],
-    ['GPUs', tally((x) => x.gpu_summary)],
-    ['CLOUDFLARE PoPs', tally((x) => `${x.colo} · ${x.country}`)],
-    ['PROTOCOLS', tally((x) => x.http_proto)],
-  ];
+  const fromSnapPairs = (list) => (Array.isArray(list) ? list.map((x) => [x.label, x.count]) : []);
+  const cards = useSnapTotals && snapCohortBreakdowns
+    ? [
+        ['BROWSERS', fromSnapPairs(snapCohortBreakdowns.browsers)],
+        ['OS & ARCH', fromSnapPairs(snapCohortBreakdowns.os)],
+        ['FORM FACTORS', fromSnapPairs(snapCohortBreakdowns.form_factors)],
+        ['REFRESH RATES', fromSnapPairs(snapCohortBreakdowns.refresh_rates)],
+        ['GPUs', fromSnapPairs(snapCohortBreakdowns.gpus)],
+        ['CLOUDFLARE PoPs', fromSnapPairs(snapCohortBreakdowns.colos)],
+        ['PROTOCOLS', fromSnapPairs(snapCohortBreakdowns.protocols)],
+      ]
+    : [
+        ['BROWSERS', tally((x) => x.browser)],
+        ['OS & ARCH', tally((x) => `${x.os} (${x.cpu_arch})`)],
+        ['FORM FACTORS', tally((x) => x.form_factor)],
+        ['REFRESH RATES', tally((x) => (x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured'))],
+        ['GPUs', tally((x) => x.gpu_summary)],
+        ['CLOUDFLARE PoPs', tally((x) => `${x.colo} · ${x.country}`)],
+        ['PROTOCOLS', tally((x) => x.http_proto)],
+      ];
   const cFrag = document.createDocumentFragment();
   for (const [title, items] of cards) {
     const div = document.createElement('div');
@@ -5540,11 +5978,18 @@ if (evStreamEl) {
   evStreamEl.addEventListener(
     'scroll',
     () => {
-      const atTop = evStreamEl.scrollTop < 32;
+      const sTop = evStreamEl.scrollTop;
+      const atTop = sTop < 32;
       telPinnedTop = atTop;
       if (atTop && telUnseenLive > 0) {
         telUnseenLive = 0;
         syncTelJumpChrome();
+      }
+      // Demand-driven paging: scrolling near oldest loaded telemetry events pulls 2 more 1,000-event pages
+      if (!telHydratedAll && !telHydrating && currentMode === 'telemetry' && telMatchedIndices.length > 0) {
+        const totalH = telMatchedIndices.length * TEL_ROW_H;
+        const rem = totalH - (sTop + (evStreamEl.clientHeight || 240));
+        if (rem < 480) hydrateAllTelemetryHistory(2);
       }
       if (!telRenderScheduled) {
         telRenderScheduled = true;
@@ -5584,7 +6029,7 @@ function renderTelEvents() {
 function connectTelemetryWs() {
   ensureTelLogStore();
   if (telWs && (telWs.readyState === WebSocket.OPEN || telWs.readyState === WebSocket.CONNECTING)) {
-    if (!telHydratedAll) hydrateAllTelemetryHistory();
+    if (telHasMoreSessions && !telSessionsHydrated) hydrateAllTelemetryHistory(0);
     return;
   }
   if (telReconnectTimer) {
@@ -5608,27 +6053,43 @@ function connectTelemetryWs() {
     let msg;
     try { msg = JSON.parse(ev.data); } catch (_) { return; }
     if (msg.type === 'snapshot') {
+      lastTelSnapshot = {
+        totals: msg.totals || null,
+        human_totals: msg.human_totals || null,
+        breakdowns: msg.breakdowns || null,
+        human_breakdowns: msg.human_breakdowns || null,
+      };
       for (const s of msg.sessions || []) sessionsMap.set(s.sid, s);
       if (msg.totals?.first_event_ts) firstTelTs = msg.totals.first_event_ts;
       if (msg.totals?.first_event_seq) firstTelSeq = msg.totals.first_event_seq;
       totalTelEvents = Math.max(totalTelEvents, msg.totals?.total_events || 0);
+      telHasMoreSessions = Boolean(msg.has_more_sessions);
+      telSessionsHydrated = !telHasMoreSessions;
+      telHydratedAll = !msg.has_more_events;
       const snapEvents = Array.isArray(msg.events) ? msg.events : [];
       ingestTelBatch(snapEvents);
       if (!telDidInitialGlow && snapEvents.length) {
         telDidInitialGlow = true;
         stampFreshBatch(telFreshAt, snapEvents, (e) => (Number(e?.seq) > 0 ? Number(e.seq) : null), true);
       }
-      if (msg.build) renderBuildTelemetry(msg.build);
-      renderTelemetryTables();
-      renderTelEvents();
-      if (msg.has_more_events || msg.has_more_sessions) {
-        setTimeout(() => hydrateAllTelemetryHistory(), 40);
+      if (msg.build) scheduleBuildTelemetryRender(msg.build, false);
+      if (isPageVisible()) {
+        telTablesDirty = false;
+        telEventsDirty = false;
+        renderTelemetryTables();
+        renderTelEvents();
       } else {
-        telHydratedAll = true;
+        telTablesDirty = true;
+        telEventsDirty = true;
+      }
+      // On open: ONLY hydrate extra sessions (>500) if has_more_sessions; telemetry events demand-page on scroll/search/↓#1!
+      if (telHasMoreSessions) {
+        setTimeout(() => hydrateAllTelemetryHistory(0), 40);
+      } else {
         updateTelSinceLabel();
       }
     } else if (msg.type === 'build') {
-      if (msg.build) renderBuildTelemetry(msg.build);
+      if (msg.build) scheduleBuildTelemetryRender(msg.build, false);
     } else if (msg.type === 'build_delta') {
       if (msg.build_delta) applyBuildDelta(msg.build_delta, false);
     } else if (msg.type === 'update') {
@@ -5641,7 +6102,7 @@ function connectTelemetryWs() {
           const evSeq = Number(msg.event.seq) || 0;
           if (evSeq > 0) telFreshAt.set(evSeq, performance.now());
           totalTelEvents = Math.max(totalTelEvents + 1, telLogStore ? telLogStore.count() : telFallbackEvents.length);
-          if (evStreamEl && !telSearchQuery) {
+          if (evStreamEl && !telSearchQuery && isPageVisible()) {
             if (telPinnedTop) {
               evStreamEl.scrollTop = 0;
             } else {
@@ -5653,7 +6114,7 @@ function connectTelemetryWs() {
         }
       }
       scheduleTelemetryTablesRender();
-      renderTelEvents();
+      scheduleTelEventsRender();
     }
   });
 
@@ -5820,19 +6281,27 @@ function switchView(mode) {
     livePaneEl.hidden = true;
     updateSelfVp();
     connectTelemetryWs();
-    // Lazily fetch full untruncated Colab build samples if GET / only carried the compact ~400 B header
+    // Lazily fetch full untruncated Colab build samples & full recent_runs if GET / only carried compact header
     const activeSnap = selectedBuildRunId ? buildSnapshotsByRunId.get(selectedBuildRunId) : latestBuild;
+    const hasFullRuns =
+      Array.isArray(latestBuild?.recent_runs) &&
+      latestBuild.recent_runs.length > 0 &&
+      latestBuild.recent_runs.length >= (Number(latestBuild.total_runs) || 0);
     if (activeSnap?.samples) {
       renderBuildTelemetry(activeSnap, Boolean(selectedBuildRunId));
-    } else {
-      const bUrl = selectedBuildRunId
-        ? `/?log=builds&room=main&run_id=${encodeURIComponent(selectedBuildRunId)}`
+    }
+    if (!activeSnap?.samples || !hasFullRuns) {
+      const reqRunId = selectedBuildRunId;
+      const bUrl = reqRunId
+        ? `/?log=builds&room=main&run_id=${encodeURIComponent(reqRunId)}`
         : '/?log=builds&room=main';
       fetch(bUrl)
         .then((r) => (r.ok ? r.json() : null))
         .then((doc) => {
           const snap = doc?.build || doc?.latest;
-          if (snap) renderBuildTelemetry(snap, Boolean(selectedBuildRunId));
+          if (!snap) return;
+          if (selectedBuildRunId && selectedBuildRunId !== (reqRunId || snap.run_id)) return;
+          renderBuildTelemetry(snap, Boolean(reqRunId));
         })
         .catch(() => {});
     }
@@ -6125,6 +6594,15 @@ function wireEvents() {
       socLiveRoom.jumpToEnd();
     });
   }
+  if (telCohortGroupEl) {
+    telCohortGroupEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.fbtn');
+      if (!btn?.dataset.cohort) return;
+      telCohort = btn.dataset.cohort === 'all' ? 'all' : 'human';
+      telCohortUserPicked = true;
+      renderTelemetryTables();
+    });
+  }
   if (telSearchEl) {
     telSearchEl.addEventListener('input', () => {
       telSearchQuery = telSearchEl.value;
@@ -6133,6 +6611,10 @@ function wireEvents() {
       syncTelJumpChrome();
       if (evStreamEl) evStreamEl.scrollTop = 0;
       renderTelEvents();
+      // Searching full forever history lazily hydrates all remaining older pages back to #1
+      if (telSearchQuery.trim() && !telHydratedAll && currentMode === 'telemetry') {
+        hydrateAllTelemetryHistory(Infinity);
+      }
     });
   }
   if (telJumpLiveBtn) {
@@ -6145,14 +6627,37 @@ function wireEvents() {
     });
   }
   if (telJumpOldestBtn) {
-    telJumpOldestBtn.addEventListener('click', () => {
+    telJumpOldestBtn.addEventListener('click', async () => {
       telPinnedTop = false;
+      if (!telHydratedAll && currentMode === 'telemetry') {
+        await hydrateAllTelemetryHistory(Infinity);
+      }
       if (evStreamEl) {
         evStreamEl.scrollTop = Math.max(0, telMatchedIndices.length * TEL_ROW_H - evStreamEl.clientHeight);
       }
       renderTelEventsWindow();
     });
   }
+  // Flush any coalesced/deferred UI renders once when a backgrounded tab becomes visible again (zero background LoAFs)
+  document.addEventListener('visibilitychange', () => {
+    if (!isPageVisible()) return;
+    mainLiveRoom.flushOnVisible();
+    leanOsLiveRoom.flushOnVisible();
+    socLiveRoom.flushOnVisible();
+    if (indexLiveDirty) requestAnimationFrame(flushIndexLiveRefresh);
+    if (buildRenderDirty) requestAnimationFrame(flushBuildTelemetryRender);
+    if (leanOsRigDirty) requestAnimationFrame(flushLeanOsRigRender);
+    if (currentMode === 'telemetry') {
+      if (telTablesDirty) {
+        telTablesDirty = false;
+        requestAnimationFrame(renderTelemetryTables);
+      }
+      if (telEventsDirty) {
+        telEventsDirty = false;
+        requestAnimationFrame(renderTelEvents);
+      }
+    }
+  });
   if (buildRunSelectEl) {
     buildRunSelectEl.addEventListener('change', () => {
       if (buildRunSelectEl.value) selectBuildRun(buildRunSelectEl.value);
@@ -6431,8 +6936,21 @@ async function boot() {
   const [wasmBytes, binBuf, metaJson] = await Promise.all([wasmPromise, binPromise, metaPromise]);
   meta = metaJson;
   if (baked?.live || baked?.liveLeanOs || baked?.liveSoc) updateLiveHeader(baked.live, baked.liveLeanOs, baked.liveSoc);
-  if (baked?.build) renderBuildTelemetry(baked.build);
-  if (baked?.buildLeanOs) renderCompactRigStrip(baked.buildLeanOs, leanOsRigEls, 'LEAN-OS');
+  if (baked?.build) {
+    if (currentMode === 'telemetry' || !livePaneEl.hidden) {
+      renderBuildTelemetry(baked.build);
+    } else {
+      latestBuild = baked.build;
+      if (baked.build.run_id && Array.isArray(baked.build.samples)) {
+        buildSnapshotsByRunId.set(baked.build.run_id, baked.build);
+      }
+      syncIndexLivePresetChrome();
+    }
+  }
+  if (baked?.buildLeanOs) {
+    latestLeanOsBuild = baked.buildLeanOs;
+    if (!livePaneEl.hidden) renderCompactRigStrip(baked.buildLeanOs, leanOsRigEls, 'LEAN-OS');
+  }
 
   const { instance } = await WebAssembly.instantiate(wasmBytes, { env: { memory: mem } });
   wasmInstance = instance;
@@ -6696,31 +7214,6 @@ async function boot() {
   el('stat-perf').title = `Single-URL boot: ${bootMs} ms | Inlined Wasm: ${wasmLen} B`;
   renderEngineHudViz();
 
-  // Non-blocking background enrichment: PP-XXXX tags, scopes, BibTeX, nanoda_lib badges & dynamic /soc.json Silicon links
-  Promise.allSettled([
-    ensureTagsManifestLoaded(),
-    ensureProofsManifestLoaded(),
-    ensureSocManifestLoaded(),
-  ]).then(([tagsRes, proofsRes, socRes]) => {
-    let dirty = false;
-    if (tagsRes.status === 'fulfilled' && tagsRes.value) {
-      dirty = true;
-    }
-    if (proofsRes.status === 'fulfilled' && Array.isArray(proofsRes.value?.proofs)) {
-      dirty = true;
-      const spCnt = el('stack-proof-cnt');
-      if (spCnt) spCnt.textContent = String(proofsRes.value.proofs.length);
-      if (pathMapComplete) renderHudMicroViz(rawRows);
-    }
-    if (socRes.status === 'fulfilled' && socRes.value) {
-      dirty = true;
-    }
-    if (dirty && currentMode === 'index') {
-      renderPool(true);
-      if (openDossierId >= 0) openModuleDossier(openDossierId);
-    }
-  });
-
   if (location.hash === '#telemetry') switchView('telemetry');
   else if (location.hash === '#graph') switchView('graph');
   else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
@@ -6731,10 +7224,37 @@ async function boot() {
   else if (location.hash === '#live-lean-os') toggleLive(true, 'lean-os');
   else if (location.hash === '#live-soc') toggleLive(true, 'soc');
 
-  startTelemetry({
-    coldBootMs: bootMs,
-    wasmBytes: wasmLen,
-    wasmSearchUs: firstSearchUs,
+  import(assetUrl('/telemetry.js'))
+    .then(({ startTelemetry }) =>
+      startTelemetry({ coldBootMs: bootMs, wasmBytes: wasmLen, wasmSearchUs: firstSearchUs })
+    )
+    .catch(() => {});
+
+  // Strictly post-paint idle enrichment: PP-XXXX tags, scopes, BibTeX, nanoda_lib badges & /soc.json Silicon links
+  runIdle(() => {
+    Promise.allSettled([
+      ensureTagsManifestLoaded(),
+      ensureProofsManifestLoaded(),
+      ensureSocManifestLoaded(),
+    ]).then(([tagsRes, proofsRes, socRes]) => {
+      let dirty = false;
+      if (tagsRes.status === 'fulfilled' && tagsRes.value) {
+        dirty = true;
+      }
+      if (proofsRes.status === 'fulfilled' && Array.isArray(proofsRes.value?.proofs)) {
+        dirty = true;
+        const spCnt = el('stack-proof-cnt');
+        if (spCnt) spCnt.textContent = String(proofsRes.value.proofs.length);
+        if (pathMapComplete) renderHudMicroViz(rawRows);
+      }
+      if (socRes.status === 'fulfilled' && socRes.value) {
+        dirty = true;
+      }
+      if (dirty && currentMode === 'index') {
+        renderPool(true);
+        if (openDossierId >= 0) openModuleDossier(openDossierId);
+      }
+    });
   });
 }
 

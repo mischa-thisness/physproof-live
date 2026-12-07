@@ -201,6 +201,7 @@ export interface LiveSessionState {
   latest_seq: number;
   total_events: number;
   viewers: number;
+  archived_up_to_seq?: number;
 }
 
 export interface LiveEventsPage {
@@ -228,6 +229,7 @@ export interface ArchiveManifest {
   total_archived_events: number;
   archived_up_to_seq: number;
   chunks: ArchiveChunkMeta[];
+  rollups?: ArchiveChunkMeta[];
 }
 
 // Initial WebSocket hello tail size for instant <10ms first paint; full history from #1
@@ -235,6 +237,18 @@ export interface ArchiveManifest {
 const HELLO_TAIL_EVENTS = 300;
 const HELLO_MAX_TEXT_CHARS = 256 * 1024;
 const ARCHIVE_CHUNK_SIZE = 500;
+const ROLLUP_BATCH_CHUNKS = 20;
+const MAX_ROLLUPS_PER_SYNC = 2;
+const MAX_ROLLUP_BYTES = 8 * 1024 * 1024;
+const BUILD_STALE_MS = 10 * 60 * 1000;
+
+type LiveArchiveSyncResult = {
+  room: string;
+  chunks_written: number;
+  rollups_written: number;
+  archived_up_to_seq: number;
+  latest_seq: number;
+};
 // Split ultra-massive single events across consecutive rows instead of truncating a single byte
 const MAX_SINGLE_ROW_CHARS = 512 * 1024;
 
@@ -271,6 +285,8 @@ function padSeq(n: number): string {
 }
 
 export class LiveTraceRoom extends DurableObject<Env> {
+  private archiveInFlight: Promise<LiveArchiveSyncResult> | null = null;
+
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
@@ -293,7 +309,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
           updated_at INTEGER NOT NULL,
           first_seq INTEGER NOT NULL DEFAULT 0,
           latest_seq INTEGER NOT NULL DEFAULT 0,
-          total_events INTEGER NOT NULL DEFAULT -1
+          total_events INTEGER NOT NULL DEFAULT -1,
+          archived_up_to_seq INTEGER NOT NULL DEFAULT 0,
+          total_build_runs INTEGER NOT NULL DEFAULT -1
         );
         CREATE TABLE IF NOT EXISTS build_runs (
           run_id TEXT PRIMARY KEY,
@@ -343,6 +361,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         CREATE INDEX IF NOT EXISTS idx_build_samples_run_seq ON build_samples(run_id, seq);
         CREATE INDEX IF NOT EXISTS idx_build_modules_run_id ON build_modules(run_id, id);
         CREATE INDEX IF NOT EXISTS idx_build_runs_updated ON build_runs(updated_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_build_runs_status_updated ON build_runs(status, updated_at DESC);
       `);
       // Safe non-destructive O(1) counter migrations for existing production DOs
       const smCols = this.ctx.storage.sql
@@ -357,6 +376,12 @@ export class LiveTraceRoom extends DurableObject<Env> {
       }
       if (!smCols.includes('total_events')) {
         this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN total_events INTEGER NOT NULL DEFAULT -1');
+      }
+      if (!smCols.includes('archived_up_to_seq')) {
+        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN archived_up_to_seq INTEGER NOT NULL DEFAULT 0');
+      }
+      if (!smCols.includes('total_build_runs')) {
+        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN total_build_runs INTEGER NOT NULL DEFAULT -1');
       }
       const brCols = this.ctx.storage.sql
         .exec<{ name: string }>('PRAGMA table_info(build_runs)')
@@ -430,6 +455,38 @@ export class LiveTraceRoom extends DurableObject<Env> {
         );
       }
 
+      // One-time bootstrap of cached archived_up_to_seq & total_build_runs scalars in session_meta
+      const extraMeta = this.ctx.storage.sql
+        .exec<{ archived_up_to_seq: number; total_build_runs: number }>(
+          'SELECT archived_up_to_seq, total_build_runs FROM session_meta WHERE id = 1'
+        )
+        .toArray()[0];
+      if (extraMeta && extraMeta.archived_up_to_seq === 0) {
+        const mRow = this.ctx.storage.sql
+          .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
+          .toArray()[0];
+        if (mRow) {
+          try {
+            const parsedManifest = JSON.parse(mRow.v) as ArchiveManifest;
+            if (parsedManifest.archived_up_to_seq > 0) {
+              this.ctx.storage.sql.exec(
+                'UPDATE session_meta SET archived_up_to_seq = ? WHERE id = 1',
+                parsedManifest.archived_up_to_seq
+              );
+            }
+          } catch (_) {}
+        }
+      }
+      if (extraMeta && extraMeta.total_build_runs < 0) {
+        const runCnt = this.ctx.storage.sql
+          .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_runs')
+          .one().c;
+        this.ctx.storage.sql.exec(
+          'UPDATE session_meta SET total_build_runs = ? WHERE id = 1',
+          runCnt || 0
+        );
+      }
+
       this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     });
   }
@@ -459,8 +516,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
         first_seq: number;
         latest_seq: number;
         total_events: number;
+        archived_up_to_seq: number;
       }>(
-        'SELECT session_id, active, active_module, model, started_at, updated_at, first_seq, latest_seq, total_events FROM session_meta WHERE id = 1'
+        'SELECT session_id, active, active_module, model, started_at, updated_at, first_seq, latest_seq, total_events, archived_up_to_seq FROM session_meta WHERE id = 1'
       )
       .toArray()[0];
 
@@ -478,6 +536,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       latest_seq: row?.latest_seq || 0,
       total_events: row && row.total_events >= 0 ? row.total_events : 0,
       viewers: this.ctx.getWebSockets().length,
+      archived_up_to_seq: row?.archived_up_to_seq || 0,
     };
   }
 
@@ -532,6 +591,50 @@ export class LiveTraceRoom extends DurableObject<Env> {
     };
   }
 
+  private mapBuildRunSummary(r: {
+    run_id: string;
+    status: string;
+    target: string;
+    started_at: number;
+    updated_at: number;
+    finished_at: number;
+    host_json: string;
+    summary_json: string;
+    sample_count: number;
+    module_count: number;
+    last_cpu_pct: number | null;
+    last_ram_used_gb: number | null;
+  }): BuildRunSummary {
+    let host: BuildHostInfo = {};
+    let sm: BuildSummaryInfo = {};
+    try { host = JSON.parse(r.host_json) as BuildHostInfo; } catch (_) {}
+    try { sm = JSON.parse(r.summary_json) as BuildSummaryInfo; } catch (_) {}
+    return {
+      run_id: r.run_id,
+      status: r.status,
+      target: r.target,
+      started_at: r.started_at,
+      updated_at: r.updated_at,
+      finished_at: r.finished_at,
+      elapsed_s: sm.elapsed_s || 0,
+      cu_consumed: sm.cu_consumed || 0,
+      cu_per_hr: sm.cu_per_hr || host.cu_per_hr || 0,
+      sample_count: r.sample_count || 0,
+      module_count: r.module_count || 0,
+      runtime_tier: host.runtime_tier || '',
+      accelerator: host.accelerator || '',
+      cpu_model: host.cpu_model || '',
+      cpu_cores: host.cpu_cores || 0,
+      ram_total_gb: host.ram_total_gb || 0,
+      edge_colo: host.edge_colo || '',
+      country: host.country || '',
+      gcp_zone: host.gcp_zone || '',
+      gcp_region: host.gcp_region || '',
+      last_cpu_pct: typeof r.last_cpu_pct === 'number' ? r.last_cpu_pct : undefined,
+      last_ram_used_gb: typeof r.last_ram_used_gb === 'number' ? r.last_ram_used_gb : undefined,
+    };
+  }
+
   private readAllRunSummaries(): BuildRunSummary[] {
     const rows = this.ctx.storage.sql
       .exec<{
@@ -555,39 +658,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
       )
       .toArray();
 
-    return rows.map((r) => {
-      let host: BuildHostInfo = {};
-      let sm: BuildSummaryInfo = {};
-      try { host = JSON.parse(r.host_json) as BuildHostInfo; } catch (_) {}
-      try { sm = JSON.parse(r.summary_json) as BuildSummaryInfo; } catch (_) {}
-      return {
-        run_id: r.run_id,
-        status: r.status,
-        target: r.target,
-        started_at: r.started_at,
-        updated_at: r.updated_at,
-        finished_at: r.finished_at,
-        elapsed_s: sm.elapsed_s || 0,
-        cu_consumed: sm.cu_consumed || 0,
-        cu_per_hr: sm.cu_per_hr || host.cu_per_hr || 0,
-        sample_count: r.sample_count || 0,
-        module_count: r.module_count || 0,
-        runtime_tier: host.runtime_tier || '',
-        accelerator: host.accelerator || '',
-        cpu_model: host.cpu_model || '',
-        cpu_cores: host.cpu_cores || 0,
-        ram_total_gb: host.ram_total_gb || 0,
-        edge_colo: host.edge_colo || '',
-        country: host.country || '',
-        gcp_zone: host.gcp_zone || '',
-        gcp_region: host.gcp_region || '',
-        last_cpu_pct: typeof r.last_cpu_pct === 'number' ? r.last_cpu_pct : undefined,
-        last_ram_used_gb: typeof r.last_ram_used_gb === 'number' ? r.last_ram_used_gb : undefined,
-      };
-    });
+    return rows.map((r) => this.mapBuildRunSummary(r));
   }
 
-  private readBuildSnapshot(targetRunId?: string): BuildSnapshot | null {
+  private readBuildSnapshot(targetRunId?: string, includeRecentRuns = true): BuildSnapshot | null {
     const latest = targetRunId
       ? this.ctx.storage.sql
           .exec<{
@@ -684,17 +758,17 @@ export class LiveTraceRoom extends DurableObject<Env> {
           status: m.status,
         };
       }),
-      recent_runs: this.readAllRunSummaries(),
+      recent_runs: includeRecentRuns ? this.readAllRunSummaries() : [],
     };
   }
 
   async getBuildSnapshot(runId?: string): Promise<BuildSnapshot | null> {
-    return this.readBuildSnapshot(runId);
+    return this.readBuildSnapshot(runId, true);
   }
 
   /**
-   * Compact build header (~400 B, zero sample array) for 1-RTT GET / HTML boot payload.
-   * Full untruncated samples & modules load lazily on #telemetry / #live via WS or /?log=builds.
+   * Compact build header (<2 KB, zero sample array, active-only recent_runs) for 1-RTT GET / HTML boot payload.
+   * Full untruncated samples, modules & all historical runs load lazily on #telemetry / #live via WS or /?log=builds.
    */
   async getBuildHeader(): Promise<{
     run_id: string;
@@ -707,6 +781,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     summary: BuildSummaryInfo;
     sample_count: number;
     module_count: number;
+    total_runs: number;
     recent_runs: BuildRunSummary[];
   } | null> {
     const latest = this.ctx.storage.sql
@@ -728,6 +803,40 @@ export class LiveTraceRoom extends DurableObject<Env> {
     let summary: BuildSummaryInfo = {};
     try { host = JSON.parse(latest.host_json) as BuildHostInfo; } catch (_) {}
     try { summary = JSON.parse(latest.summary_json) as BuildSummaryInfo; } catch (_) {}
+
+    const activeCutoff = Date.now() - 5 * 60 * 1000;
+    const activeRows = this.ctx.storage.sql
+      .exec<{
+        run_id: string;
+        status: string;
+        target: string;
+        started_at: number;
+        updated_at: number;
+        finished_at: number;
+        host_json: string;
+        summary_json: string;
+        sample_count: number;
+        module_count: number;
+        last_cpu_pct: number | null;
+        last_ram_used_gb: number | null;
+      }>(
+        `SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json,
+                sample_count, module_count, last_cpu_pct, last_ram_used_gb
+         FROM build_runs
+         WHERE status = 'running' AND updated_at > ?
+         ORDER BY updated_at DESC
+         LIMIT 5`,
+        activeCutoff
+      )
+      .toArray();
+    const metaRuns = this.ctx.storage.sql
+      .exec<{ total_build_runs: number }>('SELECT total_build_runs FROM session_meta WHERE id = 1')
+      .toArray()[0];
+    const totalRuns =
+      metaRuns && metaRuns.total_build_runs >= 0
+        ? Math.max(metaRuns.total_build_runs, 1)
+        : Math.max(activeRows.length, 1);
+
     return {
       run_id: latest.run_id,
       status: latest.status,
@@ -739,7 +848,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
       summary,
       sample_count: latest.sample_count > 0 ? latest.sample_count : 0,
       module_count: latest.module_count > 0 ? latest.module_count : 0,
-      recent_runs: this.readAllRunSummaries(),
+      total_runs: totalRuns,
+      recent_runs: activeRows.map((r) => this.mapBuildRunSummary(r)),
     };
   }
 
@@ -919,6 +1029,12 @@ export class LiveTraceRoom extends DurableObject<Env> {
       nextLastRam
     );
 
+    if (!existing) {
+      this.ctx.storage.sql.exec(
+        'UPDATE session_meta SET total_build_runs = CASE WHEN total_build_runs < 0 THEN 1 ELSE total_build_runs + 1 END WHERE id = 1'
+      );
+    }
+
     const delta: BuildDelta = {
       run_id: runId,
       status,
@@ -933,20 +1049,41 @@ export class LiveTraceRoom extends DurableObject<Env> {
       ...(lastSmp ? { last_cpu_pct: lastSmp.cpu_pct, last_ram_used_gb: lastSmp.ram_used_gb } : {}),
     };
 
-    const full = needFullSnapshot || !existing ? this.readBuildSnapshot(runId) : null;
+    const full = needFullSnapshot || !existing ? this.readBuildSnapshot(runId, true) : null;
     return { full, delta };
   }
 
   /**
    * Seal unarchived live-feed events into immutable NDJSON chunks in R2 with bare-metal Wasm CRC32.
    * When `forcePartial` is false, only full 500-event chunks are sealed; when true, seals up to latest_seq.
+   * Also builds non-destructive 10,000-event (20x500) rollup super-chunks so full NDJSON export never
+   * approaches Cloudflare's 1,000-subrequest limit, and archives each build run only when changed.
    */
-  async syncArchiveToR2(roomName: string, forcePartial = false): Promise<{
-    room: string;
-    chunks_written: number;
-    archived_up_to_seq: number;
-    latest_seq: number;
-  }> {
+  async syncArchiveToR2(roomName: string, forcePartial = false): Promise<LiveArchiveSyncResult> {
+    while (this.archiveInFlight) {
+      const active = this.archiveInFlight;
+      if (!forcePartial) {
+        return active;
+      }
+      try {
+        await active;
+      } catch (_) {}
+    }
+    const run = this.runSyncArchiveToR2(roomName, forcePartial);
+    this.archiveInFlight = run;
+    try {
+      return await run;
+    } finally {
+      if (this.archiveInFlight === run) {
+        this.archiveInFlight = null;
+      }
+    }
+  }
+
+  private async runSyncArchiveToR2(
+    roomName: string,
+    forcePartial: boolean
+  ): Promise<LiveArchiveSyncResult> {
     const safeRoom = roomName.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
     const manifestRow = this.ctx.storage.sql
       .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
@@ -1019,22 +1156,125 @@ export class LiveTraceRoom extends DurableObject<Env> {
       written += 1;
     }
 
-    // Archive every historical build run permanently into R2 (never overwriting older run IDs)
+    // Build additive <=8 MiB rollup super-chunks (up to 20x500 events) from SQLite (NEVER deleting raw 500-event chunks!)
+    const sortedRollups = Array.isArray(manifest.rollups)
+      ? manifest.rollups.slice().sort((a, b) => a.min_seq - b.min_seq)
+      : [];
+    let rollupCursor = sortedRollups.length ? sortedRollups[sortedRollups.length - 1].max_seq : 0;
+    const unrolledChunks = manifest.chunks
+      .filter((c) => c.min_seq > rollupCursor)
+      .sort((a, b) => a.min_seq - b.min_seq);
+    const maxRollups = forcePartial ? 4 : MAX_ROLLUPS_PER_SYNC;
+    let rollupsWritten = 0;
+    let chunkOff = 0;
+
+    while (rollupsWritten < maxRollups && chunkOff < unrolledChunks.length) {
+      let batchLen = 0;
+      let batchBytes = 0;
+      let hitByteCap = false;
+      while (batchLen < ROLLUP_BATCH_CHUNKS && chunkOff + batchLen < unrolledChunks.length) {
+        const chBytes = unrolledChunks[chunkOff + batchLen].bytes || 0;
+        if (batchLen > 0 && batchBytes + chBytes > MAX_ROLLUP_BYTES) {
+          hitByteCap = true;
+          break;
+        }
+        batchBytes += chBytes;
+        batchLen += 1;
+      }
+      const shouldEmitBatch =
+        batchLen >= ROLLUP_BATCH_CHUNKS || (hitByteCap && batchLen >= 2);
+      if (!shouldEmitBatch) break;
+
+      const batchChunks = unrolledChunks.slice(chunkOff, chunkOff + batchLen);
+      const rMin = batchChunks[0].min_seq;
+      const rMax = batchChunks[batchChunks.length - 1].max_seq;
+      if (rMin <= rollupCursor || rMax < rMin) break;
+
+      const rollupRows = this.ctx.storage.sql
+        .exec<StoredTraceEvent>(
+          'SELECT seq, ts, kind, module, model, text FROM events WHERE seq >= ? AND seq <= ? ORDER BY seq ASC',
+          rMin,
+          rMax
+        )
+        .toArray();
+      if (!rollupRows.length) break;
+
+      const ndjson = rollupRows.map((ev) => JSON.stringify(ev)).join('\n') + '\n';
+      const bytes = new TextEncoder().encode(ndjson);
+      const crc = crc32HexWasm(bytes);
+      const key = `archive/live/${safeRoom}/rollup-${padSeq(rMin)}-${padSeq(rMax)}.ndjson`;
+
+      await this.env.CORPUS_R2.put(key, bytes, {
+        httpMetadata: { contentType: 'application/x-ndjson; charset=utf-8' },
+        customMetadata: {
+          stream: `live:${safeRoom}`,
+          min_seq: String(rMin),
+          max_seq: String(rMax),
+          count: String(rollupRows.length),
+          crc32: crc,
+        },
+      });
+
+      const rollupMeta: ArchiveChunkMeta = {
+        key,
+        min_seq: rMin,
+        max_seq: rMax,
+        count: rollupRows.length,
+        bytes: bytes.byteLength,
+        crc32: crc,
+        sealed_at: Date.now(),
+      };
+      if (!Array.isArray(manifest.rollups)) manifest.rollups = [];
+      const existingIdx = manifest.rollups.findIndex((r) => r.min_seq === rMin && r.max_seq === rMax);
+      if (existingIdx >= 0) {
+        manifest.rollups[existingIdx] = rollupMeta;
+      } else {
+        manifest.rollups.push(rollupMeta);
+      }
+      manifest.updated_at = Date.now();
+      rollupCursor = rMax;
+      chunkOff += batchLen;
+      rollupsWritten += 1;
+    }
+
+    // Archive each historical build run permanently into R2 only when unarchived or updated (eliminates zombie 'running' write amplification)
     const runs = this.readAllRunSummaries();
+    const archiveNow = Date.now();
+    const archivedStateRows = this.ctx.storage.sql
+      .exec<{ k: string; v: string }>("SELECT k, v FROM archive_state WHERE k LIKE 'archived_build_%'")
+      .toArray();
+    const archivedState = new Map<string, string>();
+    for (const row of archivedStateRows) archivedState.set(row.k, row.v);
+
     for (const run of runs) {
       const doneKey = `archived_build_${run.run_id}`;
-      const already = this.ctx.storage.sql
-        .exec<{ v: string }>('SELECT v FROM archive_state WHERE k = ?', doneKey)
-        .toArray()[0];
-      if (!already || run.status === 'running' || forcePartial) {
-        const snap = this.readBuildSnapshot(run.run_id);
+      const tsKey = `archived_build_ts_${run.run_id}`;
+      const legacyAlready = archivedState.get(doneKey);
+      const archivedTsRaw = archivedState.get(tsKey);
+      const parsedTs = archivedTsRaw !== undefined ? Number(archivedTsRaw) : NaN;
+      const hasArchivedTs = Number.isFinite(parsedTs);
+      const isEffectivelyRunning =
+        run.status === 'running' && archiveNow - run.updated_at < BUILD_STALE_MS;
+
+      const shouldArchiveRun =
+        (!hasArchivedTs && (!legacyAlready || run.status === 'running')) ||
+        (hasArchivedTs && parsedTs < run.updated_at) ||
+        (forcePartial && !legacyAlready && !hasArchivedTs);
+
+      if (shouldArchiveRun) {
+        const snap = this.readBuildSnapshot(run.run_id, false);
         if (snap) {
           const body = JSON.stringify(snap);
           await this.env.CORPUS_R2.put(`archive/builds/${safeRoom}/${run.run_id}.json`, body, {
             httpMetadata: { contentType: 'application/json; charset=utf-8' },
             customMetadata: { crc32: crc32HexWasm(body) },
           });
-          if (run.status !== 'running') {
+          this.ctx.storage.sql.exec(
+            `INSERT INTO archive_state (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+            tsKey,
+            String(run.updated_at)
+          );
+          if (!isEffectivelyRunning) {
             this.ctx.storage.sql.exec(
               `INSERT INTO archive_state (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
               doneKey,
@@ -1045,13 +1285,19 @@ export class LiveTraceRoom extends DurableObject<Env> {
       }
     }
 
-    if (written > 0 || forcePartial) {
+    if (written > 0 || rollupsWritten > 0 || forcePartial) {
       const manifestJson = JSON.stringify(manifest);
       this.ctx.storage.sql.exec(
         `INSERT INTO archive_state (k, v) VALUES ('manifest', ?)
          ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
         manifestJson
       );
+      if (written > 0 || forcePartial) {
+        this.ctx.storage.sql.exec(
+          'UPDATE session_meta SET archived_up_to_seq = ? WHERE id = 1',
+          manifest.archived_up_to_seq || 0
+        );
+      }
       await this.env.CORPUS_R2.put(`archive/live/${safeRoom}/manifest.json`, manifestJson, {
         httpMetadata: { contentType: 'application/json; charset=utf-8' },
       });
@@ -1060,6 +1306,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     return {
       room: safeRoom,
       chunks_written: written,
+      rollups_written: rollupsWritten,
       archived_up_to_seq: manifest.archived_up_to_seq,
       latest_seq: latestSeq,
     };
@@ -1181,17 +1428,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
       latest_seq: nextLatestSeq,
       total_events: nextTotalEvents,
       viewers: this.ctx.getWebSockets().length,
+      archived_up_to_seq: prev.archived_up_to_seq || 0,
     };
 
-    // Check if an immutable 500-event R2 archive chunk is ready to seal
-    const mRow = this.ctx.storage.sql
-      .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
-      .toArray()[0];
-    let archivedUpTo = 0;
-    if (mRow) {
-      try { archivedUpTo = (JSON.parse(mRow.v) as ArchiveManifest).archived_up_to_seq || 0; } catch (_) {}
-    }
-    const shouldArchive = state.latest_seq - archivedUpTo >= ARCHIVE_CHUNK_SIZE;
+    // O(1) check from cached session_meta scalar whether a 500-event R2 archive chunk is ready to seal
+    const shouldArchive = state.latest_seq - (prev.archived_up_to_seq || 0) >= ARCHIVE_CHUNK_SIZE;
 
     // Send lightweight O(delta) build_delta on 500ms sample ticks instead of re-sending 95 KB+ full snapshots!
     const frame = JSON.stringify({

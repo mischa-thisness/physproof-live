@@ -2010,7 +2010,7 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const telDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
   assert.ok(/ASSET_REV = '0\.13\.\d+'/.test(workerSrc), 'worker.ts must pin ASSET_REV 0.13.x');
-  assert.ok(workerSrc.includes('s-maxage=30'), 'GET / must include s-maxage for shared edge caching');
+  assert.ok(/s-maxage=(?:30|120)/.test(workerSrc), 'GET / must include s-maxage for shared edge caching');
   assert.ok(!workerSrc.includes("url.searchParams.has('v')"), '?v= cache-busting params must not bypass edge cache with no-store');
   assert.ok(workerSrc.includes("'Content-Type': 'application/x-protobuf'"), '/soc-die.bin must use compressible protobuf MIME');
   assert.ok(liveDoSrc.includes('build_delta') && telDoSrc.includes('recordBuildDelta') && workerSrc.includes('res.build_delta'));
@@ -2367,4 +2367,58 @@ test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibilit
     cssSrc.includes('.stack-trust') && cssSrc.includes('.md-contract') && cssSrc.includes('.g-why-box') && cssSrc.includes('.g-group-select'),
     'app.css must style trust card, dossier contract, and graph legibility controls'
   );
+});
+
+test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot, 10k rollups, bot cohort toggle, demand #telemetry & 1280x800 layout', () => {
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
+  const telDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
+  const telJsSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry.js'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const hdrSrc = fs.readFileSync(path.join(ROOT, 'public', '_headers'), 'utf8');
+
+  // P0-1: Zombie 'running' build R2 write dedupe & stripped per-run archives
+  assert.ok(liveSrc.includes('BUILD_STALE_MS') && liveSrc.includes('archived_build_ts_') && liveSrc.includes('includeRecentRuns'));
+  assert.ok(workerSrc.includes('builds/header-latest.json') && workerSrc.includes('recent_runs: []'));
+
+  // P0-2: Compact GET / boot payload (active-only recent_runs via O(1) indexed query)
+  assert.ok(liveSrc.includes('idx_build_runs_status_updated') && liveSrc.includes('total_build_runs'));
+  assert.ok(liveSrc.includes("WHERE status = 'running' AND updated_at > ?"));
+
+  // P0-3: 10k-event R2 rollups, subrequest budget guard & scalar archived_up_to_seq
+  assert.ok(liveSrc.includes('ROLLUP_BATCH_CHUNKS') && liveSrc.includes('rollups?: ArchiveChunkMeta[]') && liveSrc.includes('archived_up_to_seq'));
+  assert.ok(workerSrc.includes('MAX_R2_CHUNKS_PER_REQ') && workerSrc.includes('manifest.rollups'));
+  assert.ok(telDoSrc.includes('archived_up_to_seq'));
+
+  // P0-4: Eliminate failing builds/lean-os-latest.json R2 reads & tune GET / s-maxage
+  assert.ok(workerSrc.includes("Symbol('do_timeout')") && workerSrc.includes('s-maxage=120'));
+  assert.ok(!workerSrc.includes("readLatestBuildHeaderR2(env, 'builds/lean-os-latest.json')"), 'GET / must not unconditionally fetch nonexistent builds/lean-os-latest.json');
+
+  // P1-1: Coarse vitals signature (log2 LoAF + 32 MB heap), demand-driven #telemetry hydration & visibility-gated coalescing
+  assert.ok(telJsSrc.includes('Math.log2(loafCount)') && telJsSrc.includes('Math.floor(heapMB / 32)'));
+  assert.ok(appSrc.includes('hydrateAllTelemetryHistory(maxPages = Infinity)') && appSrc.includes('scheduleBuildTelemetryRender'));
+
+  // P1-3 & P2-1: Font metric overrides, CLS min-heights, and 1280x800 wrapping on #os & #live
+  assert.ok(cssSrc.includes('ascent-override:') && cssSrc.includes('descent-override:') && cssSrc.includes('min-height: 290px;'));
+  assert.ok(cssSrc.includes('#riscv-view .graph-bar') && cssSrc.includes('flex-wrap: wrap;'));
+  assert.ok(cssSrc.includes('container-type: inline-size;') && !/\sstyle\s*=\s*["']/i.test(htmlSrc));
+
+  // P1-4: Deterministic bot tagging & HUMAN | ALL telemetry cohort toggle
+  assert.ok(telDoSrc.includes('export function isBotTelemetrySession') && telDoSrc.includes('human_totals') && telDoSrc.includes('bot_sessions'));
+  assert.ok(htmlSrc.includes('id="tel-cohort-human"') && htmlSrc.includes('id="tel-cohort-all"') && htmlSrc.includes('id="tel-bot-badge"'));
+  assert.ok(appSrc.includes('telCohort') && appSrc.includes('human_totals'));
+
+  // P2-2 & P2-4: Long-lived asset caching, idle manifest deferral & recordBuildDelta SQLite flush coalescing
+  assert.ok(hdrSrc.includes('max-age=86400, stale-while-revalidate=604800'));
+  assert.ok(telDoSrc.includes('latestBuildCache') && telDoSrc.includes('latestBuildFlushedAt'));
+
+  // Red-team hardening guards: streaming 64 KiB CRC32, archiveInFlight mutex, rollup byte cap, NDJSON stream guard, versioned telemetry.js & hydration upgrade
+  const edgeWasmTs = fs.readFileSync(path.join(ROOT, 'src', 'edge_wasm.ts'), 'utf8');
+  assert.ok(edgeWasmTs.includes('65536') && edgeWasmTs.includes('e.crc32('));
+  assert.ok(liveSrc.includes('archiveInFlight') && liveSrc.includes('MAX_ROLLUP_BYTES') && telDoSrc.includes('archiveInFlight'));
+  assert.ok(workerSrc.includes('partialObjectEmitted') && workerSrc.includes('ch.max_seq <= cursor'));
+  assert.ok(appSrc.includes("import(assetUrl('/telemetry.js'))") && !appSrc.includes("from './telemetry.js'"));
+  assert.ok(appSrc.includes('telHydratePromise') && appSrc.includes('telTargetPages'));
 });

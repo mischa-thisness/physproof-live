@@ -422,11 +422,15 @@ export function startTelemetry(appMetrics = {}) {
   window.visualViewport?.addEventListener('resize', onResize, { passive: true });
   screen.orientation?.addEventListener?.('change', onResize);
 
-  // 4. Delta-aware forever vitals + lightweight keepalive (100% lossless on changes, ~90% less idle noise)
+  // 4. Delta-aware forever vitals + lightweight keepalive (100% lossless on CWV bucket changes, zero idle flood)
   let lastVitalsSig = '';
   let lastSentTs = Date.now();
-  const buildVitalsSig = (disp, heapMB) =>
-    `${disp.vw}x${disp.vh}@${disp.dpr}|${location.pathname}${location.hash}|${Math.round(fcpMs)}|${Math.round(lcpMs)}|${cls}|${Math.round(inpMs)}|${loafCount}|${Math.round(heapMB / 4)}`;
+  const buildVitalsSig = (disp, heapMB) => {
+    const loafBucket = loafCount > 0 ? Math.floor(Math.log2(loafCount)) + 1 : 0;
+    const heapBucket = Math.floor(heapMB / 32);
+    const inpBucket = Math.round(inpMs / 16);
+    return `${disp.vw}x${disp.vh}@${disp.dpr}|${location.pathname}${location.hash}|${Math.round(fcpMs)}|${Math.round(lcpMs)}|${cls.toFixed(3)}|${inpBucket}|${loafBucket}|${heapBucket}`;
+  };
 
   const flushVitalsOrKeepalive = (forceDeltaOnly = false) => {
     const disp = readDisplayMetrics();
@@ -454,17 +458,18 @@ export function startTelemetry(appMetrics = {}) {
         heapMB,
       });
     } else if (!forceDeltaOnly && now - lastSentTs >= 70000) {
-      // Lightweight liveness ping (~60 B) refreshes ACTIVE NOW without duplicating identical event rows
+      // Lightweight liveness ping (~60 B, 0 SQLite event inserts) refreshes ACTIVE NOW every >=70s
       lastSentTs = now;
       sendTelemetry({ sid, kind: 'heartbeat', ts: now });
     }
   };
 
+  // 36s cadence guarantees 2nd idle tick crosses >=70s (72s) while staying comfortably inside 90s ACTIVE_TTL_MS
   const hbTimer = setInterval(() => {
     if (document.visibilityState === 'visible') {
       flushVitalsOrKeepalive(false);
     }
-  }, 45000);
+  }, 36000);
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {

@@ -517,12 +517,12 @@
       <div class="graph-bar">
         <div class="graph-ctrls">
           <div class="flag-group rv-rom-group" role="group" aria-label="Verified ROM selection">
-            <button id="rv-rom-s3-opt" class="fbtn" type="button" hidden>SV39+IPC OPT</button>
-            <button id="rv-rom-s3-base" class="fbtn" type="button" hidden>SV39+IPC BASE</button>
-            <button id="rv-rom-mk-opt" class="fbtn active" type="button" hidden>MICROKERNEL OPT</button>
-            <button id="rv-rom-mk-base" class="fbtn" type="button" hidden>MICROKERNEL BASE</button>
-            <button id="rv-rom-iso-opt" class="fbtn" type="button" hidden>ISOLATION OPT</button>
-            <button id="rv-rom-iso-base" class="fbtn" type="button" hidden>ISOLATION BASE</button>
+            <button id="rv-rom-s3-opt" class="fbtn" type="button">SV39+IPC OPT</button>
+            <button id="rv-rom-s3-base" class="fbtn" type="button">SV39+IPC BASE</button>
+            <button id="rv-rom-mk-opt" class="fbtn active" type="button">MICROKERNEL OPT</button>
+            <button id="rv-rom-mk-base" class="fbtn" type="button">MICROKERNEL BASE</button>
+            <button id="rv-rom-iso-opt" class="fbtn" type="button">ISOLATION OPT</button>
+            <button id="rv-rom-iso-base" class="fbtn" type="button">ISOLATION BASE</button>
             <button id="rv-rom-opt" class="fbtn" type="button">SUPEROPT (48 B · 11 cyc)</button>
             <button id="rv-rom-base" class="fbtn" type="button">BASELINE (68 B · 16 cyc)</button>
           </div>
@@ -597,6 +597,17 @@
 
     <!-- Native Single-URL Cloudflare & Live Browser/Viewport Telemetry Observatory -->
     <section id="telemetry-view" class="tel-view" hidden aria-label="Cloudflare and Browser Telemetry Observatory">
+      <div class="tel-cohort-bar" aria-label="Telemetry session cohort filter">
+        <div class="tel-cohort-left">
+          <span class="tel-cohort-lbl">COHORT</span>
+          <div id="tel-cohort-group" class="flag-group tel-cohort-group" role="group" aria-label="Session cohort">
+            <button id="tel-cohort-human" class="fbtn active" data-cohort="human" type="button" aria-pressed="true" title="Show verified human browser sessions (filter headless and crawler bots)">HUMAN</button>
+            <button id="tel-cohort-all" class="fbtn" data-cohort="all" type="button" aria-pressed="false" title="Show all sessions including detected automated and headless bots">ALL</button>
+          </div>
+          <span id="tel-bot-badge" class="pill pill-muted">0 bot filtered</span>
+        </div>
+        <span class="tel-cohort-note">KPIs, live browsers &amp; breakdowns reflect active cohort · forever archive retains 100% of events</span>
+      </div>
       <div class="hud tel-hud">
         <div class="hud-cell"><span class="k">ACTIVE NOW</span><span class="v c-live" id="t-active">—</span></div>
         <div class="hud-cell"><span class="k">SESSIONS</span><span class="v" id="t-sessions">—</span></div>
@@ -618,7 +629,9 @@
             </span>
           </div>
           <div id="build-panel" class="build-panel">
-            <div id="build-instance-tabs" class="build-inst-tabs" role="tablist" aria-label="Active Google Colab instances" hidden></div>
+            <div id="build-instance-tabs" class="build-inst-tabs" role="tablist" aria-label="Active Google Colab instances">
+              <div class="build-inst-summary">COLAB INSTANCE FLEET · syncing…</div>
+            </div>
             <div class="build-sparks">
               <div class="spark-box">
                 <div class="spark-hdr"><span>CPU % &amp; LOAD</span><span id="sp-cpu-val" class="c-live">—</span></div>
@@ -722,14 +735,14 @@ LIMIT 50</pre>
           <div id="inspector" class="tel-inspector"></div>
 
           <div class="tel-sec-hdr">
-            <span>FOREVER TELEMETRY LOG <small id="tel-since">(loading full history…)</small></span>
+            <span>FOREVER TELEMETRY LOG <small id="tel-since">(awaiting live snapshot…)</small></span>
             <span id="ev-count" class="pill pill-muted">0</span>
           </div>
           <div class="tel-search-bar" role="search">
             <label class="sr-only" for="tel-search">Search full telemetry history (log.wasm SIMD128)</label>
             <input id="tel-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Filter all telemetry events since day 1 (log.wasm)…" />
             <button id="tel-jump-live" class="btn btn-xs" type="button" title="Jump to newest telemetry events at top">↑ LIVE</button>
-            <button id="tel-jump-oldest" class="btn btn-xs" type="button" title="Scroll to earliest telemetry event (#1 at bottom)">↓ #1</button>
+            <button id="tel-jump-oldest" class="btn btn-xs" type="button" title="Load full telemetry history back to event #1 and scroll to bottom">↓ #1</button>
           </div>
           <div id="ev-stream" class="tel-ev-stream"></div>
         </aside>

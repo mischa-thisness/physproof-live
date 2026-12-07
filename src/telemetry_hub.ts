@@ -145,6 +145,8 @@ export type StoredSessionRow = {
   wasm_us: number;
   loaf_count: number;
   payload_json: string;
+  as_org: string;
+  is_bot: number;
 };
 
 export type StoredTelemetryEvent = {
@@ -220,6 +222,7 @@ export interface FormattedSession {
   cold_boot_ms: number;
   wasm_us: number;
   loaf_count: number;
+  is_bot: boolean;
   detail: SessionDetail | null;
 }
 
@@ -227,6 +230,41 @@ const ACTIVE_TTL_MS = 90_000;
 const ARCHIVE_CHUNK_SIZE = 500;
 const SNAPSHOT_INITIAL_EVENTS = 300;
 const SNAPSHOT_INITIAL_SESSIONS = 500;
+
+const BOT_UA_RE =
+  /(?:HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|googlebot|bingbot|yandexbot|applebot|duckduckbot|bytespider|gptbot|claudebot|crawler|spider|lighthouse|pagespeed|curl\/|wget\/|python-requests|python-httpx|aiohttp|Go-http-client|node-fetch|undici|axios\/|reqwest\/|GTmetrix|Pingdom|UptimeRobot|StatusCake|Datadog|Checkly|\bbot\b)/i;
+const BOT_GPU_RE = /SwiftShader|llvmpipe|Mesa OffScreen|Microsoft Basic Render Driver/i;
+const CLOUD_ORG_RE =
+  /COLLYER QUAY|ACEVILLE|Tencent|Meta Platforms|Amazon Data Services|DigitalOcean|Hetzner|OVH|Linode|Alibaba|ByteDance|Huawei Cloud|Google Cloud|Oracle Cloud|Vultr|Choopa/i;
+const DEDICATED_DATACENTER_ORG_RE =
+  /COLLYER QUAY|ACEVILLE|Tencent|Meta Platforms|Amazon Data Services|DigitalOcean|Hetzner|OVH|Linode|Alibaba|ByteDance|Huawei Cloud|Vultr|Choopa/i;
+
+export function isBotTelemetrySession(info: {
+  browser?: string;
+  gpu_summary?: string;
+  webgpu?: number | boolean;
+  as_org?: string;
+  ua?: string;
+}): boolean {
+  const browser = info.browser || '';
+  const ua = info.ua || '';
+  if (BOT_UA_RE.test(browser) || BOT_UA_RE.test(ua)) return true;
+
+  const gpu = info.gpu_summary || '';
+  if (BOT_GPU_RE.test(gpu)) return true;
+
+  const asOrg = info.as_org || '';
+  const hasWebGpu = Boolean(info.webgpu);
+  if (
+    (!hasWebGpu || gpu === 'none' || gpu === '') &&
+    asOrg &&
+    (DEDICATED_DATACENTER_ORG_RE.test(asOrg) || (gpu !== '' && CLOUD_ORG_RE.test(asOrg)))
+  ) {
+    return true;
+  }
+
+  return false;
+}
 
 function s(v: unknown, max = 512): string {
   return typeof v === 'string' ? v.slice(0, max) : '';
@@ -244,7 +282,15 @@ interface HubCounters {
   total_events: number;
   first_ts: number;
   total_sessions: number;
+  archived_up_to_seq?: number;
 }
+
+type TelemetryArchiveSyncResult = {
+  chunks_written: number;
+  archived_up_to_seq: number;
+  total_events: number;
+  total_sessions: number;
+};
 
 export class TelemetryHub extends DurableObject<Env> {
   private counters: HubCounters = {
@@ -253,7 +299,12 @@ export class TelemetryHub extends DurableObject<Env> {
     total_events: 0,
     first_ts: 0,
     total_sessions: 0,
+    archived_up_to_seq: 0,
   };
+  private latestBuildCache: BuildSnapshot | null = null;
+  private latestBuildLoaded = false;
+  private latestBuildFlushedAt = 0;
+  private archiveInFlight: Promise<TelemetryArchiveSyncResult> | null = null;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -285,7 +336,9 @@ export class TelemetryHub extends DurableObject<Env> {
           cold_boot_ms REAL NOT NULL,
           wasm_us REAL NOT NULL,
           loaf_count INTEGER NOT NULL,
-          payload_json TEXT NOT NULL
+          payload_json TEXT NOT NULL,
+          as_org TEXT NOT NULL DEFAULT '',
+          is_bot INTEGER NOT NULL DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS telemetry_events (
           seq INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -320,11 +373,66 @@ export class TelemetryHub extends DurableObject<Env> {
           "ALTER TABLE telemetry_events ADD COLUMN source TEXT NOT NULL DEFAULT 'live'"
         );
       }
+      // Safe non-destructive migration: lightweight scalar bot/org columns on sessions
+      const sessCols = this.ctx.storage.sql
+        .exec<{ name: string }>('PRAGMA table_info(sessions)')
+        .toArray()
+        .map((c) => c.name);
+      if (!sessCols.includes('as_org')) {
+        this.ctx.storage.sql.exec("ALTER TABLE sessions ADD COLUMN as_org TEXT NOT NULL DEFAULT ''");
+      }
+      if (!sessCols.includes('is_bot')) {
+        this.ctx.storage.sql.exec('ALTER TABLE sessions ADD COLUMN is_bot INTEGER NOT NULL DEFAULT 0');
+      }
       this.ctx.storage.sql.exec(`
         CREATE INDEX IF NOT EXISTS idx_tel_events_ts ON telemetry_events(ts);
         CREATE INDEX IF NOT EXISTS idx_tel_events_sid ON telemetry_events(sid);
         CREATE INDEX IF NOT EXISTS idx_sessions_last_seen ON sessions(last_seen DESC);
       `);
+      // One-time backfill of as_org & is_bot for existing sessions (strictly once on cold boot)
+      const botBackfillDone = this.ctx.storage.sql
+        .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'sessions_bot_backfill_v1'")
+        .toArray()[0];
+      if (!botBackfillDone) {
+        const existingSess = this.ctx.storage.sql
+          .exec<{
+            sid: string;
+            browser: string;
+            gpu_summary: string;
+            webgpu: number;
+            payload_json: string;
+          }>('SELECT sid, browser, gpu_summary, webgpu, payload_json FROM sessions')
+          .toArray();
+        for (const r of existingSess) {
+          let asOrg = '';
+          let ua = '';
+          try {
+            const detail = JSON.parse(r.payload_json) as SessionDetail;
+            asOrg = s(detail?.edge?.asOrg, 128);
+            ua = s(detail?.client?.ua, 256);
+          } catch (_) {}
+          const isBot = isBotTelemetrySession({
+            browser: r.browser,
+            gpu_summary: r.gpu_summary,
+            webgpu: r.webgpu,
+            as_org: asOrg,
+            ua,
+          })
+            ? 1
+            : 0;
+          this.ctx.storage.sql.exec(
+            'UPDATE sessions SET as_org = ?, is_bot = ? WHERE sid = ?',
+            asOrg,
+            isBot,
+            r.sid
+          );
+        }
+        this.ctx.storage.sql.exec(
+          `INSERT INTO kv_state (k, v) VALUES ('sessions_bot_backfill_v1', ?)
+           ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+          JSON.stringify({ applied_at: Date.now(), scanned: existingSess.length })
+        );
+      }
       // Hydrate or one-time bootstrap O(1) counters in kv_state so hot paths NEVER run SELECT COUNT(*)
       const cRow = this.ctx.storage.sql
         .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'hub_counters_v1'")
@@ -334,13 +442,20 @@ export class TelemetryHub extends DurableObject<Env> {
         try {
           const parsed = JSON.parse(cRow.v) as Partial<HubCounters>;
           if (typeof parsed.total_events === 'number' && typeof parsed.total_sessions === 'number') {
+            const hasArchivedScalar = typeof parsed.archived_up_to_seq === 'number';
             this.counters = {
               first_seq: parsed.first_seq || 0,
               latest_seq: parsed.latest_seq || 0,
               total_events: parsed.total_events || 0,
               first_ts: parsed.first_ts || 0,
               total_sessions: parsed.total_sessions || 0,
+              archived_up_to_seq: hasArchivedScalar
+                ? parsed.archived_up_to_seq
+                : this.readManifestArchivedUpTo(),
             };
+            if (!hasArchivedScalar) {
+              this.persistCounters();
+            }
             hydrated = true;
           }
         } catch (_) {}
@@ -350,6 +465,18 @@ export class TelemetryHub extends DurableObject<Env> {
       }
       this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     });
+  }
+
+  private readManifestArchivedUpTo(): number {
+    const mRow = this.ctx.storage.sql
+      .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'telemetry_archive_manifest'")
+      .toArray()[0];
+    if (!mRow) return 0;
+    try {
+      return (JSON.parse(mRow.v) as ArchiveManifest).archived_up_to_seq || 0;
+    } catch (_) {
+      return 0;
+    }
   }
 
   private persistCounters(): void {
@@ -375,12 +502,17 @@ export class TelemetryHub extends DurableObject<Env> {
       total_events: ev.total_events || 0,
       first_ts: ev.first_ts || 0,
       total_sessions: sess || 0,
+      archived_up_to_seq: this.readManifestArchivedUpTo(),
     };
     this.persistCounters();
     return this.counters;
   }
 
   async recordBuild(build: BuildSnapshot): Promise<{ ok: true }> {
+    const now = Date.now();
+    this.latestBuildCache = build;
+    this.latestBuildLoaded = true;
+    this.latestBuildFlushedAt = now;
     this.ctx.storage.sql.exec(
       `INSERT INTO kv_state (k, v) VALUES ('latest_build', ?)
        ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
@@ -388,7 +520,7 @@ export class TelemetryHub extends DurableObject<Env> {
     );
     const viewers = this.ctx.getWebSockets();
     if (viewers.length > 0) {
-      const frame = JSON.stringify({ type: 'build', now: Date.now(), build });
+      const frame = JSON.stringify({ type: 'build', now, build });
       for (const ws of viewers) {
         try {
           ws.send(frame);
@@ -401,6 +533,7 @@ export class TelemetryHub extends DurableObject<Env> {
   }
 
   async recordBuildDelta(delta: BuildDelta): Promise<{ ok: true }> {
+    const now = Date.now();
     const cur = this.readLatestBuild();
     if (cur && cur.run_id === delta.run_id) {
       cur.status = delta.status || cur.status;
@@ -423,15 +556,23 @@ export class TelemetryHub extends DurableObject<Env> {
           if (typeof delta.last_ram_used_gb === 'number') rr.last_ram_used_gb = delta.last_ram_used_gb;
         }
       }
-      this.ctx.storage.sql.exec(
-        `INSERT INTO kv_state (k, v) VALUES ('latest_build', ?)
-         ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
-        JSON.stringify(cur)
-      );
+      this.latestBuildCache = cur;
+      const shouldFlush =
+        delta.status !== 'running' ||
+        (Array.isArray(delta.modules) && delta.modules.length > 0) ||
+        now - this.latestBuildFlushedAt >= 5000;
+      if (shouldFlush) {
+        this.latestBuildFlushedAt = now;
+        this.ctx.storage.sql.exec(
+          `INSERT INTO kv_state (k, v) VALUES ('latest_build', ?)
+           ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+          JSON.stringify(cur)
+        );
+      }
     }
     const viewers = this.ctx.getWebSockets();
     if (viewers.length > 0) {
-      const frame = JSON.stringify({ type: 'build_delta', now: Date.now(), build_delta: delta });
+      const frame = JSON.stringify({ type: 'build_delta', now, build_delta: delta });
       for (const ws of viewers) {
         try {
           ws.send(frame);
@@ -444,12 +585,16 @@ export class TelemetryHub extends DurableObject<Env> {
   }
 
   private readLatestBuild(): BuildSnapshot | null {
+    if (this.latestBuildCache) return this.latestBuildCache;
+    if (this.latestBuildLoaded) return null;
+    this.latestBuildLoaded = true;
     const row = this.ctx.storage.sql
       .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'latest_build'")
       .toArray()[0];
     if (!row) return null;
     try {
-      return JSON.parse(row.v) as BuildSnapshot;
+      this.latestBuildCache = JSON.parse(row.v) as BuildSnapshot;
+      return this.latestBuildCache;
     } catch (_) {
       return null;
     }
@@ -522,14 +667,24 @@ export class TelemetryHub extends DurableObject<Env> {
 
     const fullSessionPayload = JSON.stringify({ client: mergedClient, edge });
     const fullEventPayload = JSON.stringify({ client, edge });
+    const asOrg = s(edge.asOrg, 128) || existing?.as_org || '';
+    const isBot = isBotTelemetrySession({
+      browser,
+      gpu_summary: gpuSummary,
+      webgpu,
+      as_org: asOrg,
+      ua: s(mergedClient.ua, 256),
+    })
+      ? 1
+      : 0;
 
     this.ctx.storage.sql.exec(
       `INSERT INTO sessions (
         sid, first_seen, last_seen, active, event_count, resize_count, path,
         vw, vh, dpr, hz, form_factor, browser, os, cpu_arch, gpu_summary,
         webgpu, subgroups, colo, country, http_proto, ttfb_ms, cold_boot_ms,
-        wasm_us, loaf_count, payload_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        wasm_us, loaf_count, payload_json, as_org, is_bot
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(sid) DO UPDATE SET
         last_seen = excluded.last_seen,
         active = excluded.active,
@@ -554,7 +709,9 @@ export class TelemetryHub extends DurableObject<Env> {
         cold_boot_ms = excluded.cold_boot_ms,
         wasm_us = excluded.wasm_us,
         loaf_count = excluded.loaf_count,
-        payload_json = excluded.payload_json`,
+        payload_json = excluded.payload_json,
+        as_org = excluded.as_org,
+        is_bot = excluded.is_bot`,
       sid,
       firstSeen,
       now,
@@ -580,7 +737,9 @@ export class TelemetryHub extends DurableObject<Env> {
       n(mergedClient.coldBootMs),
       n(mergedClient.wasmSearchUs),
       Math.round(n(mergedClient.loafCount)),
-      fullSessionPayload
+      fullSessionPayload,
+      asOrg,
+      isBot
     );
 
     const summary =
@@ -624,13 +783,7 @@ export class TelemetryHub extends DurableObject<Env> {
     }
     this.persistCounters();
 
-    const mRow = this.ctx.storage.sql
-      .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'telemetry_archive_manifest'")
-      .toArray()[0];
-    let archivedUpTo = 0;
-    if (mRow) {
-      try { archivedUpTo = (JSON.parse(mRow.v) as ArchiveManifest).archived_up_to_seq || 0; } catch (_) {}
-    }
+    const archivedUpTo = this.counters.archived_up_to_seq || 0;
     const shouldArchive = evRow.seq - archivedUpTo >= ARCHIVE_CHUNK_SIZE;
 
     // Broadcast live delta to all connected telemetry dashboards
@@ -823,13 +976,34 @@ export class TelemetryHub extends DurableObject<Env> {
           }
         } else {
           const r = agg.latest;
+          const payloadStr =
+            r.payload_json || JSON.stringify({ client: { sid, source: 'ae_backfill' }, edge: { colo: r.colo } });
+          let histAsOrg = '';
+          let histUa = '';
+          try {
+            const parsed = JSON.parse(payloadStr) as SessionDetail;
+            histAsOrg = s(parsed?.edge?.asOrg, 128);
+            histUa = s(parsed?.client?.ua, 256);
+          } catch (_) {}
+          const histBrowser = s(r.browser || 'Unknown', 96);
+          const histGpu = s(r.gpu_summary || 'none', 200);
+          const histWebGpu = r.webgpu ? 1 : 0;
+          const histIsBot = isBotTelemetrySession({
+            browser: histBrowser,
+            gpu_summary: histGpu,
+            webgpu: histWebGpu,
+            as_org: histAsOrg,
+            ua: histUa,
+          })
+            ? 1
+            : 0;
           this.ctx.storage.sql.exec(
             `INSERT INTO sessions (
               sid, first_seen, last_seen, active, event_count, resize_count, path,
               vw, vh, dpr, hz, form_factor, browser, os, cpu_arch, gpu_summary,
               webgpu, subgroups, colo, country, http_proto, ttfb_ms, cold_boot_ms,
-              wasm_us, loaf_count, payload_json
-            ) VALUES (?, ?, ?, 0, ?, ?, '/', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+              wasm_us, loaf_count, payload_json, as_org, is_bot
+            ) VALUES (?, ?, ?, 0, ?, ?, '/', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             sid,
             agg.firstTs,
             agg.lastTs,
@@ -840,11 +1014,11 @@ export class TelemetryHub extends DurableObject<Env> {
             n(r.dpr) || 1,
             n(r.hz),
             s(r.form_factor || 'unknown', 24),
-            s(r.browser || 'Unknown', 96),
+            histBrowser,
             s(r.os || 'Unknown', 80),
             s(r.cpu_arch || 'unknown', 40),
-            s(r.gpu_summary || 'none', 200),
-            r.webgpu ? 1 : 0,
+            histGpu,
+            histWebGpu,
             r.subgroups ? 1 : 0,
             s(r.colo || 'DEV', 16),
             s(r.country || 'XX', 16),
@@ -853,7 +1027,9 @@ export class TelemetryHub extends DurableObject<Env> {
             n(r.cold_boot_ms),
             n(r.wasm_us),
             Math.round(n(r.loaf_count)),
-            r.payload_json || JSON.stringify({ client: { sid, source: 'ae_backfill' }, edge: { colo: r.colo } })
+            payloadStr,
+            histAsOrg,
+            histIsBot
           );
         }
       }
@@ -983,12 +1159,28 @@ export class TelemetryHub extends DurableObject<Env> {
     return { backfilled, archived };
   }
 
-  async syncArchiveToR2(forcePartial = false): Promise<{
-    chunks_written: number;
-    archived_up_to_seq: number;
-    total_events: number;
-    total_sessions: number;
-  }> {
+  async syncArchiveToR2(forcePartial = false): Promise<TelemetryArchiveSyncResult> {
+    while (this.archiveInFlight) {
+      const active = this.archiveInFlight;
+      if (!forcePartial) {
+        return active;
+      }
+      try {
+        await active;
+      } catch (_) {}
+    }
+    const run = this.runSyncArchiveToR2(forcePartial);
+    this.archiveInFlight = run;
+    try {
+      return await run;
+    } finally {
+      if (this.archiveInFlight === run) {
+        this.archiveInFlight = null;
+      }
+    }
+  }
+
+  private async runSyncArchiveToR2(forcePartial: boolean): Promise<TelemetryArchiveSyncResult> {
     const manifestRow = this.ctx.storage.sql
       .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'telemetry_archive_manifest'")
       .toArray()[0];
@@ -1081,6 +1273,10 @@ export class TelemetryHub extends DurableObject<Env> {
          ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
         manifestJson
       );
+      if (this.counters.archived_up_to_seq !== manifest.archived_up_to_seq) {
+        this.counters.archived_up_to_seq = manifest.archived_up_to_seq || 0;
+        this.persistCounters();
+      }
       await this.env.CORPUS_R2.put('archive/telemetry/manifest.json', manifestJson, {
         httpMetadata: { contentType: 'application/json; charset=utf-8' },
       });
@@ -1100,6 +1296,13 @@ export class TelemetryHub extends DurableObject<Env> {
       detail = JSON.parse(r.payload_json) as SessionDetail;
     } catch (_) {}
     const isLive = r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS;
+    const isBot = isBotTelemetrySession({
+      browser: r.browser,
+      gpu_summary: r.gpu_summary,
+      webgpu: r.webgpu,
+      as_org: r.as_org || detail?.edge?.asOrg || '',
+      ua: detail?.client?.ua || '',
+    });
     return {
       sid: r.sid,
       first_seen: r.first_seen,
@@ -1126,13 +1329,14 @@ export class TelemetryHub extends DurableObject<Env> {
       cold_boot_ms: r.cold_boot_ms,
       wasm_us: r.wasm_us,
       loaf_count: r.loaf_count,
+      is_bot: isBot,
       detail,
     };
   }
 
   async getSnapshot() {
     const now = Date.now();
-    // Aggregate exact all-time totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY
+    // Aggregate exact all-time totals, human-only totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY
     // (never reads or JSON.parse()s historical payload_json blobs across thousands of forever sessions!)
     const scalarRows = this.ctx.storage.sql
       .exec<{
@@ -1151,8 +1355,10 @@ export class TelemetryHub extends DurableObject<Env> {
         ttfb_ms: number;
         cold_boot_ms: number;
         wasm_us: number;
+        as_org: string;
+        is_bot: number;
       }>(
-        'SELECT last_seen, active, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us FROM sessions'
+        'SELECT last_seen, active, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us, as_org, is_bot FROM sessions'
       )
       .toArray();
 
@@ -1171,42 +1377,93 @@ export class TelemetryHub extends DurableObject<Env> {
       )
       .toArray();
 
-    const totalSessions = scalarRows.length;
-    const total = totalSessions || 1;
-    let activeCount = 0;
-    let h3Count = 0;
-    let webgpuCount = 0;
-    let highHzCount = 0;
-    const ttfbVals = new Array<number>(totalSessions);
-    const bootVals = new Array<number>(totalSessions);
-    const wasmVals = new Array<number>(totalSessions);
-
-    for (let i = 0; i < totalSessions; i++) {
+    const humanRows: typeof scalarRows = [];
+    let botSessions = 0;
+    for (let i = 0; i < scalarRows.length; i++) {
       const r = scalarRows[i];
-      if (r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS) activeCount += 1;
-      if (r.http_proto === 'HTTP/3') h3Count += 1;
-      if (r.webgpu === 1) webgpuCount += 1;
-      if (r.hz >= 100) highHzCount += 1;
-      ttfbVals[i] = r.ttfb_ms;
-      bootVals[i] = r.cold_boot_ms;
-      wasmVals[i] = r.wasm_us;
+      const isBot =
+        r.is_bot === 1 ||
+        isBotTelemetrySession({
+          browser: r.browser,
+          gpu_summary: r.gpu_summary,
+          webgpu: r.webgpu,
+          as_org: r.as_org,
+        });
+      if (isBot) {
+        botSessions += 1;
+      } else {
+        humanRows.push(r);
+      }
     }
 
-    const tally = (fn: (x: (typeof scalarRows)[number]) => string) => {
-      const m = new Map<string, number>();
-      for (const sItem of scalarRows) {
-        const key = fn(sItem) || 'unknown';
-        m.set(key, (m.get(key) || 0) + 1);
+    const aggregateRows = (rows: typeof scalarRows) => {
+      const count = rows.length;
+      const denom = count || 1;
+      let activeCount = 0;
+      let h3Count = 0;
+      let webgpuCount = 0;
+      let highHzCount = 0;
+      const ttfbVals = new Array<number>(count);
+      const bootVals = new Array<number>(count);
+      const wasmVals = new Array<number>(count);
+
+      for (let i = 0; i < count; i++) {
+        const r = rows[i];
+        if (r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS) activeCount += 1;
+        if (r.http_proto === 'HTTP/3') h3Count += 1;
+        if (r.webgpu === 1) webgpuCount += 1;
+        if (r.hz >= 100) highHzCount += 1;
+        ttfbVals[i] = r.ttfb_ms;
+        bootVals[i] = r.cold_boot_ms;
+        wasmVals[i] = r.wasm_us;
       }
-      return [...m.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .map(([label, count]) => ({ label, count }));
+
+      // Bare-metal Rust Wasm O(n) Quickselect quantile calculation across sessions
+      const ttfbQ = quantilesWasm(ttfbVals);
+      const bootQ = quantilesWasm(bootVals);
+      const wasmQ = quantilesWasm(wasmVals);
+
+      const tally = (fn: (x: (typeof scalarRows)[number]) => string) => {
+        const m = new Map<string, number>();
+        for (const sItem of rows) {
+          const key = fn(sItem) || 'unknown';
+          m.set(key, (m.get(key) || 0) + 1);
+        }
+        return [...m.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .map(([label, c]) => ({ label, count: c }));
+      };
+
+      return {
+        metrics: {
+          active_sessions: activeCount,
+          total_sessions: count,
+          bot_sessions: botSessions,
+          median_ttfb_ms: ttfbQ.p50,
+          p95_ttfb_ms: ttfbQ.p95,
+          median_boot_ms: bootQ.p50,
+          p95_boot_ms: bootQ.p95,
+          median_wasm_us: wasmQ.p50,
+          http3_pct: count ? Math.round((100 * h3Count) / denom) : 0,
+          webgpu_pct: count ? Math.round((100 * webgpuCount) / denom) : 0,
+          high_hz_pct: count ? Math.round((100 * highHzCount) / denom) : 0,
+        },
+        breakdowns: {
+          browsers: tally((x) => x.browser),
+          os: tally((x) => x.os),
+          form_factors: tally((x) => x.form_factor),
+          gpus: tally((x) => x.gpu_summary),
+          colos: tally((x) => `${x.colo} (${x.country})`),
+          protocols: tally((x) => x.http_proto),
+          refresh_rates: tally((x) =>
+            x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured'
+          ),
+        },
+      };
     };
 
-    // Bare-metal Rust Wasm O(n) Quickselect quantile calculation across all sessions
-    const ttfbQ = quantilesWasm(ttfbVals);
-    const bootQ = quantilesWasm(bootVals);
-    const wasmQ = quantilesWasm(wasmVals);
+    const allAgg = aggregateRows(scalarRows);
+    const humanAgg = aggregateRows(humanRows);
 
     const initialSessions = initialRows.map((r) => this.formatSession(r, now));
     const minEvSeq = events.length ? events[events.length - 1].seq : 0;
@@ -1215,31 +1472,18 @@ export class TelemetryHub extends DurableObject<Env> {
       now,
       dashboard_viewers: this.ctx.getWebSockets().length,
       totals: {
-        active_sessions: activeCount,
-        total_sessions: totalSessions,
+        ...allAgg.metrics,
         total_events: bounds.total_events,
         first_event_seq: bounds.first_seq,
         latest_event_seq: bounds.latest_seq,
         first_event_ts: bounds.first_ts,
-        median_ttfb_ms: ttfbQ.p50,
-        p95_ttfb_ms: ttfbQ.p95,
-        median_boot_ms: bootQ.p50,
-        p95_boot_ms: bootQ.p95,
-        median_wasm_us: wasmQ.p50,
-        http3_pct: Math.round((100 * h3Count) / total),
-        webgpu_pct: Math.round((100 * webgpuCount) / total),
-        high_hz_pct: Math.round((100 * highHzCount) / total),
       },
-      breakdowns: {
-        browsers: tally((x) => x.browser),
-        os: tally((x) => x.os),
-        form_factors: tally((x) => x.form_factor),
-        gpus: tally((x) => x.gpu_summary),
-        colos: tally((x) => `${x.colo} (${x.country})`),
-        protocols: tally((x) => x.http_proto),
-        refresh_rates: tally((x) => (x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured')),
+      human_totals: {
+        ...humanAgg.metrics,
       },
-      has_more_sessions: totalSessions > initialSessions.length,
+      breakdowns: allAgg.breakdowns,
+      human_breakdowns: humanAgg.breakdowns,
+      has_more_sessions: scalarRows.length > initialSessions.length,
       has_more_events: events.length > 0 && bounds.first_seq > 0 && minEvSeq > bounds.first_seq,
       sessions: initialSessions,
       events,

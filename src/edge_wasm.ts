@@ -46,11 +46,24 @@ export function validatePplgWasm(buf: ArrayBuffer | Uint8Array): number {
   return e.validate_pplg(u8.byteLength);
 }
 
+const CRC32_CHUNK_BYTES = 65536;
+
 /** Compute IEEE 802.3 CRC32 (8-char lowercase hex) in bare-metal Wasm for immutable R2 archive integrity. */
 export function crc32HexWasm(data: string | Uint8Array): string {
   const u8 = typeof data === 'string' ? textEnc.encode(data) : data;
-  const { e } = writeScratch(u8);
-  const crc = e.crc32(u8.byteLength, 0) >>> 0;
+  const e = getEdge();
+  const chunkCap = Math.min(u8.byteLength, CRC32_CHUNK_BYTES);
+  let crc = 0;
+  if (chunkCap > 0) {
+    const ptr = e.scratch_ptr(chunkCap);
+    if (!ptr) throw new Error('edge_wasm_oom');
+    const dst = new Uint8Array(e.memory.buffer, ptr, chunkCap);
+    for (let off = 0; off < u8.byteLength; off += CRC32_CHUNK_BYTES) {
+      const slice = u8.subarray(off, Math.min(off + CRC32_CHUNK_BYTES, u8.byteLength));
+      dst.set(slice);
+      crc = e.crc32(slice.byteLength, crc) >>> 0;
+    }
+  }
   return crc.toString(16).padStart(8, '0');
 }
 

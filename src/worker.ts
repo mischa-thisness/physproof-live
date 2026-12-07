@@ -40,8 +40,11 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.13.11';
-const ROOT_CACHE_PATH = '/__edge_root_v20';
+const ASSET_REV = '0.13.12';
+const ROOT_CACHE_PATH = '/__edge_root_v21';
+
+const DO_TIMEOUT = Symbol('do_timeout');
+const MAX_R2_CHUNKS_PER_REQ = 450;
 
 const EARLY_HINTS_LINK = [
   `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,
@@ -52,8 +55,8 @@ const EARLY_HINTS_LINK = [
 const STATIC_EXT_RE =
   /\.(?:woff2?|ttf|otf|wasm|js|mjs|css|json|bin|svg|ico|png|jpe?g|webp|map|gz|ndjson|txt|xml)$/i;
 
-function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
-  return new Promise<T>((resolve) => {
+function withTimeout<T, F = T>(promise: Promise<T>, ms: number, fallback: F): Promise<T | F> {
+  return new Promise<T | F>((resolve) => {
     const t = setTimeout(() => resolve(fallback), ms);
     promise
       .then((v) => {
@@ -295,10 +298,31 @@ async function readLiveMeta(request: Request, env: Env): Promise<{ meta: unknown
 
 async function readLatestBuildHeaderR2(env: Env, key = 'builds/latest.json'): Promise<unknown> {
   try {
-    const obj = await env.CORPUS_R2.get(key);
+    let obj =
+      key === 'builds/latest.json' ? await env.CORPUS_R2.get('builds/header-latest.json') : null;
+    if (!obj) {
+      obj = await env.CORPUS_R2.get(key);
+    }
     if (obj) {
       const full = (await obj.json()) as Record<string, unknown>;
-      // Strip large 300+ sample arrays from 1-RTT HTML payload (lazy-loaded on #telemetry / #live)
+      const now = Date.now();
+      const rawRuns = Array.isArray(full.recent_runs)
+        ? (full.recent_runs as Array<{ status?: string; updated_at?: number }>)
+        : [];
+      const activeRuns = rawRuns
+        .filter(
+          (r) =>
+            r &&
+            r.status === 'running' &&
+            typeof r.updated_at === 'number' &&
+            now - r.updated_at < 5 * 60 * 1000
+        )
+        .slice(0, 5);
+      const totalRuns =
+        typeof full.total_runs === 'number' && Number.isFinite(full.total_runs)
+          ? full.total_runs
+          : rawRuns.length || 1;
+      // Strip large 300+ sample arrays & historical recent_runs from 1-RTT HTML payload (<2 KB forever)
       return {
         run_id: full.run_id,
         status: full.status,
@@ -308,9 +332,20 @@ async function readLatestBuildHeaderR2(env: Env, key = 'builds/latest.json'): Pr
         finished_at: full.finished_at,
         host: full.host,
         summary: full.summary,
-        sample_count: Array.isArray(full.samples) ? full.samples.length : 0,
-        module_count: Array.isArray(full.modules) ? full.modules.length : 0,
-        recent_runs: full.recent_runs,
+        sample_count:
+          typeof full.sample_count === 'number'
+            ? full.sample_count
+            : Array.isArray(full.samples)
+              ? full.samples.length
+              : 0,
+        module_count:
+          typeof full.module_count === 'number'
+            ? full.module_count
+            : Array.isArray(full.modules)
+              ? full.modules.length
+              : 0,
+        total_runs: totalRuns,
+        recent_runs: activeRuns,
       };
     }
   } catch (_) {}
@@ -436,17 +471,17 @@ async function handleRootHtml(
           env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
           readLiveMeta(request, env),
           withTimeout(liveStub.getStatus(), 350, null),
-          withTimeout(liveStub.getBuildHeader(), 350, null),
+          withTimeout(liveStub.getBuildHeader(), 350, DO_TIMEOUT),
           withTimeout(leanOsStub.getStatus(), 350, null),
-          withTimeout(leanOsStub.getBuildHeader(), 350, null),
+          withTimeout(leanOsStub.getBuildHeader(), 350, DO_TIMEOUT),
           withTimeout(socStub.getStatus(), 350, null),
         ]);
-      const [buildSnap, buildLeanOsSnap] = await Promise.all([
-        liveBuild ? Promise.resolve(liveBuild) : readLatestBuildHeaderR2(env, 'builds/latest.json'),
-        leanOsBuild
-          ? Promise.resolve(leanOsBuild)
-          : readLatestBuildHeaderR2(env, 'builds/lean-os-latest.json'),
-      ]);
+      // Only fall back to R2 on actual DO timeout (never on authoritative null -> zero R2 NoSuchKey errors!)
+      const buildSnap =
+        liveBuild === DO_TIMEOUT
+          ? await readLatestBuildHeaderR2(env, 'builds/latest.json')
+          : liveBuild;
+      const buildLeanOsSnap = leanOsBuild === DO_TIMEOUT ? null : leanOsBuild;
 
       const [htmlText, wasmBuf] = await Promise.all([htmlRes.text(), wasmRes.arrayBuffer()]);
       const wasmB64 = bytesToBase64(new Uint8Array(wasmBuf));
@@ -479,7 +514,7 @@ async function handleRootHtml(
 
       const headers = new Headers(htmlRes.headers);
       headers.set('Content-Type', 'text/html; charset=utf-8');
-      headers.set('Cache-Control', 'public, max-age=15, s-maxage=30, stale-while-revalidate=300');
+      headers.set('Cache-Control', 'public, max-age=15, s-maxage=120, stale-while-revalidate=600');
       headers.set('Accept-CH', ACCEPT_CH);
       headers.set('Vary', 'Accept-Encoding');
       headers.set('Link', EARLY_HINTS_LINK);
@@ -513,34 +548,69 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
         async start(controller) {
           let cursor = afterSeq ?? 0;
           try {
-            // Zero-copy R2 archive fast path when exporting from #1 (scales to millions of events at <2ms CPU)
+            // Zero-copy R2 archive fast path when exporting from #1: stream 10k-event rollups first,
+            // then remaining 500-event raw chunks capped at MAX_R2_CHUNKS_PER_REQ so Worker subrequests stay <<1,000.
             if (cursor === 0) {
+              let partialObjectEmitted = false;
               try {
                 const mObj = await env.CORPUS_R2.get(`archive/live/${room}/manifest.json`);
                 if (mObj) {
                   const manifest = (await mObj.json()) as ArchiveManifest;
+                  let r2Gets = 0;
+
+                  if (Array.isArray(manifest?.rollups) && manifest.rollups.length > 0) {
+                    const sortedRollups = manifest.rollups
+                      .slice()
+                      .sort((a, b) => a.min_seq - b.min_seq);
+                    for (const r of sortedRollups) {
+                      if (r.max_seq <= cursor) continue;
+                      if (r.min_seq <= cursor) break; // overlap -> fall back cleanly to DO SQLite tail at after_seq: cursor
+                      if (r2Gets >= MAX_R2_CHUNKS_PER_REQ) break;
+                      r2Gets += 1;
+                      const rObj = await env.CORPUS_R2.get(r.key);
+                      if (!rObj?.body) break;
+                      const reader = rObj.body.getReader();
+                      while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        if (value) {
+                          partialObjectEmitted = true;
+                          controller.enqueue(value);
+                        }
+                      }
+                      cursor = r.max_seq;
+                      partialObjectEmitted = false;
+                    }
+                  }
+
                   if (Array.isArray(manifest?.chunks) && manifest.chunks.length > 0) {
                     const sortedChunks = manifest.chunks
                       .slice()
                       .sort((a, b) => a.min_seq - b.min_seq);
                     for (const ch of sortedChunks) {
+                      if (ch.max_seq <= cursor) continue;
+                      if (ch.min_seq <= cursor) break; // overlap -> fall back cleanly to DO SQLite tail at after_seq: cursor
+                      if (r2Gets >= MAX_R2_CHUNKS_PER_REQ) break;
+                      r2Gets += 1;
                       const cObj = await env.CORPUS_R2.get(ch.key);
-                      if (!cObj?.body) {
-                        cursor = 0;
-                        break;
-                      }
+                      if (!cObj?.body) break;
                       const reader = cObj.body.getReader();
                       while (true) {
                         const { done, value } = await reader.read();
                         if (done) break;
-                        if (value) controller.enqueue(value);
+                        if (value) {
+                          partialObjectEmitted = true;
+                          controller.enqueue(value);
+                        }
                       }
                       cursor = ch.max_seq;
+                      partialObjectEmitted = false;
                     }
                   }
                 }
-              } catch (_) {
-                cursor = 0;
+              } catch (err) {
+                if (partialObjectEmitted) throw err;
+                // Keep cursor at last fully streamed seq so DO tail continues cleanly without duplicates
               }
             }
             // Append only the unsealed DO SQLite tail
@@ -583,6 +653,7 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
           try {
             // Zero-copy R2 archive fast path when exporting from #1 (avoids DO SQLite & JSON re-encoding)
             if (cursor === 0) {
+              let partialObjectEmitted = false;
               try {
                 const mObj = await env.CORPUS_R2.get('archive/telemetry/manifest.json');
                 if (mObj) {
@@ -591,24 +662,31 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
                     const sortedChunks = manifest.chunks
                       .slice()
                       .sort((a, b) => a.min_seq - b.min_seq);
+                    let r2Gets = 0;
                     for (const ch of sortedChunks) {
+                      if (ch.max_seq <= cursor) continue;
+                      if (ch.min_seq <= cursor) break;
+                      if (r2Gets >= MAX_R2_CHUNKS_PER_REQ) break;
+                      r2Gets += 1;
                       const cObj = await env.CORPUS_R2.get(ch.key);
-                      if (!cObj?.body) {
-                        cursor = 0;
-                        break;
-                      }
+                      if (!cObj?.body) break;
                       const reader = cObj.body.getReader();
                       while (true) {
                         const { done, value } = await reader.read();
                         if (done) break;
-                        if (value) controller.enqueue(value);
+                        if (value) {
+                          partialObjectEmitted = true;
+                          controller.enqueue(value);
+                        }
                       }
                       cursor = ch.max_seq;
+                      partialObjectEmitted = false;
                     }
                   }
                 }
-              } catch (_) {
-                cursor = 0;
+              } catch (err) {
+                if (partialObjectEmitted) throw err;
+                // Keep cursor at last fully streamed seq so DO tail continues cleanly
               }
             }
             while (true) {
@@ -694,10 +772,8 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
       if (snap) return jsonResponse({ room, build: snap }, 200, { 'Cache-Control': 'no-store' });
       const r2Obj = await env.CORPUS_R2.get(`archive/builds/${room}/${runId}.json`);
       if (r2Obj) {
-        return new Response(r2Obj.body, {
-          status: 200,
-          headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300', ...SECURITY_HEADERS },
-        });
+        const build = await r2Obj.json();
+        return jsonResponse({ room, build }, 200, { 'Cache-Control': 'public, max-age=300' });
       }
       return jsonResponse({ error: 'build_run_not_found' }, 404);
     }
@@ -1173,16 +1249,49 @@ async function handleLiveIngest(
     }
     if (shouldPersistBuild) {
       const crc = crc32HexWasm(snapJson);
+      const permSnapJson = JSON.stringify({ ...snap, recent_runs: [] });
+      const permCrc = crc32HexWasm(permSnapJson);
       tasks.push(
         env.CORPUS_R2.put(r2LatestKey, snapJson, {
           httpMetadata: { contentType: 'application/json; charset=utf-8' },
           customMetadata: { crc32: crc },
         }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_latest_err', error: String(err) }))),
-        env.CORPUS_R2.put(r2PermKey, snapJson, {
+        env.CORPUS_R2.put(r2PermKey, permSnapJson, {
           httpMetadata: { contentType: 'application/json; charset=utf-8' },
-          customMetadata: { crc32: crc },
+          customMetadata: { crc32: permCrc },
         }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_perm_err', error: String(err) })))
       );
+      if (room === 'main') {
+        const headerNow = Date.now();
+        const activeRunsOnly = Array.isArray(snap.recent_runs)
+          ? snap.recent_runs
+              .filter((r) => r && r.status === 'running' && headerNow - r.updated_at < 5 * 60 * 1000)
+              .slice(0, 5)
+          : [];
+        const headerJson = JSON.stringify({
+          run_id: snap.run_id,
+          status: snap.status,
+          target: snap.target,
+          started_at: snap.started_at,
+          updated_at: snap.updated_at,
+          finished_at: snap.finished_at,
+          host: snap.host,
+          summary: snap.summary,
+          sample_count: Array.isArray(snap.samples) ? snap.samples.length : 0,
+          module_count: Array.isArray(snap.modules) ? snap.modules.length : 0,
+          total_runs: Array.isArray(snap.recent_runs) ? snap.recent_runs.length : 0,
+          recent_runs: activeRunsOnly,
+        });
+        const headerCrc = crc32HexWasm(headerJson);
+        tasks.push(
+          env.CORPUS_R2.put('builds/header-latest.json', headerJson, {
+            httpMetadata: { contentType: 'application/json; charset=utf-8' },
+            customMetadata: { crc32: headerCrc },
+          }).catch((err) =>
+            console.error(JSON.stringify({ event: 'r2_build_header_latest_err', error: String(err) }))
+          )
+        );
+      }
     }
   } else if (res.build_delta && room === 'main') {
     tasks.push(
