@@ -5,7 +5,7 @@
   "proofs": [
     {
       "key": "grid_exists_flip",
-      "tier": "PhysProof · Tier 1 (<1s)",
+      "tier": "PhysProof \u00b7 Tier 1 (<1s)",
       "module": "PhysProof.Targets.GridIsoperimetry.Core",
       "decl": "PhysProof.GridAreaLaw.exists_flip",
       "summary": "Discrete intermediate-value theorem on open grids underlying area-law boundary entropy bounds.",
@@ -15,7 +15,7 @@
     },
     {
       "key": "it_from_bit_gap",
-      "tier": "PhysProof · Tier 2",
+      "tier": "PhysProof \u00b7 Tier 2",
       "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
       "decl": "PhysProof.gapDetectorDirect_eq_hasGap",
       "summary": "Wheeler It-from-Bit gap detector soundness & equivalence theorem.",
@@ -25,7 +25,7 @@
     },
     {
       "key": "digital_bootstrap",
-      "tier": "PhysProof · Tier 2",
+      "tier": "PhysProof \u00b7 Tier 2",
       "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
       "decl": "PhysProof.kernel_simulable_by_bf",
       "summary": "Digital Physics Bootstrap: kernel dynamics simulated cleanly by a minimal BF automaton.",
@@ -35,7 +35,7 @@
     },
     {
       "key": "leanos_stage3_sv39_opt",
-      "tier": "PhysProof OS · Stage 3",
+      "tier": "PhysProof OS \u00b7 Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_superopt_boots_ok",
       "summary": "193-insn superopt Stage-3 RV64GC ROM: live 3-level Sv39 (23 walks, ASID 1->2), 7-entry locked PMP, RV64M F_{2^61-1} Wegman-Carter IPC MAC + 1-bit tamper reject + Page Fault (mcause=13) + Vault PMP trap (mcause=5) -> IPC_MAC_REJ_MMU_OK.",
@@ -45,7 +45,7 @@
     },
     {
       "key": "leanos_stage3_vault_pmp",
-      "tier": "PhysProof OS · Stage 3",
+      "tier": "PhysProof OS \u00b7 Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_booted_pmp_blocks_adversarial_vault_pte",
       "summary": "Stage-3 Defense-in-Depth: even with a live adversarial Domain-B Sv39 PTE mapping VA 0x1000 -> PA 0x8000_1000, hardware-locked PMP1 blocks Vault exfiltration (mcause=5) while cross-domain VA 0x3000 traps Sv39 (mcause=13).",
@@ -55,7 +55,7 @@
     },
     {
       "key": "leanos_p61_rv64_mac",
-      "tier": "PhysProof OS · Stage 3 Crypto",
+      "tier": "PhysProof OS \u00b7 Stage 3 Crypto",
       "module": "PhysProofOS.P61Rv64Mac",
       "decl": "PhysProofOS.P61Rv64Mac.wcMac61Routine_universal_unique_key",
       "summary": "Constant-time branchless RV64M F_{2^61-1} Wegman-Carter MAC (21 insns / 84 B): exact 1/(2^61-1) forgery bound & unconditional 1-bit tamper rejection lifted directly onto bare-metal RV64GC machine words.",
@@ -65,7 +65,7 @@
     },
     {
       "key": "leanos_rustc_validation",
-      "tier": "PhysProof OS · Compiler TCB",
+      "tier": "PhysProof OS \u00b7 Compiler TCB",
       "module": "PhysProofOS.RustcValidation",
       "decl": "PhysProofOS.RustcValidation.rustc_stage1_contract_end_to_end",
       "summary": "Closing the TCB: 10/10 real rustc 1.100.0 (riscv64gc-unknown-none-elf) compiled firmware functions (90 insns / 360 B, 0 relocs) universally translation-validated in Lean 4.",
@@ -74,8 +74,38 @@
       "raw_bytes": 17651862
     },
     {
+      "key": "leanos_rustc_crypto",
+      "tier": "PhysProof OS \u00b7 Compiler TCB",
+      "module": "PhysProofOS.RustcCryptoValidation",
+      "decl": "PhysProofOS.RustcCryptoValidation.rustc_crypto_bundle_valid",
+      "summary": "Closing the Crypto Compiler TCB: live rustc 1.100.0 RV64GC rv64_vault_otp_seal_byte (2 insns) + rv64_wc_mac_block (48 insns, 0 branches/div/mem) universally translation-validated against PhysProofISA.ItsCrypto.",
+      "url": "/proof-leanos_rustc_crypto.ndjson.gz",
+      "gz_bytes": 3008644,
+      "raw_bytes": 19764730
+    },
+    {
+      "key": "leanos_const_time",
+      "tier": "PhysProof OS \u00b7 Constant-Time",
+      "module": "PhysProofOS.ConstTime",
+      "decl": "PhysProofOS.ConstTime.checkBlockCt_trace_sound",
+      "summary": "Architectural constant-time taint verifier over PhysProofISA.Stage3Isa: secret-independent control flow, memory addresses, div/rem operands, and indirect jumps across straight-line and public-bound loops.",
+      "url": "/proof-leanos_const_time.ndjson.gz",
+      "gz_bytes": 2777159,
+      "raw_bytes": 18270007
+    },
+    {
+      "key": "leanos_superopt_equiv",
+      "tier": "PhysProof OS \u00b7 Superopt & CT",
+      "module": "PhysProofOS.SuperoptEquiv",
+      "decl": "PhysProofOS.SuperoptEquiv.superopt_ct_headline_bundle",
+      "summary": "Universal RV64GC superopt & CT bundle: 12->6 branchless Sv39 PTE leaf (-50% size, CT upgrade over rustc 1.100.0), CT certification of OTP/wc_mac_block/Horner loop, and 4/4 kernel-rejected mutants.",
+      "url": "/proof-leanos_superopt_equiv.ndjson.gz",
+      "gz_bytes": 3808965,
+      "raw_bytes": 25091216
+    },
+    {
       "key": "leanos_microkernel_opt",
-      "tier": "PhysProof OS · Stage 2",
+      "tier": "PhysProof OS \u00b7 Stage 2",
       "module": "PhysProofOS.Microkernel",
       "decl": "PhysProofOS.Microkernel.microkernel_superopt_boots_ok",
       "summary": "72-insn superopt RV64GC ECALL microkernel ROM: SYS_OTP_SEAL + zeroize + 3x SYS_UART_PUTC + 5/5 scrubs + Vault trap -> SYS_OK.",
@@ -85,7 +115,7 @@
     },
     {
       "key": "leanos_roundtrip_ni",
-      "tier": "PhysProof OS · Stage 2",
+      "tier": "PhysProof OS \u00b7 Stage 2",
       "module": "PhysProofOS.Microkernel",
       "decl": "PhysProofOS.Microkernel.roundtrip_ecall_noninterference",
       "summary": "P=NP-invariant round-trip U -> ecall -> M -> mret -> U information-theoretic noninterference over arbitrary U-mode programs.",
@@ -95,7 +125,7 @@
     },
     {
       "key": "leanos_sv39_pmp",
-      "tier": "PhysProof OS · Stage 2B",
+      "tier": "PhysProof OS \u00b7 Stage 2B",
       "module": "PhysProofOS.SecurityProof",
       "decl": "PhysProofOS.SecurityProof.sv39_vault_unmapped_pmp_layered",
       "summary": "Defense-in-depth: hardware-locked PMP blocks Secret Vault & M-ROM even under arbitrary adversarial S-mode Sv39 page tables.",
@@ -105,7 +135,7 @@
     },
     {
       "key": "leanos_wc_poly_bound",
-      "tier": "PhysProof ISA · ITS Crypto",
+      "tier": "PhysProof ISA \u00b7 ITS Crypto",
       "module": "PhysProofISA.ItsCrypto",
       "decl": "PhysProofISA.ItsCrypto.wcPolyMac61_forgery_keys_le",
       "summary": "Multi-block Wegman-Carter polynomial MAC forgery bound over prime field F_{2^61-1} (<= d/(2^61-1) unconditionally).",
@@ -115,7 +145,7 @@
     },
     {
       "key": "leanos_p61_prime",
-      "tier": "PhysProof ISA · ITS Crypto",
+      "tier": "PhysProof ISA \u00b7 ITS Crypto",
       "module": "PhysProofISA.ItsCrypto",
       "decl": "PhysProofISA.ItsCrypto.p61_prime",
       "summary": "Self-contained zero-Mathlib kernel Pocklington primality certificate for Mersenne prime P61 = 2^61 - 1.",
@@ -125,7 +155,7 @@
     },
     {
       "key": "leanos_wc_mac61",
-      "tier": "PhysProof ISA · ITS Crypto",
+      "tier": "PhysProof ISA \u00b7 ITS Crypto",
       "module": "PhysProofISA.ItsCrypto",
       "decl": "PhysProofISA.ItsCrypto.wcMac61_universal_unique_key",
       "summary": "Wegman-Carter strongly universal_2 unique-key theorem over F_{2^61-1} (exact 1/(2^61-1) forgery bound).",
@@ -135,7 +165,7 @@
     },
     {
       "key": "leanos_noninterference",
-      "tier": "PhysProof OS · Stage 1",
+      "tier": "PhysProof OS \u00b7 Stage 1",
       "module": "PhysProofOS.SecurityProof",
       "decl": "PhysProofOS.SecurityProof.umode_secret_noninterference",
       "summary": "P=NP & P=BQP invariant hardware-enforced noninterference across arbitrary U-mode programs and step counts.",
@@ -145,7 +175,7 @@
     },
     {
       "key": "leanos_isolation_opt",
-      "tier": "PhysProof OS · Stage 1",
+      "tier": "PhysProof OS \u00b7 Stage 1",
       "module": "PhysProofOS.BootProof",
       "decl": "PhysProofOS.BootProof.isolation_superopt_traps_and_boots_ok",
       "summary": "44-insn superopt Stage-1 locked-PMP ROM (-24.1% size, -23.7% cyc) trapping U-mode vault exfiltration -> PMP_OK.",
@@ -155,7 +185,7 @@
     },
     {
       "key": "soc_vault_gate",
-      "tier": "PhysProof-SoC · RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
       "module": "PhysProofSoC.RtlIr",
       "decl": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
       "summary": "Hardware Vault Gate AST: CE, WE, rdata_bus, and zeroize strobe are identically 0 in non-M mode.",
@@ -165,7 +195,7 @@
     },
     {
       "key": "soc_pmp_lock",
-      "tier": "PhysProof-SoC · RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
       "module": "PhysProofSoC.RtlIr",
       "decl": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
       "summary": "Hardware PMP L=1 lock byte AST unconditionally retains configuration until hardware reset.",
@@ -175,7 +205,7 @@
     },
     {
       "key": "soc_mac61_eq",
-      "tier": "PhysProof-SoC · RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
       "module": "PhysProofSoC.Mac61Tile",
       "decl": "PhysProofSoC.Mac61Tile.hwMac61_eq_wcMac61",
       "summary": "Constant-time hardware Mersenne-61 MAC datapath equals PhysProofISA.ItsCrypto.wcMac61 over F_{2^61-1}.",
@@ -185,7 +215,7 @@
     },
     {
       "key": "soc_landauer_zeroize",
-      "tier": "PhysProof-SoC · RTL v0.1",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.1",
       "module": "PhysProofSoC.LandauerTile",
       "decl": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
       "summary": "1-cycle hardware Vault zeroize erases exactly popcount(secret) bits (exact Landauer erasure witness).",
@@ -195,7 +225,7 @@
     },
     {
       "key": "soc_cycle_ni",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
       "summary": "Cycle-accurate wire-level noninterference under live 3-level Sv39 + 8-entry PMP + custom-0: U-mode binaries leak 0 bits of the 4 KB Secret Vault across all cycles, UART, mmuWalks, and Landauer CSRs.",
@@ -205,7 +235,7 @@
     },
     {
       "key": "soc_inst_refines",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepSecure",
       "summary": "Backward-compatible 4-phase synchronous Stage-3 RTL FSM refines Stage-1/2 PhysProofISA.Rv64.stepSecure identically when satp=Bare and PMP4..7 are off.",
@@ -215,7 +245,7 @@
     },
     {
       "key": "soc_custom0_dec",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RtlIr",
       "decl": "PhysProofSoC.RtlIr.ir_custom0_zeroize_traps_non_mmode",
       "summary": "Verified custom-0 (0x0B) hardware decoder AST (pp_custom0_dec): pp.zeroize strobe is identically 0 and traps mcause=2 in U-mode and S-mode.",
@@ -225,7 +255,7 @@
     },
     {
       "key": "soc_stage3_refines",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_inst_refines_stepStage3",
       "summary": "4-phase synchronous RTL FSM (fetch->decode->exec->wb) refines PhysProofISA.Stage3Isa.stepStage3 (RV64IMW + Zicsr + S-mode/Sv39 + 8-entry PMP) identically.",
@@ -235,7 +265,7 @@
     },
     {
       "key": "soc_sv39_vault_sep",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_sv39_separates_page_fault_from_vault_pmp_fault",
       "summary": "Live 3-level Sv39 PTW separates unmapped Page Faults (mcause=13) from physical Vault PMP1 Access Fault (mcause=5, vault_ce=0, vault_rdata_bus=0 across all 4 cycles) over any pmp6-resident page table.",
@@ -245,7 +275,7 @@
     },
     {
       "key": "soc_custom0_mac61",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_custom0_mac61_eq_wcMac61",
       "summary": "Verified custom-0 pp.mac61 instruction executes constant-time F_{2^61-1} Wegman-Carter MAC identically to PhysProofISA.ItsCrypto.wcMac61 in 1 instruction.",
@@ -255,13 +285,23 @@
     },
     {
       "key": "soc_custom0_zeroize_trap",
-      "tier": "PhysProof-SoC · RTL v0.2",
+      "tier": "PhysProof-SoC \u00b7 RTL v0.2",
       "module": "PhysProofSoC.RefinementProof",
       "decl": "PhysProofSoC.RefinementProof.rtl_custom0_zeroize_traps_non_mmode",
       "summary": "Verified custom-0 pp.zeroize instruction unconditionally traps Illegal Instruction (mcause=2) with vault_zeroize_en=0 and unchanged Vault memory in U/S-mode.",
       "url": "/proof-soc_custom0_zeroize_trap.ndjson.gz",
       "gz_bytes": 2007993,
       "raw_bytes": 12915148
+    },
+    {
+      "key": "system_custom0_lowering",
+      "tier": "PhysProof System \u00b7 Integration",
+      "module": "PhysProofSystem.Custom0Lowering",
+      "decl": "PhysProofSystem.Custom0Lowering.custom0_mac61_lowers_rustc_wc_mac_block",
+      "summary": "Cross-layer custom-0 lowering theorem: 1-instruction silicon pp.mac61 (4 B) universally refines 48-instruction rustc 1.100.0 RV64GC rv64_wc_mac_block (192 B, 48x compression) over F_{2^61-1}.",
+      "url": "/proof-system_custom0_lowering.ndjson.gz",
+      "gz_bytes": 3347221,
+      "raw_bytes": 21861689
     }
   ]
 }
