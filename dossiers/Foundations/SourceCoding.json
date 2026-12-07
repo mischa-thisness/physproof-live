@@ -146,9 +146,9 @@
   "bridge": {
     "tier": "B1",
     "status": "candidate",
-    "target_layer": "os",
-    "target_symbol": "LeanOS.ItsCrypto.otpXorList_unique_key",
-    "rationale": "Graded B1 (specification/converse only, NOT B2a) because shannonCode uses noncomputable Real.logb. Its Kraft/entropy lower bound serves as a mathematical converse proving LeanOS.ItsCrypto one-time-pad key material cannot be losslessly compressed below full entropy (|key| ≥ |msg| bits for uniform messages).",
+    "target_layer": "isa",
+    "target_symbol": "PhysProofISA.ItsCrypto.otpXorList_unique_key",
+    "rationale": "Graded B1 (specification/converse only, NOT B2a) because shannonCode uses noncomputable Real.logb. Its Kraft/entropy lower bound serves as a mathematical converse proving PhysProofISA.ItsCrypto one-time-pad key material cannot be losslessly compressed below full entropy (|key| ≥ |msg| bits for uniform messages).",
     "lean_sketch": "theorem otp_key_min_expected_length (p : FinDist (BitVec n)) (hUnif : ∀ x, p.prob x = 1 / 2^n)\n    (len : BitVec n → ℕ) (hKraft : kraftAdmissible len) :\n    (n : ℝ) ≤ ∑ x, p.prob x * (len x : ℝ) := by\n  have := source_coding_theorem p len hKraft; ..."
   },
   "open_next_step": "Add a computable integer dyadic-approximation Huffman/rANS encoder (unlocking B2a) and repair InformationTheoryBenchmarksTest.lean:22 CITATION DEFECT."

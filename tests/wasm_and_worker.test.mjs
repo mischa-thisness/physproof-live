@@ -2228,12 +2228,30 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.ok(appSrc.includes('ensureDossierShardLoaded') && appSrc.includes('ZONE 1 · KERNEL TRUTH') && appSrc.includes('ZONE 2 · EMPIRICAL & METROLOGY') && appSrc.includes('ZONE 3 · PRIOR WORK & BRIDGE'));
   assert.ok(cssSrc.includes('.md-zone-kernel') && cssSrc.includes('.md-zone-empirical') && cssSrc.includes('.md-zone-research'));
 
-  // 4. Phase 1 physproof-system 3-repo alignment & CI Gate 9 integration
+  // 4. Phase 1 & Wave 2 physproof-system 3-repo diamond alignment & CI Gate 9 integration
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
   const rvUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'riscv_ui.js'), 'utf8');
+  const kUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'kernel_ui.js'), 'utf8');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
+  const proofsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
   assert.ok(htmlSrc.includes('mischa-thisness/physproof-system'), 'index.html must link to mischa-thisness/physproof-system');
-  assert.ok(rvUiSrc.includes('mischa-thisness/physproof-system/blob/main/os/'), 'riscv_ui.js theorem source links must point to physproof-system/os/');
+  assert.ok(
+    rvUiSrc.includes('mischa-thisness/physproof-system/blob/main/${pkgDir}/${modPath}.lean') &&
+      rvUiSrc.includes("th.module.startsWith('PhysProofISA.')") &&
+      rvUiSrc.includes("th.module.startsWith('PhysProofOS.Firmware')"),
+    'riscv_ui.js theorem source links must route across physproof-system diamond packages (isa/, os/, os-aeneas/, silicon/, integration/)'
+  );
+  assert.ok(
+    kUiSrc.includes("mod.startsWith('PhysProofISA.')") &&
+      kUiSrc.includes("mod.startsWith('PhysProofOS.')") &&
+      kUiSrc.includes("mod.startsWith('PhysProofSystem.')"),
+    'kernel_ui.js proofDomain must classify Wave 2 PhysProofISA/OS/System modules'
+  );
+  assert.equal(
+    proofsJson.proofs.filter((p) => String(p.module || '').startsWith('LeanOS.') || String(p.decl || '').startsWith('LeanOS.')).length,
+    0,
+    'proofs.json must use Wave 2 PhysProofISA/PhysProofOS namespaces (zero legacy LeanOS.* declarations)'
+  );
   assert.ok(llmsSrc.includes('mischa-thisness/physproof-system'), 'llms.txt must document 3-repo physproof-system stack');
   assert.ok(ciSrc.includes('repository: mischa-thisness/physproof-system') && ciSrc.includes('--system-dir _physproof_system_src'), 'sync-corpus CI must check out physproof-system for Gate 9');
 });

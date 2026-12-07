@@ -337,7 +337,7 @@ function hasProfiledColabData() {
   return false;
 }
 
-const BUILT_DUR_RE = /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|LeanOS|PhysProofSoC)(?:\.[A-Za-z0-9_.'-]+)*)\s+\(([\d.]+)(ms|s)\)/;
+const BUILT_DUR_RE = /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Za-z0-9_.'-]+)*)\s+\(([\d.]+)(ms|s)\)/;
 function recordBuiltDurationFromEvent(ev) {
   if (!ev || typeof ev.text !== 'string') return false;
   const m = BUILT_DUR_RE.exec(ev.text);
@@ -2728,12 +2728,12 @@ function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = 
     const mod = document.createElement('span');
     mod.className = 'ev-mod';
     mod.textContent = ev.module;
-    if (room === 'soc' || ev.module.startsWith('PhysProofSoC.') || ev.module.startsWith('rtl/') || ev.module.startsWith('crates/soc-wasm')) {
+    if (room === 'soc' || ev.module.startsWith('PhysProofSoC.') || ev.module.startsWith('PhysProofSystem.') || ev.module.startsWith('rtl/') || ev.module.startsWith('crates/soc-wasm')) {
       mod.title = 'Open PhysProof-SoC Silicon Observatory (#soc)';
       mod.addEventListener('click', () => {
         switchView('soc');
       });
-    } else if (room === 'lean-os' || ev.module.startsWith('LeanOS.') || ev.module.startsWith('PhysProofISA.') || ev.module.startsWith('firmware/')) {
+    } else if (room === 'lean-os' || ev.module.startsWith('PhysProofOS.') || ev.module.startsWith('PhysProofISA.') || ev.module.startsWith('LeanOS.') || ev.module.startsWith('firmware/')) {
       mod.title = 'Open Lean OS Firmware & Stage-3 Microkernel (#os)';
       mod.addEventListener('click', () => {
         switchView('riscv');

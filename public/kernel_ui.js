@@ -44,8 +44,8 @@ export function fmtMs(ms) {
 function proofDomain(item) {
   const mod = String(item?.module || '');
   const key = String(item?.key || '');
-  if (mod.startsWith('PhysProofSoC.') || key.startsWith('soc_')) return 'soc';
-  if (mod.startsWith('LeanOS.') || key.startsWith('leanos_')) return 'leanos';
+  if (mod.startsWith('PhysProofSoC.') || mod.startsWith('PhysProofSystem.') || key.startsWith('soc_')) return 'soc';
+  if (mod.startsWith('PhysProofISA.') || mod.startsWith('PhysProofOS.') || mod.startsWith('LeanOS.') || key.startsWith('leanos_')) return 'leanos';
   return 'physproof';
 }
 

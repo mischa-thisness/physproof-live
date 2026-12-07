@@ -40,8 +40,8 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.13.7';
-const ROOT_CACHE_PATH = '/__edge_root_v16';
+const ASSET_REV = '0.13.8';
+const ROOT_CACHE_PATH = '/__edge_root_v17';
 
 const EARLY_HINTS_LINK = [
   `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,
@@ -1515,9 +1515,9 @@ async function handleSyncUpload(
           .ingest({
             session_id: 'lean-os-sync',
             active: true,
-            active_module: 'LeanOS.BootProof',
+            active_module: 'PhysProofOS.BootProof',
             model: 'Lean 4 + QEMU',
-            events: [{ kind: 'lean', module: 'LeanOS.BootProof', text: summary }],
+            events: [{ kind: 'lean', module: 'PhysProofOS.BootProof', text: summary }],
           })
           .catch((err) => console.error(JSON.stringify({ event: 'lean_os_sync_notify_err', error: String(err) }))),
       ])

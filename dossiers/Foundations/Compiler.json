@@ -78,8 +78,8 @@
     "tier": "B2a",
     "status": "candidate",
     "target_layer": "os",
-    "target_symbol": "LeanOS.RustcValidation.rv64_stage1_pmpcfg0_words",
-    "rationale": "Funnel A #11 (17/17 = 100% kernel-computable, empty axiom closure []): the modular zero-axiom lowering combinator pattern (compileDispatchPrefix, compileInstruction, compile) is directly transferable to verified deterministic RISC-V machine-word emitters in LeanOS.RustcValidation.",
+    "target_symbol": "PhysProofOS.RustcValidation.rv64_stage1_pmpcfg0_words",
+    "rationale": "Funnel A #11 (17/17 = 100% kernel-computable, empty axiom closure []): the modular zero-axiom lowering combinator pattern (compileDispatchPrefix, compileInstruction, compile) is directly transferable to verified deterministic RISC-V machine-word emitters in PhysProofOS.RustcValidation.",
     "lean_sketch": "def compilePolicyToRv64 (policy : List PmpRegion) : List (BitVec 32) :=\n  policy.flatMap compilePmpRegionWords\n-- zero-axiom executable lowering matching rv64_stage1_pmpcfg0_words"
   },
   "open_next_step": "Prove total length and tape-footprint upper bounds directly on Compiler.compile so downstream Kolmogorov-complexity bounds avoid re-expanding macro primitives."

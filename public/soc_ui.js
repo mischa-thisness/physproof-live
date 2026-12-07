@@ -379,7 +379,7 @@ function buildChainNodes(manifest) {
     const it = items[i];
     const y = 0.07 + gap + i * (rowH + gap);
     const pShort = (it.physproof_module || 'PhysProof').split('.').slice(-2).join('.');
-    const loShort = it.leanos_module || 'LeanOS.Rv64Isa';
+    const loShort = it.leanos_module || 'PhysProofISA.Rv64Isa';
     const thmShort = (it.theorem || '').split('.').slice(-1)[0] || it.theorem;
     const blk = BLOCK_DEFS.find((b) => b.id === it.block);
 
@@ -408,7 +408,7 @@ function buildChainNodes(manifest) {
         id: id1,
         col: 1,
         short: loShort,
-        sub: 'LeanOS Golden Spec',
+        sub: 'PhysProofISA / OS Spec',
         title: loShort,
         x: 0.27, y, w: 0.18, h: rowH,
         tier: 'lean_kernel_proved',
@@ -1637,7 +1637,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
       const prop = document.createElement('div');
       prop.className = 'rv-thm-prop';
-      prop.textContent = `Grounds ${item.block} <- ${item.leanos_module || 'LeanOS'} <- ${item.physproof_module || 'PhysProof'}`;
+      prop.textContent = `Grounds ${item.block} <- ${item.leanos_module || 'PhysProofISA'} <- ${item.physproof_module || 'PhysProof'}`;
       row.append(top, prop);
       frag.appendChild(row);
     }
@@ -2240,7 +2240,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     } else if (viewMode === 'chain') {
       const colHeaders = [
         [0.025, '01 · PHYSPROOF THEORY'],
-        [0.27, '02 · LEANOS ISA SPEC'],
+        [0.27, '02 · ISA / OS SPEC'],
         [0.485, '03 · LEAN 4.36 KERNEL PROOFS'],
         [0.77, '04 · VERILOG + ECP5 SILICON'],
       ];

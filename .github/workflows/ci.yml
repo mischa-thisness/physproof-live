@@ -177,13 +177,13 @@ jobs:
 
           const syncToken = process.env.SYNC_TOKEN;
           const syncUrl = process.env.SYNC_URL;
-          const tag = process.env.LEAN_OS_TAG || 'v0.3.0';
+          const tag = process.env.LEAN_OS_TAG || 'v0.6.0';
           if (!syncToken || !syncUrl) throw new Error('SYNC_TOKEN / SYNC_URL not configured');
 
           const manifestText = fs.readFileSync('public/data/proofs.json', 'utf8');
           const manifest = JSON.parse(manifestText);
-          const leanOsProofs = manifest.proofs.filter((p) => p.key.startsWith('leanos_'));
-          if (leanOsProofs.length === 0) throw new Error('No leanos_* proofs in public/data/proofs.json');
+          const systemProofs = manifest.proofs.filter((p) => p.key.startsWith('leanos_') || p.key.startsWith('soc_'));
+          if (systemProofs.length === 0) throw new Error('No leanos_*/soc_* proofs in public/data/proofs.json');
 
           const wasmBytes = fs.readFileSync('public/kernel.wasm');
           const { instance } = await WebAssembly.instantiate(wasmBytes, {
@@ -193,9 +193,9 @@ jobs:
           const enc = new TextEncoder();
           const dec = new TextDecoder();
 
-          for (const p of leanOsProofs) {
+          for (const p of systemProofs) {
             const fname = `${p.key}.ndjson.gz`;
-            const url = `https://github.com/mischa-thisness/lean-os/releases/download/${tag}/${fname}`;
+            const url = `https://github.com/mischa-thisness/physproof-system/releases/download/${tag}/${fname}`;
             console.log(`Downloading ${url}...`);
             execFileSync('curl', ['-fsSL', '-o', fname, url], { stdio: 'inherit' });
             const gz = fs.readFileSync(fname);

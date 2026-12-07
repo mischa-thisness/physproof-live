@@ -82,10 +82,10 @@
   "bridge": {
     "tier": "B2a",
     "status": "candidate",
-    "target_layer": "os",
-    "target_symbol": "LeanOS.Rv64.runSecure",
-    "rationale": "The compositional multi-step simulation architecture (bfMultiStep_trans, singleStepSimulation, multiStepSimulation, dispatchPrefix_matching) transfers cleanly as a reusable small-step compiler-refinement template for bounded bytecode-to-RV64 instruction lowering in LeanOS.Rv64.runSecure and LeanOS.Microkernel.runMicrokernel.",
+    "target_layer": "isa",
+    "target_symbol": "PhysProofISA.Rv64.runSecure",
+    "rationale": "The compositional multi-step simulation architecture (bfMultiStep_trans, singleStepSimulation, multiStepSimulation, dispatchPrefix_matching) transfers cleanly as a reusable small-step compiler-refinement template for bounded bytecode-to-RV64 instruction lowering in PhysProofISA.Rv64.runSecure and PhysProofOS.Microkernel.runMicrokernel.",
     "lean_sketch": "theorem rm_to_rv64_bounded_refinement (rm : RegisterMachine) (st0 stN : RMState n)\n    (hBound : rm.instructions.length ≤ 256) (hRun : RMMultiStep k rm st0 stN) :\n    ∃ m, Rv64MultiStep m (compileToRv64 rm) (encRv64 st0) (encRv64 stN) := by\n  induction hRun with | refl => exact ⟨0, .refl _⟩ | step _ _ ih => ..."
   },
-  "open_next_step": "Generalize the 256-instruction / UInt8 register cap via multi-byte cells or extract the small-step simulation functor directly to LeanOS.Rv64 bytecode lowering."
+  "open_next_step": "Generalize the 256-instruction / UInt8 register cap via multi-byte cells or extract the small-step simulation functor directly to PhysProofISA.Rv64 bytecode lowering."
 }

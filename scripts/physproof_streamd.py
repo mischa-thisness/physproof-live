@@ -43,8 +43,8 @@ SCRUB_RULES: list[tuple[re.Pattern[str], str]] = [
 
 LEAN_MODULE_RE = re.compile(r"\b(PhysProof(?:\.[A-Za-z0-9_]+)+)\b")
 LEAN_PATH_RE = re.compile(r"PhysProof[/\\]([A-Za-z0-9_/\\]+)\.lean")
-LEAN_OS_MODULE_RE = re.compile(r"\b(LeanOS(?:\.[A-Za-z0-9_]+)+)\b")
-LEAN_OS_PATH_RE = re.compile(r"LeanOS[/\\]([A-Za-z0-9_/\\]+)\.lean")
+LEAN_OS_MODULE_RE = re.compile(r"\b((?:PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Za-z0-9_]+)+)\b")
+LEAN_OS_PATH_RE = re.compile(r"(PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|LeanOS)[/\\]([A-Za-z0-9_/\\]+)\.lean")
 LEAN_OS_RUST_RE = re.compile(r"\b(firmware[/\\]src[/\\][A-Za-z0-9_./-]+\.rs)\b")
 
 
@@ -92,7 +92,7 @@ def detect_module(text: str) -> str:
         return m3.group(1)
     m4 = LEAN_OS_PATH_RE.search(text)
     if m4:
-        return "LeanOS." + m4.group(1).replace("\\", ".").replace("/", ".")
+        return m4.group(1) + "." + m4.group(2).replace("\\", ".").replace("/", ".")
     m5 = LEAN_OS_RUST_RE.search(text)
     if m5:
         return m5.group(1).replace("\\", "/")

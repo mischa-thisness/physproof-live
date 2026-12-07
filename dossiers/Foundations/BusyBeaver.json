@@ -138,8 +138,8 @@
     "status": "candidate",
     "target_layer": "os|silicon",
     "target_symbol": "PhysProofSoC.SocCore.rtlRunUmode",
-    "rationale": "The finite-state pigeonhole theorem finite_state_orbit_revisits (with tight witness two_bit_counter_tight) directly supplies a generic watchdog-cycle upper bound for deterministic finite-state RTL/RV64 U-mode step loops in PhysProofSoC.SocCore.rtlRunUmode and LeanOS.Microkernel.runMicrokernel without requiring unbounded Busy Beaver fuel.",
+    "rationale": "The finite-state pigeonhole theorem finite_state_orbit_revisits (with tight witness two_bit_counter_tight) directly supplies a generic watchdog-cycle upper bound for deterministic finite-state RTL/RV64 U-mode step loops in PhysProofSoC.SocCore.rtlRunUmode and PhysProofOS.Microkernel.runMicrokernel without requiring unbounded Busy Beaver fuel.",
     "lean_sketch": "theorem soc_umode_orbit_revisits_or_traps (s0 : RtlState) (hFin : Fintype.card ReachableUmodeState ≤ K) :\n    ∃ t₁ t₂, t₁ < t₂ ∧ t₂ ≤ K ∧ (rtlRunUmode s0 t₁ = rtlRunUmode s0 t₂ ∨ (rtlRunUmode s0 t₂).privMode = 3) :=\n  PhysProof.BusyBeaver.finite_state_orbit_revisits ..."
   },
-  "open_next_step": "Instantiate finite_state_orbit_revisits on a bounded RV64 U-mode watchdog counter in lean-os / physproof-soc to verify deterministic non-hanging liveness budgets."
+  "open_next_step": "Instantiate finite_state_orbit_revisits on a bounded RV64 U-mode watchdog counter in physproof-system (PhysProofOS / PhysProofSoC) to verify deterministic non-hanging liveness budgets."
 }

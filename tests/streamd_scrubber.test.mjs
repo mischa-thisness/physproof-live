@@ -33,7 +33,11 @@ assert len(evs) == 1
 assert evs[0]["kind"] == "thinking"
 assert evs[0]["module"] == "PhysProof.Physics.Classical.Hamiltonian"
 
-# Lean OS module/file detection and multi-room URL routing
+# PhysProof System (Wave 2 diamond + legacy LeanOS) module/file detection and multi-room URL routing
+assert s.detect_module("Proving PhysProofOS.BootProof.superopt_equiv_baseline") == "PhysProofOS.BootProof.superopt_equiv_baseline"
+assert s.detect_module("Checking PhysProofISA/Rv64Isa.lean") == "PhysProofISA.Rv64Isa"
+assert s.detect_module("Building PhysProofSoC/RefinementProof.lean") == "PhysProofSoC.RefinementProof"
+assert s.detect_module("Checking PhysProofSystem/BootVerification.lean") == "PhysProofSystem.BootVerification"
 assert s.detect_module("Proving LeanOS.BootProof.superopt_equiv_baseline") == "LeanOS.BootProof.superopt_equiv_baseline"
 assert s.detect_module("Checking LeanOS/Rv64Isa.lean") == "LeanOS.Rv64Isa"
 assert s.detect_module("Updated firmware/src/lib.rs PMP mask") == "firmware/src/lib.rs"

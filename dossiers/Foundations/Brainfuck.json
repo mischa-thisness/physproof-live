@@ -78,9 +78,9 @@
     "tier": "B2a",
     "status": "candidate",
     "target_layer": "os",
-    "target_symbol": "LeanOS.BootProof.bootBaselineRom",
-    "rationale": "Funnel A #4 (35/38 kernel-computable, blast 108): the deterministic small-step relation (bfStep_deterministic) and verified total parser round-trip (parse_instrListToString) directly mirror deterministic instruction-decode and ROM-image round-trip invariants needed for verified bytecode/ROM loaders in LeanOS.BootProof.",
+    "target_symbol": "PhysProofOS.BootProof.bootBaselineRom",
+    "rationale": "Funnel A #4 (35/38 kernel-computable, blast 108): the deterministic small-step relation (bfStep_deterministic) and verified total parser round-trip (parse_instrListToString) directly mirror deterministic instruction-decode and ROM-image round-trip invariants needed for verified bytecode/ROM loaders in PhysProofOS.BootProof.",
     "lean_sketch": "theorem rom_decode_roundtrip (words : List (BitVec 32)) (hWf : Rv64ImageWf words) :\n    parseRv64Image (encodeRv64Image words) = some words := by\n  -- mirrors parse_instrListToString structural induction over instruction streams\n  sorry"
   },
-  "open_next_step": "Add explicit negative-control counterexamples for malformed bracket strings in bfParse and reuse the deterministic step-relation pattern for verified ROM decoding in LeanOS."
+  "open_next_step": "Add explicit negative-control counterexamples for malformed bracket strings in bfParse and reuse the deterministic step-relation pattern for verified ROM decoding in PhysProofOS."
 }

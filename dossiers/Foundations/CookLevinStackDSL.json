@@ -82,8 +82,8 @@
     "tier": "B1",
     "status": "candidate",
     "target_layer": "os",
-    "target_symbol": "LeanOS.FirmwareRefinement.rust_stage1_pmpcfg0_eq_spec",
-    "rationale": "Funnel A #22 (25/28 computable): the label-mapped compositional trace refinement theorem (Exec.trace) exemplifies the abstract structured-DSL-to-flat-machine lowering pattern used when proving stage-1 firmware refinement in LeanOS.FirmwareRefinement.",
+    "target_symbol": "PhysProofOS.FirmwareRefinement.rust_stage1_pmpcfg0_eq_spec",
+    "rationale": "Funnel A #22 (25/28 computable): the label-mapped compositional trace refinement theorem (Exec.trace) exemplifies the abstract structured-DSL-to-flat-machine lowering pattern used when proving stage-1 firmware refinement in PhysProofOS.FirmwareRefinement.",
     "lean_sketch": "theorem dsl_to_rv64_step_trace {prog : FirmwareDSL} {s t : RegState} {n : Nat}\n    (h : FirmwareExec prog s n t) :\n    Rv64Trace (compileFirmware prog) s n t := by\n  -- analogous to StackDSL.Exec.trace label-disjoint composition\n  sorry"
   },
   "open_next_step": "Audit whether noncomputable StackDSL.computation can be made computable via explicit fuel bounds to reach 28/28 kernel-computable declarations."

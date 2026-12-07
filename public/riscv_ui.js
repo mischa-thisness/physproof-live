@@ -942,11 +942,21 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       if (th.module) {
         const srcA = document.createElement('a');
         srcA.className = 'rv-thm-link';
-        srcA.href = `https://github.com/mischa-thisness/physproof-system/blob/main/os/${th.module.replace(/\./g, '/')}.lean`;
+        const modPath = th.module.replace(/\./g, '/');
+        const pkgDir = th.module.startsWith('PhysProofISA.')
+          ? 'isa'
+          : th.module.startsWith('PhysProofOS.Firmware')
+            ? 'os-aeneas'
+            : th.module.startsWith('PhysProofSoC.')
+              ? 'silicon'
+              : th.module.startsWith('PhysProofSystem.')
+                ? 'integration'
+                : 'os';
+        srcA.href = `https://github.com/mischa-thisness/physproof-system/blob/main/${pkgDir}/${modPath}.lean`;
         srcA.target = '_blank';
         srcA.rel = 'noopener';
         srcA.textContent = 'LEAN ↗';
-        srcA.title = `Inspect ${th.module}.lean source on GitHub`;
+        srcA.title = `Inspect ${pkgDir}/${modPath}.lean source on GitHub`;
         badges.appendChild(srcA);
       }
       if (th.proof_key && onVerifyProof) {
