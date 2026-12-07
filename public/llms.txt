@@ -3,8 +3,8 @@
 Pure single-URL bare-metal WebAssembly observatory (8 Rust→Wasm cores, zero frameworks, zero `wasm-bindgen`), forever append-only live thought-trace & Lean build feeds, full-history telemetry archive, in-browser Lean 4 independent kernel verifier, WebGPU dependency DAG blueprinter, verified RISC-V `rv64gc` OS emulator, and verified RTL Silicon Observatory for `mischa-thisness/PhysProof` and `mischa-thisness/physproof-system` (`isa/`, `os/`, `os-aeneas/`, `silicon/`, `integration/`).
 
 ## Primary Sources (3-Repo Cohesion-Aligned Stack)
-- Layer 6 — Lean 4 Mathematical Physics Corpus (CC0-1.0): https://github.com/mischa-thisness/PhysProof
-- Layers 1–4 — Verified Silicon RTL, RISC-V ISA, Firmware & Stage-3 OS (MIT): https://github.com/mischa-thisness/physproof-system (`isa/` `PhysProofISA` ← `{os/ PhysProofOS, silicon/ PhysProofSoC}` ← `integration/` `PhysProofSystem` + isolated `os-aeneas/`)
+- Layer 6 — Lean 4 Mathematical Physics Corpus (CC0-1.0): https://github.com/mischa-thisness/PhysProof (Trust & Escape-Hatch Contract: https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md)
+- Layers 1–4 — Verified Silicon RTL, RISC-V ISA, Firmware & Stage-3 OS (MIT): https://github.com/mischa-thisness/physproof-system (`isa/` `PhysProofISA` ← `{os/ PhysProofOS, silicon/ PhysProofSoC}` ← `integration/` `PhysProofSystem` + isolated `os-aeneas/`, Trust Contract: https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md)
 - Layers 5 & 7 — Site, Wasm Cores & Edge Runtime (MIT): https://github.com/mischa-thisness/physproof-live
 
 ## Single-URL Architecture (`https://physproof.thisness.us/`)
@@ -16,7 +16,7 @@ Pure single-URL bare-metal WebAssembly observatory (8 Rust→Wasm cores, zero fr
 - `GET /log.wasm` — `#![no_std]` growable SIMD128 forever log & telemetry search/quantile/sparkline engine (`13.6 KB` raw / `4.9 KB` Br-11)
 - `GET /tips.wasm` — `#![no_std]` zero-pointer SIMD128 educational tooltip catalog (404 static + 32 RV64 ABI + dynamic PMP rules), UTF-8 normalizer, and integer viewport `layout_box()` (`109.1 KB` raw / `34.9 KB` Br-11, lazy post-paint) driving native `popover="manual"` OLED cards
 - `GET /tags.json` & `GET /env-manifest.json` — Permanent `PP-XXXX` citations, `HeadlineScopeLedger` honest scope grades, `formalization.yaml` provenance, `references.bib` lookup, and Tier-2 `#formalization_env_json` manifest
-- `GET /proofs.json` & `GET /proof-<key>.ndjson.gz` — 26 curated `lean4export v3.1.0` proof closures (3 PhysProof + 3 PhysProofISA + 9 PhysProofOS + 11 PhysProofSoC RTL) verified client-side in a Web Worker by upstream Rust `nanoda_lib v0.4.33` (`/kernel.wasm`, `141.3 KB` Brotli-11)
+- `GET /proofs.json` & `GET /proof-<key>.ndjson.gz` — 30 curated `lean4export v3.1.0` proof closures (3 PhysProof + 3 PhysProofISA + 12 PhysProofOS + 11 PhysProofSoC RTL + 1 PhysProofSystem) verified client-side in a Web Worker by upstream Rust `nanoda_lib v0.4.33` (`/kernel.wasm`, `141.3 KB` Brotli-11)
 - `GET /lean-os.json` & `/riscv.wasm` — Byte-identical `lean-os` Stage-1/2/3 RV64GC ROMs executed + disassembled client-side in `#![no_std]` Rust Wasm (`25.9 KB` raw / `6.4 KB` Br-11)
 - `GET /soc.json`, `/soc.wasm` & `/soc-die.bin` — Verified PhysProof-SoC v0.2.0 RTL manifest (31 kernel theorems, 9/9 killed HW mutants, real Yosys Lattice ECP5 PPA & 8/8 `yosys equiv`, 16-edge `SiliconScopeLedger`, SKY130A 5,692 std cells), `#![no_std]` cycle-accurate 4-phase RTL twin (`16.6 KB` raw) driving the 240Hz Logic Analyzer & WebGPU `BLOCK`/`CHAIN` lenses (`PROOF`/`FIREWALL`/`LANDAUER`), and real SKY130 `PPLS` die geometry endpoint
 - `POST /` — Passive browser/viewport/GPU telemetry (`Workers Analytics Engine` + forever `TelemetryHub` DO + R2 archive), live trace & Colab build ingest (`X-PhysProof-Op: ingest`), day-1 backfill (`telemetry-backfill`), archive seal (`archive-flush`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event` -> `repository_dispatch`)

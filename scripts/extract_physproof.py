@@ -952,9 +952,135 @@ def resolve_physproof_dir(cli_dir: str | None) -> Path:
     return (Path(__file__).resolve().parent.parent.parent / "PhysProof").resolve()
 
 
+def resolve_system_dir(cli_dir: str | None) -> Path | None:
+    if cli_dir:
+        p = Path(cli_dir).resolve()
+        return p if p.is_dir() else None
+    env_dir = os.environ.get("PHYSPROOF_SYSTEM_DIR")
+    if env_dir:
+        p = Path(env_dir).resolve()
+        return p if p.is_dir() else None
+    cand = (Path(__file__).resolve().parent.parent.parent / "physproof-system").resolve()
+    return cand if cand.is_dir() else None
+
+
+def _scan_escape_hatches(files: list[Path], hyg: Any) -> tuple[dict[str, int], int, int]:
+    key_map = {
+        "implemented_by": "implemented_by",
+        "csimp": "csimp",
+        "@[extern]": "extern",
+        "debug.skipKernelTC": "skip_kernel_tc",
+        "trustedArith": "trusted_arith",
+        "unsafe": "unsafe",
+    }
+    counts: dict[str, int] = {v: 0 for v in key_map.values()}
+    nd_hits = 0
+    nd_files = 0
+    for fp in files:
+        src = fp.read_text(encoding="utf-8", errors="replace")
+        _, code_only = hyg.lex_lean(src)
+        code_no_aesop = hyg.AESOP_ATTR_RE.sub("", code_only)
+        for label, pat in hyg.ZERO_ESCAPE_HATCH_PATTERNS:
+            target = code_no_aesop if label == "unsafe" else code_only
+            hits = len(pat.findall(target))
+            if hits:
+                counts[key_map[label]] += hits
+        f_nd = len(hyg.NATIVE_DECIDE_RE.findall(code_only))
+        if f_nd:
+            nd_hits += f_nd
+            nd_files += 1
+    return counts, nd_hits, nd_files
+
+
+def compute_trust_surface(repo: Path, system_dir: Path | None) -> dict[str, Any]:
+    import sys
+
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import check_lean_hygiene as hyg  # type: ignore
+
+    pp_files = sorted((repo / "PhysProof").rglob("*.lean"))
+    root_pp = repo / "PhysProof.lean"
+    if root_pp.is_file():
+        pp_files = [root_pp, *pp_files]
+    pp_counts, pp_nd_hits, pp_nd_files = _scan_escape_hatches(pp_files, hyg)
+    pp_forbidden_total = sum(pp_counts.values())
+
+    unused_physics_hyp: int | None = None
+    audited_decls: int | None = None
+    rg_path = repo / "PhysProof" / "Validation" / "RootGates.lean"
+    if rg_path.is_file():
+        rg_txt = rg_path.read_text(encoding="utf-8", errors="replace")
+        m_rg = re.search(
+            r"Found\s+(\d+)\s+errors\s+in\s+(\d+)\s+declarations[^\n]*\n+\s*/-\s*The\s+`unusedPhysicsHyp`\s+linter\s+reports:",
+            rg_txt,
+        )
+        if m_rg:
+            unused_physics_hyp = int(m_rg.group(1))
+            audited_decls = int(m_rg.group(2))
+
+    pp_surface: dict[str, Any] = {
+        "lean_files": len(pp_files),
+        **pp_counts,
+        "forbidden_total": pp_forbidden_total,
+        "native_decide_hits": pp_nd_hits,
+        "native_decide_files": pp_nd_files,
+        "native_decide_ceiling": sum(hyg.NATIVE_DECIDE_PINNED_COUNTS.values()),
+        "unused_physics_hyp": unused_physics_hyp,
+        "audited_decls": audited_decls,
+        "trust_url": "https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md",
+    }
+
+    sys_surface: dict[str, Any] = {
+        "scanned": False,
+        "lean_files": 0,
+        "implemented_by": 0,
+        "csimp": 0,
+        "extern": 0,
+        "skip_kernel_tc": 0,
+        "trusted_arith": 0,
+        "unsafe": 0,
+        "forbidden_total": 0,
+        "native_decide_hits": 0,
+        "native_decide_files": 0,
+        "zero_mathlib_core": True,
+        "trust_url": "https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md",
+    }
+    if system_dir and system_dir.is_dir():
+        sys_files: list[Path] = []
+        for sub in ("isa", "os", "os-aeneas", "silicon", "integration"):
+            base = system_dir / sub
+            if not base.is_dir():
+                continue
+            for fp in sorted(base.rglob("*.lean")):
+                parts = fp.relative_to(base).parts
+                if any(part in (".lake", "_lake", "build", ".git") for part in parts):
+                    continue
+                sys_files.append(fp)
+        if sys_files:
+            s_counts, s_nd_hits, s_nd_files = _scan_escape_hatches(sys_files, hyg)
+            sys_surface.update(
+                {
+                    "scanned": True,
+                    "lean_files": len(sys_files),
+                    **s_counts,
+                    "forbidden_total": sum(s_counts.values()),
+                    "native_decide_hits": s_nd_hits,
+                    "native_decide_files": s_nd_files,
+                }
+            )
+
+    return {
+        "physproof": pp_surface,
+        "system": sys_surface,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract PhysProof into PPL3 + PPLG + tags.json + meta.json")
     parser.add_argument("--physproof-dir", help="Path to local PhysProof repository")
+    parser.add_argument("--system-dir", help="Optional path to local physproof-system repository for live trust-surface scan")
     parser.add_argument(
         "--out-dir",
         default=str(Path(__file__).resolve().parent.parent / "public" / "data"),
@@ -1435,6 +1561,8 @@ def main() -> None:
     with (out_dir / "tags.json").open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(tags_json)
 
+    trust_surface = compute_trust_surface(repo, resolve_system_dir(args.system_dir))
+
     meta: dict[str, Any] = {
         "schema": "ppl3",
         "repo": "mischa-thisness/PhysProof",
@@ -1448,6 +1576,7 @@ def main() -> None:
         "build_cmd": "lake exe cache get && lake build",
         "bin_bytes": len(bin_blob),
         "bin_sha256": bin_sha256[:16],
+        "trust_surface": trust_surface,
         "stats": {
             "total_modules": len(modules),
             "project_modules": proj_count,

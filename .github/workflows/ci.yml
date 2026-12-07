@@ -119,7 +119,7 @@ jobs:
 
       - name: Extract fresh PPL3 + PPLG v2 + tags.json + meta.json + dossier shards
         run: |
-          python scripts/extract_physproof.py --physproof-dir _physproof_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json
+          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json
 
       - name: Verify 12-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
         run: |

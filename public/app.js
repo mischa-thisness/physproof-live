@@ -1373,6 +1373,115 @@ async function openModuleDossier(modId) {
     }
     frag.appendChild(kpis);
 
+    // Compile-Time Assumption & Trust Contract Card (100% deterministic from PPL3 + shards + meta.trust_surface)
+    const shardModEarly = shardDoc?.modules?.[m.path] || null;
+    const ktEarly = shardModEarly?.kernel_truth || null;
+    const mScopesEarly = scopesByModPath.get(m.path);
+    const prEarly = proofMap.get(m.path);
+    const contractCard = document.createElement('section');
+    contractCard.className = 'md-contract';
+    contractCard.setAttribute('aria-label', 'Compile-Time Assumption and Trust Contract');
+    const cHdr = document.createElement('div');
+    cHdr.className = 'md-sec-hdr';
+    const cTitle = document.createElement('span');
+    cTitle.textContent = 'ASSUMPTION & TRUST CONTRACT';
+    const cTrustLink = document.createElement('a');
+    cTrustLink.className = 'st-link';
+    cTrustLink.href = meta?.trust_surface?.physproof?.trust_url || 'https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md';
+    cTrustLink.target = '_blank';
+    cTrustLink.rel = 'noopener';
+    cTrustLink.textContent = 'TRUST.md ↗';
+    cHdr.append(cTitle, cTrustLink);
+    contractCard.appendChild(cHdr);
+
+    const addContractRow = (label, value, cls = '') => {
+      const row = document.createElement('div');
+      row.className = 'md-contract-row';
+      const kEl = document.createElement('span');
+      kEl.className = 'md-ck';
+      kEl.textContent = label;
+      const vEl = document.createElement('span');
+      vEl.className = `md-cv ${cls}`.trim();
+      vEl.textContent = value;
+      row.append(kEl, vEl);
+      contractCard.appendChild(row);
+    };
+
+    const axRaw = Array.isArray(ktEarly?.axioms) ? ktEarly.axioms : null;
+    const stdSet = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+    const nonStdAx = axRaw ? axRaw.filter((a) => !stdSet.has(a)) : null;
+    let axSummary;
+    let axCls = 'c-pure';
+    if (nonStdAx) {
+      if (nonStdAx.length === 0) {
+        axSummary = axRaw.length
+          ? `Standard kernel only (${axRaw.join(', ')})`
+          : '0 axioms (pure intuitionistic kernel)';
+      } else {
+        axSummary = `Non-standard (${nonStdAx.length}): ${nonStdAx.slice(0, 4).join(', ')}${nonStdAx.length > 4 ? '…' : ''}`;
+        axCls = nonStdAx.includes('sorryAx') ? 'c-sorry' : 'c-ax';
+      }
+    } else if (m.sorrys > 0 || m.axioms > 0 || (m.flags & FLAG_TRANS_TAINT)) {
+      const bits = [];
+      if (m.sorrys > 0) bits.push(`${m.sorrys} local sorry`);
+      if (m.axioms > 0) bits.push(`${m.axioms} custom axiom`);
+      if (m.flags & FLAG_TRANS_TAINT) bits.push(`tainted ${m.debtHop} hop${m.debtHop === 1 ? '' : 's'} upstream`);
+      axSummary = bits.join(' · ');
+      axCls = m.sorrys > 0 || (m.flags & FLAG_TRANS_TAINT) ? 'c-sorry' : 'c-ax';
+    } else {
+      axSummary = m.vendored
+        ? 'Vendored external closure (standard kernel)'
+        : 'Standard kernel only (propext, Classical.choice, Quot.sound)';
+    }
+    if (m.flags & FLAG_GUARDED) {
+      axSummary += ` · assert_pure_kernel${dossierEntry?.guards ? ` ×${dossierEntry.guards}` : ''}`;
+    }
+    addContractRow('AXIOMS', axSummary, axCls);
+
+    const ppTs = meta?.trust_surface?.physproof;
+    const forbTot = ppTs ? (ppTs.forbidden_total ?? 0) : 0;
+    const escTxt = (m.flags & FLAG_UNSAFE)
+      ? 'UNSAFE declaration present (flagged)'
+      : (m.flags & FLAG_ND)
+        ? `Pinned native_decide (Lean compiler trust · ${ppTs?.native_decide_hits ?? 24}/${ppTs?.native_decide_ceiling ?? 24} repo ceiling) · ${forbTot} impl_by/csimp/extern`
+        : `${forbTot} impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 native_decide`;
+    addContractRow('ESCAPES', escTxt, (m.flags & (FLAG_ND | FLAG_UNSAFE)) ? 'c-ax' : 'c-pure');
+
+    let scopeTxt;
+    let scopeCls = '';
+    if (m.flags & FLAG_PERM_GAP) {
+      scopeTxt = 'Permanent research frontier (PermanentSorryRegistry.lean) — intentionally open';
+      scopeCls = 'c-sorry';
+    } else if (mScopesEarly?.length) {
+      const grades = [...new Set(mScopesEarly.map((s) => s.grade.toUpperCase()))].join(', ');
+      const firstDetail = (mScopesEarly[0].detail || '').trim();
+      scopeTxt = firstDetail ? `[${grades}] ${firstDetail.slice(0, 120)}${firstDetail.length > 120 ? '…' : ''}` : `[${grades}] Logged in HeadlineScopeLedger.lean`;
+      scopeCls = scopeGradeClass(mScopesEarly[0].grade);
+    } else if (m.sorrys > 0) {
+      scopeTxt = `Active formalization debt (${m.sorrys} sorry · blast ↓${m.blast})`;
+      scopeCls = 'c-sorry';
+    } else {
+      scopeTxt = `Compiled Lean 4 theorem module · 0 local sorry · ${m.theorems} theorems`;
+      scopeCls = 'c-pure';
+    }
+    addContractRow('SCOPE', scopeTxt, scopeCls);
+
+    let planeTxt;
+    let planeCls = '';
+    if (prEarly) {
+      planeTxt = `Plane W (Browser Wasm) · nanoda_lib independent closure (${prEarly.key})`;
+      planeCls = 'c-pure';
+    } else if (silMatch) {
+      planeTxt = `Plane W + B3 Silicon Bridge · ${silMatch.label} (${silMatch.block})`;
+      planeCls = 'c-live';
+    } else if (ktEarly?.proof_mass?.nanoda_closure_est_kb) {
+      planeTxt = `Plane C (Lean 4.36 + Mathlib CI) · est. export closure ~${fmtCompactNum(ktEarly.proof_mass.nanoda_closure_est_kb)} KB`;
+    } else {
+      planeTxt = 'Plane C (Lean 4.36 + Mathlib CI kernel)';
+    }
+    addContractRow('PLANE', planeTxt, planeCls);
+    frag.appendChild(contractCard);
+
     // Upstream culprits (if transitively tainted)
     if (dossierEntry?.culprits?.length) {
       const sec = document.createElement('div');
@@ -2467,6 +2576,39 @@ function populateHeader(edgeInfo) {
       : s.scoped_modules != null
         ? `${fmtNum(s.scoped_modules)} scoped · ${s.areas || 20} areas`
         : 'PP-XXXX pillars';
+  }
+
+  // Hydrate live Trust Surface & Escape-Hatch Ratchet card inside #stack-pop
+  const ts = meta.trust_surface;
+  if (ts) {
+    const pp = ts.physproof || {};
+    const sy = ts.system || {};
+    const totalForb = (pp.forbidden_total || 0) + (sy.forbidden_total || 0);
+    const pill = el('st-ratchet-pill');
+    if (pill) {
+      pill.textContent = totalForb === 0 ? '0 FORBIDDEN HOOKS' : `${totalForb} FORBIDDEN HOOKS`;
+      pill.className = `pill ${totalForb === 0 ? 'c-pure' : 'c-sorry'}`;
+    }
+    const ppLine = el('st-pp-line');
+    if (ppLine) {
+      const uph = pp.unused_physics_hyp != null ? ` · ${pp.unused_physics_hyp} unusedPhysHyp` : '';
+      ppLine.textContent =
+        `${pp.implemented_by ?? 0} impl_by · ${pp.csimp ?? 0} csimp · ${pp.extern ?? 0} @[extern] · ` +
+        `${pp.unsafe ?? 0} unsafe · ${pp.skip_kernel_tc ?? 0} skipKernelTC · ${pp.trusted_arith ?? 0} trustedArith · ` +
+        `${pp.native_decide_hits ?? 24}/${pp.native_decide_ceiling ?? 24} pinned !ND${uph}`;
+    }
+    const ppLink = el('st-pp-link');
+    if (ppLink && pp.trust_url) ppLink.href = pp.trust_url;
+    const sysLine = el('st-sys-line');
+    if (sysLine) {
+      const fTag = sy.scanned && sy.lean_files ? ` (${sy.lean_files} files)` : '';
+      sysLine.textContent =
+        `${sy.implemented_by ?? 0} impl_by · ${sy.csimp ?? 0} csimp · ${sy.extern ?? 0} @[extern] · ` +
+        `${sy.unsafe ?? 0} unsafe · ${sy.skip_kernel_tc ?? 0} skipKernelTC · ${sy.trusted_arith ?? 0} trustedArith · ` +
+        `${sy.native_decide_hits ?? 0} !ND · Zero-Mathlib Core${fTag}`;
+    }
+    const sysLink = el('st-sys-link');
+    if (sysLink && sy.trust_url) sysLink.href = sy.trust_url;
   }
   const engSub = el('stat-engine-sub');
   if (engSub && meta?.bin_bytes) {
@@ -6566,6 +6708,8 @@ async function boot() {
     }
     if (proofsRes.status === 'fulfilled' && Array.isArray(proofsRes.value?.proofs)) {
       dirty = true;
+      const spCnt = el('stack-proof-cnt');
+      if (spCnt) spCnt.textContent = String(proofsRes.value.proofs.length);
       if (pathMapComplete) renderHudMicroViz(rawRows);
     }
     if (socRes.status === 'fulfilled' && socRes.value) {

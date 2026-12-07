@@ -965,6 +965,8 @@ export async function mountGraphBlueprinter({
   const moreBtn = el('graph-more-toggle');
   const followBtn = el('graph-follow');
   const candidatesBtn = el('graph-candidates');
+  const groupSelectEl = el('graph-group-select');
+  const frontierBtn = el('graph-frontier');
   let showCandidates = false;
   const hudDotEl = el('ghud-dot');
   const hudStreamEl = el('ghud-stream');
@@ -991,6 +993,8 @@ export async function mountGraphBlueprinter({
   // Build adjacency lists (src imports dst => outAdj[src] has dst; inAdj[dst] has src)
   const outAdj = Array.from({ length: nodeCount }, () => []);
   const inAdj = Array.from({ length: nodeCount }, () => []);
+  const outEdgesByNode = Array.from({ length: nodeCount }, () => []);
+  const inEdgesByNode = Array.from({ length: nodeCount }, () => []);
   const areaIds = new Uint16Array(nodeCount);
   const nodeFlags = new Uint16Array(nodeCount);
   const nodeRadii = new Float32Array(nodeCount);
@@ -1086,6 +1090,9 @@ export async function mountGraphBlueprinter({
     const d = edgesU32[i * 2 + 1];
     outAdj[s].push(d);
     inAdj[d].push(s);
+    const tu = (edgeExtU32[i] >>> 24) & 255;
+    outEdgesByNode[s].push({ target: d, kind: edgeKindArr[i], constUses: edgeConstUses[i], typeUses: tu });
+    inEdgesByNode[d].push({ target: s, kind: edgeKindArr[i], constUses: edgeConstUses[i], typeUses: tu });
   }
 
   const pathToId = new Map();
@@ -1692,24 +1699,85 @@ function isNoiseTraceEvent(ev) {
   );
 }
 
-  // Orthogonal geometric shape dimension (6 shapes) computed in rebuildSiliconAndShapes() above
+  // Orthogonal geometric shape dimension (6 shapes), domain group filter & open-frontier isolate
   let activeShapeFilter = -1; // -1 = all, 0..5 = isolate shape
+  let activeGroupFilter = ''; // '' = all, 'pillars' = PP-XXXX pillars, or String(areaId)
+  let frontierOnly = false;
+
+  function isFrontierNode(i) {
+    const gFlags = nodeFlags[i];
+    const rFlags = rows[i]?.flags || 0;
+    return Boolean(
+      (gFlags & (FLAG_SORRY | FLAG_AXIOM)) ||
+      (rFlags & (FLAG_PERM_GAP | FLAG_ND | FLAG_UNSAFE))
+    );
+  }
+
+  function matchesActiveFilters(i) {
+    const hasQuery = Boolean(searchInput?.value?.trim());
+    if (hasQuery && !searchMatchMask[i]) return false;
+    if (activeShapeFilter >= 0 && nodeShapes[i] !== activeShapeFilter) return false;
+    if (frontierOnly && !isFrontierNode(i)) return false;
+    if (activeGroupFilter) {
+      if (activeGroupFilter === 'pillars') {
+        if (!pillarIds.has(i) && !((rows[i]?.flags || 0) & FLAG_PILLAR)) return false;
+      } else if (String(areaIds[i]) !== activeGroupFilter) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   function refreshFlagBits() {
-    const useShapeIso = activeShapeFilter >= 0 && !searchInput?.value?.trim();
+    const anyFilter = Boolean(searchInput?.value?.trim()) || activeShapeFilter >= 0 || frontierOnly || Boolean(activeGroupFilter);
+    hasSearch = anyFilter;
+    let matchCount = 0;
     for (let i = 0; i < nodeCount; i++) {
       let bits = (nodeShapes[i] & 7) << 3;
       if (i === selectedId) bits |= 1;
-      const isMatch = useShapeIso
-        ? nodeShapes[i] === activeShapeFilter
-        : Boolean(searchMatchMask[i]) && (activeShapeFilter < 0 || nodeShapes[i] === activeShapeFilter);
-      if (isMatch) bits |= 2;
+      const isMatch = anyFilter ? matchesActiveFilters(i) : false;
+      if (isMatch) {
+        bits |= 2;
+        matchCount++;
+      }
       if (pillarIds.has(i)) bits |= 4;
       if (siliconDirectIds.has(i)) bits |= 64;
       else if (siliconConeIds.has(i)) bits |= 128;
       stateF32[i * 4 + 2] = bits;
     }
+    if (searchCntEl) searchCntEl.textContent = anyFilter ? `${matchCount}` : '';
     stateDirty = true;
+    return matchCount;
+  }
+
+  function frameMatchingNodes() {
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    let cnt = 0;
+    const src = targetPos || curPos;
+    for (let i = 0; i < nodeCount; i++) {
+      if ((stateF32[i * 4 + 2] & 2) === 0) continue;
+      const x = src[i * 2];
+      const y = src[i * 2 + 1];
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+      cnt++;
+    }
+    if (cnt === 0) return;
+    const cx = (minX + maxX) * 0.5;
+    const cy = (minY + maxY) * 0.5;
+    const spanX = Math.max(0.18, maxX - minX);
+    const spanY = Math.max(0.18, maxY - minY);
+    const rect = canvas.getBoundingClientRect();
+    const aspect = Math.max(0.4, (rect.width || 1000) / Math.max(1, rect.height || 700));
+    const zx = (1.55 * aspect) / spanX;
+    const zy = 1.45 / spanY;
+    const z = Math.max(0.75, Math.min(4.8, Math.min(zx, zy)));
+    camTarget = { panX: -cx, panY: -cy + 0.04 / z, zoom: z };
   }
 
   // Dynamic GPU/CPU Particle Pool (768 particles)
@@ -2201,6 +2269,82 @@ function isNoiseTraceEvent(ev) {
       frag.appendChild(tagBox);
     }
 
+    // Expandable "Why connected?" Semantic Edge Inspector (imports, dependents & silicon rationale)
+    const outList = outEdgesByNode[id] || [];
+    const inList = inEdgesByNode[id] || [];
+    if (outList.length || inList.length || silInfo) {
+      const edgeWeight = (e) =>
+        (e.kind === EDGE_KIND_BRIDGE_VERIFIED ? 100000 : e.kind === EDGE_KIND_EMPIRICAL_VALIDATES ? 90000 : 0) +
+        (e.kind === EDGE_KIND_TYPE_INTERFACE || e.typeUses > 0 ? 10000 : 0) +
+        (e.constUses || 0);
+      const edgeRationale = (e) => {
+        if (e.kind === EDGE_KIND_BRIDGE_VERIFIED) return { txt: 'B3 BRIDGE', cls: 'c-live' };
+        if (e.kind === EDGE_KIND_EMPIRICAL_VALIDATES) return { txt: 'E3 VALIDATES', cls: 'c-pure' };
+        if (e.kind === EDGE_KIND_TYPE_INTERFACE || e.typeUses > 0) {
+          return { txt: `TYPE${e.constUses ? `·${e.constUses}u` : ''}`, cls: 'c-pillar' };
+        }
+        if (e.constUses > 0) return { txt: `PROOF·${e.constUses}u`, cls: '' };
+        return { txt: 'IMPORT', cls: '' };
+      };
+
+      const whyBox = document.createElement('details');
+      whyBox.className = 'g-why-box';
+      const whySum = document.createElement('summary');
+      whySum.className = 'g-why-sum';
+      whySum.textContent = `WHY CONNECTED? · ↑${outList.length} imports · ↓${inList.length} used by`;
+      whyBox.appendChild(whySum);
+
+      const whyBody = document.createElement('div');
+      whyBody.className = 'g-why-body';
+      if (silInfo) {
+        const sbNote = document.createElement('div');
+        sbNote.className = 'g-why-sil';
+        sbNote.textContent = `B3 Silicon Bridge → ${silInfo.block} (${silInfo.label})`;
+        whyBody.appendChild(sbNote);
+      }
+      const addDirGroup = (label, list) => {
+        if (!list.length) return;
+        const sec = document.createElement('div');
+        sec.className = 'g-why-sec';
+        const hdr = document.createElement('div');
+        hdr.className = 'g-why-lbl';
+        hdr.textContent = `${label} (${list.length})`;
+        const wrap = document.createElement('div');
+        wrap.className = 'g-why-list';
+        const sorted = list.slice().sort((a, b) => edgeWeight(b) - edgeWeight(a));
+        for (const e of sorted.slice(0, 8)) {
+          const targetRow = rows[e.target];
+          if (!targetRow) continue;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'g-why-chip';
+          btn.title = `${targetRow.path} — click to jump in #graph`;
+          const nm = document.createElement('span');
+          nm.className = 'g-why-nm';
+          nm.textContent = shortModName(targetRow.path);
+          const rt = edgeRationale(e);
+          const tag = document.createElement('span');
+          tag.className = `g-why-tag ${rt.cls}`.trim();
+          tag.textContent = rt.txt;
+          btn.append(nm, tag);
+          btn.addEventListener('click', () => flyToNode(e.target, 2.5, true));
+          wrap.appendChild(btn);
+        }
+        if (sorted.length > 8) {
+          const more = document.createElement('span');
+          more.className = 'g-why-more';
+          more.textContent = `+${sorted.length - 8} more`;
+          wrap.appendChild(more);
+        }
+        sec.append(hdr, wrap);
+        whyBody.appendChild(sec);
+      };
+      addDirGroup('UPSTREAM IMPORTS', outList);
+      addDirGroup('DOWNSTREAM DEPENDENTS', inList);
+      whyBox.appendChild(whyBody);
+      frag.appendChild(whyBox);
+    }
+
     // Latest Colab profiler metrics for this module
     const cb = colabModStats.get(r.path);
     if (cb) {
@@ -2602,7 +2746,6 @@ function isNoiseTraceEvent(ev) {
       btn.append(glyph, lbl, cnt);
       btn.addEventListener('click', () => {
         activeShapeFilter = activeShapeFilter === sm.id ? -1 : sm.id;
-        hasSearch = Boolean(searchInput?.value?.trim()) || activeShapeFilter >= 0;
         refreshFlagBits();
         renderShapeLegend();
       });
@@ -2774,7 +2917,6 @@ function isNoiseTraceEvent(ev) {
     const q = (searchInput?.value || '').trim().toLowerCase();
     searchMatchMask.fill(0);
     searchMatches = [];
-    hasSearch = q.length > 0 || activeShapeFilter >= 0;
     if (q.length > 0) {
       const terms = q.split(/\s+/).filter(Boolean);
       for (let i = 0; i < rows.length && i < nodeCount; i++) {
@@ -2789,11 +2931,63 @@ function isNoiseTraceEvent(ev) {
         }
       }
     }
-    if (searchCntEl) searchCntEl.textContent = hasSearch ? `${searchMatches.length}` : '';
     refreshFlagBits();
     if (flyToFirst && searchMatches.length > 0) {
       flyToNode(searchMatches[0], 2.5, true);
     }
+  }
+
+  // Populate Group View selector (domain clusters + PP-XXXX Pillars)
+  if (groupSelectEl) {
+    const opts = document.createDocumentFragment();
+    const allOpt = document.createElement('option');
+    allOpt.value = '';
+    allOpt.textContent = `ALL GROUPS (${nodeCount})`;
+    opts.appendChild(allOpt);
+    const pilOpt = document.createElement('option');
+    pilOpt.value = 'pillars';
+    pilOpt.textContent = `PP-XXXX Pillars (${pillarIds.size})`;
+    opts.appendChild(pilOpt);
+    const sortedAreas = (meta?.areas || []).slice().sort((a, b) => (b.count || 0) - (a.count || 0));
+    for (const ar of sortedAreas) {
+      if (!ar || !ar.count) continue;
+      const o = document.createElement('option');
+      o.value = String(ar.id);
+      o.textContent = `${ar.name} (${ar.count})`;
+      opts.appendChild(o);
+    }
+    groupSelectEl.replaceChildren(opts);
+    groupSelectEl.addEventListener('change', () => {
+      activeGroupFilter = groupSelectEl.value || '';
+      disableFollowOnUserInput();
+      const matched = refreshFlagBits();
+      if (activeGroupFilter && matched > 0) {
+        frameMatchingNodes();
+      } else if (!activeGroupFilter && !frontierOnly && activeShapeFilter < 0 && !searchInput?.value?.trim()) {
+        camTarget = defaultCameraForLayout(layoutMode);
+      }
+      lastOverlayTs = 0;
+    });
+  }
+  if (frontierBtn) {
+    let fCnt = 0;
+    for (let i = 0; i < nodeCount; i++) {
+      if (isFrontierNode(i)) fCnt++;
+    }
+    frontierBtn.textContent = `FRONTIER (${fCnt})`;
+    frontierBtn.addEventListener('click', () => {
+      frontierOnly = !frontierOnly;
+      frontierBtn.setAttribute('aria-pressed', frontierOnly ? 'true' : 'false');
+      frontierBtn.classList.toggle('active', frontierOnly);
+      disableFollowOnUserInput();
+      const matched = refreshFlagBits();
+      if (frontierOnly && matched > 0) {
+        frameMatchingNodes();
+      } else if (!frontierOnly && !activeGroupFilter && activeShapeFilter < 0 && !searchInput?.value?.trim()) {
+        camTarget = defaultCameraForLayout(layoutMode);
+      }
+      lastOverlayTs = 0;
+    });
   }
 
   if (layoutGroupEl) {
@@ -4514,12 +4708,19 @@ function isNoiseTraceEvent(ev) {
       camTarget = null;
       selectedId = -1;
       activeShapeFilter = -1;
+      activeGroupFilter = '';
+      frontierOnly = false;
+      if (groupSelectEl) groupSelectEl.value = '';
+      if (frontierBtn) {
+        frontierBtn.setAttribute('aria-pressed', 'false');
+        frontierBtn.classList.remove('active');
+      }
       renderShapeLegend();
       if (searchInput && searchInput.value) {
         searchInput.value = '';
         runGraphSearch(false);
       } else {
-        hasSearch = false;
+        refreshFlagBits();
       }
       computeCone(-1);
       updateInspector(-1, null);

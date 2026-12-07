@@ -447,7 +447,11 @@ test('riscv.wasm boots all 8 verified lean-os.json ROMs (Phase 1 + Stage 1 + Sta
   assert.ok(manifest.roms.stage3_superopt, 'stage3_superopt ROM missing from lean-os.json');
   assert.ok(Array.isArray(manifest.security_theorems) && manifest.security_theorems.length >= 16);
   const proofKeys = new Set(proofsManifest.proofs.map((p) => p.key));
-  assert.equal(proofsManifest.proofs.length, 26, 'proofs.json must expose 26 total proofs (3 PhysProof + 12 lean-os + 11 PhysProof-SoC RTL)');
+  assert.ok(
+    proofsManifest.proofs.length >= 30,
+    `proofs.json must expose >=30 total proofs (3 PhysProof + 3 PhysProofISA + 12 PhysProofOS + 11 PhysProofSoC RTL + 1 PhysProofSystem), got ${proofsManifest.proofs.length}`
+  );
+  assert.ok(proofKeys.has('system_custom0_lowering'), 'proofs.json must include system_custom0_lowering');
   for (const thm of manifest.security_theorems) {
     if (thm.proof_key) {
       assert.ok(proofKeys.has(thm.proof_key), `Missing proof_key ${thm.proof_key} in proofs.json`);
@@ -2148,7 +2152,10 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   assert.ok(hasTip(1, 'stack-toggle'), 'Missing tips.wasm KIND_ID entry for #stack-toggle');
   assert.ok(hasTip(22, 'ftr.leanos'), 'Missing tips.wasm KIND_ACTION entry for ftr.leanos');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
-  assert.ok(llmsSrc.includes('26 curated') && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os'), 'llms.txt must reflect 26 proofs, SoC v0.2.0, and #os');
+  assert.ok(
+    llmsSrc.includes('30 curated') && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
+    'llms.txt must reflect 30 proofs, SoC v0.2.0, #os, and TRUST.md links'
+  );
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'formalization.schema.json')), 'Vendored formalization.schema.json must exist');
   assert.ok(ciSrc.includes('--schemafile scripts/formalization.schema.json'), 'CI must validate formalization.yaml against vendored schema');
@@ -2299,5 +2306,65 @@ test('P0 DO SQLite O(1) counter invariant: zero hot-path SELECT COUNT(*) scans &
   assert.ok(
     telSrc.includes("k = 'hub_counters_v1'") && telSrc.includes('this.persistCounters()'),
     'TelemetryHub must persist O(1) hub_counters_v1 in kv_state'
+  );
+});
+
+test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibility (Group View, Frontier, Why-Connected)', () => {
+  const metaDoc = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  // 1. Live trust_surface in meta.json (zero forbidden hooks across both repos)
+  assert.ok(metaDoc.trust_surface && metaDoc.trust_surface.physproof && metaDoc.trust_surface.system, 'meta.json must include trust_surface for physproof and system');
+  const pp = metaDoc.trust_surface.physproof;
+  const sy = metaDoc.trust_surface.system;
+  assert.equal(pp.forbidden_total, 0, 'PhysProof forbidden escape-hatch total must be 0');
+  assert.equal(pp.implemented_by, 0);
+  assert.equal(pp.csimp, 0);
+  assert.equal(pp.extern, 0);
+  assert.equal(pp.unsafe, 0);
+  assert.equal(pp.skip_kernel_tc, 0);
+  assert.equal(pp.trusted_arith, 0);
+  assert.ok(pp.native_decide_hits <= pp.native_decide_ceiling && pp.native_decide_ceiling <= 24, 'PhysProof native_decide hits must stay at or below pinned ceiling (<=24)');
+  assert.ok(pp.unused_physics_hyp != null && pp.unused_physics_hyp <= 20, `PhysProof unusedPhysicsHyp must stay <=20, got ${pp.unused_physics_hyp}`);
+  assert.equal(pp.trust_url, 'https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md');
+  assert.equal(sy.forbidden_total, 0, 'physproof-system forbidden escape-hatch total must be 0');
+  assert.equal(sy.native_decide_hits, 0, 'physproof-system native_decide hits must be 0');
+  assert.equal(sy.zero_mathlib_core, true);
+  assert.equal(sy.trust_url, 'https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md');
+
+  // 2. HTML strict-CSP + #stack-pop trust card + TRUST.md links + #graph legibility controls
+  assert.ok(!/\sstyle\s*=\s*["']/i.test(htmlSrc), 'index.html must contain zero inline style= attributes (strict CSP)');
+  assert.ok(htmlSrc.includes('id="stack-trust-card"') && htmlSrc.includes('id="st-ratchet-pill"'), '#stack-pop must expose live Trust Surface & Escape-Hatch Ratchet card');
+  assert.ok(
+    htmlSrc.includes('https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md') &&
+      htmlSrc.includes('https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md'),
+    'index.html must link to both PhysProof and physproof-system TRUST.md'
+  );
+  assert.ok(htmlSrc.includes('id="graph-group-select"') && htmlSrc.includes('id="graph-frontier"'), '#graph controls must expose Group View selector and FRONTIER isolate button');
+
+  // 3. Module Dossier Assumption & Trust Contract card + live trust card hydration
+  assert.ok(
+    appSrc.includes('ASSUMPTION & TRUST CONTRACT') &&
+      appSrc.includes("className = 'md-contract'") &&
+      appSrc.includes('meta.trust_surface'),
+    'app.js must render deterministic Assumption & Trust Contract card and hydrate live trust_surface'
+  );
+
+  // 4. #graph Group View, Frontier isolate, and expandable Why-connected? edge cards
+  assert.ok(
+    graphSrc.includes('activeGroupFilter') &&
+      graphSrc.includes('frontierOnly') &&
+      graphSrc.includes('frameMatchingNodes') &&
+      graphSrc.includes('WHY CONNECTED?') &&
+      graphSrc.includes('outEdgesByNode') &&
+      graphSrc.includes('inEdgesByNode'),
+    'graph.js must implement Group View framing, FRONTIER filter, and expandable Why-connected? edge inspector'
+  );
+  assert.ok(
+    cssSrc.includes('.stack-trust') && cssSrc.includes('.md-contract') && cssSrc.includes('.g-why-box') && cssSrc.includes('.g-group-select'),
+    'app.css must style trust card, dossier contract, and graph legibility controls'
   );
 });

@@ -33,7 +33,7 @@
         <button id="stack-toggle" class="btn hide-md" type="button" aria-expanded="false" aria-controls="stack-pop" title="8-Layer Full-Stack Architecture Map (L0 Silicon Physics to L7 Observatory) (0)">
           <span>STACK</span>
         </button>
-        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify 26 Physics, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
+        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify 30 Physics, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
           <span>⚡ VERIFY KERNEL</span>
         </button>
         <nav class="mode-group" role="tablist" aria-label="App view">
@@ -411,6 +411,11 @@
             <button class="fbtn" data-size-metric="hub" type="button" title="Scale node diameter by import fan-in (structural hub gravity)">HUB</button>
             <button class="fbtn" data-size-metric="cost" type="button" title="Scale node diameter by Kernel Cost (elab_ms / Expr DAG nodes)">COST</button>
           </div>
+          <label class="sr-only" for="graph-group-select">Isolate domain group</label>
+          <select id="graph-group-select" class="g-group-select" aria-label="Isolate domain group" title="Group View: isolate and frame a domain cluster or PP-XXXX pillars">
+            <option value="">ALL GROUPS</option>
+          </select>
+          <button id="graph-frontier" class="btn" type="button" aria-pressed="false" title="Isolate open-frontier modules (12 permanent gaps, direct sorrys, custom axioms, pinned !ND)">FRONTIER</button>
           <button id="graph-candidates" class="btn" type="button" aria-pressed="false" title="Show opt-in dashed B1–B2 bridge arcs (Cyan/Amber) and E2 empirical closure arcs (Magenta)">SHOW CANDIDATES</button>
           <button id="graph-follow" class="btn" type="button" aria-pressed="false" title="Auto-glide camera along live &amp; replayed trace events (F)">FOLLOW</button>
           <button id="graph-relax" class="btn" type="button" aria-pressed="false" title="GPU compute force relaxation">RELAX</button>
@@ -871,7 +876,7 @@ LIMIT 50</pre>
 
   <footer class="ftr" role="contentinfo">
     <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd>–<kbd>6</kbd> views · <kbd>V</kbd> verify · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
-    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
+    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
 
   <div id="stack-pop" class="shortcuts-pop stack-pop" hidden role="dialog" aria-label="8-Layer Full-Stack Architecture Map">
@@ -882,12 +887,28 @@ LIMIT 50</pre>
     <div class="stack-rows">
       <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY</span></button>
       <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n">Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0)</span></button>
-      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (26 proofs) · Aeneas · rustc TV</span></button>
+      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">30</span> proofs) · Aeneas · rustc TV</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n">Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n">RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS)</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 9/9 mutants</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L1</span><span class="stack-n">Physical Silicon Layout &amp; Photomasks</span><span class="stack-d">SKY130A OpenPDK · LibreLane 3.0.17 · 5,692 cells · 0 DRC/LVS</span></button>
       <div class="stack-row stack-row-tcb"><span class="stack-l">L0</span><span class="stack-n">Material Science, Device Physics &amp; Lab Reality</span><span class="stack-d">Physical TCB (SOC-008) · Landauer k_B T ln 2 · empirical falsification</span></div>
+    </div>
+    <div id="stack-trust-card" class="stack-trust" aria-label="Live Trust Surface and Escape-Hatch Ratchet">
+      <div class="st-hdr">
+        <span>TRUST SURFACE &amp; ESCAPE-HATCH RATCHET</span>
+        <span id="st-ratchet-pill" class="pill c-pure">0 FORBIDDEN HOOKS</span>
+      </div>
+      <div class="st-row">
+        <span class="stack-l">L6</span>
+        <span id="st-pp-line" class="st-line">0 impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 skipKernelTC · 0 trustedArith · 24/24 pinned !ND · 20 unusedPhysHyp</span>
+        <a id="st-pp-link" class="st-link" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md ↗</a>
+      </div>
+      <div class="st-row">
+        <span class="stack-l">L1–L4</span>
+        <span id="st-sys-line" class="st-line">0 impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 skipKernelTC · 0 trustedArith · 0 !ND · Zero-Mathlib Core</span>
+        <a id="st-sys-link" class="st-link" href="https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md ↗</a>
+      </div>
     </div>
   </div>
 
@@ -905,7 +926,7 @@ LIMIT 50</pre>
         <div class="sp-row"><kbd>4</kbd> / <kbd>T</kbd><span>Colab &amp; Edge Telemetry</span></div>
         <div class="sp-row"><kbd>5</kbd> / <kbd>O</kbd> / <kbd>R</kbd><span>Firmware &amp; OS (RV64GC Emulator)</span></div>
         <div class="sp-row"><kbd>6</kbd> / <kbd>S</kbd><span>Silicon Observatory (SoC)</span></div>
-        <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier (26)</span></div>
+        <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier (30)</span></div>
         <div class="sp-row"><kbd>0</kbd><span>8-Layer Full-Stack Map</span></div>
       </div>
       <div class="sp-sec">
