@@ -25,6 +25,9 @@ struct GraphState {
     heap_top: usize,
     pplg_ptr: usize,
     pplg_cap: usize,
+    pplg_version: u32,
+    node_ext_ptr: usize,
+    edge_ext_ptr: usize,
     node_count: usize,
     edge_count: usize,
     area_count: usize,
@@ -77,6 +80,9 @@ static mut G: GraphState = GraphState {
     heap_top: 0,
     pplg_ptr: 0,
     pplg_cap: 0,
+    pplg_version: 1,
+    node_ext_ptr: 0,
+    edge_ext_ptr: 0,
     node_count: 0,
     edge_count: 0,
     area_count: 0,
@@ -242,15 +248,56 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         if magic != b"PPLG" {
             return 0;
         }
+        let ver = rd_u32(base, 4);
+        if ver != 1 && ver != 2 {
+            return 0;
+        }
         let v = rd_u32(base, 8) as usize;
         let e = rd_u32(base, 12) as usize;
         let a = (rd_u32(base, 16) as usize).max(1);
         let nodes_off = rd_u32(base, 20) as usize;
         let edges_off = rd_u32(base, 24) as usize;
-        if v == 0 || nodes_off + v * 16 > len as usize || edges_off + e * 8 > len as usize {
+        let ext_off = rd_u32(base, 28) as usize;
+        let n_len = len as usize;
+        let nodes_end = match nodes_off.checked_add(v.saturating_mul(16)) {
+            Some(x) => x,
+            None => return 0,
+        };
+        let edges_end = match edges_off.checked_add(e.saturating_mul(8)) {
+            Some(x) => x,
+            None => return 0,
+        };
+        if v == 0 || nodes_off < 32 || nodes_end > n_len || edges_off < nodes_end || edges_end > n_len {
             return 0;
         }
+        let mut node_ext_ptr = 0usize;
+        let mut edge_ext_ptr = 0usize;
+        if ver == 2 || ext_off != 0 {
+            if ext_off < edges_end || (ext_off & 15) != 0 {
+                return 0;
+            }
+            let n_ext = match v.checked_mul(16) {
+                Some(x) => x,
+                None => return 0,
+            };
+            let e_ext = match e.checked_mul(4) {
+                Some(x) => x,
+                None => return 0,
+            };
+            let ext_end = match ext_off.checked_add(n_ext).and_then(|x| x.checked_add(e_ext)) {
+                Some(x) => x,
+                None => return 0,
+            };
+            if ext_end > n_len {
+                return 0;
+            }
+            node_ext_ptr = base + ext_off;
+            edge_ext_ptr = base + ext_off + n_ext;
+        }
 
+        G.pplg_version = if node_ext_ptr != 0 { 2 } else { 1 };
+        G.node_ext_ptr = node_ext_ptr;
+        G.edge_ext_ptr = edge_ext_ptr;
         G.node_count = v;
         G.edge_count = e;
         G.area_count = a;
@@ -335,11 +382,19 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
 
         let mut ei = 0usize;
         while ei < e {
-            let s = rd_u32(base, edges_off + ei * 8) as usize;
-            let d = rd_u32(base, edges_off + ei * 8 + 4) as usize;
-            if s < v && d < v {
-                *out_off.add(s + 1) += 1;
-                *in_off.add(d + 1) += 1;
+            let is_cand = if edge_ext_ptr != 0 {
+                let kind = *((edge_ext_ptr + ei * 4 + 2) as *const u8);
+                kind >= 5
+            } else {
+                false
+            };
+            if !is_cand {
+                let s = rd_u32(base, edges_off + ei * 8) as usize;
+                let d = rd_u32(base, edges_off + ei * 8 + 4) as usize;
+                if s < v && d < v {
+                    *out_off.add(s + 1) += 1;
+                    *in_off.add(d + 1) += 1;
+                }
             }
             ei += 1;
         }
@@ -360,15 +415,23 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
 
         ei = 0;
         while ei < e {
-            let s = rd_u32(base, edges_off + ei * 8) as usize;
-            let d = rd_u32(base, edges_off + ei * 8 + 4) as usize;
-            if s < v && d < v {
-                let po = *out_cur.add(s) as usize;
-                *out_adj.add(po) = d as u32;
-                *out_cur.add(s) = (po + 1) as u32;
-                let pi = *in_cur.add(d) as usize;
-                *in_adj.add(pi) = s as u32;
-                *in_cur.add(d) = (pi + 1) as u32;
+            let is_cand = if edge_ext_ptr != 0 {
+                let kind = *((edge_ext_ptr + ei * 4 + 2) as *const u8);
+                kind >= 5
+            } else {
+                false
+            };
+            if !is_cand {
+                let s = rd_u32(base, edges_off + ei * 8) as usize;
+                let d = rd_u32(base, edges_off + ei * 8 + 4) as usize;
+                if s < v && d < v {
+                    let po = *out_cur.add(s) as usize;
+                    *out_adj.add(po) = d as u32;
+                    *out_cur.add(s) = (po + 1) as u32;
+                    let pi = *in_cur.add(d) as usize;
+                    *in_adj.add(pi) = s as u32;
+                    *in_cur.add(d) = (pi + 1) as u32;
+                }
             }
             ei += 1;
         }
@@ -1463,3 +1526,6 @@ pub unsafe extern "C" fn step_layout(layout_mode: u32, lerp_k: f32) -> u32 {
 #[unsafe(no_mangle)] pub unsafe extern "C" fn scale_xy_ptr() -> u32 { unsafe { G.scale_xy_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn cur_pos_ptr() -> u32 { unsafe { G.cur_pos_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn cone_tag_ptr() -> u32 { unsafe { G.cone_tag_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn pplg_version() -> u32 { unsafe { G.pplg_version } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn node_ext_ptr() -> u32 { unsafe { G.node_ext_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn edge_ext_ptr() -> u32 { unsafe { G.edge_ext_ptr as u32 } }

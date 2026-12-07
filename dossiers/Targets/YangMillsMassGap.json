@@ -1,0 +1,175 @@
+{
+  "module": "PhysProof.Targets.YangMillsMassGap",
+  "fingerprints": {
+    "decl_sig_sha256": "6b20f8cc5456fbe9ec92fc8a53c0eae92ba7526210f8da68854534c561722ded",
+    "axiom_closure_sha256": "872caa4db1a4fba9519b40050477e657ef5d013499a6a4086a4a36192c160e30",
+    "empirical_links_sha256": "0baee9cfd964560decf1916840b053433419f20abd3e64b6d5bdabbb391d3af6"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Assembles conditional, lattice, and 3D toy-model mass-gap interfaces for Yang-Mills gauge theory while proving that unbounded-action constructive existence hypotheses yield a contradiction.",
+    "formal_envelope": "Graded toy_model in HeadlineScopeLedger (PP-0001): does NOT solve the Clay 4D continuum Yang-Mills Millennium Problem; operates on discrete lattice/3D/abstract-existence structures with explicit falsification guard.",
+    "proof_engine": "Combines lattice strong-coupling / 3D mass-gap packages with the built-in negative theorem constructive_yang_mills_existence_unbounded_action_yields_false blocking vacuous unbounded-action claims."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [
+      "PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false"
+    ],
+    "audit_notes": "PERMANENT E3 CEILING: HeadlineScopeLedger grades yang_mills_existence_and_mass_gap, yang_mills_existence_and_mass_gap_unconditional, and yang_mills_3d_mass_gap_unconditional as toy_model (C4 blocks E3 forever). Neither quenched lattice Monte Carlo (Athenodorou & Teper 2020) nor the contested BESIII 2024 X(2370) candidate discharges 4D continuum Yang-Mills existence."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "JaffeWitten2000",
+      "OsterwalderSchrader1975",
+      "GlimmJaffe1987",
+      "Chen2006",
+      "AthenodorouTeper2020",
+      "BESIII2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Phys. Rev. 96, 191-195 (1954)",
+        "role": "Introduced non-Abelian SU(2) local gauge invariance."
+      },
+      "direct_formalized_source": {
+        "bib_key": "JaffeWitten2000",
+        "ref": "Clay Millennium Problem Statement (2000) + Osterwalder-Schrader (1975) / Glimm-Jaffe (1987) axioms",
+        "role": "Target specification of Wightman/OS 4D quantum Yang-Mills existence and positive mass gap Δ > 0."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "AthenodorouTeper2020",
+          "ref": "JHEP 11 (2020) 172, arXiv:2007.06422",
+          "role": "Precision continuum-extrapolated SU(3) lattice glueball spectrum: m_{0++}/sqrt(σ) = 3.405(21)."
+        },
+        {
+          "bib_key": "BESIII2024",
+          "ref": "Phys. Rev. Lett. 132, 181901 (2024)",
+          "role": "Experimental 0^{-+} pseudoscalar glueball candidate X(2370) with large asymmetric systematic uncertainty (+26/-94 MeV)."
+        }
+      ]
+    },
+    "hypothesis_delta": "Provides conditional/toy-model/lattice interfaces and an explicit contradiction guard for unbounded actions rather than constructing an interacting 4D continuum non-Abelian measure satisfying all Osterwalder-Schrader axioms.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "None (Mathlib4 has no constructive QFT or Yang-Mills formalization).",
+      "physlib_physlean": "PhysLean covers perturbative QFT/Wick contractions and Lorentz representations, not Yang-Mills mass gap.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "Toy-model / conditional OS scaffolding explicitly graded toy_model by HeadlineScopeLedger."
+    }
+  },
+  "empirical": {
+    "tier": "E2",
+    "modality": "lattice_monte_carlo",
+    "observable": "Pure SU(3) lightest scalar (0^{++}) and pseudoscalar (0^{-+}) glueball masses and dimensionless ratio m_{0++}/sqrt(σ)",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.GlueballTest",
+        "measurement_decl": "PhysProof.glueball_0pp",
+        "omnibus_test": "PhysProof.GlueballMassGapTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.GlueballTest",
+        "measurement_decl": "PhysProof.string_tension",
+        "omnibus_test": "PhysProof.StringTensionTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      }
+    ],
+    "benchmarks": [
+      {
+        "experiment": "Athenodorou & Teper (2020) SU(3) lattice glueball continuum extrapolation",
+        "bib_key": "AthenodorouTeper2020",
+        "citation_key": "doi:10.1007/jhep11(2020)172",
+        "year": 2020,
+        "method_apparatus": "Quenched 4D SU(3) lattice Monte Carlo across multiple lattice spacings β with continuum a -> 0 extrapolation",
+        "measured_value": "m_{0++} / sqrt(σ) = 3.405 ± 0.021 (dimensionless lightest scalar glueball gap)",
+        "error_budget": {
+          "stat_1sigma": "±0.021 combined statistical & continuum-extrapolation fit error",
+          "sys_1sigma": "Scale-setting uncertainty ~2-5% when converting sqrt(σ) to MeV (~1650-1730 MeV)",
+          "theory_or_model_err": "Numerical quenched lattice Monte Carlo (NOT a rigorous continuum analytic proof)"
+        },
+        "agreement_sigma": "Consistent with Chen 2006 lattice gap (1710 ± 50 ± 80 MeV)",
+        "falsifies_rivals": [
+          "Zero mass gap in quenched 4D lattice SU(3) simulation"
+        ],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": false
+      },
+      {
+        "experiment": "Chen et al. (2006) anisotropic lattice QCD glueball spectrum (tracked in GlueballTest)",
+        "bib_key": "Chen2006",
+        "citation_key": "doi:10.1103/physrevd.73.014516",
+        "year": 2006,
+        "method_apparatus": "Anisotropic quenched SU(3) lattice QCD simulation",
+        "measured_value": "m_{0++} = 1710 ± 50 (stat) ± 80 (sys) MeV",
+        "error_budget": {
+          "stat_1sigma": "±50 MeV (Monte Carlo correlator fit)",
+          "sys_1sigma": "±80 MeV (Sommer scale r_0 conversion)",
+          "theory_or_model_err": "Quenched approximation omitting dynamical light quark mixing (f_0 states)"
+        },
+        "agreement_sigma": "Benchmark baseline in GlueballTest",
+        "falsifies_rivals": [
+          "Massless glueball spectrum (m_{0++} = 0)"
+        ],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "BESIII (2024) J/ψ -> γ K_S^0 K_S^0 η' spin-parity measurement of X(2370)",
+        "bib_key": "BESIII2024",
+        "citation_key": "doi:10.1103/physrevlett.132.181901",
+        "year": 2024,
+        "method_apparatus": "BESIII e^+e^- collider detector (10^10 J/ψ decays) partial-wave amplitude analysis",
+        "measured_value": "J^{PC} = 0^{-+}, m = 2395 ± 11 (stat) +26/-94 (sys) MeV/c^2 (contested pseudoscalar glueball candidate)",
+        "error_budget": {
+          "stat_1sigma": "±11 MeV/c^2",
+          "sys_1sigma": "+26 / -94 MeV/c^2 (large asymmetric partial-wave / background systematics)",
+          "theory_or_model_err": "Full QCD with dynamical quarks; glueball vs. tetraquark/hybrid interpretation remains contested"
+        },
+        "agreement_sigma": "Compatible with quenched lattice 0^{-+} (~2.3-2.6 GeV), NOT conclusive glueball proof",
+        "falsifies_rivals": [],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": false
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-volume lattice / 3D / conditional abstract models only; permanently ineligible for continuum 4D E3 empirical discharge.",
+      "where_idealization_breaks": [
+        "Continuum 4D non-Abelian ultraviolet renormalization and infinite-volume limit remain open Millennium-level mathematics.",
+        "Physical QCD contains light dynamical quarks causing meson-glueball mixing; pure Yang-Mills is an idealized quenched limit.",
+        "Numerical lattice Monte Carlo and contested collider candidates (BESIII X(2370) +26/-94 MeV) cannot discharge a continuum existence theorem."
+      ],
+      "missing_omnibus_upgrade": {
+        "status": "permanently_ineligible",
+        "target_validation_module": null,
+        "new_citations": [],
+        "bridge_theorem_sketch": null,
+        "auto_clear_when": "PERMANENTLY INELIGIBLE (C4 Hard Ceiling): HeadlineScopeLedger grades YangMillsMassGap as toy_model; never promote to E3."
+      }
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Preserve permanent toy_model grade and permanent E3 ceiling; continue isolating pure-kernel lattice/3D/OS sub-lemmas without overclaiming continuum 4D existence."
+}

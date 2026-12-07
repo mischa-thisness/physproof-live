@@ -964,6 +964,12 @@ def main() -> None:
         "--write-unicode-list",
         help="Optional path to write sorted non-ASCII codepoints JSON for font subsetting",
     )
+    parser.add_argument("--env-manifest-raw", help="Optional path to Engine 2A raw #formalization_env_v2_file JSON")
+    parser.add_argument("--build-profile", help="Optional path to Engine 2B build-profile.json")
+    parser.add_argument("--dossiers-dir", help="Optional path to Layer-3 dossiers/ directory")
+    parser.add_argument("--citation-lock", help="Optional path to citation_lock.json")
+    parser.add_argument("--print-funnels", action="store_true", help="Print Step 2 Dual Zero-Token Discovery Funnels (A + B)")
+    parser.add_argument("--write-funnels", help="Optional path to write discovery funnels JSON")
     args = parser.parse_args()
 
     repo = resolve_physproof_dir(args.physproof_dir)
@@ -1382,35 +1388,39 @@ def main() -> None:
             rad = min(16.0, max(2.1, 0.85 + 0.42 * (max(1, modules[idx]["loc"]) ** 0.43)))
             coords[idx] = (x, y, rad)
 
-    g_nodes_buf = bytearray()
-    for idx, m in enumerate(modules):
-        x, y, rad = coords[idx]
-        flags = (
-            (1 if m["pure"] else 0)
-            | (2 if m["sorrys"] else 0)
-            | (4 if m["axioms"] else 0)
-            | (8 if m["vendored"] else 0)
-        )
-        g_nodes_buf.extend(struct.pack("<ffHHf", x, y, area_to_id[m["area"]], flags, rad))
-    g_edges_buf = bytearray()
-    for s_id, d_id in edges:
-        g_edges_buf.extend(struct.pack("<II", s_id, d_id))
+    # Compact GPU-ready PPLG v2 binary DAG (16B node + 8B edge + 16B-aligned v2 extension)
+    # plus Engine 2B merger, lazy /dossier-<area>.json shards, and Step 2 Discovery Funnels.
+    import sys as _sys
+    _script_dir = str(Path(__file__).resolve().parent)
+    if _script_dir not in _sys.path:
+        _sys.path.insert(0, _script_dir)
+    import metadata_v2 as _mv2
 
-    g_nodes_off = 32
-    g_edges_off = g_nodes_off + len(g_nodes_buf)
-    g_hdr = struct.pack(
-        "<4sIIIIIII",
-        b"PPLG",
-        1,
-        len(modules),
-        len(edges),
-        len(areas),
-        g_nodes_off,
-        g_edges_off,
-        0,
+    mv2_res = _mv2.build_metadata_v2_and_pplg(
+        repo=repo,
+        out_dir=out_dir,
+        head_sha=head_sha,
+        toolchain=toolchain,
+        modules=modules,
+        known=known,
+        areas=areas,
+        area_to_id=area_to_id,
+        coords=coords,
+        edges=edges,
+        out_adj=out_adj,
+        in_adj=in_adj,
+        mod_imports=mod_imports,
+        tags_by_mod=tags_by_mod,
+        scopes_by_mod=scopes_by_mod,
+        scope_grade_to_nib=SCOPE_GRADE_TO_NIB,
+        scope_conservative_order=SCOPE_CONSERVATIVE_ORDER,
+        env_raw_path=Path(args.env_manifest_raw).resolve() if args.env_manifest_raw else None,
+        build_profile_path=Path(args.build_profile).resolve() if args.build_profile else None,
+        dossiers_dir=Path(args.dossiers_dir).resolve() if args.dossiers_dir else None,
+        citation_lock_path=Path(args.citation_lock).resolve() if args.citation_lock else None,
     )
-    graph_blob = bytes(g_hdr) + bytes(g_nodes_buf) + bytes(g_edges_buf)
-    (out_dir / "graph.bin").write_bytes(graph_blob)
+    graph_blob_len = mv2_res["graph_bytes"]
+    graph_edge_count = mv2_res["graph_edges"]
 
     perm_gap_mod_list = sorted(m["path"] for m in modules if m["perm_gap"])
     tags_payload["scopes"] = scopes_list
@@ -1490,15 +1500,25 @@ def main() -> None:
                 )
             )
 
+    if args.write_funnels:
+        fp = Path(args.write_funnels)
+        fp.parent.mkdir(parents=True, exist_ok=True)
+        fp.write_text(json.dumps(mv2_res["funnels"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
     dt = time.perf_counter() - t0
     print(
         f"Extracted {len(modules)} modules ({total_loc:,} LOC, {total_theorems:,}/{total_decls:,} thms/decls, "
         f"{pure_count}/{proj_count} local pure, {trans_pure_count}/{proj_count} trans-pure [{meta['stats']['trans_pure_pct']}%]) -> "
         f"physproof.bin PPL3 ({len(bin_blob):,} B, sha256:{bin_sha256[:12]}), "
-        f"graph.bin ({len(graph_blob):,} B, {len(edges):,} edges), "
+        f"graph.bin PPLG v2 ({graph_blob_len:,} B, {graph_edge_count:,} edges), "
         f"tags.json ({len(tags_json):,} B, {tags_payload['count']} PP-XXXX tags, {len(scopes_list)} scopes, "
-        f"{len(bib_map)} bib, {perm_gap_mod_count} perm_gaps via {perm_sorry_source}) in {dt:.2f}s"
+        f"{len(bib_map)} bib, {perm_gap_mod_count} perm_gaps via {perm_sorry_source}), "
+        f"dossiers ({mv2_res['shard_count']} shards, {mv2_res['deep_dossier_count']} deep, "
+        f"{mv2_res['e3_verified_count']} E3, {mv2_res['b3_verified_count']} B3) in {dt:.2f}s"
     )
+    if args.print_funnels:
+        print()
+        print(_mv2.format_funnels_report(mv2_res["funnels"]))
 
 
 if __name__ == "__main__":

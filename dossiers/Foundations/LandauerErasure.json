@@ -1,0 +1,260 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
+  "fingerprints": {
+    "decl_sig_sha256": "045518f28108e06b4ea7a75e0605a0b8cf323e84b4b413a6c1493f1fc8e0c7d8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the finite-bath Reeb-Wolf Landauer identity and exact bit-erasure heat floor for a finite classical system coupled to a thermal Gibbs bath under bijective evolution.",
+    "formal_envelope": "Finite types with discrete probability laws (FinDist), inverse temperature beta > 0, initially factorized system-bath Gibbs state, and bijective joint dynamics; includes approximate erasure error bounds and a concrete tight swap witness.",
+    "proof_engine": "Pure-kernel Shannon entropy and KL-divergence algebra establishing ΔQ/T = ΔH_S + I(S':B') + D(ρ'_B ‖ ρ_B), paired with nine explicit sharpness and counterexample guards."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LandauerErasure.exact_erasure_impossible_finite_bath",
+      "PhysProof.LandauerErasure.naive_landauer_fails_imperfect_erasure",
+      "PhysProof.LandauerErasure.heat_form_needs_positive_beta",
+      "PhysProof.LandauerErasure.irreversible_reset_violates_bound",
+      "PhysProof.LandauerErasure.pure_bath_violates_bound",
+      "PhysProof.LandauerErasure.error_cap_hypothesis_needed",
+      "PhysProof.LandauerErasure.already_erased_control",
+      "PhysProof.LandauerErasure.not_every_positive_error_reachable",
+      "PhysProof.LandauerErasure.attainable_errors_not_per_beta"
+    ],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Nine built-in sharpness theorems verify every hypothesis is non-vacuous: bijectivity, Gibbs bath, beta > 0, finite-bath impossibility of exact zero error, and imperfect-erasure binary-entropy correction."
+  },
+  "literature": {
+    "bib_keys": [
+      "Landauer1961",
+      "ReebWolf2014",
+      "Berut2012",
+      "Jun2014",
+      "Hong2016",
+      "Gaudenzi2018",
+      "Yan2018",
+      "Dago2021"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Landauer1961",
+        "ref": "IBM J. Res. Dev. 5(3), 183-191 (1961)",
+        "role": "Original thermodynamic lower bound k_B T ln 2 on logically irreversible one-bit erasure."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReebWolf2014",
+        "ref": "New J. Phys. 16, 103011 (2014), Thm. 3 & finite-bath identity",
+        "role": "Exact non-asymptotic Landauer equality β ΔQ = ΔS + I(S':B') + D(ρ'_B ‖ ρ_B) and finite-bath tightness."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Yan2018",
+          "ref": "Phys. Rev. Lett. 120, 210601 (2018)",
+          "role": "Single trapped-ion quantum verification of the Landauer equality including system-bath mutual information."
+        },
+        {
+          "bib_key": "Dago2021",
+          "ref": "Phys. Rev. Lett. 126, 170601 (2021)",
+          "role": "1% precision underdamped micro-cantilever verification down to 100 ms erasure time."
+        }
+      ]
+    },
+    "hypothesis_delta": "Formalizes the classical finite-state Reeb-Wolf identity over discrete distributions (bijective dynamics on Fintype) rather than infinite-dimensional quantum channels; finite-bath zero-error impossibility and approximate erasure binary-entropy correction are proved explicitly without continuum approximations.",
+    "ecosystem_parity": {
+      "novelty_class": "first_known_formalization",
+      "mathlib4": "None (Mathlib4 lacks Shannon/Reeb-Wolf Landauer thermodynamics).",
+      "physlib_physlean": "None (no information-thermodynamics erasure bound in PhysLean).",
+      "coq_rocq": "None (Coq infotheo covers Shannon/KL divergence but not finite-bath Landauer erasure).",
+      "isabelle_afp": "None.",
+      "other_lean": "No independent Lean 4 Reeb-Wolf finite-bath Landauer formalization with tightness guards known."
+    }
+  },
+  "empirical": {
+    "tier": "E2",
+    "modality": "direct_experiment",
+    "observable": "Mean dissipated heat Q / (k_B T) per erased bit as a function of erasure error ε and cycle duration τ",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.LandauerTest",
+        "measurement_decl": "PhysProof.landauer_erasure_jun",
+        "omnibus_test": "PhysProof.LandauerTest",
+        "discharge_cert": "PhysProof.junLandauerDischarge",
+        "e3_predicate_satisfied": false
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerTest",
+        "measurement_decl": "PhysProof.landauer_erasure_berut",
+        "omnibus_test": "PhysProof.LandauerBerutTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
+        "omnibus_test": "PhysProof.LandauerHong2016Test",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
+        "omnibus_test": "PhysProof.LandauerGaudenzi2018Test",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      }
+    ],
+    "benchmarks": [
+      {
+        "experiment": "Dago et al. (2021) underdamped micro-cantilever fast Landauer erasure",
+        "bib_key": "Dago2021",
+        "citation_key": "doi:10.1103/physrevlett.126.170601",
+        "year": 2021,
+        "method_apparatus": "Underdamped conductive micro-cantilever in virtual double-well feedback potential (T ≈ 300 K, τ down to 100 ms)",
+        "measured_value": "W_diss = 0.70 k_B T (saturation within 1% of k_B T ln 2 = 0.6931 k_B T)",
+        "error_budget": {
+          "stat_1sigma": "±0.007 k_B T (~1% over >10^4 erasure cycles)",
+          "sys_1sigma": "±0.01 k_B T (optical lever calibration and feedback stiffness drift)",
+          "theory_or_model_err": "Underdamped finite-time Stokes dissipation correction ∝ 1/(Q τ)"
+        },
+        "agreement_sigma": "Within 1% (~1σ) of k_B T ln 2",
+        "falsifies_rivals": [
+          "Sub-Landauer zero-dissipation bit reset in passive thermal equilibrium"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": false
+      },
+      {
+        "experiment": "Yan et al. (2018) single trapped 40Ca+ ion quantum Landauer erasure",
+        "bib_key": "Yan2018",
+        "citation_key": "doi:10.1103/physrevlett.120.210601",
+        "year": 2018,
+        "method_apparatus": "Single ultracold 40Ca+ ion qubit coupled to quantized vibrational reservoir (Reeb-Wolf finite-bath regime)",
+        "measured_value": "β ΔQ ≥ ΔS_S verified across bath temperatures with measured mutual-information excess",
+        "error_budget": {
+          "stat_1sigma": "±0.03 k_B T (quantum projection noise over repeated fluorescence readouts)",
+          "sys_1sigma": "±0.04 k_B T (phonon thermometry and trap heating rate)",
+          "theory_or_model_err": "Finite-level truncated harmonic oscillator bath model"
+        },
+        "agreement_sigma": "Consistent (<1.2σ) with Reeb-Wolf finite-bath equality",
+        "falsifies_rivals": [
+          "Violation of finite-bath Reeb-Wolf entropy-heat balance in quantum regime"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": false
+      },
+      {
+        "experiment": "Jun, Gavrilov & Bechhoefer (2014) high-precision virtual feedback trap",
+        "bib_key": "Jun2014",
+        "citation_key": "doi:10.1103/physrevlett.113.190601",
+        "year": 2014,
+        "method_apparatus": "Colloidal fluorescent silica bead in electrokinetic feedback double-well potential",
+        "measured_value": "Q / (k_B T) = 0.71 ± 0.05 (asymptotic extrapolation 0.69 ± 0.02)",
+        "error_budget": {
+          "stat_1sigma": "±0.02 k_B T (extrapolated quasistatic fit)",
+          "sys_1sigma": "±0.04 k_B T (Stokes drag and camera tracking calibration)",
+          "theory_or_model_err": "Overdamped Langevin trajectory work functional"
+        },
+        "agreement_sigma": "+0.34σ above ln 2 = 0.6931",
+        "falsifies_rivals": [
+          "Sub-Landauer erasure claim (Q < k_B T ln 2)"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Bérut et al. (2012) optical-tweezer colloidal Landauer verification",
+        "bib_key": "Berut2012",
+        "citation_key": "doi:10.1038/nature10872",
+        "year": 2012,
+        "method_apparatus": "2 μm silica bead in modulated double-well optical tweezers at room temperature",
+        "measured_value": "Q / (k_B T) = 0.75 ± 0.15 (long-cycle limit approaching ln 2)",
+        "error_budget": {
+          "stat_1sigma": "±0.10 k_B T (finite trajectory ensemble)",
+          "sys_1sigma": "±0.11 k_B T (laser power drift and trap stiffness)",
+          "theory_or_model_err": "Imperfect erasure protocol correction (1 - ε ≈ 0.90-0.95)"
+        },
+        "agreement_sigma": "+0.38σ above ln 2",
+        "falsifies_rivals": [
+          "Zero-heat irreversible classical memory reset"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Hong et al. (2016) single-domain nanomagnetic bit erasure",
+        "bib_key": "Hong2016",
+        "citation_key": "doi:10.1126/sciadv.1501492",
+        "year": 2016,
+        "method_apparatus": "Single-domain CoFeB nanomagnet switched via magnetic field with MOKE hysteresis calorimetry",
+        "measured_value": "Q / (k_B T) = 4.2 ± 0.9 (within factor ~6 of Landauer floor at room temperature)",
+        "error_budget": {
+          "stat_1sigma": "±0.6 k_B T (magneto-optic Kerr loop averaging)",
+          "sys_1sigma": "±0.7 k_B T (nanomagnet volume and saturation magnetization)",
+          "theory_or_model_err": "Single-macrospin Stoner-Wohlfarth switching approximation"
+        },
+        "agreement_sigma": "+3.9σ above ln 2 (strictly clears floor)",
+        "falsifies_rivals": [
+          "Sub-Landauer ferromagnetic memory switching"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Gaudenzi et al. (2018) Fe8 molecular spin cluster cryogenic erasure",
+        "bib_key": "Gaudenzi2018",
+        "citation_key": "doi:10.1038/s41567-018-0070-7",
+        "year": 2018,
+        "method_apparatus": "Fe8 single-molecule magnet crystal at T ≈ 1 K under transverse-field quantum tunneling",
+        "measured_value": "Q / (k_B T) = 0.72 ± 0.10 (cryogenic quantum-assisted bit erasure)",
+        "error_budget": {
+          "stat_1sigma": "±0.06 k_B T",
+          "sys_1sigma": "±0.08 k_B T (cryostat thermometry and spin susceptibility)",
+          "theory_or_model_err": "Effective two-level tunnel-split spin Hamiltonian"
+        },
+        "agreement_sigma": "+0.27σ above ln 2",
+        "falsifies_rivals": [
+          "Cryogenic quantum-tunneling violation of Landauer bound"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional discrete system and thermal Gibbs bath initially uncorrelated at inverse temperature β > 0 under energy-conserving or bijective joint dynamics.",
+      "where_idealization_breaks": [
+        "Initial system-bath correlations or non-Gibbs / negative-temperature squeezed reservoirs can extract work below k_B T ln 2 (violating pure_bath_violates_bound / heat_form_needs_positive_beta).",
+        "Non-quasistatic finite-time protocols incur extra irreversible entropy production Σ = I(S':B') + D(ρ'_B ‖ ρ_B) > 0.",
+        "Quantum coherence between energy eigenstates requires the full density-matrix von Neumann / quantum relative entropy formulation rather than classical FinDist."
+      ],
+      "missing_omnibus_upgrade": {
+        "status": "open",
+        "target_validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "new_citations": [
+          "doi:10.1103/physrevlett.126.170601",
+          "doi:10.1103/physrevlett.120.210601"
+        ],
+        "bridge_theorem_sketch": "Import PhysProof.Foundations.InformationThermodynamics.LandauerErasure in LandauerLadderTest.lean, register Dago 2021 (10.1103/physrevlett.126.170601) and Yan 2018 (10.1103/physrevlett.120.210601) in Omnibus, and prove an atomic coupling theorem combining landauer_bit_erasure_bound with landauer_erasure_jun / dago2021_landauer.",
+        "auto_clear_when": "Engine 2A emits >= 1 verified E3 witness coupling PhysProof.Foundations.InformationThermodynamics.LandauerErasure to a locked Omnibus Measurement in LandauerLadderTest."
+      }
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
+    "rationale": "Verified proof-to-transistor grounding in PhysProof-SoC (SiliconScopeLedger.theoremToSiliconChain, proof_key soc_landauer_zeroize): hardware Landauer erasure counter CSR 0xBC0 (pp_landauer_counter / CSR_MERASURE) counts exact bit erasures on Vault slot zeroization, tying register-transfer bit transitions directly to LandauerErasure.landauer_bit_erasure_bound.",
+    "lean_sketch": null
+  },
+  "open_next_step": "Phase 1.5 post-gate: connect LandauerErasure directly into LandauerLadderTest.lean + Omnibus.lean with Dago 2021 and Yan 2018 measurements to discharge E2 -> E3 in the kernel."
+}

@@ -523,7 +523,7 @@ def build_formalization_doc(env_data: dict[str, Any], static_meta: dict[str, Any
 
 
 def build_env_manifest(env_data: dict[str, Any], physproof_dir: Path | None) -> dict[str, Any]:
-    """Wrap raw `#formalization_env_json` into Tier-2 `env-manifest.json` (`ppl-env-manifest-v1`)."""
+    """Wrap raw `#formalization_env_json` into Tier-2 `env-manifest.json` (`v1` or `v2`)."""
     head_sha = ""
     toolchain = ""
     if physproof_dir and physproof_dir.is_dir():
@@ -539,8 +539,9 @@ def build_env_manifest(env_data: dict[str, Any], physproof_dir: Path | None) -> 
         except Exception:
             head_sha = ""
 
+    is_v2 = bool(env_data.get("moduleMetrics") or env_data.get("empiricalDump") or env_data.get("manifestVersion") == 2)
     manifest: dict[str, Any] = {
-        "schema": "ppl-env-manifest-v1",
+        "schema": "ppl-env-manifest-v2" if is_v2 else "ppl-env-manifest-v1",
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     if head_sha:

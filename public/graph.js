@@ -45,10 +45,23 @@ const LENS_SILICON = 3;
 const LENS_MASS = 4;
 const LENS_TRUST = 5;
 const LENS_CHURN = 6;
+const LENS_CONSTRUCTIVE = 7;
+const LENS_SCOPE = 8;
+const LENS_COST = 9;
+const LENS_EMPIRICAL = 10;
 
 const SIZE_LOC = 0;
 const SIZE_DECLS = 1;
 const SIZE_HUB = 2;
+const SIZE_COST = 3;
+
+const EDGE_KIND_IMPORT_THIN = 0;
+const EDGE_KIND_IMPORT_HEAVY = 1;
+const EDGE_KIND_TYPE_INTERFACE = 2;
+const EDGE_KIND_EMPIRICAL_VALIDATES = 3;
+const EDGE_KIND_BRIDGE_VERIFIED = 4;
+const EDGE_KIND_BRIDGE_CANDIDATE = 5;
+const EDGE_KIND_EMPIRICAL_CANDIDATE = 6;
 
 const SUBSECTOR_SHORT = {
   'Physics.QFT.FreeField': 'QFT·FREE',
@@ -182,9 +195,9 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
 }
 `;
 
-// View uniform (48 bytes = 12 f32s):
+// View uniform (64 bytes = 16 f32s):
 // [0..1] pan.xy, [2] zoom, [3] aspect, [4] has_sel, [5] time, [6] vp_w, [7] vp_h,
-// [8] layout_mode, [9] lens_mode, [10] has_search, [11] size_mode
+// [8] layout_mode, [9] lens_mode, [10] has_search, [11] size_mode, [12] show_candidates, [13..15] pad
 const EDGE_WGSL = `
 struct Node {
   x: f32,
@@ -204,6 +217,10 @@ struct View {
   lens_mode: f32,
   has_search: f32,
   size_mode: f32,
+  show_candidates: f32,
+  pad1: f32,
+  pad2: f32,
+  pad3: f32,
 };
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> edges: array<vec2<u32>>;
@@ -211,6 +228,7 @@ struct View {
 @group(0) @binding(3) var<storage, read> epist: array<vec4<f32>>;
 @group(0) @binding(4) var<uniform> view: View;
 @group(0) @binding(5) var<storage, read> metrics: array<vec4<f32>>;
+@group(0) @binding(6) var<storage, read> edge_ext: array<u32>;
 
 struct VSOut {
   @builtin(position) pos: vec4<f32>,
@@ -242,6 +260,15 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
   let t = f32(seg + end) * 0.25;
 
   let e = edges[e_idx];
+  let e_pack = edge_ext[e_idx];
+  let e_kind = (e_pack >> 16u) & 255u;
+  // Hide candidate edges (kind >= 5) from WebGPU solid pass (opt-in dashed candidates render crisply on 2D overlay)
+  if (e_kind >= 5u) {
+    var hidden_out: VSOut;
+    hidden_out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
+    hidden_out.col = vec4<f32>(0.0);
+    return hidden_out;
+  }
   let src_id = e.x;
   let dst_id = e.y;
   let ns = nodes[src_id];
@@ -315,10 +342,23 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
     } else {
       col = vec4<f32>(0.14, 0.18, 0.25, 0.10);
     }
-  } else if (view.lens_mode > 5.5) {
+  } else if (view.lens_mode > 5.5 && view.lens_mode < 6.5) {
     // CHURN lens: illuminate active frontier edges
     let ch = max(metrics[src_id].w, metrics[dst_id].w);
     col = vec4<f32>(0.16 + ch * 0.82, 0.24 + ch * 0.42, 0.42 - ch * 0.18, 0.07 + ch * 0.36);
+  } else if (view.lens_mode > 9.5) {
+    // EMPIRICAL lens: dim ordinary import edges so solid emerald E3 witnesses & magenta E2 arcs dominate
+    col = vec4<f32>(0.10, 0.14, 0.20, 0.06);
+  } else if (view.lens_mode > 6.5) {
+    // CONSTRUCTIVE / SCOPE / KERNEL COST lenses: highlight type-interface coupling
+    col = select(vec4<f32>(0.14, 0.20, 0.30, 0.12), vec4<f32>(0.24, 0.48, 0.72, 0.26), e_kind == 2u);
+  }
+
+  // Verified semantic edges always stand out clearly: solid Emerald = E3 kernel-discharged, solid Gold = B3 verified
+  if (e_kind == 3u) {
+    col = vec4<f32>(0.06, 0.82, 0.56, 0.92);
+  } else if (e_kind == 4u) {
+    col = vec4<f32>(0.98, 0.80, 0.12, 0.92);
   }
 
   if (view.has_sel > 0.5) {
@@ -371,7 +411,11 @@ struct View {
   layout_mode: f32,
   lens_mode: f32,
   has_search: f32,
-  pad: f32,
+  size_mode: f32,
+  show_candidates: f32,
+  pad1: f32,
+  pad2: f32,
+  pad3: f32,
 };
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> edges: array<vec2<u32>>;
@@ -469,6 +513,10 @@ struct View {
   lens_mode: f32,
   has_search: f32,
   size_mode: f32,
+  show_candidates: f32,
+  pad1: f32,
+  pad2: f32,
+  pad3: f32,
 };
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> state: array<vec4<f32>>;
@@ -476,6 +524,7 @@ struct View {
 @group(0) @binding(3) var<uniform> view: View;
 @group(0) @binding(4) var<storage, read> metrics: array<vec4<f32>>;
 @group(0) @binding(5) var<storage, read> dyn_radii: array<f32>;
+@group(0) @binding(6) var<storage, read> ext_meta: array<vec4<f32>>;
 
 struct VSOut {
   @builtin(position) pos: vec4<f32>,
@@ -498,6 +547,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let st = state[iid];
   let ep = epist[iid];
   let mt = metrics[iid];
+  let em = ext_meta[iid];
   let flags = (n.flags_meta >> 16u) & 0xffffu;
   let cone = st.x;
   let live = st.y;
@@ -604,7 +654,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
       base_col = vec3<f32>(0.36, 0.46, 0.60);
       alpha = 0.72;
     }
-  } else {
+  } else if (view.lens_mode < 6.5) {
     // CHURN lens (Git evolution & frontier velocity)
     let ch = clamp(mt.w, 0.0, 1.0);
     if (ch < 0.22) {
@@ -615,6 +665,81 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     } else {
       base_col = mix(vec3<f32>(0.22, 0.82, 0.96), vec3<f32>(0.99, 0.64, 0.16), (ch - 0.58) / 0.42);
       r_mult = 1.0 + (ch - 0.58) * 0.85;
+    }
+  } else if (view.lens_mode < 7.5) {
+    // CONSTRUCTIVE lens (em.x: -1 = Prop-only, 0..1 = data_computable ratio)
+    if (em.x < -0.5) {
+      base_col = vec3<f32>(0.62, 0.48, 0.96);
+      alpha = 0.72;
+    } else if (em.x >= 0.80) {
+      base_col = vec3<f32>(0.20, 0.86, 0.62);
+      r_mult = 1.18;
+      alpha = 0.98;
+    } else if (em.x >= 0.30) {
+      base_col = vec3<f32>(0.22, 0.76, 0.97);
+      r_mult = 1.05;
+    } else {
+      base_col = vec3<f32>(0.98, 0.72, 0.18);
+      alpha = 0.86;
+    }
+  } else if (view.lens_mode < 8.5) {
+    // SCOPE lens (em.y: 0=ungraded, 1=whole, 2=more_general, 3=clauses, 4=special_case, 5=conditional_on, 6=toy_model, 7=statement_only, 8=refutes)
+    let sg = em.y;
+    if (sg > 7.5) {
+      base_col = vec3<f32>(0.76, 0.52, 0.99);
+      r_mult = 1.35;
+    } else if (sg > 5.5) {
+      base_col = vec3<f32>(0.98, 0.38, 0.44);
+      r_mult = 1.42;
+      alpha = 1.0;
+    } else if (sg > 4.5) {
+      base_col = vec3<f32>(0.98, 0.75, 0.14);
+      r_mult = 1.35;
+      alpha = 1.0;
+    } else if (sg > 2.5) {
+      base_col = vec3<f32>(0.18, 0.84, 0.98);
+      r_mult = 1.35;
+      alpha = 1.0;
+    } else if (sg > 0.5) {
+      base_col = vec3<f32>(0.18, 0.86, 0.58);
+      r_mult = 1.35;
+      alpha = 1.0;
+    } else {
+      base_col = vec3<f32>(0.22, 0.28, 0.38);
+      alpha = 0.32;
+    }
+  } else if (view.lens_mode < 9.5) {
+    // KERNEL COST lens (em.z: normalized log2(elab_ms) or log2(expr_dag_nodes))
+    let kc = clamp(em.z, 0.0, 1.0);
+    if (kc < 0.28) {
+      base_col = mix(vec3<f32>(0.14, 0.20, 0.34), vec3<f32>(0.14, 0.62, 0.74), kc / 0.28);
+    } else if (kc < 0.62) {
+      base_col = mix(vec3<f32>(0.14, 0.62, 0.74), vec3<f32>(0.99, 0.78, 0.22), (kc - 0.28) / 0.34);
+    } else {
+      base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.34, 0.76), (kc - 0.62) / 0.38);
+      r_mult = 1.08 + (kc - 0.62) * 0.85;
+    }
+  } else {
+    // EMPIRICAL lens (em.w packs: emp_tier 0..3 + 8*has_citation_defect + 16*has_deep_dossier)
+    let epk = u32(em.w + 0.5);
+    let etier = epk & 3u;
+    let has_cdef = (epk & 8u) != 0u;
+    if (etier == 3u) {
+      base_col = vec3<f32>(0.06, 0.88, 0.56);
+      r_mult = 1.52;
+      alpha = 1.0;
+    } else if (etier == 2u) {
+      base_col = select(vec3<f32>(0.88, 0.34, 0.94), vec3<f32>(0.99, 0.44, 0.36), has_cdef);
+      r_mult = 1.32;
+      alpha = 0.98;
+    } else if (etier == 1u) {
+      base_col = vec3<f32>(0.22, 0.78, 0.98);
+      r_mult = 1.24;
+      alpha = 0.95;
+    } else {
+      base_col = vec3<f32>(0.20, 0.26, 0.36);
+      r_mult = 0.82;
+      alpha = 0.24;
     }
   }
 
@@ -762,6 +887,8 @@ export async function mountGraphBlueprinter({
   tagsDocPromise = null,
   onVerifyModule,
   onOpenSilicon,
+  onOpenRiscv,
+  onOpenDossier,
   onOpenInIndex,
   onOpenLiveFeed,
 }) {
@@ -794,11 +921,18 @@ export async function mountGraphBlueprinter({
   const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
   if (magic !== 'PPLG') throw new Error(`Bad graph.bin magic: ${magic}`);
 
+  const pplgVersion = dv.getUint32(4, true);
   const nodeCount = dv.getUint32(8, true);
   const edgeCount = dv.getUint32(12, true);
   const areaCount = dv.getUint32(16, true);
   const nodesOff = dv.getUint32(20, true);
   const edgesOff = dv.getUint32(24, true);
+  const extOff = dv.getUint32(28, true);
+  const hasPplgV2 =
+    pplgVersion === 2 &&
+    extOff >= edgesOff + edgeCount * 8 &&
+    (extOff & 15) === 0 &&
+    extOff + nodeCount * 16 + edgeCount * 4 <= bin.byteLength;
 
   let graphWasm = null;
   if (graphWasmMod) {
@@ -830,6 +964,8 @@ export async function mountGraphBlueprinter({
   const legFootEl = el('ghud-leg-foot');
   const moreBtn = el('graph-more-toggle');
   const followBtn = el('graph-follow');
+  const candidatesBtn = el('graph-candidates');
+  let showCandidates = false;
   const hudDotEl = el('ghud-dot');
   const hudStreamEl = el('ghud-stream');
   const hudPureEl = el('ghud-pure');
@@ -859,13 +995,93 @@ export async function mountGraphBlueprinter({
   const nodeFlags = new Uint16Array(nodeCount);
   const nodeRadii = new Float32Array(nodeCount);
 
+  // PPLG v2 per-node (16B) & per-edge (4B) metadata tables
+  const nodeConstrPct = new Uint8Array(nodeCount).fill(255);
+  const nodeAxiomMask = new Uint8Array(nodeCount);
+  const nodeScopeGrade = new Uint8Array(nodeCount);
+  const nodeEmpTier = new Uint8Array(nodeCount);
+  const nodeHasRefut = new Uint8Array(nodeCount);
+  const nodeCitDefect = new Uint8Array(nodeCount);
+  const nodeBridgeTier = new Uint8Array(nodeCount);
+  const nodeArtic = new Uint8Array(nodeCount);
+  const nodeHasDossier = new Uint8Array(nodeCount);
+  const nodeElabMs = new Uint32Array(nodeCount);
+  const nodeDagNodes = new Uint32Array(nodeCount);
+  const nodeNanodaKb = new Uint16Array(nodeCount);
+  const nodePagerankQ16 = new Uint16Array(nodeCount);
+  const edgeKindArr = new Uint8Array(edgeCount);
+  const edgeConstUses = new Uint16Array(edgeCount);
+  const edgeExtU32 = new Uint32Array(Math.max(1, edgeCount));
+  const extMetaF32 = new Float32Array(nodeCount * 4);
+  const b3VerifiedIds = new Set();
+  const bCandidateIds = new Set();
+  const e3NodeIds = new Set();
+  const e2CandEdgeIds = [];
+  const e3EdgeIds = [];
+
   for (let i = 0; i < nodeCount; i++) {
     const packed = nodeU32[i * 4 + 2];
     areaIds[i] = packed & 0xffff;
     nodeFlags[i] = (packed >>> 16) & 0xffff;
     nodeRadii[i] = nodeF32[i * 4 + 3];
   }
+  if (hasPplgV2) {
+    let maxElab = 1;
+    let maxDag = 1;
+    for (let i = 0; i < nodeCount; i++) {
+      const o = extOff + i * 16;
+      nodeConstrPct[i] = dv.getUint8(o);
+      nodeAxiomMask[i] = dv.getUint8(o + 1);
+      const sp = dv.getUint8(o + 2);
+      const bp = dv.getUint8(o + 3);
+      nodeScopeGrade[i] = sp & 0x0f;
+      nodeEmpTier[i] = (sp >>> 4) & 0x03;
+      nodeHasRefut[i] = (sp >>> 6) & 1;
+      nodeCitDefect[i] = (sp >>> 7) & 1;
+      nodeBridgeTier[i] = bp & 0x07;
+      nodeArtic[i] = (bp >>> 4) & 1;
+      nodeHasDossier[i] = (bp >>> 7) & 1;
+      nodeElabMs[i] = dv.getUint32(o + 4, true);
+      nodeDagNodes[i] = dv.getUint32(o + 8, true);
+      nodeNanodaKb[i] = dv.getUint16(o + 12, true);
+      nodePagerankQ16[i] = dv.getUint16(o + 14, true);
+      if (nodeElabMs[i] > maxElab) maxElab = nodeElabMs[i];
+      if (nodeDagNodes[i] > maxDag) maxDag = nodeDagNodes[i];
+      if (nodeBridgeTier[i] === 4) b3VerifiedIds.add(i);
+      else if (nodeBridgeTier[i] >= 1 && nodeBridgeTier[i] <= 3) bCandidateIds.add(i);
+      if (nodeEmpTier[i] === 3) e3NodeIds.add(i);
+    }
+    const logElabDen = Math.max(1, Math.log2(maxElab + 10));
+    const logDagDen = Math.max(1, Math.log2(maxDag + 10));
+    for (let i = 0; i < nodeCount; i++) {
+      const cPct = nodeConstrPct[i];
+      extMetaF32[i * 4] = cPct === 255 ? -1.0 : cPct / 100.0;
+      extMetaF32[i * 4 + 1] = nodeScopeGrade[i];
+      const costVal = nodeElabMs[i] > 0
+        ? Math.log2(nodeElabMs[i] + 1) / logElabDen
+        : Math.log2(nodeDagNodes[i] + 1) / logDagDen;
+      extMetaF32[i * 4 + 2] = Math.max(0, Math.min(1, costVal));
+      extMetaF32[i * 4 + 3] =
+        (nodeEmpTier[i] & 3) |
+        (nodeCitDefect[i] ? 8 : 0) |
+        (nodeHasDossier[i] ? 16 : 0);
+    }
+    const edgeExtOff = extOff + nodeCount * 16;
+    for (let i = 0; i < edgeCount; i++) {
+      const eo = edgeExtOff + i * 4;
+      const cu = dv.getUint16(eo, true);
+      const ek = dv.getUint8(eo + 2);
+      const tu = dv.getUint8(eo + 3);
+      edgeConstUses[i] = cu;
+      edgeKindArr[i] = ek;
+      edgeExtU32[i] = ((tu & 255) << 24) | ((ek & 255) << 16) | (cu & 65535);
+      if (ek === EDGE_KIND_EMPIRICAL_VALIDATES) e3EdgeIds.push(i);
+      else if (ek === EDGE_KIND_EMPIRICAL_CANDIDATE) e2CandEdgeIds.push(i);
+    }
+  }
   for (let i = 0; i < edgeCount; i++) {
+    // Candidate edges (kind >= 5) must NOT enter CSR adjacency / topological depth / taint BFS
+    if (edgeKindArr[i] >= EDGE_KIND_BRIDGE_CANDIDATE) continue;
     const s = edgesU32[i * 2];
     const d = edgesU32[i * 2 + 1];
     outAdj[s].push(d);
@@ -1108,6 +1324,9 @@ export async function mountGraphBlueprinter({
       } else if (mode === SIZE_HUB) {
         const deg = inAdj[i].length;
         nodeRadii[i] = Math.min(16.0, Math.max(2.3, 2.1 + 1.85 * Math.sqrt(deg)));
+      } else if (mode === SIZE_COST) {
+        const cn = extMetaF32[i * 4 + 2];
+        nodeRadii[i] = Math.min(16.0, Math.max(2.3, 2.2 + 12.2 * Math.pow(cn, 1.35)));
       } else {
         // Default perceptual LOC mass curve: 179 LOC -> 4.8px, 1000 LOC -> 9.0px, 3000+ LOC -> 14..16px
         const loc = r?.loc || 0;
@@ -1910,8 +2129,21 @@ function isNoiseTraceEvent(ev) {
     if (silInfo) {
       const sPill = document.createElement('span');
       sPill.className = 'badge badge-live';
-      sPill.textContent = `SILICON · ${silInfo.label.toUpperCase()}`;
+      sPill.textContent = `B3 SILICON · ${silInfo.label.toUpperCase()}`;
       blastRow.appendChild(sPill);
+    } else if (hasPplgV2 && nodeBridgeTier[id] >= 1 && nodeBridgeTier[id] <= 3) {
+      const bLbl = ['', 'B1', 'B2a', 'B2b'][nodeBridgeTier[id]];
+      const cPill = document.createElement('span');
+      cPill.className = 'badge c-pillar';
+      cPill.textContent = `${bLbl} CANDIDATE BRIDGE`;
+      blastRow.appendChild(cPill);
+    }
+    if (hasPplgV2 && nodeEmpTier[id] > 0) {
+      const ePill = document.createElement('span');
+      const et = nodeEmpTier[id];
+      ePill.className = `badge ${et === 3 ? 'c-pure' : et === 2 ? 'c-pillar' : 'badge-live'}`;
+      ePill.textContent = et === 3 ? 'E3 KERNEL-DISCHARGED' : et === 2 ? 'E2 VALIDATION LINKED' : 'E1 INDIRECT/BENCHMARK';
+      blastRow.appendChild(ePill);
     }
 
     frag.append(hdrRow, sub, metaRow, blastRow);
@@ -2030,6 +2262,14 @@ function isNoiseTraceEvent(ev) {
       vb.addEventListener('click', () => onVerifyModule(proof));
       actions.appendChild(vb);
     }
+    if (onOpenDossier) {
+      const db = document.createElement('button');
+      db.type = 'button';
+      db.className = 'btn btn-verify';
+      db.textContent = hasPplgV2 && nodeHasDossier[id] ? '3-ZONE DOSSIER ★' : '3-ZONE DOSSIER';
+      db.addEventListener('click', () => onOpenDossier(id));
+      actions.appendChild(db);
+    }
     if (silInfo && onOpenSilicon) {
       const sb = document.createElement('button');
       sb.type = 'button';
@@ -2037,6 +2277,13 @@ function isNoiseTraceEvent(ev) {
       sb.textContent = `SILICON (${silInfo.label})`;
       sb.addEventListener('click', () => onOpenSilicon(silInfo.block));
       actions.appendChild(sb);
+    } else if (hasPplgV2 && nodeBridgeTier[id] >= 1 && nodeBridgeTier[id] <= 3 && onOpenRiscv) {
+      const rb = document.createElement('button');
+      rb.type = 'button';
+      rb.className = 'btn';
+      rb.textContent = 'RISC-V / OS BRIDGE ↗';
+      rb.addEventListener('click', () => onOpenRiscv());
+      actions.appendChild(rb);
     }
     if (onOpenInIndex) {
       const ib = document.createElement('button');
@@ -2088,7 +2335,7 @@ function isNoiseTraceEvent(ev) {
   const pParamsBuf = new ArrayBuffer(16);
   const pParamsU32 = new Uint32Array(pParamsBuf, 0, 1);
   const pParamsF32 = new Float32Array(pParamsBuf, 4, 3);
-  const vParamsF32 = new Float32Array(12);
+  const vParamsF32 = new Float32Array(16);
 
   function resizeCanvases() {
     const rect = canvas.getBoundingClientRect();
@@ -2310,7 +2557,11 @@ function isNoiseTraceEvent(ev) {
   }
 
   function setSizeMetric(name) {
-    const next = name === 'decls' ? SIZE_DECLS : name === 'hub' ? SIZE_HUB : SIZE_LOC;
+    const next =
+      name === 'decls' ? SIZE_DECLS
+        : name === 'hub' ? SIZE_HUB
+          : name === 'cost' ? SIZE_COST
+            : SIZE_LOC;
     sizeMode = next;
     computeNodeRadii(next);
     if (sizeGroupEl) {
@@ -2324,7 +2575,9 @@ function isNoiseTraceEvent(ev) {
           ? 'Diameter = declarations · Core/ring = LOC mass · Ring = live burst'
           : next === SIZE_HUB
             ? 'Diameter = import fan-in · Core/ring = declarations · Ring = live burst'
-            : 'Diameter = LOC mass · Core/ring = declarations · Ring = live burst';
+            : next === SIZE_COST
+              ? 'Diameter = kernel cost (elab_ms / Expr DAG) · Solid Emerald = E3 · Solid Gold = B3'
+              : 'Diameter = LOC mass · Core/ring = declarations · Ring = live burst';
     }
     lastOverlayTs = 0;
   }
@@ -2366,7 +2619,11 @@ function isNoiseTraceEvent(ev) {
             : name === 'mass' ? LENS_MASS
               : name === 'trust' ? LENS_TRUST
                 : name === 'churn' ? LENS_CHURN
-                  : LENS_STATUS;
+                  : name === 'constructive' ? LENS_CONSTRUCTIVE
+                    : name === 'scope' ? LENS_SCOPE
+                      : name === 'cost' ? LENS_COST
+                        : name === 'empirical' ? LENS_EMPIRICAL
+                          : LENS_STATUS;
     if (lensGroupEl) {
       for (const b of lensGroupEl.querySelectorAll('.fbtn')) {
         b.classList.toggle('active', b.dataset.lens === name);
@@ -2386,7 +2643,15 @@ function isNoiseTraceEvent(ev) {
                   ? 'COLOR · TRUST SURFACE (GUARDS & SCOPE)'
                   : lensMode === LENS_CHURN
                     ? 'COLOR · CHURN LENS (GIT VELOCITY)'
-                    : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
+                    : lensMode === LENS_CONSTRUCTIVE
+                      ? 'COLOR · CONSTRUCTIVE (DATA VS PROP)'
+                      : lensMode === LENS_SCOPE
+                        ? 'COLOR · SCOPE LEDGER (HONEST GRADES)'
+                        : lensMode === LENS_COST
+                          ? 'COLOR · KERNEL COST (ELAB / EXPR DAG)'
+                          : lensMode === LENS_EMPIRICAL
+                            ? 'COLOR · EMPIRICAL TIERS (E0..E3)'
+                            : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
     }
     if (hudLegendEl) {
       const items =
@@ -2406,9 +2671,9 @@ function isNoiseTraceEvent(ev) {
               ]
             : lensMode === LENS_SILICON
               ? [
-                  ['c-live', '⬡', 'RTL direct', `${siliconDirectIds.size} SoC tiles`],
+                  ['c-sorry', '⬡', 'B3 verified', `${b3VerifiedIds.size || siliconDirectIds.size} SoC Gold`],
                   ['c-pure', '●', 'proof cone', `${siliconConeIds.size} upstream`],
-                  ['c-pillar', '◆', 'PP-XXXX', 'pillar milestone'],
+                  ['c-live', '┄', 'B1–B2 cand', `${bCandidateIds.size} opt-in`],
                   ['', '●', 'context', 'outside SoC cone'],
                 ]
               : lensMode === LENS_MASS
@@ -2432,12 +2697,40 @@ function isNoiseTraceEvent(ev) {
                         ['c-pure', '●', 'evolving', '2–5 revisions'],
                         ['', '●', 'settled', 'stable bedrock'],
                       ]
-                    : [
-                        ['c-pure', '●', 'pure', '0 local sorry/ax'],
-                        ['c-sorry', '●', 'sorry', 'open proof'],
-                        ['c-ax', '●', 'axiom', 'custom axiom'],
-                        ['c-live', '⬡', 'silicon RTL', `${siliconDirectIds.size} SoC modules`],
-                      ];
+                    : lensMode === LENS_CONSTRUCTIVE
+                      ? [
+                          ['c-pure', '●', '≥80% comp', 'extractable data'],
+                          ['c-live', '●', '30–79%', 'mixed data'],
+                          ['c-sorry', '●', '<30% comp', 'noncomputable'],
+                          ['c-pillar', '●', 'Prop-only', 'pure theorem file'],
+                        ]
+                      : lensMode === LENS_SCOPE
+                        ? [
+                            ['c-pure', '●', 'whole / gen', 'full formalization'],
+                            ['c-live', '●', 'clauses / spec', 'partial / special'],
+                            ['c-sorry', '●', 'conditional', 'explicit hyps'],
+                            ['c-ax', '●', 'toy / stmt', 'C4 E3-ceiling'],
+                          ]
+                        : lensMode === LENS_COST
+                          ? [
+                              ['c-pillar', '●', 'top cost', 'heavy elab / DAG'],
+                              ['c-sorry', '●', 'high cost', 'non-trivial kernel'],
+                              ['c-live', '●', 'moderate', 'typical theorem'],
+                              ['', '●', 'light', 'fast kernel check'],
+                            ]
+                          : lensMode === LENS_EMPIRICAL
+                            ? [
+                                ['c-pure', '━', 'E3 kernel', `${e3NodeIds.size} discharged`],
+                                ['c-pillar', '┄', 'E2 linked', 'Validation/ match'],
+                                ['c-live', '●', 'E1 indirect', 'sim / computation'],
+                                ['c-ax', '●', 'cit. defect', 'missing / bad DOI'],
+                              ]
+                            : [
+                                ['c-pure', '●', 'pure', '0 local sorry/ax'],
+                                ['c-sorry', '●', 'sorry / B3★', 'debt / Gold B3'],
+                                ['c-ax', '●', 'axiom', 'custom axiom'],
+                                ['c-live', '⬡', 'silicon / E3', `${siliconDirectIds.size} SoC · ${e3NodeIds.size} E3`],
+                              ];
       const frag = document.createDocumentFragment();
       for (const [cls, sym, txt, sub] of items) {
         const sp = document.createElement('span');
@@ -2529,6 +2822,14 @@ function isNoiseTraceEvent(ev) {
   }
   if (followBtn) {
     followBtn.addEventListener('click', () => setFollow(!followEnabled));
+  }
+  if (candidatesBtn) {
+    candidatesBtn.addEventListener('click', () => {
+      showCandidates = !showCandidates;
+      candidatesBtn.setAttribute('aria-pressed', showCandidates ? 'true' : 'false');
+      candidatesBtn.classList.toggle('active', showCandidates);
+      lastOverlayTs = 0;
+    });
   }
   if (searchInput) {
     searchInput.addEventListener('input', () => runGraphSearch(false));
@@ -2671,6 +2972,18 @@ function isNoiseTraceEvent(ev) {
         device.queue.writeBuffer(radiiBuf, 0, nodeRadii);
         radiiDirty = false;
 
+        const extMetaBuf = device.createBuffer({
+          size: Math.max(16, extMetaF32.byteLength),
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+        });
+        device.queue.writeBuffer(extMetaBuf, 0, extMetaF32);
+
+        const edgeExtBuf = device.createBuffer({
+          size: Math.max(16, edgeExtU32.byteLength),
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+        });
+        device.queue.writeBuffer(edgeExtBuf, 0, edgeExtU32);
+
         const particleBuf = device.createBuffer({
           size: particleBufRaw.byteLength,
           usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
@@ -2679,7 +2992,7 @@ function isNoiseTraceEvent(ev) {
 
         const computeParamBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         const particleParamBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
-        const viewBuf = device.createBuffer({ size: 48, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+        const viewBuf = device.createBuffer({ size: 64, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
 
         const computeMod = device.createShaderModule({ code: makeComputeWgsl(subgroupsEnabled) });
         const compErr = (await computeMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
@@ -2736,6 +3049,7 @@ function isNoiseTraceEvent(ev) {
             { binding: 3, resource: { buffer: epistBuf } },
             { binding: 4, resource: { buffer: viewBuf } },
             { binding: 5, resource: { buffer: metricsBuf } },
+            { binding: 6, resource: { buffer: edgeExtBuf } },
           ],
         });
 
@@ -2776,6 +3090,7 @@ function isNoiseTraceEvent(ev) {
             { binding: 3, resource: { buffer: viewBuf } },
             { binding: 4, resource: { buffer: metricsBuf } },
             { binding: 5, resource: { buffer: radiiBuf } },
+            { binding: 6, resource: { buffer: extMetaBuf } },
           ],
         });
 
@@ -2902,6 +3217,8 @@ function isNoiseTraceEvent(ev) {
       const isScale = layoutMode === LAYOUT_SCALE;
 
       for (let i = 0; i < edgeCount; i++) {
+        const ek = edgeKindArr[i];
+        if (ek >= EDGE_KIND_BRIDGE_CANDIDATE) continue;
         const s = edgesU32[i * 2];
         const d = edgesU32[i * 2 + 1];
         const x0 = curPos[d * 2];
@@ -2913,7 +3230,11 @@ function isNoiseTraceEvent(ev) {
         let stroke = isLayers
           ? (Math.abs(y1 - y0) > 0.22 ? 'rgba(48, 66, 92, 0.08)' : 'rgba(48, 66, 92, 0.16)')
           : isScale ? 'rgba(48, 66, 92, 0.11)' : 'rgba(48, 66, 92, 0.22)';
-        if (selectedId >= 0) {
+        if (ek === EDGE_KIND_EMPIRICAL_VALIDATES) {
+          stroke = 'rgba(16, 210, 142, 0.92)';
+        } else if (ek === EDGE_KIND_BRIDGE_VERIFIED) {
+          stroke = 'rgba(250, 204, 21, 0.92)';
+        } else if (selectedId >= 0) {
           if (sc === 1 && dc === 1) stroke = 'rgba(56, 189, 248, 0.78)';
           else if (sc === 2 && (dc === 2 || dc === 1)) stroke = 'rgba(52, 211, 153, 0.78)';
           else continue;
@@ -2949,6 +3270,10 @@ function isNoiseTraceEvent(ev) {
         } else if (lensMode === LENS_CHURN) {
           const ch = Math.max(metricsF32[s * 4 + 3], metricsF32[d * 4 + 3]);
           stroke = ch > 0.62 ? 'rgba(251, 163, 40, 0.30)' : ch > 0.30 ? 'rgba(56, 189, 248, 0.18)' : 'rgba(36, 48, 70, 0.09)';
+        } else if (lensMode === LENS_EMPIRICAL) {
+          stroke = 'rgba(30, 42, 60, 0.06)';
+        } else if (lensMode >= LENS_CONSTRUCTIVE) {
+          stroke = ek === EDGE_KIND_TYPE_INTERFACE ? 'rgba(56, 148, 212, 0.24)' : 'rgba(34, 48, 68, 0.11)';
         }
         const p0x = toPxX(x0);
         const p0y = toPxY(y0);
@@ -3057,10 +3382,34 @@ function isNoiseTraceEvent(ev) {
           else if (tc === 2) { col = '#c084fc'; rMult = 1.24; alpha = 1.0; }
           else if (tc === 1) { col = '#34d399'; }
           else { col = '#5c7599'; alpha = 0.72; }
-        } else {
+        } else if (lensMode === LENS_CHURN) {
           const ch = metricsF32[i * 4 + 3];
           col = ch < 0.22 ? '#2a3d66' : ch < 0.58 ? '#38bdf8' : '#fb923c';
           if (ch >= 0.58) rMult = 1.0 + (ch - 0.58) * 0.85;
+        } else if (lensMode === LENS_CONSTRUCTIVE) {
+          const cp = extMetaF32[i * 4];
+          if (cp < -0.5) { col = '#9e7af5'; alpha = 0.72; }
+          else if (cp >= 0.80) { col = '#34db9e'; rMult = 1.18; alpha = 0.98; }
+          else if (cp >= 0.30) { col = '#38c2f8'; rMult = 1.05; }
+          else { col = '#fab82e'; alpha = 0.86; }
+        } else if (lensMode === LENS_SCOPE) {
+          const sg = nodeScopeGrade[i];
+          if (sg === 8) { col = '#c084fc'; rMult = 1.35; }
+          else if (sg >= 6) { col = '#fa6170'; rMult = 1.42; alpha = 1.0; }
+          else if (sg === 5) { col = '#fbbf24'; rMult = 1.35; alpha = 1.0; }
+          else if (sg >= 3) { col = '#2ed6fa'; rMult = 1.35; alpha = 1.0; }
+          else if (sg >= 1) { col = '#2edb94'; rMult = 1.35; alpha = 1.0; }
+          else { col = '#384761'; alpha = 0.32; }
+        } else if (lensMode === LENS_COST) {
+          const kc = extMetaF32[i * 4 + 2];
+          col = kc < 0.28 ? '#24486b' : kc < 0.62 ? '#fbbf24' : '#fa57c2';
+          if (kc >= 0.62) rMult = 1.08 + (kc - 0.62) * 0.85;
+        } else {
+          const et = nodeEmpTier[i];
+          if (et === 3) { col = '#10e08f'; rMult = 1.52; alpha = 1.0; }
+          else if (et === 2) { col = nodeCitDefect[i] ? '#fc705c' : '#e057f0'; rMult = 1.32; alpha = 0.98; }
+          else if (et === 1) { col = '#38c7fa'; rMult = 1.24; alpha = 0.95; }
+          else { col = '#33425c'; rMult = 0.82; alpha = 0.24; }
         }
 
         const isMatched = (stateF32[i * 4 + 2] & 2) !== 0;
@@ -3428,6 +3777,84 @@ function isNoiseTraceEvent(ev) {
         }
       }
     }
+    // 4b. Verified E3 Emerald Edges, Verified B3 Solid Gold Anchors & Opt-In Candidate Arcs (B1-B2 Cyan/Amber, E2 Magenta)
+    if (hasPplgV2) {
+      o2d.save();
+      // Solid Emerald E3 witness arcs (always visible on EMPIRICAL lens or when endpoint selected/unfiltered)
+      if (e3EdgeIds.length && (lensMode === LENS_EMPIRICAL || lensMode === LENS_STATUS || selectedId >= 0)) {
+        o2d.strokeStyle = 'rgba(16, 224, 143, 0.88)';
+        o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.2 : 1.5) * dpr;
+        o2d.setLineDash([]);
+        o2d.beginPath();
+        for (const ei of e3EdgeIds) {
+          const s = edgesU32[ei * 2];
+          const d = edgesU32[ei * 2 + 1];
+          if (selectedId >= 0 && s !== selectedId && d !== selectedId) continue;
+          const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
+          const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
+          const [cx, cy] = toPx((curPos[d * 2] + curPos[s * 2]) * 0.36, (curPos[d * 2 + 1] + curPos[s * 2 + 1]) * 0.36);
+          o2d.moveTo(x0, y0);
+          o2d.quadraticCurveTo(cx, cy, x1, y1);
+        }
+        o2d.stroke();
+      }
+      // Solid Gold B3 verified hardware anchors (strictly B3!)
+      if (b3VerifiedIds.size) {
+        o2d.strokeStyle = '#facc15';
+        o2d.lineWidth = (lensMode === LENS_SILICON ? 2.2 : 1.6) * dpr;
+        o2d.setLineDash([]);
+        for (const bid of b3VerifiedIds) {
+          const [px, py] = toPx(curPos[bid * 2], curPos[bid * 2 + 1]);
+          if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
+          traceNodeShape2d(o2d, px, py, 10.6 * dpr, SHAPE_HEX);
+          o2d.stroke();
+        }
+      }
+      // Opt-in SHOW CANDIDATES: dashed Magenta E2 closure arcs + dashed Cyan/Amber B1-B2 candidate bridge arcs
+      if (showCandidates) {
+        if (e2CandEdgeIds.length) {
+          o2d.strokeStyle = 'rgba(232, 84, 240, 0.85)';
+          o2d.lineWidth = 1.6 * dpr;
+          o2d.setLineDash([5 * dpr, 4 * dpr]);
+          o2d.beginPath();
+          for (const ei of e2CandEdgeIds) {
+            const s = edgesU32[ei * 2];
+            const d = edgesU32[ei * 2 + 1];
+            const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
+            const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
+            const mx = (x0 + x1) * 0.5 + (y0 - y1) * 0.14;
+            const my = (y0 + y1) * 0.5 + (x1 - x0) * 0.14;
+            o2d.moveTo(x0, y0);
+            o2d.quadraticCurveTo(mx, my, x1, y1);
+          }
+          o2d.stroke();
+        }
+        if (bCandidateIds.size) {
+          o2d.setLineDash([4 * dpr, 4 * dpr]);
+          o2d.lineWidth = 1.5 * dpr;
+          for (const cid of bCandidateIds) {
+            const bt = nodeBridgeTier[cid];
+            const wx = curPos[cid * 2];
+            const wy = curPos[cid * 2 + 1];
+            const [px, py] = toPx(wx, wy);
+            const ang = Math.atan2(wy, wx);
+            const [ox, oy] = toPx(1.06 * Math.cos(ang), 1.06 * Math.sin(ang));
+            o2d.strokeStyle = bt >= 2 ? 'rgba(34, 211, 238, 0.82)' : 'rgba(251, 191, 36, 0.82)';
+            o2d.beginPath();
+            o2d.moveTo(px, py);
+            o2d.lineTo(ox, oy);
+            o2d.stroke();
+            o2d.setLineDash([]);
+            o2d.beginPath();
+            o2d.arc(ox, oy, 4.2 * dpr, 0, Math.PI * 2);
+            o2d.stroke();
+            o2d.setLineDash([4 * dpr, 4 * dpr]);
+          }
+        }
+      }
+      o2d.setLineDash([]);
+      o2d.restore();
+    }
     if (hasSearch) {
       o2d.strokeStyle = '#ffffff';
       o2d.lineWidth = 1.6 * dpr;
@@ -3493,6 +3920,84 @@ function isNoiseTraceEvent(ev) {
       const mTags = tagsByModId.get(focusId);
       const tagPrefix = mTags?.length ? `[${mTags[0].id}] ` : '';
       tryLabel(focusId, `${tagPrefix}${rows[focusId].path}`, '#38bdf8', '#ffffff', true);
+    }
+    // 4b. Verified E3 Emerald Edges, Verified B3 Solid Gold Anchors & Opt-In Candidate Arcs (B1-B2 Cyan/Amber, E2 Magenta)
+    if (hasPplgV2) {
+      o2d.save();
+      // Solid Emerald E3 witness arcs (always visible on EMPIRICAL lens or when endpoint selected/unfiltered)
+      if (e3EdgeIds.length && (lensMode === LENS_EMPIRICAL || lensMode === LENS_STATUS || selectedId >= 0)) {
+        o2d.strokeStyle = 'rgba(16, 224, 143, 0.88)';
+        o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.2 : 1.5) * dpr;
+        o2d.setLineDash([]);
+        o2d.beginPath();
+        for (const ei of e3EdgeIds) {
+          const s = edgesU32[ei * 2];
+          const d = edgesU32[ei * 2 + 1];
+          if (selectedId >= 0 && s !== selectedId && d !== selectedId) continue;
+          const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
+          const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
+          const [cx, cy] = toPx((curPos[d * 2] + curPos[s * 2]) * 0.36, (curPos[d * 2 + 1] + curPos[s * 2 + 1]) * 0.36);
+          o2d.moveTo(x0, y0);
+          o2d.quadraticCurveTo(cx, cy, x1, y1);
+        }
+        o2d.stroke();
+      }
+      // Solid Gold B3 verified hardware anchors (strictly B3!)
+      if (b3VerifiedIds.size) {
+        o2d.strokeStyle = '#facc15';
+        o2d.lineWidth = (lensMode === LENS_SILICON ? 2.2 : 1.6) * dpr;
+        o2d.setLineDash([]);
+        for (const bid of b3VerifiedIds) {
+          const [px, py] = toPx(curPos[bid * 2], curPos[bid * 2 + 1]);
+          if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
+          traceNodeShape2d(o2d, px, py, 10.6 * dpr, SHAPE_HEX);
+          o2d.stroke();
+        }
+      }
+      // Opt-in SHOW CANDIDATES: dashed Magenta E2 closure arcs + dashed Cyan/Amber B1-B2 candidate bridge arcs
+      if (showCandidates) {
+        if (e2CandEdgeIds.length) {
+          o2d.strokeStyle = 'rgba(232, 84, 240, 0.85)';
+          o2d.lineWidth = 1.6 * dpr;
+          o2d.setLineDash([5 * dpr, 4 * dpr]);
+          o2d.beginPath();
+          for (const ei of e2CandEdgeIds) {
+            const s = edgesU32[ei * 2];
+            const d = edgesU32[ei * 2 + 1];
+            const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
+            const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
+            const mx = (x0 + x1) * 0.5 + (y0 - y1) * 0.14;
+            const my = (y0 + y1) * 0.5 + (x1 - x0) * 0.14;
+            o2d.moveTo(x0, y0);
+            o2d.quadraticCurveTo(mx, my, x1, y1);
+          }
+          o2d.stroke();
+        }
+        if (bCandidateIds.size) {
+          o2d.setLineDash([4 * dpr, 4 * dpr]);
+          o2d.lineWidth = 1.5 * dpr;
+          for (const cid of bCandidateIds) {
+            const bt = nodeBridgeTier[cid];
+            const wx = curPos[cid * 2];
+            const wy = curPos[cid * 2 + 1];
+            const [px, py] = toPx(wx, wy);
+            const ang = Math.atan2(wy, wx);
+            const [ox, oy] = toPx(1.06 * Math.cos(ang), 1.06 * Math.sin(ang));
+            o2d.strokeStyle = bt >= 2 ? 'rgba(34, 211, 238, 0.82)' : 'rgba(251, 191, 36, 0.82)';
+            o2d.beginPath();
+            o2d.moveTo(px, py);
+            o2d.lineTo(ox, oy);
+            o2d.stroke();
+            o2d.setLineDash([]);
+            o2d.beginPath();
+            o2d.arc(ox, oy, 4.2 * dpr, 0, Math.PI * 2);
+            o2d.stroke();
+            o2d.setLineDash([4 * dpr, 4 * dpr]);
+          }
+        }
+      }
+      o2d.setLineDash([]);
+      o2d.restore();
     }
     if (hasSearch) {
       for (const mid of searchMatches.slice(0, 12)) {
@@ -3717,6 +4222,10 @@ function isNoiseTraceEvent(ev) {
       vParamsF32[9] = lensMode;
       vParamsF32[10] = hasSearch ? 1.0 : 0.0;
       vParamsF32[11] = sizeMode;
+      vParamsF32[12] = showCandidates ? 1.0 : 0.0;
+      vParamsF32[13] = 0;
+      vParamsF32[14] = 0;
+      vParamsF32[15] = 0;
       device.queue.writeBuffer(viewBuf, 0, vParamsF32);
 
       const enc = device.createCommandEncoder();
@@ -3753,7 +4262,7 @@ function isNoiseTraceEvent(ev) {
     }
 
     // Only redraw Canvas2D label/HUD overlay when WebGPU is absent or visual state actually changed (0Hz idle overlay cost!)
-    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${sizeMode}|${activeShapeFilter}|${w}x${h}`;
+    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${sizeMode}|${showCandidates ? 1 : 0}|${activeShapeFilter}|${w}x${h}`;
     const hasAnimOverlay = traceArcs.length > 0 || burstRings.length > 0 || activeCalloutEvent !== null;
     const overlayDirty = !gpuCtx || layoutMoving || dragging || camTarget !== null || camKey !== lastCamKey;
     if (overlayDirty || (hasAnimOverlay && ts - lastOverlayTs >= 33)) {

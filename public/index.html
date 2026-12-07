@@ -397,6 +397,10 @@
             <button class="fbtn" data-lens="mass" type="button" title="Lines of code (LOC) &amp; declaration density spectrum">MASS</button>
             <button class="fbtn" data-lens="trust" type="button" title="Trust surface: Wasm verifiable, assert_pure_kernel guarded, scoped ledger, !ND/unsafe, permanent gaps">TRUST</button>
             <button class="fbtn" data-lens="churn" type="button" title="Git commit churn &amp; frontier edit velocity">CHURN</button>
+            <button class="fbtn" data-lens="constructive" type="button" title="Two-axis constructivity: computable data vs Prop-only &amp; noncomputable">CONSTR</button>
+            <button class="fbtn" data-lens="scope" type="button" title="HeadlineScopeLedger honest grading (whole, clauses, conditional_on, toy_model)">SCOPE</button>
+            <button class="fbtn" data-lens="cost" type="button" title="Kernel elaboration time (ms) &amp; Expr DAG node mass">COST</button>
+            <button class="fbtn" data-lens="empirical" type="button" title="Empirical grounding tiers E0..E3 (solid emerald E3 kernel-discharged, citation defects)">EMPIRICAL</button>
           </div>
           <button id="graph-more-toggle" class="btn g-more-btn" type="button" aria-expanded="false" title="More graph controls">CTRLS</button>
         </div>
@@ -405,7 +409,9 @@
             <button class="fbtn active" data-size-metric="loc" type="button" title="Scale node diameter by Lines of Code (inner core &amp; ring encode declarations)">LOC</button>
             <button class="fbtn" data-size-metric="decls" type="button" title="Scale node diameter by Declaration count (inner core &amp; ring encode LOC mass)">DECLS</button>
             <button class="fbtn" data-size-metric="hub" type="button" title="Scale node diameter by import fan-in (structural hub gravity)">HUB</button>
+            <button class="fbtn" data-size-metric="cost" type="button" title="Scale node diameter by Kernel Cost (elab_ms / Expr DAG nodes)">COST</button>
           </div>
+          <button id="graph-candidates" class="btn" type="button" aria-pressed="false" title="Show opt-in dashed B1–B2 bridge arcs (Cyan/Amber) and E2 empirical closure arcs (Magenta)">SHOW CANDIDATES</button>
           <button id="graph-follow" class="btn" type="button" aria-pressed="false" title="Auto-glide camera along live &amp; replayed trace events (F)">FOLLOW</button>
           <button id="graph-relax" class="btn" type="button" aria-pressed="false" title="GPU compute force relaxation">RELAX</button>
           <button id="graph-reset" class="btn" type="button" title="Reset camera &amp; cone">RESET</button>

@@ -1,0 +1,145 @@
+{
+  "module": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaver",
+  "fingerprints": {
+    "decl_sig_sha256": "2c1c54ab09e8d1dd164d988a82fd44110259e4d5037af27cea8122e1ce46aace",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines computable-size Busy Beaver functions (BBOutSize, BBFuelSize, BBFuel) over Mathlib partial recursive codes and proves they outgrow every computable function and every fixed physical computation budget.",
+    "formal_envelope": "Nat.Partrec.Code syntactic size bounds (PP-0131..0133), showing uncomputability of Kolmogorov settling horizons and spectral-gap stabilization horizons, contrasted with a tight finite-state pigeonhole ceiling.",
+    "proof_engine": "Diagonalization against Nat.Partrec.Code evaluators paired with exact finite-state orbit pigeonhole tightness (finite_state_orbit_revisits and two_bit_counter_tight)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.BusyBeaver.BBOutSize_not_computable",
+      "PhysProof.BusyBeaver.BBFuelSize_not_computable",
+      "PhysProof.BusyBeaver.BBFuelSize_not_bounded_by_computable",
+      "PhysProof.BusyBeaver.no_computable_spectral_gap_stabilization_horizon",
+      "PhysProof.BusyBeaver.fixed_lattice_size_misses_cpw_code",
+      "PhysProof.BusyBeaver.two_bit_counter_tight"
+    ],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Carries permanent tags PP-0131..0133. Explicitly contrasts asymptotic uncomputability on unbounded codes against exact finite-state recurrence bounds (two_bit_counter_tight)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Rado1962",
+      "bbchallenge2025",
+      "Lloyd2000"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Rado1962",
+        "ref": "Bell Syst. Tech. J. 41(3), 877-884 (1962)",
+        "role": "Introduced the Busy Beaver non-computable functions Σ(n) and S(n)."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Rado1962",
+        "ref": "Rado (1962) diagonalization recast over Mathlib Nat.Partrec.Code + physical budget comparison (Lloyd 2000)",
+        "role": "Direct basis for BBFuelSize_not_bounded_by_computable and BBFuelSize_eventually_exceeds_physical_budgets."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "bbchallenge2025",
+          "ref": "arXiv:2509.12337 (2025), Coq-BB5 machine-checked proof of BB(5) = 47,176,870",
+          "role": "Formal exhaustive determination of S(5) over all 181,385,789 5-state 2-symbol Turing machines."
+        },
+        {
+          "bib_key": "Lloyd2000",
+          "ref": "Nature 406, 1047-1054 (2000)",
+          "role": "Physical operation ceiling (~5.4 × 10^50 ops/s per kg; ~10^120 ops cosmic budget) exceeded by BBFuelSize."
+        }
+      ]
+    },
+    "hypothesis_delta": "Uses Mathlib Nat.Partrec.Code syntactic size rather than 2-symbol n-state Turing machine tables; asymptotic uncomputability transfers identically, while exact small-n values differ by constant encoding overhead from Coq-BB5's Turing-machine S(5).",
+    "ecosystem_parity": {
+      "novelty_class": "stronger_or_cleaner",
+      "mathlib4": "Mathlib4 has Nat.Partrec.Code and halting undecidability, but no Busy Beaver growth or Kolmogorov settling-horizon theorems.",
+      "physlib_physlean": "None.",
+      "coq_rocq": "Coq-BB5 (bbchallenge 2025, arXiv:2509.12337) proves exact S(5) = 47,176,870 for 5-state Turing machines; complementary to PhysProof's asymptotic Nat.Partrec.Code + physical-budget theorems.",
+      "isabelle_afp": "AFP Busy_Beaver / Universal_Turing_Machine formalizes basic Rado uncomputability without Kolmogorov settling or physical-budget links.",
+      "other_lean": "Lean 4 bbchallenge exploratory fragments exist, but none combines Nat.Partrec.Code Busy Beaver, Kolmogorov settling uncomputability, and finite-state tightness."
+    }
+  },
+  "empirical": {
+    "tier": "E1",
+    "modality": "exhaustive_computation",
+    "observable": "Exact maximal halting step count S(n) for small finite machines and finite-state orbit periodicity ceiling vs. physical computation budgets (UltimateLaptopTest)",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.UltimateLaptopTest",
+        "measurement_decl": "PhysProof.lloyd_2000_ultimate_ceiling_ops_per_second",
+        "omnibus_test": "PhysProof.Lloyd_Ceiling_PrintedBand",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      }
+    ],
+    "benchmarks": [
+      {
+        "experiment": "Coq-BB5 exhaustive verified determination of S(5) (bbchallenge Collaboration, 2025)",
+        "bib_key": "bbchallenge2025",
+        "citation_key": "arxiv:2509.12337",
+        "year": 2025,
+        "method_apparatus": "Machine-checked Coq proof classifying all 181,385,789 5-state 2-symbol Turing machines via automated deciders",
+        "measured_value": "S(5) = 47,176,870 steps (exact discrete integer optimum)",
+        "error_budget": {
+          "stat_1sigma": "0 (exact formal exhaustive computation)",
+          "sys_1sigma": "Coq kernel trust base (no axioms beyond standard Coq)",
+          "theory_or_model_err": "Encoding-model offset between 5-state 2-symbol TMs and Nat.Partrec.Code syntactic size"
+        },
+        "agreement_sigma": "Exact (0 error) for 5-state TM model",
+        "falsifies_rivals": [
+          "Any claimed 5-state 2-symbol champion halting strictly above 47,176,870 steps"
+        ],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": false
+      },
+      {
+        "experiment": "Lloyd (2000) ultimate laptop physical operation rate ceiling",
+        "bib_key": "Lloyd2000",
+        "citation_key": "doi:10.1038/35023282",
+        "year": 2000,
+        "method_apparatus": "Margolus-Levitin quantum speed limit applied to 1 kg, 1 L physical mass-energy budget (also tracked in UltimateLaptopTest)",
+        "measured_value": "5.4258 × 10^50 ops/s (1 kg mass-energy ceiling; Apple M4 Max sits ~36 orders of magnitude below)",
+        "error_budget": {
+          "stat_1sigma": "0 (fundamental constant calculation from c^2 and h)",
+          "sys_1sigma": "CODATA uncertainty in h (<10^-8 relative; exact post-2019 SI)",
+          "theory_or_model_err": "Assumes all rest-mass energy mc^2 is available for orthogonal state transitions"
+        },
+        "agreement_sigma": "Exact physical upper ceiling",
+        "falsifies_rivals": [
+          "Computable fixed-budget upper bound on BBFuelSize(n) for all n"
+        ],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded syntactic code lengths over Nat.Partrec.Code for uncomputability; finite-state systems of cardinality |S| are strictly bounded by pigeonhole recurrence <= |S| steps (finite_state_orbit_revisits).",
+      "where_idealization_breaks": [
+        "Real hardware microkernels and SoC state machines have fixed finite bit-widths (2^N states), so halting is decidable in bounded cycles rather than BB-uncomputable.",
+        "BBFuelSize values depend on the chosen Goedel / Partrec encoding, so numerical comparisons against Turing-machine S(n) require explicit compiler overhead constants."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B2b",
+    "status": "candidate",
+    "target_layer": "os|silicon",
+    "target_symbol": "PhysProofSoC.SocCore.rtlRunUmode",
+    "rationale": "The finite-state pigeonhole theorem finite_state_orbit_revisits (with tight witness two_bit_counter_tight) directly supplies a generic watchdog-cycle upper bound for deterministic finite-state RTL/RV64 U-mode step loops in PhysProofSoC.SocCore.rtlRunUmode and LeanOS.Microkernel.runMicrokernel without requiring unbounded Busy Beaver fuel.",
+    "lean_sketch": "theorem soc_umode_orbit_revisits_or_traps (s0 : RtlState) (hFin : Fintype.card ReachableUmodeState ≤ K) :\n    ∃ t₁ t₂, t₁ < t₂ ∧ t₂ ≤ K ∧ (rtlRunUmode s0 t₁ = rtlRunUmode s0 t₂ ∨ (rtlRunUmode s0 t₂).privMode = 3) :=\n  PhysProof.BusyBeaver.finite_state_orbit_revisits ..."
+  },
+  "open_next_step": "Instantiate finite_state_orbit_revisits on a bounded RV64 U-mode watchdog counter in lean-os / physproof-soc to verify deterministic non-hanging liveness budgets."
+}

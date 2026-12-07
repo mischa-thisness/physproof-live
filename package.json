@@ -19,7 +19,8 @@
     "check": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "check:privacy": "python scripts/privacy_scan.py",
-    "verify": "npm run build:wasm && npm run check && npm test && npm run check:privacy"
+    "check:dossiers": "python scripts/verify_dossiers.py --skip-hygiene",
+    "verify": "npm run build:wasm && npm run check && npm test && npm run check:dossiers && npm run check:privacy"
   },
   "devDependencies": {
     "typescript": "^5.8.3",

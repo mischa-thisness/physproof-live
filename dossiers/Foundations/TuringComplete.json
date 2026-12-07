@@ -1,0 +1,91 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+  "fingerprints": {
+    "decl_sig_sha256": "000af2f931fd2cb2b351663eecd3c3bc6f6fde0cc417e7e97785534f6e48e0aa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves step-by-step and multi-step compiler simulation of bounded register-machine runs inside a minimal 8-instruction Brainfuck virtual machine.",
+    "formal_envelope": "Strictly bounded-trace envelope: register machines with at most 256 instructions (pc < 256) and byte-valued registers (< 256) along the simulated trace, using computable UInt8 tape encoding (bfEncodesRM).",
+    "proof_engine": "Compositional small-step operational semantics (BFMultiStep) with explicit tape-layout invariants, dispatch-prefix induction, and a built-in unsatisfiability guard (hWfPC_unsatisfiable) disclosing boundary limits."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.bfStep_nil_impossible",
+      "PhysProof.rmStep_none_of_valid_pc",
+      "PhysProof.hWfPC_unsatisfiable"
+    ],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Explicitly discloses its bounded-trace scope (<= 256 instructions and byte-valued register cells) and includes hWfPC_unsatisfiable to prove that an unconstrained well-formedness predicate cannot hold vacuously."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "ShepherdsonSturgis1963",
+      "Muller1993",
+      "Carneiro2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Ann. of Math. 74(3), 437-455 (1961)",
+        "role": "Established Turing completeness of minimal counter/register machines."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10(2), 217-255 (1963) + Müller (1993) 8-instruction BF tape semantics",
+        "role": "Direct operational register-machine model compiled into Brainfuck dispatch loops."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Carneiro2024",
+          "ref": "arXiv:2403.14064 (2024)",
+          "role": "Kernel-verified metatheory and executable small-step machine refinement style in Lean 4."
+        }
+      ]
+    },
+    "hypothesis_delta": "Unlike classic unbounded-tape Minsky/Shepherdson-Sturgis simulations, this module models 8-bit UInt8 Brainfuck cells and explicitly restricts program length and intermediate register values to < 256 along the simulated trace (no multi-byte arbitrary-precision cell emulation yet).",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Mathlib4 formalizes Turing machines and Partrec equivalence, not register-machine-to-Brainfuck compiler simulation.",
+      "physlib_physlean": "None.",
+      "coq_rocq": "Coq Library of Undecidability Proofs formalizes Minsky/counter-machine reductions (Forster et al.), but not a UInt8 Brainfuck compiler simulation.",
+      "isabelle_afp": "AFP Register_Machine_Simulation formalizes Minsky machines and Diophantine encodings, not Brainfuck compilation.",
+      "other_lean": "Independent Lean 4 compositional BFMultiStep compiler verification with explicit UInt8 trace-bound invariants."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Purely mathematical/computational theorem over finite-state small-step transition relations (BFStep, RMState); no physical laboratory observable.",
+      "where_idealization_breaks": [
+        "Does not cover register values >= 256 or programs with > 256 instructions (UInt8 wraparound boundary).",
+        "Holds in an idealized infinite-tape deterministic execution model without timing side channels or memory-bus faults."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B2a",
+    "status": "candidate",
+    "target_layer": "os",
+    "target_symbol": "LeanOS.Rv64.runSecure",
+    "rationale": "The compositional multi-step simulation architecture (bfMultiStep_trans, singleStepSimulation, multiStepSimulation, dispatchPrefix_matching) transfers cleanly as a reusable small-step compiler-refinement template for bounded bytecode-to-RV64 instruction lowering in LeanOS.Rv64.runSecure and LeanOS.Microkernel.runMicrokernel.",
+    "lean_sketch": "theorem rm_to_rv64_bounded_refinement (rm : RegisterMachine) (st0 stN : RMState n)\n    (hBound : rm.instructions.length ≤ 256) (hRun : RMMultiStep k rm st0 stN) :\n    ∃ m, Rv64MultiStep m (compileToRv64 rm) (encRv64 st0) (encRv64 stN) := by\n  induction hRun with | refl => exact ⟨0, .refl _⟩ | step _ _ ih => ..."
+  },
+  "open_next_step": "Generalize the 256-instruction / UInt8 register cap via multi-byte cells or extract the small-step simulation functor directly to LeanOS.Rv64 bytecode lowering."
+}

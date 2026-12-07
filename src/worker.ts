@@ -15,7 +15,8 @@
  * - GET /physproof.bin        -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
  * - GET /graph.bin            -> R2 live PPLG GPU-aligned dependency DAG binary
  * - GET /tags.json            -> R2 permanent PP-XXXX tags, HeadlineScopeLedger grades, formalization.yaml & references.bib
- * - GET /env-manifest.json    -> R2 Tier-2 compiler-generated #formalization_env_json snapshot (optional)
+ * - GET /env-manifest.json    -> R2 Tier-2 compiler-generated #formalization_env_json v1/v2 snapshot (optional)
+ * - GET /dossier-<area>.json  -> R2 lazy per-area Layer-2 + Layer-3 module dossier shard (zero cold-boot bytes)
  * - GET /proofs.json          -> R2 manifest of lean4export v3.1.0 proof closures for nanoda_lib kernel.wasm
  * - GET /proof-<k>.ndjson.gz  -> R2 gzipped lean4export v3.1.0 proof closure blob
  * - GET /lean-os.json         -> R2 verified lean-os RV64GC ROMs & superoptimization trace manifest
@@ -39,7 +40,7 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.13.2';
+const ASSET_REV = '0.13.3';
 const ROOT_CACHE_PATH = '/__edge_root_v15';
 
 const EARLY_HINTS_LINK = [
@@ -870,6 +871,51 @@ async function handleEnvManifest(
   });
 }
 
+async function handleDossierShard(
+  areaSlug: string,
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const safe = areaSlug.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  if (!safe) return jsonResponse({ error: 'invalid_dossier_area' }, 400);
+  const url = new URL(request.url);
+  const bypass = url.searchParams.has('nocache');
+  return withEdgeCache(
+    `${url.origin}/dossier-${safe}.json`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get(`head/dossiers/${safe}.json`);
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      const assetRes = await env.ASSETS.fetch(new Request(new URL(`/data/dossier-${safe}.json`, request.url)));
+      if (assetRes.status !== 404) {
+        const headers = new Headers(assetRes.headers);
+        headers.set('Content-Type', 'application/json; charset=utf-8');
+        headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+        headers.set('X-Corpus-Source', 'assets');
+        for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+        return new Response(assetRes.body, { status: assetRes.status, headers });
+      }
+      return jsonResponse({ error: 'dossier_shard_not_found', area: safe }, 404, { 'Cache-Control': 'public, max-age=60' });
+    },
+    bypass
+  );
+}
+
 async function handleProofsManifest(
   request: Request,
   env: Env,
@@ -1586,7 +1632,11 @@ async function handleSyncUpload(
   if (target === 'env-manifest.json') {
     const text = await request.text();
     const parsed = JSON.parse(text) as { schema?: string; leanVersion?: string };
-    if (parsed.schema !== 'ppl-env-manifest-v1' && !parsed.leanVersion) {
+    if (
+      parsed.schema !== 'ppl-env-manifest-v1' &&
+      parsed.schema !== 'ppl-env-manifest-v2' &&
+      !parsed.leanVersion
+    ) {
       return jsonResponse({ error: 'invalid_env_manifest_schema' }, 400);
     }
     const crc = crc32HexWasm(text);
@@ -1596,6 +1646,29 @@ async function handleSyncUpload(
     });
     ctx.waitUntil(purgeEdgeCache(url.origin, ['/env-manifest.json']));
     return jsonResponse({ ok: true, file: 'env-manifest.json', bytes: text.length, crc32: crc });
+  }
+
+  if (target && /^dossiers\/[a-zA-Z0-9_-]{1,64}\.json$/.test(target)) {
+    const text = await request.text();
+    const parsed = JSON.parse(text) as { schema?: string; area_slug?: string; modules?: Record<string, unknown> };
+    if (parsed.schema !== 'ppl-dossier-shard-v2' || typeof parsed.modules !== 'object' || !parsed.modules) {
+      return jsonResponse({ error: 'invalid_dossier_shard_schema' }, 400);
+    }
+    const slug = target.slice('dossiers/'.length, -'.json'.length);
+    const crc = crc32HexWasm(text);
+    await env.CORPUS_R2.put(`head/dossiers/${slug}.json`, text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { crc32: crc },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, [`/dossier-${slug}.json`]));
+    return jsonResponse({
+      ok: true,
+      file: target,
+      area: slug,
+      module_count: Object.keys(parsed.modules).length,
+      bytes: text.length,
+      crc32: crc,
+    });
   }
 
   if (target === 'meta.json') {
@@ -1658,6 +1731,11 @@ export default {
     const proofMatch = pathname.match(/^\/proof-([a-zA-Z0-9_-]{1,64})\.ndjson\.gz$/);
     if (proofMatch) {
       return handleProofBlob(proofMatch[1], request, env, ctx);
+    }
+
+    const dossierMatch = pathname.match(/^\/dossier-([a-zA-Z0-9_-]{1,64})\.json$/);
+    if (dossierMatch) {
+      return handleDossierShard(dossierMatch[1], request, env, ctx);
     }
 
     if (pathname === '/favicon.ico') {

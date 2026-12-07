@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.TomitaFundamental",
+  "fingerprints": {
+    "decl_sig_sha256": "0aa712af264f3937eebcfb4ba0b6fb469045f97f16098e0972fe1fe3ab45f6a5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/TomitaFundamental.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves the bounded-orbit resolvent lifting core of Tomita-Takesaki modular theory for a von Neumann algebra with a cyclic and separating vector.",
+    "formal_envelope": "StandardModularData on a complex Hilbert space with real spectral calculus, polar cutoffs, and commutant cyclicity; adapted under Apache-2.0 from openai/math (ModularRecovery).",
+    "proof_engine": "Constructs bounded polar cutoffs (polarCutoff_mem, cutoff_energy_le) and closed invariant operator orbits to prove StandardModularData.fundamental_resolvent_lift in pure kernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.fundamental_resolvent_lift",
+      "PhysProof.ModularTheory.BoundedRecovery.cutoff_energy_le",
+      "PhysProof.ModularTheory.BoundedRecovery.commutant_cyclic"
+    ],
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Strictly attributed under Apache-2.0 to openai/math@adc7f124 per LICENSES/third-party-manifest.json. Pure operator-algebra analysis module: B0 (no hardware/OS bridge) and E1 indirect downstream only."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977",
+      "BisognanoWichmann1975",
+      "Joshi2023"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Lecture Notes in Math. 128 (1970)",
+        "role": "First published monograph proving Tomita's fundamental theorem J M J = M' and Δ^{it} M Δ^{-it} = M."
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Pacific J. Math. 69(1), 187-221 (1977)",
+        "role": "Bounded-operator real-subspace / resolvent approach to Tomita's theorem avoiding unbounded-operator pathology."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "BisognanoWichmann1975",
+          "ref": "J. Math. Phys. 16, 985-1007 (1975)",
+          "role": "Connected Tomita-Takesaki modular flow of wedge algebras directly to Lorentz boosts and PCT symmetry in AQFT."
+        },
+        {
+          "bib_key": "Joshi2023",
+          "ref": "Nature 624, 539-544 (2023)",
+          "role": "51-ion quantum simulator measuring entanglement/modular Hamiltonian spectra of many-body lattice subsystems (indirect downstream test)."
+        }
+      ]
+    },
+    "hypothesis_delta": "Ported verbatim from openai/math ModularRecovery (Apache-2.0) into PhysProof's Analysis.ModularTheory hierarchy; implements the bounded polar-cutoff resolvent lift rather than unbounded Tomita operator graph closure directly.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "None (Mathlib4 lacks von Neumann algebra Tomita-Takesaki modular theory).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "Adapted directly from openai/math@adc7f124 (Apache-2.0); see NOTICE.md and LICENSES/third-party-manifest.json."
+    }
+  },
+  "empirical": {
+    "tier": "E1",
+    "modality": "analog_quantum_simulation",
+    "observable": "Subsystem entanglement / modular Hamiltonian K_A = -ln ρ_A spectrum on a 51-ion quantum simulator (indirect downstream physical realization of Bisognano-Wichmann modular flow)",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Joshi et al. (2023) 51-ion trapped-ion quantum simulator modular Hamiltonian spectroscopy",
+        "bib_key": "Joshi2023",
+        "citation_key": "doi:10.1038/s41586-023-06768-0",
+        "year": 2023,
+        "method_apparatus": "51-qubit 40Ca+ trapped-ion programmable quantum simulator performing randomized-measurement entanglement Hamiltonian learning",
+        "measured_value": "Reconstructed subsystem modular Hamiltonian K_A matches Bisognano-Wichmann linear spatial ramp (fidelity > 0.90 across subsystem sizes)",
+        "error_budget": {
+          "stat_1sigma": "±0.02-0.05 on modular energy eigenvalues (finite randomized-measurement shadows)",
+          "sys_1sigma": "Gate infidelity and decoherence across 51-ion chain (~1-3% per entangling layer)",
+          "theory_or_model_err": "Finite-dimensional discrete spin chain vs. infinite-dimensional type-III von Neumann algebra"
+        },
+        "agreement_sigma": "Qualitative/semi-quantitative agreement with Bisognano-Wichmann modular profile (indirect downstream)",
+        "falsifies_rivals": [],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": false
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abstract von Neumann algebras on Hilbert spaces with cyclic and separating vectors; physical link to laboratory observables is strictly indirect downstream via Bisognano-Wichmann AQFT.",
+      "where_idealization_breaks": [
+        "Finite-qubit quantum simulators (like Joshi 2023) realize type-I finite-dimensional matrix algebras rather than continuum type-III_1 local QFT algebras.",
+        "Pure operator-algebra theorem has no direct standalone laboratory observable without specifying a physical AQFT net and vacuum state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Keep Apache-2.0 upstream provenance locked to openai/math@adc7f124 and link downstream into PhysProof Bisognano-Wichmann / wedge-algebra AQFT modules."
+}

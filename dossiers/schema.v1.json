@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physproof.thisness.us/schemas/dossier.v1.json",
+  "title": "PhysProof Per-File Research & Empirical Dossier (v1 / research_v2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "module",
+    "fingerprints",
+    "coverage_tier",
+    "provenance",
+    "summary",
+    "epistemic_audit",
+    "literature",
+    "empirical",
+    "bridge",
+    "open_next_step"
+  ],
+  "properties": {
+    "module": {
+      "type": "string",
+      "pattern": "^(PhysProof|ClassicalInfo|QuantumInfo)(\\.[A-Za-z0-9_']+)+$"
+    },
+    "fingerprints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decl_sig_sha256",
+        "axiom_closure_sha256",
+        "empirical_links_sha256"
+      ],
+      "properties": {
+        "decl_sig_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "axiom_closure_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "empirical_links_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "coverage_tier": {
+      "type": "string",
+      "enum": ["deep", "standard", "kernel_only"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dossier_version", "code_license", "upstream_code"],
+      "properties": {
+        "dossier_version": { "type": "string", "const": "research_v2" },
+        "code_license": {
+          "type": "string",
+          "enum": ["CC0-1.0", "Apache-2.0", "MIT", "CC0-1.0 AND Apache-2.0", "Apache-2.0 AND CC0-1.0"]
+        },
+        "upstream_code": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["repo", "commit", "source_path", "license"],
+          "properties": {
+            "repo": { "type": "string", "minLength": 1 },
+            "commit": { "type": "string", "minLength": 7 },
+            "source_path": { "type": "string", "minLength": 1 },
+            "license": { "type": "string", "enum": ["Apache-2.0", "MIT"] }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["plain_thesis", "formal_envelope", "proof_engine"],
+      "properties": {
+        "plain_thesis": { "type": "string", "minLength": 20 },
+        "formal_envelope": { "type": "string", "minLength": 15 },
+        "proof_engine": { "type": "string", "minLength": 15 }
+      }
+    },
+    "epistemic_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline_scope_grade",
+        "permanent_sorry_protected",
+        "permanent_e3_ceiling",
+        "adversarial_guards",
+        "audit_notes"
+      ],
+      "properties": {
+        "headline_scope_grade": {
+          "type": "string",
+          "enum": [
+            "none",
+            "whole",
+            "more_general",
+            "clauses",
+            "special_case",
+            "conditional_on",
+            "toy_model",
+            "statement_only",
+            "refutes"
+          ]
+        },
+        "permanent_sorry_protected": { "type": "boolean" },
+        "permanent_e3_ceiling": { "type": "boolean" },
+        "adversarial_guards": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "audit_notes": { "type": "string", "minLength": 10 }
+      }
+    },
+    "literature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bib_keys", "lineage", "hypothesis_delta", "ecosystem_parity"],
+      "properties": {
+        "bib_keys": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[A-Za-z0-9_:-]+$" }
+        },
+        "lineage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["origin", "direct_formalized_source", "modern_refinements"],
+          "properties": {
+            "origin": { "$ref": "#/$defs/lineageRef" },
+            "direct_formalized_source": { "$ref": "#/$defs/lineageRef" },
+            "modern_refinements": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/lineageRef" }
+            }
+          }
+        },
+        "hypothesis_delta": { "type": "string", "minLength": 15 },
+        "ecosystem_parity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "novelty_class",
+            "mathlib4",
+            "physlib_physlean",
+            "coq_rocq",
+            "isabelle_afp",
+            "other_lean"
+          ],
+          "properties": {
+            "novelty_class": {
+              "type": "string",
+              "enum": [
+                "first_known_formalization",
+                "first_in_lean4",
+                "stronger_or_cleaner",
+                "independent_reformalization",
+                "upstream_port",
+                "scaffolding_or_toy"
+              ]
+            },
+            "mathlib4": { "type": "string", "minLength": 1 },
+            "physlib_physlean": { "type": "string", "minLength": 1 },
+            "coq_rocq": { "type": "string", "minLength": 1 },
+            "isabelle_afp": { "type": "string", "minLength": 1 },
+            "other_lean": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "empirical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier",
+        "modality",
+        "observable",
+        "e3_kernel_witnesses",
+        "corpus_validation_links",
+        "benchmarks",
+        "regime_and_breakdown"
+      ],
+      "properties": {
+        "tier": { "type": "string", "enum": ["E0", "E1", "E2", "E3"] },
+        "modality": {
+          "type": "string",
+          "enum": [
+            "direct_experiment",
+            "analog_quantum_simulation",
+            "lattice_monte_carlo",
+            "observational_astrophysics",
+            "engineering_benchmark",
+            "exhaustive_computation",
+            "formal_compiler_simulation",
+            "none"
+          ]
+        },
+        "observable": { "type": ["string", "null"] },
+        "e3_kernel_witnesses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "validation_module",
+              "validation_theorem",
+              "theory_decl",
+              "measurement_decl",
+              "citation_key"
+            ],
+            "properties": {
+              "validation_module": { "type": "string", "minLength": 1 },
+              "validation_theorem": { "type": "string", "minLength": 1 },
+              "theory_decl": { "type": "string", "minLength": 1 },
+              "measurement_decl": { "type": "string", "minLength": 1 },
+              "citation_key": {
+                "type": "string",
+                "pattern": "^(doi:|arxiv:|manual:).+"
+              }
+            }
+          }
+        },
+        "corpus_validation_links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "validation_module",
+              "measurement_decl",
+              "omnibus_test",
+              "discharge_cert",
+              "e3_predicate_satisfied"
+            ],
+            "properties": {
+              "validation_module": { "type": "string", "minLength": 1 },
+              "measurement_decl": { "type": "string", "minLength": 1 },
+              "omnibus_test": { "type": ["string", "null"] },
+              "discharge_cert": { "type": ["string", "null"] },
+              "e3_predicate_satisfied": { "type": "boolean" }
+            }
+          }
+        },
+        "benchmarks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "experiment",
+              "bib_key",
+              "citation_key",
+              "year",
+              "method_apparatus",
+              "measured_value",
+              "error_budget",
+              "agreement_sigma",
+              "falsifies_rivals",
+              "indirect_downstream",
+              "in_physproof_omnibus"
+            ],
+            "properties": {
+              "experiment": { "type": "string", "minLength": 3 },
+              "bib_key": { "type": "string", "pattern": "^[A-Za-z0-9_:-]+$" },
+              "citation_key": {
+                "type": "string",
+                "pattern": "^(doi:|arxiv:|manual:).+"
+              },
+              "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+              "method_apparatus": { "type": "string", "minLength": 5 },
+              "measured_value": { "type": "string", "minLength": 1 },
+              "error_budget": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["stat_1sigma", "sys_1sigma", "theory_or_model_err"],
+                "properties": {
+                  "stat_1sigma": { "type": "string", "minLength": 1 },
+                  "sys_1sigma": { "type": "string", "minLength": 1 },
+                  "theory_or_model_err": { "type": "string", "minLength": 1 }
+                }
+              },
+              "agreement_sigma": { "type": "string", "minLength": 1 },
+              "falsifies_rivals": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "indirect_downstream": { "type": "boolean" },
+              "in_physproof_omnibus": { "type": "boolean" }
+            }
+          }
+        },
+        "regime_and_breakdown": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "validity_envelope",
+            "where_idealization_breaks",
+            "missing_omnibus_upgrade"
+          ],
+          "properties": {
+            "validity_envelope": { "type": "string", "minLength": 10 },
+            "where_idealization_breaks": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 5 }
+            },
+            "missing_omnibus_upgrade": {
+              "type": ["object", "null"],
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "target_validation_module",
+                "new_citations",
+                "bridge_theorem_sketch",
+                "auto_clear_when"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": ["open", "cleared", "permanently_ineligible"]
+                },
+                "target_validation_module": { "type": ["string", "null"] },
+                "new_citations": {
+                  "type": "array",
+                  "items": { "type": "string", "pattern": "^(doi:|arxiv:|manual:).+" }
+                },
+                "bridge_theorem_sketch": { "type": ["string", "null"] },
+                "auto_clear_when": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bridge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier",
+        "status",
+        "target_layer",
+        "target_symbol",
+        "rationale",
+        "lean_sketch"
+      ],
+      "properties": {
+        "tier": { "type": "string", "enum": ["B0", "B1", "B2a", "B2b", "B3"] },
+        "status": { "type": "string", "enum": ["none", "candidate", "verified"] },
+        "target_layer": {
+          "type": "string",
+          "enum": ["none", "isa", "os", "silicon", "os|silicon"]
+        },
+        "target_symbol": { "type": ["string", "null"] },
+        "rationale": { "type": ["string", "null"] },
+        "lean_sketch": { "type": ["string", "null"] }
+      }
+    },
+    "open_next_step": { "type": "string", "minLength": 10 }
+  },
+  "$defs": {
+    "lineageRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bib_key", "ref", "role"],
+      "properties": {
+        "bib_key": { "type": "string", "pattern": "^[A-Za-z0-9_:-]+$" },
+        "ref": { "type": "string", "minLength": 2 },
+        "role": { "type": "string", "minLength": 5 }
+      }
+    }
+  }
+}

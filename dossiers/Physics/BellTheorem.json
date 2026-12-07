@@ -1,0 +1,248 @@
+{
+  "module": "PhysProof.Physics.Quantum.BellTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "2b8652cd0f9fe2194bc8039f7d10c7654b29f904f53151d7194ddc59779cf9a5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "8de8099011a24ef72cdff3ab811e63532756a117bbfb9fa576f6c428b6d92b9e"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the CHSH Bell inequality |S| <= 2 for every finite-support local hidden-variable model and shows that quantum singlet correlations violate it at S = 2*sqrt(2) > 2.",
+    "formal_envelope": "Finite-sample-space local hidden-variable probability models (LocalHiddenVariableModel) with bounded outcomes in [-1, 1] and measurement-independent λ, directly coupled in the kernel to loophole-free Bell experiments.",
+    "proof_engine": "Pointwise algebraic bound chsh_pointwise (|a(b+b') + a'(b-b')| <= 2) lifted by finite expectation linearity to chsh_inequality, yielding bells_theorem and kernel-discharged E3 witnesses in BellTest and CHSHLoopholeFreeTest."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "chsh_pointwise",
+      "chsh_inequality",
+      "quantum_violates_chsh",
+      "bells_theorem"
+    ],
+    "audit_notes": "Read-Only E3 Positive Control (zero .lean edits required). Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Engine 2A 4-conjunct predicate verifies direct atomic coupling of BellTheorem.chsh_inequality / LocalHiddenVariableModel to locked loophole-free Measurements in BellTest (Hensen 2015) and CHSHLoopholeFreeTest (Hensen/Giustina/Shalm 2015 + Storz 2023)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bell1964",
+      "CHSH1969",
+      "Tsirelson1980",
+      "Aspect1982",
+      "Hensen2015",
+      "Giustina2015",
+      "Shalm2015",
+      "Storz2023"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bell1964",
+        "ref": "Physics Physique Fizika 1(3), 195-200 (1964)",
+        "role": "Proved no local hidden-variable theory can reproduce all quantum singlet spin correlations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "CHSH1969",
+        "ref": "Phys. Rev. Lett. 23, 880-884 (1969)",
+        "role": "Experimentally testable Clauser-Horne-Shimony-Holt inequality |S| <= 2 formalized directly in chsh_inequality."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Tsirelson1980",
+          "ref": "Lett. Math. Phys. 4, 93-100 (1980)",
+          "role": "Established the sharp quantum upper bound |S| <= 2*sqrt(2) (coupled via PauliCHSH.chsh_pauli_norm in BellTest)."
+        },
+        {
+          "bib_key": "Hensen2015",
+          "ref": "Nature 526, 682-686 (2015)",
+          "role": "First loophole-free Bell test (1.3 km NV-center electron spins, S = 2.42 ± 0.20)."
+        },
+        {
+          "bib_key": "Storz2023",
+          "ref": "Nature 617, 265-270 (2023)",
+          "role": "Loophole-free superconducting qubit Bell violation over 30 m cryogenic link (S = 2.0747 ± 0.0033, >22σ)."
+        }
+      ]
+    },
+    "hypothesis_delta": "Formalizes discrete finite-support hidden-variable distributions (Fintype λ) rather than arbitrary Borel measure spaces; the algebraic bound |S| <= 2 and quantum violation S = 2*sqrt(2) are exact and directly linked to four loophole-free experimental Measurements in the kernel.",
+    "ecosystem_parity": {
+      "novelty_class": "stronger_or_cleaner",
+      "mathlib4": "None (Mathlib4 lacks Bell/CHSH inequalities).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "Coq QWIRE / SQIR projects verify small quantum circuits, not loophole-free experimental CHSH coupling.",
+      "isabelle_afp": "Isabelle AFP TsirelsonBound (Echenim, Mhalla & Mori) formalizes the CHSH and Tsirelson 2*sqrt(2) bounds in C*-algebras, without kernel-checked experimental Measurement coupling.",
+      "other_lean": "Distinctive in PhysProof for direct kernel-verified E3 coupling between chsh_inequality, PauliCHSH.chsh_pauli_norm, and four locked loophole-free Bell experiments."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "CHSH Bell parameter S = |E(a,b) - E(a,b') + E(a',b) + E(a',b')| across space-like separated measurement stations",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.BellTest",
+        "validation_theorem": "PhysProof.hensen2015_chsh_long_chain",
+        "theory_decl": "chsh_inequality",
+        "measurement_decl": "PhysProof.hensen2015",
+        "citation_key": "doi:10.1038/nature15759"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+        "validation_theorem": "PhysProof.hensen_chsh_long_chain",
+        "theory_decl": "chsh_inequality",
+        "measurement_decl": "PhysProof.hensen_chsh",
+        "citation_key": "doi:10.1038/nature15759"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+        "validation_theorem": "PhysProof.giustina_chsh_long_chain",
+        "theory_decl": "chsh_inequality",
+        "measurement_decl": "PhysProof.giustina_chsh",
+        "citation_key": "doi:10.1103/physrevlett.115.250401"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+        "validation_theorem": "PhysProof.shalm_chsh_long_chain",
+        "theory_decl": "chsh_inequality",
+        "measurement_decl": "PhysProof.shalm_chsh",
+        "citation_key": "doi:10.1103/physrevlett.115.250402"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+        "validation_theorem": "PhysProof.storz_chsh_long_chain",
+        "theory_decl": "chsh_inequality",
+        "measurement_decl": "PhysProof.storz_chsh",
+        "citation_key": "doi:10.1038/s41586-023-05885-0"
+      }
+    ],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.BellTest",
+        "measurement_decl": "PhysProof.hensen2015",
+        "omnibus_test": "PhysProof.HensenBellTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": true
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+        "measurement_decl": "PhysProof.storz_chsh",
+        "omnibus_test": "PhysProof.StorzCHSHTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": true
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+        "measurement_decl": "PhysProof.giustina_chsh",
+        "omnibus_test": "PhysProof.GiustinaCHSHTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": true
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
+        "measurement_decl": "PhysProof.shalm_chsh",
+        "omnibus_test": "PhysProof.ShalmCHSHTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": true
+      }
+    ],
+    "benchmarks": [
+      {
+        "experiment": "Storz et al. (2023) ETH Zurich loophole-free superconducting qubit Bell test",
+        "bib_key": "Storz2023",
+        "citation_key": "doi:10.1038/s41586-023-05885-0",
+        "year": 2023,
+        "method_apparatus": "Two superconducting transmon qubits linked by a 30 m cryogenic microwave waveguide with space-like separated QRNG basis choices",
+        "measured_value": "S = 2.0747 ± 0.0033 (>22σ violation of |S| <= 2, p < 10^{-108}, >10^6 trials)",
+        "error_budget": {
+          "stat_1sigma": "±0.0033 (1.17 × 10^6 heralded trials)",
+          "sys_1sigma": "Timing jitter <5 ns vs. 100 ns light-travel separation; readout crosstalk bounded <10^{-4}",
+          "theory_or_model_err": "Zero detection-efficiency assumption (all trials retained, loophole-free)"
+        },
+        "agreement_sigma": "+22.6σ above LHV ceiling S = 2; strictly below Tsirelson 2*sqrt(2) = 2.8284",
+        "falsifies_rivals": [
+          "All local hidden-variable models obeying locality, measurement independence, and no-conspiracy (|S| <= 2)"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Hensen et al. (2015) Delft loophole-free NV-center Bell test",
+        "bib_key": "Hensen2015",
+        "citation_key": "doi:10.1038/nature15759",
+        "year": 2015,
+        "method_apparatus": "Heralded entanglement of two diamond NV-center electron spins separated by 1.28 km",
+        "measured_value": "S = 2.42 ± 0.20 (245 heralded trials, loophole-free p = 0.039)",
+        "error_budget": {
+          "stat_1sigma": "±0.20 (245 event-ready trials)",
+          "sys_1sigma": "4.27 μs light cone vs. 3.7 μs total basis-choice + readout window",
+          "theory_or_model_err": "Martingale / memory-attack-safe p-value without i.i.d. assumption"
+        },
+        "agreement_sigma": "+2.1σ above LHV ceiling S = 2 (below Tsirelson 2*sqrt(2))",
+        "falsifies_rivals": [
+          "Local hidden-variable models (closes both locality and detection loopholes simultaneously)"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Giustina et al. (2015) Vienna loophole-free photonic Bell test",
+        "bib_key": "Giustina2015",
+        "citation_key": "doi:10.1103/physrevlett.115.250401",
+        "year": 2015,
+        "method_apparatus": "Entangled photon pairs with high-efficiency TES detectors over 58 m line-of-sight baseline",
+        "measured_value": "CH/Eberhard violation at p = 3.7 × 10^{-31} (effective CHSH S ≈ 2.002-2.20 window in Omnibus)",
+        "error_budget": {
+          "stat_1sigma": "11.5σ equivalent CH significance over 3.5 × 10^9 trials",
+          "sys_1sigma": "High system detection efficiency (~76-78%) closing fair-sampling loophole",
+          "theory_or_model_err": "Exact Martingale bound without fair-sampling assumption"
+        },
+        "agreement_sigma": ">11σ violation of local realism",
+        "falsifies_rivals": [
+          "Local hidden-variable models"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      },
+      {
+        "experiment": "Shalm et al. (2015) NIST loophole-free photonic Bell test",
+        "bib_key": "Shalm2015",
+        "citation_key": "doi:10.1103/physrevlett.115.250402",
+        "year": 2015,
+        "method_apparatus": "Entangled photons over 185 m fiber/free-space stations with >74% superconducting nanowire efficiency",
+        "measured_value": "Loophole-free CH/CHSH violation (p = 2.3 × 10^{-7}, >5σ significance)",
+        "error_budget": {
+          "stat_1sigma": "p = 2.3 × 10^{-7} (7σ Gaussian equivalent)",
+          "sys_1sigma": "Sub-ns SNSPD timing + space-like separated QRNGs",
+          "theory_or_model_err": "Zero fair-sampling assumption"
+        },
+        "agreement_sigma": ">5σ violation of local realism",
+        "falsifies_rivals": [
+          "Local hidden-variable models"
+        ],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bipartite space-like separated measurements with measurement independence (freedom of choice) and bounded dichotomous outcomes in [-1, 1]; quantum mechanics saturates S = 2*sqrt(2) <= Tsirelson bound.",
+      "where_idealization_breaks": [
+        "Superdeterminism (violating measurement independence P(λ|a,b) = P(λ)) or retrocausal/nonlocal hidden variables fall outside LocalHiddenVariableModel.",
+        "Finite detector efficiency < 82.8% (for maximally entangled states without Eberhard tuning) reopens the detection loophole if unmatched trials are post-selected."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Preserve read-only E3 positive control status; optionally extend LocalHiddenVariableModel to general ProbabilityTheory.Measure spaces in a future foundations pass."
+}

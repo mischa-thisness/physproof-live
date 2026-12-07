@@ -575,6 +575,8 @@ def main() -> int:
     )
     parser.add_argument("--clear", action="store_true")
     parser.add_argument("--drain-existing", action="store_true", help="Drain already-running/completed remote /tmp/pp-profiled-build.log")
+    parser.add_argument("--out-build-profile", help="Optional Engine 2B output path for merged build-profile.json (elab_ms, kernel_ms, heartbeats)")
+    parser.add_argument("--no-stream", action="store_true", help="Skip pushing live batches to physproof.thisness.us (useful for offline Engine 2B capture)")
     args = parser.parse_args()
 
     # Load physproof-colab transport dynamically without hardcoding home paths
@@ -588,9 +590,10 @@ def main() -> int:
     pcolab = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pcolab)
 
-    token = streamd.resolve_token(None)
+    token = "" if args.no_stream else streamd.resolve_token(None)
     extra_redactions = streamd.load_extra_redactions(None)
     transport = pcolab.ColabTransport(mode="auto")
+    collected_profiles: dict[str, dict[str, Any]] = {}
 
     axiom_probes = {
         "PhysProof.Validation.TestablePrediction": [
@@ -634,33 +637,34 @@ print("LAUNCHED", proc.pid)
             return lp.returncode or 1
 
     target_label = " + ".join(args.targets)
-    streamd.post_batch(
-        args.endpoint,
-        token,
-        streamd.scrub_obj(
-            {
-                "session_id": args.run_id,
-                "active": True,
-                "active_module": args.targets[0],
-                "model": "Gemini 4 Neon",
-                "clear": args.clear,
-                "events": [
-                    {
-                        "kind": "thinking",
-                        "model": "Gemini 4 Neon",
-                        "module": args.targets[0],
-                        "text": f"Initiating profiled Google Colab High-RAM Lean 4 compile on {target_label} with 500ms system utilization sampling, -Dprofiler=true elaboration/kernel telemetry, and #print axioms verification.",
-                    }
-                ],
-                "build": {
-                    "run_id": args.run_id,
-                    "status": "running",
-                    "target": target_label,
+    if not args.no_stream:
+        streamd.post_batch(
+            args.endpoint,
+            token,
+            streamd.scrub_obj(
+                {
+                    "session_id": args.run_id,
+                    "active": True,
+                    "active_module": args.targets[0],
+                    "model": "Gemini 4 Neon",
+                    "clear": args.clear,
+                    "events": [
+                        {
+                            "kind": "thinking",
+                            "model": "Gemini 4 Neon",
+                            "module": args.targets[0],
+                            "text": f"Initiating profiled Google Colab High-RAM Lean 4 compile on {target_label} with 500ms system utilization sampling, -Dprofiler=true elaboration/kernel telemetry, and #print axioms verification.",
+                        }
+                    ],
+                    "build": {
+                        "run_id": args.run_id,
+                        "status": "running",
+                        "target": target_label,
+                    },
                 },
-            },
-            extra_redactions,
-        ),
-    )
+                extra_redactions,
+            ),
+        )
 
     offset = 0
     leftover = ""
@@ -769,6 +773,14 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                         mi = obj.get("module_info")
                         if mi:
                             modules.append(mi)
+                            mod_key = str(mi.get("module") or "")
+                            if mod_key:
+                                collected_profiles[mod_key] = {
+                                    "elab_ms": int(round(float(mi.get("elab_ms") or 0))),
+                                    "kernel_ms": int(round(float(mi.get("kernel_ms") or 0))),
+                                    "elapsed_ms": int(round(float(mi.get("elapsed_ms") or 0))),
+                                    "heartbeats": int(mi.get("heartbeats") or 0),
+                                }
                             active_mod = mi.get("module", active_mod)
                             events.append(
                                 {
@@ -823,12 +835,35 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                     "events": events,
                     "build": build_part,
                 }
-                streamd.post_batch(args.endpoint, token, streamd.scrub_obj(batch, extra_redactions))
+                if not args.no_stream:
+                    streamd.post_batch(args.endpoint, token, streamd.scrub_obj(batch, extra_redactions))
 
         if payload["done"]:
             final_rc = int(payload["rc"] or 0)
             break
         time.sleep(1.2)
+
+    if args.out_build_profile:
+        bp_path = Path(args.out_build_profile).resolve()
+        merged_mods: dict[str, Any] = {}
+        if bp_path.is_file():
+            try:
+                prev_bp = json.loads(bp_path.read_text(encoding="utf-8"))
+                if isinstance(prev_bp.get("modules"), dict):
+                    merged_mods.update(prev_bp["modules"])
+            except Exception:
+                pass
+        merged_mods.update(collected_profiles)
+        bp_doc = {
+            "schema": "ppl-build-profile-v1",
+            "run_id": args.run_id,
+            "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "module_count": len(merged_mods),
+            "modules": {k: merged_mods[k] for k in sorted(merged_mods.keys())},
+        }
+        bp_path.parent.mkdir(parents=True, exist_ok=True)
+        bp_path.write_text(json.dumps(bp_doc, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        print(f"[build-profile] Wrote {bp_path} ({len(merged_mods)} modules)", flush=True)
 
     return final_rc
 

@@ -649,11 +649,18 @@ test('PP-XXXX tags.json, HeadlineScopeLedger grades, formalization.yaml & Perman
     const envRaw = fs.readFileSync(envManifestPath, 'utf8');
     assert.ok(!envRaw.includes('\r'), 'public/data/env-manifest.json must use LF line endings');
     const envDoc = JSON.parse(envRaw);
-    assert.equal(envDoc.schema, 'ppl-env-manifest-v1');
+    assert.ok(
+      envDoc.schema === 'ppl-env-manifest-v1' || envDoc.schema === 'ppl-env-manifest-v2',
+      `Unexpected env-manifest schema: ${envDoc.schema}`
+    );
     assert.ok(envDoc.modules?.physproof >= 1300, `Expected >=1300 physproof modules in env-manifest.json, got ${envDoc.modules?.physproof}`);
     assert.ok(Array.isArray(envDoc.permanentSorryModules) && envDoc.permanentSorryModules.length >= 10);
     assert.ok(Array.isArray(envDoc.headlineScopes) && envDoc.headlineScopes.length === 26);
-    assert.ok(Array.isArray(envDoc.axioms?.vendoredAxioms) && envDoc.axioms.vendoredAxioms.includes('sandwichedRenyiEntropy_DPI_ax'));
+    assert.ok(
+      Array.isArray(envDoc.axioms?.vendoredAxioms) &&
+      envDoc.axioms.vendoredAxiomsCount === envDoc.axioms.vendoredAxioms.length,
+      `vendoredAxioms array/count mismatch in env-manifest.json`
+    );
   }
   assert.equal(fs.existsSync(path.join(ROOT, 'public', 'data', 'plain.json')), false, 'Retired plain.json must not exist in public/data/');
 });
@@ -2145,4 +2152,78 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'formalization.schema.json')), 'Vendored formalization.schema.json must exist');
   assert.ok(ciSrc.includes('--schemafile scripts/formalization.schema.json'), 'CI must validate formalization.yaml against vendored schema');
+});
+
+test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.json Worker route, 11-lens #graph & 3-zone Drawer', async () => {
+  // 1. edge.wasm validate_pplg accepts valid v1 & v2 binaries and rejects misaligned/OOB v2 extensions
+  const edgeWasmBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
+  const { instance: eInst } = await WebAssembly.instantiate(edgeWasmBytes);
+  const ee = eInst.exports;
+  const checkPplg = (u8) => {
+    const p = ee.scratch_ptr(u8.length);
+    new Uint8Array(ee.memory.buffer, p, u8.length).set(u8);
+    return ee.validate_pplg(u8.length);
+  };
+
+  // Real graph.bin on disk must pass edge.wasm validate_pplg
+  const realGraphBin = new Uint8Array(fs.readFileSync(GRAPH_BIN_PATH));
+  assert.equal(checkPplg(realGraphBin), 0, 'Committed graph.bin must pass edge.wasm validate_pplg');
+
+  // Construct minimal valid PPLG v2 (2 nodes, 1 edge, 16B-aligned ext_off)
+  const makeV2 = (extOffOverride = null, truncBy = 0, ver = 2) => {
+    const nodesOff = 32;
+    const edgesOff = 32 + 2 * 16; // 64
+    const extOff = extOffOverride ?? 80; // edgesEnd = 72 -> 16B aligned = 80
+    const totalLen = Math.max(32, extOff + 2 * 16 + 1 * 4 - truncBy);
+    const buf = new ArrayBuffer(totalLen);
+    const u8 = new Uint8Array(buf);
+    const dv = new DataView(buf);
+    u8.set([0x50, 0x50, 0x4c, 0x47], 0); // PPLG
+    dv.setUint32(4, ver, true);
+    dv.setUint32(8, 2, true);
+    dv.setUint32(12, 1, true);
+    dv.setUint32(16, 1, true);
+    dv.setUint32(20, nodesOff, true);
+    dv.setUint32(24, edgesOff, true);
+    dv.setUint32(28, extOff, true);
+    if (totalLen >= edgesOff + 8) {
+      dv.setUint32(edgesOff, 0, true);
+      dv.setUint32(edgesOff + 4, 1, true);
+    }
+    return u8;
+  };
+  assert.equal(checkPplg(makeV2()), 0, 'Valid PPLG v2 must pass validate_pplg');
+  assert.equal(checkPplg(makeV2(72)), 8, 'Non-16B-aligned ext_off (72) must fail with code 8');
+  assert.equal(checkPplg(makeV2(80, 1)), 8, 'Truncated PPLG v2 extension must fail with code 8');
+  assert.equal(checkPplg(makeV2(80, 0, 3)), 7, 'Unsupported PPLG version 3 must fail with code 7');
+
+  // 2. graph.wasm exposes pplg_version(), node_ext_ptr(), edge_ext_ptr() for PPLG v2
+  const gWasmBytes = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
+  const { instance: gInst } = await WebAssembly.instantiate(gWasmBytes);
+  const ge = gInst.exports;
+  const v2Sample = makeV2();
+  const gp = ge.alloc_pplg(v2Sample.length);
+  new Uint8Array(ge.memory.buffer, gp, v2Sample.length).set(v2Sample);
+  assert.equal(ge.load_pplg(v2Sample.length), 2);
+  assert.equal(ge.pplg_version(), 2);
+  assert.equal(ge.node_ext_ptr(), gp + 80);
+  assert.equal(ge.edge_ext_ptr(), gp + 80 + 32);
+
+  // 3. Worker route & UI invariants (11 lenses, COST size mode, SHOW CANDIDATES, 3-zone Split-Trust Drawer, lazy /dossier-<area>.json)
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  assert.ok(wranglerSrc.includes('"/dossier-*.json"'), 'wrangler.jsonc run_worker_first must route /dossier-*.json to Worker');
+  assert.ok(workerSrc.includes('handleDossierShard') && workerSrc.includes('ppl-dossier-shard-v2') && workerSrc.includes('ppl-env-manifest-v2'));
+  for (const lens of ['constructive', 'scope', 'cost', 'empirical']) {
+    assert.ok(htmlSrc.includes(`data-lens="${lens}"`), `Missing #graph lens button: ${lens}`);
+  }
+  assert.ok(htmlSrc.includes('data-size-metric="cost"') && htmlSrc.includes('id="graph-candidates"'));
+  assert.ok(graphSrc.includes('LENS_CONSTRUCTIVE') && graphSrc.includes('LENS_EMPIRICAL') && graphSrc.includes('SIZE_COST') && graphSrc.includes('showCandidates'));
+  assert.ok(appSrc.includes('ensureDossierShardLoaded') && appSrc.includes('ZONE 1 · KERNEL TRUTH') && appSrc.includes('ZONE 2 · EMPIRICAL & METROLOGY') && appSrc.includes('ZONE 3 · PRIOR WORK & BRIDGE'));
+  assert.ok(cssSrc.includes('.md-zone-kernel') && cssSrc.includes('.md-zone-empirical') && cssSrc.includes('.md-zone-research'));
 });

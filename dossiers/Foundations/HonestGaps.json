@@ -1,0 +1,88 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.HonestGaps",
+  "fingerprints": {
+    "decl_sig_sha256": "6ad3b3f64ad534ac074c64cada03187e87fe6db14a13466b2e63ea2d210786a5",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Documents three permanent-by-design philosophical and metatheoretic gaps (is-ought, predicate-extension, and vagueness) that PhysProof explicitly refuses to claim it closes.",
+    "formal_envelope": "Protected inside PermanentSorryRegistry.lean (3 permanent sorrys, acknowledgedGaps.length = 3); serves as a permanent epistemic boundary and anti-overclaiming control.",
+    "proof_engine": "Statement-level formalization of open metatheoretic boundaries over PhysicalAwareSystem and DiscreteAlphabet; includes an audit note flagging ProbeDegenerate's finding on vagueness_ontological_gap."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.HonestGaps.acknowledgedGaps"
+    ],
+    "audit_notes": "Protected by PermanentSorryRegistry.lean (never discharge these 3 permanent-by-design sorrys without an explicit architectural ruling). Engine 2A ProbeDegenerate honestly flags vagueness_ontological_gap (`∀ bench, ∀ e ∈ bench.experiments, ∃ r : ℝ, e.measured = r`) as cheaplyProvable via `⟨e.measured, rfl⟩`, documenting that its statement-level placeholder should remain audited as a permanent gap marker."
+  },
+  "literature": {
+    "bib_keys": [
+      "Godel1931",
+      "Turing1936",
+      "Chalmers1995"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Godel1931",
+        "ref": "Monatsh. Math. Phys. 38, 173-198 (1931)",
+        "role": "Established intrinsic formal-system incompleteness limits motivating explicit metatheoretic gap accounting."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Chalmers1995",
+        "ref": "J. Consciousness Stud. 2(3), 200-219 (1995)",
+        "role": "Articulated explanatory gaps between formal structural/functional models and normative or phenomenal claims."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Turing1936",
+          "ref": "Proc. London Math. Soc. s2-42(1), 230-265 (1936)",
+          "role": "Delimited effective mechanical decidability, grounding predicate-extension indeterminacy."
+        }
+      ]
+    },
+    "hypothesis_delta": "Encodes three philosophical/metatheoretic boundaries (is-ought, predicate extension, vagueness) as explicit PermanentSorryRegistry statements in Lean 4 rather than attempting to reduce normative or ontological questions to deductive theorems.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "None (philosophical boundary registry specific to PhysProof).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "PhysProof-specific PermanentSorryRegistry epistemic guard."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Purely metatheoretic / philosophical boundary control protected by PermanentSorryRegistry; zero empirical observables or laboratory experiments apply.",
+      "where_idealization_breaks": [
+        "Intentional permanent sorrys block any downstream empirical discharge (C3 and C4 both forbid E3).",
+        "ProbeDegenerate flags vagueness_ontological_gap as tautologically provable (`⟨e.measured, rfl⟩`) if its sorry were ever removed without strengthening the statement."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Keep all 3 sorrys permanently protected in PermanentSorryRegistry.lean; optionally refine vagueness_ontological_gap's statement in a future human-reviewed metatheory pass so it is non-degenerate."
+}
