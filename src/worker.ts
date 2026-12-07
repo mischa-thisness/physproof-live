@@ -27,6 +27,17 @@
  * - GET /soc-die.bin          -> R2 SKY130 LibreLane PPLS die geometry (404 until real GDS/DEF exists)
  */
 
+import {
+  CONTENT_SIGNAL_HEADER,
+  DISCOVERY_LINKS,
+  READONLY_CORS_HEADERS,
+  buildLiveStatusSnapshot,
+  buildTelemetrySummarySnapshot,
+  handleDiscoveryRoute,
+  handleMcpRequest,
+  handleRootAgentNegotiation,
+  negotiateRootFormat,
+} from './agent_interop';
 import { crc32HexWasm, validatePpl2Wasm, validatePplgWasm } from './edge_wasm';
 import {
   LiveTraceRoom,
@@ -43,8 +54,10 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.13.16';
-const ROOT_CACHE_PATH = '/__edge_root_v25';
+const ASSET_REV = '0.14.0';
+const ROOT_CACHE_PATH = '/__edge_root_v26';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v26';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v26';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -53,6 +66,7 @@ const EARLY_HINTS_LINK = [
   `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,
   `</app.js?v=${ASSET_REV}>; rel=preload; as=script; crossorigin=anonymous`,
   '</physproof.bin>; rel=preload; as=fetch; crossorigin=anonymous',
+  ...DISCOVERY_LINKS,
 ].join(', ');
 
 const STATIC_EXT_RE =
@@ -185,6 +199,25 @@ function jsonResponse(data: unknown, status = 200, extra: Record<string, string>
   });
 }
 
+const READONLY_AGENT_HEADERS: Record<string, string> = {
+  'Content-Signal': CONTENT_SIGNAL_HEADER,
+  ...READONLY_CORS_HEADERS,
+};
+
+function readonlyJsonResponse(data: unknown, status = 200, extra: Record<string, string> = {}): Response {
+  return jsonResponse(data, status, { ...READONLY_AGENT_HEADERS, ...extra });
+}
+
+function withReadonlyAgentHeaders(res: Response, extra: Record<string, string> = {}): Response {
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    if (!headers.has(k)) headers.set(k, v);
+  }
+  for (const [k, v] of Object.entries(READONLY_AGENT_HEADERS)) headers.set(k, v);
+  for (const [k, v] of Object.entries(extra)) headers.set(k, v);
+  return new Response(res.body, { status: res.status, headers });
+}
+
 function bytesToBase64(bytes: Uint8Array): string {
   let bin = '';
   for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -273,6 +306,10 @@ function buildSafeTelemetryTarget(url: URL): string {
     const fmt = searchParams.get('format');
     if (fmt) parts.push(`format=${fmt.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 16)}`);
     return `/?${parts.join('&')}`;
+  }
+  if (pathname === '/' && searchParams.has('format')) {
+    const fmt = (searchParams.get('format') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 16);
+    if (fmt) return `/?format=${fmt}`;
   }
   return pathname.slice(0, 128) || '/';
 }
@@ -401,6 +438,15 @@ async function constantTimeEqual(a: string, b: string): Promise<boolean> {
   let diff = 0;
   for (let i = 0; i < ba.length; i++) diff |= ba[i] ^ bb[i];
   return diff === 0 && a.length === b.length;
+}
+
+async function isAuthorizedSyncBypass(request: Request, env: Env): Promise<boolean> {
+  const expected = (env as unknown as Record<string, string | undefined>).SYNC_TOKEN;
+  if (!expected) return true;
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  if (!token) return false;
+  return constantTimeEqual(token, expected);
 }
 
 async function requireIngestBearer(request: Request, env: Env): Promise<Response | null> {
@@ -610,7 +656,7 @@ async function handleRootHtml(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypass = url.searchParams.has('nocache');
+  const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   const cacheUrl = `${url.origin}${ROOT_CACHE_PATH}`;
 
   return withEdgeCache(
@@ -672,10 +718,11 @@ async function handleRootHtml(
       headers.set('Content-Type', 'text/html; charset=utf-8');
       headers.set('Cache-Control', 'public, max-age=15, s-maxage=120, stale-while-revalidate=600');
       headers.set('Accept-CH', ACCEPT_CH);
-      headers.set('Vary', 'Accept-Encoding');
+      headers.set('Vary', 'Accept, Accept-Encoding');
       headers.set('Link', EARLY_HINTS_LINK);
       headers.set('X-Corpus-Source', metaPack.source);
       for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+      for (const [k, v] of Object.entries(READONLY_AGENT_HEADERS)) headers.set(k, v);
 
       return new Response(injected, { status: 200, headers });
     },
@@ -687,13 +734,57 @@ async function handleRootHtml(
  * Pure single-URL forever append-only log & archive query router (`GET /?log=...`).
  * Zero truncation: supports cursor pagination AND full-history streaming NDJSON export from event #1.
  */
-async function handleLogQuery(request: Request, env: Env): Promise<Response> {
+async function handleLogQuery(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
   const url = new URL(request.url);
   const logType = url.searchParams.get('log') || '';
   const format = url.searchParams.get('format') || 'json';
   const beforeSeq = parseOptionalInt(url.searchParams.get('before_seq'));
   const afterSeq = parseOptionalInt(url.searchParams.get('after_seq'));
   const limit = parseOptionalInt(url.searchParams.get('limit'));
+
+  if (logType === 'status') {
+    const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+    return withEdgeCache(
+      `${url.origin}/__edge_log_status`,
+      request,
+      ctx,
+      async () => {
+        const snap = await buildLiveStatusSnapshot(env);
+        return readonlyJsonResponse(snap, 200, {
+          'Cache-Control': 'public, max-age=5, s-maxage=10, stale-while-revalidate=60',
+        });
+      },
+      bypass
+    );
+  }
+
+  if (logType === 'telemetry-summary') {
+    const includeSessions = url.searchParams.get('include_sessions') === '1';
+    const includeEvents = url.searchParams.get('include_events') === '1';
+    const lim = Math.max(1, Math.min(100, limit ?? 25));
+    const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+    const cacheKey = `${url.origin}/__edge_log_tel_summary?s=${includeSessions ? 1 : 0}&e=${includeEvents ? 1 : 0}&l=${lim}`;
+    return withEdgeCache(
+      cacheKey,
+      request,
+      ctx,
+      async () => {
+        const snap = await buildTelemetrySummarySnapshot(env, {
+          includeSessions,
+          includeEvents,
+          limit: lim,
+        });
+        return readonlyJsonResponse(snap, 200, {
+          'Cache-Control': 'public, max-age=5, s-maxage=10, stale-while-revalidate=60',
+        });
+      },
+      bypass
+    );
+  }
 
   if (logType === 'live') {
     const room = sanitizeRoom(url.searchParams.get('room'));
@@ -791,11 +882,12 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
           'Content-Disposition': `attachment; filename="physproof-live-${room}-full.ndjson"`,
           'Cache-Control': 'no-store',
           ...SECURITY_HEADERS,
+          ...READONLY_AGENT_HEADERS,
         },
       });
     }
     const page = await stub.getEventsPage({ before_seq: beforeSeq, after_seq: afterSeq, limit });
-    return jsonResponse({ room, ...page }, 200, { 'Cache-Control': 'no-store' });
+    return readonlyJsonResponse({ room, ...page }, 200, { 'Cache-Control': 'no-store' });
   }
 
   if (logType === 'telemetry') {
@@ -870,6 +962,7 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
           'Content-Disposition': 'attachment; filename="physproof-telemetry-events-full.ndjson"',
           'Cache-Control': 'no-store',
           ...SECURITY_HEADERS,
+          ...READONLY_AGENT_HEADERS,
         },
       });
     }
@@ -879,7 +972,7 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
       limit,
       include_payload: includePayload,
     });
-    return jsonResponse(page, 200, { 'Cache-Control': 'no-store' });
+    return readonlyJsonResponse(page, 200, { 'Cache-Control': 'no-store' });
   }
 
   if (logType === 'sessions') {
@@ -912,11 +1005,12 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
           'Content-Disposition': 'attachment; filename="physproof-telemetry-sessions-full.ndjson"',
           'Cache-Control': 'no-store',
           ...SECURITY_HEADERS,
+          ...READONLY_AGENT_HEADERS,
         },
       });
     }
     const page = await stub.getSessionsPage({ limit, offset });
-    return jsonResponse(page, 200, { 'Cache-Control': 'no-store' });
+    return readonlyJsonResponse(page, 200, { 'Cache-Control': 'no-store' });
   }
 
   if (logType === 'builds') {
@@ -925,16 +1019,16 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
     const stub = env.LIVE_TRACE.getByName(room);
     if (runId) {
       const snap = await stub.getBuildSnapshot(runId);
-      if (snap) return jsonResponse({ room, build: snap }, 200, { 'Cache-Control': 'no-store' });
+      if (snap) return readonlyJsonResponse({ room, build: snap }, 200, { 'Cache-Control': 'no-store' });
       const r2Obj = await env.CORPUS_R2.get(`archive/builds/${room}/${runId}.json`);
       if (r2Obj) {
         const build = await r2Obj.json();
-        return jsonResponse({ room, build }, 200, { 'Cache-Control': 'public, max-age=300' });
+        return readonlyJsonResponse({ room, build }, 200, { 'Cache-Control': 'public, max-age=300' });
       }
-      return jsonResponse({ error: 'build_run_not_found' }, 404);
+      return readonlyJsonResponse({ error: 'build_run_not_found' }, 404);
     }
     const [runs, latest] = await Promise.all([stub.getAllBuildRuns(), stub.getBuildSnapshot()]);
-    return jsonResponse({ room, total_runs: runs.length, runs, latest }, 200, { 'Cache-Control': 'no-store' });
+    return readonlyJsonResponse({ room, total_runs: runs.length, runs, latest }, 200, { 'Cache-Control': 'no-store' });
   }
 
   if (logType === 'archive') {
@@ -952,8 +1046,10 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
       readJson('archive/live/soc/manifest.json'),
       readJson('archive/telemetry/manifest.json'),
     ]);
+    const forceSync =
+      url.searchParams.get('sync') === '1' && (await isAuthorizedSyncBypass(request, env));
     // Auto-seal initial immutable R2 archive & apply one-time day-1 backfill if not yet sealed
-    if (!mainManifest || !leanOsManifest || !socManifest || !telemetryManifest || url.searchParams.get('sync') === '1') {
+    if (!mainManifest || !leanOsManifest || !socManifest || !telemetryManifest || forceSync) {
       await Promise.all([
         env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
         env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
@@ -967,7 +1063,7 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
         readJson('archive/telemetry/manifest.json'),
       ]);
     }
-    return jsonResponse(
+    return readonlyJsonResponse(
       {
         retention: 'forever',
         storage: 'Cloudflare Durable Objects SQLite (append-only) + R2 immutable CRC32 NDJSON archive',
@@ -983,7 +1079,46 @@ async function handleLogQuery(request: Request, env: Env): Promise<Response> {
     );
   }
 
-  return jsonResponse({ error: 'unknown_log_type' }, 400);
+  return readonlyJsonResponse({ error: 'unknown_log_type' }, 400);
+}
+
+async function handleMetaManifest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+  return withEdgeCache(
+    `${url.origin}/meta.json`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('head/meta.json');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/meta.json', request.url)));
+      return withReadonlyAgentHeaders(assetRes, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
+        'X-Corpus-Source': 'assets',
+      });
+    },
+    bypass
+  );
 }
 
 async function handleBinaryCorpus(
@@ -1005,6 +1140,7 @@ async function handleBinaryCorpus(
             ETag: obj.httpEtag,
             'X-Corpus-Source': 'r2',
             ...SECURITY_HEADERS,
+            ...READONLY_AGENT_HEADERS,
           },
         });
       }
@@ -1013,12 +1149,12 @@ async function handleBinaryCorpus(
     }
 
     const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/physproof.bin', request.url)));
-    const headers = new Headers(assetRes.headers);
-    headers.set('Content-Type', 'application/x-protobuf');
-    headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-    headers.set('Use-As-Dictionary', 'match="/physproof.bin"');
-    headers.set('X-Corpus-Source', 'assets');
-    return new Response(assetRes.body, { status: assetRes.status, headers });
+    return withReadonlyAgentHeaders(assetRes, {
+      'Content-Type': 'application/x-protobuf',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+      'Use-As-Dictionary': 'match="/physproof.bin"',
+      'X-Corpus-Source': 'assets',
+    });
   });
 }
 
@@ -1040,16 +1176,17 @@ async function handleGraphBinary(
             ETag: obj.httpEtag,
             'X-Corpus-Source': 'r2',
             ...SECURITY_HEADERS,
+            ...READONLY_AGENT_HEADERS,
           },
         });
       }
     } catch (_) {}
     const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/graph.bin', request.url)));
-    const headers = new Headers(assetRes.headers);
-    headers.set('Content-Type', 'application/x-protobuf');
-    headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-    headers.set('X-Corpus-Source', 'assets');
-    return new Response(assetRes.body, { status: assetRes.status, headers });
+    return withReadonlyAgentHeaders(assetRes, {
+      'Content-Type': 'application/x-protobuf',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+      'X-Corpus-Source': 'assets',
+    });
   });
 }
 
@@ -1071,11 +1208,15 @@ async function handleTagsManifest(
             ETag: obj.httpEtag,
             'X-Corpus-Source': 'r2',
             ...SECURITY_HEADERS,
+            ...READONLY_AGENT_HEADERS,
           },
         });
       }
     } catch (_) {}
-    return env.ASSETS.fetch(new Request(new URL('/data/tags.json', request.url)));
+    return withReadonlyAgentHeaders(
+      await env.ASSETS.fetch(new Request(new URL('/data/tags.json', request.url))),
+      { 'X-Corpus-Source': 'assets' }
+    );
   });
 }
 
@@ -1097,13 +1238,14 @@ async function handleEnvManifest(
             ETag: obj.httpEtag,
             'X-Corpus-Source': 'r2',
             ...SECURITY_HEADERS,
+            ...READONLY_AGENT_HEADERS,
           },
         });
       }
     } catch (_) {}
     const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/env-manifest.json', request.url)));
-    if (assetRes.status !== 404) return assetRes;
-    return jsonResponse({ error: 'env_manifest_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
+    if (assetRes.status !== 404) return withReadonlyAgentHeaders(assetRes, { 'X-Corpus-Source': 'assets' });
+    return readonlyJsonResponse({ error: 'env_manifest_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
   });
 }
 
@@ -1113,7 +1255,7 @@ async function handleChronicleManifest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypass = url.searchParams.has('nocache');
+  const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   return withEdgeCache(
     `${url.origin}/chronicle.json`,
     request,
@@ -1130,20 +1272,20 @@ async function handleChronicleManifest(
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
             },
           });
         }
       } catch (_) {}
       const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/chronicle.json', request.url)));
       if (assetRes.status !== 404) {
-        const headers = new Headers(assetRes.headers);
-        headers.set('Content-Type', 'application/json; charset=utf-8');
-        headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-        headers.set('X-Corpus-Source', 'assets');
-        for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
-        return new Response(assetRes.body, { status: assetRes.status, headers });
+        return withReadonlyAgentHeaders(assetRes, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          'X-Corpus-Source': 'assets',
+        });
       }
-      return jsonResponse({ error: 'chronicle_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
+      return readonlyJsonResponse({ error: 'chronicle_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
     },
     bypass
   );
@@ -1155,7 +1297,7 @@ async function handleHistoryManifest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypass = url.searchParams.has('nocache');
+  const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   return withEdgeCache(
     `${url.origin}/history.json`,
     request,
@@ -1172,20 +1314,20 @@ async function handleHistoryManifest(
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
             },
           });
         }
       } catch (_) {}
       const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/history.json', request.url)));
       if (assetRes.status !== 404) {
-        const headers = new Headers(assetRes.headers);
-        headers.set('Content-Type', 'application/json; charset=utf-8');
-        headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-        headers.set('X-Corpus-Source', 'assets');
-        for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
-        return new Response(assetRes.body, { status: assetRes.status, headers });
+        return withReadonlyAgentHeaders(assetRes, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          'X-Corpus-Source': 'assets',
+        });
       }
-      return jsonResponse({ error: 'history_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
+      return readonlyJsonResponse({ error: 'history_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
     },
     bypass
   );
@@ -1198,9 +1340,9 @@ async function handleDossierShard(
   ctx: ExecutionContext
 ): Promise<Response> {
   const safe = areaSlug.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-  if (!safe) return jsonResponse({ error: 'invalid_dossier_area' }, 400);
+  if (!safe) return readonlyJsonResponse({ error: 'invalid_dossier_area' }, 400);
   const url = new URL(request.url);
-  const bypass = url.searchParams.has('nocache');
+  const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   return withEdgeCache(
     `${url.origin}/dossier-${safe}.json`,
     request,
@@ -1217,20 +1359,20 @@ async function handleDossierShard(
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
             },
           });
         }
       } catch (_) {}
       const assetRes = await env.ASSETS.fetch(new Request(new URL(`/data/dossier-${safe}.json`, request.url)));
       if (assetRes.status !== 404) {
-        const headers = new Headers(assetRes.headers);
-        headers.set('Content-Type', 'application/json; charset=utf-8');
-        headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-        headers.set('X-Corpus-Source', 'assets');
-        for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
-        return new Response(assetRes.body, { status: assetRes.status, headers });
+        return withReadonlyAgentHeaders(assetRes, {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+          'X-Corpus-Source': 'assets',
+        });
       }
-      return jsonResponse({ error: 'dossier_shard_not_found', area: safe }, 404, { 'Cache-Control': 'public, max-age=60' });
+      return readonlyJsonResponse({ error: 'dossier_shard_not_found', area: safe }, 404, { 'Cache-Control': 'public, max-age=60' });
     },
     bypass
   );
@@ -1242,7 +1384,7 @@ async function handleProofsManifest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypass = url.searchParams.has('nocache');
+  const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   return withEdgeCache(
     `${url.origin}/proofs.json`,
     request,
@@ -1258,11 +1400,15 @@ async function handleProofsManifest(
               'Cache-Control': 'public, max-age=60, stale-while-revalidate=3600',
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
             },
           });
         }
       } catch (_) {}
-      return env.ASSETS.fetch(new Request(new URL('/data/proofs.json', request.url)));
+      return withReadonlyAgentHeaders(
+        await env.ASSETS.fetch(new Request(new URL('/data/proofs.json', request.url))),
+        { 'X-Corpus-Source': 'assets' }
+      );
     },
     bypass
   );
@@ -1275,11 +1421,11 @@ async function handleProofBlob(
   ctx: ExecutionContext
 ): Promise<Response> {
   const safe = key.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-  if (!safe) return jsonResponse({ error: 'invalid_proof_key' }, 400);
+  if (!safe) return readonlyJsonResponse({ error: 'invalid_proof_key' }, 400);
   const url = new URL(request.url);
   return withEdgeCache(`${url.origin}/proof-${safe}.ndjson.gz`, request, ctx, async () => {
     const obj = await env.CORPUS_R2.get(`proofs/${safe}.ndjson.gz`);
-    if (!obj) return jsonResponse({ error: 'proof_not_found' }, 404);
+    if (!obj) return readonlyJsonResponse({ error: 'proof_not_found' }, 404);
     return new Response(obj.body, {
       status: 200,
       headers: {
@@ -1287,6 +1433,7 @@ async function handleProofBlob(
         'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
         ETag: obj.httpEtag,
         ...SECURITY_HEADERS,
+        ...READONLY_AGENT_HEADERS,
       },
     });
   });
@@ -1298,7 +1445,7 @@ async function handleLeanOsManifest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypassCache = url.searchParams.has('nocache');
+  const bypassCache = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   return withEdgeCache(
     `${url.origin}/lean-os.json`,
     request,
@@ -1316,11 +1463,15 @@ async function handleLeanOsManifest(
                 : 'public, max-age=60, stale-while-revalidate=3600',
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
             },
           });
         }
       } catch (_) {}
-      return env.ASSETS.fetch(new Request(new URL('/data/lean-os.json', request.url)));
+      return withReadonlyAgentHeaders(
+        await env.ASSETS.fetch(new Request(new URL('/data/lean-os.json', request.url))),
+        { 'X-Corpus-Source': 'assets' }
+      );
     },
     bypassCache
   );
@@ -1332,7 +1483,7 @@ async function handleSocManifest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypassCache = url.searchParams.has('nocache');
+  const bypassCache = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   return withEdgeCache(
     `${url.origin}/soc.json`,
     request,
@@ -1351,11 +1502,15 @@ async function handleSocManifest(
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
             },
           });
         }
       } catch (_) {}
-      return env.ASSETS.fetch(new Request(new URL('/data/soc.json', request.url)));
+      return withReadonlyAgentHeaders(
+        await env.ASSETS.fetch(new Request(new URL('/data/soc.json', request.url))),
+        { 'X-Corpus-Source': 'assets' }
+      );
     },
     bypassCache
   );
@@ -1367,7 +1522,7 @@ async function handleSocWasm(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypassCache = url.searchParams.has('nocache');
+  const bypassCache = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   return withEdgeCache(
     `${url.origin}/soc.wasm`,
     request,
@@ -1386,16 +1541,17 @@ async function handleSocWasm(
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
             },
           });
         }
       } catch (_) {}
       const assetRes = await env.ASSETS.fetch(new Request(new URL('/soc.wasm', request.url)));
-      const headers = new Headers(assetRes.headers);
-      headers.set('Content-Type', 'application/wasm');
-      headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
-      headers.set('X-Corpus-Source', 'assets');
-      return new Response(assetRes.body, { status: assetRes.status, headers });
+      return withReadonlyAgentHeaders(assetRes, {
+        'Content-Type': 'application/wasm',
+        'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+        'X-Corpus-Source': 'assets',
+      });
     },
     bypassCache
   );
@@ -1407,7 +1563,7 @@ async function handleSocDieBinary(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const bypassCache = url.searchParams.has('nocache');
+  const bypassCache = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
   return withEdgeCache(
     `${url.origin}/soc-die.bin`,
     request,
@@ -1424,11 +1580,12 @@ async function handleSocDieBinary(
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
             },
           });
         }
       } catch (_) {}
-      return jsonResponse(
+      return readonlyJsonResponse(
         { available: false, reason: 'awaiting_sky130_librelane_ppls' },
         404,
         { 'Cache-Control': 'public, max-age=60' }
@@ -1788,7 +1945,7 @@ async function handleSyncUpload(
         customMetadata: { crc32: crc },
       });
     }
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/physproof.bin', ROOT_CACHE_PATH]));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/physproof.bin', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
     return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, crc32: crc, sha });
   }
 
@@ -1813,7 +1970,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('proofs/manifest.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/proofs.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/proofs.json', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
     return jsonResponse({ ok: true, file: 'proofs/manifest.json', bytes: text.length });
   }
 
@@ -1859,7 +2016,7 @@ async function handleSyncUpload(
       .join(' · ');
     ctx.waitUntil(
       Promise.all([
-        purgeEdgeCache(url.origin, ['/lean-os.json']),
+        purgeEdgeCache(url.origin, ['/lean-os.json', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
         env.LIVE_TRACE.getByName('lean-os')
           .ingest({
             session_id: 'lean-os-sync',
@@ -1910,7 +2067,7 @@ async function handleSyncUpload(
       .join(' · ');
     ctx.waitUntil(
       Promise.all([
-        purgeEdgeCache(url.origin, ['/soc.json', ROOT_CACHE_PATH]),
+        purgeEdgeCache(url.origin, ['/soc.json', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
         env.LIVE_TRACE.getByName('soc')
           .ingest({
             session_id: 'physproof-soc-sync',
@@ -2012,7 +2169,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/chronicle.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/chronicle.json', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
     return jsonResponse({
       ok: true,
       file: 'chronicle.json',
@@ -2075,7 +2232,7 @@ async function handleSyncUpload(
     await env.CORPUS_R2.put('head/meta.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, [ROOT_CACHE_PATH]));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/meta.json', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
     return jsonResponse({ ok: true, file: 'meta.json', head_sha: parsed.head_sha });
   }
 
@@ -2089,6 +2246,31 @@ export default {
 
     // Zero-latency passive edge telemetry for non-JS AI agents, MCP clients & external API readers
     maybeRecordEdgeAgent(request, url, env, ctx);
+
+    // Agent Discovery endpoints (/.well-known/*, /openapi.json, /sitemap.xml) on both primary & MCP hosts
+    const discoveryRes = await handleDiscoveryRoute(pathname, request, env);
+    if (discoveryRes) return discoveryRes;
+
+    // Strictly Read-Only Stateless Streamable HTTP Remote MCP Server (/mcp & https://mcp.physproof.thisness.us/)
+    if (
+      pathname === '/mcp' ||
+      pathname === '/mcp/' ||
+      (url.hostname === 'mcp.physproof.thisness.us' && (pathname === '/' || pathname === ''))
+    ) {
+      return handleMcpRequest(request, env);
+    }
+
+    // Open read-only CORS preflight for public GET/HEAD data & discovery endpoints
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: { ...READONLY_CORS_HEADERS, 'Access-Control-Max-Age': '86400' },
+      });
+    }
+
+    if (pathname === '/meta.json') {
+      return handleMetaManifest(request, env, ctx);
+    }
 
     if (pathname === '/physproof.bin') {
       return handleBinaryCorpus(request, env, ctx);
@@ -2173,14 +2355,31 @@ export default {
         return handleSyncUpload(request, env, ctx);
       }
       if (url.searchParams.has('log')) {
-        return handleLogQuery(request, env);
+        return handleLogQuery(request, env, ctx);
+      }
+      const rootFmt = negotiateRootFormat(request, url);
+      if (rootFmt === 'markdown' || rootFmt === 'json') {
+        const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+        const cachePath = rootFmt === 'markdown' ? ROOT_MD_CACHE_PATH : ROOT_JSON_CACHE_PATH;
+        return withEdgeCache(
+          `${url.origin}${cachePath}`,
+          request,
+          ctx,
+          () => handleRootAgentNegotiation(rootFmt, request, env),
+          bypass
+        );
       }
       return handleRootHtml(request, env, ctx);
     }
 
     // Serve static assets (/app.css, /app.js, /telemetry.js, /*.wasm, /fonts/*, /llms.txt, /robots.txt)
     const assetRes = await env.ASSETS.fetch(request);
-    if (assetRes.status !== 404) return assetRes;
+    if (assetRes.status !== 404) {
+      if (pathname === '/llms.txt' || pathname === '/robots.txt') {
+        return withReadonlyAgentHeaders(assetRes);
+      }
+      return assetRes;
+    }
 
     // Never redirect missing static assets (.woff2, .wasm, .js, .css, .json, /fonts/*) into a 7-RPC HTML render!
     if (STATIC_EXT_RE.test(pathname) || pathname.startsWith('/fonts/') || pathname.startsWith('/data/')) {

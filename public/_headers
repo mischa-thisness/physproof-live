@@ -29,3 +29,11 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
+  Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full
+  Access-Control-Allow-Origin: *
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+  Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full
+  Access-Control-Allow-Origin: *

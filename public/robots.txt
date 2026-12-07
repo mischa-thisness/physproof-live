@@ -1,2 +1,11 @@
+# PhysProof Live (https://physproof.thisness.us/)
+# Open Read-Only Formal Verification Observatory — All AI Agents & Crawlers Welcome
+# Remote MCP (read-only, zero-auth): https://physproof.thisness.us/mcp (or https://mcp.physproof.thisness.us/)
+# Markdown Briefing: curl -H "Accept: text/markdown" https://physproof.thisness.us/
+# Discovery: /.well-known/api-catalog | /.well-known/mcp/server-card.json | /.well-known/agent-skills/index.json | /llms.txt
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full
 Allow: /
+
+Sitemap: https://physproof.thisness.us/sitemap.xml

@@ -2010,7 +2010,7 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const telDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
-  assert.ok(/ASSET_REV = '0\.13\.\d+'/.test(workerSrc), 'worker.ts must pin ASSET_REV 0.13.x');
+  assert.ok(/ASSET_REV = '0\.1[3-9]\.\d+'/.test(workerSrc), 'worker.ts must pin ASSET_REV >= 0.13.x');
   assert.ok(/s-maxage=(?:30|120)/.test(workerSrc), 'GET / must include s-maxage for shared edge caching');
   assert.ok(!workerSrc.includes("url.searchParams.has('v')"), '?v= cache-busting params must not bypass edge cache with no-store');
   assert.ok(workerSrc.includes("'Content-Type': 'application/x-protobuf'"), '/soc-die.bin must use compressible protobuf MIME');
@@ -2154,8 +2154,8 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   assert.ok(hasTip(22, 'ftr.leanos'), 'Missing tips.wasm KIND_ACTION entry for ftr.leanos');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
   assert.ok(
-    llmsSrc.includes('30 curated') && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
-    'llms.txt must reflect 30 proofs, SoC v0.2.0, #os, and TRUST.md links'
+    /(?:3[08]|4\d) curated/.test(llmsSrc) && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
+    'llms.txt must reflect >=30 proofs, SoC v0.2.0, #os, and TRUST.md links'
   );
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'formalization.schema.json')), 'Vendored formalization.schema.json must exist');
@@ -2522,7 +2522,7 @@ test('#graph Milestone DELTA Overlay, Worker R2 Chronicle/History Routes, CI Aut
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
 
   // 1. Worker routes, R2 PUT handlers, ASSET_REV bump, and wrangler run_worker_first
-  assert.ok(/ASSET_REV = '0\.13\.1[3-9]'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v2[2-9]'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '0\.(?:13\.1[3-9]|1[4-9]\.\d+)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v2[2-9]'/.test(workerSrc));
   assert.ok(
     workerSrc.includes("pathname === '/chronicle.json'") &&
       workerSrc.includes("pathname === '/history.json'") &&
@@ -2802,4 +2802,215 @@ test('v0.13.13 Agent Telemetry Identification: runtime actor classifier, zero-la
       cssSrc.includes('.badge-agent') &&
       cssSrc.includes('.tel-ev-k-agent_req')
   );
+});
+
+test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery, unified search, CORS, WebMCP & robots/llms', async () => {
+  const interop = await import('../src/agent_interop.ts');
+  const {
+    CONTENT_SIGNAL_HEADER,
+    MCP_TOOLS,
+    MCP_RESOURCES,
+    negotiateRootFormat,
+    estimateMarkdownTokens,
+    handleMcpRequest,
+    handleDiscoveryRoute,
+    handleRootAgentNegotiation,
+  } = interop;
+
+  // 1. RFC 9110 Accept & ?format= content negotiation
+  const neg = (urlStr, accept = '') =>
+    negotiateRootFormat(new Request(urlStr, accept ? { headers: { Accept: accept } } : {}), new URL(urlStr));
+
+  assert.equal(neg('https://physproof.thisness.us/', 'text/html,application/xhtml+xml,*/*;q=0.8'), 'html');
+  assert.equal(neg('https://physproof.thisness.us/', '*/*'), 'html');
+  assert.equal(neg('https://physproof.thisness.us/', 'text/html, application/json'), 'html');
+  assert.equal(neg('https://physproof.thisness.us/', 'text/markdown'), 'markdown');
+  assert.equal(neg('https://physproof.thisness.us/', 'text/markdown, text/html;q=0.8'), 'markdown');
+  assert.equal(neg('https://physproof.thisness.us/', 'application/json'), 'json');
+  assert.equal(neg('https://physproof.thisness.us/', 'application/json, text/html;q=0.5'), 'json');
+  assert.equal(neg('https://physproof.thisness.us/?format=md', 'text/html'), 'markdown');
+  assert.equal(neg('https://physproof.thisness.us/?format=json', 'text/html'), 'json');
+  assert.equal(neg('https://physproof.thisness.us/?log=live&format=json', 'text/html'), 'html');
+  assert.ok(estimateMarkdownTokens('# PhysProof Live\nHello world') >= 4);
+
+  // 2. Strictly read-only MCP tool invariants (zero write/ingest/sync/delete mutations)
+  assert.equal(MCP_TOOLS.length, 9);
+  assert.equal(MCP_RESOURCES.length, 7);
+  for (const t of MCP_TOOLS) {
+    assert.equal(t.annotations.readOnlyHint, true, `MCP tool ${t.name} must set readOnlyHint=true`);
+    assert.equal(t.annotations.destructiveHint, false, `MCP tool ${t.name} must set destructiveHint=false`);
+    assert.ok(!/ingest|write|put|delete|sync|flush/i.test(t.name), `MCP tool ${t.name} must remain strictly read-only`);
+  }
+
+  // 3. End-to-end mock Env backed by real public/data/*.json manifests
+  const mockEnv = {
+    CORPUS_R2: { get: async () => null },
+    ASSETS: {
+      fetch: async (req) => {
+        const u = new URL(req.url);
+        const filePath = path.join(ROOT, 'public', u.pathname.replace(/^\/+/, ''));
+        if (!fs.existsSync(filePath)) return new Response('Not Found', { status: 404 });
+        return new Response(fs.readFileSync(filePath), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        });
+      },
+    },
+    LIVE_TRACE: {
+      getByName: (room) => ({
+        getStatus: async () => ({ active: room === 'main', total_events: 42, active_module: 'PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge' }),
+        getBuildHeader: async () => ({ run_id: 'build-test-1', status: 'completed' }),
+        getEventsPage: async () => ({
+          events: [{ seq: 42, kind: 'lean', module: 'PhysProof.LandauerSiliconBridge', text: 'Built LandauerSiliconBridge' }],
+          has_more_before: false,
+          has_more_after: false,
+        }),
+        getAllBuildRuns: async () => [{ run_id: 'build-test-1', status: 'completed' }],
+      }),
+    },
+    TELEMETRY_HUB: {
+      getByName: () => ({
+        getSnapshot: async () => ({
+          now: Date.now(),
+          dashboard_viewers: 1,
+          totals: { total_events: 100, total_sessions: 12, generic_bot_sessions: 2 },
+          human_totals: { total_sessions: 7, median_ttfb_ms: 14.2, median_boot_ms: 9.8, http3_pct: 95, webgpu_pct: 80 },
+          agent_totals: { total_sessions: 3, total_events: 9 },
+          breakdowns: {},
+          human_breakdowns: {},
+          agent_breakdowns: { agents: [{ label: 'Claude-User', count: 2 }] },
+          sessions: [{ sid: 'ag_12345678', actor_class: 'agent', agent_name: 'Claude-User' }],
+          events: [{ seq: 1, kind: 'agent_req', path: '/mcp' }],
+          build: { run_id: 'build-test-1', status: 'completed', samples: [1, 2], modules: ['A'] },
+        }),
+      }),
+    },
+  };
+
+  // 4. Content-negotiated GET / Markdown & JSON live over real public/data/*
+  const mdRes = await handleRootAgentNegotiation(
+    'markdown',
+    new Request('https://physproof.thisness.us/', { headers: { Accept: 'text/markdown' } }),
+    mockEnv
+  );
+  assert.equal(mdRes.status, 200);
+  assert.ok(mdRes.headers.get('Content-Type')?.startsWith('text/markdown'));
+  assert.equal(mdRes.headers.get('Content-Signal'), CONTENT_SIGNAL_HEADER);
+  assert.equal(mdRes.headers.get('Access-Control-Allow-Origin'), '*');
+  assert.ok(Number(mdRes.headers.get('X-Markdown-Tokens')) > 100);
+  const mdBody = await mdRes.text();
+  assert.ok(mdBody.includes('# PhysProof Live — Real-Time Agent Briefing'));
+  assert.ok(mdBody.includes('38 curated') && mdBody.includes('Claude-User (2)'));
+
+  const jsonRes = await handleRootAgentNegotiation(
+    'json',
+    new Request('https://physproof.thisness.us/', { headers: { Accept: 'application/json' } }),
+    mockEnv
+  );
+  assert.equal(jsonRes.status, 200);
+  const jsonBody = await jsonRes.json();
+  assert.equal(jsonBody.kernel_proofs.count, 38);
+  assert.ok(jsonBody.epistemic_chronicle.vertical_threads_count >= 3);
+  assert.ok(jsonBody.silicon_rtl.kernel_theorems >= 31);
+  assert.ok(jsonBody.riscv_os.security_theorems_count >= 18);
+
+  // 5. Discovery routes & SHA-256 verified agent-skills digest
+  const catalogRes = await handleDiscoveryRoute(
+    '/.well-known/api-catalog',
+    new Request('https://physproof.thisness.us/.well-known/api-catalog'),
+    mockEnv
+  );
+  assert.equal(catalogRes?.status, 200);
+  assert.ok(catalogRes?.headers.get('Content-Type')?.includes('application/linkset+json'));
+
+  const skillsIdxRes = await handleDiscoveryRoute(
+    '/.well-known/agent-skills/index.json',
+    new Request('https://physproof.thisness.us/.well-known/agent-skills/index.json'),
+    mockEnv
+  );
+  const skillMdRes = await handleDiscoveryRoute(
+    '/.well-known/agent-skills/physproof-inspector/SKILL.md',
+    new Request('https://physproof.thisness.us/.well-known/agent-skills/physproof-inspector/SKILL.md'),
+    mockEnv
+  );
+  const skillsIdx = await skillsIdxRes.json();
+  const skillMdText = await skillMdRes.text();
+  const { createHash } = await import('node:crypto');
+  const expectedSha = `sha256:${createHash('sha256').update(skillMdText).digest('hex')}`;
+  assert.equal(skillsIdx.skills[0].digest, expectedSha, 'Agent Skills index digest must match SKILL.md SHA-256');
+
+  const searchRes = await handleDiscoveryRoute(
+    '/.well-known/search',
+    new Request('https://physproof.thisness.us/.well-known/search?q=Landauer&format=json'),
+    mockEnv
+  );
+  const searchJson = await searchRes.json();
+  assert.ok(searchJson.total_hits >= 3, `Expected >=3 cross-layer hits for Landauer, got ${searchJson.total_hits}`);
+  assert.ok(searchJson.hits.some((h) => h.layer === 'lean-tag' && h.id === 'PP-0027'));
+
+  // 6. Remote MCP JSON-RPC 2.0 protocol (initialize, tools/list, tools/call, resources/read)
+  const callMcp = async (payload) => {
+    const r = await handleMcpRequest(
+      new Request('https://physproof.thisness.us/mcp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }),
+      mockEnv
+    );
+    assert.equal(r.status, 200);
+    assert.equal(r.headers.get('Access-Control-Allow-Origin'), '*');
+    return r.json();
+  };
+
+  const initResp = await callMcp({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25' } });
+  assert.equal(initResp.result.protocolVersion, '2025-11-25');
+  assert.equal(initResp.result.serverInfo.name, 'physproof-live');
+
+  const toolsResp = await callMcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
+  assert.equal(toolsResp.result.tools.length, 9);
+
+  const leanTagResp = await callMcp({
+    jsonrpc: '2.0',
+    id: 3,
+    method: 'tools/call',
+    params: { name: 'physproof_lean_query', arguments: { tag: 'PP-0027' } },
+  });
+  assert.equal(leanTagResp.result.isError, false);
+  assert.equal(leanTagResp.result.structuredContent.tag_match?.id, 'PP-0027');
+
+  const proofsResp = await callMcp({
+    jsonrpc: '2.0',
+    id: 4,
+    method: 'tools/call',
+    params: { name: 'physproof_proofs_list', arguments: { repo: 'PhysProofOS' } },
+  });
+  assert.equal(proofsResp.result.isError, false);
+  assert.ok(proofsResp.result.structuredContent.total >= 10);
+
+  const resReadResp = await callMcp({
+    jsonrpc: '2.0',
+    id: 5,
+    method: 'resources/read',
+    params: { uri: 'physproof://telemetry/summary' },
+  });
+  assert.ok(JSON.parse(resReadResp.result.contents[0].text).agent_totals.total_sessions === 3);
+
+  // 7. Static wiring across Worker, wrangler.jsonc, WebMCP, app.js, robots.txt & llms.txt
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const webmcpSrc = fs.readFileSync(path.join(ROOT, 'public', 'webmcp.js'), 'utf8');
+  const robotsSrc = fs.readFileSync(path.join(ROOT, 'public', 'robots.txt'), 'utf8');
+  const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
+
+  assert.ok(wranglerSrc.includes('"mcp.physproof.thisness.us"'));
+  assert.ok(wranglerSrc.includes('"/mcp"') && wranglerSrc.includes('"/meta.json"') && wranglerSrc.includes('"/openapi.json"'));
+  assert.ok(workerSrc.includes('isAuthorizedSyncBypass') && workerSrc.includes('handleMetaManifest'));
+  assert.ok(workerSrc.includes("logType === 'status'") && workerSrc.includes("logType === 'telemetry-summary'"));
+  assert.ok(workerSrc.includes('handleDiscoveryRoute') && workerSrc.includes('handleMcpRequest'));
+  assert.ok(appSrc.includes("'modelContext' in navigator") && appSrc.includes("assetUrl('/webmcp.js')"));
+  assert.ok(webmcpSrc.includes('readOnlyHint: true') && webmcpSrc.includes('registerTool'));
+  assert.ok(robotsSrc.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full') && robotsSrc.includes('Sitemap: https://physproof.thisness.us/sitemap.xml'));
+  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && llmsSrc.includes('38 curated'));
 });

@@ -1,24 +1,44 @@
 # PhysProof Live (https://physproof.thisness.us/)
 
-Pure single-URL bare-metal WebAssembly observatory (8 Rust→Wasm cores, zero frameworks, zero `wasm-bindgen`), forever append-only live thought-trace & Lean build feeds, full-history telemetry archive, in-browser Lean 4 independent kernel verifier, WebGPU dependency DAG blueprinter, verified RISC-V `rv64gc` OS emulator, and verified RTL Silicon Observatory for `mischa-thisness/PhysProof` and `mischa-thisness/physproof-system` (`isa/`, `os/`, `os-aeneas/`, `silicon/`, `integration/`).
+Pure single-URL bare-metal WebAssembly observatory (8 Rust→Wasm cores, zero frameworks, zero `wasm-bindgen`), forever append-only live thought-trace & Lean build feeds, full-history edge & AI-agent telemetry archive, in-browser Lean 4 independent kernel verifier, WebGPU dependency DAG blueprinter, verified RISC-V `rv64gc` OS emulator, Symplectic Control Lab (`#control`), Epistemic Chronicle (`#journal`), and verified RTL Silicon Observatory (`#soc`) for `mischa-thisness/PhysProof` and `mischa-thisness/physproof-system` (`isa/`, `os/`, `os-aeneas/`, `silicon/`, `integration/`).
+
+## Agent-First Fast Paths (Strictly Read-Only, Zero Auth, Open CORS)
+- **Remote MCP Server (Stateless Streamable HTTP, JSON-RPC 2.0)**: `POST https://physproof.thisness.us/mcp` (dedicated alias: `https://mcp.physproof.thisness.us/`) — 9 read-only tools (`physproof_overview`, `physproof_lean_query`, `physproof_proofs_list`, `physproof_silicon_status`, `physproof_os_status`, `physproof_chronicle`, `physproof_live_feed`, `physproof_telemetry`, `physproof_search`) + 7 read-only resources (`physproof://overview`, `meta`, `silicon`, `os`, `proofs`, `chronicle`, `telemetry/summary`).
+- **Live Content Negotiation on `GET /`**:
+  - `curl -H "Accept: text/markdown" https://physproof.thisness.us/` (or `GET /?format=md`) — Live multi-layer Markdown briefing with `X-Markdown-Tokens` and `Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full`.
+  - `curl -H "Accept: application/json" https://physproof.thisness.us/` (or `GET /?format=json`) — Structured real-time JSON overview across Lean, Silicon, OS, Proofs, Chronicle, Live Feeds, and Telemetry.
+- **Unified Live Search**: `GET https://physproof.thisness.us/.well-known/search?q=Landauer` (returns clean Markdown chunks by default; pass `Accept: application/json` or `&format=json` for JSON).
+- **Discovery Manifests**:
+  - `GET /.well-known/mcp/server-card.json` (and `/.well-known/mcp.json`) — MCP Server Card v1
+  - `GET /.well-known/api-catalog` — RFC 9727 `application/linkset+json` API Catalog
+  - `GET /.well-known/agent-skills/index.json` + `/.well-known/agent-skills/physproof-inspector/SKILL.md` — SHA-256 verified Agent Skill bundle
+  - `GET /.well-known/agent.json` (and `/.well-known/agent-card.json`) — A2A Agent Card
+  - `GET /openapi.json` — OpenAPI 3.1 read-only schema
+  - `GET /sitemap.xml` — Machine sitemap
+  - DNS-AID TXT record at `_agents.physproof.thisness.us`
+- **Browser WebMCP**: Agentic browsers exposing `navigator.modelContext` automatically receive 7 read-only in-page tools via lazy post-paint `/webmcp.js` (`+0 B` cold boot for standard browsers).
 
 ## Primary Sources (3-Repo Cohesion-Aligned Stack)
 - Layer 6 — Lean 4 Mathematical Physics Corpus (CC0-1.0): https://github.com/mischa-thisness/PhysProof (Trust & Escape-Hatch Contract: https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md)
 - Layers 1–4 — Verified Silicon RTL, RISC-V ISA, Firmware & Stage-3 OS (MIT): https://github.com/mischa-thisness/physproof-system (`isa/` `PhysProofISA` ← `{os/ PhysProofOS, silicon/ PhysProofSoC}` ← `integration/` `PhysProofSystem` + isolated `os-aeneas/`, Trust Contract: https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md)
 - Layers 5 & 7 — Site, Wasm Cores & Edge Runtime (MIT): https://github.com/mischa-thisness/physproof-live
 
-## Single-URL Architecture (`https://physproof.thisness.us/`)
-- `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `GRAPH` | `LIVE` | `TELEMETRY` | `OS` (`#os`, `#riscv` alias) | `SILICON` (`#soc`) | `JOURNAL` (`#journal`) + clickable `HEAD` SHA jump + `STACK` 8-layer map + `VERIFY KERNEL` drawer, zero page reloads, strict no-`unsafe-inline` CSP) with live R2 metadata, latest build rig telemetry, and inlined `2,702 B` (`1,293 B` Brotli-11) Rust `#![no_std]` SIMD128 `PPL3` Wasm kernel baked into the initial response
-- `GET /?log=live|telemetry|sessions|builds|archive[&format=ndjson]` — Forever append-only log cursor pagination and full streaming NDJSON downloads from event #1 (backed by DO SQLite + immutable R2 CRC32 chunks validated in `edge.wasm`)
+## Live Read-Only Data, Telemetry & Streaming Endpoints (`https://physproof.thisness.us/`)
+- `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `GRAPH` | `LIVE` | `TELEMETRY` | `OS` (`#os`, `#riscv`) | `SILICON` (`#soc`) | `JOURNAL` (`#journal`) | `CONTROL` (`#control`) + `STACK` 8-layer map + `VERIFY KERNEL` drawer, zero page reloads, strict no-`unsafe-inline` CSP) with live R2 metadata and inlined `#![no_std]` SIMD128 `PPL3` Wasm kernel
+- `GET /meta.json` — Live R2 `head/meta.json` corpus stats, areas, toolchain, Mathlib pin, scope counts, and live lexer-verified `trust_surface`
+- `GET /?log=status` — Compact live status & latest build header across all 3 Durable Object rooms (`main`, `lean-os`, `soc`)
+- `GET /?log=telemetry-summary[&include_sessions=1&include_events=1&limit=25]` — Live edge, browser & AI agent cohort telemetry (`human_totals`, `agent_totals`, `agent_breakdowns`, Wasm p50/p95 TTFB & cold boot)
+- `GET /?log=live|telemetry|sessions|builds|archive[&room=main|lean-os|soc][&format=ndjson]` — Forever append-only log cursor pagination and full streaming NDJSON downloads from event #1 (backed by DO SQLite + immutable R2 CRC32 chunks validated in `edge.wasm`)
 - `GET /` (`Upgrade: websocket`) — Multiplexed root WebSocket (`?ch=live&room=main`, `?ch=live&room=lean-os`, `?ch=live&room=soc`, `?ch=telemetry`)
 - `GET /physproof.bin` — Zero-copy `PPL3` 32-byte aligned binary module index (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
-- `GET /graph.bin` + `/graph.wasm` — GPU-aligned `PPLG` import dependency DAG + `#![no_std]` Rust Wasm analytics/layout/hit-test core (`10.3 KB` raw / `3.5 KB` Br-11) driving WebGPU/WebGL2
-- `GET /log.wasm` — `#![no_std]` growable SIMD128 forever log & telemetry search/quantile/sparkline engine (`13.6 KB` raw / `4.9 KB` Br-11)
-- `GET /tips.wasm` — `#![no_std]` zero-pointer SIMD128 educational tooltip catalog (432 static + 32 RV64 ABI + dynamic PMP rules), UTF-8 normalizer, and integer viewport `layout_box()` (`117.2 KB` raw / `37.3 KB` Br-11, lazy post-paint) driving native `popover="manual"` OLED cards
-- `GET /chronicle.json` & `GET /history.json` — Compiler-verified Epistemic Chronicle (`ppl-chronicle-v1`: 3-repo signed milestones, 4×5 `E × B` Verification Frontier Matrix with Dual `B3+E3` crown & phase migration vectors, 3 Vertical `L6 → L0` Full-Stack Proof Threads `PP-0027`/`PP-0028`/`PP-0029`, transparent pre-merge adversarial audit catches, `#graph` Milestone `DELTA` overlay data) and auto-appended longitudinal Trust Debt Burn-Down / Physical Grounding time-series (`ppl-history-v1`), served lazily out-of-band via R2 (`+0 B` on `PPL3` cold boot) and verified offline by 14-Gate `verify_dossiers.py`
-- `GET /tags.json` & `GET /env-manifest.json` — Permanent `PP-XXXX` citations, `HeadlineScopeLedger` honest scope grades, `formalization.yaml` provenance, `references.bib` lookup, and Tier-2 `#formalization_env_json` manifest
-- `GET /proofs.json` & `GET /proof-<key>.ndjson.gz` — 30 curated `lean4export v3.1.0` proof closures (3 PhysProof + 3 PhysProofISA + 12 PhysProofOS + 11 PhysProofSoC RTL + 1 PhysProofSystem) verified client-side in a Web Worker by upstream Rust `nanoda_lib v0.4.33` (`/kernel.wasm`, `141.3 KB` Brotli-11)
-- `GET /lean-os.json` & `/riscv.wasm` — Byte-identical `lean-os` Stage-1/2/3 RV64GC ROMs executed + disassembled client-side in `#![no_std]` Rust Wasm (`25.9 KB` raw / `6.4 KB` Br-11)
-- `GET /soc.json`, `/soc.wasm` & `/soc-die.bin` — Verified PhysProof-SoC v0.2.0 RTL manifest (31 kernel theorems, 9/9 killed HW mutants, real Yosys Lattice ECP5 PPA & 8/8 `yosys equiv`, 18-edge `SiliconScopeLedger`, SKY130A 5,692 std cells), `#![no_std]` cycle-accurate 4-phase RTL twin (`16.6 KB` raw) driving the 240Hz Logic Analyzer & WebGPU `BLOCK`/`CHAIN` lenses (`PROOF`/`FIREWALL`/`LANDAUER`), and real SKY130 `PPLS` die geometry endpoint
-- `POST /` — Passive browser/viewport/GPU telemetry (`Workers Analytics Engine` + forever `TelemetryHub` DO + R2 archive), live trace & Colab build ingest (`X-PhysProof-Op: ingest`), day-1 backfill (`telemetry-backfill`), archive seal (`archive-flush`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event` -> `repository_dispatch`)
-- `PUT /` — Bearer-authenticated R2 publisher (`X-PhysProof-File`) with bare-metal `edge.wasm` (`2,391 B` raw / `1,163 B` Br-11) binary validation & CRC32 tagging
+- `GET /graph.bin` + `/graph.wasm` — GPU-aligned `PPLG` import dependency DAG + `#![no_std]` Rust Wasm analytics/layout/hit-test core driving WebGPU/WebGL2
+- `GET /log.wasm` & `/tips.wasm` — `#![no_std]` SIMD128 forever log/telemetry quantile engine and lazy educational tooltip catalog
+- `GET /chronicle.json` & `GET /history.json` — Compiler-verified Epistemic Chronicle (`ppl-chronicle-v1`: signed milestones, 4×5 `E × B` Verification Frontier Matrix, Vertical `L6 → L0` Full-Stack Proof Threads `PP-0027`/`PP-0028`/`PP-0029`, pre-merge adversarial audit catches) and auto-appended longitudinal Trust Debt Burn-Down / Physical Grounding time-series (`ppl-history-v1`)
+- `GET /tags.json`, `GET /env-manifest.json`, & `GET /dossier-<area>.json` (19 area shards) — Permanent `PP-XXXX` citations, `HeadlineScopeLedger` honest scope grades, `formalization.yaml` provenance, `references.bib` lookup, Tier-2 `#formalization_env_json` manifest, and Layer-2/3 per-area module dossiers
+- `GET /proofs.json` & `GET /proof-<key>.ndjson.gz` — 38 curated `lean4export v3.1.0` proof closures (11 PhysProof incl. Track 5A Symplectic + 3 PhysProofISA + 12 PhysProofOS + 11 PhysProofSoC RTL + 1 PhysProofSystem) verified client-side in a Web Worker by upstream Rust `nanoda_lib v0.4.33` (`/kernel.wasm`)
+- `GET /lean-os.json` & `/riscv.wasm` — Byte-identical `lean-os` Stage-1/2/3 RV64GC ROMs, QEMU UART verification outputs, and 18 security theorems executed + disassembled client-side in `#![no_std]` Rust Wasm
+- `GET /soc.json`, `/soc.wasm` & `/soc-die.bin` — Verified PhysProof-SoC v0.2.0 RTL manifest (31 kernel theorems, 9/9 killed HW mutants, Yosys Lattice ECP5 PPA & 8/8 `yosys equiv`, `SiliconScopeLedger`, SKY130A std cells), `#![no_std]` cycle-accurate 4-phase RTL twin, and SKY130 `PPLS` die geometry endpoint
+
+## Authenticated Write-Only Operations (Not Exposed via MCP or Public CORS)
+- `POST /` — Passive browser/viewport/GPU telemetry (`Workers Analytics Engine` + forever `TelemetryHub` DO + R2 archive), Bearer-authenticated live ingest (`X-PhysProof-Op: ingest|telemetry-backfill|archive-flush`), and HMAC-SHA256 GitHub push webhooks (`X-GitHub-Event`)
+- `PUT /` — Bearer-authenticated R2 publisher (`X-PhysProof-File`) with bare-metal `edge.wasm` binary validation & CRC32 tagging

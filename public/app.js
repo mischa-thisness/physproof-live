@@ -7642,6 +7642,17 @@ async function boot() {
     )
     .catch(() => {});
 
+  // Strictly post-paint zero-cost WebMCP registration ONLY for agentic browsers exposing modelContext
+  if ('modelContext' in navigator || 'modelContext' in document) {
+    runIdle(() => {
+      import(assetUrl('/webmcp.js'))
+        .then((mod) => {
+          if (typeof mod.registerWebMcpTools === 'function') mod.registerWebMcpTools();
+        })
+        .catch(() => {});
+    });
+  }
+
   // Strictly post-paint idle enrichment: PP-XXXX tags, scopes, BibTeX, nanoda_lib badges & /soc.json Silicon links
   runIdle(() => {
     Promise.allSettled([
