@@ -34,7 +34,7 @@ pub const KIND_BADGE: u8 = 21;
 pub const KIND_ACTION: u8 = 22;
 pub const KIND_SEC_HDR: u8 = 23;
 
-pub const ENTRY_COUNT: u32 = 426;
+pub const ENTRY_COUNT: u32 = 432;
 
 macro_rules! pack_pool {
     ($(($k:literal, $t:literal, $key:literal, $title:literal, $tag:literal, $body:literal)),* $(,)?) => {
@@ -47,8 +47,8 @@ pub const POOL: &[u8] = pack_pool![
       "Returns to the main PhysProof module index without reloading the page. Everything on this site\u{2014}index, proof graph, live streams, telemetry, RISC-V emulator, silicon lab, and in-browser verifier\u{2014}runs from a single URL."),
     ("\x01", "\x00", "repo-link", "PhysProof Source Repository", "GITHUB",
       "Opens the public Lean 4 + Mathlib source repository on GitHub where all formalized physics and computation theorems live. Every module row and proof dossier in this observatory links directly back to its exact source file there."),
-    ("\x01", "\x00", "head-sha", "Tracked Repository Commit", "GIT HEAD",
-      "Shows the exact Git commit hash of the PhysProof repository currently indexed by this observatory. Whenever a new commit lands on main, CI re-extracts the binary index and dependency graph so these numbers stay synchronized with source code."),
+    ("\x01", "\x01", "head-sha", "Tracked Repository Commit", "GIT HEAD \u{00B7} JOURNAL",
+      "Shows the exact Git commit hash of the PhysProof repository currently indexed by this observatory. Click this pill anytime to jump straight to the latest verified Milestone Card in the Epistemic Chronicle (#journal)."),
     ("\x01", "\x02", "toolchain", "Lean 4 Compiler Toolchain", "LEAN 4",
       "The pinned Lean 4 version used to typecheck every theorem in the corpus. Pinning the exact compiler release ensures that anyone running the build gets identical mathematical verification results with zero version drift."),
     ("\x01", "\x02", "mathlib-pin", "Mathlib Foundation Pin", "MATHLIB",
@@ -60,7 +60,7 @@ pub const POOL: &[u8] = pack_pool![
     ("\x01", "\x01", "stack-toggle", "8-Layer Full-Stack Architecture Map", "KEY 0",
       "Opens a compact vertical map of the entire PhysProof closed loop from semiconductor device physics (L0) and SKY130A silicon (L1) through RISC-V ISA, verified firmware/OS, Wasm kernels, and formalized physics (L6–L7). Click any layer to jump straight to its view."),
     ("\x01", "\x02", "verify-toggle", "In-Browser Lean 4 Kernel Verifier", "KEY V",
-      "Opens the independent proof checker so you never have to trust this website or CI logs. It downloads all 26 exported Physics, OS, and Silicon proof bundles and re-verifies every logical step on your own CPU using nanoda_lib compiled to WebAssembly."),
+      "Opens the independent proof checker so you never have to trust this website or CI logs. It downloads all 30 exported Physics, OS, and Silicon proof bundles and re-verifies every logical step on your own CPU using nanoda_lib compiled to WebAssembly."),
     ("\x01", "\x01", "tab-index", "Module Index Cockpit", "VIEW \u{00B7} 1",
       "Browse, filter, and sort every Lean 4 module in the corpus through a 240Hz virtualized table powered by inlined Rust SIMD128 WebAssembly. Click any row to open its full epistemic dossier with citations, scope grades, and upstream dependencies."),
     ("\x01", "\x01", "tab-graph", "WebGPU Proof Dependency Graph", "VIEW \u{00B7} 2 / G",
@@ -73,6 +73,18 @@ pub const POOL: &[u8] = pack_pool![
       "Runs eight formally verified lean-os 64-bit RISC-V firmware and Stage-3 microkernel ROMs directly in your browser using a bare-metal Rust WebAssembly CPU emulator. Step instruction-by-instruction, inspect PMP/Sv39 isolation, and test live attacks against the kernel."),
     ("\x01", "\x02", "tab-soc", "PhysProof-SoC Silicon Observatory", "VIEW \u{00B7} 6 / S",
       "Connects abstract Lean 4 theorems all the way down to cycle-accurate Verilog hardware, FPGA gate counts, and placed SKY130A silicon standard cells. Includes a live 9-track logic analyzer, adversarial hardware mutant kill-feed, and interactive die viewer."),
+    ("\x01", "\x05", "tab-journal", "Epistemic Chronicle & E\u{00D7}B Frontier", "VIEW \u{00B7} 7 / J",
+      "Explores the compiler-verified historical arc of the 3-repo PhysProof stack: interactive 4\u{00D7}5 E\u{00D7}B Verification Frontier Matrix with migration vectors, longitudinal health curves, vertical L6\u{2192}L0 proof threads, and transparent pre-merge audit catches."),
+    ("\x01", "\x02", "journal-eb-matrix", "4\u{00D7}5 E \u{00D7} B Verification Frontier Matrix", "GROUNDING MAP",
+      "Plots every Lean 4 module by empirical lab grounding (E0\u{2013}E3 vertical) against hardware/ISA bridge grounding (B0\u{2013}B3 horizontal). Click any cell to drill down into those exact modules in #index or isolate them in #graph; gold+emerald marks Dual B3+E3 crowns."),
+    ("\x01", "\x05", "graph-delta-btn", "Milestone DELTA Structural Overlay", "GRAPH LENS",
+      "Dims untouched modules to a 10% OLED wireframe so a milestone\u{2019}s exact impact pops in Cyan (new), Gold (B3 hardware), Emerald (E3 empirical), and Dual Gold+Emerald rings with Amber ghost arcs tracing root gates."),
+    ("\x01", "\x02", "journal-threads", "Vertical L6 \u{2192} L0 Full-Stack Proof Threads", "PHYSICS \u{2192} SILICON",
+      "Traces our three verified end-to-end pillars from L6 mathematical physics through kernel bridge theorems, RV64GC ISA contracts, and Verilog RTL down to placed SKY130A silicon cells, each with 1-click browser nanoda_lib kernel verification."),
+    ("\x01", "\x01", "journal-history", "Auto-Appended Epistemic Health Curves", "HISTORY.JSON",
+      "Longitudinal multi-series curves backed by R2 /history.json tracking Trust Debt burn-down (axioms, native_decide, unusedPhysicsHyp, 404 DOIs) alongside Physical & Empirical Grounding climbs across verified commits."),
+    ("\x01", "\x02", "stack-threads-jump", "Inspect Vertical L6 \u{2192} L0 Proof Threads", "JOURNAL",
+      "Jumps to the Epistemic Chronicle\u{2019}s side-by-side vertical proof thread cards (PP-0027 Landauer, PP-0028 SourceCoding ITS-Crypto, PP-0029 BusyBeaver RV64I Horizon) with direct module, RTL, and Wasm kernel verification buttons."),
     ("\x01", "\x01", "hud-cell-mods", "Indexed Lean 4 Modules", "STAT \u{00B7} CLICK TO RESET",
       "Total first-party PhysProof source files across all physics and math areas, plus external vendored dependency modules counted separately below. Click this card anytime to clear active filters and return to the full corpus view."),
     ("\x01", "\x02", "hud-cell-pure", "Local vs. Transitive Kernel Purity", "STAT \u{00B7} CLICK TO FILTER",

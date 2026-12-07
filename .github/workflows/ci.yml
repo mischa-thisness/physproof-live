@@ -117,9 +117,22 @@ jobs:
         run: |
           python scripts/check_lean_hygiene.py --physproof-dir _physproof_src
 
-      - name: Extract fresh PPL3 + PPLG v2 + tags.json + meta.json + dossier shards
+      - name: Fetch existing live /history.json for idempotent append
+        env:
+          SYNC_URL: ${{ vars.PHYSPROOF_SYNC_URL }}
         run: |
-          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json
+          mkdir -p _fresh
+          if [ -n "$SYNC_URL" ]; then
+            curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/history.json?nocache=1" -o _fresh/live-history.json || rm -f _fresh/live-history.json
+          fi
+
+      - name: Extract fresh PPL3 + PPLG v2 + tags.json + meta.json + dossier shards + chronicle + history
+        run: |
+          HIST_ARGS=""
+          if [ -s "_fresh/live-history.json" ]; then
+            HIST_ARGS="--existing-history _fresh/live-history.json"
+          fi
+          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json $HIST_ARGS
 
       - name: Verify 12-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
         run: |
@@ -144,6 +157,12 @@ jobs:
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: meta.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/meta.json "$SYNC_URL/"
             if [ -f "_fresh/env-manifest.json" ]; then
               curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: env-manifest.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/env-manifest.json "$SYNC_URL/"
+            fi
+            if [ -f "_fresh/chronicle.json" ]; then
+              curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: chronicle.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/chronicle.json "$SYNC_URL/"
+            fi
+            if [ -f "_fresh/history.json" ]; then
+              curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: history.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/history.json "$SYNC_URL/"
             fi
             for shard in _fresh/dossier-*.json; do
               [ -f "$shard" ] || continue

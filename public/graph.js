@@ -885,6 +885,7 @@ export async function mountGraphBlueprinter({
   proofMap,
   siliconMap,
   tagsDocPromise = null,
+  loadChronicle = null,
   onVerifyModule,
   onOpenSilicon,
   onOpenRiscv,
@@ -967,6 +968,11 @@ export async function mountGraphBlueprinter({
   const candidatesBtn = el('graph-candidates');
   const groupSelectEl = el('graph-group-select');
   const frontierBtn = el('graph-frontier');
+  const deltaBtn = el('graph-delta-btn');
+  const deltaBarEl = el('graph-delta-bar');
+  const deltaPillsEl = el('graph-delta-pills');
+  const deltaMetaEl = el('graph-delta-meta');
+  const deltaExitBtn = el('graph-delta-exit');
   let showCandidates = false;
   const hudDotEl = el('ghud-dot');
   const hudStreamEl = el('ghud-stream');
@@ -1699,10 +1705,15 @@ function isNoiseTraceEvent(ev) {
   );
 }
 
-  // Orthogonal geometric shape dimension (6 shapes), domain group filter & open-frontier isolate
+  // Orthogonal geometric shape dimension (6 shapes), domain group filter, open-frontier isolate & Milestone DELTA
   let activeShapeFilter = -1; // -1 = all, 0..5 = isolate shape
   let activeGroupFilter = ''; // '' = all, 'pillars' = PP-XXXX pillars, or String(areaId)
   let frontierOnly = false;
+  let customIsolateSet = null; // { label: string, ids: Set<number> } | null
+  let deltaChronicle = null;
+  let deltaMilestone = null;
+  const deltaRoleById = new Map(); // nodeId -> 'dual' | 'added' | 'b3' | 'e3' | 'fix' | 'gate'
+  let deltaGhostEdges = []; // Array<{ s: number, d: number, toGate: boolean }>
 
   function isFrontierNode(i) {
     const gFlags = nodeFlags[i];
@@ -1716,6 +1727,7 @@ function isNoiseTraceEvent(ev) {
   function matchesActiveFilters(i) {
     const hasQuery = Boolean(searchInput?.value?.trim());
     if (hasQuery && !searchMatchMask[i]) return false;
+    if (customIsolateSet && !customIsolateSet.ids.has(i)) return false;
     if (activeShapeFilter >= 0 && nodeShapes[i] !== activeShapeFilter) return false;
     if (frontierOnly && !isFrontierNode(i)) return false;
     if (activeGroupFilter) {
@@ -1729,8 +1741,14 @@ function isNoiseTraceEvent(ev) {
   }
 
   function refreshFlagBits() {
-    const anyFilter = Boolean(searchInput?.value?.trim()) || activeShapeFilter >= 0 || frontierOnly || Boolean(activeGroupFilter);
-    hasSearch = anyFilter;
+    const anyFilter =
+      Boolean(searchInput?.value?.trim()) ||
+      activeShapeFilter >= 0 ||
+      frontierOnly ||
+      Boolean(activeGroupFilter) ||
+      Boolean(customIsolateSet);
+    const inDeltaDim = Boolean(deltaMilestone) && !anyFilter;
+    hasSearch = anyFilter || inDeltaDim;
     let matchCount = 0;
     for (let i = 0; i < nodeCount; i++) {
       let bits = (nodeShapes[i] & 7) << 3;
@@ -1745,9 +1763,205 @@ function isNoiseTraceEvent(ev) {
       else if (siliconConeIds.has(i)) bits |= 128;
       stateF32[i * 4 + 2] = bits;
     }
-    if (searchCntEl) searchCntEl.textContent = anyFilter ? `${matchCount}` : '';
+    if (searchCntEl) {
+      if (customIsolateSet) searchCntEl.textContent = `${customIsolateSet.label}`;
+      else searchCntEl.textContent = anyFilter ? `${matchCount}` : '';
+    }
     stateDirty = true;
     return matchCount;
+  }
+
+  function frameNodeIdSet(idSet) {
+    if (!idSet || idSet.size === 0) return;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    let cnt = 0;
+    const src = targetPos || curPos;
+    for (const i of idSet) {
+      if (i < 0 || i >= nodeCount) continue;
+      const x = src[i * 2];
+      const y = src[i * 2 + 1];
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+      cnt++;
+    }
+    if (cnt === 0) return;
+    const cx = (minX + maxX) * 0.5;
+    const cy = (minY + maxY) * 0.5;
+    const spanX = Math.max(0.24, maxX - minX);
+    const spanY = Math.max(0.24, maxY - minY);
+    const rect = canvas.getBoundingClientRect();
+    const aspect = Math.max(0.4, (rect.width || 1000) / Math.max(1, rect.height || 700));
+    const zx = (1.45 * aspect) / spanX;
+    const zy = 1.35 / spanY;
+    const z = Math.max(0.75, Math.min(3.6, Math.min(zx, zy)));
+    camTarget = { panX: -cx, panY: -cy + 0.04 / z, zoom: z };
+  }
+
+  const GATE_TARGETS = [
+    'PhysProof.Omnibus',
+    'PhysProof.Meta.HeadlineScopeLedger',
+    'PhysProof.Meta.TagRegistry',
+    'PhysProof.Meta.RootGates',
+  ];
+
+  function rebuildDeltaConstellation() {
+    deltaRoleById.clear();
+    deltaGhostEdges = [];
+    if (!deltaMilestone) return;
+
+    const tm = deltaMilestone.touched_modules || {};
+    const addRole = (list, role) => {
+      for (const p of list || []) {
+        const id = resolveModuleId(p);
+        if (id >= 0 && !deltaRoleById.has(id)) deltaRoleById.set(id, role);
+      }
+    };
+    // Highest visual priority first: Dual B3+E3 > New > B3 > E3 > Fix > Root Gates
+    addRole(tm.dual_b3_e3, 'dual');
+    addRole(tm.added, 'added');
+    addRole(tm.b3_promoted, 'b3');
+    addRole(tm.e3_promoted, 'e3');
+    addRole(tm.refactored_or_repaired, 'fix');
+    addRole(tm.root_gates, 'gate');
+
+    // Resolve gate target IDs so we trace dependency cone into Omnibus/HeadlineScopeLedger/TagRegistry/RootGates
+    const gateIds = new Set();
+    for (const gp of GATE_TARGETS) {
+      const gid = resolveModuleId(gp);
+      if (gid >= 0) {
+        gateIds.add(gid);
+        if (!deltaRoleById.has(gid)) deltaRoleById.set(gid, 'gate');
+      }
+    }
+
+    // Collect direct edges between touched modules + 1-2 hop amber ghost arcs into root gates
+    const seenEdge = new Set();
+    const pushGhost = (s, d, toGate) => {
+      if (s === d) return;
+      const k = s * 65536 + d;
+      if (seenEdge.has(k)) return;
+      seenEdge.add(k);
+      deltaGhostEdges.push({ s, d, toGate });
+    };
+
+    const touchedIds = Array.from(deltaRoleById.keys());
+    const touchedCore = touchedIds.filter((id) => deltaRoleById.get(id) !== 'gate');
+    // Reverse adjacency: inAdj[dst] are modules `src` that import `dst` (downstream toward Omnibus/RootGates)
+    for (const id of touchedIds) {
+      for (const dn of inAdj[id] || []) {
+        if (deltaRoleById.has(dn)) {
+          pushGhost(dn, id, gateIds.has(dn));
+        }
+      }
+    }
+    // Trace shortest downstream path (up to 3 hops) from each core touched module into any RootGate/Omnibus
+    for (const startId of touchedCore) {
+      const prev = new Map([[startId, -1]]);
+      const q = [startId];
+      let foundGate = -1;
+      let depth = 0;
+      while (q.length && depth < 3 && foundGate < 0) {
+        const levelLen = q.length;
+        for (let k = 0; k < levelLen; k++) {
+          const cur = q.shift();
+          for (const dn of inAdj[cur] || []) {
+            if (prev.has(dn)) continue;
+            prev.set(dn, cur);
+            if (gateIds.has(dn)) {
+              foundGate = dn;
+              break;
+            }
+            q.push(dn);
+          }
+          if (foundGate >= 0) break;
+        }
+        depth++;
+      }
+      if (foundGate >= 0) {
+        let cur = foundGate;
+        while (cur >= 0) {
+          const p = prev.get(cur);
+          if (p >= 0) pushGhost(cur, p, true);
+          cur = p;
+        }
+      }
+    }
+  }
+
+  function renderDeltaScrubber() {
+    if (!deltaBarEl || !deltaPillsEl) return;
+    const active = Boolean(deltaMilestone);
+    deltaBarEl.hidden = !active;
+    if (deltaBtn) {
+      deltaBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      deltaBtn.classList.toggle('active', active);
+    }
+    if (!active || !deltaChronicle?.milestones) return;
+
+    // Chronological left-to-right scrubber: Wave 1/2 -> Metadata v2 -> Phase 1.5 -> Phase 2 -> Phase 3 -> Phase 4
+    const chrono = deltaChronicle.milestones.slice().reverse();
+    const frag = document.createDocumentFragment();
+    for (const m of chrono) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = m.id === deltaMilestone.id ? 'fbtn active' : 'fbtn';
+      b.textContent = m.short_label;
+      b.title = `${m.short_label}: ${m.title}`;
+      b.addEventListener('click', () => applyDeltaMilestone(m.id, true));
+      frag.appendChild(b);
+    }
+    deltaPillsEl.replaceChildren(frag);
+    if (deltaMetaEl) {
+      deltaMetaEl.textContent = `${deltaMilestone.short_label} · ${deltaRoleById.size} nodes · ${deltaGhostEdges.length} ghost arcs → RootGates`;
+    }
+  }
+
+  function applyDeltaMilestone(msId, frameConstellation = true) {
+    const list = deltaChronicle?.milestones || [];
+    if (!list.length) return;
+    const target = list.find((m) => m.id === msId) || list[0];
+    customIsolateSet = null;
+    deltaMilestone = target;
+    rebuildDeltaConstellation();
+    renderDeltaScrubber();
+    refreshFlagBits();
+    if (frameConstellation && deltaRoleById.size > 0) {
+      frameNodeIdSet(new Set(deltaRoleById.keys()));
+    }
+    lastOverlayTs = 0;
+  }
+
+  function clearDeltaMode() {
+    if (!deltaMilestone && !customIsolateSet) return;
+    deltaMilestone = null;
+    customIsolateSet = null;
+    deltaRoleById.clear();
+    deltaGhostEdges = [];
+    renderDeltaScrubber();
+    refreshFlagBits();
+    lastOverlayTs = 0;
+  }
+
+  async function ensureDeltaChronicle(providedDoc = null) {
+    if (providedDoc?.milestones) {
+      deltaChronicle = providedDoc;
+      return deltaChronicle;
+    }
+    if (deltaChronicle?.milestones) return deltaChronicle;
+    try {
+      const doc = loadChronicle
+        ? await loadChronicle()
+        : await fetch('/chronicle.json')
+            .then((r) => (r.ok ? r : fetch('/data/chronicle.json')))
+            .then((r) => (r.ok ? r.json() : null));
+      if (doc?.milestones) deltaChronicle = doc;
+    } catch (_) {}
+    return deltaChronicle;
   }
 
   function frameMatchingNodes() {
@@ -3025,6 +3239,21 @@ function isNoiseTraceEvent(ev) {
       lastOverlayTs = 0;
     });
   }
+  if (deltaBtn) {
+    deltaBtn.addEventListener('click', async () => {
+      if (deltaMilestone) {
+        clearDeltaMode();
+        return;
+      }
+      const doc = await ensureDeltaChronicle();
+      if (doc?.milestones?.length) {
+        applyDeltaMilestone(doc.milestones[0].id, true);
+      }
+    });
+  }
+  if (deltaExitBtn) {
+    deltaExitBtn.addEventListener('click', () => clearDeltaMode());
+  }
   if (searchInput) {
     searchInput.addEventListener('input', () => runGraphSearch(false));
     searchInput.addEventListener('keydown', (e) => {
@@ -3421,10 +3650,14 @@ function isNoiseTraceEvent(ev) {
         const y1 = curPos[s * 2 + 1];
         const sc = stateF32[s * 4];
         const dc = stateF32[d * 4];
-        let stroke = isLayers
-          ? (Math.abs(y1 - y0) > 0.22 ? 'rgba(48, 66, 92, 0.08)' : 'rgba(48, 66, 92, 0.16)')
-          : isScale ? 'rgba(48, 66, 92, 0.11)' : 'rgba(48, 66, 92, 0.22)';
-        if (ek === EDGE_KIND_EMPIRICAL_VALIDATES) {
+        let stroke = deltaMilestone
+          ? 'rgba(48, 66, 92, 0.06)'
+          : isLayers
+            ? (Math.abs(y1 - y0) > 0.22 ? 'rgba(48, 66, 92, 0.08)' : 'rgba(48, 66, 92, 0.16)')
+            : isScale ? 'rgba(48, 66, 92, 0.11)' : 'rgba(48, 66, 92, 0.22)';
+        if (deltaMilestone) {
+          // Keep background wireframe uniformly dimmed (~6%) while DELTA ghost arcs shine on top
+        } else if (ek === EDGE_KIND_EMPIRICAL_VALIDATES) {
           stroke = 'rgba(16, 210, 142, 0.92)';
         } else if (ek === EDGE_KIND_BRIDGE_VERIFIED) {
           stroke = 'rgba(250, 204, 21, 0.92)';
@@ -3607,7 +3840,8 @@ function isNoiseTraceEvent(ev) {
         }
 
         const isMatched = (stateF32[i * 4 + 2] & 2) !== 0;
-        if (hasSearch) alpha = isMatched ? 1 : 0.14;
+        if (deltaMilestone) alpha = 0.1;
+        else if (hasSearch) alpha = isMatched ? 1 : 0.14;
         if (selectedId >= 0) alpha = i === selectedId ? 1 : cone > 0 ? 0.96 : hasSearch ? alpha : 0.13;
         const sh = nodeShapes[i];
         const rad = Math.max(2.1, nodeRadii[i] * rMult * (sh === SHAPE_CIRCLE ? 1 : 1.12) * Math.min(2.2, Math.max(0.76, Math.sqrt(zoom))) * dpr * 0.62);
@@ -3650,6 +3884,10 @@ function isNoiseTraceEvent(ev) {
         }
       }
       o2d.globalAlpha = 1;
+    } else if (deltaMilestone) {
+      // Subtle OLED veil over WebGPU's 14% dimmed background nodes so untouched ~1,650 nodes sit at ~10% wireframe
+      o2d.fillStyle = 'rgba(0, 0, 0, 0.32)';
+      o2d.fillRect(0, 0, w, h);
     }
 
     // 2. Backdrop Structural Guides & Domain Headers (always legible, non-intrusive)
@@ -3971,8 +4209,8 @@ function isNoiseTraceEvent(ev) {
         }
       }
     }
-    // 4b. Verified E3 Emerald Edges, Verified B3 Solid Gold Anchors & Opt-In Candidate Arcs (B1-B2 Cyan/Amber, E2 Magenta)
-    if (hasPplgV2) {
+    // 4b. Verified E3 Emerald Edges, Verified B3 Solid Gold Anchors & Opt-In Candidate Arcs (suppressed in DELTA mode)
+    if (hasPplgV2 && !deltaMilestone) {
       o2d.save();
       // Solid Emerald E3 witness arcs (always visible on EMPIRICAL lens or when endpoint selected/unfiltered)
       if (e3EdgeIds.length && (lensMode === LENS_EMPIRICAL || lensMode === LENS_STATUS || selectedId >= 0)) {
@@ -4115,92 +4353,110 @@ function isNoiseTraceEvent(ev) {
       const tagPrefix = mTags?.length ? `[${mTags[0].id}] ` : '';
       tryLabel(focusId, `${tagPrefix}${rows[focusId].path}`, '#38bdf8', '#ffffff', true);
     }
-    // 4b. Verified E3 Emerald Edges, Verified B3 Solid Gold Anchors & Opt-In Candidate Arcs (B1-B2 Cyan/Amber, E2 Magenta)
-    if (hasPplgV2) {
+    // 4b. Milestone DELTA Overlay Constellation (or Verified E3/B3 + Opt-In Candidates)
+    if (deltaMilestone && deltaRoleById.size > 0) {
       o2d.save();
-      // Solid Emerald E3 witness arcs (always visible on EMPIRICAL lens or when endpoint selected/unfiltered)
-      if (e3EdgeIds.length && (lensMode === LENS_EMPIRICAL || lensMode === LENS_STATUS || selectedId >= 0)) {
-        o2d.strokeStyle = 'rgba(16, 224, 143, 0.88)';
-        o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.2 : 1.5) * dpr;
-        o2d.setLineDash([]);
+      // Subtle Amber ghost arcs tracing touched modules -> Omnibus / HeadlineScopeLedger / TagRegistry / RootGates
+      if (deltaGhostEdges.length) {
+        o2d.strokeStyle = 'rgba(251, 191, 36, 0.44)';
+        o2d.lineWidth = 1.45 * dpr;
+        o2d.setLineDash([4.5 * dpr, 4 * dpr]);
         o2d.beginPath();
-        for (const ei of e3EdgeIds) {
-          const s = edgesU32[ei * 2];
-          const d = edgesU32[ei * 2 + 1];
-          if (selectedId >= 0 && s !== selectedId && d !== selectedId) continue;
-          const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
-          const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
-          const [cx, cy] = toPx((curPos[d * 2] + curPos[s * 2]) * 0.36, (curPos[d * 2 + 1] + curPos[s * 2 + 1]) * 0.36);
-          o2d.moveTo(x0, y0);
-          o2d.quadraticCurveTo(cx, cy, x1, y1);
+        for (const ge of deltaGhostEdges) {
+          const x0 = curPos[ge.d * 2];
+          const y0 = curPos[ge.d * 2 + 1];
+          const x1 = curPos[ge.s * 2];
+          const y1 = curPos[ge.s * 2 + 1];
+          const [p0x, p0y] = toPx(x0, y0);
+          const [p1x, p1y] = toPx(x1, y1);
+          const [cx, cy] = toPx((x0 + x1) * 0.42, (y0 + y1) * 0.42);
+          o2d.moveTo(p0x, p0y);
+          o2d.quadraticCurveTo(cx, cy, p1x, p1y);
         }
         o2d.stroke();
-      }
-      // Solid Gold B3 verified hardware anchors (strictly B3!)
-      if (b3VerifiedIds.size) {
-        o2d.strokeStyle = '#facc15';
-        o2d.lineWidth = (lensMode === LENS_SILICON ? 2.2 : 1.6) * dpr;
         o2d.setLineDash([]);
-        for (const bid of b3VerifiedIds) {
-          const [px, py] = toPx(curPos[bid * 2], curPos[bid * 2 + 1]);
-          if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
-          traceNodeShape2d(o2d, px, py, 10.6 * dpr, SHAPE_HEX);
-          o2d.stroke();
+      }
+
+      const ROLE_STYLES = {
+        dual: { fill: '#10e08f', ring: '#facc15', text: '#fde68a', tag: 'B3+E3', rad: 10.5 },
+        added: { fill: '#22d3ee', ring: '#67e8f9', text: '#cffafe', tag: '+NEW', rad: 8.2 },
+        b3: { fill: '#facc15', ring: '#fde047', text: '#fef08a', tag: 'B3', rad: 8.8 },
+        e3: { fill: '#10e08f', ring: '#34d399', text: '#a7f3d0', tag: 'E3', rad: 8.4 },
+        fix: { fill: '#c084fc', ring: '#d8b4fe', text: '#f3e8ff', tag: 'FIX', rad: 7.4 },
+        gate: { fill: '#fbbf24', ring: 'rgba(251,191,36,0.75)', text: '#fde68a', tag: 'GATE', rad: 7.6 },
+      };
+
+      const roleOrder = ['gate', 'fix', 'e3', 'b3', 'added', 'dual'];
+      const idsByRole = new Map(roleOrder.map((r) => [r, []]));
+      for (const [id, role] of deltaRoleById.entries()) {
+        (idsByRole.get(role) || idsByRole.get('fix')).push(id);
+      }
+
+      for (const role of roleOrder) {
+        const st = ROLE_STYLES[role];
+        for (const id of idsByRole.get(role)) {
+          const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
+          if (px < -24 || px > w + 24 || py < -24 || py > h + 24) continue;
+          const rPx = st.rad * dpr;
+          if (role === 'dual') {
+            // Dual Gold+Emerald Crown: luminous halo + Gold outer hex + Emerald inner core
+            o2d.fillStyle = 'rgba(250, 204, 21, 0.22)';
+            o2d.beginPath();
+            o2d.arc(px, py, rPx * 1.65, 0, Math.PI * 2);
+            o2d.fill();
+            o2d.strokeStyle = '#facc15';
+            o2d.lineWidth = 2.6 * dpr;
+            traceNodeShape2d(o2d, px, py, rPx * 1.18, SHAPE_HEX);
+            o2d.stroke();
+            o2d.fillStyle = '#10e08f';
+            o2d.beginPath();
+            o2d.arc(px, py, rPx * 0.68, 0, Math.PI * 2);
+            o2d.fill();
+          } else {
+            o2d.fillStyle = st.fill;
+            o2d.globalAlpha = role === 'gate' ? 0.85 : 0.98;
+            traceNodeShape2d(o2d, px, py, rPx * 0.86, role === 'b3' ? SHAPE_HEX : SHAPE_CIRCLE);
+            o2d.fill();
+            o2d.globalAlpha = 1;
+            o2d.strokeStyle = st.ring;
+            o2d.lineWidth = 1.6 * dpr;
+            o2d.beginPath();
+            o2d.arc(px, py, rPx * 1.12, 0, Math.PI * 2);
+            o2d.stroke();
+          }
         }
       }
-      // Opt-in SHOW CANDIDATES: dashed Magenta E2 closure arcs + dashed Cyan/Amber B1-B2 candidate bridge arcs
-      if (showCandidates) {
-        if (e2CandEdgeIds.length) {
-          o2d.strokeStyle = 'rgba(232, 84, 240, 0.85)';
-          o2d.lineWidth = 1.6 * dpr;
-          o2d.setLineDash([5 * dpr, 4 * dpr]);
-          o2d.beginPath();
-          for (const ei of e2CandEdgeIds) {
-            const s = edgesU32[ei * 2];
-            const d = edgesU32[ei * 2 + 1];
-            const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
-            const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
-            const mx = (x0 + x1) * 0.5 + (y0 - y1) * 0.14;
-            const my = (y0 + y1) * 0.5 + (x1 - x0) * 0.14;
-            o2d.moveTo(x0, y0);
-            o2d.quadraticCurveTo(mx, my, x1, y1);
-          }
-          o2d.stroke();
-        }
-        if (bCandidateIds.size) {
-          o2d.setLineDash([4 * dpr, 4 * dpr]);
-          o2d.lineWidth = 1.5 * dpr;
-          for (const cid of bCandidateIds) {
-            const bt = nodeBridgeTier[cid];
-            const wx = curPos[cid * 2];
-            const wy = curPos[cid * 2 + 1];
-            const [px, py] = toPx(wx, wy);
-            const ang = Math.atan2(wy, wx);
-            const [ox, oy] = toPx(1.06 * Math.cos(ang), 1.06 * Math.sin(ang));
-            o2d.strokeStyle = bt >= 2 ? 'rgba(34, 211, 238, 0.82)' : 'rgba(251, 191, 36, 0.82)';
-            o2d.beginPath();
-            o2d.moveTo(px, py);
-            o2d.lineTo(ox, oy);
-            o2d.stroke();
-            o2d.setLineDash([]);
-            o2d.beginPath();
-            o2d.arc(ox, oy, 4.2 * dpr, 0, Math.PI * 2);
-            o2d.stroke();
-            o2d.setLineDash([4 * dpr, 4 * dpr]);
-          }
-        }
-      }
-      o2d.setLineDash([]);
       o2d.restore();
+
+      // Priority DELTA labels (Dual -> New -> B3 -> E3 -> Fix -> Gates)
+      o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      for (const role of ['dual', 'added', 'b3', 'e3', 'fix', 'gate']) {
+        const st = ROLE_STYLES[role];
+        for (const id of idsByRole.get(role)) {
+          if (id === focusId) continue;
+          const leaf = (rows[id]?.path || '').split('.').slice(-1)[0] || '';
+          tryLabel(id, `[${st.tag}] ${leaf}`, st.ring, st.text, role === 'dual');
+        }
+      }
     }
-    if (hasSearch) {
+    if (customIsolateSet && customIsolateSet.ids.size > 0 && !deltaMilestone) {
+      o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      let shown = 0;
+      for (const cid of customIsolateSet.ids) {
+        if (cid === focusId) continue;
+        if (tryLabel(cid, shortModName(rows[cid]?.path || ''), '#facc15', '#fde68a', false)) {
+          if (++shown >= 16) break;
+        }
+      }
+    }
+    if (hasSearch && !deltaMilestone) {
       for (const mid of searchMatches.slice(0, 12)) {
         if (mid === focusId) continue;
         tryLabel(mid, shortModName(rows[mid].path), 'rgba(255,255,255,0.65)', '#ffffff', false);
       }
     }
     // Priority 1.5: Always label PhysProof-SoC Silicon RTL modules when SILICON lens is active
-    if (lensMode === LENS_SILICON && siliconDirectIds.size > 0) {
+    if (!deltaMilestone && lensMode === LENS_SILICON && siliconDirectIds.size > 0) {
       o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
       for (const sid of siliconDirectIds) {
         if (sid === focusId) continue;
@@ -4211,7 +4467,7 @@ function isNoiseTraceEvent(ev) {
       }
     }
     // Priority 2: Meso zoom (>= 1.22, or always in PILLARS layout) -> PP-XXXX pillars, top debt culprits, major hubs
-    if (zoom >= 1.22 || layoutMode === LAYOUT_PILLARS) {
+    if (!deltaMilestone && (zoom >= 1.22 || layoutMode === LAYOUT_PILLARS)) {
       o2d.font = `${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
       for (const id of mesoLabelIds) {
         if (id === focusId) continue;
@@ -4225,7 +4481,7 @@ function isNoiseTraceEvent(ev) {
       }
     }
     // Priority 3: Micro zoom (>= 2.55) -> visible individual modules
-    if (zoom >= 2.55) {
+    if (!deltaMilestone && zoom >= 2.55) {
       o2d.font = `${Math.round(9 * dpr)}px ui-monospace, monospace`;
       for (let i = 0; i < nodeCount && i < rows.length && placed.length < 44; i++) {
         if (i === focusId) continue;
@@ -4456,7 +4712,7 @@ function isNoiseTraceEvent(ev) {
     }
 
     // Only redraw Canvas2D label/HUD overlay when WebGPU is absent or visual state actually changed (0Hz idle overlay cost!)
-    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${sizeMode}|${showCandidates ? 1 : 0}|${activeShapeFilter}|${w}x${h}`;
+    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${sizeMode}|${showCandidates ? 1 : 0}|${activeShapeFilter}|${deltaMilestone?.id || ''}|${customIsolateSet?.label || ''}|${w}x${h}`;
     const hasAnimOverlay = traceArcs.length > 0 || burstRings.length > 0 || activeCalloutEvent !== null;
     const overlayDirty = !gpuCtx || layoutMoving || dragging || camTarget !== null || camKey !== lastCamKey;
     if (overlayDirty || (hasAnimOverlay && ts - lastOverlayTs >= 33)) {
@@ -4690,6 +4946,31 @@ function isNoiseTraceEvent(ev) {
     setLens,
     setSizeMetric,
     setFollow,
+    async setDeltaMilestone(msId, chronicleDoc = null) {
+      const doc = await ensureDeltaChronicle(chronicleDoc);
+      if (doc?.milestones?.length) {
+        applyDeltaMilestone(msId, true);
+        return true;
+      }
+      return false;
+    },
+    clearDeltaMode,
+    isolateModuleSet(paths, label = 'E×B Cell') {
+      deltaMilestone = null;
+      deltaRoleById.clear();
+      deltaGhostEdges = [];
+      renderDeltaScrubber();
+      const ids = new Set();
+      for (const p of paths || []) {
+        const id = resolveModuleId(p);
+        if (id >= 0) ids.add(id);
+      }
+      customIsolateSet = ids.size > 0 ? { label: String(label), ids } : null;
+      refreshFlagBits();
+      if (ids.size > 0) frameNodeIdSet(ids);
+      lastOverlayTs = 0;
+      return ids.size;
+    },
     setRelax(enabled) {
       relaxEnabled = Boolean(enabled);
     },
@@ -4710,6 +4991,11 @@ function isNoiseTraceEvent(ev) {
       activeShapeFilter = -1;
       activeGroupFilter = '';
       frontierOnly = false;
+      customIsolateSet = null;
+      deltaMilestone = null;
+      deltaRoleById.clear();
+      deltaGhostEdges = [];
+      renderDeltaScrubber();
       if (groupSelectEl) groupSelectEl.value = '';
       if (frontierBtn) {
         frontierBtn.setAttribute('aria-pressed', 'false');

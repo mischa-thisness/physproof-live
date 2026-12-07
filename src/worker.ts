@@ -16,6 +16,8 @@
  * - GET /graph.bin            -> R2 live PPLG GPU-aligned dependency DAG binary
  * - GET /tags.json            -> R2 permanent PP-XXXX tags, HeadlineScopeLedger grades, formalization.yaml & references.bib
  * - GET /env-manifest.json    -> R2 Tier-2 compiler-generated #formalization_env_json v1/v2 snapshot (optional)
+ * - GET /chronicle.json       -> R2 lazy Epistemic Chronicle (milestones, 4x5 E×B matrix, audit catches, L6->L0 threads)
+ * - GET /history.json         -> R2 lazy auto-appended longitudinal epistemic history curves
  * - GET /dossier-<area>.json  -> R2 lazy per-area Layer-2 + Layer-3 module dossier shard (zero cold-boot bytes)
  * - GET /proofs.json          -> R2 manifest of lean4export v3.1.0 proof closures for nanoda_lib kernel.wasm
  * - GET /proof-<k>.ndjson.gz  -> R2 gzipped lean4export v3.1.0 proof closure blob
@@ -40,8 +42,8 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.13.12';
-const ROOT_CACHE_PATH = '/__edge_root_v21';
+const ASSET_REV = '0.13.13';
+const ROOT_CACHE_PATH = '/__edge_root_v22';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -430,7 +432,10 @@ function ssrInjectHeaderMetrics(html: string, metaRaw: unknown, colo: string, pr
     .replace('href="/app.css"', `href="/app.css?v=${ASSET_REV}"`)
     .replace('href="/app.js"', `href="/app.js?v=${ASSET_REV}"`)
     .replace('src="/app.js"', `src="/app.js?v=${ASSET_REV}"`)
-    .replace('id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">…<', `id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">${sha}<`)
+    .replace(
+      'id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…<',
+      `id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">${sha}<`
+    )
     .replace('id="toolchain" class="pill pill-muted hide-md">lean4<', `id="toolchain" class="pill pill-muted hide-md">${tc}<`)
     .replace('id="mathlib-pin" class="pill pill-muted hide-md">mathlib<', `id="mathlib-pin" class="pill pill-muted hide-md">${ml}<`)
     .replace('id="edge-pill" class="pill pill-muted hide-md">edge<', `id="edge-pill" class="pill pill-muted hide-md">${edgeLbl}<`)
@@ -949,6 +954,90 @@ async function handleEnvManifest(
     if (assetRes.status !== 404) return assetRes;
     return jsonResponse({ error: 'env_manifest_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
   });
+}
+
+async function handleChronicleManifest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypass = url.searchParams.has('nocache');
+  return withEdgeCache(
+    `${url.origin}/chronicle.json`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('head/chronicle.json');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/chronicle.json', request.url)));
+      if (assetRes.status !== 404) {
+        const headers = new Headers(assetRes.headers);
+        headers.set('Content-Type', 'application/json; charset=utf-8');
+        headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+        headers.set('X-Corpus-Source', 'assets');
+        for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+        return new Response(assetRes.body, { status: assetRes.status, headers });
+      }
+      return jsonResponse({ error: 'chronicle_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
+    },
+    bypass
+  );
+}
+
+async function handleHistoryManifest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypass = url.searchParams.has('nocache');
+  return withEdgeCache(
+    `${url.origin}/history.json`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('head/history.json');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/history.json', request.url)));
+      if (assetRes.status !== 404) {
+        const headers = new Headers(assetRes.headers);
+        headers.set('Content-Type', 'application/json; charset=utf-8');
+        headers.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+        headers.set('X-Corpus-Source', 'assets');
+        for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+        return new Response(assetRes.body, { status: assetRes.status, headers });
+      }
+      return jsonResponse({ error: 'history_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
+    },
+    bypass
+  );
 }
 
 async function handleDossierShard(
@@ -1761,6 +1850,48 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'env-manifest.json', bytes: text.length, crc32: crc });
   }
 
+  if (target === 'chronicle.json') {
+    const text = await request.text();
+    const parsed = JSON.parse(text) as { schema?: string; milestones?: unknown[] };
+    if (parsed.schema !== 'ppl-chronicle-v1' || !Array.isArray(parsed.milestones)) {
+      return jsonResponse({ error: 'invalid_chronicle_schema' }, 400);
+    }
+    const crc = crc32HexWasm(text);
+    await env.CORPUS_R2.put('head/chronicle.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { crc32: crc },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/chronicle.json']));
+    return jsonResponse({
+      ok: true,
+      file: 'chronicle.json',
+      milestones: parsed.milestones.length,
+      bytes: text.length,
+      crc32: crc,
+    });
+  }
+
+  if (target === 'history.json') {
+    const text = await request.text();
+    const parsed = JSON.parse(text) as { schema?: string; points?: unknown[] };
+    if (parsed.schema !== 'ppl-history-v1' || !Array.isArray(parsed.points)) {
+      return jsonResponse({ error: 'invalid_history_schema' }, 400);
+    }
+    const crc = crc32HexWasm(text);
+    await env.CORPUS_R2.put('head/history.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { crc32: crc },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/history.json']));
+    return jsonResponse({
+      ok: true,
+      file: 'history.json',
+      points: parsed.points.length,
+      bytes: text.length,
+      crc32: crc,
+    });
+  }
+
   if (target && /^dossiers\/[a-zA-Z0-9_-]{1,64}\.json$/.test(target)) {
     const text = await request.text();
     const parsed = JSON.parse(text) as { schema?: string; area_slug?: string; modules?: Record<string, unknown> };
@@ -1819,6 +1950,14 @@ export default {
 
     if (pathname === '/env-manifest.json') {
       return handleEnvManifest(request, env, ctx);
+    }
+
+    if (pathname === '/chronicle.json') {
+      return handleChronicleManifest(request, env, ctx);
+    }
+
+    if (pathname === '/history.json') {
+      return handleHistoryManifest(request, env, ctx);
     }
 
     if (pathname === '/proofs.json') {

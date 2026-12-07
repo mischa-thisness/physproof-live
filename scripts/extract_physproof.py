@@ -1094,6 +1094,8 @@ def main() -> None:
     parser.add_argument("--build-profile", help="Optional path to Engine 2B build-profile.json")
     parser.add_argument("--dossiers-dir", help="Optional path to Layer-3 dossiers/ directory")
     parser.add_argument("--citation-lock", help="Optional path to citation_lock.json")
+    parser.add_argument("--chronicle-src", help="Optional path to chronicle/milestones.json")
+    parser.add_argument("--existing-history", help="Optional existing live history.json to preserve and append to")
     parser.add_argument("--print-funnels", action="store_true", help="Print Step 2 Dual Zero-Token Discovery Funnels (A + B)")
     parser.add_argument("--write-funnels", help="Optional path to write discovery funnels JSON")
     args = parser.parse_args()
@@ -1612,6 +1614,48 @@ def main() -> None:
     with (out_dir / "meta.json").open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(meta, separators=(",", ":"), ensure_ascii=False))
 
+    # Compile Epistemic Chronicle (`chronicle.json`) & Longitudinal History (`history.json`)
+    repo_root = Path(__file__).resolve().parent.parent
+    chron_src = Path(args.chronicle_src).resolve() if args.chronicle_src else (repo_root / "chronicle" / "milestones.json")
+    chron_res: dict[str, Any] | None = None
+    if chron_src.is_file():
+        import chronicle_build as _cb
+
+        def _load_first_json(*cands: Path | None) -> dict[str, Any]:
+            for c in cands:
+                if c and c.is_file():
+                    return json.loads(c.read_text(encoding="utf-8"))
+            return {}
+
+        default_data_dir = repo_root / "public" / "data"
+        env_doc_c = _load_first_json(out_dir / "env-manifest.json", default_data_dir / "env-manifest.json")
+        soc_doc_c = _load_first_json(out_dir / "soc.json", default_data_dir / "soc.json")
+        proofs_doc_c = _load_first_json(out_dir / "proofs.json", default_data_dir / "proofs.json")
+        lock_doc_c = _load_first_json(
+            Path(args.citation_lock).resolve() if args.citation_lock else None,
+            repo / "citation_lock.json",
+            out_dir / "citation-lock.json",
+            default_data_dir / "citation-lock.json",
+        )
+        ddir_c = Path(args.dossiers_dir).resolve() if args.dossiers_dir else (repo_root / "dossiers")
+        exist_hist = Path(args.existing_history).resolve() if args.existing_history else None
+        chron_res = _cb.build_chronicle_and_history(
+            chronicle_src_path=chron_src,
+            out_dir=out_dir,
+            head_sha=head_sha,
+            head_ts=head_ts,
+            toolchain=toolchain,
+            env_doc=env_doc_c,
+            soc_doc=soc_doc_c,
+            tags_doc=tags_payload,
+            proofs_doc=proofs_doc_c,
+            lock_doc=lock_doc_c,
+            meta_doc=meta,
+            dossiers_dir=ddir_c,
+            existing_history_path=exist_hist,
+            system_sha=str(soc_doc_c.get("head_sha") or "") or None,
+        )
+
     if args.write_unicode_list:
         u_path = Path(args.write_unicode_list)
         u_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1643,7 +1687,14 @@ def main() -> None:
         f"tags.json ({len(tags_json):,} B, {tags_payload['count']} PP-XXXX tags, {len(scopes_list)} scopes, "
         f"{len(bib_map)} bib, {perm_gap_mod_count} perm_gaps via {perm_sorry_source}), "
         f"dossiers ({mv2_res['shard_count']} shards, {mv2_res['deep_dossier_count']} deep, "
-        f"{mv2_res['e3_verified_count']} E3, {mv2_res['b3_verified_count']} B3) in {dt:.2f}s"
+        f"{mv2_res['e3_verified_count']} E3, {mv2_res['b3_verified_count']} B3)"
+        + (
+            f", chronicle ({chron_res['chronicle_bytes']:,} B, {chron_res['milestone_count']} milestones, "
+            f"{chron_res['dual_b3_e3_count']} dual B3+E3), history ({chron_res['history_bytes']:,} B, {chron_res['history_points']} pts)"
+            if chron_res
+            else ""
+        )
+        + f" in {dt:.2f}s"
     )
     if args.print_funnels:
         print()

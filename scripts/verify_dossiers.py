@@ -37,6 +37,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(SCRIPT_DIR))
 
+import chronicle_build as cb  # noqa: E402
 import extract_physproof as ep  # noqa: E402
 import privacy_scan as pscan  # noqa: E402
 
@@ -1196,7 +1197,13 @@ def verify_all_gates(
 
     # Gate 12: Zero-PII & Lean Hygiene
     pii_findings: list[str] = []
-    scan_targets = list(dossier_files) + [dossiers_dir / "schema.v1.json", lock_path]
+    chronicle_dir = REPO_ROOT / "chronicle"
+    scan_targets = list(dossier_files) + [
+        dossiers_dir / "schema.v1.json",
+        lock_path,
+        chronicle_dir / "milestones.json",
+        chronicle_dir / "schema.v1.json",
+    ]
     for sp in scan_targets:
         if not sp.is_file():
             continue
@@ -1206,6 +1213,37 @@ def verify_all_gates(
                 pii_findings.append(f"{sp.name}: [{label}] {m.group(0)[:40]}")
     if pii_findings:
         errors.extend(f"[Gate 12] PII/Secret: {f}" for f in pii_findings)
+
+    # Gate 13 & Gate 14: Epistemic Chronicle Schema, Module/Tag/RTL Integrity, HEAD Metric Parity & Compiled JSON Parity
+    chron_src_path = chronicle_dir / "milestones.json"
+    chronicle_checked = False
+    if chron_src_path.is_file():
+        chronicle_checked = True
+        tags_path_c = data_dir / "tags.json"
+        if not tags_path_c.is_file():
+            tags_path_c = REPO_ROOT / "public" / "data" / "tags.json"
+        proofs_path_c = data_dir / "proofs.json"
+        if not proofs_path_c.is_file():
+            proofs_path_c = REPO_ROOT / "public" / "data" / "proofs.json"
+        meta_path_c = data_dir / "meta.json"
+        if not meta_path_c.is_file():
+            meta_path_c = REPO_ROOT / "public" / "data" / "meta.json"
+        tags_doc_c = json.loads(tags_path_c.read_text(encoding="utf-8")) if tags_path_c.is_file() else {}
+        proofs_doc_c = json.loads(proofs_path_c.read_text(encoding="utf-8")) if proofs_path_c.is_file() else {}
+        meta_doc_c = json.loads(meta_path_c.read_text(encoding="utf-8")) if meta_path_c.is_file() else {}
+        chron_errs = cb.verify_chronicle_against_corpus(
+            chronicle_src_path=chron_src_path,
+            env_doc=env_doc,
+            soc_doc=soc_doc,
+            tags_doc=tags_doc_c,
+            proofs_doc=proofs_doc_c,
+            lock_doc=lock_doc,
+            meta_doc=meta_doc_c,
+            dossiers_dir=dossiers_dir,
+            compiled_chronicle_path=data_dir / "chronicle.json",
+            compiled_history_path=data_dir / "history.json",
+        )
+        errors.extend(chron_errs)
 
     hygiene_ok = True
     if run_hygiene and physproof_dir and physproof_dir.is_dir():
@@ -1234,6 +1272,7 @@ def verify_all_gates(
         },
         "hygiene_checked": run_hygiene and bool(physproof_dir and physproof_dir.is_dir()),
         "hygiene_ok": hygiene_ok,
+        "chronicle_checked": chronicle_checked,
         "errors": errors,
         "warnings": warnings,
     }
@@ -1295,8 +1334,9 @@ def main() -> int:
     cal_pass = sum(1 for c in cal if c["passed"])
     status_lbl = "PASSED" if ok else "FAILED"
     print(
-        f"Dossier 12-Gate Offline Verifier {status_lbl} in {report['elapsed_ms']:.1f}ms "
+        f"Dossier 14-Gate Offline Verifier {status_lbl} in {report['elapsed_ms']:.1f}ms "
         f"({report['dossiers_checked']} dossiers, {report['citation_lock_entries']} locked citations, "
+        f"chronicle={'OK' if report.get('chronicle_checked') and ok else ('CHECKED' if report.get('chronicle_checked') else 'SKIP')}, "
         f"E3 Calibration {cal_pass}/{len(cal)}, FP bridges={report['negative_controls']['false_positive_bridges']}, "
         f"fabricated_exps={report['negative_controls']['fabricated_experiments']})"
     )

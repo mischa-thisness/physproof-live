@@ -21,7 +21,7 @@
         <a class="brand-name" href="/" id="brand-home">PHYSPROOF</a>
         <span class="sep hide-md">/</span>
         <a id="repo-link" class="mono-link hide-md" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">mischa-thisness/PhysProof</a>
-        <span id="head-sha" class="pill pill-muted hide-watch" title="HEAD commit">…</span>
+        <button id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…</button>
         <span id="toolchain" class="pill pill-muted hide-md">lean4</span>
         <span id="mathlib-pin" class="pill pill-muted hide-md">mathlib</span>
         <span id="edge-pill" class="pill pill-muted hide-md">edge</span>
@@ -51,6 +51,7 @@
           <button id="tab-soc" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified PhysProof-SoC RTL Silicon Observatory, WebGPU Lenses &amp; soc.wasm Logic Analyzer (6 / S)">
             <span class="dot" id="soc-dot"></span><span>SILICON</span>
           </button>
+          <button id="tab-journal" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Epistemic Chronicle, 4×5 E×B Verification Frontier Matrix &amp; L6→L0 Proof Threads (7 / J)">JOURNAL</button>
         </nav>
       </div>
     </div>
@@ -126,6 +127,7 @@
       <div class="search-wrap">
         <label class="sr-only" for="q">Filter modules</label>
         <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter modules… (PP-0001, is:nd, scope:clauses, depth:&gt;20)" />
+        <span id="index-cell-pill" class="index-cell-pill" hidden><span id="index-cell-lbl"></span><button id="index-cell-clear" class="btn btn-xs" type="button" aria-label="Clear E×B cell filter">✕</button></span>
         <span id="match-count" class="match-count" aria-live="polite"></span>
       </div>
       <div class="filters">
@@ -415,12 +417,32 @@
           <select id="graph-group-select" class="g-group-select" aria-label="Isolate domain group" title="Group View: isolate and frame a domain cluster or PP-XXXX pillars">
             <option value="">ALL GROUPS</option>
           </select>
+          <button id="graph-delta-btn" class="btn" type="button" aria-pressed="false" title="Milestone DELTA Overlay: dim untouched modules to 10% OLED wireframe &amp; scrub structural impact across phases">DELTA</button>
           <button id="graph-frontier" class="btn" type="button" aria-pressed="false" title="Isolate open-frontier modules (12 permanent gaps, direct sorrys, custom axioms, pinned !ND)">FRONTIER</button>
           <button id="graph-candidates" class="btn" type="button" aria-pressed="false" title="Show opt-in dashed B1–B2 bridge arcs (Cyan/Amber) and E2 empirical closure arcs (Magenta)">SHOW CANDIDATES</button>
           <button id="graph-follow" class="btn" type="button" aria-pressed="false" title="Auto-glide camera along live &amp; replayed trace events (F)">FOLLOW</button>
           <button id="graph-relax" class="btn" type="button" aria-pressed="false" title="GPU compute force relaxation">RELAX</button>
           <button id="graph-reset" class="btn" type="button" title="Reset camera &amp; cone">RESET</button>
           <span id="graph-status" class="pill pill-muted">INITIALIZING WEBGPU…</span>
+        </div>
+      </div>
+
+      <div id="graph-delta-bar" class="graph-delta-bar" hidden role="region" aria-label="Milestone DELTA Overlay Scrubber">
+        <div class="gdb-left">
+          <span class="pill j-pill-crown">DELTA OVERLAY</span>
+          <div id="graph-delta-pills" class="flag-group g-seg" role="group" aria-label="Scrub Chronicle milestones"></div>
+        </div>
+        <div class="gdb-legend" id="graph-delta-legend" aria-label="DELTA color key">
+          <span class="gdb-key"><i class="gdb-sw gdb-sw-cyan"></i>+NEW</span>
+          <span class="gdb-key"><i class="gdb-sw gdb-sw-b3"></i>B3 SILICON</span>
+          <span class="gdb-key"><i class="gdb-sw gdb-sw-e3"></i>E3 EMPIRICAL</span>
+          <span class="gdb-key"><i class="gdb-sw gdb-sw-dual"></i>DUAL B3+E3</span>
+          <span class="gdb-key"><i class="gdb-sw gdb-sw-fix"></i>FIX</span>
+          <span class="gdb-key"><i class="gdb-sw gdb-sw-gate"></i>GATE/ARC</span>
+        </div>
+        <div class="gdb-right">
+          <span id="graph-delta-meta" class="gdb-meta"></span>
+          <button id="graph-delta-exit" class="btn btn-xs" type="button" title="Exit DELTA mode and restore full corpus graph">EXIT DELTA</button>
         </div>
       </div>
 
@@ -669,6 +691,16 @@
             <div id="build-profiler-top" class="build-prof-bar"></div>
           </div>
 
+          <div id="tel-epistemic-history" class="tel-epistemic-history">
+            <div class="tel-sec-hdr">
+              <span>LONGITUDINAL EPISTEMIC HEALTH CURVES <small>(auto-appended /history.json · Trust Debt Burn-Down vs Physical Grounding)</small></span>
+              <span class="tel-hdr-actions">
+                <button id="tel-open-journal" class="btn btn-xs btn-verify" type="button" title="Open full Epistemic Chronicle &amp; 4×5 E×B Matrix (#journal)">OPEN #JOURNAL ↗</button>
+              </span>
+            </div>
+            <div id="tel-history-host" class="tel-history-host"></div>
+          </div>
+
           <div class="tel-sec-hdr">
             <span>LIVE BROWSERS &amp; VIEWPORTS <small>(updates live on resize · click row to inspect all Cloudflare + hardware fields)</small></span>
             <span id="self-vp" class="pill pill-muted">this window: —</span>
@@ -885,10 +917,60 @@ LIMIT 50</pre>
         </aside>
       </div>
     </section>
+
+    <!-- Lazy-Loaded Epistemic Chronicle, 4x5 E x B Verification Frontier Matrix, History Curves & L6->L0 Threads (#journal) -->
+    <section id="journal-view" class="journal-view" hidden aria-label="Epistemic Chronicle, E by B Frontier Matrix and Vertical Proof Threads">
+      <div class="journal-bar">
+        <div id="journal-anchors" class="flag-group g-seg" role="navigation" aria-label="Journal sections">
+          <button class="fbtn active" type="button" data-j-jump="journal-eb-matrix">E × B MATRIX</button>
+          <button class="fbtn" type="button" data-j-jump="journal-history">HISTORY CURVES</button>
+          <button class="fbtn" type="button" data-j-jump="journal-threads">L6 → L0 THREADS</button>
+          <button class="fbtn" type="button" data-j-jump="journal-milestones">MILESTONES</button>
+        </div>
+        <span id="journal-status" class="pill pill-muted">LOADING CHRONICLE…</span>
+      </div>
+
+      <div class="j-shell">
+        <section id="journal-eb-matrix" class="j-sec" aria-label="4 by 5 E by B Verification Frontier Matrix">
+          <div class="tel-sec-hdr">
+            <span>4 × 5 E × B VERIFICATION FRONTIER MATRIX <small>(E0–E3 Empirical Lab Grounding × B0–B3 Silicon Bridge Grounding · live across all modules)</small></span>
+            <span class="tel-hdr-actions">
+              <div id="journal-eb-milestones" class="flag-group g-seg" role="group" aria-label="Select milestone migration vectors"></div>
+            </span>
+          </div>
+          <div id="journal-eb-host" class="j-eb-host"></div>
+          <div id="journal-eb-detail" class="j-eb-detail" aria-live="polite"></div>
+        </section>
+
+        <section id="journal-history" class="j-sec" aria-label="Auto-Appended Longitudinal Epistemic Health Curves">
+          <div class="tel-sec-hdr">
+            <span>LONGITUDINAL EPISTEMIC HEALTH CURVES <small>(auto-appended /history.json · Trust Debt Burn-Down &amp; Physical Grounding Climb · hover any point)</small></span>
+            <a class="btn btn-xs" href="/history.json" target="_blank" rel="noopener">HISTORY.JSON ↗</a>
+          </div>
+          <div id="journal-history-host" class="j-history-host"></div>
+        </section>
+
+        <section id="journal-threads" class="j-sec" aria-label="Vertical Full-Stack Proof Thread Cards L6 Physics to L0 Silicon">
+          <div class="tel-sec-hdr">
+            <span>VERTICAL FULL-STACK PROOF THREADS (L6 PHYSICS → L0 SILICON) <small>(clickable Module Dossier, #soc RTL block &amp; 1-click nanoda_lib 0.4.33 Wasm verify)</small></span>
+            <span class="pill c-pure">3 VERIFIED PILLARS · 0 ESCAPE HATCHES</span>
+          </div>
+          <div id="journal-threads-host" class="j-threads-host"></div>
+        </section>
+
+        <section id="journal-milestones" class="j-sec" aria-label="Compiler-Verified Epistemic Milestones">
+          <div class="tel-sec-hdr">
+            <span>COMPILER-VERIFIED EPISTEMIC CHRONICLE <small>(reverse-chronological 3-repo signed commits · Gate 13–14 verified · pre-merge adversarial audit catches)</small></span>
+            <a class="btn btn-xs" href="/chronicle.json" target="_blank" rel="noopener">CHRONICLE.JSON ↗</a>
+          </div>
+          <div id="journal-milestones-host" class="j-milestones-host"></div>
+        </section>
+      </div>
+    </section>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd>–<kbd>6</kbd> views · <kbd>V</kbd> verify · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
+    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd>–<kbd>7</kbd> views · <kbd>V</kbd> verify · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
     <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
 
@@ -906,6 +988,7 @@ LIMIT 50</pre>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 9/9 mutants</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L1</span><span class="stack-n">Physical Silicon Layout &amp; Photomasks</span><span class="stack-d">SKY130A OpenPDK · LibreLane 3.0.17 · 5,692 cells · 0 DRC/LVS</span></button>
       <div class="stack-row stack-row-tcb"><span class="stack-l">L0</span><span class="stack-n">Material Science, Device Physics &amp; Lab Reality</span><span class="stack-d">Physical TCB (SOC-008) · Landauer k_B T ln 2 · empirical falsification</span></div>
+      <button id="stack-threads-jump" class="stack-row stack-row-accent" type="button" data-stack-jump="journal-threads"><span class="stack-l">L6→L0</span><span class="stack-n">Vertical Full-Stack Proof Threads (PP-0027 · PP-0028 · PP-0029)</span><span class="stack-d">Landauer · SourceCoding MAC61 · BusyBeaver RV64 · Open in #journal ↗</span></button>
     </div>
     <div id="stack-trust-card" class="stack-trust" aria-label="Live Trust Surface and Escape-Hatch Ratchet">
       <div class="st-hdr">
@@ -939,13 +1022,14 @@ LIMIT 50</pre>
         <div class="sp-row"><kbd>4</kbd> / <kbd>T</kbd><span>Colab &amp; Edge Telemetry</span></div>
         <div class="sp-row"><kbd>5</kbd> / <kbd>O</kbd> / <kbd>R</kbd><span>Firmware &amp; OS (RV64GC Emulator)</span></div>
         <div class="sp-row"><kbd>6</kbd> / <kbd>S</kbd><span>Silicon Observatory (SoC)</span></div>
+        <div class="sp-row"><kbd>7</kbd> / <kbd>J</kbd><span>Epistemic Chronicle (#journal)</span></div>
         <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier (30)</span></div>
         <div class="sp-row"><kbd>0</kbd><span>8-Layer Full-Stack Map</span></div>
       </div>
       <div class="sp-sec">
         <div class="sp-title">NAVIGATION &amp; SEARCH</div>
         <div class="sp-row"><kbd>/</kbd> / <kbd>Ctrl+F</kbd><span>Focus search</span></div>
-        <div class="sp-row"><kbd>↑</kbd><kbd>↓</kbd> / <kbd>J</kbd><kbd>K</kbd><span>Move index cursor</span></div>
+        <div class="sp-row"><kbd>↑</kbd><kbd>↓</kbd><span>Move index cursor</span></div>
         <div class="sp-row"><kbd>Space</kbd><span>Open module dossier / Graph play</span></div>
         <div class="sp-row"><kbd>Enter</kbd><span>Open .lean source on GitHub</span></div>
         <div class="sp-row"><kbd>F</kbd><span>Toggle Graph live camera follow</span></div>

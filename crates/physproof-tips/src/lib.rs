@@ -586,6 +586,7 @@ pub extern "C" fn is_live_footnote(len: u32) -> u32 {
     }
     let s = unsafe { core::slice::from_raw_parts(core::ptr::addr_of!(IN_BUF).cast::<u8>(), n) };
     if bytes_eq(s, b"HEAD commit")
+        || bytes_eq(s, "HEAD commit \u{2014} open latest Milestone Card in #journal".as_bytes())
         || bytes_eq(s, b"Live trace touches and Colab Lean 4 profiler timings")
         || bytes_eq(s, b"Timestamps synced to browser local timezone (exact UTC ISO on hover)")
     {

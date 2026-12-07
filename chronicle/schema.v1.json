@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://physproof.thisness.us/schemas/chronicle.v1.json",
+  "title": "PhysProof Epistemic Chronicle Source Schema v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "baseline", "milestones", "vertical_threads"],
+  "properties": {
+    "schema": { "const": "ppl-chronicle-src-v1" },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "short_label", "date_utc", "physproof_sha", "system_sha", "live_sha", "toolchain", "metrics"],
+      "properties": {
+        "id": { "type": "string", "minLength": 2 },
+        "short_label": { "type": "string", "minLength": 2 },
+        "date_utc": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+        "physproof_sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+        "system_sha": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$" },
+        "live_sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+        "toolchain": { "type": "string", "minLength": 5 },
+        "metrics": { "$ref": "#/$defs/metricSnapshot" }
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "short_label",
+          "date_utc",
+          "title",
+          "summary",
+          "commits",
+          "toolchain",
+          "worker_rev",
+          "audit_verdict",
+          "metrics",
+          "deltas",
+          "touched_modules",
+          "pp_tags",
+          "rtl_blocks",
+          "eb_migrations",
+          "adversarial_audit_catches"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,39}$" },
+          "short_label": { "type": "string", "minLength": 2, "maxLength": 28 },
+          "date_utc": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+          "title": { "type": "string", "minLength": 10, "maxLength": 140 },
+          "summary": { "type": "string", "minLength": 25, "maxLength": 420 },
+          "commits": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["physproof", "physproof_system", "physproof_live"],
+            "properties": {
+              "physproof": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+              "physproof_system": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$" },
+              "physproof_live": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" }
+            }
+          },
+          "toolchain": { "type": "string", "minLength": 5 },
+          "worker_rev": { "type": "string", "pattern": "^0\\.\\d+\\.\\d+$" },
+          "audit_verdict": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "lean_audit", "escape_hatches", "print_axioms"],
+            "properties": {
+              "status": { "enum": ["PASS"] },
+              "lean_audit": { "type": "string", "minLength": 4 },
+              "escape_hatches": { "type": "integer", "minimum": 0, "maximum": 0 },
+              "print_axioms": { "type": "string", "minLength": 4 }
+            }
+          },
+          "metrics": { "$ref": "#/$defs/metricSnapshot" },
+          "deltas": { "$ref": "#/$defs/metricDeltas" },
+          "touched_modules": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["added", "b3_promoted", "e3_promoted", "dual_b3_e3", "refactored_or_repaired", "root_gates"],
+            "properties": {
+              "added": { "$ref": "#/$defs/moduleList" },
+              "b3_promoted": { "$ref": "#/$defs/moduleList" },
+              "e3_promoted": { "$ref": "#/$defs/moduleList" },
+              "dual_b3_e3": { "$ref": "#/$defs/moduleList" },
+              "refactored_or_repaired": { "$ref": "#/$defs/moduleList" },
+              "root_gates": { "$ref": "#/$defs/moduleList" }
+            }
+          },
+          "pp_tags": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^PP-\\d{4}$" }
+          },
+          "rtl_blocks": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[a-z0-9_]+$" }
+          },
+          "eb_migrations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["module", "from_e", "from_b", "to_e", "to_b", "note"],
+              "properties": {
+                "module": { "$ref": "#/$defs/moduleName" },
+                "from_e": { "enum": ["E0", "E1", "E2", "E3"] },
+                "from_b": { "enum": ["B0", "B1", "B2a", "B2b", "B3"] },
+                "to_e": { "enum": ["E0", "E1", "E2", "E3"] },
+                "to_b": { "enum": ["B0", "B1", "B2a", "B2b", "B3"] },
+                "note": { "type": "string", "minLength": 8, "maxLength": 240 }
+              }
+            }
+          },
+          "adversarial_audit_catches": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "title", "module", "severity", "caught_before_merge", "rejected_shortcut", "kernel_fix"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[A-Z0-9-]+$" },
+                "title": { "type": "string", "minLength": 10, "maxLength": 160 },
+                "module": { "$ref": "#/$defs/moduleName" },
+                "severity": { "enum": ["critical", "high", "medium"] },
+                "caught_before_merge": { "type": "boolean" },
+                "rejected_shortcut": { "type": "string", "minLength": 20, "maxLength": 420 },
+                "kernel_fix": { "type": "string", "minLength": 20, "maxLength": 420 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "vertical_threads": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "bridge_num",
+          "pp_tag",
+          "title",
+          "tier_badge",
+          "dual_grounded",
+          "theory_module",
+          "bridge_module",
+          "rtl_block",
+          "proof_key",
+          "layers"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "bridge_num": { "type": "integer", "minimum": 1 },
+          "pp_tag": { "type": "string", "pattern": "^PP-\\d{4}$" },
+          "title": { "type": "string", "minLength": 6, "maxLength": 100 },
+          "tier_badge": { "type": "string", "minLength": 2, "maxLength": 24 },
+          "dual_grounded": { "type": "boolean" },
+          "theory_module": { "$ref": "#/$defs/moduleName" },
+          "bridge_module": { "$ref": "#/$defs/moduleName" },
+          "rtl_block": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "proof_key": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "layers": {
+            "type": "array",
+            "minItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["layer", "label", "detail", "jump_kind", "jump_target"],
+              "properties": {
+                "layer": { "enum": ["L6", "L5", "L4", "L3", "L2", "L1", "L0"] },
+                "label": { "type": "string", "minLength": 3, "maxLength": 80 },
+                "detail": { "type": "string", "minLength": 4, "maxLength": 160 },
+                "jump_kind": { "enum": ["module", "soc", "verify", "riscv", "none"] },
+                "jump_target": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "moduleName": {
+      "type": "string",
+      "pattern": "^(PhysProof|ClassicalInfo|QuantumInfo)(\\.[A-Za-z0-9_']+)+$"
+    },
+    "moduleList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/moduleName" }
+    },
+    "metricSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dual_b3_e3",
+        "b3_edges",
+        "e3_modules",
+        "e3_witnesses",
+        "whole_headlines",
+        "deep_dossiers",
+        "live_axioms",
+        "vendored_axioms",
+        "native_decide",
+        "unused_physics_hyp",
+        "val_404_dois",
+        "wasm_proofs"
+      ],
+      "properties": {
+        "dual_b3_e3": { "type": "integer", "minimum": 0 },
+        "b3_edges": { "type": "integer", "minimum": 0 },
+        "e3_modules": { "type": ["integer", "null"], "minimum": 0 },
+        "e3_witnesses": { "type": ["integer", "null"], "minimum": 0 },
+        "whole_headlines": { "type": "integer", "minimum": 0 },
+        "deep_dossiers": { "type": "integer", "minimum": 0 },
+        "live_axioms": { "type": "integer", "minimum": 0 },
+        "vendored_axioms": { "type": "integer", "minimum": 0 },
+        "native_decide": { "type": "integer", "minimum": 0 },
+        "unused_physics_hyp": { "type": "integer", "minimum": 0 },
+        "val_404_dois": { "type": "integer", "minimum": 0 },
+        "wasm_proofs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "metricDeltas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dual_b3_e3",
+        "b3_edges",
+        "e3_modules",
+        "e3_witnesses",
+        "whole_headlines",
+        "deep_dossiers",
+        "live_axioms",
+        "vendored_axioms",
+        "native_decide",
+        "unused_physics_hyp",
+        "val_404_dois",
+        "wasm_proofs"
+      ],
+      "properties": {
+        "dual_b3_e3": { "type": "integer" },
+        "b3_edges": { "type": "integer" },
+        "e3_modules": { "type": ["integer", "null"] },
+        "e3_witnesses": { "type": ["integer", "null"] },
+        "whole_headlines": { "type": "integer" },
+        "deep_dossiers": { "type": "integer" },
+        "live_axioms": { "type": "integer" },
+        "vendored_axioms": { "type": "integer" },
+        "native_decide": { "type": "integer" },
+        "unused_physics_hyp": { "type": "integer" },
+        "val_404_dois": { "type": "integer" },
+        "wasm_proofs": { "type": "integer" }
+      }
+    }
+  }
+}

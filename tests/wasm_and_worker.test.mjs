@@ -2422,3 +2422,154 @@ test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot,
   assert.ok(appSrc.includes("import(assetUrl('/telemetry.js'))") && !appSrc.includes("from './telemetry.js'"));
   assert.ok(appSrc.includes('telHydratePromise') && appSrc.includes('telTargetPages'));
 });
+
+test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Vertical L6→L0 Threads & #journal UI', async () => {
+  const chronicleDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'chronicle.json'), 'utf8'));
+  const historyDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'history.json'), 'utf8'));
+  const socDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'soc.json'), 'utf8'));
+  const metaDoc = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
+  const journalSrc = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  // 1. Compiled chronicle.json & history.json schema + invariants
+  assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
+  assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
+  assert.equal(chronicleDoc.milestones[0].id, 'phase-4', 'Latest milestone must be phase-4');
+  assert.ok(
+    Array.isArray(chronicleDoc.milestones[0].adversarial_audit_catches) &&
+      chronicleDoc.milestones[0].adversarial_audit_catches.length >= 3,
+    'Phase 4 must document >= 3 transparent pre-merge adversarial_audit_catches'
+  );
+  assert.equal(chronicleDoc.vertical_threads.length, 3, 'chronicle.json must define 3 vertical L6->L0 proof threads');
+  assert.deepEqual(
+    chronicleDoc.vertical_threads.map((t) => t.pp_tag),
+    ['PP-0027', 'PP-0028', 'PP-0029'],
+    'Vertical L6->L0 proof threads must cover PP-0027, PP-0028, PP-0029'
+  );
+  assert.equal(
+    chronicleDoc.eb_matrix.total_modules,
+    metaDoc.stats.total_modules,
+    'eb_matrix.total_modules must match meta.json total_modules'
+  );
+  assert.deepEqual(
+    chronicleDoc.eb_matrix.dual_b3_e3_modules.slice().sort(),
+    [
+      'PhysProof.Foundations.InformationTheory.SourceCoding',
+      'PhysProof.Foundations.InformationThermodynamics.LandauerErasure',
+    ],
+    'Dual (E3, B3) crown must be exactly LandauerErasure and SourceCoding'
+  );
+
+  // 2. Longitudinal history.json burn-down + grounding climb monotonicity
+  assert.equal(historyDoc.schema, 'ppl-history-v1');
+  assert.ok(Array.isArray(historyDoc.points) && historyDoc.points.length >= 7, 'history.json must have >= 7 chronological snapshots');
+  const firstPt = historyDoc.points[0].metrics;
+  const lastPt = historyDoc.points[historyDoc.points.length - 1].metrics;
+  assert.ok(firstPt.live_axioms >= 91 && lastPt.live_axioms <= 79, 'Project axioms must burn down 91 -> 79');
+  assert.equal(firstPt.vendored_axioms, 1);
+  assert.equal(lastPt.vendored_axioms, 0);
+  assert.ok(lastPt.e3_modules >= 70 && lastPt.b3_edges >= 18 && lastPt.dual_b3_e3 >= 2, 'Grounding climb must reach 70 E3, 18 B3, 2 Dual');
+
+  // 3. Execute computeLiveEbMatrix directly from public/journal.js + strict-CSP check
+  const { computeLiveEbMatrix, renderHistoryCurves, mountJournalView } = await import('../public/journal.js');
+  assert.equal(typeof computeLiveEbMatrix, 'function');
+  assert.equal(typeof renderHistoryCurves, 'function');
+  assert.equal(typeof mountJournalView, 'function');
+  const liveEb = computeLiveEbMatrix(chronicleDoc, socDoc, []);
+  assert.equal(liveEb.e3Total, 70, `Expected 70 live E3 modules, got ${liveEb.e3Total}`);
+  assert.equal(liveEb.b3Total, 18, `Expected 18 live B3 modules, got ${liveEb.b3Total}`);
+  assert.equal(liveEb.dualMods.length, 2, `Expected 2 Dual B3+E3 crown modules, got ${liveEb.dualMods.length}`);
+  assert.ok(!/innerHTML\s*=/.test(journalSrc), 'journal.js must never use innerHTML');
+  const journalCodeOnly = journalSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  assert.ok(!/\.style\.|setAttribute\(\s*['"]style['"]|style\s*=/.test(journalCodeOnly), 'journal.js must contain zero inline styles (strict CSP)');
+
+  // 4. HTML, app.js, and app.css wiring (#journal tab, clickable #head-sha, #telemetry history curves, #stack-pop shortcut)
+  assert.ok(htmlSrc.includes('id="tab-journal"') && htmlSrc.includes('id="journal-view"'), 'index.html must expose #tab-journal and #journal-view');
+  assert.ok(
+    htmlSrc.includes('<button id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…</button>'),
+    'index.html #head-sha must be a clickable button matching Worker SSR replacement'
+  );
+  assert.ok(htmlSrc.includes('id="tel-epistemic-history"') && htmlSrc.includes('id="stack-threads-jump"'), 'index.html must embed telemetry curves and stack-pop threads shortcut');
+  assert.ok(
+    appSrc.includes('ensureChronicleLoaded') &&
+      appSrc.includes('ensureHistoryLoaded') &&
+      appSrc.includes('ensureJournalMounted') &&
+      appSrc.includes('hydrateTelemetryHistoryCurves') &&
+      appSrc.includes("location.hash === '#journal'"),
+    'app.js must lazily load chronicle/history/journal and route #journal'
+  );
+  assert.ok(
+    cssSrc.includes('.eb-cell-crown') &&
+      cssSrc.includes('.eb-mig-arrow') &&
+      cssSrc.includes('.j-threads-grid') &&
+      cssSrc.includes('.graph-delta-bar'),
+    'app.css must style E×B crown, migration vectors, vertical threads, and #graph DELTA bar'
+  );
+});
+
+test('#graph Milestone DELTA Overlay, Worker R2 Chronicle/History Routes, CI Auto-Append & tips.wasm Coverage', async () => {
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+  const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+
+  // 1. Worker routes, R2 PUT handlers, ASSET_REV bump, and wrangler run_worker_first
+  assert.ok(workerSrc.includes("ASSET_REV = '0.13.13'") && workerSrc.includes("ROOT_CACHE_PATH = '/__edge_root_v22'"));
+  assert.ok(
+    workerSrc.includes("pathname === '/chronicle.json'") &&
+      workerSrc.includes("pathname === '/history.json'") &&
+      workerSrc.includes("head/chronicle.json") &&
+      workerSrc.includes("head/history.json") &&
+      workerSrc.includes("target === 'chronicle.json'") &&
+      workerSrc.includes("target === 'history.json'"),
+    'worker.ts must serve & PUT-publish /chronicle.json and /history.json via R2 with edge cache purge'
+  );
+  assert.ok(
+    wranglerSrc.includes('"/chronicle.json"') && wranglerSrc.includes('"/history.json"'),
+    'wrangler.jsonc run_worker_first must include /chronicle.json and /history.json'
+  );
+  assert.ok(
+    ciSrc.includes('--existing-history _fresh/live-history.json') &&
+      ciSrc.includes('X-PhysProof-File: chronicle.json') &&
+      ciSrc.includes('X-PhysProof-File: history.json'),
+    'sync-corpus CI must fetch live /history.json, idempotently append, and PUT both chronicle.json & history.json'
+  );
+
+  // 2. #graph DELTA overlay & E×B cell isolation (without modifying WGSL shaders)
+  assert.ok(
+    htmlSrc.includes('id="graph-delta-btn"') &&
+      htmlSrc.includes('id="graph-delta-bar"') &&
+      htmlSrc.includes('id="graph-delta-exit"'),
+    'index.html must expose #graph DELTA button, scrubber bar, and EXIT DELTA reset'
+  );
+  assert.ok(
+    graphSrc.includes('setDeltaMilestone') &&
+      graphSrc.includes('clearDeltaMode') &&
+      graphSrc.includes('isolateModuleSet') &&
+      graphSrc.includes('deltaGhostEdges') &&
+      graphSrc.includes('renderDeltaScrubber'),
+    'graph.js must implement Milestone DELTA constellation, amber ghost arcs, scrubber, and isolateModuleSet'
+  );
+
+  // 3. tips.wasm catalog resolves all new Chronicle/E×B/DELTA/Thread tooltips
+  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
+  const { instance } = await WebAssembly.instantiate(tipsBytes);
+  const te = instance.exports;
+  const mem = new Uint8Array(te.memory.buffer);
+  const inBuf = new Uint8Array(te.memory.buffer, te.in_ptr(), te.in_cap());
+  const enc = new TextEncoder();
+  const dec = new TextDecoder('utf-8');
+  const lookupTipById = (id) => {
+    const { written } = enc.encodeInto(id, inBuf);
+    if (!te.resolve(1, written, 0)) return null;
+    return dec.decode(mem.subarray(te.res_body_ptr(), te.res_body_ptr() + te.res_body_len()));
+  };
+  assert.ok(te.entry_count() >= 432, `Expected >=432 tips.wasm entries, got ${te.entry_count()}`);
+  for (const id of ['tab-journal', 'journal-eb-matrix', 'graph-delta-btn', 'journal-threads', 'journal-history', 'stack-threads-jump', 'head-sha']) {
+    const body = lookupTipById(id);
+    assert.ok(body && body.length >= 65, `tips.wasm must resolve id:${id} with educational body >= 65 chars`);
+  }
+});
