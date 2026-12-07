@@ -198,9 +198,30 @@ function sanitizeTelemetrySummary(snap: Record<string, unknown> | null): Record<
     totals: snap.totals,
     human_totals: snap.human_totals,
     agent_totals: snap.agent_totals,
+    bot_totals: snap.bot_totals,
     breakdowns: snap.breakdowns,
     human_breakdowns: snap.human_breakdowns,
     agent_breakdowns: snap.agent_breakdowns,
+    bot_breakdowns: snap.bot_breakdowns,
+    recent_agents: Array.isArray(snap.recent_agents)
+      ? snap.recent_agents.slice(0, 12).map((s: Record<string, unknown>) => ({
+          sid: s.sid,
+          actor_class: s.actor_class,
+          agent_name: s.agent_name,
+          agent_vendor: s.agent_vendor,
+          agent_kind: s.agent_kind,
+          agent_verified: s.agent_verified,
+          agent_signals: s.agent_signals,
+          endpoints: s.endpoints,
+          path: s.path,
+          colo: s.colo,
+          country: s.country,
+          http_proto: s.http_proto,
+          event_count: s.event_count,
+          last_seen: s.last_seen,
+          live: s.live,
+        }))
+      : [],
     latest_build: compactBuild,
   };
 }

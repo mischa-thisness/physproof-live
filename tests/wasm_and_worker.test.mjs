@@ -2154,7 +2154,7 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   assert.ok(hasTip(22, 'ftr.leanos'), 'Missing tips.wasm KIND_ACTION entry for ftr.leanos');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
   assert.ok(
-    /(?:3[08]|4\d) curated/.test(llmsSrc) && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
+    /(?:3[08]\+?|4\d\+?) curated/.test(llmsSrc) && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
     'llms.txt must reflect >=30 proofs, SoC v0.2.0, #os, and TRUST.md links'
   );
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
@@ -3004,13 +3004,18 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   const robotsSrc = fs.readFileSync(path.join(ROOT, 'public', 'robots.txt'), 'utf8');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
 
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const telHubSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
   assert.ok(wranglerSrc.includes('"mcp.physproof.thisness.us"'));
   assert.ok(wranglerSrc.includes('"/mcp"') && wranglerSrc.includes('"/meta.json"') && wranglerSrc.includes('"/openapi.json"'));
   assert.ok(workerSrc.includes('isAuthorizedSyncBypass') && workerSrc.includes('handleMetaManifest'));
   assert.ok(workerSrc.includes("logType === 'status'") && workerSrc.includes("logType === 'telemetry-summary'"));
   assert.ok(workerSrc.includes('handleDiscoveryRoute') && workerSrc.includes('handleMcpRequest'));
   assert.ok(appSrc.includes("'modelContext' in navigator") && appSrc.includes("assetUrl('/webmcp.js')"));
+  assert.ok(appSrc.includes('renderAgentRadar') && appSrc.includes('setAgentsOpen'));
+  assert.ok(htmlSrc.includes('id="agents-toggle"') && htmlSrc.includes('id="agents-pop"') && htmlSrc.includes('id="tel-agent-radar"') && htmlSrc.includes('id="tel-cohort-bots"') && htmlSrc.includes('id="hud-tel-agents"'));
+  assert.ok(telHubSrc.includes('recent_agents') && telHubSrc.includes('bot_totals') && telHubSrc.includes('endpoints: string[]'));
   assert.ok(webmcpSrc.includes('readOnlyHint: true') && webmcpSrc.includes('registerTool'));
   assert.ok(robotsSrc.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full') && robotsSrc.includes('Sitemap: https://physproof.thisness.us/sitemap.xml'));
-  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && llmsSrc.includes('38 curated'));
+  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40) curated/.test(llmsSrc));
 });

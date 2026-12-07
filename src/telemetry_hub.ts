@@ -264,6 +264,7 @@ export interface FormattedSession {
   agent_kind: AgentKind;
   agent_verified: boolean;
   agent_signals: string[];
+  endpoints: string[];
   detail: SessionDetail | null;
 }
 
@@ -1416,6 +1417,12 @@ export class TelemetryHub extends DurableObject<Env> {
           : r.is_bot === 1
             ? 'bot'
             : 'human';
+    const rawEndpoints = Array.isArray(detail?.client?.endpoints) ? detail.client.endpoints : [];
+    const endpoints: string[] = [];
+    for (const ep of rawEndpoints) {
+      if (typeof ep === 'string' && ep && !endpoints.includes(ep)) endpoints.push(ep);
+    }
+    if (r.path && !endpoints.includes(r.path)) endpoints.push(r.path);
     return {
       sid: r.sid,
       first_seen: r.first_seen,
@@ -1449,18 +1456,20 @@ export class TelemetryHub extends DurableObject<Env> {
       agent_kind: actor.agent_kind || (r.agent_kind as AgentKind) || '',
       agent_verified: actor.agent_verified,
       agent_signals: actor.agent_signals,
+      endpoints,
       detail,
     };
   }
 
   async getSnapshot() {
     const now = Date.now();
-    // Aggregate exact all-time totals, human-only totals, agent totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY
+    // Aggregate exact all-time totals, human-only totals, agent totals, bot totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY
     // (never reads or JSON.parse()s historical payload_json blobs across thousands of forever sessions!)
     const scalarRows = this.ctx.storage.sql
       .exec<{
         last_seen: number;
         active: number;
+        event_count: number;
         hz: number;
         form_factor: string;
         browser: string;
@@ -1482,7 +1491,7 @@ export class TelemetryHub extends DurableObject<Env> {
         agent_kind: string;
         path: string;
       }>(
-        'SELECT last_seen, active, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us, as_org, is_bot, actor_class, agent_name, agent_vendor, agent_kind, path FROM sessions'
+        'SELECT last_seen, active, event_count, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us, as_org, is_bot, actor_class, agent_name, agent_vendor, agent_kind, path FROM sessions'
       )
       .toArray();
 
@@ -1490,6 +1499,11 @@ export class TelemetryHub extends DurableObject<Env> {
       .exec<StoredSessionRow>(
         'SELECT * FROM sessions ORDER BY last_seen DESC LIMIT ?',
         SNAPSHOT_INITIAL_SESSIONS
+      )
+      .toArray();
+    const recentNonHumanRows = this.ctx.storage.sql
+      .exec<StoredSessionRow>(
+        "SELECT * FROM sessions WHERE actor_class IN ('agent', 'bot') OR is_bot = 1 ORDER BY last_seen DESC LIMIT 16"
       )
       .toArray();
     const bounds = this.readBounds();
@@ -1503,6 +1517,7 @@ export class TelemetryHub extends DurableObject<Env> {
 
     const humanRows: typeof scalarRows = [];
     const agentRows: typeof scalarRows = [];
+    const botRows: typeof scalarRows = [];
     let botSessions = 0;
     let genericBotSessions = 0;
     for (let i = 0; i < scalarRows.length; i++) {
@@ -1532,6 +1547,7 @@ export class TelemetryHub extends DurableObject<Env> {
         agentRows.push(r);
         botSessions += 1;
       } else if (cls === 'bot') {
+        botRows.push(r);
         genericBotSessions += 1;
         botSessions += 1;
       } else {
@@ -1547,12 +1563,14 @@ export class TelemetryHub extends DurableObject<Env> {
       let h3Count = 0;
       let webgpuCount = 0;
       let highHzCount = 0;
+      let eventSum = 0;
       const ttfbVals = new Array<number>(count);
       const bootVals = new Array<number>(count);
       const wasmVals = new Array<number>(count);
 
       for (let i = 0; i < count; i++) {
         const r = rows[i];
+        eventSum += r.event_count || 0;
         if (r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS) activeCount += 1;
         if (r.http_proto === 'HTTP/3') h3Count += 1;
         if (r.webgpu === 1) webgpuCount += 1;
@@ -1582,6 +1600,7 @@ export class TelemetryHub extends DurableObject<Env> {
         metrics: {
           active_sessions: activeCount,
           total_sessions: count,
+          total_events: eventSum,
           bot_sessions: botSessions,
           agent_sessions: agentSessions,
           generic_bot_sessions: genericBotSessions,
@@ -1622,8 +1641,10 @@ export class TelemetryHub extends DurableObject<Env> {
     const allAgg = aggregateRows(scalarRows);
     const humanAgg = aggregateRows(humanRows);
     const agentAgg = aggregateRows(agentRows);
+    const botAgg = aggregateRows(botRows);
 
     const initialSessions = initialRows.map((r) => this.formatSession(r, now));
+    const recentAgents = recentNonHumanRows.map((r) => this.formatSession(r, now));
     const minEvSeq = events.length ? events[events.length - 1].seq : 0;
 
     return {
@@ -1642,12 +1663,17 @@ export class TelemetryHub extends DurableObject<Env> {
       agent_totals: {
         ...agentAgg.metrics,
       },
+      bot_totals: {
+        ...botAgg.metrics,
+      },
       breakdowns: allAgg.breakdowns,
       human_breakdowns: humanAgg.breakdowns,
       agent_breakdowns: agentAgg.breakdowns,
+      bot_breakdowns: botAgg.breakdowns,
       has_more_sessions: scalarRows.length > initialSessions.length,
       has_more_events: events.length > 0 && bounds.first_seq > 0 && minEvSeq > bounds.first_seq,
       sessions: initialSessions,
+      recent_agents: recentAgents,
       events,
       build: this.readLatestBuild(),
     };

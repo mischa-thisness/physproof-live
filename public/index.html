@@ -33,6 +33,9 @@
         <button id="stack-toggle" class="btn hide-md" type="button" aria-expanded="false" aria-controls="stack-pop" title="8-Layer Full-Stack Architecture Map (L0 Silicon Physics to L7 Observatory) (0)">
           <span>STACK</span>
         </button>
+        <button id="agents-toggle" class="btn btn-agents hide-md" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">
+          <span class="dot online"></span><span>MCP</span>
+        </button>
         <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify 38 Physics, Symplectic, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
           <span>⚡ VERIFY KERNEL</span>
         </button>
@@ -626,15 +629,26 @@
           <div id="tel-cohort-group" class="flag-group tel-cohort-group" role="group" aria-label="Session cohort">
             <button id="tel-cohort-human" class="fbtn active" data-cohort="human" type="button" aria-pressed="true" title="Show verified human browser sessions (filter AI agents and automated bots)">HUMAN</button>
             <button id="tel-cohort-agents" class="fbtn" data-cohort="agents" type="button" aria-pressed="false" title="Show identified AI agents, MCP clients, Markdown fetchers, and WebMCP browser agents">AGENTS</button>
+            <button id="tel-cohort-bots" class="fbtn" data-cohort="bots" type="button" aria-pressed="false" title="Show automated/headless browsers and datacenter scrapers">BOTS</button>
             <button id="tel-cohort-all" class="fbtn" data-cohort="all" type="button" aria-pressed="false" title="Show all sessions including humans, AI agents, and automated bots">ALL</button>
           </div>
-          <span id="tel-bot-badge" class="pill pill-muted">0 bot filtered</span>
+          <span id="tel-bot-badge" class="pill pill-muted">0 agent · 0 bot filtered</span>
         </div>
-        <span class="tel-cohort-note">KPIs, live browsers &amp; breakdowns reflect active cohort · forever archive retains 100% of events</span>
+        <div class="tel-cohort-right">
+          <span class="tel-cohort-note hide-md">KPIs &amp; table reflect cohort · Radar always shows live AI agents &amp; bots</span>
+          <button id="tel-open-agents" class="btn btn-xs btn-agents" type="button" title="Open Read-Only Remote MCP &amp; Agent Discovery Hub (A)">MCP / AGENTS HUB ↗</button>
+        </div>
       </div>
       <div class="hud tel-hud">
         <div class="hud-cell"><span class="k">ACTIVE NOW</span><span class="v c-live" id="t-active">—</span></div>
         <div class="hud-cell"><span class="k">SESSIONS</span><span class="v" id="t-sessions">—</span></div>
+        <button class="hud-cell hud-btn" id="hud-tel-agents" type="button" title="Click to filter #telemetry to identified AI agents &amp; MCP clients">
+          <span class="hud-main">
+            <span class="k">AI AGENTS</span>
+            <span class="v c-live" id="t-agents">—</span>
+            <span class="s" id="t-agents-sub">0 bots</span>
+          </span>
+        </button>
         <div class="hud-cell"><span class="k">EVENTS</span><span class="v" id="t-events">—</span></div>
         <div class="hud-cell"><span class="k">MED TTFB</span><span class="v c-pure" id="t-ttfb">—</span></div>
         <div class="hud-cell"><span class="k">MED BOOT</span><span class="v c-pure" id="t-boot">—</span></div>
@@ -644,6 +658,44 @@
       </div>
       <div class="tel-grid">
         <div class="tel-left">
+          <div id="tel-agent-radar" class="tel-agent-radar" aria-label="Live AI Agent and Bot Detection Radar">
+            <div class="tel-sec-hdr">
+              <span>AI AGENT &amp; BOT DETECTION RADAR <small>(35+ AI UAs · RFC 9421 Signature-Agent · MCP · Accept: text/markdown · /.well-known · WebMCP · headless/ASN heuristics)</small></span>
+              <span class="tel-hdr-actions">
+                <span id="radar-mix-pill" class="pill c-live">syncing…</span>
+                <button id="radar-view-agents" class="btn btn-xs" type="button" title="Switch session table to AI AGENTS cohort">AGENTS</button>
+                <button id="radar-view-bots" class="btn btn-xs" type="button" title="Switch session table to automated BOTS cohort">BOTS</button>
+                <a class="btn btn-xs" href="/?log=telemetry-summary" target="_blank" rel="noopener" title="Open live edge &amp; agent telemetry summary JSON">JSON ↗</a>
+              </span>
+            </div>
+            <div class="radar-body">
+              <div class="radar-mix-row">
+                <div id="radar-mix-bar" class="radar-mix-bar" aria-hidden="true">
+                  <i id="rm-human" class="rm-seg rm-human"></i>
+                  <i id="rm-agent" class="rm-seg rm-agent"></i>
+                  <i id="rm-bot" class="rm-seg rm-bot"></i>
+                </div>
+                <div id="radar-mix-legend" class="radar-mix-legend">Syncing live actor mix…</div>
+              </div>
+              <div id="radar-chips" class="radar-chips" aria-label="Detected AI agent signatures"></div>
+              <div class="tel-tbl-wrap radar-recent-wrap">
+                <table class="tel-tbl">
+                  <thead>
+                    <tr>
+                      <th>CLASS</th>
+                      <th>AGENT / BOT IDENTITY</th>
+                      <th>KIND / VENDOR</th>
+                      <th>ENDPOINTS HIT</th>
+                      <th>DETECTION SIGNALS</th>
+                      <th>EDGE</th>
+                      <th class="num">SEEN</th>
+                    </tr>
+                  </thead>
+                  <tbody id="radar-recent-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
           <div class="tel-sec-hdr">
             <span>GOOGLE COLAB BUILD RIG &amp; LEAN 4 COMPILE TELEMETRY <small>(500ms CPU/RAM/IO · Lean profiler · #print axioms · forever run archive)</small></span>
             <span class="tel-hdr-actions">
@@ -1071,9 +1123,62 @@ LIMIT 50</pre>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd>–<kbd>7</kbd> views · <kbd>V</kbd> verify · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
-    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
+    <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd>–<kbd>8</kbd> views · <kbd>V</kbd> verify · <kbd>A</kbd> MCP · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
+    <span><button id="ftr-agents-btn" class="ftr-link-btn" type="button" title="Open Read-Only Remote MCP &amp; Agent Interoperability Hub (A)">MCP / Agents</button> · <a href="/llms.txt">llms.txt</a> · <a href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a> · <a href="/.well-known/api-catalog" target="_blank" rel="noopener">API Catalog</a> · <a href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
+
+  <div id="agents-pop" class="shortcuts-pop stack-pop agents-pop" hidden role="dialog" aria-label="Agent Interoperability and Read-Only Remote MCP Hub">
+    <div class="sp-hdr">
+      <span>AGENT INTEROPERABILITY &amp; REMOTE MCP (READ-ONLY · ZERO AUTH)</span>
+      <span class="ag-pop-hdr-r">
+        <span class="pill c-pure">9 TOOLS · 7 RESOURCES</span>
+        <button id="agents-close" class="btn btn-xs" type="button" aria-label="Close agent hub">✕</button>
+      </span>
+    </div>
+    <div class="ag-pop-sec">
+      <div class="ag-pop-row">
+        <span class="ag-pop-k">REMOTE MCP</span>
+        <code class="ag-pop-code">https://mcp.physproof.thisness.us/</code>
+        <button id="ag-copy-mcp-url" class="btn btn-xs" type="button">COPY URL</button>
+        <button id="ag-copy-mcp-json" class="btn btn-xs btn-verify" type="button">COPY MCP JSON</button>
+      </div>
+      <div class="ag-pop-row">
+        <span class="ag-pop-k">MARKDOWN</span>
+        <code class="ag-pop-code">curl -H "Accept: text/markdown" https://physproof.thisness.us/</code>
+        <button id="ag-copy-md-curl" class="btn btn-xs" type="button">COPY CURL</button>
+        <a class="btn btn-xs" href="/?format=md" target="_blank" rel="noopener">OPEN ↗</a>
+      </div>
+      <div class="ag-pop-row">
+        <span class="ag-pop-k">LIVE JSON</span>
+        <code class="ag-pop-code">curl -H "Accept: application/json" https://physproof.thisness.us/</code>
+        <a class="btn btn-xs" href="/?format=json" target="_blank" rel="noopener">OVERVIEW ↗</a>
+        <a class="btn btn-xs" href="/.well-known/search?q=Landauer" target="_blank" rel="noopener">SEARCH ↗</a>
+      </div>
+    </div>
+    <div class="ag-pop-links">
+      <a class="ag-chip-link" href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a>
+      <a class="ag-chip-link" href="/.well-known/mcp/server-card.json" target="_blank" rel="noopener">server-card.json</a>
+      <a class="ag-chip-link" href="/.well-known/api-catalog" target="_blank" rel="noopener">api-catalog (RFC 9727)</a>
+      <a class="ag-chip-link" href="/.well-known/agent-skills/index.json" target="_blank" rel="noopener">agent-skills (SHA-256)</a>
+      <a class="ag-chip-link" href="/.well-known/agent.json" target="_blank" rel="noopener">agent.json (A2A)</a>
+      <a class="ag-chip-link" href="/openapi.json" target="_blank" rel="noopener">openapi.json</a>
+      <a class="ag-chip-link" href="/meta.json" target="_blank" rel="noopener">/meta.json</a>
+      <a class="ag-chip-link" href="/?log=status" target="_blank" rel="noopener">?log=status</a>
+      <a class="ag-chip-link" href="/?log=telemetry-summary" target="_blank" rel="noopener">?log=telemetry-summary</a>
+      <a class="ag-chip-link" href="/robots.txt" target="_blank" rel="noopener">/robots.txt</a>
+      <a class="ag-chip-link" href="/sitemap.xml" target="_blank" rel="noopener">/sitemap.xml</a>
+    </div>
+    <div class="ag-pop-meta">
+      <span>DNS-AID: <code>_agents.physproof.thisness.us</code> · WebMCP: <code>navigator.modelContext</code> (lazy 0 B) · CORS: <code>*</code> (GET/HEAD + MCP) · <code>Content-Signal: use=full</code></span>
+    </div>
+    <div class="ag-pop-live">
+      <div class="ag-pop-live-hdr">
+        <span id="ag-pop-live-summary">LIVE AGENT TELEMETRY · loading…</span>
+        <button id="ag-pop-open-tel" class="btn btn-xs btn-verify" type="button">OPEN AGENT RADAR IN #TELEMETRY ↗</button>
+      </div>
+      <div id="ag-pop-live-chips" class="radar-chips"></div>
+    </div>
+  </div>
 
   <div id="stack-pop" class="shortcuts-pop stack-pop" hidden role="dialog" aria-label="8-Layer Full-Stack Architecture Map">
     <div class="sp-hdr">
@@ -1081,9 +1186,10 @@ LIMIT 50</pre>
       <button id="stack-close" class="btn btn-xs" type="button" aria-label="Close stack map">✕</button>
     </div>
     <div class="stack-rows">
-      <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY</span></button>
+      <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY · Agent/Bot Radar</span></button>
+      <button class="stack-row stack-row-accent" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n">Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 9 tools · Markdown · /.well-known ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n">Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0)</span></button>
-      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">30</span> proofs) · Aeneas · rustc TV</span></button>
+      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">38</span> proofs) · Aeneas · rustc TV</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n">Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n">RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS)</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 9/9 mutants</span></button>
@@ -1125,7 +1231,8 @@ LIMIT 50</pre>
         <div class="sp-row"><kbd>6</kbd> / <kbd>S</kbd><span>Silicon Observatory (SoC)</span></div>
         <div class="sp-row"><kbd>7</kbd> / <kbd>J</kbd><span>Epistemic Chronicle (#journal)</span></div>
         <div class="sp-row"><kbd>8</kbd> / <kbd>C</kbd><span>Symplectic &amp; Control Lab (Offline Wasm)</span></div>
-        <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier (38)</span></div>
+        <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier</span></div>
+        <div class="sp-row"><kbd>A</kbd><span>Agent Interop &amp; Remote MCP Hub</span></div>
         <div class="sp-row"><kbd>0</kbd><span>8-Layer Full-Stack Map</span></div>
       </div>
       <div class="sp-sec">

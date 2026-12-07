@@ -221,6 +221,17 @@ const shortcutsCloseBtn = el('shortcuts-close');
 const stackToggleBtn = el('stack-toggle');
 const stackPop = el('stack-pop');
 const stackCloseBtn = el('stack-close');
+const agentsToggleBtn = el('agents-toggle');
+const agentsPop = el('agents-pop');
+const agentsCloseBtn = el('agents-close');
+const ftrAgentsBtn = el('ftr-agents-btn');
+const telOpenAgentsBtn = el('tel-open-agents');
+const agPopLiveSummaryEl = el('ag-pop-live-summary');
+const agPopLiveChipsEl = el('ag-pop-live-chips');
+const agPopOpenTelBtn = el('ag-pop-open-tel');
+const agCopyMcpUrlBtn = el('ag-copy-mcp-url');
+const agCopyMcpJsonBtn = el('ag-copy-mcp-json');
+const agCopyMdCurlBtn = el('ag-copy-md-curl');
 const liveHistoryMainEl = el('live-history-main');
 const liveHistoryLeanOsEl = el('live-history-lean-os');
 const liveHistorySocEl = el('live-history-soc');
@@ -275,8 +286,16 @@ const telSinceEl = el('tel-since');
 const telCohortGroupEl = el('tel-cohort-group');
 const telCohortHumanBtn = el('tel-cohort-human');
 const telCohortAgentsBtn = el('tel-cohort-agents');
+const telCohortBotsBtn = el('tel-cohort-bots');
 const telCohortAllBtn = el('tel-cohort-all');
 const telBotBadgeEl = el('tel-bot-badge');
+const hudTelAgentsBtn = el('hud-tel-agents');
+const radarMixPillEl = el('radar-mix-pill');
+const radarMixLegendEl = el('radar-mix-legend');
+const radarChipsEl = el('radar-chips');
+const radarRecentBodyEl = el('radar-recent-body');
+const radarViewAgentsBtn = el('radar-view-agents');
+const radarViewBotsBtn = el('radar-view-bots');
 const selfVpEl = el('self-vp');
 const isPageVisible = () => document.visibilityState === 'visible';
 const telWsStateEl = el('tel-ws-state');
@@ -5452,7 +5471,7 @@ let telRenderScheduled = false;
 let telPinnedTop = true;
 let telUnseenLive = 0;
 let telDidInitialGlow = false;
-let telCohort = 'human'; // 'human' | 'agents' | 'all'
+let telCohort = 'human'; // 'human' | 'agents' | 'bots' | 'all'
 let telCohortUserPicked = false;
 let lastTelSnapshot = null;
 const telFreshAt = new Map();
@@ -5498,32 +5517,210 @@ function isBotSession(s) {
 function syncTelCohortUi(effectiveCohort, humanCount, agentCount, genericBotCount, allCount) {
   const isHuman = effectiveCohort === 'human';
   const isAgents = effectiveCohort === 'agents';
+  const isBots = effectiveCohort === 'bots';
   const isAll = effectiveCohort === 'all';
   if (telCohortHumanBtn) {
     telCohortHumanBtn.classList.toggle('active', isHuman);
     telCohortHumanBtn.setAttribute('aria-pressed', isHuman ? 'true' : 'false');
+    telCohortHumanBtn.textContent = humanCount > 0 ? `HUMAN (${fmtNum(humanCount)})` : 'HUMAN';
   }
   if (telCohortAgentsBtn) {
     telCohortAgentsBtn.classList.toggle('active', isAgents);
     telCohortAgentsBtn.setAttribute('aria-pressed', isAgents ? 'true' : 'false');
     telCohortAgentsBtn.textContent = agentCount > 0 ? `AGENTS (${fmtNum(agentCount)})` : 'AGENTS';
   }
+  if (telCohortBotsBtn) {
+    telCohortBotsBtn.classList.toggle('active', isBots);
+    telCohortBotsBtn.setAttribute('aria-pressed', isBots ? 'true' : 'false');
+    telCohortBotsBtn.textContent = genericBotCount > 0 ? `BOTS (${fmtNum(genericBotCount)})` : 'BOTS';
+  }
   if (telCohortAllBtn) {
     telCohortAllBtn.classList.toggle('active', isAll);
     telCohortAllBtn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+    telCohortAllBtn.textContent = allCount > 0 ? `ALL (${fmtNum(allCount)})` : 'ALL';
   }
   if (telBotBadgeEl) {
     if (isHuman) {
-      telBotBadgeEl.textContent =
-        agentCount > 0
-          ? `${fmtNum(agentCount)} agent · ${fmtNum(genericBotCount)} bot filtered`
-          : `${fmtNum(genericBotCount)} bot filtered`;
+      telBotBadgeEl.textContent = `${fmtNum(agentCount)} agent · ${fmtNum(genericBotCount)} bot filtered`;
     } else if (isAgents) {
       telBotBadgeEl.textContent = `${fmtNum(agentCount)} AI agent${agentCount === 1 ? '' : 's'} · ${fmtNum(allCount)} total`;
+    } else if (isBots) {
+      telBotBadgeEl.textContent = `${fmtNum(genericBotCount)} automated bot${genericBotCount === 1 ? '' : 's'} · ${fmtNum(allCount)} total`;
     } else {
       telBotBadgeEl.textContent = `${fmtNum(allCount)} total · ${fmtNum(agentCount)} agent · ${fmtNum(genericBotCount)} bot`;
     }
     telBotBadgeEl.title = `${fmtNum(humanCount)} human · ${fmtNum(agentCount)} AI agent · ${fmtNum(genericBotCount)} automated/headless bot sessions`;
+  }
+}
+
+function renderAgentRadar(allArr, humanCount, agentCount, botCount, allCount, agentBreakPairs) {
+  const denom = Math.max(1, humanCount + agentCount + botCount);
+  const hPct = Math.round((100 * humanCount) / denom);
+  const aPct = Math.round((100 * agentCount) / denom);
+  const bPct = Math.max(0, 100 - hPct - aPct);
+  const rmH = el('rm-human');
+  const rmA = el('rm-agent');
+  const rmB = el('rm-bot');
+  if (rmH) rmH.style.width = `${hPct}%`;
+  if (rmA) rmA.style.width = `${aPct}%`;
+  if (rmB) rmB.style.width = `${bPct}%`;
+
+  if (radarMixPillEl) {
+    radarMixPillEl.textContent = `${fmtNum(agentCount)} AI AGENT${agentCount === 1 ? '' : 'S'} · ${fmtNum(botCount)} BOT${botCount === 1 ? '' : 'S'}`;
+  }
+  if (radarMixLegendEl) {
+    radarMixLegendEl.textContent = `${fmtNum(humanCount)} human (${hPct}%) · ${fmtNum(agentCount)} AI agents (${aPct}%) · ${fmtNum(botCount)} bots (${bPct}%)`;
+  }
+
+  const nonHuman = allArr.filter((s) => getSessionActorClass(s) !== 'human');
+
+  if (radarChipsEl) {
+    const cFrag = document.createDocumentFragment();
+    const pairs = Array.isArray(agentBreakPairs) && agentBreakPairs.length
+      ? agentBreakPairs
+      : (() => {
+          const m = new Map();
+          for (const s of nonHuman) {
+            if (getSessionActorClass(s) !== 'agent') continue;
+            const lbl = s.agent_name
+              ? s.agent_vendor
+                ? `${s.agent_name} (${s.agent_vendor})`
+                : s.agent_name
+              : s.browser || 'AI Agent';
+            m.set(lbl, (m.get(lbl) || 0) + 1);
+          }
+          return [...m.entries()].sort((a, b) => b[1] - a[1]);
+        })();
+
+    for (const [lbl, cnt] of pairs.slice(0, 10)) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'radar-chip';
+      btn.title = `Inspect ${lbl} sessions in AGENTS cohort`;
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = lbl;
+      const cntSpan = document.createElement('span');
+      cntSpan.className = 'radar-chip-cnt';
+      cntSpan.textContent = fmtNum(cnt);
+      btn.append(nameSpan, cntSpan);
+      btn.addEventListener('click', () => {
+        telCohort = 'agents';
+        telCohortUserPicked = true;
+        const match = nonHuman.find((s) => {
+          const sLbl = s.agent_name
+            ? s.agent_vendor
+              ? `${s.agent_name} (${s.agent_vendor})`
+              : s.agent_name
+            : s.browser || '';
+          return sLbl === lbl || (s.agent_name && lbl.startsWith(s.agent_name));
+        });
+        if (match) selectedSid = match.sid;
+        renderTelemetryTables();
+      });
+      cFrag.appendChild(btn);
+    }
+    if (botCount > 0) {
+      const bBtn = document.createElement('button');
+      bBtn.type = 'button';
+      bBtn.className = 'radar-chip is-bot-chip';
+      bBtn.title = 'Inspect automated/headless bot & scraper sessions';
+      const bn = document.createElement('span');
+      bn.textContent = 'Automated / Headless Bots';
+      const bc = document.createElement('span');
+      bc.className = 'radar-chip-cnt';
+      bc.textContent = fmtNum(botCount);
+      bBtn.append(bn, bc);
+      bBtn.addEventListener('click', () => {
+        telCohort = 'bots';
+        telCohortUserPicked = true;
+        renderTelemetryTables();
+      });
+      cFrag.appendChild(bBtn);
+    }
+    if (!cFrag.childNodes.length) {
+      const empty = document.createElement('span');
+      empty.className = 'pill pill-muted';
+      empty.textContent = 'Listening for AI agents & bots (try curl -H "Accept: text/markdown" https://physproof.thisness.us/ or /mcp)';
+      cFrag.appendChild(empty);
+    }
+    radarChipsEl.replaceChildren(cFrag);
+  }
+
+  if (radarRecentBodyEl) {
+    const rFrag = document.createDocumentFragment();
+    const recent = nonHuman.slice(0, 6);
+    if (!recent.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 7;
+      td.textContent = 'No AI agent or bot sessions recorded yet.';
+      tr.appendChild(td);
+      rFrag.appendChild(tr);
+    } else {
+      for (const s of recent) {
+        const cls = getSessionActorClass(s);
+        const isAg = cls === 'agent';
+        const tr = document.createElement('tr');
+        if (s.sid === selectedSid) tr.classList.add('selected');
+        if (isAg) tr.classList.add('is-agent-row');
+        else tr.classList.add('is-bot-row');
+        tr.addEventListener('click', () => {
+          selectedSid = s.sid;
+          telCohort = isAg ? 'agents' : 'bots';
+          telCohortUserPicked = true;
+          renderTelemetryTables();
+          renderInspector(s);
+        });
+
+        const tdCls = document.createElement('td');
+        const pill = document.createElement('span');
+        pill.className = isAg
+          ? s.agent_verified
+            ? 'badge badge-agent badge-agent-verified'
+            : 'badge badge-agent'
+          : 'badge badge-bot';
+        pill.textContent = isAg ? (s.agent_verified ? 'AGENT ✓' : 'AGENT') : 'BOT';
+        tdCls.appendChild(pill);
+
+        const tdId = document.createElement('td');
+        tdId.textContent = isAg ? s.agent_name || s.browser || 'AI Agent' : s.browser || 'Automated Bot';
+
+        const tdKind = document.createElement('td');
+        tdKind.textContent = isAg
+          ? [s.agent_kind || 'ai-agent', s.agent_vendor || ''].filter(Boolean).join(' · ')
+          : s.detail?.edge?.asOrg || s.gpu_summary || 'headless';
+
+        const eps = Array.isArray(s.endpoints) && s.endpoints.length
+          ? s.endpoints
+          : Array.isArray(s.detail?.client?.endpoints) && s.detail.client.endpoints.length
+            ? s.detail.client.endpoints
+            : [s.path || '/'];
+        const tdEp = document.createElement('td');
+        tdEp.textContent = eps.length > 2 ? `${eps.slice(0, 2).join(', ')} (+${eps.length - 2})` : eps.join(', ');
+        tdEp.title = eps.join(', ');
+
+        const sigs = Array.isArray(s.agent_signals) && s.agent_signals.length
+          ? s.agent_signals.slice(0, 3).join(' · ')
+          : s.detail?.edge?.mcpProtocol
+            ? `mcp:${s.detail.edge.mcpProtocol}`
+            : s.gpu_summary || 'heuristic';
+        const tdSig = document.createElement('td');
+        tdSig.className = 'radar-sig-cell';
+        tdSig.textContent = sigs;
+        tdSig.title = Array.isArray(s.agent_signals) ? s.agent_signals.join(' · ') : sigs;
+
+        const tdEdge = document.createElement('td');
+        tdEdge.textContent = `${s.colo || '—'} · ${s.country || '—'} · ${s.http_proto || 'HTTP'}`;
+
+        const tdSeen = document.createElement('td');
+        tdSeen.className = 'num';
+        tdSeen.textContent = s.live ? `LIVE · ${fmtAgo(s.last_seen)}` : fmtAgo(s.last_seen);
+
+        tr.append(tdCls, tdId, tdKind, tdEp, tdSig, tdEdge, tdSeen);
+        rFrag.appendChild(tr);
+      }
+    }
+    radarRecentBodyEl.replaceChildren(rFrag);
   }
 }
 
@@ -5774,11 +5971,11 @@ function renderTelemetryTables() {
   const allArr = [...sessionsMap.values()].sort((a, b) => b.last_seen - a.last_seen);
   const humanArr = [];
   const agentArr = [];
-  let genericBotLoaded = 0;
+  const botArr = [];
   for (const s of allArr) {
     const cls = getSessionActorClass(s);
     if (cls === 'agent') agentArr.push(s);
-    else if (cls === 'bot') genericBotLoaded += 1;
+    else if (cls === 'bot') botArr.push(s);
     else humanArr.push(s);
   }
   const effectiveCohort =
@@ -5790,24 +5987,30 @@ function renderTelemetryTables() {
       ? humanArr
       : effectiveCohort === 'agents'
         ? agentArr
-        : allArr;
+        : effectiveCohort === 'bots'
+          ? botArr
+          : allArr;
   const snapAllTotals = lastTelSnapshot?.totals || null;
   const snapCohortTotals =
     effectiveCohort === 'human'
       ? lastTelSnapshot?.human_totals || null
       : effectiveCohort === 'agents'
         ? lastTelSnapshot?.agent_totals || null
-        : snapAllTotals;
+        : effectiveCohort === 'bots'
+          ? lastTelSnapshot?.bot_totals || null
+          : snapAllTotals;
   const snapCohortBreakdowns =
     effectiveCohort === 'human'
       ? lastTelSnapshot?.human_breakdowns || null
       : effectiveCohort === 'agents'
         ? lastTelSnapshot?.agent_breakdowns || null
-        : lastTelSnapshot?.breakdowns || null;
+        : effectiveCohort === 'bots'
+          ? lastTelSnapshot?.bot_breakdowns || null
+          : lastTelSnapshot?.breakdowns || null;
   const useSnapTotals = Boolean(telHasMoreSessions && snapCohortTotals);
   const totalAgentSessions = Math.max(agentArr.length, Number(snapAllTotals?.agent_sessions) || 0);
   const totalGenericBots = Math.max(
-    genericBotLoaded,
+    botArr.length,
     Number(
       snapAllTotals?.generic_bot_sessions ??
         Math.max(0, (Number(snapAllTotals?.bot_sessions) || 0) - totalAgentSessions)
@@ -5816,6 +6019,12 @@ function renderTelemetryTables() {
   const totalAllSessions = Math.max(allArr.length, Number(snapAllTotals?.total_sessions) || 0);
   const totalHumanSessions = Math.max(humanArr.length, Number(lastTelSnapshot?.human_totals?.total_sessions) || 0);
   syncTelCohortUi(effectiveCohort, totalHumanSessions, totalAgentSessions, totalGenericBots, totalAllSessions);
+  const snapAgentPairs = Array.isArray(lastTelSnapshot?.agent_breakdowns?.agents)
+    ? lastTelSnapshot.agent_breakdowns.agents.map((x) => [x.label, x.count])
+    : null;
+  renderAgentRadar(allArr, totalHumanSessions, totalAgentSessions, totalGenericBots, totalAllSessions, snapAgentPairs);
+  if (el('t-agents')) el('t-agents').textContent = fmtNum(totalAgentSessions);
+  if (el('t-agents-sub')) el('t-agents-sub').textContent = `${fmtNum(totalGenericBots)} bots · ${fmtNum(totalHumanSessions)} human`;
 
   const active = useSnapTotals
     ? Number(snapCohortTotals.active_sessions) || 0
@@ -5866,7 +6075,7 @@ function renderTelemetryTables() {
     const tr = document.createElement('tr');
     if (s.sid === selectedSid) tr.classList.add('selected');
     if (isAgent) tr.classList.add('is-agent-row');
-    else if (isGenericBot && effectiveCohort === 'all') tr.classList.add('is-bot-row');
+    else if (isGenericBot && (effectiveCohort === 'all' || effectiveCohort === 'bots')) tr.classList.add('is-bot-row');
     applyFreshGlow(tr, sessionFreshAt, s.sid, 'tr-fresh');
     tr.addEventListener('click', () => {
       selectedSid = s.sid;
@@ -5887,7 +6096,7 @@ function renderTelemetryTables() {
         .filter(Boolean)
         .join(' · ');
       tdState.appendChild(agPill);
-    } else if (isGenericBot && effectiveCohort === 'all') {
+    } else if (isGenericBot && (effectiveCohort === 'all' || effectiveCohort === 'bots')) {
       const botPill = document.createElement('span');
       botPill.className = 'badge badge-bot';
       botPill.textContent = 'BOT';
@@ -6333,11 +6542,14 @@ function connectTelemetryWs() {
         totals: msg.totals || null,
         human_totals: msg.human_totals || null,
         agent_totals: msg.agent_totals || null,
+        bot_totals: msg.bot_totals || null,
         breakdowns: msg.breakdowns || null,
         human_breakdowns: msg.human_breakdowns || null,
         agent_breakdowns: msg.agent_breakdowns || null,
+        bot_breakdowns: msg.bot_breakdowns || null,
       };
       for (const s of msg.sessions || []) sessionsMap.set(s.sid, s);
+      for (const s of msg.recent_agents || []) sessionsMap.set(s.sid, s);
       if (msg.totals?.first_event_ts) firstTelTs = msg.totals.first_event_ts;
       if (msg.totals?.first_event_seq) firstTelSeq = msg.totals.first_event_seq;
       totalTelEvents = Math.max(totalTelEvents, msg.totals?.total_events || 0);
@@ -6916,10 +7128,70 @@ function wireEvents() {
     stackPop.hidden = !open;
     stackToggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
   };
+  const renderAgentsPopLive = (snap) => {
+    if (!snap || !agPopLiveSummaryEl) return;
+    const h = Number(snap.human_totals?.total_sessions) || 0;
+    const a = Number(snap.agent_totals?.total_sessions ?? snap.totals?.agent_sessions) || 0;
+    const b = Number(snap.bot_totals?.total_sessions ?? snap.totals?.generic_bot_sessions) || 0;
+    const tot = Number(snap.totals?.total_sessions) || h + a + b;
+    agPopLiveSummaryEl.textContent = `LIVE OBSERVED TRAFFIC · ${fmtNum(a)} AI AGENTS · ${fmtNum(b)} BOTS · ${fmtNum(h)} HUMANS (${fmtNum(tot)} TOTAL)`;
+    if (agPopLiveChipsEl) {
+      const frag = document.createDocumentFragment();
+      const list = Array.isArray(snap.agent_breakdowns?.agents) ? snap.agent_breakdowns.agents : [];
+      for (const item of list.slice(0, 8)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'radar-chip';
+        const nm = document.createElement('span');
+        nm.textContent = item.label;
+        const cn = document.createElement('span');
+        cn.className = 'radar-chip-cnt';
+        cn.textContent = fmtNum(item.count);
+        btn.append(nm, cn);
+        btn.addEventListener('click', () => {
+          setAgentsOpen(false);
+          telCohort = 'agents';
+          telCohortUserPicked = true;
+          switchView('telemetry');
+          renderTelemetryTables();
+        });
+        frag.appendChild(btn);
+      }
+      if (!frag.childNodes.length) {
+        const empty = document.createElement('span');
+        empty.className = 'pill pill-muted';
+        empty.textContent = 'Ready — connect any MCP client or fetch with Accept: text/markdown';
+        frag.appendChild(empty);
+      }
+      agPopLiveChipsEl.replaceChildren(frag);
+    }
+  };
+  let agentsPopLoaded = false;
+  const setAgentsOpen = (open) => {
+    if (!agentsPop) return;
+    agentsPop.hidden = !open;
+    agentsToggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      if (lastTelSnapshot) {
+        renderAgentsPopLive(lastTelSnapshot);
+      } else if (!agentsPopLoaded) {
+        agentsPopLoaded = true;
+        fetch('/?log=telemetry-summary')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((doc) => {
+            if (doc) renderAgentsPopLive(doc);
+          })
+          .catch(() => {
+            agentsPopLoaded = false;
+          });
+      }
+    }
+  };
   if (shortcutsBtn && shortcutsPop) {
     shortcutsBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       setStackOpen(false);
+      setAgentsOpen(false);
       setShortcutsOpen(shortcutsPop.hidden);
     });
     shortcutsCloseBtn?.addEventListener('click', () => setShortcutsOpen(false));
@@ -6933,6 +7205,7 @@ function wireEvents() {
     stackToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       setShortcutsOpen(false);
+      setAgentsOpen(false);
       setStackOpen(stackPop.hidden);
     });
     stackCloseBtn?.addEventListener('click', () => setStackOpen(false));
@@ -6942,12 +7215,60 @@ function wireEvents() {
       const target = btn.getAttribute('data-stack-jump');
       setStackOpen(false);
       if (target === 'verify') ensureKernelDrawer(true);
+      else if (target === 'agents-pop') setAgentsOpen(true);
       else if (target === 'journal-threads') openJournalFocus({ sectionId: 'journal-threads' });
       else if (target) switchView(target);
     });
     document.addEventListener('click', (e) => {
       if (!stackPop.hidden && !e.target.closest('#stack-pop') && !e.target.closest('#stack-toggle')) {
         setStackOpen(false);
+      }
+    });
+  }
+  if (agentsPop) {
+    const toggleAgentsHandler = (e) => {
+      e.stopPropagation();
+      setShortcutsOpen(false);
+      setStackOpen(false);
+      setAgentsOpen(agentsPop.hidden);
+    };
+    agentsToggleBtn?.addEventListener('click', toggleAgentsHandler);
+    ftrAgentsBtn?.addEventListener('click', toggleAgentsHandler);
+    telOpenAgentsBtn?.addEventListener('click', toggleAgentsHandler);
+    agentsCloseBtn?.addEventListener('click', () => setAgentsOpen(false));
+    agPopOpenTelBtn?.addEventListener('click', () => {
+      setAgentsOpen(false);
+      telCohort = 'agents';
+      telCohortUserPicked = true;
+      switchView('telemetry');
+      renderTelemetryTables();
+    });
+    const wireCopyBtn = (btn, text) => {
+      if (!btn) return;
+      btn.addEventListener('click', async () => {
+        const orig = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'COPIED ✓';
+          setTimeout(() => (btn.textContent = orig), 1100);
+        } catch (_) {}
+      });
+    };
+    wireCopyBtn(agCopyMcpUrlBtn, 'https://mcp.physproof.thisness.us/');
+    wireCopyBtn(
+      agCopyMcpJsonBtn,
+      JSON.stringify({ mcpServers: { physproof: { url: 'https://mcp.physproof.thisness.us/' } } }, null, 2)
+    );
+    wireCopyBtn(agCopyMdCurlBtn, 'curl -H "Accept: text/markdown" https://physproof.thisness.us/');
+    document.addEventListener('click', (e) => {
+      if (
+        !agentsPop.hidden &&
+        !e.target.closest('#agents-pop') &&
+        !e.target.closest('#agents-toggle') &&
+        !e.target.closest('#ftr-agents-btn') &&
+        !e.target.closest('#tel-open-agents')
+      ) {
+        setAgentsOpen(false);
       }
     });
   }
@@ -6989,7 +7310,30 @@ function wireEvents() {
           ? 'all'
           : btn.dataset.cohort === 'agents'
             ? 'agents'
-            : 'human';
+            : btn.dataset.cohort === 'bots'
+              ? 'bots'
+              : 'human';
+      telCohortUserPicked = true;
+      renderTelemetryTables();
+    });
+  }
+  if (hudTelAgentsBtn) {
+    hudTelAgentsBtn.addEventListener('click', () => {
+      telCohort = telCohort === 'agents' ? 'human' : 'agents';
+      telCohortUserPicked = true;
+      renderTelemetryTables();
+    });
+  }
+  if (radarViewAgentsBtn) {
+    radarViewAgentsBtn.addEventListener('click', () => {
+      telCohort = 'agents';
+      telCohortUserPicked = true;
+      renderTelemetryTables();
+    });
+  }
+  if (radarViewBotsBtn) {
+    radarViewBotsBtn.addEventListener('click', () => {
+      telCohort = 'bots';
       telCohortUserPicked = true;
       renderTelemetryTables();
     });
@@ -7239,7 +7583,9 @@ function wireEvents() {
       }
     }
     if (e.key === 'Escape') {
-      if (stackPop && !stackPop.hidden) {
+      if (agentsPop && !agentsPop.hidden) {
+        setAgentsOpen(false);
+      } else if (stackPop && !stackPop.hidden) {
         setStackOpen(false);
       } else if (shortcutsPop && !shortcutsPop.hidden) {
         setShortcutsOpen(false);
@@ -7263,8 +7609,9 @@ function wireEvents() {
       }
       return;
     }
-    if (!inInput && e.key === '?') { e.preventDefault(); setStackOpen(false); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
-    if (!inInput && e.key === '0') { e.preventDefault(); setShortcutsOpen(false); setStackOpen(stackPop ? stackPop.hidden : false); return; }
+    if (!inInput && e.key === '?') { e.preventDefault(); setStackOpen(false); setAgentsOpen(false); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
+    if (!inInput && e.key === '0') { e.preventDefault(); setShortcutsOpen(false); setAgentsOpen(false); setStackOpen(stackPop ? stackPop.hidden : false); return; }
+    if (!inInput && e.key.toLowerCase() === 'a') { e.preventDefault(); setShortcutsOpen(false); setStackOpen(false); setAgentsOpen(agentsPop ? agentsPop.hidden : false); return; }
     if (!inInput && e.key === '1') { e.preventDefault(); switchView('index'); return; }
     if (!inInput && (e.key === '2' || e.key.toLowerCase() === 'g')) { e.preventDefault(); switchView(currentMode === 'graph' ? 'index' : 'graph'); return; }
     if (!inInput && (e.key === '3' || e.key.toLowerCase() === 'l')) { e.preventDefault(); toggleLive(); return; }
