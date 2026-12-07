@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Compiler/Kernel Escape-Hatch Ratchet (`scripts/check_lean_hygiene.py`, `tests/check_lean_hygiene.test.mjs`):**
+  - Extended `check_lean_hygiene.py` with Rule 9 over its nesting-aware `lex_lean` code-only view: enforces strictly `0` `implemented_by`, `csimp`, `@[extern]`, Lean `unsafe` declarations/modifiers (ignoring `@[aesop ... unsafe ...]`, comments, strings, and backtick `Name` literals), `debug.skipKernelTC`, and `trustedArith`, plus a downward-only per-file `native_decide` ceiling (`24` total across 6 pinned `GapCorrectness*` files).
+  - Added automated regression tests in `tests/check_lean_hygiene.test.mjs` covering positive detection for all escape hatches and negative controls (`34/34` `npm test` passing, `0` violations across `1,613` project `.lean` files, `0` privacy findings).
+
 ### Fixed
 - **P0 Durable Object SQLite `O(1)` Event/Session/Build Counters & Bounded WebSocket Hello Payload (`src/live_trace_room.ts`, `src/telemetry_hub.ts`, `tests/wasm_and_worker.test.mjs`):**
   - Replaced `O(N)` `SELECT MIN/MAX/COUNT(*) FROM events` full-table scans in `LiveTraceRoom.readSessionState()`, `getEventsPage()`, and `syncArchiveToR2()` — plus correlated `SELECT COUNT(*)` subqueries in `readAllRunSummaries()` / `getBuildHeader()` — with idempotent `O(1)` counters persisted on `session_meta` (`first_seq`, `latest_seq`, `total_events`) and `build_runs` (`sample_count`, `module_count`, `last_cpu_pct`, `last_ram_used_gb`), bootstrapped once on cold migration and updated inline during `ingest()` / `recordBuildIngest()` with zero extra row writes.

@@ -15,6 +15,9 @@ and `PhysProof/**/*.lean` (leaving `vendor/lean-quantuminfo/` untouched):
      `.sorry-db`, `.refuted-axioms.json`, broken Clay Math `yang-mills-the-maths-gap/`).
   7. Zero contradictory in-house Apache-2.0 headers outside `LICENSES/third-party-manifest.json`.
   8. Zero PII, local home paths, personal emails, tokens, or private keys.
+  9. Zero unpinned compiler/kernel escape hatches (`implemented_by`, `csimp`,
+     `@[extern]`, Lean `unsafe` declarations/modifiers, `debug.skipKernelTC`,
+     `trustedArith`, and per-file pinned `native_decide` ratchet).
 """
 from __future__ import annotations
 
@@ -62,6 +65,27 @@ PII_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 # Explicit narrow allowlists (POSIX relative paths from PhysProof root)
 DOCSTRING_TEST_FIXTURE_ALLOWLIST: set[str] = set()
 CHECK_ALLOWLIST: set[str] = set()
+
+# Exact per-file ceiling for `native_decide` tactic invocations (ratchets down only).
+NATIVE_DECIDE_PINNED_COUNTS: dict[str, int] = {
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean": 2,
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean": 5,
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean": 7,
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructurePhase6.lean": 1,
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructurePhases14.lean": 1,
+    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanBody.lean": 8,
+}
+
+AESOP_ATTR_RE = re.compile(r"@\[\s*aesop\b[^\]]*\]")
+NATIVE_DECIDE_RE = re.compile(r"(?<!`)\bnative_decide\b")
+ZERO_ESCAPE_HATCH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("implemented_by", re.compile(r"(?<!`)\bimplemented_by\b")),
+    ("csimp", re.compile(r"(?<!`)\bcsimp\b")),
+    ("@[extern]", re.compile(r"(?:@\[[^\]]*\bextern\b|\battribute\s*\[[^\]]*\bextern\b)")),
+    ("debug.skipKernelTC", re.compile(r"(?<!`)\b(?:debug\.)?skipKernelTC\b")),
+    ("trustedArith", re.compile(r"(?<!`)\btrustedArith\b")),
+    ("unsafe", re.compile(r"(?<!`)\bunsafe\b")),
+]
 
 URL_SPAN_RE = re.compile(r"https?://[^\s)\"'<>]+")
 
@@ -330,6 +354,28 @@ def check_file(
         for m in rx.finditer(target):
             ln = target.count("\n", 0, m.start()) + 1
             violations["pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
+
+    # 9. Zero unpinned compiler/kernel escape hatches (lexer-stripped code_only view)
+    code_no_aesop = AESOP_ATTR_RE.sub(
+        lambda m: "".join("\n" if c == "\n" else " " for c in m.group(0)),
+        code_only,
+    )
+    for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
+        target = code_no_aesop if label == "unsafe" else code_only
+        for m in rx.finditer(target):
+            ln = target.count("\n", 0, m.start()) + 1
+            violations["escape_hatch"].append(
+                f"{rel}:{ln}: forbidden escape hatch `{label}` (`{m.group(0).strip()}`)"
+            )
+
+    nd_matches = list(NATIVE_DECIDE_RE.finditer(code_only))
+    if nd_matches:
+        pinned = NATIVE_DECIDE_PINNED_COUNTS.get(rel, 0)
+        if len(nd_matches) > pinned:
+            first_ln = code_only.count("\n", 0, nd_matches[0].start()) + 1
+            violations["unpinned_native_decide"].append(
+                f"{rel}:{first_ln}: {len(nd_matches)} `native_decide` hit(s) exceeds pinned ceiling {pinned}"
+            )
 
 
 def resolve_physproof_dir(cli_dir: str | None) -> Path:
