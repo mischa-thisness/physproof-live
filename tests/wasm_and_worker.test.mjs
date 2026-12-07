@@ -2227,4 +2227,13 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.ok(appSrc.includes('areaNameById.get(areaId)') && appSrc.includes('ensureDossierShardLoaded(areaName)'), 'app.js must resolve row.area from meta.areas[areaId] before fetching /dossier-<area>.json');
   assert.ok(appSrc.includes('ensureDossierShardLoaded') && appSrc.includes('ZONE 1 · KERNEL TRUTH') && appSrc.includes('ZONE 2 · EMPIRICAL & METROLOGY') && appSrc.includes('ZONE 3 · PRIOR WORK & BRIDGE'));
   assert.ok(cssSrc.includes('.md-zone-kernel') && cssSrc.includes('.md-zone-empirical') && cssSrc.includes('.md-zone-research'));
+
+  // 4. Phase 1 physproof-system 3-repo alignment & CI Gate 9 integration
+  const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
+  const rvUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'riscv_ui.js'), 'utf8');
+  const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
+  assert.ok(htmlSrc.includes('mischa-thisness/physproof-system'), 'index.html must link to mischa-thisness/physproof-system');
+  assert.ok(rvUiSrc.includes('mischa-thisness/physproof-system/blob/main/os/'), 'riscv_ui.js theorem source links must point to physproof-system/os/');
+  assert.ok(llmsSrc.includes('mischa-thisness/physproof-system'), 'llms.txt must document 3-repo physproof-system stack');
+  assert.ok(ciSrc.includes('repository: mischa-thisness/physproof-system') && ciSrc.includes('--system-dir _physproof_system_src'), 'sync-corpus CI must check out physproof-system for Gate 9');
 });

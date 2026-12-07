@@ -780,6 +780,7 @@ def verify_all_gates(
     physproof_dir: Path | None,
     lean_os_dir: Path | None,
     physproof_soc_dir: Path | None,
+    physproof_system_dir: Path | None = None,
     run_hygiene: bool = True,
 ) -> tuple[bool, dict[str, Any]]:
     """Run all 12 offline CI gates + Automated 4-Pair E3 Calibration Suite (<100 ms, zero network)."""
@@ -912,18 +913,25 @@ def verify_all_gates(
     # Load third-party manifest & companion repos for Gates 8 & 9
     third_party = load_third_party_manifest(physproof_dir)
     companion_decls: set[str] = set()
-    for comp_dir in (lean_os_dir, physproof_soc_dir):
-        if comp_dir and comp_dir.is_dir():
-            for lp in comp_dir.rglob("*.lean"):
-                if ".lake" in lp.parts:
-                    continue
-                txt = lp.read_text(encoding="utf-8", errors="replace")
-                for m in re.finditer(r"\b(?:theorem|lemma|def|abbrev|structure|inductive)\s+([A-Za-z0-9_.']+)", txt):
-                    companion_decls.add(m.group(1))
-            for vp in comp_dir.rglob("*.v"):
-                txt = vp.read_text(encoding="utf-8", errors="replace")
-                for m in re.finditer(r"\bmodule\s+([A-Za-z0-9_]+)", txt):
-                    companion_decls.add(m.group(1))
+    comp_dirs: list[Path] = []
+    if physproof_system_dir and physproof_system_dir.is_dir():
+        comp_dirs.append(physproof_system_dir)
+    for legacy_dir in (lean_os_dir, physproof_soc_dir):
+        if legacy_dir and legacy_dir.is_dir():
+            comp_dirs.append(legacy_dir)
+    for comp_dir in comp_dirs:
+        for lp in comp_dir.rglob("*.lean"):
+            if ".lake" in lp.parts:
+                continue
+            txt = lp.read_text(encoding="utf-8", errors="replace")
+            for m in re.finditer(r"\b(?:theorem|lemma|def|abbrev|structure|inductive)\s+([A-Za-z0-9_.']+)", txt):
+                companion_decls.add(m.group(1))
+        for vp in comp_dir.rglob("*.v"):
+            if ".lake" in vp.parts:
+                continue
+            txt = vp.read_text(encoding="utf-8", errors="replace")
+            for m in re.finditer(r"\bmodule\s+([A-Za-z0-9_]+)", txt):
+                companion_decls.add(m.group(1))
 
     # Load all pilot / research dossiers under dossiers/<area>/*.json
     dossier_files = sorted(p for p in dossiers_dir.rglob("*.json") if p.name != "schema.v1.json")
@@ -1073,7 +1081,7 @@ def verify_all_gates(
                 sym = br["target_symbol"].split()[0].strip("`")
                 leaf = sym.rsplit(".", 1)[-1]
                 if sym not in companion_decls and leaf not in companion_decls:
-                    errors.append(f"[Gate 9] {rel_lbl}: candidate target_symbol {sym!r} not found in lean-os / physproof-soc")
+                    errors.append(f"[Gate 9] {rel_lbl}: candidate target_symbol {sym!r} not found in physproof-system / lean-os / physproof-soc")
         else:  # B0
             if br["status"] != "none" or br["target_layer"] != "none" or br["target_symbol"] is not None or br["rationale"] is not None or br["lean_sketch"] is not None:
                 errors.append(f"[Gate 9] {rel_lbl}: B0 bridge must have status='none', target_layer='none', and null target_symbol/rationale/lean_sketch")
@@ -1235,6 +1243,7 @@ def verify_all_gates(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Hybrid 1C citation lockfile refresher + 12-Gate offline dossier verifier")
     parser.add_argument("--physproof-dir", help="Path to PhysProof repo root (auto-detects ../PhysProof if present)")
+    parser.add_argument("--system-dir", help="Path to physproof-system repo root (auto-detects ../physproof-system if present)")
     parser.add_argument("--dossiers-dir", default=str(REPO_ROOT / "dossiers"))
     parser.add_argument("--env-manifest", default=str(REPO_ROOT / "public" / "data" / "env-manifest.json"))
     parser.add_argument("--soc-json", default=str(REPO_ROOT / "public" / "data" / "soc.json"))
@@ -1263,6 +1272,7 @@ def main() -> int:
             return 2
         return refresh_citation_lock(phys_dir, lock_path, force=args.force_refresh, mirror_path=mirror_path)
 
+    sys_cand = Path(args.system_dir).resolve() if args.system_dir else (REPO_ROOT.parent / "physproof-system").resolve()
     lean_os_cand = (REPO_ROOT.parent / "lean-os").resolve()
     soc_cand = (REPO_ROOT.parent / "physproof-soc").resolve()
     ok, report = verify_all_gates(
@@ -1273,6 +1283,7 @@ def main() -> int:
         physproof_dir=phys_dir,
         lean_os_dir=lean_os_cand if lean_os_cand.is_dir() else None,
         physproof_soc_dir=soc_cand if soc_cand.is_dir() else None,
+        physproof_system_dir=sys_cand if sys_cand.is_dir() else None,
         run_hygiene=not args.skip_hygiene,
     )
 

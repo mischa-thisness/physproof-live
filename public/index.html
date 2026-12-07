@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Pure single-URL bare-metal observatory for PhysProof, lean-os &amp; PhysProof-SoC: Rust Wasm SIMD128 index, WebGPU dependency DAG, in-browser nanoda_lib Lean 4 kernel, live Colab profiler telemetry, RISC-V rv64gc emulator, and verified RTL Silicon Observatory." />
+  <meta name="description" content="Pure single-URL bare-metal observatory for PhysProof &amp; physproof-system (OS + SoC): Rust Wasm SIMD128 index, WebGPU dependency DAG, in-browser nanoda_lib Lean 4 kernel, live Colab profiler telemetry, RISC-V rv64gc OS emulator, and verified RTL Silicon Observatory." />
   <title>PhysProof — Bare-Metal Live Index</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preload" href="/app.css" as="style" />
@@ -45,7 +45,7 @@
           <button id="tab-telemetry" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Cloudflare Edge, Browser &amp; Colab Build Telemetry (4 / T)">
             <span class="dot" id="tel-dot"></span><span>TELEMETRY</span>
           </button>
-          <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified lean-os Firmware &amp; Stage-3 Microkernel — RV64GC Wasm Emulator (5 / O / R)">
+          <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified Firmware &amp; Stage-3 Microkernel (physproof-system/os) — RV64GC Wasm Emulator (5 / O / R)">
             <span class="dot" id="riscv-dot"></span><span>OS</span>
           </button>
           <button id="tab-soc" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified PhysProof-SoC RTL Silicon Observatory, WebGPU Lenses &amp; soc.wasm Logic Analyzer (6 / S)">
@@ -561,7 +561,7 @@
 
           <div class="tel-sec-hdr">
             <span>AUTONOMOUS AENEAS + BV_DECIDE SUPEROPTIMIZATION TRACE</span>
-            <a class="mono-link" href="https://github.com/mischa-thisness/lean-os" target="_blank" rel="noopener">mischa-thisness/lean-os</a>
+            <a class="mono-link" href="https://github.com/mischa-thisness/physproof-system/tree/main/os" target="_blank" rel="noopener">mischa-thisness/physproof-system/os ↗</a>
           </div>
           <div id="rv-superopt" class="rv-superopt"></div>
         </div>
@@ -809,7 +809,7 @@ LIMIT 50</pre>
 
           <div class="tel-sec-hdr">
             <span>COMPILE-TIME SILICON SCOPE LEDGER (SOC-001..SOC-010 · ZERO OVERCLAIMING)</span>
-            <a class="mono-link" href="https://github.com/mischa-thisness/physproof-soc" target="_blank" rel="noopener">mischa-thisness/physproof-soc ↗</a>
+            <a class="mono-link" href="https://github.com/mischa-thisness/physproof-system/tree/main/silicon" target="_blank" rel="noopener">mischa-thisness/physproof-system/silicon ↗</a>
           </div>
           <div class="tel-tbl-wrap soc-ledger-wrap">
             <table class="tel-tbl">
@@ -871,7 +871,7 @@ LIMIT 50</pre>
 
   <footer class="ftr" role="contentinfo">
     <span><kbd>/</kbd> search · <kbd>↑</kbd><kbd>↓</kbd> navigate · <kbd>Space</kbd> dossier · <kbd>Enter</kbd> GitHub · <kbd>1</kbd>–<kbd>6</kbd> views · <kbd>V</kbd> verify · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
-    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/lean-os" target="_blank" rel="noopener">lean-os</a> · <a href="https://github.com/mischa-thisness/physproof-soc" target="_blank" rel="noopener">PhysProof-SoC</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
+    <span><a href="/llms.txt">llms.txt</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
 
   <div id="stack-pop" class="shortcuts-pop stack-pop" hidden role="dialog" aria-label="8-Layer Full-Stack Architecture Map">
@@ -883,9 +883,9 @@ LIMIT 50</pre>
       <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY</span></button>
       <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n">Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0)</span></button>
       <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (26 proofs) · Aeneas · rustc TV</span></button>
-      <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n">Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">lean-os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC</span></button>
-      <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n">RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS)</span></button>
-      <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-soc (#soc) · Verilog-2005 · Yosys LEC · 9/9 mutants</span></button>
+      <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n">Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC</span></button>
+      <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n">RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS)</span></button>
+      <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 9/9 mutants</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L1</span><span class="stack-n">Physical Silicon Layout &amp; Photomasks</span><span class="stack-d">SKY130A OpenPDK · LibreLane 3.0.17 · 5,692 cells · 0 DRC/LVS</span></button>
       <div class="stack-row stack-row-tcb"><span class="stack-l">L0</span><span class="stack-n">Material Science, Device Physics &amp; Lab Reality</span><span class="stack-d">Physical TCB (SOC-008) · Landauer k_B T ln 2 · empirical falsification</span></div>
     </div>

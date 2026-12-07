@@ -1,12 +1,11 @@
 # PhysProof Live (https://physproof.thisness.us/)
 
-Pure single-URL bare-metal WebAssembly observatory (8 Rust→Wasm cores, zero frameworks, zero `wasm-bindgen`), forever append-only live thought-trace & Lean build feeds, full-history telemetry archive, in-browser Lean 4 independent kernel verifier, WebGPU dependency DAG blueprinter, verified RISC-V `rv64gc` emulator, and verified PhysProof-SoC RTL Silicon Observatory for `mischa-thisness/PhysProof`, `mischa-thisness/lean-os`, and `mischa-thisness/physproof-soc`.
+Pure single-URL bare-metal WebAssembly observatory (8 Rust→Wasm cores, zero frameworks, zero `wasm-bindgen`), forever append-only live thought-trace & Lean build feeds, full-history telemetry archive, in-browser Lean 4 independent kernel verifier, WebGPU dependency DAG blueprinter, verified RISC-V `rv64gc` OS emulator, and verified RTL Silicon Observatory for `mischa-thisness/PhysProof` and `mischa-thisness/physproof-system` (`os/` + `silicon/`).
 
-## Primary Sources
-- Lean 4 Corpus (CC0-1.0): https://github.com/mischa-thisness/PhysProof
-- Site, Wasm Cores & Edge Runtime (MIT): https://github.com/mischa-thisness/physproof-live
-- Verified RISC-V Firmware & OS Track (MIT): https://github.com/mischa-thisness/lean-os
-- Verified RISC-V System-on-Chip RTL Track (MIT): https://github.com/mischa-thisness/physproof-soc
+## Primary Sources (3-Repo Cohesion-Aligned Stack)
+- Layer 6 — Lean 4 Mathematical Physics Corpus (CC0-1.0): https://github.com/mischa-thisness/PhysProof
+- Layers 1–4 — Verified Silicon RTL, RISC-V ISA, Firmware & Stage-3 OS (MIT): https://github.com/mischa-thisness/physproof-system (`os/` + `silicon/`)
+- Layers 5 & 7 — Site, Wasm Cores & Edge Runtime (MIT): https://github.com/mischa-thisness/physproof-live
 
 ## Single-URL Architecture (`https://physproof.thisness.us/`)
 - `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `GRAPH` | `LIVE` | `TELEMETRY` | `OS` (`#os`, `#riscv` alias) | `SILICON` (`#soc`) + `STACK` 8-layer map + `VERIFY KERNEL` drawer, zero page reloads, strict no-`unsafe-inline` CSP) with live R2 metadata, latest build rig telemetry, and inlined `2,702 B` (`1,293 B` Brotli-11) Rust `#![no_std]` SIMD128 `PPL3` Wasm kernel baked into the initial response

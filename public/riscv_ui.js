@@ -942,7 +942,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       if (th.module) {
         const srcA = document.createElement('a');
         srcA.className = 'rv-thm-link';
-        srcA.href = `https://github.com/mischa-thisness/lean-os/blob/main/${th.module.replace(/\./g, '/')}.lean`;
+        srcA.href = `https://github.com/mischa-thisness/physproof-system/blob/main/os/${th.module.replace(/\./g, '/')}.lean`;
         srcA.target = '_blank';
         srcA.rel = 'noopener';
         srcA.textContent = 'LEAN ↗';

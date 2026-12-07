@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Phase 1 `physproof-system` 3-Repo Alignment & Live CI Gate 9 (`scripts/verify_dossiers.py`, `.github/workflows/ci.yml`, `public/{index.html,riscv_ui.js,tooltips.js,llms.txt}`, `crates/physproof-tips/src/catalog.rs`, `src/worker.ts`):**
+  - Added `--system-dir` support to `verify_dossiers.py` (auto-detecting `../physproof-system` with legacy `../lean-os` & `../physproof-soc` fallback) and added a shallow read-only checkout of `mischa-thisness/physproof-system` (`_physproof_system_src`) into `sync-corpus` CI so Gate 9 cross-repo bridge symbol verification runs live in GitHub Actions.
+  - Updated Observatory footer, `#stack-pop`, `#os` theorem source links (`os/`), `#soc` ledger link (`silicon/`), `llms.txt`, and `tips.wasm` (`ftr.system`) to the unified 3-repo `PhysProof` + `physproof-system` + `physproof-live` architecture, bumping `ASSET_REV` to `0.13.7` (`/__edge_root_v16`).
+
 ### Added
 - **Stage 2 — Phase 1.5 `LandauerErasure` `E2 → E3` Kernel Closure & Wave 1 Deep Dossier Scale-Out (`dossiers/`, `public/data/{build-profile,citation-lock,env-manifest,tags}.json`, `public/data/dossier-*.json`, `src/worker.ts`):**
   - **Dual `B3 + E3` Milestone (`LandauerErasure.lean`):** Ingested Phase 1.5 Colab Engine 2A telemetry (`2,461` verified `E3` witnesses across `65` theory modules) organically upgrading `PhysProof.Foundations.InformationThermodynamics.LandauerErasure` from `E2` to `E3` (solid Emerald + solid Gold dual verification!) via three atomic pure-kernel witnesses in `LandauerLadderTest.lean` (`Jun 2014`, `Gaudenzi 2018`, `Hong 2016`), clearing `missing_omnibus_upgrade` (`status: "cleared"`).

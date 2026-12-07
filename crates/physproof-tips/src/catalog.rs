@@ -813,6 +813,8 @@ pub const POOL: &[u8] = pack_pool![
       "Opens the structured plain-text guide summarizing PhysProof Live\u{2019}s single-URL routes, forever log endpoints, binary formats, and formal verification ecosystem for AI agents and developers."),
     ("\x16", "\x00", "ftr.live", "PhysProof Live Observatory Source", "GITHUB \u{00B7} MIT",
       "Opens the MIT-licensed repository for this website itself\u{2014}including all bare-metal #![no_std] Rust WebAssembly cores, WebGPU shaders, and the Cloudflare Worker edge multiplexer."),
+    ("\x16", "\x02", "ftr.system", "PhysProof System Repository (Silicon + ISA + OS)", "GITHUB \u{00B7} MIT",
+      "Opens the unified zero-Mathlib MIT repository uniting the verified RV64GC boot firmware and Stage-3 Sv39 microkernel (os/) with the cycle-accurate PhysProofSoC RTL, Verilog-2005, Yosys LEC, and SKY130A open silicon stack (silicon/)."),
     ("\x16", "\x02", "ftr.leanos", "Lean OS Firmware & Microkernel Repository", "GITHUB \u{00B7} MIT",
       "Opens the verified RV64GC boot firmware, Stage-3 Sv39 microkernel, Aeneas Rust refinement, and rustc translation-validation repository backing the OS emulator view."),
     ("\x16", "\x02", "ftr.soc", "PhysProof-SoC Hardware Repository", "GITHUB \u{00B7} MIT",
