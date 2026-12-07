@@ -9,9 +9,16 @@
 //! - 3: Yoshida 3-stage 4th-order symplectic composition (PP-0031)
 //! - 4: State-dependent adaptive-h(q) Störmer–Verlet (non-symplectic counterexample, PP-0144)
 //!
-//! Supported conservative Hamiltonian systems (`system_id`):
-//! - 0: 2D Double-Well Duffing Oscillator, H(q,p) = 1/2 p^2 - 1/2 q^2 + 1/4 q^4
-//! - 1: Harmonic Oscillator, H(q,p) = 1/2 p^2 + 1/2 omega^2 q^2
+//! Supported systems (`system_id`):
+//! - 0: 2D Double-Well Duffing Oscillator, H(q,p) = 1/2 p^2 - 1/2 q^2 + 1/4 q^4 (Track 5A)
+//! - 1: Harmonic Oscillator, H(q,p) = 1/2 p^2 + 1/2 omega^2 q^2 (Track 5A)
+//! - 2: Verified Q4.11 Neural ZOH Dissipative Double-Well Duffing around right well x = q - 1
+//!      (Track 5B, PP-0034 / PP-0145 / PP-0148 / PP-0149):
+//!        0 = Verified Q4.11 width-8 ReLU ZOH (h=1/16, gamma=127/128, uClamp=4)
+//!        1 = 1-LSB Tampered Bias (outBias - 1/2048, PP-0148)
+//!        2 = Passive u = 0 Damped ZOH (PP-0149)
+//!        3 = Unforced Undamped Störmer–Verlet Limit (gamma=1, u=0, PP-0145)
+//!        4 = Sign-Flipped Malicious Control (-w3)
 
 use core::arch::wasm32::unreachable;
 use core::panic::PanicInfo;
@@ -33,6 +40,99 @@ const YOSHIDA_W0: f64 = -1.7024143839193153;
 
 // Clamp threshold solely to keep diverging Explicit Euler finite for Canvas2D rendering
 const OVERFLOW_LIMIT: f64 = 1.0e5;
+
+// Track 5B Verified Q4.11 Width-8 ReLU Controller & Quadratic Lyapunov (exact 2^-20 dyadic ticks)
+// SHA-256: 3cebea99286e7cb10d0b1fd1cac1de0cc33748bf1cb61b71ab6face93c2b98c4 (PP-0034)
+const Q_SCALE: f64 = 1048576.0;
+const Q_WEIGHT_STEP: f64 = 512.0; // exact Q4.11 1-LSB = 1/2048
+const ZOH_H: f64 = 65536.0 / Q_SCALE;       // 1/16 = 0.0625
+const ZOH_HHALF: f64 = 32768.0 / Q_SCALE;   // 1/32 = 0.03125
+const ZOH_GAMMA: f64 = 1040384.0 / Q_SCALE; // 127/128 = 0.9921875
+const ZOH_UCLAMP: f64 = 4194304.0 / Q_SCALE; // 4.0
+const LYAP_P11: f64 = 1793024.0 / Q_SCALE;
+const LYAP_P12: f64 = 613376.0 / Q_SCALE;
+const LYAP_P22: f64 = 808448.0 / Q_SCALE;
+
+const MLP_W1: [[f64; 2]; 8] = [
+    [1271808.0 / Q_SCALE, -818688.0 / Q_SCALE],
+    [59904.0 / Q_SCALE, 202240.0 / Q_SCALE],
+    [-856576.0 / Q_SCALE, 3584.0 / Q_SCALE],
+    [521728.0 / Q_SCALE, 979456.0 / Q_SCALE],
+    [156672.0 / Q_SCALE, 604160.0 / Q_SCALE],
+    [385024.0 / Q_SCALE, 802304.0 / Q_SCALE],
+    [0.0, 0.0],
+    [-7680.0 / Q_SCALE, -56320.0 / Q_SCALE],
+];
+const MLP_B1: [f64; 8] = [
+    230400.0 / Q_SCALE,
+    117248.0 / Q_SCALE,
+    -14848.0 / Q_SCALE,
+    459776.0 / Q_SCALE,
+    367104.0 / Q_SCALE,
+    377856.0 / Q_SCALE,
+    -7680.0 / Q_SCALE,
+    -160256.0 / Q_SCALE,
+];
+const MLP_W2: [f64; 8] = [
+    872448.0 / Q_SCALE,
+    -152064.0 / Q_SCALE,
+    581632.0 / Q_SCALE,
+    -945664.0 / Q_SCALE,
+    -422400.0 / Q_SCALE,
+    -646144.0 / Q_SCALE,
+    0.0,
+    0.0,
+];
+const MLP_B2: f64 = 624128.0 / Q_SCALE;
+
+#[inline(always)]
+fn eval_quad_lyap(x: f64, v: f64) -> f64 {
+    LYAP_P11 * x * x + 2.0 * LYAP_P12 * x * v + LYAP_P22 * v * v
+}
+
+#[inline(always)]
+fn eval_mlp_u(x: f64, v: f64, bias_delta: f64, flip_w3: bool) -> f64 {
+    let mut acc = MLP_B2 + bias_delta;
+    let mut j = 0usize;
+    while j < 8 {
+        let pre = MLP_W1[j][0] * x + MLP_W1[j][1] * v + MLP_B1[j];
+        let act = if pre > 0.0 { pre } else { 0.0 };
+        let w = if flip_w3 && j == 3 { -MLP_W2[j] } else { MLP_W2[j] };
+        acc += w * act;
+        j += 1;
+    }
+    if acc > ZOH_UCLAMP {
+        ZOH_UCLAMP
+    } else if acc < -ZOH_UCLAMP {
+        -ZOH_UCLAMP
+    } else {
+        acc
+    }
+}
+
+#[inline(always)]
+fn duffing_shifted_grad(x: f64) -> f64 {
+    let x2 = x * x;
+    2.0 * x + 3.0 * x2 + x2 * x
+}
+
+#[inline(always)]
+fn step_duffing_zoh(x: f64, v: f64, u: f64, gamma: f64) -> (f64, f64) {
+    let v_half = gamma * v - ZOH_HHALF * duffing_shifted_grad(x) + ZOH_HHALF * u;
+    let x_next = x + ZOH_H * v_half;
+    let v_next = gamma * v_half - ZOH_HHALF * duffing_shifted_grad(x_next) + ZOH_HHALF * u;
+    (x_next, v_next)
+}
+
+#[inline(always)]
+fn zoh_control_for(idx: usize, x: f64, v: f64) -> f64 {
+    match idx {
+        0 => eval_mlp_u(x, v, 0.0, false),
+        1 => eval_mlp_u(x, v, -(Q_WEIGHT_STEP / Q_SCALE), false),
+        2 | 3 => 0.0,
+        _ => eval_mlp_u(x, v, 0.0, true),
+    }
+}
 
 #[repr(C)]
 struct ControlState {
@@ -127,12 +227,18 @@ fn hess_v(sys: u32, omega: f64, q: f64) -> f64 {
 
 #[inline(always)]
 fn exact_energy(sys: u32, omega: f64, q: f64, p: f64) -> f64 {
-    0.5 * p * p + pot_v(sys, omega, q)
+    if sys == 2 {
+        eval_quad_lyap(q, p)
+    } else {
+        0.5 * p * p + pot_v(sys, omega, q)
+    }
 }
 
 #[inline(always)]
 fn shadow_energy(sys: u32, omega: f64, h: f64, q: f64, p: f64) -> f64 {
-    if sys == 1 {
+    if sys == 2 {
+        eval_mlp_u(q, p, 0.0, false)
+    } else if sys == 1 {
         // Exact closed-form modified Hamiltonian for kick-drift-kick Störmer–Verlet
         // (PhysProof.Symplectic.verletHO_shadowHamiltonian_invariant, PP-0032):
         // H_tilde(q, p; h) = 1/2 p^2 + 1/2 omega^2 (1 - (h*omega)^2 / 4) q^2
@@ -218,7 +324,11 @@ fn push_ring_and_sync_stats() {
             let qi = st.q[i];
             let pi = st.p[i];
             let he = exact_energy(st.system_id, st.omega, qi, pi);
-            let hs = shadow_energy(st.system_id, st.omega, st.h, qi, pi);
+            let hs = if st.system_id == 2 {
+                zoh_control_for(i, qi, pi)
+            } else {
+                shadow_energy(st.system_id, st.omega, st.h, qi, pi)
+            };
 
             let dh = abs_f64(he - st.h0_exact);
             if dh > st.max_dh[i] && st.overflow[i] == 0 {
@@ -267,8 +377,14 @@ fn push_ring_and_sync_stats() {
 
 #[no_mangle]
 pub extern "C" fn reset(system_id: u32, q0: f64, p0: f64, h: f64, omega: f64) {
-    let sys = if system_id == 1 { 1 } else { 0 };
-    let h_safe = if h > 0.001 && h < 1.95 { h } else { 0.12 };
+    let sys = if system_id <= 2 { system_id } else { 0 };
+    let h_safe = if sys == 2 {
+        ZOH_H
+    } else if h > 0.001 && h < 1.95 {
+        h
+    } else {
+        0.12
+    };
     let w_safe = if omega > 0.05 && omega < 10.0 { omega } else { 1.0 };
 
     unsafe {
@@ -310,12 +426,18 @@ pub extern "C" fn step_n(count: u32) -> u32 {
                 if st.overflow[i] != 0 {
                     continue;
                 }
-                let (qn, pn) = match i {
-                    0 => step_verlet(sys, w, h, st.q[i], st.p[i]),
-                    1 => step_rk4(sys, w, h, st.q[i], st.p[i]),
-                    2 => step_euler(sys, w, h, st.q[i], st.p[i]),
-                    3 => step_yoshida4(sys, w, h, st.q[i], st.p[i]),
-                    _ => step_adaptive_verlet(sys, w, h, st.q[i], st.p[i]),
+                let (qn, pn) = if sys == 2 {
+                    let u = zoh_control_for(i, st.q[i], st.p[i]);
+                    let g = if i == 3 { 1.0 } else { ZOH_GAMMA };
+                    step_duffing_zoh(st.q[i], st.p[i], u, g)
+                } else {
+                    match i {
+                        0 => step_verlet(sys, w, h, st.q[i], st.p[i]),
+                        1 => step_rk4(sys, w, h, st.q[i], st.p[i]),
+                        2 => step_euler(sys, w, h, st.q[i], st.p[i]),
+                        3 => step_yoshida4(sys, w, h, st.q[i], st.p[i]),
+                        _ => step_adaptive_verlet(sys, w, h, st.q[i], st.p[i]),
+                    }
                 };
                 if !qn.is_finite()
                     || !pn.is_finite()
@@ -364,6 +486,16 @@ pub extern "C" fn eval_hamiltonian(system_id: u32, omega: f64, q: f64, p: f64) -
 
 #[no_mangle]
 pub extern "C" fn eval_shadow(system_id: u32, omega: f64, h: f64, q: f64, p: f64) -> f64 {
-    let sys = if system_id == 1 { 1 } else { 0 };
+    let sys = if system_id <= 2 { system_id } else { 0 };
     shadow_energy(sys, omega, h, q, p)
+}
+
+#[no_mangle]
+pub extern "C" fn eval_lyap(x: f64, v: f64) -> f64 {
+    eval_quad_lyap(x, v)
+}
+
+#[no_mangle]
+pub extern "C" fn eval_ctrl(x: f64, v: f64) -> f64 {
+    eval_mlp_u(x, v, 0.0, false)
 }

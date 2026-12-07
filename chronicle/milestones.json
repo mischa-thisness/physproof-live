@@ -55,7 +55,7 @@
         "native_decide": 24,
         "unused_physics_hyp": 20,
         "val_404_dois": 0,
-        "wasm_proofs": 40
+        "wasm_proofs": 44
       },
       "deltas": {
         "dual_b3_e3": 1,
@@ -69,7 +69,7 @@
         "native_decide": 0,
         "unused_physics_hyp": -1,
         "val_404_dois": -1,
-        "wasm_proofs": 10
+        "wasm_proofs": 14
       },
       "touched_modules": {
         "added": [
@@ -104,8 +104,16 @@
           "PhysProof.Validation.RootGates"
         ]
       },
-      "pp_tags": ["PP-0029", "PP-0133", "PP-0137", "PP-0138"],
-      "rtl_blocks": ["physproof_rv64_fsm", "pp_mac61_unit"],
+      "pp_tags": [
+        "PP-0029",
+        "PP-0133",
+        "PP-0137",
+        "PP-0138"
+      ],
+      "rtl_blocks": [
+        "physproof_rv64_fsm",
+        "pp_mac61_unit"
+      ],
       "eb_migrations": [
         {
           "module": "PhysProof.Foundations.InformationTheory.SourceCoding",
@@ -254,8 +262,17 @@
           "PhysProof.Validation.RootGates"
         ]
       },
-      "pp_tags": ["PP-0027", "PP-0028", "PP-0134", "PP-0135", "PP-0136"],
-      "rtl_blocks": ["pp_landauer_counter", "pp_mac61_unit"],
+      "pp_tags": [
+        "PP-0027",
+        "PP-0028",
+        "PP-0134",
+        "PP-0135",
+        "PP-0136"
+      ],
+      "rtl_blocks": [
+        "pp_landauer_counter",
+        "pp_mac61_unit"
+      ],
       "eb_migrations": [
         {
           "module": "PhysProof.Foundations.InformationTheory.SourceCoding",
@@ -358,8 +375,17 @@
           "PhysProof.Validation.RootGates"
         ]
       },
-      "pp_tags": ["PP-0015", "PP-0016"],
-      "rtl_blocks": ["physproof_rv64_fsm", "pp_mac61_unit", "pp_custom0_dec", "pp_vault_gate", "pp_pmp_lock_byte"],
+      "pp_tags": [
+        "PP-0015",
+        "PP-0016"
+      ],
+      "rtl_blocks": [
+        "physproof_rv64_fsm",
+        "pp_mac61_unit",
+        "pp_custom0_dec",
+        "pp_vault_gate",
+        "pp_pmp_lock_byte"
+      ],
       "eb_migrations": [],
       "adversarial_audit_catches": [
         {
@@ -441,7 +467,9 @@
         ]
       },
       "pp_tags": [],
-      "rtl_blocks": ["pp_landauer_counter"],
+      "rtl_blocks": [
+        "pp_landauer_counter"
+      ],
       "eb_migrations": [
         {
           "module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
@@ -626,7 +654,13 @@
           "PhysProof.Validation.RootGates"
         ]
       },
-      "pp_tags": ["PP-0006", "PP-0009", "PP-0010", "PP-0022", "PP-0023"],
+      "pp_tags": [
+        "PP-0006",
+        "PP-0009",
+        "PP-0010",
+        "PP-0022",
+        "PP-0023"
+      ],
       "rtl_blocks": [],
       "eb_migrations": [],
       "adversarial_audit_catches": [

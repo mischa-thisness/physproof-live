@@ -2627,17 +2627,35 @@ test('Track 5A #control v0: control.wasm (<64KB, exact HO shadow invariant, Duff
   assert.ok(verletMaxDhsDuff < verletMaxDhDuff * 0.25, `Duffing BCH shadow Hamiltonian (${verletMaxDhsDuff}) must be much flatter than H (${verletMaxDhDuff})`);
   assert.equal(eulerOverflowDuff, 1, 'Explicit Euler must blow up on double-well Duffing over 1500 steps');
 
-  // 4. Strictly lazy Canvas2D #control v0 UI (zero WebGPU WGSL, zero cold-boot fetch on /, 8 Track 5A closures in proofs.json)
+  // 4. Track 5B Verified Q4.11 Neural ZOH Duffing (system_id=2): enters B_0.0625(0) & traps in V <= 1/64
+  //    while Passive u=0 (i=2) and unforced Verlet (i=3) escape across saddle x = -1.
+  w.reset(2, 0.52, -0.42, 0.0625, 1.0);
+  w.step_n(100);
+  st = statsView();
+  const q411X = st[12 + 0 * 7 + 0];
+  const q411V = st[12 + 0 * 7 + 1];
+  const q411Lyap = st[12 + 0 * 7 + 2];
+  const passiveX = st[12 + 2 * 7 + 0];
+  const passiveLyap = st[12 + 2 * 7 + 2];
+  assert.ok(Math.abs(q411X) <= 0.0625 && Math.abs(q411V) <= 0.0625, `Q4.11 controller must enter B_0.0625(0), got (${q411X}, ${q411V})`);
+  assert.ok(q411Lyap <= 1 / 64, `Q4.11 controller must stay trapped in V <= 1/64, got V=${q411Lyap}`);
+  assert.ok(passiveX < -1.0 && passiveLyap > 1.0, `Passive u=0 must fail / escape saddle x=-1 from (0.52,-0.42), got x=${passiveX}, V=${passiveLyap}`);
+
+  // 5. Strictly lazy Canvas2D #control v1 UI (zero WebGPU WGSL, offline-first default, 592-cell cert JSON, 12 Track 5A+5B closures in proofs.json)
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const ctrlSrc = fs.readFileSync(path.join(ROOT, 'public', 'control_ui.js'), 'utf8');
+  const certDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'control-cert.json'), 'utf8'));
   const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
 
+  assert.equal(certDoc.leaves_count, 592);
+  assert.equal(certDoc.cells.length, 592);
+  assert.equal(certDoc.sha256, '3cebea99286e7cb10d0b1fd1cac1de0cc33748bf1cb61b71ab6face93c2b98c4');
   assert.ok(htmlSrc.includes('id="tab-control"') && htmlSrc.includes('id="control-view"'), 'index.html must expose #tab-control and #control-view');
   assert.ok(!/\sstyle\s*=\s*["']/i.test(htmlSrc), 'index.html must preserve zero inline style= attributes');
   assert.ok(appSrc.includes("import(assetUrl('/control_ui.js'))"), 'app.js must dynamically import /control_ui.js only on #control activation');
-  assert.ok(!/requestAdapter|createShaderModule|WGSL/i.test(ctrlSrc), 'control_ui.js v0 must be strictly Canvas2D (no WebGPU WGSL in v0)');
-  assert.ok(!/WebSocket|LIVE_TRACE/i.test(ctrlSrc), 'control_ui.js v0 must be offline-first with zero DO/WebSocket writes');
+  assert.ok(!/requestAdapter|createShaderModule|WGSL/i.test(ctrlSrc), 'control_ui.js v1 must remain strictly Canvas2D (no WebGPU WGSL in v1)');
+  assert.ok(ctrlSrc.includes('let liveOn = false;') && ctrlSrc.includes('UNVERIFIED / CANDIDATE'), 'control_ui.js v1 must default to offline (liveOn=false) and badge streamed candidates UNVERIFIED / CANDIDATE');
 
   const keys = new Set(proofsDoc.proofs.map((p) => p.key));
   for (const k of [
@@ -2649,8 +2667,12 @@ test('Track 5A #control v0: control.wasm (<64KB, exact HO shadow invariant, Duff
     'symplectic_ctrl_euler_blowup',
     'symplectic_ctrl_rk4_nonsymp',
     'symplectic_ctrl_adaptive_h',
+    'neural_duffing_leaf_spot',
+    'neural_duffing_1lsb_tamper',
+    'neural_duffing_passive_fail',
+    'neural_duffing_whole_tree',
   ]) {
-    assert.ok(keys.has(k), `proofs.json must include Track 5A closure ${k}`);
+    assert.ok(keys.has(k), `proofs.json must include Track 5 closure ${k}`);
   }
 });
 
@@ -2900,7 +2922,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(Number(mdRes.headers.get('X-Markdown-Tokens')) > 100);
   const mdBody = await mdRes.text();
   assert.ok(mdBody.includes('# PhysProof Live — Real-Time Agent Briefing'));
-  assert.ok(mdBody.includes('40 curated') && mdBody.includes('Claude-User (2)'));
+  assert.ok(mdBody.includes('44 curated') && mdBody.includes('Claude-User (2)'));
 
   const jsonRes = await handleRootAgentNegotiation(
     'json',
@@ -2909,7 +2931,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   );
   assert.equal(jsonRes.status, 200);
   const jsonBody = await jsonRes.json();
-  assert.equal(jsonBody.kernel_proofs.count, 40);
+  assert.equal(jsonBody.kernel_proofs.count, 44);
   assert.ok(jsonBody.epistemic_chronicle.vertical_threads_count >= 3);
   assert.ok(jsonBody.silicon_rtl.kernel_theorems >= 31);
   assert.ok(jsonBody.riscv_os.security_theorems_count >= 18);

@@ -1025,21 +1025,23 @@ LIMIT 50</pre>
     <section id="control-view" class="control-view" hidden aria-label="Symplectic Mechanics and Control Laboratory">
       <div class="ctrl-toolbar">
         <div class="ctrl-toolbar-left">
-          <label class="sr-only" for="ctrl-sys-select">Hamiltonian system</label>
-          <select id="ctrl-sys-select" class="sel sel-xs" aria-label="Select Hamiltonian system">
-            <option value="0">2D Double-Well Duffing: H = ½p² − ½q² + ¼q⁴</option>
-            <option value="1">Harmonic Oscillator: H = ½p² + ½ω²q² (Exact H̃)</option>
+          <label class="sr-only" for="ctrl-sys-select">Dynamical system</label>
+          <select id="ctrl-sys-select" class="sel sel-xs" aria-label="Select dynamical system">
+            <option value="2">Track 5B · Verified Q4.11 Neural ZOH Duffing (PP-0034 · 592-Cell CROWN)</option>
+            <option value="0">Track 5A · 2D Double-Well Duffing: H = ½p² − ½q² + ¼q⁴</option>
+            <option value="1">Track 5A · Harmonic Oscillator: H = ½p² + ½ω²q² (Exact H̃)</option>
           </select>
           <div id="ctrl-preset-group" class="ctrl-presets" role="group" aria-label="Initial condition presets"></div>
           <label class="ctrl-slider-wrap" for="ctrl-h-slider">
-            <span id="ctrl-h-val" class="pill">h=0.14</span>
+            <span id="ctrl-h-val" class="pill">h=0.0625</span>
             <input id="ctrl-h-slider" type="range" min="0.04" max="0.50" step="0.01" value="0.14" aria-label="Integrator step size h" />
           </label>
           <div class="ctrl-play-btns">
             <button id="ctrl-play-btn" class="btn btn-xs btn-verify" type="button" aria-pressed="true">PAUSE</button>
             <button id="ctrl-step-btn" class="btn btn-xs" type="button">+1 STEP</button>
             <button id="ctrl-reset-btn" class="btn btn-xs" type="button">RESET</button>
-            <button id="ctrl-open-index" class="btn btn-xs hide-md" type="button" title="Browse Track 5A Lean modules in Index">LEAN MODULES</button>
+            <button id="ctrl-live-btn" class="btn btn-xs" type="button" aria-pressed="false" title="Opt-in live room=control CEGIS stream (default OFF, 0 DO writes)">LIVE: OFF</button>
+            <button id="ctrl-open-index" class="btn btn-xs hide-md" type="button" title="Browse Track 5A/5B Lean modules in Index">LEAN MODULES</button>
           </div>
         </div>
         <span id="ctrl-status" class="pill pill-muted">LOADING control.wasm…</span>
@@ -1047,44 +1049,44 @@ LIMIT 50</pre>
 
       <div class="ctrl-grid">
         <div class="ctrl-left">
-          <aside class="ctrl-hud-strip" aria-label="Live Symplectic Telemetry">
-            <div class="soc-hud-cell"><span class="ghud-k">ENGINE</span><span class="ghud-v c-pure">control.wasm (3.0 KB)</span></div>
+          <aside class="ctrl-hud-strip" aria-label="Live Control and Symplectic Telemetry">
+            <div class="soc-hud-cell"><span class="ghud-k">ENGINE</span><span class="ghud-v c-pure">control.wasm (5.7 KB)</span></div>
             <div class="soc-hud-cell"><span class="ghud-k">STEPS / TIME</span><span class="ghud-v"><span id="ctrl-hud-step">0</span> · <span id="ctrl-hud-time">t=0.0</span></span></div>
-            <div class="soc-hud-cell"><span class="ghud-k">VERLET max|ΔH|</span><span class="ghud-v c-pure" id="ctrl-hud-verlet-dh">0.00e+0</span></div>
-            <div class="soc-hud-cell"><span class="ghud-k">SHADOW max|ΔH̃|</span><span class="ghud-v c-live" id="ctrl-hud-shadow-dh">0.00e+0</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k3">LYAPUNOV V(x,v)</span><span class="ghud-v c-pure" id="ctrl-hud-verlet-dh">0.00e+0</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k4">CTRL u(x,v)</span><span class="ghud-v c-live" id="ctrl-hud-shadow-dh">0.00e+0</span></div>
             <div class="soc-hud-cell"><span class="ghud-k">CANVAS2D</span><span class="ghud-v c-pure" id="ctrl-hud-fps">60 FPS</span></div>
           </aside>
 
           <div class="tel-sec-hdr">
-            <span>240HZ PHASE-SPACE PORTRAIT (q, p) · SYMPLECTIC vs NON-SYMPLECTIC CONTROLS</span>
-            <div id="ctrl-trace-group" class="flag-group" role="group" aria-label="Toggle integrator traces"></div>
+            <span id="ctrl-phase-hdr">240HZ PHASE-SPACE PORTRAIT · 592-CELL Q4.11 CROWN BASIN Ω₀.₅ vs PASSIVE u=0</span>
+            <div id="ctrl-trace-group" class="flag-group" role="group" aria-label="Toggle trajectory traces"></div>
           </div>
           <div class="ctrl-phase-wrap">
             <canvas id="ctrl-phase-canvas" class="ctrl-phase-canvas"></canvas>
           </div>
 
           <div class="tel-sec-hdr">
-            <span>DUAL-TRACE OSCILLOSCOPE · EXACT H(t) vs MODIFIED SHADOW HAMILTONIAN H̃₂(t)</span>
-            <span class="pill c-live">ZERO DO WRITES · LOCAL WASM</span>
+            <span id="ctrl-osc-hdr">DUAL-TRACE OSCILLOSCOPE · LYAPUNOV V(t) (Ω₀.₅ &amp; V≤1/64 TRAP) vs Q4.11 u(t)</span>
+            <span id="ctrl-mode-pill" class="pill c-pure">KERNEL VERIFIED · 0 DO WRITES</span>
           </div>
           <div class="ctrl-osc-wrap">
             <canvas id="ctrl-osc-canvas" class="ctrl-osc-canvas"></canvas>
           </div>
 
           <div class="tel-sec-hdr">
-            <span>LIVE INTEGRATOR ENERGY DRIFT TELEMETRY</span>
+            <span id="ctrl-tbl-hdr">LIVE CLOSED-LOOP &amp; INTEGRATOR TELEMETRY</span>
             <span class="pill">LOCKSTEP f64</span>
           </div>
           <div class="tel-tbl-wrap">
             <table class="tel-tbl">
               <thead>
                 <tr>
-                  <th>INTEGRATOR</th>
+                  <th>TRAJECTORY</th>
                   <th>CLASS</th>
-                  <th class="num">(q, p)</th>
-                  <th class="num">ΔH(t)</th>
-                  <th class="num">max|ΔH|</th>
-                  <th class="num">max|ΔH̃|</th>
+                  <th class="num">(x/q, v/p)</th>
+                  <th class="num" id="ctrl-th-4">V(t) / ΔH</th>
+                  <th class="num" id="ctrl-th-5">u(t) / max|ΔH|</th>
+                  <th class="num" id="ctrl-th-6">STATUS / ΔH̃</th>
                 </tr>
               </thead>
               <tbody id="ctrl-metrics-body"></tbody>
@@ -1094,15 +1096,18 @@ LIMIT 50</pre>
 
         <aside class="ctrl-right">
           <div class="tel-sec-hdr">
-            <span>1-CLICK IN-BROWSER NANODA_LIB KERNEL PROOFS (TRACK 5A)</span>
-            <button id="ctrl-verify-all" class="btn btn-xs btn-verify" type="button">⚡ VERIFY ALL 8</button>
+            <span>TWO-PLANE KERNEL VERIFICATION (TRACK 5B + 5A · NANODA_LIB)</span>
+            <button id="ctrl-verify-all" class="btn btn-xs btn-verify" type="button">⚡ VERIFY FAST 11</button>
+          </div>
+          <div id="ctrl-t5b-strip" class="ctrl-verify-banner c-pure">
+            KERNEL VERIFIED · Q4.11 WIDTH-8 ReLU · 592 CELLS · SHA-256 3cebea99286e… · TWO-PLANE (1/592 SPOT &lt;70ms + GLOBAL NANODA CHECKED)
           </div>
           <div id="ctrl-verify-banner" class="ctrl-verify-banner" hidden></div>
           <div id="ctrl-proof-list" class="ctrl-proof-list"></div>
 
           <div class="tel-sec-hdr">
-            <span>TRACK 5A HONEST SCOPE LEDGER (CONSERVATIVE ONLY · NO BEA OVERCLAIM)</span>
-            <span class="pill c-pure">PP-0030..0033</span>
+            <span>TRACK 5A + 5B HONEST SCOPE LEDGER (CONSERVATIVE &amp; DISSIPATIVE ZOH)</span>
+            <span class="pill c-pure">PP-0030..0034</span>
           </div>
           <div class="tel-tbl-wrap">
             <table class="tel-tbl">
