@@ -1,0 +1,20 @@
+{
+  "workspace_name": "physproof-live",
+  "isolate_worktrees": true,
+  "ws_memories_cap": 5,
+  "ws_artifacts_cap": 2,
+  "signal_keywords": [
+    "wasm",
+    "nanoda",
+    "ppl3",
+    "pplg",
+    "dossier",
+    "trust_surface",
+    "wrangler",
+    "r2",
+    "csp",
+    "webgpu",
+    "sync-corpus",
+    "asset_rev"
+  ]
+}
