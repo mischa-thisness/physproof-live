@@ -5001,6 +5001,7 @@ html.mode-tv .vrow.is-active { outline-width: 3px; }
 .ctrl-phase-wrap {
   width: 100%;
   height: clamp(240px, 37vh, 420px);
+  flex-shrink: 0;
   border: 1px solid var(--rule);
   background: #000000;
   position: relative;
@@ -5014,6 +5015,7 @@ html.mode-tv .vrow.is-active { outline-width: 3px; }
 .ctrl-osc-wrap {
   width: 100%;
   height: clamp(148px, 21vh, 210px);
+  flex-shrink: 0;
   border: 1px solid var(--rule);
   background: #000000;
 }
@@ -5094,11 +5096,14 @@ html.mode-tv .vrow.is-active { outline-width: 3px; }
 
 @media (max-width: 960px) {
   .ctrl-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
   }
   .ctrl-left,
   .ctrl-right {
+    flex: 0 0 auto;
+    min-height: auto;
     overflow: visible;
   }
   .ctrl-right {
