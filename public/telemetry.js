@@ -124,11 +124,33 @@ function detectWasmSimd() {
   }
 }
 
+function detectBrowserAutomation(ua) {
+  const hints = [];
+  const webdriver = Boolean(navigator.webdriver);
+  const webmcp = Boolean(navigator.modelContext || document.modelContext);
+  if (webdriver) hints.push('webdriver');
+  if (webmcp) hints.push('webmcp');
+  if (/HeadlessChrome/i.test(ua)) hints.push('headless-ua');
+  if (
+    typeof window.__playwright__binding__ !== 'undefined' ||
+    typeof window.__pwInitScripts !== 'undefined'
+  ) {
+    hints.push('playwright');
+  }
+  if (typeof window.__puppeteer_evaluation_script__ !== 'undefined') hints.push('puppeteer');
+  if (typeof window.callPhantom !== 'undefined' || typeof window._phantom !== 'undefined') {
+    hints.push('phantom');
+  }
+  return { webdriver, webmcp, automationHints: hints };
+}
+
 async function readBrowserIdentity() {
   const ua = navigator.userAgent || '';
   const fb = parseFallbackUA(ua);
+  const auto = detectBrowserAutomation(ua);
   const out = {
     ...fb,
+    ...auto,
     osVersion: '',
     cpuArch: '',
     bitness: '',

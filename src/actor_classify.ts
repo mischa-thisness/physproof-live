@@ -1,0 +1,334 @@
+// Zero-dependency, zero-PII deterministic actor & AI agent classifier
+// Shared by Cloudflare Worker edge telemetry, TelemetryHub DO SQLite, and Node unit tests.
+
+export type ActorClass = 'human' | 'agent' | 'bot';
+export type AgentKind =
+  | ''
+  | 'ai-agent'
+  | 'ai-search'
+  | 'ai-training'
+  | 'mcp-client'
+  | 'markdown-agent'
+  | 'browser-agent'
+  | 'api-agent';
+
+export interface ActorClassification {
+  actor_class: ActorClass;
+  is_bot: boolean;
+  agent_name: string;
+  agent_vendor: string;
+  agent_kind: AgentKind;
+  agent_verified: boolean;
+  agent_signals: string[];
+}
+
+export interface ActorTelemetryInput {
+  browser?: string;
+  gpu_summary?: string;
+  webgpu?: number | boolean;
+  as_org?: string;
+  ua?: string;
+  accept?: string;
+  signature_agent?: string;
+  has_web_bot_auth?: boolean;
+  mcp_protocol?: string;
+  verified_bot_category?: string;
+  path?: string;
+  access_mode?: string;
+  webdriver?: boolean;
+  webmcp?: boolean;
+  automation_hints?: string[];
+}
+
+const BOT_UA_RE =
+  /HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|bot\b|crawler|spider|lighthouse|pagespeed|curl\/|wget\/|python-requests|python-httpx|aiohttp|Go-http-client|node-fetch|undici|axios\/|reqwest\/|GTmetrix|Pingdom|UptimeRobot|StatusCake|Datadog|Checkly/i;
+const BOT_GPU_RE = /SwiftShader|llvmpipe|Mesa OffScreen|Microsoft Basic Render Driver/i;
+const CLOUD_ORG_RE =
+  /COLLYER QUAY|ACEVILLE|Tencent|Meta Platforms|Amazon Data Services|DigitalOcean|Hetzner|OVH|Linode|Alibaba|ByteDance|Huawei Cloud|Google Cloud|Oracle Cloud|Vultr|Choopa/i;
+const DEDICATED_DATACENTER_ORG_RE =
+  /COLLYER QUAY|ACEVILLE|Tencent|Meta Platforms|Amazon Data Services|DigitalOcean|Hetzner|OVH|Linode|Alibaba|ByteDance|Huawei Cloud|Vultr|Choopa/i;
+
+export const KNOWN_AGENT_SIGNATURES: ReadonlyArray<{
+  re: RegExp;
+  name: string;
+  vendor: string;
+  kind: AgentKind;
+}> = [
+  // Interactive user-driven AI agents
+  { re: /Claude-User/i, name: 'Claude-User', vendor: 'Anthropic', kind: 'ai-agent' },
+  { re: /ClaudeCode|Claude-Code/i, name: 'Claude Code', vendor: 'Anthropic', kind: 'ai-agent' },
+  { re: /ChatGPT-User/i, name: 'ChatGPT-User', vendor: 'OpenAI', kind: 'ai-agent' },
+  { re: /OpenAI-Operator|ChatGPT-Operator/i, name: 'OpenAI Operator', vendor: 'OpenAI', kind: 'ai-agent' },
+  { re: /\bCodex\b/i, name: 'Codex', vendor: 'OpenAI', kind: 'ai-agent' },
+  { re: /Antigravity/i, name: 'Antigravity', vendor: 'Google', kind: 'ai-agent' },
+  { re: /Google-Agent/i, name: 'Google-Agent', vendor: 'Google', kind: 'ai-agent' },
+  { re: /Google-NotebookLM|Google-GeminiNotebook/i, name: 'NotebookLM', vendor: 'Google', kind: 'ai-agent' },
+  { re: /Gemini-Deep-Research|Google-Gemini/i, name: 'Gemini Agent', vendor: 'Google', kind: 'ai-agent' },
+  { re: /Perplexity-User/i, name: 'Perplexity-User', vendor: 'Perplexity', kind: 'ai-agent' },
+  { re: /MistralAI-User/i, name: 'MistralAI-User', vendor: 'Mistral', kind: 'ai-agent' },
+  { re: /Amzn-User/i, name: 'Amzn-User', vendor: 'Amazon', kind: 'ai-agent' },
+  { re: /Kimi-User/i, name: 'Kimi-User', vendor: 'Moonshot', kind: 'ai-agent' },
+  { re: /meta-externalfetcher/i, name: 'Meta-ExternalFetcher', vendor: 'Meta', kind: 'ai-agent' },
+  { re: /DuckAssistBot/i, name: 'DuckAssistBot', vendor: 'DuckDuckGo', kind: 'ai-agent' },
+  { re: /FirecrawlAgent|FireCrawl/i, name: 'Firecrawl', vendor: 'Firecrawl', kind: 'ai-agent' },
+  { re: /ModelContextProtocol|MCP-Client|mcp-remote|mcp-inspector/i, name: 'MCP Client', vendor: 'MCP', kind: 'mcp-client' },
+  { re: /BrowserUse|browser-use|Stagehand|Skyvern/i, name: 'Browser Agent', vendor: 'Agentic Browser', kind: 'browser-agent' },
+  { re: /\b(Cursor|Windsurf|Devin|Cline|Aider|OpenClaw)\b/i, name: 'Coding Agent', vendor: 'IDE Agent', kind: 'ai-agent' },
+  // AI search & retrieval agents
+  { re: /OAI-SearchBot/i, name: 'OAI-SearchBot', vendor: 'OpenAI', kind: 'ai-search' },
+  { re: /Claude-SearchBot/i, name: 'Claude-SearchBot', vendor: 'Anthropic', kind: 'ai-search' },
+  { re: /PerplexityBot/i, name: 'PerplexityBot', vendor: 'Perplexity', kind: 'ai-search' },
+  { re: /Google-CloudVertexBot/i, name: 'VertexBot', vendor: 'Google', kind: 'ai-search' },
+  { re: /ExaBot|Tavily|Jina|YouBot|LangChain|LlamaIndex/i, name: 'AI Retrieval', vendor: 'AI Search', kind: 'ai-search' },
+  // AI training & foundation-model crawlers
+  { re: /ClaudeBot|Claude-Web|anthropic-ai/i, name: 'ClaudeBot', vendor: 'Anthropic', kind: 'ai-training' },
+  { re: /GPTBot/i, name: 'GPTBot', vendor: 'OpenAI', kind: 'ai-training' },
+  { re: /Google-Extended/i, name: 'Google-Extended', vendor: 'Google', kind: 'ai-training' },
+  { re: /Applebot-Extended/i, name: 'Applebot-Extended', vendor: 'Apple', kind: 'ai-training' },
+  { re: /MistralAI-Training/i, name: 'MistralAI-Training', vendor: 'Mistral', kind: 'ai-training' },
+  { re: /meta-externalagent/i, name: 'Meta-ExternalAgent', vendor: 'Meta', kind: 'ai-training' },
+  { re: /Amazonbot/i, name: 'Amazonbot', vendor: 'Amazon', kind: 'ai-training' },
+  { re: /cohere-ai/i, name: 'Cohere-AI', vendor: 'Cohere', kind: 'ai-training' },
+  { re: /GrokBot|xAI-Bot|xAI-/i, name: 'GrokBot', vendor: 'xAI', kind: 'ai-training' },
+  { re: /DeepSeek/i, name: 'DeepSeek', vendor: 'DeepSeek', kind: 'ai-training' },
+  { re: /KimiBot/i, name: 'KimiBot', vendor: 'Moonshot', kind: 'ai-training' },
+  { re: /Bytespider/i, name: 'Bytespider', vendor: 'ByteDance', kind: 'ai-training' },
+  { re: /CCBot/i, name: 'CCBot', vendor: 'CommonCrawl', kind: 'ai-training' },
+  { re: /Diffbot/i, name: 'Diffbot', vendor: 'Diffbot', kind: 'ai-training' },
+];
+
+const AGENT_DISCOVERY_PATH_RE =
+  /^\/(?:llms(?:-full)?\.txt|openapi\.json|mcp(?:\b|\/)|\.well-known\/(?:mcp|agent-skills|api-catalog|agent\.json|search))/i;
+const LIVE_DATA_PATH_RE =
+  /^\/(?:meta\.json|soc\.json|lean-os\.json|proofs\.json|tags\.json|env-manifest\.json|chronicle\.json|history\.json|dossier-[a-zA-Z0-9_-]+\.json|proof-[a-zA-Z0-9_-]+\.ndjson\.gz|physproof\.bin|graph\.bin|soc-die\.bin)$|^\/*\?log=/i;
+const CLI_CLIENT_RE =
+  /\b(curl|wget|python-httpx|python-requests|aiohttp|urllib|Go-http-client|node-fetch|undici|axios|reqwest|Bun|Deno|httpie|PowerShell)\b/i;
+
+function inferSignatureAgent(sigAgent: string): { name: string; vendor: string } {
+  const clean = sigAgent.replace(/^["'\s]+|["'\s]+$/g, '');
+  if (!clean) return { name: 'Signed Agent', vendor: 'Web Bot Auth' };
+  const lower = clean.toLowerCase();
+  if (lower.includes('openai') || lower.includes('chatgpt')) return { name: 'OpenAI Signed Agent', vendor: 'OpenAI' };
+  if (lower.includes('anthropic') || lower.includes('claude')) return { name: 'Claude Signed Agent', vendor: 'Anthropic' };
+  if (lower.includes('google') || lower.includes('gemini')) return { name: 'Google Signed Agent', vendor: 'Google' };
+  if (lower.includes('perplexity')) return { name: 'Perplexity Signed Agent', vendor: 'Perplexity' };
+  if (lower.includes('cloudflare')) return { name: 'Cloudflare Agent', vendor: 'Cloudflare' };
+  try {
+    const host = new URL(clean).hostname.replace(/^www\./, '');
+    return { name: host, vendor: 'Web Bot Auth' };
+  } catch (_) {
+    return { name: clean.slice(0, 48), vendor: 'Web Bot Auth' };
+  }
+}
+
+export function classifyTelemetryActor(info: ActorTelemetryInput): ActorClassification {
+  const browser = info.browser || '';
+  const ua = info.ua || '';
+  const combinedUa = `${browser} ${ua}`.trim();
+  const accept = info.accept || '';
+  const sigAgent = (info.signature_agent || '').trim();
+  const mcpProto = (info.mcp_protocol || '').trim();
+  const verifiedCat = (info.verified_bot_category || '').trim();
+  const path = info.path || '';
+  const accessMode = info.access_mode || '';
+  const hints = Array.isArray(info.automation_hints) ? info.automation_hints : [];
+
+  const signals: string[] = [];
+  let actorClass: ActorClass = 'human';
+  let agentName = '';
+  let agentVendor = '';
+  let agentKind: AgentKind = '';
+  let agentVerified = false;
+
+  // 1. Named AI Agent / AI Search / AI Training UA signatures
+  for (const sig of KNOWN_AGENT_SIGNATURES) {
+    if (sig.re.test(combinedUa)) {
+      actorClass = 'agent';
+      agentName = sig.name;
+      agentVendor = sig.vendor;
+      agentKind = sig.kind;
+      signals.push(`ua:${sig.name}`);
+      break;
+    }
+  }
+
+  // 2. RFC 9421 Web Bot Auth (Signature-Agent)
+  if (sigAgent || info.has_web_bot_auth) {
+    actorClass = 'agent';
+    agentVerified = true;
+    signals.push(
+      sigAgent
+        ? `rfc9421:${sigAgent.replace(/^["']|["']$/g, '').slice(0, 64)}`
+        : 'rfc9421:web-bot-auth'
+    );
+    if (!agentName) {
+      const inferred = inferSignatureAgent(sigAgent);
+      agentName = inferred.name;
+      agentVendor = inferred.vendor;
+    }
+    if (!agentKind) agentKind = 'ai-agent';
+  }
+
+  // 3. MCP protocol signal
+  if (mcpProto || accessMode === 'mcp') {
+    actorClass = 'agent';
+    agentKind = 'mcp-client';
+    signals.push(mcpProto ? `mcp:${mcpProto.slice(0, 24)}` : 'mcp:streamable-http');
+    if (!agentName) {
+      const cliM = combinedUa.match(CLI_CLIENT_RE);
+      agentName = cliM ? `MCP (${cliM[1]})` : 'MCP Client';
+      agentVendor = 'MCP';
+    }
+  }
+
+  // 4. Markdown for Agents negotiation (Accept: text/markdown)
+  if (/\btext\/markdown\b/i.test(accept)) {
+    actorClass = 'agent';
+    signals.push('accept:text/markdown');
+    if (!agentKind) agentKind = 'markdown-agent';
+    if (!agentName) {
+      const cliM = combinedUa.match(CLI_CLIENT_RE);
+      agentName = cliM ? `${cliM[1]} (Markdown)` : 'Markdown Agent';
+      agentVendor = 'Agent HTTP';
+    }
+  }
+
+  // 5. Cloudflare verifiedBotCategory
+  if (verifiedCat) {
+    signals.push(`cf:${verifiedCat.slice(0, 40)}`);
+    if (/ai|agent|assistant|llm/i.test(verifiedCat)) {
+      actorClass = 'agent';
+      agentVerified = true;
+      if (!agentKind) {
+        agentKind = /train/i.test(verifiedCat)
+          ? 'ai-training'
+          : /search/i.test(verifiedCat)
+            ? 'ai-search'
+            : 'ai-agent';
+      }
+      if (!agentName) {
+        agentName = verifiedCat.slice(0, 48);
+        agentVendor = 'Cloudflare Verified';
+      }
+    }
+  }
+
+  // 6. Agent discovery paths (/llms.txt, /.well-known/mcp*, etc.)
+  if (AGENT_DISCOVERY_PATH_RE.test(path)) {
+    actorClass = 'agent';
+    signals.push(`endpoint:${path.split('?')[0].slice(0, 48)}`);
+    if (!agentKind) agentKind = 'ai-agent';
+    if (!agentName) {
+      const cliM = combinedUa.match(CLI_CLIENT_RE);
+      agentName = cliM ? `${cliM[1]} (Discovery)` : 'Discovery Agent';
+      agentVendor = 'Agent HTTP';
+    }
+  }
+
+  // 7. Direct non-JS edge programmatic reads of live feeds / Silicon / OS / Lean data
+  const cliMatch = combinedUa.match(CLI_CLIENT_RE);
+  if (accessMode === 'edge-http' && LIVE_DATA_PATH_RE.test(path)) {
+    const wantsMachineData =
+      /\bapplication\/(?:json|x-ndjson|x-protobuf)\b/i.test(accept) || Boolean(cliMatch);
+    if (wantsMachineData && actorClass === 'human') {
+      actorClass = 'agent';
+      agentKind = 'api-agent';
+      agentName = cliMatch ? cliMatch[1] : 'API Agent';
+      agentVendor = 'Programmatic';
+    }
+    signals.push(`edge-data:${path.slice(0, 48)}`);
+  }
+
+  // 8. Browser WebMCP / automation hints
+  const hasWebMcp = Boolean(info.webmcp) || hints.includes('webmcp');
+  const hasAuto =
+    Boolean(info.webdriver) ||
+    hints.some(
+      (h) =>
+        h === 'webdriver' ||
+        h === 'playwright' ||
+        h === 'puppeteer' ||
+        h === 'phantom' ||
+        h === 'headless-ua'
+    );
+  if (hasWebMcp) signals.push('capability:webmcp');
+  if (info.webdriver || hints.includes('webdriver')) signals.push('browser:webdriver');
+  for (const h of hints) {
+    if (h !== 'webmcp' && h !== 'webdriver' && !signals.includes(`browser:${h}`)) {
+      signals.push(`browser:${h}`);
+    }
+  }
+
+  if (hasAuto && hasWebMcp) {
+    actorClass = 'agent';
+    if (!agentKind) agentKind = 'browser-agent';
+    if (!agentName) {
+      agentName = hints.includes('playwright')
+        ? 'Playwright WebMCP'
+        : hints.includes('puppeteer')
+          ? 'Puppeteer WebMCP'
+          : 'WebMCP Browser Agent';
+      agentVendor = 'Browser Agent';
+    }
+  }
+
+  // 9. Fallback automated / headless bot detection (keeps human cohort pure)
+  if (actorClass === 'human') {
+    const gpu = info.gpu_summary || '';
+    const asOrg = info.as_org || '';
+    const hasWebGpu = Boolean(info.webgpu);
+    if (hasAuto || BOT_UA_RE.test(browser) || BOT_UA_RE.test(ua)) {
+      actorClass = 'bot';
+      if (cliMatch) {
+        agentName = cliMatch[1];
+        signals.push(`cli:${cliMatch[1]}`);
+      } else if (/HeadlessChrome/i.test(combinedUa)) {
+        agentName = 'HeadlessChrome';
+        signals.push('ua:HeadlessChrome');
+      } else if (/Playwright/i.test(combinedUa)) {
+        agentName = 'Playwright';
+        signals.push('ua:Playwright');
+      } else if (/Puppeteer/i.test(combinedUa)) {
+        agentName = 'Puppeteer';
+        signals.push('ua:Puppeteer');
+      } else if (/Lighthouse|PageSpeed/i.test(combinedUa)) {
+        agentName = 'Lighthouse';
+        signals.push('ua:Lighthouse');
+      } else if (/Googlebot/i.test(combinedUa)) {
+        agentName = 'Googlebot';
+        agentVendor = 'Google';
+        signals.push('ua:Googlebot');
+      } else if (/Bingbot/i.test(combinedUa)) {
+        agentName = 'Bingbot';
+        agentVendor = 'Microsoft';
+        signals.push('ua:Bingbot');
+      } else {
+        signals.push('ua:bot-pattern');
+      }
+    } else if (BOT_GPU_RE.test(gpu)) {
+      actorClass = 'bot';
+      signals.push('gpu:software-renderer');
+    } else if (
+      (!hasWebGpu || gpu === 'none' || gpu === '') &&
+      asOrg &&
+      (DEDICATED_DATACENTER_ORG_RE.test(asOrg) || (gpu !== '' && CLOUD_ORG_RE.test(asOrg)))
+    ) {
+      actorClass = 'bot';
+      signals.push(`asn:${asOrg.slice(0, 32)}`);
+    }
+  }
+
+  return {
+    actor_class: actorClass,
+    is_bot: actorClass !== 'human',
+    agent_name: agentName.slice(0, 64),
+    agent_vendor: agentVendor.slice(0, 48),
+    agent_kind: agentKind,
+    agent_verified: agentVerified,
+    agent_signals: signals.slice(0, 12),
+  };
+}
+
+export function isBotTelemetrySession(info: ActorTelemetryInput): boolean {
+  return classifyTelemetryActor(info).is_bot;
+}

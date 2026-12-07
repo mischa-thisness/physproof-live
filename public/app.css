@@ -3045,8 +3045,24 @@ a.g-ref-chip:hover { border-color: var(--live); color: var(--ink); }
   background: #05070b;
   font-size: 9px;
 }
+.badge-agent {
+  margin-left: 5px;
+  border-color: var(--live);
+  color: var(--live);
+  background: #031018;
+  font-size: 9px;
+  font-weight: 700;
+}
+.badge-agent-verified {
+  border-color: var(--pure);
+  color: var(--pure);
+  background: #03140e;
+}
 .tel-tbl tbody tr.is-bot-row td {
   color: var(--ink-3);
+}
+.tel-tbl tbody tr.is-agent-row td:first-child {
+  border-left: 2px solid var(--live);
 }
 .tel-hud { flex: 0 0 auto; }
 .tel-grid {
@@ -3213,6 +3229,7 @@ a.g-ref-chip:hover { border-color: var(--live); color: var(--ink); }
 .tel-ev-k-boot { color: var(--pure); }
 .tel-ev-k-gpu { color: var(--sorry); }
 .tel-ev-k-leave { color: var(--ax); }
+.tel-ev-k-agent_req { color: var(--live); }
 .tel-ev-s { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 @media (max-width: 960px) {

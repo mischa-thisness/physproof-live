@@ -624,8 +624,9 @@
         <div class="tel-cohort-left">
           <span class="tel-cohort-lbl">COHORT</span>
           <div id="tel-cohort-group" class="flag-group tel-cohort-group" role="group" aria-label="Session cohort">
-            <button id="tel-cohort-human" class="fbtn active" data-cohort="human" type="button" aria-pressed="true" title="Show verified human browser sessions (filter headless and crawler bots)">HUMAN</button>
-            <button id="tel-cohort-all" class="fbtn" data-cohort="all" type="button" aria-pressed="false" title="Show all sessions including detected automated and headless bots">ALL</button>
+            <button id="tel-cohort-human" class="fbtn active" data-cohort="human" type="button" aria-pressed="true" title="Show verified human browser sessions (filter AI agents and automated bots)">HUMAN</button>
+            <button id="tel-cohort-agents" class="fbtn" data-cohort="agents" type="button" aria-pressed="false" title="Show identified AI agents, MCP clients, Markdown fetchers, and WebMCP browser agents">AGENTS</button>
+            <button id="tel-cohort-all" class="fbtn" data-cohort="all" type="button" aria-pressed="false" title="Show all sessions including humans, AI agents, and automated bots">ALL</button>
           </div>
           <span id="tel-bot-badge" class="pill pill-muted">0 bot filtered</span>
         </div>
@@ -703,7 +704,7 @@
           </div>
 
           <div class="tel-sec-hdr">
-            <span>LIVE BROWSERS &amp; VIEWPORTS <small>(updates live on resize · click row to inspect all Cloudflare + hardware fields)</small></span>
+            <span>LIVE SESSIONS · BROWSERS &amp; AGENTS <small>(live viewport, edge agent identity &amp; endpoints · click row to inspect all fields)</small></span>
             <span id="self-vp" class="pill pill-muted">this window: —</span>
           </div>
           <div class="tel-tbl-wrap">
@@ -711,12 +712,12 @@
               <thead>
                 <tr>
                   <th>STATE</th>
-                  <th>LIVE VIEWPORT</th>
+                  <th>VIEWPORT / ENDPOINT</th>
                   <th>HZ</th>
                   <th>FORM</th>
-                  <th>BROWSER</th>
-                  <th>OS / ARCH</th>
-                  <th>GPU / WEBGPU</th>
+                  <th>BROWSER / AGENT</th>
+                  <th>OS / VENDOR</th>
+                  <th>GPU / TRANSPORT</th>
                   <th>EDGE POP · PROTO</th>
                   <th class="num">BOOT / TTFB</th>
                 </tr>

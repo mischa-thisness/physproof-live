@@ -274,6 +274,7 @@ const telJumpOldestBtn = el('tel-jump-oldest');
 const telSinceEl = el('tel-since');
 const telCohortGroupEl = el('tel-cohort-group');
 const telCohortHumanBtn = el('tel-cohort-human');
+const telCohortAgentsBtn = el('tel-cohort-agents');
 const telCohortAllBtn = el('tel-cohort-all');
 const telBotBadgeEl = el('tel-bot-badge');
 const selfVpEl = el('self-vp');
@@ -5426,7 +5427,7 @@ function toggleLive(forceState, forceMode = null) {
 // CHANNEL 2: FOREVER CLOUDFLARE & BROWSER TELEMETRY (wss://physproof.thisness.us/?ch=telemetry)
 // Zero truncation: backed by bare-metal log.wasm + full day-1 SQLite/R2 cursor hydration
 // ============================================================================
-const TEL_KIND_NUM = { boot: 0, resize: 1, gpu: 2, vitals: 3, heartbeat: 4, leave: 5 };
+const TEL_KIND_NUM = { boot: 0, resize: 1, gpu: 2, vitals: 3, heartbeat: 4, leave: 5, agent_req: 6 };
 const TEL_ROW_H = 24;
 
 let telWs = null;
@@ -5451,48 +5452,78 @@ let telRenderScheduled = false;
 let telPinnedTop = true;
 let telUnseenLive = 0;
 let telDidInitialGlow = false;
-let telCohort = 'human'; // 'human' | 'all'
+let telCohort = 'human'; // 'human' | 'agents' | 'all'
 let telCohortUserPicked = false;
 let lastTelSnapshot = null;
 const telFreshAt = new Map();
 const sessionFreshAt = new Map();
 
-const BOT_UA_RE = /(?:HeadlessChrome|googlebot|bingbot|yandexbot|bytespider|gptbot|claudebot|crawler|spider|lighthouse|pagespeed|curl\/|wget\/|python-requests|\bbot\b)/i;
-const BOT_GPU_RE = /SwiftShader|Microsoft Basic Render Driver/i;
-const BOT_CLOUD_ORG_RE = /COLLYER QUAY|ACEVILLE|Tencent|Meta Platforms|Amazon Data Services|Amazon\.com|Google Cloud|DigitalOcean|Hetzner|OVH|Linode|Alibaba|ByteDance|Huawei Cloud/i;
+const AGENT_UA_RE = /Claude-User|ClaudeCode|ClaudeBot|Claude-SearchBot|Claude-Web|anthropic-ai|ChatGPT-User|OpenAI-Operator|OAI-SearchBot|GPTBot|Google-Agent|Google-Extended|Google-NotebookLM|Google-GeminiNotebook|Google-CloudVertexBot|Antigravity|Perplexity-User|PerplexityBot|MistralAI-User|MistralAI-Training|Amzn-User|Amazonbot|Kimi-User|KimiBot|meta-externalfetcher|meta-externalagent|Applebot-Extended|DuckAssistBot|FirecrawlAgent|FireCrawl|ModelContextProtocol|MCP-Client|BrowserUse|Stagehand|Skyvern|GrokBot|DeepSeek|ExaBot|Tavily|Jina|cohere-ai|Bytespider|CCBot|Diffbot/i;
+const BOT_UA_RE = /(?:HeadlessChrome|Playwright|Puppeteer|Selenium|googlebot|bingbot|yandexbot|crawler|spider|lighthouse|pagespeed|curl\/|wget\/|python-requests|python-httpx|\bbot\b)/i;
+const BOT_GPU_RE = /SwiftShader|llvmpipe|Mesa OffScreen|Microsoft Basic Render Driver/i;
+const BOT_CLOUD_ORG_RE = /COLLYER QUAY|ACEVILLE|Tencent|Meta Platforms|Amazon Data Services|DigitalOcean|Hetzner|OVH|Linode|Alibaba|ByteDance|Huawei Cloud|Google Cloud|Oracle Cloud|Vultr|Choopa/i;
 
-function isBotSession(s) {
-  if (!s) return false;
-  if (typeof s.is_bot === 'boolean') return s.is_bot;
+function getSessionActorClass(s) {
+  if (!s) return 'human';
+  if (s.actor_class === 'agent' || s.actor_class === 'bot' || s.actor_class === 'human') {
+    return s.actor_class;
+  }
   const c = s.detail?.client || {};
   const e = s.detail?.edge || {};
-  const ua = String(c.ua || '');
+  const ua = String(c.ua || e.rawUa || '');
   const browser = String(s.browser || c.browser || '');
-  if (BOT_UA_RE.test(browser) || BOT_UA_RE.test(ua)) return true;
+  if (
+    AGENT_UA_RE.test(browser) ||
+    AGENT_UA_RE.test(ua) ||
+    Boolean(e.signatureAgent || e.hasWebBotAuth || e.mcpProtocol) ||
+    /\btext\/markdown\b/i.test(String(e.accept || ''))
+  ) {
+    return 'agent';
+  }
+  if (typeof s.is_bot === 'boolean') return s.is_bot ? 'bot' : 'human';
+  if (BOT_UA_RE.test(browser) || BOT_UA_RE.test(ua)) return 'bot';
   const gpu = String(s.gpu_summary || c.glRenderer || '');
-  if (BOT_GPU_RE.test(gpu)) return true;
+  if (BOT_GPU_RE.test(gpu)) return 'bot';
   const asOrg = String(e.asOrg || '');
   if ((!s.webgpu || gpu === 'none' || gpu === '') && asOrg && BOT_CLOUD_ORG_RE.test(asOrg)) {
-    return true;
+    return 'bot';
   }
-  return false;
+  return 'human';
 }
 
-function syncTelCohortUi(effectiveCohort, humanCount, allCount, botCount) {
+function isBotSession(s) {
+  return getSessionActorClass(s) !== 'human';
+}
+
+function syncTelCohortUi(effectiveCohort, humanCount, agentCount, genericBotCount, allCount) {
   const isHuman = effectiveCohort === 'human';
+  const isAgents = effectiveCohort === 'agents';
+  const isAll = effectiveCohort === 'all';
   if (telCohortHumanBtn) {
     telCohortHumanBtn.classList.toggle('active', isHuman);
     telCohortHumanBtn.setAttribute('aria-pressed', isHuman ? 'true' : 'false');
   }
+  if (telCohortAgentsBtn) {
+    telCohortAgentsBtn.classList.toggle('active', isAgents);
+    telCohortAgentsBtn.setAttribute('aria-pressed', isAgents ? 'true' : 'false');
+    telCohortAgentsBtn.textContent = agentCount > 0 ? `AGENTS (${fmtNum(agentCount)})` : 'AGENTS';
+  }
   if (telCohortAllBtn) {
-    telCohortAllBtn.classList.toggle('active', !isHuman);
-    telCohortAllBtn.setAttribute('aria-pressed', !isHuman ? 'true' : 'false');
+    telCohortAllBtn.classList.toggle('active', isAll);
+    telCohortAllBtn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
   }
   if (telBotBadgeEl) {
-    telBotBadgeEl.textContent = isHuman
-      ? `${fmtNum(botCount)} bot filtered`
-      : `${fmtNum(allCount)} total · ${fmtNum(botCount)} bot`;
-    telBotBadgeEl.title = `${fmtNum(humanCount)} human sessions · ${fmtNum(botCount)} automated/headless bot sessions`;
+    if (isHuman) {
+      telBotBadgeEl.textContent =
+        agentCount > 0
+          ? `${fmtNum(agentCount)} agent · ${fmtNum(genericBotCount)} bot filtered`
+          : `${fmtNum(genericBotCount)} bot filtered`;
+    } else if (isAgents) {
+      telBotBadgeEl.textContent = `${fmtNum(agentCount)} AI agent${agentCount === 1 ? '' : 's'} · ${fmtNum(allCount)} total`;
+    } else {
+      telBotBadgeEl.textContent = `${fmtNum(allCount)} total · ${fmtNum(agentCount)} agent · ${fmtNum(genericBotCount)} bot`;
+    }
+    telBotBadgeEl.title = `${fmtNum(humanCount)} human · ${fmtNum(agentCount)} AI agent · ${fmtNum(genericBotCount)} automated/headless bot sessions`;
   }
 }
 
@@ -5741,25 +5772,50 @@ async function hydrateAllTelemetryHistory(maxPages = Infinity) {
 
 function renderTelemetryTables() {
   const allArr = [...sessionsMap.values()].sort((a, b) => b.last_seen - a.last_seen);
-  const humanArr = allArr.filter((s) => !isBotSession(s));
-  const botCountLoaded = allArr.length - humanArr.length;
+  const humanArr = [];
+  const agentArr = [];
+  let genericBotLoaded = 0;
+  for (const s of allArr) {
+    const cls = getSessionActorClass(s);
+    if (cls === 'agent') agentArr.push(s);
+    else if (cls === 'bot') genericBotLoaded += 1;
+    else humanArr.push(s);
+  }
   const effectiveCohort =
     !telCohortUserPicked && telCohort === 'human' && humanArr.length === 0 && allArr.length > 0
       ? 'all'
       : telCohort;
-  const arr = effectiveCohort === 'human' ? humanArr : allArr;
+  const arr =
+    effectiveCohort === 'human'
+      ? humanArr
+      : effectiveCohort === 'agents'
+        ? agentArr
+        : allArr;
   const snapAllTotals = lastTelSnapshot?.totals || null;
   const snapCohortTotals =
-    effectiveCohort === 'human' ? lastTelSnapshot?.human_totals || null : snapAllTotals;
+    effectiveCohort === 'human'
+      ? lastTelSnapshot?.human_totals || null
+      : effectiveCohort === 'agents'
+        ? lastTelSnapshot?.agent_totals || null
+        : snapAllTotals;
   const snapCohortBreakdowns =
     effectiveCohort === 'human'
       ? lastTelSnapshot?.human_breakdowns || null
-      : lastTelSnapshot?.breakdowns || null;
+      : effectiveCohort === 'agents'
+        ? lastTelSnapshot?.agent_breakdowns || null
+        : lastTelSnapshot?.breakdowns || null;
   const useSnapTotals = Boolean(telHasMoreSessions && snapCohortTotals);
-  const totalBotSessions = Math.max(botCountLoaded, Number(snapAllTotals?.bot_sessions) || 0);
+  const totalAgentSessions = Math.max(agentArr.length, Number(snapAllTotals?.agent_sessions) || 0);
+  const totalGenericBots = Math.max(
+    genericBotLoaded,
+    Number(
+      snapAllTotals?.generic_bot_sessions ??
+        Math.max(0, (Number(snapAllTotals?.bot_sessions) || 0) - totalAgentSessions)
+    )
+  );
   const totalAllSessions = Math.max(allArr.length, Number(snapAllTotals?.total_sessions) || 0);
   const totalHumanSessions = Math.max(humanArr.length, Number(lastTelSnapshot?.human_totals?.total_sessions) || 0);
-  syncTelCohortUi(effectiveCohort, totalHumanSessions, totalAllSessions, totalBotSessions);
+  syncTelCohortUi(effectiveCohort, totalHumanSessions, totalAgentSessions, totalGenericBots, totalAllSessions);
 
   const active = useSnapTotals
     ? Number(snapCohortTotals.active_sessions) || 0
@@ -5778,7 +5834,7 @@ function renderTelemetryTables() {
 
   el('t-active').textContent = String(active);
   el('t-sessions').textContent = fmtNum(shownSessions);
-  el('t-sessions').title = `${fmtNum(totalHumanSessions)} human · ${fmtNum(totalBotSessions)} bot (${effectiveCohort.toUpperCase()} cohort)`;
+  el('t-sessions').title = `${fmtNum(totalHumanSessions)} human · ${fmtNum(totalAgentSessions)} AI agent · ${fmtNum(totalGenericBots)} bot (${effectiveCohort.toUpperCase()} cohort)`;
   el('t-events').textContent = fmtNum(Math.max(totalTelEvents, telLogStore ? telLogStore.count() : telFallbackEvents.length));
 
   const qTtfb = useSnapTotals
@@ -5803,10 +5859,14 @@ function renderTelemetryTables() {
 
   const frag = document.createDocumentFragment();
   for (const s of arr) {
-    const bot = isBotSession(s);
+    const actorClass = getSessionActorClass(s);
+    const isAgent = actorClass === 'agent';
+    const isGenericBot = actorClass === 'bot';
+    const isEdgeOnly = s.vw === 0 && s.vh === 0;
     const tr = document.createElement('tr');
     if (s.sid === selectedSid) tr.classList.add('selected');
-    if (bot && effectiveCohort === 'all') tr.classList.add('is-bot-row');
+    if (isAgent) tr.classList.add('is-agent-row');
+    else if (isGenericBot && effectiveCohort === 'all') tr.classList.add('is-bot-row');
     applyFreshGlow(tr, sessionFreshAt, s.sid, 'tr-fresh');
     tr.addEventListener('click', () => {
       selectedSid = s.sid;
@@ -5819,7 +5879,15 @@ function renderTelemetryTables() {
     stSpan.className = s.live ? 'badge badge-live' : 'badge';
     stSpan.textContent = s.live ? `LIVE · ${fmtAgo(s.last_seen)}` : `IDLE · ${fmtAgo(s.last_seen)}`;
     tdState.appendChild(stSpan);
-    if (bot && effectiveCohort === 'all') {
+    if (isAgent) {
+      const agPill = document.createElement('span');
+      agPill.className = s.agent_verified ? 'badge badge-agent badge-agent-verified' : 'badge badge-agent';
+      agPill.textContent = s.agent_verified ? 'AGENT ✓' : 'AGENT';
+      agPill.title = [s.agent_name || s.browser, s.agent_vendor, s.agent_kind, s.agent_verified ? 'verified' : '']
+        .filter(Boolean)
+        .join(' · ');
+      tdState.appendChild(agPill);
+    } else if (isGenericBot && effectiveCohort === 'all') {
       const botPill = document.createElement('span');
       botPill.className = 'badge badge-bot';
       botPill.textContent = 'BOT';
@@ -5828,9 +5896,15 @@ function renderTelemetryTables() {
     }
 
     const tdVp = document.createElement('td');
-    tdVp.className = s.live ? 'vp-flash' : '';
-    tdVp.textContent = `${s.vw}×${s.vh} @${s.dpr}x`;
-    tdVp.title = `Physical: ${Math.round(s.vw * s.dpr)}×${Math.round(s.vh * s.dpr)}px | Resizes: ${s.resize_count}`;
+    if (isEdgeOnly) {
+      const eps = Array.isArray(s.detail?.client?.endpoints) ? s.detail.client.endpoints : [];
+      tdVp.textContent = eps.length > 1 ? `${s.path || '/'} (+${eps.length - 1})` : s.path || '/';
+      tdVp.title = eps.length ? `Edge endpoints: ${eps.join(', ')}` : `Edge endpoint: ${s.path || '/'}`;
+    } else {
+      tdVp.className = s.live ? 'vp-flash' : '';
+      tdVp.textContent = `${s.vw}×${s.vh} @${s.dpr}x`;
+      tdVp.title = `Physical: ${Math.round(s.vw * s.dpr)}×${Math.round(s.vh * s.dpr)}px | Resizes: ${s.resize_count}`;
+    }
 
     const tdHz = document.createElement('td');
     tdHz.className = s.hz >= 100 ? 'c-pure' : '';
@@ -5840,22 +5914,35 @@ function renderTelemetryTables() {
     tdForm.textContent = (s.form_factor || 'unknown').toUpperCase();
 
     const tdBrowser = document.createElement('td');
-    tdBrowser.textContent = s.browser || 'Unknown';
+    if (isAgent && s.agent_name) {
+      tdBrowser.textContent = s.agent_kind ? `${s.agent_name} [${s.agent_kind}]` : s.agent_name;
+      tdBrowser.title = `${s.agent_name}${s.agent_vendor ? ' · ' + s.agent_vendor : ''} (${(s.agent_signals || []).join(', ')})`;
+    } else {
+      tdBrowser.textContent = s.browser || 'Unknown';
+    }
 
     const tdOs = document.createElement('td');
-    tdOs.textContent = `${s.os} (${s.cpu_arch})`;
+    tdOs.textContent = isAgent && s.agent_vendor ? s.agent_vendor : `${s.os} (${s.cpu_arch})`;
 
     const tdGpu = document.createElement('td');
-    const gpuTag = s.webgpu ? (s.subgroups ? 'WGPU+SG' : 'WGPU') : 'NO-WGPU';
-    tdGpu.textContent = `[${gpuTag}] ${s.gpu_summary}`;
-    tdGpu.title = s.gpu_summary;
+    if (isEdgeOnly && isAgent) {
+      const acc = (s.detail?.edge?.accept || 'HTTP').split(',')[0];
+      tdGpu.textContent = `[EDGE] ${acc}`;
+      tdGpu.title = `Accept: ${s.detail?.edge?.accept || '—'} · Mode: ${s.detail?.edge?.accessMode || 'edge-http'}`;
+    } else {
+      const gpuTag = s.webgpu ? (s.subgroups ? 'WGPU+SG' : 'WGPU') : 'NO-WGPU';
+      tdGpu.textContent = `[${gpuTag}] ${s.gpu_summary}`;
+      tdGpu.title = s.gpu_summary;
+    }
 
     const tdEdge = document.createElement('td');
     tdEdge.textContent = `${s.colo} · ${s.country} · ${s.http_proto}`;
 
     const tdPerf = document.createElement('td');
     tdPerf.className = 'num';
-    tdPerf.textContent = `${s.cold_boot_ms ? s.cold_boot_ms.toFixed(1) + 'ms' : '—'} / ${s.ttfb_ms ? s.ttfb_ms.toFixed(0) + 'ms' : '—'}`;
+    tdPerf.textContent = isEdgeOnly
+      ? `${fmtNum(s.event_count)} req`
+      : `${s.cold_boot_ms ? s.cold_boot_ms.toFixed(1) + 'ms' : '—'} / ${s.ttfb_ms ? s.ttfb_ms.toFixed(0) + 'ms' : '—'}`;
 
     tr.append(tdState, tdVp, tdHz, tdForm, tdBrowser, tdOs, tdGpu, tdEdge, tdPerf);
     frag.appendChild(tr);
@@ -5870,7 +5957,7 @@ function renderTelemetryTables() {
     renderInspector(arr[0]);
   } else {
     selectedSid = null;
-    inspSidEl.textContent = 'no sessions in cohort';
+    inspSidEl.textContent = effectiveCohort === 'agents' ? 'no AI agents yet' : 'no sessions in cohort';
     inspectorEl.replaceChildren();
   }
 
@@ -5883,10 +5970,35 @@ function renderTelemetryTables() {
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   };
   const fromSnapPairs = (list) => (Array.isArray(list) ? list.map((x) => [x.label, x.count]) : []);
+  const agentPairs = useSnapTotals && snapCohortBreakdowns
+    ? fromSnapPairs(snapCohortBreakdowns.agents)
+    : tally((x) =>
+        x.agent_name
+          ? x.agent_vendor
+            ? `${x.agent_name} (${x.agent_vendor})`
+            : x.agent_name
+          : getSessionActorClass(x) === 'agent'
+            ? x.browser
+            : ''
+      ).filter(([k]) => k && k !== 'unknown');
+  const agentKindPairs = useSnapTotals && snapCohortBreakdowns
+    ? fromSnapPairs(snapCohortBreakdowns.agent_kinds)
+    : tally((x) => x.agent_kind || '').filter(([k]) => k && k !== 'unknown');
+  const actorMixPairs = useSnapTotals && snapCohortBreakdowns
+    ? fromSnapPairs(snapCohortBreakdowns.actor_classes)
+    : tally((x) => getSessionActorClass(x));
+
   const cards = useSnapTotals && snapCohortBreakdowns
     ? [
-        ['BROWSERS', fromSnapPairs(snapCohortBreakdowns.browsers)],
-        ['OS & ARCH', fromSnapPairs(snapCohortBreakdowns.os)],
+        ...(effectiveCohort !== 'human' && (agentPairs.length || effectiveCohort === 'agents')
+          ? [
+              ['AI AGENTS', agentPairs.length ? agentPairs : [['none recorded yet', 0]]],
+              ['AGENT KINDS', agentKindPairs.length ? agentKindPairs : [['none recorded yet', 0]]],
+            ]
+          : []),
+        ...(effectiveCohort === 'all' ? [['ACTOR MIX', actorMixPairs]] : []),
+        ['BROWSERS / CLIENTS', fromSnapPairs(snapCohortBreakdowns.browsers)],
+        ['OS / VENDORS', fromSnapPairs(snapCohortBreakdowns.os)],
         ['FORM FACTORS', fromSnapPairs(snapCohortBreakdowns.form_factors)],
         ['REFRESH RATES', fromSnapPairs(snapCohortBreakdowns.refresh_rates)],
         ['GPUs', fromSnapPairs(snapCohortBreakdowns.gpus)],
@@ -5894,8 +6006,15 @@ function renderTelemetryTables() {
         ['PROTOCOLS', fromSnapPairs(snapCohortBreakdowns.protocols)],
       ]
     : [
-        ['BROWSERS', tally((x) => x.browser)],
-        ['OS & ARCH', tally((x) => `${x.os} (${x.cpu_arch})`)],
+        ...(effectiveCohort !== 'human' && (agentPairs.length || effectiveCohort === 'agents')
+          ? [
+              ['AI AGENTS', agentPairs.length ? agentPairs : [['none recorded yet', 0]]],
+              ['AGENT KINDS', agentKindPairs.length ? agentKindPairs : [['none recorded yet', 0]]],
+            ]
+          : []),
+        ...(effectiveCohort === 'all' ? [['ACTOR MIX', actorMixPairs]] : []),
+        ['BROWSERS / CLIENTS', tally((x) => x.browser)],
+        ['OS / VENDORS', tally((x) => (getSessionActorClass(x) === 'agent' && x.agent_vendor ? x.agent_vendor : `${x.os} (${x.cpu_arch})`))],
         ['FORM FACTORS', tally((x) => x.form_factor)],
         ['REFRESH RATES', tally((x) => (x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured'))],
         ['GPUs', tally((x) => x.gpu_summary)],
@@ -5932,8 +6051,44 @@ function renderInspector(session) {
   inspSidEl.textContent = `sid:${session.sid} (${session.event_count} ev)`;
   const c = session.detail?.client || {};
   const e = session.detail?.edge || {};
+  const actorClass = getSessionActorClass(session);
+  const endpointsList =
+    Array.isArray(c.endpoints) && c.endpoints.length ? c.endpoints : [session.path || '/'];
+  const signalsList = Array.isArray(session.agent_signals) ? session.agent_signals : [];
 
   const groups = [
+    [
+      'ACTOR & AGENT IDENTITY',
+      [
+        ['Actor Class', `${actorClass.toUpperCase()}${session.agent_kind ? ` (${session.agent_kind})` : ''}`],
+        [
+          'Agent / Vendor',
+          session.agent_name
+            ? `${session.agent_name}${session.agent_vendor ? ` · ${session.agent_vendor}` : ''}`
+            : actorClass === 'human'
+              ? '— (Human Browser)'
+              : '— (Unidentified Automated)',
+        ],
+        [
+          'Verification',
+          session.agent_verified
+            ? `VERIFIED (${e.signatureAgent || e.verifiedBotCategory || 'Web Bot Auth'})`
+            : e.hasWebBotAuth
+              ? 'RFC 9421 Signature Present'
+              : 'Unverified',
+        ],
+        ['Signals', signalsList.length ? signalsList.join(' · ') : 'none'],
+        [
+          'Access / Accept',
+          `${e.accessMode || 'browser-js'}${e.mcpProtocol ? ` · MCP ${e.mcpProtocol}` : ''} · Accept: ${e.accept || '—'}`,
+        ],
+        [
+          'WebMCP / Auto',
+          `WebMCP=${c.webmcp ? 'YES' : 'no'} · webdriver=${c.webdriver ? 'YES' : 'no'}${Array.isArray(c.automationHints) && c.automationHints.length ? ` (${c.automationHints.join(', ')})` : ''}`,
+        ],
+        ['Endpoints Seen', endpointsList.join(', ')],
+      ],
+    ],
     [
       'LIVE VIEWPORT & DISPLAY',
       [
@@ -5955,7 +6110,7 @@ function renderInspector(session) {
         ['OS & Platform', `${c.os || '—'} ${c.osVersion || ''} · arch=${c.cpuArch || '—'}-${c.bitness || ''}`],
         ['Device Model', c.deviceModel || (c.mobile ? 'Mobile' : 'Desktop')],
         ['Locale / TZ', `${c.lang || '—'} · ${c.tz || '—'}`],
-        ['User-Agent', c.ua || '—'],
+        ['User-Agent', c.ua || e.rawUa || '—'],
       ],
     ],
     [
@@ -6085,7 +6240,7 @@ function renderTelEventsWindow() {
       slot.t.textContent = fmtDateClock(ev.ts, true);
       slot.t.title = fmtFullLocalUtc(ev.ts);
       slot.k.className = `tel-ev-k tel-ev-k-${ev.kind}`;
-      slot.k.textContent = (ev.kind || 'boot').toUpperCase();
+      slot.k.textContent = ev.kind === 'agent_req' ? 'AGENT' : (ev.kind || 'boot').toUpperCase();
       const sTxt = `[${ev.colo}] ${ev.summary}`;
       slot.s.textContent = sTxt;
       slot.s.title = `#${ev.seq} · sid:${ev.sid} · ${fmtFullLocalUtc(ev.ts)} · ${sTxt}`;
@@ -6177,8 +6332,10 @@ function connectTelemetryWs() {
       lastTelSnapshot = {
         totals: msg.totals || null,
         human_totals: msg.human_totals || null,
+        agent_totals: msg.agent_totals || null,
         breakdowns: msg.breakdowns || null,
         human_breakdowns: msg.human_breakdowns || null,
+        agent_breakdowns: msg.agent_breakdowns || null,
       };
       for (const s of msg.sessions || []) sessionsMap.set(s.sid, s);
       if (msg.totals?.first_event_ts) firstTelTs = msg.totals.first_event_ts;
@@ -6827,7 +6984,12 @@ function wireEvents() {
     telCohortGroupEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fbtn');
       if (!btn?.dataset.cohort) return;
-      telCohort = btn.dataset.cohort === 'all' ? 'all' : 'human';
+      telCohort =
+        btn.dataset.cohort === 'all'
+          ? 'all'
+          : btn.dataset.cohort === 'agents'
+            ? 'agents'
+            : 'human';
       telCohortUserPicked = true;
       renderTelemetryTables();
     });

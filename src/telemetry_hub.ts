@@ -1,6 +1,21 @@
 import { DurableObject } from 'cloudflare:workers';
+import {
+  classifyTelemetryActor,
+  type ActorClass,
+  type ActorClassification,
+  type ActorTelemetryInput,
+  type AgentKind,
+} from './actor_classify';
 import { crc32HexWasm, quantilesWasm } from './edge_wasm';
 import type { ArchiveChunkMeta, ArchiveManifest, BuildDelta, BuildSnapshot } from './live_trace_room';
+
+export {
+  classifyTelemetryActor,
+  type ActorClass,
+  type ActorClassification,
+  type ActorTelemetryInput,
+  type AgentKind,
+};
 
 export interface EdgeContext {
   colo: string;
@@ -27,11 +42,21 @@ export interface EdgeContext {
   chMobile: string;
   chDpr: string;
   chViewportWidth: string;
+  // Agent & protocol discovery signals (zero-PII)
+  rawUa?: string;
+  accept?: string;
+  signatureAgent?: string;
+  hasWebBotAuth?: boolean;
+  mcpProtocol?: string;
+  secFetchMode?: string;
+  secFetchSite?: string;
+  verifiedBotCategory?: string;
+  accessMode?: 'browser-js' | 'edge-http' | 'mcp' | 'websocket';
 }
 
 export interface ClientTelemetryPayload {
   sid: string;
-  kind: 'boot' | 'resize' | 'gpu' | 'vitals' | 'heartbeat' | 'leave';
+  kind: 'boot' | 'resize' | 'gpu' | 'vitals' | 'heartbeat' | 'leave' | 'agent_req';
   path?: string;
   ts?: number;
   // Viewport & Display
@@ -116,6 +141,12 @@ export interface ClientTelemetryPayload {
   heapMB?: number;
   fontsLoaded?: string[];
   resizeCount?: number;
+  // Agent / Automation / WebMCP signals (zero-PII)
+  webdriver?: boolean;
+  webmcp?: boolean;
+  automationHints?: string[];
+  httpMethod?: string;
+  endpoints?: string[];
 }
 
 export type StoredSessionRow = {
@@ -147,6 +178,10 @@ export type StoredSessionRow = {
   payload_json: string;
   as_org: string;
   is_bot: number;
+  actor_class?: string;
+  agent_name?: string;
+  agent_vendor?: string;
+  agent_kind?: string;
 };
 
 export type StoredTelemetryEvent = {
@@ -223,6 +258,12 @@ export interface FormattedSession {
   wasm_us: number;
   loaf_count: number;
   is_bot: boolean;
+  actor_class: ActorClass;
+  agent_name: string;
+  agent_vendor: string;
+  agent_kind: AgentKind;
+  agent_verified: boolean;
+  agent_signals: string[];
   detail: SessionDetail | null;
 }
 
@@ -231,39 +272,8 @@ const ARCHIVE_CHUNK_SIZE = 500;
 const SNAPSHOT_INITIAL_EVENTS = 300;
 const SNAPSHOT_INITIAL_SESSIONS = 500;
 
-const BOT_UA_RE =
-  /(?:HeadlessChrome|Playwright|Puppeteer|Selenium|PhantomJS|googlebot|bingbot|yandexbot|applebot|duckduckbot|bytespider|gptbot|claudebot|crawler|spider|lighthouse|pagespeed|curl\/|wget\/|python-requests|python-httpx|aiohttp|Go-http-client|node-fetch|undici|axios\/|reqwest\/|GTmetrix|Pingdom|UptimeRobot|StatusCake|Datadog|Checkly|\bbot\b)/i;
-const BOT_GPU_RE = /SwiftShader|llvmpipe|Mesa OffScreen|Microsoft Basic Render Driver/i;
-const CLOUD_ORG_RE =
-  /COLLYER QUAY|ACEVILLE|Tencent|Meta Platforms|Amazon Data Services|DigitalOcean|Hetzner|OVH|Linode|Alibaba|ByteDance|Huawei Cloud|Google Cloud|Oracle Cloud|Vultr|Choopa/i;
-const DEDICATED_DATACENTER_ORG_RE =
-  /COLLYER QUAY|ACEVILLE|Tencent|Meta Platforms|Amazon Data Services|DigitalOcean|Hetzner|OVH|Linode|Alibaba|ByteDance|Huawei Cloud|Vultr|Choopa/i;
-
-export function isBotTelemetrySession(info: {
-  browser?: string;
-  gpu_summary?: string;
-  webgpu?: number | boolean;
-  as_org?: string;
-  ua?: string;
-}): boolean {
-  const browser = info.browser || '';
-  const ua = info.ua || '';
-  if (BOT_UA_RE.test(browser) || BOT_UA_RE.test(ua)) return true;
-
-  const gpu = info.gpu_summary || '';
-  if (BOT_GPU_RE.test(gpu)) return true;
-
-  const asOrg = info.as_org || '';
-  const hasWebGpu = Boolean(info.webgpu);
-  if (
-    (!hasWebGpu || gpu === 'none' || gpu === '') &&
-    asOrg &&
-    (DEDICATED_DATACENTER_ORG_RE.test(asOrg) || (gpu !== '' && CLOUD_ORG_RE.test(asOrg)))
-  ) {
-    return true;
-  }
-
-  return false;
+export function isBotTelemetrySession(info: ActorTelemetryInput): boolean {
+  return classifyTelemetryActor(info).is_bot;
 }
 
 function s(v: unknown, max = 512): string {
@@ -338,7 +348,11 @@ export class TelemetryHub extends DurableObject<Env> {
           loaf_count INTEGER NOT NULL,
           payload_json TEXT NOT NULL,
           as_org TEXT NOT NULL DEFAULT '',
-          is_bot INTEGER NOT NULL DEFAULT 0
+          is_bot INTEGER NOT NULL DEFAULT 0,
+          actor_class TEXT NOT NULL DEFAULT 'human',
+          agent_name TEXT NOT NULL DEFAULT '',
+          agent_vendor TEXT NOT NULL DEFAULT '',
+          agent_kind TEXT NOT NULL DEFAULT ''
         );
         CREATE TABLE IF NOT EXISTS telemetry_events (
           seq INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -384,51 +398,74 @@ export class TelemetryHub extends DurableObject<Env> {
       if (!sessCols.includes('is_bot')) {
         this.ctx.storage.sql.exec('ALTER TABLE sessions ADD COLUMN is_bot INTEGER NOT NULL DEFAULT 0');
       }
+      if (!sessCols.includes('actor_class')) {
+        this.ctx.storage.sql.exec("ALTER TABLE sessions ADD COLUMN actor_class TEXT NOT NULL DEFAULT 'human'");
+      }
+      if (!sessCols.includes('agent_name')) {
+        this.ctx.storage.sql.exec("ALTER TABLE sessions ADD COLUMN agent_name TEXT NOT NULL DEFAULT ''");
+      }
+      if (!sessCols.includes('agent_vendor')) {
+        this.ctx.storage.sql.exec("ALTER TABLE sessions ADD COLUMN agent_vendor TEXT NOT NULL DEFAULT ''");
+      }
+      if (!sessCols.includes('agent_kind')) {
+        this.ctx.storage.sql.exec("ALTER TABLE sessions ADD COLUMN agent_kind TEXT NOT NULL DEFAULT ''");
+      }
       this.ctx.storage.sql.exec(`
         CREATE INDEX IF NOT EXISTS idx_tel_events_ts ON telemetry_events(ts);
         CREATE INDEX IF NOT EXISTS idx_tel_events_sid ON telemetry_events(sid);
         CREATE INDEX IF NOT EXISTS idx_sessions_last_seen ON sessions(last_seen DESC);
       `);
-      // One-time backfill of as_org & is_bot for existing sessions (strictly once on cold boot)
-      const botBackfillDone = this.ctx.storage.sql
-        .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'sessions_bot_backfill_v1'")
+      // One-time backfill of as_org, is_bot & structured actor/agent identity for existing sessions
+      const agentBackfillDone = this.ctx.storage.sql
+        .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'sessions_agent_backfill_v1'")
         .toArray()[0];
-      if (!botBackfillDone) {
+      if (!agentBackfillDone) {
         const existingSess = this.ctx.storage.sql
           .exec<{
             sid: string;
+            path: string;
             browser: string;
             gpu_summary: string;
             webgpu: number;
             payload_json: string;
-          }>('SELECT sid, browser, gpu_summary, webgpu, payload_json FROM sessions')
+          }>('SELECT sid, path, browser, gpu_summary, webgpu, payload_json FROM sessions')
           .toArray();
         for (const r of existingSess) {
-          let asOrg = '';
-          let ua = '';
+          let detail: SessionDetail | null = null;
           try {
-            const detail = JSON.parse(r.payload_json) as SessionDetail;
-            asOrg = s(detail?.edge?.asOrg, 128);
-            ua = s(detail?.client?.ua, 256);
+            detail = JSON.parse(r.payload_json) as SessionDetail;
           } catch (_) {}
-          const isBot = isBotTelemetrySession({
+          const asOrg = s(detail?.edge?.asOrg, 128);
+          const actor = classifyTelemetryActor({
             browser: r.browser,
             gpu_summary: r.gpu_summary,
             webgpu: r.webgpu,
             as_org: asOrg,
-            ua,
-          })
-            ? 1
-            : 0;
+            ua: s(detail?.client?.ua || detail?.edge?.rawUa, 256),
+            accept: s(detail?.edge?.accept, 256),
+            signature_agent: s(detail?.edge?.signatureAgent, 128),
+            has_web_bot_auth: Boolean(detail?.edge?.hasWebBotAuth),
+            mcp_protocol: s(detail?.edge?.mcpProtocol, 64),
+            verified_bot_category: s(detail?.edge?.verifiedBotCategory, 64),
+            path: r.path || s(detail?.client?.path, 256),
+            access_mode: s(detail?.edge?.accessMode, 32),
+            webdriver: Boolean(detail?.client?.webdriver),
+            webmcp: Boolean(detail?.client?.webmcp),
+            automation_hints: detail?.client?.automationHints,
+          });
           this.ctx.storage.sql.exec(
-            'UPDATE sessions SET as_org = ?, is_bot = ? WHERE sid = ?',
+            'UPDATE sessions SET as_org = ?, is_bot = ?, actor_class = ?, agent_name = ?, agent_vendor = ?, agent_kind = ? WHERE sid = ?',
             asOrg,
-            isBot,
+            actor.is_bot ? 1 : 0,
+            actor.actor_class,
+            actor.agent_name,
+            actor.agent_vendor,
+            actor.agent_kind,
             r.sid
           );
         }
         this.ctx.storage.sql.exec(
-          `INSERT INTO kv_state (k, v) VALUES ('sessions_bot_backfill_v1', ?)
+          `INSERT INTO kv_state (k, v) VALUES ('sessions_agent_backfill_v1', ?)
            ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
           JSON.stringify({ applied_at: Date.now(), scanned: existingSess.length })
         );
@@ -629,23 +666,36 @@ export class TelemetryHub extends DurableObject<Env> {
         if (parsed.client) mergedClient = { ...parsed.client };
       } catch (_) {}
     }
+    const prevEndpoints = Array.isArray(mergedClient.endpoints)
+      ? (mergedClient.endpoints as unknown[]).filter((x): x is string => typeof x === 'string')
+      : [];
     for (const [k, v] of Object.entries(client)) {
       if (v !== undefined && v !== null && v !== '') {
         mergedClient[k] = v;
       }
     }
 
+    const pathStr = s(mergedClient.path, 256) || '/';
+    const endpointSet = new Set(prevEndpoints);
+    if (pathStr) endpointSet.add(pathStr);
+    if (Array.isArray(client.endpoints)) {
+      for (const ep of client.endpoints) {
+        if (typeof ep === 'string' && ep) endpointSet.add(ep.slice(0, 128));
+      }
+    }
+    mergedClient.endpoints = Array.from(endpointSet).slice(-24);
+
     const vw = Math.round(n(mergedClient.vw));
     const vh = Math.round(n(mergedClient.vh));
     const dpr = n(mergedClient.dpr) || 1;
     const hz = n(mergedClient.hz);
-    const formFactor = s(mergedClient.formFactor, 24) || 'unknown';
+    const rawFormFactor = s(mergedClient.formFactor, 24) || 'unknown';
     const bName = s(mergedClient.browser, 48) || 'Unknown';
     const bVer = s(mergedClient.browserVersion, 32);
-    const browser = bVer ? `${bName} ${bVer}` : bName;
+    const rawBrowser = bVer ? `${bName} ${bVer}` : bName;
     const osName = s(mergedClient.os, 40) || s(edge.chPlatform, 40) || 'Unknown';
     const osVer = s(mergedClient.osVersion, 32) || s(edge.chPlatformVersion, 32);
-    const os = osVer ? `${osName} ${osVer}` : osName;
+    const rawOs = osVer ? `${osName} ${osVer}` : osName;
     const arch = s(mergedClient.cpuArch, 24) || s(edge.chArch, 24) || '';
     const bits = s(mergedClient.bitness, 8) || s(edge.chBitness, 8) || '';
     const cpuArch = arch && bits ? `${arch}-${bits}` : arch || 'unknown';
@@ -663,28 +713,58 @@ export class TelemetryHub extends DurableObject<Env> {
     const firstSeen = existing ? existing.first_seen : now;
     const eventCount = (existing ? existing.event_count : 0) + 1;
     const resizeCount = (existing ? existing.resize_count : 0) + (kind === 'resize' ? 1 : 0);
-    const pathStr = s(mergedClient.path, 256) || '/';
 
-    const fullSessionPayload = JSON.stringify({ client: mergedClient, edge });
-    const fullEventPayload = JSON.stringify({ client, edge });
     const asOrg = s(edge.asOrg, 128) || existing?.as_org || '';
-    const isBot = isBotTelemetrySession({
-      browser,
+    const actor = classifyTelemetryActor({
+      browser: rawBrowser,
       gpu_summary: gpuSummary,
       webgpu,
       as_org: asOrg,
-      ua: s(mergedClient.ua, 256),
-    })
-      ? 1
-      : 0;
+      ua: s(mergedClient.ua || edge.rawUa, 256),
+      accept: s(edge.accept, 256),
+      signature_agent: s(edge.signatureAgent, 128),
+      has_web_bot_auth: Boolean(edge.hasWebBotAuth),
+      mcp_protocol: s(edge.mcpProtocol, 64),
+      verified_bot_category: s(edge.verifiedBotCategory, 64),
+      path: pathStr,
+      access_mode: s(edge.accessMode, 32),
+      webdriver: Boolean(mergedClient.webdriver),
+      webmcp: Boolean(mergedClient.webmcp),
+      automation_hints: Array.isArray(mergedClient.automationHints)
+        ? (mergedClient.automationHints as string[])
+        : undefined,
+    });
+    const browser =
+      kind === 'agent_req' && actor.agent_name
+        ? actor.agent_name
+        : rawBrowser === 'Unknown' && actor.agent_name
+          ? actor.agent_name
+          : rawBrowser;
+    const os =
+      kind === 'agent_req' && actor.agent_vendor
+        ? actor.agent_vendor
+        : rawOs === 'Unknown' && actor.agent_vendor
+          ? actor.agent_vendor
+          : rawOs;
+    const formFactor =
+      kind === 'agent_req'
+        ? edge.accessMode === 'mcp'
+          ? 'mcp'
+          : 'agent-http'
+        : rawFormFactor;
+
+    const fullSessionPayload = JSON.stringify({ client: mergedClient, edge });
+    const fullEventPayload = JSON.stringify({ client, edge });
+    const isBot = actor.is_bot ? 1 : 0;
 
     this.ctx.storage.sql.exec(
       `INSERT INTO sessions (
         sid, first_seen, last_seen, active, event_count, resize_count, path,
         vw, vh, dpr, hz, form_factor, browser, os, cpu_arch, gpu_summary,
         webgpu, subgroups, colo, country, http_proto, ttfb_ms, cold_boot_ms,
-        wasm_us, loaf_count, payload_json, as_org, is_bot
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        wasm_us, loaf_count, payload_json, as_org, is_bot,
+        actor_class, agent_name, agent_vendor, agent_kind
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(sid) DO UPDATE SET
         last_seen = excluded.last_seen,
         active = excluded.active,
@@ -711,7 +791,11 @@ export class TelemetryHub extends DurableObject<Env> {
         loaf_count = excluded.loaf_count,
         payload_json = excluded.payload_json,
         as_org = excluded.as_org,
-        is_bot = excluded.is_bot`,
+        is_bot = excluded.is_bot,
+        actor_class = excluded.actor_class,
+        agent_name = excluded.agent_name,
+        agent_vendor = excluded.agent_vendor,
+        agent_kind = excluded.agent_kind`,
       sid,
       firstSeen,
       now,
@@ -739,19 +823,27 @@ export class TelemetryHub extends DurableObject<Env> {
       Math.round(n(mergedClient.loafCount)),
       fullSessionPayload,
       asOrg,
-      isBot
+      isBot,
+      actor.actor_class,
+      actor.agent_name,
+      actor.agent_vendor,
+      actor.agent_kind
     );
 
+    const methodTag = s(client.httpMethod, 12) || 'GET';
+    const acceptTag = s(edge.accept, 48).split(',')[0] || '';
     const summary =
-      kind === 'resize'
-        ? `viewport -> ${vw}x${vh} @${dpr}x (${formFactor})`
-        : kind === 'gpu'
-          ? `gpu=${gpuSummary} webgpu=${webgpu ? 'yes' : 'no'} subgroups=${subgroups ? 'yes' : 'no'}`
-          : kind === 'vitals'
-            ? `fcp=${n(mergedClient.fcpMs).toFixed(0)}ms lcp=${n(mergedClient.lcpMs).toFixed(0)}ms cls=${n(mergedClient.cls).toFixed(3)} loaf=${Math.round(n(mergedClient.loafCount))}`
-            : kind === 'leave'
-              ? `session closed (${eventCount} events, ${resizeCount} resizes)`
-              : `${browser} · ${os} · ${vw}x${vh}@${dpr}x · ${hz ? `${hz}Hz` : '?Hz'} · ${edge.colo}/${edge.httpProtocol}`;
+      kind === 'agent_req'
+        ? `${actor.agent_name || browser} [${actor.agent_kind || actor.actor_class}${actor.agent_verified ? ' ✓' : ''}] ${methodTag} ${pathStr}${acceptTag ? ` · ${acceptTag}` : ''} · ${edge.colo}/${edge.httpProtocol}`
+        : kind === 'resize'
+          ? `viewport -> ${vw}x${vh} @${dpr}x (${formFactor})`
+          : kind === 'gpu'
+            ? `gpu=${gpuSummary} webgpu=${webgpu ? 'yes' : 'no'} subgroups=${subgroups ? 'yes' : 'no'}`
+            : kind === 'vitals'
+              ? `fcp=${n(mergedClient.fcpMs).toFixed(0)}ms lcp=${n(mergedClient.lcpMs).toFixed(0)}ms cls=${n(mergedClient.cls).toFixed(3)} loaf=${Math.round(n(mergedClient.loafCount))}`
+              : kind === 'leave'
+                ? `session closed (${eventCount} events, ${resizeCount} resizes)`
+                : `${browser} · ${os} · ${vw}x${vh}@${dpr}x · ${hz ? `${hz}Hz` : '?Hz'} · ${edge.colo}/${edge.httpProtocol}`;
 
     // Append-only forever: NEVER delete rows from `telemetry_events` or `sessions`!
     const evRow = this.ctx.storage.sql
@@ -988,22 +1080,21 @@ export class TelemetryHub extends DurableObject<Env> {
           const histBrowser = s(r.browser || 'Unknown', 96);
           const histGpu = s(r.gpu_summary || 'none', 200);
           const histWebGpu = r.webgpu ? 1 : 0;
-          const histIsBot = isBotTelemetrySession({
+          const histActor = classifyTelemetryActor({
             browser: histBrowser,
             gpu_summary: histGpu,
             webgpu: histWebGpu,
             as_org: histAsOrg,
             ua: histUa,
-          })
-            ? 1
-            : 0;
+          });
           this.ctx.storage.sql.exec(
             `INSERT INTO sessions (
               sid, first_seen, last_seen, active, event_count, resize_count, path,
               vw, vh, dpr, hz, form_factor, browser, os, cpu_arch, gpu_summary,
               webgpu, subgroups, colo, country, http_proto, ttfb_ms, cold_boot_ms,
-              wasm_us, loaf_count, payload_json, as_org, is_bot
-            ) VALUES (?, ?, ?, 0, ?, ?, '/', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+              wasm_us, loaf_count, payload_json, as_org, is_bot,
+              actor_class, agent_name, agent_vendor, agent_kind
+            ) VALUES (?, ?, ?, 0, ?, ?, '/', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
             sid,
             agg.firstTs,
             agg.lastTs,
@@ -1029,7 +1120,11 @@ export class TelemetryHub extends DurableObject<Env> {
             Math.round(n(r.loaf_count)),
             payloadStr,
             histAsOrg,
-            histIsBot
+            histActor.is_bot ? 1 : 0,
+            histActor.actor_class,
+            histActor.agent_name,
+            histActor.agent_vendor,
+            histActor.agent_kind
           );
         }
       }
@@ -1296,13 +1391,31 @@ export class TelemetryHub extends DurableObject<Env> {
       detail = JSON.parse(r.payload_json) as SessionDetail;
     } catch (_) {}
     const isLive = r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS;
-    const isBot = isBotTelemetrySession({
+    const actor = classifyTelemetryActor({
       browser: r.browser,
       gpu_summary: r.gpu_summary,
       webgpu: r.webgpu,
       as_org: r.as_org || detail?.edge?.asOrg || '',
-      ua: detail?.client?.ua || '',
+      ua: detail?.client?.ua || detail?.edge?.rawUa || '',
+      accept: detail?.edge?.accept || '',
+      signature_agent: detail?.edge?.signatureAgent || '',
+      has_web_bot_auth: Boolean(detail?.edge?.hasWebBotAuth),
+      mcp_protocol: detail?.edge?.mcpProtocol || '',
+      verified_bot_category: detail?.edge?.verifiedBotCategory || '',
+      path: r.path || detail?.client?.path || '',
+      access_mode: detail?.edge?.accessMode || '',
+      webdriver: Boolean(detail?.client?.webdriver),
+      webmcp: Boolean(detail?.client?.webmcp),
+      automation_hints: detail?.client?.automationHints,
     });
+    const resolvedClass: ActorClass =
+      actor.actor_class !== 'human'
+        ? actor.actor_class
+        : r.actor_class === 'agent' || r.actor_class === 'bot'
+          ? r.actor_class
+          : r.is_bot === 1
+            ? 'bot'
+            : 'human';
     return {
       sid: r.sid,
       first_seen: r.first_seen,
@@ -1329,14 +1442,20 @@ export class TelemetryHub extends DurableObject<Env> {
       cold_boot_ms: r.cold_boot_ms,
       wasm_us: r.wasm_us,
       loaf_count: r.loaf_count,
-      is_bot: isBot,
+      is_bot: resolvedClass !== 'human',
+      actor_class: resolvedClass,
+      agent_name: actor.agent_name || r.agent_name || '',
+      agent_vendor: actor.agent_vendor || r.agent_vendor || '',
+      agent_kind: actor.agent_kind || (r.agent_kind as AgentKind) || '',
+      agent_verified: actor.agent_verified,
+      agent_signals: actor.agent_signals,
       detail,
     };
   }
 
   async getSnapshot() {
     const now = Date.now();
-    // Aggregate exact all-time totals, human-only totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY
+    // Aggregate exact all-time totals, human-only totals, agent totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY
     // (never reads or JSON.parse()s historical payload_json blobs across thousands of forever sessions!)
     const scalarRows = this.ctx.storage.sql
       .exec<{
@@ -1357,8 +1476,13 @@ export class TelemetryHub extends DurableObject<Env> {
         wasm_us: number;
         as_org: string;
         is_bot: number;
+        actor_class: string;
+        agent_name: string;
+        agent_vendor: string;
+        agent_kind: string;
+        path: string;
       }>(
-        'SELECT last_seen, active, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us, as_org, is_bot FROM sessions'
+        'SELECT last_seen, active, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us, as_org, is_bot, actor_class, agent_name, agent_vendor, agent_kind, path FROM sessions'
       )
       .toArray();
 
@@ -1378,23 +1502,43 @@ export class TelemetryHub extends DurableObject<Env> {
       .toArray();
 
     const humanRows: typeof scalarRows = [];
+    const agentRows: typeof scalarRows = [];
     let botSessions = 0;
+    let genericBotSessions = 0;
     for (let i = 0; i < scalarRows.length; i++) {
       const r = scalarRows[i];
-      const isBot =
-        r.is_bot === 1 ||
-        isBotTelemetrySession({
+      let cls: ActorClass;
+      if (r.actor_class === 'agent' || r.actor_class === 'bot') {
+        cls = r.actor_class;
+      } else if (r.is_bot === 1) {
+        cls = classifyTelemetryActor({
           browser: r.browser,
           gpu_summary: r.gpu_summary,
           webgpu: r.webgpu,
           as_org: r.as_org,
-        });
-      if (isBot) {
+          path: r.path,
+        }).actor_class;
+        if (cls === 'human') cls = 'bot';
+      } else {
+        cls = classifyTelemetryActor({
+          browser: r.browser,
+          gpu_summary: r.gpu_summary,
+          webgpu: r.webgpu,
+          as_org: r.as_org,
+          path: r.path,
+        }).actor_class;
+      }
+      if (cls === 'agent') {
+        agentRows.push(r);
+        botSessions += 1;
+      } else if (cls === 'bot') {
+        genericBotSessions += 1;
         botSessions += 1;
       } else {
         humanRows.push(r);
       }
     }
+    const agentSessions = agentRows.length;
 
     const aggregateRows = (rows: typeof scalarRows) => {
       const count = rows.length;
@@ -1439,6 +1583,8 @@ export class TelemetryHub extends DurableObject<Env> {
           active_sessions: activeCount,
           total_sessions: count,
           bot_sessions: botSessions,
+          agent_sessions: agentSessions,
+          generic_bot_sessions: genericBotSessions,
           median_ttfb_ms: ttfbQ.p50,
           p95_ttfb_ms: ttfbQ.p95,
           median_boot_ms: bootQ.p50,
@@ -1458,12 +1604,24 @@ export class TelemetryHub extends DurableObject<Env> {
           refresh_rates: tally((x) =>
             x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured'
           ),
+          actor_classes: tally((x) => x.actor_class || (x.is_bot === 1 ? 'bot' : 'human')),
+          agents: tally((x) =>
+            x.agent_name
+              ? x.agent_vendor
+                ? `${x.agent_name} (${x.agent_vendor})`
+                : x.agent_name
+              : x.actor_class === 'agent'
+                ? x.browser
+                : 'none'
+          ).filter((x) => x.label !== 'none'),
+          agent_kinds: tally((x) => x.agent_kind || 'none').filter((x) => x.label !== 'none'),
         },
       };
     };
 
     const allAgg = aggregateRows(scalarRows);
     const humanAgg = aggregateRows(humanRows);
+    const agentAgg = aggregateRows(agentRows);
 
     const initialSessions = initialRows.map((r) => this.formatSession(r, now));
     const minEvSeq = events.length ? events[events.length - 1].seq : 0;
@@ -1481,8 +1639,12 @@ export class TelemetryHub extends DurableObject<Env> {
       human_totals: {
         ...humanAgg.metrics,
       },
+      agent_totals: {
+        ...agentAgg.metrics,
+      },
       breakdowns: allAgg.breakdowns,
       human_breakdowns: humanAgg.breakdowns,
+      agent_breakdowns: agentAgg.breakdowns,
       has_more_sessions: scalarRows.length > initialSessions.length,
       has_more_events: events.length > 0 && bounds.first_seq > 0 && minEvSeq > bounds.first_seq,
       sessions: initialSessions,

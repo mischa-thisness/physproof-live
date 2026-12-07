@@ -15,7 +15,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/physproof.bin", "/graph.bin", "/tags.json", "/env-manifest.json", "/chronicle.json", "/history.json", "/dossier-*.json", "/proofs.json", "/proof-*.ndjson.gz", "/lean-os.json", "/soc.json", "/soc.wasm", "/soc-die.bin", "/favicon.ico"]
+    "run_worker_first": ["/", "/llms.txt", "/.well-known/*", "/physproof.bin", "/graph.bin", "/tags.json", "/env-manifest.json", "/chronicle.json", "/history.json", "/dossier-*.json", "/proofs.json", "/proof-*.ndjson.gz", "/lean-os.json", "/soc.json", "/soc.wasm", "/soc-die.bin", "/favicon.ico"]
   },
   "r2_buckets": [
     {

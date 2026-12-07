@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { disassembleRv64 } from '../public/riscv_ui.js';
+import { classifyTelemetryActor, isBotTelemetrySession } from '../src/actor_classify.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DATA_DIR = process.env.PHYSPROOF_DATA_DIR
@@ -2651,4 +2652,154 @@ test('Track 5A #control v0: control.wasm (<64KB, exact HO shadow invariant, Duff
   ]) {
     assert.ok(keys.has(k), `proofs.json must include Track 5A closure ${k}`);
   }
+});
+
+test('v0.13.13 Agent Telemetry Identification: runtime actor classifier, zero-latency edge capture, WebMCP probe & #telemetry AGENTS cohort', () => {
+  // 1. Verified human browsers (including future WebMCP-capable Chrome) MUST stay human
+  const humanDesktop = classifyTelemetryActor({
+    browser: 'Chrome 146.0',
+    ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/146.0.0.0 Safari/537.36',
+    gpu_summary: 'ANGLE (NVIDIA RTX 5090)',
+    webgpu: true,
+    as_org: 'Comcast Cable',
+    webmcp: true,
+    automation_hints: ['webmcp'],
+  });
+  assert.equal(humanDesktop.actor_class, 'human');
+  assert.equal(humanDesktop.is_bot, false);
+  assert.ok(humanDesktop.agent_signals.includes('capability:webmcp'));
+  assert.equal(isBotTelemetrySession({ browser: 'Safari 18', gpu_summary: 'Apple GPU', webgpu: true }), false);
+
+  // 2. Named AI agents (interactive, search, training)
+  const claude = classifyTelemetryActor({ ua: 'Claude-User/1.0', path: '/soc.json', access_mode: 'edge-http' });
+  assert.equal(claude.actor_class, 'agent');
+  assert.equal(claude.agent_name, 'Claude-User');
+  assert.equal(claude.agent_vendor, 'Anthropic');
+  assert.equal(claude.agent_kind, 'ai-agent');
+
+  const chatgpt = classifyTelemetryActor({ ua: 'ChatGPT-User/1.0', path: '/', access_mode: 'edge-http' });
+  assert.equal(chatgpt.actor_class, 'agent');
+  assert.equal(chatgpt.agent_name, 'ChatGPT-User');
+  assert.equal(chatgpt.agent_vendor, 'OpenAI');
+
+  const googleAgent = classifyTelemetryActor({ ua: 'Google-Agent/1.0', path: '/lean-os.json', access_mode: 'edge-http' });
+  assert.equal(googleAgent.actor_class, 'agent');
+  assert.equal(googleAgent.agent_name, 'Google-Agent');
+  assert.equal(googleAgent.agent_vendor, 'Google');
+
+  const oaiSearch = classifyTelemetryActor({ ua: 'OAI-SearchBot/1.0', access_mode: 'edge-http' });
+  assert.equal(oaiSearch.actor_class, 'agent');
+  assert.equal(oaiSearch.agent_kind, 'ai-search');
+
+  const gptTrain = classifyTelemetryActor({ ua: 'GPTBot/1.2', access_mode: 'edge-http' });
+  assert.equal(gptTrain.actor_class, 'agent');
+  assert.equal(gptTrain.agent_kind, 'ai-training');
+
+  // 3. Protocol-level identification: RFC 9421 Web Bot Auth, Accept: text/markdown, MCP, discovery, direct data reads
+  const rfcSigned = classifyTelemetryActor({
+    ua: 'CustomFetcher/2.0',
+    signature_agent: '"https://chatgpt.com"',
+    has_web_bot_auth: true,
+    access_mode: 'edge-http',
+  });
+  assert.equal(rfcSigned.actor_class, 'agent');
+  assert.equal(rfcSigned.agent_verified, true);
+  assert.equal(rfcSigned.agent_vendor, 'OpenAI');
+
+  const mdAgent = classifyTelemetryActor({
+    ua: 'python-httpx/0.28.1',
+    accept: 'text/markdown, text/plain;q=0.9',
+    path: '/',
+    access_mode: 'edge-http',
+  });
+  assert.equal(mdAgent.actor_class, 'agent');
+  assert.equal(mdAgent.agent_kind, 'markdown-agent');
+  assert.ok(mdAgent.agent_signals.includes('accept:text/markdown'));
+
+  const mcpClient = classifyTelemetryActor({
+    ua: 'node/24',
+    mcp_protocol: '2025-11-25',
+    path: '/mcp',
+    access_mode: 'mcp',
+  });
+  assert.equal(mcpClient.actor_class, 'agent');
+  assert.equal(mcpClient.agent_kind, 'mcp-client');
+
+  const llmsReader = classifyTelemetryActor({
+    ua: 'curl/8.10.0',
+    path: '/llms.txt',
+    access_mode: 'edge-http',
+  });
+  assert.equal(llmsReader.actor_class, 'agent');
+  assert.ok(llmsReader.agent_signals.includes('endpoint:/llms.txt'));
+
+  const directSocReader = classifyTelemetryActor({
+    ua: 'python-httpx/0.28',
+    accept: 'application/json',
+    path: '/soc.json',
+    access_mode: 'edge-http',
+  });
+  assert.equal(directSocReader.actor_class, 'agent');
+  assert.equal(directSocReader.agent_kind, 'api-agent');
+
+  const directLiveLogReader = classifyTelemetryActor({
+    ua: 'reqwest/0.12',
+    path: '/?log=live&room=soc',
+    access_mode: 'edge-http',
+  });
+  assert.equal(directLiveLogReader.actor_class, 'agent');
+  assert.equal(directLiveLogReader.agent_kind, 'api-agent');
+
+  // 4. WebMCP automated browser upgrades to browser-agent; plain headless stays bot
+  const webmcpAuto = classifyTelemetryActor({
+    browser: 'Chrome 146',
+    webdriver: true,
+    webmcp: true,
+    automation_hints: ['webdriver', 'playwright', 'webmcp'],
+  });
+  assert.equal(webmcpAuto.actor_class, 'agent');
+  assert.equal(webmcpAuto.agent_kind, 'browser-agent');
+  assert.equal(webmcpAuto.agent_name, 'Playwright WebMCP');
+
+  const plainHeadless = classifyTelemetryActor({
+    browser: 'HeadlessChrome 140',
+    gpu_summary: 'Google SwiftShader',
+    webdriver: true,
+    automation_hints: ['webdriver', 'headless-ua'],
+  });
+  assert.equal(plainHeadless.actor_class, 'bot');
+  assert.equal(plainHeadless.is_bot, true);
+
+  // 5. Wiring across Worker, wrangler.jsonc, TelemetryHub, telemetry.js & #telemetry UI
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+  const telHubSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
+  const telJsSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry.js'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  assert.ok(workerSrc.includes('maybeRecordEdgeAgent(request, url, env, ctx)'));
+  assert.ok(workerSrc.includes('Signature-Agent') && workerSrc.includes('MCP-Protocol-Version'));
+  assert.ok(wranglerSrc.includes('"/llms.txt"') && wranglerSrc.includes('"/.well-known/*"'));
+  assert.ok(
+    telHubSrc.includes('sessions_agent_backfill_v1') &&
+      telHubSrc.includes('agent_totals') &&
+      telHubSrc.includes('human_totals') &&
+      telHubSrc.includes('agent_breakdowns')
+  );
+  assert.ok(telJsSrc.includes('detectBrowserAutomation') && telJsSrc.includes('navigator.modelContext'));
+  assert.ok(
+    htmlSrc.includes('id="tel-cohort-human"') &&
+      htmlSrc.includes('id="tel-cohort-agents"') &&
+      htmlSrc.includes('id="tel-cohort-all"') &&
+      htmlSrc.includes('id="tel-bot-badge"')
+  );
+  assert.ok(
+    appSrc.includes('ACTOR & AGENT IDENTITY') &&
+      appSrc.includes('getSessionActorClass') &&
+      appSrc.includes('agent_req: 6') &&
+      cssSrc.includes('.badge-agent') &&
+      cssSrc.includes('.tel-ev-k-agent_req')
+  );
 });

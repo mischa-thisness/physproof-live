@@ -34,6 +34,7 @@ import {
   type IngestBatch,
 } from './live_trace_room';
 import {
+  classifyTelemetryActor,
   TelemetryHub,
   type ClientTelemetryPayload,
   type EdgeContext,
@@ -42,8 +43,8 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.13.15';
-const ROOT_CACHE_PATH = '/__edge_root_v24';
+const ASSET_REV = '0.13.16';
+const ROOT_CACHE_PATH = '/__edge_root_v25';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -204,11 +205,22 @@ function parseOptionalInt(raw: string | null): number | undefined {
   return Number.isFinite(v) ? v : undefined;
 }
 
-function extractEdgeContext(request: Request): EdgeContext {
+function extractEdgeContext(
+  request: Request,
+  accessMode: EdgeContext['accessMode'] = 'browser-js'
+): EdgeContext {
   const cf = (request.cf || {}) as Record<string, unknown>;
   const str = (v: unknown) => (typeof v === 'string' ? v : '');
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
   const h = (name: string) => (request.headers.get(name) || '').slice(0, 256);
+  const sigAgent = h('Signature-Agent').slice(0, 128);
+  const hasWebBotAuth = Boolean(
+    sigAgent || (request.headers.get('Signature-Input') && request.headers.get('Signature'))
+  );
+  const mcpHeader = h('MCP-Protocol-Version').slice(0, 48);
+  const mcpProtocol =
+    mcpHeader ||
+    (request.headers.has('Mcp-Session-Id') || accessMode === 'mcp' ? 'streamable-http' : '');
 
   return {
     colo: str(cf.colo) || 'DEV',
@@ -235,7 +247,146 @@ function extractEdgeContext(request: Request): EdgeContext {
     chMobile: h('Sec-CH-UA-Mobile'),
     chDpr: h('Sec-CH-DPR'),
     chViewportWidth: h('Sec-CH-Viewport-Width'),
+    rawUa: h('User-Agent').slice(0, 240),
+    accept: h('Accept').slice(0, 200),
+    signatureAgent: sigAgent,
+    hasWebBotAuth,
+    mcpProtocol,
+    secFetchMode: h('Sec-Fetch-Mode').slice(0, 32),
+    secFetchSite: h('Sec-Fetch-Site').slice(0, 32),
+    verifiedBotCategory: str(cf.verifiedBotCategory).slice(0, 64),
+    accessMode,
   };
+}
+
+const EDGE_UI_ASSET_RE =
+  /\.(?:js|mjs|css|wasm|woff2?|ttf|otf|svg|ico|png|jpe?g|webp|map)$|^\/(?:robots\.txt|favicon\.ico|fonts\/)/i;
+const EDGE_AGENT_DEDUPE_MS = 10_000;
+const edgeAgentRecent = new Map<string, number>();
+
+function buildSafeTelemetryTarget(url: URL): string {
+  const { pathname, searchParams } = url;
+  if (pathname === '/' && searchParams.has('log')) {
+    const parts = [`log=${(searchParams.get('log') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24)}`];
+    const room = searchParams.get('room');
+    if (room) parts.push(`room=${sanitizeRoom(room)}`);
+    const fmt = searchParams.get('format');
+    if (fmt) parts.push(`format=${fmt.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 16)}`);
+    return `/?${parts.join('&')}`;
+  }
+  return pathname.slice(0, 128) || '/';
+}
+
+function maybeRecordEdgeAgent(
+  request: Request,
+  url: URL,
+  env: Env,
+  ctx: ExecutionContext
+): void {
+  const method = request.method;
+  const isMcpPath =
+    url.pathname === '/mcp' || url.pathname.startsWith('/mcp/') || url.hostname.startsWith('mcp.');
+  if (method !== 'GET' && method !== 'HEAD' && !(method === 'POST' && isMcpPath)) return;
+  if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') return;
+  if (EDGE_UI_ASSET_RE.test(url.pathname)) return;
+
+  const accessMode: EdgeContext['accessMode'] = isMcpPath ? 'mcp' : 'edge-http';
+  const edge = extractEdgeContext(request, accessMode);
+  const targetPath = buildSafeTelemetryTarget(url);
+
+  // Never log same-origin browser subresource fetches unless explicit agent protocol headers are sent
+  const hasExplicitAgentHeader = Boolean(
+    edge.signatureAgent ||
+      edge.hasWebBotAuth ||
+      edge.mcpProtocol ||
+      /\btext\/markdown\b/i.test(edge.accept || '')
+  );
+  if (edge.secFetchSite === 'same-origin' && !hasExplicitAgentHeader) return;
+
+  const actor = classifyTelemetryActor({
+    as_org: edge.asOrg,
+    ua: edge.rawUa,
+    accept: edge.accept,
+    signature_agent: edge.signatureAgent,
+    has_web_bot_auth: edge.hasWebBotAuth,
+    mcp_protocol: edge.mcpProtocol,
+    verified_bot_category: edge.verifiedBotCategory,
+    path: targetPath,
+    access_mode: accessMode,
+  });
+  if (actor.actor_class !== 'agent') return;
+
+  // Group multi-endpoint agent runs per hour without storing any IP or PII
+  const now = Date.now();
+  const hourBucket = Math.floor(now / 3_600_000);
+  const sidSeed = `${actor.agent_name || edge.rawUa || 'agent'}|${actor.agent_kind}|${edge.colo}|${edge.asn}|${hourBucket}`;
+  const sid = `ag_${crc32HexWasm(sidSeed)}`;
+  const dedupeKey = `${sid}|${method}|${targetPath}`;
+  const lastSeenAt = edgeAgentRecent.get(dedupeKey) || 0;
+  if (now - lastSeenAt < EDGE_AGENT_DEDUPE_MS) return;
+  if (edgeAgentRecent.size >= 256) {
+    const oldestKey = edgeAgentRecent.keys().next().value;
+    if (oldestKey) edgeAgentRecent.delete(oldestKey);
+  }
+  edgeAgentRecent.set(dedupeKey, now);
+
+  const payload: ClientTelemetryPayload = {
+    sid,
+    kind: 'agent_req',
+    path: targetPath,
+    ts: now,
+    httpMethod: method,
+    browser: actor.agent_name || 'AI Agent',
+    os: actor.agent_vendor || edge.asOrg || 'Agent',
+    formFactor: isMcpPath ? 'mcp' : 'agent-http',
+    ua: edge.rawUa,
+    endpoints: [targetPath],
+  };
+
+  try {
+    env.ANALYTICS.writeDataPoint({
+      indexes: [sid],
+      blobs: [
+        'agent_req',
+        sid,
+        actor.agent_name || 'AI Agent',
+        actor.agent_vendor || '',
+        actor.agent_kind || 'ai-agent',
+        isMcpPath ? 'mcp' : 'agent-http',
+        actor.agent_verified ? 'verified' : 'unverified',
+        actor.agent_signals.slice(0, 3).join(',').slice(0, 96),
+        (edge.accept || '').slice(0, 96),
+        '',
+        edge.colo,
+        edge.country,
+        edge.region,
+        edge.city,
+        edge.asOrg,
+        edge.httpProtocol,
+        edge.tlsVersion,
+        method,
+        targetPath,
+        edge.edgeTz,
+      ],
+      doubles: [0, 0, 0, 0, 0, 0, 0, 0, edge.clientTcpRtt || 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    });
+  } catch (err) {
+    console.error(JSON.stringify({ event: 'analytics_engine_agent_err', error: String(err) }));
+  }
+
+  const hub = env.TELEMETRY_HUB.getByName('global');
+  ctx.waitUntil(
+    hub
+      .record(payload, edge)
+      .then((res) => {
+        if (res.should_archive) {
+          return hub.syncArchiveToR2(false);
+        }
+      })
+      .catch((err) => {
+        console.error(JSON.stringify({ event: 'telemetry_hub_agent_err', error: String(err) }));
+      })
+  );
 }
 
 async function constantTimeEqual(a: string, b: string): Promise<boolean> {
@@ -1458,7 +1609,7 @@ async function handleTelemetryIngest(
     return jsonResponse({ error: 'invalid_json' }, 400);
   }
 
-  const edge = extractEdgeContext(request);
+  const edge = extractEdgeContext(request, 'browser-js');
   const sid = (payload.sid || crypto.randomUUID()).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   const kind = (payload.kind || 'boot').slice(0, 16);
 
@@ -1935,6 +2086,9 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const { pathname } = url;
+
+    // Zero-latency passive edge telemetry for non-JS AI agents, MCP clients & external API readers
+    maybeRecordEdgeAgent(request, url, env, ctx);
 
     if (pathname === '/physproof.bin') {
       return handleBinaryCorpus(request, env, ctx);
