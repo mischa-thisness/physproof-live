@@ -177,14 +177,19 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
             "note": "Adapted 09UV topology cover lemma and StacksCore tag/tier attribute patterns (Apache-2.0, see NOTICE.md).",
         },
         {
+            "id": "https://github.com/mischa-thisness/physproof-system",
+            "relationship": "builds-on",
+            "note": "Pinned MIT zero-Mathlib diamond packages PhysProofISA (isa/) and PhysProofSoC (silicon/) coupled via LandauerSiliconBridge and SourceCodingItsCryptoBridge.",
+        },
+        {
             "id": "https://github.com/mischa-thisness/lean-os",
             "relationship": "independent",
-            "note": "Verified RV64GC microkernel and Sv39/PMP/MAC61 firmware companion repository.",
+            "note": "Archived legacy RV64GC microkernel repository (consolidated into mischa-thisness/physproof-system).",
         },
         {
             "id": "https://github.com/mischa-thisness/physproof-soc",
             "relationship": "independent",
-            "note": "Proof-to-transistor RTL and SKY130A hardware companion grounding PhysProof theory modules.",
+            "note": "Archived legacy Proof-to-Transistor RTL repository (consolidated into mischa-thisness/physproof-system).",
         },
         {
             "id": "https://github.com/openai/math",
@@ -245,12 +250,13 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
     },
     "fidelity": {
         "divergences": (
-            "All 26 pillar headline declarations in PhysProof/Validation/HeadlineScopeLedger.lean are graded "
-            "toy_model, clauses, or conditional_on (none is graded whole); honest grades and kernel axiom "
+            "Across the 28 pillar headline declarations in PhysProof/Validation/HeadlineScopeLedger.lean, "
+            "scope grades are whole=7, clauses=2, conditional_on=1, toy_model=18 (PP-0006, PP-0009, PP-0010, "
+            "PP-0022, PP-0023, PP-0027, and PP-0028 graded whole); honest grades and kernel axiom "
             "closures are recorded in alignment.statements. Pure-kernel flagship mathematical landmarks "
-            "(PP-0101..PP-0130) are promoted in status.main_results and verified at compile time to depend "
+            "(PP-0101..PP-0136) are promoted in status.main_results and verified at compile time to depend "
             "only on propext, Classical.choice, and Quot.sound. status.axioms includes live project axioms, "
-            "vendored axioms from vendor/lean-quantuminfo/ (sandwichedRenyiEntropy_DPI_ax), and native_decide "
+            "vendored axioms (0 after retiring sandwichedRenyiEntropy_DPI_ax), and native_decide "
             "compiler-trust auxiliaries. Vendored vendor/lean-quantuminfo/ files also retain upstream sorrys "
             "outside the PhysProof project sorry_count; permanent-by-design research frontier sorrys are "
             "tracked explicitly in PhysProof/Validation/PermanentSorryRegistry.lean."

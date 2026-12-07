@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-07T04:12:49Z",
+  "generated_at_utc": "2026-12-07T08:52:08Z",
   "sources": {
-    "references_bib_sha256": "4eab31b79ea29855514758fdcd1dd5b312f80c418477170f5a938f4d6fe798a9",
-    "tag_registry_sha256": "db224052e11ff9376e274f958545445ff9bb992ef71e7055069e8eaa460c6df1",
+    "references_bib_sha256": "6d5f3c5ca5c9dddc78ffd3eaad721efe206c515a8ab5ade32c458f62e4b1a422",
+    "tag_registry_sha256": "02e1928bf2334b051076e8960cb0515bf42855e6d369dd03dd6900c45e2d72bc",
     "validation_dois_sha256": "12bc44f60eb81028594d1628aaf5378af1db42dc1e66a8a5b2bf5cf0da7de42e",
     "validation_doi_count": 178,
-    "references_bib_count": 158,
-    "total_canonical_entries": 329
+    "references_bib_count": 160,
+    "total_canonical_entries": 331
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -143,6 +143,7 @@
     "Schwindt1999": "doi:10.1103/physreva.60.4285",
     "Shalm2015": "doi:10.1103/physrevlett.115.250402",
     "Shannon1948": "doi:10.1002/j.1538-7305.1948.tb01338.x",
+    "Shannon1949": "doi:10.1002/j.1538-7305.1949.tb00928.x",
     "ShepherdsonSturgis1963": "doi:10.1145/321160.321170",
     "Solomonoff1964": "doi:10.1016/s0019-9958(64)90223-2",
     "StacksProject": "manual:StacksProject",
@@ -159,6 +160,7 @@
     "Tsirelson1980": "doi:10.1007/bf00417500",
     "Turing1936": "doi:10.1112/plms/s2-42.1.230",
     "Viazovska2017": "doi:10.4007/annals.2017.185.3.7",
+    "WegmanCarter1981": "doi:10.1016/0022-0000(81)90033-7",
     "Wheeler1990": "manual:Wheeler1990",
     "Will2014": "doi:10.12942/lrr-2014-4",
     "Wilson1974": "doi:10.1103/physrevd.10.2445",
@@ -1145,7 +1147,7 @@
       "status": "not_found",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-07T04:12:49Z",
+      "checked_at_utc": "2026-12-07T08:52:08Z",
       "resolved": null,
       "semantic_match": false,
       "notes": "HTTP 404 from Crossref"
@@ -1189,6 +1191,7 @@
       "kind": "doi",
       "identifier": "10.1002/j.1538-7305.1948.tb01338.x",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -1209,6 +1212,34 @@
           "Shannon, C. E."
         ],
         "year": 1948,
+        "container": "Bell System Technical Journal"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "doi:10.1002/j.1538-7305.1949.tb00928.x": {
+      "canonical_key": "doi:10.1002/j.1538-7305.1949.tb00928.x",
+      "kind": "doi",
+      "identifier": "10.1002/j.1538-7305.1949.tb00928.x",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "Shannon1949"
+      ],
+      "files": [],
+      "source_sha256": "3528f18706ef2d097423ae84127e114adffe2c48b61166ec5e738314be934508",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-07T08:52:08Z",
+      "resolved": {
+        "title": "Communication Theory of Secrecy Systems*",
+        "authors": [
+          "Shannon, C. E."
+        ],
+        "year": 1949,
         "container": "Bell System Technical Journal"
       },
       "semantic_match": true,
@@ -2348,6 +2379,35 @@
       "semantic_match": true,
       "notes": ""
     },
+    "doi:10.1016/0022-0000(81)90033-7": {
+      "canonical_key": "doi:10.1016/0022-0000(81)90033-7",
+      "kind": "doi",
+      "identifier": "10.1016/0022-0000(81)90033-7",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "WegmanCarter1981"
+      ],
+      "files": [],
+      "source_sha256": "165af7a633285bd43dff52bf47da4f1e0a52fdf1c7da7357ea707e9e95d908b8",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-07T08:52:08Z",
+      "resolved": {
+        "title": "New hash functions and their use in authentication and set equality",
+        "authors": [
+          "Wegman, Mark N.",
+          "Carter, J.Lawrence"
+        ],
+        "year": 1981,
+        "container": "Journal of Computer and System Sciences"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
     "doi:10.1016/0166-218x(83)90017-3": {
       "canonical_key": "doi:10.1016/0166-218x(83)90017-3",
       "kind": "doi",
@@ -2443,7 +2503,7 @@
       "status": "not_found",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-07T04:12:49Z",
+      "checked_at_utc": "2026-12-07T08:52:08Z",
       "resolved": null,
       "semantic_match": false,
       "notes": "HTTP 404 from Crossref"
@@ -4679,6 +4739,7 @@
       "kind": "doi",
       "identifier": "10.1088/1367-2630/16/10/103011",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [
@@ -8189,6 +8250,7 @@
       "kind": "doi",
       "identifier": "10.1147/rd.53.0183",
       "stores": [
+        "TagRegistry.lean",
         "references.bib",
         "validation"
       ],
@@ -8231,7 +8293,7 @@
       "status": "not_found",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-07T04:12:49Z",
+      "checked_at_utc": "2026-12-07T08:52:08Z",
       "resolved": null,
       "semantic_match": false,
       "notes": "HTTP 404 from Crossref"
@@ -8510,7 +8572,7 @@
       "status": "not_found",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-07T04:12:49Z",
+      "checked_at_utc": "2026-12-07T08:52:08Z",
       "resolved": null,
       "semantic_match": false,
       "notes": "HTTP 404 from Crossref"

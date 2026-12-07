@@ -655,7 +655,7 @@ test('PP-XXXX tags.json, HeadlineScopeLedger grades, formalization.yaml & Perman
     );
     assert.ok(envDoc.modules?.physproof >= 1300, `Expected >=1300 physproof modules in env-manifest.json, got ${envDoc.modules?.physproof}`);
     assert.ok(Array.isArray(envDoc.permanentSorryModules) && envDoc.permanentSorryModules.length >= 10);
-    assert.ok(Array.isArray(envDoc.headlineScopes) && envDoc.headlineScopes.length === 26);
+    assert.ok(Array.isArray(envDoc.headlineScopes) && envDoc.headlineScopes.length >= 26);
     assert.ok(
       Array.isArray(envDoc.axioms?.vendoredAxioms) &&
       envDoc.axioms.vendoredAxiomsCount === envDoc.axioms.vendoredAxioms.length,

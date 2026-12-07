@@ -25,7 +25,7 @@
       "PhysProof.InformationTheory.shannon_length_lt",
       "PhysProof.InformationTheory.shannonCode_kraft_admissible"
     ],
-    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Because shannonCode relies on noncomputable Real.logb and Nat.ceil over ℝ, it is graded B1 (specification/converse bridge) rather than B2a computable extraction. Flags sibling InformationTheoryBenchmarksTest.lean:22 CITATION DEFECT on holevo_qubit_bound (empty DOI)."
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Coupled directly to PhysProofISA.ItsCrypto via SourceCodingItsCryptoBridge (PP-0028 whole, B3 verified) proving Shannon (1948, 1949) secrecy-coding bounds over otpEncrypt, otpXorList, and single-block wcMac61; shannonCode remains noncomputable over ℝ. Flags sibling InformationTheoryBenchmarksTest.lean:22 CITATION DEFECT on holevo_qubit_bound (empty DOI)."
   },
   "literature": {
     "bib_keys": [
@@ -144,12 +144,12 @@
     }
   },
   "bridge": {
-    "tier": "B1",
-    "status": "candidate",
+    "tier": "B3",
+    "status": "verified",
     "target_layer": "isa",
-    "target_symbol": "PhysProofISA.ItsCrypto.otpXorList_unique_key",
-    "rationale": "Graded B1 (specification/converse only, NOT B2a) because shannonCode uses noncomputable Real.logb. Its Kraft/entropy lower bound serves as a mathematical converse proving PhysProofISA.ItsCrypto one-time-pad key material cannot be losslessly compressed below full entropy (|key| ≥ |msg| bits for uniform messages).",
-    "lean_sketch": "theorem otp_key_min_expected_length (p : FinDist (BitVec n)) (hUnif : ∀ x, p.prob x = 1 / 2^n)\n    (len : BitVec n → ℕ) (hKraft : kraftAdmissible len) :\n    (n : ℝ) ≤ ∑ x, p.prob x * (len x : ℝ) := by\n  have := source_coding_theorem p len hKraft; ..."
+    "target_symbol": "PhysProofISA.ItsCrypto.otp_unique_key",
+    "rationale": "Verified L6<->L3 kernel-checked bridge in PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge (PP-0028 whole, PP-0135, PP-0136) and SiliconScopeLedger.theoremToSiliconChain (proof_key soc_mac61_eq): proves Shannon (1949) key-entropy necessity + Shannon (1948) source-coding converse directly over PhysProofISA.ItsCrypto.otpEncrypt (I(M; C) = 0 -> Hb(M) <= L(pK, ell)), exact uniform ciphertext marginal / zero mutual information for BitVec n and byte-slice otpXorList, and >121-bit key entropy plus distinct-message tag independence for single-block Mersenne-61 Wegman-Carter MAC wcMac61.",
+    "lean_sketch": null
   },
-  "open_next_step": "Add a computable integer dyadic-approximation Huffman/rANS encoder (unlocking B2a) and repair InformationTheoryBenchmarksTest.lean:22 CITATION DEFECT."
+  "open_next_step": "Phase 3 B3 L6<->L3 kernel bridge verified via SourceCodingItsCryptoBridge (PP-0028); next: repair InformationTheoryBenchmarksTest.lean:22 CITATION DEFECT and add a computable integer dyadic-approximation Huffman/rANS encoder."
 }

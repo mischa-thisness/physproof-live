@@ -282,7 +282,7 @@
     "status": "verified",
     "target_layer": "silicon",
     "target_symbol": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
-    "rationale": "Verified proof-to-transistor grounding in PhysProof-SoC (SiliconScopeLedger.theoremToSiliconChain, proof_key soc_landauer_zeroize): hardware Landauer erasure counter CSR 0xBC0 (pp_landauer_counter / CSR_MERASURE) counts exact bit erasures on Vault slot zeroization, tying register-transfer bit transitions directly to LandauerErasure.landauer_bit_erasure_bound.",
+    "rationale": "Verified proof-to-transistor grounding in PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge (PP-0027 whole, PP-0134) and PhysProof-SoC (SiliconScopeLedger.theoremToSiliconChain, proof_key soc_landauer_zeroize): directly imports PhysProofSoC.LandauerTile.bitErasures/bitToggles and proves both per-lane (register_landauer_zeroize_exact_bound, swapBank_zeroize_byte_witness) and unfactored 2^64-state whole-register (whole_register_reeb_wolf_landauer_bound) classical finite-bath Reeb-Wolf heat bounds for hardware CSR 0xBC0 (pp_landauer_counter / CSR_MERASURE) Vault zeroization.",
     "lean_sketch": null
   },
   "open_next_step": "Phase 1.5 E3 closure complete (dual B3 Silicon + E3 Direct Experiment across Jun 2014, Hong 2016, Gaudenzi 2018); optionally register Dago 2021 (1% cantilever) and Yan 2018 (trapped-ion quantum) as additional precision ladder witnesses."
