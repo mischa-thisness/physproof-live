@@ -2421,6 +2421,8 @@ test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot,
   assert.ok(workerSrc.includes('partialObjectEmitted') && workerSrc.includes('ch.max_seq <= cursor'));
   assert.ok(appSrc.includes("import(assetUrl('/telemetry.js'))") && !appSrc.includes("from './telemetry.js'"));
   assert.ok(appSrc.includes('telHydratePromise') && appSrc.includes('telTargetPages'));
+  // Scrollable .tel-left children must never flex-shrink into overlapping panes
+  assert.ok(cssSrc.includes('.tel-left > * { flex: 0 0 auto; }'));
 });
 
 test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Vertical L6→L0 Threads & #journal UI', async () => {
