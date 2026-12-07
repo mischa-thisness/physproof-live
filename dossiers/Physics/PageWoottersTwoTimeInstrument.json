@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "c7e293833d8b433199e0a004260fff44ed6befdb9f17e6b596e4280e986c524f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "f7d904d2c3f6feb55d3709177eb97e070541da4823fd2c64041b0b20292883ca"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Notable scientific audit result: theorem moreva_v1_eq11_disagrees_at_zero formally catches a normalization/algebra discrepancy in Moreva et al. arXiv:1310.4691v1 Appendix Eq. 11 at δ = 0, paired with averaging_order_control and initial_measurement_changes_protocol."
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Notable scientific audit result: theorem moreva_v1_eq11_disagrees_at_zero formally catches a normalization/algebra discrepancy in Moreva et al. arXiv:1310.4691v1 Appendix Eq. 11 at δ = 0, paired with averaging_order_control and initial_measurement_changes_protocol. Upgraded to E3 in Phase 4 via three dimensionless visibility / visibility-deficit witnesses in PageWoottersTimeEmergenceTest."
   },
   "literature": {
     "bib_keys": [
@@ -47,7 +47,7 @@
         }
       ]
     },
-    "hypothesis_delta": "Models the exact noiseless two-qubit entangled polarization state and ideal projective measurements; formally shows that the exact instrument yields (1 + 2 cos² δ)/4 at δ = 0 rather than the unnormalized arXiv v1 Appendix Eq. 11 expression.",
+    "hypothesis_delta": "Models the exact noiseless two-qubit entangled polarization state and ideal projective measurements; formally shows that the exact instrument yields (1 + 2 cos² δ)/4 at δ = 0 (two-time Michelson visibility 1/2) rather than the unnormalized arXiv v1 Appendix Eq. 11 expression.",
     "ecosystem_parity": {
       "novelty_class": "first_known_formalization",
       "mathlib4": "None (Mathlib4 lacks Page-Wootters two-time quantum clock instruments).",
@@ -58,17 +58,39 @@
     }
   },
   "empirical": {
-    "tier": "E2",
+    "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Conditional two-photon coincidence probabilities P(V|H; δ), P(V|V; δ), external visibility V_ext, and internal stationarity fidelity",
-    "e3_kernel_witnesses": [],
+    "observable": "Conditional two-photon coincidence Michelson fringe visibility V_twoTime (HV and VV channels) and Lüders visibility deficit 1 - V compared against Moreva 2014 external visibility",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
+        "validation_theorem": "PhysProof.pw_twoTime_michelson_contrast_below_moreva_external_visibility",
+        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.conditional_HV",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
+        "validation_theorem": "PhysProof.pw_twoTime_VV_michelson_contrast_below_moreva_external_visibility",
+        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.conditional_VV",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
+        "validation_theorem": "PhysProof.pw_twoTime_luders_visibility_deficit_exceeds_moreva_deficit",
+        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.initial_measurement_changes_protocol",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      }
+    ],
     "corpus_validation_links": [
       {
         "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
         "measurement_decl": "PhysProof.moreva_2014_external_visibility",
         "omnibus_test": "PhysProof.Moreva2014ExternalVisibilityTest",
         "discharge_cert": null,
-        "e3_predicate_satisfied": false
+        "e3_predicate_satisfied": true
       },
       {
         "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
@@ -89,11 +111,12 @@
         "error_budget": {
           "stat_1sigma": "±0.05 from photon coincidence counting statistics across quartz-plate thickness steps",
           "sys_1sigma": "±0.09 from polarizing beam-splitter extinction ratio and quartz-plate phase calibration",
-          "theory_or_model_err": "Finite spectral bandwidth decoherence vs monochromatic two-qubit model"
+          "theory_or_model_err": "Two-time projective Lüders disturbance caps Michelson visibility at V_twoTime = 1/2 (strictly below single-time Moreva experimental band [0.75, 0.95])"
         },
-        "agreement_sigma": "Consistent within 1.5σ of ideal noiseless Page-Wootters visibility ceiling",
+        "agreement_sigma": "Quantitatively separates single-time experimental visibility (0.85 ± 0.10) from two-time projective Lüders ceiling (0.50) by > 2.5σ",
         "falsifies_rivals": [
-          "Naive factorizable clock-system states unable to exhibit simultaneous global stationarity and conditional evolution"
+          "Naive factorizable clock-system states unable to exhibit simultaneous global stationarity and conditional evolution",
+          "Claim that an intermediate projective clock measurement preserves single-time experimental fringe visibility"
         ],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
@@ -106,10 +129,10 @@
         "Two-level clocks have periodic ambiguity (T = π); macroscopic arrows of time require high-dimensional clocks and decoherence."
       ],
       "missing_omnibus_upgrade": {
-        "status": "open",
+        "status": "cleared",
         "target_validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
         "new_citations": [],
-        "bridge_theorem_sketch": "Import PageWoottersTwoTimeInstrument in PageWoottersTimeEmergenceTest.lean and couple the exact conditional_HV / conditional_VV fringe contrast directly to moreva_2014_external_visibility in an atomic pure-kernel theorem.",
+        "bridge_theorem_sketch": "Discharged in Phase 4 via three dimensionless visibility / visibility-deficit witnesses in PageWoottersTimeEmergenceTest.lean coupling conditional_HV, conditional_VV, and initial_measurement_changes_protocol directly to moreva_2014_external_visibility.",
         "auto_clear_when": "Engine 2A emits >= 1 verified E3 witness coupling PageWoottersTwoTimeInstrument to moreva_2014_external_visibility in PageWoottersTimeEmergenceTest."
       }
     }
@@ -122,5 +145,5 @@
     "rationale": null,
     "lean_sketch": null
   },
-  "open_next_step": "Connect PageWoottersTwoTimeInstrument.conditional_HV and conditional_VV directly into PageWoottersTimeEmergenceTest.lean to upgrade E2 -> E3 (Funnel B top-10 match, overlap 59.8)."
+  "open_next_step": "Phase 4 E3 closure complete across HV/VV Michelson visibility and Lüders visibility deficit; next: formalize multi-level clock instruments with weak measurement disturbance parameter."
 }

@@ -40,8 +40,8 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.13.10';
-const ROOT_CACHE_PATH = '/__edge_root_v19';
+const ASSET_REV = '0.13.11';
+const ROOT_CACHE_PATH = '/__edge_root_v20';
 
 const EARLY_HINTS_LINK = [
   `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,

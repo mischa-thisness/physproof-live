@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "72901ed759c8f9bb36a9b4f9dcd38222a01f2f8afc9b33ddc4fc9f6da2433bf8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "36214e08fe4e94c4afd6c4dd55575668b296b444ffbff5741b1e41737b712150"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -24,7 +24,7 @@
       "PhysProof.BoseFockSpace.DomainEscaper.esc_creComp_not_memℓp",
       "PhysProof.BoseFockSpace.DomainEscaper.segalFn_not_additive"
     ],
-    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 371 reportable decls, blast radius 133, tags PP-0107/0108/0109). Two built-in adversarial domain guards explicitly prove that naive unbounded bosonic creation/Segal operators escape l2 domains and fail naive additivity outside dense cores."
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 371 reportable decls, blast radius 133, tags PP-0107/0108/0109). Two built-in adversarial domain guards explicitly prove that naive unbounded bosonic creation/Segal operators escape l2 domains and fail naive additivity outside dense cores. Upgraded to E3 in Phase 4 via VIP2PauliExclusionTest in PauliExclusionTest.lean coupling FermiFockSpace.pauli_exclusion directly to Napolitano et al. 2022 LNGS VIP-2 data."
   },
   "literature": {
     "bib_keys": [
@@ -63,11 +63,34 @@
     }
   },
   "empirical": {
-    "tier": "E1",
+    "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Pauli-forbidden 2p -> 1s atomic X-ray transition probability parameter β²/2 in copper (~7.7 keV shifted K_α line)",
-    "e3_kernel_witnesses": [],
-    "corpus_validation_links": [],
+    "observable": "Pauli-forbidden 2p -> 1s atomic X-ray transition probability parameter β²/2 in copper (~7.7 keV shifted K_α line) vs. exact CAR double-creation norm squared ‖c†(f)² Ψ‖² = 0",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
+        "validation_theorem": "PhysProof.fermi_pauli_exclusion_norm_sq_mem_vip2_interval",
+        "theory_decl": "PhysProof.FermiFockSpace.pauli_exclusion",
+        "measurement_decl": "PhysProof.vip2_2022_pauli_exclusion_bound",
+        "citation_key": "doi:10.3390/sym14050893"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
+        "validation_theorem": "PhysProof.fermi_pauli_exclusion_norm_sq_eq_vip2_central",
+        "theory_decl": "PhysProof.FermiFockSpace.pauli_exclusion",
+        "measurement_decl": "PhysProof.vip2_2022_pauli_exclusion_bound",
+        "citation_key": "doi:10.3390/sym14050893"
+      }
+    ],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
+        "measurement_decl": "PhysProof.vip2_2022_pauli_exclusion_bound",
+        "omnibus_test": "PhysProof.VIP2PauliExclusionTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": true
+      }
+    ],
     "benchmarks": [
       {
         "experiment": "VIP-2 (LNGS underground) open-system electron Pauli Exclusion Principle X-ray test",
@@ -79,14 +102,14 @@
         "error_budget": {
           "stat_1sigma": "Poisson counting statistics in the 7.729 keV region of interest over > 10^7 s live time",
           "sys_1sigma": "±3% SDD energy-scale calibration, active veto efficiency, and copper target self-absorption",
-          "theory_or_model_err": "Random-walk conduction-electron capture-time modeling (refined close-encounter diffusion model)"
+          "theory_or_model_err": "Random-walk conduction-electron capture-time modeling (refined close-encounter diffusion model); exact CAR proves ‖c†(f)² Ψ‖² = 0 corresponding to vanishing Greenberg parameter β²/2 = 0"
         },
         "agreement_sigma": "Null detection (0σ excess) consistent with exact fermionic CAR (a†(f)² = 0 / pauli_exclusion)",
         "falsifies_rivals": [
-          "Quon / parastatistics electron models with open-system PEP violation β²/2 > 7.1 × 10⁻⁴²"
+          "Quon / parastatistics electron models with open-system PEP violation β²/2 > 7.1 × 10⁻⁴² (vip2_2022_falsifies_order_1e40_pep_violation)"
         ],
         "indirect_downstream": false,
-        "in_physproof_omnibus": false
+        "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
@@ -96,12 +119,12 @@
         "Composite quasiparticles in 2+1D condensed-matter systems can obey fractional anyonic braid statistics rather than strict Bose/Fermi exchange."
       ],
       "missing_omnibus_upgrade": {
-        "status": "open",
+        "status": "cleared",
         "target_validation_module": "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
         "new_citations": [
           "doi:10.3390/sym14050893"
         ],
-        "bridge_theorem_sketch": "Register vip2_2022_pauli_exclusion_bound (Napolitano 2022, 10.3390/sym14050893) in a new Validation module and prove an atomic theorem coupling FermiFockSpace.pauli_exclusion (β²/2 = 0) into vip2_2022_pauli_exclusion_bound.interval.",
+        "bridge_theorem_sketch": "Discharged in Phase 4 via PhysProof/Validation/ParticlePhysics/PauliExclusionTest.lean registering vip2_2022_pauli_exclusion_bound (Napolitano 2022, 10.3390/sym14050893) in Omnibus and coupling FermiFockSpace.pauli_exclusion via fermi_pauli_exclusion_norm_sq_mem_vip2_interval and fermi_pauli_exclusion_norm_sq_eq_vip2_central.",
         "auto_clear_when": "Engine 2A emits >= 1 verified E3 witness coupling PhysProof.Physics.QFT.FreeField.FockSpace.pauli_exclusion to a locked Omnibus Measurement."
       }
     }
@@ -114,5 +137,5 @@
     "rationale": null,
     "lean_sketch": null
   },
-  "open_next_step": "Register the VIP-2 LNGS Pauli-exclusion upper limit (Napolitano 2022) in PhysProof/Validation and couple FermiFockSpace.pauli_exclusion directly to achieve E3."
+  "open_next_step": "Phase 4 E3 closure complete against VIP-2 LNGS electron PEP bound (Napolitano 2022); next: couple bosonic CCR / Hong-Ou-Mandel two-photon interference data to BoseFockSpace."
 }

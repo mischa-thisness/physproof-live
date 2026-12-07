@@ -179,7 +179,7 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
         {
             "id": "https://github.com/mischa-thisness/physproof-system",
             "relationship": "builds-on",
-            "note": "Pinned MIT zero-Mathlib diamond packages PhysProofISA (isa/) and PhysProofSoC (silicon/) coupled via LandauerSiliconBridge and SourceCodingItsCryptoBridge.",
+            "note": "Pinned MIT zero-Mathlib diamond packages PhysProofISA (isa/) and PhysProofSoC (silicon/) coupled via LandauerSiliconBridge, SourceCodingItsCryptoBridge, and BusyBeaverHardwareBridge.",
         },
         {
             "id": "https://github.com/mischa-thisness/lean-os",
@@ -250,11 +250,11 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
     },
     "fidelity": {
         "divergences": (
-            "Across the 28 pillar headline declarations in PhysProof/Validation/HeadlineScopeLedger.lean, "
-            "scope grades are whole=7, clauses=2, conditional_on=1, toy_model=18 (PP-0006, PP-0009, PP-0010, "
-            "PP-0022, PP-0023, PP-0027, and PP-0028 graded whole); honest grades and kernel axiom "
+            "Across the 29 pillar headline declarations in PhysProof/Validation/HeadlineScopeLedger.lean, "
+            "scope grades are whole=8, clauses=2, conditional_on=1, toy_model=18 (PP-0006, PP-0009, PP-0010, "
+            "PP-0022, PP-0023, PP-0027, PP-0028, and PP-0029 graded whole); honest grades and kernel axiom "
             "closures are recorded in alignment.statements. Pure-kernel flagship mathematical landmarks "
-            "(PP-0101..PP-0136) are promoted in status.main_results and verified at compile time to depend "
+            "(PP-0101..PP-0138) are promoted in status.main_results and verified at compile time to depend "
             "only on propext, Classical.choice, and Quot.sound. status.axioms includes live project axioms, "
             "vendored axioms (0 after retiring sandwichedRenyiEntropy_DPI_ax), and native_decide "
             "compiler-trust auxiliaries. Vendored vendor/lean-quantuminfo/ files also retain upstream sorrys "

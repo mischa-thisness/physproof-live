@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-07T08:52:08Z",
+  "generated_at_utc": "2026-12-07T18:48:40Z",
   "sources": {
-    "references_bib_sha256": "6d5f3c5ca5c9dddc78ffd3eaad721efe206c515a8ab5ade32c458f62e4b1a422",
-    "tag_registry_sha256": "02e1928bf2334b051076e8960cb0515bf42855e6d369dd03dd6900c45e2d72bc",
-    "validation_dois_sha256": "12bc44f60eb81028594d1628aaf5378af1db42dc1e66a8a5b2bf5cf0da7de42e",
-    "validation_doi_count": 178,
-    "references_bib_count": 160,
-    "total_canonical_entries": 331
+    "references_bib_sha256": "ad01f158f4f9117d9bb799e77da32d8212b4b327913b676a79b655214a0cb7f8",
+    "tag_registry_sha256": "0f880f95fac98aba8556179e8be186ef7f169fd1fd908d9142c07a282ca48e05",
+    "validation_dois_sha256": "6d09aea42300e5211bfb653a133adcbaf757cfb378567f1f216a70b3952485a5",
+    "validation_doi_count": 180,
+    "references_bib_count": 161,
+    "total_canonical_entries": 332
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -59,7 +59,7 @@
     "Deutsch2013": "doi:10.1007/s11229-013-0279-z",
     "DoplicherHaagRoberts1971": "doi:10.1007/bf01877742",
     "DouglasBochner2026": "manual:DouglasBochner2026",
-    "Duda2013": "arxiv:1311.2540",
+    "Duda2013": "doi:10.48550/arxiv.1311.2540",
     "EHT2019": "doi:10.3847/2041-8213/ab0ec7",
     "EganLineweaver2010": "doi:10.1088/0004-637x/710/2/1825",
     "Fock1932": "doi:10.1007/bf01344458",
@@ -94,6 +94,7 @@
     "Kato1976": "doi:10.1007/978-3-642-66282-9",
     "KobayashiNomizu1963": "doi:10.1002/9781118165584",
     "Kraft1949": "manual:Kraft1949",
+    "Kramida2010": "doi:10.1016/j.adt.2010.05.001",
     "LairdLebiereRosenbloom2017": "doi:10.1609/aimag.v38i4.2744",
     "Landauer1961": "doi:10.1147/rd.53.0183",
     "LeOlayaCastro2019": "doi:10.1103/physrevlett.122.010403",
@@ -1147,7 +1148,7 @@
       "status": "not_found",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-07T08:52:08Z",
+      "checked_at_utc": "2026-12-07T18:48:40Z",
       "resolved": null,
       "semantic_match": false,
       "notes": "HTTP 404 from Crossref"
@@ -2503,10 +2504,40 @@
       "status": "not_found",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-07T08:52:08Z",
+      "checked_at_utc": "2026-12-07T18:48:40Z",
       "resolved": null,
       "semantic_match": false,
       "notes": "HTTP 404 from Crossref"
+    },
+    "doi:10.1016/j.adt.2010.05.001": {
+      "canonical_key": "doi:10.1016/j.adt.2010.05.001",
+      "kind": "doi",
+      "identifier": "10.1016/j.adt.2010.05.001",
+      "stores": [
+        "references.bib",
+        "validation"
+      ],
+      "bib_keys": [
+        "Kramida2010"
+      ],
+      "files": [
+        "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean"
+      ],
+      "source_sha256": "2691371d6a269107e922dc95104f8ca4e40c56f89845735fb100ebb71ed11a22",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-07T18:48:40Z",
+      "resolved": {
+        "title": "A critical compilation of experimental data on spectral lines and energy levels of hydrogen, deuterium, and tritium",
+        "authors": [
+          "Kramida, A.E."
+        ],
+        "year": 2010,
+        "container": "Atomic Data and Nuclear Data Tables"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1016/j.jsc.2004.08.002": {
       "canonical_key": "doi:10.1016/j.jsc.2004.08.002",
@@ -8293,7 +8324,7 @@
       "status": "not_found",
       "retracted": false,
       "provider": "crossref",
-      "checked_at_utc": "2026-12-07T08:52:08Z",
+      "checked_at_utc": "2026-12-07T18:48:40Z",
       "resolved": null,
       "semantic_match": false,
       "notes": "HTTP 404 from Crossref"
@@ -8557,26 +8588,6 @@
       "semantic_match": true,
       "notes": ""
     },
-    "doi:10.18434/t4w30f": {
-      "canonical_key": "doi:10.18434/t4w30f",
-      "kind": "doi",
-      "identifier": "10.18434/t4w30f",
-      "stores": [
-        "validation"
-      ],
-      "bib_keys": [],
-      "files": [
-        "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean"
-      ],
-      "source_sha256": "4c9111d91a31e4189298ae041106975952c28d1e64bcb5e976514cd55251a19f",
-      "status": "not_found",
-      "retracted": false,
-      "provider": "crossref",
-      "checked_at_utc": "2026-12-07T08:52:08Z",
-      "resolved": null,
-      "semantic_match": false,
-      "notes": "HTTP 404 from Crossref"
-    },
     "doi:10.2140/pjm.1977.69.187": {
       "canonical_key": "doi:10.2140/pjm.1977.69.187",
       "kind": "doi",
@@ -8693,12 +8704,15 @@
       "kind": "doi",
       "identifier": "10.3390/sym14050893",
       "stores": [
-        "references.bib"
+        "references.bib",
+        "validation"
       ],
       "bib_keys": [
         "Napolitano2022"
       ],
-      "files": [],
+      "files": [
+        "PhysProof/Validation/ParticlePhysics/PauliExclusionTest.lean"
+      ],
       "source_sha256": "2639835d1a56fe4c4741984910952380854573641ea95b1711293ad14d85c46e",
       "status": "verified",
       "retracted": false,
@@ -9135,6 +9149,36 @@
       },
       "semantic_match": false,
       "notes": "year_delta(1959 vs 2005)"
+    },
+    "doi:10.48550/arxiv.1311.2540": {
+      "canonical_key": "doi:10.48550/arxiv.1311.2540",
+      "kind": "doi",
+      "identifier": "10.48550/arxiv.1311.2540",
+      "stores": [
+        "references.bib",
+        "validation"
+      ],
+      "bib_keys": [
+        "Duda2013"
+      ],
+      "files": [
+        "PhysProof/Validation/InformationTheoryBenchmarksTest.lean"
+      ],
+      "source_sha256": "ca482e73159dd242ff6c979b02b2a2d147af7d5b1efec5a8ff83849652e9d999",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom_via_doi",
+      "checked_at_utc": "2026-12-07T18:48:40Z",
+      "resolved": {
+        "title": "Asymmetric numeral systems: entropy coding combining speed of Huffman coding with compression rate of arithmetic coding",
+        "authors": [
+          "Jarek Duda"
+        ],
+        "year": 2013,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.48550/arxiv.2402.05110": {
       "canonical_key": "doi:10.48550/arxiv.2402.05110",
@@ -9835,6 +9879,7 @@
       "kind": "manual",
       "identifier": "PhysProof2026",
       "stores": [
+        "TagRegistry.lean",
         "references.bib"
       ],
       "bib_keys": [

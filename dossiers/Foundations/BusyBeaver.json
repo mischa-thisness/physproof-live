@@ -28,7 +28,7 @@
       "PhysProof.BusyBeaver.fixed_lattice_size_misses_cpw_code",
       "PhysProof.BusyBeaver.two_bit_counter_tight"
     ],
-    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Carries permanent tags PP-0131..0133. Explicitly contrasts asymptotic uncomputability on unbounded codes against exact finite-state recurrence bounds (two_bit_counter_tight)."
+    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Carries permanent tags PP-0131..0133. Grounded to real RV64I U-mode hardware in Phase 4 via BusyBeaverHardwareBridge (PP-0029 whole, PP-0137, PP-0138, B3 verified) and SiliconScopeLedger (18-edge chain)."
   },
   "literature": {
     "bib_keys": [
@@ -67,7 +67,7 @@
       "physlib_physlean": "None.",
       "coq_rocq": "Coq-BB5 (bbchallenge 2025, arXiv:2509.12337) proves exact S(5) = 47,176,870 for 5-state Turing machines; complementary to PhysProof's asymptotic Nat.Partrec.Code + physical-budget theorems.",
       "isabelle_afp": "AFP Busy_Beaver / Universal_Turing_Machine formalizes basic Rado uncomputability without Kolmogorov settling or physical-budget links.",
-      "other_lean": "Lean 4 bbchallenge exploratory fragments exist, but none combines Nat.Partrec.Code Busy Beaver, Kolmogorov settling uncomputability, and finite-state tightness."
+      "other_lean": "Lean 4 bbchallenge exploratory fragments exist, but none combines Nat.Partrec.Code Busy Beaver, Kolmogorov settling uncomputability, and finite-state RV64I RTL tightness."
     }
   },
   "empirical": {
@@ -134,12 +134,12 @@
     }
   },
   "bridge": {
-    "tier": "B2b",
-    "status": "candidate",
-    "target_layer": "os|silicon",
-    "target_symbol": "PhysProofSoC.SocCore.rtlRunUmode",
-    "rationale": "The finite-state pigeonhole theorem finite_state_orbit_revisits (with tight witness two_bit_counter_tight) directly supplies a generic watchdog-cycle upper bound for deterministic finite-state RTL/RV64 U-mode step loops in PhysProofSoC.SocCore.rtlRunUmode and PhysProofOS.Microkernel.runMicrokernel without requiring unbounded Busy Beaver fuel.",
-    "lean_sketch": "theorem soc_umode_orbit_revisits_or_traps (s0 : RtlState) (hFin : Fintype.card ReachableUmodeState ≤ K) :\n    ∃ t₁ t₂, t₁ < t₂ ∧ t₂ ≤ K ∧ (rtlRunUmode s0 t₁ = rtlRunUmode s0 t₂ ∨ (rtlRunUmode s0 t₂).privMode = 3) :=\n  PhysProof.BusyBeaver.finite_state_orbit_revisits ..."
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.RefinementProof.rtl_umode_inst_refines_stepStage3",
+    "rationale": "Verified L6<->L2/L3 kernel-checked bridge in PhysProof.Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge (PP-0029 whole, PP-0137, PP-0138) and SiliconScopeLedger.theoremToSiliconChain (18-edge chain, proof_key soc_stage3_refines): couples finite_state_orbit_revisits, bitvec_machine_reachability_lt_two_pow (PP-0133), and BBFuelSize dominance directly to PhysProofISA.Stage3Isa and 4-phase PhysProofSoC.SocCore.rtlRunUmode via orbit-scoped refinement (rtl_umode_orbit_refines_runStage3), proving <= 2^B instruction / <= 4*2^B RTL-cycle recurrence and < 2^B reachability for every factoring B-bit U-mode slice, plus tight concrete 3-bit RV64I ROM witness counterLoopSoc_tight_3bit_horizon (28/32 RTL cycles).",
+    "lean_sketch": null
   },
-  "open_next_step": "Instantiate finite_state_orbit_revisits on a bounded RV64 U-mode watchdog counter in physproof-system (PhysProofOS / PhysProofSoC) to verify deterministic non-hanging liveness budgets."
+  "open_next_step": "Phase 4 B3 L6<->L2/L3 hardware horizon bridge verified via BusyBeaverHardwareBridge (PP-0029, PP-0137, PP-0138) and 18-edge SiliconScopeLedger; next: extend factoring bit-slice watchdogs to multi-domain Stage-3 Sv39 IPC schedules."
 }

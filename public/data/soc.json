@@ -2,7 +2,7 @@
   "schema": "physproof-soc-manifest/v1",
   "version": "0.2.0",
   "repo": "mischa-thisness/physproof-system",
-  "head_sha": "4edd9fa122e760c7bba65f5989006024fb3f3768",
+  "head_sha": "30179026e8d45517bd521cf8b9efb151de404527",
   "generated_at_utc": "2026-12-07T09:19:11Z",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "isa_target": "RV64IMW + Zicsr + S-Mode/Sv39 + 8-Entry Locked PMP + Verified custom-0 (pp.mac61, pp.zeroize) + CE-Gated Vault + F_{2^61-1} MAC61 + Landauer CSRs",
@@ -842,7 +842,7 @@
       "layer": "Physical Silicon",
       "claim": "OpenROAD placement/routing, foundry lithography, analog ring-oscillator TRNG entropy, and EM/DPA side channels",
       "tier": "physical_tcb",
-      "lean_theorem": "(Explicit Physical TCB \u2014 outside formal proof)",
+      "lean_theorem": "(Explicit Physical TCB — outside formal proof)",
       "tool_gate": "LibreLane DRC/LVS/STA + NIST SP 800-90B on real FPGA/silicon",
       "honest_scope": "Not proved by Lean; empirically validated on real FPGA / SKY130 silicon"
     },
@@ -2166,6 +2166,28 @@
       "physproof_module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
       "leanos_module": "PhysProofISA.ItsCrypto",
       "pp_tag": "PP-0028",
+      "primary": false
+    },
+    {
+      "theorem": "PhysProofSoC.RefinementProof.rtl_umode_inst_refines_stepStage3",
+      "block": "physproof_rv64_fsm",
+      "label": "U-mode FSM Horizon",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_stage3_refines",
+      "physproof_module": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaver",
+      "leanos_module": "PhysProofSoC.RefinementProof",
+      "pp_tag": "PP-0029",
+      "primary": false
+    },
+    {
+      "theorem": "PhysProofSoC.RefinementProof.rtl_umode_inst_refines_stepStage3",
+      "block": "physproof_rv64_fsm",
+      "label": "BB Hardware L6-L2 Bridge",
+      "tier": "lean_kernel_proved",
+      "proof_key": "soc_stage3_refines",
+      "physproof_module": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge",
+      "leanos_module": "PhysProofSoC.RefinementProof",
+      "pp_tag": "PP-0029",
       "primary": false
     }
   ]

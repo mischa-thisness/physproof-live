@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "6d63d2bcca67e0ceb34c6ec08ac75b04e7f53bd295010930ae3ccd938dae49ec",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Directly couples PhysProof's classical finite-bath Reeb-Wolf Landauer heat inequality (LandauerErasure) to PhysProofSoC's 64-bit hardware erasure counter (LandauerTile.bitErasures / CSR 0xBC0), proving both per-lane and unfactored 2^64-state whole-register thermodynamic heat floors for Vault zeroization.",
+    "formal_envelope": "Imports PhysProofSoC.LandauerTile directly from pinned mischa-thisness/physproof-system (v0.6.0) alongside LandauerErasure.FinDist, proving 22 assert_pure_kernel theorems (PP-0027 whole, PP-0134) in Type 0 over BitVec 64.",
+    "proof_engine": "Exact popcount64-to-Finset (Fin 64) lane cardinality identities combined with both 64-lane additive Reeb-Wolf bounds and an unfactored 2^64-state register-subspace entropy drop theorem plus concrete positive-heat swap-bank witnesses."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (standard axioms [propext, Classical.choice, Quot.sound] only, 0 sorry, 0 native_decide; 22 assert_pure_kernel theorems audited 100% genuine by lean-epistemic-auditor). Graded whole at PP-0027 (whole_register_reeb_wolf_landauer_bound) and PP-0134 (register_landauer_zeroize_exact_bound). Scope note: proves the classical finite-bath Reeb-Wolf inequality (β ΔQ ≥ ΔH) on the erased-lane uniform ensemble and dimensionless ln 2-scaled toggle monotonicity (not quantum von Neumann channels or physical CMOS CV² dissipation)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Landauer1961",
+      "ReebWolf2014",
+      "Jun2014",
+      "Dago2021"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Landauer1961",
+        "ref": "IBM J. Res. Dev. 5(3), 183-191 (1961)",
+        "role": "Established the minimum k_B T ln 2 heat dissipation per logically irreversible bit erasure."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReebWolf2014",
+        "ref": "New J. Phys. 16, 103011 (2014), finite-bath Landauer bound coupled to PhysProofSoC.LandauerTile",
+        "role": "Direct thermodynamic bound lifted from single-bit FinDist erasure to 64-bit hardware register transitions and popcount(secret) Vault zeroization."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "Jun2014",
+          "ref": "Phys. Rev. Lett. 113, 190601 (2014)",
+          "role": "High-precision colloidal optical-trap verification confirming asymptotic convergence to k_B T ln 2 per erased bit."
+        },
+        {
+          "bib_key": "Dago2021",
+          "ref": "Phys. Rev. Lett. 126, 170601 (2021)",
+          "role": "Underdamped micro-cantilever verification of Landauer heat within 1% at fast switching times."
+        }
+      ]
+    },
+    "hypothesis_delta": "Bridges exact bit-level RTL flip-flop erasure counters (PhysProofSoC.LandauerTile.bitErasures = popcount64 (old &&& ~~~new)) to classical finite-bath Reeb-Wolf bounds on the erased-lane ensemble; real CMOS silicon switching energy (CV²) sits orders of magnitude above this fundamental thermodynamic floor.",
+    "ecosystem_parity": {
+      "novelty_class": "first_known_formalization",
+      "mathlib4": "None (Mathlib4 lacks both Landauer thermodynamics and RISC-V RTL tiles).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "First machine-checked Lean 4 bridge directly coupling mathematical-physics Reeb-Wolf thermodynamics to a synthesized hardware Verilog-2005 register erasure counter (pp_landauer_counter)."
+    }
+  },
+  "empirical": {
+    "tier": "E1",
+    "modality": "direct_experiment",
+    "observable": "Minimum thermodynamic heat dissipation β ΔQ ≥ bitErasures(old, new) · ln 2 per 64-bit hardware register zeroization cycle (indirectly validated via upstream LandauerErasure E3 optical-trap and nanomagnet experiments)",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
+        "omnibus_test": "PhysProof.LandauerJun2014AsymptoticTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      }
+    ],
+    "benchmarks": [
+      {
+        "experiment": "Jun, Gavrilov & Bechhoefer (2014) high-precision colloidal optical-trap Landauer erasure (upstream E3 in LandauerErasure)",
+        "bib_key": "Jun2014",
+        "citation_key": "doi:10.1103/physrevlett.113.190601",
+        "year": 2014,
+        "method_apparatus": "Feedback optical trap erasing a single colloidal bit at variable cycle times τ → ∞ (tracked in LandauerLadderTest)",
+        "measured_value": "Q / (k_B T) = 0.71 ± 0.03 per erased bit (asymptotic limit vs. ln 2 = 0.6931)",
+        "error_budget": {
+          "stat_1sigma": "±0.02 k_B T",
+          "sys_1sigma": "±0.02 k_B T (trap stiffness and virtual potential calibration)",
+          "theory_or_model_err": "Single-bit thermodynamic floor scales linearly across popcount64(secret) independent erased lanes; real SKY130A CMOS power (5.35 mW) lies far above this fundamental lower bound"
+        },
+        "agreement_sigma": "+0.56σ above ln 2 (direct E3 witnessed upstream on LandauerErasure)",
+        "falsifies_rivals": [
+          "Sub-Landauer zero-dissipation bit erasure in passive thermal equilibrium"
+        ],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical finite-bath bijective erasure dynamics at inverse temperature β > 0 coupled to exact architectural 64-bit register transitions (old -> new) in PhysProofSoC.LandauerTile.",
+      "where_idealization_breaks": [
+        "Real CMOS hardware (such as the SKY130A tt_um_physproof_guard macro at 5.35 mW) dissipates orders of magnitude more energy via capacitive CV² switching and leakage than the fundamental k_B T ln 2 floor.",
+        "Quantum-coherent register erasure requires von Neumann quantum relative entropy rather than classical FinDist ensembles."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile.bitErasures_zeroize_exact",
+    "rationale": "Verified L6<->L2 kernel-checked bridge (PP-0027 whole, PP-0134) grounded in SiliconScopeLedger.theoremToSiliconChain (proof_key soc_landauer_zeroize, hardware block pp_landauer_counter / CSR 0xBC0): proves bitErasures_eq_card_erasedLanes, register_landauer_zeroize_exact_bound, whole_register_reeb_wolf_landauer_bound, whole_register_zeroize_landauer_bound, whole_register_idle_zero_heat, and concrete swapBank_zeroize_byte_witness directly over imported PhysProofSoC.LandauerTile.",
+    "lean_sketch": null
+  },
+  "open_next_step": "Bridge 1 (PP-0027) is kernel-verified and grounded in SiliconScopeLedger; optionally extend to a quantum density-matrix multi-qubit Vault erasure channel and add SKY130A switching-ratio calorimetry commentary."
+}

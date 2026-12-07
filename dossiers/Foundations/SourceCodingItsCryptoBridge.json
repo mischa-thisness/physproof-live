@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "c275dc72cfe8effc3880df00c9fd155576370a59e7daee811ebdf6edf63ffd7a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v2",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Directly couples PhysProof's Shannon source-coding and mutual-information theory (SourceCoding) to PhysProofISA's information-theoretic cryptography primitives (ItsCrypto.otpEncrypt, otpXorList, and Mersenne-61 Wegman-Carter MAC wcMac61).",
+    "formal_envelope": "Imports PhysProofISA.ItsCrypto directly from pinned mischa-thisness/physproof-system (v0.6.0) alongside SourceCoding/JointDistribution, proving 32 assert_pure_kernel theorems (PP-0028 whole, PP-0135, PP-0136) in Type 0 over BitVec n, byte slices, and Fin P61 × Fin P61.",
+    "proof_engine": "Exact finite-distribution joint entropy algebra establishing Shannon (1949) key-entropy necessity + Shannon (1948) coding converse (I(M; C) = 0 -> Hb(M) <= L(pK, ell)), exact uniform ciphertext marginals, deterministic-key full-leakage counterexample, and pairwise independent single-block wcMac61 tags with >121-bit key entropy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (standard axioms [propext, Classical.choice, Quot.sound] only, 0 sorry, 0 native_decide; 32 assert_pure_kernel theorems audited 100% genuine by lean-epistemic-auditor). Graded whole at PP-0028 (otp_perfect_secrecy_key_min_expected_length), with PP-0135 (otp_perfect_secrecy_zero_mutualInfo) and PP-0136 (wcMac61_distinct_tags_zero_mutualInfo), plus built-in negative leakage guard otp_deterministic_key_leaks_full_entropy and 0F5X premise witnesses for FinDist and kraftAdmissible."
+  },
+  "literature": {
+    "bib_keys": [
+      "Shannon1948",
+      "Shannon1949",
+      "WegmanCarter1981",
+      "CoverThomas2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Shannon1949",
+        "ref": "Bell Syst. Tech. J. 28(4), 656-715 (1949)",
+        "role": "Established information-theoretic perfect secrecy I(M; C) = 0 and the fundamental key-entropy lower bound H(K) ≥ H(M)."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Shannon1948",
+        "ref": "Bell Syst. Tech. J. 27, 379-423 (1948) + Shannon (1949) + Wegman-Carter (1981), coupled to PhysProofISA.ItsCrypto",
+        "role": "Direct mathematical theorems unified over concrete BitVec n OTP encryption, byte-slice otpXorList, and prime-field F_{2^61-1} universal2 authentication."
+      },
+      "modern_refinements": [
+        {
+          "bib_key": "WegmanCarter1981",
+          "ref": "J. Comput. Syst. Sci. 22(3), 265-279 (1981)",
+          "role": "Strongly universal2 hash authentication achieving information-theoretic forgery security 1/(2^61 - 1) independent of P vs NP."
+        },
+        {
+          "bib_key": "CoverThomas2006",
+          "ref": "Elements of Information Theory (2nd ed., 2006), Ch. 5",
+          "role": "Standard Kraft-admissible prefix-code lower bound unifying H(K) ≥ H(M) with key-code length L(pK, ℓ) ≥ Hb(M)."
+        }
+      ]
+    },
+    "hypothesis_delta": "Couples exact finite-distribution information theory directly to the concrete ISA primitives executed by PhysProofOS and PhysProofSoC (pp_mac61_unit / custom-0 pp.mac61); wcMac61 tag-pair independence is scoped explicitly to single-block strongly universal2 wcMac61 (distinct from multi-block polynomial Horner wcPolyMac61).",
+    "ecosystem_parity": {
+      "novelty_class": "first_known_formalization",
+      "mathlib4": "None (Mathlib4 lacks Shannon secrecy, Kraft source coding, and Wegman-Carter MAC theorems).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "Coq infotheo formalizes Shannon source coding independently of any verified RISC-V ISA or hardware MAC tile.",
+      "isabelle_afp": "None linking Shannon secrecy-coding bounds directly to a verified silicon MAC datapath.",
+      "other_lean": "First kernel-verified Lean 4 bridge uniting Shannon (1948, 1949) secrecy-coding bounds and Wegman-Carter (1981) universal2 tag independence directly over a synthesized RV64 hardware cryptography ISA."
+    }
+  },
+  "empirical": {
+    "tier": "E1",
+    "modality": "engineering_benchmark",
+    "observable": "Minimum Kraft-admissible key-description length L(pK, ℓ) ≥ Hb(M) for perfect secrecy and >121-bit Mersenne-61 MAC key entropy (indirectly validated via upstream SourceCoding E3 Duda 2013 rANS coding benchmark)",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [
+      {
+        "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
+        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
+        "omnibus_test": "PhysProof.Duda2013RansOverheadTest",
+        "discharge_cert": null,
+        "e3_predicate_satisfied": false
+      }
+    ],
+    "benchmarks": [
+      {
+        "experiment": "Duda (2013) ANS/rANS entropy-coding redundancy band (upstream E3 in SourceCoding)",
+        "bib_key": "Duda2013",
+        "citation_key": "doi:10.48550/arxiv.1311.2540",
+        "year": 2013,
+        "method_apparatus": "Range/tabled Asymmetric Numeral Systems stream entropy coder benchmarking lossless compression approach to H(p) (tracked in InformationTheoryBenchmarksTest)",
+        "measured_value": "E[L] - H(p) = 0.005 ± 0.004 bits/symbol ([0.001, 0.009] band)",
+        "error_budget": {
+          "stat_1sigma": "<0.001 bits/symbol",
+          "sys_1sigma": "±0.004 bits/symbol table-quantization band",
+          "theory_or_model_err": "Single-symbol Kraft prefix-code lower bound on secret key length holds identically for OTP key distributions (exact equality for uniform n-bit keys)"
+        },
+        "agreement_sigma": "Direct E3 witnessed upstream on SourceCoding; uniform BitVec n keys saturate L = Hb = n exactly",
+        "falsifies_rivals": [
+          "Perfectly secret encryption using a key code shorter than source entropy Hb(M)"
+        ],
+        "indirect_downstream": true,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-alphabet discrete distributions under independent key generation, one-time pad reuse prohibition, and single-block strongly universal2 Mersenne-61 MAC keys.",
+      "where_idealization_breaks": [
+        "Reusing a one-time pad key across two messages breaks independence and destroys I(M; C) = 0 (mirroring the deterministic-key leakage witness otp_deterministic_key_leaks_full_entropy).",
+        "Multi-block Wegman-Carter polynomial hashing (wcPolyMac61) incurs a degree-d/P61 collision bound rather than exact single-block uniform tag-pair independence."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "isa",
+    "target_symbol": "PhysProofISA.ItsCrypto.wcMac61_universal_unique_key",
+    "rationale": "Verified L6<->L3 kernel-checked bridge (PP-0028 whole, PP-0135, PP-0136) grounded in SiliconScopeLedger.theoremToSiliconChain (proof_key soc_mac61_eq, hardware block pp_mac61_unit): imports PhysProofISA.ItsCrypto directly and proves otp_perfect_secrecy_key_min_expected_length, otp_perfect_secrecy_zero_mutualInfo, otpByteSlice_perfect_secrecy_zero_mutualInfo, wcMac61_key_entropy_gt_121, and wcMac61_distinct_tags_zero_mutualInfo.",
+    "lean_sketch": null
+  },
+  "open_next_step": "Bridge 2 (PP-0028) is kernel-verified and grounded in SiliconScopeLedger; next: lift the mutual-information bound to multi-block Horner polynomial MAC wcPolyMac61."
+}
