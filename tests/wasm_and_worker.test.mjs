@@ -2224,6 +2224,7 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   }
   assert.ok(htmlSrc.includes('data-size-metric="cost"') && htmlSrc.includes('id="graph-candidates"'));
   assert.ok(graphSrc.includes('LENS_CONSTRUCTIVE') && graphSrc.includes('LENS_EMPIRICAL') && graphSrc.includes('SIZE_COST') && graphSrc.includes('showCandidates'));
+  assert.ok(appSrc.includes('areaNameById.get(areaId)') && appSrc.includes('ensureDossierShardLoaded(areaName)'), 'app.js must resolve row.area from meta.areas[areaId] before fetching /dossier-<area>.json');
   assert.ok(appSrc.includes('ensureDossierShardLoaded') && appSrc.includes('ZONE 1 · KERNEL TRUTH') && appSrc.includes('ZONE 2 · EMPIRICAL & METROLOGY') && appSrc.includes('ZONE 3 · PRIOR WORK & BRIDGE'));
   assert.ok(cssSrc.includes('.md-zone-kernel') && cssSrc.includes('.md-zone-empirical') && cssSrc.includes('.md-zone-research'));
 });

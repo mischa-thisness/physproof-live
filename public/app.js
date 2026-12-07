@@ -2083,8 +2083,9 @@ async function openModuleDossier(modId) {
 
   let shardDoc = null;
   renderBody(dossiersByModPath.get(m.path) || null);
+  const areaName = m.area || meta?.areas?.find((a) => a.id === m.areaId)?.name || 'root';
   const [loadedShard] = await Promise.all([
-    ensureDossierShardLoaded(m.area),
+    ensureDossierShardLoaded(areaName),
     !tagsByModPath.size && !dossiersByModPath.size ? ensureTagsManifestLoaded() : Promise.resolve(null),
   ]);
   shardDoc = loadedShard;
@@ -6309,6 +6310,7 @@ async function boot() {
   const strBase = BIN_PTR + dv.getUint32(BIN_PTR + 48, true);
 
   // Lazy PPL3 row decoder: decodes ONLY visible viewport rows during boot (~35 vs 1,425 -> sub-5ms cold boot!)
+  const areaNameById = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
   const rawRows = new Array(modCount);
   const decodePplRow = (i) => {
     const r = recBase + i * stride;
@@ -6426,6 +6428,7 @@ async function boot() {
       desc,
       vendored,
       areaId,
+      area: areaNameById.get(areaId) || '(Root)',
       age,
       loc,
       decls,
