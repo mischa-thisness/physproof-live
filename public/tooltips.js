@@ -1,7 +1,5 @@
-// PhysProof Live — Irreducible DOM Binding Shim for `public/tips.wasm` (#![no_std] Rust SIMD128)
-// All 436+ educational entries, UTF-8 normalization, multi-domain matching, dynamic RV64/PMP
-// formatting, live-footnote filtering, and viewport placement geometry execute inside `tips.wasm`.
-// JS stays strictly limited to DOM events, element inspection, Popover top-layer & textContent.
+// PhysProof Live — Irreducible DOM Shim for `public/tips.wasm` (#![no_std] Rust SIMD128)
+// Catalog, normalization, RV64/PMP/E×B formatters, footnotes & layout run in `tips.wasm`.
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
@@ -9,48 +7,54 @@ const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 const SHOW_DELAY_MS = 240;
 const WARM_DELAY_MS = 45;
 const WARM_WINDOW_MS = 380;
-
 const TONES = ['neutral', 'live', 'pure', 'sorry', 'ax', 'pillar'];
 
-const KIND_ID = 1;
-const KIND_ATTR = 2;
-const KIND_KEY = 3;
-const KIND_INDEX_COL = 4;
-const KIND_TH = 5;
-const KIND_TEL_HUD = 6;
-const KIND_SOC_HUD = 7;
-const KIND_BUILD_KPI = 8;
-const KIND_BUILD_SPEC = 9;
-const KIND_SPARK = 10;
-const KIND_BUILD_PILL = 11;
-const KIND_SOC_STAGE = 12;
-const KIND_GRAPH_HUD = 13;
-const KIND_GRAPH_SHAPE = 14;
-const KIND_GRAPH_LEGEND = 15;
-const KIND_BREAKDOWN = 16;
-const KIND_KV = 17;
-const KIND_LIVE_TAG = 18;
-const KIND_RV_GPR = 19;
-const KIND_RV_PMP = 20;
-const KIND_BADGE = 21;
-const KIND_ACTION = 22;
-const KIND_SEC_HDR = 23;
+const [
+  KIND_ID, KIND_ATTR, KIND_KEY, KIND_INDEX_COL, KIND_TH, KIND_TEL_HUD, KIND_SOC_HUD,
+  KIND_BUILD_KPI, KIND_BUILD_SPEC, KIND_SPARK, KIND_BUILD_PILL, KIND_SOC_STAGE,
+  KIND_GRAPH_HUD, KIND_GRAPH_SHAPE, KIND_GRAPH_LEGEND, KIND_BREAKDOWN, KIND_KV,
+  KIND_LIVE_TAG, KIND_RV_GPR, KIND_RV_PMP, KIND_BADGE, KIND_ACTION, KIND_SEC_HDR, KIND_EB_CELL,
+] = Array.from({ length: 24 }, (_, i) => i + 1);
 
 const LIVE_FOOTNOTE_IDS = new Set([
-  'head-sha',
-  'stat-pure',
-  'stat-decls',
-  'stat-perf',
-  't-ttfb',
-  't-boot',
-  'ghud-blast',
-  'live-tz-pill',
-  'col-preset-live',
+  'head-sha', 'stat-pure', 'stat-decls', 'stat-perf', 't-sessions',
+  't-ttfb', 't-boot', 'ghud-blast', 'live-tz-pill', 'col-preset-live', 'tel-bot-badge',
 ]);
+
+const DATA_ATTRS = [
+  ['preset', 'preset:'], ['flag', 'flag:'], ['forbid', 'forbid:'], ['liveOnly', 'liveOnly:'],
+  ['liveMode', 'liveMode:'], ['lfMode', 'lfMode:'], ['lfCat', 'lfCat:'], ['layout', 'layout:'],
+  ['lens', 'lens:'], ['sizeMetric', 'sizeMetric:'], ['kDom', 'kDom:'], ['attack', 'attack:'],
+  ['socView', 'socView:'], ['socLens', 'socLens:'], ['cohort', 'cohort:'], ['jJump', 'jJump:'],
+];
+
+const CELL_SEL = [
+  ['soc-hud-cell', KIND_SOC_HUD, '.ghud-k'], ['build-kpi', KIND_BUILD_KPI, '.bk'],
+  ['build-spec-cell', KIND_BUILD_SPEC, '.sk'], ['spark-box', KIND_SPARK, '.spark-hdr span'],
+  ['soc-stage', KIND_SOC_STAGE, '.soc-stage-num'], ['ghud-row', KIND_GRAPH_HUD, '.ghud-k'],
+  ['ghud-shape-btn', KIND_GRAPH_SHAPE, '.ghud-shape-lbl'], ['insp-kv', KIND_KV, '.insp-k'],
+  ['md-kpi', KIND_KV, '.k'], ['md-contract-row', KIND_KV, '.md-ck'],
+  ['md-bar-box', KIND_KV, '.md-bar-lbl span'], ['jh-leg-item', KIND_KV, '.jh-leg-lbl'],
+];
+
+const CLS_ACT = [
+  ['ev-fold', 'live.fold'], ['ev-subwarn', 'live.subwarn'], ['ev-mod', 'live.mod'],
+  ['build-inst-tab', 'colab.tab'], ['rig-inst-tab', 'colab.tab'],
+  ['build-inst-summary', 'colab.summary'], ['build-target-chip', 'colab.target'],
+  ['prof-chip', 'colab.prof'], ['k-verify-btn', 'verify.cpu'], ['rv-thm-link', 'thm.source'],
+  ['ag-pop-meta', 'ag.meta_strip'], ['j-mig-pill', 'journal.mig'], ['eb-mig-arrow', 'journal.mig'],
+  ['j-mod-chip', 'journal.mod_chip'], ['j-delta-chip', 'journal.delta_chip'], ['j-audit-summary', 'journal.audit'],
+  ['j-prov-link', 'journal.prov'], ['g-why-sum', 'graph.why'], ['g-why-chip', 'graph.why_chip'],
+  ['md-bridge-card', 'dossier.bridge'], ['md-e3-card', 'dossier.e3_witness'],
+];
+
+const LIVE_CLS = [
+  'c-pp', 'c-sil', 'rv-pmp-id', 'rv-pmp-range', 'build-inst-tab', 'rig-inst-tab',
+  'g-ref-chip', 'g-why-chip', 'md-culp-btn', 'ev-fold', 'ev-fold-mod', 'ev-fold-ts', 'radar-chip', 'j-mod-chip',
+];
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
-
 let wasmPromise = null;
 let initialized = false;
 
@@ -61,101 +65,63 @@ async function loadTipsWasm() {
       let inst;
       if (typeof WebAssembly.compileStreaming === 'function') {
         try {
-          const mod = await WebAssembly.compileStreaming(fetch(url));
-          inst = await WebAssembly.instantiate(mod);
+          inst = await WebAssembly.instantiate(await WebAssembly.compileStreaming(fetch(url)));
         } catch (_) {
-          const buf = await (await fetch(url)).arrayBuffer();
-          inst = (await WebAssembly.instantiate(buf)).instance;
+          inst = (await WebAssembly.instantiate(await (await fetch(url)).arrayBuffer())).instance;
         }
       } else {
-        const buf = await (await fetch(url)).arrayBuffer();
-        inst = (await WebAssembly.instantiate(buf)).instance;
+        inst = (await WebAssembly.instantiate(await (await fetch(url)).arrayBuffer())).instance;
       }
       const e = inst.exports;
-      const mem = new Uint8Array(e.memory.buffer);
-      const inBuf = new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap());
-      return { e, mem, inBuf };
+      return { e, mem: new Uint8Array(e.memory.buffer), inBuf: new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap()) };
     })();
   }
   return wasmPromise;
 }
 
-function writeKey(inBuf, str) {
-  if (!str) return 0;
-  return enc.encodeInto(String(str), inBuf).written;
-}
+const writeKey = (inBuf, s) => (s ? enc.encodeInto(String(s), inBuf).written : 0);
 
-function readResult(w) {
-  const { e, mem } = w;
-  const tp = e.res_title_ptr();
-  const tl = e.res_title_len();
-  const gp = e.res_tag_ptr();
-  const gl = e.res_tag_len();
-  const bp = e.res_body_ptr();
-  const bl = e.res_body_len();
+function readResult({ e, mem }) {
+  const s = (p, l) => (l ? dec.decode(mem.subarray(p, p + l)) : '');
   return {
-    title: tl ? dec.decode(mem.subarray(tp, tp + tl)) : '',
-    tag: gl ? dec.decode(mem.subarray(gp, gp + gl)) : '',
-    body: bl ? dec.decode(mem.subarray(bp, bp + bl)) : '',
+    title: s(e.res_title_ptr(), e.res_title_len()),
+    tag: s(e.res_tag_ptr(), e.res_tag_len()),
+    body: s(e.res_body_ptr(), e.res_body_len()),
     tone: TONES[e.res_tone()] || 'neutral',
   };
 }
 
 function queryWasm(w, kind, str, flags = 0) {
   const n = writeKey(w.inBuf, str);
-  if (!n) return null;
-  return w.e.resolve(kind, n, flags) ? readResult(w) : null;
+  return n && w.e.resolve(kind, n, flags) ? readResult(w) : null;
 }
 
-function readTitleAttr(el) {
-  if (!el || typeof el.getAttribute !== 'function') return '';
-  return el.getAttribute('title') || el.dataset?.pplOrigTitle || '';
-}
+const readTitleAttr = (el) => el?.getAttribute?.('title') || el?.dataset?.pplOrigTitle || '';
 
 function isLiveFootnoteSource(node) {
   if (!node || node.nodeType !== 1) return false;
-  if (node.dataset?.tipLive) return true;
-  if (node.id && LIVE_FOOTNOTE_IDS.has(node.id)) return true;
+  if (node.dataset?.tipLive || (node.id && LIVE_FOOTNOTE_IDS.has(node.id))) return true;
   const cl = node.classList;
-  return Boolean(
-    cl &&
-      (cl.contains('c-pp') ||
-        cl.contains('c-sil') ||
-        cl.contains('rv-pmp-id') ||
-        cl.contains('rv-pmp-range') ||
-        cl.contains('build-inst-tab') ||
-        cl.contains('rig-inst-tab') ||
-        cl.contains('g-ref-chip') ||
-        cl.contains('md-culp-btn') ||
-        cl.contains('ev-fold') ||
-        cl.contains('ev-fold-mod') ||
-        cl.contains('ev-fold-ts'))
-  );
+  return Boolean(cl && LIVE_CLS.some((c) => cl.contains(c)));
 }
 
 function collectLiveFootnote(w, el, matchedTarget) {
   if (matchedTarget?.parentElement?.id === 'tbl-hdr') return '';
-  if (matchedTarget?.classList?.contains('ghud-shape-btn') || matchedTarget?.classList?.contains('ghud-leg-item')) {
-    return '';
-  }
+  if (matchedTarget?.classList?.contains('ghud-shape-btn') || matchedTarget?.classList?.contains('ghud-leg-item')) return '';
   const check = (raw) => {
     const s = String(raw || '').trim();
-    if (!s) return '';
-    const n = writeKey(w.inBuf, s);
+    const n = s ? writeKey(w.inBuf, s) : 0;
     return n && w.e.is_live_footnote(n) ? s : '';
   };
-  let cur = el;
-  for (let hops = 0; cur && cur.nodeType === 1 && hops < 5; hops++, cur = cur.parentElement) {
+  for (let cur = el, hops = 0; cur && cur.nodeType === 1 && hops < 5; hops++, cur = cur.parentElement) {
     if (isLiveFootnoteSource(cur)) {
       const hit = check(cur.dataset?.tipLive || readTitleAttr(cur));
       if (hit) return hit;
     }
     if (cur === matchedTarget) break;
   }
-  const dynChild = matchedTarget?.querySelector?.(
-    '#stat-pure, #stat-decls, #stat-perf, #t-ttfb, #t-boot, #ghud-blast, .rv-pmp-id, .rv-pmp-range'
-  );
-  return dynChild ? check(dynChild.dataset?.tipLive || readTitleAttr(dynChild)) : '';
+  const dyn = matchedTarget?.querySelector?.('#stat-pure,#stat-decls,#stat-perf,#t-sessions,#t-ttfb,#t-boot,#ghud-blast,.rv-pmp-id,.rv-pmp-range');
+  return dyn ? check(dyn.dataset?.tipLive || readTitleAttr(dyn)) : '';
 }
 
 function resolveElement(w, el) {
@@ -166,36 +132,39 @@ function resolveElement(w, el) {
 
   if (el.id && (r = queryWasm(w, KIND_ID, el.id))) return r;
   if (ds.tipKey && (r = queryWasm(w, KIND_KEY, ds.tipKey))) return r;
-  if (ds.tip) {
-    return { title: ds.tipTitle || '', tag: ds.tipTag || '', tone: ds.tipTone || 'neutral', body: ds.tip };
-  }
+  if (ds.tip) return { title: ds.tipTitle || '', tag: ds.tipTag || '', tone: ds.tipTone || 'neutral', body: ds.tip };
 
-  for (const [k, pre] of [
-    ['preset', 'preset:'], ['flag', 'flag:'], ['forbid', 'forbid:'], ['liveOnly', 'liveOnly:'],
-    ['liveMode', 'liveMode:'], ['lfMode', 'lfMode:'], ['lfCat', 'lfCat:'], ['layout', 'layout:'],
-    ['lens', 'lens:'], ['sizeMetric', 'sizeMetric:'], ['kDom', 'kDom:'], ['attack', 'attack:'], ['socView', 'socView:'], ['socLens', 'socLens:'],
-  ]) {
+  for (const [k, pre] of DATA_ATTRS) {
     if (ds[k] && (r = queryWasm(w, KIND_ATTR, pre + ds[k]))) return r;
+  }
+  if (cl.contains('stack-row') || cl.contains('j-thread-layer')) {
+    const lbl = (el.querySelector('.stack-l,.j-layer-tag')?.textContent || '').trim();
+    if (lbl && (r = queryWasm(w, KIND_ATTR, 'stack:' + lbl))) return r;
+    if (ds.stackJump && (r = queryWasm(w, KIND_ATTR, 'stackJump:' + ds.stackJump))) return r;
+  }
+  if (cl.contains('eb-cell-g')) {
+    const cell = el.getAttribute('data-cell') || '';
+    if (cell && (r = queryWasm(w, KIND_EB_CELL, cell, 0))) return r;
+  }
+  if (cl.contains('j-eb-row-lbl') || cl.contains('j-eb-col-lbl') || cl.contains('j-eb-tot-lbl')) {
+    if ((r = queryWasm(w, KIND_EB_CELL, el.textContent, 1))) return r;
   }
 
   if (el.parentElement?.id === 'tbl-hdr' && (r = queryWasm(w, KIND_INDEX_COL, el.textContent))) return r;
-  if (el.tagName === 'TH' && (r = queryWasm(w, KIND_TH, el.textContent))) return r;
+  if (el.tagName === 'TH' && (r = queryWasm(w, KIND_TH, el.textContent, el.closest?.('#control-view') ? 1 : 0))) return r;
   if (cl.contains('hud-cell') && el.closest?.('.tel-hud') && (r = queryWasm(w, KIND_TEL_HUD, el.querySelector('.k')?.textContent))) return r;
-  if (cl.contains('soc-hud-cell') && (r = queryWasm(w, KIND_SOC_HUD, el.querySelector('.ghud-k')?.textContent))) return r;
-  if (cl.contains('build-kpi') && (r = queryWasm(w, KIND_BUILD_KPI, el.querySelector('.bk')?.textContent))) return r;
-  if (cl.contains('build-spec-cell') && (r = queryWasm(w, KIND_BUILD_SPEC, el.querySelector('.sk')?.textContent))) return r;
-  if (cl.contains('spark-box') && (r = queryWasm(w, KIND_SPARK, el.querySelector('.spark-hdr span')?.textContent))) return r;
+
+  for (const [cls, kind, sel] of CELL_SEL) {
+    if (cl.contains(cls) && (r = queryWasm(w, kind, el.querySelector(sel)?.textContent))) return r;
+  }
+
   if (el.parentElement?.classList?.contains('build-mod-pills') && (r = queryWasm(w, KIND_BUILD_PILL, el.textContent))) return r;
-  if (cl.contains('soc-stage') && (r = queryWasm(w, KIND_SOC_STAGE, el.querySelector('.soc-stage-num')?.textContent))) return r;
-  if (cl.contains('ghud-row') && (r = queryWasm(w, KIND_GRAPH_HUD, el.querySelector('.ghud-k')?.textContent))) return r;
-  if (cl.contains('ghud-shape-btn') && (r = queryWasm(w, KIND_GRAPH_SHAPE, el.querySelector('.ghud-shape-lbl')?.textContent))) return r;
   if (cl.contains('ghud-leg-item')) {
     const sp = el.querySelectorAll('span');
     if (sp[1] && (r = queryWasm(w, KIND_GRAPH_LEGEND, sp[1].textContent))) return r;
   }
+  if (cl.contains('gdb-key') && (r = queryWasm(w, KIND_GRAPH_LEGEND, el.textContent))) return r;
   if (el.tagName === 'H3' && el.parentElement?.classList?.contains('tel-card') && (r = queryWasm(w, KIND_BREAKDOWN, el.textContent))) return r;
-  if (cl.contains('insp-kv') && (r = queryWasm(w, KIND_KV, el.querySelector('.insp-k')?.textContent))) return r;
-  if (cl.contains('md-kpi') && (r = queryWasm(w, KIND_KV, el.querySelector('.k')?.textContent))) return r;
   if (cl.contains('rv-reg') && (r = queryWasm(w, KIND_RV_GPR, el.querySelector('.rv-rk')?.textContent, cl.contains('changed') ? 1 : 0))) return r;
   if (cl.contains('rv-pmp-row')) {
     const pid = (el.querySelector('.rv-pmp-id')?.textContent || '').trim();
@@ -204,20 +173,29 @@ function resolveElement(w, el) {
     if ((r = queryWasm(w, KIND_RV_PMP, `${pid}\x1f${role}`, fl))) return r;
   }
   if (cl.contains('ev-tag') && (r = queryWasm(w, KIND_LIVE_TAG, el.textContent))) return r;
-  if (cl.contains('ev-fold')) return queryWasm(w, KIND_ACTION, 'live.fold');
-  if (cl.contains('ev-subwarn')) return queryWasm(w, KIND_ACTION, 'live.subwarn');
-  if (cl.contains('ev-mod')) return queryWasm(w, KIND_ACTION, 'live.mod');
-  if (cl.contains('build-inst-tab') || cl.contains('rig-inst-tab')) return queryWasm(w, KIND_ACTION, 'colab.tab');
-  if (cl.contains('build-inst-summary')) return queryWasm(w, KIND_ACTION, 'colab.summary');
+  if (el.parentElement?.id === 'ctrl-preset-group' && (r = queryWasm(w, KIND_ACTION, el.textContent, 4))) return r;
+  if (cl.contains('ctrl-trace-btn') && (r = queryWasm(w, KIND_ACTION, el.querySelector('span')?.textContent || el.textContent, 4))) return r;
+
+  for (const [cls, key] of CLS_ACT) {
+    if (cl.contains(cls)) return queryWasm(w, KIND_ACTION, key);
+  }
+  if (cl.contains('radar-chip')) return queryWasm(w, KIND_ACTION, cl.contains('is-bot-chip') ? 'radar.bot_chip' : 'radar.chip');
   if (cl.contains('r-act')) return queryWasm(w, KIND_KEY, cl.contains('r-act-v') ? 'row.act.verify' : el.tagName === 'A' ? 'row.act.github' : 'row.act.graph');
   if (cl.contains('c-sil')) return queryWasm(w, KIND_KEY, 'row.badge.silicon');
   if (cl.contains('c-pp')) return queryWasm(w, KIND_KEY, 'row.badge.pp');
   if (cl.contains('c-ldot')) return queryWasm(w, KIND_KEY, 'row.badge.ldot');
-  if (cl.contains('badge') && (r = queryWasm(w, KIND_BADGE, el.textContent))) return r;
-  if (cl.contains('k-verify-btn')) return queryWasm(w, KIND_ACTION, 'verify.cpu');
-  if (cl.contains('rv-thm-link')) return queryWasm(w, KIND_ACTION, 'thm.source');
+
+  if (cl.contains('md-chip')) {
+    const txt = (el.textContent || '').trim();
+    if ((r = queryWasm(w, KIND_EB_CELL, txt, 1))) return r;
+    const up = txt.toUpperCase();
+    const dk = up === 'FRESH' ? 'dossier.drift_fresh' : up === 'LAYER-2 ONLY' ? 'dossier.layer2' : (up.includes('DRIFT') || up.includes('STALE')) ? 'dossier.drift_stale' : '';
+    if (dk && (r = queryWasm(w, KIND_ACTION, dk))) return r;
+  }
+  if (cl.contains('badge') && (r = queryWasm(w, KIND_BADGE, el.textContent, el.closest?.('#rv-superopt') ? 1 : 0))) return r;
+
   if (
-    ((el.tagName === 'BUTTON' || el.tagName === 'A') && el.closest?.('.md-actions, .g-mod-actions')) ||
+    ((el.tagName === 'BUTTON' || el.tagName === 'A') && el.closest?.('.md-actions,.g-mod-actions,.j-cell-acts,.j-ms-hdr-r,.j-thread-acts,.ctrl-proof-btns')) ||
     (el.tagName === 'BUTTON' && cl.contains('btn-verify'))
   ) {
     if ((r = queryWasm(w, KIND_ACTION, el.textContent, 1))) return r;
@@ -225,14 +203,7 @@ function resolveElement(w, el) {
   if (cl.contains('pill') && (r = queryWasm(w, KIND_ACTION, el.textContent, 2))) return r;
   if (el.tagName === 'A') {
     const href = el.getAttribute('href') || '';
-    if (el.hasAttribute('download') && href.includes('format=ndjson')) {
-      return queryWasm(w, KIND_ACTION, href.includes('log=sessions') ? 'dl.sessions' : href.includes('log=telemetry') ? 'dl.telemetry' : 'dl.live');
-    }
-    if (href === '/?log=archive') return queryWasm(w, KIND_ACTION, 'dl.archive');
-    if (el.closest?.('footer.ftr')) {
-      const fk = href === '/llms.txt' ? 'ftr.llms' : href.includes('physproof-live') ? 'ftr.live' : href.includes('physproof-system') ? 'ftr.system' : href.includes('physproof-soc') ? 'ftr.soc' : href.includes('lean-os') ? 'ftr.leanos' : href.includes('/PhysProof') ? 'ftr.physproof' : '';
-      if (fk && (r = queryWasm(w, KIND_ACTION, fk))) return r;
-    }
+    if (href && (r = queryWasm(w, KIND_ACTION, href, el.closest?.('footer.ftr') ? 5 : 3))) return r;
   }
   if (cl.contains('tel-sec-hdr') && (r = queryWasm(w, KIND_SEC_HDR, el.querySelector('span')?.textContent || el.textContent))) return r;
 
@@ -265,17 +236,13 @@ export async function initTooltips(initialHoverEl = null) {
   }
   const hasPopover = typeof tipEl.showPopover === 'function' && tipEl.hasAttribute('popover');
 
-  const headEl = document.createElement('div');
-  headEl.className = 'ppl-tip-head';
-  const titleEl = document.createElement('span');
-  titleEl.className = 'ppl-tip-title';
-  const tagEl = document.createElement('span');
-  tagEl.className = 'ppl-tip-tag';
+  const mk = (tag, cls) => { const n = document.createElement(tag); n.className = cls; return n; };
+  const headEl = mk('div', 'ppl-tip-head');
+  const titleEl = mk('span', 'ppl-tip-title');
+  const tagEl = mk('span', 'ppl-tip-tag');
   headEl.append(titleEl, tagEl);
-  const bodyEl = document.createElement('div');
-  bodyEl.className = 'ppl-tip-body';
-  const liveEl = document.createElement('div');
-  liveEl.className = 'ppl-tip-live';
+  const bodyEl = mk('div', 'ppl-tip-body');
+  const liveEl = mk('div', 'ppl-tip-live');
   tipEl.replaceChildren(headEl, bodyEl, liveEl);
 
   let activeTarget = null;
@@ -284,26 +251,24 @@ export async function initTooltips(initialHoverEl = null) {
   let showTimer = null;
   let lastHiddenAt = 0;
   let focusedTrigger = null;
+  let lastClientX = -1;
   const stashedTitles = new Map();
 
+  function stashNodeTitle(node) {
+    if (!node?.hasAttribute?.('title')) return;
+    const v = node.getAttribute('title');
+    if (!stashedTitles.has(node)) stashedTitles.set(node, v);
+    if (node.dataset) node.dataset.pplOrigTitle = v;
+    node.removeAttribute('title');
+  }
+
   function stashTitles(leaf, stopAt) {
-    let cur = leaf;
-    for (let hops = 0; cur && cur.nodeType === 1 && hops < 8; hops++, cur = cur.parentElement) {
-      if (cur.hasAttribute('title')) {
-        const v = cur.getAttribute('title');
-        if (!stashedTitles.has(cur)) stashedTitles.set(cur, v);
-        cur.dataset.pplOrigTitle = v;
-        cur.removeAttribute('title');
-      }
+    for (let cur = leaf, hops = 0; cur && cur.nodeType === 1 && hops < 8; hops++, cur = cur.parentElement) {
+      stashNodeTitle(cur);
       if (cur === stopAt) break;
     }
     if (stopAt?.querySelectorAll) {
-      for (const ch of stopAt.querySelectorAll('[title]')) {
-        const v = ch.getAttribute('title');
-        if (!stashedTitles.has(ch)) stashedTitles.set(ch, v);
-        ch.dataset.pplOrigTitle = v;
-        ch.removeAttribute('title');
-      }
+      for (const ch of stopAt.querySelectorAll('[title]')) stashNodeTitle(ch);
     }
   }
 
@@ -316,9 +281,9 @@ export async function initTooltips(initialHoverEl = null) {
   }
 
   function findMatch(startEl) {
-    let cur = startEl;
     let fallback = null;
-    for (let hops = 0; cur && cur.nodeType === 1 && hops < 6; hops++, cur = cur.parentElement) {
+    for (let cur = startEl, hops = 0; cur && cur.nodeType === 1 && hops < 6; hops++, cur = cur.parentElement) {
+      if (cur.tagName === 'SECTION' || cur.tagName === 'MAIN' || cur.tagName === 'BODY') break;
       if (cur.tagName === 'CANVAS' && !cur.id.includes('spark')) return null;
       if (cur.classList.contains('vrow') && !fallback) return null;
       const tip = resolveElement(w, cur);
@@ -326,9 +291,7 @@ export async function initTooltips(initialHoverEl = null) {
         if (!tip.isFallback) return { el: cur, tip };
         if (!fallback) fallback = { el: cur, tip };
       }
-      if (cur.tagName === 'MAIN' || cur.tagName === 'SECTION' || cur.tagName === 'BODY' || cur.classList.contains('vrow') || cur.classList.contains('ev')) {
-        break;
-      }
+      if (cur.classList.contains('vrow') || cur.classList.contains('ev')) break;
     }
     return fallback;
   }
@@ -351,16 +314,16 @@ export async function initTooltips(initialHoverEl = null) {
       try { if (!tipEl.matches(':popover-open')) tipEl.showPopover(); } catch (_) {}
     }
 
-    // Geometry, flip & clamping computed in bare-metal Rust `tips.wasm::layout_box`
     const r = targetEl.getBoundingClientRect();
-    const packed = w.e.layout_box(
+    const args = [
       Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height),
       tipEl.offsetWidth || 340, tipEl.offsetHeight || 96,
-      window.innerWidth || 1280, window.innerHeight || 720
-    );
-    const x = Number(packed >> 32n) | 0;
-    const y = Number(packed & 0xffffffffn) | 0;
-    tipEl.style.transform = `translate3d(${x}px,${y}px,0)`;
+      window.innerWidth || 1280, window.innerHeight || 720,
+    ];
+    const packed = typeof w.e.layout_box_at === 'function'
+      ? w.e.layout_box_at(...args, fromFocus ? -1 : lastClientX)
+      : w.e.layout_box(...args);
+    tipEl.style.transform = `translate3d(${Number(packed >> 32n) | 0}px,${Number(packed & 0xffffffffn) | 0}px,0)`;
     tipEl.classList.add('is-visible');
 
     if (fromFocus && targetEl) {
@@ -369,7 +332,7 @@ export async function initTooltips(initialHoverEl = null) {
     }
   }
 
-  function hide() {
+  function hide(keepStashed = false) {
     if (showTimer) { clearTimeout(showTimer); showTimer = null; }
     pendingTarget = null;
     if (focusedTrigger) {
@@ -383,14 +346,17 @@ export async function initTooltips(initialHoverEl = null) {
     }
     tipEl.hidden = true;
     tipEl.setAttribute('aria-hidden', 'true');
-    restoreTitles();
+    if (!keepStashed && !suppressedTarget) restoreTitles();
   }
 
   function schedule(leafEl, fromFocus) {
     const m = findMatch(leafEl);
     if (!m) { if (activeTarget || pendingTarget) hide(); return; }
     const { el: targetEl, tip } = m;
-    if (!fromFocus && suppressedTarget && (suppressedTarget === targetEl || suppressedTarget.contains(targetEl))) return;
+    if (!fromFocus && suppressedTarget && (suppressedTarget === targetEl || suppressedTarget.contains(targetEl))) {
+      stashTitles(leafEl, targetEl);
+      return;
+    }
     stashTitles(leafEl, targetEl);
     if (activeTarget === targetEl) { show(targetEl, leafEl, tip, fromFocus); return; }
     if (pendingTarget === targetEl) return;
@@ -407,31 +373,56 @@ export async function initTooltips(initialHoverEl = null) {
 
   document.addEventListener('pointerover', (e) => {
     if (e.pointerType === 'touch' || e.target?.nodeType !== 1) return;
-    if (suppressedTarget && !suppressedTarget.contains(e.target)) suppressedTarget = null;
+    lastClientX = Math.round(e.clientX);
+    if (suppressedTarget && !suppressedTarget.contains(e.target)) {
+      suppressedTarget = null;
+      if (!activeTarget && !pendingTarget) restoreTitles();
+    }
     schedule(e.target, false);
   }, { passive: true });
 
   document.addEventListener('pointerout', (e) => {
     if (e.pointerType === 'touch') return;
     const next = e.relatedTarget;
-    if (suppressedTarget && (!next || !suppressedTarget.contains(next))) suppressedTarget = null;
+    if (suppressedTarget && (!next || !suppressedTarget.contains(next))) {
+      suppressedTarget = null;
+      if (!activeTarget && !pendingTarget) restoreTitles();
+    }
     const anchor = activeTarget || pendingTarget;
     if (anchor && (!next || !anchor.contains(next))) hide();
   }, { passive: true });
 
-  document.addEventListener('focusin', (e) => {
-    if (e.target?.nodeType === 1 && e.target.matches?.(':focus-visible')) schedule(e.target, true);
+  document.addEventListener('pointermove', (e) => {
+    if (pendingTarget && e.pointerType !== 'touch') lastClientX = Math.round(e.clientX);
   }, { passive: true });
-  document.addEventListener('focusout', hide, { passive: true });
+  document.addEventListener('focusin', (e) => {
+    if (e.target?.nodeType === 1 && e.target.matches?.(':focus-visible')) {
+      lastClientX = -1;
+      schedule(e.target, true);
+    }
+  }, { passive: true });
+  document.addEventListener('focusout', () => hide(), { passive: true });
   document.addEventListener('pointerdown', (e) => {
-    suppressedTarget = activeTarget || pendingTarget || (e.target?.nodeType === 1 ? e.target : null);
-    hide();
+    const t = e.target?.nodeType === 1 ? e.target : null;
+    suppressedTarget = activeTarget || pendingTarget || (t ? findMatch(t)?.el : null) || t;
+    if (t) stashTitles(t, suppressedTarget);
+    hide(true);
   }, { passive: true });
   document.addEventListener('scroll', () => { if (activeTarget || pendingTarget) hide(); }, { capture: true, passive: true });
   window.addEventListener('wheel', () => { if (activeTarget || pendingTarget) hide(); }, { passive: true });
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (activeTarget || pendingTarget)) hide(); }, { passive: true });
-  window.addEventListener('blur', hide, { passive: true });
-  window.addEventListener('resize', hide, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { hide(); return; }
+    if (activeTarget || pendingTarget) {
+      queueMicrotask(() => {
+        const a = activeTarget || pendingTarget;
+        if (a && (!a.isConnected || a.closest('[hidden]'))) hide();
+      });
+    }
+  }, { passive: true });
+  window.addEventListener('hashchange', () => hide(), { passive: true });
+  window.addEventListener('ppl:view-change', () => hide(), { passive: true });
+  window.addEventListener('blur', () => { suppressedTarget = null; hide(); }, { passive: true });
+  window.addEventListener('resize', () => hide(), { passive: true });
 
   if (initialHoverEl && initialHoverEl.isConnected && initialHoverEl.matches?.(':hover')) {
     schedule(initialHoverEl, false);

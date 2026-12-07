@@ -220,60 +220,8 @@ function formatMcause(cause, mepc) {
   return label ? `${code} (${label})` : hex64(cause);
 }
 
-function decodePmpEntry(idx, cfg, pmpAddrs, hasUpperPmp = false) {
-  const r = (cfg & 1) !== 0;
-  const w = (cfg & 2) !== 0;
-  const x = (cfg & 4) !== 0;
-  const a = (cfg >> 3) & 3;
-  const locked = (cfg & 0x80) !== 0;
-  const mode = a === 3 ? 'NAPOT' : a === 2 ? 'NA4' : a === 1 ? 'TOR' : 'OFF';
-  const perms = a === 0 ? '- - -' : `${r ? 'R' : '-'} ${w ? 'W' : '-'} ${x ? 'X' : '-'}`;
-  const wxSafe = a !== 0 && !(w && x);
-  const mOnly = a !== 0 && !r && !w && !x && !locked;
-  const pmp = pmpAddrs[idx];
-  let range = 'disabled';
-  let base = null;
-
-  if (a === 1) {
-    const low = idx === 0 ? 0n : (pmpAddrs[idx - 1] << 2n);
-    const high = pmp << 2n;
-    base = low;
-    range = high > low
-      ? `0x${low.toString(16)}..0x${(high - 1n).toString(16)} (${formatSize(high - low)})`
-      : 'empty TOR';
-  } else if (a === 2) {
-    base = pmp << 2n;
-    range = `0x${base.toString(16)}..0x${(base + 3n).toString(16)} (4 B)`;
-  } else if (a === 3) {
-    let ones = 0n;
-    let tmp = pmp;
-    while ((tmp & 1n) === 1n && ones < 54n) {
-      ones += 1n;
-      tmp >>= 1n;
-    }
-    if (ones >= 53n) {
-      base = 0n;
-      range = '0x00000000..ALL (56-bit)';
-    } else {
-      const size = 1n << (ones + 3n);
-      base = (pmp & ~((1n << ones) - 1n)) << 2n;
-      const end = base + size - 1n;
-      range = `0x${base.toString(16)}..0x${end.toString(16)} (${formatSize(size)})`;
-    }
-  }
-
-  let role = '';
-  if (a !== 0 && base === 0x80000000n && !r && !w && !x) role = 'M-ROM';
-  else if (a !== 0 && base === 0x80001000n && !r && !w && !x) role = 'VAULT';
-  else if (a !== 0 && base === 0x80002000n && r && !w && x) role = hasUpperPmp ? 'DOM-A CODE' : 'U-CODE';
-  else if (a !== 0 && base === 0x80003000n && r && w && !x) role = hasUpperPmp ? 'DOM-A DATA' : 'U-DATA';
-  else if (a !== 0 && base === 0x80004000n && r && !w && x) role = 'DOM-B CODE';
-  else if (a !== 0 && base === 0x80005000n && r && w && !x) role = 'DOM-B DATA';
-  else if (a !== 0 && (base === 0x80008000n || base === 0x80004000n) && r && !w && !x) role = 'SV39 PT-RO';
-  else if (a !== 0 && base === 0n && r && w && x) role = 'ALL-MEM';
-
-  return { idx, cfg, mode, perms, r, w, x, a, locked, wxSafe, mOnly, range, role, pmp };
-}
+const PMP_MODE_NAMES = ['OFF', 'TOR', 'NA4', 'NAPOT'];
+const PMP_U64_MAX = 0xffffffffffffffffn;
 
 export async function mountRiscvCockpit(rootEl, opts = {}) {
   const onVerifyProof = typeof opts?.onVerifyProof === 'function' ? opts.onVerifyProof : null;
@@ -353,7 +301,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   let activeDomainBWords = [];
   let activeDomainBOffset = 0;
   let activeMaxSteps = 128;
-  let prevRegs = new BigUint64Array(32);
   let autoTimer = null;
 
   const statusPill = rootEl.querySelector('#rv-status');
@@ -558,7 +505,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       new Uint8Array(e.memory.buffer, e.dram_ptr() + activeDomainBOffset, bBytes.length).set(bBytes);
     }
 
-    prevRegs = new BigUint64Array(32);
     for (const [k, btn] of Object.entries(romBtns)) {
       if (btn) btn.classList.toggle('active', activeRomKey === k);
     }
@@ -580,11 +526,50 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   const disasmDec = new TextDecoder('ascii');
   const utf8Dec = new TextDecoder('utf-8');
   function disassembleWord(word) {
-    if (typeof e.disassemble === 'function' && typeof e.disasm_ptr === 'function') {
-      const len = e.disassemble(word >>> 0);
-      return disasmDec.decode(new Uint8Array(e.memory.buffer, e.disasm_ptr(), len));
+    const len = e.disassemble(word >>> 0);
+    return disasmDec.decode(new Uint8Array(e.memory.buffer, e.disasm_ptr(), len));
+  }
+
+  function decodePmpFromWasm(idx, pmpRaw, hasUpperPmp) {
+    e.decode_pmp_entry(idx);
+    const desc = new BigUint64Array(e.memory.buffer, e.pmp_desc_ptr(), 4);
+    const base = desc[0];
+    const size = desc[1];
+    const flags = Number(desc[2]);
+    const cfg = Number(desc[3]) & 0xff;
+    const a = flags & 3;
+    const r = (flags & 4) !== 0;
+    const w = (flags & 8) !== 0;
+    const x = (flags & 16) !== 0;
+    const locked = (flags & 32) !== 0;
+    const wxSafe = (flags & 64) !== 0;
+    const mOnly = (flags & 128) !== 0;
+    const roleId = (flags >>> 8) & 0x0f;
+    const mode = PMP_MODE_NAMES[a] || 'OFF';
+    const perms = a === 0 ? '- - -' : `${r ? 'R' : '-'} ${w ? 'W' : '-'} ${x ? 'X' : '-'}`;
+    let range = 'disabled';
+    if (a === 1) {
+      range = size > 0n
+        ? `0x${base.toString(16)}..0x${(base + size - 1n).toString(16)} (${formatSize(size)})`
+        : 'empty TOR';
+    } else if (a === 2) {
+      range = `0x${base.toString(16)}..0x${(base + 3n).toString(16)} (4 B)`;
+    } else if (a === 3) {
+      range = size === PMP_U64_MAX
+        ? '0x00000000..ALL (56-bit)'
+        : `0x${base.toString(16)}..0x${(base + size - 1n).toString(16)} (${formatSize(size)})`;
     }
-    return disassembleRv64(word);
+    const role =
+      roleId === 1 ? 'M-ROM'
+        : roleId === 2 ? 'VAULT'
+          : roleId === 3 ? (hasUpperPmp ? 'DOM-A CODE' : 'U-CODE')
+            : roleId === 4 ? (hasUpperPmp ? 'DOM-A DATA' : 'U-DATA')
+              : roleId === 5 ? 'ALL-MEM'
+                : roleId === 6 ? 'DOM-B CODE'
+                  : roleId === 7 ? 'DOM-B DATA'
+                    : roleId === 8 ? 'SV39 PT-RO'
+                      : '';
+    return { idx, cfg, mode, perms, a, locked, wxSafe, mOnly, range, role, pmp: pmpRaw };
   }
 
   // Persistent DOM refs: build disassembly once per ROM load & 32 GPR cells once per mount (zero rebuild on STEP/RUN)
@@ -745,14 +730,17 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       }
     }
 
-    // 32x 64-bit GPR bank updated in-place (zero node recreation on STEP/AUTO-STEP)
+    // 32x 64-bit GPR bank updated in-place via Wasm bitmasks (zero JS prevRegs diffing)
     initGprCells();
+    const chMask = highlightDelta ? (e.reg_changed_mask() >>> 0) : 0;
+    const nzMask = e.reg_nonzero_mask() >>> 0;
     let changedCnt = 0;
     let nonZeroCnt = 0;
     for (let i = 0; i < 32; i++) {
+      const bit = 1 << i;
       const val = s.regs[i];
-      const changed = highlightDelta && val !== prevRegs[i];
-      const nz = val !== 0n;
+      const changed = (chMask & bit) !== 0;
+      const nz = (nzMask & bit) !== 0;
       if (changed) changedCnt++;
       if (nz) nonZeroCnt++;
       const hideZero = regsNonZeroOnly && !nz && !changed;
@@ -830,8 +818,8 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const pmpList = document.createElement('div');
     pmpList.className = 'rv-pmp-list';
     for (let i = 0; i < pmpCount; i++) {
-      const cfg = Number((s.pmpcfg0 >> BigInt(i * 8)) & 0xffn);
-      const p = decodePmpEntry(i, cfg, s.pmpaddrs, hasUpperPmp);
+      const p = decodePmpFromWasm(i, s.pmpaddrs[i], hasUpperPmp);
+      const cfg = p.cfg;
       const row = document.createElement('div');
       row.className = 'rv-pmp-row'
         + (p.a === 0 ? ' is-off' : '')
@@ -905,7 +893,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       cFrag.appendChild(row);
     }
     csrsEl.replaceChildren(cFrag);
-    prevRegs = s.regs;
   }
 
   function renderTheoremsPanel() {

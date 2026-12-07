@@ -950,6 +950,10 @@ export async function mountGraphBlueprinter({
     } catch (_) {}
   }
 
+  if (!graphWasm) {
+    throw new Error('Failed to instantiate bare-metal graph.wasm');
+  }
+
   const nodeF32 = new Float32Array(bin, nodesOff, nodeCount * 4);
   const nodeU32 = new Uint32Array(bin, nodesOff, nodeCount * 4);
   const edgesU32 = new Uint32Array(bin, edgesOff, edgeCount * 2);
@@ -1003,7 +1007,7 @@ export async function mountGraphBlueprinter({
   const inEdgesByNode = Array.from({ length: nodeCount }, () => []);
   const areaIds = new Uint16Array(nodeCount);
   const nodeFlags = new Uint16Array(nodeCount);
-  const nodeRadii = new Float32Array(nodeCount);
+  const nodeRadii = new Float32Array(graphWasm.memory.buffer, graphWasm.radii_ptr(), nodeCount);
 
   // PPLG v2 per-node (16B) & per-edge (4B) metadata tables
   const nodeConstrPct = new Uint8Array(nodeCount).fill(255);
@@ -1033,7 +1037,6 @@ export async function mountGraphBlueprinter({
     const packed = nodeU32[i * 4 + 2];
     areaIds[i] = packed & 0xffff;
     nodeFlags[i] = (packed >>> 16) & 0xffff;
-    nodeRadii[i] = nodeF32[i * 4 + 3];
   }
   if (hasPplgV2) {
     let maxElab = 1;
@@ -1329,29 +1332,9 @@ export async function mountGraphBlueprinter({
   let radiiDirty = true;
   let metricsDirty = true;
   function computeNodeRadii(mode) {
-    for (let i = 0; i < nodeCount; i++) {
-      const r = rows[i];
-      if (mode === SIZE_DECLS) {
-        const d = r?.decls || 0;
-        nodeRadii[i] = Math.min(16.0, Math.max(2.2, 1.35 + 0.82 * Math.pow(Math.max(1, d), 0.46)));
-      } else if (mode === SIZE_HUB) {
-        const deg = inAdj[i].length;
-        nodeRadii[i] = Math.min(16.0, Math.max(2.3, 2.1 + 1.85 * Math.sqrt(deg)));
-      } else if (mode === SIZE_COST) {
-        const cn = extMetaF32[i * 4 + 2];
-        nodeRadii[i] = Math.min(16.0, Math.max(2.3, 2.2 + 12.2 * Math.pow(cn, 1.35)));
-      } else {
-        // Default perceptual LOC mass curve: 179 LOC -> 4.8px, 1000 LOC -> 9.0px, 3000+ LOC -> 14..16px
-        const loc = r?.loc || 0;
-        nodeRadii[i] = Math.min(16.0, Math.max(2.1, 0.85 + 0.42 * Math.pow(Math.max(1, loc), 0.43)));
-      }
-    }
-    if (graphWasm && typeof graphWasm.radii_ptr === 'function') {
-      new Float32Array(graphWasm.memory.buffer, graphWasm.radii_ptr(), nodeCount).set(nodeRadii);
-    }
+    graphWasm.compute_radii(mode);
     radiiDirty = true;
   }
-  computeNodeRadii(SIZE_LOC);
 
   // =========================================================================
   // O(V+E) Graph Analytics + Layouts via Bare-Metal #![no_std] `graph.wasm`
@@ -1383,179 +1366,62 @@ export async function mountGraphBlueprinter({
     yCursor = yBot;
   }
 
-  let layerDepth;
-  let transSorry;
-  let transAxiom;
-  let debtHop;
-  let blastSize;
-  let epistF32;
-  let radialXY;
-  let layersXY;
-  let debtXY;
-  let pillarsXY;
-  let scaleXY;
-  let maxLayer = 1;
-  let maxBlast = 1;
-  let topCulpritId = -1;
-  let projectTotal = 0;
-  let transPureTotal = 0;
-  let taintedTotal = 0;
-
-  if (graphWasm) {
-    const agesU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.age_days_ptr(), nodeCount);
-    for (let i = 0; i < nodeCount; i++) {
-      const a = typeof rows[i]?.age === 'number'
-        ? rows[i].age
-        : rows[i]?.ageStr === '0d' ? 0 : rows[i]?.ageStr?.endsWith('d') ? parseInt(rows[i].ageStr, 10) : 90;
-      agesU16[i] = Number.isFinite(a) ? Math.min(65535, Math.max(0, a)) : 90;
-    }
-    if (typeof graphWasm.loc_ptr === 'function') {
-      const locU32 = new Uint32Array(graphWasm.memory.buffer, graphWasm.loc_ptr(), nodeCount);
-      const declU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.decls_ptr(), nodeCount);
-      const pMask = new Uint8Array(graphWasm.memory.buffer, graphWasm.pillar_mask_ptr(), nodeCount);
-      const subU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.sub_sector_ptr(), nodeCount);
-      const sbF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.sub_bounds_ptr(), 128);
-      for (let i = 0; i < nodeCount; i++) {
-        locU32[i] = Math.max(1, rows[i]?.loc || 1);
-        declU16[i] = Math.min(65535, rows[i]?.decls || 0);
-        pMask[i] = pillarIds.has(i) || ((rows[i]?.flags || 0) & FLAG_PILLAR) ? 1 : 0;
-        subU16[i] = subSectorOfNode[i];
-      }
-      for (let s = 0; s < subSectorMeta.length && s < 64; s++) {
-        sbF32[s * 2] = subSectorMeta[s].a0;
-        sbF32[s * 2 + 1] = subSectorMeta[s].span;
-      }
-      if (typeof graphWasm.radii_ptr === 'function') {
-        new Float32Array(graphWasm.memory.buffer, graphWasm.radii_ptr(), nodeCount).set(nodeRadii);
-      }
-    }
-    const alU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.area_lane_ptr(), Math.max(areaCount, 1));
-    for (let a = 0; a < areaCount; a++) alU16[a] = areaToLane.get(a) ?? 0;
-    const lbF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.lane_bounds_ptr(), 32);
-    for (let l = 0; l < laneBounds.length && l < 16; l++) {
-      lbF32[l * 2] = laneBounds[l].yBot;
-      lbF32[l * 2 + 1] = laneBounds[l].yTop;
-    }
-    graphWasm.analyze_and_layout(Math.max(1, laneBounds.length));
-    const sumU32 = new Uint32Array(graphWasm.memory.buffer, graphWasm.summary_ptr(), 8);
-    maxLayer = sumU32[0] || 1;
-    maxBlast = sumU32[1] || 1;
-    topCulpritId = sumU32[2] | 0;
-    projectTotal = sumU32[3];
-    transPureTotal = sumU32[4];
-    taintedTotal = sumU32[5];
-    if (sumU32[7] > 0) maxLocVal = sumU32[7];
-
-    layerDepth = new Int32Array(graphWasm.memory.buffer, graphWasm.layer_depth_ptr(), nodeCount);
-    transSorry = new Uint8Array(graphWasm.memory.buffer, graphWasm.trans_sorry_ptr(), nodeCount);
-    transAxiom = new Uint8Array(graphWasm.memory.buffer, graphWasm.trans_axiom_ptr(), nodeCount);
-    debtHop = new Int16Array(graphWasm.memory.buffer, graphWasm.debt_hop_ptr(), nodeCount);
-    blastSize = new Uint16Array(graphWasm.memory.buffer, graphWasm.blast_size_ptr(), nodeCount);
-    epistF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.epist_f32_ptr(), nodeCount * 4);
-    radialXY = new Float32Array(graphWasm.memory.buffer, graphWasm.radial_xy_ptr(), nodeCount * 2);
-    layersXY = new Float32Array(graphWasm.memory.buffer, graphWasm.layers_xy_ptr(), nodeCount * 2);
-    debtXY = new Float32Array(graphWasm.memory.buffer, graphWasm.debt_xy_ptr(), nodeCount * 2);
-    pillarsXY = typeof graphWasm.pillars_xy_ptr === 'function'
-      ? new Float32Array(graphWasm.memory.buffer, graphWasm.pillars_xy_ptr(), nodeCount * 2)
-      : radialXY;
-    scaleXY = typeof graphWasm.scale_xy_ptr === 'function'
-      ? new Float32Array(graphWasm.memory.buffer, graphWasm.scale_xy_ptr(), nodeCount * 2)
-      : radialXY;
-  } else {
-    layerDepth = new Int32Array(nodeCount).fill(-1);
-    const visiting = new Uint8Array(nodeCount);
-    const computeDepth = (u) => {
-      if (layerDepth[u] >= 0) return layerDepth[u];
-      if (visiting[u]) return 0;
-      visiting[u] = 1;
-      let best = 0;
-      for (const dep of outAdj[u]) {
-        const d = computeDepth(dep) + 1;
-        if (d > best) best = d;
-      }
-      visiting[u] = 0;
-      layerDepth[u] = best;
-      return best;
-    };
-    for (let i = 0; i < nodeCount; i++) {
-      const d = computeDepth(i);
-      if (d > maxLayer) maxLayer = d;
-    }
-    transSorry = new Uint8Array(nodeCount);
-    transAxiom = new Uint8Array(nodeCount);
-    debtHop = new Int16Array(nodeCount).fill(-1);
-    blastSize = new Uint16Array(nodeCount);
-    const sorryRoots = [];
-    const axiomRoots = [];
-    const debtRoots = [];
-    for (let i = 0; i < nodeCount; i++) {
-      const isS = (nodeFlags[i] & FLAG_SORRY) !== 0;
-      const isA = (nodeFlags[i] & FLAG_AXIOM) !== 0;
-      if (isS) { transSorry[i] = 1; sorryRoots.push(i); }
-      if (isA) { transAxiom[i] = 1; axiomRoots.push(i); }
-      if (isS || isA) { debtHop[i] = 0; debtRoots.push(i); }
-    }
-    const propagateFlag = (seeds, targetArr) => {
-      const q = seeds.slice();
-      for (let qi = 0; qi < q.length; qi++) {
-        for (const nxt of inAdj[q[qi]]) {
-          if (!targetArr[nxt]) { targetArr[nxt] = 1; q.push(nxt); }
-        }
-      }
-    };
-    propagateFlag(sorryRoots, transSorry);
-    propagateFlag(axiomRoots, transAxiom);
-    {
-      const q = debtRoots.slice();
-      for (let qi = 0; qi < q.length; qi++) {
-        const nextHop = debtHop[q[qi]] + 1;
-        for (const nxt of inAdj[q[qi]]) {
-          if (debtHop[nxt] === -1 || nextHop < debtHop[nxt]) { debtHop[nxt] = nextHop; q.push(nxt); }
-        }
-      }
-    }
-    for (const root of debtRoots) {
-      const seen = new Uint8Array(nodeCount);
-      seen[root] = 1;
-      const stack = [root];
-      let cnt = 0;
-      while (stack.length) {
-        const cur = stack.pop();
-        for (const nxt of inAdj[cur]) {
-          if (!seen[nxt]) { seen[nxt] = 1; cnt++; stack.push(nxt); }
-        }
-      }
-      blastSize[root] = cnt;
-      if (cnt > maxBlast) { maxBlast = cnt; topCulpritId = root; }
-    }
-    epistF32 = new Float32Array(nodeCount * 4);
-    for (let i = 0; i < nodeCount; i++) {
-      const isVend = (nodeFlags[i] & FLAG_VENDOR) !== 0;
-      const isS = (nodeFlags[i] & FLAG_SORRY) !== 0;
-      const isA = (nodeFlags[i] & FLAG_AXIOM) !== 0;
-      if (!isVend) {
-        projectTotal++;
-        if (!transSorry[i] && !transAxiom[i]) transPureTotal++;
-        else taintedTotal++;
-      }
-      epistF32[i * 4] = isS ? 3 : isA ? 4 : transSorry[i] ? 1 : transAxiom[i] ? 2 : isVend ? 5 : 0;
-      epistF32[i * 4 + 1] = blastSize[i] > 0 ? Math.min(1, Math.log2(blastSize[i] + 1) / Math.log2(maxBlast + 2)) : 0;
-      const ageDays = rows[i]?.ageStr === '0d' ? 0 : rows[i]?.ageStr?.endsWith('d') ? parseInt(rows[i].ageStr, 10) : 90;
-      epistF32[i * 4 + 2] = ageDays <= 1 ? 0.35 : ageDays <= 7 ? 0.18 : 0.0;
-    }
-    radialXY = new Float32Array(nodeCount * 2);
-    for (let i = 0; i < nodeCount; i++) { radialXY[i * 2] = nodeF32[i * 4]; radialXY[i * 2 + 1] = nodeF32[i * 4 + 1]; }
-    layersXY = new Float32Array(radialXY);
-    debtXY = new Float32Array(radialXY);
-    pillarsXY = new Float32Array(radialXY);
-    scaleXY = new Float32Array(nodeCount * 2);
-    const lMin = Math.log2(12);
-    const lSpan = Math.max(1, Math.log2(maxLocVal + 8) - lMin);
-    for (let i = 0; i < nodeCount; i++) {
-      scaleXY[i * 2] = -1.04 + (2.08 * layerDepth[i]) / Math.max(1, maxLayer);
-      scaleXY[i * 2 + 1] = -0.82 + 1.66 * Math.min(1, Math.max(0, (Math.log2((rows[i]?.loc || 4) + 8) - lMin) / lSpan));
-    }
+  const agesU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.age_days_ptr(), nodeCount);
+  for (let i = 0; i < nodeCount; i++) {
+    const a = typeof rows[i]?.age === 'number'
+      ? rows[i].age
+      : rows[i]?.ageStr === '0d' ? 0 : rows[i]?.ageStr?.endsWith('d') ? parseInt(rows[i].ageStr, 10) : 90;
+    agesU16[i] = Number.isFinite(a) ? Math.min(65535, Math.max(0, a)) : 90;
   }
+  const locU32 = new Uint32Array(graphWasm.memory.buffer, graphWasm.loc_ptr(), nodeCount);
+  const declU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.decls_ptr(), nodeCount);
+  const pMask = new Uint8Array(graphWasm.memory.buffer, graphWasm.pillar_mask_ptr(), nodeCount);
+  const subU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.sub_sector_ptr(), nodeCount);
+  const sbF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.sub_bounds_ptr(), 128);
+  for (let i = 0; i < nodeCount; i++) {
+    locU32[i] = Math.max(1, rows[i]?.loc || 1);
+    declU16[i] = Math.min(65535, rows[i]?.decls || 0);
+    pMask[i] = pillarIds.has(i) || ((rows[i]?.flags || 0) & FLAG_PILLAR) ? 1 : 0;
+    subU16[i] = subSectorOfNode[i];
+  }
+  for (let s = 0; s < subSectorMeta.length && s < 64; s++) {
+    sbF32[s * 2] = subSectorMeta[s].a0;
+    sbF32[s * 2 + 1] = subSectorMeta[s].span;
+  }
+  // Zero-copy radii calculation in graph.wasm directly into linear memory (radii_ptr)
+  computeNodeRadii(SIZE_LOC);
+
+  const alU16 = new Uint16Array(graphWasm.memory.buffer, graphWasm.area_lane_ptr(), Math.max(areaCount, 1));
+  for (let a = 0; a < areaCount; a++) alU16[a] = areaToLane.get(a) ?? 0;
+  const lbF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.lane_bounds_ptr(), 32);
+  for (let l = 0; l < laneBounds.length && l < 16; l++) {
+    lbF32[l * 2] = laneBounds[l].yBot;
+    lbF32[l * 2 + 1] = laneBounds[l].yTop;
+  }
+  graphWasm.analyze_and_layout(Math.max(1, laneBounds.length));
+  const sumU32 = new Uint32Array(graphWasm.memory.buffer, graphWasm.summary_ptr(), 8);
+  const maxLayer = sumU32[0] || 1;
+  const maxBlast = sumU32[1] || 1;
+  const topCulpritId = sumU32[2] | 0;
+  const projectTotal = sumU32[3];
+  const transPureTotal = sumU32[4];
+  const taintedTotal = sumU32[5];
+  if (sumU32[7] > 0) maxLocVal = sumU32[7];
+
+  const layerDepth = new Int32Array(graphWasm.memory.buffer, graphWasm.layer_depth_ptr(), nodeCount);
+  const transSorry = new Uint8Array(graphWasm.memory.buffer, graphWasm.trans_sorry_ptr(), nodeCount);
+  const transAxiom = new Uint8Array(graphWasm.memory.buffer, graphWasm.trans_axiom_ptr(), nodeCount);
+  const debtHop = new Int16Array(graphWasm.memory.buffer, graphWasm.debt_hop_ptr(), nodeCount);
+  const blastSize = new Uint16Array(graphWasm.memory.buffer, graphWasm.blast_size_ptr(), nodeCount);
+  const epistF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.epist_f32_ptr(), nodeCount * 4);
+  const radialXY = new Float32Array(graphWasm.memory.buffer, graphWasm.radial_xy_ptr(), nodeCount * 2);
+  const layersXY = new Float32Array(graphWasm.memory.buffer, graphWasm.layers_xy_ptr(), nodeCount * 2);
+  const debtXY = new Float32Array(graphWasm.memory.buffer, graphWasm.debt_xy_ptr(), nodeCount * 2);
+  const pillarsXY = new Float32Array(graphWasm.memory.buffer, graphWasm.pillars_xy_ptr(), nodeCount * 2);
+  const scaleXY = new Float32Array(graphWasm.memory.buffer, graphWasm.scale_xy_ptr(), nodeCount * 2);
+  const wasmScratchPtr = graphWasm.scratch_u32_ptr();
+  const wasmAabbOutPtr = graphWasm.aabb_out_ptr();
+  const wasmAabbOut = new Float32Array(graphWasm.memory.buffer, wasmAabbOutPtr, 4);
 
   // Update corner Mini-HUD structural KPIs
   const purePct = ((100 * transPureTotal) / Math.max(1, projectTotal)).toFixed(1);
@@ -1580,26 +1446,25 @@ export async function mountGraphBlueprinter({
     siliconDirectIds.clear();
     siliconConeIds.clear();
     siliconEdges.length = 0;
+    const seedU32 = new Uint32Array(graphWasm.memory.buffer, wasmScratchPtr, nodeCount);
+    let seedCnt = 0;
     if (siliconMap) {
       for (const [modPath] of siliconMap.entries()) {
         const id = pathToId.get(modPath);
-        if (id != null) siliconDirectIds.add(id);
+        if (id != null && seedCnt < nodeCount) seedU32[seedCnt++] = id;
       }
-      const qSi = [...siliconDirectIds];
-      while (qSi.length) {
-        const cur = qSi.pop();
-        for (const dep of outAdj[cur]) {
-          if (!siliconDirectIds.has(dep) && !siliconConeIds.has(dep)) {
-            siliconConeIds.add(dep);
-            qSi.push(dep);
-          }
-        }
-      }
+    }
+    graphWasm.compute_silicon_cone(wasmScratchPtr, seedCnt);
+    const siTags = new Uint8Array(graphWasm.memory.buffer, graphWasm.silicon_tag_ptr(), nodeCount);
+    for (let i = 0; i < nodeCount; i++) {
+      const t = siTags[i];
+      if (t === 1) siliconDirectIds.add(i);
+      else if (t === 2) siliconConeIds.add(i);
     }
     for (let i = 0; i < edgeCount; i++) {
       const s = edgesU32[i * 2];
       const d = edgesU32[i * 2 + 1];
-      if ((siliconDirectIds.has(s) || siliconConeIds.has(s)) && (siliconDirectIds.has(d) || siliconConeIds.has(d))) {
+      if (siTags[s] !== 0 && siTags[d] !== 0) {
         siliconEdges.push(i);
       }
     }
@@ -1646,9 +1511,7 @@ export async function mountGraphBlueprinter({
   }));
 
   const layouts = [radialXY, layersXY, debtXY, pillarsXY, scaleXY];
-  const curPos = graphWasm
-    ? new Float32Array(graphWasm.memory.buffer, graphWasm.cur_pos_ptr(), nodeCount * 2)
-    : new Float32Array(radialXY);
+  const curPos = new Float32Array(graphWasm.memory.buffer, graphWasm.cur_pos_ptr(), nodeCount * 2);
   let targetPos = radialXY;
 
   // Per-node live/selection/heat state: [coneTag, livePulse, flagsBits(focus|match|pillar), heatTrail]
@@ -1773,23 +1636,17 @@ function isNoiseTraceEvent(ev) {
 
   function frameNodeIdSet(idSet) {
     if (!idSet || idSet.size === 0) return;
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    let cnt = 0;
-    const src = targetPos || curPos;
+    const maskU8 = new Uint8Array(graphWasm.memory.buffer, wasmScratchPtr, nodeCount);
+    maskU8.fill(0);
     for (const i of idSet) {
-      if (i < 0 || i >= nodeCount) continue;
-      const x = src[i * 2];
-      const y = src[i * 2 + 1];
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-      cnt++;
+      if (i >= 0 && i < nodeCount) maskU8[i] = 1;
     }
+    const cnt = graphWasm.compute_aabb(wasmScratchPtr, nodeCount, wasmAabbOutPtr);
     if (cnt === 0) return;
+    const minX = wasmAabbOut[0];
+    const maxX = wasmAabbOut[1];
+    const minY = wasmAabbOut[2];
+    const maxY = wasmAabbOut[3];
     const cx = (minX + maxX) * 0.5;
     const cy = (minY + maxY) * 0.5;
     const spanX = Math.max(0.24, maxX - minX);
@@ -1808,6 +1665,7 @@ function isNoiseTraceEvent(ev) {
     'PhysProof.Meta.TagRegistry',
     'PhysProof.Meta.RootGates',
   ];
+  const DELTA_ROLE_NAMES = ['', 'dual', 'added', 'b3', 'e3', 'fix', 'gate'];
 
   function rebuildDeltaConstellation() {
     deltaRoleById.clear();
@@ -1815,81 +1673,50 @@ function isNoiseTraceEvent(ev) {
     if (!deltaMilestone) return;
 
     const tm = deltaMilestone.touched_modules || {};
-    const addRole = (list, role) => {
+    const scratchU32 = new Uint32Array(graphWasm.memory.buffer, wasmScratchPtr, Math.max(nodeCount, 256) * 2);
+    let chCnt = 0;
+    const pushRoleList = (list, roleCode) => {
       for (const p of list || []) {
         const id = resolveModuleId(p);
-        if (id >= 0 && !deltaRoleById.has(id)) deltaRoleById.set(id, role);
+        if (id >= 0 && chCnt < nodeCount) {
+          scratchU32[chCnt++] = ((roleCode & 0xff) << 24) | (id & 0x00ffffff);
+        }
       }
     };
-    // Highest visual priority first: Dual B3+E3 > New > B3 > E3 > Fix > Root Gates
-    addRole(tm.dual_b3_e3, 'dual');
-    addRole(tm.added, 'added');
-    addRole(tm.b3_promoted, 'b3');
-    addRole(tm.e3_promoted, 'e3');
-    addRole(tm.refactored_or_repaired, 'fix');
-    addRole(tm.root_gates, 'gate');
+    // Highest visual priority first: Dual B3+E3 (1) > New (2) > B3 (3) > E3 (4) > Fix (5) > Root Gates (6)
+    pushRoleList(tm.dual_b3_e3, 1);
+    pushRoleList(tm.added, 2);
+    pushRoleList(tm.b3_promoted, 3);
+    pushRoleList(tm.e3_promoted, 4);
+    pushRoleList(tm.refactored_or_repaired, 5);
+    pushRoleList(tm.root_gates, 6);
 
-    // Resolve gate target IDs so we trace dependency cone into Omnibus/HeadlineScopeLedger/TagRegistry/RootGates
-    const gateIds = new Set();
+    const tgtOffU32 = chCnt;
+    let tgtCnt = 0;
     for (const gp of GATE_TARGETS) {
       const gid = resolveModuleId(gp);
-      if (gid >= 0) {
-        gateIds.add(gid);
-        if (!deltaRoleById.has(gid)) deltaRoleById.set(gid, 'gate');
-      }
+      if (gid >= 0) scratchU32[tgtOffU32 + tgtCnt++] = gid;
     }
 
-    // Collect direct edges between touched modules + 1-2 hop amber ghost arcs into root gates
-    const seenEdge = new Set();
-    const pushGhost = (s, d, toGate) => {
-      if (s === d) return;
-      const k = s * 65536 + d;
-      if (seenEdge.has(k)) return;
-      seenEdge.add(k);
-      deltaGhostEdges.push({ s, d, toGate });
-    };
-
-    const touchedIds = Array.from(deltaRoleById.keys());
-    const touchedCore = touchedIds.filter((id) => deltaRoleById.get(id) !== 'gate');
-    // Reverse adjacency: inAdj[dst] are modules `src` that import `dst` (downstream toward Omnibus/RootGates)
-    for (const id of touchedIds) {
-      for (const dn of inAdj[id] || []) {
-        if (deltaRoleById.has(dn)) {
-          pushGhost(dn, id, gateIds.has(dn));
-        }
-      }
+    const edgeCnt = graphWasm.compute_delta_constellation(
+      wasmScratchPtr,
+      chCnt,
+      wasmScratchPtr + tgtOffU32 * 4,
+      tgtCnt
+    );
+    const rolesU8 = new Uint8Array(graphWasm.memory.buffer, graphWasm.delta_roles_ptr(), nodeCount);
+    for (let i = 0; i < nodeCount; i++) {
+      const rc = rolesU8[i];
+      if (rc > 0 && rc < DELTA_ROLE_NAMES.length) deltaRoleById.set(i, DELTA_ROLE_NAMES[rc]);
     }
-    // Trace shortest downstream path (up to 3 hops) from each core touched module into any RootGate/Omnibus
-    for (const startId of touchedCore) {
-      const prev = new Map([[startId, -1]]);
-      const q = [startId];
-      let foundGate = -1;
-      let depth = 0;
-      while (q.length && depth < 3 && foundGate < 0) {
-        const levelLen = q.length;
-        for (let k = 0; k < levelLen; k++) {
-          const cur = q.shift();
-          for (const dn of inAdj[cur] || []) {
-            if (prev.has(dn)) continue;
-            prev.set(dn, cur);
-            if (gateIds.has(dn)) {
-              foundGate = dn;
-              break;
-            }
-            q.push(dn);
-          }
-          if (foundGate >= 0) break;
-        }
-        depth++;
-      }
-      if (foundGate >= 0) {
-        let cur = foundGate;
-        while (cur >= 0) {
-          const p = prev.get(cur);
-          if (p >= 0) pushGhost(cur, p, true);
-          cur = p;
-        }
-      }
+    const edgesU32Out = new Uint32Array(graphWasm.memory.buffer, graphWasm.delta_edges_ptr(), edgeCnt * 2);
+    for (let k = 0; k < edgeCnt; k++) {
+      const sp = edgesU32Out[k * 2];
+      deltaGhostEdges.push({
+        s: sp & 0x7fffffff,
+        d: edgesU32Out[k * 2 + 1],
+        toGate: (sp & 0x80000000) !== 0,
+      });
     }
   }
 
@@ -1965,23 +1792,16 @@ function isNoiseTraceEvent(ev) {
   }
 
   function frameMatchingNodes() {
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    let cnt = 0;
-    const src = targetPos || curPos;
+    const maskU8 = new Uint8Array(graphWasm.memory.buffer, wasmScratchPtr, nodeCount);
     for (let i = 0; i < nodeCount; i++) {
-      if ((stateF32[i * 4 + 2] & 2) === 0) continue;
-      const x = src[i * 2];
-      const y = src[i * 2 + 1];
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-      cnt++;
+      maskU8[i] = (stateF32[i * 4 + 2] & 2) !== 0 ? 1 : 0;
     }
+    const cnt = graphWasm.compute_aabb(wasmScratchPtr, nodeCount, wasmAabbOutPtr);
     if (cnt === 0) return;
+    const minX = wasmAabbOut[0];
+    const maxX = wasmAabbOut[1];
+    const minY = wasmAabbOut[2];
+    const maxY = wasmAabbOut[3];
     const cx = (minX + maxX) * 0.5;
     const cy = (minY + maxY) * 0.5;
     const spanX = Math.max(0.18, maxX - minX);
@@ -2163,52 +1983,12 @@ function isNoiseTraceEvent(ev) {
   }
 
   function computeCone(centerId) {
-    if (graphWasm) {
-      const packed = graphWasm.compute_cone(centerId);
-      const tags = new Uint8Array(graphWasm.memory.buffer, graphWasm.cone_tag_ptr(), nodeCount);
-      for (let i = 0; i < nodeCount; i++) stateF32[i * 4] = tags[i];
-      refreshFlagBits();
-      rebuildParticles();
-      return { up: (packed >>> 16) & 0xffff, down: packed & 0xffff };
-    }
-    for (let i = 0; i < nodeCount; i++) stateF32[i * 4] = 0;
-    if (centerId < 0 || centerId >= nodeCount) {
-      refreshFlagBits();
-      rebuildParticles();
-      return { up: 0, down: 0 };
-    }
-    stateF32[centerId * 4] = 1.0;
-
-    // Upstream imports (BFS along outAdj)
-    const qUp = [centerId];
-    const seenUp = new Set([centerId]);
-    while (qUp.length) {
-      const cur = qUp.pop();
-      for (const nxt of outAdj[cur]) {
-        if (!seenUp.has(nxt)) {
-          seenUp.add(nxt);
-          stateF32[nxt * 4] = 1.0;
-          qUp.push(nxt);
-        }
-      }
-    }
-
-    // Downstream dependents (BFS along inAdj)
-    const qDn = [centerId];
-    const seenDn = new Set([centerId]);
-    while (qDn.length) {
-      const cur = qDn.pop();
-      for (const nxt of inAdj[cur]) {
-        if (!seenDn.has(nxt)) {
-          seenDn.add(nxt);
-          if (stateF32[nxt * 4] === 0) stateF32[nxt * 4] = 2.0;
-          qDn.push(nxt);
-        }
-      }
-    }
+    const packed = graphWasm.compute_cone(centerId);
+    const tags = new Uint8Array(graphWasm.memory.buffer, graphWasm.cone_tag_ptr(), nodeCount);
+    for (let i = 0; i < nodeCount; i++) stateF32[i * 4] = tags[i];
     refreshFlagBits();
     rebuildParticles();
-    return { up: seenUp.size - 1, down: seenDn.size - 1 };
+    return { up: (packed >>> 16) & 0xffff, down: packed & 0xffff };
   }
 
   function triggerTopologicalRipple(centerId, pulseKind, now) {
@@ -2750,22 +2530,7 @@ function isNoiseTraceEvent(ev) {
   function pickNode(clientX, clientY, radiusScale = 1) {
     const { wx, wy } = screenToWorld(clientX, clientY);
     const hitR = (0.030 * radiusScale) / Math.max(0.35, zoom);
-    if (graphWasm) {
-      return graphWasm.pick_node(wx, wy, hitR);
-    }
-    const thresh = hitR * hitR;
-    let best = -1;
-    let bestD2 = thresh;
-    for (let i = 0; i < nodeCount; i++) {
-      const dx = curPos[i * 2] - wx;
-      const dy = curPos[i * 2 + 1] - wy;
-      const d2 = dx * dx + dy * dy;
-      if (d2 < bestD2) {
-        bestD2 = d2;
-        best = i;
-      }
-    }
-    return best;
+    return graphWasm.pick_node(wx, wy, hitR);
   }
 
   function disableFollowOnUserInput() {
@@ -2903,6 +2668,7 @@ function isNoiseTraceEvent(ev) {
               : LAYOUT_RADIAL;
     layoutMode = idx;
     targetPos = layouts[idx] || radialXY;
+    graphWasm.set_layout_mode(idx);
     homeDirty = true;
     if (layoutGroupEl) {
       for (const b of layoutGroupEl.querySelectorAll('.fbtn')) {
@@ -4584,24 +4350,7 @@ function isNoiseTraceEvent(ev) {
     const lerpK = Math.min(0.35, Math.max(0.05, dt * 8.5));
     if (homeDirty) layoutMoving = true;
     if (layoutMoving) {
-      if (graphWasm && typeof graphWasm.step_layout === 'function') {
-        layoutMoving = graphWasm.step_layout(layoutMode, lerpK) !== 0;
-      } else {
-        let moved = false;
-        for (let i = 0; i < nodeCount; i++) {
-          const dx = targetPos[i * 2] - curPos[i * 2];
-          const dy = targetPos[i * 2 + 1] - curPos[i * 2 + 1];
-          if (Math.abs(dx) > 2e-4 || Math.abs(dy) > 2e-4) {
-            curPos[i * 2] += dx * lerpK;
-            curPos[i * 2 + 1] += dy * lerpK;
-            moved = true;
-          } else {
-            curPos[i * 2] = targetPos[i * 2];
-            curPos[i * 2 + 1] = targetPos[i * 2 + 1];
-          }
-        }
-        layoutMoving = moved;
-      }
+      layoutMoving = graphWasm.step_layout(layoutMode, lerpK) !== 0;
     }
     if (!gpuCtx) {
       const pulseDecay = Math.pow(0.46, dt);

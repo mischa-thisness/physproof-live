@@ -20,7 +20,7 @@
 //!        3 = Unforced Undamped Störmer–Verlet Limit (gamma=1, u=0, PP-0145)
 //!        4 = Sign-Flipped Malicious Control (-w3)
 
-use core::arch::wasm32::unreachable;
+use core::arch::wasm32::{f64x2_extract_lane, f64x2_splat, f64x2_sqrt, unreachable};
 use core::panic::PanicInfo;
 
 #[panic_handler]
@@ -185,6 +185,17 @@ static mut RING: [f64; NUM_INTEGRATORS * RING_CAP * SAMPLE_STRIDE] =
 //   base+0 = q, base+1 = p, base+2 = H_exact, base+3 = H_shadow,
 //   base+4 = max_abs_dH, base+5 = max_abs_dH_shadow, base+6 = overflow (0/1)
 static mut STATS: [f64; STATS_LEN] = [0.0; STATS_LEN];
+static mut CONTOUR_OUT: [f64; 512] = [0.0; 512];
+static mut OSC_BOUNDS: [f64; 4] = [0.0; 4];
+
+#[inline(always)]
+fn sqrt_f64(x: f64) -> f64 {
+    if x <= 0.0 {
+        0.0
+    } else {
+        f64x2_extract_lane::<0>(f64x2_sqrt(f64x2_splat(x)))
+    }
+}
 
 #[inline(always)]
 fn abs_f64(x: f64) -> f64 {
@@ -498,4 +509,167 @@ pub extern "C" fn eval_lyap(x: f64, v: f64) -> f64 {
 #[no_mangle]
 pub extern "C" fn eval_ctrl(x: f64, v: f64) -> f64 {
     eval_mlp_u(x, v, 0.0, false)
+}
+
+#[no_mangle]
+pub extern "C" fn contour_ptr() -> *const f64 {
+    core::ptr::addr_of!(CONTOUR_OUT) as *const f64
+}
+
+#[no_mangle]
+pub extern "C" fn osc_bounds_ptr() -> *const f64 {
+    core::ptr::addr_of!(OSC_BOUNDS) as *const f64
+}
+
+/// Evaluate Duffing/HO Hamiltonian level-set half-momentum `p(q) = sqrt(2*(E - V(q)))`
+/// across `steps` (<=512) linearly spaced points in `[q_min, q_max]` using single-source-of-truth `pot_v`.
+/// Writes `f64` values into `contour_ptr()` (`-1.0` where energetically forbidden) and returns sample count.
+#[no_mangle]
+pub extern "C" fn eval_duffing_contour(
+    system_id: u32,
+    omega: f64,
+    energy: f64,
+    q_min: f64,
+    q_max: f64,
+    steps: u32,
+) -> u32 {
+    let n = (steps as usize).clamp(2, 512);
+    let sys = if system_id == 1 { 1 } else { 0 };
+    let span = q_max - q_min;
+    let inv = 1.0 / ((n - 1) as f64);
+    unsafe {
+        let out = &mut *core::ptr::addr_of_mut!(CONTOUR_OUT);
+        let mut k = 0usize;
+        while k < n {
+            let q = q_min + (k as f64) * inv * span;
+            let rad = 2.0 * (energy - pot_v(sys, omega, q));
+            out[k] = if rad >= 0.0 { sqrt_f64(rad) } else { -1.0 };
+            k += 1;
+        }
+    }
+    n as u32
+}
+
+/// Evaluate verified Track 5B quadratic Lyapunov sublevel ellipse `V(x,v) = c_level`
+/// using exact 2x2 eigendecomposition of `[[LYAP_P11, LYAP_P12], [LYAP_P12, LYAP_P22]]`.
+/// Writes `(steps + 1)` interleaved `[x, v]` `f64` pairs (up to 256 points = 512 f64s) into `contour_ptr()`.
+#[no_mangle]
+pub extern "C" fn eval_lyap_ellipse(c_level: f64, steps: u32) -> u32 {
+    let n = (steps as usize).clamp(8, 255);
+    let tr = LYAP_P11 + LYAP_P22;
+    let det = LYAP_P11 * LYAP_P22 - LYAP_P12 * LYAP_P12;
+    let disc = sqrt_f64(0.25 * tr * tr - det);
+    let l1 = 0.5 * tr + disc;
+    let l2 = 0.5 * tr - disc;
+    let r1 = sqrt_f64(c_level / l1);
+    let r2 = sqrt_f64(c_level / l2);
+    // Exact principal eigenvector for l1: (l1 - P22, P12) normalized
+    let vx = l1 - LYAP_P22;
+    let vy = LYAP_P12;
+    let vnorm = sqrt_f64(vx * vx + vy * vy);
+    let (ct, st) = if vnorm > 1e-15 { (vx / vnorm, vy / vnorm) } else { (1.0, 0.0) };
+
+    // Small-angle step dtheta = 2*pi / n (~0.065 rad for n=96): 4-term Taylor is accurate to <1e-15
+    const TWO_PI: f64 = 6.2831853071795864769;
+    let dt = TWO_PI / (n as f64);
+    let dt2 = dt * dt;
+    let cd = 1.0 - dt2 * (0.5 - dt2 * (1.0 / 24.0 - dt2 * (1.0 / 720.0 - dt2 / 40320.0)));
+    let sd = dt * (1.0 - dt2 * (1.0 / 6.0 - dt2 * (1.0 / 120.0 - dt2 / 5040.0)));
+
+    unsafe {
+        let out = &mut *core::ptr::addr_of_mut!(CONTOUR_OUT);
+        let mut ca = 1.0f64;
+        let mut sa = 0.0f64;
+        let mut i = 0usize;
+        while i <= n {
+            let u = r1 * ca;
+            let wv = r2 * sa;
+            out[i * 2] = ct * u - st * wv;
+            out[i * 2 + 1] = st * u + ct * wv;
+            let nca = ca * cd - sa * sd;
+            let nsa = sa * cd + ca * sd;
+            ca = nca;
+            sa = nsa;
+            i += 1;
+        }
+    }
+    (n + 1) as u32
+}
+
+/// Scan active oscilloscope ring window in linear memory (zero JS sample scan per frame).
+/// Writes `[y_max_or_v_max, v_max, h0_exact, h0_shadow]` to `osc_bounds_ptr()` and returns `win`.
+#[no_mangle]
+pub extern "C" fn project_osc_bounds(enabled_mask: u32, max_win: u32) -> u32 {
+    unsafe {
+        let st = &*core::ptr::addr_of!(STATE);
+        let ring = &*core::ptr::addr_of!(RING);
+        let out = &mut *core::ptr::addr_of_mut!(OSC_BOUNDS);
+        let win = (st.ring_len as usize).min((max_win as usize).min(RING_CAP));
+        let head = st.ring_head as usize;
+        let start_idx = (head + RING_CAP - win) % RING_CAP;
+
+        if st.system_id == 2 {
+            let mut v_max = st.h0_exact * 1.15;
+            if v_max < 0.55 {
+                v_max = 0.55;
+            }
+            let mut id = 0usize;
+            while id < NUM_INTEGRATORS {
+                if (enabled_mask & (1u32 << id)) != 0 {
+                    let base = id * RING_CAP * SAMPLE_STRIDE;
+                    let mut k = 0usize;
+                    while k < win {
+                        let slot = (start_idx + k) % RING_CAP;
+                        let vv = ring[base + slot * SAMPLE_STRIDE + 2];
+                        if vv.is_finite() && vv < 4.0 && vv > v_max {
+                            v_max = vv;
+                        }
+                        k += 1;
+                    }
+                }
+                id += 1;
+            }
+            v_max *= 1.08;
+            out[0] = v_max;
+            out[1] = v_max;
+        } else {
+            let h0 = st.h0_exact;
+            let mut y_max = 1e-4f64;
+            let mut id = 0usize;
+            while id < NUM_INTEGRATORS {
+                if id != 2 && (enabled_mask & (1u32 << id)) != 0 {
+                    let base = id * RING_CAP * SAMPLE_STRIDE;
+                    let mut k = 0usize;
+                    while k < win {
+                        let slot = (start_idx + k) % RING_CAP;
+                        let dh = abs_f64(ring[base + slot * SAMPLE_STRIDE + 2] - h0);
+                        if dh.is_finite() && dh < 25.0 && dh > y_max {
+                            y_max = dh;
+                        }
+                        k += 1;
+                    }
+                }
+                id += 1;
+            }
+            if (enabled_mask & (1u32 << 2)) != 0 {
+                let base = 2 * RING_CAP * SAMPLE_STRIDE;
+                let cap = 4.0 * y_max;
+                let mut k = 0usize;
+                while k < win {
+                    let slot = (start_idx + k) % RING_CAP;
+                    let dh = abs_f64(ring[base + slot * SAMPLE_STRIDE + 2] - h0);
+                    if dh.is_finite() && dh < cap && dh > y_max {
+                        y_max = dh;
+                    }
+                    k += 1;
+                }
+            }
+            y_max *= 1.18;
+            out[0] = y_max;
+            out[1] = y_max;
+        }
+        out[2] = st.h0_exact;
+        out[3] = st.h0_shadow;
+        win as u32
+    }
 }

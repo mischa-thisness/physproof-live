@@ -15,6 +15,12 @@ const META_PATH = path.join(DATA_DIR, 'meta.json');
 const GRAPH_BIN_PATH = path.join(DATA_DIR, 'graph.bin');
 const TAGS_PATH = path.join(DATA_DIR, 'tags.json');
 
+function readAppBundle() {
+  return ['app.js', 'dossier_ui.js', 'live_ui.js', 'telemetry_ui.js']
+    .map((f) => fs.readFileSync(path.join(ROOT, 'public', f), 'utf8'))
+    .join('\n');
+}
+
 const QUERY_PTR = 0x00100;
 const OUT_PTR = 0x00400;
 const BIN_PTR = 0x03000;
@@ -38,7 +44,7 @@ async function loadWasmFixture() {
 
 test('PPL3 binary header matches meta.json contract', async () => {
   const { dv, modCount, meta, wasmBytes } = await loadWasmFixture();
-  assert.ok(wasmBytes.length < 4096, `Expected <4 KB Wasm binary, got ${wasmBytes.length}`);
+  assert.ok(wasmBytes.length < 8192, `Expected <8 KB physproof.wasm binary, got ${wasmBytes.length}`);
   assert.equal(
     new TextDecoder().decode(new Uint8Array(dv.buffer, BIN_PTR, 4)),
     'PPL3',
@@ -1073,7 +1079,7 @@ test('Adversarial Fault Playground payloads trigger exact hardware traps on real
 
 test('Cloudflare Edge bare-metal Wasm (src/edge.wasm) validates PPL3/PPLG, IEEE CRC32, and quantiles', async () => {
   const wBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
-  assert.ok(wBytes.length < 4096, `Expected <4 KB edge.wasm, got ${wBytes.length}`);
+  assert.ok(wBytes.length < 16384, `Expected <16 KB edge.wasm, got ${wBytes.length}`);
   const { instance } = await WebAssembly.instantiate(wBytes);
   const e = instance.exports;
 
@@ -1250,7 +1256,7 @@ test('Forever append-only invariant: zero destructive DELETE/truncation caps in 
 });
 
 test('Live feeds render newest-first at top with phase-locked glow-dissolve arrivals', () => {
-  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appSrc = readAppBundle();
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
 
@@ -1406,7 +1412,7 @@ test('Production telemetry optimization invariants: edge cache, SSR, zero-reflow
   assert.ok(cssSrc.includes('#area-select {'), 'app.css must lock #area-select width so area <option> hydration never wraps .controls');
   assert.ok(appSrc.includes('new Proxy(rawRows'), 'app.js must lazily decode PPL3 rows on demand for sub-5ms boot');
   assert.ok(appSrc.includes('graphController?.setPaused(!isGraph)'), 'switchView must pause #graph when hidden');
-  assert.ok(appSrc.includes('pushBatch'), 'app.js hydration must use single-call log.wasm pushBatch');
+  assert.ok(readAppBundle().includes('pushBatch'), 'app bundle hydration must use single-call log.wasm pushBatch');
 
   assert.ok(telSrc.includes("kind: 'heartbeat'"), 'telemetry.js must emit lightweight idle keepalives instead of duplicate vitals');
   assert.ok(hubSrc.includes("kind === 'heartbeat'"), 'TelemetryHub must refresh liveness without duplicating 0-delta rows');
@@ -1536,7 +1542,7 @@ test('v0.10.3 Observatory UX invariants: collapsible HUD, live preset pulse, 6-s
   assert.ok(htmlSrc.includes('id="col-preset-live"') && appSrc.includes('pulseIndexLivePreset'));
 
   // 2. Live feed event row omits visible #seq prefix while preserving timestamp & seq tooltip
-  assert.ok(appSrc.includes('ts.textContent = fmtClock(ev.ts || Date.now());'));
+  assert.ok(readAppBundle().includes('ts.textContent = fmtClock(ev.ts || Date.now());'));
   assert.ok(cssSrc.includes('grid-template-columns: repeat(3, minmax(0, 1fr));'));
 
   // 3. Multi-dimensional graph shapes + interactive legend + burst rings
@@ -1849,8 +1855,9 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
   assert.ok(htmlSrc.includes('id="live-tz-pill"') && htmlSrc.includes('id="shortcuts-pop"') && htmlSrc.includes('id="shortcuts-btn"'));
   assert.ok(htmlSrc.includes('id="kernel-domain-group"') && htmlSrc.includes('id="kernel-verify-all"'));
   assert.ok(cssSrc.includes('animation: live-glow-dissolve 2.6s') && cssSrc.includes('.ev-fold'));
-  assert.ok(appSrc.includes('d.getHours()') && appSrc.includes('LOCAL_TZ_SHORT') && appSrc.includes('effectiveRunStatus'));
-  assert.ok(appSrc.includes('recordBuiltDurationFromEvent') && appSrc.includes('renderFoldRowNode'));
+  const appAll = readAppBundle();
+  assert.ok(appAll.includes('d.getHours()') && appAll.includes('LOCAL_TZ_SHORT') && appAll.includes('effectiveRunStatus'));
+  assert.ok(appAll.includes('recordBuiltDurationFromEvent') && appAll.includes('renderFoldRowNode'));
   assert.ok(graphSrc.includes('fmtLocalClock') && graphSrc.includes('isNoiseTraceEvent'));
   assert.ok(kernelSrc.includes("'⚡ VERIFY'") && kernelSrc.includes('verifiedStats') && !kernelSrc.includes('VERIFY ON YOUR CPU (nanoda_lib Wasm)'));
 
@@ -1858,7 +1865,7 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
   const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   assert.ok(htmlSrc.includes('id="build-instance-tabs"') && htmlSrc.includes('id="rig-inst-tabs"'));
   assert.ok(cssSrc.includes('.build-inst-tabs') && cssSrc.includes('.build-inst-tab.active'));
-  assert.ok(appSrc.includes('syncBuildInstanceTabs') && appSrc.includes('selectBuildRun') && appSrc.includes('buildSnapshotsByRunId'));
+  assert.ok(appAll.includes('syncBuildInstanceTabs') && appAll.includes('selectBuildRun') && appAll.includes('buildSnapshotsByRunId'));
   assert.ok(liveDoSrc.includes('last_cpu_pct') && liveDoSrc.includes('last_ram_used_gb') && liveDoSrc.includes('r.host_json'));
 });
 
@@ -1996,11 +2003,14 @@ test('v0.13.0 performance & reliability overhaul: WebGPU WGSL fix, incremental l
   assert.ok(graphSrc.includes('edgeBuckets') && graphSrc.includes('tagsDocPromise'), 'graph.js must batch 2D edges and share tagsDocPromise');
   assert.ok(graphSrc.includes("assetUrl('/graph.wasm')"), 'graph.js must version /graph.wasm');
 
-  // 3. App.js: no duplicate listeners in setLiveMode, no forced offsetWidth reflow, build_delta, telPool, lazy TZ & tooltips
-  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
-  const setLiveIdx = appSrc.indexOf('function setLiveMode(');
-  const setLiveEnd = appSrc.indexOf('\nfunction ', setLiveIdx + 20);
-  const setLiveBody = appSrc.slice(setLiveIdx, setLiveEnd);
+  // 3. App bundle: no duplicate listeners in setLiveMode, no forced offsetWidth reflow, build_delta, telPool, lazy TZ & tooltips
+  const appSrc = readAppBundle();
+  const liveUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const setLiveIdx = liveUiSrc.indexOf('function setLiveMode(');
+  assert.ok(setLiveIdx > 0, 'setLiveMode() must exist in live_ui.js');
+  const setLiveRest = liveUiSrc.slice(setLiveIdx + 20);
+  const nextFnMatch = setLiveRest.match(/\n\s*function /);
+  const setLiveBody = nextFnMatch ? liveUiSrc.slice(setLiveIdx, setLiveIdx + 20 + nextFnMatch.index) : setLiveRest;
   assert.ok(!setLiveBody.includes('addEventListener('), 'setLiveMode() must never re-attach DOM listeners on mode switch');
   assert.ok(!appSrc.includes('colPresetLiveBtn.offsetWidth'), 'pulseIndexLivePreset() must not force synchronous offsetWidth reflow');
   assert.ok(appSrc.includes('applyBuildDelta') && appSrc.includes('initTelPool') && appSrc.includes('getLocalTzShort'));
@@ -2222,7 +2232,7 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
-  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appSrc = readAppBundle();
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
 
   assert.ok(wranglerSrc.includes('"/dossier-*.json"'), 'wrangler.jsonc run_worker_first must route /dossier-*.json to Worker');
@@ -2313,7 +2323,7 @@ test('P0 DO SQLite O(1) counter invariant: zero hot-path SELECT COUNT(*) scans &
 test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibility (Group View, Frontier, Why-Connected)', () => {
   const metaDoc = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appSrc = readAppBundle();
   const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
 
@@ -2375,7 +2385,7 @@ test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot,
   const liveSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const telDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
   const telJsSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry.js'), 'utf8');
-  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appSrc = readAppBundle();
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
   const hdrSrc = fs.readFileSync(path.join(ROOT, 'public', '_headers'), 'utf8');
@@ -2488,22 +2498,22 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   const journalCodeOnly = journalSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.ok(!/\.style\.|setAttribute\(\s*['"]style['"]|style\s*=/.test(journalCodeOnly), 'journal.js must contain zero inline styles (strict CSP)');
 
-  // 4. HTML, app.js, and app.css wiring (#journal tab, clickable #head-sha, #telemetry history curves, #stack-pop shortcut)
+  // 4. HTML, app.js, and app.css wiring (#journal tab, clickable #head-sha, #stack-pop shortcut, #telemetry deduplicated!)
   assert.ok(htmlSrc.includes('id="tab-journal"') && htmlSrc.includes('id="journal-view"'), 'index.html must expose #tab-journal and #journal-view');
   assert.ok(
     htmlSrc.includes('<button id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…</button>'),
     'index.html #head-sha must be a clickable button matching Worker SSR replacement'
   );
-  assert.ok(htmlSrc.includes('id="tel-epistemic-history"') && htmlSrc.includes('id="stack-threads-jump"'), 'index.html must embed telemetry curves and stack-pop threads shortcut');
+  assert.ok(!htmlSrc.includes('id="tel-epistemic-history"') && htmlSrc.includes('id="stack-threads-jump"'), 'index.html must keep Longitudinal Health Curves exclusively in #journal (no #telemetry duplicate) and retain stack-pop threads shortcut');
   assert.ok(
     appSrc.includes('ensureChronicleLoaded') &&
       appSrc.includes('ensureHistoryLoaded') &&
       appSrc.includes('ensureJournalMounted') &&
       appSrc.includes('graphMountPromise') &&
       appSrc.includes('journalMountPromise') &&
-      appSrc.includes('hydrateTelemetryHistoryCurves') &&
-      appSrc.includes("location.hash === '#journal'"),
-    'app.js must lazily load chronicle/history/journal with shared mount promises and route #journal'
+      appSrc.includes("location.hash === '#journal'") &&
+      appSrc.includes("location.hash === '#control'"),
+    'app.js must lazily load chronicle/history/journal with shared mount promises and route #journal and #control cleanly'
   );
   assert.ok(
     cssSrc.includes('.eb-cell-crown') &&
@@ -2817,10 +2827,11 @@ test('v0.13.13 Agent Telemetry Identification: runtime actor classifier, zero-la
       htmlSrc.includes('id="tel-cohort-all"') &&
       htmlSrc.includes('id="tel-bot-badge"')
   );
+  const appAllTel = readAppBundle();
   assert.ok(
-    appSrc.includes('ACTOR & AGENT IDENTITY') &&
-      appSrc.includes('getSessionActorClass') &&
-      appSrc.includes('agent_req: 6') &&
+    appAllTel.includes('ACTOR & AGENT IDENTITY') &&
+      appAllTel.includes('getSessionActorClass') &&
+      appAllTel.includes('agent_req: 6') &&
       cssSrc.includes('.badge-agent') &&
       cssSrc.includes('.tel-ev-k-agent_req')
   );
@@ -3034,10 +3045,123 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(workerSrc.includes("logType === 'status'") && workerSrc.includes("logType === 'telemetry-summary'"));
   assert.ok(workerSrc.includes('handleDiscoveryRoute') && workerSrc.includes('handleMcpRequest'));
   assert.ok(appSrc.includes("'modelContext' in navigator") && appSrc.includes("assetUrl('/webmcp.js')"));
-  assert.ok(appSrc.includes('renderAgentRadar') && appSrc.includes('setAgentsOpen'));
+  assert.ok(readAppBundle().includes('renderAgentRadar') && appSrc.includes('setAgentsOpen'));
   assert.ok(htmlSrc.includes('id="agents-toggle"') && htmlSrc.includes('id="agents-pop"') && htmlSrc.includes('id="tel-agent-radar"') && htmlSrc.includes('id="tel-cohort-bots"') && htmlSrc.includes('id="hud-tel-agents"'));
   assert.ok(telHubSrc.includes('recent_agents') && telHubSrc.includes('bot_totals') && telHubSrc.includes('endpoints: string[]'));
   assert.ok(webmcpSrc.includes('readOnlyHint: true') && webmcpSrc.includes('registerTool'));
   assert.ok(robotsSrc.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full') && robotsSrc.includes('Sitemap: https://physproof.thisness.us/sitemap.xml'));
   assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40) curated/.test(llmsSrc));
+});
+
+test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h cache, cold-boot app.js split, deduplication & 707-entry tips.wasm overhaul', async () => {
+  // 1. P0-1: Vulnerability scanner trap paths MUST NEVER classify as AI agent / mcp-client
+  for (const probePath of ['/.ssh/id_rsa', '/.env', '/.env.production', '/phpinfo.php', '/zzcanary-1234.php', '/terraform.tfstate', '/wp-admin/setup-config.php', '/.git/HEAD', '/secrets.json']) {
+    const res = classifyTelemetryActor({
+      ua: 'Go-http-client/2.0',
+      path: probePath,
+      access_mode: 'mcp',
+      mcp_protocol: '2025-11-25',
+      signature_agent: 'https://spoofed.example/',
+    });
+    assert.equal(res.actor_class, 'bot', `Scanner probe ${probePath} must force actor_class=bot`);
+    assert.equal(res.is_bot, true);
+    assert.equal(res.agent_kind, '');
+    assert.ok(res.agent_signals.includes('scanner:probe-path'));
+  }
+
+  // 2. edge.wasm: SIMD128 classify_actor, validate_ppls, validate_wasm_magic, 256-LUT CRC32
+  const edgeWasmBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
+  assert.ok(edgeWasmBytes.length < 16384, `edge.wasm must stay <16 KB, got ${edgeWasmBytes.length}`);
+  const { instance: edgeInst } = await WebAssembly.instantiate(edgeWasmBytes);
+  const ee = edgeInst.exports;
+  assert.equal(typeof ee.classify_actor, 'function');
+  assert.equal(typeof ee.validate_ppls, 'function');
+  assert.equal(typeof ee.validate_wasm_magic, 'function');
+  const wPtr = ee.scratch_ptr(8);
+  new Uint8Array(ee.memory.buffer, wPtr, 8).set([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
+  assert.equal(ee.validate_wasm_magic(8), 0);
+
+  // 3. Worker invariants: post-routing status<400 agent capture, per-sid burst limit, /soc.wasm 24h cache, single-pass SSR, ASSET_REV 0.15.0
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  assert.ok(workerSrc.includes("ASSET_REV = '0.15.0'") && workerSrc.includes('SSR_TOKEN_RE'));
+  assert.ok(workerSrc.includes('EDGE_AGENT_BURST_MAX') && workerSrc.includes('isAllowedEdgeAgentPath'));
+  assert.ok(workerSrc.includes('max-age=86400, stale-while-revalidate=604800'));
+
+  // 4. Cold-boot app.js split (<135 KB raw), #control hash routing, ppl:view-change, #telemetry deduplication, shared kernel_ui worker
+  const appCoreSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const ctrlSrc = fs.readFileSync(path.join(ROOT, 'public', 'control_ui.js'), 'utf8');
+  const rvSrc = fs.readFileSync(path.join(ROOT, 'public', 'riscv_ui.js'), 'utf8');
+  const socSrc = fs.readFileSync(path.join(ROOT, 'public', 'soc_ui.js'), 'utf8');
+  assert.ok(appCoreSrc.length < 135_000, `Cold-boot public/app.js must stay <135 KB after lazy split, got ${appCoreSrc.length} B`);
+  assert.ok(
+    appCoreSrc.includes("import(assetUrl('/dossier_ui.js'))") &&
+      appCoreSrc.includes("import(assetUrl('/live_ui.js'))") &&
+      appCoreSrc.includes("import(assetUrl('/telemetry_ui.js'))"),
+    'app.js must lazy-import dossier_ui.js, live_ui.js, and telemetry_ui.js via assetUrl'
+  );
+  assert.ok(appCoreSrc.includes("location.hash === '#control') switchView('control')"), '#control hash must route to control view, not journal');
+  assert.ok(appCoreSrc.includes("ppl:view-change") && appCoreSrc.includes('compute_hud_viz') && appCoreSrc.includes('globalThis.__pplWasm'));
+  assert.ok(!htmlSrc.includes('id="radar-view-agents"') && !htmlSrc.includes('id="radar-view-bots"'), 'Duplicate Radar cohort buttons must be removed');
+  assert.ok(ctrlSrc.includes('verifyProofInSharedWorker') && !ctrlSrc.includes('new Worker('), '#control must share singleton kernel_worker.js via kernel_ui.js');
+  assert.ok(rvSrc.includes('decode_pmp_entry') && !rvSrc.includes('function decodePmpEntry('), 'riscv_ui.js must call riscv.wasm::decode_pmp_entry');
+  assert.ok(socSrc.includes('stackHint') && !socSrc.includes('function readWireRing('), 'soc_ui.js must avoid 1024-obj readWireRing allocs and wrap narrow Canvas2D legend');
+  assert.ok(cssSrc.includes('.ctrl-hud-strip') && cssSrc.includes('mask-image:'));
+
+  // 5. Client Wasm new exports: physproof.wasm HUD/E×B, graph.wasm radii/delta/aabb, control.wasm contours/osc, log.wasm dedup/fold, riscv.wasm reg masks
+  const { instance: ppInst } = await loadWasmFixture();
+  assert.ok(ppInst.exports.compute_hud_viz() >= 1400);
+  assert.equal(typeof ppInst.exports.tally_eb_matrix, 'function');
+  assert.equal(typeof ppInst.exports.compute_eb_bezier, 'function');
+  assert.equal(typeof ppInst.exports.normalize_curve_points, 'function');
+
+  const { instance: gInst } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm')));
+  assert.equal(typeof gInst.exports.compute_radii, 'function');
+  assert.equal(typeof gInst.exports.compute_silicon_cone, 'function');
+  assert.equal(typeof gInst.exports.compute_delta_constellation, 'function');
+  assert.equal(typeof gInst.exports.compute_aabb, 'function');
+
+  const { instance: cInst } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'control.wasm')));
+  assert.equal(typeof cInst.exports.eval_duffing_contour, 'function');
+  assert.equal(typeof cInst.exports.eval_lyap_ellipse, 'function');
+  assert.equal(typeof cInst.exports.project_osc_bounds, 'function');
+
+  const { instance: lInst } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'log.wasm')));
+  assert.equal(typeof lInst.exports.has_seq, 'function');
+  assert.equal(typeof lInst.exports.fold_noise_runs, 'function');
+  assert.equal(typeof lInst.exports.compute_build_summary, 'function');
+
+  const { instance: rInst } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm')));
+  assert.equal(typeof rInst.exports.reg_changed_mask, 'function');
+  assert.equal(typeof rInst.exports.reg_nonzero_mask, 'function');
+
+  // 6. tips.wasm 700+ entries, layout_box_at wide-bar pointer anchoring, dynamic E×B cells, #control & #agents-pop & Radar coverage, <section> non-hijack
+  const { instance: tInst } = await WebAssembly.instantiate(fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm')));
+  const te = tInst.exports;
+  const tMem = new Uint8Array(te.memory.buffer);
+  const tIn = new Uint8Array(te.memory.buffer, te.in_ptr(), te.in_cap());
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const tResolve = (kind, s, flags = 0) => {
+    const { written } = enc.encodeInto(s, tIn);
+    if (!te.resolve(kind, written, flags)) return null;
+    return {
+      title: dec.decode(tMem.subarray(te.res_title_ptr(), te.res_title_ptr() + te.res_title_len())),
+      body: dec.decode(tMem.subarray(te.res_body_ptr(), te.res_body_ptr() + te.res_body_len())),
+    };
+  };
+  assert.ok(te.entry_count() >= 700, `Expected >=700 tips.wasm entries, got ${te.entry_count()}`);
+  assert.equal(typeof te.layout_box_at, 'function');
+  const widePacked = te.layout_box_at(0, 100, 1200, 32, 360, 120, 1440, 900, 1000);
+  const wideX = Number(widePacked >> 32n) | 0;
+  assert.ok(wideX >= 700 && wideX <= 1070, `layout_box_at must anchor wide bars near ptr_x=1000, got x=${wideX}`);
+  assert.ok(tResolve(24, 'E3:B3')?.title.includes('E3'));
+  assert.ok(tResolve(1, 'agents-toggle') && tResolve(1, 'tab-control') && tResolve(1, 'ctrl-sys-select'));
+  assert.ok(tResolve(5, 'VIEWPORT / ENDPOINT') && tResolve(5, 'AGENT / BOT IDENTITY') && tResolve(5, 'INTEGRATOR'));
+  assert.ok(tResolve(22, 'ftr.trust', 0)?.title.includes('TRUST.md'));
+  assert.ok(tResolve(22, '⌖ VIEW DELTA IN #GRAPH', 1)?.title.includes('DELTA'));
+  assert.ok(tResolve(22, 'ISOLATE IN #GRAPH (2)', 1)?.title.includes('Isolate'));
+  const tipShim = fs.readFileSync(path.join(ROOT, 'public', 'tooltips.js'), 'utf8');
+  assert.ok(tipShim.includes('ppl:view-change') && tipShim.includes('layout_box_at') && tipShim.includes('hide(true)'));
 });

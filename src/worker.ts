@@ -38,7 +38,14 @@ import {
   handleRootAgentNegotiation,
   negotiateRootFormat,
 } from './agent_interop';
-import { crc32HexWasm, validatePpl2Wasm, validatePplgWasm } from './edge_wasm';
+import { isScannerProbePath } from './actor_classify';
+import {
+  crc32HexWasm,
+  validatePpl2Wasm,
+  validatePplgWasm,
+  validatePplsWasm,
+  validateWasmMagicWasm,
+} from './edge_wasm';
 import {
   LiveTraceRoom,
   type ArchiveManifest,
@@ -54,10 +61,10 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.14.2';
-const ROOT_CACHE_PATH = '/__edge_root_v28';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v28';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v28';
+const ASSET_REV = '0.15.0';
+const ROOT_CACHE_PATH = '/__edge_root_v29';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v29';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v29';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -139,9 +146,14 @@ async function withEdgeCache(
   if (cache && res.status === 200) {
     const h = new Headers(res.headers);
     h.set('X-Edge-Cache', 'MISS');
+    if (request.method === 'HEAD') {
+      const toStore = new Response(res.body, { status: 200, headers: h });
+      ctx.waitUntil(cache.put(cacheKey, toStore).catch(() => {}));
+      return new Response(null, { status: 200, headers: h });
+    }
     const toStore = new Response(res.clone().body, { status: 200, headers: h });
     ctx.waitUntil(cache.put(cacheKey, toStore).catch(() => {}));
-    return new Response(request.method === 'HEAD' ? null : res.body, {
+    return new Response(res.body, {
       status: 200,
       headers: h,
     });
@@ -219,9 +231,16 @@ function withReadonlyAgentHeaders(res: Response, extra: Record<string, string> =
 }
 
 function bytesToBase64(bytes: Uint8Array): string {
-  let bin = '';
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin);
+  const CHUNK = 8192;
+  if (bytes.length <= CHUNK) {
+    return btoa(String.fromCharCode.apply(null, bytes as unknown as number[]));
+  }
+  const parts: string[] = [];
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    const slice = bytes.subarray(i, Math.min(i + CHUNK, bytes.length));
+    parts.push(String.fromCharCode.apply(null, slice as unknown as number[]));
+  }
+  return btoa(parts.join(''));
 }
 
 function escapeJsonForScript(raw: string): string {
@@ -293,9 +312,43 @@ function extractEdgeContext(
 }
 
 const EDGE_UI_ASSET_RE =
-  /\.(?:js|mjs|css|wasm|woff2?|ttf|otf|svg|ico|png|jpe?g|webp|map)$|^\/(?:robots\.txt|favicon\.ico|fonts\/)/i;
+  /\.(?:js|mjs|css|wasm|woff2?|ttf|otf|svg|ico|png|jpe?g|webp|map)$|^\/(?:favicon\.ico|fonts\/)/i;
+const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
+  '/',
+  '/index.html',
+  '/mcp',
+  '/mcp/',
+  '/llms.txt',
+  '/llms-full.txt',
+  '/openapi.json',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/meta.json',
+  '/soc.json',
+  '/lean-os.json',
+  '/proofs.json',
+  '/tags.json',
+  '/env-manifest.json',
+  '/chronicle.json',
+  '/history.json',
+  '/control-cert.json',
+  '/physproof.bin',
+  '/graph.bin',
+  '/soc-die.bin',
+]);
 const EDGE_AGENT_DEDUPE_MS = 10_000;
+const EDGE_AGENT_BURST_WINDOW_MS = 30_000;
+const EDGE_AGENT_BURST_MAX = 8;
 const edgeAgentRecent = new Map<string, number>();
+const edgeAgentBurst = new Map<string, { winStart: number; count: number }>();
+
+function isAllowedEdgeAgentPath(pathname: string): boolean {
+  if (ALLOWED_EDGE_AGENT_EXACT.has(pathname)) return true;
+  if (pathname.startsWith('/.well-known/') || pathname.startsWith('/mcp/')) return true;
+  if (/^\/dossier-[a-zA-Z0-9_-]{1,64}\.json$/.test(pathname)) return true;
+  if (/^\/proof-[a-zA-Z0-9_-]{1,64}\.ndjson\.gz$/.test(pathname)) return true;
+  return false;
+}
 
 function buildSafeTelemetryTarget(url: URL): string {
   const { pathname, searchParams } = url;
@@ -321,11 +374,19 @@ function maybeRecordEdgeAgent(
   ctx: ExecutionContext
 ): void {
   const method = request.method;
-  const isMcpPath =
-    url.pathname === '/mcp' || url.pathname.startsWith('/mcp/') || url.hostname.startsWith('mcp.');
+  const hasMcpHeader =
+    request.headers.has('MCP-Protocol-Version') || request.headers.has('Mcp-Session-Id');
+  const isMcpRoute =
+    url.pathname === '/mcp' ||
+    url.pathname.startsWith('/mcp/') ||
+    (url.hostname === 'mcp.physproof.thisness.us' &&
+      (url.pathname === '/' || url.pathname === '') &&
+      (method === 'POST' || hasMcpHeader));
+  const isMcpPath = isMcpRoute || hasMcpHeader;
   if (method !== 'GET' && method !== 'HEAD' && !(method === 'POST' && isMcpPath)) return;
   if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') return;
   if (EDGE_UI_ASSET_RE.test(url.pathname)) return;
+  if (isScannerProbePath(url.pathname) || !isAllowedEdgeAgentPath(url.pathname)) return;
 
   const accessMode: EdgeContext['accessMode'] = isMcpPath ? 'mcp' : 'edge-http';
   const edge = extractEdgeContext(request, accessMode);
@@ -361,6 +422,20 @@ function maybeRecordEdgeAgent(
   const dedupeKey = `${sid}|${method}|${targetPath}`;
   const lastSeenAt = edgeAgentRecent.get(dedupeKey) || 0;
   if (now - lastSeenAt < EDGE_AGENT_DEDUPE_MS) return;
+
+  // Per-session burst guard (max 8 edge events per sid per 30 s window) prevents DO SQLite hammering
+  const burst = edgeAgentBurst.get(sid);
+  if (burst && now - burst.winStart < EDGE_AGENT_BURST_WINDOW_MS) {
+    if (burst.count >= EDGE_AGENT_BURST_MAX) return;
+    burst.count += 1;
+  } else {
+    if (edgeAgentBurst.size >= 256) {
+      const oldestSid = edgeAgentBurst.keys().next().value;
+      if (oldestSid) edgeAgentBurst.delete(oldestSid);
+    }
+    edgeAgentBurst.set(sid, { winStart: now, count: 1 });
+  }
+
   if (edgeAgentRecent.size >= 256) {
     const oldestKey = edgeAgentRecent.keys().next().value;
     if (oldestKey) edgeAgentRecent.delete(oldestKey);
@@ -581,7 +656,19 @@ interface MetaSsrShape {
   };
 }
 
-function ssrInjectHeaderMetrics(html: string, metaRaw: unknown, colo: string, proto: string): string {
+const SSR_HEAD_SHA_TOKEN =
+  'id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…<';
+
+const SSR_TOKEN_RE =
+  /href="\/app\.css"|href="\/app\.js"|src="\/app\.js"|id="(?:head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…|toolchain" class="pill pill-muted hide-md">lean4|mathlib-pin" class="pill pill-muted hide-md">mathlib|edge-pill" class="pill pill-muted hide-md">edge|stat-modules">—|stat-pure">—|stat-pure-sub">local \/ transitive ⊤|stat-sorry">—|stat-sorry-sub">open proof debt|stat-axioms">—|stat-axioms-sub">kernel-guarded · !ND|stat-loc">—|stat-decls">—|stat-vendored">—|stat-pillars">—|stat-pillars-sub">max depth · honest scope)<|<!--PPL_BOOT-->/g;
+
+function ssrInjectHeaderMetrics(
+  html: string,
+  metaRaw: unknown,
+  colo: string,
+  proto: string,
+  bootScriptTag?: string
+): string {
   const m = (metaRaw || {}) as MetaSsrShape;
   const s = m.stats || {};
   const sha = m.head_sha ? escapeHtml(m.head_sha.slice(0, 10)) : '…';
@@ -624,30 +711,32 @@ function ssrInjectHeaderMetrics(html: string, metaRaw: unknown, colo: string, pr
         ? `${fmtComma(s.scoped_modules)} scoped · ${s.areas ?? 20} areas`
         : 'max depth · honest scope';
 
-  return html
-    .replace('href="/app.css"', `href="/app.css?v=${ASSET_REV}"`)
-    .replace('href="/app.css"', `href="/app.css?v=${ASSET_REV}"`)
-    .replace('href="/app.js"', `href="/app.js?v=${ASSET_REV}"`)
-    .replace('src="/app.js"', `src="/app.js?v=${ASSET_REV}"`)
-    .replace(
-      'id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…<',
-      `id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">${sha}<`
-    )
-    .replace('id="toolchain" class="pill pill-muted hide-md">lean4<', `id="toolchain" class="pill pill-muted hide-md">${tc}<`)
-    .replace('id="mathlib-pin" class="pill pill-muted hide-md">mathlib<', `id="mathlib-pin" class="pill pill-muted hide-md">${ml}<`)
-    .replace('id="edge-pill" class="pill pill-muted hide-md">edge<', `id="edge-pill" class="pill pill-muted hide-md">${edgeLbl}<`)
-    .replace('id="stat-modules">—<', `id="stat-modules">${mods}<`)
-    .replace('id="stat-pure">—<', `id="stat-pure">${pureStr}<`)
-    .replace('id="stat-pure-sub">local / transitive ⊤<', `id="stat-pure-sub">${pureSub}<`)
-    .replace('id="stat-sorry">—<', `id="stat-sorry">${sorryStr}<`)
-    .replace('id="stat-sorry-sub">open proof debt<', `id="stat-sorry-sub">${sorrySub}<`)
-    .replace('id="stat-axioms">—<', `id="stat-axioms">${axStr}<`)
-    .replace('id="stat-axioms-sub">kernel-guarded · !ND<', `id="stat-axioms-sub">${axSub}<`)
-    .replace('id="stat-loc">—<', `id="stat-loc">${locStr}<`)
-    .replace('id="stat-decls">—<', `id="stat-decls">${declsStr}<`)
-    .replace('id="stat-vendored">—<', `id="stat-vendored">${vendStr}<`)
-    .replace('id="stat-pillars">—<', `id="stat-pillars">${pilStr}<`)
-    .replace('id="stat-pillars-sub">max depth · honest scope<', `id="stat-pillars-sub">${pilSub}<`);
+  const replacements: Record<string, string> = {
+    'href="/app.css"': `href="/app.css?v=${ASSET_REV}"`,
+    'href="/app.js"': `href="/app.js?v=${ASSET_REV}"`,
+    'src="/app.js"': `src="/app.js?v=${ASSET_REV}"`,
+    [SSR_HEAD_SHA_TOKEN]: `id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">${sha}<`,
+    'id="toolchain" class="pill pill-muted hide-md">lean4<': `id="toolchain" class="pill pill-muted hide-md">${tc}<`,
+    'id="mathlib-pin" class="pill pill-muted hide-md">mathlib<': `id="mathlib-pin" class="pill pill-muted hide-md">${ml}<`,
+    'id="edge-pill" class="pill pill-muted hide-md">edge<': `id="edge-pill" class="pill pill-muted hide-md">${edgeLbl}<`,
+    'id="stat-modules">—<': `id="stat-modules">${mods}<`,
+    'id="stat-pure">—<': `id="stat-pure">${pureStr}<`,
+    'id="stat-pure-sub">local / transitive ⊤<': `id="stat-pure-sub">${pureSub}<`,
+    'id="stat-sorry">—<': `id="stat-sorry">${sorryStr}<`,
+    'id="stat-sorry-sub">open proof debt<': `id="stat-sorry-sub">${sorrySub}<`,
+    'id="stat-axioms">—<': `id="stat-axioms">${axStr}<`,
+    'id="stat-axioms-sub">kernel-guarded · !ND<': `id="stat-axioms-sub">${axSub}<`,
+    'id="stat-loc">—<': `id="stat-loc">${locStr}<`,
+    'id="stat-decls">—<': `id="stat-decls">${declsStr}<`,
+    'id="stat-vendored">—<': `id="stat-vendored">${vendStr}<`,
+    'id="stat-pillars">—<': `id="stat-pillars">${pilStr}<`,
+    'id="stat-pillars-sub">max depth · honest scope<': `id="stat-pillars-sub">${pilSub}<`,
+  };
+  if (bootScriptTag !== undefined) {
+    replacements['<!--PPL_BOOT-->'] = bootScriptTag;
+  }
+
+  return html.replace(SSR_TOKEN_RE, (match) => replacements[match] ?? match);
 }
 
 async function handleRootHtml(
@@ -707,10 +796,12 @@ async function handleRootHtml(
         })
       );
 
-      // Zero-CLS SSR: inject real header/HUD values before byte 1 reaches the browser!
-      const ssrHtml = ssrInjectHeaderMetrics(htmlText, metaPack.meta, colo, httpProtocol);
-      const injected = ssrHtml.replace(
-        '<!--PPL_BOOT-->',
+      // Single-pass Zero-CLS SSR: inject real header/HUD values + boot JSON before byte 1 reaches the browser!
+      const injected = ssrInjectHeaderMetrics(
+        htmlText,
+        metaPack.meta,
+        colo,
+        httpProtocol,
         `<script id="ppl-boot" type="application/json">${bootPayload}</script>`
       );
 
@@ -1523,21 +1614,31 @@ async function handleSocWasm(
 ): Promise<Response> {
   const url = new URL(request.url);
   const bypassCache = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+  const revParam = (url.searchParams.get('v') || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 32);
+  const isCurrentRev = revParam === ASSET_REV;
+  const cacheControl = bypassCache
+    ? 'no-store'
+    : isCurrentRev
+      ? 'public, max-age=86400, stale-while-revalidate=604800'
+      : 'public, max-age=300, stale-while-revalidate=86400';
+  const cacheUrl = isCurrentRev
+    ? `${url.origin}/soc.wasm?v=${ASSET_REV}`
+    : `${url.origin}/soc.wasm`;
+
   return withEdgeCache(
-    `${url.origin}/soc.wasm`,
+    cacheUrl,
     request,
     ctx,
     async () => {
       try {
         const obj = await env.CORPUS_R2.get('soc/soc.wasm');
         if (obj) {
-          return new Response(obj.body, {
+          const bytes = await obj.arrayBuffer();
+          return new Response(bytes, {
             status: 200,
             headers: {
               'Content-Type': 'application/wasm',
-              'Cache-Control': bypassCache
-                ? 'no-store'
-                : 'public, max-age=300, stale-while-revalidate=86400',
+              'Cache-Control': cacheControl,
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
@@ -1547,9 +1648,21 @@ async function handleSocWasm(
         }
       } catch (_) {}
       const assetRes = await env.ASSETS.fetch(new Request(new URL('/soc.wasm', request.url)));
+      if (assetRes.status === 200) {
+        const bytes = await assetRes.arrayBuffer();
+        const headers = new Headers(assetRes.headers);
+        for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+          if (!headers.has(k)) headers.set(k, v);
+        }
+        for (const [k, v] of Object.entries(READONLY_AGENT_HEADERS)) headers.set(k, v);
+        headers.set('Content-Type', 'application/wasm');
+        headers.set('Cache-Control', cacheControl);
+        headers.set('X-Corpus-Source', 'assets');
+        return new Response(bytes, { status: 200, headers });
+      }
       return withReadonlyAgentHeaders(assetRes, {
         'Content-Type': 'application/wasm',
-        'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+        'Cache-Control': cacheControl,
         'X-Corpus-Source': 'assets',
       });
     },
@@ -2085,37 +2198,25 @@ async function handleSyncUpload(
   if (target === 'soc/soc.wasm') {
     const buf = await request.arrayBuffer();
     const u8 = new Uint8Array(buf);
-    if (
-      u8.byteLength < 64 ||
-      u8.byteLength > 512 * 1024 ||
-      u8[0] !== 0x00 ||
-      u8[1] !== 0x61 ||
-      u8[2] !== 0x73 ||
-      u8[3] !== 0x6d
-    ) {
-      return jsonResponse({ error: 'invalid_soc_wasm' }, 400);
+    const wasmErr = validateWasmMagicWasm(u8);
+    if (u8.byteLength < 64 || u8.byteLength > 512 * 1024 || wasmErr !== 0) {
+      return jsonResponse({ error: 'invalid_soc_wasm', code: wasmErr }, 400);
     }
     const crc = crc32HexWasm(u8);
     await env.CORPUS_R2.put('soc/soc.wasm', buf, {
       httpMetadata: { contentType: 'application/wasm' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/soc.wasm']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/soc.wasm', `/soc.wasm?v=${ASSET_REV}`]));
     return jsonResponse({ ok: true, file: 'soc/soc.wasm', bytes: buf.byteLength, crc32: crc });
   }
 
   if (target === 'soc/soc-die.bin') {
     const buf = await request.arrayBuffer();
     const u8 = new Uint8Array(buf);
-    if (
-      u8.byteLength < 24 ||
-      u8.byteLength > 16 * 1024 * 1024 ||
-      u8[0] !== 0x50 ||
-      u8[1] !== 0x50 ||
-      u8[2] !== 0x4c ||
-      u8[3] !== 0x53
-    ) {
-      return jsonResponse({ error: 'invalid_ppls_binary' }, 400);
+    const pplsErr = validatePplsWasm(u8);
+    if (u8.byteLength > 16 * 1024 * 1024 || pplsErr !== 0) {
+      return jsonResponse({ error: 'invalid_ppls_binary', code: pplsErr }, 400);
     }
     const crc = crc32HexWasm(u8);
     await env.CORPUS_R2.put('soc/soc-die.bin', buf, {
@@ -2239,163 +2340,187 @@ async function handleSyncUpload(
   return jsonResponse({ error: 'invalid_file_param' }, 400);
 }
 
+async function dispatchFetch(
+  request: Request,
+  url: URL,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const { pathname } = url;
+
+  // Agent Discovery endpoints (/.well-known/*, /openapi.json, /sitemap.xml) on both primary & MCP hosts
+  const discoveryRes = await handleDiscoveryRoute(pathname, request, env);
+  if (discoveryRes) return discoveryRes;
+
+  // Strictly Read-Only Stateless Streamable HTTP Remote MCP Server (/mcp & https://mcp.physproof.thisness.us/)
+  if (
+    pathname === '/mcp' ||
+    pathname === '/mcp/' ||
+    (url.hostname === 'mcp.physproof.thisness.us' && (pathname === '/' || pathname === ''))
+  ) {
+    return handleMcpRequest(request, env);
+  }
+
+  // Open read-only CORS preflight for public GET/HEAD data & discovery endpoints
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: { ...READONLY_CORS_HEADERS, 'Access-Control-Max-Age': '86400' },
+    });
+  }
+
+  if (pathname === '/meta.json') {
+    return handleMetaManifest(request, env, ctx);
+  }
+
+  if (pathname === '/physproof.bin') {
+    return handleBinaryCorpus(request, env, ctx);
+  }
+
+  if (pathname === '/graph.bin') {
+    return handleGraphBinary(request, env, ctx);
+  }
+
+  if (pathname === '/tags.json') {
+    return handleTagsManifest(request, env, ctx);
+  }
+
+  if (pathname === '/env-manifest.json') {
+    return handleEnvManifest(request, env, ctx);
+  }
+
+  if (pathname === '/chronicle.json') {
+    return handleChronicleManifest(request, env, ctx);
+  }
+
+  if (pathname === '/history.json') {
+    return handleHistoryManifest(request, env, ctx);
+  }
+
+  if (pathname === '/proofs.json') {
+    return handleProofsManifest(request, env, ctx);
+  }
+
+  if (pathname === '/lean-os.json') {
+    return handleLeanOsManifest(request, env, ctx);
+  }
+
+  if (pathname === '/soc.json') {
+    return handleSocManifest(request, env, ctx);
+  }
+
+  if (pathname === '/soc.wasm') {
+    return handleSocWasm(request, env, ctx);
+  }
+
+  if (pathname === '/soc-die.bin') {
+    return handleSocDieBinary(request, env, ctx);
+  }
+
+  const proofMatch = pathname.match(/^\/proof-([a-zA-Z0-9_-]{1,64})\.ndjson\.gz$/);
+  if (proofMatch) {
+    return handleProofBlob(proofMatch[1], request, env, ctx);
+  }
+
+  const dossierMatch = pathname.match(/^\/dossier-([a-zA-Z0-9_-]{1,64})\.json$/);
+  if (dossierMatch) {
+    return handleDossierShard(dossierMatch[1], request, env, ctx);
+  }
+
+  if (pathname === '/favicon.ico') {
+    return env.ASSETS.fetch(new Request(new URL('/favicon.svg', request.url)));
+  }
+
+  // Pure Single-URL Root Multiplexer: everything lives on `/`
+  if (pathname === '/' || pathname === '/index.html') {
+    if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
+      return handleRootWebSocket(request, env);
+    }
+    if (request.method === 'POST') {
+      if (request.headers.has('X-GitHub-Event')) {
+        return handleGitHubWebhook(request, env, ctx);
+      }
+      const op = request.headers.get('X-PhysProof-Op');
+      if (op === 'ingest') {
+        return handleLiveIngest(request, env, ctx);
+      }
+      if (op === 'telemetry-backfill') {
+        return handleTelemetryBackfill(request, env);
+      }
+      if (op === 'archive-flush') {
+        return handleArchiveFlush(request, env);
+      }
+      return handleTelemetryIngest(request, env, ctx);
+    }
+    if (request.method === 'PUT') {
+      return handleSyncUpload(request, env, ctx);
+    }
+    if (url.searchParams.has('log')) {
+      return handleLogQuery(request, env, ctx);
+    }
+    const rootFmt = negotiateRootFormat(request, url);
+    if (rootFmt === 'markdown' || rootFmt === 'json') {
+      const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+      const cachePath = rootFmt === 'markdown' ? ROOT_MD_CACHE_PATH : ROOT_JSON_CACHE_PATH;
+      return withEdgeCache(
+        `${url.origin}${cachePath}`,
+        request,
+        ctx,
+        () => handleRootAgentNegotiation(rootFmt, request, env),
+        bypass
+      );
+    }
+    return handleRootHtml(request, env, ctx);
+  }
+
+  // Never redirect vulnerability scanner probe paths to `/` — reject fast with 404 before touching ASSETS
+  if (isScannerProbePath(pathname)) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+        ...SECURITY_HEADERS,
+      },
+    });
+  }
+
+  // Serve static assets (/app.css, /app.js, /telemetry.js, /*.wasm, /fonts/*, /llms.txt, /robots.txt)
+  const assetRes = await env.ASSETS.fetch(request);
+  if (assetRes.status !== 404) {
+    if (pathname === '/llms.txt' || pathname === '/robots.txt') {
+      return withReadonlyAgentHeaders(assetRes);
+    }
+    return assetRes;
+  }
+
+  // Never redirect missing static assets (.woff2, .wasm, .js, .css, .json, /fonts/*) into a 7-RPC HTML render!
+  if (STATIC_EXT_RE.test(pathname) || pathname.startsWith('/fonts/') || pathname.startsWith('/data/')) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=60',
+        ...SECURITY_HEADERS,
+      },
+    });
+  }
+
+  // Clean redirect for any legacy subpaths back into the single root app
+  if (pathname === '/live') return Response.redirect(new URL('/#live', request.url), 302);
+  if (pathname === '/analytics') return Response.redirect(new URL('/#telemetry', request.url), 302);
+  return Response.redirect(new URL('/', request.url), 302);
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    const { pathname } = url;
-
-    // Zero-latency passive edge telemetry for non-JS AI agents, MCP clients & external API readers
-    maybeRecordEdgeAgent(request, url, env, ctx);
-
-    // Agent Discovery endpoints (/.well-known/*, /openapi.json, /sitemap.xml) on both primary & MCP hosts
-    const discoveryRes = await handleDiscoveryRoute(pathname, request, env);
-    if (discoveryRes) return discoveryRes;
-
-    // Strictly Read-Only Stateless Streamable HTTP Remote MCP Server (/mcp & https://mcp.physproof.thisness.us/)
-    if (
-      pathname === '/mcp' ||
-      pathname === '/mcp/' ||
-      (url.hostname === 'mcp.physproof.thisness.us' && (pathname === '/' || pathname === ''))
-    ) {
-      return handleMcpRequest(request, env);
+    const res = await dispatchFetch(request, url, env, ctx);
+    // Zero-latency passive edge telemetry for non-JS AI agents, MCP clients & external API readers.
+    // Strictly gated post-routing on valid 2xx/304 responses + allowlisted routes + non-scanner paths.
+    if (res.status >= 200 && (res.status < 300 || res.status === 304)) {
+      maybeRecordEdgeAgent(request, url, env, ctx);
     }
-
-    // Open read-only CORS preflight for public GET/HEAD data & discovery endpoints
-    if (request.method === 'OPTIONS') {
-      return new Response(null, {
-        status: 204,
-        headers: { ...READONLY_CORS_HEADERS, 'Access-Control-Max-Age': '86400' },
-      });
-    }
-
-    if (pathname === '/meta.json') {
-      return handleMetaManifest(request, env, ctx);
-    }
-
-    if (pathname === '/physproof.bin') {
-      return handleBinaryCorpus(request, env, ctx);
-    }
-
-    if (pathname === '/graph.bin') {
-      return handleGraphBinary(request, env, ctx);
-    }
-
-    if (pathname === '/tags.json') {
-      return handleTagsManifest(request, env, ctx);
-    }
-
-    if (pathname === '/env-manifest.json') {
-      return handleEnvManifest(request, env, ctx);
-    }
-
-    if (pathname === '/chronicle.json') {
-      return handleChronicleManifest(request, env, ctx);
-    }
-
-    if (pathname === '/history.json') {
-      return handleHistoryManifest(request, env, ctx);
-    }
-
-    if (pathname === '/proofs.json') {
-      return handleProofsManifest(request, env, ctx);
-    }
-
-    if (pathname === '/lean-os.json') {
-      return handleLeanOsManifest(request, env, ctx);
-    }
-
-    if (pathname === '/soc.json') {
-      return handleSocManifest(request, env, ctx);
-    }
-
-    if (pathname === '/soc.wasm') {
-      return handleSocWasm(request, env, ctx);
-    }
-
-    if (pathname === '/soc-die.bin') {
-      return handleSocDieBinary(request, env, ctx);
-    }
-
-    const proofMatch = pathname.match(/^\/proof-([a-zA-Z0-9_-]{1,64})\.ndjson\.gz$/);
-    if (proofMatch) {
-      return handleProofBlob(proofMatch[1], request, env, ctx);
-    }
-
-    const dossierMatch = pathname.match(/^\/dossier-([a-zA-Z0-9_-]{1,64})\.json$/);
-    if (dossierMatch) {
-      return handleDossierShard(dossierMatch[1], request, env, ctx);
-    }
-
-    if (pathname === '/favicon.ico') {
-      return env.ASSETS.fetch(new Request(new URL('/favicon.svg', request.url)));
-    }
-
-    // Pure Single-URL Root Multiplexer: everything lives on `/`
-    if (pathname === '/' || pathname === '/index.html') {
-      if (request.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
-        return handleRootWebSocket(request, env);
-      }
-      if (request.method === 'POST') {
-        if (request.headers.has('X-GitHub-Event')) {
-          return handleGitHubWebhook(request, env, ctx);
-        }
-        const op = request.headers.get('X-PhysProof-Op');
-        if (op === 'ingest') {
-          return handleLiveIngest(request, env, ctx);
-        }
-        if (op === 'telemetry-backfill') {
-          return handleTelemetryBackfill(request, env);
-        }
-        if (op === 'archive-flush') {
-          return handleArchiveFlush(request, env);
-        }
-        return handleTelemetryIngest(request, env, ctx);
-      }
-      if (request.method === 'PUT') {
-        return handleSyncUpload(request, env, ctx);
-      }
-      if (url.searchParams.has('log')) {
-        return handleLogQuery(request, env, ctx);
-      }
-      const rootFmt = negotiateRootFormat(request, url);
-      if (rootFmt === 'markdown' || rootFmt === 'json') {
-        const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
-        const cachePath = rootFmt === 'markdown' ? ROOT_MD_CACHE_PATH : ROOT_JSON_CACHE_PATH;
-        return withEdgeCache(
-          `${url.origin}${cachePath}`,
-          request,
-          ctx,
-          () => handleRootAgentNegotiation(rootFmt, request, env),
-          bypass
-        );
-      }
-      return handleRootHtml(request, env, ctx);
-    }
-
-    // Serve static assets (/app.css, /app.js, /telemetry.js, /*.wasm, /fonts/*, /llms.txt, /robots.txt)
-    const assetRes = await env.ASSETS.fetch(request);
-    if (assetRes.status !== 404) {
-      if (pathname === '/llms.txt' || pathname === '/robots.txt') {
-        return withReadonlyAgentHeaders(assetRes);
-      }
-      return assetRes;
-    }
-
-    // Never redirect missing static assets (.woff2, .wasm, .js, .css, .json, /fonts/*) into a 7-RPC HTML render!
-    if (STATIC_EXT_RE.test(pathname) || pathname.startsWith('/fonts/') || pathname.startsWith('/data/')) {
-      return new Response('Not Found', {
-        status: 404,
-        headers: {
-          'Content-Type': 'text/plain; charset=utf-8',
-          'Cache-Control': 'public, max-age=60',
-          ...SECURITY_HEADERS,
-        },
-      });
-    }
-
-    // Clean redirect for any legacy subpaths back into the single root app
-    if (pathname === '/live') return Response.redirect(new URL('/#live', request.url), 302);
-    if (pathname === '/analytics') return Response.redirect(new URL('/#telemetry', request.url), 302);
-    return Response.redirect(new URL('/', request.url), 302);
+    return res;
   },
 } satisfies ExportedHandler<Env>;

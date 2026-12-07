@@ -4,7 +4,71 @@
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const E_ROWS_TOP_DOWN = ['E3', 'E2', 'E1', 'E0'];
+const E_IDX = { E0: 0, E1: 1, E2: 2, E3: 3 };
 const B_COLS_LEFT_RIGHT = ['B0', 'B1', 'B2a', 'B2b', 'B3'];
+const B_IDX = { B0: 0, B1: 1, B2a: 2, B2b: 3, B3: 4 };
+
+const ASSET_V = (() => {
+  try {
+    return new URL(import.meta.url).searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+})();
+const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
+let journalWasmPromise = null;
+let cachedJournalWasm = null;
+
+function decodeB64Bytes(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function getSyncJournalWasm(providedWasm = null) {
+  const cand = providedWasm || cachedJournalWasm || globalThis.__pplWasm || null;
+  if (cand && cand.exports && cand.memory) return cand;
+  return null;
+}
+
+async function ensureJournalWasm(providedWasm = null) {
+  const existing = getSyncJournalWasm(providedWasm);
+  if (existing) {
+    cachedJournalWasm = existing;
+    return existing;
+  }
+  if (journalWasmPromise) return journalWasmPromise;
+  if (typeof WebAssembly === 'undefined' || typeof fetch !== 'function') return null;
+
+  journalWasmPromise = (async () => {
+    try {
+      let bytes = null;
+      if (typeof document !== 'undefined') {
+        const bootEl = document.getElementById('ppl-boot');
+        if (bootEl && bootEl.textContent) {
+          const baked = JSON.parse(bootEl.textContent);
+          if (baked && typeof baked.wasmB64 === 'string' && baked.wasmB64.length > 0) {
+            bytes = decodeB64Bytes(baked.wasmB64);
+          }
+        }
+      }
+      if (!bytes) {
+        const resp = await fetch(assetUrl('/physproof.wasm'));
+        if (!resp.ok) return null;
+        bytes = new Uint8Array(await resp.arrayBuffer());
+      }
+      const memory = new WebAssembly.Memory({ initial: 32, maximum: 32 });
+      const { instance } = await WebAssembly.instantiate(bytes, { env: { memory } });
+      cachedJournalWasm = { exports: instance.exports, memory };
+      return cachedJournalWasm;
+    } catch {
+      return null;
+    }
+  })();
+  return journalWasmPromise;
+}
 
 const E_LABELS = {
   E3: 'E3 · KERNEL',
@@ -92,8 +156,9 @@ function migrationToneClass(mig) {
 /**
  * Compute live deterministic 4x5 (E0..E3) x (B0..B3) matrix coordinates across all corpus modules,
  * merging compiled chronicle.eb_matrix with live /soc.json B3 edges and loaded rows.
+ * Offloads 4x5 matrix + row/col tally to bare-metal Rust `physproof.wasm::tally_eb_matrix` when available.
  */
-export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = []) {
+export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = [], wasmRef = null) {
   const baseEb = chronicleDoc?.eb_matrix || {};
   const b3SocSet = new Set();
   for (const edge of socDoc?.theorem_to_silicon_chain || []) {
@@ -116,9 +181,13 @@ export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = []) {
     modCoords.set(m, { e: prev ? prev.e : 'E0', b: 'B3' });
   }
 
-  const allPaths = Array.isArray(rows) && rows.length
-    ? rows.map((r) => r?.path).filter(Boolean)
-    : [];
+  const allPaths = [];
+  if (rows && typeof rows.length === 'number') {
+    for (let i = 0; i < rows.length; i++) {
+      const p = rows[i]?.path;
+      if (p) allPaths.push(p);
+    }
+  }
 
   const counts = {};
   const cellMods = {};
@@ -130,30 +199,84 @@ export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = []) {
     }
   }
 
+  let e3Total = 0;
+  let b3Total = 0;
+  let rowTotals = { E0: 0, E1: 0, E2: 0, E3: 0 };
+  let colTotals = { B0: 0, B1: 0, B2a: 0, B2b: 0, B3: 0 };
+  const w = getSyncJournalWasm(wasmRef);
+
   if (allPaths.length > 0) {
-    for (const p of allPaths) {
-      const c = modCoords.get(p) || { e: 'E0', b: 'B0' };
-      counts[c.e][c.b] += 1;
-      cellMods[`${c.e}:${c.b}`].push(p);
+    const useWasm = Boolean(
+      w &&
+      typeof w.exports.tally_eb_matrix === 'function' &&
+      typeof w.exports.eb_counts_ptr === 'function' &&
+      typeof w.exports.scratch_ptr === 'function' &&
+      typeof w.exports.scratch_b_ptr === 'function' &&
+      allPaths.length <= 16384
+    );
+    if (useWasm) {
+      const empPtr = w.exports.scratch_ptr();
+      const brPtr = w.exports.scratch_b_ptr();
+      const empU8 = new Uint8Array(w.memory.buffer, empPtr, allPaths.length);
+      const brU8 = new Uint8Array(w.memory.buffer, brPtr, allPaths.length);
+      for (let i = 0; i < allPaths.length; i++) {
+        const p = allPaths[i];
+        const c = modCoords.get(p) || { e: 'E0', b: 'B0' };
+        empU8[i] = E_IDX[c.e] ?? 0;
+        brU8[i] = B_IDX[c.b] ?? 0;
+        cellMods[`${c.e}:${c.b}`].push(p);
+      }
+      w.exports.tally_eb_matrix(empPtr, brPtr, allPaths.length);
+      const out = new Uint32Array(w.memory.buffer, w.exports.eb_counts_ptr(), 32);
+      const eAsc = ['E0', 'E1', 'E2', 'E3'];
+      for (let ei = 0; ei < 4; ei++) {
+        const e = eAsc[ei];
+        rowTotals[e] = out[20 + ei];
+        for (let bi = 0; bi < 5; bi++) {
+          const b = B_COLS_LEFT_RIGHT[bi];
+          counts[e][b] = out[ei * 5 + bi];
+        }
+      }
+      for (let bi = 0; bi < 5; bi++) colTotals[B_COLS_LEFT_RIGHT[bi]] = out[24 + bi];
+      e3Total = out[30];
+      b3Total = out[31];
+    } else {
+      for (const p of allPaths) {
+        const c = modCoords.get(p) || { e: 'E0', b: 'B0' };
+        counts[c.e][c.b] += 1;
+        cellMods[`${c.e}:${c.b}`].push(p);
+      }
+      for (const e of E_ROWS_TOP_DOWN) {
+        rowTotals[e] = B_COLS_LEFT_RIGHT.reduce((acc, b) => acc + counts[e][b], 0);
+      }
+      for (const b of B_COLS_LEFT_RIGHT) {
+        colTotals[b] = E_ROWS_TOP_DOWN.reduce((acc, e) => acc + counts[e][b], 0);
+      }
+      e3Total = rowTotals.E3;
+      b3Total = colTotals.B3;
     }
   } else {
-    // Fallback when rows have not yet hydrated
+    // Fallback when rows have not yet hydrated (e.g. cold SSR / standalone Node test)
     const srcCounts = baseEb.counts || {};
     for (const e of E_ROWS_TOP_DOWN) {
       for (const b of B_COLS_LEFT_RIGHT) {
         counts[e][b] = Number(srcCounts?.[e]?.[b] || 0);
         cellMods[`${e}:${b}`] = Array.isArray(baseCells[`${e}:${b}`]) ? baseCells[`${e}:${b}`].slice() : [];
       }
+      rowTotals[e] = B_COLS_LEFT_RIGHT.reduce((acc, b) => acc + counts[e][b], 0);
     }
+    for (const b of B_COLS_LEFT_RIGHT) {
+      colTotals[b] = E_ROWS_TOP_DOWN.reduce((acc, e) => acc + counts[e][b], 0);
+    }
+    e3Total = rowTotals.E3;
+    b3Total = colTotals.B3;
   }
 
   for (const k of Object.keys(cellMods)) cellMods[k].sort();
   const dualMods = cellMods['E3:B3'] || [];
   const totalModules = allPaths.length || Number(baseEb.total_modules || 0);
-  const e3Total = B_COLS_LEFT_RIGHT.reduce((acc, b) => acc + counts.E3[b], 0);
-  const b3Total = E_ROWS_TOP_DOWN.reduce((acc, e) => acc + counts[e].B3, 0);
 
-  return { counts, cellMods, dualMods, totalModules, e3Total, b3Total };
+  return { counts, rowTotals, colTotals, cellMods, dualMods, totalModules, e3Total, b3Total };
 }
 
 /**
@@ -161,13 +284,22 @@ export function computeLiveEbMatrix(chronicleDoc, socDoc, rows = []) {
  * Physical & Empirical Grounding Climb) with interactive hover crosshairs.
  * Reusable in both `#journal` and `#telemetry`.
  */
-export function renderHistoryCurves(containerEl, historyDoc, { compact = false } = {}) {
+export function renderHistoryCurves(containerEl, historyDoc, { compact = false, wasm = null } = {}) {
   if (!containerEl) return;
   const points = Array.isArray(historyDoc?.points) ? historyDoc.points : [];
   if (!points.length) {
     containerEl.replaceChildren(domEl('div', 'j-empty', 'No epistemic history snapshots published yet.'));
     return;
   }
+
+  const w = getSyncJournalWasm(wasm);
+  const hasCurveWasm = Boolean(
+    w &&
+    typeof w.exports.normalize_curve_points === 'function' &&
+    typeof w.exports.scratch_ptr === 'function' &&
+    typeof w.exports.scratch_out_ptr === 'function' &&
+    points.length <= 2048
+  );
 
   const grid = domEl('div', compact ? 'jh-grid jh-grid-compact' : 'jh-grid');
 
@@ -192,22 +324,6 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false }
     const plotH = H - padT - padB;
     const n = points.length;
     const xFor = (idx) => (n <= 1 ? padL + plotW * 0.5 : padL + (plotW * idx) / (n - 1));
-
-    // Per-series max normalization so 1->0 and 91->79 are both cleanly readable on one chart
-    const maxByKey = new Map();
-    for (const s of series) {
-      let mx = 0;
-      for (const pt of points) {
-        const v = pt.metrics?.[s.key];
-        if (typeof v === 'number' && v > mx) mx = v;
-      }
-      maxByKey.set(s.key, Math.max(1, mx));
-    }
-    const yFor = (val, key) => {
-      const mx = maxByKey.get(key) || 1;
-      const frac = Math.max(0, Math.min(1, val / mx));
-      return padT + plotH * (1 - frac);
-    };
 
     const svg = svgEl('svg', {
       class: 'jh-svg',
@@ -234,18 +350,47 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false }
       svg.appendChild(xt);
     }
 
-    // Series polylines & dots
+    // Series polylines & dots (normalized in Rust Wasm `normalize_curve_points` when loaded)
     const dotsByIndex = Array.from({ length: n }, () => []);
+    const valsPtr = hasCurveWasm ? w.exports.scratch_ptr() : 0;
+    const outPtr = hasCurveWasm ? w.exports.scratch_out_ptr() : 0;
+    const valsF32 = hasCurveWasm ? new Float32Array(w.memory.buffer, valsPtr, n) : null;
+    const outF32 = hasCurveWasm ? new Float32Array(w.memory.buffer, outPtr, n * 2) : null;
+
     for (const s of series) {
       const segs = [];
       let curSeg = [];
-      for (let i = 0; i < n; i++) {
-        const v = points[i].metrics?.[s.key];
-        if (typeof v === 'number') {
-          curSeg.push([xFor(i), yFor(v, s.key), i, v]);
-        } else if (curSeg.length) {
-          segs.push(curSeg);
-          curSeg = [];
+      if (hasCurveWasm) {
+        for (let i = 0; i < n; i++) {
+          const v = points[i].metrics?.[s.key];
+          valsF32[i] = typeof v === 'number' && Number.isFinite(v) ? v : -1.0;
+        }
+        w.exports.normalize_curve_points(valsPtr, n, plotW, plotH, padL, padT, outPtr);
+        for (let i = 0; i < n; i++) {
+          const px = outF32[i * 2];
+          const py = outF32[i * 2 + 1];
+          if (py >= 0) {
+            curSeg.push([px, py, i]);
+          } else if (curSeg.length) {
+            segs.push(curSeg);
+            curSeg = [];
+          }
+        }
+      } else {
+        let mx = 1;
+        for (const pt of points) {
+          const v = pt.metrics?.[s.key];
+          if (typeof v === 'number' && v > mx) mx = v;
+        }
+        for (let i = 0; i < n; i++) {
+          const v = points[i].metrics?.[s.key];
+          if (typeof v === 'number') {
+            const frac = Math.max(0, Math.min(1, v / mx));
+            curSeg.push([xFor(i), padT + plotH * (1 - frac), i]);
+          } else if (curSeg.length) {
+            segs.push(curSeg);
+            curSeg = [];
+          }
         }
       }
       if (curSeg.length) segs.push(curSeg);
@@ -370,6 +515,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false }
 export async function mountJournalView(rootEl, opts = {}) {
   const {
     rows = [],
+    wasm = null,
     chroniclePromise = null,
     historyPromise = null,
     socDocPromise = null,
@@ -398,10 +544,11 @@ export async function mountJournalView(rootEl, opts = {}) {
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
 
-  const [chronicleDoc, historyDoc, socDoc] = await Promise.all([
+  const [chronicleDoc, historyDoc, socDoc, journalWasm] = await Promise.all([
     chroniclePromise || fetchJson('/chronicle.json', '/data/chronicle.json'),
     historyPromise || fetchJson('/history.json', '/data/history.json'),
     socDocPromise || fetchJson('/soc.json', '/data/soc.json'),
+    ensureJournalWasm(wasm),
   ]);
 
   if (!chronicleDoc || !Array.isArray(chronicleDoc.milestones)) {
@@ -416,7 +563,7 @@ export async function mountJournalView(rootEl, opts = {}) {
   const threads = chronicleDoc.vertical_threads || [];
   let activeMilestoneId = milestones[0]?.id || '';
   let selectedCellKey = 'E3:B3';
-  let ebData = computeLiveEbMatrix(chronicleDoc, socDoc, rows);
+  let ebData = computeLiveEbMatrix(chronicleDoc, socDoc, rows, journalWasm);
 
   const headM = chronicleDoc.head?.metrics || milestones[0]?.metrics || {};
   if (statusEl) {
@@ -584,7 +731,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       rl.textContent = E_LABELS[e];
       svg.appendChild(rl);
 
-      const rowTot = B_COLS_LEFT_RIGHT.reduce((acc, b) => acc + (ebData.counts?.[e]?.[b] || 0), 0);
+      const rowTot = ebData.rowTotals?.[e] ?? B_COLS_LEFT_RIGHT.reduce((acc, b) => acc + (ebData.counts?.[e]?.[b] || 0), 0);
       const rt = svgEl('text', {
         x: W - padR + 10,
         y: (yMid + 3).toFixed(1),
@@ -608,7 +755,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       cl.textContent = B_LABELS[b];
       svg.appendChild(cl);
 
-      const colTot = E_ROWS_TOP_DOWN.reduce((acc, e) => acc + (ebData.counts?.[e]?.[b] || 0), 0);
+      const colTot = ebData.colTotals?.[b] ?? E_ROWS_TOP_DOWN.reduce((acc, e) => acc + (ebData.counts?.[e]?.[b] || 0), 0);
       const ct = svgEl('text', {
         x: xMid.toFixed(1),
         y: (H - 7).toFixed(1),
@@ -698,32 +845,77 @@ export async function mountJournalView(rootEl, opts = {}) {
       migCallout.textContent = `${ms.short_label}: structural / trust-surface milestone (0 E×B cell coordinate migrations; select Phase 4, Phase 3, Phase 1.5, or Metadata v2 to inspect migration vectors).`;
     } else {
       migCallout.textContent = `${ms.short_label} Migration Vectors (${migs.length}): hover any arrow or pill to trace exact (E, B) promotions.`;
-      // Group overlapping (from->to) pairs slightly by index so parallel arrows separate cleanly
+      // Pre-count overlapping (from->to) pairs so Rust Wasm Bezier router fans arrows cleanly around cell labels
+      const pairTotals = new Map();
+      for (const mig of migs) {
+        const pKey = `${mig.from_e}:${mig.from_b}->${mig.to_e}:${mig.to_b}`;
+        pairTotals.set(pKey, (pairTotals.get(pKey) || 0) + 1);
+      }
+      const hasBezierWasm = Boolean(
+        journalWasm &&
+        typeof journalWasm.exports.compute_eb_bezier === 'function' &&
+        typeof journalWasm.exports.scratch_out_ptr === 'function'
+      );
+      const bezOutPtr = hasBezierWasm ? journalWasm.exports.scratch_out_ptr() : 0;
+      const bezOut = hasBezierWasm ? new Float32Array(journalWasm.memory.buffer, bezOutPtr, 6) : null;
+
       const pairCount = new Map();
       for (let i = 0; i < migs.length; i++) {
         const mig = migs[i];
         const pKey = `${mig.from_e}:${mig.from_b}->${mig.to_e}:${mig.to_b}`;
         const slot = pairCount.get(pKey) || 0;
         pairCount.set(pKey, slot + 1);
+        const groupTotal = pairTotals.get(pKey) || 1;
 
         const p0 = cellRect(mig.from_e, mig.from_b);
         const p1 = cellRect(mig.to_e, mig.to_b);
-        const dx = p1.cx - p0.cx;
-        const dy = p1.cy - p0.cy;
-        const len = Math.max(1, Math.hypot(dx, dy));
-        const ux = dx / len;
-        const uy = dy / len;
-        // Pull endpoints slightly inward from cell center + offset parallel arrows
-        const off = (slot - 0.5) * 14;
-        const nx = -uy;
-        const ny = ux;
-        const sx = p0.cx + ux * 18 + nx * (slot ? off : 0);
-        const sy = p0.cy + uy * 12 + ny * (slot ? off : 0);
-        const ex = p1.cx - ux * 20 + nx * (slot ? off : 0);
-        const ey = p1.cy - uy * 14 + ny * (slot ? off : 0);
-        const bend = 20 + slot * 14;
-        const mx = (sx + ex) * 0.5 + nx * bend;
-        const my = (sy + ey) * 0.5 + ny * bend;
+        let sx; let sy; let mx; let my; let ex; let ey;
+        if (hasBezierWasm) {
+          journalWasm.exports.compute_eb_bezier(p0.cx, p0.cy, p1.cx, p1.cy, slot, groupTotal, bezOutPtr);
+          sx = bezOut[0];
+          sy = bezOut[1];
+          mx = bezOut[2];
+          my = bezOut[3];
+          ex = bezOut[4];
+          ey = bezOut[5];
+        } else {
+          // Perimeter-gutter Bezier fallback identical to physproof.wasm::compute_eb_bezier
+          const dx = p1.cx - p0.cx;
+          const dy = p1.cy - p0.cy;
+          const fan = slot - 0.5 * (groupTotal - 1);
+          if (Math.abs(dy) < 4) {
+            const dirX = dx >= 0 ? 1 : -1;
+            sx = p0.cx + dirX * 28 + fan * 6;
+            sy = p0.cy - 20;
+            ex = p1.cx - dirX * 28 + fan * 6;
+            ey = p1.cy - 20;
+            mx = (sx + ex) * 0.5;
+            my = Math.max(21, p0.cy - 34 - slot * 8);
+          } else if (Math.abs(dx) < 4) {
+            const dirY = dy >= 0 ? 1 : -1;
+            const side = p0.cx > 560 ? -1 : 1;
+            sx = p0.cx + side * (37 + fan * 5);
+            sy = p0.cy + dirY * 19;
+            ex = p1.cx + side * (37 + fan * 5);
+            ey = p1.cy - dirY * 19;
+            mx = sx + side * (18 + slot * 9);
+            my = (sy + ey) * 0.5;
+          } else {
+            const len = Math.max(1, Math.hypot(dx, dy));
+            let nx = -dy / len;
+            let ny = dx / len;
+            if (ny > 0) { nx = -nx; ny = -ny; }
+            const dirX = dx >= 0 ? 1 : -1;
+            const dirY = dy >= 0 ? 1 : -1;
+            sx = p0.cx + dirX * 38 + nx * (fan * 8);
+            sy = p0.cy + dirY * 18 + ny * (fan * 8);
+            ex = p1.cx - dirX * 40 + nx * (fan * 8);
+            ey = p1.cy - 16 + ny * (fan * 5);
+            const bend = 28 + slot * 13;
+            mx = (sx + ex) * 0.5 + nx * bend;
+            my = Math.max(21, (sy + ey) * 0.5 + ny * bend);
+          }
+        }
 
         const toneCls = migrationToneClass(mig);
         const mkId =
@@ -1009,7 +1201,7 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   renderEbMatrix();
   renderCellDetail();
-  renderHistoryCurves(historyHostEl, historyDoc, { compact: false });
+  renderHistoryCurves(historyHostEl, historyDoc, { compact: false, wasm: journalWasm });
   renderVerticalThreads();
   renderMilestones();
 
@@ -1023,7 +1215,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       rootEl.querySelector(`#${sectionId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
     refreshSoc(nextSocDoc, nextRows) {
-      ebData = computeLiveEbMatrix(chronicleDoc, nextSocDoc || socDoc, nextRows || rows);
+      ebData = computeLiveEbMatrix(chronicleDoc, nextSocDoc || socDoc, nextRows || rows, journalWasm);
       renderEbMatrix();
       renderCellDetail();
     },

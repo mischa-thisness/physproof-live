@@ -29,6 +29,14 @@ unsafe fn ensure_bytes(end: usize) -> bool {
 }
 
 #[inline(always)]
+unsafe fn rd_u16_le(ptr: *const u8, off: usize) -> u16 {
+    unsafe {
+        let p = ptr.add(off);
+        u16::from_le_bytes([*p, *p.add(1)])
+    }
+}
+
+#[inline(always)]
 unsafe fn rd_u32_le(ptr: *const u8, off: usize) -> u32 {
     unsafe {
         let p = ptr.add(off);
@@ -60,7 +68,11 @@ pub unsafe extern "C" fn validate_ppl2(len: u32) -> u32 {
     unsafe {
         let base = scratch_base() as *const u8;
         let ver_byte = *base.add(3);
-        if *base != b'P' || *base.add(1) != b'P' || *base.add(2) != b'L' || (ver_byte != b'2' && ver_byte != b'3') {
+        if *base != b'P'
+            || *base.add(1) != b'P'
+            || *base.add(2) != b'L'
+            || (ver_byte != b'2' && ver_byte != b'3')
+        {
             return 2;
         }
         let stride = if ver_byte == b'3' { 32usize } else { 24usize };
@@ -89,7 +101,7 @@ pub unsafe extern "C" fn validate_ppl2(len: u32) -> u32 {
         while i < mod_count {
             let r = rec_off + i * stride;
             let off = rd_u32_le(base, r) as usize;
-            let total_len = u16::from_le_bytes([*base.add(r + 22), *base.add(r + 23)]) as usize;
+            let total_len = rd_u16_le(base, r + 22) as usize;
             if off.saturating_add(total_len) > str_len {
                 return 6;
             }
@@ -152,7 +164,10 @@ pub unsafe extern "C" fn validate_pplg(len: u32) -> u32 {
                 Some(v) => v,
                 None => return 8,
             };
-            let ext_end = match ext_off.checked_add(node_ext_bytes).and_then(|v| v.checked_add(edge_ext_bytes)) {
+            let ext_end = match ext_off
+                .checked_add(node_ext_bytes)
+                .and_then(|v| v.checked_add(edge_ext_bytes))
+            {
                 Some(v) => v,
                 None => return 8,
             };
@@ -174,28 +189,100 @@ pub unsafe extern "C" fn validate_pplg(len: u32) -> u32 {
     }
 }
 
-// Compact 16-entry nibble IEEE 802.3 CRC32 LUT (64 bytes in .rodata, 4x faster than bit-by-bit
-// while keeping src/edge.wasm tiny for sub-millisecond Cloudflare Worker AOT cold start).
-const CRC32_NIB: [u32; 16] = [
-    0x0000_0000, 0x1DB7_1064, 0x3B6E_20C8, 0x26D9_30AC,
-    0x76DC_4190, 0x6B6B_51F4, 0x4DB2_6158, 0x5005_713C,
-    0xEDB8_8320, 0xF00F_9344, 0xD6D6_A3E8, 0xCB61_B38C,
-    0x9B64_C2B0, 0x86D3_D2D4, 0xA00A_E278, 0xBDBDF21C,
-];
+/// Validate a PPLS SKY130 die geometry header at `scratch_base()[0..24]` against total byte length `len`.
+/// Returns 0 if valid, else: 1=too small (<24 B), 2=bad PPLS magic, 3=cell table OOB or overflow.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn validate_ppls(len: u32) -> u32 {
+    let n = len as usize;
+    if n < 24 {
+        return 1;
+    }
+    unsafe {
+        let base = scratch_base() as *const u8;
+        if *base != b'P' || *base.add(1) != b'P' || *base.add(2) != b'L' || *base.add(3) != b'S' {
+            return 2;
+        }
+        let cell_count = rd_u32_le(base, 8) as usize;
+        let payload_bytes = match cell_count.checked_mul(28) {
+            Some(v) => v,
+            None => return 3,
+        };
+        let min_bytes = match 24usize.checked_add(payload_bytes) {
+            Some(v) => v,
+            None => return 3,
+        };
+        if n < min_bytes {
+            return 3;
+        }
+        0
+    }
+}
 
-/// Fast half-byte (nibble) LUT IEEE 802.3 CRC32 over `scratch_base()[0..len]`.
+/// Validate WebAssembly binary magic + version 1 (`\0asm\x01\0\0\0`) at `scratch_base()[0..8]`.
+/// Returns 0 if valid, else: 1=too small (<8 B), 2=bad Wasm magic/version.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn validate_wasm_magic(len: u32) -> u32 {
+    if len < 8 {
+        return 1;
+    }
+    unsafe {
+        let base = scratch_base() as *const u8;
+        if *base != 0x00
+            || *base.add(1) != 0x61
+            || *base.add(2) != 0x73
+            || *base.add(3) != 0x6d
+            || *base.add(4) != 0x01
+            || *base.add(5) != 0x00
+            || *base.add(6) != 0x00
+            || *base.add(7) != 0x00
+        {
+            return 2;
+        }
+        0
+    }
+}
+
+// Compile-time 256-entry IEEE 802.3 CRC32 byte LUT (1024 B .rodata, 3-4x faster than nibble LUT on 8 MiB R2 rollups).
+const fn make_crc32_table() -> [u32; 256] {
+    let mut table = [0u32; 256];
+    let mut i = 0usize;
+    while i < 256 {
+        let mut c = i as u32;
+        let mut k = 0;
+        while k < 8 {
+            if (c & 1) != 0 {
+                c = 0xEDB8_8320 ^ (c >> 1);
+            } else {
+                c >>= 1;
+            }
+            k += 1;
+        }
+        table[i] = c;
+        i += 1;
+    }
+    table
+}
+
+static CRC32_LUT: [u32; 256] = make_crc32_table();
+
+/// Fast 4x-unrolled byte-LUT IEEE 802.3 CRC32 over `scratch_base()[0..len]`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn crc32(len: u32, seed: u32) -> u32 {
     unsafe {
         let base = scratch_base() as *const u8;
-        let lut = CRC32_NIB.as_ptr();
+        let lut = CRC32_LUT.as_ptr();
         let mut crc = !seed;
         let mut i = 0usize;
         let n = len as usize;
+        while i + 4 <= n {
+            crc = *lut.add(((crc ^ (*base.add(i) as u32)) & 0xFF) as usize) ^ (crc >> 8);
+            crc = *lut.add(((crc ^ (*base.add(i + 1) as u32)) & 0xFF) as usize) ^ (crc >> 8);
+            crc = *lut.add(((crc ^ (*base.add(i + 2) as u32)) & 0xFF) as usize) ^ (crc >> 8);
+            crc = *lut.add(((crc ^ (*base.add(i + 3) as u32)) & 0xFF) as usize) ^ (crc >> 8);
+            i += 4;
+        }
         while i < n {
-            let b = *base.add(i) as u32;
-            crc = *lut.add(((crc ^ b) & 0x0F) as usize) ^ (crc >> 4);
-            crc = *lut.add(((crc ^ (b >> 4)) & 0x0F) as usize) ^ (crc >> 4);
+            crc = *lut.add(((crc ^ (*base.add(i) as u32)) & 0xFF) as usize) ^ (crc >> 8);
             i += 1;
         }
         !crc
@@ -207,7 +294,6 @@ pub unsafe extern "C" fn crc32(len: u32, seed: u32) -> u32 {
 unsafe fn select_kth(arr: *mut f64, mut lo: usize, mut hi: usize, k: usize) -> f64 {
     unsafe {
         while lo < hi {
-            // Median-of-three pivot
             let mid = lo + ((hi - lo) >> 1);
             let a = *arr.add(lo);
             let b = *arr.add(mid);
@@ -308,12 +394,910 @@ pub unsafe extern "C" fn quantiles_f64(count: u32) -> u32 {
         } else {
             select_kth(arr, k95, clean - 1, k99)
         };
-        *out.add(0) = min_v;                 // min
-        *out.add(1) = p50;                   // p50 (median)
-        *out.add(2) = p95;                   // p95
-        *out.add(3) = p99;                   // p99
-        *out.add(4) = max_v;                 // max
-        *out.add(5) = sum / (clean as f64);  // mean
+        *out.add(0) = min_v;
+        *out.add(1) = p50;
+        *out.add(2) = p95;
+        *out.add(3) = p99;
+        *out.add(4) = max_v;
+        *out.add(5) = sum / (clean as f64);
         clean as u32
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Bare-Metal Deterministic Actor / Agent / Bot / Scanner Classifier (Zero Alloc)
+// ---------------------------------------------------------------------------
+
+const FLAG_WEBGPU: u16 = 1 << 0;
+const FLAG_HAS_WEB_BOT_AUTH: u16 = 1 << 1;
+const FLAG_WEBDRIVER: u16 = 1 << 2;
+const FLAG_WEBMCP: u16 = 1 << 3;
+const FLAG_HINT_WEBDRIVER: u16 = 1 << 4;
+const FLAG_HINT_PLAYWRIGHT: u16 = 1 << 5;
+const FLAG_HINT_PUPPETEER: u16 = 1 << 6;
+const FLAG_HINT_PHANTOM: u16 = 1 << 7;
+const FLAG_HINT_HEADLESS_UA: u16 = 1 << 8;
+const FLAG_HINT_WEBMCP: u16 = 1 << 9;
+
+const ACCESS_EDGE_HTTP: u16 = 2;
+const ACCESS_MCP: u16 = 3;
+
+const CLASS_HUMAN: u64 = 0;
+const CLASS_AGENT: u64 = 1;
+const CLASS_BOT: u64 = 2;
+
+const KIND_NONE: u8 = 0;
+const KIND_AI_AGENT: u8 = 1;
+const KIND_AI_SEARCH: u8 = 2;
+const KIND_AI_TRAINING: u8 = 3;
+const KIND_MCP_CLIENT: u8 = 4;
+const KIND_MARKDOWN_AGENT: u8 = 5;
+const KIND_BROWSER_AGENT: u8 = 6;
+const KIND_API_AGENT: u8 = 7;
+
+const VENDOR_NONE: u8 = 0;
+const VENDOR_ANTHROPIC: u8 = 1;
+const VENDOR_OPENAI: u8 = 2;
+const VENDOR_GOOGLE: u8 = 3;
+const VENDOR_PERPLEXITY: u8 = 4;
+const VENDOR_MISTRAL: u8 = 5;
+const VENDOR_AMAZON: u8 = 6;
+const VENDOR_MOONSHOT: u8 = 7;
+const VENDOR_META: u8 = 8;
+const VENDOR_DUCKDUCKGO: u8 = 9;
+const VENDOR_FIRECRAWL: u8 = 10;
+const VENDOR_MCP: u8 = 11;
+const VENDOR_AGENTIC_BROWSER: u8 = 12;
+const VENDOR_IDE_AGENT: u8 = 13;
+const VENDOR_AI_SEARCH: u8 = 14;
+const VENDOR_APPLE: u8 = 15;
+const VENDOR_COHERE: u8 = 16;
+const VENDOR_XAI: u8 = 17;
+const VENDOR_DEEPSEEK: u8 = 18;
+const VENDOR_BYTEDANCE: u8 = 19;
+const VENDOR_COMMONCRAWL: u8 = 20;
+const VENDOR_DIFFBOT: u8 = 21;
+const VENDOR_WEB_BOT_AUTH: u8 = 22;
+const VENDOR_CLOUDFLARE: u8 = 23;
+const VENDOR_AGENT_HTTP: u8 = 24;
+const VENDOR_CF_VERIFIED: u8 = 25;
+const VENDOR_PROGRAMMATIC: u8 = 26;
+const VENDOR_BROWSER_AGENT: u8 = 27;
+const VENDOR_MICROSOFT: u8 = 28;
+
+// Signal bitmask (packed into bits 32..55 of returned u64)
+const SIG_SCANNER_PROBE: u32 = 1 << 0;
+const SIG_UA_KNOWN_AGENT: u32 = 1 << 1;
+const SIG_RFC9421: u32 = 1 << 2;
+const SIG_MCP: u32 = 1 << 3;
+const SIG_ACCEPT_MD: u32 = 1 << 4;
+const SIG_CF_VERIFIED: u32 = 1 << 5;
+const SIG_DISCOVERY_EP: u32 = 1 << 6;
+const SIG_EDGE_DATA: u32 = 1 << 7;
+const SIG_CAP_WEBMCP: u32 = 1 << 8;
+const SIG_BROWSER_WEBDRIVER: u32 = 1 << 9;
+const SIG_BOT_CLI: u32 = 1 << 10;
+const SIG_BOT_HEADLESS: u32 = 1 << 11;
+const SIG_BOT_PLAYWRIGHT: u32 = 1 << 12;
+const SIG_BOT_PUPPETEER: u32 = 1 << 13;
+const SIG_BOT_LIGHTHOUSE: u32 = 1 << 14;
+const SIG_BOT_GOOGLEBOT: u32 = 1 << 15;
+const SIG_BOT_BINGBOT: u32 = 1 << 16;
+const SIG_BOT_PATTERN: u32 = 1 << 17;
+const SIG_BOT_GPU: u32 = 1 << 18;
+const SIG_BOT_ASN: u32 = 1 << 19;
+
+struct AgentSigRule {
+    pat: &'static [u8],
+    word_bounded: bool,
+    sig_idx: u8,
+    vendor_idx: u8,
+    kind_idx: u8,
+}
+
+// Compile-time rule table (exact 38 KNOWN_AGENT_SIGNATURES in priority order); packed into flat .rodata blob below.
+const AGENT_SIG_RULES_SRC: &[AgentSigRule] = &[
+    // Interactive user-driven AI agents (1..=19)
+    AgentSigRule { pat: b"claude-user", word_bounded: false, sig_idx: 1, vendor_idx: VENDOR_ANTHROPIC, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"claudecode", word_bounded: false, sig_idx: 2, vendor_idx: VENDOR_ANTHROPIC, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"claude-code", word_bounded: false, sig_idx: 2, vendor_idx: VENDOR_ANTHROPIC, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"chatgpt-user", word_bounded: false, sig_idx: 3, vendor_idx: VENDOR_OPENAI, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"openai-operator", word_bounded: false, sig_idx: 4, vendor_idx: VENDOR_OPENAI, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"chatgpt-operator", word_bounded: false, sig_idx: 4, vendor_idx: VENDOR_OPENAI, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"codex", word_bounded: true, sig_idx: 5, vendor_idx: VENDOR_OPENAI, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"antigravity", word_bounded: false, sig_idx: 6, vendor_idx: VENDOR_GOOGLE, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"google-agent", word_bounded: false, sig_idx: 7, vendor_idx: VENDOR_GOOGLE, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"google-notebooklm", word_bounded: false, sig_idx: 8, vendor_idx: VENDOR_GOOGLE, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"google-gemininotebook", word_bounded: false, sig_idx: 8, vendor_idx: VENDOR_GOOGLE, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"gemini-deep-research", word_bounded: false, sig_idx: 9, vendor_idx: VENDOR_GOOGLE, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"google-gemini", word_bounded: false, sig_idx: 9, vendor_idx: VENDOR_GOOGLE, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"perplexity-user", word_bounded: false, sig_idx: 10, vendor_idx: VENDOR_PERPLEXITY, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"mistralai-user", word_bounded: false, sig_idx: 11, vendor_idx: VENDOR_MISTRAL, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"amzn-user", word_bounded: false, sig_idx: 12, vendor_idx: VENDOR_AMAZON, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"kimi-user", word_bounded: false, sig_idx: 13, vendor_idx: VENDOR_MOONSHOT, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"meta-externalfetcher", word_bounded: false, sig_idx: 14, vendor_idx: VENDOR_META, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"duckassistbot", word_bounded: false, sig_idx: 15, vendor_idx: VENDOR_DUCKDUCKGO, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"firecrawlagent", word_bounded: false, sig_idx: 16, vendor_idx: VENDOR_FIRECRAWL, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"firecrawl", word_bounded: false, sig_idx: 16, vendor_idx: VENDOR_FIRECRAWL, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"modelcontextprotocol", word_bounded: false, sig_idx: 17, vendor_idx: VENDOR_MCP, kind_idx: KIND_MCP_CLIENT },
+    AgentSigRule { pat: b"mcp-client", word_bounded: false, sig_idx: 17, vendor_idx: VENDOR_MCP, kind_idx: KIND_MCP_CLIENT },
+    AgentSigRule { pat: b"mcp-remote", word_bounded: false, sig_idx: 17, vendor_idx: VENDOR_MCP, kind_idx: KIND_MCP_CLIENT },
+    AgentSigRule { pat: b"mcp-inspector", word_bounded: false, sig_idx: 17, vendor_idx: VENDOR_MCP, kind_idx: KIND_MCP_CLIENT },
+    AgentSigRule { pat: b"browseruse", word_bounded: false, sig_idx: 18, vendor_idx: VENDOR_AGENTIC_BROWSER, kind_idx: KIND_BROWSER_AGENT },
+    AgentSigRule { pat: b"browser-use", word_bounded: false, sig_idx: 18, vendor_idx: VENDOR_AGENTIC_BROWSER, kind_idx: KIND_BROWSER_AGENT },
+    AgentSigRule { pat: b"stagehand", word_bounded: false, sig_idx: 18, vendor_idx: VENDOR_AGENTIC_BROWSER, kind_idx: KIND_BROWSER_AGENT },
+    AgentSigRule { pat: b"skyvern", word_bounded: false, sig_idx: 18, vendor_idx: VENDOR_AGENTIC_BROWSER, kind_idx: KIND_BROWSER_AGENT },
+    AgentSigRule { pat: b"cursor", word_bounded: true, sig_idx: 19, vendor_idx: VENDOR_IDE_AGENT, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"windsurf", word_bounded: true, sig_idx: 19, vendor_idx: VENDOR_IDE_AGENT, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"devin", word_bounded: true, sig_idx: 19, vendor_idx: VENDOR_IDE_AGENT, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"cline", word_bounded: true, sig_idx: 19, vendor_idx: VENDOR_IDE_AGENT, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"aider", word_bounded: true, sig_idx: 19, vendor_idx: VENDOR_IDE_AGENT, kind_idx: KIND_AI_AGENT },
+    AgentSigRule { pat: b"openclaw", word_bounded: true, sig_idx: 19, vendor_idx: VENDOR_IDE_AGENT, kind_idx: KIND_AI_AGENT },
+    // AI search & retrieval agents (20..=24)
+    AgentSigRule { pat: b"oai-searchbot", word_bounded: false, sig_idx: 20, vendor_idx: VENDOR_OPENAI, kind_idx: KIND_AI_SEARCH },
+    AgentSigRule { pat: b"claude-searchbot", word_bounded: false, sig_idx: 21, vendor_idx: VENDOR_ANTHROPIC, kind_idx: KIND_AI_SEARCH },
+    AgentSigRule { pat: b"perplexitybot", word_bounded: false, sig_idx: 22, vendor_idx: VENDOR_PERPLEXITY, kind_idx: KIND_AI_SEARCH },
+    AgentSigRule { pat: b"google-cloudvertexbot", word_bounded: false, sig_idx: 23, vendor_idx: VENDOR_GOOGLE, kind_idx: KIND_AI_SEARCH },
+    AgentSigRule { pat: b"exabot", word_bounded: false, sig_idx: 24, vendor_idx: VENDOR_AI_SEARCH, kind_idx: KIND_AI_SEARCH },
+    AgentSigRule { pat: b"tavily", word_bounded: false, sig_idx: 24, vendor_idx: VENDOR_AI_SEARCH, kind_idx: KIND_AI_SEARCH },
+    AgentSigRule { pat: b"jina", word_bounded: false, sig_idx: 24, vendor_idx: VENDOR_AI_SEARCH, kind_idx: KIND_AI_SEARCH },
+    AgentSigRule { pat: b"youbot", word_bounded: false, sig_idx: 24, vendor_idx: VENDOR_AI_SEARCH, kind_idx: KIND_AI_SEARCH },
+    AgentSigRule { pat: b"langchain", word_bounded: false, sig_idx: 24, vendor_idx: VENDOR_AI_SEARCH, kind_idx: KIND_AI_SEARCH },
+    AgentSigRule { pat: b"llamaindex", word_bounded: false, sig_idx: 24, vendor_idx: VENDOR_AI_SEARCH, kind_idx: KIND_AI_SEARCH },
+    // AI training & foundation-model crawlers (25..=38)
+    AgentSigRule { pat: b"claudebot", word_bounded: false, sig_idx: 25, vendor_idx: VENDOR_ANTHROPIC, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"claude-web", word_bounded: false, sig_idx: 25, vendor_idx: VENDOR_ANTHROPIC, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"anthropic-ai", word_bounded: false, sig_idx: 25, vendor_idx: VENDOR_ANTHROPIC, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"gptbot", word_bounded: false, sig_idx: 26, vendor_idx: VENDOR_OPENAI, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"google-extended", word_bounded: false, sig_idx: 27, vendor_idx: VENDOR_GOOGLE, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"applebot-extended", word_bounded: false, sig_idx: 28, vendor_idx: VENDOR_APPLE, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"mistralai-training", word_bounded: false, sig_idx: 29, vendor_idx: VENDOR_MISTRAL, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"meta-externalagent", word_bounded: false, sig_idx: 30, vendor_idx: VENDOR_META, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"amazonbot", word_bounded: false, sig_idx: 31, vendor_idx: VENDOR_AMAZON, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"cohere-ai", word_bounded: false, sig_idx: 32, vendor_idx: VENDOR_COHERE, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"grokbot", word_bounded: false, sig_idx: 33, vendor_idx: VENDOR_XAI, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"xai-bot", word_bounded: false, sig_idx: 33, vendor_idx: VENDOR_XAI, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"xai-", word_bounded: false, sig_idx: 33, vendor_idx: VENDOR_XAI, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"deepseek", word_bounded: false, sig_idx: 34, vendor_idx: VENDOR_DEEPSEEK, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"kimibot", word_bounded: false, sig_idx: 35, vendor_idx: VENDOR_MOONSHOT, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"bytespider", word_bounded: false, sig_idx: 36, vendor_idx: VENDOR_BYTEDANCE, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"ccbot", word_bounded: false, sig_idx: 37, vendor_idx: VENDOR_COMMONCRAWL, kind_idx: KIND_AI_TRAINING },
+    AgentSigRule { pat: b"diffbot", word_bounded: false, sig_idx: 38, vendor_idx: VENDOR_DIFFBOT, kind_idx: KIND_AI_TRAINING },
+];
+
+const fn agent_blob_len(rules: &[AgentSigRule]) -> usize {
+    let mut sum = 0usize;
+    let mut i = 0usize;
+    while i < rules.len() {
+        sum += 4 + rules[i].pat.len();
+        i += 1;
+    }
+    sum
+}
+
+const AGENT_BLOB_SIZE: usize = agent_blob_len(AGENT_SIG_RULES_SRC);
+
+const fn pack_agent_blob(rules: &[AgentSigRule]) -> [u8; AGENT_BLOB_SIZE] {
+    let mut out = [0u8; AGENT_BLOB_SIZE];
+    let mut pos = 0usize;
+    let mut i = 0usize;
+    while i < rules.len() {
+        let r = &rules[i];
+        out[pos] = r.pat.len() as u8;
+        out[pos + 1] = r.sig_idx;
+        out[pos + 2] = r.vendor_idx;
+        out[pos + 3] = (r.kind_idx & 0x7F) | if r.word_bounded { 0x80 } else { 0 };
+        pos += 4;
+        let mut j = 0usize;
+        while j < r.pat.len() {
+            out[pos] = r.pat[j];
+            pos += 1;
+            j += 1;
+        }
+        i += 1;
+    }
+    out
+}
+
+static AGENT_RULES_BLOB: [u8; AGENT_BLOB_SIZE] = pack_agent_blob(AGENT_SIG_RULES_SRC);
+
+// Zero-pointer NUL-delimited pattern tables in .rodata
+const CLI_CLIENTS_BLOB: &[u8] = concat!(
+    "curl\0wget\0python-httpx\0python-requests\0aiohttp\0urllib\0",
+    "go-http-client\0node-fetch\0undici\0axios\0reqwest\0bun\0deno\0httpie\0powershell\0"
+)
+.as_bytes();
+
+const SCANNER_SUBSTRS_BLOB: &[u8] = concat!(
+    "/.ssh/\0/.env\0/.git/\0/.svn/\0/.npmrc\0/.vscode/\0/.bash_history\0",
+    ".php\0.sql\0.tfstate\0.bak\0zzcanary-\0/wp-admin\0/wp-login\0/xmlrpc\0/phpinfo\0",
+    "/actuator/\0/storage/logs/\0/docker-compose\0/secrets.json\0/server.key\0",
+    "/backup.zip\0/backup.tar\0/dump.sql\0/config.xml\0/config.php\0/config.json\0",
+    "/js/env.js\0/.aws/\0/.htaccess\0/.htpasswd\0/etc/passwd\0/../\0"
+)
+.as_bytes();
+
+const SCANNER_ENDS_BLOB: &[u8] = b"/.ssh\0/.git\0/.svn\0/.vscode\0/actuator\0/.aws\0";
+
+const BOT_UA_BLOB: &[u8] = concat!(
+    "headlesschrome\0playwright\0puppeteer\0selenium\0phantomjs\0crawler\0spider\0",
+    "lighthouse\0pagespeed\0curl/\0wget/\0python-requests\0python-httpx\0aiohttp\0",
+    "go-http-client\0node-fetch\0undici\0axios/\0reqwest/\0gtmetrix\0pingdom\0",
+    "uptimerobot\0statuscake\0datadog\0checkly\0"
+)
+.as_bytes();
+
+const BOT_GPU_BLOB: &[u8] =
+    b"swiftshader\0llvmpipe\0mesa offscreen\0microsoft basic render driver\0";
+
+const DEDICATED_DC_BLOB: &[u8] = concat!(
+    "collyer quay\0aceville\0tencent\0meta platforms\0amazon data services\0",
+    "digitalocean\0hetzner\0ovh\0linode\0alibaba\0bytedance\0huawei cloud\0vultr\0choopa\0"
+)
+.as_bytes();
+
+const DISCOVERY_PREFIX_BLOB: &[u8] = concat!(
+    "/llms.txt\0/llms-full.txt\0/openapi.json\0/sitemap.xml\0",
+    "/.well-known/mcp\0/.well-known/agent-skills\0/.well-known/api-catalog\0",
+    "/.well-known/agent.json\0/.well-known/agent-card.json\0/.well-known/search\0"
+)
+.as_bytes();
+
+const LIVE_DATA_EXACT_BLOB: &[u8] = concat!(
+    "/meta.json\0/soc.json\0/lean-os.json\0/proofs.json\0/tags.json\0",
+    "/env-manifest.json\0/chronicle.json\0/history.json\0/control-cert.json\0",
+    "/physproof.bin\0/graph.bin\0/soc-die.bin\0"
+)
+.as_bytes();
+
+#[inline(always)]
+unsafe fn ascii_lowercase_inplace(ptr: *mut u8, len: usize) {
+    #[cfg(target_feature = "simd128")]
+    {
+        use core::arch::wasm32::{
+            u8x16_ge, u8x16_le, u8x16_splat, v128, v128_and, v128_load, v128_or, v128_store,
+        };
+        let v_a = u8x16_splat(b'A');
+        let v_z = u8x16_splat(b'Z');
+        let v_bit = u8x16_splat(0x20);
+        let mut i = 0usize;
+        while i + 16 <= len {
+            let p = unsafe { ptr.add(i) } as *mut v128;
+            let v = unsafe { v128_load(p) };
+            let mask = v128_and(u8x16_ge(v, v_a), u8x16_le(v, v_z));
+            let lower = v128_or(v, v128_and(mask, v_bit));
+            unsafe { v128_store(p, lower) };
+            i += 16;
+        }
+        while i < len {
+            let p = unsafe { ptr.add(i) };
+            let b = unsafe { *p };
+            if b.is_ascii_uppercase() {
+                unsafe { *p = b | 0x20 };
+            }
+            i += 1;
+        }
+        return;
+    }
+    #[cfg(not(target_feature = "simd128"))]
+    {
+        let mut i = 0usize;
+        while i < len {
+            let p = unsafe { ptr.add(i) };
+            let b = unsafe { *p };
+            if b.is_ascii_uppercase() {
+                unsafe { *p = b | 0x20 };
+            }
+            i += 1;
+        }
+    }
+}
+
+#[inline(always)]
+fn is_word(b: u8) -> bool {
+    b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_'
+}
+
+#[inline(always)]
+fn is_slug_char(b: u8) -> bool {
+    b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_' || b == b'-'
+}
+
+#[inline(never)]
+fn find_bytes(hay: &[u8], needle: &[u8], word_mode: u8) -> usize {
+    // word_mode: 0 = substring, 1 = \bneedle\b, 2 = needle\b
+    let nlen = needle.len();
+    let hlen = hay.len();
+    if nlen == 0 || nlen > hlen {
+        return usize::MAX;
+    }
+    let hp = hay.as_ptr();
+    let np = needle.as_ptr();
+    let first = unsafe { *np };
+    let last = hlen - nlen;
+    let mut i = 0usize;
+    while i <= last {
+        if unsafe { *hp.add(i) } == first {
+            let left_ok = word_mode != 1 || i == 0 || !is_word(unsafe { *hp.add(i - 1) });
+            let end = i + nlen;
+            let right_ok = word_mode == 0 || end == hlen || !is_word(unsafe { *hp.add(end) });
+            if left_ok && right_ok {
+                let mut j = 1usize;
+                while j < nlen && unsafe { *hp.add(i + j) == *np.add(j) } {
+                    j += 1;
+                }
+                if j == nlen {
+                    return i;
+                }
+            }
+        }
+        i += 1;
+    }
+    usize::MAX
+}
+
+#[inline(always)]
+fn contains_bytes(hay: &[u8], needle: &[u8]) -> bool {
+    find_bytes(hay, needle, 0) != usize::MAX
+}
+
+#[inline(always)]
+fn contains_word(hay: &[u8], needle: &[u8]) -> bool {
+    find_bytes(hay, needle, 1) != usize::MAX
+}
+
+#[inline(never)]
+fn eq_bytes(a: &[u8], b: &[u8]) -> bool {
+    if a.len() != b.len() {
+        return false;
+    }
+    let ap = a.as_ptr();
+    let bp = b.as_ptr();
+    let mut i = 0usize;
+    while i < a.len() {
+        if unsafe { *ap.add(i) != *bp.add(i) } {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+#[inline(never)]
+fn starts_with(hay: &[u8], prefix: &[u8]) -> bool {
+    if prefix.len() > hay.len() {
+        return false;
+    }
+    eq_bytes(unsafe { hay.get_unchecked(..prefix.len()) }, prefix)
+}
+
+#[inline(never)]
+fn ends_with(hay: &[u8], suffix: &[u8]) -> bool {
+    if suffix.len() > hay.len() {
+        return false;
+    }
+    eq_bytes(unsafe { hay.get_unchecked(hay.len() - suffix.len()..) }, suffix)
+}
+
+#[inline(never)]
+fn match_nul_blob(hay: &[u8], blob: &[u8], mode: u8) -> bool {
+    // mode: 0 = contains, 1 = ends_with, 2 = starts_with, 3 = exact_eq
+    if hay.is_empty() {
+        return false;
+    }
+    let bp = blob.as_ptr();
+    let blen = blob.len();
+    let mut start = 0usize;
+    let mut i = 0usize;
+    while i < blen {
+        if unsafe { *bp.add(i) } == 0 {
+            let seg = unsafe { core::slice::from_raw_parts(bp.add(start), i - start) };
+            let hit = match mode {
+                0 => contains_bytes(hay, seg),
+                1 => ends_with(hay, seg),
+                2 => starts_with(hay, seg),
+                _ => eq_bytes(hay, seg),
+            };
+            if hit {
+                return true;
+            }
+            start = i + 1;
+        }
+        i += 1;
+    }
+    false
+}
+
+#[inline(never)]
+fn trim_slice(s: &[u8], strip_quotes: bool) -> &[u8] {
+    let mut lo = 0usize;
+    let mut hi = s.len();
+    let p = s.as_ptr();
+    while lo < hi {
+        let b = unsafe { *p.add(lo) };
+        if b.is_ascii_whitespace() || (strip_quotes && (b == b'"' || b == b'\'')) {
+            lo += 1;
+        } else {
+            break;
+        }
+    }
+    while hi > lo {
+        let b = unsafe { *p.add(hi - 1) };
+        if b.is_ascii_whitespace() || (strip_quotes && (b == b'"' || b == b'\'')) {
+            hi -= 1;
+        } else {
+            break;
+        }
+    }
+    unsafe { core::slice::from_raw_parts(p.add(lo), hi - lo) }
+}
+
+fn is_scanner_probe_path(path: &[u8]) -> bool {
+    let mut end = path.len();
+    let mut i = 0usize;
+    while i < path.len() {
+        let b = unsafe { *path.as_ptr().add(i) };
+        if b == b'?' || b == b'#' {
+            end = i;
+            break;
+        }
+        i += 1;
+    }
+    let p = unsafe { core::slice::from_raw_parts(path.as_ptr(), end) };
+    match_nul_blob(p, SCANNER_SUBSTRS_BLOB, 0) || match_nul_blob(p, SCANNER_ENDS_BLOB, 1)
+}
+
+fn is_agent_discovery_path(path: &[u8]) -> bool {
+    if match_nul_blob(path, DISCOVERY_PREFIX_BLOB, 2) {
+        return true;
+    }
+    if starts_with(path, b"/mcp") {
+        return path.len() == 4
+            || unsafe { *path.as_ptr().add(4) } == b'/'
+            || !is_word(unsafe { *path.as_ptr().add(4) });
+    }
+    false
+}
+
+fn is_valid_slug_segment(seg: &[u8]) -> bool {
+    if seg.is_empty() {
+        return false;
+    }
+    let mut i = 0usize;
+    while i < seg.len() {
+        if !is_slug_char(unsafe { *seg.as_ptr().add(i) }) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn is_live_data_path(path: &[u8]) -> bool {
+    if match_nul_blob(path, LIVE_DATA_EXACT_BLOB, 3) {
+        return true;
+    }
+    if starts_with(path, b"/dossier-") && ends_with(path, b".json") && path.len() > 14 {
+        if is_valid_slug_segment(unsafe { path.get_unchecked(9..path.len() - 5) }) {
+            return true;
+        }
+    }
+    if starts_with(path, b"/proof-") && ends_with(path, b".ndjson.gz") && path.len() > 17 {
+        if is_valid_slug_segment(unsafe { path.get_unchecked(7..path.len() - 10) }) {
+            return true;
+        }
+    }
+    // ^\/*\?(?:log=|format=(?:md|markdown|json)\b)
+    let mut p = 0usize;
+    while p < path.len() && unsafe { *path.as_ptr().add(p) } == b'/' {
+        p += 1;
+    }
+    if p < path.len() && unsafe { *path.as_ptr().add(p) } == b'?' {
+        let q = unsafe { path.get_unchecked(p + 1..) };
+        if starts_with(q, b"log=") {
+            return true;
+        }
+        if starts_with(q, b"format=md") && (q.len() == 9 || !is_word(unsafe { *q.as_ptr().add(9) })) {
+            return true;
+        }
+        if starts_with(q, b"format=markdown")
+            && (q.len() == 15 || !is_word(unsafe { *q.as_ptr().add(15) }))
+        {
+            return true;
+        }
+        if starts_with(q, b"format=json")
+            && (q.len() == 11 || !is_word(unsafe { *q.as_ptr().add(11) }))
+        {
+            return true;
+        }
+    }
+    false
+}
+
+fn find_cli_client(combined_ua: &[u8]) -> u8 {
+    let bp = CLI_CLIENTS_BLOB.as_ptr();
+    let blen = CLI_CLIENTS_BLOB.len();
+    let mut best_pos = usize::MAX;
+    let mut best_idx = 0u8;
+    let mut idx = 1u8;
+    let mut start = 0usize;
+    let mut i = 0usize;
+    while i < blen {
+        if unsafe { *bp.add(i) } == 0 {
+            let seg = unsafe { core::slice::from_raw_parts(bp.add(start), i - start) };
+            let pos = find_bytes(combined_ua, seg, 1);
+            if pos < best_pos {
+                best_pos = pos;
+                best_idx = idx;
+            }
+            idx += 1;
+            start = i + 1;
+        }
+        i += 1;
+    }
+    best_idx
+}
+
+#[inline(always)]
+fn is_bot_ua(s: &[u8]) -> bool {
+    !s.is_empty() && (find_bytes(s, b"bot", 2) != usize::MAX || match_nul_blob(s, BOT_UA_BLOB, 0))
+}
+
+#[inline(always)]
+fn pack_actor_result(
+    actor_class: u64,
+    is_bot: bool,
+    verified: bool,
+    is_scanner: bool,
+    kind_idx: u8,
+    name_code: u8,
+    vendor_idx: u8,
+    cli_idx: u8,
+    matched_sig_idx: u8,
+    signal_flags: u32,
+) -> u64 {
+    (actor_class & 0x3)
+        | ((is_bot as u64) << 2)
+        | ((verified as u64) << 3)
+        | ((is_scanner as u64) << 4)
+        | (((kind_idx as u64) & 0x7) << 5)
+        | (((name_code as u64) & 0x7F) << 8)
+        | (((vendor_idx as u64) & 0x1F) << 15)
+        | (((cli_idx as u64) & 0x1F) << 20)
+        | (((matched_sig_idx as u64) & 0x3F) << 25)
+        | (((signal_flags as u64) & 0x00FF_FFFF) << 32)
+}
+
+/// Deterministic zero-alloc actor/agent/bot/scanner classifier running natively in Cloudflare Edge Wasm.
+///
+/// Binary input at `buf_ptr[0..buf_len]` (typically obtained via `scratch_ptr`):
+/// - 24-byte header (12 x u16 LE):
+///   `[flags, browser_len, ua_len, accept_len, sig_agent_len, mcp_proto_len, verified_cat_len, path_len, gpu_len, as_org_len, 0, 0]`
+/// - Payload at offset 24:
+///   `browser | 0x20 | ua | accept | sig_agent | mcp_proto | verified_cat | path | gpu | as_org`
+///   (payload bytes are ASCII-lowercased in place using SIMD128 when enabled).
+///
+/// Packed u64 return bit layout:
+/// - bits 0..2:   actor_class (0=human, 1=agent, 2=bot)
+/// - bit  2:      is_bot
+/// - bit  3:      agent_verified
+/// - bit  4:      is_scanner_probe
+/// - bits 5..8:   kind_idx (0..7)
+/// - bits 8..15:  name_code (0..127; 1..=38 = KNOWN_AGENT_SIGNATURES, 40..=61 = dynamic/fallback)
+/// - bits 15..20: vendor_idx (0..31)
+/// - bits 20..25: cli_idx (0..15)
+/// - bits 25..31: matched_sig_idx (0..38)
+/// - bits 32..56: signal_flags (24-bit bitmask)
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn classify_actor(buf_ptr: u32, buf_len: u32) -> u64 {
+    let total_len = buf_len as usize;
+    if buf_ptr == 0 || total_len < 25 {
+        return 0;
+    }
+    unsafe {
+        let base = buf_ptr as *mut u8;
+        let flags = rd_u16_le(base, 0);
+        let browser_len = rd_u16_le(base, 2) as usize;
+        let ua_len = rd_u16_le(base, 4) as usize;
+        let accept_len = rd_u16_le(base, 6) as usize;
+        let sig_agent_len = rd_u16_le(base, 8) as usize;
+        let mcp_proto_len = rd_u16_le(base, 10) as usize;
+        let verified_cat_len = rd_u16_le(base, 12) as usize;
+        let path_len = rd_u16_le(base, 14) as usize;
+        let gpu_len = rd_u16_le(base, 16) as usize;
+        let as_org_len = rd_u16_le(base, 18) as usize;
+
+        let payload_len = browser_len
+            .saturating_add(1)
+            .saturating_add(ua_len)
+            .saturating_add(accept_len)
+            .saturating_add(sig_agent_len)
+            .saturating_add(mcp_proto_len)
+            .saturating_add(verified_cat_len)
+            .saturating_add(path_len)
+            .saturating_add(gpu_len)
+            .saturating_add(as_org_len);
+        if 24usize.saturating_add(payload_len) > total_len {
+            return 0;
+        }
+
+        let p = base.add(24);
+        ascii_lowercase_inplace(p, payload_len);
+
+        let mut off = 0usize;
+        let browser = core::slice::from_raw_parts(p.add(off), browser_len);
+        let combined_ua = core::slice::from_raw_parts(p.add(off), browser_len + 1 + ua_len);
+        off += browser_len + 1;
+        let ua = core::slice::from_raw_parts(p.add(off), ua_len);
+        off += ua_len;
+        let accept = core::slice::from_raw_parts(p.add(off), accept_len);
+        off += accept_len;
+        let sig_agent = trim_slice(core::slice::from_raw_parts(p.add(off), sig_agent_len), false);
+        off += sig_agent_len;
+        let mcp_proto = trim_slice(core::slice::from_raw_parts(p.add(off), mcp_proto_len), false);
+        off += mcp_proto_len;
+        let verified_cat = trim_slice(core::slice::from_raw_parts(p.add(off), verified_cat_len), false);
+        off += verified_cat_len;
+        let path = core::slice::from_raw_parts(p.add(off), path_len);
+        off += path_len;
+        let gpu = core::slice::from_raw_parts(p.add(off), gpu_len);
+        off += gpu_len;
+        let as_org = core::slice::from_raw_parts(p.add(off), as_org_len);
+
+        // 0. Hard vulnerability-scanner trap-path firewall: NEVER classify scanner probes as agent/mcp-client.
+        if is_scanner_probe_path(path) {
+            return pack_actor_result(
+                CLASS_BOT,
+                true,
+                false,
+                true,
+                KIND_NONE,
+                0,
+                VENDOR_NONE,
+                0,
+                0,
+                SIG_SCANNER_PROBE,
+            );
+        }
+
+        let access_mode = (flags >> 10) & 0x7;
+        let cli_idx = find_cli_client(combined_ua);
+
+        let mut actor_class = CLASS_HUMAN;
+        let mut name_code: u8 = 0;
+        let mut vendor_idx: u8 = VENDOR_NONE;
+        let mut kind_idx: u8 = KIND_NONE;
+        let mut verified = false;
+        let mut matched_sig_idx: u8 = 0;
+        let mut signals: u32 = 0;
+
+        // 1. Named AI Agent / AI Search / AI Training UA signatures (exact 1..=38 priority order)
+        let rbp = AGENT_RULES_BLOB.as_ptr();
+        let mut rpos = 0usize;
+        while rpos < AGENT_BLOB_SIZE {
+            let plen = *rbp.add(rpos) as usize;
+            let s_idx = *rbp.add(rpos + 1);
+            let v_idx = *rbp.add(rpos + 2);
+            let kw = *rbp.add(rpos + 3);
+            let pat = core::slice::from_raw_parts(rbp.add(rpos + 4), plen);
+            rpos += 4 + plen;
+            let wmode = if (kw & 0x80) != 0 { 1 } else { 0 };
+            if find_bytes(combined_ua, pat, wmode) != usize::MAX {
+                actor_class = CLASS_AGENT;
+                name_code = s_idx;
+                matched_sig_idx = s_idx;
+                vendor_idx = v_idx;
+                kind_idx = kw & 0x7F;
+                signals |= SIG_UA_KNOWN_AGENT;
+                break;
+            }
+        }
+
+        // 2. RFC 9421 Web Bot Auth (Signature-Agent)
+        if !sig_agent.is_empty() || (flags & FLAG_HAS_WEB_BOT_AUTH) != 0 {
+            actor_class = CLASS_AGENT;
+            verified = true;
+            signals |= SIG_RFC9421;
+            if name_code == 0 {
+                let clean = trim_slice(sig_agent, true);
+                if clean.is_empty() {
+                    name_code = 46;
+                    vendor_idx = VENDOR_WEB_BOT_AUTH;
+                } else if contains_bytes(clean, b"openai") || contains_bytes(clean, b"chatgpt") {
+                    name_code = 40;
+                    vendor_idx = VENDOR_OPENAI;
+                } else if contains_bytes(clean, b"anthropic") || contains_bytes(clean, b"claude") {
+                    name_code = 41;
+                    vendor_idx = VENDOR_ANTHROPIC;
+                } else if contains_bytes(clean, b"google") || contains_bytes(clean, b"gemini") {
+                    name_code = 42;
+                    vendor_idx = VENDOR_GOOGLE;
+                } else if contains_bytes(clean, b"perplexity") {
+                    name_code = 43;
+                    vendor_idx = VENDOR_PERPLEXITY;
+                } else if contains_bytes(clean, b"cloudflare") {
+                    name_code = 44;
+                    vendor_idx = VENDOR_CLOUDFLARE;
+                } else {
+                    name_code = 45;
+                    vendor_idx = VENDOR_WEB_BOT_AUTH;
+                }
+            }
+            if kind_idx == KIND_NONE {
+                kind_idx = KIND_AI_AGENT;
+            }
+        }
+
+        // 3. MCP protocol signal
+        if !mcp_proto.is_empty() || access_mode == ACCESS_MCP {
+            actor_class = CLASS_AGENT;
+            kind_idx = KIND_MCP_CLIENT;
+            signals |= SIG_MCP;
+            if name_code == 0 {
+                name_code = 47;
+                vendor_idx = VENDOR_MCP;
+            }
+        }
+
+        // 4. Markdown for Agents negotiation (Accept: text/markdown)
+        if contains_word(accept, b"text/markdown") {
+            actor_class = CLASS_AGENT;
+            signals |= SIG_ACCEPT_MD;
+            if kind_idx == KIND_NONE {
+                kind_idx = KIND_MARKDOWN_AGENT;
+            }
+            if name_code == 0 {
+                name_code = 48;
+                vendor_idx = VENDOR_AGENT_HTTP;
+            }
+        }
+
+        // 5. Cloudflare verifiedBotCategory
+        if !verified_cat.is_empty() {
+            signals |= SIG_CF_VERIFIED;
+            if contains_bytes(verified_cat, b"ai")
+                || contains_bytes(verified_cat, b"agent")
+                || contains_bytes(verified_cat, b"assistant")
+                || contains_bytes(verified_cat, b"llm")
+            {
+                actor_class = CLASS_AGENT;
+                verified = true;
+                if kind_idx == KIND_NONE {
+                    kind_idx = if contains_bytes(verified_cat, b"train") {
+                        KIND_AI_TRAINING
+                    } else if contains_bytes(verified_cat, b"search") {
+                        KIND_AI_SEARCH
+                    } else {
+                        KIND_AI_AGENT
+                    };
+                }
+                if name_code == 0 {
+                    name_code = 49;
+                    vendor_idx = VENDOR_CF_VERIFIED;
+                }
+            }
+        }
+
+        // 6. Agent discovery paths (/llms.txt, /.well-known/mcp*, etc.)
+        if is_agent_discovery_path(path) {
+            actor_class = CLASS_AGENT;
+            signals |= SIG_DISCOVERY_EP;
+            if kind_idx == KIND_NONE {
+                kind_idx = KIND_AI_AGENT;
+            }
+            if name_code == 0 {
+                name_code = 50;
+                vendor_idx = VENDOR_AGENT_HTTP;
+            }
+        }
+
+        // 7. Direct non-JS edge programmatic reads of live feeds / Silicon / OS / Lean data
+        if access_mode == ACCESS_EDGE_HTTP && is_live_data_path(path) {
+            let wants_machine = cli_idx != 0
+                || contains_word(accept, b"application/json")
+                || contains_word(accept, b"application/x-ndjson")
+                || contains_word(accept, b"application/x-protobuf");
+            if wants_machine && actor_class == CLASS_HUMAN {
+                actor_class = CLASS_AGENT;
+                kind_idx = KIND_API_AGENT;
+                name_code = 51;
+                vendor_idx = VENDOR_PROGRAMMATIC;
+            }
+            signals |= SIG_EDGE_DATA;
+        }
+
+        // 8. Browser WebMCP / automation hints
+        let has_webmcp = (flags & (FLAG_WEBMCP | FLAG_HINT_WEBMCP)) != 0;
+        let has_auto = (flags
+            & (FLAG_WEBDRIVER
+                | FLAG_HINT_WEBDRIVER
+                | FLAG_HINT_PLAYWRIGHT
+                | FLAG_HINT_PUPPETEER
+                | FLAG_HINT_PHANTOM
+                | FLAG_HINT_HEADLESS_UA))
+            != 0;
+        if has_webmcp {
+            signals |= SIG_CAP_WEBMCP;
+        }
+        if (flags & (FLAG_WEBDRIVER | FLAG_HINT_WEBDRIVER)) != 0 {
+            signals |= SIG_BROWSER_WEBDRIVER;
+        }
+        if has_auto && has_webmcp {
+            actor_class = CLASS_AGENT;
+            if kind_idx == KIND_NONE {
+                kind_idx = KIND_BROWSER_AGENT;
+            }
+            if name_code == 0 {
+                name_code = if (flags & FLAG_HINT_PLAYWRIGHT) != 0 {
+                    52
+                } else if (flags & FLAG_HINT_PUPPETEER) != 0 {
+                    53
+                } else {
+                    54
+                };
+                vendor_idx = VENDOR_BROWSER_AGENT;
+            }
+        }
+
+        // 9. Fallback automated / headless bot detection (keeps human cohort pure)
+        if actor_class == CLASS_HUMAN {
+            let has_webgpu = (flags & FLAG_WEBGPU) != 0;
+            if has_auto || is_bot_ua(browser) || is_bot_ua(ua) {
+                actor_class = CLASS_BOT;
+                if cli_idx != 0 {
+                    name_code = 55;
+                    signals |= SIG_BOT_CLI;
+                } else if contains_bytes(combined_ua, b"headlesschrome") {
+                    name_code = 56;
+                    signals |= SIG_BOT_HEADLESS;
+                } else if contains_bytes(combined_ua, b"playwright") {
+                    name_code = 57;
+                    signals |= SIG_BOT_PLAYWRIGHT;
+                } else if contains_bytes(combined_ua, b"puppeteer") {
+                    name_code = 58;
+                    signals |= SIG_BOT_PUPPETEER;
+                } else if contains_bytes(combined_ua, b"lighthouse")
+                    || contains_bytes(combined_ua, b"pagespeed")
+                {
+                    name_code = 59;
+                    signals |= SIG_BOT_LIGHTHOUSE;
+                } else if contains_bytes(combined_ua, b"googlebot") {
+                    name_code = 60;
+                    vendor_idx = VENDOR_GOOGLE;
+                    signals |= SIG_BOT_GOOGLEBOT;
+                } else if contains_bytes(combined_ua, b"bingbot") {
+                    name_code = 61;
+                    vendor_idx = VENDOR_MICROSOFT;
+                    signals |= SIG_BOT_BINGBOT;
+                } else {
+                    signals |= SIG_BOT_PATTERN;
+                }
+            } else if match_nul_blob(gpu, BOT_GPU_BLOB, 0) {
+                actor_class = CLASS_BOT;
+                signals |= SIG_BOT_GPU;
+            } else if (!has_webgpu || gpu.is_empty() || eq_bytes(gpu, b"none")) && !as_org.is_empty() {
+                let is_ded = match_nul_blob(as_org, DEDICATED_DC_BLOB, 0);
+                let is_cloud = is_ded
+                    || contains_bytes(as_org, b"google cloud")
+                    || contains_bytes(as_org, b"oracle cloud");
+                if is_ded || (!gpu.is_empty() && is_cloud) {
+                    actor_class = CLASS_BOT;
+                    signals |= SIG_BOT_ASN;
+                }
+            }
+        }
+
+        pack_actor_result(
+            actor_class,
+            actor_class != CLASS_HUMAN,
+            verified,
+            false,
+            kind_idx,
+            name_code,
+            vendor_idx,
+            cli_idx,
+            matched_sig_idx,
+            signals,
+        )
     }
 }

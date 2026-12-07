@@ -11,6 +11,8 @@ unsafe extern "C" {
 }
 
 static mut SUMMARY_BUF: [u32; 16] = [0; 16];
+static mut AABB_OUT: [f32; 4] = [0.0; 4];
+const MAX_DELTA_EDGES: usize = 2048;
 
 #[inline(always)]
 fn heap_origin() -> usize {
@@ -61,6 +63,14 @@ struct GraphState {
     scale_xy_ptr: usize,         // f32[V * 2]
     cur_pos_ptr: usize,          // f32[V * 2] (current interpolated positions for hit-testing)
     cone_tag_ptr: usize,         // u8[V] (0=none, 1=upstream/selected, 2=downstream)
+    silicon_tag_ptr: usize,      // u8[V] (0=none, 1=direct B3 SoC, 2=upstream cone)
+    delta_roles_ptr: usize,      // u8[V] (0=none, 1=dual, 2=added, 3=b3, 4=e3, 5=fix, 6=gate)
+    delta_edges_ptr: usize,      // u32[MAX_DELTA_EDGES * 2] ([s | (toGate<<31), d])
+    delta_prev_ptr: usize,       // i32[V] (O(visited) BFS parent table for delta 3-hop paths)
+    scratch_u32_ptr: usize,      // u32[max(V,256)*2] (16B-aligned input/mask scratch)
+    active_layout: u32,          // 0=RADIAL, 1=LAYERS, 2=DEBT, 3=PILLARS, 4=SCALE
+    max_elab: u32,
+    max_dag: u32,
     // Reusable BFS/DFS scratch
     queue_ptr: usize,            // u32[V]
     seen_ptr: usize,             // u8[V]
@@ -114,6 +124,14 @@ static mut G: GraphState = GraphState {
     scale_xy_ptr: 0,
     cur_pos_ptr: 0,
     cone_tag_ptr: 0,
+    silicon_tag_ptr: 0,
+    delta_roles_ptr: 0,
+    delta_edges_ptr: 0,
+    delta_prev_ptr: 0,
+    scratch_u32_ptr: 0,
+    active_layout: 0,
+    max_elab: 1,
+    max_dag: 1,
     queue_ptr: 0,
     seen_ptr: 0,
     stack_ptr: 0,
@@ -176,6 +194,27 @@ fn fast_log2(x: f32) -> f32 {
     // Padé / cubic approximation on [0, 1): ln(1+f)/ln(2)
     let log2_m = f * (1.44269504 + f * (-0.72134752 + f * (0.48089835 - 0.20224587 * f)));
     (exp as f32) + log2_m
+}
+
+/// Fast `#![no_std]` IEEE-754 2^x with degree-4 minimax on [0, 1] (<2e-5 relative error).
+#[inline(always)]
+fn fast_exp2(x: f32) -> f32 {
+    let xc = x.clamp(-126.0, 126.0);
+    let mut xi = xc as i32;
+    if (xi as f32) > xc {
+        xi -= 1;
+    }
+    let f = xc - (xi as f32);
+    let p = 1.0 + f * (0.6931472 + f * (0.2402265 + f * (0.0555041 + f * 0.0111222)));
+    f32::from_bits(((xi + 127) as u32) << 23) * p
+}
+
+#[inline(always)]
+fn fast_pow(base: f32, exp: f32) -> f32 {
+    if base <= 0.0 {
+        return 0.0;
+    }
+    fast_exp2(exp * fast_log2(base))
 }
 
 /// Range-reduced minimax sin/cos in `#![no_std]` (<2e-6 error across all angles).
@@ -332,6 +371,28 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         G.scale_xy_ptr = bump(v * 8, 16);
         G.cur_pos_ptr = bump(v * 8, 16);
         G.cone_tag_ptr = bump(v, 4);
+        G.silicon_tag_ptr = bump(v, 4);
+        G.delta_roles_ptr = bump(v, 4);
+        G.delta_edges_ptr = bump(MAX_DELTA_EDGES * 8, 4);
+        G.delta_prev_ptr = bump(v * 4, 4);
+        G.scratch_u32_ptr = bump(v.max(256) * 8, 16);
+        G.active_layout = 0;
+        G.max_elab = 1;
+        G.max_dag = 1;
+        if node_ext_ptr != 0 {
+            let mut me = 1u32;
+            let mut md = 1u32;
+            let mut k = 0usize;
+            while k < v {
+                let el = rd_u32(node_ext_ptr, k * 16 + 4);
+                let dg = rd_u32(node_ext_ptr, k * 16 + 8);
+                if el > me { me = el; }
+                if dg > md { md = dg; }
+                k += 1;
+            }
+            G.max_elab = me;
+            G.max_dag = md;
+        }
 
         G.queue_ptr = bump(v * 4, 4);
         G.seen_ptr = bump(v, 4);
@@ -1459,6 +1520,7 @@ pub unsafe extern "C" fn step_layout(layout_mode: u32, lerp_k: f32) -> u32 {
         if total == 0 {
             return 0;
         }
+        G.active_layout = layout_mode;
         let cur = G.cur_pos_ptr as *mut f32;
         let target = match layout_mode {
             1 => G.layers_xy_ptr as *const f32,
@@ -1502,8 +1564,420 @@ pub unsafe extern "C" fn step_layout(layout_mode: u32, lerp_k: f32) -> u32 {
     }
 }
 
+/// Recompute per-node display radii directly in linear memory (`radii_ptr()`) for zero-copy WebGPU upload.
+/// `mode`: `0=LOC`, `1=DECLS`, `2=HUB` (import fan-in), `3=COST` (PPLG v2 elab_ms / Expr DAG).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_radii(mode: u32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        if v == 0 || G.radii_ptr == 0 {
+            return 0;
+        }
+        let radii = G.radii_ptr as *mut f32;
+        match mode {
+            1 => {
+                // SIZE_DECLS
+                let decls = G.decls_ptr as *const u16;
+                let mut i = 0usize;
+                while i < v {
+                    let d = (*decls.add(i) as u32).max(1) as f32;
+                    let r = 1.35 + 0.82 * fast_pow(d, 0.46);
+                    *radii.add(i) = r.clamp(2.2, 16.0);
+                    i += 1;
+                }
+            }
+            2 => {
+                // SIZE_HUB (import fan-in from CSR in_off)
+                let in_off = G.in_off_ptr as *const u32;
+                let mut i = 0usize;
+                while i < v {
+                    let deg = (*in_off.add(i + 1) - *in_off.add(i)) as f32;
+                    let r = 2.1 + 1.85 * fast_sqrt(deg);
+                    *radii.add(i) = r.clamp(2.3, 16.0);
+                    i += 1;
+                }
+            }
+            3 => {
+                // SIZE_COST (PPLG v2 elaboration time / Expr DAG)
+                if G.node_ext_ptr == 0 {
+                    let mut i = 0usize;
+                    while i < v {
+                        *radii.add(i) = 2.3;
+                        i += 1;
+                    }
+                } else {
+                    let log_elab_den = fast_log2((G.max_elab + 10) as f32).max(1.0);
+                    let log_dag_den = fast_log2((G.max_dag + 10) as f32).max(1.0);
+                    let mut i = 0usize;
+                    while i < v {
+                        let elab = rd_u32(G.node_ext_ptr, i * 16 + 4);
+                        let dag = rd_u32(G.node_ext_ptr, i * 16 + 8);
+                        let cn = if elab > 0 {
+                            fast_log2((elab + 1) as f32) / log_elab_den
+                        } else {
+                            fast_log2((dag + 1) as f32) / log_dag_den
+                        }
+                        .clamp(0.0, 1.0);
+                        let r = 2.2 + 12.2 * fast_pow(cn, 1.35);
+                        *radii.add(i) = r.clamp(2.3, 16.0);
+                        i += 1;
+                    }
+                }
+            }
+            _ => {
+                // SIZE_LOC (default perceptual LOC mass curve)
+                let locs = G.loc_ptr as *const u32;
+                let mut i = 0usize;
+                while i < v {
+                    let loc = (*locs.add(i)).max(1) as f32;
+                    let r = 0.85 + 0.42 * fast_pow(loc, 0.43);
+                    *radii.add(i) = r.clamp(2.1, 16.0);
+                    i += 1;
+                }
+            }
+        }
+        v as u32
+    }
+}
+
+/// CSR upstream BFS from direct Silicon RTL seed node IDs (`seed_ptr[0..seed_count]`).
+/// Writes tags to `silicon_tag_ptr()` (`0=outside`, `1=direct`, `2=upstream cone`).
+/// Returns packed `(direct_count << 16) | cone_count`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_silicon_cone(seed_ptr: u32, seed_count: u32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        if v == 0 || G.silicon_tag_ptr == 0 {
+            return 0;
+        }
+        let tags = G.silicon_tag_ptr as *mut u8;
+        core::ptr::write_bytes(tags, 0, v);
+        if seed_ptr == 0 || seed_count == 0 {
+            return 0;
+        }
+        let seeds = seed_ptr as *const u32;
+        let q = G.queue_ptr as *mut u32;
+        let mut sp = 0usize;
+        let mut direct_cnt = 0u32;
+        let mut i = 0usize;
+        let n_seeds = seed_count as usize;
+        while i < n_seeds {
+            let id = *seeds.add(i) as usize;
+            if id < v && *tags.add(id) == 0 {
+                *tags.add(id) = 1;
+                *q.add(sp) = id as u32;
+                sp += 1;
+                direct_cnt += 1;
+            }
+            i += 1;
+        }
+        let out_off = G.out_off_ptr as *const u32;
+        let out_adj = G.out_adj_ptr as *const u32;
+        let mut cone_cnt = 0u32;
+        while sp > 0 {
+            sp -= 1;
+            let cur = *q.add(sp) as usize;
+            let mut k = *out_off.add(cur) as usize;
+            let end = *out_off.add(cur + 1) as usize;
+            while k < end {
+                let dep = *out_adj.add(k) as usize;
+                if *tags.add(dep) == 0 {
+                    *tags.add(dep) = 2;
+                    cone_cnt += 1;
+                    *q.add(sp) = dep as u32;
+                    sp += 1;
+                }
+                k += 1;
+            }
+        }
+        ((direct_cnt & 0xffff) << 16) | (cone_cnt & 0xffff)
+    }
+}
+
+/// 3-hop downstream CSR BFS for Chronicle Milestone DELTA constellations (zero JS `q.shift()`).
+/// - `changed_ptr[0..changed_count]`: packed `u32 = ((role_1_to_6 << 24) | (node_id & 0x00ff_ffff))`
+/// - `target_ptr[0..target_count]`: gate target `u32` node IDs (tagged role `6` if unmarked)
+/// Writes per-node role bytes into `delta_roles_ptr()` (`0=none, 1=dual, 2=added, 3=b3, 4=e3, 5=fix, 6=gate`)
+/// and deduplicated ghost arcs into `delta_edges_ptr()` (`[src | (to_gate << 31), dst]`).
+/// Returns ghost edge count.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_delta_constellation(
+    changed_ptr: u32,
+    changed_count: u32,
+    target_ptr: u32,
+    target_count: u32,
+) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        if v == 0 || G.delta_roles_ptr == 0 || G.delta_edges_ptr == 0 {
+            return 0;
+        }
+        let roles = G.delta_roles_ptr as *mut u8;
+        let is_gate = G.seen_ptr as *mut u8;
+        let edges_out = G.delta_edges_ptr as *mut u32;
+        core::ptr::write_bytes(roles, 0, v);
+        core::ptr::write_bytes(is_gate, 0, v);
+
+        if changed_ptr != 0 {
+            let ch = changed_ptr as *const u32;
+            let mut i = 0usize;
+            while i < changed_count as usize {
+                let packed = *ch.add(i);
+                let id = (packed & 0x00ff_ffff) as usize;
+                let mut role = ((packed >> 24) & 0xff) as u8;
+                if role == 0 {
+                    role = 5;
+                }
+                if id < v && *roles.add(id) == 0 {
+                    *roles.add(id) = role;
+                }
+                i += 1;
+            }
+        }
+        if target_ptr != 0 {
+            let tg = target_ptr as *const u32;
+            let mut i = 0usize;
+            while i < target_count as usize {
+                let gid = *tg.add(i) as usize;
+                if gid < v {
+                    *is_gate.add(gid) = 1;
+                    if *roles.add(gid) == 0 {
+                        *roles.add(gid) = 6;
+                    }
+                }
+                i += 1;
+            }
+        }
+
+        let mut edge_cnt = 0usize;
+        let push_ghost = |edge_cnt: &mut usize, s: u32, d: u32, to_gate: bool| {
+            if s == d || *edge_cnt >= MAX_DELTA_EDGES {
+                return;
+            }
+            let mut k = 0usize;
+            while k < *edge_cnt {
+                let es = *edges_out.add(k * 2) & 0x7fff_ffff;
+                let ed = *edges_out.add(k * 2 + 1);
+                if es == s && ed == d {
+                    return;
+                }
+                k += 1;
+            }
+            let s_packed = s | if to_gate { 0x8000_0000 } else { 0 };
+            *edges_out.add(*edge_cnt * 2) = s_packed;
+            *edges_out.add(*edge_cnt * 2 + 1) = d;
+            *edge_cnt += 1;
+        };
+
+        let in_off = G.in_off_ptr as *const u32;
+        let in_adj = G.in_adj_ptr as *const u32;
+
+        // 1. Direct edges between any two marked DELTA nodes
+        let mut id = 0usize;
+        while id < v {
+            if *roles.add(id) != 0 {
+                let mut k = *in_off.add(id) as usize;
+                let end = *in_off.add(id + 1) as usize;
+                while k < end {
+                    let dn = *in_adj.add(k) as usize;
+                    if *roles.add(dn) != 0 {
+                        push_ghost(&mut edge_cnt, dn as u32, id as u32, *is_gate.add(dn) != 0);
+                    }
+                    k += 1;
+                }
+            }
+            id += 1;
+        }
+
+        // 2. O(1)-queue 3-hop shortest path from each core node (role 1..=5) to any gate target
+        let prev = G.delta_prev_ptr as *mut i32;
+        let mut i = 0usize;
+        while i < v {
+            *prev.add(i) = -2;
+            i += 1;
+        }
+        let q = G.queue_ptr as *mut u32;
+        let vis = G.idx_tmp_ptr as *mut u32;
+
+        let mut start = 0usize;
+        while start < v {
+            let r = *roles.add(start);
+            if r >= 1 && r <= 5 {
+                let mut head = 0usize;
+                let mut tail = 1usize;
+                let mut vis_cnt = 1usize;
+                *q.add(0) = start as u32;
+                *vis.add(0) = start as u32;
+                *prev.add(start) = -1;
+                let mut found_gate: i32 = -1;
+                let mut depth = 0u32;
+
+                while head < tail && depth < 3 && found_gate < 0 {
+                    let level_end = tail;
+                    while head < level_end && found_gate < 0 {
+                        let cur = *q.add(head) as usize;
+                        head += 1;
+                        let mut k = *in_off.add(cur) as usize;
+                        let end = *in_off.add(cur + 1) as usize;
+                        while k < end {
+                            let dn = *in_adj.add(k) as usize;
+                            if *prev.add(dn) == -2 {
+                                *prev.add(dn) = cur as i32;
+                                *vis.add(vis_cnt) = dn as u32;
+                                vis_cnt += 1;
+                                if *is_gate.add(dn) != 0 {
+                                    found_gate = dn as i32;
+                                    break;
+                                }
+                                *q.add(tail) = dn as u32;
+                                tail += 1;
+                            }
+                            k += 1;
+                        }
+                    }
+                    depth += 1;
+                }
+
+                if found_gate >= 0 {
+                    let mut cur = found_gate;
+                    while cur >= 0 {
+                        let p = *prev.add(cur as usize);
+                        if p >= 0 {
+                            push_ghost(&mut edge_cnt, cur as u32, p as u32, true);
+                        }
+                        cur = p;
+                    }
+                }
+                let mut vi = 0usize;
+                while vi < vis_cnt {
+                    *prev.add(*vis.add(vi) as usize) = -2;
+                    vi += 1;
+                }
+            }
+            start += 1;
+        }
+        edge_cnt as u32
+    }
+}
+
+/// Set active target layout mode (`0=RADIAL, 1=LAYERS, 2=DEBT, 3=PILLARS, 4=SCALE`, `>=5=cur_pos`) for `compute_aabb`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn set_layout_mode(mode: u32) {
+    unsafe {
+        G.active_layout = mode;
+    }
+}
+
+/// SIMD128 `f32x4` AABB scan over active layout positions filtered by byte mask `mask_ptr[0..mask_len]`.
+/// Writes `[min_x, max_x, min_y, max_y]` (`f32[4]`) to `out_ptr` and returns matched node count.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_aabb(mask_ptr: u32, mask_len: u32, out_ptr: u32) -> u32 {
+    unsafe {
+        let v = G.node_count.min(mask_len as usize);
+        let out = out_ptr as *mut f32;
+        if v == 0 || mask_ptr == 0 || out_ptr == 0 {
+            if out_ptr != 0 {
+                *out.add(0) = 0.0;
+                *out.add(1) = 0.0;
+                *out.add(2) = 0.0;
+                *out.add(3) = 0.0;
+            }
+            return 0;
+        }
+        let pos = match G.active_layout {
+            0 => G.radial_xy_ptr as *const f32,
+            1 => G.layers_xy_ptr as *const f32,
+            2 => G.debt_xy_ptr as *const f32,
+            3 => G.pillars_xy_ptr as *const f32,
+            4 => G.scale_xy_ptr as *const f32,
+            _ => G.cur_pos_ptr as *const f32,
+        };
+        let mask = mask_ptr as *const u8;
+        let v_inf = f32x4_splat(f32::INFINITY);
+        let v_ninf = f32x4_splat(f32::NEG_INFINITY);
+        let v_zero = i32x4_splat(0);
+        let mut vmin_x = v_inf;
+        let mut vmax_x = v_ninf;
+        let mut vmin_y = v_inf;
+        let mut vmax_y = v_ninf;
+        let mut cnt = 0u32;
+
+        let mut i = 0usize;
+        while i + 4 <= v {
+            let m4 = (mask.add(i) as *const u32).read_unaligned();
+            if m4 != 0 {
+                let mvec = i32x4(
+                    (m4 & 0xff) as i32,
+                    ((m4 >> 8) & 0xff) as i32,
+                    ((m4 >> 16) & 0xff) as i32,
+                    ((m4 >> 24) & 0xff) as i32,
+                );
+                let active = i32x4_ne(mvec, v_zero);
+                cnt += (i32x4_bitmask(active) as u32).count_ones();
+                let p0 = v128_load(pos.add(i * 2) as *const v128);
+                let p1 = v128_load(pos.add(i * 2 + 4) as *const v128);
+                let xs = i32x4_shuffle::<0, 2, 4, 6>(p0, p1);
+                let ys = i32x4_shuffle::<1, 3, 5, 7>(p0, p1);
+                vmin_x = f32x4_pmin(vmin_x, v128_bitselect(xs, v_inf, active));
+                vmax_x = f32x4_pmax(vmax_x, v128_bitselect(xs, v_ninf, active));
+                vmin_y = f32x4_pmin(vmin_y, v128_bitselect(ys, v_inf, active));
+                vmax_y = f32x4_pmax(vmax_y, v128_bitselect(ys, v_ninf, active));
+            }
+            i += 4;
+        }
+
+        let mut min_x = f32x4_extract_lane::<0>(vmin_x)
+            .min(f32x4_extract_lane::<1>(vmin_x))
+            .min(f32x4_extract_lane::<2>(vmin_x))
+            .min(f32x4_extract_lane::<3>(vmin_x));
+        let mut max_x = f32x4_extract_lane::<0>(vmax_x)
+            .max(f32x4_extract_lane::<1>(vmax_x))
+            .max(f32x4_extract_lane::<2>(vmax_x))
+            .max(f32x4_extract_lane::<3>(vmax_x));
+        let mut min_y = f32x4_extract_lane::<0>(vmin_y)
+            .min(f32x4_extract_lane::<1>(vmin_y))
+            .min(f32x4_extract_lane::<2>(vmin_y))
+            .min(f32x4_extract_lane::<3>(vmin_y));
+        let mut max_y = f32x4_extract_lane::<0>(vmax_y)
+            .max(f32x4_extract_lane::<1>(vmax_y))
+            .max(f32x4_extract_lane::<2>(vmax_y))
+            .max(f32x4_extract_lane::<3>(vmax_y));
+
+        while i < v {
+            if *mask.add(i) != 0 {
+                let x = *pos.add(i * 2);
+                let y = *pos.add(i * 2 + 1);
+                if x < min_x { min_x = x; }
+                if x > max_x { max_x = x; }
+                if y < min_y { min_y = y; }
+                if y > max_y { max_y = y; }
+                cnt += 1;
+            }
+            i += 1;
+        }
+
+        if cnt == 0 {
+            *out.add(0) = 0.0;
+            *out.add(1) = 0.0;
+            *out.add(2) = 0.0;
+            *out.add(3) = 0.0;
+        } else {
+            *out.add(0) = min_x;
+            *out.add(1) = max_x;
+            *out.add(2) = min_y;
+            *out.add(3) = max_y;
+        }
+        cnt
+    }
+}
+
 // Zero-copy pointer accessors for JS / WebGPU TypedArray views
 #[unsafe(no_mangle)] pub extern "C" fn summary_ptr() -> u32 { core::ptr::addr_of!(SUMMARY_BUF) as u32 }
+#[unsafe(no_mangle)] pub extern "C" fn aabb_out_ptr() -> u32 { core::ptr::addr_of!(AABB_OUT) as u32 }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn silicon_tag_ptr() -> u32 { unsafe { G.silicon_tag_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn delta_roles_ptr() -> u32 { unsafe { G.delta_roles_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn delta_edges_ptr() -> u32 { unsafe { G.delta_edges_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn scratch_u32_ptr() -> u32 { unsafe { G.scratch_u32_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn radii_ptr() -> u32 { unsafe { G.radii_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn age_days_ptr() -> u32 { unsafe { G.age_days_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn loc_ptr() -> u32 { unsafe { G.loc_ptr as u32 } }

@@ -112,6 +112,8 @@ static mut SNAP: CpuSnapshot = CpuSnapshot {
 static mut DRAM: [u8; DRAM_SIZE] = [0; DRAM_SIZE];
 static mut UART_TX: [u8; UART_BUF_CAP] = [0; UART_BUF_CAP];
 static mut MSCRATCH: u64 = 0;
+static mut REG_CHANGED_MASK: u32 = 0;
+static mut REG_NONZERO_MASK: u32 = 0;
 
 /// Pre-decoded 8-entry PMP hardware bounds cache (rebuilt ONLY on `reset()` or `pmpcfg0`/`pmpaddr*` CSR writes).
 /// Eliminates per-byte trailing_zeros/NAPOT bit decoding on every instruction fetch & load/store.
@@ -623,6 +625,20 @@ pub unsafe extern "C" fn reset() {
     SNAP.mmu_walks = 0;
     PMP_CACHE = [EMPTY_PMP; 8];
     PMP_ANY_ACTIVE = false;
+    REG_CHANGED_MASK = 0;
+    REG_NONZERO_MASK = 0;
+}
+
+/// 32-bit bitmask of GPRs (x1..x31) modified during the most recent `step()` call.
+#[no_mangle]
+pub unsafe extern "C" fn reg_changed_mask() -> u32 {
+    REG_CHANGED_MASK
+}
+
+/// 32-bit bitmask of GPRs (x1..x31) currently non-zero.
+#[no_mangle]
+pub unsafe extern "C" fn reg_nonzero_mask() -> u32 {
+    REG_NONZERO_MASK
 }
 
 #[no_mangle]
@@ -658,6 +674,7 @@ pub unsafe extern "C" fn set_rom_len(len: u32) {
 
 #[no_mangle]
 pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
+    let prev_regs = SNAP.regs;
     let mut ran: u32 = 0;
     while ran < max_cycles && SNAP.halted == 0 && SNAP.trapped == 0 {
         if (SNAP.pc & 3) != 0 {
@@ -1045,6 +1062,21 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
         SNAP.minstret = SNAP.minstret.wrapping_add(1);
         SNAP.pc = next_pc;
     }
+    let mut ch_mask: u32 = 0;
+    let mut nz_mask: u32 = 0;
+    let mut ri = 1usize;
+    while ri < 32 {
+        let cur = SNAP.regs[ri];
+        if cur != prev_regs[ri] {
+            ch_mask |= 1u32 << ri;
+        }
+        if cur != 0 {
+            nz_mask |= 1u32 << ri;
+        }
+        ri += 1;
+    }
+    REG_CHANGED_MASK = ch_mask;
+    REG_NONZERO_MASK = nz_mask;
     ran
 }
 

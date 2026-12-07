@@ -18,6 +18,7 @@ unsafe extern "C" {
 static mut QUERY_BUF: [u8; 2048] = [0; 2048];
 static mut QUANT_OUT: [f64; 6] = [0.0; 6];
 static mut SUBTYPE_COUNTS: [u32; 16] = [0; 16];
+static mut BUILD_SUMMARY_OUT: [f64; 12] = [0.0; 12];
 
 // Semantic event subtypes (bits 0..11 of subtype_mask in filter_v2)
 const SUB_STATUS: u8 = 0;
@@ -89,6 +90,13 @@ struct Arena {
     sub_ext_ptr: usize,
     sub_ext_cap: usize,
     max_ext_idx: usize,
+    // Growable open-addressing u32 seq dedup hash table (0 = empty slot, forever append-only)
+    seq_ht_ptr: usize,
+    seq_ht_cap: usize,
+    seq_ht_len: usize,
+    // Growable folded noise runs output buffer (u32[4] per display item)
+    fold_ptr: usize,
+    fold_cap: usize,
     // Track whether records are already monotonic in seq / incrementally classified
     sorted_asc: bool,
     classified_dirty: bool,
@@ -121,6 +129,11 @@ static mut STATE: Arena = Arena {
     sub_ext_ptr: 0,
     sub_ext_cap: 0,
     max_ext_idx: 0,
+    seq_ht_ptr: 0,
+    seq_ht_cap: 0,
+    seq_ht_len: 0,
+    fold_ptr: 0,
+    fold_cap: 0,
     sorted_asc: true,
     classified_dirty: true,
     classified_len: 0,
@@ -696,6 +709,96 @@ unsafe fn ensure_classified() {
     }
 }
 
+#[inline(never)]
+unsafe fn seq_rehash(min_cap: usize) -> bool {
+    unsafe {
+        let mut cap = if STATE.seq_ht_cap == 0 { 2048usize } else { STATE.seq_ht_cap * 2 };
+        while cap < min_cap {
+            cap = cap.saturating_mul(2);
+        }
+        let new_ptr = bump_alloc(cap * 4, 4);
+        if new_ptr == 0 {
+            return false;
+        }
+        let dst = new_ptr as *mut u32;
+        core::ptr::write_bytes(dst, 0, cap);
+        let mask = cap - 1;
+        if STATE.seq_ht_ptr != 0 && STATE.seq_ht_cap > 0 {
+            let old = STATE.seq_ht_ptr as *const u32;
+            let mut i = 0usize;
+            while i < STATE.seq_ht_cap {
+                let s = *old.add(i);
+                if s != 0 {
+                    let mut idx = ((s.wrapping_mul(0x9E37_79B1) >> 11) as usize) & mask;
+                    while *dst.add(idx) != 0 {
+                        idx = (idx + 1) & mask;
+                    }
+                    *dst.add(idx) = s;
+                }
+                i += 1;
+            }
+        }
+        STATE.seq_ht_ptr = new_ptr;
+        STATE.seq_ht_cap = cap;
+        true
+    }
+}
+
+#[inline(never)]
+unsafe fn seq_insert(seq: u32) -> bool {
+    if seq == 0 {
+        return true;
+    }
+    unsafe {
+        if STATE.seq_ht_cap == 0 || (STATE.seq_ht_len + 1) * 4 >= STATE.seq_ht_cap * 3 {
+            if !seq_rehash((STATE.seq_ht_cap * 2).max(2048)) {
+                return true;
+            }
+        }
+        let tbl = STATE.seq_ht_ptr as *mut u32;
+        let mask = STATE.seq_ht_cap - 1;
+        let mut idx = ((seq.wrapping_mul(0x9E37_79B1) >> 11) as usize) & mask;
+        loop {
+            let cur = *tbl.add(idx);
+            if cur == seq {
+                return false;
+            }
+            if cur == 0 {
+                *tbl.add(idx) = seq;
+                STATE.seq_ht_len += 1;
+                return true;
+            }
+            idx = (idx + 1) & mask;
+        }
+    }
+}
+
+/// O(1) sequence-ID deduplication lookup inside Wasm linear memory (replaces JS `Set`).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn has_seq(seq: u32) -> u32 {
+    if seq == 0 {
+        return 0;
+    }
+    unsafe {
+        if STATE.seq_ht_cap == 0 || STATE.seq_ht_ptr == 0 {
+            return 0;
+        }
+        let tbl = STATE.seq_ht_ptr as *const u32;
+        let mask = STATE.seq_ht_cap - 1;
+        let mut idx = ((seq.wrapping_mul(0x9E37_79B1) >> 11) as usize) & mask;
+        loop {
+            let cur = *tbl.add(idx);
+            if cur == seq {
+                return 1;
+            }
+            if cur == 0 {
+                return 0;
+            }
+            idx = (idx + 1) & mask;
+        }
+    }
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn query_ptr() -> u32 {
     core::ptr::addr_of!(QUERY_BUF) as u32
@@ -773,6 +876,9 @@ pub unsafe extern "C" fn push_record(
     ext_idx: u32,
 ) -> u32 {
     unsafe {
+        if seq > 0 && !seq_insert(seq) {
+            return STATE.recs_len as u32;
+        }
         let tlen = text_len as usize;
         // 1. Ensure haystack capacity (+16 B guard pad for trailing SIMD loads)
         let need_text = STATE.text_len.saturating_add(tlen).saturating_add(16);
@@ -861,6 +967,12 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
             return STATE.recs_len as u32;
         }
 
+        // Pre-grow seq dedup hash table ONCE for the batch
+        let need_ht = ((STATE.seq_ht_len + cnt) * 4) / 3 + 16;
+        if STATE.seq_ht_cap < need_ht {
+            seq_rehash(need_ht);
+        }
+
         // Pre-grow all 3 arenas ONCE for the entire batch
         let need_text = STATE.text_len.saturating_add(total_text_bytes as usize).saturating_add(32);
         let mut tp = STATE.text_ptr;
@@ -904,6 +1016,12 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
             let tlen = u32::from_le_bytes([*h.add(16), *h.add(17), *h.add(18), *h.add(19)]) as usize;
             let ext_idx = u32::from_le_bytes([*h.add(20), *h.add(21), *h.add(22), *h.add(23)]);
             off += 24;
+
+            if seq > 0 && !seq_insert(seq) {
+                off += tlen;
+                i += 1;
+                continue;
+            }
 
             let text_off = text_pos;
             if tlen > 0 {
@@ -1313,5 +1431,168 @@ pub unsafe extern "C" fn project_sparkline(
             b += 1;
         }
         written as u32
+    }
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn fold_runs_ptr() -> u32 {
+    unsafe { STATE.fold_ptr as u32 }
+}
+
+/// Collapse consecutive noise records inside `matches_ptr()[0..match_count]` into compact display runs.
+/// Output at `fold_runs_ptr()` (`u32[4]` per display item):
+///   [0] = start index into `matches_ptr()`
+///   [1] = run_len | (is_fold_bit << 31)  (is_fold_bit = 1 for collapsed noise run, 0 for signal row)
+///   [2] = ((warn_cnt & 0xffff) << 16) | (note_cnt & 0xffff)
+///   [3] = ((hint_cnt & 0xffff) << 16) | (step_cnt & 0xffff)
+/// Returns number of output display items.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn fold_noise_runs(match_count: u32, noise_mask: u32) -> u32 {
+    unsafe {
+        ensure_classified();
+        let n = match_count as usize;
+        if n == 0 || STATE.match_ptr == 0 || STATE.sub_ext_ptr == 0 {
+            return 0;
+        }
+        let mut fp = STATE.fold_ptr;
+        let mut fc = STATE.fold_cap;
+        if !grow_buf(&mut fp, &mut fc, n * 16, 0, 4) {
+            return 0;
+        }
+        STATE.fold_ptr = fp;
+        STATE.fold_cap = fc;
+
+        let matches = STATE.match_ptr as *const u32;
+        let subs = STATE.sub_ext_ptr as *const u8;
+        let sub_cap = STATE.sub_ext_cap;
+        let out = STATE.fold_ptr as *mut u32;
+        let mut out_cnt = 0usize;
+        let mut i = 0usize;
+
+        while i < n {
+            let ext = *matches.add(i) as usize;
+            let sub = if ext < sub_cap { *subs.add(ext) } else { SUB_LEAN };
+            let is_noise = (noise_mask & (1u32 << (sub & 31))) != 0;
+            if !is_noise {
+                *out.add(out_cnt * 4) = i as u32;
+                *out.add(out_cnt * 4 + 1) = 1;
+                *out.add(out_cnt * 4 + 2) = 0;
+                *out.add(out_cnt * 4 + 3) = 0;
+                out_cnt += 1;
+                i += 1;
+            } else {
+                let start = i;
+                let mut warn_c = 0u32;
+                let mut note_c = 0u32;
+                let mut hint_c = 0u32;
+                let mut step_c = 0u32;
+                while i < n {
+                    let ex = *matches.add(i) as usize;
+                    let sb = if ex < sub_cap { *subs.add(ex) } else { SUB_LEAN };
+                    if (noise_mask & (1u32 << (sb & 31))) == 0 {
+                        break;
+                    }
+                    match sb {
+                        SUB_WARN => warn_c += 1,
+                        SUB_NOTE => note_c += 1,
+                        SUB_HINT => hint_c += 1,
+                        SUB_STEP => step_c += 1,
+                        _ => {}
+                    }
+                    i += 1;
+                }
+                let run_len = (i - start) as u32;
+                *out.add(out_cnt * 4) = start as u32;
+                *out.add(out_cnt * 4 + 1) = (run_len & 0x7fff_ffff) | 0x8000_0000;
+                *out.add(out_cnt * 4 + 2) = ((warn_c.min(0xffff)) << 16) | note_c.min(0xffff);
+                *out.add(out_cnt * 4 + 3) = ((hint_c.min(0xffff)) << 16) | step_c.min(0xffff);
+                out_cnt += 1;
+            }
+        }
+        out_cnt as u32
+    }
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn build_summary_ptr() -> u32 {
+    core::ptr::addr_of!(BUILD_SUMMARY_OUT) as u32
+}
+
+/// Compute Colab build telemetry aggregates over `count` interleaved 4-f64 tuples
+/// `[cpu_pct, ram_used_gb, ram_total_gb, io_mb_s]` at `samples_ptr`.
+/// Writes 12 f64s to `out_ptr` (or `build_summary_ptr()` if `out_ptr == 0`):
+///   [0]=cpu_mean, [1]=cpu_peak, [2]=cpu_last,
+///   [3]=ram_mean, [4]=ram_peak, [5]=ram_last,
+///   [6]=ram_pct_peak, [7]=ram_pct_last,
+///   [8]=io_mean, [9]=io_peak, [10]=io_last,
+///   [11]=valid_count
+/// Returns `valid_count`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_build_summary(samples_ptr: u32, count: u32, out_ptr: u32) -> u32 {
+    unsafe {
+        let dst = if out_ptr != 0 {
+            out_ptr as *mut f64
+        } else {
+            core::ptr::addr_of_mut!(BUILD_SUMMARY_OUT) as *mut f64
+        };
+        core::ptr::write_bytes(dst, 0, 12);
+        let n = count as usize;
+        if samples_ptr == 0 || n == 0 {
+            return 0;
+        }
+        let inp = samples_ptr as *const f64;
+        let mut cpu_sum = 0.0f64;
+        let mut cpu_pk = 0.0f64;
+        let mut cpu_last = 0.0f64;
+        let mut ram_sum = 0.0f64;
+        let mut ram_pk = 0.0f64;
+        let mut ram_last = 0.0f64;
+        let mut rpct_pk = 0.0f64;
+        let mut rpct_last = 0.0f64;
+        let mut io_sum = 0.0f64;
+        let mut io_pk = 0.0f64;
+        let mut io_last = 0.0f64;
+        let mut valid = 0u32;
+
+        let mut i = 0usize;
+        while i < n {
+            let cpu = *inp.add(i * 4);
+            let ram = *inp.add(i * 4 + 1);
+            let rtot = *inp.add(i * 4 + 2);
+            let io = *inp.add(i * 4 + 3);
+            if cpu >= 0.0 && ram >= 0.0 && cpu < 1e12 && ram < 1e12 {
+                let io_v = if io > 0.0 && io < 1e12 { io } else { 0.0 };
+                cpu_sum += cpu;
+                if cpu > cpu_pk { cpu_pk = cpu; }
+                cpu_last = cpu;
+                ram_sum += ram;
+                if ram > ram_pk { ram_pk = ram; }
+                ram_last = ram;
+                let rpct = if rtot > 0.0 && rtot < 1e12 { (ram * 100.0) / rtot } else { 0.0 };
+                if rpct > rpct_pk { rpct_pk = rpct; }
+                rpct_last = rpct;
+                io_sum += io_v;
+                if io_v > io_pk { io_pk = io_v; }
+                io_last = io_v;
+                valid += 1;
+            }
+            i += 1;
+        }
+        if valid > 0 {
+            let inv = 1.0 / (valid as f64);
+            *dst.add(0) = cpu_sum * inv;
+            *dst.add(1) = cpu_pk;
+            *dst.add(2) = cpu_last;
+            *dst.add(3) = ram_sum * inv;
+            *dst.add(4) = ram_pk;
+            *dst.add(5) = ram_last;
+            *dst.add(6) = rpct_pk;
+            *dst.add(7) = rpct_last;
+            *dst.add(8) = io_sum * inv;
+            *dst.add(9) = io_pk;
+            *dst.add(10) = io_last;
+            *dst.add(11) = valid as f64;
+        }
+        valid
     }
 }

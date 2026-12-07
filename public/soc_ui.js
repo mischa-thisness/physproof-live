@@ -473,20 +473,53 @@ function parsePplsBinary(buf) {
   const headerBytes = 24;
   const stride = 28; // 4*f32 (x,y,w,h) + u32 module_id + u32 trust_flags + f32 toggle_heat
   if (buf.byteLength < headerBytes + cellCount * stride) return null;
-  const cells = [];
+  const cells = new Array(cellCount);
+  const gridSize = 32;
+  const gridBuckets = gridSize * gridSize;
+  const counts = new Uint32Array(gridBuckets);
   for (let i = 0; i < cellCount; i++) {
     const o = headerBytes + i * stride;
-    cells.push({
-      x: dv.getFloat32(o, true),
-      y: dv.getFloat32(o + 4, true),
-      w: dv.getFloat32(o + 8, true),
-      h: dv.getFloat32(o + 12, true),
+    const x = dv.getFloat32(o, true);
+    const y = dv.getFloat32(o + 4, true);
+    const w = dv.getFloat32(o + 8, true);
+    const h = dv.getFloat32(o + 12, true);
+    cells[i] = {
+      x,
+      y,
+      w,
+      h,
       modId: dv.getUint32(o + 16, true),
       trust: dv.getUint32(o + 20, true),
       heat: dv.getFloat32(o + 24, true),
-    });
+    };
+    const gx0 = Math.max(0, Math.min(gridSize - 1, Math.floor(x * gridSize)));
+    const gx1 = Math.max(0, Math.min(gridSize - 1, Math.floor((x + w) * gridSize)));
+    const gy0 = Math.max(0, Math.min(gridSize - 1, Math.floor(y * gridSize)));
+    const gy1 = Math.max(0, Math.min(gridSize - 1, Math.floor((y + h) * gridSize)));
+    for (let gy = gy0; gy <= gy1; gy++) {
+      const row = gy * gridSize;
+      for (let gx = gx0; gx <= gx1; gx++) counts[row + gx]++;
+    }
   }
-  return { version, cellCount, wireCount, dieWNm, dieHNm, cells };
+  const gridOff = new Uint32Array(gridBuckets + 1);
+  for (let b = 0; b < gridBuckets; b++) gridOff[b + 1] = gridOff[b] + counts[b];
+  const gridIdx = cellCount <= 65535 ? new Uint16Array(gridOff[gridBuckets]) : new Uint32Array(gridOff[gridBuckets]);
+  const cursor = gridOff.slice(0, gridBuckets);
+  for (let i = 0; i < cellCount; i++) {
+    const c = cells[i];
+    const gx0 = Math.max(0, Math.min(gridSize - 1, Math.floor(c.x * gridSize)));
+    const gx1 = Math.max(0, Math.min(gridSize - 1, Math.floor((c.x + c.w) * gridSize)));
+    const gy0 = Math.max(0, Math.min(gridSize - 1, Math.floor(c.y * gridSize)));
+    const gy1 = Math.max(0, Math.min(gridSize - 1, Math.floor((c.y + c.h) * gridSize)));
+    for (let gy = gy0; gy <= gy1; gy++) {
+      const row = gy * gridSize;
+      for (let gx = gx0; gx <= gx1; gx++) {
+        const b = row + gx;
+        gridIdx[cursor[b]++] = i;
+      }
+    }
+  }
+  return { version, cellCount, wireCount, dieWNm, dieHNm, cells, gridSize, gridOff, gridIdx };
 }
 
 export async function mountSocObservatory(rootEl, opts = {}) {
@@ -594,8 +627,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   let liveStreamStage = '';
   let liveStreamActive = false;
 
-  // Cached real wire samples from soc.wasm
-  let samples = [];
+  // Zero-alloc DataView over soc.wasm 56-byte WireSample ring (eliminates 1,024 objects / 5,120 BigInts per step)
+  const WIRE_RING_CAP = 1024;
+  const wireRing = { dv: null, ptr: 0, len: 0, startSlot: 0 };
+  const utf8Dec = new TextDecoder('utf-8');
   let cachedChain = buildChainNodes(manifest);
   let paretoPts = [];
   let hoveredParetoMod = null;
@@ -756,86 +791,79 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     }
   }
 
-  function readWireRing() {
+  function refreshWireRing() {
     const ptr = Number(e.soc_wire_ring_ptr());
     const len = Number(e.soc_wire_ring_len());
     const total = typeof e.soc_wire_ring_total === 'function' ? Number(e.soc_wire_ring_total()) : len;
-    const cap = 1024;
-    const dv = new DataView(e.memory.buffer, ptr, cap * sampleStride);
-    const out = new Array(len);
-    const startSlot = total > cap ? total % cap : 0;
-    for (let i = 0; i < len; i++) {
-      const slot = (startSlot + i) % cap;
-      const o = slot * sampleStride;
-      const flags = dv.getUint8(o + 7);
-      out[i] = {
-        clk: dv.getUint32(o, true),
-        phase: dv.getUint8(o + 4),
-        priv: dv.getUint8(o + 5),
-        pmpLock: dv.getUint8(o + 6),
-        flags,
-        vaultCe: (flags & 1) !== 0,
-        vaultWe: (flags & 2) !== 0,
-        vaultZeroize: (flags & 4) !== 0,
-        mac61Active: (flags & 8) !== 0,
-        uartValid: (flags & 16) !== 0,
-        halted: (flags & 32) !== 0,
-        trapped: (flags & 64) !== 0,
-        sv39Active: (flags & 128) !== 0,
-        pc: dv.getBigUint64(o + 8, true),
-        vaultRdata: dv.getBigUint64(o + 16, true),
-        mcause: dv.getBigUint64(o + 24, true),
-        merasure: dv.getBigUint64(o + 32, true),
-        mtoggle: dv.getBigUint64(o + 40, true),
-        ir: dv.getUint32(o + 48, true),
-        erasureDelta: dv.getUint16(o + 52, true),
-        toggleDelta: dv.getUint8(o + 54),
-        uartByte: dv.getUint8(o + 55),
-      };
+    if (!wireRing.dv || wireRing.dv.buffer !== e.memory.buffer || wireRing.ptr !== ptr) {
+      wireRing.dv = new DataView(e.memory.buffer, ptr, WIRE_RING_CAP * sampleStride);
+      wireRing.ptr = ptr;
     }
-    samples = out;
-    return out;
+    wireRing.len = len;
+    wireRing.startSlot = total > WIRE_RING_CAP ? total % WIRE_RING_CAP : 0;
+  }
+
+  function wireByteOff(i) {
+    return ((wireRing.startSlot + i) % WIRE_RING_CAP) * sampleStride;
+  }
+
+  function isVaultRdataNonZero(dv, o) {
+    return (dv.getUint32(o + 16, true) | dv.getUint32(o + 20, true)) !== 0;
+  }
+
+  function isFirewallMcause(dv, o) {
+    if (dv.getUint32(o + 28, true) !== 0) return false;
+    const lo = dv.getUint32(o + 24, true);
+    return lo === 5 || lo === 1 || lo === 7;
   }
 
   function readUartText() {
     const ptr = Number(e.soc_uart_ptr());
     const len = Number(e.soc_uart_len());
     const bytes = new Uint8Array(e.memory.buffer, ptr, len).slice();
-    return { text: new TextDecoder('utf-8').decode(bytes), bytes };
+    return { text: utf8Dec.decode(bytes), bytes };
   }
 
   function updateBlockActivityFromSamples(nowSec) {
-    const last = samples.length ? samples[samples.length - 1] : null;
-    if (!last) return;
-    if (last.vaultZeroize) {
+    if (!wireRing.len || !wireRing.dv) return;
+    const dv = wireRing.dv;
+    const o = wireByteOff(wireRing.len - 1);
+    const pmpLock = dv.getUint8(o + 6);
+    const flags = dv.getUint8(o + 7);
+    const vaultZeroize = (flags & 4) !== 0;
+    const mac61Active = (flags & 8) !== 0;
+    const uartValid = (flags & 16) !== 0;
+    const erasureDelta = dv.getUint16(o + 52, true);
+    const toggleDelta = dv.getUint8(o + 54);
+    if (vaultZeroize) {
       lastZeroizeAt = nowSec;
       blockPulse.set('vault_sram_bank1', 1.0);
       blockPulse.set('pp_vault_gate', 1.0);
       blockPulse.set('pp_landauer_counter', 1.0);
     }
-    if (last.mac61Active) {
+    if (mac61Active) {
       lastMacPulseAt = nowSec;
       blockPulse.set('pp_mac61_unit', 1.0);
     }
-    if (last.uartValid) {
+    if (uartValid) {
       blockPulse.set('uart0_mmio', 1.0);
     }
-    if (last.mcause === 5n || last.mcause === 1n || last.mcause === 7n) {
+    if (isFirewallMcause(dv, o)) {
       lastFirewallTrapAt = nowSec;
       blockPulse.set('pp_pmp_firewall', 1.0);
       blockPulse.set('pp_vault_gate', 1.0);
     }
-    if (last.pmpLock !== 0) {
+    if (pmpLock !== 0) {
       blockPulse.set('pp_pmp_lock_byte', Math.max(blockPulse.get('pp_pmp_lock_byte') || 0, 0.55));
     }
-    if (last.erasureDelta > 0 || last.toggleDelta > 0) {
-      const h = clamp01(last.toggleDelta / 40);
+    if (erasureDelta > 0 || toggleDelta > 0) {
+      const h = clamp01(toggleDelta / 40);
       blockHeat.set('physproof_rv64_fsm', Math.min(1, (blockHeat.get('physproof_rv64_fsm') || 0) * 0.75 + h));
-      blockHeat.set('pp_landauer_counter', Math.min(1, (blockHeat.get('pp_landauer_counter') || 0) * 0.72 + clamp01(last.erasureDelta / 24)));
-      if (last.vaultZeroize) {
+      blockHeat.set('pp_landauer_counter', Math.min(1, (blockHeat.get('pp_landauer_counter') || 0) * 0.72 + clamp01(erasureDelta / 24)));
+      if (vaultZeroize) {
         blockHeat.set('vault_sram_bank1', 1.0);
       }
-      if (last.mac61Active) {
+      if (mac61Active) {
         blockHeat.set('pp_mac61_unit', 0.9);
       }
     }
@@ -874,7 +902,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const cyc = Math.max(80, Math.min(2000, Number(spec.cycles) || 200));
       stepCycles(cyc, silentPulse);
     } else {
-      readWireRing();
+      refreshWireRing();
       syncAllReadouts();
       requestRender();
     }
@@ -882,14 +910,18 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
   function stepCycles(n, silentPulse = false) {
     e.soc_step_cycles(n >>> 0);
-    readWireRing();
-    // Scan recent window for pulse events so multi-cycle runs light up Firewall/Zeroize/MAC61
+    refreshWireRing();
+    // Zero-alloc scan over recent WireSample tail in linear memory
     const nowSec = performance.now() * 0.001;
-    const tail = samples.slice(-Math.min(samples.length, Math.max(n, 32)));
+    const dv = wireRing.dv;
+    const len = wireRing.len;
+    const tailStart = Math.max(0, len - Math.min(len, Math.max(n, 32)));
     let maxE = 0;
     let maxT = 0;
-    for (const s of tail) {
-      if (s.vaultZeroize) {
+    for (let i = tailStart; i < len; i++) {
+      const o = wireByteOff(i);
+      const flags = dv.getUint8(o + 7);
+      if ((flags & 4) !== 0) {
         if (!silentPulse) {
           lastZeroizeAt = nowSec;
           blockPulse.set('vault_sram_bank1', 1.0);
@@ -898,21 +930,23 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         }
         blockHeat.set('vault_sram_bank1', 1.0);
       }
-      if (s.mac61Active) {
+      if ((flags & 8) !== 0) {
         if (!silentPulse) {
           lastMacPulseAt = nowSec;
           blockPulse.set('pp_mac61_unit', 1.0);
         }
         blockHeat.set('pp_mac61_unit', 0.85);
       }
-      if (!silentPulse && s.uartValid) blockPulse.set('uart0_mmio', 0.9);
-      if (!silentPulse && (s.mcause === 5n || s.mcause === 1n || s.mcause === 7n)) {
+      if (!silentPulse && (flags & 16) !== 0) blockPulse.set('uart0_mmio', 0.9);
+      if (!silentPulse && isFirewallMcause(dv, o)) {
         lastFirewallTrapAt = nowSec;
         blockPulse.set('pp_pmp_firewall', 1.0);
         blockPulse.set('pp_vault_gate', 1.0);
       }
-      if (s.erasureDelta > maxE) maxE = s.erasureDelta;
-      if (s.toggleDelta > maxT) maxT = s.toggleDelta;
+      const ed = dv.getUint16(o + 52, true);
+      const td = dv.getUint8(o + 54);
+      if (ed > maxE) maxE = ed;
+      if (td > maxT) maxT = td;
     }
     if (maxT > 0) {
       blockHeat.set('physproof_rv64_fsm', Math.min(1, 0.25 + maxT / 48));
@@ -924,10 +958,16 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   }
 
   function syncAllReadouts() {
-    const last = samples.length ? samples[samples.length - 1] : null;
-    const clk = last ? last.clk : 0;
-    const phase = last ? PHASE_NAMES[last.phase] || 'FETCH' : 'FETCH';
-    const priv = last ? PRIV_NAMES[last.priv] || `PRIV(${last.priv})` : 'M-MODE';
+    const dv = wireRing.dv;
+    const len = wireRing.len;
+    const hasLast = len > 0 && Boolean(dv);
+    const lastOff = hasLast ? wireByteOff(len - 1) : 0;
+    const lastFlags = hasLast ? dv.getUint8(lastOff + 7) : 0;
+    const lastPmpLock = hasLast ? dv.getUint8(lastOff + 6) : 0;
+    const clk = hasLast ? dv.getUint32(lastOff, true) : 0;
+    const phase = hasLast ? PHASE_NAMES[dv.getUint8(lastOff + 4)] || 'FETCH' : 'FETCH';
+    const lastPriv = hasLast ? dv.getUint8(lastOff + 5) : 3;
+    const priv = hasLast ? PRIV_NAMES[lastPriv] || `PRIV(${lastPriv})` : 'M-MODE';
     const merasure = BigInt(e.soc_merasure());
     const mtoggle = BigInt(e.soc_mtoggle());
     const pc = BigInt(e.soc_pc());
@@ -936,13 +976,16 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const uart = readUartText();
     const landauerZj = Number(merasure) * KB_T_LN2_ZJ_300K;
 
-    // Count U-mode cycles where vault_ce == 0 (wire-level noninterference live check)
+    // Count U-mode cycles where vault_ce == 0 directly over Wasm DataView (0 objects, 0 BigInts)
     let umodeCycles = 0;
     let umodeVaultLeaks = 0;
-    for (const s of samples) {
-      if (s.priv === 0) {
-        umodeCycles++;
-        if (s.vaultCe || s.vaultWe || s.vaultZeroize || s.vaultRdata !== 0n) umodeVaultLeaks++;
+    if (dv) {
+      for (let i = 0; i < len; i++) {
+        const o = wireByteOff(i);
+        if (dv.getUint8(o + 5) === 0) {
+          umodeCycles++;
+          if ((dv.getUint8(o + 7) & 7) !== 0 || isVaultRdataNonZero(dv, o)) umodeVaultLeaks++;
+        }
       }
     }
 
@@ -954,9 +997,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (hudVaultEl) {
       hudVaultEl.textContent = umodeCycles > 0
         ? `U-mode ${umodeCycles} cyc · 0 leaks (${umodeVaultLeaks})`
-        : last?.vaultZeroize
+        : (lastFlags & 4) !== 0
           ? 'ZEROIZE STROBE ACTIVE'
-          : last?.vaultCe
+          : (lastFlags & 1) !== 0
             ? 'M-MODE CE=1 (ALLOWED)'
             : 'VAULT_CE=0 (SHIELDED)';
       hudVaultEl.className = umodeVaultLeaks === 0 ? 'ghud-v c-pure' : 'ghud-v c-ax';
@@ -992,7 +1035,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const rowsData = [
         ['PC / Phase', `${hex64(pc)} (${phase} · ${priv})`, ''],
         ['mcause / mtval', `${mcause} (${causeLabel}) @ ${hex64(mtval)}`, mcause !== 0n ? 'c-ax' : ''],
-        ['pmpcfg0', `${hex64(pmpcfg0)} (locks=${last ? last.pmpLock.toString(2).padStart(8, '0') : '00000000'})`, pmpcfg0 !== 0n ? 'c-pure' : ''],
+        ['pmpcfg0', `${hex64(pmpcfg0)} (locks=${hasLast ? lastPmpLock.toString(2).padStart(8, '0') : '00000000'})`, pmpcfg0 !== 0n ? 'c-pure' : ''],
         ['Sv39 satp / PTW', `${hex64(satp)} · walks=${mmuWalks}`, mmuWalks > 0n ? 'c-pure' : ''],
         ['Vault [0x1000/+8]', `canary=${hex64(vaultCanary)} · slot8=${hex64(vaultSlot8)}`, vaultSlot8 === 0n && merasure > 0n ? 'c-pure' : ''],
         ['MAC61 Tile', `k1=${macK1} k2=${macK2} msg=${macMsg} -> tag=${macTag} (ok=${macOk})`, macOk === 1n ? 'c-pure' : ''],
@@ -1694,21 +1737,22 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const lblW = 92;
     const plotW = Math.max(80, cw - lblW - 8);
     const tracks = [
-      { key: 'clk', name: 'CLK / PHASE', col: '#8b94a5', type: 'phase' },
-      { key: 'priv', name: 'PRIV [M/U]', col: '#fbbf24', type: 'priv' },
-      { key: 'pmpLock', name: 'PMP_LOCK', col: '#34d399', type: 'bus' },
-      { key: 'vaultCe', name: 'VAULT_CE', col: '#38bdf8', type: 'bit' },
-      { key: 'vaultZeroize', name: 'ZEROIZE', col: '#c084fc', type: 'bit' },
-      { key: 'vaultRdata', name: 'VAULT_RDATA', col: '#34d399', type: 'nonzero' },
-      { key: 'mac61Active', name: 'MAC61_ACT', col: '#38bdf8', type: 'bit' },
-      { key: 'uartValid', name: 'UART0_TX', col: '#34d399', type: 'uart' },
-      { key: 'erasureDelta', name: 'LANDAUER Δ', col: '#f87171', type: 'bar' },
+      { flagBit: 0, name: 'CLK / PHASE', col: '#8b94a5', type: 'phase' },
+      { flagBit: 0, name: 'PRIV [M/U]', col: '#fbbf24', type: 'priv' },
+      { flagBit: 0, name: 'PMP_LOCK', col: '#34d399', type: 'bus' },
+      { flagBit: 1, name: 'VAULT_CE', col: '#38bdf8', type: 'bit' },
+      { flagBit: 4, name: 'ZEROIZE', col: '#c084fc', type: 'bit' },
+      { flagBit: 0, name: 'VAULT_RDATA', col: '#34d399', type: 'nonzero' },
+      { flagBit: 8, name: 'MAC61_ACT', col: '#38bdf8', type: 'bit' },
+      { flagBit: 16, name: 'UART0_TX', col: '#34d399', type: 'uart' },
+      { flagBit: 0, name: 'LANDAUER Δ', col: '#f87171', type: 'bar' },
     ];
     const rowH = ch / tracks.length;
-    const maxVis = Math.min(samples.length, Math.max(24, Math.floor(plotW / 8)));
-    const visStart = Math.max(0, samples.length - maxVis);
-    const vis = samples.slice(visStart);
-    const stepX = vis.length > 0 ? plotW / Math.max(1, vis.length) : plotW;
+    const dv = wireRing.dv;
+    const totalLen = wireRing.len;
+    const visLen = dv ? Math.min(totalLen, Math.max(24, Math.floor(plotW / 8))) : 0;
+    const visStart = Math.max(0, totalLen - visLen);
+    const stepX = visLen > 0 ? plotW / Math.max(1, visLen) : plotW;
 
     // Label gutter
     ctx.fillStyle = '#04060a';
@@ -1729,95 +1773,109 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       ctx.fillStyle = tr.col;
       ctx.fillText(tr.name, 6, yMid + 3);
 
-      if (!vis.length) continue;
+      if (!visLen) continue;
 
       if (tr.type === 'bit' || tr.type === 'nonzero') {
         ctx.strokeStyle = tr.col;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
-        for (let i = 0; i < vis.length; i++) {
-          const s = vis[i];
-          const hi = tr.type === 'nonzero' ? s.vaultRdata !== 0n : Boolean(s[tr.key]);
+        let prevHi = false;
+        for (let i = 0; i < visLen; i++) {
+          const o = wireByteOff(visStart + i);
+          const hi = tr.type === 'nonzero'
+            ? isVaultRdataNonZero(dv, o)
+            : (dv.getUint8(o + 7) & tr.flagBit) !== 0;
           const x = lblW + i * stepX;
           const y = hi ? yHi : yLo;
           if (i === 0) ctx.moveTo(x, y);
           else {
-            const prevHi = tr.type === 'nonzero' ? vis[i - 1].vaultRdata !== 0n : Boolean(vis[i - 1][tr.key]);
             if (prevHi !== hi) ctx.lineTo(x, y);
             ctx.lineTo(x + stepX, y);
           }
+          prevHi = hi;
           if (hi) {
-            ctx.fillStyle = tr.key === 'vaultZeroize' ? 'rgba(192,132,252,0.22)' : 'rgba(56,189,248,0.16)';
+            ctx.fillStyle = tr.flagBit === 4 ? 'rgba(192,132,252,0.22)' : 'rgba(56,189,248,0.16)';
             ctx.fillRect(x, yHi, Math.max(1, stepX), yLo - yHi);
           }
         }
         ctx.stroke();
       } else if (tr.type === 'phase') {
-        for (let i = 0; i < vis.length; i++) {
-          const s = vis[i];
+        const cols = ['#16202e', '#1b2638', '#0d2b24', '#241e35'];
+        for (let i = 0; i < visLen; i++) {
+          const ph = dv.getUint8(wireByteOff(visStart + i) + 4);
           const x = lblW + i * stepX;
-          const cols = ['#16202e', '#1b2638', '#0d2b24', '#241e35'];
-          ctx.fillStyle = cols[s.phase & 3];
+          ctx.fillStyle = cols[ph & 3];
           ctx.fillRect(x + 0.5, yHi, Math.max(1, stepX - 1), yLo - yHi);
           if (stepX >= 11) {
             ctx.fillStyle = '#e4e7ec';
-            ctx.fillText(PHASE_NAMES[s.phase][0], x + 2, yMid + 3);
+            ctx.fillText(PHASE_NAMES[ph][0], x + 2, yMid + 3);
           }
         }
       } else if (tr.type === 'priv') {
-        for (let i = 0; i < vis.length; i++) {
-          const s = vis[i];
+        for (let i = 0; i < visLen; i++) {
+          const pr = dv.getUint8(wireByteOff(visStart + i) + 5);
           const x = lblW + i * stepX;
-          ctx.fillStyle = s.priv === 0 ? 'rgba(251,191,36,0.34)' : s.priv === 1 ? 'rgba(56,189,248,0.28)' : 'rgba(52,211,153,0.16)';
+          ctx.fillStyle = pr === 0 ? 'rgba(251,191,36,0.34)' : pr === 1 ? 'rgba(56,189,248,0.28)' : 'rgba(52,211,153,0.16)';
           ctx.fillRect(x + 0.5, yHi, Math.max(1, stepX - 1), yLo - yHi);
           if (stepX >= 10) {
-            ctx.fillStyle = s.priv === 0 ? '#fbbf24' : s.priv === 1 ? '#38bdf8' : '#34d399';
-            ctx.fillText(s.priv === 0 ? 'U' : s.priv === 1 ? 'S' : 'M', x + 2, yMid + 3);
+            ctx.fillStyle = pr === 0 ? '#fbbf24' : pr === 1 ? '#38bdf8' : '#34d399';
+            ctx.fillText(pr === 0 ? 'U' : pr === 1 ? 'S' : 'M', x + 2, yMid + 3);
           }
         }
       } else if (tr.type === 'bus') {
-        for (let i = 0; i < vis.length; i++) {
-          const s = vis[i];
-          const x = lblW + i * stepX;
-          if (s.pmpLock) {
+        for (let i = 0; i < visLen; i++) {
+          if (dv.getUint8(wireByteOff(visStart + i) + 6)) {
+            const x = lblW + i * stepX;
             ctx.fillStyle = 'rgba(52,211,153,0.25)';
             ctx.fillRect(x + 0.5, yHi, Math.max(1, stepX - 1), yLo - yHi);
           }
         }
       } else if (tr.type === 'uart') {
-        for (let i = 0; i < vis.length; i++) {
-          const s = vis[i];
-          if (!s.uartValid) continue;
+        for (let i = 0; i < visLen; i++) {
+          const o = wireByteOff(visStart + i);
+          if ((dv.getUint8(o + 7) & 16) === 0) continue;
           const x = lblW + i * stepX;
           ctx.fillStyle = 'rgba(52,211,153,0.45)';
           ctx.fillRect(x, yHi, Math.max(4, stepX), yLo - yHi);
-          const chStr = s.uartByte >= 32 && s.uartByte < 127 ? String.fromCharCode(s.uartByte) : '\\n';
+          const ub = dv.getUint8(o + 55);
+          const chStr = ub >= 32 && ub < 127 ? String.fromCharCode(ub) : '\\n';
           ctx.fillStyle = '#000';
           ctx.fillText(chStr, x + 1, yMid + 3);
         }
       } else if (tr.type === 'bar') {
-        for (let i = 0; i < vis.length; i++) {
-          const s = vis[i];
-          if (!s.erasureDelta && !s.toggleDelta) continue;
+        for (let i = 0; i < visLen; i++) {
+          const o = wireByteOff(visStart + i);
+          const ed = dv.getUint16(o + 52, true);
+          const td = dv.getUint8(o + 54);
+          if (!ed && !td) continue;
           const x = lblW + i * stepX;
-          const bh = Math.max(2, Math.min(yLo - yHi, ((s.erasureDelta || 1) / 20) * (yLo - yHi)));
-          ctx.fillStyle = s.vaultZeroize ? '#c084fc' : '#f87171';
+          const bh = Math.max(2, Math.min(yLo - yHi, ((ed || 1) / 20) * (yLo - yHi)));
+          ctx.fillStyle = (dv.getUint8(o + 7) & 4) !== 0 ? '#c084fc' : '#f87171';
           ctx.fillRect(x + 0.5, yLo - bh, Math.max(1.5, stepX - 1), bh);
         }
       }
     }
 
-    // Highlight inspected cycle cursor
-    const pickIdx = selectedWaveIdx >= 0 && selectedWaveIdx < vis.length ? selectedWaveIdx : vis.length - 1;
-    if (pickIdx >= 0 && vis[pickIdx]) {
-      const s = vis[pickIdx];
+    // Highlight inspected cycle cursor (BigInt only decoded for the single selected cycle)
+    const pickIdx = selectedWaveIdx >= 0 && selectedWaveIdx < visLen ? selectedWaveIdx : visLen - 1;
+    if (pickIdx >= 0 && dv) {
+      const o = wireByteOff(visStart + pickIdx);
+      const clk = dv.getUint32(o, true);
+      const ph = dv.getUint8(o + 4);
+      const pr = dv.getUint8(o + 5);
+      const fl = dv.getUint8(o + 7);
+      const pc = dv.getBigUint64(o + 8, true);
+      const rdata = dv.getBigUint64(o + 16, true);
+      const ir = dv.getUint32(o + 48, true);
+      const ed = dv.getUint16(o + 52, true);
+      const td = dv.getUint8(o + 54);
       const cx = lblW + (pickIdx + 0.5) * stepX;
       ctx.strokeStyle = 'rgba(56,189,248,0.85)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, ch); ctx.stroke();
       if (waveInfoEl) {
         waveInfoEl.textContent =
-          `clk #${s.clk} · ${PHASE_NAMES[s.phase]} · ${PRIV_NAMES[s.priv] || s.priv}${s.sv39Active ? ' · Sv39' : ''} · PC=${hex64(s.pc)} · IR=${hex32(s.ir)} · CE=${s.vaultCe ? 1 : 0} ZERO=${s.vaultZeroize ? 1 : 0} RDATA=${hex64(s.vaultRdata)} · Δerase=${s.erasureDelta} Δtog=${s.toggleDelta}`;
+          `clk #${clk} · ${PHASE_NAMES[ph]} · ${PRIV_NAMES[pr] || pr}${(fl & 128) ? ' · Sv39' : ''} · PC=${hex64(pc)} · IR=${hex32(ir)} · CE=${(fl & 1) ? 1 : 0} ZERO=${(fl & 4) ? 1 : 0} RDATA=${hex64(rdata)} · Δerase=${ed} Δtog=${td}`;
       }
     } else if (waveInfoEl) {
       waveInfoEl.textContent = '0 clock cycles sampled';
@@ -2201,24 +2259,38 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     }
 
     if (viewMode === 'block') {
-      // Top schematic legend strip
-      octx.fillStyle = 'rgba(2, 5, 10, 0.90)';
-      octx.fillRect(0, 0, cssW, Math.max(24, cssH * 0.082));
-      octx.strokeStyle = '#151c27';
-      octx.lineWidth = 1;
-      octx.beginPath();
-      octx.moveTo(0, Math.max(24, cssH * 0.082) + 0.5);
-      octx.lineTo(cssW, Math.max(24, cssH * 0.082) + 0.5);
-      octx.stroke();
-      const legY = Math.max(12, cssH * 0.042);
-      octx.font = '700 9.5px ui-monospace, Consolas, monospace';
-      octx.textBaseline = 'middle';
-      let lx = 12;
+      // Top schematic legend strip (wraps cleanly to 2 rows on narrow viewports so legend & hint never collide)
       const items = [
         ['#34d399', 'KERNEL PROVED'],
         ['#38bdf8', 'YOSYS EQUIV'],
         ['#fbbf24', 'PHYSICAL TCB'],
       ];
+      const lensHint = lensMode === 'firewall'
+        ? 'LENS: FIREWALL (Vault attack & zeroize)'
+        : lensMode === 'landauer'
+          ? 'LENS: LANDAUER (bit-erasure heat)'
+          : cssW < 420
+            ? 'Tap block to inspect & verify'
+            : 'Click any block to inspect wires & verify in Wasm';
+      octx.font = '700 9.5px ui-monospace, Consolas, monospace';
+      let legendNeedW = 12;
+      for (const [, lbl] of items) legendNeedW += measureCachedWidth(octx, lbl) + 26;
+      octx.font = '9.5px ui-monospace, Consolas, monospace';
+      const hintW = measureCachedWidth(octx, lensHint);
+      const stackHint = legendNeedW + hintW + 18 > cssW;
+      const barH = stackHint ? Math.max(40, cssH * 0.125) : Math.max(24, cssH * 0.082);
+      octx.fillStyle = 'rgba(2, 5, 10, 0.90)';
+      octx.fillRect(0, 0, cssW, barH);
+      octx.strokeStyle = '#151c27';
+      octx.lineWidth = 1;
+      octx.beginPath();
+      octx.moveTo(0, barH + 0.5);
+      octx.lineTo(cssW, barH + 0.5);
+      octx.stroke();
+      const legY = stackHint ? 12 : Math.max(12, cssH * 0.042);
+      octx.font = '700 9.5px ui-monospace, Consolas, monospace';
+      octx.textBaseline = 'middle';
+      let lx = 12;
       for (const [col, lbl] of items) {
         octx.fillStyle = col;
         octx.fillRect(lx, legY - 4, 8, 8);
@@ -2228,13 +2300,13 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       }
       octx.fillStyle = '#64748b';
       octx.font = '9.5px ui-monospace, Consolas, monospace';
-      octx.textAlign = 'right';
-      const lensHint = lensMode === 'firewall'
-        ? 'LENS: FIREWALL (Vault attack & zeroize)'
-        : lensMode === 'landauer'
-          ? 'LENS: LANDAUER (bit-erasure heat)'
-          : 'Click any block to inspect wires & verify in Wasm';
-      octx.fillText(lensHint, cssW - 12, legY);
+      if (stackHint) {
+        octx.textAlign = 'left';
+        octx.fillText(lensHint, 12, Math.min(barH - 10, legY + 17));
+      } else {
+        octx.textAlign = 'right';
+        octx.fillText(lensHint, cssW - 12, legY);
+      }
       octx.textAlign = 'left';
       octx.textBaseline = 'alphabetic';
     } else if (viewMode === 'chain') {
@@ -2413,18 +2485,25 @@ export async function mountSocObservatory(rootEl, opts = {}) {
             line3Y
           );
         } else if (n.id === 'vault_sram_bank1') {
-          const last = samples.length ? samples[samples.length - 1] : null;
-          octx.fillStyle = last?.vaultZeroize ? '#c084fc' : '#34d399';
+          const fl = wireRing.len && wireRing.dv ? wireRing.dv.getUint8(wireByteOff(wireRing.len - 1) + 7) : 0;
+          octx.fillStyle = (fl & 4) ? '#c084fc' : '#34d399';
           octx.fillText(
-            ellipsize(octx, last?.vaultZeroize ? 'ZEROIZE STROBE → 0x0' : `CE=${last?.vaultCe ? 1 : 0} · U-mode leak: 0 bits`, innerW),
+            ellipsize(octx, (fl & 4) ? 'ZEROIZE STROBE → 0x0' : `CE=${(fl & 1) ? 1 : 0} · U-mode leak: 0 bits`, innerW),
             rx + pad,
             line3Y
           );
         } else if (n.id === 'physproof_rv64_fsm') {
-          const last = samples.length ? samples[samples.length - 1] : null;
+          const hasLast = wireRing.len > 0 && Boolean(wireRing.dv);
+          const lo = hasLast ? wireByteOff(wireRing.len - 1) : 0;
           octx.fillStyle = '#38bdf8';
           octx.fillText(
-            ellipsize(octx, last ? `clk #${last.clk} · ${PHASE_NAMES[last.phase]} · ${PRIV_NAMES[last.priv] || last.priv}` : 'clk #0 · FETCH · M-MODE', innerW),
+            ellipsize(
+              octx,
+              hasLast
+                ? `clk #${wireRing.dv.getUint32(lo, true)} · ${PHASE_NAMES[wireRing.dv.getUint8(lo + 4)]} · ${PRIV_NAMES[wireRing.dv.getUint8(lo + 5)] || wireRing.dv.getUint8(lo + 5)}`
+                : 'clk #0 · FETCH · M-MODE',
+              innerW
+            ),
             rx + pad,
             line3Y
           );
@@ -2642,6 +2721,19 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (px < vp.x || px > vp.x + vp.w || py < vp.y || py > vp.y + vp.h) return null;
     const ux = (px - vp.x) / Math.max(1, vp.w);
     const uy = (py - vp.y) / Math.max(1, vp.h);
+    const gs = dieData.gridSize;
+    if (gs && dieData.gridOff && dieData.gridIdx) {
+      const gx = Math.max(0, Math.min(gs - 1, Math.floor(ux * gs)));
+      const gy = Math.max(0, Math.min(gs - 1, Math.floor(uy * gs)));
+      const b = gy * gs + gx;
+      const start = dieData.gridOff[b];
+      const end = dieData.gridOff[b + 1];
+      for (let k = end - 1; k >= start; k--) {
+        const c = dieData.cells[dieData.gridIdx[k]];
+        if (ux >= c.x && ux <= c.x + c.w && uy >= c.y && uy <= c.y + c.h) return c;
+      }
+      return null;
+    }
     for (let i = dieData.cells.length - 1; i >= 0; i--) {
       const c = dieData.cells[i];
       if (ux >= c.x && ux <= c.x + c.w && uy >= c.y && uy <= c.y + c.h) return c;
@@ -2789,8 +2881,8 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const x = ev.clientX - rect.left;
       const lblW = 92;
       const plotW = Math.max(80, rect.width - lblW - 8);
-      if (x < lblW || !samples.length) return;
-      const maxVis = Math.min(samples.length, Math.max(24, Math.floor(plotW / 8)));
+      if (x < lblW || !wireRing.len) return;
+      const maxVis = Math.min(wireRing.len, Math.max(24, Math.floor(plotW / 8)));
       const idx = Math.floor(((x - lblW) / plotW) * maxVis);
       selectedWaveIdx = Math.max(0, Math.min(maxVis - 1, idx));
       drawWaveform();

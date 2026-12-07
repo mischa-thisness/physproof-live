@@ -6,6 +6,24 @@ const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 let worker = null;
 let reqSeq = 0;
 const pendingReqs = new Map();
+const verifiedStats = new Map(); // shared key -> { ms, decls, axioms }
+const verifiedListeners = new Set();
+
+export { verifiedStats as sharedVerifiedStats };
+
+export function onVerifiedProofChange(fn) {
+  if (typeof fn !== 'function') return () => {};
+  verifiedListeners.add(fn);
+  return () => verifiedListeners.delete(fn);
+}
+
+function recordVerifiedProof(key, stats) {
+  if (!key) return;
+  verifiedStats.set(key, stats);
+  for (const fn of verifiedListeners) {
+    try { fn(key, stats); } catch (_) {}
+  }
+}
 
 function ensureWorker() {
   if (!worker) {
@@ -18,6 +36,7 @@ function ensureWorker() {
     });
     worker.addEventListener('error', (ev) => {
       const errMsg = ev?.message || 'Kernel Web Worker crashed';
+      worker = null;
       for (const [id, entry] of pendingReqs.entries()) {
         pendingReqs.delete(id);
         entry.onMsg({ id, type: 'error', error: errMsg });
@@ -25,6 +44,47 @@ function ensureWorker() {
     });
   }
   return worker;
+}
+
+/**
+ * Shared singleton nanoda_lib kernel.wasm proof verifier.
+ * Reused across the `VERIFY KERNEL` drawer AND `#control` so the browser only spawns ONE
+ * `kernel_worker.js` + ONE 476 KB `kernel.wasm` instance and synchronizes verified checkmarks.
+ */
+export function verifyProofInSharedWorker(item, onProgress = null) {
+  const w = ensureWorker();
+  const myId = ++reqSeq;
+  const key = item.key || item.decl;
+  return new Promise((resolve) => {
+    pendingReqs.set(myId, {
+      owner: 'shared',
+      resolve,
+      onMsg(msg) {
+        if (msg.type === 'stage' || msg.type === 'progress') {
+          if (typeof onProgress === 'function') onProgress(msg);
+          return;
+        }
+        pendingReqs.delete(myId);
+        if (msg.type === 'done' && msg.report?.ok) {
+          const ms = msg.timings?.verifyMs ?? 0;
+          const decls = msg.report.decls_checked ?? msg.report.num_decls ?? 0;
+          const axioms = Array.isArray(msg.report.axioms) ? msg.report.axioms : [];
+          recordVerifiedProof(key, { ms, decls, axioms });
+          resolve({ ok: true, ms, decls, axioms, report: msg.report, timings: msg.timings });
+        } else {
+          resolve({
+            ok: false,
+            ms: 0,
+            decls: 0,
+            axioms: [],
+            error: msg.error || msg.report?.error || 'Verification failed',
+            report: msg.report || null,
+          });
+        }
+      },
+    });
+    w.postMessage({ id: myId, url: item.url, targetDecl: item.decl });
+  });
 }
 
 function fmtBytes(n) {
@@ -58,7 +118,10 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
   let batchCancel = false;
   const cardByKey = new Map();
   const btnByKey = new Map();
-  const verifiedStats = new Map(); // key -> { ms, decls }
+
+  onVerifiedProofChange(() => {
+    syncCardHighlights(null);
+  });
 
   function visibleProofs() {
     const all = manifest?.proofs || [];
@@ -176,6 +239,8 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
       if (isAct && busyPct !== null) {
         btn.className = 'btn btn-verify k-verify-btn is-busy';
         btn.textContent = busyPct >= 0 ? `CHECKING ${busyPct}%…` : 'LOADING…';
+      } else if (isAct && btn.classList.contains('is-busy') && !done) {
+        // Preserve in-progress drawer verification text when an external (#control) verify completes
       } else if (done) {
         btn.className = 'btn btn-verify k-verify-btn is-done';
         btn.textContent = `✓ VERIFIED · ${fmtMs(done.ms)}`;
@@ -279,14 +344,15 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
     renderResult([progBox]);
 
     return new Promise((resolve) => {
-      // Resolve any superseded in-flight request cleanly so callers never hang
+      // Only supersede earlier drawer requests; preserve concurrent #control shared verifications
       for (const [oldId, oldEntry] of pendingReqs.entries()) {
-        if (oldId !== myId) {
+        if (oldId !== myId && oldEntry.owner === 'drawer') {
           pendingReqs.delete(oldId);
           oldEntry.resolve({ ok: false, superseded: true });
         }
       }
       pendingReqs.set(myId, {
+        owner: 'drawer',
         resolve,
         onMsg(msg) {
           if (msg.id !== activeReq) return;
@@ -310,7 +376,11 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
             const t = msg.timings;
             statusEl.textContent = r.ok ? `VERIFIED · ${fmtMs(t.verifyMs)}` : 'FAILED';
             if (r.ok && activeKey) {
-              verifiedStats.set(activeKey, { ms: t.verifyMs, decls: r.decls_checked });
+              recordVerifiedProof(activeKey, {
+                ms: t.verifyMs,
+                decls: r.decls_checked,
+                axioms: Array.isArray(r.axioms) ? r.axioms : [],
+              });
             }
             syncCardHighlights(null);
 

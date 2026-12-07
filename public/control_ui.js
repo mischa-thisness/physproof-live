@@ -175,9 +175,6 @@ const SCOPE_LEDGER = [
 ];
 
 const Q_SCALE = 1048576;
-const LYAP_P11 = 1793024 / Q_SCALE;
-const LYAP_P12 = 613376 / Q_SCALE;
-const LYAP_P22 = 808448 / Q_SCALE;
 const SUBLEVEL_C = 0.5;
 const TRAP_C = 1 / 64;
 const BALL_R = 0.0625;
@@ -188,14 +185,6 @@ function fmtSci(v) {
   if (a === 0) return '0.0000';
   if (a >= 1e-3 && a < 1e4) return v.toFixed(4);
   return v.toExponential(2);
-}
-
-function fmtMs(ms) {
-  const v = Number(ms);
-  if (!Number.isFinite(v) || v < 0) return '0ms';
-  if (v >= 1000) return `${(v / 1000).toFixed(2)}s`;
-  if (v >= 10) return `${Math.round(v)}ms`;
-  return `${v.toFixed(1)}ms`;
 }
 
 async function loadControlWasm() {
@@ -262,20 +251,31 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
   const verifyBannerEl = q('ctrl-verify-banner');
   const ledgerBodyEl = q('ctrl-ledger-body');
 
-  const [instance, certBundle] = await Promise.all([loadControlWasm(), loadCertBundle()]);
+  const [instance, certBundle, kernelMod] = await Promise.all([
+    loadControlWasm(),
+    loadCertBundle(),
+    import(assetUrl('/kernel_ui.js')),
+  ]);
+  const fmtMs = kernelMod.fmtMs;
   const wasm = instance.exports;
   const ringCap = Number(wasm.ring_cap());
   const numInt = Number(wasm.num_integrators());
   const ringPtr = Number(wasm.ring_ptr());
   const statsPtr = Number(wasm.stats_ptr());
+  const contourPtr = Number(wasm.contour_ptr());
+  const oscBoundsPtr = Number(wasm.osc_bounds_ptr());
 
   let ringView = new Float64Array(wasm.memory.buffer, ringPtr, numInt * ringCap * 4);
   let statsView = new Float64Array(wasm.memory.buffer, statsPtr, 48);
+  let contourView = new Float64Array(wasm.memory.buffer, contourPtr, 512);
+  let oscBoundsView = new Float64Array(wasm.memory.buffer, oscBoundsPtr, 4);
 
   const ensureViews = () => {
     if (ringView.buffer !== wasm.memory.buffer) {
       ringView = new Float64Array(wasm.memory.buffer, ringPtr, numInt * ringCap * 4);
       statsView = new Float64Array(wasm.memory.buffer, statsPtr, 48);
+      contourView = new Float64Array(wasm.memory.buffer, contourPtr, 512);
+      oscBoundsView = new Float64Array(wasm.memory.buffer, oscBoundsPtr, 4);
     }
   };
 
@@ -367,73 +367,51 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
     }
   }
 
-  // Local dedicated kernel.wasm worker for inline nanoda_lib verification
-  let kWorker = null;
-  let kReqId = 0;
-  const kPending = new Map();
+  // Reuse shared singleton kernel_worker.js + 476 KB kernel.wasm from kernel_ui.js
   let batchBusy = false;
+  const proofCardUi = new Map();
 
-  function ensureKernelWorker() {
-    if (!kWorker) {
-      kWorker = new Worker(assetUrl('/kernel_worker.js'), { type: 'module' });
-      kWorker.addEventListener('message', (ev) => {
-        const msg = ev.data;
-        if (!msg || msg.id == null) return;
-        const cb = kPending.get(msg.id);
-        if (cb) cb(msg);
-      });
-      kWorker.addEventListener('error', (ev) => {
-        const err = ev?.message || 'kernel_worker error';
-        for (const [id, cb] of kPending.entries()) {
-          kPending.delete(id);
-          cb({ id, type: 'error', error: err });
-        }
-      });
+  function applyVerifiedUi(key, stats) {
+    const ui = proofCardUi.get(key);
+    if (!ui || !stats) return;
+    ui.btn.disabled = false;
+    ui.btn.className = 'btn btn-xs btn-verify is-done';
+    ui.btn.textContent = `✓ ${fmtMs(stats.ms)}`;
+    if (ui.meta) {
+      const ax = Array.isArray(stats.axioms) ? stats.axioms : [];
+      ui.meta.textContent = `OK · ${stats.decls} decls · axioms=[${ax.length ? ax.join(', ') : '∅'}]`;
+      ui.meta.className = 'ctrl-proof-meta c-pure';
     }
-    return kWorker;
   }
 
-  function runSingleProof(item, btnEl, metaEl) {
-    return new Promise((resolve) => {
-      const id = ++kReqId;
-      btnEl.disabled = true;
-      btnEl.textContent = item.fast ? 'CHECKING…' : 'CHECKING 592…';
-      btnEl.className = 'btn btn-xs btn-verify is-busy';
-      kPending.set(id, (msg) => {
-        if (msg.type === 'progress') {
-          const pct = msg.total ? Math.round((100 * msg.checked) / msg.total) : 0;
-          btnEl.textContent = `${pct}%…`;
-          return;
-        }
-        if (msg.type === 'stage') {
-          if (msg.stage === 'decompressing') btnEl.textContent = 'UNZIP…';
-          return;
-        }
-        kPending.delete(id);
-        btnEl.disabled = false;
-        if (msg.type === 'done' && msg.report?.ok) {
-          const ms = msg.timings?.verifyMs ?? 0;
-          const decls = msg.report.decls_checked ?? msg.report.num_decls ?? 0;
-          const ax = Array.isArray(msg.report.axioms) ? msg.report.axioms : [];
-          btnEl.className = 'btn btn-xs btn-verify is-done';
-          btnEl.textContent = `✓ ${fmtMs(ms)}`;
-          if (metaEl) {
-            metaEl.textContent = `OK · ${decls} decls · axioms=[${ax.length ? ax.join(', ') : '∅'}]`;
-            metaEl.className = 'ctrl-proof-meta c-pure';
-          }
-          resolve({ ok: true, ms, decls });
-        } else {
-          btnEl.className = 'btn btn-xs';
-          btnEl.textContent = 'ERR · RETRY';
-          if (metaEl) {
-            metaEl.textContent = msg.error || msg.report?.error || 'Verification failed';
-            metaEl.className = 'ctrl-proof-meta c-ax';
-          }
-          resolve({ ok: false, ms: 0, decls: 0 });
-        }
-      });
-      ensureKernelWorker().postMessage({ id, url: item.url, targetDecl: item.decl });
+  kernelMod.onVerifiedProofChange((key, stats) => {
+    applyVerifiedUi(key, stats);
+  });
+
+  async function runSingleProof(item, btnEl, metaEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = item.fast ? 'CHECKING…' : 'CHECKING 592…';
+    btnEl.className = 'btn btn-xs btn-verify is-busy';
+    const res = await kernelMod.verifyProofInSharedWorker(item, (msg) => {
+      if (msg.type === 'progress') {
+        const pct = msg.total ? Math.round((100 * msg.checked) / msg.total) : 0;
+        btnEl.textContent = `${pct}%…`;
+      } else if (msg.type === 'stage' && msg.stage === 'decompressing') {
+        btnEl.textContent = 'UNZIP…';
+      }
     });
+    btnEl.disabled = false;
+    if (res.ok) {
+      applyVerifiedUi(item.key, { ms: res.ms, decls: res.decls, axioms: res.axioms });
+      return { ok: true, ms: res.ms, decls: res.decls };
+    }
+    btnEl.className = 'btn btn-xs';
+    btnEl.textContent = 'ERR · RETRY';
+    if (metaEl) {
+      metaEl.textContent = res.error || 'Verification failed';
+      metaEl.className = 'ctrl-proof-meta c-ax';
+    }
+    return { ok: false, ms: 0, decls: 0 };
   }
 
   function buildProofCards() {
@@ -490,6 +468,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
       card.append(top, note, foot);
       frag.appendChild(card);
       entries.push({ item, btn, meta });
+      proofCardUi.set(item.key, { btn, meta });
+      const prevVerified = kernelMod.sharedVerifiedStats?.get(item.key);
+      if (prevVerified) applyVerifiedUi(item.key, prevVerified);
     }
     proofListEl.replaceChildren(frag);
 
@@ -574,7 +555,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
         const on = en.has(ig.id);
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        drawAll();
+        drawAll(true);
       });
       frag.appendChild(b);
     }
@@ -604,6 +585,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
     if (th5El) th5El.textContent = is5B ? 'u(t)' : 'max|ΔH|';
     if (th6El) th6El.textContent = is5B ? 'BASIN / TRAP' : 'max|ΔH̃|';
     buildTraceToggles();
+    initMetricsTable();
   }
 
   function buildPresets() {
@@ -661,31 +643,15 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
   }
 
   function drawLyapEllipse(ctx, cLevel, toX, toY, color, dash, lw) {
-    // Eigendecomposition of 2x2 symmetric P = [[p11, p12], [p12, p22]]
-    const tr = LYAP_P11 + LYAP_P22;
-    const det = LYAP_P11 * LYAP_P22 - LYAP_P12 * LYAP_P12;
-    const disc = Math.sqrt(Math.max(0, 0.25 * tr * tr - det));
-    const l1 = 0.5 * tr + disc;
-    const l2 = 0.5 * tr - disc;
-    const theta = 0.5 * Math.atan2(2 * LYAP_P12, LYAP_P11 - LYAP_P22);
-    const r1 = Math.sqrt(cLevel / l1);
-    const r2 = Math.sqrt(cLevel / l2);
-    const ct = Math.cos(theta);
-    const st = Math.sin(theta);
-
+    ensureViews();
+    const count = Number(wasm.eval_lyap_ellipse(cLevel, 96));
     ctx.strokeStyle = color;
     ctx.lineWidth = lw;
     ctx.setLineDash(dash);
     ctx.beginPath();
-    const steps = 96;
-    for (let i = 0; i <= steps; i++) {
-      const a = (i / steps) * Math.PI * 2;
-      const u = r1 * Math.cos(a);
-      const wv = r2 * Math.sin(a);
-      const x = ct * u - st * wv;
-      const v = st * u + ct * wv;
-      const px = toX(x);
-      const py = toY(v);
+    for (let i = 0; i < count; i++) {
+      const px = toX(contourView[i * 2]);
+      const py = toY(contourView[i * 2 + 1]);
       if (i === 0) ctx.moveTo(px, py);
       else ctx.lineTo(px, py);
     }
@@ -779,7 +745,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
       ctx.strokeRect(toX(-0.75), toY(1.0), toX(0.75) - toX(-0.75), toY(-1.0) - toY(1.0));
       ctx.setLineDash([]);
 
-      // Unstable double-well saddle line at x = -1 (q = 0)
+      // Unstable double-well saddle line at x = -1 (q = 0) — label drawn in drawPhaseSpace below legend box
       const sxSad = Math.round(toX(-1.0)) + 0.5;
       ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
       ctx.lineWidth = 1.2;
@@ -789,9 +755,6 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
       ctx.lineTo(sxSad, h);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = '#f87171';
-      ctx.font = '10px ui-monospace, monospace';
-      ctx.fillText('saddle x=−1', sxSad + 4, 28);
 
       // Certified invariant sublevel ellipse Omega_0.5 and post-entry trap V <= 1/64
       drawLyapEllipse(ctx, SUBLEVEL_C, toX, toY, '#34d399', [], 1.8);
@@ -809,14 +772,17 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
 
       ctx.fillStyle = '#34d399';
       ctx.font = '10px ui-monospace, monospace';
-      ctx.fillText('Ω₀.₅ (V ≤ 0.5)', toX(0.32), toY(0.78));
+      ctx.fillText('Ω₀.₅ (V ≤ 0.5)', Math.min(toX(0.32), w - 92), Math.max(24, toY(0.78)));
       ctx.fillStyle = '#38bdf8';
-      ctx.fillText('B₀.₀₆₂₅ / V≤1/64', toX(0.08), toY(-0.14));
+      ctx.fillText('B₀.₀₆₂₅ / V≤1/64', Math.min(toX(0.08), w - 106), toY(-0.14));
       ctx.fillStyle = '#64748b';
       ctx.font = '11px ui-monospace, monospace';
       ctx.fillText('x = q − 1 →', w - 88, toY(0) - 6);
-      ctx.fillText('↑ v (velocity)', toX(0) + 6, 14);
-      ctx.fillText('CLICK INSIDE Ω₀.₅ TO TEST VERIFIED Q4.11 vs PASSIVE u=0', 10, h - 10);
+      ctx.fillText('↑ v (velocity)', Math.min(toX(0) + 6, w - 96), 14);
+      const hint5b = w < 440
+        ? 'CLICK Ω₀.₅ TO TEST Q4.11 vs u=0'
+        : 'CLICK INSIDE Ω₀.₅ TO TEST VERIFIED Q4.11 vs PASSIVE u=0';
+      ctx.fillText(hint5b, 10, h - 12);
 
       contourOffscreen = off;
       return off;
@@ -832,21 +798,23 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
     ctx.stroke();
 
     if (sysId === 0) {
+      ensureViews();
+      const cSteps = Math.max(64, Math.min(512, Math.floor(w / 2) + 1));
       const levels = [-0.2, -0.1, 0.0, 0.25, 0.75, 1.5];
       for (const E of levels) {
         const isSep = E === 0.0;
+        const nPts = Number(wasm.eval_duffing_contour(0, omega, E, b.qMin, b.qMax, cSteps));
         ctx.strokeStyle = isSep ? '#334155' : '#161c26';
         ctx.lineWidth = isSep ? 1.25 : 1;
         ctx.setLineDash(isSep ? [5, 4] : []);
         for (const sign of [1, -1]) {
           ctx.beginPath();
           let pen = false;
-          for (let px = 0; px <= w; px += 2) {
-            const qv = b.qMin + (px / w) * (b.qMax - b.qMin);
-            const vq = -0.5 * qv * qv + 0.25 * qv * qv * qv * qv;
-            const rad = 2 * (E - vq);
-            if (rad >= 0) {
-              const py = toY(sign * Math.sqrt(rad));
+          for (let k = 0; k < nPts; k++) {
+            const pMag = contourView[k];
+            if (pMag >= 0) {
+              const px = (k / (nPts - 1)) * w;
+              const py = toY(sign * pMag);
               if (!pen) { ctx.moveTo(px, py); pen = true; }
               else ctx.lineTo(px, py);
             } else {
@@ -971,17 +939,49 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
     }
 
     phaseCtx.font = '11px ui-monospace, monospace';
-    let ly = 16;
+    const legItems = [];
+    let maxLegW = 72;
     for (const ig of traces) {
       if (!en.has(ig.id)) continue;
       const sb = 12 + ig.id * 7;
       const ov = statsView[sb + 6] > 0.5;
       const escaped = sysId === 2 && statsView[sb] < -1.0;
-      phaseCtx.fillStyle = ig.color;
-      phaseCtx.fillRect(10, ly - 8, 8, 8);
-      phaseCtx.fillStyle = '#e4e7ec';
-      phaseCtx.fillText(`${ig.short}${ov ? ' [BLOWUP]' : escaped ? ' [SADDLE ESCAPE]' : ''}`, 23, ly);
-      ly += 15;
+      const txt = `${ig.short}${ov ? ' [BLOWUP]' : escaped ? ' [SADDLE ESCAPE]' : ''}`;
+      const tw = phaseCtx.measureText(txt).width;
+      if (tw > maxLegW) maxLegW = tw;
+      legItems.push({ color: ig.color, txt });
+    }
+    const legBoxX = 6;
+    const legBoxY = 6;
+    const legBoxW = Math.min(w - 12, Math.ceil(maxLegW + 26));
+    const legBoxH = legItems.length ? legItems.length * 15 + 8 : 0;
+    const legendBottom = legBoxY + legBoxH;
+    if (legBoxH > 0) {
+      phaseCtx.fillStyle = 'rgba(0, 0, 0, 0.80)';
+      phaseCtx.fillRect(legBoxX, legBoxY, legBoxW, legBoxH);
+      phaseCtx.strokeStyle = '#1e293b';
+      phaseCtx.lineWidth = 1;
+      phaseCtx.strokeRect(legBoxX + 0.5, legBoxY + 0.5, legBoxW - 1, legBoxH - 1);
+      let ly = legBoxY + 14;
+      for (const li of legItems) {
+        phaseCtx.fillStyle = li.color;
+        phaseCtx.fillRect(legBoxX + 6, ly - 8, 8, 8);
+        phaseCtx.fillStyle = '#e4e7ec';
+        phaseCtx.fillText(li.txt, legBoxX + 19, ly);
+        ly += 15;
+      }
+    }
+    if (sysId === 2) {
+      // Shift red saddle label cleanly below top-left legend pill so mobile 390x844 never collides
+      const sxSad = Math.round(toX(-1.0)) + 0.5;
+      const sadY = Math.min(h - 28, Math.max(legendBottom + 14, 72));
+      const sadLbl = 'saddle x=−1';
+      phaseCtx.font = '10px ui-monospace, monospace';
+      const sw = Math.ceil(phaseCtx.measureText(sadLbl).width) + 8;
+      phaseCtx.fillStyle = 'rgba(0, 0, 0, 0.82)';
+      phaseCtx.fillRect(sxSad + 3, sadY - 10, sw, 14);
+      phaseCtx.fillStyle = '#f87171';
+      phaseCtx.fillText(sadLbl, sxSad + 7, sadY);
     }
   }
 
@@ -1000,27 +1000,17 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
     const ph = Math.max(40, h - padT - padB);
 
     const head = Math.floor(statsView[2]);
-    const len = Math.floor(statsView[3]);
-    const win = Math.min(len, 512);
+    const traces = activeTraces();
+    const en = activeEnabled();
+    let enMask = 0;
+    for (const id of en) enMask |= 1 << id;
+    const win = Number(wasm.project_osc_bounds(enMask, 512));
     const startIdx = (head - win + ringCap) % ringCap;
     const toX = (k) => padL + (win > 1 ? (k / (win - 1)) * pw : 0);
 
-    const traces = activeTraces();
-    const en = activeEnabled();
-
     if (sysId === 2) {
       // Track 5B mode: Plot Lyapunov V(t) (solid, [0..vMax]) + verified u(t) (dashed cyan)
-      let vMax = Math.max(0.55, statsView[8] * 1.15);
-      for (const id of [0, 1, 2, 3, 4]) {
-        if (!en.has(id)) continue;
-        const baseOff = id * ringCap * 4;
-        for (let k = 0; k < win; k++) {
-          const slot = (startIdx + k) % ringCap;
-          const vv = ringView[baseOff + slot * 4 + 2];
-          if (Number.isFinite(vv) && vv < 4.0 && vv > vMax) vMax = vv;
-        }
-      }
-      vMax *= 1.08;
+      const vMax = oscBoundsView[0] || 0.6;
       const toYV = (v) => padT + ph - (Math.max(0, Math.min(vMax, v)) / vMax) * ph;
 
       oscCtx.strokeStyle = '#141a24';
@@ -1106,28 +1096,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
       return;
     }
 
-    // Track 5A mode: ΔH(t) vs ΔH̃₂(t)
-    const h0 = statsView[8];
-    const hs0 = statsView[9];
-    let yMax = 1e-4;
-    for (const id of [0, 1, 3, 4]) {
-      if (!en.has(id)) continue;
-      const baseOff = id * ringCap * 4;
-      for (let k = 0; k < win; k++) {
-        const slot = (startIdx + k) % ringCap;
-        const dh = Math.abs(ringView[baseOff + slot * 4 + 2] - h0);
-        if (Number.isFinite(dh) && dh < 25 && dh > yMax) yMax = dh;
-      }
-    }
-    if (en.has(2)) {
-      const baseOff = 2 * ringCap * 4;
-      for (let k = 0; k < win; k++) {
-        const slot = (startIdx + k) % ringCap;
-        const dh = Math.abs(ringView[baseOff + slot * 4 + 2] - h0);
-        if (Number.isFinite(dh) && dh < 4 * yMax && dh > yMax) yMax = dh;
-      }
-    }
-    yMax *= 1.18;
+    // Track 5A mode: ΔH(t) vs ΔH̃₂(t) — bounds already projected in control.wasm::project_osc_bounds
+    const yMax = oscBoundsView[0] || 1e-4;
+    const h0 = oscBoundsView[2];
+    const hs0 = oscBoundsView[3];
 
     const toY = (d) => padT + ph * 0.5 - (Math.max(-yMax, Math.min(yMax, d)) / yMax) * (ph * 0.48);
 
@@ -1200,7 +1172,62 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
     oscCtx.fillText(`window: last ${win} steps (dt = ${hStep.toFixed(2)})`, w - 196, h - 5);
   }
 
-  function syncHudAndTable() {
+  // Persistent <tr>/<td> cell references built once per mode — zero replaceChildren() on 240Hz rAF!
+  let metricsRows = [];
+  let lastHudSyncMs = 0;
+
+  function initMetricsTable() {
+    metricsRows = [];
+    if (!metricsBodyEl) return;
+    const traces = activeTraces();
+    const frag = document.createDocumentFragment();
+    for (const ig of traces) {
+      const tr = document.createElement('tr');
+      const tdName = document.createElement('td');
+      const dot = document.createElement('i');
+      dot.className = 'ctrl-swatch';
+      dot.style.background = ig.color;
+      tdName.append(dot, document.createTextNode(` ${ig.label}`));
+
+      const tdKind = document.createElement('td');
+      tdKind.className = ig.kind === 'verified' || ig.kind === 'symplectic' ? 'c-pure' : 'c-ax';
+      tdKind.textContent =
+        ig.kind === 'verified' ? 'KERNEL CERT' : ig.kind === 'symplectic' ? 'SYMPLECTIC' : 'NEG CTRL';
+
+      const tdQp = document.createElement('td');
+      tdQp.className = 'num';
+      const td4 = document.createElement('td');
+      td4.className = 'num';
+      const td5 = document.createElement('td');
+      td5.className = 'num';
+      const td6 = document.createElement('td');
+      td6.className = 'num';
+
+      tr.append(tdName, tdKind, tdQp, td4, td5, td6);
+      frag.appendChild(tr);
+      metricsRows.push({
+        ig,
+        tr,
+        tdQp,
+        td4,
+        td5,
+        td6,
+        lastTrCls: '',
+        lastQp: '',
+        last4: '',
+        last5: '',
+        last5Cls: 'num',
+        last6: '',
+        last6Cls: 'num',
+      });
+    }
+    metricsBodyEl.replaceChildren(frag);
+    lastHudSyncMs = 0;
+  }
+
+  function syncHudAndTable(force = false, nowMs = performance.now()) {
+    if (!force && nowMs - lastHudSyncMs < 40) return;
+    lastHudSyncMs = nowMs;
     ensureViews();
     const steps = Math.floor(statsView[1]);
     const simT = statsView[7];
@@ -1217,11 +1244,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
     }
     if (hudFpsEl && currentFps > 0) hudFpsEl.textContent = `${currentFps} FPS`;
 
-    if (metricsBodyEl) {
-      const traces = activeTraces();
+    if (metricsRows.length) {
       const en = activeEnabled();
-      const frag = document.createDocumentFragment();
-      for (const ig of traces) {
+      for (const row of metricsRows) {
+        const ig = row.ig;
         const sb = 12 + ig.id * 7;
         const qv = statsView[sb];
         const pv = statsView[sb + 1];
@@ -1231,67 +1257,56 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
         const maxDhs = statsView[sb + 5];
         const ov = statsView[sb + 6] > 0.5;
 
-        const tr = document.createElement('tr');
-        if (!en.has(ig.id)) tr.className = 'ctrl-row-dim';
+        const trCls = en.has(ig.id) ? '' : 'ctrl-row-dim';
+        if (row.lastTrCls !== trCls) {
+          row.tr.className = trCls;
+          row.lastTrCls = trCls;
+        }
+        const qpTxt = ov ? 'OVERFLOW' : `${qv.toFixed(2)}, ${pv.toFixed(2)}`;
+        if (row.lastQp !== qpTxt) {
+          row.tdQp.textContent = qpTxt;
+          row.lastQp = qpTxt;
+        }
 
-        const tdName = document.createElement('td');
-        const dot = document.createElement('i');
-        dot.className = 'ctrl-swatch';
-        dot.style.background = ig.color;
-        tdName.append(dot, document.createTextNode(` ${ig.label}`));
-
-        const tdKind = document.createElement('td');
-        tdKind.className = ig.kind === 'verified' || ig.kind === 'symplectic' ? 'c-pure' : 'c-ax';
-        tdKind.textContent =
-          ig.kind === 'verified' ? 'KERNEL CERT' : ig.kind === 'symplectic' ? 'SYMPLECTIC' : 'NEG CTRL';
-
-        const tdQp = document.createElement('td');
-        tdQp.className = 'num';
-        tdQp.textContent = ov ? 'OVERFLOW' : `${qv.toFixed(2)}, ${pv.toFixed(2)}`;
-
-        const td4 = document.createElement('td');
-        td4.className = 'num';
-        const td5 = document.createElement('td');
-        td5.className = 'num';
-        const td6 = document.createElement('td');
-        td6.className = 'num';
-
+        let t4; let t5; let c5 = 'num'; let t6; let c6 = 'num';
         if (is5B) {
-          td4.textContent = ov ? 'BLOWUP' : fmtSci(vOrH);
-          td5.textContent = ov ? '—' : fmtSci(uOrHs);
+          t4 = ov ? 'BLOWUP' : fmtSci(vOrH);
+          t5 = ov ? '—' : fmtSci(uOrHs);
           const inBall = Math.abs(qv) <= BALL_R && Math.abs(pv) <= BALL_R;
           const inTrap = !ov && vOrH <= TRAP_C;
           const escaped = ov || qv < -1.0 || vOrH > SUBLEVEL_C;
           if (inBall) {
-            td6.className = 'num c-pure';
-            td6.textContent = 'IN B₀.₀₆₂₅';
+            c6 = 'num c-pure';
+            t6 = 'IN B₀.₀₆₂₅';
           } else if (inTrap) {
-            td6.className = 'num c-live';
-            td6.textContent = 'V ≤ 1/64';
+            c6 = 'num c-live';
+            t6 = 'V ≤ 1/64';
           } else if (escaped) {
-            td6.className = 'num c-ax';
-            td6.textContent = qv < -1.0 ? 'ESCAPED' : 'V > 0.5';
+            c6 = 'num c-ax';
+            t6 = qv < -1.0 ? 'ESCAPED' : 'V > 0.5';
           } else {
-            td6.textContent = 'IN Ω₀.₅';
+            t6 = 'IN Ω₀.₅';
           }
         } else {
-          td4.textContent = ov ? 'BLOWUP' : fmtSci(vOrH - statsView[8]);
-          td5.className = `num ${ig.kind === 'symplectic' ? 'c-pure' : 'c-ax'}`;
-          td5.textContent = ov ? '>1e5' : fmtSci(maxDh);
-          td6.textContent = ig.id === 0 ? fmtSci(maxDhs) : '—';
+          t4 = ov ? 'BLOWUP' : fmtSci(vOrH - statsView[8]);
+          c5 = `num ${ig.kind === 'symplectic' ? 'c-pure' : 'c-ax'}`;
+          t5 = ov ? '>1e5' : fmtSci(maxDh);
+          t6 = ig.id === 0 ? fmtSci(maxDhs) : '—';
         }
 
-        tr.append(tdName, tdKind, tdQp, td4, td5, td6);
-        frag.appendChild(tr);
+        if (row.last4 !== t4) { row.td4.textContent = t4; row.last4 = t4; }
+        if (row.last5Cls !== c5) { row.td5.className = c5; row.last5Cls = c5; }
+        if (row.last5 !== t5) { row.td5.textContent = t5; row.last5 = t5; }
+        if (row.last6Cls !== c6) { row.td6.className = c6; row.last6Cls = c6; }
+        if (row.last6 !== t6) { row.td6.textContent = t6; row.last6 = t6; }
       }
-      metricsBodyEl.replaceChildren(frag);
     }
   }
 
-  function drawAll() {
+  function drawAll(forceHud = true, nowMs = performance.now()) {
     drawPhaseSpace();
     drawOscilloscope();
-    syncHudAndTable();
+    syncHudAndTable(forceHud, nowMs);
   }
 
   function frame(now) {
@@ -1318,7 +1333,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
         wasm.step_n(nSteps);
       }
     }
-    drawAll();
+    drawAll(false, now);
     rafId = requestAnimationFrame(frame);
   }
 
@@ -1391,7 +1406,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
   const indexJumpBtn = q('ctrl-open-index');
   if (indexJumpBtn && onOpenInIndex) {
     indexJumpBtn.addEventListener('click', () =>
-      onOpenInIndex(sysId === 2 ? 'PhysProof/Targets/NeuralControl' : 'PhysProof/Physics/Classical/Symplectic')
+      onOpenInIndex(sysId === 2 ? 'PhysProof.Targets.NeuralControl' : 'PhysProof.Physics.Classical.Symplectic')
     );
   }
 

@@ -10,9 +10,14 @@ const QUERY_PTR: usize = 0x00100;   // 768 B UTF-8 lowercased query scratch
 const OUT_PTR: usize = 0x00400;     // up to 2816 u32 matched module indices
 const BIN_PTR: usize = 0x03000;     // PPL3 packed binary corpus (~272 KiB)
 const LOWER_PTR: usize = 0x80000;   // SIMD128 lowercased UTF-8 string pool shadow
-const RADIX_A: usize = 0x100000;    // 4096 x u64 (32 KiB) LSD radix ping buffer
-const RADIX_B: usize = 0x108000;    // 4096 x u64 (32 KiB) LSD radix pong buffer
-const RADIX_CNT: usize = 0x110000;  // 256 x u32 (1 KiB) counting histogram
+const RADIX_A: usize = 0x100000;        // 4096 x u64 (32 KiB) LSD radix ping buffer
+const RADIX_B: usize = 0x108000;        // 4096 x u64 (32 KiB) LSD radix pong buffer
+const RADIX_CNT: usize = 0x110000;      // 256 x u32 (1 KiB) counting histogram
+const HUD_VIZ_PTR: usize = 0x111000;    // 128 x u32 (512 B) flat #index HUD micro-viz stats
+const EB_COUNTS_PTR: usize = 0x111800;  // 32 x u32 (128 B) 4x5 E x B matrix + row/col sums
+const SCRATCH_A_PTR: usize = 0x112000;  // 16 KiB input scratch A (emp u8 / curve f32)
+const SCRATCH_B_PTR: usize = 0x116000;  // 16 KiB input scratch B (br u8)
+const SCRATCH_OUT_PTR: usize = 0x11A000;// 16 KiB output scratch (bezier f32[6] / curve xy f32[2*N])
 
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
@@ -409,4 +414,421 @@ pub unsafe extern "C" fn search(
     sort_mode: u32,
 ) -> u32 {
     unsafe { search_v3(qlen, area_filter, flag_mask, 0, 0, 255, -1, sort_mode, 0) }
+}
+
+// ============================================================================
+// Bare-Metal #index HUD Micro-Viz, 4x5 E x B Matrix, Bezier Arcs & Curve Norm
+// ============================================================================
+
+#[inline(always)]
+fn simd_sqrt_f32(x: f32) -> f32 {
+    f32x4_extract_lane::<0>(f32x4_sqrt(f32x4_splat(x)))
+}
+
+/// Compact Q3 integer log2(x) for x >= 1 (returns 8 * log2(x) with 3-bit linear mantissa).
+#[inline(never)]
+fn log2_q3(x: u32) -> u32 {
+    let v = x.max(1);
+    let e = 31 - v.leading_zeros();
+    let frac = ((v << (31 - e)) >> 28) & 7;
+    (e << 3) | frac
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn hud_viz_ptr() -> u32 {
+    HUD_VIZ_PTR as u32
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn eb_counts_ptr() -> u32 {
+    EB_COUNTS_PTR as u32
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn scratch_ptr() -> u32 {
+    SCRATCH_A_PTR as u32
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn scratch_b_ptr() -> u32 {
+    SCRATCH_B_PTR as u32
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn scratch_out_ptr() -> u32 {
+    SCRATCH_OUT_PTR as u32
+}
+
+/// Compute all #index HUD micro-viz histograms, quantiles, trust counts, area purity,
+/// and change-over-time activity bins directly over BIN_PTR in linear memory (zero JS sorts/allocs).
+///
+/// Output layout at `hud_viz_ptr()` (`u32[128]` = 512 B):
+///   [0..16]   : loc_bins[16]     (log2 LOC histogram across 2^3..2^13, project modules)
+///   [16]      : loc_p50          (exact median LOC, project modules)
+///   [17]      : loc_p90          (exact 90th-percentile LOC, project modules)
+///   [18..30]  : depth_bins[12]   (DAG depth histogram across 0..depth_max)
+///   [30]      : depth_max        (max DAG depth, project modules)
+///   [31]      : depth_p50        (exact median DAG depth)
+///   [32..40]  : hop_bins[8]      (debt hop histogram: 0=root, 1..6=hops, 7=7+)
+///   [40]      : hop_max          (max finite debt hop < 15)
+///   [41..47]  : trust_counts[6]  ([pure, vendored, taint, sorry, axiom, perm_gap])
+///   [47..79]  : area_purity[32]  (packed (pure_count << 16) | total_count for area_id 0..31)
+///   [79]      : proj_count       (total non-vendored project modules)
+///   [80]      : depth_p90        (exact 90th-percentile DAG depth)
+///   [81]      : hop_p50          (exact median finite debt hop)
+///   [82..86]  : [guarded, std_only, nd_cnt, ax_unsafe] (disjoint trust ribbon counts)
+///   [86..89]  : [recent14, total_commits, max_age]
+///   [89..105] : age_bins[16]     (activity sparkline weights x100, oldest -> today)
+///   [105..125]: eb_counts[20]    (4x5 E0..E3 x B0..B3 mirrored from tally_eb_matrix)
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_hud_viz() -> u32 {
+    unsafe {
+        let ver = rd_u32(BIN_PTR + 4);
+        let is_v3 = ver >= 3;
+        let stride = if is_v3 { 32usize } else { 24usize };
+        let mod_count = rd_u32(BIN_PTR + 8) as usize;
+        let rec_base = BIN_PTR + rd_u32(BIN_PTR + 44) as usize;
+        let out = HUD_VIZ_PTR as *mut u32;
+        core::ptr::write_bytes(out, 0, 105);
+
+        let loc_tmp = RADIX_A as *mut u32;
+        let depth_hist = RADIX_CNT as *mut u32;
+        let hop_hist = RADIX_B as *mut u32;
+        let age_hist = (RADIX_B + 64) as *mut u32;
+        core::ptr::write_bytes(depth_hist, 0, 256);
+        core::ptr::write_bytes(hop_hist, 0, 272); // hop_hist[16] + age_hist[256]
+
+        let mut proj = 0usize;
+        let mut vend = 0u32;
+        let mut pure_cnt = 0u32;
+        let mut taint_cnt = 0u32;
+        let mut sorry_cnt = 0u32;
+        let mut axiom_cnt = 0u32;
+        let mut perm_gap_cnt = 0u32;
+        let mut guarded_cnt = 0u32;
+        let mut std_cnt = 0u32;
+        let mut nd_cnt = 0u32;
+        let mut ax_unsafe_cnt = 0u32;
+        let mut recent14 = 0u32;
+        let mut total_commits = 0u32;
+        let mut max_age = 1u32;
+        let mut max_depth = 0u32;
+        let mut max_hop = 0u32;
+        let mut hop_total = 0u32;
+
+        let mut i = 0usize;
+        while i < mod_count {
+            let r = rec_base + i * stride;
+            let flags = if is_v3 { rd_u16(r + 18) as u32 } else { rd_u8(r + 20) as u32 };
+            if (flags & 8) != 0 {
+                vend += 1;
+                i += 1;
+                continue;
+            }
+            let loc = rd_u32(r + 8);
+            let area = rd_u16(r + 14) as usize;
+            let (age, depth, commits, hop) = if is_v3 {
+                (
+                    rd_u8(r + 28) as u32,
+                    rd_u8(r + 29) as u32,
+                    (rd_u8(r + 30) as u32).max(1),
+                    (rd_u8(r + 31) & 0x0f) as u32,
+                )
+            } else {
+                (rd_u8(r + 21) as u32, 0u32, 1u32, 15u32)
+            };
+
+            if proj < 8192 {
+                *loc_tmp.add(proj) = loc;
+            }
+            proj += 1;
+
+            // Log2 LOC bin (16 bins spanning log2(8)=3 .. log2(8192)=13)
+            let lq = log2_q3(loc.max(8));
+            let lbin = ((lq.saturating_sub(24)) / 5).min(15) as usize;
+            *out.add(lbin) += 1;
+
+            *depth_hist.add(depth as usize) += 1;
+            if depth > max_depth { max_depth = depth; }
+            if age > max_age { max_age = age; }
+            if age <= 14 { recent14 += 1; }
+            total_commits = total_commits.saturating_add(commits);
+            *age_hist.add(age as usize) += 100 + 5 * log2_q3(1 + commits);
+
+            pure_cnt += (flags >> 4) & 1;
+            taint_cnt += (flags >> 5) & 1;
+            sorry_cnt += (flags >> 1) & 1;
+            axiom_cnt += (flags >> 2) & 1;
+            perm_gap_cnt += (flags >> 10) & 1;
+
+            if (flags & (4 | 2048)) != 0 { ax_unsafe_cnt += 1; }
+            else if (flags & 128) != 0 { nd_cnt += 1; }
+            else if (flags & 64) != 0 { guarded_cnt += 1; }
+            else { std_cnt += 1; }
+
+            if (flags & 6) != 0 {
+                *out.add(32) += 1; // hop_bins[0] = debt roots
+            } else if (flags & 32) != 0 && hop < 15 {
+                *out.add(32 + hop.min(7) as usize) += 1;
+                *hop_hist.add(hop as usize) += 1;
+                hop_total += 1;
+                if hop > max_hop { max_hop = hop; }
+            }
+
+            if area < 32 {
+                *out.add(47 + area) += (((flags >> 4) & 1) << 16) | 1;
+            }
+            i += 1;
+        }
+
+        // Single 256-entry fold for depth_bins[12], depth_p50/p90, and age_bins[16]
+        let d_span = max_depth.max(1);
+        let a_span = max_age.max(14);
+        let d_half = (proj as u32) >> 1;
+        let d_90 = ((proj as u32) * 9) / 10;
+        let mut d_acc = 0u32;
+        let mut depth_p50 = 0u32;
+        let mut depth_p90 = 0u32;
+        let mut d = 0u32;
+        while d < 256 {
+            let c = *depth_hist.add(d as usize);
+            if c > 0 {
+                *out.add(18 + ((d * 11) / d_span).min(11) as usize) += c;
+                if d_acc <= d_half && d_acc + c > d_half { depth_p50 = d; }
+                if d_acc <= d_90 && d_acc + c > d_90 { depth_p90 = d; }
+                d_acc += c;
+            }
+            let aw = *age_hist.add(d as usize);
+            if aw > 0 {
+                let ab = (((a_span.saturating_sub(d)) * 15) / a_span).min(15) as usize;
+                *out.add(89 + ab) += aw;
+            }
+            d += 1;
+        }
+
+        // Exact hop_p50 from 16-bucket histogram
+        let mut hop_p50 = 0u32;
+        if hop_total > 0 {
+            let h_half = hop_total >> 1;
+            let mut h_acc = 0u32;
+            let mut h = 0u32;
+            while h < 15 {
+                h_acc += *hop_hist.add(h as usize);
+                if h_acc > h_half {
+                    hop_p50 = h;
+                    break;
+                }
+                h += 1;
+            }
+        }
+
+        // Exact loc_p50 and loc_p90 via compact binary-gap Shell sort on RADIX_A[0..n_loc]
+        let n_loc = proj.min(8192);
+        let mut gap = n_loc >> 1;
+        while gap > 0 {
+            let mut k = gap;
+            while k < n_loc {
+                let cur = *loc_tmp.add(k);
+                let mut j = k;
+                while j >= gap && *loc_tmp.add(j - gap) > cur {
+                    *loc_tmp.add(j) = *loc_tmp.add(j - gap);
+                    j -= gap;
+                }
+                *loc_tmp.add(j) = cur;
+                k += 1;
+            }
+            gap >>= 1;
+        }
+        let loc_p50 = if n_loc > 0 { *loc_tmp.add(n_loc >> 1) } else { 0 };
+        let loc_p90 = if n_loc > 0 { *loc_tmp.add(((n_loc - 1) * 9) / 10) } else { 0 };
+
+        *out.add(16) = loc_p50;
+        *out.add(17) = loc_p90;
+        *out.add(30) = max_depth;
+        *out.add(31) = depth_p50;
+        *out.add(40) = max_hop;
+        *out.add(41) = pure_cnt;
+        *out.add(42) = vend;
+        *out.add(43) = taint_cnt;
+        *out.add(44) = sorry_cnt;
+        *out.add(45) = axiom_cnt;
+        *out.add(46) = perm_gap_cnt;
+        *out.add(79) = proj as u32;
+        *out.add(80) = depth_p90;
+        *out.add(81) = hop_p50;
+        *out.add(82) = guarded_cnt;
+        *out.add(83) = std_cnt;
+        *out.add(84) = nd_cnt;
+        *out.add(85) = ax_unsafe_cnt;
+        *out.add(86) = recent14;
+        *out.add(87) = total_commits;
+        *out.add(88) = max_age;
+
+        proj as u32
+    }
+}
+
+/// Tally 4x5 (E0..E3) x (B0, B1, B2a, B2b, B3) cell counts + row/col sums from u8 coordinate arrays.
+/// Writes 32 u32s at `eb_counts_ptr()`:
+///   [0..20]  = cell[e * 5 + b]  (e in 0..4 for E0..E3, b in 0..5 for B0..B3)
+///   [20..24] = row sums E0..E3
+///   [24..29] = col sums B0..B3
+///   [29]     = grand total
+///   [30]     = E3 total (= [23])
+///   [31]     = B3 total (= [28])
+/// Also mirrors [0..20] into `hud_viz_ptr()[105..125]`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn tally_eb_matrix(emp_ptr: u32, br_ptr: u32, count: u32) -> u32 {
+    unsafe {
+        let out = EB_COUNTS_PTR as *mut u32;
+        core::ptr::write_bytes(out, 0, 32);
+        let emp = emp_ptr as *const u8;
+        let br = br_ptr as *const u8;
+        let n = count as usize;
+        let mut i = 0usize;
+        while i < n {
+            let e = (*emp.add(i) as usize).min(3);
+            let b = (*br.add(i) as usize).min(4);
+            *out.add(e * 5 + b) += 1;
+            *out.add(20 + e) += 1;
+            *out.add(24 + b) += 1;
+            i += 1;
+        }
+        *out.add(29) = count;
+        *out.add(30) = *out.add(23);
+        *out.add(31) = *out.add(28);
+        core::ptr::copy_nonoverlapping(out, (HUD_VIZ_PTR as *mut u32).add(105), 20);
+        count
+    }
+}
+
+/// Compute non-overlapping quadratic Bezier migration arc routed cleanly along cell perimeter gutters
+/// so dashed arrows avoid cell center numbers and bottom `DUAL B3+E3` labels.
+/// Writes 6 f32s `[p0x, p0y, cpx, cpy, p1x, p1y]` to `out_ptr`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_eb_bezier(
+    sx: f32,
+    sy: f32,
+    ex: f32,
+    ey: f32,
+    idx: u32,
+    total: u32,
+    out_ptr: u32,
+) {
+    unsafe {
+        let dx = ex - sx;
+        let dy = ey - sy;
+        let abs_dx = if dx < 0.0 { -dx } else { dx };
+        let abs_dy = if dy < 0.0 { -dy } else { dy };
+        let fan = (idx as f32) - 0.5 * (total.saturating_sub(1) as f32);
+        let slot_f = idx as f32;
+
+        let (p0x, p0y, cpx, mut cpy, p1x, p1y) = if abs_dy < 4.0 {
+            // Horizontal row migration: arch along the empty top perimeter strip above cell numbers
+            let dir_x = if dx >= 0.0 { 1.0f32 } else { -1.0f32 };
+            let x0 = sx + dir_x * 28.0 + fan * 6.0;
+            let y0 = sy - 20.0;
+            let x1 = ex - dir_x * 28.0 + fan * 6.0;
+            let y1 = ey - 20.0;
+            let cx = (x0 + x1) * 0.5;
+            let cy = sy - 34.0 - slot_f * 8.0;
+            (x0, y0, cx, cy, x1, y1)
+        } else if abs_dx < 4.0 {
+            // Vertical column migration: bow along the side gutter clear of centered cell counts
+            let dir_y = if dy >= 0.0 { 1.0f32 } else { -1.0f32 };
+            let side = if sx > 560.0 { -1.0f32 } else { 1.0f32 };
+            let x0 = sx + side * (37.0 + fan * 5.0);
+            let y0 = sy + dir_y * 19.0;
+            let x1 = ex + side * (37.0 + fan * 5.0);
+            let y1 = ey - dir_y * 19.0;
+            let cx = x0 + side * (18.0 + slot_f * 9.0);
+            let cy = (y0 + y1) * 0.5;
+            (x0, y0, cx, cy, x1, y1)
+        } else {
+            // Diagonal migration: anchor at cell corners & bow upward into inter-row gutter
+            let len = simd_sqrt_f32(dx * dx + dy * dy).max(1.0);
+            let ux = dx / len;
+            let uy = dy / len;
+            let dir_x = if dx >= 0.0 { 1.0f32 } else { -1.0f32 };
+            let dir_y = if dy >= 0.0 { 1.0f32 } else { -1.0f32 };
+            // Choose normal pointing upward (negative SVG y) so curves arch above cell text
+            let mut nx = -uy;
+            let mut ny = ux;
+            if ny > 0.0 {
+                nx = -nx;
+                ny = -ny;
+            }
+            let x0 = sx + dir_x * 38.0 + nx * (fan * 8.0);
+            let y0 = sy + dir_y * 18.0 + ny * (fan * 8.0);
+            let x1 = ex - dir_x * 40.0 + nx * (fan * 8.0);
+            let y1 = ey - 16.0 + ny * (fan * 5.0);
+            let bend = 28.0 + slot_f * 13.0;
+            let cx = (x0 + x1) * 0.5 + nx * bend;
+            let cy = (y0 + y1) * 0.5 + ny * bend;
+            (x0, y0, cx, cy, x1, y1)
+        };
+
+        if cpy < 21.0 {
+            cpy = 21.0;
+        }
+        let out = out_ptr as *mut f32;
+        *out.add(0) = p0x;
+        *out.add(1) = p0y;
+        *out.add(2) = cpx;
+        *out.add(3) = cpy;
+        *out.add(4) = p1x;
+        *out.add(5) = p1y;
+    }
+}
+
+/// Normalize a time-series of f32 values at `vals_ptr[0..count]` (negative/NaN = missing gap)
+/// into SVG `(x, y)` coordinates at `out_ptr[0..count*2]` using plot box `(pad_x, pad_y, w, h)`.
+/// Missing points emit `y = -1.0` so caller splits polyline segments cleanly. Returns valid point count.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn normalize_curve_points(
+    vals_ptr: u32,
+    count: u32,
+    w: f32,
+    h: f32,
+    pad_x: f32,
+    pad_y: f32,
+    out_ptr: u32,
+) -> u32 {
+    unsafe {
+        let n = count as usize;
+        if n == 0 {
+            return 0;
+        }
+        let vals = vals_ptr as *const f32;
+        let out = out_ptr as *mut f32;
+        let mut mx = 1.0f32;
+        let mut i = 0usize;
+        while i < n {
+            let v = *vals.add(i);
+            if v > mx && v < 1e30 {
+                mx = v;
+            }
+            i += 1;
+        }
+        let inv_mx = 1.0 / mx;
+        let denom = if n > 1 { (n - 1) as f32 } else { 1.0 };
+        let mut valid = 0u32;
+        i = 0;
+        while i < n {
+            let x = if n <= 1 { pad_x + w * 0.5 } else { pad_x + (w * (i as f32)) / denom };
+            let v = *vals.add(i);
+            let y = if v >= 0.0 && v < 1e30 {
+                valid += 1;
+                let mut frac = v * inv_mx;
+                if frac > 1.0 { frac = 1.0; }
+                pad_y + h * (1.0 - frac)
+            } else {
+                -1.0
+            };
+            *out.add(i * 2) = x;
+            *out.add(i * 2 + 1) = y;
+            i += 1;
+        }
+        valid
+    }
 }

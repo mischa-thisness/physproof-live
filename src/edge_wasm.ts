@@ -1,7 +1,17 @@
 /**
  * Bare-metal #![no_std] Rust WebAssembly bridge running natively inside Cloudflare Workers.
- * Compiled ahead-of-time into a static WebAssembly.Module (`src/edge.wasm`, 1.7 KB raw / 887 B Brotli).
+ * Compiled ahead-of-time into a static WebAssembly.Module (`src/edge.wasm`):
+ * - PPL2/PPL3, PPLG v1/v2, PPLS die geometry, and Wasm magic binary validation
+ * - 256-entry byte-LUT 4x-unrolled IEEE 802.3 CRC32 checksums
+ * - O(n) 3-way Dutch National Flag Quickselect quantiles
+ * - Zero-alloc SIMD128 deterministic actor/agent/bot/scanner classifier (`classify_actor`)
  */
+import {
+  decodeEdgeActorResult,
+  registerEdgeActorKernel,
+  type ActorClassification,
+  type ActorTelemetryInput,
+} from './actor_classify';
 import edgeWasmModule from './edge.wasm';
 
 interface EdgeWasmExports {
@@ -9,8 +19,11 @@ interface EdgeWasmExports {
   scratch_ptr(minLen: number): number;
   validate_ppl2(len: number): number;
   validate_pplg(len: number): number;
+  validate_ppls?(len: number): number;
+  validate_wasm_magic?(len: number): number;
   crc32(len: number, seed: number): number;
   quantiles_f64(count: number): number;
+  classify_actor?(bufPtr: number, bufLen: number): bigint;
 }
 
 let cachedExports: EdgeWasmExports | null = null;
@@ -32,18 +45,67 @@ function writeScratch(bytes: Uint8Array): { e: EdgeWasmExports; ptr: number } {
   return { e, ptr };
 }
 
-/** Validate a PPL2 binary corpus in bare-metal Wasm (returns 0 if valid, else error code 1..6). */
+/** Validate a PPL2/PPL3 binary corpus in bare-metal Wasm (returns 0 if valid, else error code 1..6). */
 export function validatePpl2Wasm(buf: ArrayBuffer | Uint8Array): number {
   const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   const { e } = writeScratch(u8);
   return e.validate_ppl2(u8.byteLength);
 }
 
-/** Validate a PPLG dependency DAG binary in bare-metal Wasm (returns 0 if valid, else error code 1..6). */
+/** Validate a PPLG v1/v2 dependency DAG binary in bare-metal Wasm (returns 0 if valid, else error code 1..8). */
 export function validatePplgWasm(buf: ArrayBuffer | Uint8Array): number {
   const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   const { e } = writeScratch(u8);
   return e.validate_pplg(u8.byteLength);
+}
+
+/** Validate a PPLS SKY130 die geometry header in bare-metal Wasm in O(1) without copying full payload (0 = valid). */
+export function validatePplsWasm(buf: ArrayBuffer | Uint8Array): number {
+  const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  const e = getEdge();
+  if (typeof e.validate_ppls === 'function') {
+    const hdrLen = Math.min(u8.byteLength, 24);
+    const ptr = e.scratch_ptr(24);
+    if (!ptr) throw new Error('edge_wasm_oom');
+    if (hdrLen > 0) {
+      new Uint8Array(e.memory.buffer, ptr, hdrLen).set(u8.subarray(0, hdrLen));
+    }
+    return e.validate_ppls(u8.byteLength);
+  }
+  if (u8.byteLength < 24) return 1;
+  if (u8[0] !== 0x50 || u8[1] !== 0x50 || u8[2] !== 0x4c || u8[3] !== 0x53) return 2;
+  const dv = new DataView(u8.buffer, u8.byteOffset, 24);
+  const cells = dv.getUint32(8, true);
+  return u8.byteLength < 24 + cells * 28 ? 3 : 0;
+}
+
+/** Validate WebAssembly binary magic + version 1 (`\0asm\x01\0\0\0`) in bare-metal Wasm (0 = valid). */
+export function validateWasmMagicWasm(buf: ArrayBuffer | Uint8Array): number {
+  const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  const e = getEdge();
+  if (typeof e.validate_wasm_magic === 'function') {
+    const hdrLen = Math.min(u8.byteLength, 8);
+    const ptr = e.scratch_ptr(8);
+    if (!ptr) throw new Error('edge_wasm_oom');
+    if (hdrLen > 0) {
+      new Uint8Array(e.memory.buffer, ptr, hdrLen).set(u8.subarray(0, hdrLen));
+    }
+    return e.validate_wasm_magic(u8.byteLength);
+  }
+  if (u8.byteLength < 8) return 1;
+  if (
+    u8[0] !== 0x00 ||
+    u8[1] !== 0x61 ||
+    u8[2] !== 0x73 ||
+    u8[3] !== 0x6d ||
+    u8[4] !== 0x01 ||
+    u8[5] !== 0x00 ||
+    u8[6] !== 0x00 ||
+    u8[7] !== 0x00
+  ) {
+    return 2;
+  }
+  return 0;
 }
 
 const CRC32_CHUNK_BYTES = 65536;
@@ -103,3 +165,104 @@ export function quantilesWasm(values: number[]): QuantileSummary {
     mean: r2(out[5]),
   };
 }
+
+/** Classify telemetry actor/agent/bot/scanner in bare-metal #![no_std] Rust Wasm (zero-alloc hot path). */
+export function classifyActorWasm(info: ActorTelemetryInput): ActorClassification | null {
+  const e = getEdge();
+  if (typeof e.classify_actor !== 'function') return null;
+
+  const sBrowser = (info.browser || '').slice(0, 1024);
+  const sUa = (info.ua || '').slice(0, 1024);
+  const sAccept = (info.accept || '').slice(0, 1024);
+  const sSigAgent = (info.signature_agent || '').slice(0, 512);
+  const sMcpProto = (info.mcp_protocol || '').slice(0, 128);
+  const sVerifiedCat = (info.verified_bot_category || '').slice(0, 256);
+  const sPath = (info.path || '').slice(0, 1024);
+  const sGpu = (info.gpu_summary || '').slice(0, 512);
+  const sAsOrg = (info.as_org || '').slice(0, 512);
+
+  const maxBytes =
+    25 +
+    (sBrowser.length +
+      sUa.length +
+      sAccept.length +
+      sSigAgent.length +
+      sMcpProto.length +
+      sVerifiedCat.length +
+      sPath.length +
+      sGpu.length +
+      sAsOrg.length) *
+      3;
+
+  const ptr = e.scratch_ptr(maxBytes);
+  if (!ptr) return null;
+
+  const mem = e.memory.buffer;
+  const u8 = new Uint8Array(mem, ptr, maxBytes);
+  const dv = new DataView(mem, ptr, 24);
+
+  let flags = 0;
+  if (info.webgpu) flags |= 1 << 0;
+  if (info.has_web_bot_auth) flags |= 1 << 1;
+  if (info.webdriver) flags |= 1 << 2;
+  if (info.webmcp) flags |= 1 << 3;
+  if (Array.isArray(info.automation_hints)) {
+    for (let i = 0; i < info.automation_hints.length; i++) {
+      const h = info.automation_hints[i];
+      if (h === 'webdriver') flags |= 1 << 4;
+      else if (h === 'playwright') flags |= 1 << 5;
+      else if (h === 'puppeteer') flags |= 1 << 6;
+      else if (h === 'phantom') flags |= 1 << 7;
+      else if (h === 'headless-ua') flags |= 1 << 8;
+      else if (h === 'webmcp') flags |= 1 << 9;
+    }
+  }
+  const modeCode =
+    info.access_mode === 'browser-js'
+      ? 1
+      : info.access_mode === 'edge-http'
+        ? 2
+        : info.access_mode === 'mcp'
+          ? 3
+          : info.access_mode === 'websocket'
+            ? 4
+            : 0;
+  flags |= (modeCode & 0x7) << 10;
+
+  let pos = 24;
+  const putStr = (s: string): number => {
+    if (!s) return 0;
+    const { written } = textEnc.encodeInto(s, u8.subarray(pos));
+    pos += written;
+    return written;
+  };
+
+  const lBrowser = putStr(sBrowser);
+  u8[pos++] = 0x20; // space separator between browser and ua for combined_ua slice
+  const lUa = putStr(sUa);
+  const lAccept = putStr(sAccept);
+  const lSigAgent = putStr(sSigAgent);
+  const lMcpProto = putStr(sMcpProto);
+  const lVerifiedCat = putStr(sVerifiedCat);
+  const lPath = putStr(sPath);
+  const lGpu = putStr(sGpu);
+  const lAsOrg = putStr(sAsOrg);
+
+  dv.setUint16(0, flags, true);
+  dv.setUint16(2, lBrowser, true);
+  dv.setUint16(4, lUa, true);
+  dv.setUint16(6, lAccept, true);
+  dv.setUint16(8, lSigAgent, true);
+  dv.setUint16(10, lMcpProto, true);
+  dv.setUint16(12, lVerifiedCat, true);
+  dv.setUint16(14, lPath, true);
+  dv.setUint16(16, lGpu, true);
+  dv.setUint16(18, lAsOrg, true);
+  dv.setUint32(20, 0, true);
+
+  const packed = BigInt.asUintN(64, e.classify_actor(ptr, pos));
+  return decodeEdgeActorResult(packed, info);
+}
+
+// Wire bare-metal Rust edge.wasm classifier into actor_classify.ts for both Worker & TelemetryHub DO.
+registerEdgeActorKernel(classifyActorWasm);

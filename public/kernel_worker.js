@@ -4,22 +4,26 @@
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const KERNEL_WASM_URL = ASSET_V ? `/kernel.wasm?v=${encodeURIComponent(ASSET_V)}` : '/kernel.wasm';
 
-let cachedWasmModule = null;
+let cachedWasmPromise = null;
 
-async function getWasmModule() {
-  if (!cachedWasmModule) {
-    if (typeof WebAssembly.compileStreaming === 'function') {
-      try {
-        cachedWasmModule = await WebAssembly.compileStreaming(fetch(KERNEL_WASM_URL));
-        return cachedWasmModule;
-      } catch (_) {}
-    }
-    const res = await fetch(KERNEL_WASM_URL);
-    if (!res.ok) throw new Error(`Failed to fetch /kernel.wasm (HTTP ${res.status})`);
-    const bytes = await res.arrayBuffer();
-    cachedWasmModule = await WebAssembly.compile(bytes);
+function getWasmModule() {
+  if (!cachedWasmPromise) {
+    cachedWasmPromise = (async () => {
+      if (typeof WebAssembly.compileStreaming === 'function') {
+        try {
+          return await WebAssembly.compileStreaming(fetch(KERNEL_WASM_URL));
+        } catch (_) {}
+      }
+      const res = await fetch(KERNEL_WASM_URL);
+      if (!res.ok) throw new Error(`Failed to fetch /kernel.wasm (HTTP ${res.status})`);
+      const bytes = await res.arrayBuffer();
+      return WebAssembly.compile(bytes);
+    })().catch((err) => {
+      cachedWasmPromise = null;
+      throw err;
+    });
   }
-  return cachedWasmModule;
+  return cachedWasmPromise;
 }
 
 async function gunzipBytes(gzBuf) {

@@ -36,7 +36,7 @@
         <button id="agents-toggle" class="btn btn-agents hide-md" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">
           <span class="dot online"></span><span>MCP</span>
         </button>
-        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify 38 Physics, Symplectic, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
+        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify 44 Physics, Symplectic, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
           <span>⚡ VERIFY KERNEL</span>
         </button>
         <nav class="mode-group" role="tablist" aria-label="App view">
@@ -567,7 +567,7 @@
         <div class="rv-attack-row">
           <span class="rv-attack-lbl">ADVERSARIAL FAULT INJECTOR:</span>
           <div class="rv-attack-btns" role="group" aria-label="Adversarial attack presets">
-            <button id="rv-atk-vault" class="btn rv-atk-btn" data-attack="vault_read" type="button" title="Inject U-mode lb a1, 0(0x80001000) against PMP1 Secret Vault">VAULT READ (PMP1)</button>
+            <button id="rv-atk-vault" class="btn rv-atk-btn" data-attack="vault_read" type="button" title="Inject U-mode lb a1, 0(0x80001000) against PMP1 Secret Vault (ISA trap check)">VAULT READ (ISA TRAP)</button>
             <button id="rv-atk-lock" class="btn rv-atk-btn" data-attack="pmp_lock_bypass" type="button" title="Inject U-mode csrrw t0, pmpcfg0, zero to attempt hardware L=1 PMP bypass">PMP LOCK BYPASS (L=1)</button>
             <button id="rv-atk-wx" class="btn rv-atk-btn" data-attack="wx_exec_data" type="button" title="Inject U-mode jalr into writable U-Data (0x80003000) to test hardware W^X">W^X EXEC DATA (PMP3)</button>
             <button id="rv-atk-ecall" class="btn rv-atk-btn" data-attack="forged_ecall" type="button" title="Inject unauthorized U-mode ecall (a7=99) against Stage-2 Microkernel">FORGED ECALL CAP</button>
@@ -579,7 +579,7 @@
       <div class="rv-grid">
         <div class="rv-col">
           <div class="tel-sec-hdr">
-            <span>NS16550A UART0 SERIAL CONSOLE (MMIO 0x10000000)</span>
+            <span>UART0 · RISCV.WASM (ISA) · NS16550A MMIO 0x10000000</span>
             <span id="rv-uart-hex" class="pill pill-muted">0 bytes</span>
           </div>
           <pre id="rv-uart" class="rv-uart"></pre>
@@ -636,7 +636,7 @@
         </div>
         <div class="tel-cohort-right">
           <span class="tel-cohort-note hide-md">KPIs &amp; table reflect cohort · Radar always shows live AI agents &amp; bots</span>
-          <button id="tel-open-agents" class="btn btn-xs btn-agents" type="button" title="Open Read-Only Remote MCP &amp; Agent Discovery Hub (A)">MCP / AGENTS HUB ↗</button>
+          <button id="tel-open-agents" class="btn btn-xs btn-agents show-md-only" type="button" title="Open Read-Only Remote MCP &amp; Agent Discovery Hub (A)">MCP / AGENTS HUB ↗</button>
         </div>
       </div>
       <div class="hud tel-hud">
@@ -663,8 +663,6 @@
               <span>AI AGENT &amp; BOT DETECTION RADAR <small>(35+ AI UAs · RFC 9421 Signature-Agent · MCP · Accept: text/markdown · /.well-known · WebMCP · headless/ASN heuristics)</small></span>
               <span class="tel-hdr-actions">
                 <span id="radar-mix-pill" class="pill c-live">syncing…</span>
-                <button id="radar-view-agents" class="btn btn-xs" type="button" title="Switch session table to AI AGENTS cohort">AGENTS</button>
-                <button id="radar-view-bots" class="btn btn-xs" type="button" title="Switch session table to automated BOTS cohort">BOTS</button>
                 <a class="btn btn-xs" href="/?log=telemetry-summary" target="_blank" rel="noopener" title="Open live edge &amp; agent telemetry summary JSON">JSON ↗</a>
               </span>
             </div>
@@ -745,16 +743,6 @@
             <div id="build-profiler-top" class="build-prof-bar"></div>
           </div>
 
-          <div id="tel-epistemic-history" class="tel-epistemic-history">
-            <div class="tel-sec-hdr">
-              <span>LONGITUDINAL EPISTEMIC HEALTH CURVES <small>(auto-appended /history.json · Trust Debt Burn-Down vs Physical Grounding)</small></span>
-              <span class="tel-hdr-actions">
-                <button id="tel-open-journal" class="btn btn-xs btn-verify" type="button" title="Open full Epistemic Chronicle &amp; 4×5 E×B Matrix (#journal)">OPEN #JOURNAL ↗</button>
-              </span>
-            </div>
-            <div id="tel-history-host" class="tel-history-host"></div>
-          </div>
-
           <div class="tel-sec-hdr">
             <span>LIVE SESSIONS · BROWSERS &amp; AGENTS <small>(live viewport, edge agent identity &amp; endpoints · click row to inspect all fields)</small></span>
             <span id="self-vp" class="pill pill-muted">this window: —</span>
@@ -820,7 +808,7 @@ LIMIT 50</pre>
           </div>
           <div id="inspector" class="tel-inspector"></div>
 
-          <div class="tel-sec-hdr">
+          <div class="tel-sec-hdr tel-ev-hdr">
             <span>FOREVER TELEMETRY LOG <small id="tel-since">(awaiting live snapshot…)</small></span>
             <span id="ev-count" class="pill pill-muted">0</span>
           </div>
@@ -850,7 +838,7 @@ LIMIT 50</pre>
             <button class="fbtn" data-soc-lens="landauer" type="button" title="Live Landauer bit-erasure &amp; CMOS switching heat from merasure/mtoggle">LANDAUER</button>
           </div>
           <div class="soc-action-btns">
-            <button id="soc-attack-btn" class="btn rv-atk-btn" type="button" title="Run U-mode Vault attack in soc.wasm and prove vault_ce=0, rdata=0">VAULT ATTACK</button>
+            <button id="soc-attack-btn" class="btn rv-atk-btn" type="button" title="Run U-mode Vault attack in soc.wasm and prove vault_ce=0, rdata=0">VAULT ATTACK (RTL WIRES)</button>
             <button id="soc-zeroize-btn" class="btn btn-verify" type="button" title="Run 1-cycle Vault Zeroize + Landauer erasure wave in soc.wasm">ZEROIZE WAVE</button>
             <button id="soc-mac-btn" class="btn" type="button" title="Run constant-time F_{2^61-1} Wegman-Carter MAC61 selftest">MAC61 TEST</button>
             <button id="soc-live-toggle" class="btn btn-live" type="button" title="Open live room=soc verification stream">
@@ -897,7 +885,7 @@ LIMIT 50</pre>
           <div class="soc-io-split">
             <div class="soc-io-box">
               <div class="tel-sec-hdr">
-                <span>UART0 SERIAL OUTPUT (0x10000000)</span>
+                <span>UART0 · SOC.WASM (RTL) · 0x10000000</span>
                 <span id="soc-uart-meta" class="pill pill-muted">0 bytes</span>
               </div>
               <pre id="soc-uart-out" class="rv-uart soc-uart"></pre>
@@ -1194,7 +1182,7 @@ LIMIT 50</pre>
       <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY · Agent/Bot Radar</span></button>
       <button class="stack-row stack-row-accent" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n">Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 9 tools · Markdown · /.well-known ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n">Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0)</span></button>
-      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">38</span> proofs) · Aeneas · rustc TV</span></button>
+      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">44</span> proofs) · Aeneas · rustc TV</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n">Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n">RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS)</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 9/9 mutants</span></button>

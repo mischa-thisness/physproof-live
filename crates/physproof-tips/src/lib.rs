@@ -35,12 +35,11 @@ struct FixedBuf<'a> {
 }
 
 impl<'a> FixedBuf<'a> {
-    #[inline(always)]
     fn new(buf: &'a mut [u8]) -> Self {
         Self { buf, len: 0 }
     }
 
-    #[inline(always)]
+    #[inline(never)]
     fn push_bytes(&mut self, src: &[u8]) {
         let avail = self.buf.len().saturating_sub(self.len);
         let n = if src.len() < avail { src.len() } else { avail };
@@ -52,13 +51,12 @@ impl<'a> FixedBuf<'a> {
         self.len += n;
     }
 
-    #[inline(always)]
     fn push_str(&mut self, s: &str) {
         self.push_bytes(s.as_bytes());
     }
 }
 
-#[inline(always)]
+#[inline(never)]
 fn set_result_ptrs(
     title_ptr: *const u8,
     title_len: usize,
@@ -102,8 +100,7 @@ fn find_byte_simd(hay: &[u8], start: usize, needle: u8) -> usize {
     len
 }
 
-/// Unpack a record starting at `pos` inside `POOL` into the result pointers.
-#[inline(always)]
+#[inline(never)]
 fn set_pool_record(pos: usize) -> u32 {
     let tone = POOL[pos + 1];
     let k_end = find_byte_simd(POOL, pos + 2, 0x1F);
@@ -128,6 +125,7 @@ fn set_pool_record(pos: usize) -> u32 {
     1
 }
 
+#[inline(never)]
 fn scan_pool(kind: u8, query: &[u8], prefix_mode: bool) -> u32 {
     let len = POOL.len();
     let mut pos = 0;
@@ -152,17 +150,17 @@ fn scan_pool(kind: u8, query: &[u8], prefix_mode: bool) -> u32 {
     0
 }
 
-#[inline(always)]
+#[inline(never)]
 fn find_exact(kind: u8, key: &[u8]) -> u32 {
     scan_pool(kind, key, false)
 }
 
-#[inline(always)]
+#[inline(never)]
 fn find_prefix(kind: u8, text: &[u8]) -> u32 {
     scan_pool(kind, text, true)
 }
 
-#[inline(always)]
+#[inline(never)]
 fn bytes_eq(a: &[u8], b: &[u8]) -> bool {
     if a.len() != b.len() {
         return false;
@@ -177,7 +175,7 @@ fn bytes_eq(a: &[u8], b: &[u8]) -> bool {
     true
 }
 
-#[inline(always)]
+#[inline(never)]
 fn starts_with(hay: &[u8], pre: &[u8]) -> bool {
     if hay.len() < pre.len() {
         return false;
@@ -185,7 +183,7 @@ fn starts_with(hay: &[u8], pre: &[u8]) -> bool {
     bytes_eq(&hay[..pre.len()], pre)
 }
 
-#[inline(always)]
+#[inline(never)]
 fn contains(hay: &[u8], needle: &[u8]) -> bool {
     if needle.is_empty() {
         return true;
@@ -204,7 +202,54 @@ fn contains(hay: &[u8], needle: &[u8]) -> bool {
     false
 }
 
-/// Strip UTF-8 sort arrows (▲▼▴▾), collapse ASCII whitespace, trim ends, and optionally ASCII-uppercase.
+/// Zero-pointer packed rule tables: `[mode:u8][pat][0x1F][target][0x00]`.
+/// Mode byte: `b'E'` = exact, `b'P'` = starts_with, `b'C'` = contains, or kind u8 for alias tables.
+macro_rules! pack_rules {
+    ($(($m:literal, $pat:literal, $tgt:literal)),* $(,)?) => {
+        concat!($(concat!($m, $pat, "\x1f", $tgt, "\0")),*).as_bytes()
+    };
+}
+
+#[inline(never)]
+fn lookup_rules(query: &[u8], kind: u8, packed: &[u8]) -> u32 {
+    let mut pos = 0;
+    let len = packed.len();
+    while pos + 2 < len {
+        let mode = packed[pos];
+        let p_end = find_byte_simd(packed, pos + 1, 0x1F);
+        let t_start = p_end + 1;
+        let t_end = find_byte_simd(packed, t_start, 0x00);
+        let pat = &packed[pos + 1..p_end];
+        let hit = match mode {
+            b'E' => bytes_eq(query, pat),
+            b'P' => starts_with(query, pat),
+            _ => contains(query, pat),
+        };
+        if hit {
+            return find_exact(kind, &packed[t_start..t_end]);
+        }
+        pos = t_end + 1;
+    }
+    0
+}
+
+#[inline(never)]
+fn lookup_aliases(query: &[u8], packed: &[u8]) -> u32 {
+    let mut pos = 0;
+    let len = packed.len();
+    while pos + 2 < len {
+        let target_kind = packed[pos];
+        let p_end = find_byte_simd(packed, pos + 1, 0x1F);
+        let t_start = p_end + 1;
+        let t_end = find_byte_simd(packed, t_start, 0x00);
+        if bytes_eq(query, &packed[pos + 1..p_end]) {
+            return find_exact(target_kind, &packed[t_start..t_end]);
+        }
+        pos = t_end + 1;
+    }
+    0
+}
+
 unsafe fn normalize_into_buf(raw_len: usize, uppercase: bool) -> usize {
     let n = if raw_len > IN_CAP { IN_CAP } else { raw_len };
     let mut i = 0;
@@ -213,7 +258,6 @@ unsafe fn normalize_into_buf(raw_len: usize, uppercase: bool) -> usize {
 
     unsafe {
         while i < n {
-            // Skip 3-byte UTF-8 sort/disclosure triangles: ▲(B2) ▴(B4) ▼(BC) ▾(BE)
             if i + 2 < n && IN_BUF[i] == 0xE2 && IN_BUF[i + 1] == 0x96 {
                 let b2 = IN_BUF[i + 2];
                 if b2 == 0xB2 || b2 == 0xB4 || b2 == 0xBC || b2 == 0xBE {
@@ -258,7 +302,6 @@ fn is_pp_tag(s: &[u8]) -> bool {
 }
 
 fn resolve_rv_gpr(norm: &[u8], flags: u32) -> u32 {
-    // Expects normalized uppercase like "X17/A7" or "X0/ZERO"
     if norm.len() < 3 || norm[0] != b'X' {
         return 0;
     }
@@ -281,57 +324,29 @@ fn resolve_rv_gpr(norm: &[u8], flags: u32) -> u32 {
         let mut tw = FixedBuf::new(core::slice::from_raw_parts_mut(title_ptr, DYN_TITLE_CAP));
         tw.push_str("RISC-V Register ");
         tw.push_str(abi_name);
-        let title_len = tw.len;
-
         let mut bw = FixedBuf::new(core::slice::from_raw_parts_mut(body_ptr, DYN_BODY_CAP));
         bw.push_str(abi_desc);
         bw.push_str(" Cyan highlight indicates this register\u{2019}s 64-bit value changed on the most recently executed instruction.");
-        let body_len = bw.len;
-
         let tag = "RV64GC GPR";
-        set_result_ptrs(
-            title_ptr,
-            title_len,
-            tag.as_ptr(),
-            tag.len(),
-            body_ptr,
-            body_len,
-            tone,
-        );
+        set_result_ptrs(title_ptr, tw.len, tag.as_ptr(), tag.len(), body_ptr, bw.len, tone);
     }
     1
 }
 
 fn resolve_rv_pmp(raw: &[u8], flags: u32) -> u32 {
-    // Input: "pmp0\x1f<role>" where flags: bit0=locked, bit1=mOnly, bit2=isOff
-    let mut sep = raw.len();
-    let mut i = 0;
-    while i < raw.len() {
-        if raw[i] == 0x1F {
-            sep = i;
-            break;
-        }
-        i += 1;
-    }
+    let sep = find_byte_simd(raw, 0, 0x1F);
     let id = &raw[..sep];
     let role = if sep + 1 < raw.len() { &raw[sep + 1..] } else { &[] };
     let locked = (flags & 1) != 0;
     let m_only = (flags & 2) != 0;
     let is_off = (flags & 4) != 0;
 
-    let tag = if locked {
-        "PMP LOCKED (L=1)"
+    let (tag, tone) = if locked {
+        ("PMP LOCKED (L=1)", TONE_PURE)
     } else if is_off {
-        "PMP INACTIVE"
+        ("PMP INACTIVE", TONE_NEUTRAL)
     } else {
-        "PMP REGION"
-    };
-    let tone = if locked {
-        TONE_PURE
-    } else if is_off {
-        TONE_NEUTRAL
-    } else {
-        TONE_LIVE
+        ("PMP REGION", TONE_LIVE)
     };
 
     unsafe {
@@ -344,134 +359,376 @@ fn resolve_rv_pmp(raw: &[u8], flags: u32) -> u32 {
             tw.push_str(" \u{00B7} ");
             tw.push_bytes(role);
         }
-        let title_len = tw.len;
 
         let mut bw = FixedBuf::new(core::slice::from_raw_parts_mut(body_ptr, DYN_BODY_CAP));
         if is_off {
             bw.push_str("This Physical Memory Protection slot is currently disabled (OFF) and does not restrict address matching. Lower-numbered active PMP entries take priority in RISC-V hardware.");
         } else {
             bw.push_str("Enforces hardware-level read/write/execute permissions on this physical memory window before any instruction or load completes. ");
-            if locked {
-                bw.push_str("Its hardware L=1 lock bit makes this rule immutable\u{2014}even to M-mode firmware\u{2014}until full chip reset.");
+            bw.push_str(if locked {
+                "Its hardware L=1 lock bit makes this rule immutable\u{2014}even to M-mode firmware\u{2014}until full chip reset."
             } else {
-                bw.push_str("Configured by M-mode firmware before dropping to untrusted U-mode.");
-            }
+                "Configured by M-mode firmware before dropping to untrusted U-mode."
+            });
             if m_only {
                 bw.push_str(" M-ONLY denies every U-mode access to protect secrets.");
             }
         }
-        let body_len = bw.len;
-
-        set_result_ptrs(
-            title_ptr,
-            title_len,
-            tag.as_ptr(),
-            tag.len(),
-            body_ptr,
-            body_len,
-            tone,
-        );
+        set_result_ptrs(title_ptr, tw.len, tag.as_ptr(), tag.len(), body_ptr, bw.len, tone);
     }
     1
 }
 
-fn resolve_badge(norm: &[u8]) -> u32 {
+const E_TIER_META: [(&str, &str, &str, u8); 4] = [
+    ("E0", "Pure Math", "Pure mathematical or metatheoretic module with no physical observable claimed (honored default).", TONE_NEUTRAL),
+    ("E1", "Indirect / Sim", "Tied indirectly to physics via numerical simulation, dimensional checks, or downstream benchmarks.", TONE_LIVE),
+    ("E2", "Validation Linked", "Matched to laboratory GUM error-budget data in Validation/, queued for full kernel-discharged E3 promotion.", TONE_PILLAR),
+    ("E3", "Kernel-Discharged", "Laboratory measurement coupled directly to formal theory inside the Lean 4 kernel with zero external script gap.", TONE_PURE),
+];
+
+const B_TIER_META: [(&str, &str, &str, u8); 5] = [
+    ("B0", "Pure Theory", "Pure continuum or abstract theory with no hardware RTL or RISC-V ISA bridge claimed (honored default).", TONE_NEUTRAL),
+    ("B1", "Candidate Bridge", "Identified theoretical candidate with a clear semantic target in the OS, ISA, or Silicon verification stack.", TONE_SORRY),
+    ("B2a", "Bridge Sketch", "Carries a falsifiable Lean 4 bridge sketch defining how the theorem couples down into ISA or RTL logic.", TONE_PILLAR),
+    ("B2b", "Bridge Ready", "Formally aligned and ready for final cross-repo wiring into physproof-system OS or Silicon RTL proofs.", TONE_PILLAR),
+    ("B3", "Verified Silicon", "Machine-checked into physproof-system RV64GC ISA contracts, cycle-accurate Verilog RTL, and SKY130A silicon.", TONE_LIVE),
+];
+
+fn parse_e_idx(s: &[u8]) -> Option<usize> {
+    if s.len() >= 2 && s[0] == b'E' && s[1] >= b'0' && s[1] <= b'3' {
+        Some((s[1] - b'0') as usize)
+    } else {
+        None
+    }
+}
+
+fn parse_b_idx(s: &[u8]) -> Option<usize> {
+    if s.len() < 2 || s[0] != b'B' {
+        return None;
+    }
+    match s[1] {
+        b'0' => Some(0),
+        b'1' => Some(1),
+        b'2' => Some(if s.len() >= 3 && s[2] == b'B' { 3 } else { 2 }),
+        b'3' => Some(4),
+        _ => None,
+    }
+}
+
+#[inline(never)]
+fn set_dyn_str(title: &str, tag: &str, body: &str, tone: u8) -> u32 {
+    unsafe {
+        let tp = core::ptr::addr_of_mut!(DYN_TITLE).cast::<u8>();
+        let bp = core::ptr::addr_of_mut!(DYN_BODY).cast::<u8>();
+        let mut tw = FixedBuf::new(core::slice::from_raw_parts_mut(tp, DYN_TITLE_CAP));
+        tw.push_str(title);
+        let mut bw = FixedBuf::new(core::slice::from_raw_parts_mut(bp, DYN_BODY_CAP));
+        bw.push_str(body);
+        set_result_ptrs(tp, tw.len, tag.as_ptr(), tag.len(), bp, bw.len, tone);
+    }
+    1
+}
+
+fn resolve_eb_cell(norm: &[u8], flags: u32) -> u32 {
+    if flags == 0 {
+        let sep = find_byte_simd(norm, 0, b':');
+        if sep >= norm.len() {
+            return 0;
+        }
+        let Some(ei) = parse_e_idx(&norm[..sep]) else { return 0 };
+        let Some(bi) = parse_b_idx(&norm[sep + 1..]) else { return 0 };
+        if ei == 3 && bi == 4 {
+            return set_dyn_str(
+                "E3 \u{00D7} B3 \u{00B7} Double-Grounded Crown",
+                "DUAL B3+E3 CROWN",
+                "Highest grounding tier: proved down to physical PhysProof-SoC silicon RTL (B3) AND kernel-discharged against measured lab witnesses (E3). Click to inspect modules below, filter #index, or isolate in #graph.",
+                TONE_PURE,
+            );
+        }
+        let (ec, el, ed, _) = E_TIER_META[ei];
+        let (bc, bl, bd, _) = B_TIER_META[bi];
+        let tone = if ei == 3 { TONE_PURE } else if bi == 4 { TONE_LIVE } else if ei == 2 || bi >= 2 { TONE_PILLAR } else { TONE_NEUTRAL };
+        unsafe {
+            let tp = core::ptr::addr_of_mut!(DYN_TITLE).cast::<u8>();
+            let bp = core::ptr::addr_of_mut!(DYN_BODY).cast::<u8>();
+            let mut tw = FixedBuf::new(core::slice::from_raw_parts_mut(tp, DYN_TITLE_CAP));
+            tw.push_str(ec); tw.push_str(" \u{00D7} "); tw.push_str(bc); tw.push_str(" \u{00B7} "); tw.push_str(el); tw.push_str(" \u{00D7} "); tw.push_str(bl);
+            let mut bw = FixedBuf::new(core::slice::from_raw_parts_mut(bp, DYN_BODY_CAP));
+            bw.push_str(ec); bw.push_str(": "); bw.push_str(ed); bw.push_str(" "); bw.push_str(bc); bw.push_str(": "); bw.push_str(bd); bw.push_str(" Click to drill down in #index or #graph.");
+            let tag = "E\u{00D7}B FRONTIER";
+            set_result_ptrs(tp, tw.len, tag.as_ptr(), tag.len(), bp, bw.len, tone);
+        }
+        return 1;
+    }
+
+    if starts_with(norm, "\u{03A3}".as_bytes()) {
+        return set_dyn_str(
+            "E\u{00D7}B Matrix Marginal Total",
+            "MATRIX TOTAL",
+            "Live sum of all indexed Lean 4 modules in this Empirical (E0\u{2013}E3) row or Hardware Bridge (B0\u{2013}B3) column across the corpus.",
+            TONE_LIVE,
+        );
+    }
+    let tier = if let Some(ei) = parse_e_idx(norm) {
+        let (c, l, d, t) = E_TIER_META[ei];
+        Some(("Empirical Tier ", "EMPIRICAL TIER", c, l, d, t))
+    } else if let Some(bi) = parse_b_idx(norm) {
+        let (c, l, d, t) = B_TIER_META[bi];
+        Some(("Hardware Bridge ", "SILICON BRIDGE", c, l, d, t))
+    } else {
+        None
+    };
+    if let Some((pre, tag, c, l, d, tone)) = tier {
+        unsafe {
+            let tp = core::ptr::addr_of_mut!(DYN_TITLE).cast::<u8>();
+            let bp = core::ptr::addr_of_mut!(DYN_BODY).cast::<u8>();
+            let mut tw = FixedBuf::new(core::slice::from_raw_parts_mut(tp, DYN_TITLE_CAP));
+            tw.push_str(pre); tw.push_str(c); tw.push_str(" \u{00B7} "); tw.push_str(l);
+            let mut bw = FixedBuf::new(core::slice::from_raw_parts_mut(bp, DYN_BODY_CAP));
+            bw.push_str(d);
+            set_result_ptrs(tp, tw.len, tag.as_ptr(), tag.len(), bp, bw.len, tone);
+        }
+        return 1;
+    }
+    0
+}
+
+const BADGE_RULES: &[u8] = pack_rules![
+    ("P", "LIVE ", "SESSION_LIVE"),
+    ("E", "LIVE", "SESSION_LIVE"),
+    ("P", "IDLE ", "SESSION_IDLE"),
+    ("E", "IDLE", "SESSION_IDLE"),
+    ("E", "REJECTED", "SUPEROPT_REJECTED"),
+    ("E", "KERNEL PROVED", "PROVED"),
+    ("E", "YOSYS EQUIV", "EQUIV"),
+    ("E", "PHYSICAL TCB", "TCB"),
+    ("C", "TRANSITIVE KERNEL PURE", "TRANS_PURE"),
+    ("P", "ROOT SORRY", "ROOT_SORRY"),
+    ("P", "ROOT AXIOM", "ROOT_AXIOM"),
+    ("P", "TRANSITIVELY TAINTED", "TRANS_TAINT"),
+    ("P", "ASSERT_PURE_KERNEL", "GUARDED"),
+    ("C", "NATIVE_DECIDE", "NATIVE_DECIDE"),
+    ("C", "FORMALIZATION GAP", "PERM_GAP"),
+    ("C", "UNSAFE", "UNSAFE_BADGE"),
+    ("P", "VENDORED", "VENDOR_BADGE"),
+    ("P", "SCOPE \u{00B7}", "SCOPE_GRADE"),
+    ("E", "WHOLE", "SCOPE_GRADE"),
+    ("E", "MORE_GENERAL", "SCOPE_GRADE"),
+    ("E", "CLAUSES", "SCOPE_GRADE"),
+    ("E", "SPECIAL_CASE", "SCOPE_GRADE"),
+    ("E", "CONDITIONAL_ON", "SCOPE_GRADE"),
+    ("E", "TOY_MODEL", "SCOPE_GRADE"),
+    ("E", "STATEMENT_ONLY", "SCOPE_GRADE"),
+    ("E", "REFUTES", "SCOPE_GRADE"),
+    ("C", "NANODA_LIB WASM VERIFIABLE", "WASM_VERIFIABLE"),
+    ("P", "B3 SILICON", "SILICON_LINK"),
+    ("P", "SILICON \u{00B7}", "SILICON_LINK"),
+];
+
+fn resolve_badge(norm: &[u8], flags: u32) -> u32 {
+    if flags == 1 {
+        if bytes_eq(norm, b"PROVED") {
+            return find_exact(KIND_BADGE, b"SUPEROPT_PROVED");
+        }
+        if bytes_eq(norm, b"REJECTED") {
+            return find_exact(KIND_BADGE, b"SUPEROPT_REJECTED");
+        }
+    }
     if find_exact(KIND_BADGE, norm) != 0 {
         return 1;
     }
     if is_pp_tag(norm) {
         return find_exact(KIND_KEY, b"row.badge.pp");
     }
-    let key: Option<&[u8]> = if contains(norm, b"SORRY") && contains(norm, b"AX") {
-        Some(b"AXIOM_AUDIT")
-    } else if contains(norm, b"TRANSITIVE KERNEL PURE") {
-        Some(b"TRANS_PURE")
-    } else if starts_with(norm, b"ROOT SORRY") {
-        Some(b"ROOT_SORRY")
-    } else if starts_with(norm, b"ROOT AXIOM") {
-        Some(b"ROOT_AXIOM")
-    } else if starts_with(norm, b"TRANSITIVELY TAINTED") {
-        Some(b"TRANS_TAINT")
-    } else if starts_with(norm, b"ASSERT_PURE_KERNEL") {
-        Some(b"GUARDED")
-    } else if contains(norm, b"NATIVE_DECIDE") {
-        Some(b"NATIVE_DECIDE")
-    } else if starts_with(norm, "SCOPE \u{00B7}".as_bytes()) {
-        Some(b"SCOPE_GRADE")
-    } else if contains(norm, b"NANODA_LIB WASM VERIFIABLE") {
-        Some(b"WASM_VERIFIABLE")
-    } else if starts_with(norm, "SILICON \u{00B7}".as_bytes()) {
-        Some(b"SILICON_LINK")
-    } else {
-        None
-    };
-    if let Some(k) = key {
-        return find_exact(KIND_BADGE, k);
+    if (norm.len() >= 3 && norm[0] == b'E' && norm[1] >= b'0' && norm[1] <= b'3' && norm[2] == b' ')
+        || contains(norm, b"CANDIDATE BRIDGE")
+    {
+        return resolve_eb_cell(norm, 1);
     }
-    0
+    if contains(norm, b"SORRY") && contains(norm, b"AX") {
+        return find_exact(KIND_BADGE, b"AXIOM_AUDIT");
+    }
+    lookup_rules(norm, KIND_BADGE, BADGE_RULES)
 }
 
-fn resolve_action(norm: &[u8], raw: &[u8], flags: u32) -> u32 {
-    // flags == 0: direct action key (e.g. "verify.cpu", "live.fold", "ftr.llms")
-    // flags == 1: dossier/inspector button label text (normalized uppercase)
-    // flags == 2: section pill text (normalized uppercase)
-    if flags == 0 {
-        return find_exact(KIND_ACTION, raw);
-    }
-    if flags == 1 {
-        if contains(norm, b"VERIFY")
-            && (contains(norm, b"WASM")
-                || contains(norm, b"KERNEL")
-                || contains(norm, b"RTL")
-                || contains(norm, b"VAULT")
-                || contains(norm, b"THEOREM")
-                || contains(norm, b"PROOF"))
-        {
-            return find_exact(KIND_ACTION, b"verify.cpu");
-        }
-        if contains(norm, b"GRAPH") {
-            return find_exact(KIND_KEY, b"row.act.graph");
-        }
-        if contains(norm, b"SILICON") {
-            return find_exact(KIND_KEY, b"row.badge.silicon");
-        }
-        if contains(norm, b"SOURCE") {
-            return find_exact(KIND_KEY, b"row.act.github");
-        }
-        let key: Option<&[u8]> = if contains(norm, b"LIVE FEED") {
-            Some(b"act.live")
-        } else if contains(norm, b"INDEX") {
-            Some(b"act.index")
-        } else if contains(norm, b"RISC-V") {
-            Some(b"act.riscv")
-        } else if contains(norm, b"RESET ZOOM") {
-            Some(b"act.resetzoom")
+const HREF_RULES: &[u8] = pack_rules![
+    ("C", "TRUST.md", "ftr.trust"),
+    ("E", "/?log=archive", "dl.archive"),
+    ("E", "/llms.txt", "ftr.llms"),
+    ("E", "/openapi.json", "ftr.openapi"),
+    ("E", "/.well-known/api-catalog", "ftr.apicatalog"),
+    ("C", "/.well-known/mcp/server-card.json", "ag.server_card"),
+    ("C", "/.well-known/agent-skills", "ag.skills"),
+    ("E", "/.well-known/agent.json", "ag.a2a"),
+    ("C", "/.well-known/search", "ag.search"),
+    ("E", "/meta.json", "ag.meta"),
+    ("E", "/?format=md", "ag.md"),
+    ("E", "/?format=json", "ag.json"),
+    ("E", "/?log=status", "ag.status"),
+    ("E", "/?log=telemetry-summary", "ag.tel_summary"),
+    ("E", "/robots.txt", "ag.robots"),
+    ("E", "/sitemap.xml", "ag.sitemap"),
+    ("E", "/history.json", "ag.history_json"),
+    ("E", "/chronicle.json", "ag.chronicle_json"),
+];
+
+const FTR_REPO_RULES: &[u8] = pack_rules![
+    ("C", "physproof-live", "ftr.live"),
+    ("C", "physproof-system", "ftr.system"),
+    ("C", "physproof-soc", "ftr.soc"),
+    ("C", "lean-os", "ftr.leanos"),
+    ("C", "/PhysProof", "ftr.physproof"),
+];
+
+fn resolve_href(raw: &[u8], in_footer: bool) -> u32 {
+    if contains(raw, b"format=ndjson") {
+        let k: &[u8] = if contains(raw, b"log=sessions") {
+            b"dl.sessions"
+        } else if contains(raw, b"log=telemetry") {
+            b"dl.telemetry"
         } else {
-            None
+            b"dl.live"
         };
-        if let Some(k) = key {
-            return find_exact(KIND_ACTION, k);
-        }
-        return 0;
+        return find_exact(KIND_ACTION, k);
     }
-    if flags == 2 {
-        let key: Option<&[u8]> = if bytes_eq(norm, b"4-PHASE FSM") {
-            Some(b"pill.fsm")
-        } else if contains(norm, b"ULX3S-85F") {
-            Some(b"pill.ecp5")
-        } else if contains(norm, b"LEAN4EXPORT") {
-            Some(b"pill.export")
-        } else if bytes_eq(norm, b"LEAN 4 KERNEL") {
-            Some(b"pill.leankernel")
-        } else {
-            None
-        };
-        if let Some(k) = key {
-            return find_exact(KIND_ACTION, k);
-        }
+    let hit = lookup_rules(raw, KIND_ACTION, HREF_RULES);
+    if hit != 0 || !in_footer {
+        return hit;
     }
-    0
+    lookup_rules(raw, KIND_ACTION, FTR_REPO_RULES)
 }
+
+const ACT_BTN_RULES: &[u8] = pack_rules![
+    ("C", "VERIFY 592", "act.verify_592"),
+    ("C", "VERIFY", "verify.cpu"),
+    ("P", "\u{2713}", "verify.cpu"),
+    ("C", "3-ZONE DOSSIER", "act.dossier3z"),
+    ("C", "MODULE DOSSIER", "act.mod_dossier"),
+    ("C", "FILTER IN #INDEX", "act.filter_index"),
+    ("C", "VECTORS", "act.eb_vectors"),
+    ("E", "DRAWER", "act.open_drawer"),
+    ("E", "CLEAR", "act.clear_sel"),
+    ("C", "LIVE FEED", "act.live"),
+    ("C", "INDEX", "act.index"),
+    ("C", "RISC-V", "act.riscv"),
+    ("C", "RISCV", "act.riscv"),
+    ("C", "RESET ZOOM", "act.resetzoom"),
+];
+
+const PILL_RULES: &[u8] = pack_rules![
+    ("E", "4-PHASE FSM", "pill.fsm"),
+    ("C", "ULX3S-85F", "pill.ecp5"),
+    ("C", "LEAN4EXPORT", "pill.export"),
+    ("E", "LEAN 4 KERNEL", "pill.leankernel"),
+    ("C", "9 TOOLS", "pill.mcp_tools"),
+    ("E", "DELTA OVERLAY", "pill.delta_overlay"),
+    ("C", "3 VERIFIED PILLARS", "pill.pillars3"),
+    ("C", "RATCHET", "pill.ratchet"),
+    ("C", "FRONTIER", "pill.frontier"),
+    ("E", "LOCKSTEP F64", "pill.lockstep"),
+    ("P", "PP-0030..", "pill.ctrl_pp"),
+    ("C", "PLANE 2 SPOT", "pill.ctrl_spot"),
+    ("C", "NEG CTRL", "pill.ctrl_neg"),
+    ("C", "FULL 592", "pill.ctrl_592"),
+    ("C", "POSITIVE", "pill.ctrl_pos"),
+    ("P", "BRIDGE ", "pill.thread_bridge"),
+    ("C", " \u{00B7} CRITICAL", "journal.audit"),
+    ("C", " \u{00B7} HIGH", "journal.audit"),
+    ("C", " \u{00B7} MEDIUM", "journal.audit"),
+    ("C", "ESCAPE HATCHES", "pill.audit_pass"),
+    ("E", "LATEST VERIFIED HEAD", "pill.latest_head"),
+    ("C", "5B", "kcard.ctrl"),
+    ("C", "5A", "kcard.ctrl"),
+    ("C", "PHYSPROOF-SOC", "kcard.soc"),
+    ("C", "RTL", "kcard.soc"),
+    ("C", "PHYSPROOF OS", "kcard.os"),
+    ("C", "PHYSPROOF ISA", "kcard.isa"),
+    ("C", "PHYSPROOF SYSTEM", "kcard.sys"),
+    ("P", "PHYSPROOF", "kcard.phys"),
+];
+
+fn resolve_action(norm: &[u8], raw: &[u8], flags: u32) -> u32 {
+    match flags {
+        0 => find_exact(KIND_ACTION, raw),
+        3 | 5 => resolve_href(raw, flags == 5),
+        4 => find_exact(KIND_ACTION, norm),
+        1 => {
+            if contains(norm, b"GRAPH") {
+                if contains(norm, b"ISOLATE") {
+                    return find_exact(KIND_ACTION, b"act.isolate_graph");
+                }
+                if contains(norm, b"DELTA") {
+                    return find_exact(KIND_ACTION, b"act.delta_graph");
+                }
+                return find_exact(KIND_KEY, b"row.act.graph");
+            }
+            if contains(norm, b"SILICON") || contains(norm, b"#SOC") {
+                return find_exact(KIND_KEY, b"row.badge.silicon");
+            }
+            if contains(norm, b"SOURCE") {
+                return find_exact(KIND_KEY, b"row.act.github");
+            }
+            lookup_rules(norm, KIND_ACTION, ACT_BTN_RULES)
+        }
+        2 => {
+            if is_pp_tag(norm) {
+                return find_exact(KIND_KEY, b"row.badge.pp");
+            }
+            if contains(norm, b"B3+E3") || contains(norm, b"DUAL B3") {
+                return find_exact(KIND_GRAPH_LEGEND, b"DUAL B3+E3");
+            }
+            if contains(norm, b"B3 SILICON") {
+                return find_exact(KIND_GRAPH_LEGEND, b"B3 SILICON");
+            }
+            lookup_rules(norm, KIND_ACTION, PILL_RULES)
+        }
+        _ => 0,
+    }
+}
+
+const ID_ALIASES: &[u8] = pack_rules![
+    ("\x17", "journal-eb-matrix", "4 \u{00D7} 5 E \u{00D7} B VERIFICATION FRONTIER"),
+    ("\x17", "journal-history", "LONGITUDINAL EPISTEMIC HEALTH"),
+    ("\x17", "journal-threads", "VERTICAL FULL-STACK PROOF THREADS"),
+    ("\x01", "live-rate-main", "live-rate"),
+    ("\x01", "live-rate-lean-os", "live-rate"),
+    ("\x01", "live-rate-soc", "live-rate"),
+    ("\x01", "ctrl-h-val", "ctrl-h-slider"),
+    ("\x01", "index-cell-clear", "index-cell-pill"),
+    ("\x02", "radar-view-agents", "cohort:agents"),
+    ("\x02", "radar-view-bots", "cohort:bots"),
+    ("\x01", "shortcuts-close", "shortcuts-btn"),
+];
+
+const ATTR_ALIASES: &[u8] = pack_rules![
+    ("\x02", "lens:constr", "lens:constructive"),
+    ("\x02", "stackJump:telemetry", "stack:L7"),
+    ("\x02", "stackJump:agents-pop", "stack:MCP"),
+    ("\x02", "stackJump:index", "stack:L6"),
+    ("\x02", "stackJump:verify", "stack:L5"),
+    ("\x02", "stackJump:riscv", "stack:L4"),
+    ("\x02", "stackJump:soc", "stack:L2"),
+    ("\x01", "stackJump:journal-threads", "stack-threads-jump"),
+];
+
+const TH_ALIASES: &[u8] = pack_rules![
+    ("E", "INTEGRATOR", "TRAJECTORY"),
+    ("E", "(Q, P)", "(X/Q, V/P)"),
+    ("E", "V(X,V)", "V(T)"),
+    ("E", "V(T) / \u{0394}H", "V(T)"),
+    ("E", "U(X,V)", "U(T)"),
+    ("E", "U(T) / MAX|\u{0394}H|", "U(T)"),
+    ("E", "STATUS / \u{0394}H\u{0303}", "BASIN / TRAP"),
+    ("P", "GUM MEASURED", "GUM MEASURED"),
+];
+
+const SEC_HDR_ALIASES: &[u8] = pack_rules![
+    ("P", "4\u{00D7}5 E \u{00D7} B", "4 \u{00D7} 5 E \u{00D7} B VERIFICATION FRONTIER"),
+    ("P", "VERTICAL L6", "VERTICAL FULL-STACK PROOF THREADS"),
+    ("P", "NS16550A UART0", "UART0 \u{00B7} RISCV.WASM"),
+    ("P", "UART0 SERIAL OUTPUT", "UART0 \u{00B7} SOC.WASM"),
+    ("P", "LIVE BROWSERS & VIEWPORTS", "LIVE SESSIONS \u{00B7} BROWSERS & AGENTS"),
+];
 
 // ---------------------------------------------------------------------------
 // Exported Bare-Metal Wasm C-ABI
@@ -542,8 +799,6 @@ pub extern "C" fn select_entry(idx: u32) -> u32 {
     0
 }
 
-/// Resolve a tooltip by lookup domain (`kind`), UTF-8 bytes in `IN_BUF[..len]`, and optional `flags`.
-/// Returns 1 if matched (populate res_* getters), or 0 on miss.
 #[unsafe(no_mangle)]
 pub extern "C" fn resolve(kind: u32, len: u32, flags: u32) -> u32 {
     let n = if (len as usize) > IN_CAP { IN_CAP } else { len as usize };
@@ -551,7 +806,15 @@ pub extern "C" fn resolve(kind: u32, len: u32, flags: u32) -> u32 {
 
     unsafe {
         let raw = core::slice::from_raw_parts(core::ptr::addr_of!(IN_BUF).cast::<u8>(), n);
-        if k == KIND_ID || k == KIND_ATTR || k == KIND_KEY {
+        if k == KIND_ID {
+            let h = find_exact(KIND_ID, raw);
+            return if h != 0 { h } else { lookup_aliases(raw, ID_ALIASES) };
+        }
+        if k == KIND_ATTR {
+            let h = find_exact(KIND_ATTR, raw);
+            return if h != 0 { h } else { lookup_aliases(raw, ATTR_ALIASES) };
+        }
+        if k == KIND_KEY {
             return find_exact(k, raw);
         }
         if k == KIND_RV_PMP {
@@ -563,21 +826,32 @@ pub extern "C" fn resolve(kind: u32, len: u32, flags: u32) -> u32 {
 
         match k {
             KIND_RV_GPR => resolve_rv_gpr(norm, flags),
-            KIND_BADGE => resolve_badge(norm),
+            KIND_EB_CELL => resolve_eb_cell(norm, flags),
+            KIND_BADGE => resolve_badge(norm, flags),
             KIND_ACTION => resolve_action(norm, raw, flags),
+            KIND_TH => {
+                if flags == 1 && bytes_eq(norm, b"CLASS") {
+                    return find_exact(KIND_TH, b"CTRL_CLASS");
+                }
+                let h = find_exact(KIND_TH, norm);
+                if h != 0 { h } else { lookup_rules(norm, KIND_TH, TH_ALIASES) }
+            }
+            KIND_SEC_HDR => {
+                let h = find_prefix(KIND_SEC_HDR, norm);
+                if h != 0 { h } else { lookup_rules(norm, KIND_SEC_HDR, SEC_HDR_ALIASES) }
+            }
             KIND_BUILD_SPEC => {
                 if starts_with(norm, b"BUILD TARGETS") {
                     return find_exact(KIND_BUILD_SPEC, b"BUILD TARGETS");
                 }
                 find_exact(KIND_BUILD_SPEC, norm)
             }
-            KIND_BUILD_PILL | KIND_SEC_HDR => find_prefix(k, norm),
+            KIND_BUILD_PILL => find_prefix(k, norm),
             _ => find_exact(k, norm),
         }
     }
 }
 
-/// Return 1 if `IN_BUF[..len]` is a genuine live runtime footnote (not an unhydrated static placeholder).
 #[unsafe(no_mangle)]
 pub extern "C" fn is_live_footnote(len: u32) -> u32 {
     let n = if (len as usize) > IN_CAP { IN_CAP } else { len as usize };
@@ -595,8 +869,63 @@ pub extern "C" fn is_live_footnote(len: u32) -> u32 {
     1
 }
 
-/// Pure integer viewport placement, bottom-to-top flip, and edge clamping.
-/// Returns packed `((x as u32 as u64) << 32) | (y as u32 as u64)`.
+#[unsafe(no_mangle)]
+pub extern "C" fn layout_box_at(
+    rx: i32,
+    ry: i32,
+    rw: i32,
+    rh: i32,
+    tip_w: i32,
+    tip_h: i32,
+    vw: i32,
+    vh: i32,
+    ptr_x: i32,
+) -> u64 {
+    let pad = 10;
+    let gap = 8;
+    let tw = if tip_w > 0 { tip_w } else { 340 };
+    let th = if tip_h > 0 { tip_h } else { 96 };
+    let w = if vw > 0 { vw } else { 1280 };
+    let h = if vh > 0 { vh } else { 720 };
+
+    let bottom = ry + rh;
+    let mut y = bottom + gap;
+    if y + th > h - pad {
+        let above = ry - th - gap;
+        if above >= pad {
+            y = above;
+        } else {
+            let mid = ry + (rh - th) / 2;
+            let max_y = if h - th - pad > pad { h - th - pad } else { pad };
+            y = if mid < pad { pad } else if mid > max_y { max_y } else { mid };
+        }
+    }
+
+    let anchor_x = if rw > 280 && ptr_x >= 0 {
+        let lo = rx + 24;
+        let hi = rx + rw - 24;
+        if hi < lo {
+            rx + rw / 2
+        } else if ptr_x < lo {
+            lo
+        } else if ptr_x > hi {
+            hi
+        } else {
+            ptr_x
+        }
+    } else {
+        let half_w = rw / 2;
+        rx + if half_w < 140 { half_w } else { 140 }
+    };
+
+    let mut x = anchor_x - (tw * 35) / 100;
+    let max_x = if w - tw - pad > pad { w - tw - pad } else { pad };
+    if x > max_x { x = max_x; }
+    if x < pad { x = pad; }
+
+    (((x as u32) as u64) << 32) | ((y as u32) as u64)
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn layout_box(
     rx: i32,
@@ -608,44 +937,5 @@ pub extern "C" fn layout_box(
     vw: i32,
     vh: i32,
 ) -> u64 {
-    let pad = 10;
-    let gap = 8;
-    let tw = if tip_w > 0 { tip_w } else { 340 };
-    let th = if tip_h > 0 { tip_h } else { 96 };
-    let w = if vw > 0 { vw } else { 1280 };
-    let h = if vh > 0 { vh } else { 720 };
-
-    // Prefer directly below the target; flip above if bottom overflows
-    let bottom = ry + rh;
-    let mut y = bottom + gap;
-    if y + th > h - pad {
-        let above = ry - th - gap;
-        if above >= pad {
-            y = above;
-        } else {
-            let mid = ry + (rh - th) / 2;
-            let max_y = if h - th - pad > pad { h - th - pad } else { pad };
-            y = if mid < pad {
-                pad
-            } else if mid > max_y {
-                max_y
-            } else {
-                mid
-            };
-        }
-    }
-
-    // Center bias clamped cleanly within viewport margins
-    let half_w = rw / 2;
-    let anchor_off = if half_w < 140 { half_w } else { 140 };
-    let mut x = rx + anchor_off - (tw * 35) / 100;
-    let max_x = if w - tw - pad > pad { w - tw - pad } else { pad };
-    if x > max_x {
-        x = max_x;
-    }
-    if x < pad {
-        x = pad;
-    }
-
-    (((x as u32) as u64) << 32) | ((y as u32) as u64)
+    layout_box_at(rx, ry, rw, rh, tip_w, tip_h, vw, vh, -1)
 }

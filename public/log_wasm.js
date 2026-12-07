@@ -28,96 +28,102 @@ export async function createWasmLogStore() {
   const inst = await WebAssembly.instantiate(mod);
   const e = inst.exports;
   const records = []; // original JS objects indexed by ext_idx
-  const seqSet = new Set();
+
+  function hasSeq(seq) {
+    const s = Number(seq) >>> 0;
+    return s > 0 && e.has_seq(s) !== 0;
+  }
 
   function push(seq, ts, kindNum, flags, searchText, obj) {
-    if (seq > 0 && seqSet.has(seq)) return false;
-    if (seq > 0) seqSet.add(seq);
+    const s = Number(seq) >>> 0;
+    if (s > 0 && e.has_seq(s) !== 0) return false;
     const extIdx = records.length;
     records.push(obj);
 
-    const encoded = textEnc.encode(searchText || '');
-    const sPtr = e.scratch_ptr(encoded.byteLength);
+    const str = searchText || '';
+    const maxLen = str.length * 3;
+    const sPtr = e.scratch_ptr(maxLen);
     if (!sPtr) throw new Error('log_wasm_oom');
-    if (encoded.byteLength > 0) {
-      new Uint8Array(e.memory.buffer, sPtr, encoded.byteLength).set(encoded);
+    let tlen = 0;
+    if (maxLen > 0) {
+      tlen = textEnc.encodeInto(str, new Uint8Array(e.memory.buffer, sPtr, maxLen)).written;
     }
     const tsNum = Number(ts) || 0;
     const tsLo = tsNum >>> 0;
     const tsHi = Math.floor(tsNum / 0x100000000) >>> 0;
-    e.push_record(seq >>> 0, tsLo, tsHi, kindNum >>> 0, flags >>> 0, encoded.byteLength, extIdx);
-    return true;
+    const before = e.record_count();
+    const after = e.push_record(s, tsLo, tsHi, kindNum >>> 0, flags >>> 0, tlen, extIdx);
+    return after > before;
   }
 
   /**
-   * Bulk-append an array of `{ seq, ts, kindNum, flags, searchText, obj }` in ONE JS->Wasm call.
+   * Bulk-append an array of `{ seq, ts, kindNum, flags, searchText, obj }` in ONE JS->Wasm call
+   * using direct `TextEncoder.encodeInto` into `log.wasm` linear memory (0 intermediate Uint8Arrays, 0 JS Set).
    * Returns number of new (non-duplicate) records inserted.
    */
   function pushBatch(items) {
     if (!items || !items.length) return 0;
-    if (typeof e.push_batch !== 'function') {
-      let added = 0;
-      for (const it of items) {
-        if (push(it.seq, it.ts, it.kindNum, it.flags, it.searchText, it.obj)) added++;
-      }
-      return added;
-    }
-
-    const prepared = [];
-    let totalBytes = 0;
-    let totalTextBytes = 0;
+    let maxBytes = 0;
+    let candCount = 0;
+    const seenBatch = new Set();
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
-      const seq = Number(it.seq) || 0;
-      if (seq > 0 && seqSet.has(seq)) continue;
-      if (seq > 0) seqSet.add(seq);
+      const seq = Number(it.seq) >>> 0;
+      if (seq > 0) {
+        if (seenBatch.has(seq) || e.has_seq(seq) !== 0) continue;
+        seenBatch.add(seq);
+      }
+      candCount++;
+      const str = it.searchText;
+      maxBytes += 24 + (str ? str.length * 3 : 0);
+    }
+    if (!candCount) return 0;
+
+    const sPtr = e.scratch_ptr(maxBytes);
+    if (!sPtr) throw new Error('log_wasm_oom');
+    const u8 = new Uint8Array(e.memory.buffer, sPtr, maxBytes);
+    const dv = new DataView(e.memory.buffer, sPtr, maxBytes);
+    let off = 0;
+    let totalTextBytes = 0;
+    let packedCount = 0;
+    const packedBatch = new Set();
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const seq = Number(it.seq) >>> 0;
+      if (seq > 0) {
+        if (packedBatch.has(seq) || e.has_seq(seq) !== 0) continue;
+        packedBatch.add(seq);
+      }
       const extIdx = records.length;
       records.push(it.obj);
-      const encoded = it.searchText ? textEnc.encode(it.searchText) : null;
-      const tlen = encoded ? encoded.byteLength : 0;
-      prepared.push({
-        seq: seq >>> 0,
-        tsNum: Number(it.ts) || 0,
-        kf: ((it.kindNum >>> 0) & 0xff) | (((it.flags >>> 0) & 0xff) << 8),
-        encoded,
-        tlen,
-        extIdx,
-      });
-      totalBytes += 24 + tlen;
-      totalTextBytes += tlen;
-    }
-    if (!prepared.length) return 0;
-
-    const sPtr = e.scratch_ptr(totalBytes);
-    if (!sPtr) throw new Error('log_wasm_oom');
-    const u8 = new Uint8Array(e.memory.buffer, sPtr, totalBytes);
-    const dv = new DataView(e.memory.buffer, sPtr, totalBytes);
-    let off = 0;
-    for (let i = 0; i < prepared.length; i++) {
-      const p = prepared[i];
-      dv.setUint32(off, p.seq, true);
-      dv.setUint32(off + 4, p.tsNum >>> 0, true);
-      dv.setUint32(off + 8, Math.floor(p.tsNum / 0x100000000) >>> 0, true);
-      dv.setUint32(off + 12, p.kf, true);
-      dv.setUint32(off + 16, p.tlen, true);
-      dv.setUint32(off + 20, p.extIdx, true);
+      const tsNum = Number(it.ts) || 0;
+      const kf = ((it.kindNum >>> 0) & 0xff) | (((it.flags >>> 0) & 0xff) << 8);
+      const hdrOff = off;
+      dv.setUint32(hdrOff, seq, true);
+      dv.setUint32(hdrOff + 4, tsNum >>> 0, true);
+      dv.setUint32(hdrOff + 8, Math.floor(tsNum / 0x100000000) >>> 0, true);
+      dv.setUint32(hdrOff + 12, kf, true);
+      dv.setUint32(hdrOff + 20, extIdx, true);
       off += 24;
-      if (p.encoded && p.tlen > 0) {
-        u8.set(p.encoded, off);
-        off += p.tlen;
+      let tlen = 0;
+      const str = it.searchText;
+      if (str && str.length > 0) {
+        tlen = textEnc.encodeInto(str, u8.subarray(off, off + str.length * 3)).written;
+        off += tlen;
+        totalTextBytes += tlen;
       }
+      dv.setUint32(hdrOff + 16, tlen, true);
+      packedCount++;
     }
-    e.push_batch(prepared.length, totalTextBytes);
-    return prepared.length;
+    const before = e.record_count();
+    const after = e.push_batch(packedCount, totalTextBytes);
+    return after - before;
   }
 
   function filter(query = '', kindMask = 0, orderDesc = false) {
     const qPtr = e.query_ptr();
-    const qBytes = textEnc.encode(query.trim().slice(0, 1900));
-    if (qBytes.byteLength > 0) {
-      new Uint8Array(e.memory.buffer, qPtr, qBytes.byteLength).set(qBytes);
-    }
-    const hits = e.filter(qBytes.byteLength, kindMask >>> 0, orderDesc ? 1 : 0);
+    const { written } = textEnc.encodeInto(query.trim(), new Uint8Array(e.memory.buffer, qPtr, 2000));
+    const hits = e.filter(written, kindMask >>> 0, orderDesc ? 1 : 0);
     const mPtr = e.matches_ptr();
     const view = hits > 0 ? new Uint32Array(e.memory.buffer, mPtr, hits) : new Uint32Array(0);
     return { hits, view };
@@ -128,11 +134,8 @@ export async function createWasmLogStore() {
       return filter(query, 0, orderDesc);
     }
     const qPtr = e.query_ptr();
-    const qBytes = textEnc.encode(query.trim().slice(0, 1900));
-    if (qBytes.byteLength > 0) {
-      new Uint8Array(e.memory.buffer, qPtr, qBytes.byteLength).set(qBytes);
-    }
-    const hits = e.filter_v2(qBytes.byteLength, subtypeMask >>> 0, excludeMask >>> 0, orderDesc ? 1 : 0);
+    const { written } = textEnc.encodeInto(query.trim(), new Uint8Array(e.memory.buffer, qPtr, 2000));
+    const hits = e.filter_v2(written, subtypeMask >>> 0, excludeMask >>> 0, orderDesc ? 1 : 0);
     const mPtr = e.matches_ptr();
     const view = hits > 0 ? new Uint32Array(e.memory.buffer, mPtr, hits) : new Uint32Array(0);
     return { hits, view };
@@ -186,6 +189,53 @@ export async function createWasmLogStore() {
     };
   }
 
+  function foldNoiseRuns(matchCount, noiseMask = (1 << 8) | (1 << 9) | (1 << 10) | (1 << 11)) {
+    if (!matchCount || typeof e.fold_noise_runs !== 'function') {
+      return { count: 0, view: new Uint32Array(0) };
+    }
+    const count = e.fold_noise_runs(matchCount >>> 0, noiseMask >>> 0);
+    const view = count > 0 ? new Uint32Array(e.memory.buffer, e.fold_runs_ptr(), count * 4) : new Uint32Array(0);
+    return { count, view };
+  }
+
+  function computeBuildSummary(samples) {
+    if (!samples || !samples.length || typeof e.compute_build_summary !== 'function') {
+      return {
+        valid: 0, cpuMean: 0, cpuPeak: 0, cpuLast: 0,
+        ramMean: 0, ramPeak: 0, ramLast: 0, ramPctPeak: 0, ramPctLast: 0,
+        ioMean: 0, ioPeak: 0, ioLast: 0,
+      };
+    }
+    const n = samples.length;
+    const ptr = e.num_buf_ptr(n * 4);
+    if (!ptr) return null;
+    const f64 = new Float64Array(e.memory.buffer, ptr, n * 4);
+    for (let i = 0; i < n; i++) {
+      const s = samples[i];
+      f64[i * 4] = Number(s?.cpu_pct ?? s?.cpu ?? 0);
+      f64[i * 4 + 1] = Number(s?.ram_used_gb ?? s?.ram_gb ?? 0);
+      f64[i * 4 + 2] = Number(s?.ram_total_gb ?? s?.ram_tot_gb ?? 0);
+      f64[i * 4 + 3] = Number(s?.io_mb_s ?? s?.disk_mb_s ?? 0);
+    }
+    const outPtr = e.build_summary_ptr();
+    const valid = e.compute_build_summary(ptr, n, outPtr);
+    const out = new Float64Array(e.memory.buffer, outPtr, 12);
+    return {
+      valid,
+      cpuMean: out[0],
+      cpuPeak: out[1],
+      cpuLast: out[2],
+      ramMean: out[3],
+      ramPeak: out[4],
+      ramLast: out[5],
+      ramPctPeak: out[6],
+      ramPctLast: out[7],
+      ioMean: out[8],
+      ioPeak: out[9],
+      ioLast: out[10],
+    };
+  }
+
   return {
     push,
     pushBatch,
@@ -195,8 +245,10 @@ export async function createWasmLogStore() {
     subtypeCounts,
     quantiles,
     projectSparkline,
+    foldNoiseRuns,
+    computeBuildSummary,
     get: (idx) => records[idx],
-    hasSeq: (seq) => seqSet.has(seq),
+    hasSeq,
     count: () => e.record_count(),
     minSeq: () => e.min_seq(),
     maxSeq: () => e.max_seq(),
