@@ -1238,7 +1238,7 @@ def main() -> int:
     parser.add_argument("--dossiers-dir", default=str(REPO_ROOT / "dossiers"))
     parser.add_argument("--env-manifest", default=str(REPO_ROOT / "public" / "data" / "env-manifest.json"))
     parser.add_argument("--soc-json", default=str(REPO_ROOT / "public" / "data" / "soc.json"))
-    parser.add_argument("--lock-file", help="Path to citation_lock.json (defaults to <physproof>/citation_lock.json or public/data/citation-lock.json)")
+    parser.add_argument("--lock-file", "--citation-lock", dest="lock_file", help="Path to citation_lock.json (defaults to <physproof>/citation_lock.json or public/data/citation-lock.json)")
     parser.add_argument("--refresh-citations", action="store_true", help="Authoring-time ONLY: refresh citation_lock.json via Crossref + batched arXiv Atom API")
     parser.add_argument("--force-refresh", action="store_true", help="With --refresh-citations, re-query even unchanged entries")
     parser.add_argument("--skip-hygiene", action="store_true", help="Skip spawning check_lean_hygiene.py (e.g. when already run separately)")
