@@ -233,9 +233,38 @@ export interface ArchiveManifest {
 // Initial WebSocket hello tail size for instant <10ms first paint; full history from #1
 // streams immediately via cursor pagination with ZERO truncation and ZERO deletion.
 const HELLO_TAIL_EVENTS = 300;
+const HELLO_MAX_TEXT_CHARS = 256 * 1024;
 const ARCHIVE_CHUNK_SIZE = 500;
 // Split ultra-massive single events across consecutive rows instead of truncating a single byte
 const MAX_SINGLE_ROW_CHARS = 512 * 1024;
+
+export function boundHelloEvents(
+  rows: StoredTraceEvent[],
+  fromNewest: boolean,
+  maxChars = HELLO_MAX_TEXT_CHARS
+): StoredTraceEvent[] {
+  if (rows.length <= 1) return rows;
+  if (fromNewest) {
+    let total = 0;
+    let startIdx = rows.length - 1;
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const len = rows[i].text.length;
+      if (i < rows.length - 1 && total + len > maxChars) break;
+      total += len;
+      startIdx = i;
+    }
+    return startIdx === 0 ? rows : rows.slice(startIdx);
+  }
+  let total = 0;
+  let endIdx = 1;
+  for (let i = 0; i < rows.length; i++) {
+    const len = rows[i].text.length;
+    if (i > 0 && total + len > maxChars) break;
+    total += len;
+    endIdx = i + 1;
+  }
+  return endIdx === rows.length ? rows : rows.slice(0, endIdx);
+}
 
 function padSeq(n: number): string {
   return String(Math.max(0, Math.floor(n))).padStart(8, '0');
@@ -261,7 +290,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
           active_module TEXT NOT NULL,
           model TEXT NOT NULL,
           started_at INTEGER NOT NULL,
-          updated_at INTEGER NOT NULL
+          updated_at INTEGER NOT NULL,
+          first_seq INTEGER NOT NULL DEFAULT 0,
+          latest_seq INTEGER NOT NULL DEFAULT 0,
+          total_events INTEGER NOT NULL DEFAULT -1
         );
         CREATE TABLE IF NOT EXISTS build_runs (
           run_id TEXT PRIMARY KEY,
@@ -271,7 +303,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
           updated_at INTEGER NOT NULL,
           finished_at INTEGER NOT NULL,
           host_json TEXT NOT NULL,
-          summary_json TEXT NOT NULL
+          summary_json TEXT NOT NULL,
+          sample_count INTEGER NOT NULL DEFAULT -1,
+          module_count INTEGER NOT NULL DEFAULT -1,
+          last_cpu_pct REAL,
+          last_ram_used_gb REAL
         );
         CREATE TABLE IF NOT EXISTS build_samples (
           seq INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -308,8 +344,107 @@ export class LiveTraceRoom extends DurableObject<Env> {
         CREATE INDEX IF NOT EXISTS idx_build_modules_run_id ON build_modules(run_id, id);
         CREATE INDEX IF NOT EXISTS idx_build_runs_updated ON build_runs(updated_at DESC);
       `);
+      // Safe non-destructive O(1) counter migrations for existing production DOs
+      const smCols = this.ctx.storage.sql
+        .exec<{ name: string }>('PRAGMA table_info(session_meta)')
+        .toArray()
+        .map((c) => c.name);
+      if (!smCols.includes('first_seq')) {
+        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN first_seq INTEGER NOT NULL DEFAULT 0');
+      }
+      if (!smCols.includes('latest_seq')) {
+        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN latest_seq INTEGER NOT NULL DEFAULT 0');
+      }
+      if (!smCols.includes('total_events')) {
+        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN total_events INTEGER NOT NULL DEFAULT -1');
+      }
+      const brCols = this.ctx.storage.sql
+        .exec<{ name: string }>('PRAGMA table_info(build_runs)')
+        .toArray()
+        .map((c) => c.name);
+      if (!brCols.includes('sample_count')) {
+        this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN sample_count INTEGER NOT NULL DEFAULT -1');
+      }
+      if (!brCols.includes('module_count')) {
+        this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN module_count INTEGER NOT NULL DEFAULT -1');
+      }
+      if (!brCols.includes('last_cpu_pct')) {
+        this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN last_cpu_pct REAL');
+      }
+      if (!brCols.includes('last_ram_used_gb')) {
+        this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN last_ram_used_gb REAL');
+      }
+
+      // One-time bootstrap of O(1) event counters so hot paths NEVER run SELECT COUNT(*) FROM events
+      const metaInit = this.ctx.storage.sql
+        .exec<{ total_events: number }>('SELECT total_events FROM session_meta WHERE id = 1')
+        .toArray()[0];
+      if (!metaInit || metaInit.total_events < 0) {
+        const b = this.ctx.storage.sql
+          .exec<{ first_seq: number; latest_seq: number; total_events: number }>(
+            'SELECT COALESCE(MIN(seq), 0) AS first_seq, COALESCE(MAX(seq), 0) AS latest_seq, COUNT(*) AS total_events FROM events'
+          )
+          .one();
+        if (metaInit) {
+          this.ctx.storage.sql.exec(
+            'UPDATE session_meta SET first_seq = ?, latest_seq = ?, total_events = ? WHERE id = 1',
+            b.first_seq || 0,
+            b.latest_seq || 0,
+            b.total_events || 0
+          );
+        } else {
+          this.ctx.storage.sql.exec(
+            `INSERT INTO session_meta (id, session_id, active, active_module, model, started_at, updated_at, first_seq, latest_seq, total_events)
+             VALUES (1, 'standby', 0, '', '', 0, 0, ?, ?, ?)`,
+            b.first_seq || 0,
+            b.latest_seq || 0,
+            b.total_events || 0
+          );
+        }
+      }
+
+      // One-time backfill of O(1) build_runs counters for legacy rows
+      const uninitRuns = this.ctx.storage.sql
+        .exec<{ run_id: string }>('SELECT run_id FROM build_runs WHERE sample_count < 0 OR module_count < 0')
+        .toArray();
+      for (const ur of uninitRuns) {
+        const sc = this.ctx.storage.sql
+          .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_samples WHERE run_id = ?', ur.run_id)
+          .one().c;
+        const mc = this.ctx.storage.sql
+          .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_modules WHERE run_id = ?', ur.run_id)
+          .one().c;
+        const lastSmp = this.ctx.storage.sql
+          .exec<{ cpu_pct: number; ram_used_gb: number }>(
+            'SELECT cpu_pct, ram_used_gb FROM build_samples WHERE run_id = ? ORDER BY seq DESC LIMIT 1',
+            ur.run_id
+          )
+          .toArray()[0];
+        this.ctx.storage.sql.exec(
+          'UPDATE build_runs SET sample_count = ?, module_count = ?, last_cpu_pct = ?, last_ram_used_gb = ? WHERE run_id = ?',
+          sc || 0,
+          mc || 0,
+          lastSmp ? lastSmp.cpu_pct : null,
+          lastSmp ? lastSmp.ram_used_gb : null,
+          ur.run_id
+        );
+      }
+
       this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     });
+  }
+
+  private readEventBounds(): { first_seq: number; latest_seq: number; total_events: number } {
+    const row = this.ctx.storage.sql
+      .exec<{ first_seq: number; latest_seq: number; total_events: number }>(
+        'SELECT first_seq, latest_seq, total_events FROM session_meta WHERE id = 1'
+      )
+      .toArray()[0];
+    return {
+      first_seq: row?.first_seq || 0,
+      latest_seq: row?.latest_seq || 0,
+      total_events: row && row.total_events >= 0 ? row.total_events : 0,
+    };
   }
 
   private readSessionState(): LiveSessionState {
@@ -321,16 +456,13 @@ export class LiveTraceRoom extends DurableObject<Env> {
         model: string;
         started_at: number;
         updated_at: number;
+        first_seq: number;
+        latest_seq: number;
+        total_events: number;
       }>(
-        'SELECT session_id, active, active_module, model, started_at, updated_at FROM session_meta WHERE id = 1'
+        'SELECT session_id, active, active_module, model, started_at, updated_at, first_seq, latest_seq, total_events FROM session_meta WHERE id = 1'
       )
       .toArray()[0];
-
-    const bounds = this.ctx.storage.sql
-      .exec<{ first_seq: number; latest_seq: number; total_events: number }>(
-        'SELECT COALESCE(MIN(seq), 0) AS first_seq, COALESCE(MAX(seq), 0) AS latest_seq, COUNT(*) AS total_events FROM events'
-      )
-      .one();
 
     const now = Date.now();
     // Auto-mark inactive if no ingest heartbeat for 5 minutes
@@ -342,9 +474,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
       model: row?.model || '',
       started_at: row?.started_at || 0,
       updated_at: row?.updated_at || 0,
-      first_seq: bounds.first_seq || 0,
-      latest_seq: bounds.latest_seq || 0,
-      total_events: bounds.total_events || 0,
+      first_seq: row?.first_seq || 0,
+      latest_seq: row?.latest_seq || 0,
+      total_events: row && row.total_events >= 0 ? row.total_events : 0,
       viewers: this.ctx.getWebSockets().length,
     };
   }
@@ -358,11 +490,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     after_seq?: number;
     limit?: number;
   } = {}): Promise<LiveEventsPage> {
-    const bounds = this.ctx.storage.sql
-      .exec<{ first_seq: number; latest_seq: number; total_events: number }>(
-        'SELECT COALESCE(MIN(seq), 0) AS first_seq, COALESCE(MAX(seq), 0) AS latest_seq, COUNT(*) AS total_events FROM events'
-      )
-      .one();
+    const bounds = this.readEventBounds();
 
     const lim = Math.max(1, Math.min(2000, Math.floor(opts.limit || 500)));
     let events: StoredTraceEvent[];
@@ -420,13 +548,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
         last_cpu_pct: number | null;
         last_ram_used_gb: number | null;
       }>(
-        `SELECT r.run_id, r.status, r.target, r.started_at, r.updated_at, r.finished_at, r.host_json, r.summary_json,
-                (SELECT COUNT(*) FROM build_samples s WHERE s.run_id = r.run_id) AS sample_count,
-                (SELECT COUNT(*) FROM build_modules m WHERE m.run_id = r.run_id) AS module_count,
-                (SELECT s.cpu_pct FROM build_samples s WHERE s.run_id = r.run_id ORDER BY s.seq DESC LIMIT 1) AS last_cpu_pct,
-                (SELECT s.ram_used_gb FROM build_samples s WHERE s.run_id = r.run_id ORDER BY s.seq DESC LIMIT 1) AS last_ram_used_gb
-         FROM build_runs r
-         ORDER BY r.updated_at DESC`
+        `SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json,
+                sample_count, module_count, last_cpu_pct, last_ram_used_gb
+         FROM build_runs
+         ORDER BY updated_at DESC`
       )
       .toArray();
 
@@ -594,19 +719,15 @@ export class LiveTraceRoom extends DurableObject<Env> {
         finished_at: number;
         host_json: string;
         summary_json: string;
-      }>('SELECT * FROM build_runs ORDER BY updated_at DESC LIMIT 1')
+        sample_count: number;
+        module_count: number;
+      }>('SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json, sample_count, module_count FROM build_runs ORDER BY updated_at DESC LIMIT 1')
       .toArray()[0];
     if (!latest) return null;
     let host: BuildHostInfo = {};
     let summary: BuildSummaryInfo = {};
     try { host = JSON.parse(latest.host_json) as BuildHostInfo; } catch (_) {}
     try { summary = JSON.parse(latest.summary_json) as BuildSummaryInfo; } catch (_) {}
-    const sc = this.ctx.storage.sql
-      .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_samples WHERE run_id = ?', latest.run_id)
-      .one().c;
-    const mc = this.ctx.storage.sql
-      .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_modules WHERE run_id = ?', latest.run_id)
-      .one().c;
     return {
       run_id: latest.run_id,
       status: latest.status,
@@ -616,8 +737,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
       finished_at: latest.finished_at,
       host,
       summary,
-      sample_count: sc,
-      module_count: mc,
+      sample_count: latest.sample_count > 0 ? latest.sample_count : 0,
+      module_count: latest.module_count > 0 ? latest.module_count : 0,
       recent_runs: this.readAllRunSummaries(),
     };
   }
@@ -643,7 +764,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
         finished_at: number;
         host_json: string;
         summary_json: string;
-      }>('SELECT status, target, started_at, finished_at, host_json, summary_json FROM build_runs WHERE run_id = ?', runId)
+        sample_count: number;
+        module_count: number;
+        last_cpu_pct: number | null;
+        last_ram_used_gb: number | null;
+      }>('SELECT status, target, started_at, finished_at, host_json, summary_json, sample_count, module_count, last_cpu_pct, last_ram_used_gb FROM build_runs WHERE run_id = ?', runId)
       .toArray()[0];
 
     let mergedHost: Record<string, unknown> = {};
@@ -668,26 +793,6 @@ export class LiveTraceRoom extends DurableObject<Env> {
     const startedAt = existing?.started_at || now;
     const finishedAt =
       status === 'completed' || status === 'failed' ? now : existing?.finished_at || 0;
-
-    this.ctx.storage.sql.exec(
-      `INSERT INTO build_runs (run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT(run_id) DO UPDATE SET
-         status = excluded.status,
-         target = excluded.target,
-         updated_at = excluded.updated_at,
-         finished_at = excluded.finished_at,
-         host_json = excluded.host_json,
-         summary_json = excluded.summary_json`,
-      runId,
-      status,
-      target,
-      startedAt,
-      now,
-      finishedAt,
-      JSON.stringify(mergedHost),
-      JSON.stringify(mergedSummary)
-    );
 
     const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
     const insertedSamples: BuildDelta['samples'] = [];
@@ -781,6 +886,39 @@ export class LiveTraceRoom extends DurableObject<Env> {
     }
 
     const lastSmp = insertedSamples.length ? insertedSamples[insertedSamples.length - 1] : null;
+    const nextSampleCount = (existing && existing.sample_count >= 0 ? existing.sample_count : 0) + insertedSamples.length;
+    const nextModuleCount = (existing && existing.module_count >= 0 ? existing.module_count : 0) + insertedModules.length;
+    const nextLastCpu = lastSmp ? lastSmp.cpu_pct : existing?.last_cpu_pct ?? null;
+    const nextLastRam = lastSmp ? lastSmp.ram_used_gb : existing?.last_ram_used_gb ?? null;
+
+    this.ctx.storage.sql.exec(
+      `INSERT INTO build_runs (run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json, sample_count, module_count, last_cpu_pct, last_ram_used_gb)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(run_id) DO UPDATE SET
+         status = excluded.status,
+         target = excluded.target,
+         updated_at = excluded.updated_at,
+         finished_at = excluded.finished_at,
+         host_json = excluded.host_json,
+         summary_json = excluded.summary_json,
+         sample_count = excluded.sample_count,
+         module_count = excluded.module_count,
+         last_cpu_pct = excluded.last_cpu_pct,
+         last_ram_used_gb = excluded.last_ram_used_gb`,
+      runId,
+      status,
+      target,
+      startedAt,
+      now,
+      finishedAt,
+      JSON.stringify(mergedHost),
+      JSON.stringify(mergedSummary),
+      nextSampleCount,
+      nextModuleCount,
+      nextLastCpu,
+      nextLastRam
+    );
+
     const delta: BuildDelta = {
       run_id: runId,
       status,
@@ -824,9 +962,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       try { manifest = JSON.parse(manifestRow.v) as ArchiveManifest; } catch (_) {}
     }
 
-    const latestSeq = this.ctx.storage.sql
-      .exec<{ s: number }>('SELECT COALESCE(MAX(seq), 0) AS s FROM events')
-      .one().s;
+    const latestSeq = this.readEventBounds().latest_seq;
 
     let cursor = manifest.archived_up_to_seq || 0;
     let written = 0;
@@ -948,24 +1084,6 @@ export class LiveTraceRoom extends DurableObject<Env> {
     const model = typeof batch.model === 'string' && batch.model ? batch.model : prev.model;
     const startedAt = prev.started_at && prev.session_id === sessionId ? prev.started_at : now;
 
-    this.ctx.storage.sql.exec(
-      `INSERT INTO session_meta (id, session_id, active, active_module, model, started_at, updated_at)
-       VALUES (1, ?, ?, ?, ?, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET
-         session_id = excluded.session_id,
-         active = excluded.active,
-         active_module = excluded.active_module,
-         model = excluded.model,
-         started_at = excluded.started_at,
-         updated_at = excluded.updated_at`,
-      sessionId,
-      active,
-      activeModule,
-      model,
-      startedAt,
-      now
-    );
-
     const inserted: StoredTraceEvent[] = [];
 
     // Append-only forever: `batch.clear` NEVER deletes events; emit a non-destructive session marker instead.
@@ -1008,6 +1126,35 @@ export class LiveTraceRoom extends DurableObject<Env> {
       }
     }
 
+    const nextFirstSeq = prev.first_seq > 0 ? prev.first_seq : inserted.length ? inserted[0].seq : 0;
+    const nextLatestSeq = inserted.length ? inserted[inserted.length - 1].seq : prev.latest_seq;
+    const nextTotalEvents = prev.total_events + inserted.length;
+
+    // Single O(1) session_meta upsert maintaining first_seq/latest_seq/total_events with zero table scans
+    this.ctx.storage.sql.exec(
+      `INSERT INTO session_meta (id, session_id, active, active_module, model, started_at, updated_at, first_seq, latest_seq, total_events)
+       VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET
+         session_id = excluded.session_id,
+         active = excluded.active,
+         active_module = excluded.active_module,
+         model = excluded.model,
+         started_at = excluded.started_at,
+         updated_at = excluded.updated_at,
+         first_seq = excluded.first_seq,
+         latest_seq = excluded.latest_seq,
+         total_events = excluded.total_events`,
+      sessionId,
+      active,
+      activeModule,
+      model,
+      startedAt,
+      now,
+      nextFirstSeq,
+      nextLatestSeq,
+      nextTotalEvents
+    );
+
     let buildSnap: BuildSnapshot | null = null;
     let buildDelta: BuildDelta | null = null;
     if (batch.build && typeof batch.build === 'object') {
@@ -1023,7 +1170,18 @@ export class LiveTraceRoom extends DurableObject<Env> {
       }
     }
 
-    const state = this.readSessionState();
+    const state: LiveSessionState = {
+      session_id: sessionId,
+      active: active === 1,
+      active_module: activeModule,
+      model,
+      started_at: startedAt,
+      updated_at: now,
+      first_seq: nextFirstSeq,
+      latest_seq: nextLatestSeq,
+      total_events: nextTotalEvents,
+      viewers: this.ctx.getWebSockets().length,
+    };
 
     // Check if an immutable 500-event R2 archive chunk is ready to seal
     const mRow = this.ctx.storage.sql
@@ -1080,9 +1238,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
     this.ctx.acceptWebSocket(server);
     const state = this.readSessionState();
 
-    // Send instant tail window on connect (300 events) or catch-up delta (up to 1000 events);
-    // client automatically backfills ALL older events back to `first_seq` via GET /?log=live.
-    const replay =
+    // Send instant tail window on connect (<=300 events & <=256 KiB text) or catch-up delta (<=1000 events & <=256 KiB text);
+    // client automatically backfills ALL older events back to `first_seq` via GET /?log=live with zero truncation.
+    const rawReplay =
       sinceSeq > 0
         ? this.ctx.storage.sql
             .exec<StoredTraceEvent>(
@@ -1096,6 +1254,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
               HELLO_TAIL_EVENTS
             )
             .toArray();
+    const replay = boundHelloEvents(rawReplay, sinceSeq === 0, HELLO_MAX_TEXT_CHARS);
 
     const firstInReplay = replay.length ? replay[0].seq : 0;
     const lastInReplay = replay.length ? replay[replay.length - 1].seq : 0;

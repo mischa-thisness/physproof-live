@@ -2255,3 +2255,49 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.ok(llmsSrc.includes('mischa-thisness/physproof-system'), 'llms.txt must document 3-repo physproof-system stack');
   assert.ok(ciSrc.includes('repository: mischa-thisness/physproof-system') && ciSrc.includes('--system-dir _physproof_system_src'), 'sync-corpus CI must check out physproof-system for Gate 9');
 });
+
+test('P0 DO SQLite O(1) counter invariant: zero hot-path SELECT COUNT(*) scans & bounded WS hello payload', () => {
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
+  const telSrc = fs.readFileSync(path.join(ROOT, 'src', 'telemetry_hub.ts'), 'utf8');
+
+  // 1. LiveTraceRoom: COUNT(*) must ONLY appear inside constructor's one-time bootstrap (before readEventBounds)
+  const liveAfterCtor = liveSrc.slice(liveSrc.indexOf('private readEventBounds()'));
+  assert.ok(liveAfterCtor.length > 1000, 'readEventBounds() must exist in LiveTraceRoom');
+  assert.ok(
+    !/SELECT\s+[^;]*COUNT\(\*\)/i.test(liveAfterCtor),
+    'LiveTraceRoom hot paths after constructor must NEVER execute SELECT COUNT(*) full table scans'
+  );
+
+  // 2. LiveTraceRoom.ingest() must call readSessionState() strictly once (eliminating duplicate read)
+  const ingestBody = liveSrc.slice(
+    liveSrc.indexOf('async ingest(batch: IngestBatch)'),
+    liveSrc.indexOf('async fetch(request: Request)')
+  );
+  const rsMatches = ingestBody.match(/this\.readSessionState\(\)/g) || [];
+  assert.equal(rsMatches.length, 1, `LiveTraceRoom.ingest() must call readSessionState() once, found ${rsMatches.length}`);
+  assert.ok(
+    ingestBody.includes('first_seq = excluded.first_seq') &&
+      ingestBody.includes('latest_seq = excluded.latest_seq') &&
+      ingestBody.includes('total_events = excluded.total_events'),
+    'LiveTraceRoom.ingest() must atomically persist O(1) event counters in session_meta'
+  );
+
+  // 3. LiveTraceRoom.fetch() must byte-bound WS hello replay via HELLO_MAX_TEXT_CHARS & boundHelloEvents
+  assert.ok(
+    liveSrc.includes('const HELLO_MAX_TEXT_CHARS = 256 * 1024;') &&
+      liveSrc.includes('boundHelloEvents(rawReplay, sinceSeq === 0, HELLO_MAX_TEXT_CHARS)'),
+    'LiveTraceRoom.fetch() must bound WS hello frame text size via boundHelloEvents'
+  );
+
+  // 4. TelemetryHub: COUNT(*) must ONLY appear inside recomputeAndPersistCounters() (one-time bootstrap & backfill)
+  const telAfterRecompute = telSrc.slice(telSrc.indexOf('async recordBuild('));
+  assert.ok(telAfterRecompute.length > 1000, 'recordBuild() must exist after recomputeAndPersistCounters()');
+  assert.ok(
+    !/SELECT\s+[^;]*COUNT\(\*\)/i.test(telAfterRecompute),
+    'TelemetryHub hot paths (record/readBounds/getSessionsPage/syncArchiveToR2) must NEVER execute SELECT COUNT(*)'
+  );
+  assert.ok(
+    telSrc.includes("k = 'hub_counters_v1'") && telSrc.includes('this.persistCounters()'),
+    'TelemetryHub must persist O(1) hub_counters_v1 in kv_state'
+  );
+});

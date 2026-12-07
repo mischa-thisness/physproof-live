@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **P0 Durable Object SQLite `O(1)` Event/Session/Build Counters & Bounded WebSocket Hello Payload (`src/live_trace_room.ts`, `src/telemetry_hub.ts`, `tests/wasm_and_worker.test.mjs`):**
+  - Replaced `O(N)` `SELECT MIN/MAX/COUNT(*) FROM events` full-table scans in `LiveTraceRoom.readSessionState()`, `getEventsPage()`, and `syncArchiveToR2()` — plus correlated `SELECT COUNT(*)` subqueries in `readAllRunSummaries()` / `getBuildHeader()` — with idempotent `O(1)` counters persisted on `session_meta` (`first_seq`, `latest_seq`, `total_events`) and `build_runs` (`sample_count`, `module_count`, `last_cpu_pct`, `last_ram_used_gb`), bootstrapped once on cold migration and updated inline during `ingest()` / `recordBuildIngest()` with zero extra row writes.
+  - Eliminated the duplicate `readSessionState()` read at the end of `LiveTraceRoom.ingest()` (cutting SQLite `rowsRead` per ingest on `LiveTraceRoom/main` from `~365,500` to `O(1)` — `>99.999%` reduction) and bounded WebSocket `hello` replay text payloads via `boundHelloEvents()` (`HELLO_MAX_TEXT_CHARS = 256 KiB`) while preserving lossless `has_more_before`/`has_more_after` cursor backfill.
+  - Replaced `SELECT COUNT(*)` scans in `TelemetryHub.readBounds()`, `getSessionsPage()`, and `syncArchiveToR2()` with `O(1)` cached counters persisted in `kv_state` (`hub_counters_v1`), recomputed strictly on one-time bootstrap or historical backfill.
+  - Added automated regression guards in `tests/wasm_and_worker.test.mjs` blocking any hot-path `SELECT COUNT(*)` reintroduction.
+
 ### Changed
 - **Phase 3 L6 ↔ L2/L3 Kernel Bridge Lockstep & `SourceCoding` `B1 → B3` Promotion (`dossiers/Foundations/{SourceCoding,LandauerErasure}.json`, `public/data/{physproof.bin,graph.bin,tags.json,meta.json,soc.json,env-manifest.json,citation-lock.json,dossier-*.json}`, `scripts/sync_formalization_yaml.py`, `tests/wasm_and_worker.test.mjs`, `public/llms.txt`, `src/worker.ts`):**
   - Ingested Phase 3 `PhysProof` (`2149dccc`, `1,665` modules, `59,926` reportable declarations, `64` `PP-XXXX` tags, `28` `HeadlineScopeLedger` entries with `whole=7` including `PP-0027` `LandauerSiliconBridge` and `PP-0028` `SourceCodingItsCryptoBridge`, `331` Crossref-locked citations) and `physproof-system` (`4edd9fa`, `16`-edge `SiliconScopeLedger` + SKY130A `soc.json`).

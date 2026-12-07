@@ -238,7 +238,23 @@ function padSeq(v: number): string {
   return String(Math.max(0, Math.floor(v))).padStart(8, '0');
 }
 
+interface HubCounters {
+  first_seq: number;
+  latest_seq: number;
+  total_events: number;
+  first_ts: number;
+  total_sessions: number;
+}
+
 export class TelemetryHub extends DurableObject<Env> {
+  private counters: HubCounters = {
+    first_seq: 0,
+    latest_seq: 0,
+    total_events: 0,
+    first_ts: 0,
+    total_sessions: 0,
+  };
+
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
@@ -309,8 +325,59 @@ export class TelemetryHub extends DurableObject<Env> {
         CREATE INDEX IF NOT EXISTS idx_tel_events_sid ON telemetry_events(sid);
         CREATE INDEX IF NOT EXISTS idx_sessions_last_seen ON sessions(last_seen DESC);
       `);
+      // Hydrate or one-time bootstrap O(1) counters in kv_state so hot paths NEVER run SELECT COUNT(*)
+      const cRow = this.ctx.storage.sql
+        .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'hub_counters_v1'")
+        .toArray()[0];
+      let hydrated = false;
+      if (cRow) {
+        try {
+          const parsed = JSON.parse(cRow.v) as Partial<HubCounters>;
+          if (typeof parsed.total_events === 'number' && typeof parsed.total_sessions === 'number') {
+            this.counters = {
+              first_seq: parsed.first_seq || 0,
+              latest_seq: parsed.latest_seq || 0,
+              total_events: parsed.total_events || 0,
+              first_ts: parsed.first_ts || 0,
+              total_sessions: parsed.total_sessions || 0,
+            };
+            hydrated = true;
+          }
+        } catch (_) {}
+      }
+      if (!hydrated) {
+        this.recomputeAndPersistCounters();
+      }
       this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     });
+  }
+
+  private persistCounters(): void {
+    this.ctx.storage.sql.exec(
+      `INSERT INTO kv_state (k, v) VALUES ('hub_counters_v1', ?)
+       ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+      JSON.stringify(this.counters)
+    );
+  }
+
+  private recomputeAndPersistCounters(): HubCounters {
+    const ev = this.ctx.storage.sql
+      .exec<{ first_seq: number; latest_seq: number; total_events: number; first_ts: number }>(
+        'SELECT COALESCE(MIN(seq), 0) AS first_seq, COALESCE(MAX(seq), 0) AS latest_seq, COUNT(*) AS total_events, COALESCE(MIN(ts), 0) AS first_ts FROM telemetry_events'
+      )
+      .one();
+    const sess = this.ctx.storage.sql
+      .exec<{ c: number }>('SELECT COUNT(*) AS c FROM sessions')
+      .one().c;
+    this.counters = {
+      first_seq: ev.first_seq || 0,
+      latest_seq: ev.latest_seq || 0,
+      total_events: ev.total_events || 0,
+      first_ts: ev.first_ts || 0,
+      total_sessions: sess || 0,
+    };
+    this.persistCounters();
+    return this.counters;
   }
 
   async recordBuild(build: BuildSnapshot): Promise<{ ok: true }> {
@@ -545,6 +612,18 @@ export class TelemetryHub extends DurableObject<Env> {
       )
       .one();
 
+    // Maintain O(1) counters in kv_state (zero table scans on readBounds / getSessionsPage / syncArchiveToR2)
+    this.counters.total_events += 1;
+    this.counters.first_seq =
+      this.counters.first_seq > 0 ? Math.min(this.counters.first_seq, evRow.seq) : evRow.seq;
+    this.counters.latest_seq = Math.max(this.counters.latest_seq, evRow.seq);
+    this.counters.first_ts =
+      this.counters.first_ts > 0 ? Math.min(this.counters.first_ts, now) : now;
+    if (!existing) {
+      this.counters.total_sessions += 1;
+    }
+    this.persistCounters();
+
     const mRow = this.ctx.storage.sql
       .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'telemetry_archive_manifest'")
       .toArray()[0];
@@ -778,6 +857,7 @@ export class TelemetryHub extends DurableObject<Env> {
           );
         }
       }
+      this.recomputeAndPersistCounters();
     }
 
     const updated = this.readBounds();
@@ -790,16 +870,11 @@ export class TelemetryHub extends DurableObject<Env> {
   }
 
   private readBounds() {
-    const row = this.ctx.storage.sql
-      .exec<{ first_seq: number; latest_seq: number; total_events: number; first_ts: number }>(
-        'SELECT COALESCE(MIN(seq), 0) AS first_seq, COALESCE(MAX(seq), 0) AS latest_seq, COUNT(*) AS total_events, COALESCE(MIN(ts), 0) AS first_ts FROM telemetry_events'
-      )
-      .one();
     return {
-      first_seq: row.first_seq || 0,
-      latest_seq: row.latest_seq || 0,
-      total_events: row.total_events || 0,
-      first_ts: row.first_ts || 0,
+      first_seq: this.counters.first_seq,
+      latest_seq: this.counters.latest_seq,
+      total_events: this.counters.total_events,
+      first_ts: this.counters.first_ts,
     };
   }
 
@@ -860,9 +935,7 @@ export class TelemetryHub extends DurableObject<Env> {
     const now = Date.now();
     const lim = Math.max(1, Math.min(2000, Math.floor(opts.limit || 500)));
     const off = Math.max(0, Math.floor(opts.offset || 0));
-    const total = this.ctx.storage.sql
-      .exec<{ c: number }>('SELECT COUNT(*) AS c FROM sessions')
-      .one().c;
+    const total = this.counters.total_sessions;
     const rows = this.ctx.storage.sql
       .exec<StoredSessionRow>('SELECT * FROM sessions ORDER BY last_seen DESC LIMIT ? OFFSET ?', lim, off)
       .toArray();
@@ -989,9 +1062,7 @@ export class TelemetryHub extends DurableObject<Env> {
       written += 1;
     }
 
-    const totalSessions = this.ctx.storage.sql
-      .exec<{ c: number }>('SELECT COUNT(*) AS c FROM sessions')
-      .one().c;
+    const totalSessions = this.counters.total_sessions;
 
     if (written > 0 || forcePartial) {
       const allSessions = this.ctx.storage.sql
