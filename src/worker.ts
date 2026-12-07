@@ -42,8 +42,8 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.13.14';
-const ROOT_CACHE_PATH = '/__edge_root_v23';
+const ASSET_REV = '0.13.15';
+const ROOT_CACHE_PATH = '/__edge_root_v24';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;

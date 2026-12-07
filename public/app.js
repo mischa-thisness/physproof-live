@@ -328,13 +328,13 @@ let rowHeight = 28;
 let scrollScheduled = false;
 let currentMode = 'index'; // 'index' | 'graph' | 'telemetry' | 'riscv' | 'soc' | 'journal'
 let graphController = null;
-let graphLoading = false;
+let graphMountPromise = null;
 let riscvController = null;
-let riscvLoading = false;
+let riscvMountPromise = null;
 let socController = null;
-let socLoading = false;
+let socMountPromise = null;
 let journalController = null;
-let journalLoading = false;
+let journalMountPromise = null;
 let telHistoryHydrated = false;
 let customModuleSet = null; // { label: string, paths: Set<string> } | null
 let controlController = null;
@@ -6280,123 +6280,144 @@ async function ensureKernelDrawer(openState, autoProof = null) {
   }
 }
 
-async function ensureGraphMounted() {
-  if (graphController || graphLoading) return;
-  graphLoading = true;
-  try {
+function ensureGraphMounted() {
+  if (graphController) return Promise.resolve(graphController);
+  if (graphMountPromise) return graphMountPromise;
+  graphMountPromise = (async () => {
     try {
-      await Promise.allSettled([
-        ensureProofsManifestLoaded(),
-        ensureSocManifestLoaded(),
-      ]);
-    } catch (_) {}
-    const { mountGraphBlueprinter } = await import(assetUrl('/graph.js'));
-    graphController = await mountGraphBlueprinter({
-      canvas: graphCanvasEl,
-      overlayCanvas: graphOverlayEl,
-      statusEl: graphStatusEl,
-      inspectorEl: graphInspectorEl,
-      rows,
-      meta,
-      proofMap,
-      siliconMap: siliconTheoryMap,
-      tagsDocPromise: ensureTagsManifestLoaded(),
-      loadChronicle: () => ensureChronicleLoaded(),
-      onVerifyModule: (proof) => ensureKernelDrawer(true, proof),
-      onOpenSilicon: (blockId) => openSiliconView(blockId, 'block'),
-      onOpenRiscv: () => switchView('riscv'),
-      onOpenDossier: (modId) => openModuleDossier(modId),
-      onOpenInIndex: (modPath) => {
-        switchView('index');
-        qInput.value = modPath;
-        runSearch(true);
-      },
-      onOpenLiveFeed: () => toggleLive(true, 'main'),
-    });
-    if (mainLiveRoom.ch.session) {
-      graphController.updateStreamSession(mainLiveRoom.ch.session);
+      try {
+        await Promise.allSettled([
+          ensureProofsManifestLoaded(),
+          ensureSocManifestLoaded(),
+        ]);
+      } catch (_) {}
+      const { mountGraphBlueprinter } = await import(assetUrl('/graph.js'));
+      graphController = await mountGraphBlueprinter({
+        canvas: graphCanvasEl,
+        overlayCanvas: graphOverlayEl,
+        statusEl: graphStatusEl,
+        inspectorEl: graphInspectorEl,
+        rows,
+        meta,
+        proofMap,
+        siliconMap: siliconTheoryMap,
+        tagsDocPromise: ensureTagsManifestLoaded(),
+        loadChronicle: () => ensureChronicleLoaded(),
+        onVerifyModule: (proof) => ensureKernelDrawer(true, proof),
+        onOpenSilicon: (blockId) => openSiliconView(blockId, 'block'),
+        onOpenRiscv: () => switchView('riscv'),
+        onOpenDossier: (modId) => openModuleDossier(modId),
+        onOpenInIndex: (modPath) => {
+          switchView('index');
+          qInput.value = modPath;
+          runSearch(true);
+        },
+        onOpenLiveFeed: () => toggleLive(true, 'main'),
+      });
+      if (mainLiveRoom.ch.session) {
+        graphController.updateStreamSession(mainLiveRoom.ch.session);
+      }
+      if (latestBuild?.modules) {
+        graphController.ingestBuildSnapshot(latestBuild);
+      }
+      if (recentMainTraceEvents.length) {
+        graphController.ingestTraceEvents(recentMainTraceEvents, 'hello', mainLiveRoom.ch.session);
+      }
+      return graphController;
+    } catch (err) {
+      graphStatusEl.textContent = `GRAPH ERR: ${err.message || err}`;
+      return null;
+    } finally {
+      graphMountPromise = null;
     }
-    if (latestBuild?.modules) {
-      graphController.ingestBuildSnapshot(latestBuild);
-    }
-    if (recentMainTraceEvents.length) {
-      graphController.ingestTraceEvents(recentMainTraceEvents, 'hello', mainLiveRoom.ch.session);
-    }
-  } catch (err) {
-    graphStatusEl.textContent = `GRAPH ERR: ${err.message || err}`;
-  } finally {
-    graphLoading = false;
-  }
+  })();
+  return graphMountPromise;
 }
 
-async function ensureRiscvMounted() {
-  if (riscvController || riscvLoading) return;
-  riscvLoading = true;
-  try {
-    const { mountRiscvCockpit } = await import(assetUrl('/riscv_ui.js'));
-    riscvController = await mountRiscvCockpit(riscvViewEl, {
-      onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
-    });
-  } catch (err) {
-    const st = el('rv-status');
-    if (st) st.textContent = `RISC-V ERR: ${err.message || err}`;
-  } finally {
-    riscvLoading = false;
-  }
-}
-
-async function ensureSocMounted() {
-  if (socController || socLoading) return;
-  socLoading = true;
-  try {
-    const { mountSocObservatory } = await import(assetUrl('/soc_ui.js'));
-    socController = await mountSocObservatory(socViewEl, {
-      socDocPromise: ensureSocManifestLoaded(),
-      onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
-      onOpenLiveFeed: () => toggleLive(true, 'soc'),
-      onOpenInIndex: (modPath) => {
-        switchView('index');
-        qInput.value = modPath;
-        runSearch(true);
-      },
-      onFlyToGraph: (modPath) => flyToGraphModule(modPath),
-      onOpenRiscv: () => switchView('riscv'),
-    });
-    if (recentSocTraceEvents.length) {
-      socController.ingestLiveEvents(recentSocTraceEvents, socLiveRoom.ch.session);
+function ensureRiscvMounted() {
+  if (riscvController) return Promise.resolve(riscvController);
+  if (riscvMountPromise) return riscvMountPromise;
+  riscvMountPromise = (async () => {
+    try {
+      const { mountRiscvCockpit } = await import(assetUrl('/riscv_ui.js'));
+      riscvController = await mountRiscvCockpit(riscvViewEl, {
+        onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+      });
+      return riscvController;
+    } catch (err) {
+      const st = el('rv-status');
+      if (st) st.textContent = `RISC-V ERR: ${err.message || err}`;
+      return null;
+    } finally {
+      riscvMountPromise = null;
     }
-  } catch (err) {
-    const st = el('soc-status');
-    if (st) st.textContent = `SOC ERR: ${err.message || err}`;
-  } finally {
-    socLoading = false;
-  }
+  })();
+  return riscvMountPromise;
 }
 
-async function ensureJournalMounted() {
-  if (journalController || journalLoading || !journalViewEl) return;
-  journalLoading = true;
-  try {
-    const { mountJournalView } = await import(assetUrl('/journal.js'));
-    journalController = await mountJournalView(journalViewEl, {
-      chroniclePromise: ensureChronicleLoaded(),
-      historyPromise: ensureHistoryLoaded(),
-      socDocPromise: ensureSocManifestLoaded(),
-      rows,
-      onFilterIndexModules: (paths, label) => filterIndexByModuleSet(paths, label),
-      onIsolateGraphModules: (paths, label) => isolateGraphModuleSet(paths, label),
-      onViewDeltaInGraph: (msId, chronicleDoc) => openGraphDelta(msId, chronicleDoc),
-      onOpenModuleDossier: (modPath) => openModuleDossierByPath(modPath),
-      onOpenSiliconBlock: (blockId) => openSiliconView(blockId, 'block'),
-      onOpenRiscv: () => switchView('riscv'),
-      onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
-    });
-  } catch (err) {
-    const st = el('journal-status');
-    if (st) st.textContent = `JOURNAL ERR: ${err.message || err}`;
-  } finally {
-    journalLoading = false;
-  }
+function ensureSocMounted() {
+  if (socController) return Promise.resolve(socController);
+  if (socMountPromise) return socMountPromise;
+  socMountPromise = (async () => {
+    try {
+      const { mountSocObservatory } = await import(assetUrl('/soc_ui.js'));
+      socController = await mountSocObservatory(socViewEl, {
+        socDocPromise: ensureSocManifestLoaded(),
+        onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+        onOpenLiveFeed: () => toggleLive(true, 'soc'),
+        onOpenInIndex: (modPath) => {
+          switchView('index');
+          qInput.value = modPath;
+          runSearch(true);
+        },
+        onFlyToGraph: (modPath) => flyToGraphModule(modPath),
+        onOpenRiscv: () => switchView('riscv'),
+      });
+      if (recentSocTraceEvents.length) {
+        socController.ingestLiveEvents(recentSocTraceEvents, socLiveRoom.ch.session);
+      }
+      return socController;
+    } catch (err) {
+      const st = el('soc-status');
+      if (st) st.textContent = `SOC ERR: ${err.message || err}`;
+      return null;
+    } finally {
+      socMountPromise = null;
+    }
+  })();
+  return socMountPromise;
+}
+
+function ensureJournalMounted() {
+  if (!journalViewEl) return Promise.resolve(null);
+  if (journalController) return Promise.resolve(journalController);
+  if (journalMountPromise) return journalMountPromise;
+  journalMountPromise = (async () => {
+    try {
+      const { mountJournalView } = await import(assetUrl('/journal.js'));
+      journalController = await mountJournalView(journalViewEl, {
+        chroniclePromise: ensureChronicleLoaded(),
+        historyPromise: ensureHistoryLoaded(),
+        socDocPromise: ensureSocManifestLoaded(),
+        rows,
+        onFilterIndexModules: (paths, label) => filterIndexByModuleSet(paths, label),
+        onIsolateGraphModules: (paths, label) => isolateGraphModuleSet(paths, label),
+        onViewDeltaInGraph: (msId, chronicleDoc) => openGraphDelta(msId, chronicleDoc),
+        onOpenModuleDossier: (modPath) => openModuleDossierByPath(modPath),
+        onOpenSiliconBlock: (blockId) => openSiliconView(blockId, 'block'),
+        onOpenRiscv: () => switchView('riscv'),
+        onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+      });
+      return journalController;
+    } catch (err) {
+      const st = el('journal-status');
+      if (st) st.textContent = `JOURNAL ERR: ${err.message || err}`;
+      return null;
+    } finally {
+      journalMountPromise = null;
+    }
+  })();
+  return journalMountPromise;
 }
 
 async function hydrateTelemetryHistoryCurves() {

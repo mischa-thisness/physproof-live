@@ -2498,9 +2498,11 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
     appSrc.includes('ensureChronicleLoaded') &&
       appSrc.includes('ensureHistoryLoaded') &&
       appSrc.includes('ensureJournalMounted') &&
+      appSrc.includes('graphMountPromise') &&
+      appSrc.includes('journalMountPromise') &&
       appSrc.includes('hydrateTelemetryHistoryCurves') &&
       appSrc.includes("location.hash === '#journal'"),
-    'app.js must lazily load chronicle/history/journal and route #journal'
+    'app.js must lazily load chronicle/history/journal with shared mount promises and route #journal'
   );
   assert.ok(
     cssSrc.includes('.eb-cell-crown') &&
