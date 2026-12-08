@@ -10,9 +10,10 @@ import datetime as dt
 import hashlib
 import json
 import math
+import random
 import re
 import struct
-from collections import deque
+from collections import Counter, defaultdict, deque
 from pathlib import Path
 from typing import Any
 
@@ -279,6 +280,341 @@ def compute_graph_topology(
         "pagerank": [round(v, 6) for v in pr],
         "pagerank_q16": pagerank_q16,
         "mathlib_domains": mathlib_domains,
+    }
+
+
+PLUMBING_AREAS: set[str] = {"(Root)", "Util", "Validation"}
+PLUMBING_MODULES: set[str] = {"PhysProof", "PhysProof.All", "PhysProof.Linter"}
+
+
+def _is_plumbing_module(m: dict[str, Any]) -> bool:
+    return (m.get("area") in PLUMBING_AREAS) or (m.get("path") in PLUMBING_MODULES)
+
+
+def _compute_nmi(labels_a: list[str | int], labels_b: list[str | int]) -> float:
+    """Exact Normalized Mutual Information NMI(A, B) = 2 I(A; B) / (H(A) + H(B))."""
+    n = len(labels_a)
+    if n <= 1:
+        return 1.0
+    ca = Counter(labels_a)
+    cb = Counter(labels_b)
+    cab = Counter(zip(labels_a, labels_b))
+    inv_n = 1.0 / n
+    ha = -sum((v * inv_n) * math.log(v * inv_n) for v in ca.values() if v > 0)
+    hb = -sum((v * inv_n) * math.log(v * inv_n) for v in cb.values() if v > 0)
+    if ha + hb <= 1e-12:
+        return 1.0
+    mi = 0.0
+    for (a, b), v in cab.items():
+        if v > 0:
+            pab = v * inv_n
+            mi += pab * math.log(pab / ((ca[a] * inv_n) * (cb[b] * inv_n)))
+    return max(0.0, min(1.0, (2.0 * mi) / (ha + hb)))
+
+
+def _louvain_modularity(
+    n_nodes: int,
+    adj: list[dict[int, float]],
+    seed: int,
+    max_passes: int = 12,
+) -> tuple[list[int], float]:
+    """Deterministic pure-Python Louvain modularity optimization (1-level + coarsening)."""
+    if n_nodes == 0:
+        return [], 0.0
+    k_node = [sum(nbrs.values()) for nbrs in adj]
+    two_m = sum(k_node)
+    if two_m <= 1e-12:
+        return list(range(n_nodes)), 0.0
+
+    rng = random.Random(seed)
+    comm = list(range(n_nodes))
+    tot_w = list(k_node)
+    order = list(range(n_nodes))
+
+    for _ in range(max_passes):
+        moved = False
+        rng.shuffle(order)
+        for u in order:
+            ku = k_node[u]
+            if ku <= 0.0:
+                continue
+            cu = comm[u]
+            tot_w[cu] -= ku
+            comm_weights: dict[int, float] = defaultdict(float)
+            for v, w in adj[u].items():
+                if v != u:
+                    comm_weights[comm[v]] += w
+            best_c = cu
+            best_gain = comm_weights.get(cu, 0.0) - (ku * tot_w[cu]) / two_m
+            for c_cand, k_in in comm_weights.items():
+                gain = k_in - (ku * tot_w[c_cand]) / two_m
+                if gain > best_gain + 1e-12 or (abs(gain - best_gain) <= 1e-12 and c_cand < best_c):
+                    best_gain = gain
+                    best_c = c_cand
+            comm[u] = best_c
+            tot_w[best_c] += ku
+            if best_c != cu:
+                moved = True
+        if not moved:
+            break
+
+    # Relabel deterministically 0..C-1 by first appearance
+    remap: dict[int, int] = {}
+    out_comm: list[int] = []
+    for c in comm:
+        if c not in remap:
+            remap[c] = len(remap)
+        out_comm.append(remap[c])
+
+    # Compute exact modularity Q
+    c_tot: dict[int, float] = defaultdict(float)
+    c_in: dict[int, float] = defaultdict(float)
+    for u in range(n_nodes):
+        cu = out_comm[u]
+        c_tot[cu] += k_node[u]
+        for v, w in adj[u].items():
+            if out_comm[v] == cu:
+                c_in[cu] += w
+    q = sum((c_in[c] / two_m) - (c_tot[c] / two_m) ** 2 for c in c_tot)
+    return out_comm, q
+
+
+def compute_network_audit(
+    *,
+    n_mods: int,
+    modules: list[dict[str, Any]],
+    out_adj: list[list[int]],
+    sem_edge_lookup: dict[tuple[str, str], tuple[int, int]],
+    decl_counts: list[int],
+    louvain_seeds: int = 10,
+) -> dict[str, Any]:
+    """Compute the 4 Mathlib Network Structure (arXiv:2604.24797) diagnostics in pure Python:
+    1. Transitive-import redundancy (strictly labeled *candidate* — never auto-pruned without Colab build).
+    2. Imported-scope utilization & candidate zero-use direct imports.
+    3. `typeUses`-weighted non-plumbing centrality (`type_pagerank` / `type_pagerank_q16`).
+    4. Folder-vs-Louvain Community NMI across `louvain_seeds` deterministic seeds (default N=10).
+    """
+    # 1. Exact upstream reachability bitsets for transitive-import redundancy
+    reach_bits: list[int] = [0] * n_mods
+    for u in range(n_mods):
+        seen = 0
+        stack = list(out_adj[u])
+        while stack:
+            cur = stack.pop()
+            bit = 1 << cur
+            if not (seen & bit):
+                seen |= bit
+                stack.extend(out_adj[cur])
+        reach_bits[u] = seen
+
+    cand_redundant_per_mod: list[list[str]] = [[] for _ in range(n_mods)]
+    total_direct_edges = 0
+    total_redundant_edges = 0
+    for u in range(n_mods):
+        nbrs = out_adj[u]
+        total_direct_edges += len(nbrs)
+        if len(nbrs) <= 1:
+            continue
+        red: list[str] = []
+        for v in nbrs:
+            v_bit = 1 << v
+            if any(w != v and (reach_bits[w] & v_bit) for w in nbrs):
+                red.append(modules[v]["path"])
+        if red:
+            red.sort()
+            cand_redundant_per_mod[u] = red
+            total_redundant_edges += len(red)
+
+    transitive_redundancy_pct = round(
+        (100.0 * total_redundant_edges / total_direct_edges) if total_direct_edges else 0.0,
+        2,
+    )
+
+    # 2. Imported-scope utilization & candidate zero-use direct imports
+    has_semantic_edges = len(sem_edge_lookup) > 0
+    scope_util_per_mod: list[float] = [0.0] * n_mods
+    direct_hit_rate_per_mod: list[float] = [0.0] * n_mods
+    cand_zero_use_per_mod: list[list[str]] = [[] for _ in range(n_mods)]
+    util_samples: list[float] = []
+    total_zero_use_edges = 0
+
+    for u in range(n_mods):
+        nbrs = out_adj[u]
+        if not nbrs:
+            continue
+        um = modules[u]["path"]
+        avail_decls = sum(max(1, decl_counts[v]) for v in nbrs)
+        used_refs = 0
+        used_imports = 0
+        zero_imps: list[str] = []
+        for v in nbrs:
+            vm = modules[v]["path"]
+            cu, tu = sem_edge_lookup.get((um, vm), (0, 0))
+            if cu + tu > 0:
+                used_imports += 1
+                used_refs += cu + tu
+            elif has_semantic_edges:
+                zero_imps.append(vm)
+        direct_hit_rate_per_mod[u] = round(used_imports / len(nbrs), 4)
+        if has_semantic_edges:
+            pct = round(min(100.0, (100.0 * used_refs / max(1, avail_decls))), 2)
+            scope_util_per_mod[u] = pct
+            if not _is_plumbing_module(modules[u]):
+                util_samples.append(pct)
+            if zero_imps:
+                zero_imps.sort()
+                cand_zero_use_per_mod[u] = zero_imps
+                total_zero_use_edges += len(zero_imps)
+
+    util_samples.sort()
+    median_scope_util_pct = (
+        round(util_samples[len(util_samples) // 2], 2) if util_samples else 0.0
+    )
+
+    # 3. `typeUses`-weighted non-plumbing PageRank
+    is_plumb = [_is_plumbing_module(m) for m in modules]
+    non_plumb_ids = [i for i in range(n_mods) if not is_plumb[i]]
+    w_out: list[list[tuple[int, float]]] = [[] for _ in range(n_mods)]
+    w_sum: list[float] = [0.0] * n_mods
+    for u in non_plumb_ids:
+        um = modules[u]["path"]
+        rows: list[tuple[int, float]] = []
+        ws = 0.0
+        for v in out_adj[u]:
+            if is_plumb[v]:
+                continue
+            cu, tu = sem_edge_lookup.get((um, modules[v]["path"]), (0, 0))
+            w = (float(tu) + 0.1 * float(cu)) if has_semantic_edges else 1.0
+            if has_semantic_edges and w <= 0.0:
+                w = 0.02
+            if w > 0.0:
+                rows.append((v, w))
+                ws += w
+        w_out[u] = rows
+        w_sum[u] = ws
+
+    d = 0.85
+    n_np = max(1, len(non_plumb_ids))
+    inv_np = 1.0 / n_np
+    tpr = [0.0 if is_plumb[i] else inv_np for i in range(n_mods)]
+    np_sinks = [u for u in non_plumb_ids if w_sum[u] <= 0.0]
+    for _ in range(40):
+        sink_mass = sum(tpr[u] for u in np_sinks) * d * inv_np
+        base = (1.0 - d) * inv_np + sink_mass
+        nxt = [0.0 if is_plumb[i] else base for i in range(n_mods)]
+        for u in non_plumb_ids:
+            ws = w_sum[u]
+            if ws > 0.0:
+                scale = d * tpr[u] / ws
+                for v, w in w_out[u]:
+                    nxt[v] += scale * w
+        tpr = nxt
+
+    max_tpr = max((tpr[i] for i in non_plumb_ids), default=1.0)
+    if max_tpr <= 0.0:
+        max_tpr = 1.0
+    type_pr_q16 = [
+        0 if is_plumb[i] else min(65535, int(round(65535.0 * (tpr[i] / max_tpr))))
+        for i in range(n_mods)
+    ]
+
+    top_type_hubs = sorted(
+        non_plumb_ids, key=lambda i: (-type_pr_q16[i], -tpr[i], modules[i]["path"])
+    )[:20]
+
+    # 4. Deterministic N=10 Louvain community detection & Folder-vs-Community NMI
+    np_idx_map = {orig: local for local, orig in enumerate(non_plumb_ids)}
+    undir_adj: list[dict[int, float]] = [{} for _ in range(len(non_plumb_ids))]
+    for u in non_plumb_ids:
+        lu = np_idx_map[u]
+        um = modules[u]["path"]
+        for v in out_adj[u]:
+            if is_plumb[v] or v == u:
+                continue
+            lv = np_idx_map[v]
+            cu, tu = sem_edge_lookup.get((um, modules[v]["path"]), (0, 0))
+            w = (1.0 + float(tu) + 0.25 * float(cu)) if has_semantic_edges else 1.0
+            undir_adj[lu][lv] = undir_adj[lu].get(lv, 0.0) + w
+            undir_adj[lv][lu] = undir_adj[lv].get(lu, 0.0) + w
+
+    area_labels = [str(modules[i]["area"]) for i in non_plumb_ids]
+    subsector_labels = [
+        ".".join(modules[i]["path"].split(".")[:3]) for i in non_plumb_ids
+    ]
+    area_nmis: list[float] = []
+    sub_nmis: list[float] = []
+    mods_q: list[float] = []
+    comm_counts: list[int] = []
+    for seed in range(max(1, louvain_seeds)):
+        comms, q_val = _louvain_modularity(len(non_plumb_ids), undir_adj, seed=seed)
+        area_nmis.append(_compute_nmi(area_labels, comms))
+        sub_nmis.append(_compute_nmi(subsector_labels, comms))
+        mods_q.append(q_val)
+        comm_counts.append(len(set(comms)))
+
+    def _mean_std(vals: list[float]) -> tuple[float, float]:
+        if not vals:
+            return 0.0, 0.0
+        mu = sum(vals) / len(vals)
+        var = sum((x - mu) ** 2 for x in vals) / len(vals)
+        return round(mu, 4), round(math.sqrt(var), 4)
+
+    area_nmi_mean, area_nmi_std = _mean_std(area_nmis)
+    sub_nmi_mean, sub_nmi_std = _mean_std(sub_nmis)
+    mod_mean, _ = _mean_std(mods_q)
+    mean_comms = round(sum(comm_counts) / max(1, len(comm_counts)), 1)
+
+    # Top candidate redundant-import modules (non-plumbing, sorted by count)
+    top_redundant_mods = sorted(
+        (
+            {
+                "module": modules[i]["path"],
+                "candidate_redundant_count": len(cand_redundant_per_mod[i]),
+                "candidate_redundant_imports": cand_redundant_per_mod[i][:8],
+                "candidate_only_note": "Verify via Colab lake build before pruning (instances/coercions/@[simp]).",
+            }
+            for i in non_plumb_ids
+            if cand_redundant_per_mod[i]
+        ),
+        key=lambda r: (-r["candidate_redundant_count"], r["module"]),
+    )[:25]
+
+    return {
+        "has_semantic_edges": has_semantic_edges,
+        "type_pagerank": [round(v, 6) for v in tpr],
+        "type_pagerank_q16": type_pr_q16,
+        "candidate_redundant_imports": cand_redundant_per_mod,
+        "candidate_zero_use_imports": cand_zero_use_per_mod,
+        "scope_utilization_pct": scope_util_per_mod,
+        "direct_import_hit_rate": direct_hit_rate_per_mod,
+        "summary": {
+            "schema": "ppl-network-audit-v1",
+            "reference": "arXiv:2604.24797",
+            "non_plumbing_modules": len(non_plumb_ids),
+            "total_direct_import_edges": total_direct_edges,
+            "candidate_transitive_redundant_edges": total_redundant_edges,
+            "transitive_redundancy_pct": transitive_redundancy_pct,
+            "candidate_zero_use_direct_edges": total_zero_use_edges,
+            "median_scope_utilization_pct": median_scope_util_pct,
+            "louvain_seeds": max(1, louvain_seeds),
+            "folder_area_nmi_mean": area_nmi_mean,
+            "folder_area_nmi_std": area_nmi_std,
+            "folder_subsector_nmi_mean": sub_nmi_mean,
+            "folder_subsector_nmi_std": sub_nmi_std,
+            "louvain_modularity_mean": mod_mean,
+            "louvain_communities_mean": mean_comms,
+            "top_type_hubs": [
+                {
+                    "module": modules[i]["path"],
+                    "area": modules[i]["area"],
+                    "type_pagerank_q16": type_pr_q16[i],
+                    "type_pagerank": round(tpr[i], 6),
+                }
+                for i in top_type_hubs
+            ],
+            "top_candidate_redundant_modules": top_redundant_mods,
+            "pruning_policy": "candidate_only_verify_with_colab_lake_build",
+        },
     }
 
 
@@ -1039,7 +1375,37 @@ def build_metadata_v2_and_pplg(
             }
         shard_doc["modules"][mpath] = shard_entry
 
-    # 11. Build PPLG v2 binary (`graph.bin`)
+    # 10b. Mathlib Network Structure (arXiv:2604.24797) additive diagnostics (PPLG v3 ABI frozen)
+    decl_counts_for_net = [
+        int(compact_module_metrics[m["path"]]["declCount"]) for m in modules
+    ]
+    net_audit = compute_network_audit(
+        n_mods=n_mods,
+        modules=modules,
+        out_adj=out_adj,
+        sem_edge_lookup=sem_edge_lookup,
+        decl_counts=decl_counts_for_net,
+        louvain_seeds=10,
+    )
+    for idx, m in enumerate(modules):
+        mpath = m["path"]
+        slug = area_to_slug(m["area"])
+        net_fields = {
+            "type_pagerank": net_audit["type_pagerank"][idx],
+            "type_pagerank_q16": net_audit["type_pagerank_q16"][idx],
+            "scope_utilization_pct": net_audit["scope_utilization_pct"][idx],
+            "direct_import_hit_rate": net_audit["direct_import_hit_rate"][idx],
+            "candidate_redundant_imports": net_audit["candidate_redundant_imports"][idx],
+            "candidate_zero_use_imports": net_audit["candidate_zero_use_imports"][idx],
+        }
+        compact_module_metrics[mpath]["topology"].update(net_fields)
+        shards_by_slug[slug]["modules"][mpath]["kernel_truth"]["topology"].update(net_fields)
+        # Visually surface typeUses-weighted non-plumbing centrality in PPLG v3 uint16 slot when semantic edges exist
+        if net_audit["has_semantic_edges"]:
+            r = node_ext_rows[idx]
+            node_ext_rows[idx] = (r[0], r[1], r[2], r[3], r[4], r[5], r[6], min(65535, max(0, net_audit["type_pagerank_q16"][idx])))
+
+    # 11. Build PPLG v3 binary (`graph.bin`, ABI frozen)
     g_edges: list[tuple[int, int]] = list(edges)
     edge_index_map: dict[tuple[int, int], int] = {e: i for i, e in enumerate(g_edges)}
     edge_ext_rows: list[tuple[int, int, int]] = []
@@ -1130,6 +1496,7 @@ def build_metadata_v2_and_pplg(
         env_out["profiledModulesCount"] = len(build_profiles)
         env_out["dossierShardsCount"] = len(shards_by_slug)
         env_out["deepDossierCount"] = len(layer3_by_mod)
+        env_out["networkAudit"] = net_audit["summary"]
         env_json = json.dumps(env_out, separators=(",", ":"), ensure_ascii=False) + "\n"
         (out_dir / "env-manifest.json").write_text(env_json, encoding="utf-8", newline="\n")
         env_manifest_bytes = len(env_json.encode("utf-8"))
@@ -1198,6 +1565,7 @@ def build_metadata_v2_and_pplg(
         "e3_verified_count": len(verified_e3_by_mod),
         "b3_verified_count": len(b3_soc_by_mod),
         "deep_dossier_count": len(layer3_by_mod),
+        "network_audit": net_audit["summary"],
         "funnels": funnels,
     }
 

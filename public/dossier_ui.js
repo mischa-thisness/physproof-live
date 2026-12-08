@@ -562,7 +562,7 @@ export function createDossierUi(ctx) {
           ['ELAB / KERN', prof.profiled ? `${ctx.fmtMsCompact(prof.elab_ms)} / ${ctx.fmtMsCompact(prof.kernel_ms)}` : '—'],
           ['NANODA EST', pm.nanoda_closure_est_kb ? `~${ctx.fmtCompactNum(pm.nanoda_closure_est_kb)} KB` : '—'],
           ['BLAST / REV', `↓${topo.blast_size ?? 0} / ↑${topo.reverse_blast_size ?? 0}`],
-          ['PAGERANK', `${topo.pagerank_q16 ?? 0}${topo.articulation_point ? ' · AP' : ''}`],
+          ['TYPE HUB / PR', `${topo.type_pagerank_q16 ?? topo.pagerank_q16 ?? 0}${topo.articulation_point ? ' · AP' : ''}`],
         ];
         for (const [k, v] of kCells) {
           const c = document.createElement('div');

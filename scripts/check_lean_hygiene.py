@@ -18,6 +18,12 @@ and `PhysProof/**/*.lean` (leaving `vendor/lean-quantuminfo/` untouched):
   9. Zero unpinned compiler/kernel escape hatches (`implemented_by`, `csimp`,
      `@[extern]`, Lean `unsafe` declarations/modifiers, `debug.skipKernelTC`,
      `trustedArith`, and per-file pinned `native_decide` ratchet).
+ 10. Automated `TRUST.md` vs `HeadlineScopeLedger.lean` headline count & grade parity.
+ 11. Bidirectional `LICENSES/third-party-manifest.json` integrity (`protected_files`
+     and `vendored_trees` file counts, disk existence, and license files).
+ 12. Optional `--vendor-audit` pass across `vendor/**/*.lean` enforcing zero
+     escape hatches (incl. zero `native_decide`), zero PII/secrets, mandatory
+     `vendored_trees` registration, and strict Apache-2.0 sub-license purity.
 """
 from __future__ import annotations
 
@@ -57,9 +63,29 @@ PII_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("Windows home path", re.compile(r"[A-Za-z]:\\Users\\[^\\\s\"']+", re.IGNORECASE)),
     ("macOS home path", re.compile(r"/Users/[A-Za-z0-9._-]+/")),
     ("Linux home path", re.compile(r"/home/[A-Za-z0-9._-]+/")),
-    ("Personal Gmail", re.compile(r"[A-Za-z0-9._%+-]+@gmail\.com", re.IGNORECASE)),
-    ("Secret token", re.compile(r"\b(?:ghp_|gho_|github_pat_|cfut_|op_service_account)[A-Za-z0-9_-]{12,}")),
-    ("Private key", re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----")),
+    ("Local file URI", re.compile(r"file:///(?:[A-Za-z]:/|Users/|home/)", re.IGNORECASE)),
+    (
+        "Personal email",
+        re.compile(
+            r"\b[A-Za-z0-9._%+-]+@(?:gmail|googlemail|icloud|proton|protonmail|fastmail|yahoo|outlook|hotmail)\.[A-Za-z]{2,}\b",
+            re.IGNORECASE,
+        ),
+    ),
+    ("Tailscale FQDN", re.compile(r"\b[A-Za-z0-9-]+\.[A-Za-z0-9-]+\.ts\.net\b", re.IGNORECASE)),
+    (
+        "Private/CGNAT IPv4",
+        re.compile(
+            r"\b(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])|192\.168|172\.(?:1[6-9]|2\d|3[01])|10\.\d{1,3})\.\d{1,3}\.\d{1,3}\b"
+        ),
+    ),
+    (
+        "Secret token",
+        re.compile(
+            r"\b(?:ghp_|gho_|github_pat_|cfut_|op_service_account_?|crsr_|whsec_|sk-[A-Za-z0-9]|ya29\.|xox[bpoas]-|AIzaSy)[A-Za-z0-9_.-]{10,}"
+            r"|\bAKIA[0-9A-Z]{16}\b"
+        ),
+    ),
+    ("Private key", re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC |ED25519 |PGP )?PRIVATE KEY-----")),
 ]
 
 # Explicit narrow allowlists (POSIX relative paths from PhysProof root)
@@ -76,7 +102,13 @@ NATIVE_DECIDE_PINNED_COUNTS: dict[str, int] = {
     "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanBody.lean": 8,
 }
 
-AESOP_ATTR_RE = re.compile(r"@\[\s*aesop\b[^\]]*\]")
+# Narrowly scoped Aesop attribute matcher: ONLY masks the `unsafe` keyword inside
+# valid `@[aesop ...]`, `attribute [aesop ...]`, or `add_aesop_rules ...` clauses
+# (never `[^\n]*`, preventing `add_aesop_rules unsafe ; unsafe def evil` bypasses).
+AESOP_ATTR_RE = re.compile(
+    r"(?:@\[|\battribute\s*\[)\s*aesop\b(?:[^\[\]\n;]|\[[^\[\]\n;]*\])*\]"
+    r"|\badd_aesop_rules\b(?:\s*\([^)\n;]*\)|\s+(?:safe|unsafe|norm|\d+%?|apply|forward|constructors|cases|tactic|simp|destruct|unfold|erule))+"
+)
 NATIVE_DECIDE_RE = re.compile(r"(?<!`)\bnative_decide\b")
 ZERO_ESCAPE_HATCH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("implemented_by", re.compile(r"(?<!`)\bimplemented_by\b")),
@@ -85,9 +117,34 @@ ZERO_ESCAPE_HATCH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("debug.skipKernelTC", re.compile(r"(?<!`)\b(?:debug\.)?skipKernelTC\b")),
     ("trustedArith", re.compile(r"(?<!`)\btrustedArith\b")),
     ("unsafe", re.compile(r"(?<!`)\bunsafe\b")),
+    ("Lean.ofReduceBool", re.compile(r"(?<![`.])\b(?:Lean\.)?ofReduceBool\b")),
 ]
 
+
+def mask_aesop_unsafe(code_only: str) -> str:
+    """Replace ONLY `unsafe` priority keywords inside valid Aesop rules/attributes."""
+    return AESOP_ATTR_RE.sub(
+        lambda m: re.sub(r"\bunsafe\b", "      ", m.group(0)),
+        code_only,
+    )
+
 URL_SPAN_RE = re.compile(r"https?://[^\s)\"'<>]+")
+
+APACHE_FORBIDDEN_SUBLICENSE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("MIT sublicense", re.compile(r"\bMIT License\b|Permission is hereby granted,\s*free of charge", re.IGNORECASE)),
+    ("GPL/AGPL copyleft", re.compile(r"\b(?:A?GPL|GNU General Public License|GNU Affero)\b", re.IGNORECASE)),
+    ("NonCommercial license", re.compile(r"\bCC[- ]BY[- ]NC\b|\bNonCommercial\b", re.IGNORECASE)),
+]
+
+TRUST_HEADLINE_RE = re.compile(
+    r"\*\*Headline Scope Grades\*\*[^\n]*\*\*(\d+)\*\*\s+pillar headlines\s*\("
+    r"`whole=(\d+)`,\s*`clauses=(\d+)`,\s*`conditional_on=(\d+)`,\s*`toy_model=(\d+)`\)"
+)
+README_HEADLINE_RE = re.compile(
+    r"Complete\s+(\d+)-Headline\s+Graded\s+Scope\s+Ledger\s*\([^\n]*?:\s*"
+    r"(\d+)\s+<code>whole</code>\s*·\s*(\d+)\s+<code>clauses</code>\s*·\s*"
+    r"(\d+)\s+<code>conditional_on</code>\s*·\s*(\d+)\s+<code>toy_model</code>\)"
+)
 
 
 @dataclass
@@ -356,10 +413,7 @@ def check_file(
             violations["pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
 
     # 9. Zero unpinned compiler/kernel escape hatches (lexer-stripped code_only view)
-    code_no_aesop = AESOP_ATTR_RE.sub(
-        lambda m: "".join("\n" if c == "\n" else " " for c in m.group(0)),
-        code_only,
-    )
+    code_no_aesop = mask_aesop_unsafe(code_only)
     for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
         target = code_no_aesop if label == "unsafe" else code_only
         for m in rx.finditer(target):
@@ -376,6 +430,194 @@ def check_file(
             violations["unpinned_native_decide"].append(
                 f"{rel}:{first_ln}: {len(nd_matches)} `native_decide` hit(s) exceeds pinned ceiling {pinned}"
             )
+
+
+def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
+    """Verify TRUST.md headline counts match PhysProof/Validation/HeadlineScopeLedger.lean."""
+    trust_p = repo / "TRUST.md"
+    ledger_p = repo / "PhysProof" / "Validation" / "HeadlineScopeLedger.lean"
+    if not trust_p.is_file() or not ledger_p.is_file():
+        return
+    trust_txt = trust_p.read_text(encoding="utf-8", errors="replace")
+    ledger_txt = ledger_p.read_text(encoding="utf-8", errors="replace")
+
+    m_count = re.search(r"assert_headline_scope_count\s+(\d+)", ledger_txt)
+    if not m_count:
+        violations["trust_md_parity"].append("HeadlineScopeLedger.lean: missing `assert_headline_scope_count`")
+        return
+    ledger_total = int(m_count.group(1))
+    active = ledger_txt.split("assert_headline_scope_count")[0].split("/--\nerror:")[0]
+    ledger_grades = {
+        g: len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
+        for g in ("whole", "clauses", "conditional_on", "toy_model")
+    }
+
+    m_trust = TRUST_HEADLINE_RE.search(trust_txt)
+    if not m_trust:
+        violations["trust_md_parity"].append(
+            "TRUST.md: missing parseable `**Headline Scope Grades**` row matching `HeadlineScopeLedger.lean`"
+        )
+        return
+    t_total = int(m_trust.group(1))
+    t_grades = {
+        "whole": int(m_trust.group(2)),
+        "clauses": int(m_trust.group(3)),
+        "conditional_on": int(m_trust.group(4)),
+        "toy_model": int(m_trust.group(5)),
+    }
+    if t_total != ledger_total or t_grades != ledger_grades:
+        violations["trust_md_parity"].append(
+            f"TRUST.md headline parity drift: TRUST.md has {t_total} ({t_grades}) "
+            f"vs HeadlineScopeLedger.lean {ledger_total} ({ledger_grades})"
+        )
+
+    readme_p = repo / "README.md"
+    if readme_p.is_file():
+        readme_txt = readme_p.read_text(encoding="utf-8", errors="replace")
+        m_readme = README_HEADLINE_RE.search(readme_txt)
+        if not m_readme:
+            violations["readme_md_parity"].append(
+                "README.md: missing parseable `Complete N-Headline Graded Scope Ledger` summary matching `HeadlineScopeLedger.lean`"
+            )
+        else:
+            r_total = int(m_readme.group(1))
+            r_grades = {
+                "whole": int(m_readme.group(2)),
+                "clauses": int(m_readme.group(3)),
+                "conditional_on": int(m_readme.group(4)),
+                "toy_model": int(m_readme.group(5)),
+            }
+            if r_total != ledger_total or r_grades != ledger_grades:
+                violations["readme_md_parity"].append(
+                    f"README.md headline parity drift: README.md has {r_total} ({r_grades}) "
+                    f"vs HeadlineScopeLedger.lean {ledger_total} ({ledger_grades})"
+                )
+
+
+def check_third_party_manifest(repo: Path, violations: dict[str, list[str]]) -> list[dict[str, Any]]:
+    """Bidirectional integrity audit of LICENSES/third-party-manifest.json."""
+    manifest_p = repo / "LICENSES" / "third-party-manifest.json"
+    if not manifest_p.is_file():
+        return []
+    try:
+        doc = json.loads(manifest_p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        violations["manifest_integrity"].append(f"LICENSES/third-party-manifest.json: invalid JSON ({exc})")
+        return []
+    if not isinstance(doc, dict):
+        return []
+
+    protected_items = doc.get("protected_files") or []
+    declared_cnt = doc.get("protected_file_count")
+    if isinstance(declared_cnt, int) and declared_cnt != len(protected_items):
+        violations["manifest_integrity"].append(
+            f"LICENSES/third-party-manifest.json: protected_file_count={declared_cnt} != len(protected_files)={len(protected_items)}"
+        )
+
+    seen_paths: set[str] = set()
+    for item in protected_items:
+        p = (item.get("path") if isinstance(item, dict) else item) or ""
+        norm = str(p).replace("\\", "/")
+        if not norm:
+            continue
+        if norm in seen_paths:
+            violations["manifest_integrity"].append(f"LICENSES/third-party-manifest.json: duplicate protected_files entry `{norm}`")
+        seen_paths.add(norm)
+        if not (repo / norm).is_file():
+            violations["manifest_integrity"].append(f"LICENSES/third-party-manifest.json: missing protected file on disk `{norm}`")
+
+    vendored_trees = [t for t in (doc.get("vendored_trees") or []) if isinstance(t, dict)]
+    for tree in vendored_trees:
+        tpath = str(tree.get("path") or "").replace("\\", "/").rstrip("/")
+        if not tpath:
+            continue
+        tdir = repo / tpath
+        if not tdir.is_dir():
+            violations["manifest_integrity"].append(f"LICENSES/third-party-manifest.json: missing vendored_trees dir `{tpath}`")
+            continue
+        lic_file = str(tree.get("license_file") or "").replace("\\", "/")
+        if lic_file and not (repo / lic_file).is_file():
+            violations["manifest_integrity"].append(f"LICENSES/third-party-manifest.json: missing license_file `{lic_file}`")
+        declared_fc = tree.get("file_count")
+        actual_fc = sum(1 for p in tdir.rglob("*.lean") if ".lake" not in p.parts)
+        if isinstance(declared_fc, int) and declared_fc != actual_fc:
+            violations["manifest_integrity"].append(
+                f"LICENSES/third-party-manifest.json: vendored_trees `{tpath}` file_count={declared_fc} != actual {actual_fc} .lean files"
+            )
+    return vendored_trees
+
+
+def check_vendor_tree(
+    repo: Path,
+    vendored_trees: list[dict[str, Any]],
+    violations: dict[str, list[str]],
+) -> int:
+    """Audit all vendor/**/*.lean trees for zero escape hatches, zero PII, registration, and sub-license parity."""
+    vendor_root = repo / "vendor"
+    if not vendor_root.is_dir():
+        return 0
+
+    registered: dict[str, dict[str, Any]] = {}
+    for t in vendored_trees:
+        tp = str(t.get("path") or "").replace("\\", "/").rstrip("/")
+        if tp:
+            registered[tp] = t
+
+    for child in sorted(vendor_root.iterdir()):
+        if not child.is_dir() or child.name.startswith("."):
+            continue
+        rel_dir = f"vendor/{child.name}"
+        if rel_dir not in registered:
+            violations["vendor_unregistered"].append(
+                f"{rel_dir}/: directory under vendor/ is not registered in LICENSES/third-party-manifest.json `vendored_trees`"
+            )
+
+    scanned = 0
+    for p in sorted(vendor_root.rglob("*.lean")):
+        if ".lake" in p.parts:
+            continue
+        scanned += 1
+        rel = p.relative_to(repo).as_posix()
+        src = p.read_text(encoding="utf-8", errors="replace")
+        _, code_only = lex_lean(src)
+        src_no_urls = URL_SPAN_RE.sub(lambda m: " " * len(m.group(0)), src)
+
+        # 1. Zero PII / local paths / secrets
+        for label, rx in PII_PATTERNS:
+            target = src_no_urls if label in ("macOS home path", "Linux home path") else src
+            for m in rx.finditer(target):
+                ln = target.count("\n", 0, m.start()) + 1
+                violations["vendor_pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
+
+        # 2. Zero forbidden escape hatches & zero native_decide in vendor/
+        code_no_aesop = mask_aesop_unsafe(code_only)
+        for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
+            target = code_no_aesop if label == "unsafe" else code_only
+            for m in rx.finditer(target):
+                ln = target.count("\n", 0, m.start()) + 1
+                violations["vendor_escape_hatch"].append(
+                    f"{rel}:{ln}: forbidden escape hatch `{label}` in vendor/ (`{m.group(0).strip()}`)"
+                )
+        nd_matches = list(NATIVE_DECIDE_RE.finditer(code_only))
+        if nd_matches:
+            first_ln = code_only.count("\n", 0, nd_matches[0].start()) + 1
+            violations["vendor_native_decide"].append(
+                f"{rel}:{first_ln}: {len(nd_matches)} `native_decide` hit(s) forbidden in vendor/"
+            )
+
+        # 3. Sub-license purity check for pure Apache-2.0 vendored trees
+        parts = rel.split("/")
+        tree_key = f"vendor/{parts[1]}" if len(parts) >= 2 else ""
+        tree_meta = registered.get(tree_key)
+        if tree_meta and str(tree_meta.get("license") or "").strip().lower() == "apache-2.0":
+            for label, rx in APACHE_FORBIDDEN_SUBLICENSE_PATTERNS:
+                m = rx.search(src)
+                if m:
+                    ln = src.count("\n", 0, m.start()) + 1
+                    violations["vendor_sublicense_mismatch"].append(
+                        f"{rel}:{ln}: unexpected `{label}` inside pure Apache-2.0 tree `{tree_key}`"
+                    )
+    return scanned
 
 
 def resolve_physproof_dir(cli_dir: str | None) -> Path:
@@ -397,6 +639,11 @@ def main() -> int:
     )
     parser.add_argument("--json", dest="json_out", help="Optional path to write full JSON violation report")
     parser.add_argument("--max-examples", type=int, default=20, help="Max examples printed per category")
+    parser.add_argument(
+        "--vendor-audit",
+        action="store_true",
+        help="Also audit vendor/**/*.lean for escape hatches, PII, manifest registration, and sub-license parity",
+    )
     args = parser.parse_args()
 
     repo = resolve_physproof_dir(args.physproof_dir)
@@ -419,6 +666,12 @@ def main() -> int:
         src = p.read_text(encoding="utf-8", errors="replace")
         check_file(rel, src, protected_apache, violations)
 
+    check_trust_md_parity(repo, violations)
+    vendored_trees = check_third_party_manifest(repo, violations)
+    vendor_files_scanned = 0
+    if args.vendor_audit:
+        vendor_files_scanned = check_vendor_tree(repo, vendored_trees, violations)
+
     dt = time.perf_counter() - t0
     total = sum(len(v) for v in violations.values())
     counts = {k: len(v) for k, v in sorted(violations.items())}
@@ -426,6 +679,7 @@ def main() -> int:
     if args.json_out:
         report: dict[str, Any] = {
             "files_scanned": len(lean_files),
+            "vendor_files_scanned": vendor_files_scanned,
             "protected_apache_count": len(protected_apache),
             "total_violations": total,
             "counts": counts,
@@ -435,9 +689,10 @@ def main() -> int:
         out_p.parent.mkdir(parents=True, exist_ok=True)
         out_p.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    vendor_note = f", {vendor_files_scanned} vendored .lean files" if args.vendor_audit else ""
     if total == 0:
         print(
-            f"Lean hygiene gate PASSED cleanly ({len(lean_files)} project .lean files, "
+            f"Lean hygiene gate PASSED cleanly ({len(lean_files)} project .lean files{vendor_note}, "
             f"{len(protected_apache)} protected third-party Apache files, 0 violations in {dt:.2f}s)."
         )
         return 0

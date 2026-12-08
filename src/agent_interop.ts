@@ -705,7 +705,7 @@ export const MCP_TOOLS = [
     name: 'physproof_overview',
     title: 'PhysProof Live Multi-Layer Overview',
     description:
-      'Return a live snapshot across all PhysProof layers: Lean 4 corpus & Trust Surface, Silicon RTL (PhysProofSoC), RISC-V OS (PhysProofOS), 44 nanoda_lib kernel proofs, Track 5A/5B control certificates, Epistemic Chronicle, active Live Feeds (main/lean-os/soc/control), and Telemetry cohort totals.',
+      'Return a live snapshot across all PhysProof layers: Lean 4 corpus & Trust Surface, Silicon RTL (PhysProofSoC), RISC-V OS (PhysProofOS), 49 nanoda_lib kernel proofs, Track 5A/5B control certificates, Epistemic Chronicle, active Live Feeds (main/lean-os/soc/control), and Telemetry cohort totals.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -853,7 +853,7 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://meta', name: 'Lean Corpus Metadata & Trust Surface', mimeType: 'application/json', description: 'Live R2 head/meta.json including lexer-verified trust_surface.' },
   { uri: 'physproof://silicon', name: 'Verified Silicon RTL Manifest', mimeType: 'application/json', description: 'Live R2 soc/manifest.json (PhysProof-SoC RTL, mutants, ECP5 PPA, 18-edge ledger).' },
   { uri: 'physproof://os', name: 'Verified RISC-V OS Manifest', mimeType: 'application/json', description: 'Live R2 riscv/lean-os.json (Stage-1/2/3 ROMs, QEMU UART, security theorems).' },
-  { uri: 'physproof://proofs', name: 'Kernel-Verified Proof Closures Manifest', mimeType: 'application/json', description: 'Live R2 proofs/manifest.json (44 nanoda_lib lean4export v3.1.0 closures).' },
+  { uri: 'physproof://proofs', name: 'Kernel-Verified Proof Closures Manifest', mimeType: 'application/json', description: 'Live R2 proofs/manifest.json (49 nanoda_lib lean4export v3.1.0 closures).' },
   { uri: 'physproof://chronicle', name: 'Epistemic Chronicle', mimeType: 'application/json', description: 'Live R2 head/chronicle.json (milestones, 4x5 E×B matrix, full-stack proof threads).' },
   { uri: 'physproof://telemetry/summary', name: 'Live Edge & Agent Telemetry Summary', mimeType: 'application/json', description: 'Live TelemetryHub snapshot across human, AI agent, and all cohorts.' },
 ] as const;
@@ -1203,7 +1203,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
-            'Strictly read-only live MCP server for PhysProof Live: inspect the Lean 4 mathematical physics corpus & live Trust Surface, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 44 nanoda_lib kernel proofs, Track 5A/5B Symplectic & Neural Control certificates, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
+            'Strictly read-only live MCP server for PhysProof Live: inspect the Lean 4 mathematical physics corpus & live Trust Surface, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 49 nanoda_lib kernel proofs, Track 5A/5B Symplectic & Neural Control certificates, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
         },
       };
     }
@@ -1318,7 +1318,7 @@ export async function handleDiscoveryRoute(
         name: 'io.github.mischa-thisness/physproof-live',
         title: 'PhysProof Live Observatory (Read-Only MCP)',
         description:
-          'Strictly read-only live MCP server inspecting Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 44 nanoda_lib kernel proofs, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
+          'Strictly read-only live MCP server inspecting Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 49 nanoda_lib kernel proofs, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
         websiteUrl: 'https://physproof.thisness.us/',
         repository: {
           url: 'https://github.com/mischa-thisness/physproof-live',
@@ -1346,7 +1346,7 @@ export async function handleDiscoveryRoute(
           title: 'PhysProof Live Observatory (Read-Only MCP)',
           version: '0.15.1',
           description:
-            'Strictly read-only live MCP server inspecting Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 44 nanoda_lib proofs, Track 5A/5B control certificates, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
+            'Strictly read-only live MCP server inspecting Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 49 nanoda_lib proofs, Track 5A/5B control certificates, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
           websiteUrl: `${origin}/`,
         },
         transport: {

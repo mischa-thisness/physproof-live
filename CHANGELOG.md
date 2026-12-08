@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Wave 0/1 Hygiene Hardening, `2604.24797` Network Diagnostics & `formalization.yaml` Sync (`scripts/{check_lean_hygiene,metadata_v2,sync_formalization_yaml}.py`, `public/{webmcp,dossier_ui}.js`, `src/agent_interop.ts`, `tests/wasm_and_worker.test.mjs`):**
+  - Extended `check_lean_hygiene.py` with automated `TRUST.md` & `README.md` vs. `HeadlineScopeLedger.lean` headline-count/grade parity (`trust_md_parity`, `readme_md_parity`), bidirectional `LICENSES/third-party-manifest.json` integrity (`manifest_integrity`), and `--vendor-audit` scanning `vendor/**/*.lean` for zero escape hatches (incl. zero `native_decide`), zero PII/secrets, mandatory `vendored_trees` registration, and pure Apache-2.0 sub-license purity.
+  - Implemented all four Mathlib Network Structure (`arXiv:2604.24797`) diagnostics in `metadata_v2.py` (`compute_network_audit`, `ppl-network-audit-v1`, keeping `graph.bin` ABI frozen at `PPLG v3`): bitset transitive-import redundancy (strictly labeled *candidate*), imported-scope utilization & candidate zero-use direct imports, `typeUses`-weighted non-plumbing PageRank (`type_pagerank_q16`, surfaced in `dossier_ui.js`), and deterministic 10-seed pure-Python Louvain modularity & folder-vs-community NMI (`folder_area_nmi_mean`, `folder_subsector_nmi_mean`).
+  - Updated `sync_formalization_yaml.py` for 38 headlines (`PP-0101..PP-0161`) and `alejandro-soto-franco/EllipticPDE`, and synchronized remaining `44 → 49` `nanoda_lib` closure descriptions in `public/webmcp.js` and `src/agent_interop.ts`.
 - **Public Council, Research & Live Audit Archive (`docs/README.md`, `docs/council/`, `docs/research/`, `docs/audits/`, `README.md`):** Published sanitized `CNL-20261208-E8E3` OLED UI/UX redesign Council record, bare-metal Wasm/GPU/Cloudflare benchmark dossier & design spec (`2026-12-04`), and 3 production performance/reliability/UX audits (`2026-12-05` & `2026-12-07`), with all local paths rewritten to repo-relative/GitHub links and visitor/operator metadata redacted (`privacy_scan.py` 0 findings).
 
 ### Changed

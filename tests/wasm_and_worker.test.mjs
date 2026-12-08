@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { disassembleRv64 } from '../public/riscv_ui.js';
@@ -3523,4 +3525,95 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
   assert.ok(resolveTip(1, 'tab-lab')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve tab-lab');
   assert.ok(resolveTip(1, 'lab-verify-btn')?.tag.includes('928'), 'tips.wasm must resolve lab-verify-btn');
   assert.ok(resolveTip(15, 'E4 RAW-DATA')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve E4 RAW-DATA legend');
+});
+
+test('Wave 0/1: check_lean_hygiene --vendor-audit & TRUST.md parity + 2604.24797 networkAudit (PPLG v3 frozen)', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-w01-'));
+  try {
+    // 1. Verify check_lean_hygiene catches TRUST.md drift, MIT-in-Apache vendor leak & vendor escape hatch
+    fs.mkdirSync(path.join(tmpDir, 'PhysProof', 'Validation'), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, 'LICENSES'), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, 'vendor', 'demo-apache'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, 'PhysProof', 'Validation', 'HeadlineScopeLedger.lean'),
+      '/-! Test ledger. -/\nheadline_scope Foo (grade := whole)\nassert_headline_scope_count 1\n'
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, 'TRUST.md'),
+      '| **Headline Scope Grades** | **2** pillar headlines (`whole=2`, `clauses=0`, `conditional_on=0`, `toy_model=0`) |\n'
+    );
+    fs.writeFileSync(path.join(tmpDir, 'LICENSES', 'Apache-2.0.txt'), 'Apache License 2.0\n');
+    fs.writeFileSync(
+      path.join(tmpDir, 'LICENSES', 'third-party-manifest.json'),
+      JSON.stringify({
+        protected_file_count: 0,
+        protected_files: [],
+        vendored_trees: [
+          {
+            path: 'vendor/demo-apache/',
+            license: 'Apache-2.0',
+            license_file: 'LICENSES/Apache-2.0.txt',
+            file_count: 1,
+          },
+        ],
+      })
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, 'vendor', 'demo-apache', 'Bad.lean'),
+      '/- Copyright (c) 2026 Someone. MIT License. -/\n@[implemented_by foo] def bar := 0\n'
+    );
+
+    const outJson = path.join(tmpDir, 'hygiene.json');
+    const r = spawnSync(
+      'python',
+      [path.join(ROOT, 'scripts', 'check_lean_hygiene.py'), '--physproof-dir', tmpDir, '--vendor-audit', '--json', outJson],
+      { encoding: 'utf8' }
+    );
+    assert.notEqual(r.status, 0);
+    const rep = JSON.parse(fs.readFileSync(outJson, 'utf8'));
+    assert.ok(rep.counts.trust_md_parity >= 1, 'must catch TRUST.md headline drift');
+    assert.ok(rep.counts.vendor_escape_hatch >= 1, 'must catch escape hatch inside vendor/');
+    assert.ok(rep.counts.vendor_sublicense_mismatch >= 1, 'must catch MIT sublicense inside Apache-2.0 vendor tree');
+
+    // 2. Verify 2604.24797 compute_network_audit in metadata_v2.py (transitive redundancy, scope util, typeUses PageRank, deterministic N=10 Louvain NMI)
+    const pyCheck = `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(path.join(ROOT, 'scripts'))})
+import metadata_v2 as m2
+mods = [
+  {'path': 'PhysProof.All', 'area': '(Root)'},
+  {'path': 'PhysProof.Analysis.Core', 'area': 'Analysis'},
+  {'path': 'PhysProof.Analysis.Mid', 'area': 'Analysis'},
+  {'path': 'PhysProof.Analysis.Top', 'area': 'Analysis'},
+  {'path': 'PhysProof.Physics.A', 'area': 'Physics'},
+  {'path': 'PhysProof.Physics.B', 'area': 'Physics'},
+]
+# 3 -> 2 -> 1 AND direct redundant 3 -> 1; 0 (plumbing) imports everything; 5 -> 4
+out_adj = [[1,2,3,4,5], [], [1], [2,1], [], [4]]
+sem = {
+  ('PhysProof.Analysis.Mid', 'PhysProof.Analysis.Core'): (2, 10),
+  ('PhysProof.Analysis.Top', 'PhysProof.Analysis.Mid'): (3, 8),
+  ('PhysProof.Analysis.Top', 'PhysProof.Analysis.Core'): (0, 0),
+  ('PhysProof.Physics.B', 'PhysProof.Physics.A'): (1, 1),
+}
+res1 = m2.compute_network_audit(n_mods=6, modules=mods, out_adj=out_adj, sem_edge_lookup=sem, decl_counts=[1,50,20,10,20,10], louvain_seeds=10)
+res2 = m2.compute_network_audit(n_mods=6, modules=mods, out_adj=out_adj, sem_edge_lookup=sem, decl_counts=[1,50,20,10,20,10], louvain_seeds=10)
+assert res1['summary'] == res2['summary'], 'N=10 Louvain NMI must be deterministic'
+assert res1['candidate_redundant_imports'][3] == ['PhysProof.Analysis.Core'], res1['candidate_redundant_imports']
+assert res1['candidate_zero_use_imports'][3] == ['PhysProof.Analysis.Core'], res1['candidate_zero_use_imports']
+assert res1['type_pagerank_q16'][0] == 0, 'plumbing root must get 0 non-plumbing type centrality'
+assert res1['type_pagerank_q16'][1] > res1['type_pagerank_q16'][4], 'heavy typeUses hub must outrank light hub'
+assert res1['summary']['louvain_seeds'] == 10
+assert res1['summary']['pruning_policy'] == 'candidate_only_verify_with_colab_lake_build'
+print(json.dumps(res1['summary']))
+`;
+    const r2 = spawnSync('python', ['-c', pyCheck], { encoding: 'utf8' });
+    assert.equal(r2.status, 0, r2.stderr);
+    const sum = JSON.parse(r2.stdout);
+    assert.equal(sum.schema, 'ppl-network-audit-v1');
+    assert.equal(sum.reference, 'arXiv:2604.24797');
+    assert.ok(sum.folder_area_nmi_mean >= 0 && sum.folder_area_nmi_mean <= 1);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

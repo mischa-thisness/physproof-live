@@ -172,6 +172,11 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
             "note": "Vendored transitive closure in vendor/lean-quantuminfo/ (MIT).",
         },
         {
+            "id": "https://github.com/alejandro-soto-franco/EllipticPDE",
+            "relationship": "builds-on",
+            "note": "Vendored zero-MIT pure Apache-2.0 DAG slice A1c (41 files, compact operators & Riesz-Fredholm theory) in vendor/elliptic-pde/ (see NOTICE.md).",
+        },
+        {
             "id": "https://github.com/AxiomMath/Stacks",
             "relationship": "adapts",
             "note": "Adapted 09UV topology cover lemma and StacksCore tag/tier attribute patterns (Apache-2.0, see NOTICE.md).",
@@ -250,16 +255,17 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
     },
     "fidelity": {
         "divergences": (
-            "Across the 29 pillar headline declarations in PhysProof/Validation/HeadlineScopeLedger.lean, "
-            "scope grades are whole=8, clauses=2, conditional_on=1, toy_model=18 (PP-0006, PP-0009, PP-0010, "
-            "PP-0022, PP-0023, PP-0027, PP-0028, and PP-0029 graded whole); honest grades and kernel axiom "
-            "closures are recorded in alignment.statements. Pure-kernel flagship mathematical landmarks "
-            "(PP-0101..PP-0138) are promoted in status.main_results and verified at compile time to depend "
-            "only on propext, Classical.choice, and Quot.sound. status.axioms includes live project axioms, "
-            "vendored axioms (0 after retiring sandwichedRenyiEntropy_DPI_ax), and native_decide "
-            "compiler-trust auxiliaries. Vendored vendor/lean-quantuminfo/ files also retain upstream sorrys "
-            "outside the PhysProof project sorry_count; permanent-by-design research frontier sorrys are "
-            "tracked explicitly in PhysProof/Validation/PermanentSorryRegistry.lean."
+            "Across the 38 pillar headline declarations in PhysProof/Validation/HeadlineScopeLedger.lean, "
+            "scope grades are whole=15, clauses=4, conditional_on=1, toy_model=18 (PP-0006, PP-0009, PP-0010, "
+            "PP-0022, PP-0023, PP-0027..PP-0030, PP-0032..PP-0036, and PP-0038 graded whole; PP-0024, PP-0025, "
+            "PP-0031, and PP-0037 graded clauses); honest grades and kernel axiom closures are recorded in "
+            "alignment.statements. Pure-kernel flagship mathematical landmarks (PP-0101..PP-0161) are promoted "
+            "in status.main_results and verified at compile time to depend only on propext, Classical.choice, "
+            "and Quot.sound. status.axioms includes live project axioms, vendored axioms (0 across both "
+            "vendor/lean-quantuminfo/ and vendor/elliptic-pde/), and native_decide compiler-trust auxiliaries. "
+            "Vendored vendor/lean-quantuminfo/ files also retain upstream sorrys outside the PhysProof project "
+            "sorry_count (vendor/elliptic-pde/ has 0 sorrys and 0 axioms); permanent-by-design research frontier "
+            "sorrys are tracked explicitly in PhysProof/Validation/PermanentSorryRegistry.lean."
         ),
     },
     "review": {
@@ -273,9 +279,10 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
         ),
     },
     "acknowledgements": (
-        "Builds on Mathlib4 and vendored Lean-QuantumInfo (MIT); adapts verified components from "
-        "AxiomMath/Stacks, openai/math, mrdouglasny/bochner, PrimeNumberTheoremAnd, and Batteries "
-        "under Apache-2.0 as detailed in NOTICE.md and LICENSES/third-party-manifest.json."
+        "Builds on Mathlib4, TauCeti, vendored Lean-QuantumInfo (MIT), and vendored zero-MIT EllipticPDE "
+        "A1c (Apache-2.0); adapts verified components from AxiomMath/Stacks, google-deepmind/formal-papers*, "
+        "openai/math, mrdouglasny/bochner, PrimeNumberTheoremAnd, and Batteries under Apache-2.0 as "
+        "detailed in NOTICE.md and LICENSES/third-party-manifest.json."
     ),
 }
 
