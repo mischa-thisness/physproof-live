@@ -753,7 +753,7 @@ def index_file_decls(code: str, mod_name: str, full_map: dict[str, str], short_m
             continue
         m_decl = DECL_NAME_RE.match(line)
         if m_decl:
-            raw_name = m_decl.group(1)
+            raw_name = m_decl.group(1).rstrip(".")
             prefix = ".".join(seg for frame in ns_stack for seg in frame)
             fqn = f"{prefix}.{raw_name}" if prefix and not raw_name.startswith("_root_.") else raw_name.removeprefix("_root_.")
             full_map.setdefault(fqn, mod_name)
