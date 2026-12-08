@@ -11,6 +11,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 | ID / Date | Verdict | Consensus | Document |
 | :--- | :--- | :---: | :--- |
 | `CNL-20261208-E8E3` (2026-12-07) | `APPROVE_WITH_GATES` (90%) | 5/5 | [Contract-First OLED Refit & Phased Architecture for PhysProof Live](council/CNL-20261208-E8E3_physproof_live_ui_redesign.md) |
+| `CNL-20261208-E8E3` (2026-12-07) | `LOCKED SPEC` | 9-Branch | [Locked Deep Obsidian OLED UI/UX, Cyan Left-Notch Modular Frames & 6-Tier Unpacking Spec](council/CNL-20261208-E8E3_physproof_locked_ux_spec.md) |
 
 ---
 

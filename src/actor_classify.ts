@@ -43,12 +43,19 @@ export interface ActorTelemetryInput {
 }
 
 export type EdgeActorKernel = (info: ActorTelemetryInput) => ActorClassification | null;
+export type EdgeScannerKernel = (path: string) => boolean;
 
 let registeredEdgeKernel: EdgeActorKernel | null = null;
+let registeredScannerKernel: EdgeScannerKernel | null = null;
 
 /** Register the bare-metal `edge.wasm` `classify_actor` kernel (invoked by `edge_wasm.ts` at startup). */
 export function registerEdgeActorKernel(kernel: EdgeActorKernel | null): void {
   registeredEdgeKernel = kernel;
+}
+
+/** Register the bare-metal `edge.wasm` `check_scanner_path` kernel (invoked by `edge_wasm.ts` at startup). */
+export function registerEdgeScannerKernel(kernel: EdgeScannerKernel | null): void {
+  registeredScannerKernel = kernel;
 }
 
 const SCANNER_PROBE_SUBSTRS: readonly string[] = [
@@ -103,6 +110,7 @@ const SCANNER_PROBE_ENDS: readonly string[] = [
  */
 export function isScannerProbePath(path: string): boolean {
   if (!path) return false;
+  if (registeredScannerKernel) return registeredScannerKernel(path);
   let end = path.length;
   const qIdx = path.indexOf('?');
   if (qIdx >= 0 && qIdx < end) end = qIdx;

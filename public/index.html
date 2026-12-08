@@ -9,6 +9,7 @@
   <title>PhysProof — Bare-Metal Live Index</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preload" href="/app.css" as="style" />
+  <link rel="preload" href="/fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="modulepreload" href="/app.js" />
   <link rel="stylesheet" href="/app.css" />
   <link rel="preload" href="/physproof.bin" as="fetch" crossorigin="anonymous" />
@@ -18,46 +19,43 @@
   <header class="hdr" role="banner">
     <div class="hdr-top">
       <div class="brand">
-        <a class="brand-name" href="/" id="brand-home">PHYSPROOF</a>
-        <span class="sep hide-md">/</span>
-        <a id="repo-link" class="mono-link hide-md" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">mischa-thisness/PhysProof</a>
-        <button id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…</button>
-        <span id="toolchain" class="pill pill-muted hide-md">lean4</span>
-        <span id="mathlib-pin" class="pill pill-muted hide-md">mathlib</span>
-        <span id="edge-pill" class="pill pill-muted hide-md">edge</span>
+        <button id="prov-toggle" class="brand-trigger" type="button" aria-expanded="false" aria-controls="prov-pop" title="PhysProof — Build Provenance, Toolchain &amp; Quick Tools">
+          <span class="brand-name" id="brand-home">PHYSPROOF</span>
+          <span class="brand-caret" aria-hidden="true">▾</span>
+        </button>
+        <button id="head-sha" class="pill pill-muted pill-link hide-watch" data-ctrl="readout" type="button" title="HEAD commit — open latest Milestone Card in #journal">…</button>
       </div>
       <div class="hdr-actions">
-        <button id="copy-build" class="btn hide-md" type="button" title="Copy reproducible build command">
-          <code id="build-cmd">lake exe cache get &amp;&amp; lake build</code>
-        </button>
-        <button id="stack-toggle" class="btn hide-md" type="button" aria-expanded="false" aria-controls="stack-pop" title="8-Layer Full-Stack Architecture Map (L0 Silicon Physics to L7 Observatory) (0)">
+        <nav class="mode-group" role="tablist" aria-label="App view">
+          <div class="nav-grp" aria-label="Corpus">
+            <button id="tab-index" class="btn mode-btn active" data-ctrl="tab" type="button" role="tab" aria-selected="true" title="Module Index (1)"><span class="tab-k" aria-hidden="true">1</span><span>INDEX</span></button>
+            <button id="tab-graph" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="WebGPU Full-Corpus Dependency DAG &amp; Thought-Trace Blueprinter (2 / G)"><span class="tab-k" aria-hidden="true">2</span><span>GRAPH</span></button>
+            <button id="tab-journal" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Epistemic Chronicle, 4×5 E×B Verification Frontier Matrix &amp; L6→L0 Proof Threads (3 / J)"><span class="tab-k" aria-hidden="true">3</span><span>JOURNAL</span></button>
+          </div>
+          <div class="nav-grp" aria-label="Systems">
+            <button id="tab-riscv" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Verified Firmware &amp; Stage-3 Microkernel (physproof-system/os) — RV64GC Wasm Emulator (4 / O / R)"><span class="dot" id="riscv-dot"></span><span class="tab-k" aria-hidden="true">4</span><span>OS</span></button>
+            <button id="tab-soc" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Verified PhysProof-SoC RTL Silicon Observatory, WebGPU Lenses &amp; soc.wasm Logic Analyzer (5 / S)"><span class="dot" id="soc-dot"></span><span class="tab-k" aria-hidden="true">5</span><span>SILICON</span></button>
+            <button id="tab-control" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Offline-First 240Hz Symplectic Mechanics &amp; Control Lab (control.wasm Canvas2D + nanoda_lib) (6 / C)"><span class="tab-k" aria-hidden="true">6</span><span>CONTROL</span></button>
+            <button id="tab-lab" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Track 3 E4 Raw-Data Experimental Verification Lab (Hensen 2015 · nanoda_lib Wasm · Client-Side Verifier) (7 / E)"><span class="tab-k" aria-hidden="true">7</span><span>LAB</span></button>
+          </div>
+          <div class="nav-grp" aria-label="Observatory">
+            <button id="live-toggle" class="btn btn-live mode-btn" data-ctrl="tab" type="button" aria-pressed="false" title="Parallel Live Feeds Drawer: Physics + OS + Silicon (8 / L)">
+              <span class="dot" id="live-dot"></span><span class="tab-k" aria-hidden="true">8</span><span id="live-label">LIVE</span><span class="tab-drawer-glyph" aria-hidden="true">◫</span>
+            </button>
+            <button id="tab-telemetry" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Cloudflare Edge, Browser &amp; Colab Build Telemetry (9 / T)">
+              <span class="dot" id="tel-dot"></span><span class="tab-k" aria-hidden="true">9</span><span>TELEMETRY</span>
+            </button>
+          </div>
+        </nav>
+        <button id="stack-toggle" class="btn hide-md" data-ctrl="ghost" type="button" aria-expanded="false" aria-controls="stack-pop" title="8-Layer Full-Stack Architecture Map (L0 Silicon Physics to L7 Observatory) (0)">
           <span>STACK</span>
         </button>
-        <button id="agents-toggle" class="btn btn-agents hide-md" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">
+        <button id="agents-toggle" class="btn btn-agents hide-md" data-ctrl="ghost" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">
           <span class="dot online"></span><span>MCP</span>
         </button>
-        <button id="verify-toggle" class="btn btn-verify" type="button" aria-pressed="false" title="Verify 49 Physics, E4 Raw-Data, Symplectic, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
+        <button id="verify-toggle" class="btn btn-verify" data-ctrl="cta" type="button" aria-pressed="false" title="Verify 49 Physics, E4 Raw-Data, Symplectic, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
           <span>⚡ VERIFY KERNEL</span>
         </button>
-        <nav class="mode-group" role="tablist" aria-label="App view">
-          <button id="tab-index" class="btn mode-btn active" type="button" role="tab" aria-selected="true" title="Module Index (1)">INDEX</button>
-          <button id="tab-graph" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="WebGPU Full-Corpus Dependency DAG &amp; Thought-Trace Blueprinter (2 / G)">GRAPH</button>
-          <button id="live-toggle" class="btn btn-live mode-btn" type="button" role="tab" aria-pressed="false" aria-selected="false" title="Parallel Live Feeds: Physics + OS + Silicon (3 / L)">
-            <span class="dot" id="live-dot"></span><span id="live-label">LIVE</span>
-          </button>
-          <button id="tab-telemetry" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Cloudflare Edge, Browser &amp; Colab Build Telemetry (4 / T)">
-            <span class="dot" id="tel-dot"></span><span>TELEMETRY</span>
-          </button>
-          <button id="tab-riscv" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified Firmware &amp; Stage-3 Microkernel (physproof-system/os) — RV64GC Wasm Emulator (5 / O / R)">
-            <span class="dot" id="riscv-dot"></span><span>OS</span>
-          </button>
-          <button id="tab-soc" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Verified PhysProof-SoC RTL Silicon Observatory, WebGPU Lenses &amp; soc.wasm Logic Analyzer (6 / S)">
-            <span class="dot" id="soc-dot"></span><span>SILICON</span>
-          </button>
-          <button id="tab-journal" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Epistemic Chronicle, 4×5 E×B Verification Frontier Matrix &amp; L6→L0 Proof Threads (7 / J)">JOURNAL</button>
-          <button id="tab-control" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Offline-First 240Hz Symplectic Mechanics &amp; Control Lab (control.wasm Canvas2D + nanoda_lib) (8 / C)">CONTROL</button>
-          <button id="tab-lab" class="btn mode-btn" type="button" role="tab" aria-selected="false" title="Track 3 E4 Raw-Data Experimental Verification Lab (Hensen 2015 · nanoda_lib Wasm · Client-Side Verifier) (9 / E)">LAB</button>
-        </nav>
       </div>
     </div>
 
@@ -135,17 +133,18 @@
         <span id="index-cell-pill" class="index-cell-pill" hidden><span id="index-cell-lbl"></span><button id="index-cell-clear" class="btn btn-xs" type="button" aria-label="Clear E×B cell filter">✕</button></span>
         <span id="match-count" class="match-count" aria-live="polite"></span>
       </div>
+      <button id="mobile-filters-toggle" class="btn mobile-filters-btn" data-ctrl="chip" type="button" aria-expanded="false">FILTERS ▾</button>
       <div class="filters">
         <label class="sr-only" for="area-select">Area</label>
         <select id="area-select" class="sel hide-watch" aria-label="Filter by area">
           <option value="-1">All areas</option>
         </select>
-        <div id="col-preset-group" class="flag-group col-preset-group hide-sm" role="group" aria-label="Index column preset">
+        <div id="col-preset-group" class="flag-group col-preset-group hide-sm" data-ctrl="seg" role="group" aria-label="Index column preset">
           <button class="fbtn active" data-preset="core" type="button" title="Core structural + epistemic columns">CORE</button>
           <button class="fbtn" data-preset="audit" type="button" title="Epistemic audit: theorem ratio, trust, honest scope grade, churn, PP/SCP/GAP">AUDIT</button>
           <button class="fbtn fbtn-live-preset" id="col-preset-live" data-preset="live" type="button" title="Live trace touches and Colab Lean 4 profiler timings"><span class="dot" id="col-live-dot"></span><span>LIVE</span><span id="col-live-cnt" class="col-live-cnt" hidden></span></button>
         </div>
-        <div id="flag-group" class="flag-group" role="group" aria-label="Composable epistemic filters">
+        <div id="flag-group" class="flag-group" data-ctrl="seg" role="group" aria-label="Composable epistemic filters">
           <button class="fbtn active" data-flag="0" type="button" aria-pressed="true" title="Reset all flag filters">All</button>
           <button class="fbtn" data-flag="16" type="button" aria-pressed="false" title="100% Transitive Kernel Pure (zero sorry/axiom anywhere upstream)">100% Pure</button>
           <button class="fbtn" data-flag="32" type="button" aria-pressed="false" title="Transitively tainted by upstream sorry or custom axiom">Tainted</button>
@@ -154,7 +153,7 @@
           <button class="fbtn hide-watch" data-flag="256" type="button" aria-pressed="false" title="Permanent PP-XXXX pillar modules">Pillars</button>
         </div>
         <div class="more-filters-wrap hide-watch">
-          <button id="more-filters-btn" class="btn" type="button" aria-expanded="false" aria-controls="more-filters-pop" title="Composable trust, metadata, and scope-grade filters">+FILTERS</button>
+          <button id="more-filters-btn" class="btn" data-ctrl="chip" type="button" aria-expanded="false" aria-controls="more-filters-pop" title="Composable trust, metadata, audit presets, and scope-grade filters">+FILTERS</button>
           <div id="more-filters-pop" class="more-filters-pop" hidden role="dialog" aria-label="Advanced epistemic filters">
             <div class="mfp-sec">
               <div class="mfp-hdr">COMPOSABLE AND FILTERS</div>
@@ -169,6 +168,19 @@
                 <button class="btn mfp-chip" data-forbid="8" type="button" aria-pressed="false" title="Exclude vendored modules">Hide Vendor</button>
                 <button class="btn mfp-chip" data-live-only="1" type="button" aria-pressed="false" title="Touched by live agent or Colab profiler">Live / Colab</button>
               </div>
+            </div>
+            <div class="mfp-sec mfp-row">
+              <label for="audit-preset-select" class="mfp-lbl">AUDIT</label>
+              <select id="audit-preset-select" class="sel mfp-sel" aria-label="1-click audit presets">
+                <option value="">Audit Views…</option>
+                <option value="top-sorry">Top Leverage Sorrys</option>
+                <option value="deep-pure">Deepest Pure Targets</option>
+                <option value="compiler-trusted">Compiler-Trusted (!ND)</option>
+                <option value="pillars">PP-XXXX Pillars</option>
+                <option value="hot-frontier">Hottest Frontier (Churn)</option>
+                <option value="slow-colab">Slowest Colab Builds</option>
+                <option value="perm-gaps">Open Problems / Gaps</option>
+              </select>
             </div>
             <div class="mfp-sec mfp-row">
               <label for="scope-select" class="mfp-lbl">SCOPE</label>
@@ -188,17 +200,6 @@
             <div class="mfp-hint">Query operators: <code>is:pure</code> <code>is:tainted</code> <code>is:guarded</code> <code>is:nd</code> <code>is:pillar</code> <code>is:scoped</code> <code>is:gap</code> <code>-is:vendor</code> <code>scope:clauses</code> <code>depth:&gt;20</code></div>
           </div>
         </div>
-        <label class="sr-only" for="audit-preset-select">Audit preset</label>
-        <select id="audit-preset-select" class="sel hide-md" aria-label="1-click audit presets">
-          <option value="">Audit Views…</option>
-          <option value="top-sorry">Top Leverage Sorrys</option>
-          <option value="deep-pure">Deepest Pure Targets</option>
-          <option value="compiler-trusted">Compiler-Trusted (!ND)</option>
-          <option value="pillars">PP-XXXX Pillars</option>
-          <option value="hot-frontier">Hottest Frontier (Churn)</option>
-          <option value="slow-colab">Slowest Colab Builds</option>
-          <option value="perm-gaps">Open Problems / Gaps</option>
-        </select>
         <label class="sr-only" for="sort-select">Sort order</label>
         <select id="sort-select" class="sel hide-watch" aria-label="Sort modules">
           <option value="0">Sort: Path</option>
@@ -1119,9 +1120,43 @@ LIMIT 50</pre>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span><kbd>/</kbd> search · <kbd>↑↓</kbd> nav · <kbd>Space</kbd> dossier · <kbd>1–9</kbd> views · <kbd>V</kbd> verify · <kbd>A</kbd> MCP · <kbd>0</kbd> stack · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
+    <span><kbd>/</kbd> filter · <kbd>⌘K</kbd> command · <kbd>1–9</kbd> views · <kbd>Shift+F</kbd> focus · <kbd>]</kbd> fold · <kbd>V</kbd> verify · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
     <span><button id="ftr-agents-btn" class="ftr-link-btn" type="button" title="Open Read-Only Remote MCP &amp; Agent Interoperability Hub (A)">MCP / Agents</button> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full</a> · <a href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a> · <a href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md</a> · <a href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof</a> · <a href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system</a> · <a href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">source</a></span>
   </footer>
+
+  <div id="prov-pop" class="prov-pop" hidden role="dialog" aria-label="Build Provenance and Toolchain">
+    <div class="sp-hdr">
+      <span>BUILD PROVENANCE &amp; EDGE</span>
+      <button id="prov-close" class="btn btn-xs" data-ctrl="ghost" type="button" aria-label="Close provenance">✕</button>
+    </div>
+    <div class="prov-grid">
+      <div class="prov-row">
+        <span class="prov-k">REPO</span>
+        <a id="repo-link" class="mono-link prov-v" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">mischa-thisness/PhysProof ↗</a>
+      </div>
+      <div class="prov-row">
+        <span class="prov-k">TOOLCHAIN</span>
+        <span id="toolchain" class="pill pill-muted prov-v" data-ctrl="readout">lean4</span>
+      </div>
+      <div class="prov-row">
+        <span class="prov-k">MATHLIB</span>
+        <span id="mathlib-pin" class="pill pill-muted prov-v" data-ctrl="readout">mathlib</span>
+      </div>
+      <div class="prov-row">
+        <span class="prov-k">EDGE</span>
+        <span id="edge-pill" class="pill pill-muted prov-v" data-ctrl="readout">edge</span>
+      </div>
+      <div class="prov-cmd-row">
+        <button id="copy-build" class="btn" data-ctrl="chip" type="button" title="Copy reproducible build command">
+          <code id="build-cmd">lake exe cache get &amp;&amp; lake build</code>
+        </button>
+      </div>
+      <div class="prov-mobile-tools">
+        <button id="prov-open-stack" class="btn btn-xs" data-ctrl="chip" type="button">STACK (L7–L0)</button>
+        <button id="prov-open-mcp" class="btn btn-xs" data-ctrl="chip" type="button"><span class="dot online"></span>MCP / Agents</button>
+      </div>
+    </div>
+  </div>
 
   <div id="agents-pop" class="shortcuts-pop stack-pop agents-pop" hidden role="dialog" aria-label="Agent Interoperability and Read-Only Remote MCP Hub">
     <div class="sp-hdr">
@@ -1223,27 +1258,30 @@ LIMIT 50</pre>
     </div>
     <div class="sp-grid">
       <div class="sp-sec">
-        <div class="sp-title">VIEWS &amp; DRAWERS</div>
-        <div class="sp-row"><kbd>1</kbd><span>Module Index</span></div>
-        <div class="sp-row"><kbd>2</kbd> / <kbd>G</kbd><span>WebGPU Proof Graph</span></div>
-        <div class="sp-row"><kbd>3</kbd> / <kbd>L</kbd><span>Parallel Live Feeds drawer</span></div>
-        <div class="sp-row"><kbd>4</kbd> / <kbd>T</kbd><span>Colab &amp; Edge Telemetry</span></div>
-        <div class="sp-row"><kbd>5</kbd> / <kbd>O</kbd> / <kbd>R</kbd><span>Firmware &amp; OS (RV64GC Emulator)</span></div>
-        <div class="sp-row"><kbd>6</kbd> / <kbd>S</kbd><span>Silicon Observatory (SoC)</span></div>
-        <div class="sp-row"><kbd>7</kbd> / <kbd>J</kbd><span>Epistemic Chronicle (#journal)</span></div>
-        <div class="sp-row"><kbd>8</kbd> / <kbd>C</kbd><span>Symplectic &amp; Control Lab (Offline Wasm)</span></div>
+        <div class="sp-title">VIEWS &amp; DRAWERS (1–9)</div>
+        <div class="sp-row"><kbd>1</kbd><span>Corpus · Module Index</span></div>
+        <div class="sp-row"><kbd>2</kbd> / <kbd>G</kbd><span>Corpus · WebGPU Proof Graph</span></div>
+        <div class="sp-row"><kbd>3</kbd> / <kbd>J</kbd><span>Corpus · Epistemic Chronicle</span></div>
+        <div class="sp-row"><kbd>4</kbd> / <kbd>O</kbd> / <kbd>R</kbd><span>Systems · Firmware &amp; OS (RV64GC)</span></div>
+        <div class="sp-row"><kbd>5</kbd> / <kbd>S</kbd><span>Systems · Silicon Observatory (SoC)</span></div>
+        <div class="sp-row"><kbd>6</kbd> / <kbd>C</kbd><span>Systems · Symplectic &amp; Control Lab</span></div>
+        <div class="sp-row"><kbd>7</kbd> / <kbd>E</kbd><span>Systems · Track 3 E4 Raw-Data Lab</span></div>
+        <div class="sp-row"><kbd>8</kbd> / <kbd>L</kbd><span>Observatory · Parallel Live Feeds</span></div>
+        <div class="sp-row"><kbd>9</kbd> / <kbd>T</kbd><span>Observatory · Edge &amp; Colab Telemetry</span></div>
         <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier</span></div>
-        <div class="sp-row"><kbd>A</kbd><span>Agent Interop &amp; Remote MCP Hub</span></div>
-        <div class="sp-row"><kbd>0</kbd><span>8-Layer Full-Stack Map</span></div>
+        <div class="sp-row"><kbd>A</kbd> / <kbd>0</kbd><span>Remote MCP Hub / 8-Layer Stack</span></div>
       </div>
       <div class="sp-sec">
-        <div class="sp-title">NAVIGATION &amp; SEARCH</div>
-        <div class="sp-row"><kbd>/</kbd> / <kbd>Ctrl+F</kbd><span>Focus search</span></div>
+        <div class="sp-title">FRAMES, NAVIGATION &amp; SEARCH</div>
+        <div class="sp-row"><kbd>/</kbd> / <kbd>⌘K</kbd><span>Filter search / Command Palette</span></div>
+        <div class="sp-row"><kbd>Shift+F</kbd><span>Focus / Maximize active frame</span></div>
+        <div class="sp-row"><kbd>]</kbd><span>Toggle secondary column fold</span></div>
+        <div class="sp-row"><kbd>Shift+H</kbd><span>Toggle compact / expanded HUD</span></div>
         <div class="sp-row"><kbd>↑</kbd><kbd>↓</kbd><span>Move index cursor</span></div>
         <div class="sp-row"><kbd>Space</kbd><span>Open module dossier / Graph play</span></div>
         <div class="sp-row"><kbd>Enter</kbd><span>Open .lean source on GitHub</span></div>
         <div class="sp-row"><kbd>F</kbd><span>Toggle Graph live camera follow</span></div>
-        <div class="sp-row"><kbd>Esc</kbd><span>Close popover, drawer, or view</span></div>
+        <div class="sp-row"><kbd>Esc</kbd><span>Unwind popover → maximize → drawer</span></div>
         <div class="sp-row"><kbd>?</kbd><span>Toggle this shortcut card</span></div>
       </div>
     </div>

@@ -9,9 +9,11 @@
 import {
   decodeEdgeActorResult,
   registerEdgeActorKernel,
+  registerEdgeScannerKernel,
   type ActorClassification,
   type ActorTelemetryInput,
 } from './actor_classify';
+import { registerEdgeSsrKernel } from './ssr_hydrate';
 import edgeWasmModule from './edge.wasm';
 
 interface EdgeWasmExports {
@@ -24,10 +26,13 @@ interface EdgeWasmExports {
   crc32(len: number, seed: number): number;
   quantiles_f64(count: number): number;
   classify_actor?(bufPtr: number, bufLen: number): bigint;
+  check_scanner_path?(len: number): number;
+  ssr_hydrate_html?(htmlLen: number, metaLen: number): number;
 }
 
 let cachedExports: EdgeWasmExports | null = null;
 const textEnc = new TextEncoder();
+const textDec = new TextDecoder();
 
 function getEdge(): EdgeWasmExports {
   if (!cachedExports) {
@@ -264,5 +269,71 @@ export function classifyActorWasm(info: ActorTelemetryInput): ActorClassificatio
   return decodeEdgeActorResult(packed, info);
 }
 
-// Wire bare-metal Rust edge.wasm classifier into actor_classify.ts for both Worker & TelemetryHub DO.
+/** Step-0 vulnerability-scanner trap-path firewall running natively in bare-metal Rust `edge.wasm`. */
+export function checkScannerPathWasm(path: string): boolean {
+  const e = getEdge();
+  if (typeof e.check_scanner_path !== 'function') return false;
+  const s = path.slice(0, 2048);
+  const maxBytes = s.length * 3 + 4;
+  const ptr = e.scratch_ptr(maxBytes);
+  if (!ptr) return false;
+  const { written } = textEnc.encodeInto(s, new Uint8Array(e.memory.buffer, ptr, maxBytes));
+  return e.check_scanner_path(written) !== 0;
+}
+
+/** Single-pass zero-RegExp Edge SSR HTML rewriter running natively in bare-metal Rust `edge.wasm`. */
+export function ssrHydrateHtmlWasm(
+  html: string,
+  idValues: Record<string, string>,
+  assetRev: string,
+  bootScriptTag?: string
+): string | null {
+  const e = getEdge();
+  if (typeof e.ssr_hydrate_html !== 'function') return null;
+
+  const htmlBytes = textEnc.encode(html);
+  const revBytes = textEnc.encode(assetRev);
+  const bootBytes = bootScriptTag ? textEnc.encode(bootScriptTag) : new Uint8Array(0);
+  const entries = Object.entries(idValues).map(([id, val]) => [textEnc.encode(id), textEnc.encode(val)] as const);
+
+  let metaLen = 7 + revBytes.byteLength + bootBytes.byteLength;
+  for (const [idB, valB] of entries) metaLen += 3 + idB.byteLength + valB.byteLength;
+
+  const totalIn = htmlBytes.byteLength + metaLen;
+  const ptr = e.scratch_ptr(totalIn + 16);
+  if (!ptr) return null;
+
+  const mem = new Uint8Array(e.memory.buffer);
+  mem.set(htmlBytes, ptr);
+  let pos = ptr + htmlBytes.byteLength;
+  const dv = new DataView(e.memory.buffer);
+  dv.setUint16(pos, revBytes.byteLength, true);
+  dv.setUint32(pos + 2, bootBytes.byteLength, true);
+  pos += 6;
+  mem.set(revBytes, pos);
+  pos += revBytes.byteLength;
+  if (bootBytes.byteLength) {
+    mem.set(bootBytes, pos);
+    pos += bootBytes.byteLength;
+  }
+  mem[pos++] = entries.length;
+  for (const [idB, valB] of entries) {
+    mem[pos++] = idB.byteLength;
+    dv.setUint16(pos, valB.byteLength, true);
+    pos += 2;
+    mem.set(idB, pos);
+    pos += idB.byteLength;
+    mem.set(valB, pos);
+    pos += valB.byteLength;
+  }
+
+  const outLen = e.ssr_hydrate_html(htmlBytes.byteLength, metaLen);
+  if (!outLen) return null;
+  const outStart = (ptr + totalIn + 15) & ~15;
+  return textDec.decode(new Uint8Array(e.memory.buffer, outStart, outLen));
+}
+
+// Wire bare-metal Rust edge.wasm kernels into Worker + TelemetryHub DO at startup.
 registerEdgeActorKernel(classifyActorWasm);
+registerEdgeScannerKernel(checkScannerPathWasm);
+registerEdgeSsrKernel(ssrHydrateHtmlWasm);

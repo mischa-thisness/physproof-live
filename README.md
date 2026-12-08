@@ -198,6 +198,7 @@ python scripts/sync_formalization_yaml.py --physproof-dir ../PhysProof
 - **License:** [MIT](LICENSE)
 - **Third-Party Attributions:**
   - [`nanoda_lib v0.4.33`](https://github.com/ammkrn/nanoda_lib) (Apache-2.0) — upstream independent Lean 4 kernel compiled into `public/kernel.wasm`.
+  - Self-hosted variable monospace UI typography (`public/fonts/google-sans-code-latin.woff2`) from `Google Sans Code v22` under SIL Open Font License 1.1.
   - Bundled math typography shards (`public/fonts/juliamono-lean-*.woff2`) subsetted from `JuliaMono v0.63.2` under SIL Open Font License 1.1.
 
 ## AI Authorship & Provenance

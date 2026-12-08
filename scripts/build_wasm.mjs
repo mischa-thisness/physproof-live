@@ -168,6 +168,15 @@ buildCrate({
   rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
 
+// 9. Lazy-loaded UI Layout, Command Palette & Track 3 Hensen Raw-Data Wasm core (#![no_std], < 8 KB)
+buildCrate({
+  dir: 'physproof-ui',
+  artifact: 'physproof_ui.wasm',
+  outPath: path.join('public', 'ui.wasm'),
+  wasmOptLevel: '-Oz',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
+});
+
 // Hard guard: verify control.wasm magic bytes and < 512 KiB cap (target < 64 KB)
 {
   const ctrlPath = path.join(root, 'public', 'control.wasm');

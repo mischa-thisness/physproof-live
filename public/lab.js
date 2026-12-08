@@ -1,6 +1,10 @@
 // PhysProof Live — Lazy-Loaded Track 3 v1 Raw-Data Experimental Verification Cockpit (#lab)
-// Zero cold-boot bytes on / · Zero DO RPCs · Zero /lab.wasm · Zero 4TU bytes on R2/Git · Strict CSP.
+// Zero cold-boot bytes on / · Zero DO RPCs · Zero /lab.wasm (reuses ui.wasm + kernel.wasm) · Zero 4TU bytes on R2/Git · Strict CSP.
+import { loadUiWasm } from './ui_wasm.js';
 
+const uiWasm = await loadUiWasm();
+const textEnc = new TextEncoder();
+const textDec = new TextDecoder('utf-8');
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ASSET_V = (() => {
   try {
@@ -51,11 +55,8 @@ function svgEl(tag, attrs = {}) {
 }
 
 /**
- * Exact BigInt setting-conditional admissibility check matching MicroKernel.lean:
- * For symmetric (winNum/den, lossNum/den), IsSettingMarginalBalanced holds automatically
- * and worst-case LHV expected wealth over all 10 tau-biased setting corners x 16 LHV vertices
- * is xi_ub * (winNum/den) + (1 - xi_ub) * (lossNum/den) <= 1, where
- * xi_ub = (3*D^2 + 12*(t*D + t^2)) / (4*D^2) <= 300013 / 400000 for tau = 108/10^7.
+ * Exact setting-conditional admissibility check executed natively in bare-metal #![no_std] Rust (`ui.wasm`).
+ * Matches MicroKernel.lean: xi_ub * (winNum/den) + (1 - xi_ub) * (lossNum/den) <= 1.
  */
 export function checkSettingConditionalAdmissible(
   winNum,
@@ -64,19 +65,14 @@ export function checkSettingConditionalAdmissible(
   xiNum = 300013,
   xiDen = 400000
 ) {
-  const wN = BigInt(Math.max(0, Math.round(winNum)));
-  const lN = BigInt(Math.max(0, Math.round(lossNum)));
-  const d = BigInt(Math.max(1, Math.round(den)));
-  const xN = BigInt(Math.max(0, Math.round(xiNum)));
-  const xD = BigInt(Math.max(1, Math.round(xiDen)));
-  const lhs = xN * wN + (xD - xN) * lN;
-  const rhs = xD * d;
-  const maxExpectedWealth = Number(lhs) / Number(rhs);
-  return {
-    admissible: lhs <= rhs && wN >= 0n && lN >= 0n,
-    maxExpectedWealth,
-    margin: 1 - maxExpectedWealth,
-  };
+  const wN = Math.max(0, Math.round(winNum));
+  const lN = Math.max(0, Math.round(lossNum));
+  const d = Math.max(1, Math.round(den));
+  const xN = Math.max(0, Math.round(xiNum));
+  const xD = Math.max(1, Math.round(xiDen));
+  const admissible = uiWasm.lab_check_admissible(wN, lN, d, xN, xD) === 1;
+  const maxExpectedWealth = (xN * wN + (xD - xN) * lN) / (xD * d);
+  return { admissible, maxExpectedWealth, margin: 1 - maxExpectedWealth };
 }
 
 /**
@@ -104,75 +100,38 @@ export async function sha256Hex(buf) {
 }
 
 /**
- * Pure standards-compliant ZIP reader using native DecompressionStream('deflate-raw').
- * Zero external libraries, strict CSP compatible, runs 100% in browser RAM or Node 22.
+ * Bare-metal #![no_std] Rust Wasm (`ui.wasm`) ZIP EOCD/CD/LFH parser + native DecompressionStream('deflate-raw').
+ * Zero external libraries, strict CSP compatible, runs 100% in client RAM or Node 22.
  */
 export async function parseZipAndExtractEntry(arrayBuffer, entrySuffix = 'bell_open_data.txt') {
   const u8 = arrayBuffer instanceof Uint8Array ? arrayBuffer : new Uint8Array(arrayBuffer);
-  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
-  if (u8.byteLength < 22) {
-    throw new Error('Archive too small to be a valid ZIP file');
+  const qPtr = uiWasm.query_ptr();
+  const bPtr = uiWasm.bulk_ptr(u8.byteLength);
+  if (!bPtr) throw new Error('ZIP buffer allocation failed in ui.wasm');
+  new Uint8Array(uiWasm.memory.buffer, bPtr, u8.byteLength).set(u8);
+  const { written: sufLen } = textEnc.encodeInto(entrySuffix, new Uint8Array(uiWasm.memory.buffer, qPtr, 256));
+  const rc = uiWasm.lab_parse_zip(u8.byteLength, sufLen);
+  if (rc !== 0) {
+    const errs = [
+      '',
+      'Archive too small to be a valid ZIP file',
+      'ZIP End-of-Central-Directory record not found',
+      'Malformed ZIP Central Directory header',
+      `Entry matching '${entrySuffix}' not found inside ZIP archive`,
+      'Malformed ZIP Local File Header',
+      'Truncated ZIP entry payload',
+    ];
+    throw new Error(errs[rc] || `ZIP parse error ${rc}`);
   }
-
-  // Locate End of Central Directory (EOCD signature 0x06054b50)
-  const minOffset = Math.max(0, u8.byteLength - 65557);
-  let eocdOff = -1;
-  for (let i = u8.byteLength - 22; i >= minOffset; i--) {
-    if (dv.getUint32(i, true) === 0x06054b50) {
-      eocdOff = i;
-      break;
-    }
-  }
-  if (eocdOff < 0) {
-    throw new Error('ZIP End-of-Central-Directory record not found');
-  }
-
-  const cdEntries = dv.getUint16(eocdOff + 10, true);
-  const cdOffset = dv.getUint32(eocdOff + 16, true);
-  const dec = new TextDecoder('utf-8');
-
-  let pos = cdOffset;
-  let match = null;
-  for (let i = 0; i < cdEntries; i++) {
-    if (pos + 46 > u8.byteLength || dv.getUint32(pos, true) !== 0x02014b50) {
-      throw new Error('Malformed ZIP Central Directory header');
-    }
-    const method = dv.getUint16(pos + 10, true);
-    const compSize = dv.getUint32(pos + 20, true);
-    const uncompSize = dv.getUint32(pos + 24, true);
-    const nameLen = dv.getUint16(pos + 28, true);
-    const extraLen = dv.getUint16(pos + 30, true);
-    const commentLen = dv.getUint16(pos + 32, true);
-    const localHeaderOff = dv.getUint32(pos + 42, true);
-    const name = dec.decode(u8.subarray(pos + 46, pos + 46 + nameLen));
-    pos += 46 + nameLen + extraLen + commentLen;
-
-    if (name === entrySuffix || name.endsWith('/' + entrySuffix) || name.toLowerCase().endsWith(entrySuffix.toLowerCase())) {
-      match = { name, method, compSize, uncompSize, localHeaderOff };
-      break;
-    }
-  }
-  if (!match) {
-    throw new Error(`Entry matching '${entrySuffix}' not found inside ZIP archive`);
-  }
-
-  const lfh = match.localHeaderOff;
-  if (lfh + 30 > u8.byteLength || dv.getUint32(lfh, true) !== 0x04034b50) {
-    throw new Error('Malformed ZIP Local File Header');
-  }
-  const lNameLen = dv.getUint16(lfh + 26, true);
-  const lExtraLen = dv.getUint16(lfh + 28, true);
-  const dataStart = lfh + 30 + lNameLen + lExtraLen;
-  const dataEnd = dataStart + match.compSize;
-  if (dataEnd > u8.byteLength) {
-    throw new Error('Truncated ZIP entry payload');
-  }
-  const compBytes = u8.subarray(dataStart, dataEnd);
+  const out = new Uint32Array(uiWasm.memory.buffer, uiWasm.out_ptr(), 6);
+  const [method, compSize, , dataStart, nameStart, nameLen] = out;
+  const entryName = textDec.decode(u8.subarray(nameStart, nameStart + nameLen));
+  const compBytes = u8.subarray(dataStart, dataStart + compSize);
 
   let rawBytes;
-  if (match.method === 0) {
+  if (method === 0) {
     rawBytes = compBytes;
-  } else if (match.method === 8) {
+  } else if (method === 8) {
     if (typeof DecompressionStream === 'undefined') {
       throw new Error('Browser lacks native DecompressionStream(deflate-raw)');
     }
@@ -180,166 +139,74 @@ export async function parseZipAndExtractEntry(arrayBuffer, entrySuffix = 'bell_o
     const stream = new Blob([compBytes]).stream().pipeThrough(ds);
     rawBytes = new Uint8Array(await new Response(stream).arrayBuffer());
   } else {
-    throw new Error(`Unsupported ZIP compression method ${match.method}`);
+    throw new Error(`Unsupported ZIP compression method ${method}`);
   }
 
   return {
-    entryName: match.name,
-    compressedBytes: match.compSize,
+    entryName,
+    compressedBytes: compSize,
     uncompressedBytes: rawBytes.byteLength,
-    text: dec.decode(rawBytes),
+    text: textDec.decode(rawBytes),
   };
 }
 
 /**
- * Exact Hensen 2015 Nature SI Sec. E/I/J/K/N integer heralding filter (runs 100% in client RAM).
- * Maps raw 17-column bell_open_data.txt candidate rows -> 245 valid trials -> 8 Fig. 4a counts & 16-cell table.
+ * Bare-metal #![no_std] Rust Wasm (`ui.wasm`) Hensen 2015 SI Sec. E/I/J/K/N integer heralding filter.
+ * Zero per-row JS string splitting: scans raw UTF-8 bytes in Wasm linear memory in <0.3ms.
  */
 export function runHensenHeraldingFilter(csvText, spec = DEFAULT_HERALDING_SPEC) {
   const s = { ...DEFAULT_HERALDING_SPEC, ...(spec || {}) };
-  const sep = s.window_separation_ps;
-  const lines = String(csvText || '').split(/\r?\n/);
-
-  let totalRows = 0;
-  let validTrials = 0;
-  let rejectedOutOfWindow = 0;
-  let rejectedSameChan = 0;
-  let rejectedInvalidMarker = 0;
-  let rejectedExcite = 0;
-  let malformedLines = 0;
-
-  // 4 settings: idx = a*2 + b
-  const settings = [
-    { a: 0, b: 0, label: '(0,0)', same: 0, diff: 0, wins: 0, losses: 0, total: 0 },
-    { a: 0, b: 1, label: '(0,1)', same: 0, diff: 0, wins: 0, losses: 0, total: 0 },
-    { a: 1, b: 0, label: '(1,0)', same: 0, diff: 0, wins: 0, losses: 0, total: 0 },
-    { a: 1, b: 1, label: '(1,1)', same: 0, diff: 0, wins: 0, losses: 0, total: 0 },
-  ];
-  // 16-cell contingency table strictly in RAM: settingIdx -> { pp, pm, mp, mm }
-  const cell16 = [
-    { pp: 0, pm: 0, mp: 0, mm: 0 },
-    { pp: 0, pm: 0, mp: 0, mm: 0 },
-    { pp: 0, pm: 0, mp: 0, mm: 0 },
-    { pp: 0, pm: 0, mp: 0, mm: 0 },
-  ];
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
-    if (!line || line.startsWith('#')) continue;
-    const cols = line.split(',');
-    if (cols.length < 17) {
-      malformedLines++;
-      continue;
-    }
-    const t1 = Number.parseInt(cols[3], 10);
-    const ch1 = Number.parseInt(cols[4], 10);
-    const t2 = Number.parseInt(cols[5], 10);
-    const ch2 = Number.parseInt(cols[6], 10);
-    const a = Number.parseInt(cols[7], 10);
-    const b = Number.parseInt(cols[8], 10);
-    const roA = Number.parseInt(cols[11], 10);
-    const roB = Number.parseInt(cols[12], 10);
-    const excA = Number.parseInt(cols[13], 10);
-    const excB = Number.parseInt(cols[14], 10);
-    const invA = Number.parseInt(cols[15], 10);
-    const invB = Number.parseInt(cols[16], 10);
-    if (
-      Number.isNaN(t1) || Number.isNaN(ch1) || Number.isNaN(t2) || Number.isNaN(ch2) ||
-      Number.isNaN(a) || Number.isNaN(b) || Number.isNaN(roA) || Number.isNaN(roB) ||
-      Number.isNaN(excA) || Number.isNaN(excB) || Number.isNaN(invA) || Number.isNaN(invB)
-    ) {
-      malformedLines++;
-      continue;
-    }
-
-    totalRows++;
-
-    const w1Ok =
-      (ch1 === 0 && t1 >= s.ch0_w1_lo && t1 < s.ch0_w1_hi) ||
-      (ch1 === 1 && t1 >= s.ch1_w1_lo && t1 < s.ch1_w1_hi);
-    const w2Ok =
-      (ch2 === 0 && t2 >= s.ch0_w1_lo + sep && t2 < s.ch0_w1_hi + sep) ||
-      (ch2 === 1 && t2 >= s.ch1_w1_lo + sep && t2 < s.ch1_w1_hi + sep);
-    const chanOk = ch1 !== ch2;
-    const invOk =
-      (invA === 0 || invA > s.invalid_marker_min_syncs) &&
-      (invB === 0 || invB > s.invalid_marker_min_syncs);
-    const excOk = excA === 0 && excB === 0;
-
-    if (!w1Ok || !w2Ok) {
-      rejectedOutOfWindow++;
-      continue;
-    }
-    if (!chanOk) {
-      rejectedSameChan++;
-      continue;
-    }
-    if (!invOk) {
-      rejectedInvalidMarker++;
-      continue;
-    }
-    if (!excOk) {
-      rejectedExcite++;
-      continue;
-    }
-    if ((a !== 0 && a !== 1) || (b !== 0 && b !== 1)) {
-      malformedLines++;
-      continue;
-    }
-
-    validTrials++;
-    const x = roA > s.readout_lo_ns && roA <= s.readout_hi_ns ? 1 : -1;
-    const y = roB > s.readout_lo_ns && roB <= s.readout_hi_ns ? 1 : -1;
-    const idx = a * 2 + b;
-    const st = settings[idx];
-    st.total++;
-    const isSame = x === y;
-    if (isSame) st.same++;
-    else st.diff++;
-    const isWin = a * b === 1 ? !isSame : isSame;
-    if (isWin) st.wins++;
-    else st.losses++;
-
-    const c = cell16[idx];
-    if (x === 1 && y === 1) c.pp++;
-    else if (x === 1 && y === -1) c.pm++;
-    else if (x === -1 && y === 1) c.mp++;
-    else c.mm++;
+  const csvBytes = csvText instanceof Uint8Array ? csvText : textEnc.encode(String(csvText || ''));
+  const bPtr = uiWasm.bulk_ptr(Math.max(1, csvBytes.byteLength));
+  if (!bPtr) throw new Error('CSV buffer allocation failed in ui.wasm');
+  if (csvBytes.byteLength) {
+    new Uint8Array(uiWasm.memory.buffer, bPtr, csvBytes.byteLength).set(csvBytes);
   }
+  const spView = new BigInt64Array(uiWasm.memory.buffer, uiWasm.spec_ptr(), 8);
+  spView[0] = BigInt(s.ch0_w1_lo);
+  spView[1] = BigInt(s.ch0_w1_hi);
+  spView[2] = BigInt(s.ch1_w1_lo);
+  spView[3] = BigInt(s.ch1_w1_hi);
+  spView[4] = BigInt(s.window_separation_ps);
+  spView[5] = BigInt(s.invalid_marker_min_syncs);
+  spView[6] = BigInt(s.readout_lo_ns);
+  spView[7] = BigInt(s.readout_hi_ns);
 
-  let kWins = 0;
+  uiWasm.lab_heralding_filter(csvBytes.byteLength);
+  const out = new Uint32Array(uiWasm.memory.buffer, uiWasm.out_ptr(), 41);
+
+  const labels = ['(0,0)', '(0,1)', '(1,0)', '(1,1)'];
+  const settings = [];
+  const cell16 = [];
   let chshS = 0;
   for (let i = 0; i < 4; i++) {
-    const st = settings[i];
-    kWins += st.wins;
-    const corr = st.total > 0 ? (st.same - st.diff) / st.total : 0;
-    st.E = corr;
-    chshS += i === 3 ? -corr : corr;
+    const sb = 9 + i * 4;
+    const same = out[sb];
+    const diff = out[sb + 1];
+    const wins = out[sb + 2];
+    const losses = out[sb + 3];
+    const total = same + diff;
+    const E = total > 0 ? (same - diff) / total : 0;
+    chshS += i === 3 ? -E : E;
+    settings.push({ a: i >> 1, b: i & 1, label: labels[i], same, diff, wins, losses, total, E });
+    const cb = 25 + i * 4;
+    cell16.push({ pp: out[cb], pm: out[cb + 1], mp: out[cb + 2], mm: out[cb + 3] });
   }
 
-  const matchesPublishedFig4a =
-    validTrials === 245 &&
-    kWins === 196 &&
-    settings.every(
-      (st, idx) =>
-        st.same === PUBLISHED_FIG4A[idx].same &&
-        st.diff === PUBLISHED_FIG4A[idx].diff
-    );
-
   return {
-    totalRows,
-    validTrials,
-    rejectedOutOfWindow,
-    rejectedSameChan,
-    rejectedInvalidMarker,
-    rejectedExcite,
-    malformedLines,
+    totalRows: out[0],
+    validTrials: out[1],
+    rejectedOutOfWindow: out[2],
+    rejectedSameChan: out[3],
+    rejectedInvalidMarker: out[4],
+    rejectedExcite: out[5],
+    malformedLines: out[6],
     settings,
     cell16,
-    kWins,
-    kLosses: validTrials - kWins,
+    kWins: out[7],
+    kLosses: out[1] - out[7],
     chshS,
-    matchesPublishedFig4a,
+    matchesPublishedFig4a: out[8] === 1,
   };
 }
 

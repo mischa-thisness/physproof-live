@@ -459,6 +459,193 @@ pub extern "C" fn scratch_out_ptr() -> u32 {
     SCRATCH_OUT_PTR as u32
 }
 
+// Compact packed token tables for zero-alloc query parsing (`is:*`, `-is:*`, `scope:*`, `depth:*`)
+// Format: each entry is `<bit_shift_byte><ascii_token>\0` (shift 0..11 -> 1 << shift; shift 12 = live_only)
+const FLAG_TOK_BLOB: &[u8] = concat!(
+    "\x04pure\0\x04trans-pure\0\x00local\0\x00local-pure\0\x05tainted\0",
+    "\x01sorry\0\x02axiom\0\x03vendor\0\x06guarded\0\x06guard\0",
+    "\x07nd\0\x07native_decide\0\x08pillar\0\x08tag\0\x09scoped\0\x09scope\0",
+    "\x0agap\0\x0aperm\0\x0bunsafe\0\x0clive\0\x0cbuilt\0\x0ccolab\0"
+).as_bytes();
+
+const SCOPE_TOK_BLOB: &[u8] =
+    b"whole\0more_general\0clauses\0special_case\0conditional_on\0toy_model\0statement_only\0refutes\0";
+
+#[inline(never)]
+unsafe fn lookup_flag_blob(ptr: *const u8, len: usize) -> i32 {
+    let mut i = 0usize;
+    while i < FLAG_TOK_BLOB.len() {
+        let code = FLAG_TOK_BLOB[i] as i32;
+        i += 1;
+        let start = i;
+        while i < FLAG_TOK_BLOB.len() && FLAG_TOK_BLOB[i] != 0 { i += 1; }
+        let elen = i - start;
+        i += 1;
+        if elen == len {
+            let mut k = 0usize;
+            while k < len && unsafe { *ptr.add(k) } == FLAG_TOK_BLOB[start + k] { k += 1; }
+            if k == len { return code; }
+        }
+    }
+    -1
+}
+
+#[inline(never)]
+unsafe fn lookup_scope_blob(ptr: *const u8, len: usize) -> i32 {
+    let mut i = 0usize;
+    let mut idx = 0i32;
+    while i < SCOPE_TOK_BLOB.len() {
+        let start = i;
+        while i < SCOPE_TOK_BLOB.len() && SCOPE_TOK_BLOB[i] != 0 { i += 1; }
+        let elen = i - start;
+        i += 1;
+        if elen == len {
+            let mut k = 0usize;
+            while k < len {
+                let mut b = unsafe { *ptr.add(k) };
+                if b == b'-' { b = b'_'; }
+                if b != SCOPE_TOK_BLOB[start + k] { break; }
+                k += 1;
+            }
+            if k == len { return idx; }
+        }
+        idx += 1;
+    }
+    -1
+}
+
+#[inline(never)]
+unsafe fn parse_u32_ascii(ptr: *const u8, len: usize) -> i32 {
+    if len == 0 { return -1; }
+    let mut v = 0i32;
+    let mut i = 0usize;
+    while i < len {
+        let b = unsafe { *ptr.add(i) };
+        if b < b'0' || b > b'9' { return -1; }
+        v = v.saturating_mul(10).saturating_add((b - b'0') as i32);
+        i += 1;
+    }
+    v
+}
+
+#[inline(never)]
+unsafe fn has_prefix(ptr: *const u8, len: usize, pfx: &[u8]) -> bool {
+    if len <= pfx.len() { return false; }
+    let mut k = 0usize;
+    while k < pfx.len() {
+        if unsafe { *ptr.add(k) } != pfx[k] { return false; }
+        k += 1;
+    }
+    true
+}
+
+/// Zero-alloc single-pass query tokenizer (`is:*`, `-is:*`, `scope:*`, `depth:*`) + SIMD128 PPL3 search + LSD radix sort.
+/// Writes `live_only` (`0 | 1`) into `hud_viz_ptr()[127]` (`HUD_VIZ_PTR + 508`).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn parse_and_search_v4(
+    raw_qlen: u32,
+    area_filter: i32,
+    ui_req: u32,
+    ui_forbid: u32,
+    ui_scope: i32,
+    sort_mode: u32,
+    sort_dir: u32,
+) -> u32 {
+    unsafe {
+        let q = QUERY_PTR as *mut u8;
+        let n = (raw_qlen as usize).min(768);
+        let mut i = 0usize;
+        while i < n {
+            let b = *q.add(i);
+            if b >= b'A' && b <= b'Z' { *q.add(i) = b | 32; }
+            i += 1;
+        }
+
+        let mut q_req = 0u32;
+        let mut q_forbid = 0u32;
+        let mut min_depth = 0u32;
+        let mut max_depth = 255u32;
+        let mut q_scope = -1i32;
+        let mut live_only = 0u32;
+        let mut free_len = 0usize;
+
+        let mut p = 0usize;
+        while p < n {
+            while p < n && *q.add(p) <= b' ' { p += 1; }
+            if p >= n { break; }
+            let start = p;
+            while p < n && *q.add(p) > b' ' { p += 1; }
+            let tlen = p - start;
+            let tp = q.add(start);
+            let mut consumed = false;
+
+            if has_prefix(tp, tlen, b"is:") {
+                let code = lookup_flag_blob(tp.add(3), tlen - 3);
+                if code == 12 { live_only = 1; consumed = true; }
+                else if code >= 0 { q_req |= 1u32 << (code as u32); consumed = true; }
+            } else if has_prefix(tp, tlen, b"-is:") {
+                let code = lookup_flag_blob(tp.add(4), tlen - 4);
+                if code >= 0 && code < 12 { q_forbid |= 1u32 << (code as u32); consumed = true; }
+            } else if has_prefix(tp, tlen, b"scope:") {
+                let idx = lookup_scope_blob(tp.add(6), tlen - 6);
+                if idx >= 0 { q_scope = idx; consumed = true; }
+            } else if has_prefix(tp, tlen, b"depth:") {
+                let vp = tp.add(6);
+                let vl = tlen - 6;
+                let b0 = *vp;
+                let b1 = if vl >= 2 { *vp.add(1) } else { 0 };
+                if b0 == b'>' && b1 == b'=' {
+                    let v = parse_u32_ascii(vp.add(2), vl - 2);
+                    if v >= 0 { min_depth = min_depth.max(v as u32); }
+                    consumed = true;
+                } else if b0 == b'>' {
+                    let v = parse_u32_ascii(vp.add(1), vl - 1);
+                    if v >= 0 { min_depth = min_depth.max((v as u32).saturating_add(1)); }
+                    consumed = true;
+                } else if b0 == b'<' && b1 == b'=' {
+                    let v = parse_u32_ascii(vp.add(2), vl - 2);
+                    if v >= 0 { max_depth = max_depth.min(v as u32); }
+                    consumed = true;
+                } else if b0 == b'<' {
+                    let v = parse_u32_ascii(vp.add(1), vl - 1);
+                    if v >= 0 { max_depth = max_depth.min((v as u32).saturating_sub(1)); }
+                    consumed = true;
+                } else {
+                    let v = parse_u32_ascii(vp, vl);
+                    if v >= 0 { min_depth = v as u32; max_depth = v as u32; consumed = true; }
+                }
+            }
+
+            if !consumed {
+                if free_len > 0 && free_len < 768 {
+                    *q.add(free_len) = b' ';
+                    free_len += 1;
+                }
+                let mut k = 0usize;
+                while k < tlen && free_len < 768 {
+                    *q.add(free_len) = *tp.add(k);
+                    free_len += 1;
+                    k += 1;
+                }
+            }
+        }
+
+        *(HUD_VIZ_PTR as *mut u32).add(127) = live_only;
+        let eff_scope = if q_scope >= 0 { q_scope } else { ui_scope };
+        search_v3(
+            free_len as u32,
+            area_filter,
+            ui_req | q_req,
+            ui_forbid | q_forbid,
+            min_depth,
+            max_depth,
+            eff_scope,
+            sort_mode,
+            sort_dir,
+        )
+    }
+}
+
 /// Compute all #index HUD micro-viz histograms, quantiles, trust counts, area purity,
 /// and change-over-time activity bins directly over BIN_PTR in linear memory (zero JS sorts/allocs).
 ///

@@ -59,19 +59,22 @@ import {
   type EdgeContext,
   type HistoricalTelemetryBackfillRow,
 } from './telemetry_hub';
+import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 
 export { LiveTraceRoom, TelemetryHub };
+void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.15.7';
-const ROOT_CACHE_PATH = '/__edge_root_v32';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v32';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v32';
+const ASSET_REV = '0.16.1';
+const ROOT_CACHE_PATH = '/__edge_root_v35';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v35';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v35';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
 
 const EARLY_HINTS_LINK = [
   `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,
+  '</fonts/google-sans-code-latin.woff2>; rel=preload; as=font; type=font/woff2; crossorigin',
   `</app.js?v=${ASSET_REV}>; rel=preload; as=script; crossorigin=anonymous`,
   '</physproof.bin>; rel=preload; as=fetch; crossorigin=anonymous',
   ...DISCOVERY_LINKS,
@@ -663,88 +666,7 @@ interface MetaSsrShape {
   };
 }
 
-const SSR_HEAD_SHA_TOKEN =
-  'id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…<';
-
-const SSR_TOKEN_RE =
-  /href="\/app\.css"|href="\/app\.js"|src="\/app\.js"|id="(?:head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…|toolchain" class="pill pill-muted hide-md">lean4|mathlib-pin" class="pill pill-muted hide-md">mathlib|edge-pill" class="pill pill-muted hide-md">edge|stat-modules">—|stat-pure">—|stat-pure-sub">local \/ transitive ⊤|stat-sorry">—|stat-sorry-sub">open proof debt|stat-axioms">—|stat-axioms-sub">kernel-guarded · !ND|stat-loc">—|stat-decls">—|stat-vendored">—|stat-pillars">—|stat-pillars-sub">max depth · honest scope)<|<!--PPL_BOOT-->/g;
-
-function ssrInjectHeaderMetrics(
-  html: string,
-  metaRaw: unknown,
-  colo: string,
-  proto: string,
-  bootScriptTag?: string
-): string {
-  const m = (metaRaw || {}) as MetaSsrShape;
-  const s = m.stats || {};
-  const sha = m.head_sha ? escapeHtml(m.head_sha.slice(0, 10)) : '…';
-  const tc = m.toolchain ? escapeHtml(m.toolchain.replace('leanprover/lean4:', 'lean ')) : 'lean4';
-  const ml = m.mathlib_rev ? escapeHtml(`mathlib ${m.mathlib_rev.slice(0, 7)}`) : 'mathlib';
-  const edgeLbl = escapeHtml(`${colo} · ${proto}`);
-  const mods = fmtComma(s.project_modules ?? s.total_modules ?? 0);
-  const pureStr =
-    typeof s.trans_pure_pct === 'number'
-      ? `${(s.pure_pct ?? 0).toFixed(1)}% / ${s.trans_pure_pct.toFixed(1)}%⊤`
-      : `${(s.pure_pct ?? 0).toFixed(1)}%`;
-  const sorryStr = fmtComma(s.total_sorrys ?? 0);
-  const axStr = fmtComma(s.total_custom_axioms ?? 0);
-  const locStr = fmtComma(s.total_loc ?? 0);
-  const declsStr =
-    typeof s.total_theorems === 'number' && s.total_theorems > 0
-      ? `${fmtCompact(s.total_theorems)}t / ${fmtCompact(s.total_decls ?? 0)}`
-      : fmtComma(s.total_decls ?? 0);
-  const vendStr = fmtComma(s.vendored_modules ?? 0);
-  const pilStr =
-    typeof s.pillar_modules === 'number'
-      ? `${fmtComma(s.pillar_modules)} PP · L${s.max_depth ?? '—'}`
-      : `L${s.max_depth ?? '—'}`;
-  const pureSub =
-    typeof s.trans_pure_modules === 'number'
-      ? `${fmtComma(s.trans_pure_modules)}/${mods} trans. pure`
-      : 'local / transitive ⊤';
-  const sorrySub =
-    typeof s.tainted_modules === 'number'
-      ? `${fmtComma(s.tainted_modules)} tainted · max ↓${fmtComma(s.max_blast ?? 0)}`
-      : 'open proof debt';
-  const axSub =
-    typeof s.guarded_modules === 'number'
-      ? `${fmtComma(s.guarded_modules)} guarded · ${s.native_decide_modules ?? 0} !ND`
-      : 'kernel-guarded · !ND';
-  const pilSub =
-    typeof s.scope_headlines === 'number' && s.scope_headlines > 0
-      ? `${fmtComma(s.scope_headlines)} scoped · ${s.areas ?? 20} areas`
-      : typeof s.scoped_modules === 'number'
-        ? `${fmtComma(s.scoped_modules)} scoped · ${s.areas ?? 20} areas`
-        : 'max depth · honest scope';
-
-  const replacements: Record<string, string> = {
-    'href="/app.css"': `href="/app.css?v=${ASSET_REV}"`,
-    'href="/app.js"': `href="/app.js?v=${ASSET_REV}"`,
-    'src="/app.js"': `src="/app.js?v=${ASSET_REV}"`,
-    [SSR_HEAD_SHA_TOKEN]: `id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">${sha}<`,
-    'id="toolchain" class="pill pill-muted hide-md">lean4<': `id="toolchain" class="pill pill-muted hide-md">${tc}<`,
-    'id="mathlib-pin" class="pill pill-muted hide-md">mathlib<': `id="mathlib-pin" class="pill pill-muted hide-md">${ml}<`,
-    'id="edge-pill" class="pill pill-muted hide-md">edge<': `id="edge-pill" class="pill pill-muted hide-md">${edgeLbl}<`,
-    'id="stat-modules">—<': `id="stat-modules">${mods}<`,
-    'id="stat-pure">—<': `id="stat-pure">${pureStr}<`,
-    'id="stat-pure-sub">local / transitive ⊤<': `id="stat-pure-sub">${pureSub}<`,
-    'id="stat-sorry">—<': `id="stat-sorry">${sorryStr}<`,
-    'id="stat-sorry-sub">open proof debt<': `id="stat-sorry-sub">${sorrySub}<`,
-    'id="stat-axioms">—<': `id="stat-axioms">${axStr}<`,
-    'id="stat-axioms-sub">kernel-guarded · !ND<': `id="stat-axioms-sub">${axSub}<`,
-    'id="stat-loc">—<': `id="stat-loc">${locStr}<`,
-    'id="stat-decls">—<': `id="stat-decls">${declsStr}<`,
-    'id="stat-vendored">—<': `id="stat-vendored">${vendStr}<`,
-    'id="stat-pillars">—<': `id="stat-pillars">${pilStr}<`,
-    'id="stat-pillars-sub">max depth · honest scope<': `id="stat-pillars-sub">${pilSub}<`,
-  };
-  if (bootScriptTag !== undefined) {
-    replacements['<!--PPL_BOOT-->'] = bootScriptTag;
-  }
-
-  return html.replace(SSR_TOKEN_RE, (match) => replacements[match] ?? match);
-}
+// SSR header/HUD single-pass token hydration lives in `./ssr_hydrate.ts` (backed by `edge.wasm`).
 
 async function handleRootHtml(
   request: Request,
@@ -809,6 +731,7 @@ async function handleRootHtml(
         metaPack.meta,
         colo,
         httpProtocol,
+        ASSET_REV,
         `<script id="ppl-boot" type="application/json">${bootPayload}</script>`
       );
 

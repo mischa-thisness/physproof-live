@@ -271,6 +271,8 @@ let sortMode = 0;
 let sortDir = 0; // 0 = default (desc / A-Z), 1 = reversed (asc / Z-A)
 let openDossierId = -1;
 let lastSpacerCount = -1;
+let lastKnownScrollTop = 0;
+let engineVizScheduled = false;
 let rowHeight = 28;
 let scrollScheduled = false;
 let currentMode = 'index'; // 'index' | 'graph' | 'telemetry' | 'riscv' | 'soc' | 'journal'
@@ -763,6 +765,12 @@ function initPool() {
       boundY: -9999,
       rowPos: -1,
       isActive: false,
+      t: new Array(15),
+      c: new Array(15),
+      hPp: true,
+      hSil: true,
+      hDot: true,
+      hVer: true,
     };
     rowEl.addEventListener('mouseenter', () => {
       if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
@@ -802,6 +810,11 @@ function initPool() {
   spacerEl.appendChild(frag);
 }
 
+const setCell = (node, slot, idx, txt, cls) => {
+  if (slot.t[idx] !== txt) { slot.t[idx] = txt; node.textContent = txt; }
+  if (slot.c[idx] !== cls) { slot.c[idx] = cls; node.className = cls; }
+};
+
 function bindRowSlot(slot, modId) {
   const m = rows[modId];
   slot.aGh.href = m.url;
@@ -812,157 +825,104 @@ function bindRowSlot(slot, modId) {
   if (mTags && mTags.length) {
     slot.sPp.textContent = mTags[0].id;
     slot.sPp.title = mTags.map((t) => `${t.id}: ${t.label}`).join(' · ');
-    slot.sPp.hidden = false;
-  } else {
-    slot.sPp.hidden = true;
+    if (slot.hPp) { slot.sPp.hidden = false; slot.hPp = false; }
+  } else if (!slot.hPp) {
+    slot.sPp.hidden = true; slot.hPp = true;
   }
 
   const silInfo = siliconTheoryMap.get(m.path);
   if (silInfo) {
     slot.sSil.title = `Grounded in PhysProof-SoC RTL: ${silInfo.label} (click to open #soc)`;
-    slot.sSil.hidden = false;
-  } else {
-    slot.sSil.hidden = true;
+    if (slot.hSil) { slot.sSil.hidden = false; slot.hSil = false; }
+  } else if (!slot.hSil) {
+    slot.sSil.hidden = true; slot.hSil = true;
   }
 
   const traces = liveTracesByMod.get(m.path);
   const cb = colabByMod.get(m.path);
-  slot.sLdot.hidden = !(traces?.length || cb);
+  const hideDot = !(traces?.length || cb);
+  if (slot.hDot !== hideDot) { slot.sLdot.hidden = hideDot; slot.hDot = hideDot; }
 
   const pr = proofMap.get(m.path);
-  slot.btnVer.hidden = !pr;
+  const hideVer = !pr;
+  if (slot.hVer !== hideVer) { slot.btnVer.hidden = hideVer; slot.hVer = hideVer; }
 
   const isCompact = isCompactViewport();
   if (colPreset === 'wide' && !isCompact) {
     const bw = builtWallByMod.get(m.path);
     const wallMs = cb?.elapsed_ms > 0 ? cb.elapsed_ms : bw?.ms || 0;
-    slot.s1.textContent = m.locStr;
-    slot.s1.className = 'c-num c-s1';
-    slot.s2.textContent = m.thmDeclStr;
-    slot.s2.className = 'c-num c-s2';
-    slot.s3.textContent = m.thmPctStr;
-    slot.s3.className = 'c-num c-s3';
-    slot.s4.textContent = m.depthStr;
-    slot.s4.className = 'c-num c-s4';
-    slot.s5.textContent = m.impStr;
-    slot.s5.className = 'c-num c-s5';
-    slot.s6.textContent = m.blastStr;
-    slot.s6.className = `c-blast c-s6 ${m.blastClass}`;
-    slot.s7.textContent = pr ? `${m.status} ⚡` : m.statusRich;
-    slot.s7.className = `c-stat c-s7 ${m.statClass}`;
-    slot.s8.textContent = pr ? 'WASM⚡' : m.trustStr;
-    slot.s8.className = `c-stat c-w c-s8 ${pr ? 'c-pure' : m.trustClass}`;
-    slot.s9.textContent = m.scopeStr;
-    slot.s9.className = `c-stat c-w c-s9 ${m.scopeClass}`;
-    slot.s10.textContent = m.churnStr;
-    slot.s10.className = 'c-num c-w c-s10';
-    slot.s11.textContent = m.auditFlagsStr;
-    slot.s11.className = `c-stat c-w c-s11 ${m.auditFlagsClass}`;
-    slot.s12.textContent = m.ageStr;
-    slot.s12.className = 'c-num c-w c-s12';
-    if (cb?.status === 'failed') {
-      slot.s13.textContent = 'FAIL';
-      slot.s13.className = 'c-num c-w c-s13 c-ax';
-    } else if (wallMs > 0 && traces?.length) {
-      slot.s13.textContent = `●${traces.length} ${fmtMsCompact(wallMs)}`;
-      slot.s13.className = 'c-num c-w c-s13 c-live';
-    } else if (wallMs > 0) {
-      slot.s13.textContent = `✓ ${fmtMsCompact(wallMs)}`;
-      slot.s13.className = 'c-num c-w c-s13 c-pure';
-    } else if (traces?.length) {
-      slot.s13.textContent = `● ${traces.length}`;
-      slot.s13.className = 'c-num c-w c-s13 c-live';
-    } else {
-      slot.s13.textContent = '—';
-      slot.s13.className = 'c-num c-w c-s13';
-    }
+    setCell(slot.s1, slot, 1, m.locStr, 'c-num c-s1');
+    setCell(slot.s2, slot, 2, m.thmDeclStr, 'c-num c-s2');
+    setCell(slot.s3, slot, 3, m.thmPctStr, 'c-num c-s3');
+    setCell(slot.s4, slot, 4, m.depthStr, 'c-num c-s4');
+    setCell(slot.s5, slot, 5, m.impStr, 'c-num c-s5');
+    setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
+    setCell(slot.s7, slot, 7, pr ? `${m.status} ⚡` : m.statusRich, `c-stat c-s7 ${m.statClass}`);
+    setCell(slot.s8, slot, 8, pr ? 'WASM⚡' : m.trustStr, `c-stat c-w c-s8 ${pr ? 'c-pure' : m.trustClass}`);
+    setCell(slot.s9, slot, 9, m.scopeStr, `c-stat c-w c-s9 ${m.scopeClass}`);
+    setCell(slot.s10, slot, 10, m.churnStr, 'c-num c-w c-s10');
+    setCell(slot.s11, slot, 11, m.auditFlagsStr, `c-stat c-w c-s11 ${m.auditFlagsClass}`);
+    setCell(slot.s12, slot, 12, m.ageStr, 'c-num c-w c-s12');
+    if (cb?.status === 'failed') setCell(slot.s13, slot, 13, 'FAIL', 'c-num c-w c-s13 c-ax');
+    else if (wallMs > 0 && traces?.length) setCell(slot.s13, slot, 13, `●${traces.length} ${fmtMsCompact(wallMs)}`, 'c-num c-w c-s13 c-live');
+    else if (wallMs > 0) setCell(slot.s13, slot, 13, `✓ ${fmtMsCompact(wallMs)}`, 'c-num c-w c-s13 c-pure');
+    else if (traces?.length) setCell(slot.s13, slot, 13, `● ${traces.length}`, 'c-num c-w c-s13 c-live');
+    else setCell(slot.s13, slot, 13, '—', 'c-num c-w c-s13');
   } else if (colPreset === 'audit' && !isCompact) {
-    slot.s1.textContent = m.thmPctStr;
-    slot.s1.className = 'c-num c-s1';
-    slot.s2.textContent = m.depthStr;
-    slot.s2.className = 'c-num c-s2';
-    slot.s3.textContent = m.blastStr;
-    slot.s3.className = `c-blast c-s3 ${m.blastClass}`;
-    slot.s4.textContent = pr ? 'WASM⚡' : m.trustStr;
-    slot.s4.className = `c-stat c-s4 ${pr ? 'c-pure' : m.trustClass}`;
-    slot.s5.textContent = m.scopeStr;
-    slot.s5.className = `c-stat c-s5 ${m.scopeClass}`;
-    slot.s6.textContent = m.churnStr;
-    slot.s6.className = 'c-num c-s6';
-    slot.s7.textContent = m.auditFlagsStr;
-    slot.s7.className = `c-stat c-s7 hide-md ${m.auditFlagsClass}`;
+    setCell(slot.s1, slot, 1, m.thmPctStr, 'c-num c-s1');
+    setCell(slot.s2, slot, 2, m.depthStr, 'c-num c-s2');
+    setCell(slot.s3, slot, 3, m.blastStr, `c-blast c-s3 ${m.blastClass}`);
+    setCell(slot.s4, slot, 4, pr ? 'WASM⚡' : m.trustStr, `c-stat c-s4 ${pr ? 'c-pure' : m.trustClass}`);
+    setCell(slot.s5, slot, 5, m.scopeStr, `c-stat c-s5 ${m.scopeClass}`);
+    setCell(slot.s6, slot, 6, m.churnStr, 'c-num c-s6');
+    setCell(slot.s7, slot, 7, m.auditFlagsStr, `c-stat c-s7 hide-md ${m.auditFlagsClass}`);
   } else if (colPreset === 'live' && !isCompact) {
     const bw = builtWallByMod.get(m.path);
     const wallMs = cb?.elapsed_ms > 0 ? cb.elapsed_ms : bw?.ms || 0;
     const profiled = hasProfiledColabData();
-    slot.s1.textContent = traces?.length ? `● ${traces.length}` : '—';
-    slot.s1.className = `c-num c-s1 ${traces?.length ? 'c-live' : ''}`;
+    setCell(slot.s1, slot, 1, traces?.length ? `● ${traces.length}` : '—', `c-num c-s1 ${traces?.length ? 'c-live' : ''}`);
     if (profiled) {
-      slot.s2.textContent = wallMs > 0 ? fmtMsCompact(wallMs) : '—';
-      slot.s2.className = `c-num c-s2 ${wallMs > 0 ? 'c-sorry' : ''}`;
-      slot.s3.textContent = cb?.elab_ms > 0 ? fmtMsCompact(cb.elab_ms) : '—';
-      slot.s3.className = 'c-num c-s3';
-      slot.s4.textContent = cb?.kernel_ms > 0 ? fmtMsCompact(cb.kernel_ms) : '—';
-      slot.s4.className = `c-num c-s4 ${cb?.kernel_ms > 0 ? 'c-pure' : ''}`;
-      slot.s5.textContent = cb?.heartbeats > 0 ? fmtCompactNum(cb.heartbeats) : '—';
-      slot.s5.className = 'c-num c-s5';
-      slot.s6.textContent = m.blastStr;
-      slot.s6.className = `c-blast c-s6 ${m.blastClass}`;
-      slot.s7.textContent = m.ageRevStr;
-      slot.s7.className = 'c-num c-s7 hide-md';
+      setCell(slot.s2, slot, 2, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s2 ${wallMs > 0 ? 'c-sorry' : ''}`);
+      setCell(slot.s3, slot, 3, cb?.elab_ms > 0 ? fmtMsCompact(cb.elab_ms) : '—', 'c-num c-s3');
+      setCell(slot.s4, slot, 4, cb?.kernel_ms > 0 ? fmtMsCompact(cb.kernel_ms) : '—', `c-num c-s4 ${cb?.kernel_ms > 0 ? 'c-pure' : ''}`);
+      setCell(slot.s5, slot, 5, cb?.heartbeats > 0 ? fmtCompactNum(cb.heartbeats) : '—', 'c-num c-s5');
+      setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
+      setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
     } else {
       const builtStatus = cb?.status === 'failed' ? 'FAIL' : (cb || bw) ? 'BUILT ✓' : '—';
       const builtCls = cb?.status === 'failed' ? 'c-ax' : (cb || bw) ? 'c-pure' : '';
-      slot.s2.textContent = builtStatus;
-      slot.s2.className = `c-stat c-s2 ${builtCls}`;
-      slot.s3.textContent = wallMs > 0 ? fmtMsCompact(wallMs) : '—';
-      slot.s3.className = `c-num c-s3 ${wallMs > 0 ? 'c-sorry' : ''}`;
-      const lastTs = Math.max(
-        cb?.ts || 0,
-        bw?.ts || 0,
-        traces?.length ? traces[traces.length - 1].ts || 0 : 0
-      );
-      slot.s4.textContent = lastTs > 0 ? fmtClock(lastTs) : '—';
-      slot.s4.className = `c-num c-s4 ${lastTs > 0 ? 'c-live' : ''}`;
-      slot.s5.textContent = pr ? `${m.status} ⚡` : m.statusRich;
-      slot.s5.className = `c-stat c-s5 ${m.statClass}`;
-      slot.s6.textContent = m.blastStr;
-      slot.s6.className = `c-blast c-s6 ${m.blastClass}`;
-      slot.s7.textContent = m.ageRevStr;
-      slot.s7.className = 'c-num c-s7 hide-md';
+      setCell(slot.s2, slot, 2, builtStatus, `c-stat c-s2 ${builtCls}`);
+      setCell(slot.s3, slot, 3, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s3 ${wallMs > 0 ? 'c-sorry' : ''}`);
+      const lastTs = Math.max(cb?.ts || 0, bw?.ts || 0, traces?.length ? traces[traces.length - 1].ts || 0 : 0);
+      setCell(slot.s4, slot, 4, lastTs > 0 ? fmtClock(lastTs) : '—', `c-num c-s4 ${lastTs > 0 ? 'c-live' : ''}`);
+      setCell(slot.s5, slot, 5, pr ? `${m.status} ⚡` : m.statusRich, `c-stat c-s5 ${m.statClass}`);
+      setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
+      setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
     }
   } else {
-    // CORE preset (+ smart 2-line mobile card)
-    slot.s1.textContent = m.locStr;
-    slot.s1.className = 'c-num c-s1';
-    slot.s2.textContent = m.thmDeclStr;
-    slot.s2.className = 'c-num c-s2';
-    slot.s3.textContent = m.depthStr;
-    slot.s3.className = 'c-num c-s3';
-    slot.s4.textContent = m.impStr;
-    slot.s4.className = 'c-num c-s4';
-    slot.s5.textContent = m.blastStr;
-    slot.s5.className = `c-blast c-s5 ${m.blastClass}`;
+    setCell(slot.s1, slot, 1, m.locStr, 'c-num c-s1');
+    setCell(slot.s2, slot, 2, m.thmDeclStr, 'c-num c-s2');
+    setCell(slot.s3, slot, 3, m.depthStr, 'c-num c-s3');
+    setCell(slot.s4, slot, 4, m.impStr, 'c-num c-s4');
+    setCell(slot.s5, slot, 5, m.blastStr, `c-blast c-s5 ${m.blastClass}`);
     if (isCompact) {
-      slot.s6.textContent = m.mobileStatStr;
-      slot.s6.className = `c-stat c-s6 ${m.statClass}`;
-      slot.sMobMeta.textContent = m.mobileMetaStr;
+      setCell(slot.s6, slot, 6, m.mobileStatStr, `c-stat c-s6 ${m.statClass}`);
+      if (slot.t[14] !== m.mobileMetaStr) { slot.t[14] = m.mobileMetaStr; slot.sMobMeta.textContent = m.mobileMetaStr; }
     } else {
-      slot.s6.textContent = pr ? `${m.status} ⚡` : m.statusRich;
-      slot.s6.className = `c-stat c-s6 ${m.statClass}`;
+      setCell(slot.s6, slot, 6, pr ? `${m.status} ⚡` : m.statusRich, `c-stat c-s6 ${m.statClass}`);
     }
-    slot.s7.textContent = m.ageRevStr;
-    slot.s7.className = 'c-num c-s7 hide-md';
+    setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
   }
 }
 
-function renderPool(force = false) {
+function renderPool(force = false, knownScrollTop = -1) {
   if (!pool.length) return;
+  // Read scrollTop BEFORE mutating spacer height to prevent forced synchronous Blink layout reflow!
+  const scrollTop = knownScrollTop >= 0 ? knownScrollTop : viewportEl.scrollTop;
   if (lastSpacerCount !== activeCount) {
     spacerEl.style.height = `${activeCount * rowHeight}px`;
     lastSpacerCount = activeCount;
   }
-  const scrollTop = viewportEl.scrollTop;
   const startIdx = Math.max(0, Math.floor(scrollTop / rowHeight) - 3);
 
   for (let p = 0; p < POOL_SIZE; p++) {
@@ -1013,68 +973,14 @@ function scheduleRender() {
   });
 }
 
-function parseSearchQuery(raw) {
-  let qReq = 0;
-  let qForbid = 0;
-  let minDepth = 0;
-  let maxDepth = 255;
-  let qScope = -1;
-  let qLiveOnly = false;
-  const freeTerms = [];
-  const tokens = raw.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const flagMap = {
-    pure: FLAG_TRANS_PURE,
-    'trans-pure': FLAG_TRANS_PURE,
-    local: FLAG_PURE,
-    'local-pure': FLAG_PURE,
-    tainted: FLAG_TRANS_TAINT,
-    sorry: FLAG_SORRY,
-    axiom: FLAG_AXIOM,
-    vendor: FLAG_VENDOR,
-    guarded: FLAG_GUARDED,
-    guard: FLAG_GUARDED,
-    nd: FLAG_ND,
-    native_decide: FLAG_ND,
-    pillar: FLAG_PILLAR,
-    tag: FLAG_PILLAR,
-    scoped: FLAG_SCOPED,
-    scope: FLAG_SCOPED,
-    gap: FLAG_PERM_GAP,
-    perm: FLAG_PERM_GAP,
-    unsafe: FLAG_UNSAFE,
-  };
-  for (const tok of tokens) {
-    if (tok.startsWith('is:')) {
-      const k = tok.slice(3);
-      if (k === 'live' || k === 'built' || k === 'colab') { qLiveOnly = true; continue; }
-      if (flagMap[k]) { qReq |= flagMap[k]; continue; }
-    } else if (tok.startsWith('-is:')) {
-      const k = tok.slice(4);
-      if (flagMap[k]) { qForbid |= flagMap[k]; continue; }
-    } else if (tok.startsWith('scope:')) {
-      const g = tok.slice(6).replace(/-/g, '_');
-      const idx = SCOPE_GRADES.indexOf(g);
-      if (idx >= 0) { qScope = idx; continue; }
-    } else if (tok.startsWith('depth:')) {
-      const v = tok.slice(6);
-      if (v.startsWith('>=')) { minDepth = Math.max(minDepth, parseInt(v.slice(2), 10) || 0); continue; }
-      if (v.startsWith('>')) { minDepth = Math.max(minDepth, (parseInt(v.slice(1), 10) || 0) + 1); continue; }
-      if (v.startsWith('<=')) { maxDepth = Math.min(maxDepth, parseInt(v.slice(2), 10) || 255); continue; }
-      if (v.startsWith('<')) { maxDepth = Math.min(maxDepth, Math.max(0, (parseInt(v.slice(1), 10) || 0) - 1)); continue; }
-      const exact = parseInt(v, 10);
-      if (Number.isFinite(exact)) { minDepth = exact; maxDepth = exact; continue; }
-    }
-    freeTerms.push(tok);
-  }
-  return { freeQuery: freeTerms.join(' '), qReq, qForbid, minDepth, maxDepth, qScope, qLiveOnly };
-}
-
+let lastColHdrSig = '';
 function updateColumnHeaders() {
   if (!tblHdrEl) return;
-  const spec =
-    colPreset === 'live' && hasProfiledColabData()
-      ? PRESET_HEADERS.liveProfiled
-      : PRESET_HEADERS[colPreset] || PRESET_HEADERS.core;
+  const profiled = colPreset === 'live' && hasProfiledColabData();
+  const sig = `${colPreset}|${sortMode}|${sortDir}|${profiled ? 1 : 0}`;
+  if (sig === lastColHdrSig) return;
+  lastColHdrSig = sig;
+  const spec = profiled ? PRESET_HEADERS.liveProfiled : PRESET_HEADERS[colPreset] || PRESET_HEADERS.core;
   const spans = tblHdrEl.querySelectorAll('span');
   const isWide = colPreset === 'wide';
   // In 9-col presets, spans 0..7 map to spec[0..7], spans 8..13 are .c-w (hidden by CSS), span 14 maps to DESCRIPTION (spec[8]).
@@ -1132,6 +1038,10 @@ function syncFilterUi() {
     moreFiltersBtn.textContent = extraCount ? `+FILTERS (${extraCount})` : '+FILTERS';
     moreFiltersBtn.classList.toggle('has-active', extraCount > 0);
   }
+  el('hud-cell-pure')?.classList.toggle('is-active-filter', (reqFlags & FLAG_TRANS_PURE) !== 0);
+  el('hud-cell-sorry')?.classList.toggle('is-active-filter', (reqFlags & FLAG_SORRY) !== 0);
+  el('hud-cell-axioms')?.classList.toggle('is-active-filter', (reqFlags & FLAG_AXIOM) !== 0);
+  el('hud-cell-pillars')?.classList.toggle('is-active-filter', (reqFlags & FLAG_PILLAR) !== 0);
 }
 
 function computeEffectiveColPreset() {
@@ -1256,31 +1166,28 @@ function applyAuditPreset(name) {
 
 function runSearch(resetScroll = true) {
   if (!wasmInstance) return 0;
-  const parsed = parseSearchQuery(qInput.value);
-  const effReq = reqFlags | parsed.qReq;
-  const effForbid = forbidFlags | parsed.qForbid;
-  const effScope = parsed.qScope >= 0 ? parsed.qScope : scopeFilter;
-  const effLiveOnly = liveOnlyFilter || parsed.qLiveOnly;
-
-  const { written } = encoder.encodeInto(parsed.freeQuery, queryView);
+  const { written } = encoder.encodeInto(qInput.value, queryView);
   const t0 = performance.now();
   const wasmSort = sortMode >= 12 ? 0 : sortMode;
   let hits;
-  if (wasmInstance.exports.search_v3) {
-    hits = wasmInstance.exports.search_v3(
+  let parsedLiveOnly = false;
+  if (wasmInstance.exports.parse_and_search_v4) {
+    hits = wasmInstance.exports.parse_and_search_v4(
       written,
       areaFilter,
-      effReq,
-      effForbid,
-      parsed.minDepth,
-      parsed.maxDepth,
-      effScope,
+      reqFlags,
+      forbidFlags,
+      scopeFilter,
       wasmSort,
       sortDir
     );
+    parsedLiveOnly = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 508, 1)[0] !== 0;
+  } else if (wasmInstance.exports.search_v3) {
+    hits = wasmInstance.exports.search_v3(written, areaFilter, reqFlags, forbidFlags, 0, 255, scopeFilter, wasmSort, sortDir);
   } else {
-    hits = wasmInstance.exports.search(written, areaFilter, effReq & 0x0f, wasmSort);
+    hits = wasmInstance.exports.search(written, areaFilter, reqFlags & 0x0f, wasmSort);
   }
+  const effLiveOnly = liveOnlyFilter || parsedLiveOnly;
 
   let outCount = 0;
   const hasCellSet = Boolean(customModuleSet && customModuleSet.paths.size > 0);
@@ -1328,7 +1235,10 @@ function runSearch(resetScroll = true) {
   const dtUs = (performance.now() - t0) * 1000;
 
   if (resetScroll) {
-    viewportEl.scrollTop = 0;
+    if (lastKnownScrollTop !== 0) {
+      viewportEl.scrollTop = 0;
+      lastKnownScrollTop = 0;
+    }
     activeCursor = 0;
   } else if (activeCursor >= activeCount) {
     activeCursor = Math.max(0, activeCount - 1);
@@ -1337,7 +1247,7 @@ function runSearch(resetScroll = true) {
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
   recordEngineLatencySample(dtUs);
   updateColumnHeaders();
-  renderPool(true);
+  renderPool(false, resetScroll ? 0 : -1);
   return dtUs;
 }
 
@@ -1445,7 +1355,12 @@ function recordEngineLatencySample(dtUs) {
   const v = Math.max(10, Math.min(2000, Math.round(dtUs || 40)));
   searchLatencyHist.push(v);
   if (searchLatencyHist.length > 24) searchLatencyHist.shift();
-  renderEngineHudViz();
+  if (hudEl?.classList.contains('is-collapsed') || engineVizScheduled) return;
+  engineVizScheduled = true;
+  requestAnimationFrame(() => {
+    engineVizScheduled = false;
+    renderEngineHudViz();
+  });
 }
 
 function renderEngineHudViz() {
@@ -1477,7 +1392,7 @@ function renderEngineHudViz() {
     svg.appendChild(svgEl('circle', { cx: last[0], cy: last[1], r: 2, class: 'hsvg-dot-live' }));
   }
   const bootTxt = coldBootMsLast > 0 ? `boot ${coldBootMsLast.toFixed(0)}ms` : '1-RTT boot';
-  mountHudViz('hud-viz-engine', svg, `${bootTxt} · 8 wasm cores`);
+  mountHudViz('hud-viz-engine', svg, `${bootTxt} · 9 wasm cores`);
 }
 
 function renderHudMicroViz(allRows) {
@@ -2168,10 +2083,41 @@ function syncNavState() {
 
   liveToggleBtn.classList.toggle('active', liveOpen);
   liveToggleBtn.setAttribute('aria-pressed', liveOpen ? 'true' : 'false');
-  liveToggleBtn.setAttribute('aria-selected', liveOpen ? 'true' : 'false');
   if (rvLiveToggleBtn) rvLiveToggleBtn.classList.toggle('active', liveOpen);
 
   verifyToggleBtn.setAttribute('aria-pressed', kernelOpen ? 'true' : 'false');
+  const wsEl = el('workspace');
+  if (wsEl) {
+    const anyDrawer = liveOpen || kernelOpen || Boolean(modDossierEl && !modDossierEl.hidden);
+    wsEl.dataset.drawerOpen = anyDrawer ? 'true' : 'false';
+    frameManager?.refreshAll();
+  }
+}
+
+let frameManager = null, frameP = null, paletteCtl = null, paletteP = null;
+function ensureFramesLoaded(vk = null) {
+  if (frameManager) { if (vk) frameManager.enhanceView(vk); return Promise.resolve(frameManager); }
+  frameP ||= import(assetUrl('/frames.js')).then((m) => (frameManager = m.createFrameManager({
+    getCurrentMode: () => currentMode,
+    onFrameStateChange: (v, st) => {
+      if (v === 'soc') socController?.setPaused(Boolean(st['soc-wave'] && currentMode !== 'soc'));
+      if (v === 'control') controlController?.setPaused(Boolean(st['ctrl-phase'] && st['ctrl-osc']));
+    },
+  }))).catch(() => null);
+  return frameP.then((f) => { if (f && vk) f.enhanceView(vk); return f; });
+}
+function openCommandPalette() {
+  if (paletteCtl) { paletteCtl.toggle(); return; }
+  paletteP ||= import(assetUrl('/palette.js')).then((m) => (paletteCtl = m.createCommandPalette({
+    switchView, toggleLive, toggleVerify: () => ensureKernelDrawer(),
+    toggleStack: () => el('stack-toggle')?.click(), toggleAgents: () => el('agents-toggle')?.click(), toggleProv: () => el('prov-toggle')?.click(),
+    focusFrame: () => ensureFramesLoaded(currentMode).then((f) => f?.focusActiveFrame()),
+    toggleRightCol: () => ensureFramesLoaded(currentMode).then((f) => f?.toggleRightColumn(currentMode)),
+    toggleHud: () => el(hudEl.classList.contains('is-collapsed') ? 'hud-expand' : 'hud-toggle')?.click(),
+    resetFrames: () => ensureFramesLoaded(currentMode).then((f) => f?.resetActiveView()),
+    applyAudit: (v) => { switchView('index'); applyAuditPreset(v); },
+  }))).catch(() => null);
+  paletteP.then((p) => p?.toggle());
 }
 
 function toggleLive(forceState, forceMode = null) {
@@ -2415,6 +2361,7 @@ async function ensureLabMounted() {
         }, 120);
       },
     });
+    ensureFramesLoaded('lab');
   } catch (err) {
     labViewEl.textContent = `LAB ERR: ${err.message || err}`;
   } finally {
@@ -2484,6 +2431,7 @@ function switchView(mode) {
   }
   syncLiveConnections();
   syncNavState();
+  if (isRiscv || isSoc || isTel || isJournal || isControl) ensureFramesLoaded(mode);
   window.dispatchEvent(new CustomEvent('ppl:view-change', { detail: { view: mode } }));
 }
 
@@ -2497,7 +2445,8 @@ function openTabView(targetMode, toggleToIndex = true) {
 }
 
 function wireEvents() {
-  viewportEl.addEventListener('scroll', scheduleRender, { passive: true });
+  let syncAutoHud;
+  viewportEl.addEventListener('scroll', () => { lastKnownScrollTop = viewportEl.scrollTop; scheduleRender(); }, { passive: true });
   if (typeof ResizeObserver !== 'undefined' && indexPaneEl) {
     let lastPaneW = 0;
     const idxRo = new ResizeObserver((entries) => {
@@ -2514,6 +2463,7 @@ function wireEvents() {
     lastSpacerCount = -1;
     syncNavState();
     syncResponsiveIndexPreset(false);
+    syncAutoHud?.();
     if (currentMode !== 'telemetry') renderPool(false);
   }, { passive: true });
 
@@ -2654,25 +2604,24 @@ function wireEvents() {
     });
   }
 
-  const setShortcutsOpen = (open) => {
-    if (!shortcutsPop) return;
-    shortcutsPop.hidden = !open;
-    shortcutsBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
-  };
-  const setStackOpen = (open) => {
-    if (!stackPop) return;
-    stackPop.hidden = !open;
-    stackToggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
-  };
-  const setAgentsOpen = (open) => {
-    if (!agentsPop) return;
-    agentsPop.hidden = !open;
-    agentsToggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
-      ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop());
-    }
-  };
+  const provPop = el('prov-pop'), provToggleBtn = el('prov-toggle');
+  const setPop = (p, b, o) => { if (p) { p.hidden = !o; b?.setAttribute('aria-expanded', o ? 'true' : 'false'); } };
+  const setProvOpen = (o) => setPop(provPop, provToggleBtn, o);
+  const setShortcutsOpen = (o) => setPop(shortcutsPop, shortcutsBtn, o);
+  const setStackOpen = (o) => setPop(stackPop, stackToggleBtn, o);
+  const setAgentsOpen = (o) => { setPop(agentsPop, agentsToggleBtn, o); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
   setAgentsOpenRef = setAgentsOpen;
+  if (provToggleBtn && provPop) {
+    provToggleBtn.addEventListener('click', (e) => { e.stopPropagation(); setShortcutsOpen(false); setStackOpen(false); setAgentsOpen(false); setProvOpen(provPop.hidden); });
+    el('prov-close')?.addEventListener('click', () => setProvOpen(false));
+    el('prov-open-stack')?.addEventListener('click', () => { setProvOpen(false); setStackOpen(true); });
+    el('prov-open-mcp')?.addEventListener('click', () => { setProvOpen(false); setAgentsOpen(true); });
+    document.addEventListener('click', (e) => { if (!provPop.hidden && !e.target.closest('#prov-pop,#prov-toggle')) setProvOpen(false); });
+  }
+  el('mobile-filters-toggle')?.addEventListener('click', (e) => {
+    const o = controlsEl.classList.toggle('is-mobile-filters-open');
+    e.currentTarget.setAttribute('aria-expanded', o ? 'true' : 'false');
+  });
   if (shortcutsBtn && shortcutsPop) {
     shortcutsBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -2853,59 +2802,41 @@ function wireEvents() {
     } catch (_) {}
   });
 
-  // Collapsible Index HUD strip + interactive click filters
-  const setHudCollapsed = (collapsed) => {
+  // Collapsible Index HUD strip + <=1440px compact laptop default + interactive click filters
+  const setHudCollapsed = (collapsed, persist = true) => {
     hudEl.classList.toggle('is-collapsed', collapsed);
     if (hudCompactEl) hudCompactEl.hidden = !collapsed;
     if (hudToggleBtn) hudToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-    try { localStorage.setItem('ppl_hud_collapsed', collapsed ? '1' : '0'); } catch (_) {}
+    if (!collapsed) renderEngineHudViz();
+    if (persist) {
+      try { localStorage.setItem('ppl_hud_collapsed', collapsed ? '1' : '0'); } catch (_) {}
+    }
   };
-  try {
-    if (localStorage.getItem('ppl_hud_collapsed') === '1') setHudCollapsed(true);
-  } catch (_) {}
+  syncAutoHud = () => {
+    try {
+      const s = localStorage.getItem('ppl_hud_collapsed');
+      setHudCollapsed(s === '1' || (s === null && window.innerWidth <= 1440), false);
+    } catch (_) {}
+  };
+  syncAutoHud();
   if (hudToggleBtn) hudToggleBtn.addEventListener('click', () => setHudCollapsed(true));
   if (hudExpandBtn) hudExpandBtn.addEventListener('click', () => setHudCollapsed(false));
 
-  const hudModsBtn = el('hud-cell-mods');
-  const hudPureBtn = el('hud-cell-pure');
-  const hudSorryBtn = el('hud-cell-sorry');
-  const hudAxiomsBtn = el('hud-cell-axioms');
-  const hudPillarsBtn = el('hud-cell-pillars');
-  if (hudModsBtn) {
-    hudModsBtn.addEventListener('click', () => {
-      reqFlags = 0; forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false; areaFilter = -1;
-      areaSelect.value = '-1'; qInput.value = '';
-      setCustomModuleFilter(null);
-      syncFilterUi(); syncLiveConnections(); runSearch(true);
-    });
-  }
-  if (hudPureBtn) {
-    hudPureBtn.addEventListener('click', () => {
-      reqFlags = reqFlags === FLAG_TRANS_PURE ? 0 : FLAG_TRANS_PURE;
-      forbidFlags = 0; liveOnlyFilter = false;
-      syncFilterUi(); syncLiveConnections(); runSearch(true);
-    });
-  }
-  if (hudSorryBtn) {
-    hudSorryBtn.addEventListener('click', () => applyAuditPreset('top-sorry'));
-  }
-  if (hudAxiomsBtn) {
-    hudAxiomsBtn.addEventListener('click', () => {
-      reqFlags = reqFlags === FLAG_AXIOM ? 0 : FLAG_AXIOM;
-      forbidFlags = 0; liveOnlyFilter = false;
-      syncFilterUi(); syncLiveConnections(); runSearch(true);
-    });
-  }
-  if (hudPillarsBtn) {
-    hudPillarsBtn.addEventListener('click', () => applyAuditPreset('pillars'));
-  }
+  el('hud-cell-mods')?.addEventListener('click', () => { reqFlags = 0; forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false; areaFilter = -1; areaSelect.value = '-1'; qInput.value = ''; setCustomModuleFilter(null); syncFilterUi(); syncLiveConnections(); runSearch(true); });
+  const toggleHudFlag = (bit) => () => { reqFlags = reqFlags === bit ? 0 : bit; forbidFlags = 0; liveOnlyFilter = false; syncFilterUi(); syncLiveConnections(); runSearch(true); };
+  el('hud-cell-pure')?.addEventListener('click', toggleHudFlag(FLAG_TRANS_PURE));
+  el('hud-cell-sorry')?.addEventListener('click', () => applyAuditPreset('top-sorry'));
+  el('hud-cell-axioms')?.addEventListener('click', toggleHudFlag(FLAG_AXIOM));
+  el('hud-cell-pillars')?.addEventListener('click', () => applyAuditPreset('pillars'));
 
-  el('brand-home').addEventListener('click', (e) => {
-    e.preventDefault();
-    if (!livePaneEl.hidden) toggleLive(false);
-    if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
-    switchView('index');
-  });
+  if (el('brand-home') && !provToggleBtn) {
+    el('brand-home').addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!livePaneEl.hidden) toggleLive(false);
+      if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
+      switchView('index');
+    });
+  }
   tabIndexBtn.addEventListener('click', () => openTabView('index', false));
   tabGraphBtn.addEventListener('click', () => openTabView('graph', true));
   liveToggleBtn.addEventListener('click', () => {
@@ -2932,24 +2863,23 @@ function wireEvents() {
   graphResetBtn.addEventListener('click', () => graphController?.resetView());
 
   window.addEventListener('hashchange', () => {
-    if (location.hash === '#telemetry') switchView('telemetry');
-    else if (location.hash === '#graph') switchView('graph');
-    else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
-    else if (location.hash === '#soc') switchView('soc');
-    else if (location.hash === '#journal') switchView('journal');
-    else if (location.hash === '#control') switchView('control');
-  else if (location.hash === '#lab') switchView('lab');
-    else if (location.hash === '#verify') ensureKernelDrawer(true);
-    else if (location.hash === '#live') toggleLive(true, 'parallel');
-    else if (location.hash === '#live-physproof') toggleLive(true, 'main');
-    else if (location.hash === '#live-lean-os') toggleLive(true, 'lean-os');
-    else if (location.hash === '#live-soc') toggleLive(true, 'soc');
+    const h = location.hash;
+    const hViews = { '#telemetry': 'telemetry', '#graph': 'graph', '#os': 'riscv', '#riscv': 'riscv', '#soc': 'soc', '#journal': 'journal', '#control': 'control', '#lab': 'lab' };
+    const hLive = { '#live': 'parallel', '#live-physproof': 'main', '#live-lean-os': 'lean-os', '#live-soc': 'soc' };
+    if (hViews[h]) switchView(hViews[h]);
+    else if (h === '#verify') ensureKernelDrawer(true);
+    else if (hLive[h]) toggleLive(true, hLive[h]);
     else switchView('index');
   });
 
   window.addEventListener('keydown', (e) => {
     const activeTag = document.activeElement?.tagName;
     const inInput = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openCommandPalette();
+      return;
+    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
       e.preventDefault();
       if (currentMode === 'graph' && graphController?.focusSearch) {
@@ -2971,80 +2901,60 @@ function wireEvents() {
       qInput.focus();
       return;
     }
+    if (!inInput && e.shiftKey && e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      ensureFramesLoaded(currentMode).then((fm) => fm?.focusActiveFrame());
+      return;
+    }
+    if (!inInput && !e.shiftKey && e.key === ']') {
+      e.preventDefault();
+      ensureFramesLoaded(currentMode).then((fm) => fm?.toggleRightColumn(currentMode));
+      return;
+    }
+    if (!inInput && e.shiftKey && e.key.toLowerCase() === 'h' && currentMode === 'index') {
+      e.preventDefault();
+      setHudCollapsed(!hudEl.classList.contains('is-collapsed'));
+      return;
+    }
     if (currentMode === 'graph' && !inInput) {
       if (e.key === ' ') {
         e.preventDefault();
         graphController?.togglePlay();
         return;
       }
-      if (e.key.toLowerCase() === 'f') {
+      if (!e.shiftKey && e.key.toLowerCase() === 'f') {
         e.preventDefault();
         el('graph-follow')?.click();
         return;
       }
     }
     if (e.key === 'Escape') {
-      if (agentsPop && !agentsPop.hidden) {
-        setAgentsOpen(false);
-      } else if (stackPop && !stackPop.hidden) {
-        setStackOpen(false);
-      } else if (shortcutsPop && !shortcutsPop.hidden) {
-        setShortcutsOpen(false);
-      } else if (moreFiltersPop && !moreFiltersPop.hidden) {
-        moreFiltersPop.hidden = true;
-        moreFiltersBtn?.setAttribute('aria-expanded', 'false');
-      } else if (document.activeElement === qInput && qInput.value) {
-        qInput.value = '';
-        runSearch(true);
-      } else if (inInput) {
-        document.activeElement?.blur?.();
-        if (currentMode === 'index') viewportEl.focus();
-      } else if (modDossierEl && !modDossierEl.hidden) {
-        closeModuleDossier();
-      } else if (!kernelDrawerEl.hidden) {
-        ensureKernelDrawer(false);
-      } else if (currentMode !== 'index') {
-        switchView('index');
-      } else if (!livePaneEl.hidden) {
-        toggleLive(false);
-      }
+      if (paletteCtl?.isOpen()) paletteCtl.close();
+      else if (frameManager?.isMenuOpen()) frameManager.closeMenu();
+      else if (provPop && !provPop.hidden) setProvOpen(false);
+      else if (agentsPop && !agentsPop.hidden) setAgentsOpen(false);
+      else if (stackPop && !stackPop.hidden) setStackOpen(false);
+      else if (shortcutsPop && !shortcutsPop.hidden) setShortcutsOpen(false);
+      else if (moreFiltersPop && !moreFiltersPop.hidden) { moreFiltersPop.hidden = true; moreFiltersBtn?.setAttribute('aria-expanded', 'false'); }
+      else if (frameManager?.isMaximized()) frameManager.exitMaximize();
+      else if (document.activeElement === qInput && qInput.value) { qInput.value = ''; runSearch(true); }
+      else if (inInput) { document.activeElement?.blur?.(); if (currentMode === 'index') viewportEl.focus(); }
+      else if (modDossierEl && !modDossierEl.hidden) closeModuleDossier();
+      else if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
+      else if (!livePaneEl.hidden) toggleLive(false);
+      else if (currentMode !== 'index') switchView('index');
       return;
     }
-    if (!inInput && e.key === '?') { e.preventDefault(); setStackOpen(false); setAgentsOpen(false); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
-    if (!inInput && e.key === '0') { e.preventDefault(); setShortcutsOpen(false); setAgentsOpen(false); setStackOpen(stackPop ? stackPop.hidden : false); return; }
-    if (!inInput && e.key.toLowerCase() === 'a') { e.preventDefault(); setShortcutsOpen(false); setStackOpen(false); setAgentsOpen(agentsPop ? agentsPop.hidden : false); return; }
-    if (!inInput && e.key === '1') { e.preventDefault(); switchView('index'); return; }
-    if (!inInput && (e.key === '2' || e.key.toLowerCase() === 'g')) { e.preventDefault(); switchView(currentMode === 'graph' ? 'index' : 'graph'); return; }
-    if (!inInput && (e.key === '3' || e.key.toLowerCase() === 'l')) { e.preventDefault(); toggleLive(); return; }
-    if (!inInput && (e.key === '4' || e.key.toLowerCase() === 't')) {
-      e.preventDefault();
-      switchView(currentMode === 'telemetry' ? 'index' : 'telemetry');
-      return;
-    }
-    if (!inInput && (e.key === '5' || e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'o')) {
-      e.preventDefault();
-      switchView(currentMode === 'riscv' ? 'index' : 'riscv');
-      return;
-    }
-    if (!inInput && (e.key === '6' || e.key.toLowerCase() === 's')) {
-      e.preventDefault();
-      switchView(currentMode === 'soc' ? 'index' : 'soc');
-      return;
-    }
-    if (!inInput && (e.key === '7' || e.key.toLowerCase() === 'j')) {
-      e.preventDefault();
-      switchView(currentMode === 'journal' ? 'index' : 'journal');
-      return;
-    }
-    if (!inInput && (e.key === '8' || e.key.toLowerCase() === 'c')) {
-      e.preventDefault();
-      switchView(currentMode === 'control' ? 'index' : 'control');
-      return;
-    }
-    if (!inInput && (e.key === '9' || e.key.toLowerCase() === 'e')) {
-      e.preventDefault();
-      switchView(currentMode === 'lab' ? 'index' : 'lab');
-      return;
+    if (!inInput) {
+      const k = e.key.toLowerCase();
+      if (e.key === '?') { e.preventDefault(); setProvOpen(false); setStackOpen(false); setAgentsOpen(false); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
+      if (e.key === '0') { e.preventDefault(); setProvOpen(false); setShortcutsOpen(false); setAgentsOpen(false); setStackOpen(stackPop ? stackPop.hidden : false); return; }
+      if (k === 'a') { e.preventDefault(); setProvOpen(false); setShortcutsOpen(false); setStackOpen(false); setAgentsOpen(agentsPop ? agentsPop.hidden : false); return; }
+      if (e.key === '1') { e.preventDefault(); switchView('index'); return; }
+      if (e.key === '8' || k === 'l') { e.preventDefault(); toggleLive(); return; }
+      const vMap = { '2': 'graph', g: 'graph', '3': 'journal', j: 'journal', '4': 'riscv', o: 'riscv', r: 'riscv', '5': 'soc', s: 'soc', '6': 'control', c: 'control', '7': 'lab', e: 'lab', '9': 'telemetry', t: 'telemetry' };
+      const target = vMap[e.key] || vMap[k];
+      if (target) { e.preventDefault(); switchView(currentMode === target ? 'index' : target); return; }
     }
     if (!inInput && e.key.toLowerCase() === 'v') { e.preventDefault(); ensureKernelDrawer(); return; }
     if (currentMode !== 'index') return;

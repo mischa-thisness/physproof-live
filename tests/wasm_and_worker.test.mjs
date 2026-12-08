@@ -2548,7 +2548,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 4. HTML, app.js, and app.css wiring (#journal tab, clickable #head-sha, #stack-pop shortcut, #telemetry deduplicated!)
   assert.ok(htmlSrc.includes('id="tab-journal"') && htmlSrc.includes('id="journal-view"'), 'index.html must expose #tab-journal and #journal-view');
   assert.ok(
-    htmlSrc.includes('<button id="head-sha" class="pill pill-muted pill-link hide-watch" type="button" title="HEAD commit — open latest Milestone Card in #journal">…</button>'),
+    htmlSrc.includes('<button id="head-sha" class="pill pill-muted pill-link hide-watch" data-ctrl="readout" type="button" title="HEAD commit — open latest Milestone Card in #journal">…</button>'),
     'index.html #head-sha must be a clickable button matching Worker SSR replacement'
   );
   assert.ok(!htmlSrc.includes('id="tel-epistemic-history"') && htmlSrc.includes('id="stack-threads-jump"'), 'index.html must keep Longitudinal Health Curves exclusively in #journal (no #telemetry duplicate) and retain stack-pop threads shortcut');
@@ -3130,7 +3130,7 @@ test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h c
 
   // 3. Worker invariants: post-routing status<400 agent capture, per-sid burst limit, /soc.wasm 24h cache, single-pass SSR, ASSET_REV 0.15.0
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
-  assert.ok(/ASSET_REV = '0\.15\.\d+'/.test(workerSrc) && workerSrc.includes('SSR_TOKEN_RE'));
+  assert.ok(/ASSET_REV = '0\.(?:1[5-9]|[2-9]\d)\.\d+'/.test(workerSrc) && workerSrc.includes('SSR_TOKEN_RE'));
   assert.ok(workerSrc.includes('EDGE_AGENT_BURST_MAX') && workerSrc.includes('isAllowedEdgeAgentPath'));
   assert.ok(workerSrc.includes('max-age=86400, stale-while-revalidate=604800'));
 
@@ -3345,7 +3345,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   const readmeSrc = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
 
-  assert.ok(/ASSET_REV = '0\.15\.[1-9]\d*'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v3\d'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '0\.(?:15\.[1-9]\d*|1[6-9]\.\d+|[2-9]\d\.\d+)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v3\d'/.test(workerSrc));
   assert.ok(workerSrc.includes("pathname === '/llms-full.txt'") && workerSrc.includes("format === 'sse'"));
   assert.ok(workerSrc.includes("Last-Event-ID") && workerSrc.includes("text/event-stream; charset=utf-8"));
   assert.ok(workerSrc.includes("X-MCP-Action") && workerSrc.includes("`/mcp/${safeMcpToken}`"));
@@ -3615,5 +3615,269 @@ print(json.dumps(res1['summary']))
     assert.ok(sum.folder_area_nmi_mean >= 0 && sum.folder_area_nmi_mean <= 1);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across all 16 tokens, 716/716 tips.wasm DOM parity & budget guards', async () => {
+  const { SSR_HYDRATE_IDS, SSR_TOKEN_RE, ssrInjectHeaderMetrics } = await import('../src/ssr_hydrate.ts');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
+
+  // 1. All 16 SSR tokens hydrate cleanly in real public/index.html (zero fallback to '—' / '…' / placeholder)
+  assert.equal(SSR_HYDRATE_IDS.length, 16);
+  const sampleMeta = {
+    head_sha: '67d9636bd9abcdef1234',
+    toolchain: 'leanprover/lean4:v4.36.0-rc2',
+    mathlib_rev: '9d581df123456',
+    stats: {
+      project_modules: 1376,
+      total_modules: 1429,
+      pure_pct: 96.1,
+      trans_pure_pct: 65.2,
+      trans_pure_modules: 897,
+      tainted_modules: 479,
+      total_sorrys: 60,
+      total_custom_axioms: 92,
+      guarded_modules: 1077,
+      native_decide_modules: 5,
+      pillar_modules: 37,
+      scope_headlines: 37,
+      areas: 20,
+      max_depth: 64,
+      max_blast: 213,
+      total_loc: 821641,
+      total_decls: 42600,
+      total_theorems: 31600,
+      vendored_modules: 53,
+    },
+  };
+  const hydrated = ssrInjectHeaderMetrics(htmlSrc, sampleMeta, 'SEA', 'HTTP/3', '0.16.0', '<script id="ppl-boot">{}</script>');
+  assert.ok(hydrated.includes('href="/app.css?v=0.16.0"') && hydrated.includes('src="/app.js?v=0.16.0"'));
+  assert.ok(hydrated.includes('<script id="ppl-boot">{}</script>'));
+  const expectedById = {
+    'head-sha': '67d9636bd9',
+    toolchain: 'lean v4.36.0-rc2',
+    'mathlib-pin': 'mathlib 9d581df',
+    'edge-pill': 'SEA · HTTP/3',
+    'stat-modules': '1,376',
+    'stat-pure': '96.1% / 65.2%⊤',
+    'stat-pure-sub': '897/1,376 trans. pure',
+    'stat-sorry': '60',
+    'stat-sorry-sub': '479 tainted · max ↓213',
+    'stat-axioms': '92',
+    'stat-axioms-sub': '1,077 guarded · 5 !ND',
+    'stat-loc': '821,641',
+    'stat-decls': '31.6kt / 42.6k',
+    'stat-vendored': '53',
+    'stat-pillars': '37 PP · L64',
+    'stat-pillars-sub': '37 scoped · 20 areas',
+  };
+  for (const id of SSR_HYDRATE_IDS) {
+    const m = hydrated.match(new RegExp(`id="${id}"[^>]*>([^<]*)<`));
+    assert.ok(m, `Hydrated HTML missing #${id}`);
+    assert.equal(m[1], expectedById[id], `SSR mismatch on #${id}: got ${JSON.stringify(m[1])}`);
+  }
+
+  // 2. Class-mutation & popover-relocation immunity (additive data-ctrl / removed hide-md never breaks SSR)
+  const mutatedHtml = htmlSrc
+    .replace('id="head-sha"', 'id="head-sha" data-ctrl="readout"')
+    .replace(/id="toolchain" class="[^"]*"/, 'id="toolchain" class="pill prov-val" data-ctrl="readout"')
+    .replace(/id="mathlib-pin" class="[^"]*"/, 'id="mathlib-pin" class="pill prov-val" data-ctrl="readout"')
+    .replace(/id="edge-pill" class="[^"]*"/, 'id="edge-pill" class="pill prov-val" data-ctrl="readout"');
+  const hydratedMut = ssrInjectHeaderMetrics(mutatedHtml, sampleMeta, 'SEA', 'HTTP/3', '0.16.0');
+  for (const id of ['head-sha', 'toolchain', 'mathlib-pin', 'edge-pill']) {
+    const m = hydratedMut.match(new RegExp(`id="${id}"[^>]*>([^<]*)<`));
+    assert.ok(m && m[1] === expectedById[id], `SSR_TOKEN_RE broke after additive class/attr refactor on #${id}`);
+  }
+  assert.ok(SSR_TOKEN_RE instanceof RegExp);
+
+  // 3. Exhaustive 716/716 tips.wasm DOM-resolution parity & hard size guards
+  assert.ok(tipsBytes.length <= 160_000, `tips.wasm ${tipsBytes.length} B exceeds 160 KB cap`);
+  assert.ok(appSrc.length <= 135_000, `public/app.js ${appSrc.length} B exceeds 135 KB hard cap`);
+  const { instance } = await WebAssembly.instantiate(tipsBytes);
+  const te = instance.exports;
+  const tMem = new Uint8Array(te.memory.buffer);
+  const tIn = new Uint8Array(te.memory.buffer, te.in_ptr(), te.in_cap());
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const entryCount = te.entry_count();
+  assert.ok(entryCount >= 716, `Expected >=716 tips.wasm entries, got ${entryCount}`);
+  for (let i = 0; i < entryCount; i++) {
+    assert.equal(te.select_entry(i), 1, `tips.wasm select_entry(${i}) failed`);
+  }
+  const resolve = (kind, key, flags = 0) => {
+    const n = enc.encodeInto(String(key).trim(), tIn).written;
+    if (!te.resolve(kind, n, flags)) return null;
+    return dec.decode(tMem.subarray(te.res_title_ptr(), te.res_title_ptr() + te.res_title_len()));
+  };
+
+  // Every static .tel-sec-hdr first <span> child in public/index.html must resolve in KIND_SEC_HDR (23)
+  // (guarding tooltips.js:208 el.querySelector('span')?.textContent against frame-header markup changes)
+  const secHdrRe = /<div\b[^>]*class="[^"]*\btel-sec-hdr\b[^"]*"[^>]*>([\s\S]*?)<\/div>/g;
+  let secHdrCount = 0;
+  let secHdrMatched = 0;
+  for (const m of htmlSrc.matchAll(secHdrRe)) {
+    secHdrCount++;
+    const spanM = m[1].match(/<span\b[^>]*>([\s\S]*?)<\/span>/);
+    const rawTxt = (spanM ? spanM[1] : m[1]).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+    if (rawTxt && resolve(23, rawTxt)) secHdrMatched++;
+  }
+  assert.ok(secHdrCount >= 20, `Expected >=20 static .tel-sec-hdr headers in index.html, found ${secHdrCount}`);
+  assert.equal(secHdrMatched, secHdrCount, `Every static .tel-sec-hdr first <span> must resolve in tips.wasm KIND_SEC_HDR (${secHdrMatched}/${secHdrCount})`);
+
+  // All canonical static header/HUD/nav IDs must still exist in public/index.html and resolve in KIND_ID (1)
+  for (const id of [
+    'head-sha', 'toolchain', 'mathlib-pin', 'edge-pill', 'copy-build',
+    'stack-toggle', 'agents-toggle', 'verify-toggle',
+    'tab-index', 'tab-graph', 'tab-journal', 'tab-riscv', 'tab-soc', 'tab-control', 'tab-lab', 'live-toggle', 'tab-telemetry',
+    'hud-cell-mods', 'hud-cell-pure', 'hud-cell-sorry', 'hud-cell-axioms', 'hud-cell-decls', 'hud-cell-pillars', 'hud-cell-engine',
+  ]) {
+    assert.ok(htmlSrc.includes(`id="${id}"`), `Missing canonical DOM ID #${id} in public/index.html`);
+    assert.ok(resolve(1, id), `tips.wasm KIND_ID failed for #${id}`);
+  }
+
+  // Immutable tooltip hook classes in public/index.html must never be stripped
+  for (const cls of ['pill', 'badge', 'hud-cell', 'btn-verify', 'tel-sec-hdr', 'stack-row', 'ghud-row', 'soc-hud-cell']) {
+    assert.ok(new RegExp(`class="[^"]*\\b${cls}\\b`).test(htmlSrc), `Immutable tooltip hook class .${cls} missing from public/index.html`);
+  }
+
+  // 4. Phase 1-2 Contract-First Deep Obsidian OLED Refit & Modular Frames invariants
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const framesSrc = fs.readFileSync(path.join(ROOT, 'public', 'frames.js'), 'utf8');
+  const paletteSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
+  const gscBytes = fs.statSync(path.join(ROOT, 'public', 'fonts', 'google-sans-code-latin.woff2')).size;
+  assert.ok(gscBytes > 15_000 && gscBytes < 50_000, `Unexpected Google Sans Code WOFF2 size: ${gscBytes}`);
+  assert.ok(cssSrc.includes('@layer reset, tokens, base, layout, index, views, components, responsive, utilities;'));
+  assert.ok(cssSrc.includes('--s0: #000000;') && cssSrc.includes('--s1: #040608;') && cssSrc.includes('--neon-notch:'));
+  assert.ok(cssSrc.includes('.pp-frame[data-folded="true"]') && cssSrc.includes('border-left: 2px solid var(--neon-notch);'));
+  assert.ok(cssSrc.length <= 160_000, `Single-file app.css ${cssSrc.length} B exceeds 160 KB Council threshold`);
+  assert.ok(appSrc.length <= 132_000, `public/app.js ${appSrc.length} B exceeds 132 KB Council soft guardrail`);
+  assert.ok(appSrc.includes("import(assetUrl('/frames.js'))") && appSrc.includes("import(assetUrl('/palette.js'))"), 'frames.js and palette.js must stay strictly lazy-loaded');
+  assert.ok(framesSrc.includes('ppl_frames_v1') && framesSrc.includes('dataset.cols') && framesSrc.includes('dataset.colCollapsed'));
+  assert.ok(paletteSrc.includes('COMMAND PALETTE'));
+  assert.ok(htmlSrc.includes('id="prov-pop"') && htmlSrc.includes('id="prov-toggle"') && htmlSrc.includes('id="mobile-filters-toggle"'));
+  assert.equal((htmlSrc.match(/class="nav-grp"/g) || []).length, 3, 'Top bar must organize 9 views into 3 semantic .nav-grp groups');
+  assert.ok(!/\sstyle\s*=\s*["']/i.test(htmlSrc), 'public/index.html must contain zero inline styles under strict CSP');
+});
+
+test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm parse_and_search_v4, ui.wasm (frames/palette/lab), edge.wasm (scanner/SSR) & zero-reflow app.js', async () => {
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+
+  // 1. physproof.wasm parse_and_search_v4 (< 8 KB): parses is:*, -is:*, scope:*, depth:*, is:live natively in Rust
+  const pplBytes = fs.readFileSync(path.join(ROOT, 'public', 'physproof.wasm'));
+  assert.ok(pplBytes.length < 8192, `physproof.wasm ${pplBytes.length} B must stay < 8 KB`);
+  const pplMem = new WebAssembly.Memory({ initial: 32, maximum: 32 });
+  const { instance: pplInst } = await WebAssembly.instantiate(pplBytes, { env: { memory: pplMem } });
+  const binBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'physproof.bin'));
+  new Uint8Array(pplMem.buffer).set(binBuf, 0x03000);
+  const modCount = pplInst.exports.init();
+  assert.ok(modCount > 1000);
+  const runV4 = (q) => {
+    const qv = new Uint8Array(pplMem.buffer, 0x00100, 768);
+    const { written } = enc.encodeInto(q, qv);
+    const hits = pplInst.exports.parse_and_search_v4(written, -1, 0, 0, -1, 0, 0);
+    const liveOnly = new Uint32Array(pplMem.buffer, pplInst.exports.hud_viz_ptr() + 508, 1)[0];
+    return { hits, liveOnly };
+  };
+  const pureRes = runV4('is:pure -is:vendor depth:>=10');
+  const allRes = runV4('');
+  assert.ok(pureRes.hits > 0 && pureRes.hits < allRes.hits, `parse_and_search_v4 filtered hits=${pureRes.hits} / ${allRes.hits}`);
+  assert.equal(pureRes.liveOnly, 0);
+  assert.equal(runV4('is:live bell').liveOnly, 1, 'is:live must set live_only bit in hud_viz_ptr()[127]');
+
+  // 2. Lazy public/ui.wasm (< 8 KB): frames 6-tier layout + 4K 3-col + auto-reclaim + palette_search + lab math
+  const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
+  assert.ok(uiBytes.length < 8192, `public/ui.wasm ${uiBytes.length} B must stay < 8 KB`);
+  const { instance: uiInst } = await WebAssembly.instantiate(uiBytes);
+  const ue = uiInst.exports;
+  // View 1 (soc): 4K 2560px with no drawer -> want3Col=1, colCollapsed=0
+  const soc4k = ue.solve_frames_layout(1, 2560, 0, 0, 0, 0, -1);
+  assert.equal((soc4k >>> 8) & 1, 1, 'soc at 2560px must enable 3-column 4K Mission Control');
+  assert.equal((soc4k >>> 9) & 1, 0);
+  // View 1 (soc): 4K 2560px WITH drawer open -> steps down to 2 columns (want3Col=0)
+  const soc4kDrawer = ue.solve_frames_layout(1, 2560, 1, 0, 0, 0, -1);
+  assert.equal((soc4kDrawer >>> 8) & 1, 0, 'soc at 2560px with drawer open must step down to 2 columns');
+  // View 1 (soc): laptop 1400px with right column mask folded -> colCollapsed=1
+  const rightMask = ue.frame_right_col_mask(1, 1400);
+  const socReclaim = ue.solve_frames_layout(1, 1400, 0, rightMask, rightMask, 0, -1);
+  assert.equal((socReclaim >>> 9) & 1, 1, 'folding all secondary frames on 1400px must trigger auto column reclaim');
+  // Command palette scorer ranks exact prefix above subsequence
+  const palBlob = enc.encode('views 5 silicon\0views 1 index\0audit sorry\0');
+  const pbPtr = ue.bulk_ptr(palBlob.byteLength);
+  new Uint8Array(ue.memory.buffer, pbPtr, palBlob.byteLength).set(palBlob);
+  const { written: pql } = enc.encodeInto('audit', new Uint8Array(ue.memory.buffer, ue.query_ptr(), 256));
+  const pCnt = ue.palette_search(pql, palBlob.byteLength);
+  assert.equal(pCnt, 1);
+  assert.equal(new Uint16Array(ue.memory.buffer, ue.out_ptr(), 1)[0], 2);
+
+  // 3. Cloudflare Edge src/edge.wasm (< 16 KB): check_scanner_path + ssr_hydrate_html 100% parity with JS
+  const edgeBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
+  assert.ok(edgeBytes.length < 16384, `src/edge.wasm ${edgeBytes.length} B must stay < 16 KB`);
+  const { instance: eInst } = await WebAssembly.instantiate(edgeBytes);
+  const ee = eInst.exports;
+  const runScan = (p) => {
+    const b = enc.encode(p);
+    const ptr = ee.scratch_ptr(b.byteLength + 4);
+    new Uint8Array(ee.memory.buffer, ptr, b.byteLength).set(b);
+    return ee.check_scanner_path(b.byteLength) === 1;
+  };
+  assert.equal(runScan('/.env'), true);
+  assert.equal(runScan('/wp-admin/install.php'), true);
+  assert.equal(runScan('/physproof.bin'), false);
+
+  const { ssrInjectHeaderMetrics } = await import('../src/ssr_hydrate.ts');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const metaJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'meta.json'), 'utf8'));
+  const bootTag = '<script id="ppl-boot" type="application/json">{"ok":true}</script>';
+  const jsHydrated = ssrInjectHeaderMetrics(htmlSrc, metaJson, 'SEA', 'HTTP/3', '0.16.0', bootTag);
+
+  // Invoke edge.wasm ssr_hydrate_html directly with identical idValues and assert exact byte-for-byte parity!
+  const idVals = {
+    'head-sha': metaJson.head_sha.slice(0, 10),
+    toolchain: metaJson.toolchain.replace('leanprover/lean4:', 'lean '),
+    'mathlib-pin': `mathlib ${metaJson.mathlib_rev.slice(0, 7)}`,
+    'edge-pill': 'SEA · HTTP/3',
+  };
+  for (const m of jsHydrated.matchAll(/id="(stat-[a-z-]+)"[^>]*>([^<]*)</g)) idVals[m[1]] = m[2];
+  const hB = enc.encode(htmlSrc);
+  const rB = enc.encode('0.16.0');
+  const bB = enc.encode(bootTag);
+  const ents = Object.entries(idVals).map(([k, v]) => [enc.encode(k), enc.encode(v)]);
+  let mLen = 7 + rB.byteLength + bB.byteLength;
+  for (const [kb, vb] of ents) mLen += 3 + kb.byteLength + vb.byteLength;
+  const sp = ee.scratch_ptr(hB.byteLength + mLen + 16);
+  const em = new Uint8Array(ee.memory.buffer);
+  const edv = new DataView(ee.memory.buffer);
+  em.set(hB, sp);
+  let pos = sp + hB.byteLength;
+  edv.setUint16(pos, rB.byteLength, true);
+  edv.setUint32(pos + 2, bB.byteLength, true);
+  pos += 6;
+  em.set(rB, pos); pos += rB.byteLength;
+  em.set(bB, pos); pos += bB.byteLength;
+  em[pos++] = ents.length;
+  for (const [kb, vb] of ents) {
+    em[pos++] = kb.byteLength;
+    edv.setUint16(pos, vb.byteLength, true);
+    pos += 2;
+    em.set(kb, pos); pos += kb.byteLength;
+    em.set(vb, pos); pos += vb.byteLength;
+  }
+  const outLen = ee.ssr_hydrate_html(hB.byteLength, mLen);
+  const outStart = (sp + hB.byteLength + mLen + 15) & ~15;
+  const wasmHydrated = dec.decode(new Uint8Array(ee.memory.buffer, outStart, outLen));
+  assert.equal(wasmHydrated, jsHydrated, 'edge.wasm ssr_hydrate_html must match JS ssrInjectHeaderMetrics byte-for-byte');
+
+  // 4. Zero forced reflow & zero JS parseSearchQuery in cold-boot app.js; thin shims in frames/palette/lab
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  assert.ok(!appSrc.includes('function parseSearchQuery('), 'app.js must delegate query parsing to physproof.wasm parse_and_search_v4');
+  assert.ok(appSrc.includes('parse_and_search_v4'), 'app.js must call physproof.wasm parse_and_search_v4');
+  const rpBlock = appSrc.slice(appSrc.indexOf('function renderPool('), appSrc.indexOf('function scheduleRender('));
+  assert.ok(rpBlock.indexOf('viewportEl.scrollTop') < rpBlock.indexOf('spacerEl.style.height'), 'renderPool must read scrollTop BEFORE writing spacer height (zero forced reflow)');
+  for (const f of ['frames.js', 'palette.js', 'lab.js']) {
+    const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
+    assert.ok(src.includes('./ui_wasm.js'), `public/${f} must execute compute via bare-metal public/ui.wasm`);
   }
 });

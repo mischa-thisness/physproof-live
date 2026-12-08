@@ -1301,3 +1301,158 @@ pub unsafe extern "C" fn classify_actor(buf_ptr: u32, buf_len: u32) -> u64 {
         )
     }
 }
+
+/// Exported Step-0 vulnerability-scanner trap-path firewall running natively in Cloudflare Edge Wasm.
+/// Input: UTF-8 path bytes at `scratch_base()[0..len]`. Returns 1 if scanner probe path, else 0.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn check_scanner_path(len: u32) -> u32 {
+    let n = (len as usize).min(2048);
+    if n == 0 {
+        return 0;
+    }
+    unsafe {
+        let base = scratch_base() as *mut u8;
+        ascii_lowercase_inplace(base, n);
+        let slice = core::slice::from_raw_parts(base, n);
+        if is_scanner_probe_path(slice) { 1 } else { 0 }
+    }
+}
+
+/// Zero-RegExp single-pass Edge SSR HTML rewriter in pure #![no_std] Rust Wasm.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
+    let hlen = html_len as usize;
+    let mlen = meta_len as usize;
+    let base = scratch_base();
+    let out_start = (base + hlen + mlen + 15) & !15;
+    let meta_ptr = (base + hlen) as *const u8;
+    let boot_len = if mlen >= 6 { unsafe { rd_u32_le(meta_ptr, 2) as usize } } else { 0 };
+    let out_cap = hlen.saturating_add(boot_len).saturating_add(16384);
+    if !unsafe { ensure_bytes(out_start.saturating_add(out_cap)) } {
+        return 0;
+    }
+
+    unsafe {
+        let html = base as *const u8;
+        let mp = (base + hlen) as *const u8;
+        let out = out_start as *mut u8;
+
+        let rev_len = rd_u16_le(mp, 0) as usize;
+        let rev_ptr = mp.add(6);
+        let boot_ptr = rev_ptr.add(rev_len);
+        let ids_hdr = boot_ptr.add(boot_len);
+        let num_ids = *ids_hdr as usize;
+
+        let mut id_ptrs = [core::ptr::null::<u8>(); 24];
+        let mut id_lens = [0usize; 24];
+        let mut val_ptrs = [core::ptr::null::<u8>(); 24];
+        let mut val_lens = [0usize; 24];
+        let mut cur = ids_hdr.add(1);
+        let n_ids = num_ids.min(24);
+        let mut idx = 0usize;
+        while idx < n_ids {
+            let il = *cur as usize;
+            let vl = u16::from_le_bytes([*cur.add(1), *cur.add(2)]) as usize;
+            let ip = cur.add(3);
+            let vp = ip.add(il);
+            id_ptrs[idx] = ip;
+            id_lens[idx] = il;
+            val_ptrs[idx] = vp;
+            val_lens[idx] = vl;
+            cur = vp.add(vl);
+            idx += 1;
+        }
+
+        let mut i = 0usize;
+        let mut o = 0usize;
+
+        macro_rules! emit {
+            ($src:expr, $n:expr) => {{
+                let cnt = $n;
+                if cnt > 0 {
+                    core::ptr::copy_nonoverlapping($src, out.add(o), cnt);
+                    o += cnt;
+                }
+            }};
+        }
+
+        while i < hlen {
+            let b = *html.add(i);
+            if b == b'h' && i + 14 <= hlen {
+                let s = core::slice::from_raw_parts(html.add(i), (hlen - i).min(15));
+                if s.len() >= 15 && eq_bytes(&s[..15], b"href=\"/app.css\"") {
+                    emit!(b"href=\"/app.css?v=".as_ptr(), 17);
+                    emit!(rev_ptr, rev_len);
+                    *out.add(o) = b'"';
+                    o += 1;
+                    i += 15;
+                    continue;
+                }
+                if s.len() >= 14 && eq_bytes(&s[..14], b"href=\"/app.js\"") {
+                    emit!(b"href=\"/app.js?v=".as_ptr(), 16);
+                    emit!(rev_ptr, rev_len);
+                    *out.add(o) = b'"';
+                    o += 1;
+                    i += 14;
+                    continue;
+                }
+            } else if b == b's' && i + 13 <= hlen {
+                let s = core::slice::from_raw_parts(html.add(i), 13);
+                if eq_bytes(s, b"src=\"/app.js\"") {
+                    emit!(b"src=\"/app.js?v=".as_ptr(), 15);
+                    emit!(rev_ptr, rev_len);
+                    *out.add(o) = b'"';
+                    o += 1;
+                    i += 13;
+                    continue;
+                }
+            } else if b == b'<' && i + 15 <= hlen {
+                let s = core::slice::from_raw_parts(html.add(i), 15);
+                if eq_bytes(s, b"<!--PPL_BOOT-->") && boot_len > 0 {
+                    emit!(boot_ptr, boot_len);
+                    i += 15;
+                    continue;
+                }
+            } else if b == b'i' && i + 6 < hlen && *html.add(i + 1) == b'd' && *html.add(i + 2) == b'=' && *html.add(i + 3) == b'"' {
+                let id_start = i + 4;
+                let mut q_end = id_start;
+                while q_end < hlen && q_end - id_start < 32 && *html.add(q_end) != b'"' {
+                    q_end += 1;
+                }
+                if q_end < hlen && *html.add(q_end) == b'"' {
+                    let cand = core::slice::from_raw_parts(html.add(id_start), q_end - id_start);
+                    let mut matched = usize::MAX;
+                    let mut k = 0usize;
+                    while k < n_ids {
+                        let target = core::slice::from_raw_parts(id_ptrs[k], id_lens[k]);
+                        if eq_bytes(cand, target) {
+                            matched = k;
+                            break;
+                        }
+                        k += 1;
+                    }
+                    if matched != usize::MAX {
+                        let mut gt = q_end + 1;
+                        while gt < hlen && *html.add(gt) != b'>' { gt += 1; }
+                        if gt < hlen {
+                            let mut lt = gt + 1;
+                            while lt < hlen && *html.add(lt) != b'<' { lt += 1; }
+                            if lt < hlen {
+                                emit!(html.add(i), gt + 1 - i);
+                                emit!(val_ptrs[matched], val_lens[matched]);
+                                *out.add(o) = b'<';
+                                o += 1;
+                                i = lt + 1;
+                                continue;
+                            }
+                        }
+                    }
+                }
+            }
+            *out.add(o) = b;
+            o += 1;
+            i += 1;
+        }
+        o as u32
+    }
+}
