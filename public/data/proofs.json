@@ -164,6 +164,56 @@
       "raw_bytes": 843597
     },
     {
+      "key": "alpha_crown_beats_chord",
+      "tier": "PhysProof · 5B α-CROWN (<50ms)",
+      "module": "PhysProof.Targets.NeuralControl.KernelReplay.AlphaCrown",
+      "decl": "PhysProof.NeuralControl.KernelReplay.alpha_zero_slope_beats_symmetric_chord_lower",
+      "summary": "Zero-Mathlib asymmetric α-CROWN lower bound (α=0) strictly beats symmetric chord relaxation on crossing unit interval (0 axioms, 370 decls, ~43ms; real soundness in PP-0156).",
+      "url": "/proof-alpha_crown_beats_chord.ndjson.gz",
+      "gz_bytes": 92334,
+      "raw_bytes": 591880
+    },
+    {
+      "key": "alpha_crown_wide_secant_ctrl",
+      "tier": "PhysProof · 5B α-CROWN Ctrl",
+      "module": "PhysProof.Targets.NeuralControl.KernelReplay.AlphaCrown",
+      "decl": "PhysProof.NeuralControl.KernelReplay.alpha_wide_interval_upper_sound_regression",
+      "summary": "Zero-Mathlib asymmetric α-CROWN wide-interval y ∈ [-1, 10] upper-secant soundness regression guard locking sharp lamSlack = ceil(hi/qScale) (0 axioms, 362 decls, ~21ms).",
+      "url": "/proof-alpha_crown_wide_secant_ctrl.ndjson.gz",
+      "gz_bytes": 90908,
+      "raw_bytes": 582497
+    },
+    {
+      "key": "sdp_crown_4neuron_witness",
+      "tier": "PhysProof · 5B SDP-CROWN (<20ms)",
+      "module": "PhysProof.Targets.NeuralControl.SDPCrown.RatKernel",
+      "decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_4neuron_witness_ok",
+      "summary": "Zero-Mathlib SDP-CROWN (arXiv:2506.06665) 4-neuron rational dual witness replay by decide strictly beating chord & α-CROWN bounds (0 axioms, 241 decls, ~15ms; PP-0036/PP-0155).",
+      "url": "/proof-sdp_crown_4neuron_witness.ndjson.gz",
+      "gz_bytes": 48016,
+      "raw_bytes": 307868
+    },
+    {
+      "key": "sdp_crown_1lsb_tamper_rejected",
+      "tier": "PhysProof · 5B SDP Neg Control",
+      "module": "PhysProof.Targets.NeuralControl.SDPCrown.RatKernel",
+      "decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_1lsb_dual_tamper_rejected",
+      "summary": "Zero-Mathlib SDP-CROWN negative control: perturbing dual margin by +1/2048 (1 LSB) is rejected by checkRatBallWitness (0 axioms, 242 decls, ~14ms).",
+      "url": "/proof-sdp_crown_1lsb_tamper_rejected.ndjson.gz",
+      "gz_bytes": 48460,
+      "raw_bytes": 309798
+    },
+    {
+      "key": "piso_commbin_comm",
+      "tier": "PhysProof · Metatheory (PP-0161)",
+      "module": "PhysProof.Foundations.Metatheory.TheoremIsoHash",
+      "decl": "PhysProof.Metatheory.TheoremIsoHash.pisoHash_commBin_comm",
+      "summary": "Universally quantified canonical theorem-isomorphism hash commutativity for the 8-rule R normalizer (arXiv:2611.29603, PP-0161; 2,943 decls, standard axioms only, ~508ms).",
+      "url": "/proof-piso_commbin_comm.ndjson.gz",
+      "gz_bytes": 2058130,
+      "raw_bytes": 13583722
+    },
+    {
       "key": "leanos_stage3_sv39_opt",
       "tier": "PhysProof OS · Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",

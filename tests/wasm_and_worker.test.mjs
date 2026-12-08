@@ -2166,7 +2166,7 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   assert.ok(hasTip(22, 'ftr.leanos'), 'Missing tips.wasm KIND_ACTION entry for ftr.leanos');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
   assert.ok(
-    /(?:3[08]\+?|4\d\+?) curated/.test(llmsSrc) && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
+    /(?:3[08]\+?|4\d\+?|5\d\+?) curated/.test(llmsSrc) && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
     'llms.txt must reflect >=30 proofs, SoC v0.2.0, #os, and TRUST.md links'
   );
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
@@ -2980,7 +2980,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(Number(mdRes.headers.get('X-Markdown-Tokens')) > 100);
   const mdBody = await mdRes.text();
   assert.ok(mdBody.includes('# PhysProof Live — Real-Time Agent Briefing'));
-  assert.ok(/\b4[89] curated\b/.test(mdBody) && mdBody.includes('Claude-User (2)'));
+  assert.ok(/\b(?:4[89]|5\d) curated\b/.test(mdBody) && mdBody.includes('Claude-User (2)'));
 
   const jsonRes = await handleRootAgentNegotiation(
     'json',
@@ -2989,7 +2989,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   );
   assert.equal(jsonRes.status, 200);
   const jsonBody = await jsonRes.json();
-  assert.ok(jsonBody.kernel_proofs.count >= 49);
+  assert.ok(jsonBody.kernel_proofs.count >= 54);
   assert.ok(jsonBody.epistemic_chronicle.vertical_threads_count >= 3);
   assert.ok(jsonBody.silicon_rtl.kernel_theorems >= 31);
   assert.ok(jsonBody.riscv_os.security_theorems_count >= 18);
@@ -3097,7 +3097,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(telHubSrc.includes('recent_agents') && telHubSrc.includes('bot_totals') && telHubSrc.includes('endpoints: string[]'));
   assert.ok(webmcpSrc.includes('readOnlyHint: true') && webmcpSrc.includes('registerTool'));
   assert.ok(robotsSrc.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full') && robotsSrc.includes('Sitemap: https://physproof.thisness.us/sitemap.xml'));
-  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49) curated/.test(llmsSrc));
+  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49|54) curated/.test(llmsSrc));
 });
 
 test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h cache, cold-boot app.js split, deduplication & 707-entry tips.wasm overhaul', async () => {
@@ -3331,7 +3331,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(Number(fullRes.headers.get('X-Markdown-Tokens')) > 1000);
   const fullText = await fullRes.text();
   assert.ok(fullText.includes('Complete Single-GET Technical Dossier (`/llms-full.txt`)'));
-  assert.ok(fullText.includes('PP-0027') && /\b4[89] live\b/.test(fullText) && fullText.includes('PhysProofSoC'));
+  assert.ok(fullText.includes('PP-0027') && /\b(?:4[89]|5\d) live\b/.test(fullText) && fullText.includes('PhysProofSoC'));
   assert.ok(fullText.includes('PhysProofOS') && fullText.includes('Track 5B Verified Neural ZOH') && fullText.includes('format=sse'));
 
   // 4. Worker SSE, /llms-full.txt cache + purge, X-MCP-Action capture, TelemetryHub mcp_tools & UI wiring
@@ -3355,7 +3355,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(appCoreSrc.includes('agTestMcpBtn') && appCoreSrc.length < 135_000);
   assert.ok(telUiSrc.includes("effectiveCohort === 'bots'") && telUiSrc.includes("'TOP MCP TOOLS'"));
   assert.ok(cssSrc.includes('.ag-mcp-test-out') && cssSrc.includes('#tel-agent-radar .tel-tbl th'));
-  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes('49') && readmeSrc.includes('/lab.json'));
+  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes('54') && readmeSrc.includes('/lab.json'));
   assert.ok(llmsSrc.includes('/llms-full.txt') && llmsSrc.includes('/.well-known/mcp/server.json') && llmsSrc.includes('format=sse') && llmsSrc.includes('/lab.json'));
   assert.ok(fullText.includes('Track 3 v1 E4 Raw-Data Experimental Verification Lab') && fullText.includes('RetrospectiveCanonical'));
 });

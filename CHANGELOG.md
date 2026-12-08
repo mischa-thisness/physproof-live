@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **5 New Zero-Mathlib `nanoda_lib 0.4.33` Proof Closures (`49 → 54`, `public/data/proofs.json`, `chronicle/milestones.json`, `public/{llms.txt,webmcp.js}`, `src/agent_interop.ts`, `README.md`, `server.json`, `tests/wasm_and_worker.test.mjs`):** Registered and published `5` new `lean4export 3.1.0` NDJSON closures to R2 (`alpha_crown_beats_chord` `43.2 ms`, `alpha_crown_wide_secant_ctrl` `20.5 ms`, `sdp_crown_4neuron_witness` `14.7 ms`, `sdp_crown_1lsb_tamper_rejected` `14.1 ms` — all `axioms=[]` — plus `piso_commbin_comm` `PP-0161` `507.6 ms`, standard axioms only), updating `chronicle/milestones.json` (`wasm_proofs: 49 → 54`), `/proofs.json`, MCP/llms/README descriptions, and fallback corpus snapshots.
+
 ### Changed
 - **v0.16.1 Bare-Metal `#![no_std]` Rust Wasm Consolidation (9th Core `ui.wasm`), Zero-Reflow `#index` & Cold-Boot Optimization (`crates/physproof-{wasm,edge,ui}/src/lib.rs`, `src/{edge_wasm,ssr_hydrate,actor_classify,worker}.ts`, `public/{ui_wasm,frames,palette,lab,app}.js`, `public/app.css`, `scripts/build_wasm.mjs`, `tests/wasm_and_worker.test.mjs`):**
   - **Inlined `physproof.wasm` (`7,412 B` raw / `3,753 B` Br-11):** Added zero-alloc `parse_and_search_v4` parsing `is:*`, `-is:*`, `scope:*`, `depth:*`, and `is:live` directly in `#![no_std]` Rust Wasm linear memory before SIMD128 filtering + O(n) LSD radix sort, deleting JS `parseSearchQuery()` from `public/app.js`.

@@ -11,7 +11,7 @@ const READONLY_TOOLS = [
   {
     name: 'physproof_overview',
     description:
-      'Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, 49 nanoda_lib proofs, Epistemic Chronicle, Control Lab, Live Feeds, and Telemetry).',
+      'Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, 54 nanoda_lib proofs, Epistemic Chronicle, Control Lab, Live Feeds, and Telemetry).',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true },
     async execute() {
@@ -74,7 +74,7 @@ const READONLY_TOOLS = [
   },
   {
     name: 'physproof_list_proofs',
-    description: 'List all 49 kernel-verified lean4export v3.1.0 proof closures (/proofs.json) verified by Rust nanoda_lib.',
+    description: 'List all 54 kernel-verified lean4export v3.1.0 proof closures (/proofs.json) verified by Rust nanoda_lib.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true },
     async execute() {
