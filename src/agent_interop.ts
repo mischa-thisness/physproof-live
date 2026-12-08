@@ -372,6 +372,7 @@ export async function buildLiveOverviewData(
       riscv_os: `${origin}/lean-os.json`,
       silicon_rtl: `${origin}/soc.json`,
       control_cert: `${origin}/control-cert.json`,
+      raw_data_lab: `${origin}/lab.json`,
       chronicle: `${origin}/chronicle.json`,
       history: `${origin}/history.json`,
       live_status: `${origin}/?log=status`,
@@ -441,7 +442,7 @@ export function renderLiveOverviewMarkdown(
     `- **Scale**: ${stats.total_modules ?? '—'} modules (${stats.project_modules ?? '—'} project, ${stats.vendored_modules ?? '—'} vendored) · ${stats.total_loc ?? '—'} LOC · ${stats.total_theorems ?? '—'} theorems / ${stats.total_decls ?? '—'} declarations`,
     `- **Purity & Debt**: ${stats.pure_pct ?? '—'}% local pure / ${stats.trans_pure_pct ?? '—'}% transitively pure · ${stats.total_sorrys ?? '—'} sorrys (${stats.perm_gap_modules ?? '—'} permanent gaps) · ${stats.total_custom_axioms ?? '—'} custom axioms`,
     `- **Live Trust Surface (lexer-verified)**: PhysProof \`${ppTrust.forbidden_total ?? 0}\` forbidden escape hatches (\`implemented_by=0, csimp=0, @[extern]=0, unsafe=0, skipKernelTC=0, trustedArith=0\`), \`native_decide=${ppTrust.native_decide_hits ?? 0}/${ppTrust.native_decide_ceiling ?? 24}\`; physproof-system \`${sysTrust.forbidden_total ?? 0}\` forbidden hatches, \`0\` \`native_decide\`, zero-Mathlib core`,
-    `- **Endpoints**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/dossier-<area>.json\` (19 areas), \`GET ${origin}/physproof.bin\` (\`PPL3\`), \`GET ${origin}/graph.bin\` (\`PPLG\`)`,
+    `- **Endpoints**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/dossier-<area>.json\` (19 areas), \`GET ${origin}/physproof.bin\` (\`PPL3\`), \`GET ${origin}/graph.bin\` (\`PPLG v3\`), \`GET ${origin}/lab.json\` (\`E4\`)`,
     ``,
     `## 2. Layers 1–4 — Verified Silicon RTL (\`PhysProofSoC\`) & RISC-V OS (\`PhysProofOS\`)`,
     `- **Silicon RTL (\`v${soc.version || '0.2.0'}\`)**: ${soc.kernel_theorems ?? '—'} Lean kernel theorems (audit passed=${soc.axiom_audit_passed ?? '—'}) · **${soc.mutants_killed ?? '—'}/${soc.mutants_total ?? '—'} hardware mutants killed** · Yosys equiv=\`${soc.yosys_equiv || '—'}\` · ECP5=\`${soc.yosys_ecp5 || '—'}\` · ${soc.silicon_scope_ledger_edges ?? '—'} \`SiliconScopeLedger\` entries → \`GET ${origin}/soc.json\``,
@@ -465,7 +466,7 @@ export function renderLiveOverviewMarkdown(
     `## 5. Agent Discovery & Tooling`,
     `- **Remote MCP (Stateless Streamable HTTP)**: \`POST ${origin}/mcp\` (JSON-RPC 2.0, zero auth, strictly read-only, 9 tools + 7 resources)`,
     `- **Search**: \`GET ${origin}/.well-known/search?q=<query>\` (Markdown or \`Accept: application/json\`)`,
-    `- **Full Live Dossier**: \`GET ${origin}/llms-full.txt\` (single-GET complete live Markdown bundle across Lean, Silicon, OS, Control, 48 Proofs & Chronicle)`,
+    `- **Full Live Dossier**: \`GET ${origin}/llms-full.txt\` (single-GET complete live Markdown bundle across Lean, Silicon, OS, Control, Track 3 E4 Lab, 49 Proofs & Chronicle)`,
     `- **Discovery**: \`${origin}/.well-known/mcp/server-card.json\`, \`${origin}/.well-known/mcp/server.json\`, \`${origin}/.well-known/api-catalog\`, \`${origin}/.well-known/agent-skills/index.json\`, \`${origin}/.well-known/agent.json\`, \`${origin}/openapi.json\`, \`${origin}/llms.txt\``,
     ``,
   ].join('\n');
@@ -666,7 +667,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
   return [
     `---`,
     `name: physproof-inspector`,
-    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, verified RISC-V OS, verified Silicon RTL, 48 nanoda_lib kernel proofs, Track 5A/5B symplectic & neural control certificates, forever live feeds, and Cloudflare edge telemetry).`,
+    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, verified RISC-V OS, verified Silicon RTL, 49 nanoda_lib kernel proofs, Track 3 E4 raw-data Bell test lab, Track 5A/5B symplectic & neural control certificates, forever live feeds, and Cloudflare edge telemetry).`,
     `---`,
     ``,
     `# PhysProof Live Inspector Skill`,
@@ -683,7 +684,8 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `- **Verified Silicon RTL**: \`GET ${origin}/soc.json\``,
     `- **Verified RISC-V OS**: \`GET ${origin}/lean-os.json\``,
     `- **Track 5B Neural Control Certificate**: \`GET ${origin}/control-cert.json\``,
-    `- **48 Kernel Proofs (\`nanoda_lib\`)**: \`GET ${origin}/proofs.json\` and \`GET ${origin}/proof-<key>.ndjson.gz\``,
+    `- **Track 3 E4 Raw-Data Experimental Verification Lab**: \`GET ${origin}/lab.json\``,
+    `- **49 Kernel Proofs (\`nanoda_lib\`)**: \`GET ${origin}/proofs.json\` and \`GET ${origin}/proof-<key>.ndjson.gz\``,
     `- **Epistemic Chronicle & History**: \`GET ${origin}/chronicle.json\` and \`GET ${origin}/history.json\``,
     `- **Forever Live Feeds & Colab Builds**: \`GET ${origin}/?log=status\`, \`GET ${origin}/?log=live&room=main|lean-os|soc|control&limit=50\`, \`GET ${origin}/?log=live&room=main&format=sse\`, \`GET ${origin}/?log=builds&room=main\`, \`GET ${origin}/?log=archive\``,
     `- **Live Edge Telemetry**: \`GET ${origin}/?log=telemetry-summary\`, \`GET ${origin}/?log=telemetry&limit=50\`, \`GET ${origin}/?log=sessions&limit=50\``,
@@ -832,7 +834,7 @@ export const MCP_TOOLS = [
     name: 'physproof_search',
     title: 'Unified Live Search Across All PhysProof Layers',
     description:
-      'Search across Lean PP-XXXX tags & scope ledger, 48 kernel proofs, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, and recent live feed events.',
+      'Search across Lean PP-XXXX tags & scope ledger, 49 kernel proofs, Track 3 E4 raw-data lab, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, and recent live feed events.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1386,7 +1388,8 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/soc.json`, type: 'application/json', title: 'Verified Silicon RTL Manifest (PhysProofSoC)' },
             { href: `${origin}/lean-os.json`, type: 'application/json', title: 'Verified RISC-V OS Manifest (PhysProofOS)' },
             { href: `${origin}/control-cert.json`, type: 'application/json', title: 'Track 5B Verified Neural ZOH Duffing Control Certificate' },
-            { href: `${origin}/proofs.json`, type: 'application/json', title: '48 nanoda_lib Kernel Proof Closures' },
+            { href: `${origin}/lab.json`, type: 'application/json', title: 'Track 3 v1 E4 Raw-Data Experimental Verification Manifest (Hensen 2015)' },
+            { href: `${origin}/proofs.json`, type: 'application/json', title: '49 nanoda_lib Kernel Proof Closures' },
             { href: `${origin}/tags.json`, type: 'application/json', title: 'PP-XXXX Tags & HeadlineScopeLedger' },
             { href: `${origin}/env-manifest.json`, type: 'application/json', title: 'Tier-2 Lean Environment Manifest' },
             { href: `${origin}/chronicle.json`, type: 'application/json', title: 'Epistemic Chronicle & Verification Frontier' },
@@ -1424,7 +1427,7 @@ export async function handleDiscoveryRoute(
             name: 'physproof-inspector',
             type: 'skill-md',
             description:
-              'Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, verified Silicon RTL, verified RISC-V OS, 48 nanoda_lib proofs, Track 5A/5B control certificates, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.',
+              'Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, verified Silicon RTL, verified RISC-V OS, 49 nanoda_lib proofs, Track 3 E4 raw-data lab, Track 5A/5B control certificates, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.',
             url: `${origin}/.well-known/agent-skills/physproof-inspector/SKILL.md`,
             digest: `sha256:${digest}`,
           },
@@ -1446,7 +1449,7 @@ export async function handleDiscoveryRoute(
       {
         name: 'PhysProof Live Observatory',
         description:
-          'Read-only live formal verification observatory exposing Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 48 nanoda_lib proofs, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
+          'Read-only live formal verification observatory exposing Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 49 nanoda_lib proofs, Track 3 E4 raw-data Bell lab, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
         url: `${origin}/`,
         version: '0.15.1',
         documentationUrl: `${origin}/llms-full.txt`,
@@ -1487,7 +1490,7 @@ export async function handleDiscoveryRoute(
         });
       }
       return agentMarkdownResponse(
-        `# PhysProof Live Search\n\nQuery across Lean tags/scopes, 48 kernel proofs, Silicon RTL, RISC-V OS, Epistemic Chronicle, and live feeds:\n\n\`GET ${origin}/.well-known/search?q=Landauer&limit=10\`\n`,
+        `# PhysProof Live Search\n\nQuery across Lean tags/scopes, 49 kernel proofs, Silicon RTL, RISC-V OS, Epistemic Chronicle, and live feeds:\n\n\`GET ${origin}/.well-known/search?q=Landauer&limit=10\`\n`,
         200,
         { 'Cache-Control': 'public, max-age=60' }
       );
@@ -1539,7 +1542,7 @@ export async function handleDiscoveryRoute(
               responses: { '200': { description: 'HTML, Markdown briefing, JSON, SSE stream, or streaming NDJSON' } },
             },
           },
-          '/llms-full.txt': { get: { summary: 'Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, 48 proofs, Silicon, OS, Control, Chronicle, Live Status & Telemetry)', responses: { '200': { description: 'Complete text/plain dossier' } } } },
+          '/llms-full.txt': { get: { summary: 'Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, 49 proofs, Silicon, OS, Control, Track 3 E4 Lab, Chronicle, Live Status & Telemetry)', responses: { '200': { description: 'Complete text/plain dossier' } } } },
           '/meta.json': { get: { summary: 'Live Lean corpus metadata, stats, areas, and lexer-verified trust_surface', responses: { '200': { description: 'JSON metadata' } } } },
           '/tags.json': { get: { summary: 'Permanent PP-XXXX tags, HeadlineScopeLedger, PermanentSorryRegistry & references.bib', responses: { '200': { description: 'JSON tags manifest' } } } },
           '/env-manifest.json': { get: { summary: 'Tier-2 compiler-generated Lean environment manifest', responses: { '200': { description: 'JSON env manifest' } } } },
@@ -1550,10 +1553,11 @@ export async function handleDiscoveryRoute(
               responses: { '200': { description: 'JSON dossier shard' } },
             },
           },
-          '/proofs.json': { get: { summary: '48 curated lean4export v3.1.0 proof closures manifest (0 legacy browser Wasm pins)', responses: { '200': { description: 'JSON proofs manifest' } } } },
+          '/proofs.json': { get: { summary: '49 curated lean4export v3.1.0 proof closures manifest (0 legacy browser Wasm pins)', responses: { '200': { description: 'JSON proofs manifest' } } } },
           '/lean-os.json': { get: { summary: 'Verified RISC-V rv64gc OS ROMs, QEMU UART outputs & security theorems', responses: { '200': { description: 'JSON OS manifest' } } } },
           '/soc.json': { get: { summary: 'Verified Silicon RTL manifest (47 kernel theorems, 11/11 mutants, 9/9 yosys equiv, ECP5 PPA, 13-entry SiliconScopeLedger)', responses: { '200': { description: 'JSON SoC manifest' } } } },
           '/control-cert.json': { get: { summary: 'Track 5B Q4.11 Neural ZOH Duffing control certificate (592 cells, SHA-256 verified)', responses: { '200': { description: 'JSON control certificate' } } } },
+          '/lab.json': { get: { summary: 'Track 3 v1 E4 raw-data experimental verification manifest (Hensen 2015 8 published Fig. 4a counts, zero-4TU CC0 boundary, 3-state Causal Firewall)', responses: { '200': { description: 'JSON E4 lab manifest' } } } },
           '/chronicle.json': { get: { summary: 'Compiler-verified Epistemic Chronicle & 4x5 E×B Verification Frontier', responses: { '200': { description: 'JSON chronicle' } } } },
           '/history.json': { get: { summary: 'Longitudinal Trust Debt Burn-Down & Physical Grounding history curves', responses: { '200': { description: 'JSON history' } } } },
           '/.well-known/mcp/server.json': { get: { summary: 'Official MCP Registry 2025-12-11 server.json descriptor', responses: { '200': { description: 'MCP Registry server.json' } } } },
@@ -1589,6 +1593,7 @@ export async function handleDiscoveryRoute(
       `${origin}/soc.json`,
       `${origin}/lean-os.json`,
       `${origin}/control-cert.json`,
+      `${origin}/lab.json`,
       `${origin}/proofs.json`,
       `${origin}/tags.json`,
       `${origin}/chronicle.json`,
@@ -1643,7 +1648,7 @@ export async function handleRootAgentNegotiation(
 
 export async function handleLlmsFullText(request: Request, env: Env): Promise<Response> {
   const origin = new URL(request.url).origin;
-  const [ov, tagsRes, socRes, osRes, proofsRes, chronRes, ctrlRes] = await Promise.all([
+  const [ov, tagsRes, socRes, osRes, proofsRes, chronRes, ctrlRes, labRes] = await Promise.all([
     buildLiveOverviewData(request, env),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tags.json', '/data/tags.json'),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/manifest.json', '/data/soc.json'),
@@ -1662,6 +1667,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
       } catch (_) {}
       return null;
     })(),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/manifest.json', '/data/lab.json'),
   ]);
 
   const lines: string[] = [
@@ -1776,6 +1782,27 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
     );
     lines.push(
       `- **Q4.11 ReLU Controller**: width=${relu.width ?? 8}, switching_neurons=${relu.switching_neurons_in_basin ?? '?'}, u∈[${Number(relu.u_min || 0).toFixed(3)}, ${Number(relu.u_max || 0).toFixed(3)}] · **Passive Baseline**: verified=${Boolean(passive.passive_verified)} (${passive.passive_open_failures ?? '?'} open failures)`
+    );
+    lines.push(``);
+  }
+
+  // 5b. Track 3 v1 E4 Raw-Data Experimental Verification Lab
+  const labDoc = (labRes?.data || null) as Record<string, unknown> | null;
+  if (labDoc && labDoc.schema === 'ppl-lab-v1') {
+    const prov = (labDoc.provenance || {}) as Record<string, unknown>;
+    const fig = (labDoc.published_fig4a || {}) as Record<string, unknown>;
+    const inf = (labDoc.inference || {}) as Record<string, Record<string, unknown>>;
+    const tcb = (labDoc.physical_assumptions || {}) as Record<string, unknown>;
+    const prf = (labDoc.proof || {}) as Record<string, unknown>;
+    lines.push(`### 5b. Track 3 v1 E4 Raw-Data Experimental Verification Lab (\`/lab.json\` · \`#lab\`)`);
+    lines.push(
+      `- **Experiment**: ${labDoc.title || 'Hensen 2015 Loophole-Free Bell Test'} (DOI \`${prov.doi || '10.1038/nature15759'}\` · \`n=${fig.n_trials ?? 245}, k=${fig.k_wins ?? 196}, S=${fig.chsh_s ?? 2.4225}\` · zero 4TU rows bundled)`
+    );
+    lines.push(
+      `- **Dual Kernel Bounds**: Fixed-Horizon Biased Elkouss-Wehner \`p <= ${inf.fixed_horizon?.p_bound ?? 0.039175}\` (\`τ=${inf.fixed_horizon?.tau_display ?? '1.08e-5'}\`) · Setting-Conditional DyadicLBInt Ville \`W_245 >= ${inf.anytime_ville?.wealth_lb ?? 5.2367}, p <= ${inf.anytime_ville?.p_ville_bound ?? 0.191}\``
+    );
+    lines.push(
+      `- **Trust & Causal Firewall**: \`causal_status=${labDoc.causal_status || 'RetrospectiveCanonical'}\` · \`heraldingFilterKernelChecked=${Boolean(tcb.heralding_filter_kernel_checked)}\` · \`nanoda_lib\` closure \`${prf.url || '/proof-hensen2015_e4.ndjson.gz'}\` (${prf.decls_checked ?? 928} decls, axioms \`[propext]\`)`
     );
     lines.push(``);
   }

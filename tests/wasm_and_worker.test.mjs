@@ -3095,7 +3095,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(telHubSrc.includes('recent_agents') && telHubSrc.includes('bot_totals') && telHubSrc.includes('endpoints: string[]'));
   assert.ok(webmcpSrc.includes('readOnlyHint: true') && webmcpSrc.includes('registerTool'));
   assert.ok(robotsSrc.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full') && robotsSrc.includes('Sitemap: https://physproof.thisness.us/sitemap.xml'));
-  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48) curated/.test(llmsSrc));
+  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49) curated/.test(llmsSrc));
 });
 
 test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h cache, cold-boot app.js split, deduplication & 707-entry tips.wasm overhaul', async () => {
@@ -3353,8 +3353,9 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(appCoreSrc.includes('agTestMcpBtn') && appCoreSrc.length < 135_000);
   assert.ok(telUiSrc.includes("effectiveCohort === 'bots'") && telUiSrc.includes("'TOP MCP TOOLS'"));
   assert.ok(cssSrc.includes('.ag-mcp-test-out') && cssSrc.includes('#tel-agent-radar .tel-tbl th'));
-  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes('48'));
-  assert.ok(llmsSrc.includes('/llms-full.txt') && llmsSrc.includes('/.well-known/mcp/server.json') && llmsSrc.includes('format=sse'));
+  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes('49') && readmeSrc.includes('/lab.json'));
+  assert.ok(llmsSrc.includes('/llms-full.txt') && llmsSrc.includes('/.well-known/mcp/server.json') && llmsSrc.includes('format=sse') && llmsSrc.includes('/lab.json'));
+  assert.ok(fullText.includes('Track 3 v1 E4 Raw-Data Experimental Verification Lab') && fullText.includes('RetrospectiveCanonical'));
 });
 
 test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab cockpit, 3-state Causal Firewall & client-side ZIP/heralding verifier', async () => {
@@ -3504,4 +3505,22 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
   const extracted = await parseZipAndExtractEntry(zipBuf, 'bell_open_data.txt');
   assert.equal(extracted.entryName, 'bell_open_data.txt');
   assert.equal(extracted.text, synthCsv);
+
+  // 5. tips.wasm resolves new #lab & E4 RAW-DATA rollover entries cleanly
+  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
+  const { instance: tInst } = await WebAssembly.instantiate(tipsBytes);
+  const te = tInst.exports;
+  const tMem = new Uint8Array(te.memory.buffer);
+  const tIn = new Uint8Array(te.memory.buffer, te.in_ptr(), te.in_cap());
+  const resolveTip = (kind, key) => {
+    const n = new TextEncoder().encodeInto(key, tIn).written;
+    if (!te.resolve(kind, n, 0)) return null;
+    return {
+      title: new TextDecoder().decode(tMem.subarray(te.res_title_ptr(), te.res_title_ptr() + te.res_title_len())),
+      tag: new TextDecoder().decode(tMem.subarray(te.res_tag_ptr(), te.res_tag_ptr() + te.res_tag_len())),
+    };
+  };
+  assert.ok(resolveTip(1, 'tab-lab')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve tab-lab');
+  assert.ok(resolveTip(1, 'lab-verify-btn')?.tag.includes('928'), 'tips.wasm must resolve lab-verify-btn');
+  assert.ok(resolveTip(15, 'E4 RAW-DATA')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve E4 RAW-DATA legend');
 });

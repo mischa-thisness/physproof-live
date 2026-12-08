@@ -62,7 +62,7 @@ import {
 
 export { LiveTraceRoom, TelemetryHub };
 
-const ASSET_REV = '0.15.6';
+const ASSET_REV = '0.15.7';
 const ROOT_CACHE_PATH = '/__edge_root_v32';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v32';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v32';
@@ -2338,7 +2338,7 @@ async function handleSyncUpload(
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab.json']));
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
     return jsonResponse({ ok: true, file: 'lab/manifest.json', bytes: text.length, crc32: crc });
   }
 
