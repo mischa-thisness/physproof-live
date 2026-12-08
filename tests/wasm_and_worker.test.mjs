@@ -2933,7 +2933,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(Number(mdRes.headers.get('X-Markdown-Tokens')) > 100);
   const mdBody = await mdRes.text();
   assert.ok(mdBody.includes('# PhysProof Live — Real-Time Agent Briefing'));
-  assert.ok(mdBody.includes('44 curated') && mdBody.includes('Claude-User (2)'));
+  assert.ok(mdBody.includes('48 curated') && mdBody.includes('Claude-User (2)'));
 
   const jsonRes = await handleRootAgentNegotiation(
     'json',
@@ -2942,7 +2942,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   );
   assert.equal(jsonRes.status, 200);
   const jsonBody = await jsonRes.json();
-  assert.equal(jsonBody.kernel_proofs.count, 44);
+  assert.equal(jsonBody.kernel_proofs.count, 48);
   assert.ok(jsonBody.epistemic_chronicle.vertical_threads_count >= 3);
   assert.ok(jsonBody.silicon_rtl.kernel_theorems >= 31);
   assert.ok(jsonBody.riscv_os.security_theorems_count >= 18);
@@ -3284,7 +3284,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(Number(fullRes.headers.get('X-Markdown-Tokens')) > 1000);
   const fullText = await fullRes.text();
   assert.ok(fullText.includes('Complete Single-GET Technical Dossier (`/llms-full.txt`)'));
-  assert.ok(fullText.includes('PP-0027') && fullText.includes('44 live') && fullText.includes('PhysProofSoC'));
+  assert.ok(fullText.includes('PP-0027') && fullText.includes('48 live') && fullText.includes('PhysProofSoC'));
   assert.ok(fullText.includes('PhysProofOS') && fullText.includes('Track 5B Verified Neural ZOH') && fullText.includes('format=sse'));
 
   // 4. Worker SSE, /llms-full.txt cache + purge, X-MCP-Action capture, TelemetryHub mcp_tools & UI wiring

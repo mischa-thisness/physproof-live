@@ -114,14 +114,54 @@
       "raw_bytes": 218177
     },
     {
+      "key": "neural_duffing_leaf_spot",
+      "tier": "PhysProof · 5B Plane 2 (<70ms)",
+      "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
+      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_leaf_spot_check",
+      "summary": "Two-Plane Plane 2 spot-check (1/592 cells, <70ms, 0 axioms) for verified Q4.11 width-8 ReLU ZOH Duffing practical stability (PP-0034).",
+      "url": "/proof-neural_duffing_leaf_spot.ndjson.gz",
+      "gz_bytes": 90324,
+      "raw_bytes": 577340
+    },
+    {
+      "key": "neural_duffing_1lsb_tamper",
+      "tier": "PhysProof · 5B Neg Control",
+      "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
+      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected",
+      "summary": "Track 5B Negative Control: perturbing Q4.11 outBias by -1/2048 (1 LSB) fails checkLeafPath on tightest leaf (0 axioms, ~70ms) (PP-0148).",
+      "url": "/proof-neural_duffing_1lsb_tamper.ndjson.gz",
+      "gz_bytes": 91066,
+      "raw_bytes": 581453
+    },
+    {
+      "key": "neural_duffing_passive_fail",
+      "tier": "PhysProof · 5B Neg Control",
+      "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
+      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_passive_u0_rejected",
+      "summary": "Track 5B Negative Control: removing Q4.11 ReLU controller (passive u = 0) fails Lyapunov decrease on exact same cell (0 axioms, ~45ms) (PP-0149).",
+      "url": "/proof-neural_duffing_passive_fail.ndjson.gz",
+      "gz_bytes": 90949,
+      "raw_bytes": 580972
+    },
+    {
+      "key": "neural_duffing_whole_tree",
+      "tier": "PhysProof · 5B Full 592",
+      "module": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly",
+      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok",
+      "summary": "Whole-domain 592-cell gap-free CROWN BaB certificate across 16 zero-Mathlib shards (133 KB gz, axioms=[propext], 0 stack trap) (PP-0147).",
+      "url": "/proof-neural_duffing_whole_tree.ndjson.gz",
+      "gz_bytes": 133026,
+      "raw_bytes": 843597
+    },
+    {
       "key": "leanos_stage3_sv39_opt",
       "tier": "PhysProof OS · Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_superopt_boots_ok",
       "summary": "193-insn superopt Stage-3 RV64GC ROM: live 3-level Sv39 (23 walks, ASID 1->2), 7-entry locked PMP, RV64M F_{2^61-1} Wegman-Carter IPC MAC + 1-bit tamper reject + Page Fault (mcause=13) + Vault PMP trap (mcause=5) -> IPC_MAC_REJ_MMU_OK.",
       "url": "/proof-leanos_stage3_sv39_opt.ndjson.gz",
-      "gz_bytes": 1332023,
-      "raw_bytes": 8631463
+      "gz_bytes": 1896967,
+      "raw_bytes": 12215874
     },
     {
       "key": "leanos_stage3_vault_pmp",
@@ -130,8 +170,8 @@
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_booted_pmp_blocks_adversarial_vault_pte",
       "summary": "Stage-3 Defense-in-Depth: even with a live adversarial Domain-B Sv39 PTE mapping VA 0x1000 -> PA 0x8000_1000, hardware-locked PMP1 blocks Vault exfiltration (mcause=5) while cross-domain VA 0x3000 traps Sv39 (mcause=13).",
       "url": "/proof-leanos_stage3_vault_pmp.ndjson.gz",
-      "gz_bytes": 2054333,
-      "raw_bytes": 13216703
+      "gz_bytes": 2543105,
+      "raw_bytes": 16306186
     },
     {
       "key": "leanos_p61_rv64_mac",
@@ -170,8 +210,8 @@
       "decl": "PhysProofISA.ConstTime.checkBlockCt_trace_sound",
       "summary": "Architectural constant-time taint verifier hoisted to PhysProofISA.ConstTime over Stage3Isa: secret-independent control flow, memory addresses, div/rem operands, and indirect jumps across straight-line blocks, leaf functions, and public-bound loops.",
       "url": "/proof-leanos_const_time.ndjson.gz",
-      "gz_bytes": 2783673,
-      "raw_bytes": 18307344
+      "gz_bytes": 2426166,
+      "raw_bytes": 15989115
     },
     {
       "key": "leanos_superopt_equiv",
@@ -180,8 +220,8 @@
       "decl": "PhysProofOS.SuperoptEquiv.superopt_ct_headline_bundle",
       "summary": "Universal C-ABI frame-preserving RV64GC superopt & CT bundle: 12->6 branchless Sv39 PTE leaf (-50% size, CT upgrade over rustc 1.100.0), callee-saved/memory-invariance proofs, CT certification of OTP/wc_mac_block/Horner loop, and 6/6 kernel-rejected mutants.",
       "url": "/proof-leanos_superopt_equiv.ndjson.gz",
-      "gz_bytes": 3676060,
-      "raw_bytes": 24194334
+      "gz_bytes": 3155620,
+      "raw_bytes": 20871887
     },
     {
       "key": "leanos_superopt_certs",
@@ -194,14 +234,34 @@
       "raw_bytes": 24929224
     },
     {
+      "key": "leanos_superopt_rom_splice",
+      "tier": "PhysProof OS · Superopt & CT",
+      "module": "PhysProofOS.SuperoptRomSplice",
+      "decl": "PhysProofOS.SuperoptRomSplice.superopt_rom_splice_headline_bundle",
+      "summary": "Compositional 5-kernel superopt ROM splicing under locked STAGE1_PMPCFG0=0x9B9D1818: replaces live rustc 1.100.0 kernels with branchless CT superopt kernels (138->109 insns -21.0%, 164->129 cyc -21.3%) with identical SPLICE_OK UART & PMP observables.",
+      "url": "/proof-leanos_superopt_rom_splice.ndjson.gz",
+      "gz_bytes": 3058501,
+      "raw_bytes": 19919079
+    },
+    {
+      "key": "leanos_superopt_crypto_certs",
+      "tier": "PhysProof OS · Superopt & CT",
+      "module": "PhysProofOS.SuperoptCryptoCerts",
+      "decl": "PhysProofOS.SuperoptCryptoCerts.superopt_crypto_certs_headline_bundle",
+      "summary": "Offline CEGIS RV64IM crypto/field/CT superoptimizer pure-Lean 4 certificates: 7 branchless CT kernels (wc_mac_block_p61 48->18 -62.5%, p61_mul 17->13, p61_mod_reduce 10->9, p61_add_mod 8->7, ct_select64 7->6, ct_eq64 5->3, ct_is_zero64 5->2; 100->58 total, -42.0%, zero solver trust) + 4 kernel-killed mutants.",
+      "url": "/proof-leanos_superopt_crypto_certs.ndjson.gz",
+      "gz_bytes": 3474196,
+      "raw_bytes": 22632229
+    },
+    {
       "key": "leanos_microkernel_opt",
       "tier": "PhysProof OS · Stage 2",
       "module": "PhysProofOS.Microkernel",
       "decl": "PhysProofOS.Microkernel.microkernel_superopt_boots_ok",
       "summary": "72-insn superopt RV64GC ECALL microkernel ROM: SYS_OTP_SEAL + zeroize + 3x SYS_UART_PUTC + 5/5 scrubs + Vault trap -> SYS_OK.",
       "url": "/proof-leanos_microkernel_opt.ndjson.gz",
-      "gz_bytes": 915491,
-      "raw_bytes": 5894077
+      "gz_bytes": 1042545,
+      "raw_bytes": 6713581
     },
     {
       "key": "leanos_roundtrip_ni",
@@ -280,8 +340,8 @@
       "decl": "PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode",
       "summary": "Hardware Vault Gate AST: CE, WE, rdata_bus, and zeroize strobe are identically 0 in non-M mode.",
       "url": "/proof-soc_vault_gate.ndjson.gz",
-      "gz_bytes": 3852186,
-      "raw_bytes": 24359578
+      "gz_bytes": 1614396,
+      "raw_bytes": 10258346
     },
     {
       "key": "soc_pmp_lock",
@@ -290,8 +350,8 @@
       "decl": "PhysProofSoC.RtlIr.ir_pmp_lock_byte_immutable",
       "summary": "Hardware PMP L=1 lock byte AST unconditionally retains configuration until hardware reset.",
       "url": "/proof-soc_pmp_lock.ndjson.gz",
-      "gz_bytes": 3833854,
-      "raw_bytes": 24245872
+      "gz_bytes": 1591305,
+      "raw_bytes": 10114048
     },
     {
       "key": "soc_mac61_eq",
@@ -320,8 +380,8 @@
       "decl": "PhysProofSoC.RefinementProof.rtl_cycle_vault_noninterference",
       "summary": "Cycle-accurate wire-level noninterference under live 3-level Sv39 + 8-entry PMP + custom-0: U-mode binaries leak 0 bits of the 4 KB Secret Vault across all cycles, UART, mmuWalks, and Landauer CSRs.",
       "url": "/proof-soc_cycle_ni.ndjson.gz",
-      "gz_bytes": 4463562,
-      "raw_bytes": 29194784
+      "gz_bytes": 3147300,
+      "raw_bytes": 20442422
     },
     {
       "key": "soc_inst_refines",
@@ -340,8 +400,8 @@
       "decl": "PhysProofSoC.RtlIr.ir_custom0_zeroize_traps_non_mmode",
       "summary": "Verified custom-0 (0x0B) hardware decoder AST (pp_custom0_dec): pp.zeroize strobe is identically 0 and traps mcause=2 in U-mode and S-mode.",
       "url": "/proof-soc_custom0_dec.ndjson.gz",
-      "gz_bytes": 3995479,
-      "raw_bytes": 25291966
+      "gz_bytes": 1624112,
+      "raw_bytes": 10324612
     },
     {
       "key": "soc_stage3_refines",
@@ -390,8 +450,28 @@
       "decl": "PhysProofSoC.RtlConstTime.rtl_ct_wasm_bundle",
       "summary": "Cycle-accurate RTL constant-time bridge (PhysProofISA.ConstTime -> RefinementProof -> SocCore): 4-cycle custom-0 pp.mac61 noninterference across all digital control/address wires + fixed-latency RTL vs early-exit multiplier mutant counterexample.",
       "url": "/proof-soc_rtl_const_time.ndjson.gz",
-      "gz_bytes": 2383089,
-      "raw_bytes": 15616060
+      "gz_bytes": 2405266,
+      "raw_bytes": 15755545
+    },
+    {
+      "key": "soc_rtl_ir_ct_mul",
+      "tier": "PhysProof-SoC · RTL CT",
+      "module": "PhysProofSoC.RtlIr",
+      "decl": "PhysProofSoC.RtlIr.ir_ct_mul_ctrl_operand_independent",
+      "summary": "Synthesizable constant-time Zkt RV64M / pp.mac61 multiply controller AST (pp_ct_mul_ctrl): fixed 4-cycle timing/control outputs (mul_busy, mul_stall, mul_done, early_exit_en=0, next_cycle_cnt) are bit-identical across arbitrary (rs1_val, rs2_val) operand pairs.",
+      "url": "/proof-soc_rtl_ir_ct_mul.ndjson.gz",
+      "gz_bytes": 1604354,
+      "raw_bytes": 10198021
+    },
+    {
+      "key": "soc_rtl_const_time_pmp",
+      "tier": "PhysProof-SoC · RTL CT",
+      "module": "PhysProofSoC.RtlConstTime",
+      "decl": "PhysProofSoC.RtlConstTime.rtl_ct_stage3Pmp_wasm_bundle",
+      "summary": "Cycle-accurate locked-PMP RTL constant-time bridge under active 7-entry STAGE3_PMPCFG0 and arbitrary Bare/Sv39 satp: 4-cycle custom-0 pp.mac61 wire noninterference + early-exit multiplier mutant counterexample.",
+      "url": "/proof-soc_rtl_const_time_pmp.ndjson.gz",
+      "gz_bytes": 2540242,
+      "raw_bytes": 16620855
     },
     {
       "key": "system_custom0_lowering",
@@ -402,46 +482,6 @@
       "url": "/proof-system_custom0_lowering.ndjson.gz",
       "gz_bytes": 3348035,
       "raw_bytes": 21867283
-    },
-    {
-      "key": "neural_duffing_leaf_spot",
-      "tier": "PhysProof · 5B Plane 2 (<70ms)",
-      "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
-      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_leaf_spot_check",
-      "summary": "Two-Plane Plane 2 spot-check (1/592 cells, <70ms, 0 axioms) for verified Q4.11 width-8 ReLU ZOH Duffing practical stability (PP-0034).",
-      "url": "/proof-neural_duffing_leaf_spot.ndjson.gz",
-      "gz_bytes": 90324,
-      "raw_bytes": 577340
-    },
-    {
-      "key": "neural_duffing_1lsb_tamper",
-      "tier": "PhysProof · 5B Neg Control",
-      "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
-      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected",
-      "summary": "Track 5B Negative Control: perturbing Q4.11 outBias by -1/2048 (1 LSB) fails checkLeafPath on tightest leaf (0 axioms, ~70ms) (PP-0148).",
-      "url": "/proof-neural_duffing_1lsb_tamper.ndjson.gz",
-      "gz_bytes": 91066,
-      "raw_bytes": 581453
-    },
-    {
-      "key": "neural_duffing_passive_fail",
-      "tier": "PhysProof · 5B Neg Control",
-      "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
-      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_passive_u0_rejected",
-      "summary": "Track 5B Negative Control: removing Q4.11 ReLU controller (passive u = 0) fails Lyapunov decrease on exact same cell (0 axioms, ~45ms) (PP-0149).",
-      "url": "/proof-neural_duffing_passive_fail.ndjson.gz",
-      "gz_bytes": 90949,
-      "raw_bytes": 580972
-    },
-    {
-      "key": "neural_duffing_whole_tree",
-      "tier": "PhysProof · 5B Full 592",
-      "module": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly",
-      "decl": "PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok",
-      "summary": "Whole-domain 592-cell gap-free CROWN BaB certificate across 16 zero-Mathlib shards (133 KB gz, axioms=[propext], 0 stack trap) (PP-0147).",
-      "url": "/proof-neural_duffing_whole_tree.ndjson.gz",
-      "gz_bytes": 133026,
-      "raw_bytes": 843597
     }
   ]
 }

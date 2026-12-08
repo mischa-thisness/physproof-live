@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Phase 3 `physproof-system` Manifest & Chronicle Sync (`public/data/{proofs,chronicle,history}.json`, `chronicle/milestones.json`, `tests/wasm_and_worker.test.mjs`):** Synchronized static fallback `public/data/proofs.json` (`44 → 48` proofs) and `chronicle/milestones.json` (`wasm_proofs: 44 → 48`) with live R2 `https://physproof.thisness.us/proofs.json`, adding the 4 Phase 3 closures (`leanos_superopt_rom_splice`, `leanos_superopt_crypto_certs`, `soc_rtl_ir_ct_mul`, `soc_rtl_const_time_pmp`) and updating all 4 former legacy closures to their zero-legacy-pin Phase 3 digests.
+
 ### Added
 - **v0.15.1 MCP Tool-Level Telemetry, Interactive `TEST LIVE` Runner, Edge `/llms-full.txt`, SSE Live Feed, Official MCP Registry `server.json` & Gate 4 Citation Lock Sync (`src/{agent_interop,worker,telemetry_hub}.ts`, `wrangler.jsonc`, `server.json`, `public/{index.html,app.css,app.js,telemetry_ui.js,llms.txt,data/citation-lock.json}`, `README.md`, `tests/wasm_and_worker.test.mjs`):**
   - **MCP Tool-Level Telemetry (`X-MCP-Action`) & `TOP MCP TOOLS`:** Emitted `X-MCP-Action` (`tool:<name>`, `res:<slug>`, `method:<name>`) from `handleMcpRequest`, wired post-routing edge agent capture to record distinct `/mcp/<action>` endpoints without weakening scanner immunity, added scalar `mcp_tools` tallying in `TelemetryHub.getSnapshot()`, and rendered a live **`TOP MCP TOOLS`** breakdown card in `#telemetry` alongside fixed `BOTS`/`AGENTS` cohort filtering in `#tel-agent-radar` and tighter `1280×800` Radar & single-line footer layout.
