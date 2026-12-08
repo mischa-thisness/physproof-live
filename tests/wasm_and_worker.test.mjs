@@ -2211,11 +2211,13 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
     return u8;
   };
   assert.equal(checkPplg(makeV2()), 0, 'Valid PPLG v2 must pass validate_pplg');
+  assert.equal(checkPplg(makeV2(80, 0, 3)), 0, 'Valid PPLG v3 must pass validate_pplg');
   assert.equal(checkPplg(makeV2(72)), 8, 'Non-16B-aligned ext_off (72) must fail with code 8');
   assert.equal(checkPplg(makeV2(80, 1)), 8, 'Truncated PPLG v2 extension must fail with code 8');
-  assert.equal(checkPplg(makeV2(80, 0, 3)), 7, 'Unsupported PPLG version 3 must fail with code 7');
+  assert.equal(checkPplg(makeV2(80, 0, 0)), 7, 'Unsupported PPLG version 0 must fail with code 7');
+  assert.equal(checkPplg(makeV2(80, 0, 4)), 7, 'Unsupported PPLG version 4 must fail with code 7');
 
-  // 2. graph.wasm exposes pplg_version(), node_ext_ptr(), edge_ext_ptr() for PPLG v2
+  // 2. graph.wasm exposes pplg_version(), node_ext_ptr(), edge_ext_ptr() for PPLG v2 & v3 (without clamping v3 -> 2)
   const gWasmBytes = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
   const { instance: gInst } = await WebAssembly.instantiate(gWasmBytes);
   const ge = gInst.exports;
@@ -2226,6 +2228,49 @@ test('Metadata v2, PPLG v2 validation (edge.wasm + graph.wasm), /dossier-<area>.
   assert.equal(ge.pplg_version(), 2);
   assert.equal(ge.node_ext_ptr(), gp + 80);
   assert.equal(ge.edge_ext_ptr(), gp + 80 + 32);
+
+  // Golden PPLG v2/v3 bit-3 disambiguation:
+  // (a) Legacy v2 B3 node with bridge_prov_flags bit 3 = 1 MUST decode strictly as nodeEmpTier < 4 (zero B3 -> E4 corruption)
+  const v2B3 = makeV2(80, 0, 2);
+  const v2B3Dv = new DataView(v2B3.buffer);
+  v2B3Dv.setUint8(80 + 2, 0x00); // sp: emp_lo = 0
+  v2B3Dv.setUint8(80 + 3, 0x04 | 0x08); // bp: B3 (4) + legacy redundant bit 3 = 1
+  const decodeEmpTier = (buf, nodeIdx) => {
+    const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    const ver = dv.getUint32(4, true);
+    const extOff = dv.getUint32(28, true);
+    const sp = dv.getUint8(extOff + nodeIdx * 16 + 2);
+    const bp = dv.getUint8(extOff + nodeIdx * 16 + 3);
+    const empHi = ver >= 3 ? (((bp >>> 3) & 1) << 2) : 0;
+    return ((sp >>> 4) & 0x03) | empHi;
+  };
+  assert.equal(checkPplg(v2B3), 0);
+  assert.ok(decodeEmpTier(v2B3, 0) < 4, 'Legacy v2 B3 node with bp bit 3 = 1 must never corrupt to E4');
+  assert.equal(decodeEmpTier(v2B3, 0), 0);
+
+  // (b) PPLG v3 E4 node (emp_num = 4 -> sp emp_lo = 0, bp bit 3 = 1, edge_kind = 3) preserves pplg_version == 3 and decodes etier == 4
+  const v3E4 = makeV2(80, 0, 3);
+  const v3E4Dv = new DataView(v3E4.buffer);
+  v3E4Dv.setUint8(80 + 2, 0x00); // sp: emp_lo = 0
+  v3E4Dv.setUint8(80 + 3, 0x08); // bp: emp_hi bit 3 = 1 -> etier = 4 (E4)
+  v3E4Dv.setUint8(80 + 2 * 16 + 2, 3); // edge_kind = 3 (EMPIRICAL_VALIDATES)
+  assert.equal(checkPplg(v3E4), 0, 'Valid PPLG v3 E4 payload must pass validate_pplg');
+  assert.equal(decodeEmpTier(v3E4, 0), 4, 'PPLG v3 E4 node must decode etier == 4');
+  const { instance: gInst3 } = await WebAssembly.instantiate(gWasmBytes);
+  const ge3 = gInst3.exports;
+  const gp3 = ge3.alloc_pplg(v3E4.length);
+  new Uint8Array(ge3.memory.buffer, gp3, v3E4.length).set(v3E4);
+  assert.equal(ge3.load_pplg(v3E4.length), 2);
+  assert.equal(ge3.pplg_version(), 3, 'graph.wasm must preserve true pplg_version == 3 (no clamp to 2)');
+  ge3.analyze_and_layout(1);
+  const depthV3E4 = new Int32Array(ge3.memory.buffer, ge3.layer_depth_ptr(), 2);
+  assert.equal(depthV3E4[0], 1, 'E4 edge_kind = 3 must stay inside CSR (node 0 depends on node 1)');
+  const v4Bad = makeV2(80, 0, 4);
+  const { instance: gInst4 } = await WebAssembly.instantiate(gWasmBytes);
+  const ge4 = gInst4.exports;
+  const gp4 = ge4.alloc_pplg(v4Bad.length);
+  new Uint8Array(ge4.memory.buffer, gp4, v4Bad.length).set(v4Bad);
+  assert.equal(ge4.load_pplg(v4Bad.length), 0, 'graph.wasm must reject PPLG v4');
 
   // 3. Worker route & UI invariants (11 lenses, COST size mode, SHOW CANDIDATES, 3-zone Split-Trust Drawer, lazy /dossier-<area>.json)
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
@@ -2933,7 +2978,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(Number(mdRes.headers.get('X-Markdown-Tokens')) > 100);
   const mdBody = await mdRes.text();
   assert.ok(mdBody.includes('# PhysProof Live — Real-Time Agent Briefing'));
-  assert.ok(mdBody.includes('48 curated') && mdBody.includes('Claude-User (2)'));
+  assert.ok(/\b4[89] curated\b/.test(mdBody) && mdBody.includes('Claude-User (2)'));
 
   const jsonRes = await handleRootAgentNegotiation(
     'json',
@@ -2942,7 +2987,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   );
   assert.equal(jsonRes.status, 200);
   const jsonBody = await jsonRes.json();
-  assert.equal(jsonBody.kernel_proofs.count, 48);
+  assert.ok(jsonBody.kernel_proofs.count >= 49);
   assert.ok(jsonBody.epistemic_chronicle.vertical_threads_count >= 3);
   assert.ok(jsonBody.silicon_rtl.kernel_theorems >= 31);
   assert.ok(jsonBody.riscv_os.security_theorems_count >= 18);
@@ -3284,7 +3329,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(Number(fullRes.headers.get('X-Markdown-Tokens')) > 1000);
   const fullText = await fullRes.text();
   assert.ok(fullText.includes('Complete Single-GET Technical Dossier (`/llms-full.txt`)'));
-  assert.ok(fullText.includes('PP-0027') && fullText.includes('48 live') && fullText.includes('PhysProofSoC'));
+  assert.ok(fullText.includes('PP-0027') && /\b4[89] live\b/.test(fullText) && fullText.includes('PhysProofSoC'));
   assert.ok(fullText.includes('PhysProofOS') && fullText.includes('Track 5B Verified Neural ZOH') && fullText.includes('format=sse'));
 
   // 4. Worker SSE, /llms-full.txt cache + purge, X-MCP-Action capture, TelemetryHub mcp_tools & UI wiring
@@ -3310,4 +3355,153 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(cssSrc.includes('.ag-mcp-test-out') && cssSrc.includes('#tel-agent-radar .tel-tbl th'));
   assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes('48'));
   assert.ok(llmsSrc.includes('/llms-full.txt') && llmsSrc.includes('/.well-known/mcp/server.json') && llmsSrc.includes('format=sse'));
+});
+
+test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab cockpit, 3-state Causal Firewall & client-side ZIP/heralding verifier', async () => {
+  const labJsonPath = path.join(ROOT, 'public', 'data', 'lab.json');
+  const labRaw = fs.readFileSync(labJsonPath, 'utf8');
+  assert.ok(labRaw.length < 16384, '/lab.json must stay compact (zero raw 4TU rows)');
+  const labDoc = JSON.parse(labRaw);
+
+  // 1. Static /lab.json schema & strict Zero-4TU invariant
+  assert.equal(labDoc.schema, 'ppl-lab-v1');
+  assert.equal(labDoc.causal_status, 'RetrospectiveCanonical');
+  assert.deepEqual(labDoc.causal_status_enum, [
+    'RetrospectiveCanonical',
+    'PostHocSandboxInvalid',
+    'ProspectivePreCommitted',
+  ]);
+  assert.equal(labDoc.provenance.zero_bundled_raw_data, true);
+  assert.equal(labDoc.provenance.expected_zip_sha256, 'c28eb0f075759aef620a0b2e00a70fd675ce712bc8214d11c103f5a3d29492c0');
+  assert.equal(labDoc.physical_assumptions.heralding_filter_kernel_checked, false);
+  assert.equal(labDoc.published_fig4a.n_trials, 245);
+  assert.equal(labDoc.published_fig4a.k_wins, 196);
+  assert.deepEqual(
+    labDoc.published_fig4a.settings.map((s) => [s.same, s.diff]),
+    [[46, 7], [63, 16], [46, 16], [10, 41]]
+  );
+  assert.equal(labDoc.proof.key, 'hensen2015_e4');
+  assert.equal(labDoc.proof.decls_checked, 928);
+  assert.deepEqual(labDoc.proof.expected_axioms, ['propext']);
+
+  // 2. proofs.json registers hensen2015_e4 and committed graph.bin is PPLG v3 with 4 E4 nodes & 18 intact B3 nodes
+  const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
+  const hensenProof = proofsDoc.proofs.find((p) => p.key === 'hensen2015_e4');
+  assert.ok(hensenProof, 'proofs.json must register hensen2015_e4');
+  assert.equal(hensenProof.url, '/proof-hensen2015_e4.ndjson.gz');
+  assert.ok(hensenProof.gz_bytes <= 512000, 'hensen2015_e4 closure must satisfy Gate G0 <= 500 KB gz');
+
+  const gBuf = fs.readFileSync(GRAPH_BIN_PATH);
+  const gDv = new DataView(gBuf.buffer, gBuf.byteOffset, gBuf.byteLength);
+  assert.equal(gDv.getUint32(4, true), 3, 'Committed graph.bin must be PPLG version 3');
+  const gNodes = gDv.getUint32(8, true);
+  const gExtOff = gDv.getUint32(28, true);
+  let e4Cnt = 0;
+  let b3Cnt = 0;
+  for (let i = 0; i < gNodes; i++) {
+    const sp = gDv.getUint8(gExtOff + i * 16 + 2);
+    const bp = gDv.getUint8(gExtOff + i * 16 + 3);
+    const et = ((sp >>> 4) & 0x03) | (((bp >>> 3) & 1) << 2);
+    if (et === 4) e4Cnt++;
+    if ((bp & 0x07) === 4) b3Cnt++;
+  }
+  assert.equal(e4Cnt, 4, `Expected 4 E4 nodes in PPLG v3 graph.bin, got ${e4Cnt}`);
+  assert.equal(b3Cnt, 18, `Expected 18 intact B3 nodes in PPLG v3 graph.bin, got ${b3Cnt}`);
+
+  // 3. Zero-DO Worker route, zero /lab.wasm, lazy #lab import & strict CSP
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const labSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8');
+
+  assert.ok(wranglerSrc.includes('"/lab.json"'), 'wrangler.jsonc run_worker_first must include /lab.json');
+  assert.ok(workerSrc.includes('handleLabManifest') && workerSrc.includes("pathname === '/lab.json'"));
+  assert.ok(!fs.existsSync(path.join(ROOT, 'public', 'lab.wasm')), 'Must NOT ship /lab.wasm (reuse kernel.wasm)');
+  assert.ok(htmlSrc.includes('id="tab-lab"') && htmlSrc.includes('id="lab-view"'));
+  assert.ok(appSrc.includes("import(assetUrl('/lab.js'))"), 'app.js must lazy-import /lab.js inside switchView(lab)');
+  assert.ok(labSrc.includes("{ type: 'module' }"), 'lab.js must instantiate kernel_worker.js as an ES module Worker');
+  assert.ok(!/innerHTML\s*=/.test(labSrc), 'lab.js must never use innerHTML');
+  const labCodeOnly = labSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  assert.ok(!/\.style\.|setAttribute\(\s*['"]style['"]|style\s*=/.test(labCodeOnly), 'lab.js must contain zero inline styles (strict CSP)');
+
+  // 4. Live execution of lab.js math, 3-state Causal Firewall, synthetic heraldingFilter & deflate-raw ZIP reader
+  const {
+    CAUSAL_STATUS,
+    checkSettingConditionalAdmissible,
+    computeSymmetricVille,
+    createCausalFirewall,
+    runHensenHeraldingFilter,
+    parseZipAndExtractEntry,
+  } = await import('../public/lab.js');
+
+  // Admissibility + Negative Control 3 (tight tau=0 bet fails under tau=1.08e-5)
+  assert.equal(checkSettingConditionalAdmissible(1092, 819, 1024).admissible, true);
+  assert.equal(checkSettingConditionalAdmissible(1280, 256, 1024).admissible, false, 'Tight tau=0 bet (5/4, 1/4) must fail at tau=1.08e-5');
+  assert.equal(checkSettingConditionalAdmissible(1200, 900, 1024).admissible, false, 'Over-bet must fail admissibility');
+
+  const vCanon = computeSymmetricVille(196, 49, 1092, 819, 1024);
+  assert.ok(vCanon.wealth > 5.2367 && vCanon.wealth < 5.2368, `Unexpected canonical Ville wealth ${vCanon.wealth}`);
+  assert.ok(vCanon.pVille > 0.1909 && vCanon.pVille < 0.1910, `Unexpected canonical Ville p-value ${vCanon.pVille}`);
+
+  // 3-State Causal Firewall (Kill Switch K2)
+  const fw = createCausalFirewall(CAUSAL_STATUS.RETROSPECTIVE);
+  assert.equal(fw.getStatus(), 'RetrospectiveCanonical');
+  assert.equal(fw.isSandboxLocked(), false);
+  fw.markSandboxTouched();
+  assert.equal(fw.getStatus(), 'PostHocSandboxInvalid');
+  assert.equal(fw.isSandboxLocked(), true);
+  assert.equal(fw.isValidForE4(), false);
+  fw.resetToCanonical();
+  assert.equal(fw.getStatus(), 'RetrospectiveCanonical');
+
+  // Synthetic 5-row heralding filter (zero 4TU data)
+  const synthCsv = [
+    '2026-01-01 00:00:00,1,1,5450000,0,5700000,1,0,0,100,100,12000,12100,0,0,0,0',
+    '2026-01-01 00:00:01,1,1,5450000,1,5700000,0,1,1,100,100,12000,5000,0,0,300,0',
+    '2026-01-01 00:00:02,1,1,5400000,0,5700000,1,0,1,100,100,12000,12000,0,0,0,0',
+    '2026-01-01 00:00:03,1,1,5450000,0,5700000,0,1,0,100,100,12000,12000,0,0,0,0',
+    '2026-01-01 00:00:04,1,1,5450000,0,5700000,1,0,1,100,100,12000,12000,0,0,100,0',
+  ].join('\n');
+  const fRes = runHensenHeraldingFilter(synthCsv);
+  assert.equal(fRes.totalRows, 5);
+  assert.equal(fRes.validTrials, 2);
+  assert.equal(fRes.kWins, 2);
+  assert.equal(fRes.rejectedOutOfWindow, 1);
+  assert.equal(fRes.rejectedSameChan, 1);
+  assert.equal(fRes.rejectedInvalidMarker, 1);
+
+  // In-memory deflate-raw ZIP extraction round-trip
+  const zlib = await import('node:zlib');
+  const nameBytes = Buffer.from('bell_open_data.txt', 'utf8');
+  const rawBytes = Buffer.from(synthCsv, 'utf8');
+  const compBytes = zlib.deflateRawSync(rawBytes);
+  const lfh = Buffer.alloc(30);
+  lfh.writeUInt32LE(0x04034b50, 0);
+  lfh.writeUInt16LE(20, 4);
+  lfh.writeUInt16LE(8, 8); // deflate-raw
+  lfh.writeUInt32LE(compBytes.length, 18);
+  lfh.writeUInt32LE(rawBytes.length, 22);
+  lfh.writeUInt16LE(nameBytes.length, 26);
+  const cdOff = lfh.length + nameBytes.length + compBytes.length;
+  const cdh = Buffer.alloc(46);
+  cdh.writeUInt32LE(0x02014b50, 0);
+  cdh.writeUInt16LE(20, 4);
+  cdh.writeUInt16LE(20, 6);
+  cdh.writeUInt16LE(8, 10);
+  cdh.writeUInt32LE(compBytes.length, 20);
+  cdh.writeUInt32LE(rawBytes.length, 24);
+  cdh.writeUInt16LE(nameBytes.length, 28);
+  cdh.writeUInt32LE(0, 42);
+  const cdSize = cdh.length + nameBytes.length;
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(1, 8);
+  eocd.writeUInt16LE(1, 10);
+  eocd.writeUInt32LE(cdSize, 12);
+  eocd.writeUInt32LE(cdOff, 16);
+  const zipBuf = Buffer.concat([lfh, nameBytes, compBytes, cdh, nameBytes, eocd]);
+  const extracted = await parseZipAndExtractEntry(zipBuf, 'bell_open_data.txt');
+  assert.equal(extracted.entryName, 'bell_open_data.txt');
+  assert.equal(extracted.text, synthCsv);
 });

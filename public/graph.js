@@ -720,11 +720,19 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
       r_mult = 1.08 + (kc - 0.62) * 0.85;
     }
   } else {
-    // EMPIRICAL lens (em.w packs: emp_tier 0..3 + 8*has_citation_defect + 16*has_deep_dossier)
+    // EMPIRICAL lens (em.w packs: emp_tier 0..7 + 8*has_citation_defect + 16*has_deep_dossier)
     let epk = u32(em.w + 0.5);
-    let etier = epk & 3u;
+    let etier = epk & 7u;
     let has_cdef = (epk & 8u) != 0u;
-    if (etier == 3u) {
+    if (etier == 4u) {
+      base_col = vec3<f32>(0.02, 0.96, 1.00);
+      r_mult = 1.66;
+      alpha = 1.0;
+    } else if (etier == 5u) {
+      base_col = vec3<f32>(0.16, 0.88, 0.92);
+      r_mult = 1.56;
+      alpha = 1.0;
+    } else if (etier == 3u) {
       base_col = vec3<f32>(0.06, 0.88, 0.56);
       r_mult = 1.52;
       alpha = 1.0;
@@ -930,7 +938,7 @@ export async function mountGraphBlueprinter({
   const edgesOff = dv.getUint32(24, true);
   const extOff = dv.getUint32(28, true);
   const hasPplgV2 =
-    pplgVersion === 2 &&
+    pplgVersion >= 2 &&
     extOff >= edgesOff + edgeCount * 8 &&
     (extOff & 15) === 0 &&
     extOff + nodeCount * 16 + edgeCount * 4 <= bin.byteLength;
@@ -1029,6 +1037,7 @@ export async function mountGraphBlueprinter({
   const extMetaF32 = new Float32Array(nodeCount * 4);
   const b3VerifiedIds = new Set();
   const bCandidateIds = new Set();
+  const e4NodeIds = new Set();
   const e3NodeIds = new Set();
   const e2CandEdgeIds = [];
   const e3EdgeIds = [];
@@ -1048,7 +1057,8 @@ export async function mountGraphBlueprinter({
       const sp = dv.getUint8(o + 2);
       const bp = dv.getUint8(o + 3);
       nodeScopeGrade[i] = sp & 0x0f;
-      nodeEmpTier[i] = (sp >>> 4) & 0x03;
+      const empHi = pplgVersion >= 3 ? (((bp >>> 3) & 1) << 2) : 0;
+      nodeEmpTier[i] = ((sp >>> 4) & 0x03) | empHi;
       nodeHasRefut[i] = (sp >>> 6) & 1;
       nodeCitDefect[i] = (sp >>> 7) & 1;
       nodeBridgeTier[i] = bp & 0x07;
@@ -1062,7 +1072,8 @@ export async function mountGraphBlueprinter({
       if (nodeDagNodes[i] > maxDag) maxDag = nodeDagNodes[i];
       if (nodeBridgeTier[i] === 4) b3VerifiedIds.add(i);
       else if (nodeBridgeTier[i] >= 1 && nodeBridgeTier[i] <= 3) bCandidateIds.add(i);
-      if (nodeEmpTier[i] === 3) e3NodeIds.add(i);
+      if (nodeEmpTier[i] === 4) e4NodeIds.add(i);
+      else if (nodeEmpTier[i] === 3) e3NodeIds.add(i);
     }
     const logElabDen = Math.max(1, Math.log2(maxElab + 10));
     const logDagDen = Math.max(1, Math.log2(maxDag + 10));
@@ -1075,7 +1086,7 @@ export async function mountGraphBlueprinter({
         : Math.log2(nodeDagNodes[i] + 1) / logDagDen;
       extMetaF32[i * 4 + 2] = Math.max(0, Math.min(1, costVal));
       extMetaF32[i * 4 + 3] =
-        (nodeEmpTier[i] & 3) |
+        (nodeEmpTier[i] & 7) |
         (nodeCitDefect[i] ? 8 : 0) |
         (nodeHasDossier[i] ? 16 : 0);
     }
@@ -2203,8 +2214,17 @@ function isNoiseTraceEvent(ev) {
     if (hasPplgV2 && nodeEmpTier[id] > 0) {
       const ePill = document.createElement('span');
       const et = nodeEmpTier[id];
-      ePill.className = `badge ${et === 3 ? 'c-pure' : et === 2 ? 'c-pillar' : 'badge-live'}`;
-      ePill.textContent = et === 3 ? 'E3 KERNEL-DISCHARGED' : et === 2 ? 'E2 VALIDATION LINKED' : 'E1 INDIRECT/BENCHMARK';
+      ePill.className = `badge ${et === 4 || et === 5 ? 'badge-live' : et === 3 ? 'c-pure' : et === 2 ? 'c-pillar' : 'badge-live'}`;
+      ePill.textContent =
+        et === 4
+          ? 'E4 RAW-DATA VERIFIED'
+          : et === 5
+            ? 'E3.5 PUBLIC PIPELINE'
+            : et === 3
+              ? 'E3 KERNEL-DISCHARGED'
+              : et === 2
+                ? 'E2 VALIDATION LINKED'
+                : 'E1 INDIRECT/BENCHMARK';
       blastRow.appendChild(ePill);
     }
 
@@ -2273,7 +2293,10 @@ function isNoiseTraceEvent(ev) {
         (e.constUses || 0);
       const edgeRationale = (e) => {
         if (e.kind === EDGE_KIND_BRIDGE_VERIFIED) return { txt: 'B3 BRIDGE', cls: 'c-live' };
-        if (e.kind === EDGE_KIND_EMPIRICAL_VALIDATES) return { txt: 'E3 VALIDATES', cls: 'c-pure' };
+        if (e.kind === EDGE_KIND_EMPIRICAL_VALIDATES) {
+          const isE4 = nodeEmpTier[id] === 4 || nodeEmpTier[e.target] === 4;
+          return isE4 ? { txt: 'E4 RAW-DATA', cls: 'c-live' } : { txt: 'E3 VALIDATES', cls: 'c-pure' };
+        }
         if (e.kind === EDGE_KIND_TYPE_INTERFACE || e.typeUses > 0) {
           return { txt: `TYPE${e.constUses ? `·${e.constUses}u` : ''}`, cls: 'c-pillar' };
         }
@@ -2773,7 +2796,7 @@ function isNoiseTraceEvent(ev) {
                         : lensMode === LENS_COST
                           ? 'COLOR · KERNEL COST (ELAB / EXPR DAG)'
                           : lensMode === LENS_EMPIRICAL
-                            ? 'COLOR · EMPIRICAL TIERS (E0..E3)'
+                            ? (e4NodeIds.size > 0 ? 'COLOR · EMPIRICAL TIERS (E0..E4)' : 'COLOR · EMPIRICAL TIERS (E0..E3)')
                             : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
     }
     if (hudLegendEl) {
@@ -2842,17 +2865,24 @@ function isNoiseTraceEvent(ev) {
                               ['', '●', 'light', 'fast kernel check'],
                             ]
                           : lensMode === LENS_EMPIRICAL
-                            ? [
-                                ['c-pure', '━', 'E3 kernel', `${e3NodeIds.size} discharged`],
-                                ['c-pillar', '┄', 'E2 linked', 'Validation/ match'],
-                                ['c-live', '●', 'E1 indirect', 'sim / computation'],
-                                ['c-ax', '●', 'cit. defect', 'missing / bad DOI'],
-                              ]
+                            ? (e4NodeIds.size > 0
+                                ? [
+                                    ['c-live', '◆', 'E4 raw-data', `${e4NodeIds.size} verified`],
+                                    ['c-pure', '━', 'E3 kernel', `${e3NodeIds.size} discharged`],
+                                    ['c-pillar', '┄', 'E2 linked', 'Validation/ match'],
+                                    ['c-ax', '●', 'cit. defect', 'missing / bad DOI'],
+                                  ]
+                                : [
+                                    ['c-pure', '━', 'E3 kernel', `${e3NodeIds.size} discharged`],
+                                    ['c-pillar', '┄', 'E2 linked', 'Validation/ match'],
+                                    ['c-live', '●', 'E1 indirect', 'sim / computation'],
+                                    ['c-ax', '●', 'cit. defect', 'missing / bad DOI'],
+                                  ])
                             : [
                                 ['c-pure', '●', 'pure', '0 local sorry/ax'],
                                 ['c-sorry', '●', 'sorry / B3★', 'debt / Gold B3'],
                                 ['c-ax', '●', 'axiom', 'custom axiom'],
-                                ['c-live', '⬡', 'silicon / E3', `${siliconDirectIds.size} SoC · ${e3NodeIds.size} E3`],
+                                ['c-live', '⬡', 'silicon / emp', e4NodeIds.size > 0 ? `${siliconDirectIds.size} SoC · ${e4NodeIds.size} E4 · ${e3NodeIds.size} E3` : `${siliconDirectIds.size} SoC · ${e3NodeIds.size} E3`],
                               ];
       const frag = document.createDocumentFragment();
       for (const [cls, sym, txt, sub] of items) {
@@ -3424,7 +3454,7 @@ function isNoiseTraceEvent(ev) {
         if (deltaMilestone) {
           // Keep background wireframe uniformly dimmed (~6%) while DELTA ghost arcs shine on top
         } else if (ek === EDGE_KIND_EMPIRICAL_VALIDATES) {
-          stroke = 'rgba(16, 210, 142, 0.92)';
+          stroke = (nodeEmpTier[s] === 4 || nodeEmpTier[d] === 4) ? 'rgba(5, 245, 255, 0.96)' : 'rgba(16, 210, 142, 0.92)';
         } else if (ek === EDGE_KIND_BRIDGE_VERIFIED) {
           stroke = 'rgba(250, 204, 21, 0.92)';
         } else if (selectedId >= 0) {
@@ -3599,7 +3629,9 @@ function isNoiseTraceEvent(ev) {
           if (kc >= 0.62) rMult = 1.08 + (kc - 0.62) * 0.85;
         } else {
           const et = nodeEmpTier[i];
-          if (et === 3) { col = '#10e08f'; rMult = 1.52; alpha = 1.0; }
+          if (et === 4) { col = '#05f5ff'; rMult = 1.66; alpha = 1.0; }
+          else if (et === 5) { col = '#29e0eb'; rMult = 1.56; alpha = 1.0; }
+          else if (et === 3) { col = '#10e08f'; rMult = 1.52; alpha = 1.0; }
           else if (et === 2) { col = nodeCitDefect[i] ? '#fc705c' : '#e057f0'; rMult = 1.32; alpha = 0.98; }
           else if (et === 1) { col = '#38c7fa'; rMult = 1.24; alpha = 0.95; }
           else { col = '#33425c'; rMult = 0.82; alpha = 0.24; }
@@ -3978,16 +4010,18 @@ function isNoiseTraceEvent(ev) {
     // 4b. Verified E3 Emerald Edges, Verified B3 Solid Gold Anchors & Opt-In Candidate Arcs (suppressed in DELTA mode)
     if (hasPplgV2 && !deltaMilestone) {
       o2d.save();
-      // Solid Emerald E3 witness arcs (always visible on EMPIRICAL lens or when endpoint selected/unfiltered)
+      // Solid Emerald E3 & Electric-Cyan E4 witness arcs (always visible on EMPIRICAL lens or when endpoint selected/unfiltered)
       if (e3EdgeIds.length && (lensMode === LENS_EMPIRICAL || lensMode === LENS_STATUS || selectedId >= 0)) {
-        o2d.strokeStyle = 'rgba(16, 224, 143, 0.88)';
         o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.2 : 1.5) * dpr;
         o2d.setLineDash([]);
+        o2d.strokeStyle = 'rgba(16, 224, 143, 0.88)';
         o2d.beginPath();
+        let hasE4Arc = false;
         for (const ei of e3EdgeIds) {
           const s = edgesU32[ei * 2];
           const d = edgesU32[ei * 2 + 1];
           if (selectedId >= 0 && s !== selectedId && d !== selectedId) continue;
+          if (nodeEmpTier[s] === 4 || nodeEmpTier[d] === 4) { hasE4Arc = true; continue; }
           const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
           const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
           const [cx, cy] = toPx((curPos[d * 2] + curPos[s * 2]) * 0.36, (curPos[d * 2 + 1] + curPos[s * 2 + 1]) * 0.36);
@@ -3995,6 +4029,36 @@ function isNoiseTraceEvent(ev) {
           o2d.quadraticCurveTo(cx, cy, x1, y1);
         }
         o2d.stroke();
+        if (hasE4Arc) {
+          o2d.strokeStyle = 'rgba(5, 245, 255, 0.96)';
+          o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.8 : 1.9) * dpr;
+          o2d.beginPath();
+          for (const ei of e3EdgeIds) {
+            const s = edgesU32[ei * 2];
+            const d = edgesU32[ei * 2 + 1];
+            if (selectedId >= 0 && s !== selectedId && d !== selectedId) continue;
+            if (nodeEmpTier[s] !== 4 && nodeEmpTier[d] !== 4) continue;
+            const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
+            const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
+            const [cx, cy] = toPx((curPos[d * 2] + curPos[s * 2]) * 0.36, (curPos[d * 2 + 1] + curPos[s * 2 + 1]) * 0.36);
+            o2d.moveTo(x0, y0);
+            o2d.quadraticCurveTo(cx, cy, x1, y1);
+          }
+          o2d.stroke();
+        }
+      }
+      // Electric-Cyan E4 raw-data verified halos (strictly E4 under PPLG v3!)
+      if (e4NodeIds.size && (lensMode === LENS_EMPIRICAL || lensMode === LENS_STATUS || selectedId >= 0)) {
+        o2d.strokeStyle = '#05f5ff';
+        o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.4 : 1.6) * dpr;
+        o2d.setLineDash([]);
+        for (const eid of e4NodeIds) {
+          const [px, py] = toPx(curPos[eid * 2], curPos[eid * 2 + 1]);
+          const r = Math.max(4.5, nodeRadii[eid] * Math.min(2.2, Math.max(0.76, Math.sqrt(zoom))) * dpr * 0.72) + 3.2 * dpr;
+          o2d.beginPath();
+          o2d.arc(px, py, r, 0, Math.PI * 2);
+          o2d.stroke();
+        }
       }
       // Solid Gold B3 verified hardware anchors (strictly B3!)
       if (b3VerifiedIds.size) {

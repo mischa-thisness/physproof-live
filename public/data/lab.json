@@ -1,0 +1,140 @@
+{
+  "schema": "ppl-lab-v1",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-12-07T00:00:00Z",
+  "experiment_id": "hensen2015_e4",
+  "title": "Hensen 2015 Loophole-Free Bell Test (Delft NV Centers)",
+  "subtitle": "Track 3 v1 · E3 -> E4 Raw-Data Experimental Verification",
+  "pp_tags": ["PP-0035", "PP-0150", "PP-0151", "PP-0152"],
+  "causal_status": "RetrospectiveCanonical",
+  "causal_status_enum": [
+    "RetrospectiveCanonical",
+    "PostHocSandboxInvalid",
+    "ProspectivePreCommitted"
+  ],
+  "provenance": {
+    "experiment_name": "Hensen 2015 Loophole-Free Bell Test (Delft NV Centers, Fig. 4a E4)",
+    "paper_title": "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres",
+    "journal": "Nature 526, 682-686 (2015)",
+    "doi": "10.1038/nature15759",
+    "arxiv": "1508.05949",
+    "published_count_summary": "arXiv:1508.05949 Fig. 4a counts: (46,7), (63,16), (46,16), (10,41); n=245, k=196, S=2.4225",
+    "raw_archive_url": "https://doi.org/10.4121/uuid:6e19e9b2-4a2d-40b5-8dd3-a660bf3c0a31",
+    "expected_zip_name": "data.zip",
+    "expected_zip_sha256": "c28eb0f075759aef620a0b2e00a70fd675ce712bc8214d11c103f5a3d29492c0",
+    "expected_entry_name": "bell_open_data.txt",
+    "license_policy": "4TU-General-Terms-2016 (external DOI/SHA-256 reference only; zero raw data bundled in Git or R2)",
+    "zero_bundled_raw_data": true,
+    "trial_count": 245,
+    "candidate_rows_expected": 4746
+  },
+  "published_fig4a": {
+    "source": "arXiv:1508.05949 Fig. 4a (8 published aggregate counts only)",
+    "settings": [
+      { "a": 0, "b": 0, "label": "(0,0)", "same": 46, "diff": 7, "wins": 46, "losses": 7, "total": 53, "E": 0.735849 },
+      { "a": 0, "b": 1, "label": "(0,1)", "same": 63, "diff": 16, "wins": 63, "losses": 16, "total": 79, "E": 0.594937 },
+      { "a": 1, "b": 0, "label": "(1,0)", "same": 46, "diff": 16, "wins": 46, "losses": 16, "total": 62, "E": 0.483871 },
+      { "a": 1, "b": 1, "label": "(1,1)", "same": 10, "diff": 41, "wins": 41, "losses": 10, "total": 51, "E": -0.607843 }
+    ],
+    "n_trials": 245,
+    "k_wins": 196,
+    "k_losses": 49,
+    "chsh_s": 2.4225,
+    "chsh_exact_num": 16036094,
+    "chsh_exact_den": 6619647,
+    "lhv_bound": 2.0,
+    "tsirelson_bound": 2.828427
+  },
+  "inference": {
+    "fixed_horizon": {
+      "method": "Exact 4,560-bit Biased Elkouss-Wehner Binomial Tail",
+      "tau_num": 108,
+      "tau_den": 10000000,
+      "tau_display": "1.08e-5",
+      "xi_ub_num": 300013,
+      "xi_ub_den": 400000,
+      "xi_ub_display": "300013 / 400000 (0.7500325)",
+      "p_exact_approx": 0.03917494,
+      "p_bound_num": 39175,
+      "p_bound_den": 1000000,
+      "p_bound": 0.039175,
+      "published_p_value": 0.039,
+      "lean_theorem": "PhysProof.Validation.RawData.MicroKernel.hensen_elkouss_wehner_p_le",
+      "bridge_theorem": "PhysProof.Validation.RawData.BellBridge.hensen2015_elkouss_wehner_real_p_le"
+    },
+    "anytime_ville": {
+      "method": "Setting-Conditional DyadicLBInt Ville Supermartingale (SAVI)",
+      "bet_den": 1024,
+      "win_num": 1092,
+      "loss_num": 819,
+      "wealth_lb": 5.2367,
+      "wealth_exact_approx": 5.236715,
+      "p_ville_bound": 0.191,
+      "p_ville_approx": 0.190959,
+      "marginal_skew_blocked_note": "Setting-conditional admissibility (IsSettingMarginalBalanced) blocks marginal-skew p-hacking over (53,79,62,51) counts; invalid W=1017.91 bets are kernel-rejected.",
+      "lean_theorem": "PhysProof.Validation.RawData.MicroKernel.hensen_ville_p_le",
+      "bridge_theorem": "PhysProof.Validation.RawData.BellBridge.hensen2015_ville_wealth_real_bounds"
+    }
+  },
+  "physical_assumptions": {
+    "spacelike_separated": true,
+    "separation_meters": 1280,
+    "rng_bias_bound": "1.08e-5",
+    "rng_bias_num": 108,
+    "rng_bias_den": 10000000,
+    "heralding_filter_kernel_checked": false,
+    "fair_sampling_scope": "event-ready two-photon heralding at location C (SI Sec. E/K); 245 heralded trials",
+    "parser_spec_hash": "hensen2015-si-ek-integer-window-v1"
+  },
+  "heralding_spec": {
+    "ch0_w1_lo": 5426350,
+    "ch0_w1_hi": 5478800,
+    "ch1_w1_lo": 5425700,
+    "ch1_w1_hi": 5478150,
+    "window_separation_ps": 250000,
+    "invalid_marker_min_syncs": 250,
+    "readout_lo_ns": 10620,
+    "readout_hi_ns": 14320
+  },
+  "proof": {
+    "key": "hensen2015_e4",
+    "url": "/proof-hensen2015_e4.ndjson.gz",
+    "module": "PhysProof.Validation.RawData.MicroKernel",
+    "bridge_module": "PhysProof.Validation.RawData.BellBridge",
+    "discharge_module": "PhysProof.Validation.RawData.RawDataDischarge",
+    "theory_module": "PhysProof.Physics.Quantum.BellTheorem",
+    "decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
+    "decls_checked": 928,
+    "gz_bytes": 420131,
+    "raw_bytes": 2632272,
+    "expected_axioms": ["propext"],
+    "standard_axioms_only": true,
+    "engine": "nanoda_lib 0.4.33 (wasm32)"
+  },
+  "negative_controls": [
+    {
+      "id": "nc1_lhv_bounded",
+      "label": "LHV Null Supermartingale E[W] <= 1",
+      "decl": "PhysProof.Validation.RawData.MicroKernel.negControl_lhv_expectedWealth_le_one",
+      "summary": "Every 16-vertex LHV strategy under arbitrary tau-biased setting corners satisfies E[W] <= 1."
+    },
+    {
+      "id": "nc2_inadmissible_rejected",
+      "label": "Inadmissible & Marginal-Skew Bets Rejected",
+      "decl": "PhysProof.Validation.RawData.MicroKernel.negControl_inadmissible_bet_rejected",
+      "summary": "Both over-betting and setting-marginal-skew bets exploiting (53,79,62,51) fail IsSettingConditionalAdmissible."
+    },
+    {
+      "id": "nc3_tau_bias_breaks_tight",
+      "label": "Nonzero RNG Bias tau > 0 Breaks Tight tau=0 Bet",
+      "decl": "PhysProof.Validation.RawData.MicroKernel.negControl_nonzero_tau_invalidates_tight_zero_tau_bet",
+      "summary": "The tight unbiased bet (5/4, 1/4) is admissible at tau=0 but rejected at tau = 1.08e-5."
+    },
+    {
+      "id": "nc4_out_of_window_rejected",
+      "label": "Out-of-Window Heralding Row Rejected",
+      "decl": "PhysProof.Validation.RawData.MicroKernel.negControl_outOfWindow_row_rejected",
+      "summary": "Parametric heraldingFilter rejects out-of-window timestamps while accepting valid Psi-minus events."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 /**
  * Bare-metal #![no_std] Rust WebAssembly bridge running natively inside Cloudflare Workers.
  * Compiled ahead-of-time into a static WebAssembly.Module (`src/edge.wasm`):
- * - PPL2/PPL3, PPLG v1/v2, PPLS die geometry, and Wasm magic binary validation
+ * - PPL2/PPL3, PPLG v1/v2/v3, PPLS die geometry, and Wasm magic binary validation
  * - 256-entry byte-LUT 4x-unrolled IEEE 802.3 CRC32 checksums
  * - O(n) 3-way Dutch National Flag Quickselect quantiles
  * - Zero-alloc SIMD128 deterministic actor/agent/bot/scanner classifier (`classify_actor`)
@@ -52,7 +52,7 @@ export function validatePpl2Wasm(buf: ArrayBuffer | Uint8Array): number {
   return e.validate_ppl2(u8.byteLength);
 }
 
-/** Validate a PPLG v1/v2 dependency DAG binary in bare-metal Wasm (returns 0 if valid, else error code 1..8). */
+/** Validate a PPLG v1/v2/v3 dependency DAG binary in bare-metal Wasm (returns 0 if valid, else error code 1..8). */
 export function validatePplgWasm(buf: ArrayBuffer | Uint8Array): number {
   const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   const { e } = writeScratch(u8);

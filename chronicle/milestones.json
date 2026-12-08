@@ -48,28 +48,28 @@
         "b3_edges": 18,
         "e3_modules": 70,
         "e3_witnesses": 2506,
-        "whole_headlines": 8,
+        "whole_headlines": 13,
         "deep_dossiers": 22,
         "live_axioms": 79,
         "vendored_axioms": 0,
         "native_decide": 24,
-        "unused_physics_hyp": 20,
+        "unused_physics_hyp": 19,
         "val_404_dois": 0,
-        "wasm_proofs": 48
+        "wasm_proofs": 49
       },
       "deltas": {
         "dual_b3_e3": 1,
         "b3_edges": 2,
         "e3_modules": 5,
         "e3_witnesses": 45,
-        "whole_headlines": 1,
+        "whole_headlines": 6,
         "deep_dossiers": 2,
         "live_axioms": 0,
         "vendored_axioms": 0,
         "native_decide": 0,
-        "unused_physics_hyp": -1,
+        "unused_physics_hyp": -2,
         "val_404_dois": -1,
-        "wasm_proofs": 18
+        "wasm_proofs": 19
       },
       "touched_modules": {
         "added": [

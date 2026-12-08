@@ -82,12 +82,18 @@ def compute_eb_matrix(
     counts: dict[str, dict[str, int]] = {e: {b: 0 for b in B_TIERS} for e in E_TIERS}
     cells: dict[str, list[str]] = {}
     dual_b3_e3_mods: list[str] = []
+    e4_mods: list[str] = []
 
     for mod in sorted(mod_metrics.keys()):
         mm = mod_metrics[mod] or {}
         l3 = l3_by_mod.get(mod)
-        e_tier = str(mm.get("empiricalTier") or "E0")
-        if e_tier not in E_TIERS:
+        raw_e = str(mm.get("empiricalTier") or "E0")
+        if raw_e == "E4":
+            e4_mods.append(mod)
+            e_tier = "E2" if mod.startswith("PhysProof.Validation.") else "E3"
+        elif raw_e in E_TIERS:
+            e_tier = raw_e
+        else:
             e_tier = "E0"
         if mod in b3_soc:
             b_tier = "B3"
@@ -111,6 +117,7 @@ def compute_eb_matrix(
         "counts": counts,
         "cells": cells,
         "dual_b3_e3_modules": dual_b3_e3_mods,
+        "e4_modules": e4_mods,
     }
 
 

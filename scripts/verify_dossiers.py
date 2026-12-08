@@ -58,6 +58,7 @@ MANUAL_PRIMARY_SOURCE_EXEMPTIONS: dict[str, str] = {
     "Wheeler1990": "Santa Fe Institute Studies proceedings chapter (Addison-Wesley 1990, pre-DOI)",
     "Muller1993": "Primary historical Brainfuck v2 language specification (Aminet 1993, pre-DOI)",
     "Kraft1949": "MIT M.S. thesis (1949, pre-DOI primary source for Kraft's inequality)",
+    "Ville1939": "Classic 1939 monograph (Gauthier-Villars, pre-DOI primary source for Ville's inequality)",
     "Chalmers1995": "Journal of Consciousness Studies 2(3):200-219 (1995, publisher has no DOI)",
     "Tao2026ICM": "ICM 2026 public lecture slides (primary web release)",
     "Tegmark2026IPAM": "IPAM 2026 public lecture recording (primary web release)",
@@ -680,7 +681,7 @@ def validate_dossier_schema(doc: Any, label: str) -> list[str]:
     if not isinstance(emp, dict) or set(emp.keys()) != emp_keys:
         errs.append(f"{label}: invalid empirical object")
     else:
-        if emp["tier"] not in ("E0", "E1", "E2", "E3"):
+        if emp["tier"] not in ("E0", "E1", "E2", "E3", "E4"):
             errs.append(f"{label}: invalid empirical.tier {emp['tier']!r}")
         if emp["modality"] not in valid_mod:
             errs.append(f"{label}: invalid empirical.modality {emp['modality']!r}")

@@ -1683,7 +1683,7 @@ def main() -> None:
         f"Extracted {len(modules)} modules ({total_loc:,} LOC, {total_theorems:,}/{total_decls:,} thms/decls, "
         f"{pure_count}/{proj_count} local pure, {trans_pure_count}/{proj_count} trans-pure [{meta['stats']['trans_pure_pct']}%]) -> "
         f"physproof.bin PPL3 ({len(bin_blob):,} B, sha256:{bin_sha256[:12]}), "
-        f"graph.bin PPLG v2 ({graph_blob_len:,} B, {graph_edge_count:,} edges), "
+        f"graph.bin PPLG v3 ({graph_blob_len:,} B, {graph_edge_count:,} edges), "
         f"tags.json ({len(tags_json):,} B, {tags_payload['count']} PP-XXXX tags, {len(scopes_list)} scopes, "
         f"{len(bib_map)} bib, {perm_gap_mod_count} perm_gaps via {perm_sorry_source}), "
         f"dossiers ({mv2_res['shard_count']} shards, {mv2_res['deep_dossier_count']} deep, "

@@ -288,7 +288,7 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
             return 0;
         }
         let ver = rd_u32(base, 4);
-        if ver != 1 && ver != 2 {
+        if ver == 0 || ver >= 4 {
             return 0;
         }
         let v = rd_u32(base, 8) as usize;
@@ -311,7 +311,7 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         }
         let mut node_ext_ptr = 0usize;
         let mut edge_ext_ptr = 0usize;
-        if ver == 2 || ext_off != 0 {
+        if ver >= 2 || ext_off != 0 {
             if ext_off < edges_end || (ext_off & 15) != 0 {
                 return 0;
             }
@@ -334,7 +334,7 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
             edge_ext_ptr = base + ext_off + n_ext;
         }
 
-        G.pplg_version = if node_ext_ptr != 0 { 2 } else { 1 };
+        G.pplg_version = if node_ext_ptr != 0 { if ver >= 2 { ver } else { 2 } } else { 1 };
         G.node_ext_ptr = node_ext_ptr;
         G.edge_ext_ptr = edge_ext_ptr;
         G.node_count = v;

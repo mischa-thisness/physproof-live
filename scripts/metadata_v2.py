@@ -30,6 +30,8 @@ EMPIRICAL_TIER_TO_NUM: dict[str, int] = {
     "E1": 1,
     "E2": 2,
     "E3": 3,
+    "E4": 4,
+    "E3.5": 5,  # Reserved for v2 GWOSC public-pipeline tier
 }
 
 # Physics-domain weighting for Funnel B (Empirical Closure E2 -> E3 discovery)
@@ -508,6 +510,23 @@ def build_metadata_v2_and_pplg(
         if tm:
             e3_rejected_by_mod.setdefault(tm, []).append(rj)
 
+    # 9b. Detect Track 3 E4 raw-data modules via Omnibus.rawValidationRegistry + RawDataDischarge
+    e4_mods: set[str] = set()
+    omnibus_src = (repo / "PhysProof" / "Validation" / "Omnibus.lean")
+    has_raw_reg = omnibus_src.is_file() and "def rawValidationRegistry" in omnibus_src.read_text(encoding="utf-8", errors="replace")
+    if has_raw_reg:
+        for m in modules:
+            mp = m["path"]
+            if mp.startswith("PhysProof.Validation.RawData."):
+                e4_mods.add(mp)
+                if mp.endswith("Bridge"):
+                    for imp in mod_imports.get(mp, ()):
+                        if imp.startswith("PhysProof.Physics.") or imp.startswith("PhysProof.Foundations.") or imp.startswith("PhysProof.Targets."):
+                            e4_mods.add(imp)
+                            verified_e3_edges.add((mp, imp))
+                        elif imp.startswith("PhysProof.Validation.RawData."):
+                            verified_e3_edges.add((mp, imp))
+
     # Calibrate nanoda_closure_est_kb scaling factor from proofs.json real closures
     kb_ratios: list[float] = []
     for pmod, prec in proofs_by_mod.items():
@@ -730,7 +749,9 @@ def build_metadata_v2_and_pplg(
         else:
             bridge_tier = "B0"
 
-        if mod_e3:
+        if mpath in e4_mods:
+            emp_tier = "E4"
+        elif mod_e3:
             emp_tier = "E3"
         elif l3_doc and l3_doc.get("empirical", {}).get("tier"):
             emp_tier = str(l3_doc["empirical"]["tier"])
@@ -925,7 +946,7 @@ def build_metadata_v2_and_pplg(
         is_third_party = (mpath in third_party) or bool(m["vendored"])
         bridge_prov_flags = (
             (br_num & 0x07)
-            | ((1 if br_num == 4 else 0) << 3)
+            | (((emp_num >> 2) & 0x01) << 3)
             | ((1 if topo["articulation"][idx] else 0) << 4)
             | ((1 if is_third_party else 0) << 5)
             | ((1 if len(adv_guards) > 0 else 0) << 6)
@@ -1086,7 +1107,7 @@ def build_metadata_v2_and_pplg(
     g_hdr = struct.pack(
         "<4sIIIIIII",
         b"PPLG",
-        2,
+        3,
         n_mods,
         len(g_edges),
         len(areas),

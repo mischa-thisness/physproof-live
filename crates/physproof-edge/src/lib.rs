@@ -114,7 +114,7 @@ pub unsafe extern "C" fn validate_ppl2(len: u32) -> u32 {
 /// Validate a PPLG v1 or v2 dependency DAG binary sitting at `scratch_base()[0..len]`.
 /// Returns 0 if valid, or a non-zero error code:
 /// 1=too small, 2=bad magic, 3=zero nodes, 4=nodes OOB, 5=edges OOB,
-/// 6=edge endpoint OOB or self-loop, 7=unsupported version, 8=v2 extension misaligned or OOB.
+/// 6=edge endpoint OOB or self-loop, 7=unsupported version, 8=v2/v3 extension misaligned or OOB.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn validate_pplg(len: u32) -> u32 {
     let n = len as usize;
@@ -127,7 +127,7 @@ pub unsafe extern "C" fn validate_pplg(len: u32) -> u32 {
             return 2;
         }
         let version = rd_u32_le(base, 4);
-        if version != 1 && version != 2 {
+        if version == 0 || version >= 4 {
             return 7;
         }
         let node_count = rd_u32_le(base, 8) as usize;
@@ -152,7 +152,7 @@ pub unsafe extern "C" fn validate_pplg(len: u32) -> u32 {
         if edges_off < nodes_end || edges_end > n {
             return 5;
         }
-        if version == 2 || ext_off != 0 {
+        if version >= 2 || ext_off != 0 {
             if ext_off < edges_end || (ext_off & 15) != 0 {
                 return 8;
             }
