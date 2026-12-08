@@ -1,0 +1,39 @@
+# PhysProof Live — Executive Council Decisions, Research Dossiers & Live Audits
+
+Public archive of architectural deliberations, bare-metal Wasm/GPU/edge benchmark dossiers, and production performance audits for **`mischa-thisness/physproof-live`** ([physproof.thisness.us](https://physproof.thisness.us/)).
+
+All documents in this archive have been scrubbed of local workstation paths, hostnames, visitor session identifiers, and personal metadata.
+
+---
+
+## 1. Executive Council Decision Records (`docs/council/`)
+
+| ID / Date | Verdict | Consensus | Document |
+| :--- | :--- | :---: | :--- |
+| `CNL-20261208-E8E3` (2026-12-07) | `APPROVE_WITH_GATES` (90%) | 5/5 | [Contract-First OLED Refit & Phased Architecture for PhysProof Live](council/CNL-20261208-E8E3_physproof_live_ui_redesign.md) |
+
+---
+
+## 2. Research Dossiers & Design Specifications (`docs/research/`)
+
+| Date | Scope | Document |
+| :--- | :--- | :--- |
+| 2026-12-04 | Rust Wasm SIMD128 · 240Hz GPU · Cloudflare Edge | [Bare-Metal Wasm, 240Hz Chrome GPU & Cloudflare Full-Stack Benchmark Dossier](research/2026-12-04_bare_metal_benchmark_dossier.md) |
+| 2026-12-04 | Product Scope & Telemetry Instrument Spec | [`physproof-live` Design Spec & Bare-Metal Research Plan](research/2026-12-04_physproof_live_spec.md) |
+
+---
+
+## 3. Production Performance, Reliability & UX Audits (`docs/audits/`)
+
+| Date | Release Scope | Document |
+| :--- | :--- | :--- |
+| 2026-12-07 | `v0.14.1` → `v0.14.2` | [Full Re-Audit: Performance, Bare-Metal Wasm, Usability, Redundancy & `tips.wasm` Rollovers](audits/2026-12-07_live_site_re_audit.md) |
+| 2026-12-07 | `v0.13.10`–`v0.13.13` | [Live Site Performance, Reliability & Cloudflare Edge/DO/R2 Telemetry Audit](audits/2026-12-07_live_site_audit.md) |
+| 2026-12-05 | `v0.12.5` | [Chrome V8, Blink DOM, Telemetry & Edge Performance Audit](audits/2026-12-05_performance_audit.md) |
+
+---
+
+## 4. Cross-Stack Research & Council Archives
+
+- **[`PhysProof/docs/`](https://github.com/mischa-thisness/PhysProof/blob/main/docs/README.md)** — Track 3 E4 `#lab` (`DR-20261206-T3E4` / `CNL-20261207-D2AB`), Track 5 `#control` (`DR-20261206-T5NC` / `CNL-20261207-F8B5`), LeanPDE Two-Plane Wasm (`DR-20261207-LPDE` / `CNL-20261207-D1C5`), alphaXiv / Six 2026 Upgrades (`DR-20261208-DDFC` / `CNL-20261208-CE02`), RSI 8-Layer Stack (`DR-20261208-35C9`), and Monorepo / Ergodis Council audits.
+- **[`physproof-system/docs/`](https://github.com/mischa-thisness/physproof-system/blob/main/docs/README.md)** — Tacit Research Superoptimization (`DR-20261206-TACIT` / `CNL-20261207-3370`) and PhysProof-SoC Blueprint.

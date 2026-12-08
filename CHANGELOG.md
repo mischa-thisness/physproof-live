@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Public Council, Research & Live Audit Archive (`docs/README.md`, `docs/council/`, `docs/research/`, `docs/audits/`, `README.md`):** Published sanitized `CNL-20261208-E8E3` OLED UI/UX redesign Council record, bare-metal Wasm/GPU/Cloudflare benchmark dossier & design spec (`2026-12-04`), and 3 production performance/reliability/UX audits (`2026-12-05` & `2026-12-07`), with all local paths rewritten to repo-relative/GitHub links and visitor/operator metadata redacted (`privacy_scan.py` 0 findings).
+
 ### Changed
 - **v0.15.7 Track 3 E4 Agent/MCP/`tips.wasm` & README Surface Sync (`src/{agent_interop,worker}.ts`, `public/{llms.txt,index.html,tips.wasm}`, `crates/physproof-tips/src/catalog.rs`, `README.md`, `server.json`, `tests/wasm_and_worker.test.mjs`):** Exposed `/lab.json`, `#lab`, `PPLG v3` `E4` tier, and `49` `nanoda_lib` kernel proofs across `/llms.txt`, `/llms-full.txt` (Section 5b), Remote MCP overview/discovery/OpenAPI/API-Catalog/sitemap, `README.md` (`Nine Zero-Reload Views`), `server.json`, and `tips.wasm` (`716` rollover entries adding `tab-lab`, `lab-verify-btn`, `lab-win-slider`, `lab-loss-slider`, `lab-marginal-attack-btn`, `lab-sandbox-reset-btn`, `lab-drop-zone`, `lab-selftest-btn`, and `E4 RAW-DATA`); purged `/llms-full.txt` on `PUT lab/manifest.json` and bumped `ASSET_REV` to `0.15.7`.
 

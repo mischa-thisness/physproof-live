@@ -193,6 +193,7 @@ python scripts/sync_formalization_yaml.py --physproof-dir ../PhysProof
 
 ## Changelog, License & Third-Party Attributions
 
+- **Research, Council & Live Audit Archive:** [docs/README.md](docs/README.md) *(UI/UX OLED Redesign Council `CNL-20261208-E8E3`, Bare-Metal Wasm/GPU/Edge Benchmark Dossier, Design Spec, and Production Telemetry Audits)*
 - **Release History:** [CHANGELOG.md](CHANGELOG.md)
 - **License:** [MIT](LICENSE)
 - **Third-Party Attributions:**
