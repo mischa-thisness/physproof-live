@@ -170,8 +170,8 @@
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_superopt_boots_ok",
       "summary": "193-insn superopt Stage-3 RV64GC ROM: live 3-level Sv39 (23 walks, ASID 1->2), 7-entry locked PMP, RV64M F_{2^61-1} Wegman-Carter IPC MAC + 1-bit tamper reject + Page Fault (mcause=13) + Vault PMP trap (mcause=5) -> IPC_MAC_REJ_MMU_OK.",
       "url": "/proof-leanos_stage3_sv39_opt.ndjson.gz",
-      "gz_bytes": 1896967,
-      "raw_bytes": 12215874
+      "gz_bytes": 3388994,
+      "raw_bytes": 21904923
     },
     {
       "key": "leanos_stage3_vault_pmp",
@@ -180,8 +180,8 @@
       "decl": "PhysProofOS.Stage3Sv39Ipc.stage3_booted_pmp_blocks_adversarial_vault_pte",
       "summary": "Stage-3 Defense-in-Depth: even with a live adversarial Domain-B Sv39 PTE mapping VA 0x1000 -> PA 0x8000_1000, hardware-locked PMP1 blocks Vault exfiltration (mcause=5) while cross-domain VA 0x3000 traps Sv39 (mcause=13).",
       "url": "/proof-leanos_stage3_vault_pmp.ndjson.gz",
-      "gz_bytes": 2543105,
-      "raw_bytes": 16306186
+      "gz_bytes": 3586376,
+      "raw_bytes": 23174846
     },
     {
       "key": "leanos_p61_rv64_mac",
@@ -210,8 +210,8 @@
       "decl": "PhysProofOS.RustcCryptoValidation.rustc_crypto_bundle_valid",
       "summary": "Closing the Crypto Compiler TCB: live rustc 1.100.0 RV64GC rv64_vault_otp_seal_byte (2 insns) + rv64_wc_mac_block (48 insns, 0 branches/div/mem) universally translation-validated against PhysProofISA.ItsCrypto.",
       "url": "/proof-leanos_rustc_crypto.ndjson.gz",
-      "gz_bytes": 3009740,
-      "raw_bytes": 19771263
+      "gz_bytes": 2735934,
+      "raw_bytes": 18039993
     },
     {
       "key": "leanos_const_time",
@@ -260,8 +260,8 @@
       "decl": "PhysProofOS.SuperoptCryptoCerts.superopt_crypto_certs_headline_bundle",
       "summary": "Offline CEGIS RV64IM crypto/field/CT superoptimizer pure-Lean 4 certificates: 7 branchless CT kernels (wc_mac_block_p61 48->18 -62.5%, p61_mul 17->13, p61_mod_reduce 10->9, p61_add_mod 8->7, ct_select64 7->6, ct_eq64 5->3, ct_is_zero64 5->2; 100->58 total, -42.0%, zero solver trust) + 4 kernel-killed mutants.",
       "url": "/proof-leanos_superopt_crypto_certs.ndjson.gz",
-      "gz_bytes": 3474196,
-      "raw_bytes": 22632229
+      "gz_bytes": 3281951,
+      "raw_bytes": 21423073
     },
     {
       "key": "leanos_microkernel_opt",
@@ -490,8 +490,8 @@
       "decl": "PhysProofSystem.Custom0Lowering.custom0_mac61_lowers_rustc_wc_mac_block",
       "summary": "Cross-layer custom-0 lowering theorem: 1-instruction silicon pp.mac61 (4 B) universally refines 48-instruction rustc 1.100.0 RV64GC rv64_wc_mac_block (192 B, 48x compression) over F_{2^61-1}.",
       "url": "/proof-system_custom0_lowering.ndjson.gz",
-      "gz_bytes": 3348035,
-      "raw_bytes": 21867283
+      "gz_bytes": 3076106,
+      "raw_bytes": 20151567
     }
   ]
 }
