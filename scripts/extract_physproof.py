@@ -964,7 +964,7 @@ def resolve_system_dir(cli_dir: str | None) -> Path | None:
     return cand if cand.is_dir() else None
 
 
-def _scan_escape_hatches(files: list[Path], hyg: Any) -> tuple[dict[str, int], int, int]:
+def _scan_escape_hatches(files: list[Path], hyg: Any, repo_root: Path | None = None) -> tuple[dict[str, int], int, int]:
     key_map = {
         "implemented_by": "implemented_by",
         "csimp": "csimp",
@@ -972,19 +972,37 @@ def _scan_escape_hatches(files: list[Path], hyg: Any) -> tuple[dict[str, int], i
         "debug.skipKernelTC": "skip_kernel_tc",
         "trustedArith": "trusted_arith",
         "unsafe": "unsafe",
+        "ofReduceBool/ofReduceNat/trustCompiler": "reduce_bool_or_trust_compiler",
+        "bv_decide": "bv_decide",
+        "addDeclCore": "add_decl_core",
+        "doCheck := false": "do_check_false",
+        "setEnv": "set_env",
+        "modifyEnv": "modify_env",
+        "sorryAx": "sorry_ax",
     }
     counts: dict[str, int] = {v: 0 for v in key_map.values()}
     nd_hits = 0
     nd_files = 0
+    modify_allow = getattr(hyg, "MODIFY_ENV_TCB_ALLOWLIST", set())
+    mask_aesop = getattr(hyg, "mask_aesop_unsafe", None)
     for fp in files:
+        rel = ""
+        if repo_root is not None:
+            try:
+                rel = fp.relative_to(repo_root).as_posix()
+            except ValueError:
+                rel = fp.as_posix()
         src = fp.read_text(encoding="utf-8", errors="replace")
         _, code_only = hyg.lex_lean(src)
-        code_no_aesop = hyg.AESOP_ATTR_RE.sub("", code_only)
+        code_no_aesop = mask_aesop(code_only) if callable(mask_aesop) else hyg.AESOP_ATTR_RE.sub("", code_only)
         for label, pat in hyg.ZERO_ESCAPE_HATCH_PATTERNS:
+            if label == "modifyEnv" and rel in modify_allow:
+                continue
             target = code_no_aesop if label == "unsafe" else code_only
             hits = len(pat.findall(target))
             if hits:
-                counts[key_map[label]] += hits
+                k = key_map.get(label, label)
+                counts[k] = counts.get(k, 0) + hits
         f_nd = len(hyg.NATIVE_DECIDE_RE.findall(code_only))
         if f_nd:
             nd_hits += f_nd
@@ -1004,7 +1022,7 @@ def compute_trust_surface(repo: Path, system_dir: Path | None) -> dict[str, Any]
     root_pp = repo / "PhysProof.lean"
     if root_pp.is_file():
         pp_files = [root_pp, *pp_files]
-    pp_counts, pp_nd_hits, pp_nd_files = _scan_escape_hatches(pp_files, hyg)
+    pp_counts, pp_nd_hits, pp_nd_files = _scan_escape_hatches(pp_files, hyg, repo)
     pp_forbidden_total = sum(pp_counts.values())
 
     unused_physics_hyp: int | None = None

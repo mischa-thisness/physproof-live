@@ -113,9 +113,9 @@ jobs:
         run: |
           check-jsonschema --schemafile scripts/formalization.schema.json _physproof_src/formalization.yaml
 
-      - name: Run Lean 4 anti-bloat hygiene gate on PhysProof
+      - name: Run Lean 4 anti-bloat hygiene & vendor audit gate on PhysProof
         run: |
-          python scripts/check_lean_hygiene.py --physproof-dir _physproof_src
+          python scripts/check_lean_hygiene.py --physproof-dir _physproof_src --vendor-audit
 
       - name: Fetch existing live /history.json for idempotent append
         env:

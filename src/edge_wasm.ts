@@ -21,6 +21,7 @@ interface EdgeWasmExports {
   scratch_ptr(minLen: number): number;
   validate_ppl2(len: number): number;
   validate_pplg(len: number): number;
+  validate_pple?(len: number): number;
   validate_ppls?(len: number): number;
   validate_wasm_magic?(len: number): number;
   crc32(len: number, seed: number): number;
@@ -62,6 +63,16 @@ export function validatePplgWasm(buf: ArrayBuffer | Uint8Array): number {
   const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   const { e } = writeScratch(u8);
   return e.validate_pplg(u8.byteLength);
+}
+
+/** Validate a split PPLE v1 engine.bin or engine-nodes-<epoch>.bin binary in bare-metal Wasm (returns 0 if valid, else 1..9). */
+export function validatePpleWasm(buf: ArrayBuffer | Uint8Array): number {
+  const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  const { e } = writeScratch(u8);
+  if (typeof e.validate_pple !== 'function') {
+    throw new Error('edge_wasm_missing_validate_pple');
+  }
+  return e.validate_pple(u8.byteLength);
 }
 
 /** Validate a PPLS SKY130 die geometry header in bare-metal Wasm in O(1) without copying full payload (0 = valid). */

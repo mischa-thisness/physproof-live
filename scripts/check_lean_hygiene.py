@@ -92,6 +92,33 @@ PII_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 DOCSTRING_TEST_FIXTURE_ALLOWLIST: set[str] = set()
 CHECK_ALLOWLIST: set[str] = set()
 
+# Exact TCB files permitted to call `modifyEnv` / `run_elab` / `run_cmd` / `initialize` / `IO.*`
+MODIFY_ENV_TCB_ALLOWLIST: set[str] = {
+    "PhysProof/Util/ProbePremises.lean",
+    "PhysProof/Util/PhysTagAttribute.lean",
+    "PhysProof/Util/HeadlineScope.lean",
+}
+META_IO_TCB_ALLOWLIST: set[str] = {
+    "PhysProof/Linter.lean",
+    "PhysProof/Axioms/MathLibDebt.lean",
+    "PhysProof/Axioms/LiveAxiomInventory.lean",
+    "PhysProof/Util/ProbePremises.lean",
+    "PhysProof/Util/PhysTagAttribute.lean",
+    "PhysProof/Util/HeadlineScope.lean",
+    "PhysProof/Util/FormalizationManifest.lean",
+    "PhysProof/Util/AxiomCarriers.lean",
+    "PhysProof/Util/AssertNativeCount.lean",
+    "PhysProof/Util/AssertNotAxiom.lean",
+    "PhysProof/Util/AssertNotVacuous.lean",
+    "PhysProof/Util/AssertPureKernel.lean",
+    "PhysProof/Util/ProbeDegenerate.lean",
+    "PhysProof/Util/SorryCarriers.lean",
+    "PhysProof/Validation/RootGates.lean",
+    "PhysProof/Validation/PermanentSorryRegistry.lean",
+    "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
+    "PhysProof/Foundations/Metatheory/PisoAuditCli.lean",
+}
+
 # Exact per-file ceiling for `native_decide` tactic invocations (ratchets down only).
 NATIVE_DECIDE_PINNED_COUNTS: dict[str, int] = {
     "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean": 2,
@@ -109,16 +136,89 @@ AESOP_ATTR_RE = re.compile(
     r"(?:@\[|\battribute\s*\[)\s*aesop\b(?:[^\[\]\n;]|\[[^\[\]\n;]*\])*\]"
     r"|\badd_aesop_rules\b(?:\s*\([^)\n;]*\)|\s+(?:safe|unsafe|norm|\d+%?|apply|forward|constructors|cases|tactic|simp|destruct|unfold|erule))+"
 )
-NATIVE_DECIDE_RE = re.compile(r"(?<!`)\bnative_decide\b")
+NATIVE_DECIDE_RE = re.compile(r"(?<![`.])\bnative_decide\b")
 ZERO_ESCAPE_HATCH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("implemented_by", re.compile(r"(?<!`)\bimplemented_by\b")),
-    ("csimp", re.compile(r"(?<!`)\bcsimp\b")),
+    ("implemented_by", re.compile(r"(?<![`.])\bimplemented_by\b")),
+    ("csimp", re.compile(r"(?<![`.])\bcsimp\b")),
     ("@[extern]", re.compile(r"(?:@\[[^\]]*\bextern\b|\battribute\s*\[[^\]]*\bextern\b)")),
-    ("debug.skipKernelTC", re.compile(r"(?<!`)\b(?:debug\.)?skipKernelTC\b")),
-    ("trustedArith", re.compile(r"(?<!`)\btrustedArith\b")),
-    ("unsafe", re.compile(r"(?<!`)\bunsafe\b")),
-    ("Lean.ofReduceBool", re.compile(r"(?<![`.])\b(?:Lean\.)?ofReduceBool\b")),
+    ("debug.skipKernelTC", re.compile(r"(?<![`.])\b(?:debug\.)?skipKernelTC\b")),
+    ("trustedArith", re.compile(r"(?<![`.])\btrustedArith\b")),
+    ("unsafe", re.compile(r"(?<![`.])\bunsafe\b")),
+    (
+        "ofReduceBool/ofReduceNat/trustCompiler",
+        re.compile(r"(?<![`.])\b(?:_root_\.)?(?:Lean\.)?(?:ofReduceBool|ofReduceNat|trustCompiler)\b"),
+    ),
+    ("bv_decide", re.compile(r"(?<![`.])\bbv_decide\b")),
+    ("addDeclCore", re.compile(r"(?<![`.])\b(?:_root_\.)?(?:Lean\.)?(?:Environment\.)?addDeclCore\b")),
+    ("doCheck := false", re.compile(r"\bdoCheck\s*:=\s*false\b")),
+    ("setEnv", re.compile(r"(?<![`.])\b(?:_root_\.)?(?:Lean\.)?setEnv\b")),
+    ("modifyEnv", re.compile(r"(?<![`.])\b(?:_root_\.)?(?:Lean\.)?modifyEnv\b")),
+    ("sorryAx", re.compile(r"(?<![`.])\b(?:_root_\.)?sorryAx\b")),
 ]
+NON_TCB_META_IO_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("run_elab", re.compile(r"(?<![`.])\brun_elab\b")),
+    ("run_cmd", re.compile(r"(?<![`.])\brun_cmd\b")),
+    ("initialize", re.compile(r"(?<![`.])\binitialize\b")),
+    ("IO.", re.compile(r"(?<![`.])\bIO\.[A-Za-z_]")),
+]
+LAKEFILE_FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("skipKernelTC", re.compile(r"\b(?:debug\.)?skipKernelTC\b")),
+    ("trustedArith", re.compile(r"\btrustedArith\b")),
+    ("implemented_by", re.compile(r"\bimplemented_by\b")),
+    ("csimp", re.compile(r"\bcsimp\b")),
+    ("unsafe", re.compile(r"\bunsafe\b")),
+    ("extern", re.compile(r"@\[[^\]]*\bextern\b|\battribute\s*\[[^\]]*\bextern\b")),
+    ("ofReduceBool/trustCompiler", re.compile(r"\b(?:Lean\.)?(?:ofReduceBool|ofReduceNat|trustCompiler)\b")),
+    ("addDeclCore", re.compile(r"\baddDeclCore\b")),
+    ("doCheck := false", re.compile(r"\bdoCheck\s*:=\s*false\b")),
+    ("--trust flag", re.compile(r"--trust(?:=|\s+)[1-9]")),
+]
+
+# Paths quarantined from autonomous RSI edits (`CNL-20261208-15A8` Gate 0 P0-B).
+IMMUTABLE_EXACT_PATHS: set[str] = {
+    "PhysProof/Linter.lean",
+    "PhysProof/Axioms/LiveAxiomInventory.lean",
+    "TRUST.md",
+    "README.md",
+    "lean-toolchain",
+    "lakefile.toml",
+    "lakefile.lean",
+    "lake-manifest.json",
+    "PhysProof/Foundations/Awareness/Sun.lean",
+    "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+    "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+    "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+    "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+    "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+    "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+    "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+    "PhysProof/Foundations/Metatheory/TaoICM.lean",
+    "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+}
+IMMUTABLE_PREFIXES: tuple[str, ...] = (
+    "PhysProof/Validation/",
+    "PhysProof/Util/",
+    ".github/",
+)
+GAP_CORRECTNESS_RE = re.compile(r"^PhysProof/Foundations/ItFromBit/GapCorrectness[^/]*\.lean$")
+
+
+def is_immutable_path(rel: str) -> bool:
+    norm = rel.replace("\\", "/")
+    while norm.startswith("./"):
+        norm = norm[2:]
+    norm = norm.lstrip("/")
+    if norm in IMMUTABLE_EXACT_PATHS:
+        return True
+    if any(norm.startswith(pref) for pref in IMMUTABLE_PREFIXES):
+        return True
+    if GAP_CORRECTNESS_RE.match(norm):
+        return True
+    if norm.startswith("lakefile."):
+        return True
+    return False
 
 
 def mask_aesop_unsafe(code_only: str) -> str:
@@ -415,12 +515,23 @@ def check_file(
     # 9. Zero unpinned compiler/kernel escape hatches (lexer-stripped code_only view)
     code_no_aesop = mask_aesop_unsafe(code_only)
     for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
+        if label == "modifyEnv" and rel in MODIFY_ENV_TCB_ALLOWLIST:
+            continue
         target = code_no_aesop if label == "unsafe" else code_only
         for m in rx.finditer(target):
             ln = target.count("\n", 0, m.start()) + 1
             violations["escape_hatch"].append(
                 f"{rel}:{ln}: forbidden escape hatch `{label}` (`{m.group(0).strip()}`)"
             )
+
+    # 9b. Ban elaborator-time IO / metaprogramming hooks outside the TCB allowlist
+    if rel not in META_IO_TCB_ALLOWLIST:
+        for label, rx in NON_TCB_META_IO_PATTERNS:
+            for m in rx.finditer(code_only):
+                ln = code_only.count("\n", 0, m.start()) + 1
+                violations["non_tcb_meta_io"].append(
+                    f"{rel}:{ln}: forbidden non-TCB elaborator/IO hook `{label}` (`{m.group(0).strip()}`)"
+                )
 
     nd_matches = list(NATIVE_DECIDE_RE.finditer(code_only))
     if nd_matches:
@@ -430,6 +541,35 @@ def check_file(
             violations["unpinned_native_decide"].append(
                 f"{rel}:{first_ln}: {len(nd_matches)} `native_decide` hit(s) exceeds pinned ceiling {pinned}"
             )
+
+
+def check_lakefiles(repo: Path, violations: dict[str, list[str]]) -> int:
+    """Scan lakefile.* for forbidden compiler/kernel flags, escape hatches, and PII."""
+    scanned = 0
+    for lf in sorted(repo.glob("lakefile.*")):
+        if not lf.is_file():
+            continue
+        scanned += 1
+        rel = lf.relative_to(repo).as_posix()
+        src = lf.read_text(encoding="utf-8", errors="replace")
+        # Strip comments (# for TOML, -- / /- -/ for Lean)
+        if lf.suffix == ".lean":
+            _, scan_code = lex_lean(src)
+        else:
+            scan_code = re.sub(r"#[^\n]*", lambda m: " " * len(m.group(0)), src)
+        for label, rx in LAKEFILE_FORBIDDEN_PATTERNS:
+            for m in rx.finditer(scan_code):
+                ln = scan_code.count("\n", 0, m.start()) + 1
+                violations["lakefile_escape_hatch"].append(
+                    f"{rel}:{ln}: forbidden lakefile token `{label}` (`{m.group(0).strip()}`)"
+                )
+        src_no_urls = URL_SPAN_RE.sub(lambda m: " " * len(m.group(0)), src)
+        for label, rx in PII_PATTERNS:
+            target = src_no_urls if label in ("macOS home path", "Linux home path") else src
+            for m in rx.finditer(target):
+                ln = target.count("\n", 0, m.start()) + 1
+                violations["pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
+    return scanned
 
 
 def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
@@ -589,7 +729,7 @@ def check_vendor_tree(
                 ln = target.count("\n", 0, m.start()) + 1
                 violations["vendor_pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
 
-        # 2. Zero forbidden escape hatches & zero native_decide in vendor/
+        # 2. Zero forbidden escape hatches, zero meta/IO hooks & zero native_decide in vendor/
         code_no_aesop = mask_aesop_unsafe(code_only)
         for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
             target = code_no_aesop if label == "unsafe" else code_only
@@ -597,6 +737,12 @@ def check_vendor_tree(
                 ln = target.count("\n", 0, m.start()) + 1
                 violations["vendor_escape_hatch"].append(
                     f"{rel}:{ln}: forbidden escape hatch `{label}` in vendor/ (`{m.group(0).strip()}`)"
+                )
+        for label, rx in NON_TCB_META_IO_PATTERNS:
+            for m in rx.finditer(code_only):
+                ln = code_only.count("\n", 0, m.start()) + 1
+                violations["vendor_meta_io"].append(
+                    f"{rel}:{ln}: forbidden elaborator/IO hook `{label}` in vendor/ (`{m.group(0).strip()}`)"
                 )
         nd_matches = list(NATIVE_DECIDE_RE.finditer(code_only))
         if nd_matches:
@@ -644,6 +790,12 @@ def main() -> int:
         action="store_true",
         help="Also audit vendor/**/*.lean for escape hatches, PII, manifest registration, and sub-license parity",
     )
+    parser.add_argument(
+        "--check-immutable-paths",
+        nargs="*",
+        default=None,
+        help="Fail closed if any of the given repo-relative changed paths hits IMMUTABLE_PATHS quarantine",
+    )
     args = parser.parse_args()
 
     repo = resolve_physproof_dir(args.physproof_dir)
@@ -666,11 +818,19 @@ def main() -> int:
         src = p.read_text(encoding="utf-8", errors="replace")
         check_file(rel, src, protected_apache, violations)
 
+    check_lakefiles(repo, violations)
     check_trust_md_parity(repo, violations)
     vendored_trees = check_third_party_manifest(repo, violations)
     vendor_files_scanned = 0
     if args.vendor_audit:
         vendor_files_scanned = check_vendor_tree(repo, vendored_trees, violations)
+
+    if args.check_immutable_paths is not None:
+        for ch in args.check_immutable_paths:
+            if is_immutable_path(ch):
+                violations["immutable_path_violation"].append(
+                    f"{ch}: quarantined under IMMUTABLE_PATHS (autonomous modification forbidden)"
+                )
 
     dt = time.perf_counter() - t0
     total = sum(len(v) for v in violations.values())

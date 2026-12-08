@@ -1051,7 +1051,7 @@ async function executeMcpTool(
 
   if (name === 'physproof_live_feed') {
     const roomRaw = typeof args.room === 'string' ? args.room : 'main';
-    const room = roomRaw === 'lean-os' || roomRaw === 'soc' || roomRaw === 'control' ? roomRaw : 'main';
+    const room = roomRaw === 'lean-os' || roomRaw === 'soc' || roomRaw === 'engine' ? roomRaw : 'main';
     const lim = Math.max(1, Math.min(200, Number(args.limit) || 40));
     const stub = env.LIVE_TRACE.getByName(room);
     const [status, page, builds] = await Promise.all([

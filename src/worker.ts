@@ -43,6 +43,7 @@ import { isScannerProbePath } from './actor_classify';
 import {
   crc32HexWasm,
   validatePpl2Wasm,
+  validatePpleWasm,
   validatePplgWasm,
   validatePplsWasm,
   validateWasmMagicWasm,
@@ -71,6 +72,10 @@ const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v35';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
+const ALLOWED_ROOMS = new Set(['main', 'lean-os', 'soc', 'engine'] as const);
+type AllowedRoom = 'main' | 'lean-os' | 'soc' | 'engine';
+const MAX_INGEST_BYTES = 256 * 1024;
+const MAX_INGEST_ROWS = 100;
 
 const EARLY_HINTS_LINK = [
   `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,
@@ -251,8 +256,14 @@ function escapeJsonForScript(raw: string): string {
   return raw.replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 }
 
-function sanitizeRoom(raw: string | null): string {
-  return (raw || 'main').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'main';
+function resolveAllowedRoom(raw: string | null): AllowedRoom | null {
+  if (raw === null || raw === '') return 'main';
+  const cleaned = raw.trim();
+  return ALLOWED_ROOMS.has(cleaned as AllowedRoom) ? (cleaned as AllowedRoom) : null;
+}
+
+function sanitizeRoom(raw: string | null): AllowedRoom {
+  return resolveAllowedRoom(raw) ?? 'main';
 }
 
 function parseOptionalInt(raw: string | null): number | undefined {
@@ -527,22 +538,75 @@ async function constantTimeEqual(a: string, b: string): Promise<boolean> {
 
 async function isAuthorizedSyncBypass(request: Request, env: Env): Promise<boolean> {
   const expected = (env as unknown as Record<string, string | undefined>).SYNC_TOKEN;
-  if (!expected) return true;
+  if (!expected) return false;
   const auth = request.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
   if (!token) return false;
   return constantTimeEqual(token, expected);
 }
 
-async function requireIngestBearer(request: Request, env: Env): Promise<Response | null> {
-  const expected = (env as unknown as Record<string, string | undefined>).LIVE_INGEST_TOKEN;
-  if (!expected) return jsonResponse({ error: 'live_ingest_token_not_configured' }, 503);
+async function requireIngestBearer(
+  request: Request,
+  env: Env,
+  room: AllowedRoom = 'main'
+): Promise<Response | null> {
+  const envMap = env as unknown as Record<string, string | undefined>;
+  const isEngine = room === 'engine';
+  const expected = isEngine ? envMap.ENGINE_INGEST_TOKEN : envMap.LIVE_INGEST_TOKEN;
+  if (!expected) {
+    return jsonResponse(
+      { error: isEngine ? 'engine_ingest_token_not_configured' : 'live_ingest_token_not_configured' },
+      503
+    );
+  }
   const auth = request.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
   if (!token || !(await constantTimeEqual(token, expected))) {
     return jsonResponse({ error: 'unauthorized' }, 401);
   }
   return null;
+}
+
+function decodeHexOrBase64Bytes(raw: string, expectedLen: number): Uint8Array<ArrayBuffer> | null {
+  const s = raw.trim();
+  if (!s) return null;
+  if (s.length === expectedLen * 2 && /^[0-9a-f]+$/i.test(s)) {
+    const out = new Uint8Array(new ArrayBuffer(expectedLen));
+    for (let i = 0; i < expectedLen; i++) {
+      out[i] = parseInt(s.slice(i * 2, i * 2 + 2), 16);
+    }
+    return out;
+  }
+  try {
+    const norm = s.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = norm.length % 4 === 0 ? norm : norm + '='.repeat(4 - (norm.length % 4));
+    const bin = atob(pad);
+    const out = new Uint8Array(new ArrayBuffer(bin.length));
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    // Support 44-byte SPKI DER Ed25519 public key (RFC 8410) when expectedLen === 32
+    if (expectedLen === 32 && out.byteLength === 44 && out[0] === 0x30 && out[1] === 0x2a && out[11] === 0x00) {
+      return out.slice(12);
+    }
+    return out.byteLength === expectedLen ? out : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function verifyEd25519PpleSignature(
+  pubKeyRaw: string,
+  sigRaw: string,
+  payload: Uint8Array<ArrayBuffer>
+): Promise<boolean> {
+  const pubBytes = decodeHexOrBase64Bytes(pubKeyRaw, 32);
+  const sigBytes = decodeHexOrBase64Bytes(sigRaw, 64);
+  if (!pubBytes || !sigBytes) return false;
+  try {
+    const key = await crypto.subtle.importKey('raw', pubBytes, 'Ed25519', false, ['verify']);
+    return await crypto.subtle.verify('Ed25519', key, sigBytes, payload);
+  } catch (_) {
+    return false;
+  }
 }
 
 async function verifyGitHubSignature(
@@ -808,7 +872,8 @@ async function handleLogQuery(
   }
 
   if (logType === 'live') {
-    const room = sanitizeRoom(url.searchParams.get('room'));
+    const room = resolveAllowedRoom(url.searchParams.get('room'));
+    if (!room) return readonlyJsonResponse({ error: 'invalid_room' }, 400);
     const stub = env.LIVE_TRACE.getByName(room);
     if (format === 'sse') {
       const enc = new TextEncoder();
@@ -1162,7 +1227,8 @@ async function handleLogQuery(
   }
 
   if (logType === 'builds') {
-    const room = sanitizeRoom(url.searchParams.get('room'));
+    const room = resolveAllowedRoom(url.searchParams.get('room'));
+    if (!room) return readonlyJsonResponse({ error: 'invalid_room' }, 400);
     const runId = (url.searchParams.get('run_id') || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 96);
     const stub = env.LIVE_TRACE.getByName(room);
     if (runId) {
@@ -1188,37 +1254,41 @@ async function handleLogQuery(
         return null;
       }
     };
-    let [mainManifest, leanOsManifest, socManifest, telemetryManifest] = await Promise.all([
+    let [mainManifest, leanOsManifest, socManifest, engineManifest, telemetryManifest] = await Promise.all([
       readJson('archive/live/main/manifest.json'),
       readJson('archive/live/lean-os/manifest.json'),
       readJson('archive/live/soc/manifest.json'),
+      readJson('archive/live/engine/manifest.json'),
       readJson('archive/telemetry/manifest.json'),
     ]);
     const forceSync =
       url.searchParams.get('sync') === '1' && (await isAuthorizedSyncBypass(request, env));
     // Auto-seal initial immutable R2 archive & apply one-time day-1 backfill if not yet sealed
-    if (!mainManifest || !leanOsManifest || !socManifest || !telemetryManifest || forceSync) {
+    if (!mainManifest || !leanOsManifest || !socManifest || !engineManifest || !telemetryManifest || forceSync) {
       await Promise.all([
         env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
         env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
         env.LIVE_TRACE.getByName('soc').syncArchiveToR2('soc', true),
+        env.LIVE_TRACE.getByName('engine').syncArchiveToR2('engine', true),
         env.TELEMETRY_HUB.getByName('global').ensureInitialBackfillAndArchive(),
       ]);
-      [mainManifest, leanOsManifest, socManifest, telemetryManifest] = await Promise.all([
+      [mainManifest, leanOsManifest, socManifest, engineManifest, telemetryManifest] = await Promise.all([
         readJson('archive/live/main/manifest.json'),
         readJson('archive/live/lean-os/manifest.json'),
         readJson('archive/live/soc/manifest.json'),
+        readJson('archive/live/engine/manifest.json'),
         readJson('archive/telemetry/manifest.json'),
       ]);
     }
     return readonlyJsonResponse(
       {
         retention: 'forever',
-        storage: 'Cloudflare Durable Objects SQLite (append-only) + R2 immutable CRC32 NDJSON archive',
+        storage: 'Cloudflare Durable Objects SQLite (append-only) + R2 immutable SHA-256 chained CRC32 NDJSON archive',
         manifests: {
           live_main: mainManifest,
           live_lean_os: leanOsManifest,
           live_soc: socManifest,
+          live_engine: engineManifest,
           telemetry: telemetryManifest,
         },
       },
@@ -1810,7 +1880,8 @@ async function handleRootWebSocket(request: Request, env: Env): Promise<Response
   if (channel === 'telemetry') {
     return env.TELEMETRY_HUB.getByName('global').fetch(request);
   }
-  const room = sanitizeRoom(url.searchParams.get('room'));
+  const room = resolveAllowedRoom(url.searchParams.get('room'));
+  if (!room) return jsonResponse({ error: 'invalid_room' }, 400);
   return env.LIVE_TRACE.getByName(room).fetch(request);
 }
 
@@ -1819,29 +1890,61 @@ async function handleLiveIngest(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
-  const authErr = await requireIngestBearer(request, env);
+  const url = new URL(request.url);
+  const room = resolveAllowedRoom(url.searchParams.get('room'));
+  if (!room) return jsonResponse({ error: 'invalid_room' }, 400);
+
+  const authErr = await requireIngestBearer(request, env, room);
   if (authErr) return authErr;
+
+  const contentLen = parseInt(request.headers.get('content-length') || '0', 10);
+  if (Number.isFinite(contentLen) && contentLen > MAX_INGEST_BYTES) {
+    return jsonResponse({ error: 'ingest_payload_too_large', max_bytes: MAX_INGEST_BYTES }, 413);
+  }
+
+  let rawText: string;
+  try {
+    rawText = await request.text();
+  } catch (_) {
+    return jsonResponse({ error: 'invalid_body' }, 400);
+  }
+  if (new TextEncoder().encode(rawText).byteLength > MAX_INGEST_BYTES) {
+    return jsonResponse({ error: 'ingest_payload_too_large', max_bytes: MAX_INGEST_BYTES }, 413);
+  }
 
   let batch: IngestBatch;
   try {
-    batch = (await request.json()) as IngestBatch;
+    batch = JSON.parse(rawText) as IngestBatch;
   } catch (_) {
     return jsonResponse({ error: 'invalid_json' }, 400);
   }
-  const url = new URL(request.url);
-  const room = sanitizeRoom(url.searchParams.get('room'));
+
+  const rowCount =
+    (Array.isArray(batch.events) ? batch.events.length : 0) +
+    (Array.isArray(batch.build?.samples) ? batch.build.samples.length : 0) +
+    (Array.isArray(batch.build?.modules) ? batch.build.modules.length : 0);
+  if (rowCount > MAX_INGEST_ROWS) {
+    return jsonResponse({ error: 'ingest_too_many_rows', max_rows: MAX_INGEST_ROWS }, 413);
+  }
+
   const roomStub = env.LIVE_TRACE.getByName(room);
   const res = await roomStub.ingest(batch);
+  if (!res.ok) {
+    const status = res.error === 'run_finalized_immutable' ? 409 : 413;
+    return jsonResponse(
+      { ok: false, error: res.error || 'ingest_rejected', room },
+      status,
+      { 'Cache-Control': 'no-store' }
+    );
+  }
 
   const tasks: Array<Promise<unknown>> = [];
   if (res.build) {
     const snap = res.build;
-    const snapJson = JSON.stringify(snap);
+    const isTerminal =
+      batch.build?.status === 'completed' || batch.build?.status === 'failed';
     const shouldPersistBuild =
-      batch.build?.status === 'completed' ||
-      batch.build?.status === 'failed' ||
-      Boolean(batch.build?.host) ||
-      Boolean(batch.build?.modules?.length);
+      room === 'engine' ? isTerminal : isTerminal || Boolean(batch.build?.host);
     const r2LatestKey = room === 'main' ? 'builds/latest.json' : `builds/${room}-latest.json`;
     const r2PermKey = `archive/builds/${room}/${snap.run_id}.json`;
     if (room === 'main') {
@@ -1854,19 +1957,35 @@ async function handleLiveIngest(
       );
     }
     if (shouldPersistBuild) {
+      const snapJson = JSON.stringify(snap);
       const crc = crc32HexWasm(snapJson);
       const permSnapJson = JSON.stringify({ ...snap, recent_runs: [] });
       const permCrc = crc32HexWasm(permSnapJson);
-      tasks.push(
-        env.CORPUS_R2.put(r2LatestKey, snapJson, {
-          httpMetadata: { contentType: 'application/json; charset=utf-8' },
-          customMetadata: { crc32: crc },
-        }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_latest_err', error: String(err) }))),
-        env.CORPUS_R2.put(r2PermKey, permSnapJson, {
-          httpMetadata: { contentType: 'application/json; charset=utf-8' },
-          customMetadata: { crc32: permCrc },
-        }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_perm_err', error: String(err) })))
-      );
+      if (room === 'engine') {
+        // Strict write-once R2 archive for finalized engine episodes; zero in-flight R2 writes.
+        tasks.push(
+          env.CORPUS_R2.head(r2PermKey)
+            .then((existing) => {
+              if (existing) return null;
+              return env.CORPUS_R2.put(r2PermKey, permSnapJson, {
+                httpMetadata: { contentType: 'application/json; charset=utf-8' },
+                customMetadata: { crc32: permCrc, write_once: 'true' },
+              });
+            })
+            .catch((err) => console.error(JSON.stringify({ event: 'r2_engine_perm_err', error: String(err) })))
+        );
+      } else {
+        tasks.push(
+          env.CORPUS_R2.put(r2LatestKey, snapJson, {
+            httpMetadata: { contentType: 'application/json; charset=utf-8' },
+            customMetadata: { crc32: crc },
+          }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_latest_err', error: String(err) }))),
+          env.CORPUS_R2.put(r2PermKey, permSnapJson, {
+            httpMetadata: { contentType: 'application/json; charset=utf-8' },
+            customMetadata: { crc32: permCrc },
+          }).catch((err) => console.error(JSON.stringify({ event: 'r2_build_perm_err', error: String(err) })))
+        );
+      }
       if (room === 'main') {
         const headerNow = Date.now();
         const activeRunsOnly = Array.isArray(snap.recent_runs)
@@ -1944,17 +2063,26 @@ async function handleTelemetryBackfill(request: Request, env: Env): Promise<Resp
 }
 
 async function handleArchiveFlush(request: Request, env: Env): Promise<Response> {
-  const authErr = await requireIngestBearer(request, env);
+  const authErr = await requireIngestBearer(request, env, 'main');
   if (authErr) return authErr;
 
-  const [mainArc, leanOsArc, socArc, telArc] = await Promise.all([
+  const [mainArc, leanOsArc, socArc, engineArc, telArc] = await Promise.all([
     env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
     env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
     env.LIVE_TRACE.getByName('soc').syncArchiveToR2('soc', true),
+    env.LIVE_TRACE.getByName('engine').syncArchiveToR2('engine', true),
     env.TELEMETRY_HUB.getByName('global').syncArchiveToR2(true),
   ]);
   return jsonResponse(
-    { ok: true, archived_at: Date.now(), live_main: mainArc, live_lean_os: leanOsArc, live_soc: socArc, telemetry: telArc },
+    {
+      ok: true,
+      archived_at: Date.now(),
+      live_main: mainArc,
+      live_lean_os: leanOsArc,
+      live_soc: socArc,
+      live_engine: engineArc,
+      telemetry: telArc,
+    },
     200,
     { 'Cache-Control': 'no-store' }
   );
@@ -2445,6 +2573,62 @@ async function handleSyncUpload(
     });
   }
 
+  if (
+    target === 'engine/engine.bin' ||
+    (target && /^engine\/engine-nodes-[0-9]{1,8}\.bin$/.test(target))
+  ) {
+    const pubKeyRaw = (env as unknown as Record<string, string | undefined>).ENGINE_ATTEST_PUBKEY;
+    if (!pubKeyRaw) {
+      return jsonResponse({ error: 'engine_attest_pubkey_not_configured' }, 503);
+    }
+    const sigRaw = request.headers.get('X-PhysProof-Ed25519-Sig') || '';
+    if (!sigRaw) {
+      return jsonResponse({ error: 'missing_ed25519_signature' }, 401);
+    }
+    const buf = await request.arrayBuffer();
+    if (buf.byteLength < 68 || buf.byteLength > 16 * 1024 * 1024) {
+      return jsonResponse({ error: 'invalid_pple_size' }, 400);
+    }
+    const u8 = new Uint8Array(buf);
+    const ppleErr = validatePpleWasm(u8);
+    if (ppleErr !== 0) {
+      return jsonResponse({ error: 'invalid_pple_wasm_check', code: ppleErr }, 400);
+    }
+    const dv = new DataView(u8.buffer, u8.byteOffset, 8);
+    const kind = dv.getUint16(6, true);
+    const expectedKind = target === 'engine/engine.bin' ? 0 : 1;
+    if (kind !== expectedKind) {
+      return jsonResponse({ error: 'pple_kind_mismatch', expected: expectedKind, actual: kind }, 400);
+    }
+    const sigValid = await verifyEd25519PpleSignature(pubKeyRaw, sigRaw, u8);
+    if (!sigValid) {
+      return jsonResponse({ error: 'invalid_ed25519_signature' }, 401);
+    }
+    const crc = crc32HexWasm(u8);
+    await env.CORPUS_R2.put(target, buf, {
+      httpMetadata: { contentType: 'application/octet-stream' },
+      customMetadata: {
+        crc32: crc,
+        ed25519_verified: 'true',
+        ed25519_sig: sigRaw.slice(0, 128),
+        ...(sha ? { head_sha: sha } : {}),
+      },
+    });
+    const publicPath =
+      target === 'engine/engine.bin'
+        ? '/engine.bin'
+        : `/${target.slice('engine/'.length)}`;
+    ctx.waitUntil(purgeEdgeCache(url.origin, [publicPath]));
+    return jsonResponse({
+      ok: true,
+      file: target,
+      bytes: buf.byteLength,
+      crc32: crc,
+      ed25519_verified: true,
+      ...(sha ? { sha } : {}),
+    });
+  }
+
   if (target === 'meta.json') {
     const text = await request.text();
     const parsed = JSON.parse(text) as { schema?: string; head_sha?: string };
@@ -2553,6 +2737,31 @@ async function dispatchFetch(
 
   if (pathname === '/soc-die.bin') {
     return handleSocDieBinary(request, env, ctx);
+  }
+
+  if (pathname === '/engine.bin' || /^\/engine-nodes-[0-9]{1,8}\.bin$/.test(pathname)) {
+    const r2Key = pathname === '/engine.bin' ? 'engine/engine.bin' : `engine${pathname}`;
+    return withEdgeCache(`${url.origin}${pathname}`, request, ctx, async () => {
+      const obj = await env.CORPUS_R2.get(r2Key);
+      if (!obj) {
+        return readonlyJsonResponse(
+          { available: false, reason: 'awaiting_attested_pple_v1' },
+          404,
+          { 'Cache-Control': 'public, max-age=60' }
+        );
+      }
+      return new Response(obj.body, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/octet-stream',
+          'Cache-Control': 'public, max-age=120, stale-while-revalidate=3600',
+          ETag: obj.httpEtag,
+          'X-Corpus-Source': 'r2',
+          ...SECURITY_HEADERS,
+          ...READONLY_AGENT_HEADERS,
+        },
+      });
+    });
   }
 
   const proofMatch = pathname.match(/^\/proof-([a-zA-Z0-9_-]{1,64})\.ndjson\.gz$/);

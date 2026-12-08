@@ -100,7 +100,6 @@ export interface BuildIngestPayload {
   summary?: BuildSummaryInfo;
   samples?: BuildSampleInput[];
   modules?: BuildModuleInput[];
-  reset_run?: boolean;
 }
 
 export interface BuildRunSummary {
@@ -220,6 +219,8 @@ export interface ArchiveChunkMeta {
   count: number;
   bytes: number;
   crc32: string;
+  prev_sha256?: string;
+  sha256?: string;
   sealed_at: number;
 }
 
@@ -228,6 +229,7 @@ export interface ArchiveManifest {
   updated_at: number;
   total_archived_events: number;
   archived_up_to_seq: number;
+  chain_tip_sha256?: string;
   chunks: ArchiveChunkMeta[];
   rollups?: ArchiveChunkMeta[];
 }
@@ -241,6 +243,23 @@ const ROLLUP_BATCH_CHUNKS = 20;
 const MAX_ROLLUPS_PER_SYNC = 2;
 const MAX_ROLLUP_BYTES = 8 * 1024 * 1024;
 const BUILD_STALE_MS = 10 * 60 * 1000;
+const MAX_RUN_SUMMARIES = 50;
+const MAX_INGEST_ROWS = 100;
+const ZERO_SHA256 = '0'.repeat(64);
+
+async function sha256ChainHex(prevHex: string, payload: Uint8Array): Promise<string> {
+  const prefix = new TextEncoder().encode(`${prevHex}\n`);
+  const combined = new Uint8Array(prefix.byteLength + payload.byteLength);
+  combined.set(prefix, 0);
+  combined.set(payload, prefix.byteLength);
+  const digest = await crypto.subtle.digest('SHA-256', combined);
+  const out = new Uint8Array(digest);
+  let hex = '';
+  for (let i = 0; i < out.length; i++) {
+    hex += out[i].toString(16).padStart(2, '0');
+  }
+  return hex;
+}
 
 type LiveArchiveSyncResult = {
   room: string;
@@ -635,7 +654,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
     };
   }
 
-  private readAllRunSummaries(): BuildRunSummary[] {
+  private readAllRunSummaries(limit = MAX_RUN_SUMMARIES): BuildRunSummary[] {
+    const safeLimit = Math.max(1, Math.min(MAX_RUN_SUMMARIES, Math.floor(limit) || MAX_RUN_SUMMARIES));
     const rows = this.ctx.storage.sql
       .exec<{
         run_id: string;
@@ -654,7 +674,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
         `SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json,
                 sample_count, module_count, last_cpu_pct, last_ram_used_gb
          FROM build_runs
-         ORDER BY updated_at DESC`
+         ORDER BY updated_at DESC
+         LIMIT ?`,
+        safeLimit
       )
       .toArray();
 
@@ -861,11 +883,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
     b: BuildIngestPayload,
     now: number,
     needFullSnapshot: boolean
-  ): { full: BuildSnapshot | null; delta: BuildDelta } | null {
+  ): { full: BuildSnapshot | null; delta: BuildDelta | null; locked?: boolean } | null {
     const runId = (b.run_id || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 96);
     if (!runId) return null;
 
-    // Append-only forever: NEVER delete historical build_runs, build_samples, or build_modules.
+    // Append-only forever: NEVER delete or mutate finalized (`completed` / `failed`) runs.
     const existing = this.ctx.storage.sql
       .exec<{
         status: string;
@@ -880,6 +902,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
         last_ram_used_gb: number | null;
       }>('SELECT status, target, started_at, finished_at, host_json, summary_json, sample_count, module_count, last_cpu_pct, last_ram_used_gb FROM build_runs WHERE run_id = ?', runId)
       .toArray()[0];
+
+    if (existing && (existing.status === 'completed' || existing.status === 'failed')) {
+      return { full: null, delta: null, locked: true };
+    }
 
     let mergedHost: Record<string, unknown> = {};
     let mergedSummary: Record<string, unknown> = {};
@@ -1014,7 +1040,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
          sample_count = excluded.sample_count,
          module_count = excluded.module_count,
          last_cpu_pct = excluded.last_cpu_pct,
-         last_ram_used_gb = excluded.last_ram_used_gb`,
+         last_ram_used_gb = excluded.last_ram_used_gb
+       WHERE build_runs.status NOT IN ('completed', 'failed')`,
       runId,
       status,
       target,
@@ -1120,6 +1147,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
       const ndjson = batch.map((ev) => JSON.stringify(ev)).join('\n') + '\n';
       const bytes = new TextEncoder().encode(ndjson);
       const crc = crc32HexWasm(bytes);
+      const prevSha = manifest.chain_tip_sha256 || ZERO_SHA256;
+      const chunkSha = await sha256ChainHex(prevSha, bytes);
       const key = `archive/live/${safeRoom}/events-${padSeq(minSeq)}-${padSeq(maxSeq)}.ndjson`;
 
       await this.env.CORPUS_R2.put(key, bytes, {
@@ -1130,6 +1159,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
           max_seq: String(maxSeq),
           count: String(batch.length),
           crc32: crc,
+          prev_sha256: prevSha,
+          sha256: chunkSha,
         },
       });
 
@@ -1140,6 +1171,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
         count: batch.length,
         bytes: bytes.byteLength,
         crc32: crc,
+        prev_sha256: prevSha,
+        sha256: chunkSha,
         sealed_at: Date.now(),
       };
       // Replace any partial chunk with same min_seq if re-sealing, otherwise append
@@ -1149,6 +1182,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       } else {
         manifest.chunks.push(metaEntry);
       }
+      manifest.chain_tip_sha256 = chunkSha;
       manifest.archived_up_to_seq = maxSeq;
       manifest.total_archived_events = manifest.chunks.reduce((acc, c) => acc + c.count, 0);
       manifest.updated_at = Date.now();
@@ -1262,13 +1296,24 @@ export class LiveTraceRoom extends DurableObject<Env> {
         (forcePartial && !legacyAlready && !hasArchivedTs);
 
       if (shouldArchiveRun) {
+        if (safeRoom === 'engine' && run.status !== 'completed' && run.status !== 'failed') {
+          continue;
+        }
         const snap = this.readBuildSnapshot(run.run_id, false);
         if (snap) {
-          const body = JSON.stringify(snap);
-          await this.env.CORPUS_R2.put(`archive/builds/${safeRoom}/${run.run_id}.json`, body, {
-            httpMetadata: { contentType: 'application/json; charset=utf-8' },
-            customMetadata: { crc32: crc32HexWasm(body) },
-          });
+          const r2Key = `archive/builds/${safeRoom}/${run.run_id}.json`;
+          let allowWrite = true;
+          if (safeRoom === 'engine') {
+            const existingObj = await this.env.CORPUS_R2.head(r2Key);
+            if (existingObj) allowWrite = false;
+          }
+          if (allowWrite) {
+            const body = JSON.stringify(snap);
+            await this.env.CORPUS_R2.put(r2Key, body, {
+              httpMetadata: { contentType: 'application/json; charset=utf-8' },
+              customMetadata: { crc32: crc32HexWasm(body) },
+            });
+          }
           this.ctx.storage.sql.exec(
             `INSERT INTO archive_state (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
             tsKey,
@@ -1313,7 +1358,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
   }
 
   async ingest(batch: IngestBatch): Promise<{
-    ok: true;
+    ok: boolean;
+    error?: string;
     latest_seq: number;
     total_events: number;
     viewers: number;
@@ -1323,6 +1369,40 @@ export class LiveTraceRoom extends DurableObject<Env> {
   }> {
     const now = Date.now();
     const prev = this.readSessionState();
+
+    const rowCount =
+      (Array.isArray(batch.events) ? batch.events.length : 0) +
+      (Array.isArray(batch.build?.samples) ? batch.build.samples.length : 0) +
+      (Array.isArray(batch.build?.modules) ? batch.build.modules.length : 0);
+    if (rowCount > MAX_INGEST_ROWS) {
+      return {
+        ok: false,
+        error: 'ingest_too_many_rows',
+        latest_seq: prev.latest_seq,
+        total_events: prev.total_events,
+        viewers: prev.viewers,
+        should_archive: false,
+      };
+    }
+
+    if (batch.build && typeof batch.build === 'object') {
+      const checkRunId = (batch.build.run_id || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 96);
+      if (checkRunId) {
+        const curRun = this.ctx.storage.sql
+          .exec<{ status: string }>('SELECT status FROM build_runs WHERE run_id = ? LIMIT 1', checkRunId)
+          .toArray()[0];
+        if (curRun && (curRun.status === 'completed' || curRun.status === 'failed')) {
+          return {
+            ok: false,
+            error: 'run_finalized_immutable',
+            latest_seq: prev.latest_seq,
+            total_events: prev.total_events,
+            viewers: prev.viewers,
+            should_archive: false,
+          };
+        }
+      }
+    }
 
     const sessionId = batch.session_id || prev.session_id || 'live';
     const active = typeof batch.active === 'boolean' ? (batch.active ? 1 : 0) : 1;
@@ -1408,9 +1488,18 @@ export class LiveTraceRoom extends DurableObject<Env> {
       const needFull =
         batch.build.status === 'completed' ||
         batch.build.status === 'failed' ||
-        Boolean(batch.build.host) ||
-        Boolean(batch.build.modules?.length);
+        Boolean(batch.build.host);
       const bRes = this.recordBuildIngest(batch.build, now, needFull);
+      if (bRes?.locked) {
+        return {
+          ok: false,
+          error: 'run_finalized_immutable',
+          latest_seq: prev.latest_seq,
+          total_events: prev.total_events,
+          viewers: prev.viewers,
+          should_archive: false,
+        };
+      }
       if (bRes) {
         buildSnap = bRes.full;
         buildDelta = bRes.delta;

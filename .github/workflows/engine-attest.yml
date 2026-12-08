@@ -1,0 +1,200 @@
+name: Stage-2 Air-Gapped Ed25519 Engine Attestation (Zero Lean Elaboration)
+
+on:
+  workflow_dispatch:
+    inputs:
+      physproof_sha:
+        description: "Immutable post-merge PhysProof commit SHA on main to attest"
+        required: true
+        type: string
+      pple_artifact_path:
+        description: "Path inside workspace (or downloaded artifact) of PPLE v1 engine.bin"
+        required: false
+        default: ""
+        type: string
+      proof_closure_glob:
+        description: "Optional glob of lean4export .ndjson.gz closures to verify with pinned nanoda_lib kernel.wasm"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Verify commit, hygiene, nanoda_lib, and PPLE v1 without publishing to R2"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine-attest-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # Air-gapped Stage 2: STRICTLY ZERO Lean elaboration (`elan`/`lake`/`lean` never installed or invoked).
+  # Signing key `ENGINE_ATTEST_ED25519_PRIVKEY` lives exclusively in the protected `engine-attest` Environment.
+  engine-attest:
+    name: Air-Gapped Ed25519 Attestation (Zero Lean Elab)
+    runs-on: ubuntu-latest
+    environment: engine-attest
+    timeout-minutes: 10
+    steps:
+      - name: Assert zero Lean toolchain present on attestation runner
+        run: |
+          if command -v lean >/dev/null 2>&1 || command -v lake >/dev/null 2>&1 || command -v elan >/dev/null 2>&1; then
+            echo "SECURITY VIOLATION: Lean/Lake/Elan found on air-gapped Stage-2 attestation runner!" >&2
+            exit 1
+          fi
+          echo "Verified air-gapped runner: zero Lean/Lake/Elan binaries present."
+
+      - name: Checkout physproof-live (pinned main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Checkout PhysProof at immutable post-merge SHA
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mischa-thisness/PhysProof
+          path: _physproof_src
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify commit SHA is an immutable ancestor of origin/main
+        env:
+          TARGET_SHA: ${{ inputs.physproof_sha }}
+        run: |
+          if ! [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "ERROR: physproof_sha must be a full 40-char lowercase git commit SHA" >&2
+            exit 1
+          fi
+          git -C _physproof_src fetch origin main --depth=200
+          git -C _physproof_src merge-base --is-ancestor "$TARGET_SHA" origin/main
+          git -C _physproof_src checkout --detach "$TARGET_SHA"
+          echo "Verified immutable post-merge main ancestor: $TARGET_SHA"
+
+      - name: Setup Python 3.12 & Node.js 22
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Run blocking Lean hygiene & vendor audit (zero Lean execution)
+        run: |
+          python scripts/check_lean_hygiene.py --physproof-dir _physproof_src --vendor-audit
+
+      - name: Verify pinned Rust nanoda_lib Wasm closures & PPLE v1 structure + Ed25519 sign
+        env:
+          TARGET_SHA: ${{ inputs.physproof_sha }}
+          PPLE_PATH: ${{ inputs.pple_artifact_path }}
+          CLOSURE_GLOB: ${{ inputs.proof_closure_glob }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          ENGINE_ATTEST_ED25519_PRIVKEY: ${{ secrets.ENGINE_ATTEST_ED25519_PRIVKEY }}
+          SYNC_TOKEN: ${{ secrets.PHYSPROOF_SYNC_TOKEN }}
+          SYNC_URL: ${{ vars.PHYSPROOF_SYNC_URL }}
+        run: |
+          node --input-type=module - <<'EOF'
+          import crypto from 'node:crypto';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import zlib from 'node:zlib';
+
+          // 1. Verify pinned nanoda_lib kernel.wasm integrity & optional exported proof closures
+          const kernelWasmPath = path.resolve('public/kernel.wasm');
+          const kernelBytes = fs.readFileSync(kernelWasmPath);
+          const kernelSha = crypto.createHash('sha256').update(kernelBytes).digest('hex');
+          console.log(`Pinned nanoda_lib kernel.wasm sha256=${kernelSha} (${kernelBytes.length} B)`);
+
+          if (process.env.CLOSURE_GLOB) {
+            const { instance } = await WebAssembly.instantiate(kernelBytes, {
+              env: { on_progress: () => {} },
+            });
+            const { memory, alloc, dealloc, verify_ndjson } = instance.exports;
+            const enc = new TextEncoder();
+            const dec = new TextDecoder();
+            const files = process.env.CLOSURE_GLOB.split(',').map((s) => s.trim()).filter(Boolean);
+            for (const spec of files) {
+              const [fpath, decl] = spec.split(':');
+              if (!fpath || !decl) throw new Error(`Invalid closure spec '${spec}' (expected path:decl)`);
+              const raw = zlib.gunzipSync(fs.readFileSync(fpath));
+              const tBytes = enc.encode(decl);
+              const inPtr = alloc(raw.length);
+              const tPtr = alloc(Math.max(1, tBytes.length));
+              new Uint8Array(memory.buffer, inPtr, raw.length).set(raw);
+              new Uint8Array(memory.buffer, tPtr, tBytes.length).set(tBytes);
+              const packed = verify_ndjson(inPtr, raw.length, tPtr, tBytes.length);
+              const outPtr = Number(packed >> 32n);
+              const outLen = Number(packed & 0xffffffffn);
+              const report = JSON.parse(dec.decode(new Uint8Array(memory.buffer, outPtr, outLen).slice()));
+              dealloc(inPtr, raw.length);
+              dealloc(tPtr, Math.max(1, tBytes.length));
+              dealloc(outPtr, outLen);
+              if (!report.ok || !report.target_found || !report.target_is_proof || !report.standard_axioms_only) {
+                throw new Error(`nanoda_lib rejected ${decl}: ${JSON.stringify(report)}`);
+              }
+              console.log(`nanoda_lib VERIFIED ${decl}: ${report.decls_checked} decls`);
+            }
+          }
+
+          // 2. Validate PPLE v1 via bare-metal edge.wasm validate_pple
+          if (!process.env.PPLE_PATH) {
+            console.log('No pple_artifact_path provided; attestation preflight passed (dry scaffold mode).');
+            process.exit(0);
+          }
+          const payload = fs.readFileSync(process.env.PPLE_PATH);
+          const edgeWasm = fs.readFileSync(path.resolve('src/edge.wasm'));
+          const { instance: edgeInst } = await WebAssembly.instantiate(edgeWasm);
+          const { memory: eMem, scratch_ptr, validate_pple } = edgeInst.exports;
+          const ptr = scratch_ptr(payload.length);
+          if (!ptr) throw new Error('edge.wasm scratch_ptr OOM');
+          new Uint8Array(eMem.buffer, ptr, payload.length).set(payload);
+          const errCode = validate_pple(payload.length);
+          if (errCode !== 0) {
+            throw new Error(`edge.wasm validate_pple rejected ${process.env.PPLE_PATH} with code=${errCode}`);
+          }
+          console.log(`edge.wasm validate_pple PASSED (${payload.length} B)`);
+
+          // 3. Ed25519 sign inside protected engine-attest Environment
+          const privPem = process.env.ENGINE_ATTEST_ED25519_PRIVKEY;
+          if (!privPem) {
+            if (process.env.DRY_RUN === 'true') {
+              console.log('Dry-run without ENGINE_ATTEST_ED25519_PRIVKEY: validation complete.');
+              process.exit(0);
+            }
+            throw new Error('ENGINE_ATTEST_ED25519_PRIVKEY secret not configured in engine-attest Environment');
+          }
+          const privKey = crypto.createPrivateKey(privPem);
+          const sigHex = crypto.sign(null, payload, privKey).toString('hex');
+          console.log(`Ed25519 signed PPLE v1 (${sigHex.slice(0, 16)}...)`);
+
+          if (process.env.DRY_RUN === 'true') {
+            console.log('DRY_RUN=true; skipping R2 PUT.');
+            process.exit(0);
+          }
+          if (!process.env.SYNC_TOKEN || !process.env.SYNC_URL) {
+            throw new Error('SYNC_TOKEN / SYNC_URL required for non-dry-run publish');
+          }
+          const baseName = path.basename(process.env.PPLE_PATH);
+          const targetFile = baseName === 'engine.bin' ? 'engine/engine.bin' : `engine/${baseName}`;
+          const res = await fetch(`${process.env.SYNC_URL.replace(/\/$/, '')}/`, {
+            method: 'PUT',
+            headers: {
+              Authorization: `Bearer ${process.env.SYNC_TOKEN}`,
+              'X-PhysProof-File': targetFile,
+              'X-PhysProof-Sha': process.env.TARGET_SHA,
+              'X-PhysProof-Ed25519-Sig': sigHex,
+              'User-Agent': 'physproof-engine-attest/1.0',
+            },
+            body: payload,
+          });
+          const bodyText = await res.text();
+          if (!res.ok) {
+            throw new Error(`Worker PUT ${targetFile} failed (${res.status}): ${bodyText}`);
+          }
+          console.log(`Published Ed25519-attested ${targetFile}: ${bodyText}`);
+          EOF

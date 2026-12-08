@@ -242,6 +242,168 @@ pub unsafe extern "C" fn validate_wasm_magic(len: u32) -> u32 {
     }
 }
 
+/// Validate a split `PPLE v1` binary artifact sitting at `scratch_base()[0..len]`:
+///   - `kind = 0`: rolling index (`engine.bin`): 64B header (with 32B chain_tip_sha256),
+///     96B episode records, 32B MAP-Elites cells, UTF-8 string pool, 4B IEEE 802.3 CRC32 trailer.
+///   - `kind = 1`: lazy epoch node shard (`engine-nodes-<epoch>.bin`): 64B header (with 32B shard_sha256),
+///     48B node records, UTF-8 string pool, 4B IEEE 802.3 CRC32 trailer.
+/// Returns 0 if valid, else:
+///   1=too small (<68 B), 2=bad PPLE magic, 3=bad version/kind, 4=primary table misaligned/OOB,
+///   5=cells table misaligned/OOB, 6=string pool/trailer size mismatch, 7=record ref/string OOB,
+///   8=CRC32 trailer mismatch, 9=invalid UTF-8 string pool.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn validate_pple(len: u32) -> u32 {
+    let n = len as usize;
+    if n < 68 {
+        return 1;
+    }
+    unsafe {
+        let base = scratch_base() as *const u8;
+        if *base != b'P' || *base.add(1) != b'P' || *base.add(2) != b'L' || *base.add(3) != b'E' {
+            return 2;
+        }
+        let version = rd_u16_le(base, 4);
+        let kind = rd_u16_le(base, 6);
+        if version != 1 || kind > 1 {
+            return 3;
+        }
+
+        // Verify 4-byte IEEE 802.3 CRC32 trailer over [0 .. n - 4]
+        let payload_len = n - 4;
+        let expected_crc = rd_u32_le(base, payload_len);
+        let actual_crc = crc32(payload_len as u32, 0);
+        if actual_crc != expected_crc {
+            return 8;
+        }
+
+        if kind == 0 {
+            let ep_count = rd_u32_le(base, 8) as usize;
+            let cell_count = rd_u32_le(base, 12) as usize;
+            let ep_off = rd_u32_le(base, 16) as usize;
+            let cells_off = rd_u32_le(base, 20) as usize;
+            let str_off = rd_u32_le(base, 24) as usize;
+            let str_len = rd_u32_le(base, 28) as usize;
+
+            if ep_count > 500_000 || cell_count > 250_000 {
+                return 4;
+            }
+            let ep_bytes = match ep_count.checked_mul(96) {
+                Some(v) => v,
+                None => return 4,
+            };
+            let ep_end = match ep_off.checked_add(ep_bytes) {
+                Some(v) => v,
+                None => return 4,
+            };
+            if ep_off < 64 || (ep_off & 7) != 0 || ep_end > payload_len {
+                return 4;
+            }
+
+            let cell_bytes = match cell_count.checked_mul(32) {
+                Some(v) => v,
+                None => return 5,
+            };
+            let cells_end = match cells_off.checked_add(cell_bytes) {
+                Some(v) => v,
+                None => return 5,
+            };
+            if cells_off < ep_end || (cells_off & 7) != 0 || cells_end > payload_len {
+                return 5;
+            }
+
+            let str_end = match str_off.checked_add(str_len) {
+                Some(v) => v,
+                None => return 6,
+            };
+            if str_off < cells_end || str_end != payload_len {
+                return 6;
+            }
+
+            if str_len > 0 {
+                let pool = core::slice::from_raw_parts(base.add(str_off), str_len);
+                if core::str::from_utf8(pool).is_err() {
+                    return 9;
+                }
+            }
+
+            let mut i = 0usize;
+            while i < ep_count {
+                let r = ep_off + i * 96;
+                let s_off = rd_u32_le(base, r + 20) as usize;
+                let s_len = rd_u16_le(base, r + 24) as usize;
+                if s_off.saturating_add(s_len) > str_len {
+                    return 7;
+                }
+                i += 1;
+            }
+
+            let mut c = 0usize;
+            while c < cell_count {
+                let r = cells_off + c * 32;
+                let best_ep = rd_u32_le(base, r + 4) as usize;
+                if ep_count == 0 || best_ep >= ep_count {
+                    return 7;
+                }
+                let s_off = rd_u32_le(base, r + 16) as usize;
+                let s_len = rd_u16_le(base, r + 20) as usize;
+                if s_off.saturating_add(s_len) > str_len {
+                    return 7;
+                }
+                c += 1;
+            }
+            0
+        } else {
+            // kind == 1: lazy epoch node shard (`engine-nodes-<epoch>.bin`)
+            let node_count = rd_u32_le(base, 8) as usize;
+            let nodes_off = rd_u32_le(base, 16) as usize;
+            let str_off = rd_u32_le(base, 20) as usize;
+            let str_len = rd_u32_le(base, 24) as usize;
+            let reserved = rd_u32_le(base, 28);
+            if reserved != 0 {
+                return 3;
+            }
+            if node_count > 1_000_000 {
+                return 4;
+            }
+            let node_bytes = match node_count.checked_mul(48) {
+                Some(v) => v,
+                None => return 4,
+            };
+            let nodes_end = match nodes_off.checked_add(node_bytes) {
+                Some(v) => v,
+                None => return 4,
+            };
+            if nodes_off < 64 || (nodes_off & 7) != 0 || nodes_end > payload_len {
+                return 4;
+            }
+            let str_end = match str_off.checked_add(str_len) {
+                Some(v) => v,
+                None => return 6,
+            };
+            if str_off < nodes_end || str_end != payload_len {
+                return 6;
+            }
+            if str_len > 0 {
+                let pool = core::slice::from_raw_parts(base.add(str_off), str_len);
+                if core::str::from_utf8(pool).is_err() {
+                    return 9;
+                }
+            }
+            let mut i = 0usize;
+            while i < node_count {
+                let r = nodes_off + i * 48;
+                let s_off = rd_u32_le(base, r + 16) as usize;
+                let s_len = rd_u16_le(base, r + 20) as usize;
+                if s_off.saturating_add(s_len) > str_len {
+                    return 7;
+                }
+                i += 1;
+            }
+            0
+        }
+    }
+}
+
 // Compile-time 256-entry IEEE 802.3 CRC32 byte LUT (1024 B .rodata, 3-4x faster than nibble LUT on 8 MiB R2 rollups).
 const fn make_crc32_table() -> [u32; 256] {
     let mut table = [0u32; 256];
