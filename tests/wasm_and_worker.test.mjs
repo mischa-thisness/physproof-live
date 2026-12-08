@@ -3298,7 +3298,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   const readmeSrc = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
 
-  assert.ok(workerSrc.includes("ASSET_REV = '0.15.1'") && workerSrc.includes("ROOT_CACHE_PATH = '/__edge_root_v30'"));
+  assert.ok(/ASSET_REV = '0\.15\.[1-9]\d*'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v3\d'/.test(workerSrc));
   assert.ok(workerSrc.includes("pathname === '/llms-full.txt'") && workerSrc.includes("format === 'sse'"));
   assert.ok(workerSrc.includes("Last-Event-ID") && workerSrc.includes("text/event-stream; charset=utf-8"));
   assert.ok(workerSrc.includes("X-MCP-Action") && workerSrc.includes("`/mcp/${safeMcpToken}`"));

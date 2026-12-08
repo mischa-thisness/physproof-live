@@ -2737,15 +2737,16 @@ function wireEvents() {
           if (!res.ok || doc?.error || doc?.result?.isError) {
             throw new Error(doc?.error?.message || `HTTP ${res.status}`);
           }
-          const lean = sc?.lean_corpus || {};
+          const leanStats = sc?.lean_corpus?.stats || {};
           const soc = sc?.silicon_rtl || {};
           const os = sc?.riscv_os || {};
           const tel = sc?.telemetry || {};
+          const pureStr = typeof leanStats.pure_pct === 'number' ? `${leanStats.pure_pct.toFixed(1)}%` : '?';
           const summaryLines = [
             `✓ HTTP ${res.status} · ${ms} ms · X-MCP-Action: ${actionHdr} · read-only`,
-            `  Lean 4: ${lean.modules ?? '?'} modules · ${lean.pure_pct ?? '?'}% pure · ${lean.sorrys ?? '?'} sorrys · ${sc?.kernel_proofs?.count ?? '?'} nanoda_lib proofs`,
-            `  Silicon: ${soc.kernel_theorems ?? '?'} thms · ${soc.mutants_killed ?? '?'}/${soc.mutants_total ?? '?'} mutants · OS: ${os.stage || '?'} (${os.sorrys ?? 0} sorry)`,
-            `  Telemetry: ${tel.agent_sessions ?? '?'} AI agents · ${tel.human_sessions ?? '?'} humans · ${tel.total_sessions ?? '?'} total sessions`,
+            `  Lean 4: ${fmtNum(leanStats.project_modules ?? leanStats.total_modules ?? 0)} modules · ${pureStr} pure · ${fmtNum(leanStats.total_sorrys ?? 0)} sorrys · ${sc?.kernel_proofs?.count ?? '?'} nanoda_lib proofs`,
+            `  Silicon: ${soc.kernel_theorems ?? '?'} thms · ${soc.mutants_killed ?? '?'}/${soc.mutants_total ?? '?'} mutants · OS: Stage ${os.stage || '?'} (${os.sorrys ?? 0} sorry)`,
+            `  Telemetry: ${fmtNum(tel.agent_totals?.total_sessions ?? 0)} AI agents · ${fmtNum(tel.human_totals?.total_sessions ?? 0)} humans · ${fmtNum(tel.totals?.total_sessions ?? 0)} total sessions`,
             `  Endpoints: /llms-full.txt · /.well-known/mcp/server.json · /?log=live&room=main&format=sse`,
           ];
           agMcpTestOutEl.className = 'ag-mcp-test-out is-ok';

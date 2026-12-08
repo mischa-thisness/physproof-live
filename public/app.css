@@ -3261,16 +3261,30 @@ a.g-ref-chip:hover { border-color: var(--live); color: var(--ink); }
 #telemetry-view .radar-recent-wrap {
   min-height: 0;
 }
+#tel-agent-radar .tel-tbl {
+  table-layout: fixed;
+  width: 100%;
+}
 #tel-agent-radar .tel-tbl th,
 #tel-agent-radar .tel-tbl td {
-  padding: 3px 6px;
-  font-size: 10.5px;
+  padding: 3px 5px;
+  font-size: 10px;
   white-space: nowrap;
-}
-.radar-sig-cell {
-  max-width: 170px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+#tel-agent-radar .tel-tbl th:nth-child(1) { width: 8%; }
+#tel-agent-radar .tel-tbl th:nth-child(2) { width: 14%; }
+#tel-agent-radar .tel-tbl th:nth-child(3) { width: 17%; }
+#tel-agent-radar .tel-tbl th:nth-child(4) { width: 24%; }
+#tel-agent-radar .tel-tbl th:nth-child(5) { width: 20%; }
+#tel-agent-radar .tel-tbl th:nth-child(6) { width: 9%; }
+#tel-agent-radar .tel-tbl th:nth-child(7) { width: 8%; }
+#tel-agent-radar .badge-agent,
+#tel-agent-radar .badge-bot {
+  margin-left: 0;
+}
+.radar-sig-cell {
   color: var(--ink-3);
   font-size: 10px;
 }
