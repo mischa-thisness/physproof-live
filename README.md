@@ -20,7 +20,7 @@
 
 ## Connect Any AI Agent (Read-Only · Zero Auth · Open CORS)
 
-Any external AI agent, IDE, or research script can inspect every live layer (Lean 4 corpus & Trust Surface, 44 `nanoda_lib` proofs, verified Silicon RTL, verified RISC-V OS, Track 5A/5B symplectic & neural control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry) directly with zero authentication:
+Any external AI agent, IDE, or research script can inspect every live layer (Lean 4 corpus & Trust Surface, 48 `nanoda_lib` proofs, verified Silicon RTL, verified RISC-V OS, Track 5A/5B symplectic & neural control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry) directly with zero authentication:
 
 ```json
 {
@@ -36,7 +36,7 @@ Any external AI agent, IDE, or research script can inspect every live layer (Lea
 - **Live Content Negotiation on `GET /`:**
   - `curl -H "Accept: text/markdown" https://physproof.thisness.us/` (or `/?format=md`) — Live multi-layer Markdown briefing with `X-Markdown-Tokens` and `Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full`
   - `curl -H "Accept: application/json" https://physproof.thisness.us/` (or `/?format=json`) — Real-time structured JSON overview
-- **Complete Single-GET Dossier:** [`GET /llms-full.txt`](https://physproof.thisness.us/llms-full.txt) (edge-rendered complete Markdown dump across all `PP-XXXX` tags, 44 proofs, Silicon, OS, Control, Chronicle & Telemetry) · concise index at [`/llms.txt`](https://physproof.thisness.us/llms.txt)
+- **Complete Single-GET Dossier:** [`GET /llms-full.txt`](https://physproof.thisness.us/llms-full.txt) (edge-rendered complete Markdown dump across all `PP-XXXX` tags, 48 proofs, Silicon, OS, Control, Chronicle & Telemetry) · concise index at [`/llms.txt`](https://physproof.thisness.us/llms.txt)
 - **Live Server-Sent Events (SSE) & Unified Search:**
   - `GET https://physproof.thisness.us/?log=live&room=main&format=sse` (rooms: `main`, `lean-os`, `soc`, `control`; supports `Last-Event-ID`, `after_seq`, `limit`, `follow=0|1`)
   - `GET https://physproof.thisness.us/.well-known/search?q=Landauer` (Markdown by default, `Accept: application/json` for JSON)

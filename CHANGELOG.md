@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **v0.15.3 Phase 3 `physproof-system` v0.7.0 Surface & Worker Deploy (`src/{worker,agent_interop}.ts`, `public/{soc_ui.js,index.html,llms.txt}`, `README.md`, `tests/wasm_and_worker.test.mjs`):** Updated `#soc` `MUTANT_EXPLAINERS` with `Mutant10_RtlCtEarlyExitMul` and `Mutant11_RtlIrEarlyExitMul` (`11/11` HW mutants), refreshed static UI/MCP/OpenAPI/`llms.txt`/`README.md` copy for `48` zero-legacy-pin `nanoda_lib` closures, `47` SoC/Integration axioms (`+4` `Custom0Lowering`), `9/9` `yosys equiv`, `pp_ct_mul_ctrl`, and `SOC-001..SOC-013`, and bumped `ASSET_REV` to `0.15.3` (`/__edge_root_v32`).
 - **Phase 3 `physproof-system` Manifest & Chronicle Sync (`public/data/{proofs,chronicle,history}.json`, `chronicle/milestones.json`, `tests/wasm_and_worker.test.mjs`):** Synchronized static fallback `public/data/proofs.json` (`44 → 48` proofs) and `chronicle/milestones.json` (`wasm_proofs: 44 → 48`) with live R2 `https://physproof.thisness.us/proofs.json`, adding the 4 Phase 3 closures (`leanos_superopt_rom_splice`, `leanos_superopt_crypto_certs`, `soc_rtl_ir_ct_mul`, `soc_rtl_const_time_pmp`) and updating all 4 former legacy closures to their zero-legacy-pin Phase 3 digests.
 
 ### Added

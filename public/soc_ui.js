@@ -234,6 +234,8 @@ const MUTANT_EXPLAINERS = {
   Mutant07_DropPmpHighLockLatch: 'Bug injected: drop L=1 hardware retention latch on high PMP entries 4..7 -> Lean rejects writePmpCfg0Locked_preserves_locked8.',
   Mutant08_Sv39BypassVaultPmpCheck: 'Bug injected: allow adversarial Sv39 PTE (VA 0x1000 -> PA 0x8000_1000) to bypass PMP1 -> Lean rejects Sv39 defense-in-depth.',
   Mutant09_CustomZeroizeAllowedInUmode: 'Bug injected: omit M-mode privilege gate on custom-0 pp.zeroize decoder -> Lean rejects ir_custom0_zeroize_traps_non_mmode.',
+  Mutant10_RtlCtEarlyExitMul: 'Bug injected: retire RV64M multiply in 3 cycles (skipping .wb) when rs1 == 0 -> Lean rejects rtl_early_exit_mul_mutant_breaks_ct.',
+  Mutant11_RtlIrEarlyExitMul: 'Bug injected: wire rs1_val == 0 early-exit bypass directly into emitted pp_ct_mul_ctrl AST -> Lean rejects ir_ct_mul_ctrl_operand_independent.',
 };
 
 const WEBGPU_RECT_WGSL = `
