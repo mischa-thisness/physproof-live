@@ -174,12 +174,17 @@ LAKEFILE_FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("--trust flag", re.compile(r"--trust(?:=|\s+)[1-9]")),
 ]
 
-# Paths quarantined from autonomous RSI edits (`CNL-20261208-15A8` Gate 0 P0-B).
+# Paths quarantined from autonomous RSI edits (`CNL-20261208-15A8` Gate 0 P0-B + `CNL-20261208-2E61` G0-Sec).
 IMMUTABLE_EXACT_PATHS: set[str] = {
     "PhysProof/Linter.lean",
     "PhysProof/Axioms/LiveAxiomInventory.lean",
+    "PhysProof/Targets/TheoryCerts/Contract.lean",
     "TRUST.md",
     "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "LICENSES/third-party-manifest.json",
+    "formalization.yaml",
     "lean-toolchain",
     "lakefile.toml",
     "lakefile.lean",
@@ -200,6 +205,8 @@ IMMUTABLE_EXACT_PATHS: set[str] = {
 IMMUTABLE_PREFIXES: tuple[str, ...] = (
     "PhysProof/Validation/",
     "PhysProof/Util/",
+    "LICENSES/",
+    "vendor/",
     ".github/",
 )
 GAP_CORRECTNESS_RE = re.compile(r"^PhysProof/Foundations/ItFromBit/GapCorrectness[^/]*\.lean$")
