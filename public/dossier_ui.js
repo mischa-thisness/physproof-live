@@ -33,15 +33,16 @@ export function createDossierUi(ctx) {
     return dossierShardCache.get(slug);
   }
 
-  async function renderModuleDossier(modId) {
+  async function renderModuleDossier(modId, targetEl = null) {
     const rows = ctx.getRows();
-    const mdBodyEl = ctx.mdBodyEl;
+    const mdBodyEl = targetEl || ctx.mdBodyEl;
     if (!mdBodyEl || modId < 0 || modId >= rows.length) return;
+    if (targetEl) targetEl.dataset.dossierModId = String(modId);
     const m = rows[modId];
     const meta = ctx.getMeta();
 
     const renderBody = (dossierEntry, shardDoc) => {
-      if (ctx.getOpenDossierId() !== modId) return;
+      if (targetEl ? targetEl.dataset.dossierModId !== String(modId) : ctx.getOpenDossierId() !== modId) return;
       const proofMap = ctx.getProofMap();
       const tagsByModPath = ctx.getTagsByModPath();
       const scopesByModPath = ctx.getScopesByModPath();
@@ -78,7 +79,7 @@ export function createDossierUi(ctx) {
       if (m.flags & FLAG_UNSAFE) addBadge('! UNSAFE', 'c-ax');
       if (m.flags & FLAG_PERM_GAP) addBadge('OPEN PROBLEM / FORMALIZATION GAP', 'c-sorry');
       if (m.scopeGrade) addBadge(`SCOPE · ${m.scopeGrade.toUpperCase()}`, ctx.scopeGradeClass(m.scopeGrade));
-      if (proofMap.has(m.path)) addBadge('⚡ NANODA_LIB WASM VERIFIABLE', 'c-pure');
+      if (proofMap.has(m.path)) addBadge('NANODA_LIB WASM VERIFIABLE', 'c-pure');
       const silMatch = ctx.siliconTheoryMap.get(m.path);
       if (silMatch) addBadge(`SILICON · ${silMatch.label.toUpperCase()}`, 'c-live');
       frag.appendChild(badges);
@@ -445,22 +446,15 @@ export function createDossierUi(ctx) {
         frag.appendChild(sec);
       }
 
-      // Actions row
+      // Actions row (duplicate GRAPH and redundant LIVE FEED removed; header hosts GRAPH & SOURCE)
       const acts = document.createElement('div');
       acts.className = 'md-actions';
-      const gBtn = document.createElement('button');
-      gBtn.type = 'button';
-      gBtn.className = 'btn';
-      gBtn.textContent = '⌖ FLY TO GRAPH';
-      gBtn.addEventListener('click', () => ctx.flyToGraphModule(m.path));
-      acts.appendChild(gBtn);
-
       const pr = proofMap.get(m.path);
       if (pr) {
         const vb = document.createElement('button');
         vb.type = 'button';
         vb.className = 'btn btn-verify';
-        vb.textContent = `⚡ VERIFY KERNEL (${pr.key})`;
+        vb.textContent = `VERIFY KERNEL (${pr.key})`;
         vb.addEventListener('click', () => ctx.ensureKernelDrawer(true, pr));
         acts.appendChild(vb);
       }
@@ -472,13 +466,7 @@ export function createDossierUi(ctx) {
         sb.addEventListener('click', () => ctx.openSiliconView(silMatch.block, 'block'));
         acts.appendChild(sb);
       }
-      const lb = document.createElement('button');
-      lb.type = 'button';
-      lb.className = 'btn btn-live';
-      lb.textContent = 'LIVE FEED';
-      lb.addEventListener('click', () => ctx.toggleLive(true, 'main'));
-      acts.appendChild(lb);
-      frag.appendChild(acts);
+      if (acts.childNodes.length) frag.appendChild(acts);
 
       // =========================================================================
       // 3-ZONE SPLIT-TRUST DOSSIER (Lazy-loaded from /dossier-<area>.json)

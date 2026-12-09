@@ -1,5 +1,4 @@
-// PhysProof Live — Irreducible DOM Shim for `public/tips.wasm` (#![no_std] Rust SIMD128)
-// Catalog, normalization, RV64/PMP/E×B formatters, footnotes & layout run in `tips.wasm`.
+// PhysProof Live — Irreducible DOM Shim for public/tips.wasm (#![no_std] Rust SIMD128)
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
@@ -242,8 +241,10 @@ export async function initTooltips(initialHoverEl = null) {
   const tagEl = mk('span', 'ppl-tip-tag');
   headEl.append(titleEl, tagEl);
   const bodyEl = mk('div', 'ppl-tip-body');
+  const intWrapEl = mk('div', 'ppl-tip-int');
+  intWrapEl.hidden = true;
   const liveEl = mk('div', 'ppl-tip-live');
-  tipEl.replaceChildren(headEl, bodyEl, liveEl);
+  tipEl.replaceChildren(headEl, bodyEl, intWrapEl, liveEl);
 
   let activeTarget = null;
   let pendingTarget = null;
@@ -303,8 +304,14 @@ export async function initTooltips(initialHoverEl = null) {
     titleEl.textContent = tip.title || '';
     tagEl.hidden = !tip.tag;
     tagEl.textContent = tip.tag || '';
-    bodyEl.textContent = tip.body || '';
-    liveEl.hidden = !(liveNote && liveNote !== tip.body);
+    const rawBody = String(tip.body || '');
+    const si = rawBody.indexOf('\x1e');
+    const techTxt = si >= 0 ? rawBody.slice(0, si).trim() : rawBody;
+    const intTxt = si >= 0 ? rawBody.slice(si + 1).trim() : '';
+    bodyEl.textContent = techTxt;
+    intWrapEl.hidden = !intTxt;
+    intWrapEl.textContent = intTxt;
+    liveEl.hidden = !(liveNote && liveNote !== techTxt && liveNote !== rawBody);
     liveEl.textContent = liveNote || '';
 
     tipEl.dataset.tone = tip.tone || 'neutral';
@@ -317,7 +324,7 @@ export async function initTooltips(initialHoverEl = null) {
     const r = targetEl.getBoundingClientRect();
     const args = [
       Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height),
-      tipEl.offsetWidth || 340, tipEl.offsetHeight || 96,
+      tipEl.offsetWidth || 400, tipEl.offsetHeight || 136,
       window.innerWidth || 1280, window.innerHeight || 720,
     ];
     const packed = typeof w.e.layout_box_at === 'function'

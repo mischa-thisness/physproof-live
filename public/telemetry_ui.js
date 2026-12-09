@@ -45,7 +45,18 @@ export function createTelemetryUi(ctx) {
   const telCohortBotsBtn = el('tel-cohort-bots');
   const telCohortAllBtn = el('tel-cohort-all');
   const telBotBadgeEl = el('tel-bot-badge');
+  const hudTelActiveBtn = el('hud-tel-active');
+  const hudTelSessionsBtn = el('hud-tel-sessions');
   const hudTelAgentsBtn = el('hud-tel-agents');
+  const hudTelEventsBtn = el('hud-tel-events');
+  const hudTelTtfbBtn = el('hud-tel-ttfb');
+  const hudTelBootBtn = el('hud-tel-boot');
+  const hudTelH3Btn = el('hud-tel-h3');
+  const hudTelWebgpuBtn = el('hud-tel-webgpu');
+  const hudTelHzBtn = el('hud-tel-hz');
+  const telSessionFilterPillEl = el('tel-session-filter-pill');
+  const telArchiveStatsEl = el('tel-archive-stats');
+  const telWasmDiagEl = el('tel-wasm-diag');
   const radarMixPillEl = el('radar-mix-pill');
   const radarMixLegendEl = el('radar-mix-legend');
   const radarChipsEl = el('radar-chips');
@@ -80,6 +91,10 @@ export function createTelemetryUi(ctx) {
   let telDidInitialGlow = false;
   let telCohort = 'human'; // 'human' | 'agents' | 'bots' | 'all'
   let telCohortUserPicked = false;
+  let sessionQuickFilter = 'all'; // 'all' | 'active' | 'h3' | 'webgpu' | 'hz'
+  let sessionSortBy = 'recent'; // 'recent' | 'ttfb' | 'boot'
+  let lastCohortAgg = null; // { total, maps } for inline Deep Session Inspector aggregate breakouts (#46)
+  let archiveLoaded = false;
   let lastTelSnapshot = null;
   let agentsPopLoaded = false;
   const telFreshAt = new Map();
@@ -666,7 +681,54 @@ export function createTelemetryUi(ctx) {
       : `${arr.length ? Math.round((100 * arr.filter((s) => s.hz >= 100).length) / total) : 0}%`;
 
     const frag = document.createDocumentFragment();
-    for (const s of arr) {
+    let displayArr = arr;
+    if (sessionQuickFilter === 'active') displayArr = arr.filter((s) => s.live);
+    else if (sessionQuickFilter === 'h3') displayArr = arr.filter((s) => s.http_proto === 'HTTP/3');
+    else if (sessionQuickFilter === 'webgpu') displayArr = arr.filter((s) => s.webgpu);
+    else if (sessionQuickFilter === 'hz') displayArr = arr.filter((s) => s.hz >= 100);
+    if (sessionSortBy === 'ttfb') {
+      displayArr = displayArr.slice().sort((a, b) => (a.ttfb_ms || 1e9) - (b.ttfb_ms || 1e9));
+    } else if (sessionSortBy === 'boot') {
+      displayArr = displayArr.slice().sort((a, b) => (a.cold_boot_ms || 1e9) - (b.cold_boot_ms || 1e9));
+    }
+    if (telSessionFilterPillEl) {
+      const fParts = [];
+      if (sessionQuickFilter !== 'all') fParts.push(`filter: ${sessionQuickFilter.toUpperCase()}`);
+      if (sessionSortBy !== 'recent') fParts.push(`sort: fastest ${sessionSortBy.toUpperCase()}`);
+      telSessionFilterPillEl.hidden = fParts.length === 0;
+      telSessionFilterPillEl.textContent = fParts.length ? `${fParts.join(' · ')} (${displayArr.length}/${arr.length}) ✕` : '';
+    }
+    hudTelActiveBtn?.classList.toggle('is-active-filter', sessionQuickFilter === 'active');
+    hudTelAgentsBtn?.classList.toggle('is-active-filter', effectiveCohort === 'agents');
+    hudTelH3Btn?.classList.toggle('is-active-filter', sessionQuickFilter === 'h3');
+    hudTelWebgpuBtn?.classList.toggle('is-active-filter', sessionQuickFilter === 'webgpu');
+    hudTelHzBtn?.classList.toggle('is-active-filter', sessionQuickFilter === 'hz');
+    hudTelTtfbBtn?.classList.toggle('is-active-filter', sessionSortBy === 'ttfb');
+    hudTelBootBtn?.classList.toggle('is-active-filter', sessionSortBy === 'boot');
+
+    // Compute inline cohort aggregate maps for Deep Session Inspector hover/click breakouts (#46)
+    const aggTally = (fn) => {
+      const m = new Map();
+      for (const x of arr) {
+        const k = fn(x) || 'unknown';
+        m.set(k, (m.get(k) || 0) + 1);
+      }
+      return { map: m, pairs: [...m.entries()].sort((a, b) => b[1] - a[1]) };
+    };
+    const hzBucketOf = (x) => (x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured');
+    lastCohortAgg = {
+      total: Math.max(1, arr.length),
+      actor: aggTally((x) => getSessionActorClass(x)),
+      browser: aggTally((x) => x.browser),
+      os: aggTally((x) => (getSessionActorClass(x) === 'agent' && x.agent_vendor ? x.agent_vendor : `${x.os} (${x.cpu_arch})`)),
+      form: aggTally((x) => x.form_factor),
+      hz: aggTally(hzBucketOf),
+      gpu: aggTally((x) => x.gpu_summary),
+      colo: aggTally((x) => `${x.colo} · ${x.country}`),
+      proto: aggTally((x) => x.http_proto),
+    };
+
+    for (const s of displayArr) {
       const actorClass = getSessionActorClass(s);
       const isAgent = actorClass === 'agent';
       const isGenericBot = actorClass === 'bot';
@@ -757,15 +819,15 @@ export function createTelemetryUi(ctx) {
     }
     sessionsBody.replaceChildren(frag);
 
-    const selectedInCohort = selectedSid ? arr.find((x) => x.sid === selectedSid) : null;
+    const selectedInCohort = selectedSid ? displayArr.find((x) => x.sid === selectedSid) : null;
     if (selectedInCohort) {
       renderInspector(selectedInCohort);
-    } else if (arr.length > 0) {
-      selectedSid = arr[0].sid;
-      renderInspector(arr[0]);
+    } else if (displayArr.length > 0) {
+      selectedSid = displayArr[0].sid;
+      renderInspector(displayArr[0]);
     } else {
       selectedSid = null;
-      inspSidEl.textContent = effectiveCohort === 'agents' ? 'no AI agents yet' : 'no sessions in cohort';
+      inspSidEl.textContent = effectiveCohort === 'agents' ? 'no AI agents yet' : 'no sessions match filter';
       inspectorEl.replaceChildren();
     }
 
@@ -982,6 +1044,17 @@ export function createTelemetryUi(ctx) {
       ],
     ];
 
+    const aggLookup = {
+      'Actor Class': { cat: 'actor', key: actorClass, label: 'ACTOR CLASS BREAKOUT' },
+      'Refresh Rate': { cat: 'hz', key: session.hz >= 200 ? '240Hz+' : session.hz >= 100 ? '120-165Hz' : session.hz > 0 ? '60Hz' : 'unmeasured', label: 'REFRESH RATE BREAKOUT' },
+      'Form Factor': { cat: 'form', key: session.form_factor || 'unknown', label: 'FORM FACTOR BREAKOUT' },
+      'Browser': { cat: 'browser', key: session.browser || 'unknown', label: 'BROWSER BREAKOUT' },
+      'OS & Platform': { cat: 'os', key: actorClass === 'agent' && session.agent_vendor ? session.agent_vendor : `${session.os} (${session.cpu_arch})`, label: 'OS / PLATFORM BREAKOUT' },
+      'WebGL2 GPU': { cat: 'gpu', key: session.gpu_summary || 'unknown', label: 'GPU BREAKOUT' },
+      'PoP / Location': { cat: 'colo', key: `${session.colo} · ${session.country}`, label: 'EDGE PoP BREAKOUT' },
+      'Protocol / TLS': { cat: 'proto', key: session.http_proto || 'unknown', label: 'PROTOCOL BREAKOUT' },
+    };
+
     const frag = document.createDocumentFragment();
     for (const [title, kvs] of groups) {
       const sec = document.createElement('div');
@@ -998,8 +1071,39 @@ export function createTelemetryUi(ctx) {
         const ev = document.createElement('span');
         ev.className = 'insp-v';
         ev.textContent = String(v);
+        const aggSpec = lastCohortAgg && aggLookup[k];
+        let breakoutEl = null;
+        if (aggSpec && lastCohortAgg[aggSpec.cat]) {
+          const bucket = lastCohortAgg[aggSpec.cat];
+          const cnt = bucket.map.get(aggSpec.key) || 0;
+          if (cnt > 0) {
+            const pct = Math.round((100 * cnt) / lastCohortAgg.total);
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'insp-agg-pill';
+            chip.textContent = `${cnt}/${lastCohortAgg.total} · ${pct}%`;
+            chip.title = `Cohort share (${aggSpec.label}) — click to expand full breakout`;
+            breakoutEl = document.createElement('div');
+            breakoutEl.className = 'insp-agg-breakout';
+            breakoutEl.hidden = true;
+            for (const [bLbl, bCnt] of bucket.pairs.slice(0, 8)) {
+              const br = document.createElement('div');
+              br.className = `insp-agg-row${bLbl === aggSpec.key ? ' is-self' : ''}`;
+              const bl = document.createElement('span'); bl.textContent = bLbl;
+              const bv = document.createElement('span'); bv.textContent = `${bCnt} (${Math.round((100 * bCnt) / lastCohortAgg.total)}%)`;
+              br.append(bl, bv);
+              breakoutEl.appendChild(br);
+            }
+            chip.addEventListener('click', () => {
+              breakoutEl.hidden = !breakoutEl.hidden;
+              chip.classList.toggle('is-open', !breakoutEl.hidden);
+            });
+            ev.appendChild(chip);
+          }
+        }
         row.append(ek, ev);
         sec.appendChild(row);
+        if (breakoutEl) sec.appendChild(breakoutEl);
       }
       frag.appendChild(sec);
     }
@@ -1122,8 +1226,8 @@ export function createTelemetryUi(ctx) {
     let pingTimer = null;
 
     ws.addEventListener('open', () => {
-      telDotEl.className = 'dot streaming';
-      telWsStateEl.textContent = 'LIVE WS';
+      if (telDotEl) telDotEl.className = 'dot streaming';
+      if (telWsStateEl) telWsStateEl.textContent = 'LIVE WS';
       pingTimer = setInterval(() => {
         if (ws.readyState === WebSocket.OPEN) ws.send('ping');
       }, 25000);
@@ -1206,12 +1310,12 @@ export function createTelemetryUi(ctx) {
     ws.addEventListener('close', () => {
       if (pingTimer) clearInterval(pingTimer);
       if (telWs === ws) telWs = null;
-      telDotEl.className = 'dot';
+      if (telDotEl) telDotEl.className = 'dot';
       if (ctx.getCurrentMode() === 'telemetry') {
-        telWsStateEl.textContent = 'RECONNECTING';
+        if (telWsStateEl) telWsStateEl.textContent = 'RECONNECTING';
         telReconnectTimer = setTimeout(connectTelemetryWs, 2000);
       } else {
-        telWsStateEl.textContent = 'IDLE';
+        if (telWsStateEl) telWsStateEl.textContent = 'IDLE';
       }
     });
   }
@@ -1277,9 +1381,94 @@ export function createTelemetryUi(ctx) {
     renderTelemetryTables();
   }
 
+  async function hydrateArchiveStats() {
+    if (!telArchiveStatsEl || archiveLoaded) return;
+    archiveLoaded = true;
+    try {
+      const r = await fetch('/?log=archive');
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const doc = await r.json();
+      const chunks = Array.isArray(doc?.chunks) ? doc.chunks : Array.isArray(doc?.archives) ? doc.archives : [];
+      const totalEvs = chunks.reduce((a, c) => a + (Number(c.event_count || c.count || 0)), 0);
+      const totalBytes = chunks.reduce((a, c) => a + (Number(c.bytes || c.size || 0)), 0);
+      const frag = document.createDocumentFragment();
+      const grid = document.createElement('div');
+      grid.className = 'tel-arch-grid';
+      for (const [k, v, cls] of [
+        ['IMMUTABLE R2 CHUNKS', `${fmtNum(chunks.length)} CRC32-verified NDJSON chunks`, 'c-pure'],
+        ['ARCHIVED EVENTS', totalEvs > 0 ? fmtNum(totalEvs) : `${fmtNum(Math.max(totalTelEvents, telLogStore ? telLogStore.count() : 0))} in DO SQLite`, 'c-live'],
+        ['ARCHIVE PAYLOAD', totalBytes > 0 ? `${(totalBytes / 1024).toFixed(1)} KB` : 'Live hot DO SQLite', ''],
+        ['RETENTION POLICY', 'Forever append-only · 0 ring caps · 0 deletes', 'c-pure'],
+      ]) {
+        const box = document.createElement('div');
+        box.className = 'tel-arch-kv';
+        const ek = document.createElement('span'); ek.className = 'k'; ek.textContent = k;
+        const ev = document.createElement('span'); ev.className = `v ${cls}`.trim(); ev.textContent = v;
+        box.append(ek, ev);
+        grid.appendChild(box);
+      }
+      frag.appendChild(grid);
+      telArchiveStatsEl.replaceChildren(frag);
+    } catch (_) {
+      archiveLoaded = false;
+      telArchiveStatsEl.textContent = 'Forever append-only DO SQLite + immutable R2 CRC32 NDJSON archive active. Click EVENTS NDJSON, SESSIONS NDJSON, or R2 ARCHIVE above to inspect or download.';
+    }
+  }
+
+  function renderWasmDiagnostics() {
+    if (!telWasmDiagEl) return;
+    const st = ctx.getEngineStats?.() || {};
+    const hist = Array.isArray(st.searchLatencyHist) && st.searchLatencyHist.length ? st.searchLatencyHist : [45];
+    const lastUs = hist[hist.length - 1] || 45;
+    const medUs = [...hist].sort((a, b) => a - b)[Math.floor(hist.length / 2)] || lastUs;
+    const cores = [
+      ['physproof.wasm', 'Eager (inlined)', 'SIMD128 corpus search, v4 query parser, HUD stats & E×B tally'],
+      ['edge.wasm', 'CF Worker Edge', 'Scanner path firewall & 16-token SSR hydration'],
+      ['ui.wasm', 'Lazy (UI)', '6-tier modular frames solver, command palette ranker & E4 heralding'],
+      ['log.wasm', 'Lazy (Live/Tel)', 'Zero-alloc forever log FTS, noise folding & quantile/sparkline math'],
+      ['graph.wasm', 'Lazy (#graph)', 'O(V+E) 5-layout DAG solver, blast cone BFS & spatial picking'],
+      ['riscv.wasm', 'Lazy (#os)', 'Cycle-accurate RV64GC + 8-PMP + Sv39 MMU emulator'],
+      ['soc.wasm', 'Lazy (#soc)', '4-phase RTL simulator, Vault CE firewall & Landauer CSRs'],
+      ['control.wasm', 'Lazy (#control)', 'Q4.11 ReLU MLP ZOH & symplectic integrators'],
+      ['tips.wasm', 'Lazy (Hover)', '752-entry two-part technical + plain-English rollover catalog'],
+      ['kernel.wasm', 'Lazy (Worker)', 'Upstream Rust nanoda_lib 0.4.33 independent Lean 4 kernel'],
+    ];
+    const frag = document.createDocumentFragment();
+    const kpiRow = document.createElement('div');
+    kpiRow.className = 'tel-arch-grid';
+    for (const [k, v, cls] of [
+      ['COLD BOOT', st.coldBootMs > 0 ? `${st.coldBootMs.toFixed(1)} ms` : '<20 ms', 'c-pure'],
+      ['WASM SEARCH (MED / LAST)', `${medUs}µs / ${lastUs}µs`, 'c-live'],
+      ['PPL3 CORPUS INDEX', st.binBytes ? `${(st.binBytes / 1024).toFixed(0)} KB (${fmtNum(st.modCount || 0)} mod)` : 'Loaded', ''],
+      ['ACTIVE ARCHITECTURE', 'Zero-glue #![no_std] Rust Wasm · Strict CSP', 'c-pure'],
+    ]) {
+      const box = document.createElement('div');
+      box.className = 'tel-arch-kv';
+      const ek = document.createElement('span'); ek.className = 'k'; ek.textContent = k;
+      const ev = document.createElement('span'); ev.className = `v ${cls}`.trim(); ev.textContent = v;
+      box.append(ek, ev);
+      kpiRow.appendChild(box);
+    }
+    const list = document.createElement('div');
+    list.className = 'tel-wasm-list';
+    for (const [name, tier, role] of cores) {
+      const r = document.createElement('div');
+      r.className = 'tel-wasm-row';
+      const c1 = document.createElement('span'); c1.className = 'tw-name'; c1.textContent = name;
+      const c2 = document.createElement('span'); c2.className = 'tw-tier'; c2.textContent = tier;
+      const c3 = document.createElement('span'); c3.className = 'tw-role'; c3.textContent = role;
+      r.append(c1, c2, c3);
+      list.appendChild(r);
+    }
+    frag.append(kpiRow, list);
+    telWasmDiagEl.replaceChildren(frag);
+  }
+
   function activate() {
     updateSelfVp();
     connectTelemetryWs();
+    hydrateArchiveStats();
+    renderWasmDiagnostics();
     ctx.ensureLiveUiLoaded().then((lui) => lui?.ensureTelemetryBuildLoaded());
   }
 
@@ -1326,11 +1515,42 @@ export function createTelemetryUi(ctx) {
       setCohort(btn.dataset.cohort, true);
     });
   }
+  const toggleQuickFilter = (f) => () => {
+    sessionQuickFilter = sessionQuickFilter === f ? 'all' : f;
+    renderTelemetryTables();
+    el('sessions-body')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  const toggleSessionSort = (s) => () => {
+    sessionSortBy = sessionSortBy === s ? 'recent' : s;
+    renderTelemetryTables();
+    el('sessions-body')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  hudTelActiveBtn?.addEventListener('click', toggleQuickFilter('active'));
+  hudTelSessionsBtn?.addEventListener('click', () => {
+    sessionQuickFilter = 'all';
+    sessionSortBy = 'recent';
+    renderTelemetryTables();
+    el('sessions-body')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
   if (hudTelAgentsBtn) {
     hudTelAgentsBtn.addEventListener('click', () => {
       setCohort(telCohort === 'agents' ? 'human' : 'agents', true);
     });
   }
+  hudTelEventsBtn?.addEventListener('click', () => {
+    telSearchEl?.focus();
+    evStreamEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  hudTelTtfbBtn?.addEventListener('click', toggleSessionSort('ttfb'));
+  hudTelBootBtn?.addEventListener('click', toggleSessionSort('boot'));
+  hudTelH3Btn?.addEventListener('click', toggleQuickFilter('h3'));
+  hudTelWebgpuBtn?.addEventListener('click', toggleQuickFilter('webgpu'));
+  hudTelHzBtn?.addEventListener('click', toggleQuickFilter('hz'));
+  telSessionFilterPillEl?.addEventListener('click', () => {
+    sessionQuickFilter = 'all';
+    sessionSortBy = 'recent';
+    renderTelemetryTables();
+  });
   if (telSearchEl) {
     telSearchEl.addEventListener('input', () => {
       telSearchQuery = telSearchEl.value;

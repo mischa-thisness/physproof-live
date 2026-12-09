@@ -1,0 +1,381 @@
+/* PhysProof Live — Lazy-Loaded Lean 4 Source & Math Viewer Stylesheet
+   Loaded strictly on demand by /lean_viewer.js (+0 B cold boot, strict CSP style-src 'self'). */
+
+.lv-drawer {
+  position: fixed;
+  top: 40px;
+  right: 0;
+  bottom: 24px;
+  width: min(860px, 68vw);
+  z-index: 56;
+  display: flex;
+  flex-direction: column;
+  background: var(--s0, #000000);
+  border-left: 1px solid var(--rule-hi, #273244);
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.92);
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+.lv-drawer[hidden] { display: none; }
+.lv-drawer.is-maximized {
+  width: 100vw;
+  left: 0;
+  border-left: 0;
+  z-index: 62;
+}
+
+.lv-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--s1, #040608);
+  border-bottom: 1px solid var(--rule-lo, #161d29);
+  flex-shrink: 0;
+}
+.lv-hdr-l {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.lv-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-0, #f1f5f9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lv-hdr-r {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.lv-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--s1, #040608);
+  border-bottom: 1px solid var(--rule-lo, #161d29);
+  flex-shrink: 0;
+}
+.lv-search-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 180px;
+  max-width: 300px;
+}
+.lv-search {
+  width: 100%;
+  height: 22px;
+  padding: 0 7px;
+  background: var(--s0, #000);
+  border: 1px solid var(--rule-lo, #1a2332);
+  border-radius: 3px;
+  color: var(--ink-0, #f1f5f9);
+  font: inherit;
+  font-size: 11px;
+}
+.lv-search:focus { outline: none; border-color: var(--neon, #38bdf8); }
+.lv-match-cnt {
+  font-size: 10px;
+  color: var(--ink-3, #64748b);
+  white-space: nowrap;
+}
+.lv-outline-sel {
+  max-width: 240px;
+  height: 22px;
+  font-size: 10.5px;
+}
+
+.lv-lint-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #03060a;
+  border-bottom: 1px solid var(--rule-lo, #161d29);
+  font-size: 10.5px;
+  flex-shrink: 0;
+}
+.lv-lint-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--rule-lo, #1a2332);
+  background: var(--s1, #040608);
+  color: var(--ink-1, #cbd5e1);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.lv-lint-chip:hover { border-color: var(--neon, #38bdf8); color: #fff; }
+.lv-lint-chip.is-pure { border-color: rgba(52, 211, 153, 0.4); color: #34d399; }
+.lv-lint-chip.is-warn { border-color: rgba(251, 191, 36, 0.45); color: #fbbf24; }
+.lv-lint-chip.is-err { border-color: rgba(248, 113, 113, 0.5); color: #f87171; }
+.lv-lint-chip.is-info { border-color: rgba(56, 189, 248, 0.4); color: #38bdf8; }
+
+.lv-live-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px;
+  background: #040912;
+  border-bottom: 1px solid #16243a;
+  font-size: 10.5px;
+  flex-shrink: 0;
+}
+.lv-live-strip[hidden] { display: none; }
+.lv-live-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #7dd3fc;
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+.lv-live-events {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 112px;
+  overflow-y: auto;
+}
+.lv-live-ev {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 5px;
+  background: rgba(8, 15, 28, 0.75);
+  border-left: 2px solid #38bdf8;
+  color: var(--ink-1, #cbd5e1);
+  font-size: 10.5px;
+}
+.lv-live-ev-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+.lv-live-ev-ts {
+  font-size: 9.5px;
+  color: var(--ink-3, #64748b);
+  flex-shrink: 0;
+}
+.lv-live-ev-txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lv-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--s0, #000000);
+  padding: 8px 0 32px;
+}
+.lv-loading, .lv-error {
+  padding: 20px 16px;
+  font-size: 12px;
+  color: var(--ink-2, #94a3b8);
+}
+.lv-error { color: #f87171; }
+
+/* Rendered LaTeX / Markdown docstring card in Beautified mode */
+.lv-doc-card {
+  margin: 10px 14px 6px 56px;
+  padding: 10px 14px;
+  background: #060a10;
+  border: 1px solid #172336;
+  border-left: 3px solid #38bdf8;
+  border-radius: 3px;
+  color: #dbe4f0;
+  font-family: var(--font-math, ui-sans-serif, system-ui, sans-serif);
+  font-size: 12.5px;
+  line-height: 1.58;
+}
+.lv-doc-card.is-mod-doc {
+  border-left-color: #34d399;
+  background: #040b09;
+  border-color: #122922;
+}
+.lv-doc-badge {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+}
+.lv-doc-card.is-mod-doc .lv-doc-badge {
+  background: rgba(52, 211, 153, 0.14);
+  color: #34d399;
+}
+.lv-doc-h {
+  margin: 4px 0 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+.lv-doc-p { margin: 4px 0; }
+.lv-doc-ul { margin: 4px 0 4px 18px; padding: 0; }
+.lv-doc-li { margin: 2px 0; }
+.lv-doc-code {
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: #0d1522;
+  border: 1px solid #1b283d;
+  color: #93c5fd;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+}
+
+/* Native zero-CDN LaTeX math typesetting */
+.lv-math-display {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: #02050a;
+  border: 1px solid #141f30;
+  border-radius: 3px;
+  text-align: center;
+  font-family: var(--font-math, "Cambria Math", "STIX Two Math", Georgia, serif);
+  font-size: 14px;
+  color: #f1f5f9;
+  overflow-x: auto;
+}
+.lv-math-inline {
+  font-family: var(--font-math, "Cambria Math", "STIX Two Math", Georgia, serif);
+  color: #e2f1ff;
+  font-size: 13px;
+  padding: 0 1px;
+}
+.lv-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 2px;
+  line-height: 1.15;
+  font-size: 0.9em;
+}
+.lv-frac-num {
+  padding: 0 3px 1px;
+  border-bottom: 1px solid currentColor;
+}
+.lv-frac-den { padding: 1px 3px 0; }
+.lv-math-bb { font-weight: 700; color: #7dd3fc; }
+.lv-math-cal { font-style: italic; color: #c4b5fd; }
+.lv-math-op { color: #38bdf8; margin: 0 2px; }
+.lv-math-sqrt { display: inline-flex; align-items: baseline; }
+.lv-math-rad { border-top: 1px solid currentColor; padding: 0 2px; }
+
+/* Code lines & syntax highlighting */
+.lv-code {
+  font-family: var(--font-math, var(--font-mono, ui-monospace, monospace));
+  font-size: 12px;
+  line-height: 1.56;
+  tab-size: 2;
+}
+.lv-line {
+  display: grid;
+  grid-template-columns: 48px 14px 1fr;
+  align-items: baseline;
+  padding: 0 14px 0 4px;
+  min-height: 19px;
+}
+.lv-line:hover { background: rgba(56, 189, 248, 0.05); }
+.lv-line.is-target { background: rgba(56, 189, 248, 0.16); outline: 1px solid rgba(56, 189, 248, 0.4); }
+.lv-line.is-match { background: rgba(251, 191, 36, 0.12); }
+.lv-line.is-hazard { background: rgba(248, 113, 113, 0.1); }
+.lv-line.is-sorry { background: rgba(251, 191, 36, 0.09); }
+.lv-ln {
+  text-align: right;
+  padding-right: 8px;
+  color: #475569;
+  font-size: 10.5px;
+  user-select: none;
+  cursor: pointer;
+}
+.lv-ln:hover { color: #38bdf8; }
+.lv-gutter {
+  font-size: 10px;
+  text-align: center;
+  user-select: none;
+}
+.lv-gutter.g-decl { color: #34d399; }
+.lv-gutter.g-sorry { color: #fbbf24; font-weight: 700; }
+.lv-gutter.g-ax { color: #f87171; font-weight: 700; }
+.lv-gutter.g-guard { color: #38bdf8; }
+.lv-src {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #e2e8f0;
+}
+
+.lv-fold-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 14px 2px 66px;
+  padding: 2px 8px;
+  background: #070d17;
+  border: 1px solid #1b2a40;
+  border-radius: 3px;
+  color: #7dd3fc;
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.lv-fold-pill:hover { border-color: #38bdf8; color: #fff; background: #0c1626; }
+
+/* Lean 4 syntax token palette (high-contrast OLED) */
+.tk-decl { color: #34d399; font-weight: 700; }
+.tk-kw { color: #38bdf8; font-weight: 600; }
+.tk-tac { color: #c084fc; }
+.tk-type { color: #7dd3fc; }
+.tk-op { color: #93c5fd; }
+.tk-str { color: #86efac; }
+.tk-num { color: #fbbf24; }
+.tk-cmt { color: #64748b; font-style: italic; }
+.tk-attr { color: #f472b6; }
+.tk-sorry {
+  background: rgba(251, 191, 36, 0.22);
+  color: #fde68a;
+  padding: 0 3px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+.tk-hazard {
+  background: rgba(248, 113, 113, 0.24);
+  color: #fecaca;
+  padding: 0 3px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+.tk-hit {
+  background: rgba(251, 191, 36, 0.4);
+  color: #fff;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .lv-drawer { width: 100vw; left: 0; border-left: 0; }
+  .lv-doc-card { margin-left: 14px; }
+}

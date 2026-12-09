@@ -82,8 +82,8 @@ const PRESET_HEADERS = {
     { label: 'DEPTH', sort: 7, num: true, tip: 'Topological proof depth from leaf modules' },
     { label: 'IN/OUT', sort: 3, num: true, tip: 'Imported-by count / direct import count' },
     { label: 'BLAST', sort: 6, num: true, tip: '100% pure, ~Nh hops from upstream debt, or ↓N downstream blast radius' },
-    { label: 'STATUS', sort: 5, tip: 'Local purity, sorry/axiom count, guard (·G), native_decide (!ND), or Wasm verifier (⚡)' },
-    { label: 'TRUST', sort: 5, cls: 'c-w', tip: 'Trust surface: WASM⚡, GUARD (assert_pure_kernel), STD, !ND, !UNSAFE' },
+    { label: 'STATUS', sort: 5, tip: 'Local purity, sorry/axiom count, guard (·G), native_decide (!ND), or Wasm kernel verifier (·K)' },
+    { label: 'TRUST', sort: 5, cls: 'c-w', tip: 'Trust surface: WASM, GUARD (assert_pure_kernel), STD, !ND, !UNSAFE' },
     { label: 'SCOPE', sort: 11, cls: 'c-w', tip: 'Honest HeadlineScopeLedger grade (CLAUSES, COND, TOY, etc.)' },
     { label: 'CHURN', sort: 10, num: true, cls: 'c-w', tip: 'Git commit count touching this module' },
     { label: 'FLAGS', sort: 11, cls: 'c-w', tip: 'Permanent PP-XXXX pillar, Scoped ledger entry, or Formalization GAP' },
@@ -98,7 +98,7 @@ const PRESET_HEADERS = {
     { label: 'DEPTH', sort: 7, num: true, tip: 'Topological proof depth from leaf modules' },
     { label: 'IN/OUT', sort: 3, num: true, tip: 'Imported-by count / direct import count' },
     { label: 'BLAST', sort: 6, num: true, tip: '100% pure, ~Nh hops from upstream debt, or ↓N downstream blast radius' },
-    { label: 'STATUS', sort: 5, tip: 'Local purity, sorry/axiom count, guard (·G), native_decide (!ND), or Wasm verifier (⚡)' },
+    { label: 'STATUS', sort: 5, tip: 'Local purity, sorry/axiom count, guard (·G), native_decide (!ND), or Wasm kernel verifier (·K)' },
     { label: 'AGE·R', sort: 4, num: true, cls: 'hide-md', tip: 'Days since last commit · total git revisions' },
     { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm', tip: '1-line /-! module docstring' },
   ],
@@ -107,7 +107,7 @@ const PRESET_HEADERS = {
     { label: 'THM%', sort: 9, num: true, tip: 'Share of declarations that are theorems or lemmas' },
     { label: 'DEPTH', sort: 7, num: true, tip: 'Topological proof depth' },
     { label: 'BLAST', sort: 6, num: true, tip: 'Transitive purity or downstream debt blast radius' },
-    { label: 'TRUST', sort: 5, tip: 'Trust surface: WASM⚡, GUARD (assert_pure_kernel), STD, !ND, !UNSAFE' },
+    { label: 'TRUST', sort: 5, tip: 'Trust surface: WASM, GUARD (assert_pure_kernel), STD, !ND, !UNSAFE' },
     { label: 'SCOPE', sort: 11, tip: 'Honest HeadlineScopeLedger grade (CLAUSES, COND, TOY, etc.)' },
     { label: 'CHURN', sort: 10, num: true, tip: 'Git commit count touching this module' },
     { label: 'FLAGS', sort: 11, cls: 'hide-md', tip: 'Permanent PP-XXXX pillar, Scoped ledger entry, or Formalization GAP' },
@@ -150,7 +150,9 @@ const hudToggleBtn = el('hud-toggle');
 const hudExpandBtn = el('hud-expand');
 const hudCompactEl = el('hud-compact');
 const hudCompactTxtEl = el('hud-compact-txt');
-const flagGroupEl = el('flag-group');
+const indexActiveFilterEl = el('index-active-filter');
+const indexActiveFilterTxtEl = el('index-active-filter-txt');
+const indexActiveClearBtn = el('index-active-clear');
 const moreFiltersBtn = el('more-filters-btn');
 const moreFiltersPop = el('more-filters-pop');
 const moreFlagChipsEl = el('more-flag-chips');
@@ -215,7 +217,6 @@ const stackCloseBtn = el('stack-close');
 const agentsToggleBtn = el('agents-toggle');
 const agentsPop = el('agents-pop');
 const agentsCloseBtn = el('agents-close');
-const ftrAgentsBtn = el('ftr-agents-btn');
 const telOpenAgentsBtn = el('tel-open-agents');
 const agPopOpenTelBtn = el('ag-pop-open-tel');
 const agTestMcpBtn = el('ag-test-mcp');
@@ -223,15 +224,9 @@ const agMcpTestOutEl = el('ag-mcp-test-out');
 const agCopyMcpUrlBtn = el('ag-copy-mcp-url');
 const agCopyMcpJsonBtn = el('ag-copy-mcp-json');
 const agCopyMdCurlBtn = el('ag-copy-md-curl');
-const liveDotEl = el('live-dot');
-const paneDotEl = el('pane-dot');
 const liveStatusEl = el('live-status-text');
-const riscvDotEl = el('riscv-dot');
-const socDotEl = el('soc-dot');
-const socLiveDotEl = el('soc-live-dot');
 const rvViewRtlBtn = el('rv-view-rtl');
 const rvLiveToggleBtn = el('rv-live-toggle');
-const rvLiveDotEl = el('rv-live-dot');
 const rvLiveLabelEl = el('rv-live-label');
 const isPageVisible = () => document.visibilityState === 'visible';
 
@@ -296,6 +291,8 @@ let liveUi = null;
 let liveUiPromise = null;
 let telemetryUi = null;
 let telemetryUiPromise = null;
+let leanViewer = null;
+let leanViewerP = null;
 let proofMap = new Map();
 let tagsByModPath = new Map();
 let scopesByModPath = new Map();
@@ -644,6 +641,28 @@ async function flyToGraphModule(modPath) {
   }
 }
 
+async function openLeanViewer(modPath, opts = {}) {
+  if (!modPath) return;
+  if (!leanViewer) {
+    leanViewerP ||= import(assetUrl('/lean_viewer.js')).then((m) => (leanViewer = m.createLeanViewer({
+      assetUrl,
+      getMeta: () => meta,
+      getRows: () => rows,
+      getPathToRowId: () => pathToRowId,
+      colabByMod,
+      builtWallByMod,
+      liveTracesByMod,
+      getLatestBuild: () => latestBuild,
+      openModuleDossier,
+      flyToGraphModule,
+      ensureKernelDrawer,
+      getProofMap: () => proofMap,
+    })));
+    await leanViewerP;
+  }
+  leanViewer?.open(modPath, opts);
+}
+
 async function openSiliconView(blockId = null, targetView = 'block', targetLens = null) {
   switchView('soc');
   await ensureSocMounted();
@@ -652,12 +671,13 @@ async function openSiliconView(blockId = null, targetView = 'block', targetLens 
   }
 }
 
-// Fixed 52-node DOM row pool (contain: strict + translate3d -> 0 dropped 240Hz frames)
 const pool = [];
-function initPool() {
-  if (pool.length) return;
+function initPool(minCount = 0) {
+  const vh = viewportEl?.clientHeight || window.innerHeight || 1080;
+  const target = Math.max(POOL_SIZE, minCount, Math.ceil(vh / Math.max(18, rowHeight)) + 16);
+  if (pool.length >= target) return;
   const frag = document.createDocumentFragment();
-  for (let i = 0; i < POOL_SIZE; i++) {
+  for (let i = pool.length; i < target; i++) {
     const rowEl = document.createElement('div');
     rowEl.className = 'vrow';
     rowEl.style.transform = 'translate3d(0,-9999px,0)';
@@ -691,18 +711,17 @@ function initPool() {
     const btnVer = document.createElement('button');
     btnVer.type = 'button';
     btnVer.className = 'r-act r-act-v';
-    btnVer.textContent = '⚡';
+    btnVer.textContent = 'K';
     btnVer.title = 'Verify in browser Lean 4 kernel (nanoda_lib Wasm)';
     btnVer.hidden = true;
 
-    const aGh = document.createElement('a');
-    aGh.className = 'r-act';
-    aGh.target = '_blank';
-    aGh.rel = 'noopener';
-    aGh.textContent = '↗';
-    aGh.title = 'Open .lean source on GitHub';
+    const btnSrc = document.createElement('button');
+    btnSrc.type = 'button';
+    btnSrc.className = 'r-act r-act-src';
+    btnSrc.textContent = '‹›';
+    btnSrc.title = 'Open beautified Lean 4 source viewer';
 
-    sActs.append(btnGraph, btnVer, aGh);
+    sActs.append(btnGraph, btnVer, btnSrc);
     sMod.append(sLdot, sPp, sSil, sPath, sActs);
 
     const s1 = document.createElement('span');
@@ -745,7 +764,7 @@ function initPool() {
       sPath,
       btnGraph,
       btnVer,
-      aGh,
+      btnSrc,
       s1,
       s2,
       s3,
@@ -802,7 +821,10 @@ function initPool() {
         if (pr) ensureKernelDrawer(true, pr);
       }
     });
-    aGh.addEventListener('click', (e) => e.stopPropagation());
+    btnSrc.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (slot.boundIdx >= 0 && rows[slot.boundIdx]) openLeanViewer(rows[slot.boundIdx].path);
+    });
 
     pool.push(slot);
     frag.appendChild(rowEl);
@@ -817,7 +839,6 @@ const setCell = (node, slot, idx, txt, cls) => {
 
 function bindRowSlot(slot, modId) {
   const m = rows[modId];
-  slot.aGh.href = m.url;
   slot.sPath.textContent = m.path;
   slot.sDesc.textContent = m.desc;
 
@@ -857,8 +878,8 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s4, slot, 4, m.depthStr, 'c-num c-s4');
     setCell(slot.s5, slot, 5, m.impStr, 'c-num c-s5');
     setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
-    setCell(slot.s7, slot, 7, pr ? `${m.status} ⚡` : m.statusRich, `c-stat c-s7 ${m.statClass}`);
-    setCell(slot.s8, slot, 8, pr ? 'WASM⚡' : m.trustStr, `c-stat c-w c-s8 ${pr ? 'c-pure' : m.trustClass}`);
+    setCell(slot.s7, slot, 7, pr ? `${m.status} ·K` : m.statusRich, `c-stat c-s7 ${m.statClass}`);
+    setCell(slot.s8, slot, 8, pr ? 'WASM' : m.trustStr, `c-stat c-w c-s8 ${pr ? 'c-pure' : m.trustClass}`);
     setCell(slot.s9, slot, 9, m.scopeStr, `c-stat c-w c-s9 ${m.scopeClass}`);
     setCell(slot.s10, slot, 10, m.churnStr, 'c-num c-w c-s10');
     setCell(slot.s11, slot, 11, m.auditFlagsStr, `c-stat c-w c-s11 ${m.auditFlagsClass}`);
@@ -872,7 +893,7 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s1, slot, 1, m.thmPctStr, 'c-num c-s1');
     setCell(slot.s2, slot, 2, m.depthStr, 'c-num c-s2');
     setCell(slot.s3, slot, 3, m.blastStr, `c-blast c-s3 ${m.blastClass}`);
-    setCell(slot.s4, slot, 4, pr ? 'WASM⚡' : m.trustStr, `c-stat c-s4 ${pr ? 'c-pure' : m.trustClass}`);
+    setCell(slot.s4, slot, 4, pr ? 'WASM' : m.trustStr, `c-stat c-s4 ${pr ? 'c-pure' : m.trustClass}`);
     setCell(slot.s5, slot, 5, m.scopeStr, `c-stat c-s5 ${m.scopeClass}`);
     setCell(slot.s6, slot, 6, m.churnStr, 'c-num c-s6');
     setCell(slot.s7, slot, 7, m.auditFlagsStr, `c-stat c-s7 hide-md ${m.auditFlagsClass}`);
@@ -895,7 +916,7 @@ function bindRowSlot(slot, modId) {
       setCell(slot.s3, slot, 3, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s3 ${wallMs > 0 ? 'c-sorry' : ''}`);
       const lastTs = Math.max(cb?.ts || 0, bw?.ts || 0, traces?.length ? traces[traces.length - 1].ts || 0 : 0);
       setCell(slot.s4, slot, 4, lastTs > 0 ? fmtClock(lastTs) : '—', `c-num c-s4 ${lastTs > 0 ? 'c-live' : ''}`);
-      setCell(slot.s5, slot, 5, pr ? `${m.status} ⚡` : m.statusRich, `c-stat c-s5 ${m.statClass}`);
+      setCell(slot.s5, slot, 5, pr ? `${m.status} ·K` : m.statusRich, `c-stat c-s5 ${m.statClass}`);
       setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
       setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
     }
@@ -909,7 +930,7 @@ function bindRowSlot(slot, modId) {
       setCell(slot.s6, slot, 6, m.mobileStatStr, `c-stat c-s6 ${m.statClass}`);
       if (slot.t[14] !== m.mobileMetaStr) { slot.t[14] = m.mobileMetaStr; slot.sMobMeta.textContent = m.mobileMetaStr; }
     } else {
-      setCell(slot.s6, slot, 6, pr ? `${m.status} ⚡` : m.statusRich, `c-stat c-s6 ${m.statClass}`);
+      setCell(slot.s6, slot, 6, pr ? `${m.status} ·K` : m.statusRich, `c-stat c-s6 ${m.statClass}`);
     }
     setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
   }
@@ -917,15 +938,16 @@ function bindRowSlot(slot, modId) {
 
 function renderPool(force = false, knownScrollTop = -1) {
   if (!pool.length) return;
-  // Read scrollTop BEFORE mutating spacer height to prevent forced synchronous Blink layout reflow!
   const scrollTop = knownScrollTop >= 0 ? knownScrollTop : viewportEl.scrollTop;
+  const need = Math.ceil((viewportEl.clientHeight || 0) / Math.max(18, rowHeight)) + 14;
+  if (need > pool.length) initPool(need);
   if (lastSpacerCount !== activeCount) {
     spacerEl.style.height = `${activeCount * rowHeight}px`;
     lastSpacerCount = activeCount;
   }
   const startIdx = Math.max(0, Math.floor(scrollTop / rowHeight) - 3);
 
-  for (let p = 0; p < POOL_SIZE; p++) {
+  for (let p = 0; p < pool.length; p++) {
     const slot = pool[p];
     const rowPos = startIdx + p;
     if (rowPos >= activeCount) {
@@ -1008,16 +1030,8 @@ function updateColumnHeaders() {
 }
 
 function syncFilterUi() {
-  if (flagGroupEl) {
-    const anyFilter = reqFlags !== 0 || forbidFlags !== 0 || scopeFilter >= 0 || liveOnlyFilter;
-    for (const b of flagGroupEl.querySelectorAll('.fbtn')) {
-      const bit = parseInt(b.dataset.flag, 10);
-      const on = bit === 0 ? !anyFilter : (reqFlags & bit) !== 0;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-  }
   let extraCount = 0;
+  const activeLabels = [];
   if (moreFlagChipsEl) {
     for (const b of moreFlagChipsEl.querySelectorAll('.mfp-chip')) {
       let on = false;
@@ -1029,18 +1043,23 @@ function syncFilterUi() {
         on = liveOnlyFilter;
       }
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) extraCount++;
+      if (on) { extraCount++; activeLabels.push(b.textContent.trim()); }
     }
   }
   if (scopeSelect) scopeSelect.value = String(scopeFilter);
-  if (scopeFilter >= 0) extraCount++;
+  if (scopeFilter >= 0) { extraCount++; activeLabels.push(`scope:${SCOPE_GRADES[scopeFilter] || scopeFilter}`); }
   if (moreFiltersBtn) {
     moreFiltersBtn.textContent = extraCount ? `+FILTERS (${extraCount})` : '+FILTERS';
     moreFiltersBtn.classList.toggle('has-active', extraCount > 0);
   }
+  if (indexActiveFilterEl && indexActiveFilterTxtEl) {
+    indexActiveFilterEl.hidden = activeLabels.length === 0;
+    indexActiveFilterTxtEl.textContent = activeLabels.slice(0, 3).join(' + ') + (activeLabels.length > 3 ? ` +${activeLabels.length - 3}` : '');
+  }
   el('hud-cell-pure')?.classList.toggle('is-active-filter', (reqFlags & FLAG_TRANS_PURE) !== 0);
   el('hud-cell-sorry')?.classList.toggle('is-active-filter', (reqFlags & FLAG_SORRY) !== 0);
   el('hud-cell-axioms')?.classList.toggle('is-active-filter', (reqFlags & FLAG_AXIOM) !== 0);
+  el('hud-cell-decls')?.classList.toggle('is-active-filter', sortMode === 8 || sortMode === 1);
   el('hud-cell-pillars')?.classList.toggle('is-active-filter', (reqFlags & FLAG_PILLAR) !== 0);
 }
 
@@ -1254,6 +1273,7 @@ function runSearch(resetScroll = true) {
 function closeModuleDossier() {
   openDossierId = -1;
   if (modDossierEl) modDossierEl.hidden = true;
+  syncNavState();
 }
 
 function ensureDossierUiLoaded() {
@@ -1284,6 +1304,7 @@ function ensureDossierUiLoaded() {
           applyFreshGlow,
           ensureTagsManifestLoaded,
           openModuleDossier,
+          openLeanViewer,
           flyToGraphModule,
           ensureKernelDrawer,
           openSiliconView,
@@ -1308,6 +1329,7 @@ async function openModuleDossier(modId) {
     if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
   }
   modDossierEl.hidden = false;
+  syncNavState();
   const m = rows[modId];
   if (mdGhLink) mdGhLink.href = m.url;
   try {
@@ -1434,7 +1456,7 @@ function renderHudMicroViz(allRows) {
     svg.appendChild(svgEl('path', { d: areaD, class: 'hsvg-area-live' }));
     svg.appendChild(svgEl('path', { d: lineD, class: 'hsvg-line-live' }));
     svg.appendChild(svgEl('circle', { cx: pts[B - 1][0], cy: pts[B - 1][1], r: 1.8, class: 'hsvg-dot-live' }));
-    mountHudViz('hud-viz-mods', svg, `${recent14} ≤14d · ${fmtCompactNum(totalRev)} rev`);
+    mountHudViz('hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} commits`);
   }
 
   // 2. KERNEL PURITY — Top-10 Project Areas Transitive Purity Stacked Bars (computed in physproof.wasm)
@@ -1467,7 +1489,7 @@ function renderHudMicroViz(allRows) {
       }
       svg.appendChild(svgEl('rect', { x, y: 1 + taintH, width: bw.toFixed(1), height: pureH, class: 'hsvg-bar-pure' }));
     }
-    mountHudViz('hud-viz-pure', svg, `${fullPureAreas}/${areas.length} areas 100%⊤`);
+    mountHudViz('hud-viz-pure', svg, `${fullPureAreas}/${areas.length} areas 100% pure`);
   }
 
   // 3. SORRY & BLAST — Debt-Hop Propagation Histogram (hop 0 roots -> hop 7+, computed in physproof.wasm)
@@ -1492,7 +1514,7 @@ function renderHudMicroViz(allRows) {
         class: i === 0 ? 'hsvg-bar-sorry' : 'hsvg-bar-sorry-dim',
       }));
     }
-    mountHudViz('hud-viz-sorry', svg, `${permGaps} perm · med ~${medHop}h`);
+    mountHudViz('hud-viz-sorry', svg, `${permGaps} perm · med ${medHop} hops`);
   }
 
   // 4. AXIOMS & TRUST — Trust Surface Spectrum (GUARD / STD / !ND / AX + Wasm count)
@@ -1533,7 +1555,7 @@ function renderHudMicroViz(allRows) {
       }));
     }
     svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-    mountHudViz('hud-viz-axioms', svg, `${guardPct}% guard${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
+    mountHudViz('hud-viz-axioms', svg, `${guardPct}% guarded${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
   }
 
   // 5. THEOREMS & LOC — 16-bin Log2 LOC Distribution Histogram (computed in physproof.wasm)
@@ -1557,7 +1579,7 @@ function renderHudMicroViz(allRows) {
       }));
     }
     const thmPct = meta?.stats?.total_decls ? Math.round((100 * (meta.stats.total_theorems || 0)) / meta.stats.total_decls) : 0;
-    mountHudViz('hud-viz-decls', svg, `${thmPct}% thm · med ${medLoc} LOC`);
+    mountHudViz('hud-viz-decls', svg, `${thmPct}% theorems · med ${medLoc} LOC`);
   }
 
   // 6. DEPTH & PILLARS — 12-bin Topological Proof Depth Pyramid (computed in physproof.wasm)
@@ -1580,7 +1602,7 @@ function renderHudMicroViz(allRows) {
         class: 'hsvg-bar-pillar',
       }));
     }
-    mountHudViz('hud-viz-pillars', svg, `med L${medDepth} · p90 L${p90Depth}`);
+    mountHudViz('hud-viz-pillars', svg, `depth med L${medDepth} · p90 L${p90Depth}`);
   }
 
   renderEngineHudViz();
@@ -1891,10 +1913,8 @@ function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
   mainSessionActive = mainOn;
   const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0) + (socOn ? 1 : 0);
   const anyOn = activeCnt > 0;
-  if (liveDotEl) liveDotEl.className = anyOn ? 'dot streaming' : 'dot online';
-  if (paneDotEl) paneDotEl.className = anyOn ? 'dot streaming' : 'dot online';
   const lbl = el('live-label');
-  if (lbl) lbl.textContent = activeCnt >= 2 ? `LIVE ● ${activeCnt}` : anyOn ? 'LIVE ●' : 'LIVE';
+  if (lbl) lbl.textContent = activeCnt >= 2 ? `LIVE (${activeCnt})` : 'LIVE';
   if (liveStatusEl) {
     if (activeCnt >= 2) liveStatusEl.textContent = `${activeCnt} FEEDS LIVE`;
     else if (mainOn) liveStatusEl.textContent = 'PHYSPROOF LIVE';
@@ -1902,11 +1922,7 @@ function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
     else if (socOn) liveStatusEl.textContent = 'SILICON LIVE';
     else liveStatusEl.textContent = 'STANDBY';
   }
-  if (riscvDotEl) riscvDotEl.className = loOn ? 'dot streaming' : 'dot online';
-  if (socDotEl) socDotEl.className = socOn ? 'dot streaming' : 'dot online';
-  if (socLiveDotEl) socLiveDotEl.className = socOn ? 'dot streaming' : 'dot online';
-  if (rvLiveDotEl) rvLiveDotEl.className = loOn ? 'dot streaming' : anyOn ? 'dot online' : 'dot';
-  if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE ●' : 'LIVE FEED';
+  if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE' : 'LIVE FEED';
   syncIndexLivePresetChrome();
 }
 
@@ -1957,6 +1973,7 @@ function ensureLiveUiLoaded() {
           setMainSessionActive: (v) => { mainSessionActive = Boolean(v); },
           switchView,
           toggleLive,
+          openLeanViewer,
           focusIndexQuery: (modPath) => {
             switchView('index');
             qInput.value = modPath;
@@ -2020,6 +2037,7 @@ function ensureTelemetryUiLoaded() {
           onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d, false)),
           ensureLiveUiLoaded,
           setAgentsOpen: (open) => setAgentsOpenRef(open),
+          getEngineStats: () => ({ coldBootMs: coldBootMsLast, searchLatencyHist, binBytes: meta?.bin_bytes || 0, modCount: rows.length }),
           switchView,
         });
         return telemetryUi;
@@ -2163,6 +2181,10 @@ async function ensureKernelDrawer(openState, autoProof = null) {
       statusEl: kernelStatusEl,
       domainGroupEl: el('kernel-domain-group'),
       verifyAllBtn: el('kernel-verify-all'),
+      searchInput: el('kernel-search'),
+      sortSelect: el('kernel-sort'),
+      collapseAllBtn: el('kernel-collapse-all'),
+      onOpenSource: (modPath) => openLeanViewer(modPath),
       manifestPromise: ensureProofsManifestLoaded(),
     });
   }
@@ -2203,6 +2225,8 @@ function ensureGraphMounted() {
         onOpenSilicon: (blockId) => openSiliconView(blockId, 'block'),
         onOpenRiscv: () => switchView('riscv'),
         onOpenDossier: (modId) => openModuleDossier(modId),
+        onRenderDossier: (modId, hostEl) => ensureDossierUiLoaded().then((ui) => ui.renderModuleDossier(modId, hostEl)),
+        onOpenSource: (modPath) => openLeanViewer(modPath),
         onOpenInIndex: (modPath) => {
           switchView('index');
           qInput.value = modPath;
@@ -2240,6 +2264,7 @@ function ensureRiscvMounted() {
       const { mountRiscvCockpit } = await import(assetUrl('/riscv_ui.js'));
       riscvController = await mountRiscvCockpit(riscvViewEl, {
         onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+        onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
       });
       return riscvController;
     } catch (err) {
@@ -2262,6 +2287,7 @@ function ensureSocMounted() {
       socController = await mountSocObservatory(socViewEl, {
         socDocPromise: ensureSocManifestLoaded(),
         onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+        onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
         onOpenLiveFeed: () => toggleLive(true, 'soc'),
         onOpenInIndex: (modPath) => {
           switchView('index');
@@ -2304,6 +2330,7 @@ function ensureJournalMounted() {
         onIsolateGraphModules: (paths, label) => isolateGraphModuleSet(paths, label),
         onViewDeltaInGraph: (msId, chronicleDoc) => openGraphDelta(msId, chronicleDoc),
         onOpenModuleDossier: (modPath) => openModuleDossierByPath(modPath),
+        onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
         onOpenSiliconBlock: (blockId) => openSiliconView(blockId, 'block'),
         onOpenRiscv: () => switchView('riscv'),
         onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
@@ -2327,6 +2354,7 @@ async function ensureControlMounted() {
     const { mountControlLab } = await import(assetUrl('/control_ui.js'));
     controlController = await mountControlLab(controlViewEl, {
       onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+      onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
       onOpenInIndex: (modPath) => {
         switchView('index');
         qInput.value = modPath;
@@ -2349,6 +2377,7 @@ async function ensureLabMounted() {
     const { mountLabCockpit } = await import(assetUrl('/lab.js'));
     labController = await mountLabCockpit(labViewEl, {
       onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+      onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
       onOpenInIndex: (modPath) => {
         switchView('index');
         qInput.value = modPath;
@@ -2507,29 +2536,10 @@ function wireEvents() {
     runSearch(true);
   });
 
-  // Composable multi-select AND filter chips
-  if (flagGroupEl) {
-    flagGroupEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('.fbtn');
-      if (!btn) return;
-      const bit = parseInt(btn.dataset.flag, 10);
-      if (bit === 0) {
-        reqFlags = 0;
-        forbidFlags = 0;
-        scopeFilter = -1;
-        liveOnlyFilter = false;
-        setCustomModuleFilter(null);
-      } else {
-        reqFlags ^= bit;
-        // Mutually exclusive convenience: 100% Pure vs Tainted/Sorry/Axiom
-        if ((reqFlags & bit) !== 0) {
-          if (bit === FLAG_TRANS_PURE) reqFlags &= ~(FLAG_TRANS_TAINT | FLAG_SORRY | FLAG_AXIOM);
-          else if (bit === FLAG_TRANS_TAINT || bit === FLAG_SORRY || bit === FLAG_AXIOM) reqFlags &= ~FLAG_TRANS_PURE;
-        }
-      }
-      syncFilterUi();
-      syncLiveConnections();
-      runSearch(true);
+  if (indexActiveClearBtn) {
+    indexActiveClearBtn.addEventListener('click', () => {
+      reqFlags = 0; forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false;
+      syncFilterUi(); syncLiveConnections(); runSearch(true);
     });
   }
 
@@ -2596,6 +2606,14 @@ function wireEvents() {
     });
   }
   if (mdCloseBtn) mdCloseBtn.addEventListener('click', () => closeModuleDossier());
+  if (mdGhLink) {
+    mdGhLink.addEventListener('click', (e) => {
+      if (openDossierId >= 0 && rows[openDossierId]) {
+        e.preventDefault();
+        openLeanViewer(rows[openDossierId].path);
+      }
+    });
+  }
   if (mdGraphBtn) {
     mdGraphBtn.addEventListener('click', () => {
       if (openDossierId >= 0 && rows[openDossierId]) {
@@ -2651,6 +2669,7 @@ function wireEvents() {
       setStackOpen(false);
       if (target === 'verify') ensureKernelDrawer(true);
       else if (target === 'agents-pop') setAgentsOpen(true);
+      else if (target === 'soc-die') openSiliconView(null, 'die');
       else if (target === 'journal-threads') openJournalFocus({ sectionId: 'journal-threads' });
       else if (target) switchView(target);
     });
@@ -2668,7 +2687,6 @@ function wireEvents() {
       setAgentsOpen(agentsPop.hidden);
     };
     agentsToggleBtn?.addEventListener('click', toggleAgentsHandler);
-    ftrAgentsBtn?.addEventListener('click', toggleAgentsHandler);
     telOpenAgentsBtn?.addEventListener('click', toggleAgentsHandler);
     agentsCloseBtn?.addEventListener('click', () => setAgentsOpen(false));
     agPopOpenTelBtn?.addEventListener('click', () => {
@@ -2827,7 +2845,17 @@ function wireEvents() {
   el('hud-cell-pure')?.addEventListener('click', toggleHudFlag(FLAG_TRANS_PURE));
   el('hud-cell-sorry')?.addEventListener('click', () => applyAuditPreset('top-sorry'));
   el('hud-cell-axioms')?.addEventListener('click', toggleHudFlag(FLAG_AXIOM));
+  el('hud-cell-decls')?.addEventListener('click', () => {
+    sortMode = sortMode === 8 ? 1 : 8;
+    sortDir = 0;
+    if (sortSelect) sortSelect.value = String(sortMode);
+    syncFilterUi();
+    runSearch(true);
+  });
   el('hud-cell-pillars')?.addEventListener('click', () => applyAuditPreset('pillars'));
+  el('hud-cell-engine')?.addEventListener('click', () => {
+    el('tel-wasm-diag')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 
   if (el('brand-home') && !provToggleBtn) {
     el('brand-home').addEventListener('click', (e) => {
@@ -2929,7 +2957,8 @@ function wireEvents() {
       }
     }
     if (e.key === 'Escape') {
-      if (paletteCtl?.isOpen()) paletteCtl.close();
+      if (leanViewer?.isOpen()) leanViewer.close();
+      else if (paletteCtl?.isOpen()) paletteCtl.close();
       else if (frameManager?.isMenuOpen()) frameManager.closeMenu();
       else if (provPop && !provPop.hidden) setProvOpen(false);
       else if (agentsPop && !agentsPop.hidden) setAgentsOpen(false);
@@ -2976,8 +3005,13 @@ function wireEvents() {
       return;
     }
     if (e.key === 'Enter' && !inInput && activeCount > 0) {
-      const m = rows[activeIds[activeCursor]];
-      if (m) window.open(m.url, '_blank', 'noopener');
+      e.preventDefault();
+      const id = activeIds[activeCursor];
+      const m = rows[id];
+      if (m) {
+        if (openDossierId === id && modDossierEl && !modDossierEl.hidden) openLeanViewer(m.path);
+        else openModuleDossier(id);
+      }
     }
   });
 }
@@ -3091,10 +3125,12 @@ async function boot() {
     }
 
     const path = decoder.decode(u8.subarray(strBase + off, strBase + off + plen));
-    const desc = dlen
+    const rawDesc = dlen
       ? decoder.decode(u8.subarray(strBase + off + plen + 1, strBase + off + plen + 1 + dlen))
       : '';
+    const areaName = areaNameById.get(areaId) || '(Root)';
     const vendored = (flags & FLAG_VENDOR) !== 0;
+    const desc = rawDesc || `${vendored ? 'Vendored ' : ''}${areaName} Lean 4 module (${theorems} thm, ${decls} decls, ${loc} LOC)`;
     const status = sorrys > 0 ? `SORRY:${sorrys}` : axioms > 0 ? `AXIOM:${axioms}` : vendored ? 'VENDOR' : 'PURE';
     const statClass = sorrys > 0 ? 'c-sorry' : axioms > 0 ? 'c-ax' : vendored ? '' : 'c-pure';
     const trustSuffix = (flags & FLAG_UNSAFE)
@@ -3161,7 +3197,7 @@ async function boot() {
       desc,
       vendored,
       areaId,
-      area: areaNameById.get(areaId) || '(Root)',
+      area: areaName,
       age,
       loc,
       decls,

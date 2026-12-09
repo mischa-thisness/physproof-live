@@ -212,7 +212,7 @@ async function loadCertBundle() {
   }
 }
 
-export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIndex = null } = {}) {
+export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSource = null, onOpenInIndex = null } = {}) {
   const q = (id) => rootEl.querySelector(`#${id}`);
 
   const statusEl = q('ctrl-status');
@@ -248,8 +248,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
   const metricsBodyEl = q('ctrl-metrics-body');
   const proofListEl = q('ctrl-proof-list');
   const verifyAllBtn = q('ctrl-verify-all');
+  const openKernelBtn = q('ctrl-open-kernel');
   const verifyBannerEl = q('ctrl-verify-banner');
   const ledgerBodyEl = q('ctrl-ledger-body');
+  const mlpPanelEl = q('ctrl-mlp-panel');
 
   const [instance, certBundle, kernelMod] = await Promise.all([
     loadControlWasm(),
@@ -307,7 +309,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
   function setLiveStream(enable) {
     liveOn = Boolean(enable);
     if (liveBtn) {
-      liveBtn.textContent = liveOn ? 'LIVE: room=control' : 'LIVE: OFF';
+      liveBtn.textContent = liveOn ? 'LIVE FEED: ON' : 'LIVE FEED: OFF';
       liveBtn.classList.toggle('active', liveOn);
       liveBtn.setAttribute('aria-pressed', liveOn ? 'true' : 'false');
     }
@@ -439,30 +441,26 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
 
       const foot = document.createElement('div');
       foot.className = 'ctrl-proof-foot';
-      const meta = document.createElement('span');
-      meta.className = 'ctrl-proof-meta';
+      const meta = document.createElement('button');
+      meta.type = 'button';
+      meta.className = 'ctrl-proof-meta ctrl-proof-src-btn';
       meta.textContent = item.fullDecl.replace(/^PhysProof\./, '');
+      const modPath = item.decl.split('.').slice(0, -1).join('.');
+      meta.title = `Open ${modPath} in beautified Lean 4 viewer`;
+      meta.addEventListener('click', () => {
+        if (onOpenSource) onOpenSource(modPath);
+        else onOpenInIndex?.(modPath);
+      });
       const actions = document.createElement('span');
       actions.className = 'ctrl-proof-btns';
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-xs btn-verify';
-      btn.textContent = item.fast ? '⚡ VERIFY' : '⚡ VERIFY 592';
+      btn.textContent = item.fast ? 'VERIFY' : 'VERIFY ALL 592';
       btn.title = `Verify ${item.decl} in browser nanoda_lib kernel.wasm`;
       btn.addEventListener('click', () => runSingleProof(item, btn, meta));
-
-      if (onVerifyProof) {
-        const inspectBtn = document.createElement('button');
-        inspectBtn.type = 'button';
-        inspectBtn.className = 'btn btn-xs';
-        inspectBtn.textContent = 'DRAWER';
-        inspectBtn.title = 'Open full proof certificate in Kernel Verifier drawer';
-        inspectBtn.addEventListener('click', () => onVerifyProof(item.key));
-        actions.append(btn, inspectBtn);
-      } else {
-        actions.append(btn);
-      }
+      actions.append(btn);
 
       foot.append(meta, actions);
       card.append(top, note, foot);
@@ -494,7 +492,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
         }
         batchBusy = false;
         verifyAllBtn.disabled = false;
-        verifyAllBtn.textContent = `⚡ VERIFY FAST ${fastEntries.length}`;
+        verifyAllBtn.textContent = `VERIFY FAST ${fastEntries.length}`;
         if (verifyBannerEl) {
           verifyBannerEl.hidden = false;
           verifyBannerEl.className =
@@ -506,6 +504,43 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
         }
       });
     }
+    if (openKernelBtn && onVerifyProof) {
+      openKernelBtn.addEventListener('click', () => onVerifyProof('neural_duffing_leaf_spot'));
+    }
+  }
+
+  function buildMlpPanel() {
+    if (!mlpPanelEl) return;
+    const frag = document.createDocumentFragment();
+    const cells = Array.isArray(certBundle?.cells) ? certBundle.cells : [];
+    let cCert = 0, cExcl = 0, cTrap = 0;
+    for (const c of cells) {
+      if (c[4] === 2) cCert++;
+      else if (c[4] === 1) cExcl++;
+      else cTrap++;
+    }
+    const grid = document.createElement('div');
+    grid.className = 'ctrl-mlp-grid';
+    for (const [k, v, cls] of [
+      ['ARCHITECTURE', '2 → 8 (ReLU) → 1', 'c-live'],
+      ['QUANTIZATION', 'Q4.11 fixed-point (1/2048 LSB)', 'c-pure'],
+      ['CROWN BaB CELLS', `${cells.length || 592} (${cCert} verified · ${cTrap} trap · ${cExcl} outside)`, 'c-pure'],
+      ['ZOH STEP / DAMPING', 'h = 1/16 · γ = 127/128', ''],
+      ['BASIN / TRAP', 'Ω₀.₅ (V ≤ 0.5) → B₀.₀₆₂₅ (V ≤ 1/64)', 'c-live'],
+      ['CERT SHA-256', certBundle?.sha256 ? `${certBundle.sha256.slice(0, 16)}…` : '3cebea99286e…', ''],
+    ]) {
+      const box = document.createElement('div');
+      box.className = 'ctrl-mlp-kv';
+      const ek = document.createElement('span'); ek.className = 'k'; ek.textContent = k;
+      const ev = document.createElement('span'); ev.className = `v ${cls}`.trim(); ev.textContent = v;
+      box.append(ek, ev);
+      grid.appendChild(box);
+    }
+    const note = document.createElement('div');
+    note.className = 'ctrl-mlp-note';
+    note.textContent = 'Every cell in the 592-leaf Branch-and-Bound partition is discharged via exact rational Q4.11 CROWN linear relaxations inside Lean 4 (zero floating-point trust).';
+    frag.append(grid, note);
+    mlpPanelEl.replaceChildren(frag);
   }
 
   function buildScopeLedger() {
@@ -627,6 +662,29 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
       : { qMin: -2.4, qMax: 2.4, pMin: -2.4, pMax: 2.4 };
   }
 
+  function phaseProj(w, h) {
+    const b = phaseBounds();
+    const qSpan = b.qMax - b.qMin;
+    const pSpan = b.pMax - b.pMin;
+    const pad = 14;
+    const scale = Math.min((w - pad * 2) / qSpan, (h - pad * 2) / pSpan);
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    const qMid = (b.qMin + b.qMax) * 0.5;
+    const pMid = (b.pMin + b.pMax) * 0.5;
+    return {
+      b,
+      scale,
+      toX: (qv) => cx + (qv - qMid) * scale,
+      toY: (pv) => cy - (pv - pMid) * scale,
+      fromPx: (px, py) => ({ q: qMid + (px - cx) / scale, p: pMid - (py - cy) / scale }),
+      qVisMin: qMid - cx / scale,
+      qVisMax: qMid + cx / scale,
+      pVisMin: pMid - cy / scale,
+      pVisMax: pMid + cy / scale,
+    };
+  }
+
   function resizeCanvas(cv) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = cv.getBoundingClientRect();
@@ -673,21 +731,20 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
 
-    const b = phaseBounds();
-    const toX = (qv) => ((qv - b.qMin) / (b.qMax - b.qMin)) * w;
-    const toY = (pv) => h - ((pv - b.pMin) / (b.pMax - b.pMin)) * h;
+    const proj = phaseProj(w, h);
+    const { b, scale, toX, toY, qVisMin, qVisMax, pVisMin, pVisMax } = proj;
 
-    // Subtle coordinate grid
+    // Subtle coordinate grid (uniform 1:1 math aspect ratio — never squishes in fullscreen, #34)
     ctx.strokeStyle = '#11161f';
     ctx.lineWidth = 1;
     ctx.beginPath();
     const stepG = sysId === 2 ? 0.25 : 0.5;
-    for (let gx = Math.ceil(b.qMin / stepG) * stepG; gx <= b.qMax; gx += stepG) {
+    for (let gx = Math.ceil(qVisMin / stepG) * stepG; gx <= qVisMax; gx += stepG) {
       const x = Math.round(toX(gx)) + 0.5;
       ctx.moveTo(x, 0);
       ctx.lineTo(x, h);
     }
-    for (let gy = Math.ceil(b.pMin / stepG) * stepG; gy <= b.pMax; gy += stepG) {
+    for (let gy = Math.ceil(pVisMin / stepG) * stepG; gy <= pVisMax; gy += stepG) {
       const y = Math.round(toY(gy)) + 0.5;
       ctx.moveTo(0, y);
       ctx.lineTo(w, y);
@@ -813,7 +870,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
           for (let k = 0; k < nPts; k++) {
             const pMag = contourView[k];
             if (pMag >= 0) {
-              const px = (k / (nPts - 1)) * w;
+              const qVal = b.qMin + (k / (nPts - 1)) * (b.qMax - b.qMin);
+              const px = toX(qVal);
               const py = toY(sign * pMag);
               if (!pen) { ctx.moveTo(px, py); pen = true; }
               else ctx.lineTo(px, py);
@@ -847,7 +905,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
         const rq = Math.sqrt((2 * E) / (omega * omega));
         const rp = Math.sqrt(2 * E);
         ctx.beginPath();
-        ctx.ellipse(toX(0), toY(0), (rq / (b.qMax - b.qMin)) * w, (rp / (b.pMax - b.pMin)) * h, 0, 0, Math.PI * 2);
+        ctx.ellipse(toX(0), toY(0), rq * scale, rp * scale, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
     }
@@ -870,9 +928,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
     phaseCtx.drawImage(bg, 0, 0);
     phaseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const b = phaseBounds();
-    const toX = (qv) => ((qv - b.qMin) / (b.qMax - b.qMin)) * w;
-    const toY = (pv) => h - ((pv - b.pMin) / (b.pMax - b.pMin)) * h;
+    const { toX, toY } = phaseProj(w, h);
 
     const head = Math.floor(statsView[2]);
     const len = Math.floor(statsView[3]);
@@ -1345,11 +1401,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
 
   phaseCanvas.addEventListener('pointerdown', (e) => {
     const rect = phaseCanvas.getBoundingClientRect();
-    const rx = (e.clientX - rect.left) / Math.max(1, rect.width);
-    const ry = (e.clientY - rect.top) / Math.max(1, rect.height);
-    const b = phaseBounds();
-    q0 = b.qMin + rx * (b.qMax - b.qMin);
-    p0 = b.pMax - ry * (b.pMax - b.pMin);
+    const { fromPx } = phaseProj(Math.max(200, Math.floor(rect.width)), Math.max(140, Math.floor(rect.height)));
+    const pt = fromPx(e.clientX - rect.left, e.clientY - rect.top);
+    q0 = pt.q;
+    p0 = pt.p;
     resetSim();
   });
 
@@ -1414,6 +1469,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenInIn
   syncModeLabels();
   buildProofCards();
   buildScopeLedger();
+  buildMlpPanel();
   resetSim();
 
   if (statusEl) {

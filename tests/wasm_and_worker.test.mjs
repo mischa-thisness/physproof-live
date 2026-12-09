@@ -1543,8 +1543,8 @@ test('v0.10.3 Observatory UX invariants: collapsible HUD, live preset pulse, 6-s
   assert.ok(htmlSrc.includes('id="hud-toggle"') && htmlSrc.includes('id="hud-compact"'));
   assert.ok(htmlSrc.includes('id="col-preset-live"') && appSrc.includes('pulseIndexLivePreset'));
 
-  // 2. Live feed event row omits visible #seq prefix while preserving timestamp & seq tooltip
-  assert.ok(readAppBundle().includes('ts.textContent = fmtClock(ev.ts || Date.now());'));
+  // 2. Live feed event row omits visible #seq prefix while preserving 24h+date timestamp & seq tooltip
+  assert.ok(readAppBundle().includes('ts.textContent = fmtDateClock(ev.ts || Date.now(), true);'));
   assert.ok(cssSrc.includes('grid-template-columns: repeat(3, minmax(0, 1fr));'));
 
   // 3. Multi-dimensional graph shapes + interactive legend + burst rings
@@ -1861,7 +1861,7 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
   assert.ok(appAll.includes('d.getHours()') && appAll.includes('LOCAL_TZ_SHORT') && appAll.includes('effectiveRunStatus'));
   assert.ok(appAll.includes('recordBuiltDurationFromEvent') && appAll.includes('renderFoldRowNode'));
   assert.ok(graphSrc.includes('fmtLocalClock') && graphSrc.includes('isNoiseTraceEvent'));
-  assert.ok(kernelSrc.includes("'⚡ VERIFY'") && kernelSrc.includes('verifiedStats') && !kernelSrc.includes('VERIFY ON YOUR CPU (nanoda_lib Wasm)'));
+  assert.ok(kernelSrc.includes("'VERIFY'") && !kernelSrc.includes('⚡') && kernelSrc.includes('verifiedStats') && !kernelSrc.includes('VERIFY ON YOUR CPU (nanoda_lib Wasm)'));
 
   // Active Colab instance tabs & enriched BuildRunSummary
   const liveDoSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
@@ -1874,7 +1874,7 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
 test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP formatters, layout_box & thin Popover DOM shim', async () => {
   const tipsWasmPath = path.join(ROOT, 'public', 'tips.wasm');
   const tipsBytes = fs.readFileSync(tipsWasmPath);
-  assert.ok(tipsBytes.length > 50_000 && tipsBytes.length < 160_000, `Unexpected tips.wasm size: ${tipsBytes.length}`);
+  assert.ok(tipsBytes.length > 50_000 && tipsBytes.length <= 320_000, `Unexpected tips.wasm size: ${tipsBytes.length}`);
 
   const { instance } = await WebAssembly.instantiate(tipsBytes);
   const e = instance.exports;
@@ -1902,7 +1902,8 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
     const r = readRes();
     assert.ok(r.title.length >= 4, `Entry #${i} missing title`);
     assert.ok(r.tone <= 5, `Entry #${i} invalid tone ${r.tone}`);
-    assert.ok(r.body.length >= 65 && r.body.length <= 420, `Entry #${i} ("${r.title}") body len ${r.body.length} out of 2-3 sentence range`);
+    assert.ok(r.body.length >= 120 && r.body.length <= 680, `Entry #${i} ("${r.title}") body len ${r.body.length} out of 2-part technical+intuition range`);
+    assert.ok(r.body.includes('\x1e'), `Entry #${i} ("${r.title}") missing \\x1e plain-English intuition separator`);
   }
 
   // 2. Key static IDs across all 6 views resolve cleanly in Rust Wasm
@@ -2147,14 +2148,14 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   for (const id of ['hud-viz-mods', 'hud-viz-pure', 'hud-viz-sorry', 'hud-viz-axioms', 'hud-viz-decls', 'hud-viz-pillars', 'hud-viz-engine']) {
     assert.ok(htmlSrc.includes(`id="${id}"`), `Missing HUD micro-viz container #${id}`);
   }
-  assert.ok(htmlSrc.includes('⚡ VERIFY KERNEL'), 'Top bar button must include ⚡ VERIFY KERNEL');
+  assert.ok(htmlSrc.includes('<span>VERIFY KERNEL</span>') && !htmlSrc.includes('⚡ VERIFY KERNEL'), 'Top bar button must be emoji-free VERIFY KERNEL');
   assert.ok(htmlSrc.includes('data-layout="pillars"') && htmlSrc.includes('data-layout="scale"'));
   assert.ok(htmlSrc.includes('data-lens="mass"') && htmlSrc.includes('data-lens="trust"') && htmlSrc.includes('data-lens="churn"'));
   assert.ok(htmlSrc.includes('id="graph-size-group"') && htmlSrc.includes('data-size-metric="decls"') && htmlSrc.includes('data-size-metric="hub"'));
   assert.ok(cssSrc.includes('.index-pane[data-preset="wide"]') && cssSrc.includes('.controls.is-wide-cols') && cssSrc.includes('.hud-viz'));
   assert.ok(appSrc.includes('WIDE_INDEX_MIN_PX') && appSrc.includes('syncResponsiveIndexPreset') && appSrc.includes('renderHudMicroViz'));
   assert.ok(graphSrc.includes('SUBSECTOR_SHORT') && graphSrc.includes('LAYOUT_PILLARS') && graphSrc.includes('LAYOUT_SCALE') && graphSrc.includes('LENS_MASS') && graphSrc.includes('LENS_TRUST') && graphSrc.includes('LENS_CHURN'));
-  assert.ok(graphSrc.includes('⚡ VERIFY KERNEL ('), 'Graph node dossier verify button must include ⚡ emoji');
+  assert.ok(graphSrc.includes('VERIFY KERNEL (') && !graphSrc.includes('⚡ VERIFY KERNEL ('), 'Graph node dossier verify button must be emoji-free');
   assert.ok(tipsJsSrc.includes("['sizeMetric', 'sizeMetric:']"), 'tooltips.js must map data-size-metric to tips.wasm');
 
   // 5. Phase 0 Full-Stack Clarity: OS tab (#os canonical + #riscv alias), 8-layer stack map, llms.txt 26 proofs & vendored schema
@@ -3692,8 +3693,8 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
   }
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
 
-  // 3. Exhaustive 716/716 tips.wasm DOM-resolution parity & hard size guards
-  assert.ok(tipsBytes.length <= 160_000, `tips.wasm ${tipsBytes.length} B exceeds 160 KB cap`);
+  // 3. Exhaustive 752/752 tips.wasm DOM-resolution parity & hard size guards (2x prose + plain-English intuition, 86.5 KB Br-11 lazy)
+  assert.ok(tipsBytes.length <= 320_000, `tips.wasm ${tipsBytes.length} B exceeds 320 KB lazy cap`);
   assert.ok(appSrc.length <= 135_000, `public/app.js ${appSrc.length} B exceeds 135 KB hard cap`);
   const { instance } = await WebAssembly.instantiate(tipsBytes);
   const te = instance.exports;
@@ -3880,4 +3881,45 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
     const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
     assert.ok(src.includes('./ui_wasm.js'), `public/${f} must execute compute via bare-metal public/ui.wasm`);
   }
+});
+
+test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, emoji-free chrome, 752/752 intuition tips, multi-select Live, & 4-tab Lab', async () => {
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const viewerJs = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
+  const viewerCss = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.css'), 'utf8');
+  const tipsJs = fs.readFileSync(path.join(ROOT, 'public', 'tooltips.js'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const labSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const ctrlSrc = fs.readFileSync(path.join(ROOT, 'public', 'control_ui.js'), 'utf8');
+
+  // 1. Single-URL /?src=<path> Lean source proxy enforces repo allowlist & blocks path traversal
+  assert.ok(workerSrc.includes('handleSourceQuery') && workerSrc.includes("url.searchParams.get('src')"));
+  assert.ok(workerSrc.includes("rawPath.includes('..')") && workerSrc.includes("'PhysProof'") && workerSrc.includes("'physproof-system'"));
+  assert.ok(appSrc.includes("import(assetUrl('/lean_viewer.js'))") && !htmlSrc.includes('lean_viewer.css'), 'Lean Viewer JS & CSS must stay strictly lazy-loaded (+0 B cold boot)');
+  assert.ok(viewerJs.includes('renderLatexNodes') && viewerJs.includes('analyzeLeanSource') && viewerCss.includes('.lv-drawer'));
+
+  // 2. Clean header, zero-emoji controls, zero cursor: help, & 2-part plain-English tooltips
+  assert.ok(htmlSrc.includes('id="brand-tagline"') && htmlSrc.includes('stack-pop-left'));
+  assert.ok(!cssSrc.includes('cursor: help'), 'Hover tooltips must never switch pointer to cursor: help');
+  assert.ok(tipsJs.includes("'\\x1e'") && cssSrc.includes('.ppl-tip-int'));
+  for (const f of ['kernel_ui.js', 'dossier_ui.js', 'control_ui.js', 'soc_ui.js', 'lab.js']) {
+    const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
+    assert.ok(!src.includes('⚡'), `public/${f} must stay emoji-free`);
+  }
+
+  // 3. Graph permanent barrel-hiding (nodes + edges + particles), embedded full 3-Zone Dossier, categorized lens dropdown, uniform Control phase portrait
+  assert.ok(htmlSrc.includes('id="graph-lens-select"') && !htmlSrc.includes('id="graph-hide-all"') && graphSrc.includes('const hideBarrelNodes = true;') && graphSrc.includes('onRenderDossier'));
+  assert.ok(htmlSrc.includes('data-hud-act="reset"') && htmlSrc.includes('data-hud-act="sort"') && htmlSrc.includes('data-hud-act="filter"'));
+  assert.ok(!tipsJs.includes('IN PLAIN ENGLISH') && cssSrc.includes('font-style: italic') && appSrc.includes('initPool(need)'));
+  assert.ok(ctrlSrc.includes('phaseProj('), 'Control phase portrait must use 1:1 uniform aspect-ratio projection');
+
+  // 4. Multi-select Live rooms, 24h+date timestamps, CSS 3-line clamp with zero text truncation, & 4-tab Multi-Lab
+  assert.ok(liveSrc.includes('activeRooms') && liveSrc.includes('fmtDateClock(') && liveSrc.includes('is-clamped') && liveSrc.includes('detectSemanticIntel'));
+  assert.ok(cssSrc.includes('.live-streams[data-cols="2"]') && cssSrc.includes('.ev-body.is-clamped'));
+  assert.ok(labSrc.includes('lab-suite-tabs') && labSrc.includes('LANDAUER') && labSrc.includes('MAC61') && labSrc.includes('SPECTRAL GAP'));
+  assert.ok(!/\.style\.|innerHTML\s*=/.test(labSrc), 'public/lab.js must maintain zero inline styles and zero innerHTML');
 });

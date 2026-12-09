@@ -191,6 +191,11 @@ export function createLiveUi(ctx) {
   const rvLiveLabelEl = el('rv-live-label');
   const liveModeGroupEl = el('live-mode-group');
   const liveStreamsEl = el('live-streams');
+  const liveColMainEl = el('live-col-main');
+  const liveColLeanOsEl = el('live-col-lean-os');
+  const liveColSocEl = el('live-col-soc');
+  const liveNdjsonTopEl = el('live-ndjson-top');
+  const liveIntelBarEl = el('live-intel-bar');
   const liveStatusEl = el('live-status-text');
   const liveStatusMainEl = el('live-status-main');
   const liveStatusLeanOsEl = el('live-status-lean-os');
@@ -216,6 +221,8 @@ export function createLiveUi(ctx) {
   // Colab Build Rig panel DOM refs (shared between #live rig strip & #telemetry build panel)
   const buildRunSelectEl = el('build-run-select');
   const buildRunBadgeEl = el('build-run-badge');
+  const buildCompareBtn = el('build-compare-toggle');
+  const buildCompareGridEl = el('build-compare-grid');
   const buildInstanceTabsEl = el('build-instance-tabs');
   const buildAnalyticsStripEl = el('build-analytics-strip');
   const buildSpecGridEl = el('build-spec-grid');
@@ -229,9 +236,12 @@ export function createLiveUi(ctx) {
   const spRamValEl = el('sp-ram-val');
   const spIoValEl = el('sp-io-val');
 
-  let liveMode = 'parallel'; // 'parallel' | 'main' | 'lean-os' | 'soc'
+  const activeRooms = new Set(['main']); // Multi-select room toggles: 'main', 'lean-os', 'soc' (#38)
+  let liveMode = 'main'; // derived: 'parallel' if >=2 rooms else single room name
   let liveViewMode = 'signal'; // 'signal' | 'clean' | 'diag' | 'raw'
   const liveCatFilters = new Set(); // 'think' | 'tool' | 'built' | 'err'
+  const expandedBodyKeys = new Set();
+  let compareBuildsOpen = false;
 
   let buildModFilter = 'all'; // 'all' | 'failed' | 'custom_ax' | 'slowest'
   let currentRenderedBuild = null;
@@ -263,7 +273,31 @@ export function createLiveUi(ctx) {
     return mask;
   }
 
-  function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false } = {}) {
+  function detectSemanticIntel(ev, effSub) {
+    const t = String(ev?.text || '').toLowerCase();
+    if (!t) return null;
+    if (effSub === SUB_ERROR || effSub === SUB_SORRY || /\b(blocker|blocked|failed|panic|timeout)\b/.test(t)) {
+      return { label: 'BLOCKER', cls: 'ev-intel-err' };
+    }
+    if (/\b(reject|rejected|invalid|revert|wrong approach|backtrack)\b/.test(t)) {
+      return { label: 'REJECTED', cls: 'ev-intel-warn' };
+    }
+    if (/\b(retry|retrying|attempt|fallback|workaround)\b/.test(t)) {
+      return { label: 'RETRY', cls: 'ev-intel-warn' };
+    }
+    if (/\b(0 sorry|proved|verified|uncached pass|complete|discharged)\b/.test(t)) {
+      return { label: 'PROVED', cls: 'ev-intel-pure' };
+    }
+    if (/\b(audit|axiom|guard|gate|check)\b/.test(t)) {
+      return { label: 'AUDIT', cls: 'ev-intel-live' };
+    }
+    if (/\b(next:|next step|plan:|todo:|will now)\b/.test(t)) {
+      return { label: 'NEXT', cls: 'ev-intel-live' };
+    }
+    return null;
+  }
+
+  function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, onBodyToggle = null } = {}) {
     const effSub = sub != null ? sub : classifyEventLight(ev);
     const sm = SUB_META[effSub] || SUB_META[SUB_STATUS];
     const wrap = document.createElement('div');
@@ -277,7 +311,8 @@ export function createLiveUi(ctx) {
     tag.textContent = sm.tag;
 
     const ts = document.createElement('span');
-    ts.textContent = fmtClock(ev.ts || Date.now());
+    ts.className = 'ev-ts';
+    ts.textContent = fmtDateClock(ev.ts || Date.now(), true);
     if (ev.seq) ts.title = `Event #${ev.seq} · ${fmtFullLocalUtc(ev.ts || Date.now())}`;
     else ts.title = fmtFullLocalUtc(ev.ts || Date.now());
 
@@ -288,9 +323,17 @@ export function createLiveUi(ctx) {
       bodyTxt = bodyTxt.slice(2);
       const sw = document.createElement('span');
       sw.className = 'ev-subwarn';
-      sw.textContent = '⚠ warn';
+      sw.textContent = 'WARN';
       sw.title = 'Built with compiler warnings (click folded notices below to inspect)';
       hdr.append(sw);
+    }
+
+    const intel = !rawMode ? detectSemanticIntel(ev, effSub) : null;
+    if (intel) {
+      const it = document.createElement('span');
+      it.className = `ev-intel ${intel.cls}`;
+      it.textContent = intel.label;
+      hdr.append(it);
     }
 
     if (ev.model) {
@@ -313,8 +356,12 @@ export function createLiveUi(ctx) {
           ctx.switchView('riscv');
         });
       } else {
-        mod.title = 'Jump to module (flies camera in Graph, filters in Index)';
-        mod.addEventListener('click', () => {
+        mod.title = 'Open beautified Lean 4 source viewer (Shift+click for Graph/Index)';
+        mod.addEventListener('click', (clickEv) => {
+          if (!clickEv.shiftKey && ctx.openLeanViewer) {
+            ctx.openLeanViewer(ev.module);
+            return;
+          }
           const gc = ctx.getGraphController();
           if (ctx.getCurrentMode() === 'graph' && gc) {
             if (isCompactViewport() && !livePaneEl.hidden) ctx.toggleLive(false);
@@ -327,11 +374,27 @@ export function createLiveUi(ctx) {
       hdr.append(mod);
     }
 
+    const bodyKey = `${room}:${ev.seq || 0}:${ev.ts || 0}`;
+    const isLong = !rawMode && (bodyTxt.length > 200 || (bodyTxt.match(/\n/g) || []).length >= 3);
+    const isExpanded = expandedBodyKeys.has(bodyKey);
+
     const body = document.createElement('div');
-    body.className = 'ev-body';
+    body.className = `ev-body${isLong && !isExpanded ? ' is-clamped' : ''}`;
     body.textContent = bodyTxt;
 
     wrap.append(hdr, body);
+    if (isLong) {
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'ev-expand-btn';
+      toggleBtn.textContent = isExpanded ? 'COLLAPSE ▴' : `EXPAND (${bodyTxt.length} chars) ▾`;
+      toggleBtn.addEventListener('click', () => {
+        if (expandedBodyKeys.has(bodyKey)) expandedBodyKeys.delete(bodyKey);
+        else expandedBodyKeys.add(bodyKey);
+        onBodyToggle?.(ev.seq || 0);
+      });
+      wrap.appendChild(toggleBtn);
+    }
     return wrap;
   }
 
@@ -372,7 +435,7 @@ export function createLiveUi(ctx) {
     if (item.latestTs) {
       const tsEl = document.createElement('span');
       tsEl.className = 'ev-fold-ts';
-      tsEl.textContent = fmtClock(item.latestTs);
+      tsEl.textContent = fmtDateClock(item.latestTs, true);
       tsEl.title = fmtFullLocalUtc(item.latestTs);
       btn.append(tsEl);
     }
@@ -572,6 +635,9 @@ export function createLiveUi(ctx) {
       const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
       if (cached) return cached;
       const text = ev?.text || '';
+      const bodyKey = `${room}:${ev?.seq || 0}:${ev?.ts || 0}`;
+      const isLong = liveViewMode !== 'raw' && (text.length > 200 || (text.match(/\n/g) || []).length >= 3);
+      if (isLong && !expandedBodyKeys.has(bodyKey)) return 108;
       const w = Math.max(240, (opts.feedEl.clientWidth || 380) - 34);
       const cpl = Math.max(28, Math.floor(w / 7.2));
       let lines = 0;
@@ -585,7 +651,7 @@ export function createLiveUi(ctx) {
         }
       }
       lines += Math.max(1, Math.ceil(lineLen / cpl));
-      return Math.min(2400, 36 + lines * 18);
+      return Math.min(2400, 38 + lines * 18);
     }
 
     function updateHistoryFooter() {
@@ -836,7 +902,14 @@ export function createLiveUi(ctx) {
         if (item.type === 'fold') {
           node = renderFoldRowNode(item, toggleFoldKey);
         } else {
-          node = renderTraceEventNode(item.ev, room, item.sub, { inFold: item.inFold, rawMode: isRaw });
+          node = renderTraceEventNode(item.ev, room, item.sub, {
+            inFold: item.inFold,
+            rawMode: isRaw,
+            onBodyToggle: (seq) => {
+              if (seq > 0) heightBySeq.delete(seq);
+              rebuildIndexAndOffsets('toggle', 0);
+            },
+          });
           if (i === 0 && !ch.query) node.classList.add('ev-head');
           if (item.sub < SUB_WARN) {
             const glowKey = item.ev.seq > 0 ? item.ev.seq : 'init';
@@ -1075,11 +1148,13 @@ export function createLiveUi(ctx) {
       }
       ch.dirtyHeader = false;
       const streaming = Boolean(session.active);
-      opts.dotEl.className = streaming ? 'dot streaming' : 'dot online';
+      if (opts.dotEl) opts.dotEl.className = streaming ? 'dot streaming' : 'dot online';
       const viewers = session.viewers || 0;
-      opts.statusEl.textContent = streaming
-        ? `LIVE · ${viewers}v`
-        : `STANDBY · ${viewers}v`;
+      if (opts.statusEl) {
+        opts.statusEl.textContent = streaming
+          ? `LIVE · ${viewers}v`
+          : `STANDBY · ${viewers}v`;
+      }
       updateHistoryFooter();
       syncCombinedLiveChrome();
     }
@@ -1123,6 +1198,7 @@ export function createLiveUi(ctx) {
         }
       }
       if (added > 0) {
+        updateLiveIntelDigest();
         const keyFn = (e) => (Number(e?.seq) > 0 ? Number(e.seq) : 'init');
         if (addedLive.length) {
           const signalLive = addedLive.filter((e) => classifyEventLight(e) < SUB_WARN);
@@ -1468,19 +1544,65 @@ export function createLiveUi(ctx) {
     },
   });
 
+  function updateLiveIntelDigest() {
+    if (!liveIntelBarEl) return;
+    const sampleEvs = [];
+    if (activeRooms.has('main')) sampleEvs.push(...recentMainTraceEvents.slice(-30));
+    if (activeRooms.has('soc')) sampleEvs.push(...recentSocTraceEvents.slice(-20));
+    if (!sampleEvs.length) {
+      liveIntelBarEl.hidden = true;
+      return;
+    }
+    let lastMod = '';
+    let builtCnt = 0;
+    let errCnt = 0;
+    let lastThink = '';
+    for (let i = sampleEvs.length - 1; i >= 0; i--) {
+      const ev = sampleEvs[i];
+      if (!lastMod && ev.module) lastMod = ev.module;
+      const sub = classifyEventLight(ev);
+      if (sub === SUB_BUILT) builtCnt++;
+      if (sub === SUB_ERROR || sub === SUB_SORRY) errCnt++;
+      if (!lastThink && sub === SUB_THINK && ev.text) {
+        lastThink = String(ev.text).replace(/\s+/g, ' ').slice(0, 88);
+      }
+    }
+    const frag = document.createDocumentFragment();
+    const lbl = document.createElement('span');
+    lbl.className = 'lib-k';
+    lbl.textContent = 'SESSION INTEL';
+    frag.appendChild(lbl);
+    if (lastMod) {
+      const mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'lib-mod';
+      mb.textContent = lastMod.split('.').slice(-2).join('.');
+      mb.title = `Latest focus: ${lastMod} (click to open Lean Viewer)`;
+      mb.addEventListener('click', () => ctx.openLeanViewer?.(lastMod));
+      frag.appendChild(mb);
+    }
+    const st = document.createElement('span');
+    st.className = 'lib-stats';
+    st.textContent = `${builtCnt} built · ${errCnt} err/sorry${lastThink ? ` · "${lastThink}…"` : ''}`;
+    frag.appendChild(st);
+    liveIntelBarEl.replaceChildren(frag);
+    liveIntelBarEl.hidden = false;
+  }
+
   function syncLiveJumpChrome() {
     if (!liveJumpEndBtn) return;
     let unseen = 0;
-    if (liveMode === 'parallel' || liveMode === 'main') unseen += mainLiveRoom.ch.unseenLive || 0;
-    if (liveMode === 'parallel' || liveMode === 'lean-os') unseen += leanOsLiveRoom.ch.unseenLive || 0;
-    if (liveMode === 'parallel' || liveMode === 'soc') unseen += socLiveRoom.ch.unseenLive || 0;
+    if (activeRooms.has('main')) unseen += mainLiveRoom.ch.unseenLive || 0;
+    if (activeRooms.has('lean-os')) unseen += leanOsLiveRoom.ch.unseenLive || 0;
+    if (activeRooms.has('soc')) unseen += socLiveRoom.ch.unseenLive || 0;
     liveJumpEndBtn.textContent = unseen > 0 ? `↑ LIVE (+${unseen})` : '↑ LIVE';
     liveJumpEndBtn.classList.toggle('is-unread', unseen > 0);
   }
 
   function syncCombinedRate() {
+    if (!liveRateEl) return;
     const totalRate = mainLiveRoom.ch.lastRate + leanOsLiveRoom.ch.lastRate + socLiveRoom.ch.lastRate;
-    liveRateEl.textContent = `${totalRate} ev/s · main #${mainLiveRoom.ch.seq} · lean-os #${leanOsLiveRoom.ch.seq} · soc #${socLiveRoom.ch.seq}`;
+    liveRateEl.textContent = `${totalRate} ev/s · #${mainLiveRoom.ch.seq}/${leanOsLiveRoom.ch.seq}/${socLiveRoom.ch.seq}`;
   }
 
   function syncCombinedLiveChrome() {
@@ -1489,22 +1611,30 @@ export function createLiveUi(ctx) {
     const socOn = Boolean(socLiveRoom.ch.session?.active);
     const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0) + (socOn ? 1 : 0);
     const anyOn = activeCnt > 0;
+    const totalViewers =
+      (activeRooms.has('main') ? mainLiveRoom.ch.session?.viewers || 0 : 0) +
+      (activeRooms.has('lean-os') ? leanOsLiveRoom.ch.session?.viewers || 0 : 0) +
+      (activeRooms.has('soc') ? socLiveRoom.ch.session?.viewers || 0 : 0);
 
-    liveDotEl.className = anyOn ? 'dot streaming' : 'dot online';
-    paneDotEl.className = anyOn ? 'dot streaming' : 'dot online';
-    el('live-label').textContent = activeCnt >= 2 ? `LIVE ● ${activeCnt}` : anyOn ? 'LIVE ●' : 'LIVE';
+    if (liveDotEl) liveDotEl.className = anyOn ? 'dot streaming' : 'dot online';
+    if (paneDotEl) paneDotEl.className = anyOn ? 'dot streaming' : 'dot online';
+    const liveLblEl = el('live-label');
+    if (liveLblEl) liveLblEl.textContent = activeCnt >= 2 ? `LIVE (${activeCnt})` : 'LIVE';
 
-    if (activeCnt >= 2) liveStatusEl.textContent = `${activeCnt} FEEDS LIVE`;
-    else if (mainOn) liveStatusEl.textContent = 'PHYSPROOF LIVE';
-    else if (loOn) liveStatusEl.textContent = 'LEAN OS LIVE';
-    else if (socOn) liveStatusEl.textContent = 'SILICON LIVE';
-    else liveStatusEl.textContent = 'STANDBY';
+    if (liveStatusEl) {
+      const vSuf = totalViewers > 0 ? ` · ${totalViewers}v` : '';
+      if (activeCnt >= 2) liveStatusEl.textContent = `${activeCnt} LIVE${vSuf}`;
+      else if (mainOn) liveStatusEl.textContent = `PHYSPROOF LIVE${vSuf}`;
+      else if (loOn) liveStatusEl.textContent = `LEAN OS LIVE${vSuf}`;
+      else if (socOn) liveStatusEl.textContent = `SILICON LIVE${vSuf}`;
+      else liveStatusEl.textContent = `STANDBY${vSuf}`;
+    }
 
     if (riscvDotEl) riscvDotEl.className = loOn ? 'dot streaming' : 'dot online';
     if (socDotEl) socDotEl.className = socOn ? 'dot streaming' : 'dot online';
     if (socLiveDotEl) socLiveDotEl.className = socOn ? 'dot streaming' : 'dot online';
     if (rvLiveDotEl) rvLiveDotEl.className = loOn ? 'dot streaming' : anyOn ? 'dot online' : 'dot';
-    if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE ●' : 'LIVE FEED';
+    if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE' : 'LIVE FEED';
     ctx.setMainSessionActive(mainOn);
     ctx.syncIndexLivePresetChrome();
     const gc = ctx.getGraphController();
@@ -1526,11 +1656,9 @@ export function createLiveUi(ctx) {
     const indexNeedsLive =
       currentMode === 'index' &&
       (ctx.getColPreset() === 'live' || ctx.getLiveOnlyFilter() || ctx.getSortMode() === 13);
-    const wantMain = currentMode === 'graph' || indexNeedsLive || (drawerOpen && (liveMode === 'parallel' || liveMode === 'main'));
-    const wantLeanOs =
-      currentMode === 'riscv' || (drawerOpen && (liveMode === 'parallel' || liveMode === 'lean-os'));
-    const wantSoc =
-      currentMode === 'soc' || (drawerOpen && (liveMode === 'parallel' || liveMode === 'soc'));
+    const wantMain = currentMode === 'graph' || indexNeedsLive || (drawerOpen && activeRooms.has('main'));
+    const wantLeanOs = currentMode === 'riscv' || (drawerOpen && activeRooms.has('lean-os'));
+    const wantSoc = currentMode === 'soc' || (drawerOpen && activeRooms.has('soc'));
 
     if (wantMain) mainLiveRoom.connect();
     else mainLiveRoom.disconnect('paused');
@@ -1542,23 +1670,54 @@ export function createLiveUi(ctx) {
     else socLiveRoom.disconnect('paused');
   }
 
-  function setLiveMode(mode) {
-    if (!['parallel', 'main', 'lean-os', 'soc'].includes(mode)) return;
-    liveMode = mode;
-    liveStreamsEl.dataset.mode = mode;
-    livePaneEl.classList.toggle('is-parallel', mode === 'parallel');
+  function applyActiveRoomsUi() {
+    if (activeRooms.size === 0) activeRooms.add('main');
+    liveMode = activeRooms.size >= 2 ? 'parallel' : [...activeRooms][0];
+    if (liveStreamsEl) {
+      liveStreamsEl.dataset.mode = liveMode;
+      liveStreamsEl.dataset.cols = String(activeRooms.size);
+    }
+    livePaneEl.classList.toggle('is-parallel', activeRooms.size >= 2);
+    if (liveColMainEl) liveColMainEl.hidden = !activeRooms.has('main');
+    if (liveColLeanOsEl) liveColLeanOsEl.hidden = !activeRooms.has('lean-os');
+    if (liveColSocEl) liveColSocEl.hidden = !activeRooms.has('soc');
+    if (liveNdjsonTopEl) {
+      const firstRoom = [...activeRooms][0] || 'main';
+      liveNdjsonTopEl.href = `/?log=live&room=${encodeURIComponent(firstRoom)}&format=ndjson`;
+    }
     if (liveTzPillEl) {
       const tz = getLocalTzShort();
       liveTzPillEl.textContent = tz;
-      liveTzPillEl.title = `All timestamps synced to your local timezone (${tz}); exact UTC ISO shown on hover`;
+      liveTzPillEl.title = `All timestamps synced to your local 24h timezone (${tz}); exact UTC ISO shown on hover`;
     }
     if (liveModeGroupEl) {
       for (const b of liveModeGroupEl.querySelectorAll('.fbtn')) {
-        b.classList.toggle('active', b.dataset.liveMode === mode);
+        const rm = b.dataset.liveRoom || b.dataset.liveMode;
+        const on = activeRooms.has(rm);
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
     }
+    syncCombinedLiveChrome();
     syncLiveJumpChrome();
     syncLiveConnections();
+    updateLiveIntelDigest();
+    if (!livePaneEl.hidden) refreshAllRooms();
+  }
+
+  function setLiveMode(mode) {
+    if (mode === 'parallel') {
+      activeRooms.clear();
+      activeRooms.add('main');
+      activeRooms.add('lean-os');
+      activeRooms.add('soc');
+    } else if (['main', 'lean-os', 'soc'].includes(mode)) {
+      activeRooms.clear();
+      activeRooms.add(mode);
+    } else {
+      return;
+    }
+    applyActiveRoomsUi();
   }
 
   function flushLeanOsRigRender() {
@@ -2060,11 +2219,18 @@ export function createLiveUi(ctx) {
           else if (m.status === 'failed') tr.classList.add('tr-fresh-ax');
         }
         const tdMod = document.createElement('td');
-        tdMod.textContent = m.module;
-        tdMod.title = m.ts ? `${m.module} · completed ${fmtClock(m.ts)}` : m.module;
+        const modBtn = document.createElement('button');
+        modBtn.type = 'button';
+        modBtn.className = 'build-mod-link';
+        modBtn.textContent = m.module;
+        modBtn.title = m.ts
+          ? `${m.module} · completed ${fmtDateClock(m.ts, true)} — click for beautified Lean Viewer`
+          : `${m.module} — click for beautified Lean Viewer`;
+        modBtn.addEventListener('click', () => ctx.openLeanViewer?.(m.module));
+        tdMod.appendChild(modBtn);
         const tdPh = document.createElement('td');
         tdPh.textContent = m.ts
-          ? `${(m.phase || 'compile').toUpperCase()} · ${fmtClock(m.ts)}`
+          ? `${(m.phase || 'compile').toUpperCase()} · ${fmtDateClock(m.ts, true)}`
           : (m.phase || 'compile').toUpperCase();
         const tdWall = document.createElement('td');
         tdWall.className = 'num';
@@ -2401,9 +2567,12 @@ export function createLiveUi(ctx) {
           .map((s) => s.trim())
           .filter(Boolean);
         for (const tg of rawTargets) {
-          const ch = document.createElement('span');
-          ch.className = 'build-target-chip';
+          const ch = document.createElement('button');
+          ch.type = 'button';
+          ch.className = 'build-target-chip is-clickable';
           ch.textContent = tg;
+          ch.title = `Open ${tg} in beautified Lean 4 Viewer with live compile timings`;
+          ch.addEventListener('click', () => ctx.openLeanViewer?.(tg));
           chips.appendChild(ch);
         }
         tgtCell.append(tK, chips);
@@ -2441,6 +2610,64 @@ export function createLiveUi(ctx) {
         buildProfilerTopEl.replaceChildren(pFrag);
       }
     }
+    if (buildCompareGridEl) {
+      buildCompareGridEl.hidden = !compareBuildsOpen;
+      if (compareBuildsOpen) renderBuildCompareGrid(build);
+    }
+  }
+
+  function renderBuildCompareGrid(build) {
+    if (!buildCompareGridEl || !build) return;
+    const runs = Array.isArray(build.recent_runs) && build.recent_runs.length ? build.recent_runs : [build];
+    const liveRuns = runs.filter((r) => effectiveRunStatus(r) === 'running');
+    const picked = (liveRuns.length >= 2 ? liveRuns : runs).slice(0, 3);
+    const frag = document.createDocumentFragment();
+    for (const r of picked) {
+      const cached = buildSnapshotsByRunId.get(r.run_id) || (r.run_id === build.run_id ? build : null);
+      const st = effectiveRunStatus(r);
+      const isLive = st === 'running';
+      const card = document.createElement('div');
+      card.className = `build-cmp-card${r.run_id === (selectedBuildRunId || build.run_id) ? ' is-active' : ''}`;
+      const top = document.createElement('div');
+      top.className = 'build-cmp-top';
+      const idSp = document.createElement('span');
+      idSp.className = isLive ? 'c-live' : 'c-pure';
+      idSp.textContent = `${shortRunId(r.run_id)} · ${st.toUpperCase()}`;
+      const hwSp = document.createElement('span');
+      hwSp.className = 'pill pill-muted';
+      hwSp.textContent = shortColabHw(cached?.host ? { ...r, ...cached.host } : r);
+      top.append(idSp, hwSp);
+
+      const kv = document.createElement('div');
+      kv.className = 'build-cmp-kv';
+      const smps = cached?.samples || [];
+      const last = smps.length ? smps[smps.length - 1] : null;
+      const cpuTxt = last ? `${last.cpu_pct.toFixed(0)}%` : r.last_cpu_pct != null ? `${Math.round(r.last_cpu_pct)}%` : '—';
+      const ramTxt = last
+        ? `${last.ram_used_gb.toFixed(1)}/${last.ram_total_gb.toFixed(0)} GB`
+        : r.last_ram_used_gb != null
+          ? `${r.last_ram_used_gb.toFixed(1)} GB`
+          : '—';
+      const modCnt = cached?.modules?.length ?? r.module_count ?? 0;
+      const geo = shortColabGeo(cached?.host ? { ...r, ...cached.host } : r) || 'Colab';
+      const elap = r.elapsed_s ? fmtDurationS(r.elapsed_s) : r.started_at ? fmtDurationS(((r.finished_at || r.updated_at || Date.now()) - r.started_at) / 1000) : '—';
+      for (const [k, v] of [['ZONE', geo], ['CPU / RAM', `${cpuTxt} · ${ramTxt}`], ['MODULES', `${fmtNum(modCnt)} built`], ['DURATION', elap]]) {
+        const line = document.createElement('div');
+        line.className = 'insp-kv';
+        const ek = document.createElement('span'); ek.className = 'insp-k'; ek.textContent = k;
+        const ev = document.createElement('span'); ev.className = 'insp-v'; ev.textContent = v;
+        line.append(ek, ev);
+        kv.appendChild(line);
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-xs';
+      btn.textContent = r.run_id === (selectedBuildRunId || build.run_id) ? 'VIEWING IN HERO' : 'INSPECT THIS RUN';
+      btn.addEventListener('click', () => selectBuildRun(r.run_id));
+      card.append(top, kv, btn);
+      frag.appendChild(card);
+    }
+    buildCompareGridEl.replaceChildren(frag);
   }
 
   function ensureTelemetryBuildLoaded() {
@@ -2516,8 +2743,27 @@ export function createLiveUi(ctx) {
   if (liveModeGroupEl) {
     liveModeGroupEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fbtn');
-      if (!btn || !btn.dataset.liveMode) return;
-      setLiveMode(btn.dataset.liveMode);
+      const rm = btn?.dataset.liveRoom || btn?.dataset.liveMode;
+      if (!rm) return;
+      if (activeRooms.has(rm)) {
+        if (activeRooms.size > 1) activeRooms.delete(rm);
+      } else {
+        activeRooms.add(rm);
+      }
+      applyActiveRoomsUi();
+    });
+  }
+  if (buildCompareBtn) {
+    buildCompareBtn.addEventListener('click', () => {
+      compareBuildsOpen = !compareBuildsOpen;
+      buildCompareBtn.setAttribute('aria-pressed', compareBuildsOpen ? 'true' : 'false');
+      buildCompareBtn.classList.toggle('active', compareBuildsOpen);
+      if (buildCompareGridEl) {
+        buildCompareGridEl.hidden = !compareBuildsOpen;
+        if (compareBuildsOpen && (currentRenderedBuild || ctx.getLatestBuild())) {
+          renderBuildCompareGrid(currentRenderedBuild || ctx.getLatestBuild());
+        }
+      }
     });
   }
   if (liveSearchEl) {

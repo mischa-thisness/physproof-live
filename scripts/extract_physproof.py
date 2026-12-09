@@ -267,6 +267,34 @@ def extract_module_docstring(src: str) -> str:
         i += 1
 
     if not blocks:
+        # Fallback 1: first non-copyright `/- ... -/` header or `/-- ... -/` declaration docstring
+        for m in re.finditer(r"/(?:--|-)\s*(.*?)\s*-/", src, re.S):
+            cand = m.group(1).strip()
+            if not cand or cand.startswith("@dashboard") or cand.startswith("PLAIN"):
+                continue
+            low = cand.lower()
+            if "copyright" in low and ("license" in low or "apache" in low or "mit" in low or "authors:" in low):
+                continue
+            blocks.append(cand)
+            break
+    if not blocks:
+        # Fallback 2: leading `--` header comment lines (ignoring pure copyright lines)
+        lead_lines = []
+        for ln in src.splitlines()[:24]:
+            st = ln.strip()
+            if not st:
+                if lead_lines:
+                    break
+                continue
+            if st.startswith("--"):
+                txt = st.lstrip("-").strip()
+                if txt and "copyright" not in txt.lower() and "license" not in txt.lower():
+                    lead_lines.append(txt)
+            else:
+                break
+        if lead_lines:
+            blocks.append(" ".join(lead_lines))
+    if not blocks:
         return ""
     # Prefer the first non-section-header `/-!` block; fall back to first `/-!` if all start with `##`.
     chosen = next((b for b in blocks if not b.lstrip().startswith("##")), blocks[0])

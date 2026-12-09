@@ -72,16 +72,16 @@ const fn fspec(tier: u8, home: u8, c4k: u8) -> u8 {
 }
 
 const VIEW_SPECS: [&[u8]; 6] = [
-    // 0: riscv (os-uart, os-disasm, os-superopt, os-csrs, os-gprs, os-theorems)
-    &[fspec(0,1,1), fspec(0,1,1), fspec(2,1,3), fspec(1,2,2), fspec(1,2,2), fspec(2,2,3)],
-    // 1: soc (soc-wave, soc-ledger, soc-mutants, soc-pareto, soc-proofs)
-    &[fspec(1,1,2), fspec(2,1,1), fspec(1,2,3), fspec(2,2,2), fspec(2,2,3)],
-    // 2: telemetry (tel-radar, tel-colab, tel-sessions, tel-breakdowns, tel-archive, tel-inspector, tel-stream)
-    &[fspec(0,1,1), fspec(0,1,1), fspec(1,1,2), fspec(2,1,2), fspec(2,1,2), fspec(1,2,3), fspec(1,2,3)],
-    // 3: journal (j-eb, j-history, j-threads, j-milestones)
-    &[fspec(0,0,1), fspec(2,0,2), fspec(1,0,1), fspec(1,0,2)],
-    // 4: control (ctrl-phase, ctrl-osc, ctrl-tbl, ctrl-proofs, ctrl-ledger)
-    &[fspec(0,1,1), fspec(1,1,2), fspec(2,1,2), fspec(1,2,3), fspec(2,2,3)],
+    // 0: riscv (os-uart, os-disasm, os-superopt, os-gprs, os-csrs, os-theorems, os-memmap)
+    &[fspec(0,1,1), fspec(0,1,1), fspec(2,1,3), fspec(1,2,2), fspec(1,2,2), fspec(2,2,3), fspec(2,2,3)],
+    // 1: soc (soc-viz, soc-wave, soc-ledger, soc-mutants, soc-pareto, soc-proofs, soc-landauer)
+    &[fspec(0,1,1), fspec(1,1,2), fspec(2,1,1), fspec(1,2,3), fspec(2,2,2), fspec(2,2,3), fspec(2,2,3)],
+    // 2: telemetry (tel-sessions, tel-radar, tel-breakdowns, tel-archive, tel-inspector, tel-stream, tel-wasm)
+    &[fspec(0,1,1), fspec(1,1,1), fspec(2,1,2), fspec(2,1,2), fspec(1,2,3), fspec(1,2,3), fspec(2,2,3)],
+    // 3: journal (j-eb, j-history, j-threads, j-milestones, j-areas)
+    &[fspec(0,0,1), fspec(1,0,2), fspec(1,0,1), fspec(1,0,2), fspec(2,0,2)],
+    // 4: control (ctrl-phase, ctrl-osc, ctrl-tbl, ctrl-proofs, ctrl-ledger, ctrl-mlp)
+    &[fspec(0,1,1), fspec(1,1,2), fspec(2,1,2), fspec(1,2,3), fspec(2,2,3), fspec(2,2,3)],
     // 5: lab (lab-p1, lab-p2, lab-p3, lab-p4)
     &[fspec(0,0,1), fspec(0,0,2), fspec(1,0,1), fspec(2,0,2)],
 ];

@@ -314,12 +314,12 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
     const svgWrap = domEl('div', 'jh-svg-wrap');
     const legend = domEl('div', 'jh-legend');
 
-    const W = 540;
-    const H = compact ? 168 : 196;
-    const padL = 34;
-    const padR = 20;
+    const W = 580;
+    const H = compact ? 182 : 212;
+    const padL = 36;
+    const padR = 22;
     const padT = 18;
-    const padB = 30;
+    const padB = 44;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const n = points.length;
@@ -336,28 +336,56 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
     for (const [frac, lbl] of [[0, '0%'], [0.5, '50%'], [1, '100%']]) {
       const gy = (padT + plotH * (1 - frac)).toFixed(1);
       svg.appendChild(svgEl('line', { x1: padL, y1: gy, x2: W - padR, y2: gy, class: 'jh-gridline' }));
-      const yt = svgEl('text', { x: padL - 5, y: Number(gy) + 3, 'text-anchor': 'end', class: 'jh-axis-lbl' });
+      const yt = svgEl('text', { x: padL - 6, y: Number(gy) + 3, 'text-anchor': 'end', class: 'jh-axis-lbl' });
       yt.textContent = lbl;
       svg.appendChild(yt);
     }
 
-    // X-axis milestone labels
+    // X-axis milestone labels (angled cleanly to prevent overlap across dense histories)
+    const labelStep = n > 10 ? Math.ceil(n / 8) : 1;
     for (let i = 0; i < n; i++) {
       const x = xFor(i).toFixed(1);
       svg.appendChild(svgEl('line', { x1: x, y1: padT, x2: x, y2: padT + plotH, class: 'jh-vtick' }));
-      const xt = svgEl('text', { x, y: H - 10, 'text-anchor': 'middle', class: 'jh-axis-lbl' });
-      xt.textContent = points[i].label || points[i].id || `#${i + 1}`;
-      svg.appendChild(xt);
+      if (i % labelStep === 0 || i === n - 1) {
+        const ly = padT + plotH + 14;
+        const xt = svgEl('text', {
+          x,
+          y: ly,
+          'text-anchor': n > 5 ? 'end' : 'middle',
+          transform: n > 5 ? `rotate(-26 ${x} ${ly})` : null,
+          class: 'jh-axis-lbl',
+        });
+        xt.textContent = String(points[i].label || points[i].id || `#${i + 1}`).slice(0, 14);
+        svg.appendChild(xt);
+      }
     }
 
-    // Series polylines & dots (normalized in Rust Wasm `normalize_curve_points` when loaded)
+    // Series polylines & delta-sized dots (normalized in Rust Wasm `normalize_curve_points` when loaded)
     const dotsByIndex = Array.from({ length: n }, () => []);
+    const seriesNodes = new Map(); // key -> SVGElement[]
     const valsPtr = hasCurveWasm ? w.exports.scratch_ptr() : 0;
     const outPtr = hasCurveWasm ? w.exports.scratch_out_ptr() : 0;
     const valsF32 = hasCurveWasm ? new Float32Array(w.memory.buffer, valsPtr, n) : null;
     const outF32 = hasCurveWasm ? new Float32Array(w.memory.buffer, outPtr, n * 2) : null;
 
     for (const s of series) {
+      const sEls = [];
+      seriesNodes.set(s.key, sEls);
+      // Compute per-point step deltas so dot diameter encodes change magnitude (#21)
+      let maxAbsDelta = 1;
+      const stepDeltas = new Array(n).fill(0);
+      let prevKnown = null;
+      for (let i = 0; i < n; i++) {
+        const v = points[i].metrics?.[s.key];
+        if (typeof v === 'number' && Number.isFinite(v)) {
+          if (prevKnown !== null) {
+            const d = Math.abs(v - prevKnown);
+            stepDeltas[i] = d;
+            if (d > maxAbsDelta) maxAbsDelta = d;
+          }
+          prevKnown = v;
+        }
+      }
       const segs = [];
       let curSeg = [];
       if (hasCurveWasm) {
@@ -398,12 +426,17 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
       for (const seg of segs) {
         if (seg.length >= 2) {
           const d = seg.map(([x, y], k) => `${k === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-          svg.appendChild(svgEl('path', { d, class: `jh-line ${s.cls}` }));
+          const pathNode = svgEl('path', { d, class: `jh-line ${s.cls}` });
+          svg.appendChild(pathNode);
+          sEls.push(pathNode);
         }
         for (const [x, y, idx] of seg) {
-          const dot = svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.1, class: `jh-dot ${s.dotCls}` });
+          const baseR = +(2.5 + Math.sqrt(stepDeltas[idx] / maxAbsDelta) * 3.1).toFixed(2);
+          const dot = svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: baseR, class: `jh-dot ${s.dotCls}` });
+          dot.dataset.baseR = String(baseR);
           svg.appendChild(dot);
           dotsByIndex[idx].push(dot);
+          sEls.push(dot);
         }
       }
     }
@@ -418,17 +451,32 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
     });
     svg.appendChild(crosshair);
 
+    let isolatedKey = null;
+    const legBtns = new Map();
+    function applySeriesIsolation() {
+      for (const [k, els] of seriesNodes.entries()) {
+        const dim = isolatedKey !== null && isolatedKey !== k;
+        for (const elNode of els) elNode.classList.toggle('is-dim', dim);
+      }
+      for (const [k, b] of legBtns.entries()) {
+        b.classList.toggle('is-isolated', isolatedKey === k);
+        b.classList.toggle('is-dim', isolatedKey !== null && isolatedKey !== k);
+      }
+    }
+
     // Interactive column hit bands (strict CSP: zero inline styles)
     let activeIdx = n - 1;
     function selectPoint(idx) {
       activeIdx = Math.max(0, Math.min(n - 1, idx));
       const pt = points[activeIdx];
+      const prevPt = activeIdx > 0 ? points[activeIdx - 1] : null;
       const cx = xFor(activeIdx).toFixed(1);
       crosshair.setAttribute('x1', cx);
       crosshair.setAttribute('x2', cx);
       for (let i = 0; i < n; i++) {
         for (const dot of dotsByIndex[i]) {
-          dot.setAttribute('r', i === activeIdx ? '4.6' : '3.0');
+          const br = parseFloat(dot.dataset.baseR || '3.0');
+          dot.setAttribute('r', (i === activeIdx ? br + 1.5 : br).toFixed(2));
         }
       }
       const shaShort = String(pt.physproof_sha || '').slice(0, 8);
@@ -437,8 +485,13 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
       const valsWrap = domEl('span', 'jh-ro-vals');
       for (const s of series) {
         const v = pt.metrics?.[s.key];
+        const pv = prevPt?.metrics?.[s.key];
+        let deltaStr = '';
+        if (typeof v === 'number' && typeof pv === 'number' && v !== pv) {
+          deltaStr = ` (${v > pv ? '+' : ''}${fmtNum(v - pv)})`;
+        }
         const chip = domEl('span', `jh-ro-chip ${s.cls}`);
-        chip.textContent = `${s.label}: ${fmtNum(v)}`;
+        chip.textContent = `${s.label}: ${fmtNum(v)}${deltaStr}`;
         valsWrap.appendChild(chip);
       }
       readout.replaceChildren(hdrSpan, valsWrap);
@@ -452,7 +505,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
         x: rx.toFixed(1),
         y: padT,
         width: Math.max(12, rw).toFixed(1),
-        height: plotH + 22,
+        height: plotH + 28,
         class: 'jh-hit',
         tabindex: '0',
         role: 'button',
@@ -464,7 +517,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
       svg.appendChild(hit);
     }
 
-    // Series legend with exact first -> latest trajectory
+    // Clickable Series legend (click to isolate a single curve cleanly, #21)
     for (const s of series) {
       let firstVal = null;
       let lastVal = null;
@@ -475,11 +528,18 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
           lastVal = v;
         }
       }
-      const item = domEl('span', 'jh-leg-item');
+      const item = domEl('button', 'jh-leg-item');
+      item.type = 'button';
+      item.title = `Click to isolate ${s.label} curve`;
       const sw = domEl('span', `jh-leg-swatch ${s.dotCls}`);
       const lbl = domEl('span', 'jh-leg-lbl', s.label);
       const traj = domEl('span', 'jh-leg-traj', `${fmtNum(firstVal)} → ${fmtNum(lastVal)}`);
       item.append(sw, lbl, traj);
+      item.addEventListener('click', () => {
+        isolatedKey = isolatedKey === s.key ? null : s.key;
+        applySeriesIsolation();
+      });
+      legBtns.set(s.key, item);
       legend.appendChild(item);
     }
 
@@ -520,6 +580,7 @@ export async function mountJournalView(rootEl, opts = {}) {
     historyPromise = null,
     socDocPromise = null,
     onOpenModuleDossier = null,
+    onOpenSource = null,
     onFilterIndexModules = null,
     onIsolateGraphModules = null,
     onViewDeltaInGraph = null,
@@ -530,11 +591,14 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   const statusEl = rootEl.querySelector('#journal-status');
   const ebHostEl = rootEl.querySelector('#journal-eb-host');
+  const ebGuideEl = rootEl.querySelector('#journal-eb-guide');
   const ebDetailEl = rootEl.querySelector('#journal-eb-detail');
   const ebSwEl = rootEl.querySelector('#journal-eb-milestones');
   const historyHostEl = rootEl.querySelector('#journal-history-host');
   const threadsHostEl = rootEl.querySelector('#journal-threads-host');
   const milestonesHostEl = rootEl.querySelector('#journal-milestones-host');
+  const areasHostEl = rootEl.querySelector('#journal-areas-host');
+  const areasPillEl = rootEl.querySelector('#journal-areas-pill');
 
   if (statusEl) statusEl.textContent = 'LOADING CHRONICLE…';
 
@@ -817,7 +881,7 @@ export async function mountJournalView(rootEl, opts = {}) {
           'text-anchor': 'middle',
           class: isCrown ? 'eb-cell-sub eb-sub-crown' : 'eb-cell-sub',
         });
-        subTxt.textContent = isCrown ? 'DUAL B3+E3 ★' : `${e}×${b}`;
+        subTxt.textContent = isCrown ? 'DUAL B3+E3' : `${e}×${b}`;
         g.appendChild(subTxt);
 
         const onPick = () => {
@@ -966,6 +1030,54 @@ export async function mountJournalView(rootEl, opts = {}) {
     }
 
     ebHostEl.replaceChildren(svg, migCallout, migList);
+
+    // Side Guide beside E x B Matrix (fills empty whitespace with clear axis reference + live snapshot KPIs, #18)
+    if (ebGuideEl) {
+      const gFrag = document.createDocumentFragment();
+      gFrag.appendChild(domEl('div', 'j-guide-hdr', 'VERIFICATION AXIS GUIDE'));
+      const kpiRow = domEl('div', 'j-guide-kpis');
+      const addKpi = (k, v, cls) => {
+        const b = domEl('div', 'j-guide-kpi');
+        b.append(domEl('span', 'k', k), domEl('span', `v ${cls}`, v));
+        kpiRow.appendChild(b);
+      };
+      addKpi('DUAL B3+E3', fmtNum(ebData.dualMods.length), 'j-d-crown');
+      addKpi('E3 KERNEL', fmtNum(ebData.e3Total), 'c-pure');
+      addKpi('B3 SILICON', fmtNum(ebData.b3Total), 'c-sorry');
+      addKpi('TOTAL MODS', fmtNum(ebData.totalModules), '');
+      gFrag.appendChild(kpiRow);
+
+      const addAxisBlock = (heading, items) => {
+        const sec = domEl('div', 'j-guide-sec');
+        sec.appendChild(domEl('div', 'j-guide-sec-t', heading));
+        for (const [code, desc] of items) {
+          const r = domEl('div', 'j-guide-row');
+          r.append(domEl('span', 'j-guide-code', code), domEl('span', 'j-guide-desc', desc));
+          sec.appendChild(r);
+        }
+        gFrag.appendChild(sec);
+      };
+      addAxisBlock('VERTICAL · EMPIRICAL LAB GROUNDING (E0 → E3)', [
+        ['E0', 'Pure math / physics theorem (no lab data link yet)'],
+        ['E1', 'Numerical benchmark or analytic simulation check'],
+        ['E2', 'Cross-referenced literature / experimental DOI'],
+        ['E3', 'Exact experimental witness discharged in Lean 4 kernel'],
+      ]);
+      addAxisBlock('HORIZONTAL · SILICON BRIDGE (B0 → B3)', [
+        ['B0', 'Abstract theory (not yet mapped to hardware)'],
+        ['B1–B2b', 'Candidate → sketched → synthesis-ready ISA/RTL bridge'],
+        ['B3', 'Proved down to PhysProof-SoC Verilog / FPGA / SKY130 die'],
+      ]);
+      if (ms?.title) {
+        const snap = domEl('div', 'j-guide-snap');
+        snap.append(
+          domEl('span', 'j-guide-snap-k', `ACTIVE SNAPSHOT · ${ms.short_label}`),
+          domEl('span', 'j-guide-snap-v', ms.title)
+        );
+        gFrag.appendChild(snap);
+      }
+      ebGuideEl.replaceChildren(gFrag);
+    }
   }
 
   function renderVerticalThreads() {
@@ -1014,7 +1126,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       socBtn.title = `Focus ${th.rtl_block} in Silicon Observatory (#soc)`;
       socBtn.addEventListener('click', () => onOpenSiliconBlock?.(th.rtl_block));
 
-      const verBtn = domEl('button', 'btn btn-xs btn-verify', '⚡ VERIFY');
+      const verBtn = domEl('button', 'btn btn-xs btn-verify', 'VERIFY');
       verBtn.type = 'button';
       verBtn.title = `Verify ${th.proof_key} on your CPU via nanoda_lib 0.4.33 Wasm`;
       verBtn.addEventListener('click', () => onVerifyProof?.(th.proof_key));
@@ -1113,19 +1225,21 @@ export async function mountJournalView(rootEl, opts = {}) {
         deltaWrap.appendChild(chip);
       }
 
-      // Touched modules, PP-XXXX tags, RTL blocks
+      // Touched modules, PP-XXXX tags, RTL blocks (capped cleanly so cards stay scannable, #20)
       const touchedWrap = domEl('div', 'j-ms-touched');
+      const allChipNodes = [];
       const addGroup = (badge, cls, list) => {
         for (const mod of list || []) {
           const btn = domEl('button', `j-mod-chip ${cls}`);
           btn.type = 'button';
-          btn.title = `${mod} — open Module Dossier`;
+          btn.title = `${mod} — open Lean source / Module Dossier`;
           btn.append(domEl('span', 'j-chip-tag', badge), document.createTextNode(leafMod(mod)));
           btn.addEventListener('click', (ev) => {
             ev.stopPropagation();
-            onOpenModuleDossier?.(mod);
+            if (onOpenSource) onOpenSource(mod);
+            else onOpenModuleDossier?.(mod);
           });
-          touchedWrap.appendChild(btn);
+          allChipNodes.push(btn);
         }
       };
       addGroup('B3+E3', 'j-chip-crown', m.touched_modules?.dual_b3_e3);
@@ -1136,7 +1250,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       addGroup('GATE', 'j-chip-gate', m.touched_modules?.root_gates);
 
       for (const tag of m.pp_tags || []) {
-        touchedWrap.appendChild(domEl('span', 'pill c-pillar', tag));
+        allChipNodes.push(domEl('span', 'pill c-pillar', tag));
       }
       for (const blk of m.rtl_blocks || []) {
         const bBtn = domEl('button', 'j-mod-chip j-chip-b3', `RTL · ${blk}`);
@@ -1145,7 +1259,26 @@ export async function mountJournalView(rootEl, opts = {}) {
           ev.stopPropagation();
           onOpenSiliconBlock?.(blk);
         });
-        touchedWrap.appendChild(bBtn);
+        allChipNodes.push(bBtn);
+      }
+
+      const MAX_INLINE_CHIPS = 8;
+      if (allChipNodes.length <= MAX_INLINE_CHIPS) {
+        for (const ch of allChipNodes) touchedWrap.appendChild(ch);
+      } else {
+        for (const ch of allChipNodes.slice(0, MAX_INLINE_CHIPS)) touchedWrap.appendChild(ch);
+        const hiddenWrap = domEl('span', 'j-ms-touched-more');
+        hiddenWrap.hidden = true;
+        for (const ch of allChipNodes.slice(MAX_INLINE_CHIPS)) hiddenWrap.appendChild(ch);
+        const moreBtn = domEl('button', 'btn btn-xs j-more-chips-btn', `+${allChipNodes.length - MAX_INLINE_CHIPS} MORE MODULES`);
+        moreBtn.type = 'button';
+        moreBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const show = hiddenWrap.hidden;
+          hiddenWrap.hidden = !show;
+          moreBtn.textContent = show ? 'SHOW LESS' : `+${allChipNodes.length - MAX_INLINE_CHIPS} MORE MODULES`;
+        });
+        touchedWrap.append(moreBtn, hiddenWrap);
       }
 
       // Collapsible Adversarial Audit Catches
@@ -1199,11 +1332,53 @@ export async function mountJournalView(rootEl, opts = {}) {
     }
   }
 
+  function renderAreaCoverage(activeRows = rows) {
+    if (!areasHostEl) return;
+    const byArea = new Map();
+    for (let i = 0; i < (activeRows?.length || 0); i++) {
+      const r = activeRows[i];
+      if (!r?.path) continue;
+      const aName = r.area || '(Root)';
+      let st = byArea.get(aName);
+      if (!st) {
+        st = { name: aName, total: 0, pure: 0, sorrys: 0, theorems: 0, loc: 0, maxDepth: 0, paths: [] };
+        byArea.set(aName, st);
+      }
+      st.total++;
+      if ((r.flags & 16) !== 0) st.pure++;
+      st.sorrys += r.sorrys || 0;
+      st.theorems += r.theorems || 0;
+      st.loc += r.loc || 0;
+      if ((r.depth || 0) > st.maxDepth) st.maxDepth = r.depth;
+      st.paths.push(r.path);
+    }
+    const list = [...byArea.values()].sort((a, b) => b.total - a.total);
+    if (areasPillEl) areasPillEl.textContent = `${list.length} AREAS · ${fmtNum(activeRows?.length || 0)} MODULES`;
+    const wrap = domEl('div', 'j-areas-grid');
+    for (const st of list) {
+      const pct = st.total > 0 ? Math.round((100 * st.pure) / st.total) : 0;
+      const card = domEl('button', 'j-area-card');
+      card.type = 'button';
+      card.title = `Filter #index to ${st.name} (${st.total} modules)`;
+      const top = domEl('div', 'j-area-top');
+      top.append(domEl('span', 'j-area-name', st.name), domEl('span', pct === 100 ? 'c-pure' : pct >= 75 ? 'c-live' : 'c-sorry', `${pct}% pure`));
+      const metaRow = domEl('div', 'j-area-meta', `${fmtNum(st.total)} mod · ${fmtNum(st.theorems)} thm · ${fmtNum(st.loc)} LOC · max L${st.maxDepth}${st.sorrys ? ` · ${st.sorrys} sorry` : ''}`);
+      const prog = domEl('progress', pct === 100 ? 'j-area-prog is-pure' : 'j-area-prog');
+      prog.max = 100;
+      prog.value = pct;
+      card.append(top, metaRow, prog);
+      card.addEventListener('click', () => onFilterIndexModules?.(st.paths, st.name));
+      wrap.appendChild(card);
+    }
+    areasHostEl.replaceChildren(wrap);
+  }
+
   renderEbMatrix();
   renderCellDetail();
   renderHistoryCurves(historyHostEl, historyDoc, { compact: false, wasm: journalWasm });
   renderVerticalThreads();
   renderMilestones();
+  renderAreaCoverage(rows);
 
   return {
     chronicleDoc,
@@ -1218,6 +1393,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       ebData = computeLiveEbMatrix(chronicleDoc, nextSocDoc || socDoc, nextRows || rows, journalWasm);
       renderEbMatrix();
       renderCellDetail();
+      renderAreaCoverage(nextRows || rows);
     },
   };
 }

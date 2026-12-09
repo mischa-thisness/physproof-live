@@ -284,6 +284,12 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
   let trail_heat = max(state[src_id].w, state[dst_id].w);
   let s_bits = u32(state[src_id].z + 0.5);
   let d_bits = u32(state[dst_id].z + 0.5);
+  if (((s_bits | d_bits) & 256u) != 0u) {
+    var hide_e: VSOut;
+    hide_e.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
+    hide_e.col = vec4<f32>(0.0);
+    return hide_e;
+  }
   let s_si_dir = (s_bits & 64u) != 0u;
   let d_si_dir = (d_bits & 64u) != 0u;
   let s_si_any = (s_bits & 192u) != 0u;
@@ -552,6 +558,17 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let cone = st.x;
   let live = st.y;
   let z_bits = u32(st.z + 0.5);
+  if ((z_bits & 256u) != 0u) {
+    var hide_n: VSOut;
+    hide_n.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
+    hide_n.uv = vec2<f32>(0.0);
+    hide_n.col = vec4<f32>(0.0);
+    hide_n.pulse = 0.0;
+    hide_n.heat = 0.0;
+    hide_n.shape = 0.0;
+    hide_n.decl_d = 0.0;
+    return hide_n;
+  }
   let is_focus = (z_bits & 1u) != 0u;
   let is_match = (z_bits & 2u) != 0u;
   let is_pillar = (z_bits & 4u) != 0u;
@@ -751,11 +768,11 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     }
   }
 
-  let shape_boost = select(1.16, 1.0, shape_id == 0u);
+  let shape_boost = select(0.90, 1.0, shape_id == 0u);
   let base_rad = dyn_radii[iid];
   // Secondary orthogonal dimensionality: Declarations when sized by LOC/HUB, LOC when sized by DECLS
   let sec_dim = select(mt.y, mt.x, view.size_mode > 0.5 && view.size_mode < 1.5);
-  var r_px = max(2.2, base_rad * r_mult * shape_boost * clamp(sqrt(view.zoom), 0.76, 2.35));
+  var r_px = max(2.0, base_rad * 0.86 * r_mult * shape_boost * clamp(sqrt(view.zoom), 0.74, 2.15));
 
   if (view.has_search > 0.5) {
     if (is_match) {
@@ -898,6 +915,8 @@ export async function mountGraphBlueprinter({
   onOpenSilicon,
   onOpenRiscv,
   onOpenDossier,
+  onRenderDossier,
+  onOpenSource,
   onOpenInIndex,
   onOpenLiveFeed,
 }) {
@@ -972,6 +991,7 @@ export async function mountGraphBlueprinter({
   const searchInput = el('graph-search');
   const searchCntEl = el('graph-search-cnt');
   const layoutGroupEl = el('graph-layout-group');
+  const lensSelectBtn = el('graph-lens-select');
   const lensGroupEl = el('graph-lens-group');
   const sizeGroupEl = el('graph-size-group');
   const legFootEl = el('ghud-leg-foot');
@@ -1443,6 +1463,14 @@ export async function mountGraphBlueprinter({
     hudBlastEl.textContent = `${taintedTotal} tainted · ↑${maxBlast} ${leafTop}`;
     if (fullTop) hudBlastEl.title = `Top blast root: ${fullTop} (↓${maxBlast} downstream modules)`;
   }
+  // Permanently hide mega-barrel aggregator nodes (PhysProof.All / Omnibus) & all incident edges/particles (#6)
+  const hideBarrelNodes = true;
+  const barrelIds = new Set();
+  for (let i = 0; i < nodeCount; i++) {
+    const p = nodePaths[i];
+    if (p === 'PhysProof.All' || p === 'PhysProof.Omnibus') barrelIds.add(i);
+  }
+  const isHiddenBarrel = (i) => hideBarrelNodes && barrelIds.has(i);
   // Index PhysProof-SoC Silicon RTL grounded modules & their full transitive upstream proof cone (dynamically refreshable)
   const siliconDirectIds = new Set();
   const siliconConeIds = new Set();
@@ -1475,7 +1503,7 @@ export async function mountGraphBlueprinter({
     for (let i = 0; i < edgeCount; i++) {
       const s = edgesU32[i * 2];
       const d = edgesU32[i * 2 + 1];
-      if (siTags[s] !== 0 && siTags[d] !== 0) {
+      if (siTags[s] !== 0 && siTags[d] !== 0 && !isHiddenBarrel(s) && !isHiddenBarrel(d)) {
         siliconEdges.push(i);
       }
     }
@@ -1635,6 +1663,7 @@ function isNoiseTraceEvent(ev) {
       if (pillarIds.has(i)) bits |= 4;
       if (siliconDirectIds.has(i)) bits |= 64;
       else if (siliconConeIds.has(i)) bits |= 128;
+      if (isHiddenBarrel(i)) bits |= 256;
       stateF32[i * 4 + 2] = bits;
     }
     if (searchCntEl) {
@@ -1723,9 +1752,12 @@ function isNoiseTraceEvent(ev) {
     const edgesU32Out = new Uint32Array(graphWasm.memory.buffer, graphWasm.delta_edges_ptr(), edgeCnt * 2);
     for (let k = 0; k < edgeCnt; k++) {
       const sp = edgesU32Out[k * 2];
+      const sId = sp & 0x7fffffff;
+      const dId = edgesU32Out[k * 2 + 1];
+      if (isHiddenBarrel(sId) || isHiddenBarrel(dId)) continue;
       deltaGhostEdges.push({
-        s: sp & 0x7fffffff,
-        d: edgesU32Out[k * 2 + 1],
+        s: sId,
+        d: dId,
         toGate: (sp & 0x80000000) !== 0,
       });
     }
@@ -1832,14 +1864,17 @@ function isNoiseTraceEvent(ev) {
   const particleF32 = new Float32Array(particleBufRaw);
   let particlesDirty = true;
 
-  // Pre-collect pillar-connected edges for subtle ambient standby proof-flow
+  // Pre-collect pillar-connected edges for subtle ambient standby proof-flow (skip hidden barrels)
   const pillarEdges = [];
+  const nonBarrelAmbient = [];
   for (let i = 0; i < edgeCount; i++) {
     const s = edgesU32[i * 2];
     const d = edgesU32[i * 2 + 1];
+    if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
+    if (nonBarrelAmbient.length < 240) nonBarrelAmbient.push(i);
     if (pillarIds.has(s) || pillarIds.has(d)) pillarEdges.push(i);
   }
-  const fallbackAmbientEdges = pillarEdges.length ? pillarEdges : Array.from({ length: Math.min(240, edgeCount) }, (_, i) => i);
+  const fallbackAmbientEdges = pillarEdges.length ? pillarEdges : nonBarrelAmbient;
 
   function rebuildParticles() {
     let pIdx = 0;
@@ -1849,6 +1884,7 @@ function isNoiseTraceEvent(ev) {
       for (let i = 0; i < edgeCount; i++) {
         const s = edgesU32[i * 2];
         const d = edgesU32[i * 2 + 1];
+        if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
         const sc = stateF32[s * 4];
         const dc = stateF32[d * 4];
         if (sc === 1 && dc === 1) upEdges.push(i);
@@ -1877,7 +1913,7 @@ function isNoiseTraceEvent(ev) {
     } else if (lensMode === LENS_SILICON) {
       // Flow luminous cyan/emerald particles up the PhysProof -> PhysProof-SoC RTL proof cone
       const pool = siliconEdges.length ? siliconEdges : fallbackAmbientEdges;
-      const n = Math.min(420, PARTICLE_COUNT);
+      const n = pool.length ? Math.min(420, PARTICLE_COUNT) : 0;
       for (let k = 0; k < n; k++) {
         const eIdx = pool[k % pool.length];
         const s = edgesU32[eIdx * 2];
@@ -1892,11 +1928,13 @@ function isNoiseTraceEvent(ev) {
       // Flow particles outward from top sorry/axiom culprits along contagion edges
       const debtEdges = [];
       for (let i = 0; i < edgeCount; i++) {
+        const s = edgesU32[i * 2];
         const d = edgesU32[i * 2 + 1];
+        if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
         if (debtHop[d] === 0 || debtHop[d] === 1) debtEdges.push(i);
       }
       const pool = debtEdges.length ? debtEdges : fallbackAmbientEdges;
-      const n = Math.min(360, PARTICLE_COUNT);
+      const n = pool.length ? Math.min(360, PARTICLE_COUNT) : 0;
       for (let k = 0; k < n; k++) {
         particleU32[pIdx * 4] = pool[k % pool.length];
         particleF32[pIdx * 4 + 1] = (k * 0.6180339) % 1;
@@ -1904,7 +1942,7 @@ function isNoiseTraceEvent(ev) {
         particleF32[pIdx * 4 + 3] = 3; // amber contagion
         pIdx++;
       }
-    } else {
+    } else if (fallbackAmbientEdges.length) {
       // Ambient gentle proof flow along PP-XXXX pillar cones
       const n = Math.min(260, PARTICLE_COUNT);
       for (let k = 0; k < n; k++) {
@@ -2145,6 +2183,12 @@ function isNoiseTraceEvent(ev) {
 
     inspectorEl.classList.add('is-open');
     if (isMobile && calloutEl) calloutEl.hidden = true;
+    // Auto-collapse bottom-right legend when inspecting a full 3-Zone Dossier so it gets generous height (#7-#8)
+    if (hudLegendWrapEl && !hudLegendWrapEl.hidden && hudLegendToggleBtn) {
+      hudLegendWrapEl.hidden = true;
+      hudLegendToggleBtn.setAttribute('aria-expanded', 'false');
+      hudLegendToggleBtn.textContent = 'KEY ▾';
+    }
 
     const r = rows[id];
     const frag = document.createDocumentFragment();
@@ -2228,10 +2272,14 @@ function isNoiseTraceEvent(ev) {
       blastRow.appendChild(ePill);
     }
 
-    frag.append(hdrRow, sub, metaRow, blastRow);
+    if (onRenderDossier) {
+      frag.append(hdrRow, metaRow);
+    } else {
+      frag.append(hdrRow, sub, metaRow, blastRow);
+    }
 
-    // PP-XXXX Pillar Tags & Literature Citations
-    const modTags = tagsByModId.get(id);
+    // PP-XXXX Pillar Tags & Literature Citations (shown by embedded 3-Zone Dossier when onRenderDossier is active)
+    const modTags = onRenderDossier ? null : tagsByModId.get(id);
     if (modTags && modTags.length) {
       const tagBox = document.createElement('div');
       tagBox.className = 'g-mod-tags';
@@ -2283,9 +2331,9 @@ function isNoiseTraceEvent(ev) {
       frag.appendChild(tagBox);
     }
 
-    // Expandable "Why connected?" Semantic Edge Inspector (imports, dependents & silicon rationale)
-    const outList = outEdgesByNode[id] || [];
-    const inList = inEdgesByNode[id] || [];
+    // Expandable "Why connected?" Semantic Edge Inspector (imports, dependents & silicon rationale, minus hidden barrels)
+    const outList = (outEdgesByNode[id] || []).filter((e) => !isHiddenBarrel(e.target));
+    const inList = (inEdgesByNode[id] || []).filter((e) => !isHiddenBarrel(e.target));
     if (outList.length || inList.length || silInfo) {
       const edgeWeight = (e) =>
         (e.kind === EDGE_KIND_BRIDGE_VERIFIED ? 100000 : e.kind === EDGE_KIND_EMPIRICAL_VALIDATES ? 90000 : 0) +
@@ -2406,28 +2454,38 @@ function isNoiseTraceEvent(ev) {
     // Action Buttons
     const actions = document.createElement('div');
     actions.className = 'g-mod-actions';
-    const gh = document.createElement('a');
-    gh.className = 'btn';
-    gh.href = r.url;
-    gh.target = '_blank';
-    gh.rel = 'noopener';
-    gh.textContent = 'SOURCE ↗';
-    actions.appendChild(gh);
+    if (onOpenSource) {
+      const sbSrc = document.createElement('button');
+      sbSrc.type = 'button';
+      sbSrc.className = 'btn';
+      sbSrc.textContent = 'SOURCE';
+      sbSrc.title = 'Open beautified Lean 4 source viewer';
+      sbSrc.addEventListener('click', () => onOpenSource(r.path));
+      actions.appendChild(sbSrc);
+    } else {
+      const gh = document.createElement('a');
+      gh.className = 'btn';
+      gh.href = r.url;
+      gh.target = '_blank';
+      gh.rel = 'noopener';
+      gh.textContent = 'SOURCE ↗';
+      actions.appendChild(gh);
+    }
 
     const proof = proofMap?.get(r.path);
     if (proof && onVerifyModule) {
       const vb = document.createElement('button');
       vb.type = 'button';
       vb.className = 'btn btn-verify';
-      vb.textContent = `⚡ VERIFY KERNEL (${proof.key})`;
+      vb.textContent = `VERIFY KERNEL (${proof.key})`;
       vb.addEventListener('click', () => onVerifyModule(proof));
       actions.appendChild(vb);
     }
-    if (onOpenDossier) {
+    if (onOpenDossier && !onRenderDossier) {
       const db = document.createElement('button');
       db.type = 'button';
       db.className = 'btn btn-verify';
-      db.textContent = hasPplgV2 && nodeHasDossier[id] ? '3-ZONE DOSSIER ★' : '3-ZONE DOSSIER';
+      db.textContent = '3-ZONE DOSSIER';
       db.addEventListener('click', () => onOpenDossier(id));
       actions.appendChild(db);
     }
@@ -2454,14 +2512,6 @@ function isNoiseTraceEvent(ev) {
       ib.addEventListener('click', () => onOpenInIndex(r.path));
       actions.appendChild(ib);
     }
-    if (onOpenLiveFeed) {
-      const lb = document.createElement('button');
-      lb.type = 'button';
-      lb.className = 'btn btn-live';
-      lb.textContent = 'LIVE FEED';
-      lb.addEventListener('click', () => onOpenLiveFeed());
-      actions.appendChild(lb);
-    }
     if (selectedId >= 0) {
       const clr = document.createElement('button');
       clr.type = 'button';
@@ -2476,7 +2526,16 @@ function isNoiseTraceEvent(ev) {
     }
 
     frag.appendChild(actions);
-    inspectorEl.replaceChildren(frag);
+    // Embed the full 3-Zone Module Dossier directly inside #graph-inspector (#7-#8)
+    if (onRenderDossier) {
+      const emb = document.createElement('div');
+      emb.className = 'g-embedded-dossier';
+      frag.appendChild(emb);
+      inspectorEl.replaceChildren(frag);
+      onRenderDossier(id, emb).catch(() => {});
+    } else {
+      inspectorEl.replaceChildren(frag);
+    }
   }
 
   // Cached viewport + callout dimensions updated via ResizeObserver (ZERO getBoundingClientRect/offsetWidth in 240Hz rAF!)
@@ -2553,7 +2612,8 @@ function isNoiseTraceEvent(ev) {
   function pickNode(clientX, clientY, radiusScale = 1) {
     const { wx, wy } = screenToWorld(clientX, clientY);
     const hitR = (0.030 * radiusScale) / Math.max(0.35, zoom);
-    return graphWasm.pick_node(wx, wy, hitR);
+    const id = graphWasm.pick_node(wx, wy, hitR);
+    return id >= 0 && isHiddenBarrel(id) ? -1 : id;
   }
 
   function disableFollowOnUserInput() {
@@ -2771,9 +2831,13 @@ function isNoiseTraceEvent(ev) {
                         : name === 'empirical' ? LENS_EMPIRICAL
                           : LENS_STATUS;
     if (lensGroupEl) {
+      let activeLabel = name.toUpperCase();
       for (const b of lensGroupEl.querySelectorAll('.fbtn')) {
-        b.classList.toggle('active', b.dataset.lens === name);
+        const isAct = b.dataset.lens === name;
+        b.classList.toggle('active', isAct);
+        if (isAct) activeLabel = b.textContent.trim();
       }
+      if (lensSelectBtn) lensSelectBtn.textContent = `LENS: ${activeLabel} ▾`;
     }
     if (hudColorHdrEl) {
       hudColorHdrEl.textContent =
@@ -2930,6 +2994,7 @@ function isNoiseTraceEvent(ev) {
     if (q.length > 0) {
       const terms = q.split(/\s+/).filter(Boolean);
       for (let i = 0; i < rows.length && i < nodeCount; i++) {
+        if (isHiddenBarrel(i)) continue;
         const modTags = tagsByModId.get(i);
         const tagHay = modTags ? modTags.map((t) => `${t.id} ${t.label} ${t.group} ${t.tier}`).join(' ') : '';
         const silMeta = siliconMap?.get(rows[i].path);
@@ -2952,7 +3017,7 @@ function isNoiseTraceEvent(ev) {
     const opts = document.createDocumentFragment();
     const allOpt = document.createElement('option');
     allOpt.value = '';
-    allOpt.textContent = `ALL GROUPS (${nodeCount})`;
+    allOpt.textContent = `ALL GROUPS (${nodeCount - barrelIds.size})`;
     opts.appendChild(allOpt);
     const pilOpt = document.createElement('option');
     pilOpt.value = 'pillars';
@@ -3006,10 +3071,28 @@ function isNoiseTraceEvent(ev) {
       if (b?.dataset.layout) setLayout(b.dataset.layout);
     });
   }
+  if (lensSelectBtn && lensGroupEl) {
+    lensSelectBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = lensGroupEl.hidden;
+      lensGroupEl.hidden = !open;
+      lensSelectBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e) => {
+      if (!lensGroupEl.hidden && !e.target.closest('.g-lens-menu-wrap')) {
+        lensGroupEl.hidden = true;
+        lensSelectBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
   if (lensGroupEl) {
     lensGroupEl.addEventListener('click', (e) => {
       const b = e.target.closest('.fbtn');
-      if (b?.dataset.lens) setLens(b.dataset.lens);
+      if (b?.dataset.lens) {
+        setLens(b.dataset.lens);
+        lensGroupEl.hidden = true;
+        lensSelectBtn?.setAttribute('aria-expanded', 'false');
+      }
     });
   }
   if (sizeGroupEl) {
@@ -3374,14 +3457,14 @@ function isNoiseTraceEvent(ev) {
   function traceNodeShape2d(ctx2d, px, py, r, shapeId) {
     ctx2d.beginPath();
     if (shapeId === SHAPE_DIAMOND) {
-      const s = r * 1.24;
+      const s = r * 1.04;
       ctx2d.moveTo(px, py - s);
       ctx2d.lineTo(px + s, py);
       ctx2d.lineTo(px, py + s);
       ctx2d.lineTo(px - s, py);
       ctx2d.closePath();
     } else if (shapeId === SHAPE_HEX) {
-      const s = r * 1.18;
+      const s = r * 1.00;
       for (let k = 0; k < 6; k++) {
         const ang = (Math.PI / 3) * k;
         const hx = px + Math.cos(ang) * s;
@@ -3391,13 +3474,13 @@ function isNoiseTraceEvent(ev) {
       }
       ctx2d.closePath();
     } else if (shapeId === SHAPE_TRI) {
-      const s = r * 1.28;
+      const s = r * 1.06;
       ctx2d.moveTo(px, py - s);
-      ctx2d.lineTo(px + s * 0.93, py + s * 0.68);
-      ctx2d.lineTo(px - s * 0.93, py + s * 0.68);
+      ctx2d.lineTo(px + s * 0.90, py + s * 0.65);
+      ctx2d.lineTo(px - s * 0.90, py + s * 0.65);
       ctx2d.closePath();
     } else if (shapeId === SHAPE_SQUARE) {
-      const s = r * 0.98;
+      const s = r * 0.84;
       ctx2d.rect(px - s, py - s, s * 2, s * 2);
     } else {
       ctx2d.arc(px, py, r, 0, Math.PI * 2);
@@ -3440,6 +3523,7 @@ function isNoiseTraceEvent(ev) {
         if (ek >= EDGE_KIND_BRIDGE_CANDIDATE) continue;
         const s = edgesU32[i * 2];
         const d = edgesU32[i * 2 + 1];
+        if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
         const x0 = curPos[d * 2];
         const y0 = curPos[d * 2 + 1];
         const x1 = curPos[s * 2];
@@ -3532,6 +3616,7 @@ function isNoiseTraceEvent(ev) {
         const eIdx = particleU32[k * 4];
         const s = edgesU32[eIdx * 2];
         const d = edgesU32[eIdx * 2 + 1];
+        if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
         const x0 = curPos[d * 2];
         const y0 = curPos[d * 2 + 1];
         const x1 = curPos[s * 2];
@@ -3559,6 +3644,7 @@ function isNoiseTraceEvent(ev) {
 
       // 2D fallback nodes
       for (let i = 0; i < nodeCount; i++) {
+        if (isHiddenBarrel(i)) continue;
         const px = toPxX(curPos[i * 2]);
         const py = toPxY(curPos[i * 2 + 1]);
         if (px < -16 || px > w + 16 || py < -16 || py > h + 16) continue;
@@ -3642,7 +3728,7 @@ function isNoiseTraceEvent(ev) {
         else if (hasSearch) alpha = isMatched ? 1 : 0.14;
         if (selectedId >= 0) alpha = i === selectedId ? 1 : cone > 0 ? 0.96 : hasSearch ? alpha : 0.13;
         const sh = nodeShapes[i];
-        const rad = Math.max(2.1, nodeRadii[i] * rMult * (sh === SHAPE_CIRCLE ? 1 : 1.12) * Math.min(2.2, Math.max(0.76, Math.sqrt(zoom))) * dpr * 0.62);
+        const rad = Math.max(1.9, nodeRadii[i] * rMult * (sh === SHAPE_CIRCLE ? 0.90 : 0.84) * Math.min(2.0, Math.max(0.74, Math.sqrt(zoom))) * dpr * 0.58);
         const secDim = sizeMode === SIZE_DECLS ? metricsF32[i * 4] : metricsF32[i * 4 + 1];
 
         if (trail > 0.12 && alpha > 0.2) {

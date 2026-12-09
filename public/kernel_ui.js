@@ -109,11 +109,25 @@ function proofDomain(item) {
   return 'physproof';
 }
 
-export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl = null, verifyAllBtn = null, manifestPromise = null }) {
+export function createKernelVerifier({
+  listEl,
+  resultEl,
+  statusEl,
+  domainGroupEl = null,
+  verifyAllBtn = null,
+  searchInput = null,
+  sortSelect = null,
+  collapseAllBtn = null,
+  onOpenSource = null,
+  manifestPromise = null,
+}) {
   let manifest = null;
   let activeReq = 0;
   let activeKey = null;
   let activeDomain = 'all';
+  let searchQuery = '';
+  let sortBy = 'default';
+  const expandedKeys = new Set();
   let batchRunning = false;
   let batchCancel = false;
   const cardByKey = new Map();
@@ -125,8 +139,23 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
 
   function visibleProofs() {
     const all = manifest?.proofs || [];
-    if (activeDomain === 'all') return all;
-    return all.filter((p) => proofDomain(p) === activeDomain);
+    let list = activeDomain === 'all' ? all.slice() : all.filter((p) => proofDomain(p) === activeDomain);
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      list = list.filter((p) =>
+        `${p.decl || ''} ${p.module || ''} ${p.summary || ''} ${p.tier || ''} ${p.key || ''}`.toLowerCase().includes(q)
+      );
+    }
+    if (sortBy === 'name') {
+      list.sort((a, b) => String(a.decl || '').localeCompare(String(b.decl || '')));
+    } else if (sortBy === 'size_asc') {
+      list.sort((a, b) => (a.gz_bytes || 0) - (b.gz_bytes || 0));
+    } else if (sortBy === 'size_desc') {
+      list.sort((a, b) => (b.gz_bytes || 0) - (a.gz_bytes || 0));
+    } else if (sortBy === 'verified') {
+      list.sort((a, b) => (verifiedStats.has(b.key || b.decl) ? 1 : 0) - (verifiedStats.has(a.key || a.decl) ? 1 : 0));
+    }
+    return list;
   }
 
   function syncDomainCounts() {
@@ -149,6 +178,32 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
       if (!btn?.dataset.kDom) return;
       activeDomain = btn.dataset.kDom;
       syncDomainCounts();
+      renderProofList();
+    });
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value || '';
+      renderProofList();
+    });
+  }
+  if (sortSelect) {
+    sortSelect.addEventListener('change', () => {
+      sortBy = sortSelect.value || 'default';
+      renderProofList();
+    });
+  }
+  if (collapseAllBtn) {
+    collapseAllBtn.addEventListener('click', () => {
+      const vis = visibleProofs();
+      const anyCollapsed = vis.some((it) => !expandedKeys.has(it.key || it.decl));
+      if (anyCollapsed) {
+        for (const it of vis) expandedKeys.add(it.key || it.decl);
+        collapseAllBtn.textContent = 'COLLAPSE ALL';
+      } else {
+        expandedKeys.clear();
+        collapseAllBtn.textContent = 'EXPAND ALL';
+      }
       renderProofList();
     });
   }
@@ -183,7 +238,7 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
       const stopped = batchCancel;
       batchRunning = false;
       batchCancel = false;
-      verifyAllBtn.textContent = '⚡ VERIFY ALL';
+      verifyAllBtn.textContent = 'VERIFY ALL';
       if (okCount > 0) {
         const cert = document.createElement('div');
         cert.className = 'k-cert';
@@ -246,7 +301,7 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
         btn.textContent = `✓ VERIFIED · ${fmtMs(done.ms)}`;
       } else {
         btn.className = 'btn btn-verify k-verify-btn';
-        btn.textContent = '⚡ VERIFY';
+        btn.textContent = 'VERIFY';
       }
     }
   }
@@ -256,21 +311,50 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
     cardByKey.clear();
     btnByKey.clear();
     const frag = document.createDocumentFragment();
-    for (const item of visibleProofs()) {
+    const items = visibleProofs();
+    if (!items.length) {
+      const empty = document.createElement('div');
+      empty.className = 'k-empty';
+      empty.textContent = 'No proof closures match the current filter.';
+      frag.appendChild(empty);
+      listEl.replaceChildren(frag);
+      return;
+    }
+    for (const item of items) {
       const key = item.key || item.decl;
+      const isExpanded = expandedKeys.has(key);
       const card = document.createElement('div');
-      card.className = 'k-card';
+      card.className = `k-card${isExpanded ? ' is-expanded' : ''}`;
       card.dataset.proofKey = key;
 
       const top = document.createElement('div');
       top.className = 'k-card-top';
+      const chev = document.createElement('span');
+      chev.className = 'k-card-chev';
+      chev.textContent = isExpanded ? '▾' : '▸';
       const title = document.createElement('span');
       title.className = 'k-card-decl';
       title.textContent = item.decl;
+      const right = document.createElement('span');
+      right.className = 'k-card-top-r';
       const tier = document.createElement('span');
       tier.className = 'pill';
       tier.textContent = item.tier || proofDomain(item).toUpperCase();
-      top.append(title, tier);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-xs btn-verify k-verify-btn';
+      btn.textContent = 'VERIFY';
+      btn.title = 'Independently typecheck this exported proof closure on your browser CPU via nanoda_lib Wasm';
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        verifyProof(item);
+      });
+      right.append(tier, btn);
+      top.append(chev, title, right);
+
+      const details = document.createElement('div');
+      details.className = 'k-card-details';
+      details.hidden = !isExpanded;
 
       const desc = document.createElement('div');
       desc.className = 'k-card-desc';
@@ -278,21 +362,41 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
 
       const act = document.createElement('div');
       act.className = 'k-card-act';
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-verify k-verify-btn';
-      btn.textContent = '⚡ VERIFY';
-      btn.title = 'Independently typecheck this exported proof closure on your browser CPU via nanoda_lib Wasm';
-      btn.addEventListener('click', () => verifyProof(item));
-
       const sizeMeta = document.createElement('span');
       sizeMeta.className = 'k-card-meta';
       sizeMeta.textContent = item.raw_bytes
         ? `${fmtBytes(item.gz_bytes)} gz → ${fmtBytes(item.raw_bytes)} raw`
         : `${fmtBytes(item.gz_bytes)} gz`;
+      act.appendChild(sizeMeta);
 
-      act.append(btn, sizeMeta);
-      card.append(top, desc, act);
+      if (item.module && onOpenSource) {
+        const srcBtn = document.createElement('button');
+        srcBtn.type = 'button';
+        srcBtn.className = 'btn btn-xs';
+        srcBtn.textContent = 'LEAN SOURCE';
+        srcBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          onOpenSource(item.module);
+        });
+        act.appendChild(srcBtn);
+      }
+
+      details.append(desc, act);
+      top.addEventListener('click', () => {
+        const open = !expandedKeys.has(key);
+        if (open) expandedKeys.add(key);
+        else expandedKeys.delete(key);
+        card.classList.toggle('is-expanded', open);
+        chev.textContent = open ? '▾' : '▸';
+        details.hidden = !open;
+        if (collapseAllBtn) {
+          collapseAllBtn.textContent = visibleProofs().some((it) => !expandedKeys.has(it.key || it.decl))
+            ? 'EXPAND ALL'
+            : 'COLLAPSE ALL';
+        }
+      });
+
+      card.append(top, details);
       cardByKey.set(key, card);
       btnByKey.set(key, btn);
       frag.appendChild(card);
@@ -381,6 +485,8 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
                 decls: r.decls_checked,
                 axioms: Array.isArray(r.axioms) ? r.axioms : [],
               });
+            } else if (!r.ok) {
+              activeKey = null;
             }
             syncCardHighlights(null);
 
@@ -450,6 +556,7 @@ export function createKernelVerifier({ listEl, resultEl, statusEl, domainGroupEl
           } else if (msg.type === 'error') {
             pendingReqs.delete(myId);
             statusEl.textContent = 'ERROR';
+            activeKey = null;
             syncCardHighlights(null);
             const errBox = document.createElement('div');
             errBox.className = 'k-banner k-err';

@@ -225,6 +225,7 @@ const PMP_U64_MAX = 0xffffffffffffffffn;
 
 export async function mountRiscvCockpit(rootEl, opts = {}) {
   const onVerifyProof = typeof opts?.onVerifyProof === 'function' ? opts.onVerifyProof : null;
+  const onOpenSource = typeof opts?.onOpenSource === 'function' ? opts.onOpenSource : null;
   const isStage3Complete = (m) =>
     Boolean(
       m &&
@@ -254,7 +255,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     };
     const r2 = await fetchJson(`/lean-os.json${qs}`);
     if (isStage3Complete(r2)) return r2;
-    const bundled = await fetchJson('/data/lean-os.json');
+    const bundled = await fetchJson(assetUrl('/data/lean-os.json'));
     if (
       bundled &&
       (!r2 ||
@@ -306,6 +307,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   const statusPill = rootEl.querySelector('#rv-status');
   const privBadge = rootEl.querySelector('#rv-priv-badge');
   const disasmSub = rootEl.querySelector('#rv-disasm-sub');
+  const romSelectEl = rootEl.querySelector('#rv-rom-select');
   const romBtns = {
     stage3_superopt: rootEl.querySelector('#rv-rom-s3-opt'),
     stage3_baseline: rootEl.querySelector('#rv-rom-s3-base'),
@@ -316,6 +318,8 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     superopt: rootEl.querySelector('#rv-rom-opt'),
     baseline: rootEl.querySelector('#rv-rom-base'),
   };
+  const memmapEl = rootEl.querySelector('#rv-memmap');
+  const memmapBadgeEl = rootEl.querySelector('#rv-memmap-badge');
   const btnStep = rootEl.querySelector('#rv-step');
   const btnRun = rootEl.querySelector('#rv-run');
   const btnAuto = rootEl.querySelector('#rv-auto');
@@ -456,14 +460,16 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       superopt: 'SUPEROPT',
       baseline: 'BASELINE',
     };
-    for (const [key, btn] of Object.entries(romBtns)) {
-      if (!btn) continue;
+    for (const [key, opt] of Object.entries(romBtns)) {
+      if (!opt) continue;
       const spec = manifest?.roms?.[key];
-      btn.hidden = !spec;
+      opt.hidden = !spec;
+      if ('disabled' in opt) opt.disabled = !spec;
       if (spec) {
-        btn.textContent = `${labels[key]} (${spec.bytes} B · ${spec.cycles_to_wfi} cyc)`;
+        opt.textContent = `${labels[key]} (${spec.bytes} B · ${spec.cycles_to_wfi} cyc)`;
       }
     }
+    if (romSelectEl && manifest?.roms?.[activeRomKey]) romSelectEl.value = activeRomKey;
   }
 
   function loadRom(key, overrideOpts = null) {
@@ -505,8 +511,12 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       new Uint8Array(e.memory.buffer, e.dram_ptr() + activeDomainBOffset, bBytes.length).set(bBytes);
     }
 
-    for (const [k, btn] of Object.entries(romBtns)) {
-      if (btn) btn.classList.toggle('active', activeRomKey === k);
+    if (romSelectEl) {
+      romSelectEl.value = activeRomKey;
+    } else {
+      for (const [k, btn] of Object.entries(romBtns)) {
+        if (btn) btn.classList.toggle('active', activeRomKey === k);
+      }
     }
     if (disasmSub) {
       if (activeDomainBWords.length) {
@@ -893,6 +903,79 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       cFrag.appendChild(row);
     }
     csrsEl.replaceChildren(cFrag);
+    renderMemmapPanel(s, pmpCount, hasUpperPmp);
+  }
+
+  function renderMemmapPanel(s, pmpCount, hasUpperPmp) {
+    if (!memmapEl) return;
+    const frag = document.createDocumentFragment();
+    const mapGrid = document.createElement('div');
+    mapGrid.className = 'rv-mm-regions';
+    let activeRegions = 0;
+    for (let i = 0; i < pmpCount; i++) {
+      const p = decodePmpFromWasm(i, s.pmpaddrs[i], hasUpperPmp);
+      if (p.a === 0) continue;
+      activeRegions++;
+      const card = document.createElement('div');
+      card.className = 'rv-mm-card' + (p.mOnly ? ' is-monly' : p.locked ? ' is-locked' : '');
+      const top = document.createElement('div');
+      top.className = 'rv-mm-top';
+      const rRole = document.createElement('span');
+      rRole.className = 'rv-mm-role';
+      rRole.textContent = `PMP${i} · ${p.role || 'REGION'}`;
+      const rPerm = document.createElement('span');
+      rPerm.className = p.mOnly ? 'c-ax' : p.wxSafe ? 'c-pure' : 'c-live';
+      rPerm.textContent = `${p.perms.replace(/\s+/g, '')}${p.locked ? ' · L=1' : ''}`;
+      top.append(rRole, rPerm);
+      const rng = document.createElement('div');
+      rng.className = 'rv-mm-rng';
+      rng.textContent = p.range;
+      card.append(top, rng);
+      mapGrid.appendChild(card);
+    }
+    if (!activeRegions) {
+      const empty = document.createElement('div');
+      empty.className = 'rv-mm-empty';
+      empty.textContent = 'PMP bare M-mode ROM (0x80000000) · Step or run ROM to inspect locked regions.';
+      mapGrid.appendChild(empty);
+    }
+    frag.appendChild(mapGrid);
+
+    // Opcode category histogram across loaded ROM words
+    const allWords = [...activeWords, ...activeUmodeWords, ...activeDomainBWords];
+    const counts = { alu: 0, mem: 0, ctrl: 0, sys: 0 };
+    for (const hw of allWords) {
+      const op = (parseInt(hw, 16) >>> 0) & 0x7f;
+      if (op === 0x03 || op === 0x23) counts.mem++;
+      else if (op === 0x63 || op === 0x67 || op === 0x6f) counts.ctrl++;
+      else if (op === 0x73 || op === 0x0f) counts.sys++;
+      else counts.alu++;
+    }
+    const tot = Math.max(1, allWords.length);
+    const prof = document.createElement('div');
+    prof.className = 'rv-mm-prof';
+    for (const [lbl, cnt, cls] of [
+      ['ALU/IMM', counts.alu, 'c-live'],
+      ['MEM LD/ST', counts.mem, 'c-sorry'],
+      ['BRANCH/JMP', counts.ctrl, 'c-pillar'],
+      ['CSR/SYS', counts.sys, 'c-pure'],
+    ]) {
+      const item = document.createElement('span');
+      item.className = 'rv-mm-stat';
+      const k = document.createElement('span');
+      k.className = 'k';
+      k.textContent = lbl;
+      const v = document.createElement('span');
+      v.className = `v ${cls}`;
+      v.textContent = `${cnt} (${Math.round((100 * cnt) / tot)}%)`;
+      item.append(k, v);
+      prof.appendChild(item);
+    }
+    frag.appendChild(prof);
+    if (memmapBadgeEl) {
+      memmapBadgeEl.textContent = `${activeRegions} PMP active · ${allWords.length} insns (${allWords.length * 4} B)`;
+    }
+    memmapEl.replaceChildren(frag);
   }
 
   function renderTheoremsPanel() {
@@ -927,8 +1010,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       badges.append(pnpB, sorryB);
 
       if (th.module) {
-        const srcA = document.createElement('a');
-        srcA.className = 'rv-thm-link';
         const modPath = th.module.replace(/\./g, '/');
         const pkgDir = th.module.startsWith('PhysProofISA.')
           ? 'isa'
@@ -939,12 +1020,16 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
               : th.module.startsWith('PhysProofSystem.')
                 ? 'integration'
                 : 'os';
-        srcA.href = `https://github.com/mischa-thisness/physproof-system/blob/main/${pkgDir}/${modPath}.lean`;
-        srcA.target = '_blank';
-        srcA.rel = 'noopener';
-        srcA.textContent = 'LEAN ↗';
-        srcA.title = `Inspect ${pkgDir}/${modPath}.lean source on GitHub`;
-        badges.appendChild(srcA);
+        const srcBtn = document.createElement('button');
+        srcBtn.type = 'button';
+        srcBtn.className = 'rv-thm-link';
+        srcBtn.textContent = 'LEAN';
+        srcBtn.title = `Open ${pkgDir}/${modPath}.lean in beautified Lean Viewer`;
+        srcBtn.addEventListener('click', () => {
+          if (onOpenSource) onOpenSource(`${pkgDir}/${modPath}.lean`, { repo: 'system', title: th.module });
+          else window.open(`https://github.com/mischa-thisness/physproof-system/blob/main/${pkgDir}/${modPath}.lean`, '_blank', 'noopener');
+        });
+        badges.appendChild(srcBtn);
       }
       if (th.proof_key && onVerifyProof) {
         const vBtn = document.createElement('button');
@@ -1142,8 +1227,14 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
   }
 
-  for (const [key, btn] of Object.entries(romBtns)) {
-    if (btn) btn.addEventListener('click', () => loadRom(key));
+  if (romSelectEl) {
+    romSelectEl.addEventListener('change', () => {
+      if (romSelectEl.value) loadRom(romSelectEl.value);
+    });
+  } else {
+    for (const [key, btn] of Object.entries(romBtns)) {
+      if (btn) btn.addEventListener('click', () => loadRom(key));
+    }
   }
   for (const btn of attackBtns) {
     btn.addEventListener('click', () => {

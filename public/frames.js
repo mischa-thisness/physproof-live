@@ -15,30 +15,30 @@ const VIEW_META = {
     pSel: '#riscv-view .rv-col:not(.rv-right)', sSel: '#riscv-view .rv-right',
     items: [
       ['os-uart', 'UART0'], ['os-disasm', 'DISASSEMBLY'], ['os-superopt', 'SUPEROPT'],
-      ['os-csrs', 'PRIVILEGED'], ['os-gprs', 'GENERAL PURPOSE'], ['os-theorems', 'THEOREMS'],
+      ['os-gprs', 'GENERAL PURPOSE'], ['os-csrs', 'PRIVILEGED'], ['os-theorems', 'THEOREMS'], ['os-memmap', 'PMP MEMORY'],
     ],
   },
   soc: {
     vid: 1, viewId: 'soc-view', barSel: '#soc-view .soc-bar', gridSel: '#soc-view .soc-grid',
     pSel: '#soc-view .soc-left', sSel: '#soc-view .soc-right',
     items: [
-      ['soc-wave', 'LOGIC ANALYZER'], ['soc-ledger', 'LEDGER'], ['soc-mutants', 'MUTANT'],
-      ['soc-pareto', 'ECP5'], ['soc-proofs', 'NANODA_LIB'],
+      ['soc-viz', 'SILICON VISUALIZER'], ['soc-wave', 'LOGIC ANALYZER'], ['soc-ledger', 'LEDGER'],
+      ['soc-mutants', 'MUTANT'], ['soc-pareto', 'ECP5'], ['soc-proofs', 'NANODA_LIB'], ['soc-landauer', 'LANDAUER'],
     ],
   },
   telemetry: {
     vid: 2, viewId: 'telemetry-view', barSel: '#telemetry-view .tel-cohort-right', gridSel: '#telemetry-view .tel-grid',
     pSel: '#telemetry-view .tel-left', sSel: '#telemetry-view .tel-right',
     items: [
-      ['tel-radar', '#tel-agent-radar'], ['tel-colab', 'COLAB'], ['tel-sessions', 'SESSIONS'],
-      ['tel-breakdowns', 'BREAKDOWN'], ['tel-archive', 'ARCHIVE'], ['tel-inspector', 'INSPECTOR'], ['tel-stream', 'TELEMETRY LOG'],
+      ['tel-sessions', 'SESSIONS'], ['tel-radar', '#tel-agent-radar'], ['tel-breakdowns', 'BREAKDOWN'],
+      ['tel-archive', 'ARCHIVE'], ['tel-inspector', 'INSPECTOR'], ['tel-stream', 'TELEMETRY LOG'], ['tel-wasm', 'WASM ENGINE'],
     ],
   },
   journal: {
     vid: 3, viewId: 'journal-view', barSel: '#journal-view .journal-bar', gridSel: '#journal-view .j-shell',
     items: [
       ['j-eb', '#journal-eb-matrix'], ['j-history', '#journal-history'],
-      ['j-threads', '#journal-threads'], ['j-milestones', '#journal-milestones'],
+      ['j-threads', '#journal-threads'], ['j-milestones', '#journal-milestones'], ['j-areas', '#journal-areas'],
     ],
   },
   control: {
@@ -46,7 +46,7 @@ const VIEW_META = {
     pSel: '#control-view .ctrl-left', sSel: '#control-view .ctrl-right',
     items: [
       ['ctrl-phase', 'PHASE'], ['ctrl-osc', 'OSCILLOSCOPE'], ['ctrl-tbl', 'CLOSED-LOOP'],
-      ['ctrl-proofs', 'KERNEL'], ['ctrl-ledger', 'LEDGER'],
+      ['ctrl-proofs', 'KERNEL'], ['ctrl-ledger', 'LEDGER'], ['ctrl-mlp', 'MLP'],
     ],
   },
   lab: {
@@ -54,6 +54,25 @@ const VIEW_META = {
     items: [['lab-p1', 'PANEL 1'], ['lab-p2', 'PANEL 2'], ['lab-p3', 'PANEL 3'], ['lab-p4', 'PANEL 4']],
   },
 };
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function makeFullscreenIcon(isMax) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 14 14');
+  svg.setAttribute('width', '12');
+  svg.setAttribute('height', '12');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.5');
+  svg.setAttribute('stroke-linecap', 'square');
+  svg.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(SVG_NS, 'path');
+  p.setAttribute('d', isMax
+    ? 'M5 1v4H1M9 1v4h4M5 13V9H1M9 13V9h4'
+    : 'M1 5V1h4M13 5V1H9M1 9v4h4M13 9v4H9');
+  svg.appendChild(p);
+  return svg;
+}
 
 function loadStore() {
   try {
@@ -161,9 +180,9 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     const maxBtn = document.createElement('button');
     maxBtn.type = 'button';
     maxBtn.className = 'f-max-btn';
-    maxBtn.textContent = '⤢';
-    maxBtn.title = 'Focus / Maximize frame (Shift+F · Esc to restore)';
-    maxBtn.setAttribute('aria-label', `Maximize ${title}`);
+    maxBtn.appendChild(makeFullscreenIcon(false));
+    maxBtn.title = 'Fullscreen / Focus frame (Shift+F · Esc to exit)';
+    maxBtn.setAttribute('aria-label', `Fullscreen ${title}`);
     right.append(tierEl, maxBtn);
     hdrEl.appendChild(right);
 
@@ -303,7 +322,11 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       rec.frameEl.dataset.folded = String(folded);
       rec.frameEl.dataset.frameHidden = String(hidden);
       rec.frameEl.dataset.maximized = String(isMax);
-      rec.maxBtn.textContent = isMax ? '⤡' : '⤢';
+      if (rec._isMax !== isMax) {
+        rec._isMax = isMax;
+        rec.maxBtn.replaceChildren(makeFullscreenIcon(isMax));
+        rec.maxBtn.setAttribute('aria-label', `${isMax ? 'Exit fullscreen' : 'Fullscreen'} ${rec.title}`);
+      }
       foldedMap[rec.id] = folded || hidden;
       if (targetCol > 0) byCol[targetCol].push(rec);
     }
