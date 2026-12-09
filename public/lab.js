@@ -383,7 +383,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   jsonLink.target = '_blank';
   jsonLink.rel = 'noopener';
 
-  tbRight.append(btnSource, btnIndex, btnGraph, jsonLink);
+  const btnDocs = domEl('button', 'btn btn-xs', 'DOCS ▾');
+  btnDocs.type = 'button';
+  btnDocs.dataset.docsPanel = 'lab';
+  btnDocs.setAttribute('aria-expanded', 'false');
+  btnDocs.title = 'Open Track 3 E4 Council verdict, Deep Research dossier & execution plan';
+
+  tbRight.append(btnSource, btnIndex, btnGraph, jsonLink, btnDocs);
   toolbar.append(tbLeft, tbRight);
 
   // === Multi-Lab Suite Tab Strip (#37) ===

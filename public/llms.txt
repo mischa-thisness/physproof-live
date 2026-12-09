@@ -28,7 +28,7 @@ Pure single-URL bare-metal WebAssembly observatory (10 Rust→Wasm cores — 9 r
 
 ## Live Read-Only Data, Telemetry & Streaming Endpoints (`https://physproof.thisness.us/`)
 - `GET /` — Unified OLED `#000000` 240Hz app (`INDEX` | `GRAPH` | `JOURNAL` | `OS` (`#os`, `#riscv`) | `SILICON` (`#soc`) | `CONTROL` (`#control`) | `LAB` (`#lab`) | `LIVE` (`#live`) | `TELEMETRY` (`#telemetry`) + `STACK` 8-layer map + `VERIFY KERNEL` drawer + lazy Lean 4 Viewer, zero page reloads, strict no-`unsafe-inline` CSP) with live R2 metadata and inlined `#![no_std]` SIMD128 `PPL3` Wasm kernel
-- `GET /?src=<path>&repo=physproof|system|live[&sha=<sha>]` — Edge-cached, allowlist-guarded read-only Lean 4 & Markdown source proxy (zero path traversal) powering the lazy beautified Lean 4 Viewer (`lean_viewer.{js,css}`) and Markdown Document Viewer (`md_viewer.js` for `TRUST.md` & repo `.md` docs)
+- `GET /?src=<path>&repo=physproof|system|live[&sha=<sha>]` — Edge-cached, allowlist-guarded read-only Lean 4 & Markdown source proxy (zero path traversal) powering the lazy beautified Lean 4 Viewer (`lean_viewer.{js,css}`), Markdown Document Viewer (`md_viewer.js`), and per-panel contextual Research & Council `DOCS ▾` menus (`docs_catalog.js`)
 - `GET /meta.json` — Live R2 `head/meta.json` corpus stats, areas, toolchain, Mathlib pin, scope counts, and live lexer-verified `trust_surface`
 - `GET /?log=status` — Compact live status & latest build header across all 3 Durable Object rooms (`main`, `lean-os`, `soc`)
 - `GET /?log=telemetry-summary[&include_sessions=1&include_events=1&limit=25]` — Live edge, browser & AI agent cohort telemetry (`human_totals`, `agent_totals`, `agent_breakdowns`, Wasm p50/p95 TTFB & cold boot)

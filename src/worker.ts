@@ -65,7 +65,7 @@ import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.17.3';
+const ASSET_REV = '0.17.4';
 const ROOT_CACHE_PATH = '/__edge_root_v36';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v36';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v36';
@@ -1338,7 +1338,7 @@ async function handleSourceQuery(
     const fetchRaw = async (r: string) => {
       const ghRaw = `https://raw.githubusercontent.com/mischa-thisness/${repoSlug}/${r}/${rawPath}`;
       return fetch(ghRaw, {
-        headers: { 'User-Agent': 'physproof-live/0.17.3 (+https://physproof.thisness.us)' },
+        headers: { 'User-Agent': 'physproof-live/0.17.4 (+https://physproof.thisness.us)' },
       });
     };
 

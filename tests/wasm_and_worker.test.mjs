@@ -3937,4 +3937,23 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
   assert.equal(slugifyHeading('L6 → L0 Ratchet'), 'l6-l0-ratchet');
   assert.equal(mdStats.tables, 1);
   assert.equal(mdStats.codeBlocks, 1);
+
+  // 6. v0.17.4 Contextual Research & Council Docs Popovers across all 7 panels (strictly lazy + zero inline styles)
+  const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
+  assert.ok(!/\.style\.|innerHTML\s*=/.test(docsCatSrc), 'public/docs_catalog.js must maintain zero inline styles and zero innerHTML');
+  assert.ok(appSrc.includes("import(assetUrl('/docs_catalog.js'))") && viewerCss.includes('.docs-pop'));
+  const { PANEL_DOCS } = await import(new URL('../public/docs_catalog.js', import.meta.url).href);
+  for (const k of ['index', 'journal', 'os', 'soc', 'control', 'lab', 'telemetry']) {
+    assert.ok(PANEL_DOCS[k] && PANEL_DOCS[k].groups.length >= 1, `PANEL_DOCS.${k} must exist`);
+    for (const g of PANEL_DOCS[k].groups) {
+      for (const it of g.items) {
+        assert.ok(/^[A-Za-z0-9_./-]{1,220}\.md$/.test(it.path) && !it.path.includes('..'), `Invalid doc path: ${it.path}`);
+        assert.ok(['physproof', 'system', 'live'].includes(it.repo), `Invalid doc repo: ${it.repo}`);
+      }
+    }
+  }
+  for (const k of ['index', 'journal', 'os', 'soc', 'control', 'telemetry']) {
+    assert.ok(htmlSrc.includes(`data-docs-panel="${k}"`), `index.html missing data-docs-panel="${k}"`);
+  }
+  assert.ok(labSrc.includes("docsPanel = 'lab'"), 'lab.js must wire data-docs-panel="lab"');
 });

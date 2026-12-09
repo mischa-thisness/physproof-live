@@ -584,8 +584,113 @@
 .lv-md-raw-tbl { color: #7dd3fc; }
 .lv-md-raw-list { color: #86efac; }
 
+/* Contextual Research & Council Docs Popover (#docs-panel-pop) */
+.docs-pop {
+  position: fixed;
+  top: 78px;
+  right: 12px;
+  width: min(500px, calc(100vw - 24px));
+  max-height: min(74vh, 580px);
+  z-index: 64;
+  display: flex;
+  flex-direction: column;
+  background: var(--s1, #040608);
+  border: 1px solid var(--rule-hi, #273244);
+  border-radius: 3px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.94);
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+.docs-pop[hidden] { display: none; }
+.docs-pop-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--s2, #080c12);
+  border-bottom: 1px solid var(--rule-lo, #161d29);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-0, #f1f5f9);
+}
+.docs-pop-sub {
+  padding: 6px 10px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--ink-2, #94a3b8);
+  border-bottom: 1px solid var(--rule-lo, #121824);
+}
+.docs-pop-body {
+  overflow-y: auto;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.docs-pop-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.docs-pop-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-3, #64748b);
+  padding-bottom: 2px;
+}
+.docs-pop-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 7px;
+  border: 1px solid var(--rule-lo, #141c28);
+  background: var(--s0, #000000);
+  color: var(--ink-1, #cbd5e1);
+  text-decoration: none;
+  font-size: 11px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.docs-pop-item:hover {
+  border-color: var(--neon, #38bdf8);
+  background: rgba(56, 189, 248, 0.08);
+  color: #f8fafc;
+}
+.docs-pop-badge {
+  flex: 0 0 auto;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border: 1px solid var(--rule-hi, #273244);
+  border-radius: 2px;
+  color: var(--ink-2, #94a3b8);
+  background: var(--s1, #06090f);
+  white-space: nowrap;
+}
+.docs-pop-badge.is-cnl { border-color: rgba(192, 132, 252, 0.5); color: #d8b4fe; background: rgba(192, 132, 252, 0.1); }
+.docs-pop-badge.is-dr { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; background: rgba(56, 189, 248, 0.1); }
+.docs-pop-badge.is-spec { border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; background: rgba(52, 211, 153, 0.08); }
+.docs-pop-badge.is-audit { border-color: rgba(251, 191, 36, 0.45); color: #fde68a; background: rgba(251, 191, 36, 0.08); }
+.docs-pop-badge.is-idx { border-color: var(--rule-hi, #273244); color: var(--ink-1, #e2e8f0); }
+.docs-pop-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docs-pop-repo {
+  flex: 0 0 auto;
+  font-size: 9.5px;
+  color: var(--ink-3, #64748b);
+  white-space: nowrap;
+}
+
 @media (max-width: 900px) {
   .lv-drawer { width: 100vw; left: 0; border-left: 0; }
   .lv-doc-card { margin-left: 14px; }
   .lv-md-doc { padding: 14px 14px 28px; font-size: 13px; }
+  .docs-pop { top: 68px; right: 8px; width: calc(100vw - 16px); }
 }

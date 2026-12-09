@@ -2600,6 +2600,11 @@ function wireEvents() {
   }
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const dBtn = e.target?.closest?.('button[data-docs-panel]');
+    if (dBtn) {
+      import(assetUrl('/docs_catalog.js')).then((m) => m.toggleDocsPopover(dBtn.dataset.docsPanel, dBtn, openLeanViewer));
+      return;
+    }
     const a = e.target?.closest?.('a[href]');
     const h = a && a.id !== 'lv-gh-link' ? a.getAttribute('href') || '' : '';
     if (/^(?:https:\/\/github\.com\/mischa-thisness\/(?:PhysProof|physproof-system|physproof-live)\/(?:blob|raw)\/|\/)[^#?]*\.md(?:$|[?#])/i.test(h)) {
