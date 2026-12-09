@@ -479,23 +479,93 @@ function analyzeLeanSource(content) {
   return { lines, outline, docBlocks, proofRanges, lint };
 }
 
+const REPO_SLUG_MAP = {
+  physproof: 'PhysProof',
+  system: 'physproof-system',
+  live: 'physproof-live',
+};
+
+function parseGitHubDocUrl(rawUrl) {
+  const m = String(rawUrl || '').match(
+    /^https:\/\/github\.com\/mischa-thisness\/(PhysProof|physproof-system|physproof-live)\/(?:blob|raw)\/([^/#?]+)\/([^#?]+)(?:#(.+))?$/i
+  );
+  if (!m) return null;
+  const slugLow = m[1].toLowerCase();
+  const repo = slugLow === 'physproof-system' ? 'system' : slugLow === 'physproof-live' ? 'live' : 'physproof';
+  return {
+    repo,
+    sha: decodeURIComponent(m[2]),
+    relPath: decodeURIComponent(m[3]).replace(/^\/+/, ''),
+    anchor: m[4] ? decodeURIComponent(m[4]) : '',
+    githubUrl: rawUrl,
+  };
+}
+
+function resolveRelativePath(baseRelPath, href) {
+  const [rawPath, hashPart = ''] = String(href || '').split('#');
+  const cleanPath = rawPath.split('?')[0];
+  const baseParts = String(baseRelPath || '').split('/').slice(0, -1);
+  const segs = cleanPath.startsWith('/') ? [] : baseParts;
+  for (const seg of cleanPath.split('/')) {
+    if (!seg || seg === '.') continue;
+    if (seg === '..') {
+      if (segs.length) segs.pop();
+    } else {
+      segs.push(seg);
+    }
+  }
+  return { relPath: segs.join('/'), anchor: hashPart ? decodeURIComponent(hashPart) : '' };
+}
+
 function repoAndRelPathForModule(modPath, opts = {}) {
-  if (opts.repo && opts.relPath) return { repo: opts.repo, relPath: opts.relPath };
+  const urlParsed = parseGitHubDocUrl(opts.url || modPath);
+  if (urlParsed) {
+    return {
+      repo: urlParsed.repo,
+      relPath: urlParsed.relPath,
+      sha: opts.sha || urlParsed.sha,
+      anchor: opts.anchor || urlParsed.anchor,
+      githubUrl: opts.githubUrl || urlParsed.githubUrl,
+      directUrl: '',
+    };
+  }
+  if (opts.directUrl || (typeof modPath === 'string' && modPath.startsWith('/') && /\.md(?:$|[?#])/i.test(modPath))) {
+    const raw = opts.directUrl || modPath;
+    const [uPath, uHash = ''] = raw.split('#');
+    return {
+      repo: 'live',
+      relPath: uPath.replace(/^\/+/, ''),
+      sha: 'live',
+      anchor: opts.anchor || (uHash ? decodeURIComponent(uHash) : ''),
+      githubUrl: opts.githubUrl || uPath,
+      directUrl: uPath,
+    };
+  }
+  if (opts.repo && opts.relPath) return { repo: opts.repo, relPath: opts.relPath, sha: opts.sha || '', anchor: opts.anchor || '', githubUrl: opts.githubUrl || '', directUrl: '' };
   const p = String(modPath || '').trim();
   if (opts.relPath) {
     const repo = opts.repo || (p.startsWith('PhysProofOS.') || p.startsWith('PhysProofISA.') || p.startsWith('PhysProofSoC.') || p.startsWith('PhysProofSystem.') ? 'system' : 'physproof');
-    return { repo, relPath: opts.relPath };
+    return { repo, relPath: opts.relPath, sha: opts.sha || '', anchor: opts.anchor || '', githubUrl: opts.githubUrl || '', directUrl: '' };
+  }
+  if (/\.md$/i.test(p)) {
+    return { repo: opts.repo || 'physproof', relPath: p.replace(/^\/+/, ''), sha: opts.sha || 'main', anchor: opts.anchor || '', githubUrl: opts.githubUrl || '', directUrl: '' };
   }
   if (p.startsWith('PhysProofOS.') || p.startsWith('PhysProofISA.')) {
-    return { repo: 'system', relPath: `os/${p.replace(/\./g, '/')}.lean` };
+    return { repo: 'system', relPath: `os/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
   }
   if (p.startsWith('PhysProofSoC.') || p.startsWith('PhysProofSystem.')) {
-    return { repo: 'system', relPath: `silicon/${p.replace(/\./g, '/')}.lean` };
+    return { repo: 'system', relPath: `silicon/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
   }
   if (opts.vendored || p.startsWith('QuantumInfo.')) {
-    return { repo: 'physproof', relPath: `vendor/lean-quantuminfo/${p.replace(/\./g, '/')}.lean` };
+    return { repo: 'physproof', relPath: `vendor/lean-quantuminfo/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
   }
-  return { repo: 'physproof', relPath: `${p.replace(/\./g, '/')}.lean` };
+  return { repo: 'physproof', relPath: `${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
+}
+
+let mdModP = null;
+function ensureMdModule() {
+  mdModP ||= import(assetUrl('/md_viewer.js'));
+  return mdModP;
 }
 
 export function createLeanViewer(ctx = {}) {
@@ -507,11 +577,11 @@ export function createLeanViewer(ctx = {}) {
     drawerEl.id = 'lean-viewer-drawer';
     drawerEl.className = 'lv-drawer';
     drawerEl.hidden = true;
-    drawerEl.setAttribute('aria-label', 'Lean 4 Source and Math Viewer');
+    drawerEl.setAttribute('aria-label', 'Lean 4 Source and Markdown Viewer');
     document.body.appendChild(drawerEl);
   }
 
-  let curSource = null; // { modPath, repo, relPath, ref, githubUrl, content, analysis }
+  let curSource = null; // { kind: 'lean'|'md', modPath, repo, relPath, ref, githubUrl, content, analysis, mdAnalysis, mdMod }
   let beautified = true;
   let foldProofs = false;
   let searchQuery = '';
@@ -519,17 +589,24 @@ export function createLeanViewer(ctx = {}) {
   let matchCursor = 0;
   let targetLine = 0;
   const expandedFolds = new Set();
+  const navHistory = [];
 
   // Build static chrome once
   const hdr = document.createElement('div');
   hdr.className = 'lv-hdr';
   const hdrL = document.createElement('div');
   hdrL.className = 'lv-hdr-l';
+  const backBtn = document.createElement('button');
+  backBtn.id = 'lv-back';
+  backBtn.type = 'button';
+  backBtn.className = 'btn btn-xs';
+  backBtn.textContent = '← BACK';
+  backBtn.hidden = true;
   const titleEl = document.createElement('span');
   titleEl.className = 'lv-title';
   const refPill = document.createElement('span');
   refPill.className = 'pill pill-muted';
-  hdrL.append(titleEl, refPill);
+  hdrL.append(backBtn, titleEl, refPill);
 
   const hdrR = document.createElement('div');
   hdrR.className = 'lv-hdr-r';
@@ -611,20 +688,187 @@ export function createLeanViewer(ctx = {}) {
     drawerEl.hidden = true;
     drawerEl.classList.remove('is-maximized');
     maxBtn.textContent = 'EXPAND';
+    navHistory.length = 0;
+    backBtn.hidden = true;
   }
 
   function isOpen() {
     return !drawerEl.hidden;
   }
 
+  function syncToolbarForKind() {
+    const isMd = curSource?.kind === 'md';
+    foldBtn.hidden = isMd;
+    modeBtn.classList.toggle('active', beautified);
+    modeBtn.textContent = isMd
+      ? (beautified ? 'RENDERED' : 'RAW MARKDOWN')
+      : (beautified ? 'BEAUTIFIED + LATEX' : 'RAW LEAN');
+    outlineSel.setAttribute('aria-label', isMd ? 'Jump to document heading' : 'Jump to Lean declaration');
+    searchIn.placeholder = isMd ? 'Find in document…' : 'Find in file…';
+    backBtn.hidden = navHistory.length === 0;
+  }
+
+  function scrollNodeIntoBody(node, padTop = 16) {
+    if (!node || !bodyEl) return;
+    const bRect = bodyEl.getBoundingClientRect();
+    const nRect = node.getBoundingClientRect();
+    bodyEl.scrollTop = Math.max(0, bodyEl.scrollTop + (nRect.top - bRect.top) - padTop);
+  }
+
   function jumpToLine(lineNo) {
     targetLine = lineNo;
-    const node = bodyEl.querySelector(`[data-line="${lineNo}"]`);
+    let node = bodyEl.querySelector(`[data-line="${lineNo}"]`);
+    if (!node && curSource?.kind === 'md') {
+      // Fall back to nearest preceding block in rendered Markdown view
+      let best = null;
+      let bestLn = -1;
+      for (const el of bodyEl.querySelectorAll('[data-line]')) {
+        const ln = parseInt(el.dataset.line || '0', 10);
+        if (ln > 0 && ln <= lineNo && ln > bestLn) { best = el; bestLn = ln; }
+      }
+      node = best;
+    }
     if (node) {
       for (const prev of bodyEl.querySelectorAll('.is-target')) prev.classList.remove('is-target');
       node.classList.add('is-target');
-      node.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      scrollNodeIntoBody(node, curSource?.kind === 'md' ? 18 : Math.round(bodyEl.clientHeight * 0.35));
     }
+  }
+
+  function jumpToSlug(slug) {
+    if (!slug) return false;
+    const clean = slug.replace(/^#/, '').toLowerCase();
+    const hit = bodyEl.querySelector(`[data-slug="${CSS.escape ? CSS.escape(clean) : clean}"]`)
+      || [...bodyEl.querySelectorAll('[data-slug]')].find((el) => (el.dataset.slug || '').toLowerCase() === clean);
+    if (hit) {
+      for (const prev of bodyEl.querySelectorAll('.is-target')) prev.classList.remove('is-target');
+      hit.classList.add('is-target');
+      scrollNodeIntoBody(hit, 18);
+      return true;
+    }
+    return false;
+  }
+
+  function renderMdSummaryBar(mdAnalysis) {
+    const frag = document.createDocumentFragment();
+    const addChip = (label, cls, line = 0) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `lv-lint-chip ${cls}`.trim();
+      b.textContent = label;
+      if (line > 0) b.addEventListener('click', () => jumpToLine(line));
+      frag.appendChild(b);
+    };
+    addChip(`MARKDOWN · ~${mdAnalysis.readMins} min read · ${mdAnalysis.lines.length} lines · ${mdAnalysis.words.toLocaleString()} words`, 'is-info');
+    if (mdAnalysis.headings.length) addChip(`${mdAnalysis.headings.length} sections`, '');
+    if (mdAnalysis.tables > 0) addChip(`${mdAnalysis.tables} table${mdAnalysis.tables === 1 ? '' : 's'}`, 'is-pure');
+    if (mdAnalysis.codeBlocks > 0) addChip(`${mdAnalysis.codeBlocks} code block${mdAnalysis.codeBlocks === 1 ? '' : 's'}`, '');
+    const topSecs = mdAnalysis.headings.filter((h) => h.level === 2).slice(0, 5);
+    for (const h of topSecs) {
+      const short = h.text.length > 26 ? `${h.text.slice(0, 25)}…` : h.text;
+      addChip(`§ ${short}`, '', h.line);
+    }
+    lintBar.replaceChildren(frag);
+  }
+
+  function handleMarkdownLinkClick(href) {
+    if (!href) return false;
+    if (href.startsWith('#')) {
+      jumpToSlug(href.slice(1));
+      return true;
+    }
+    const gh = parseGitHubDocUrl(href);
+    if (gh && /\.(?:md|lean|v|rs)$/i.test(gh.relPath)) {
+      open(gh.relPath, {
+        kind: /\.md$/i.test(gh.relPath) ? 'md' : 'lean',
+        repo: gh.repo,
+        relPath: gh.relPath,
+        sha: gh.sha,
+        anchor: gh.anchor,
+        githubUrl: gh.githubUrl,
+        pushHistory: true,
+      });
+      return true;
+    }
+    if (/^\/[^/].*\.md(?:$|[?#])/i.test(href)) {
+      open(href, { kind: 'md', directUrl: href, pushHistory: true });
+      return true;
+    }
+    if (!/^https?:\/\//i.test(href) && !/^mailto:/i.test(href) && /\.(?:md|lean|v|rs)(?:$|[?#])/i.test(href) && curSource) {
+      const { relPath, anchor } = resolveRelativePath(curSource.relPath, href);
+      if (relPath) {
+        open(relPath, {
+          kind: /\.md$/i.test(relPath) ? 'md' : 'lean',
+          repo: curSource.repo,
+          relPath,
+          sha: curSource.ref || 'main',
+          anchor,
+          pushHistory: true,
+        });
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function renderMarkdownBody() {
+    if (!curSource?.mdAnalysis || !curSource?.mdMod) return;
+    const { lines } = curSource.mdAnalysis;
+    const qLow = searchQuery.trim().toLowerCase();
+    matchLines = [];
+    if (qLow) {
+      for (let i = 0; i < lines.length; i++) {
+        if (lines[i].toLowerCase().includes(qLow)) matchLines.push(i + 1);
+      }
+    }
+    matchCntEl.textContent = qLow ? `${matchLines.length ? `${Math.min(matchCursor + 1, matchLines.length)}/${matchLines.length}` : '0'}` : '';
+
+    if (beautified) {
+      const docEl = curSource.mdMod.renderMarkdownDocument(curSource.mdAnalysis, {
+        renderLatexNodes,
+        highlightLeanLine,
+        qLow,
+        onNavigateLink: handleMarkdownLinkClick,
+      });
+      bodyEl.replaceChildren(docEl);
+      return;
+    }
+
+    const matchSet = new Set(matchLines);
+    const codeWrap = document.createElement('div');
+    codeWrap.className = 'lv-code';
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < lines.length; i++) {
+      const lineNo = i + 1;
+      const row = document.createElement('div');
+      let rowCls = 'lv-line';
+      if (lineNo === targetLine) rowCls += ' is-target';
+      else if (matchSet.has(lineNo)) rowCls += ' is-match';
+      row.className = rowCls;
+      row.dataset.line = String(lineNo);
+
+      const lnEl = document.createElement('span');
+      lnEl.className = 'lv-ln';
+      lnEl.textContent = String(lineNo);
+      lnEl.addEventListener('click', () => jumpToLine(lineNo));
+
+      const gEl = document.createElement('span');
+      gEl.className = 'lv-gutter';
+
+      const srcEl = document.createElement('span');
+      srcEl.className = 'lv-src';
+      srcEl.appendChild(curSource.mdMod.highlightRawMarkdownLine(lines[i], qLow));
+
+      row.append(lnEl, gEl, srcEl);
+      frag.appendChild(row);
+    }
+    codeWrap.appendChild(frag);
+    bodyEl.replaceChildren(codeWrap);
+  }
+
+  function renderActiveBody() {
+    if (curSource?.kind === 'md') renderMarkdownBody();
+    else renderCode();
   }
 
   function renderLiveActivity(modPath) {
@@ -818,21 +1062,20 @@ export function createLeanViewer(ctx = {}) {
 
   modeBtn.addEventListener('click', () => {
     beautified = !beautified;
-    modeBtn.classList.toggle('active', beautified);
-    modeBtn.textContent = beautified ? 'BEAUTIFIED + LATEX' : 'RAW LEAN';
-    renderCode();
+    syncToolbarForKind();
+    renderActiveBody();
   });
   foldBtn.addEventListener('click', () => {
+    if (curSource?.kind === 'md') return;
     foldProofs = !foldProofs;
     expandedFolds.clear();
     foldBtn.classList.toggle('active', foldProofs);
     foldBtn.textContent = foldProofs ? 'UNFOLD PROOFS' : 'FOLD PROOFS';
     if (foldProofs && !beautified) {
       beautified = true;
-      modeBtn.classList.add('active');
-      modeBtn.textContent = 'BEAUTIFIED + LATEX';
+      syncToolbarForKind();
     }
-    renderCode();
+    renderActiveBody();
   });
   outlineSel.addEventListener('change', () => {
     const ln = parseInt(outlineSel.value, 10);
@@ -841,7 +1084,7 @@ export function createLeanViewer(ctx = {}) {
   searchIn.addEventListener('input', () => {
     searchQuery = searchIn.value;
     matchCursor = 0;
-    renderCode();
+    renderActiveBody();
     if (matchLines.length) jumpToLine(matchLines[0]);
   });
   prevBtn.addEventListener('click', () => {
@@ -855,6 +1098,11 @@ export function createLeanViewer(ctx = {}) {
     matchCursor = (matchCursor + 1) % matchLines.length;
     jumpToLine(matchLines[matchCursor]);
     matchCntEl.textContent = `${matchCursor + 1}/${matchLines.length}`;
+  });
+  backBtn.addEventListener('click', () => {
+    const prev = navHistory.pop();
+    backBtn.hidden = navHistory.length === 0;
+    if (prev) open(prev.modPath, { ...prev.opts, pushHistory: false, _fromBack: true });
   });
   copyBtn.addEventListener('click', async () => {
     if (!curSource?.content) return;
@@ -871,18 +1119,56 @@ export function createLeanViewer(ctx = {}) {
   closeBtn.addEventListener('click', close);
 
   async function open(modPath, opts = {}) {
-    const { repo, relPath } = repoAndRelPathForModule(modPath, opts);
-    const sha = opts.sha || ctx.getHeadSha?.(repo) || 'main';
-    const cacheKey = `${repo}:${sha}:${relPath}`;
+    if (opts.pushHistory && curSource) {
+      navHistory.push({
+        modPath: curSource.modPath,
+        opts: {
+          kind: curSource.kind,
+          repo: curSource.repo,
+          relPath: curSource.relPath,
+          sha: curSource.ref,
+          githubUrl: curSource.githubUrl,
+          directUrl: curSource.directUrl || '',
+        },
+      });
+    } else if (!opts.pushHistory && !drawerEl.hidden && curSource && opts._fromBack !== true) {
+      // Fresh external click resets navigation history cleanly
+      navHistory.length = 0;
+    }
+
+    // Dismiss top popovers (e.g., STACK or PROVENANCE) when opening a document from inside them
+    for (const pid of ['stack-pop', 'prov-pop', 'agents-pop']) {
+      const pop = document.getElementById(pid);
+      if (pop && !pop.hidden) pop.hidden = true;
+    }
+
+    const resolved = repoAndRelPathForModule(modPath, opts);
+    const { repo, relPath, anchor, directUrl } = resolved;
+    const isMd = opts.kind === 'md' || /\.md$/i.test(relPath);
+    const sha = resolved.sha || opts.sha || (isMd ? 'main' : ctx.getHeadSha?.(repo) || 'main');
+    const repoSlug = REPO_SLUG_MAP[repo] || 'PhysProof';
+    const cacheKey = directUrl ? `direct:${directUrl}` : `${repo}:${sha}:${relPath}`;
 
     drawerEl.hidden = false;
-    titleEl.textContent = modPath || relPath;
-    titleEl.title = `${repo}/${relPath}`;
-    refPill.textContent = `${repo === 'system' ? 'physproof-system' : 'PhysProof'} @ ${String(sha).slice(0, 7)}`;
-    ghLink.href = opts.githubUrl || `https://github.com/mischa-thisness/${repo === 'system' ? 'physproof-system' : 'PhysProof'}/blob/${sha}/${relPath}`;
+    drawerEl.dataset.viewerKind = isMd ? 'md' : 'lean';
+    titleEl.textContent = isMd ? (relPath || modPath) : (modPath || relPath);
+    titleEl.title = directUrl || `${repoSlug}/${relPath}`;
+    refPill.textContent = directUrl ? 'physproof.thisness.us' : `${repoSlug} @ ${String(sha).slice(0, 7)}`;
+    ghLink.href = resolved.githubUrl || opts.githubUrl || `https://github.com/mischa-thisness/${repoSlug}/blob/${sha}/${relPath}`;
+    ghLink.textContent = directUrl ? 'RAW ↗' : 'GITHUB ↗';
     targetLine = Number(opts.line) || 0;
     expandedFolds.clear();
-    renderLiveActivity(modPath);
+    searchQuery = '';
+    searchIn.value = '';
+    matchLines = [];
+    matchCntEl.textContent = '';
+
+    if (isMd) {
+      liveStrip.hidden = true;
+      liveStrip.replaceChildren();
+    } else {
+      renderLiveActivity(modPath);
+    }
 
     let data = sourceCache.get(cacheKey);
     if (!data) {
@@ -892,25 +1178,61 @@ export function createLeanViewer(ctx = {}) {
         textContent: `Fetching ${relPath} via single-URL edge cache…`,
       }));
       try {
-        const qs = `/?src=${encodeURIComponent(relPath)}&repo=${encodeURIComponent(repo)}&sha=${encodeURIComponent(sha)}`;
-        const res = await fetch(qs);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        if (!json?.ok || typeof json.content !== 'string') throw new Error(json?.error || 'Source unavailable');
-        data = {
-          modPath: modPath || relPath,
-          repo: json.repo || repo,
-          relPath: json.path || relPath,
-          ref: json.ref || sha,
-          githubUrl: json.github_url || ghLink.href,
-          content: json.content,
-          analysis: analyzeLeanSource(json.content),
-        };
+        let content = '';
+        let resRepo = repo;
+        let resPath = relPath;
+        let resRef = sha;
+        let resGh = ghLink.href;
+
+        if (directUrl) {
+          const res = await fetch(directUrl);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          content = await res.text();
+        } else {
+          const qs = `/?src=${encodeURIComponent(relPath)}&repo=${encodeURIComponent(repo)}&sha=${encodeURIComponent(sha)}`;
+          const res = await fetch(qs);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          if (!json?.ok || typeof json.content !== 'string') throw new Error(json?.error || 'Source unavailable');
+          content = json.content;
+          resRepo = json.repo || repo;
+          resPath = json.path || relPath;
+          resRef = json.ref || sha;
+          resGh = json.github_url || ghLink.href;
+        }
+
+        if (isMd) {
+          const mdMod = await ensureMdModule();
+          data = {
+            kind: 'md',
+            modPath: resPath,
+            repo: resRepo,
+            relPath: resPath,
+            ref: resRef,
+            directUrl: directUrl || '',
+            githubUrl: resGh,
+            content,
+            mdMod,
+            mdAnalysis: mdMod.analyzeMarkdown(content),
+          };
+        } else {
+          data = {
+            kind: 'lean',
+            modPath: modPath || resPath,
+            repo: resRepo,
+            relPath: resPath,
+            ref: resRef,
+            directUrl: '',
+            githubUrl: resGh,
+            content,
+            analysis: analyzeLeanSource(content),
+          };
+        }
         sourceCache.set(cacheKey, data);
       } catch (err) {
         const errDiv = document.createElement('div');
         errDiv.className = 'lv-error';
-        errDiv.textContent = `Could not fetch ${relPath} (${err?.message || err}). Use GITHUB ↗ above to view directly.`;
+        errDiv.textContent = `Could not fetch ${relPath} (${err?.message || err}). Use ${directUrl ? 'RAW ↗' : 'GITHUB ↗'} above to view directly.`;
         bodyEl.replaceChildren(errDiv);
         return;
       }
@@ -918,7 +1240,30 @@ export function createLeanViewer(ctx = {}) {
 
     curSource = data;
     ghLink.href = data.githubUrl;
-    refPill.textContent = `${data.repo === 'system' ? 'physproof-system' : 'PhysProof'} @ ${String(data.ref).slice(0, 7)}`;
+    refPill.textContent = data.directUrl ? 'physproof.thisness.us' : `${REPO_SLUG_MAP[data.repo] || 'PhysProof'} @ ${String(data.ref).slice(0, 7)}`;
+    syncToolbarForKind();
+
+    if (data.kind === 'md') {
+      const oFrag = document.createDocumentFragment();
+      const defOpt = document.createElement('option');
+      defOpt.value = '0';
+      defOpt.textContent = `Outline (${data.mdAnalysis.headings.length} headings)`;
+      oFrag.appendChild(defOpt);
+      for (const h of data.mdAnalysis.headings) {
+        const opt = document.createElement('option');
+        opt.value = String(h.line);
+        const pad = h.level > 1 ? `${'· '.repeat(Math.min(3, h.level - 1))}` : '';
+        opt.textContent = `${pad}${h.text}`;
+        oFrag.appendChild(opt);
+      }
+      outlineSel.replaceChildren(oFrag);
+      renderMdSummaryBar(data.mdAnalysis);
+      renderMarkdownBody();
+      if (anchor && jumpToSlug(anchor)) return;
+      if (targetLine > 0) jumpToLine(targetLine);
+      else bodyEl.scrollTop = 0;
+      return;
+    }
 
     const oFrag = document.createDocumentFragment();
     const defOpt = document.createElement('option');

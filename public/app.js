@@ -13,40 +13,10 @@ if (new URLSearchParams(location.search).get('mode') === 'tv') {
   document.documentElement.classList.add('mode-tv');
 }
 
-const FLAG_PURE = 1;
-const FLAG_SORRY = 2;
-const FLAG_AXIOM = 4;
-const FLAG_VENDOR = 8;
-const FLAG_TRANS_PURE = 16;
-const FLAG_TRANS_TAINT = 32;
-const FLAG_GUARDED = 64;
-const FLAG_ND = 128;
-const FLAG_PILLAR = 256;
-const FLAG_SCOPED = 512;
-const FLAG_PERM_GAP = 1024;
-const FLAG_UNSAFE = 2048;
-
-const SCOPE_GRADES = [
-  'whole',
-  'more_general',
-  'clauses',
-  'special_case',
-  'conditional_on',
-  'toy_model',
-  'statement_only',
-  'refutes',
-];
-
-const SCOPE_SHORT = {
-  whole: 'WHOLE',
-  more_general: 'MORE+',
-  clauses: 'CLAUSE',
-  special_case: 'SPEC',
-  conditional_on: 'COND',
-  toy_model: 'TOY',
-  statement_only: 'STMT',
-  refutes: 'REFUTE',
-};
+const FLAG_PURE = 1, FLAG_SORRY = 2, FLAG_AXIOM = 4, FLAG_VENDOR = 8, FLAG_TRANS_PURE = 16, FLAG_TRANS_TAINT = 32;
+const FLAG_GUARDED = 64, FLAG_ND = 128, FLAG_PILLAR = 256, FLAG_SCOPED = 512, FLAG_PERM_GAP = 1024, FLAG_UNSAFE = 2048;
+const SCOPE_GRADES = ['whole', 'more_general', 'clauses', 'special_case', 'conditional_on', 'toy_model', 'statement_only', 'refutes'];
+const SCOPE_SHORT = { whole: 'WHOLE', more_general: 'MORE+', clauses: 'CLAUSE', special_case: 'SPEC', conditional_on: 'COND', toy_model: 'TOY', statement_only: 'STMT', refutes: 'REFUTE' };
 
 function scopeGradeClass(grade) {
   if (grade === 'whole' || grade === 'more_general') return 'c-pure';
@@ -645,18 +615,10 @@ async function openLeanViewer(modPath, opts = {}) {
   if (!modPath) return;
   if (!leanViewer) {
     leanViewerP ||= import(assetUrl('/lean_viewer.js')).then((m) => (leanViewer = m.createLeanViewer({
-      assetUrl,
-      getMeta: () => meta,
-      getRows: () => rows,
-      getPathToRowId: () => pathToRowId,
-      colabByMod,
-      builtWallByMod,
-      liveTracesByMod,
-      getLatestBuild: () => latestBuild,
-      openModuleDossier,
-      flyToGraphModule,
-      ensureKernelDrawer,
-      getProofMap: () => proofMap,
+      assetUrl, getMeta: () => meta, getRows: () => rows, getPathToRowId: () => pathToRowId,
+      getHeadSha: (r) => (r === 'physproof' ? meta?.head_sha : 'main'),
+      colabByMod, builtWallByMod, liveTracesByMod, getLatestBuild: () => latestBuild,
+      openModuleDossier, flyToGraphModule, ensureKernelDrawer, getProofMap: () => proofMap,
     })));
     await leanViewerP;
   }
@@ -1438,7 +1400,7 @@ function renderHudMicroViz(allRows) {
   const recent14 = hv[86];
   const totalRev = hv[87];
 
-  // 1. MODULES — 16-bin Change-Over-Time Activity Sparkline (computed in physproof.wasm)
+  // 1. MODULES sparkline (physproof.wasm)
   {
     const B = 16;
     let maxB = 1;
@@ -1459,7 +1421,7 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} commits`);
   }
 
-  // 2. KERNEL PURITY — Top-10 Project Areas Transitive Purity Stacked Bars (computed in physproof.wasm)
+  // 2. KERNEL PURITY top-10 area bars (physproof.wasm)
   {
     const areas = [];
     let fullPureAreas = 0;
@@ -1492,7 +1454,7 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-pure', svg, `${fullPureAreas}/${areas.length} areas 100% pure`);
   }
 
-  // 3. SORRY & BLAST — Debt-Hop Propagation Histogram (hop 0 roots -> hop 7+, computed in physproof.wasm)
+  // 3. SORRY & BLAST hop histogram (physproof.wasm)
   {
     const B = 8;
     let maxH = 1;
@@ -1517,7 +1479,7 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-sorry', svg, `${permGaps} perm · med ${medHop} hops`);
   }
 
-  // 4. AXIOMS & TRUST — Trust Surface Spectrum (GUARD / STD / !ND / AX + Wasm count)
+  // 4. AXIOMS & TRUST spectrum
   {
     const wasmCnt = proofMap?.size || 0;
     const guardPct = Math.round((100 * guarded) / nProj);
@@ -1558,7 +1520,7 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-axioms', svg, `${guardPct}% guarded${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
   }
 
-  // 5. THEOREMS & LOC — 16-bin Log2 LOC Distribution Histogram (computed in physproof.wasm)
+  // 5. THEOREMS & LOC log2 histogram (physproof.wasm)
   {
     const B = 16;
     let maxB = 1;
@@ -1582,7 +1544,7 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-decls', svg, `${thmPct}% theorems · med ${medLoc} LOC`);
   }
 
-  // 6. DEPTH & PILLARS — 12-bin Topological Proof Depth Pyramid (computed in physproof.wasm)
+  // 6. DEPTH & PILLARS pyramid (physproof.wasm)
   {
     const B = 12;
     let maxB = 1;
@@ -2636,6 +2598,15 @@ function wireEvents() {
     el('prov-open-mcp')?.addEventListener('click', () => { setProvOpen(false); setAgentsOpen(true); });
     document.addEventListener('click', (e) => { if (!provPop.hidden && !e.target.closest('#prov-pop,#prov-toggle')) setProvOpen(false); });
   }
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target?.closest?.('a[href]');
+    const h = a && a.id !== 'lv-gh-link' ? a.getAttribute('href') || '' : '';
+    if (/^(?:https:\/\/github\.com\/mischa-thisness\/(?:PhysProof|physproof-system|physproof-live)\/(?:blob|raw)\/|\/)[^#?]*\.md(?:$|[?#])/i.test(h)) {
+      e.preventDefault();
+      openLeanViewer(h, { kind: 'md', url: h });
+    }
+  });
   el('mobile-filters-toggle')?.addEventListener('click', (e) => {
     const o = controlsEl.classList.toggle('is-mobile-filters-open');
     e.currentTarget.setAttribute('aria-expanded', o ? 'true' : 'false');

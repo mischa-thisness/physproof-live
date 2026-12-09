@@ -3922,4 +3922,19 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
   assert.ok(cssSrc.includes('.live-streams[data-cols="2"]') && cssSrc.includes('.ev-body.is-clamped'));
   assert.ok(labSrc.includes('lab-suite-tabs') && labSrc.includes('LANDAUER') && labSrc.includes('MAC61') && labSrc.includes('SPECTRAL GAP'));
   assert.ok(!/\.style\.|innerHTML\s*=/.test(labSrc), 'public/lab.js must maintain zero inline styles and zero innerHTML');
+
+  // 5. v0.17.3 Lazy Markdown Document Viewer (TRUST.md, README.md, SKILL.md, cross-doc Lean/MD navigation)
+  const mdViewerSrc = fs.readFileSync(path.join(ROOT, 'public', 'md_viewer.js'), 'utf8');
+  assert.ok(workerSrc.includes("'physproof-live'"), 'handleSourceQuery must allowlist physproof-live alongside PhysProof and physproof-system');
+  assert.ok(appSrc.includes("kind: 'md'") && viewerJs.includes("import(assetUrl('/md_viewer.js'))") && viewerJs.includes('lv-back'));
+  assert.ok(viewerCss.includes('.lv-md-doc') && viewerCss.includes('.lv-md-tbl') && viewerCss.includes('.lv-md-alert'));
+  assert.ok(!/\.style\.|innerHTML\s*=/.test(mdViewerSrc), 'public/md_viewer.js must maintain zero inline styles and zero innerHTML');
+  const { analyzeMarkdown, slugifyHeading } = await import(new URL('../public/md_viewer.js', import.meta.url).href);
+  const mdSample = '# Trust Contract\n\n> [!IMPORTANT]\n> Zero escape hatches.\n\n## Kernel Ratchet\n\n| Layer | Status |\n| :--- | ---: |\n| L6 | OK |\n\n```lean\ntheorem ok : True := trivial\n```\n';
+  const mdStats = analyzeMarkdown(mdSample);
+  assert.equal(mdStats.headings.length, 2);
+  assert.equal(mdStats.headings[0].slug, 'trust-contract');
+  assert.equal(slugifyHeading('L6 → L0 Ratchet'), 'l6-l0-ratchet');
+  assert.equal(mdStats.tables, 1);
+  assert.equal(mdStats.codeBlocks, 1);
 });

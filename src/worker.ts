@@ -65,7 +65,7 @@ import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.17.2';
+const ASSET_REV = '0.17.3';
 const ROOT_CACHE_PATH = '/__edge_root_v36';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v36';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v36';
@@ -1304,9 +1304,9 @@ const SAFE_SRC_PATH_RE = /^[A-Za-z0-9_./-]{1,220}\.(?:lean|v|rs|md)$/;
 const SAFE_SHA_RE = /^(?:main|[0-9a-f]{7,40})$/i;
 
 /**
- * Pure single-URL Lean/Verilog/Rust source proxy (`GET /?src=...&repo=physproof|system&sha=...`).
- * Strictly allowlisted to public `mischa-thisness/PhysProof` and `mischa-thisness/physproof-system` repos
- * with Cloudflare Edge Caching so our in-app Lean 4 Math/LaTeX Viewer stays 100% CSP `connect-src 'self'`.
+ * Pure single-URL Lean/Verilog/Rust/Markdown source proxy (`GET /?src=...&repo=physproof|system|live&sha=...`).
+ * Strictly allowlisted to public `mischa-thisness/{PhysProof,physproof-system,physproof-live}` repos
+ * with Cloudflare Edge Caching so our in-app Lean 4 & Markdown Viewers stay 100% CSP `connect-src 'self'`.
  */
 async function handleSourceQuery(
   request: Request,
@@ -1323,9 +1323,11 @@ async function handleSourceQuery(
   }
   const repoSlug = repoParam === 'system' || repoParam === 'physproof-system'
     ? 'physproof-system'
-    : repoParam === 'physproof'
-      ? 'PhysProof'
-      : '';
+    : repoParam === 'live' || repoParam === 'physproof-live'
+      ? 'physproof-live'
+      : repoParam === 'physproof'
+        ? 'PhysProof'
+        : '';
   if (!repoSlug) {
     return readonlyJsonResponse({ ok: false, error: 'invalid_repo' }, 400);
   }
@@ -1336,7 +1338,7 @@ async function handleSourceQuery(
     const fetchRaw = async (r: string) => {
       const ghRaw = `https://raw.githubusercontent.com/mischa-thisness/${repoSlug}/${r}/${rawPath}`;
       return fetch(ghRaw, {
-        headers: { 'User-Agent': 'physproof-live/0.17.2 (+https://physproof.thisness.us)' },
+        headers: { 'User-Agent': 'physproof-live/0.17.3 (+https://physproof.thisness.us)' },
       });
     };
 
@@ -1361,7 +1363,7 @@ async function handleSourceQuery(
     return readonlyJsonResponse(
       {
         ok: true,
-        repo: repoSlug === 'physproof-system' ? 'system' : 'physproof',
+        repo: repoSlug === 'physproof-system' ? 'system' : repoSlug === 'physproof-live' ? 'live' : 'physproof',
         repo_slug: repoSlug,
         ref: usedRef,
         path: rawPath,
