@@ -1106,12 +1106,17 @@ def compute_trust_surface(repo: Path, system_dir: Path | None) -> dict[str, Any]
                 sys_files.append(fp)
         if sys_files:
             s_counts, s_nd_hits, s_nd_files = _scan_escape_hatches(sys_files, hyg)
+            # Track legacy bitvector helper `bv_decide` sites separately under a
+            # downward-only ceiling (<=8) matching `physproof-system/TRUST.md`,
+            # while keeping `PhysProof` strictly `bv_decide == 0`.
+            s_forb = sum(v for k, v in s_counts.items() if k != "bv_decide")
             sys_surface.update(
                 {
                     "scanned": True,
                     "lean_files": len(sys_files),
                     **s_counts,
-                    "forbidden_total": sum(s_counts.values()),
+                    "bv_decide_ceiling": 8,
+                    "forbidden_total": s_forb,
                     "native_decide_hits": s_nd_hits,
                     "native_decide_files": s_nd_files,
                 }

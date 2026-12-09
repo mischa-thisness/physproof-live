@@ -214,6 +214,26 @@
       "raw_bytes": 13583722
     },
     {
+      "key": "theory_cert_mvw2_pilot",
+      "tier": "PhysProof · Wave 2 TheoryCert",
+      "module": "PhysProof.Targets.TheoryCerts.Mvw2Pilot.Cert",
+      "decl": "PhysProof.TheoryCerts.Mvw2Pilot.cert_bundle_all_controls_pass",
+      "summary": "Wave 2 Class A Pilot Certificate (Mvw2Pilot): pure-Init SM null pass + 3 failing negative controls (anomalous hypercharge, positivity sign-flip, obsolete WP20 +249e-11 muon g-2 refuted >3.3 sigma by WP25; 1,910 decls, ~224ms).",
+      "url": "/proof-theory_cert_mvw2_pilot.ndjson.gz",
+      "gz_bytes": 801529,
+      "raw_bytes": 5029190
+    },
+    {
+      "key": "theory_cert_uv_zprime_leptoquark",
+      "tier": "PhysProof · Wave 2 TheoryCert",
+      "module": "PhysProof.Targets.TheoryCerts.UvZPrimeLeptoquark.Cert",
+      "decl": "PhysProof.TheoryCerts.UvZPrimeLeptoquark.cert_bundle_all_controls_pass",
+      "summary": "Wave 2 Class A UV Certificate #2 (UvZPrimeLeptoquark): pure-Init anomaly-free multi-TeV gauged U(1)_{L_mu-L_tau} Z' pass + 4 failing negative controls (anomalous gauge, positivity violation, light WP20 Z' refuted >3.3 sigma by WP25, light Dirac nu_R refuted >34 sigma by PDG 2026 N_nu; 1,911 decls, ~234ms).",
+      "url": "/proof-theory_cert_uv_zprime_leptoquark.ndjson.gz",
+      "gz_bytes": 801779,
+      "raw_bytes": 5030536
+    },
+    {
       "key": "leanos_stage3_sv39_opt",
       "tier": "PhysProof OS · Stage 3",
       "module": "PhysProofOS.Stage3Sv39Ipc",

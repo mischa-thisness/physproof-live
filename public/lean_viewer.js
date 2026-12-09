@@ -517,7 +517,7 @@ function resolveRelativePath(baseRelPath, href) {
   return { relPath: segs.join('/'), anchor: hashPart ? decodeURIComponent(hashPart) : '' };
 }
 
-function repoAndRelPathForModule(modPath, opts = {}) {
+export function repoAndRelPathForModule(modPath, opts = {}) {
   const urlParsed = parseGitHubDocUrl(opts.url || modPath);
   if (urlParsed) {
     return {
@@ -550,16 +550,45 @@ function repoAndRelPathForModule(modPath, opts = {}) {
   if (/\.md$/i.test(p)) {
     return { repo: opts.repo || 'physproof', relPath: p.replace(/^\/+/, ''), sha: opts.sha || 'main', anchor: opts.anchor || '', githubUrl: opts.githubUrl || '', directUrl: '' };
   }
-  if (p.startsWith('PhysProofOS.') || p.startsWith('PhysProofISA.')) {
+  if (/\.lean$/i.test(p)) {
+    const cleanRel = p.replace(/^\/+/, '');
+    const repo = opts.repo || (/^(?:os|os-aeneas|isa|silicon|integration)\//i.test(cleanRel) ? 'system' : 'physproof');
+    return { repo, relPath: cleanRel, sha: opts.sha || '', anchor: opts.anchor || '', githubUrl: opts.githubUrl || '', directUrl: '' };
+  }
+  if (p.startsWith('PhysProofISA.')) {
+    return { repo: 'system', relPath: `isa/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
+  }
+  if (p.startsWith('PhysProofOS.Firmware.')) {
+    return { repo: 'system', relPath: `os-aeneas/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
+  }
+  if (p.startsWith('PhysProofOS.')) {
     return { repo: 'system', relPath: `os/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
   }
-  if (p.startsWith('PhysProofSoC.') || p.startsWith('PhysProofSystem.')) {
+  if (p.startsWith('PhysProofSoC.')) {
     return { repo: 'system', relPath: `silicon/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
+  }
+  if (p.startsWith('PhysProofSystem.')) {
+    return { repo: 'system', relPath: `integration/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
   }
   if (opts.vendored || p.startsWith('QuantumInfo.')) {
     return { repo: 'physproof', relPath: `vendor/lean-quantuminfo/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
   }
   return { repo: 'physproof', relPath: `${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
+}
+
+export function normalizeLeanModuleName(modPath, relPath = '', title = '') {
+  const candidates = [title, modPath, relPath];
+  for (const raw of candidates) {
+    const s = String(raw || '').trim();
+    if (!s || /^https?:\/\//i.test(s)) continue;
+    if (!s.includes('/') && !/\.lean$/i.test(s)) return s;
+  }
+  const clean = String(relPath || modPath || '')
+    .replace(/^\/+/, '')
+    .replace(/^vendor\/lean-quantuminfo\//i, '')
+    .replace(/^(?:os-aeneas|os|isa|silicon|integration)\//i, '')
+    .replace(/\.lean$/i, '');
+  return clean ? clean.replace(/\//g, '.') : String(modPath || relPath || '');
 }
 
 let mdModP = null;
@@ -590,6 +619,8 @@ export function createLeanViewer(ctx = {}) {
   let targetLine = 0;
   const expandedFolds = new Set();
   const navHistory = [];
+  let dossierAutoOpened = false;
+  let lastPairedTarget = null; // { modId, modPath, repo, relPath, ref, githubUrl, analysis }
 
   // Build static chrome once
   const hdr = document.createElement('div');
@@ -610,6 +641,13 @@ export function createLeanViewer(ctx = {}) {
 
   const hdrR = document.createElement('div');
   hdrR.className = 'lv-hdr-r';
+  const dossierBtn = document.createElement('button');
+  dossierBtn.id = 'lv-dossier-btn';
+  dossierBtn.type = 'button';
+  dossierBtn.className = 'btn btn-xs';
+  dossierBtn.textContent = 'DOSSIER';
+  dossierBtn.title = 'Toggle paired Module Dossier docked to the left of Source';
+  dossierBtn.setAttribute('aria-pressed', 'false');
   const copyBtn = document.createElement('button');
   copyBtn.id = 'lv-copy';
   copyBtn.type = 'button';
@@ -631,7 +669,7 @@ export function createLeanViewer(ctx = {}) {
   closeBtn.className = 'btn btn-xs';
   closeBtn.setAttribute('aria-label', 'Close Lean source viewer');
   closeBtn.textContent = '✕';
-  hdrR.append(copyBtn, ghLink, maxBtn, closeBtn);
+  hdrR.append(dossierBtn, copyBtn, ghLink, maxBtn, closeBtn);
   hdr.append(hdrL, hdrR);
 
   const toolbar = document.createElement('div');
@@ -684,12 +722,62 @@ export function createLeanViewer(ctx = {}) {
 
   drawerEl.replaceChildren(hdr, toolbar, lintBar, liveStrip, bodyEl);
 
+  function resolveCorpusModuleId(modPath, relPath = '', title = '') {
+    const map = ctx.getPathToRowId?.();
+    if (!map) return -1;
+    const norm = normalizeLeanModuleName(modPath, relPath, title);
+    for (const cand of [modPath, title, norm]) {
+      if (cand && map.has(cand)) return map.get(cand);
+    }
+    return -1;
+  }
+
+  function syncPairedDock() {
+    const dEl = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
+    const dossierOpen = Boolean(dEl && !dEl.hidden);
+    const isMax = drawerEl.classList.contains('is-maximized');
+    const paired = !drawerEl.hidden && !isMax && dossierOpen;
+    document.body.classList.toggle('has-lv-dossier', paired);
+    const isMd = drawerEl.dataset.viewerKind === 'md';
+    dossierBtn.hidden = isMd && !dossierOpen;
+    dossierBtn.classList.toggle('active', paired);
+    dossierBtn.setAttribute('aria-pressed', paired ? 'true' : 'false');
+  }
+
+  function openPairedDossierFor(target) {
+    if (!target) return;
+    if (target.modId >= 0) {
+      ctx.openModuleDossier?.(target.modId, null);
+    } else {
+      ctx.openModuleDossier?.(-1, {
+        modPath: target.modPath,
+        repo: target.repo,
+        relPath: target.relPath,
+        ref: target.ref,
+        sha: target.ref,
+        githubUrl: target.githubUrl,
+        analysis: target.analysis || null,
+      });
+    }
+    syncPairedDock();
+  }
+
   function close() {
     drawerEl.hidden = true;
     drawerEl.classList.remove('is-maximized');
     maxBtn.textContent = 'EXPAND';
     navHistory.length = 0;
     backBtn.hidden = true;
+    document.body.classList.remove('has-lv-dossier');
+    const dElClose = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
+    const isDossierOpen = Boolean(dElClose && !dElClose.hidden);
+    const isExternalDossier = (ctx.getOpenDossierId?.() ?? -1) < 0;
+    const shouldAutoCloseDossier =
+      isDossierOpen && (isExternalDossier || (dossierAutoOpened && ctx.getCurrentMode?.() !== 'index'));
+    dossierAutoOpened = false;
+    lastPairedTarget = null;
+    if (shouldAutoCloseDossier) ctx.closeModuleDossier?.();
+    else syncPairedDock();
   }
 
   function isOpen() {
@@ -1112,13 +1200,34 @@ export function createLeanViewer(ctx = {}) {
       setTimeout(() => { copyBtn.textContent = 'COPY'; }, 1200);
     } catch (_) {}
   });
+  dossierBtn.addEventListener('click', () => {
+    const dEl = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
+    const dossierOpen = Boolean(dEl && !dEl.hidden);
+    if (dossierOpen) {
+      ctx.closeModuleDossier?.();
+      syncPairedDock();
+      return;
+    }
+    if (drawerEl.classList.contains('is-maximized')) {
+      drawerEl.classList.remove('is-maximized');
+      maxBtn.textContent = 'EXPAND';
+    }
+    if (lastPairedTarget) openPairedDossierFor(lastPairedTarget);
+    else syncPairedDock();
+  });
   maxBtn.addEventListener('click', () => {
     const isMax = drawerEl.classList.toggle('is-maximized');
     maxBtn.textContent = isMax ? 'RESTORE' : 'EXPAND';
+    syncPairedDock();
   });
   closeBtn.addEventListener('click', close);
 
   async function open(modPath, opts = {}) {
+    const wasDrawerHidden = drawerEl.hidden;
+    const dElBefore = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
+    if (wasDrawerHidden) {
+      dossierAutoOpened = Boolean(!dElBefore || dElBefore.hidden);
+    }
     if (opts.pushHistory && curSource) {
       navHistory.push({
         modPath: curSource.modPath,
@@ -1148,10 +1257,11 @@ export function createLeanViewer(ctx = {}) {
     const sha = resolved.sha || opts.sha || (isMd ? 'main' : ctx.getHeadSha?.(repo) || 'main');
     const repoSlug = REPO_SLUG_MAP[repo] || 'PhysProof';
     const cacheKey = directUrl ? `direct:${directUrl}` : `${repo}:${sha}:${relPath}`;
+    const displayMod = isMd ? (relPath || modPath) : normalizeLeanModuleName(modPath, relPath, opts.title);
 
     drawerEl.hidden = false;
     drawerEl.dataset.viewerKind = isMd ? 'md' : 'lean';
-    titleEl.textContent = isMd ? (relPath || modPath) : (modPath || relPath);
+    titleEl.textContent = displayMod;
     titleEl.title = directUrl || `${repoSlug}/${relPath}`;
     refPill.textContent = directUrl ? 'physproof.thisness.us' : `${repoSlug} @ ${String(sha).slice(0, 7)}`;
     ghLink.href = resolved.githubUrl || opts.githubUrl || `https://github.com/mischa-thisness/${repoSlug}/blob/${sha}/${relPath}`;
@@ -1163,14 +1273,26 @@ export function createLeanViewer(ctx = {}) {
     matchLines = [];
     matchCntEl.textContent = '';
 
+    let data = sourceCache.get(cacheKey);
     if (isMd) {
       liveStrip.hidden = true;
       liveStrip.replaceChildren();
+      syncPairedDock();
     } else {
-      renderLiveActivity(modPath);
+      renderLiveActivity(displayMod);
+      const pairedModId = resolveCorpusModuleId(modPath, relPath, opts.title);
+      lastPairedTarget = {
+        modId: pairedModId,
+        modPath: displayMod,
+        repo,
+        relPath,
+        ref: sha,
+        githubUrl: ghLink.href,
+        analysis: data?.analysis || null,
+      };
+      openPairedDossierFor(lastPairedTarget);
     }
 
-    let data = sourceCache.get(cacheKey);
     if (!data) {
       lintBar.replaceChildren();
       bodyEl.replaceChildren(Object.assign(document.createElement('div'), {
@@ -1218,7 +1340,7 @@ export function createLeanViewer(ctx = {}) {
         } else {
           data = {
             kind: 'lean',
-            modPath: modPath || resPath,
+            modPath: displayMod,
             repo: resRepo,
             relPath: resPath,
             ref: resRef,
@@ -1280,6 +1402,20 @@ export function createLeanViewer(ctx = {}) {
 
     renderLintBar(data.analysis);
     renderCode();
+    if (lastPairedTarget && lastPairedTarget.modId < 0 && lastPairedTarget.relPath === data.relPath) {
+      lastPairedTarget = {
+        ...lastPairedTarget,
+        modPath: data.modPath,
+        repo: data.repo,
+        relPath: data.relPath,
+        ref: data.ref,
+        githubUrl: data.githubUrl,
+        analysis: data.analysis,
+      };
+      const dElNow = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
+      if (dElNow && !dElNow.hidden) openPairedDossierFor(lastPairedTarget);
+    }
+    syncPairedDock();
     if (opts.decl) {
       const hit = data.analysis.outline.find((d) => d.name === opts.decl || opts.decl.endsWith(`.${d.name}`));
       if (hit) jumpToLine(hit.line);
@@ -1290,5 +1426,5 @@ export function createLeanViewer(ctx = {}) {
     }
   }
 
-  return { open, close, isOpen };
+  return { open, close, isOpen, syncPairedDock };
 }

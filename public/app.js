@@ -37,7 +37,6 @@ const SOC_BLOCK_LABELS = {
   uart0_mmio: 'UART0 / RTL Boot',
 };
 
-// Dynamically derived from /soc.json (`theorem_to_silicon_chain`) — zero hardcoded drift.
 const siliconTheoryMap = new Map();
 let socManifestPromise = null;
 let chronicleManifestPromise = null;
@@ -147,6 +146,7 @@ const socViewEl = el('soc-view');
 const journalViewEl = el('journal-view');
 const controlViewEl = el('control-view');
 const labViewEl = el('lab-view');
+const engineViewEl = el('engine-view');
 const livePaneEl = el('live-pane');
 const kernelDrawerEl = el('kernel-drawer');
 const telemetryViewEl = el('telemetry-view');
@@ -164,6 +164,7 @@ const tabSocBtn = el('tab-soc');
 const tabJournalBtn = el('tab-journal');
 const tabControlBtn = el('tab-control');
 const tabLabBtn = el('tab-lab');
+const tabEngineBtn = el('tab-engine');
 const verifyToggleBtn = el('verify-toggle');
 const liveCloseBtn = el('live-close');
 const kernelCloseBtn = el('kernel-close');
@@ -206,6 +207,7 @@ const buildSnapshotsByRunId = new Map();
 const recentMainTraceEvents = [];
 const recentSocTraceEvents = [];
 let mainSessionActive = false;
+let liveRoomsActiveCount = 0;
 let bakedLiveSessions = null;
 let setAgentsOpenRef = () => {};
 
@@ -254,6 +256,8 @@ let controlController = null;
 let controlLoading = false;
 let labController = null;
 let labLoading = false;
+let engineController = null;
+let engineLoading = false;
 let kernelVerifier = null;
 let dossierUi = null;
 let dossierUiPromise = null;
@@ -618,7 +622,9 @@ async function openLeanViewer(modPath, opts = {}) {
       assetUrl, getMeta: () => meta, getRows: () => rows, getPathToRowId: () => pathToRowId,
       getHeadSha: (r) => (r === 'physproof' ? meta?.head_sha : 'main'),
       colabByMod, builtWallByMod, liveTracesByMod, getLatestBuild: () => latestBuild,
-      openModuleDossier, flyToGraphModule, ensureKernelDrawer, getProofMap: () => proofMap,
+      openModuleDossier, closeModuleDossier, getCurrentMode: () => currentMode,
+      getModDossierEl: () => modDossierEl, getOpenDossierId: () => openDossierId,
+      flyToGraphModule, ensureKernelDrawer, getProofMap: () => proofMap,
     })));
     await leanViewerP;
   }
@@ -967,7 +973,6 @@ function updateColumnHeaders() {
   const spec = profiled ? PRESET_HEADERS.liveProfiled : PRESET_HEADERS[colPreset] || PRESET_HEADERS.core;
   const spans = tblHdrEl.querySelectorAll('span');
   const isWide = colPreset === 'wide';
-  // In 9-col presets, spans 0..7 map to spec[0..7], spans 8..13 are .c-w (hidden by CSS), span 14 maps to DESCRIPTION (spec[8]).
   for (let i = 0; i < spans.length; i++) {
     const sp = spans[i];
     if (!isWide && i >= 8 && i <= 13) {
@@ -1063,7 +1068,6 @@ function setColPreset(name, autoSortLive = false) {
         userColPreset = forceLiveProfiler ? 'live' : 'core';
       } else {
         forceLiveProfiler = false;
-        // All LIVE columns are already visible in wide mode — jump straight to Live Active sort
         sortMode = 13;
         sortDir = 0;
         if (sortSelect) sortSelect.value = '13';
@@ -1187,7 +1191,6 @@ function runSearch(resetScroll = true) {
     outCount = hits;
   }
 
-  // Dynamic runtime sort for Colab Build ms (12) and Live Trace activity (13)
   if ((sortMode === 12 || sortMode === 13) && outCount > 1) {
     const tmp = Array.from(activeIds.subarray(0, outCount));
     const asc = sortDir === 1;
@@ -1232,10 +1235,12 @@ function runSearch(resetScroll = true) {
   return dtUs;
 }
 
+let openExternalDossierInfo = null;
 function closeModuleDossier() {
-  openDossierId = -1;
+  openDossierId = -1; openExternalDossierInfo = null;
   if (modDossierEl) modDossierEl.hidden = true;
-  syncNavState();
+  document.body.classList.remove('has-lv-dossier');
+  syncNavState(); leanViewer?.syncPairedDock?.();
 }
 
 function ensureDossierUiLoaded() {
@@ -1283,25 +1288,23 @@ function ensureDossierUiLoaded() {
   return dossierUiPromise;
 }
 
-async function openModuleDossier(modId) {
-  if (!modDossierEl || !mdBodyEl || modId < 0 || modId >= rows.length) return;
-  openDossierId = modId;
-  if (isCompactViewport()) {
-    if (!livePaneEl.hidden) toggleLive(false);
-    if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
-  }
+async function openModuleDossier(modId, ext = null) {
+  if (!modDossierEl || !mdBodyEl || (!ext && (modId < 0 || modId >= rows.length))) return;
+  const already = !ext && openDossierId === modId && !openExternalDossierInfo && !modDossierEl.hidden && mdBodyEl.childElementCount > 0;
+  openDossierId = ext ? -1 : modId;
+  openExternalDossierInfo = ext;
+  if (mdGraphBtn) mdGraphBtn.hidden = Boolean(ext);
+  if (isCompactViewport()) { if (!livePaneEl.hidden) toggleLive(false); if (!kernelDrawerEl.hidden) ensureKernelDrawer(false); }
   modDossierEl.hidden = false;
-  syncNavState();
-  const m = rows[modId];
-  if (mdGhLink) mdGhLink.href = m.url;
+  syncNavState(); leanViewer?.syncPairedDock?.();
+  if (mdGhLink) mdGhLink.href = ext ? (ext.githubUrl || mdGhLink.href) : rows[modId].url;
+  if (already) return;
   try {
     const ui = await ensureDossierUiLoaded();
-    if (openDossierId !== modId) return;
-    await ui.renderModuleDossier(modId);
+    if (ext) { if (openExternalDossierInfo === ext) ui.renderExternalModuleDossier(ext); }
+    else if (openDossierId === modId) await ui.renderModuleDossier(modId);
   } catch (err) {
-    if (openDossierId === modId && mdBodyEl) {
-      mdBodyEl.textContent = `DOSSIER ERR: ${err?.message || err}`;
-    }
+    if (mdBodyEl && (ext ? openExternalDossierInfo === ext : openDossierId === modId)) mdBodyEl.textContent = `DOSSIER ERR: ${err?.message || err}`;
   }
 }
 
@@ -1400,7 +1403,6 @@ function renderHudMicroViz(allRows) {
   const recent14 = hv[86];
   const totalRev = hv[87];
 
-  // 1. MODULES sparkline (physproof.wasm)
   {
     const B = 16;
     let maxB = 1;
@@ -1421,7 +1423,6 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} commits`);
   }
 
-  // 2. KERNEL PURITY top-10 area bars (physproof.wasm)
   {
     const areas = [];
     let fullPureAreas = 0;
@@ -1454,7 +1455,6 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-pure', svg, `${fullPureAreas}/${areas.length} areas 100% pure`);
   }
 
-  // 3. SORRY & BLAST hop histogram (physproof.wasm)
   {
     const B = 8;
     let maxH = 1;
@@ -1479,7 +1479,6 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-sorry', svg, `${permGaps} perm · med ${medHop} hops`);
   }
 
-  // 4. AXIOMS & TRUST spectrum
   {
     const wasmCnt = proofMap?.size || 0;
     const guardPct = Math.round((100 * guarded) / nProj);
@@ -1520,7 +1519,6 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-axioms', svg, `${guardPct}% guarded${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
   }
 
-  // 5. THEOREMS & LOC log2 histogram (physproof.wasm)
   {
     const B = 16;
     let maxB = 1;
@@ -1544,7 +1542,6 @@ function renderHudMicroViz(allRows) {
     mountHudViz('hud-viz-decls', svg, `${thmPct}% theorems · med ${medLoc} LOC`);
   }
 
-  // 6. DEPTH & PILLARS pyramid (physproof.wasm)
   {
     const B = 12;
     let maxB = 1;
@@ -1642,7 +1639,6 @@ function populateHeader(edgeInfo) {
         : 'PP-XXXX pillars';
   }
 
-  // Hydrate live Trust Surface & Escape-Hatch Ratchet card inside #stack-pop
   const ts = meta.trust_surface;
   if (ts) {
     const pp = ts.physproof || {};
@@ -1676,7 +1672,7 @@ function populateHeader(edgeInfo) {
   }
   const engSub = el('stat-engine-sub');
   if (engSub && meta?.bin_bytes) {
-    engSub.textContent = `PPL3 SIMD128 · ${(meta.bin_bytes / 1024).toFixed(0)} KB`;
+    engSub.textContent = `PPL3 · ${(meta.bin_bytes / 1024).toFixed(0)} KB`;
   }
   if (hudCompactTxtEl) {
     const pureBrief = s.trans_pure_pct != null ? `${Number(s.pure_pct).toFixed(1)}% / ${Number(s.trans_pure_pct).toFixed(1)}%⊤ pure` : `${s.pure_pct}% pure`;
@@ -1715,9 +1711,6 @@ function populateHeader(edgeInfo) {
   watchAreasEl.appendChild(wFrag);
 }
 
-// ============================================================================
-// SHARED LOG.WASM, FRESH-GLOW & LAZY SUBSYSTEM LOADERS (live_ui.js / telemetry_ui.js)
-// ============================================================================
 let logWasmModPromise = null;
 let sharedSparkWasm = null;
 function loadLogWasmFactory() {
@@ -1833,9 +1826,23 @@ function pulseIndexLivePreset() {
   }, 700);
 }
 
+function syncLiveButtonChrome() {
+  const buildHot =
+    effectiveRunStatus(latestBuild) === 'running' ||
+    effectiveRunStatus(latestLeanOsBuild) === 'running';
+  const hot = liveRoomsActiveCount > 0 || mainSessionActive || buildHot;
+  if (liveToggleBtn) {
+    liveToggleBtn.classList.toggle('is-live-hot', hot);
+    liveToggleBtn.dataset.liveState = hot ? 'live' : 'standby';
+  }
+  const dot = el('live-dot');
+  if (dot) dot.className = hot ? 'dot streaming' : 'dot';
+}
+
 function syncIndexLivePresetChrome() {
   const buildRunning = effectiveRunStatus(latestBuild) === 'running';
   const liveHot = mainSessionActive || buildRunning;
+  syncLiveButtonChrome();
   const touchedMods = new Set();
   for (const k of liveTracesByMod.keys()) if (k.startsWith('PhysProof.') || k.startsWith('QuantumInfo.')) touchedMods.add(k);
   for (const k of colabByMod.keys()) if (k.startsWith('PhysProof.') || k.startsWith('QuantumInfo.')) touchedMods.add(k);
@@ -1874,7 +1881,7 @@ function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
   const socOn = Boolean(socSession?.active);
   mainSessionActive = mainOn;
   const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0) + (socOn ? 1 : 0);
-  const anyOn = activeCnt > 0;
+  liveRoomsActiveCount = activeCnt;
   const lbl = el('live-label');
   if (lbl) lbl.textContent = activeCnt >= 2 ? `LIVE (${activeCnt})` : 'LIVE';
   if (liveStatusEl) {
@@ -1933,6 +1940,7 @@ function ensureLiveUiLoaded() {
           getSocController: () => socController,
           getBakedLiveSessions: () => bakedLiveSessions,
           setMainSessionActive: (v) => { mainSessionActive = Boolean(v); },
+          setLiveRoomsActive: (n) => { liveRoomsActiveCount = Math.max(0, Number(n) || 0); },
           switchView,
           toggleLive,
           openLeanViewer,
@@ -1992,6 +2000,7 @@ function ensureTelemetryUiLoaded() {
           applyFreshGlow,
           stampFreshBatch,
           loadLogWasmFactory,
+          assetUrl,
           getCurrentMode: () => currentMode,
           setSharedSparkWasm: (st) => { sharedSparkWasm = st; },
           onSparkWasmReady: () => liveUi?.onSparkWasmReady?.(),
@@ -2020,45 +2029,20 @@ function syncNavState() {
   const isIndexMode = currentMode === 'index';
   const mobileOverlayOpen = compact && (liveOpen || kernelOpen);
 
-  // On compact viewports, hide index HUD/search chrome while LIVE or VERIFY overlays fill workspace
   const showIndexChrome = isIndexMode && !mobileOverlayOpen;
   hudEl.hidden = !showIndexChrome;
   controlsEl.hidden = !showIndexChrome;
   watchAreasEl.style.display = showIndexChrome ? '' : 'none';
 
   const showBaseTabs = !mobileOverlayOpen;
-  const isIndex = showBaseTabs && isIndexMode;
-  const isGraph = showBaseTabs && currentMode === 'graph';
-  const isTel = showBaseTabs && currentMode === 'telemetry';
-  const isRiscv = showBaseTabs && currentMode === 'riscv';
-  const isSoc = showBaseTabs && currentMode === 'soc';
-  const isJournal = showBaseTabs && currentMode === 'journal';
-  const isControl = showBaseTabs && currentMode === 'control';
-  const isLab = showBaseTabs && currentMode === 'lab';
-
-  tabIndexBtn.classList.toggle('active', isIndex);
-  tabIndexBtn.setAttribute('aria-selected', isIndex ? 'true' : 'false');
-  tabGraphBtn.classList.toggle('active', isGraph);
-  tabGraphBtn.setAttribute('aria-selected', isGraph ? 'true' : 'false');
-  tabTelBtn.classList.toggle('active', isTel);
-  tabTelBtn.setAttribute('aria-selected', isTel ? 'true' : 'false');
-  tabRiscvBtn.classList.toggle('active', isRiscv);
-  tabRiscvBtn.setAttribute('aria-selected', isRiscv ? 'true' : 'false');
-  if (tabSocBtn) {
-    tabSocBtn.classList.toggle('active', isSoc);
-    tabSocBtn.setAttribute('aria-selected', isSoc ? 'true' : 'false');
-  }
-  if (tabJournalBtn) {
-    tabJournalBtn.classList.toggle('active', isJournal);
-    tabJournalBtn.setAttribute('aria-selected', isJournal ? 'true' : 'false');
-  }
-  if (tabControlBtn) {
-    tabControlBtn.classList.toggle('active', isControl);
-    tabControlBtn.setAttribute('aria-selected', isControl ? 'true' : 'false');
-  }
-  if (tabLabBtn) {
-    tabLabBtn.classList.toggle('active', isLab);
-    tabLabBtn.setAttribute('aria-selected', isLab ? 'true' : 'false');
+  for (const [btn, m] of [
+    [tabIndexBtn, 'index'], [tabGraphBtn, 'graph'], [tabTelBtn, 'telemetry'], [tabRiscvBtn, 'riscv'],
+    [tabSocBtn, 'soc'], [tabJournalBtn, 'journal'], [tabControlBtn, 'control'], [tabLabBtn, 'lab'], [tabEngineBtn, 'engine'],
+  ]) {
+    if (!btn) continue;
+    const on = showBaseTabs && currentMode === m;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
   }
 
   liveToggleBtn.classList.toggle('active', liveOpen);
@@ -2360,6 +2344,23 @@ async function ensureLabMounted() {
   }
 }
 
+async function ensureEngineMounted() {
+  if (engineController || engineLoading || !engineViewEl) return;
+  engineLoading = true;
+  try {
+    const { mountEngineObservatory } = await import(assetUrl('/engine_ui.js'));
+    engineController = await mountEngineObservatory(engineViewEl, {
+      onVerifyProof: (k) => ensureKernelDrawer(true, k),
+      onOpenSource: (m, o) => openLeanViewer(m, o),
+      onOpenInIndex: (m) => { switchView('index'); qInput.value = m; runSearch(true); },
+    });
+  } catch (err) {
+    engineViewEl.textContent = `ENGINE ERR: ${err.message || err}`;
+  } finally {
+    engineLoading = false;
+  }
+}
+
 function switchView(mode) {
   if (mode !== 'index') closeModuleDossier();
   if (isCompactViewport()) {
@@ -2375,6 +2376,7 @@ function switchView(mode) {
   const isJournal = mode === 'journal';
   const isControl = mode === 'control';
   const isLab = mode === 'lab';
+  const isEngine = mode === 'engine';
   indexPaneEl.hidden = !isIndex;
   graphViewEl.hidden = !isGraph;
   telemetryViewEl.hidden = !isTel;
@@ -2383,8 +2385,8 @@ function switchView(mode) {
   if (journalViewEl) journalViewEl.hidden = !isJournal;
   if (controlViewEl) controlViewEl.hidden = !isControl;
   if (labViewEl) labViewEl.hidden = !isLab;
+  if (engineViewEl) engineViewEl.hidden = !isEngine;
 
-  // Pause 240Hz WebGPU/Canvas2D loops immediately when navigating away (eliminates background LoAFs!)
   graphController?.setPaused(!isGraph);
   socController?.setPaused(!isSoc);
   controlController?.setPaused(!isControl);
@@ -2414,8 +2416,11 @@ function switchView(mode) {
   } else if (isLab) {
     ensureLabMounted();
     if (location.hash !== '#lab') history.replaceState(null, '', '#lab');
+  } else if (isEngine) {
+    ensureEngineMounted();
+    if (location.hash !== '#engine') history.replaceState(null, '', '#engine');
   } else {
-    if (location.hash === '#telemetry' || location.hash === '#graph' || location.hash === '#os' || location.hash === '#riscv' || location.hash === '#soc' || location.hash === '#journal' || location.hash === '#control' || location.hash === '#lab' || location.hash === '#live' || location.hash === '#live-physproof' || location.hash === '#live-lean-os' || location.hash === '#live-soc' || location.hash === '#verify') {
+    if (/^#(?:telemetry|graph|os|riscv|soc|journal|control|lab|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(location.hash)) {
       history.replaceState(null, '', '/');
     }
     renderPool(false);
@@ -2570,10 +2575,8 @@ function wireEvents() {
   if (mdCloseBtn) mdCloseBtn.addEventListener('click', () => closeModuleDossier());
   if (mdGhLink) {
     mdGhLink.addEventListener('click', (e) => {
-      if (openDossierId >= 0 && rows[openDossierId]) {
-        e.preventDefault();
-        openLeanViewer(rows[openDossierId].path);
-      }
+      if (openDossierId >= 0 && rows[openDossierId]) { e.preventDefault(); openLeanViewer(rows[openDossierId].path); }
+      else if (openExternalDossierInfo) { e.preventDefault(); openLeanViewer(openExternalDossierInfo.modPath, openExternalDossierInfo); }
     });
   }
   if (mdGraphBtn) {
@@ -2796,7 +2799,6 @@ function wireEvents() {
     } catch (_) {}
   });
 
-  // Collapsible Index HUD strip + <=1440px compact laptop default + interactive click filters
   const setHudCollapsed = (collapsed, persist = true) => {
     hudEl.classList.toggle('is-collapsed', collapsed);
     if (hudCompactEl) hudCompactEl.hidden = !collapsed;
@@ -2857,6 +2859,7 @@ function wireEvents() {
   }
   if (tabControlBtn) tabControlBtn.addEventListener('click', () => openTabView('control', true));
   if (tabLabBtn) tabLabBtn.addEventListener('click', () => openTabView('lab', true));
+  if (tabEngineBtn) tabEngineBtn.addEventListener('click', () => openTabView('engine', true));
   verifyToggleBtn.addEventListener('click', () => ensureKernelDrawer());
   kernelCloseBtn.addEventListener('click', () => ensureKernelDrawer(false));
   graphRelaxBtn.addEventListener('click', () => {
@@ -2868,7 +2871,7 @@ function wireEvents() {
 
   window.addEventListener('hashchange', () => {
     const h = location.hash;
-    const hViews = { '#telemetry': 'telemetry', '#graph': 'graph', '#os': 'riscv', '#riscv': 'riscv', '#soc': 'soc', '#journal': 'journal', '#control': 'control', '#lab': 'lab' };
+    const hViews = { '#telemetry': 'telemetry', '#graph': 'graph', '#os': 'riscv', '#riscv': 'riscv', '#soc': 'soc', '#journal': 'journal', '#control': 'control', '#lab': 'lab', '#engine': 'engine' };
     const hLive = { '#live': 'parallel', '#live-physproof': 'main', '#live-lean-os': 'lean-os', '#live-soc': 'soc' };
     if (hViews[h]) switchView(hViews[h]);
     else if (h === '#verify') ensureKernelDrawer(true);
@@ -2957,7 +2960,7 @@ function wireEvents() {
       if (k === 'a') { e.preventDefault(); setProvOpen(false); setShortcutsOpen(false); setStackOpen(false); setAgentsOpen(agentsPop ? agentsPop.hidden : false); return; }
       if (e.key === '1') { e.preventDefault(); switchView('index'); return; }
       if (e.key === '8' || k === 'l') { e.preventDefault(); toggleLive(); return; }
-      const vMap = { '2': 'graph', g: 'graph', '3': 'journal', j: 'journal', '4': 'riscv', o: 'riscv', r: 'riscv', '5': 'soc', s: 'soc', '6': 'control', c: 'control', '7': 'lab', e: 'lab', '9': 'telemetry', t: 'telemetry' };
+      const vMap = { '2': 'graph', g: 'graph', '3': 'journal', j: 'journal', '4': 'riscv', o: 'riscv', r: 'riscv', '5': 'soc', s: 'soc', '6': 'control', c: 'control', '7': 'lab', e: 'lab', '9': 'telemetry', t: 'telemetry', n: 'engine' };
       const target = vMap[e.key] || vMap[k];
       if (target) { e.preventDefault(); switchView(currentMode === target ? 'index' : target); return; }
     }
@@ -2997,7 +3000,6 @@ async function boot() {
   readRowHeight();
   wireEvents();
 
-  // Read Worker-injected single-RTT bootstrap payload (live R2 meta + inlined 1.6 KB Rust Wasm + live status)
   let baked = null;
   const bootEl = document.getElementById('ppl-boot');
   if (bootEl?.textContent) {
@@ -3005,8 +3007,6 @@ async function boot() {
   }
 
   const mem = new WebAssembly.Memory({ initial: 32, maximum: 32 });
-  // Match `<link rel="preload" href="/physproof.bin" as="fetch" crossorigin="anonymous">`
-  // Per WHATWG Fetch spec, crossorigin="anonymous" uses mode:"cors" + credentials:"same-origin" (ZERO double-fetch!)
   const binPromise = fetch('/physproof.bin', { mode: 'cors', credentials: 'same-origin' })
     .then((r) => (r.ok ? r : fetch('/data/physproof.bin')))
     .then((r) => r.arrayBuffer());
@@ -3052,7 +3052,6 @@ async function boot() {
   const recBase = BIN_PTR + dv.getUint32(BIN_PTR + 44, true);
   const strBase = BIN_PTR + dv.getUint32(BIN_PTR + 48, true);
 
-  // Lazy PPL3 row decoder: decodes ONLY visible viewport rows during boot (~35 vs 1,425 -> sub-5ms cold boot!)
   const areaNameById = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
   const rawRows = new Array(modCount);
   const decodePplRow = (i) => {
@@ -3258,7 +3257,6 @@ async function boot() {
     },
   });
 
-  // Warm path lookup index & lazy educational OLED tooltip engine after first paint (0ms cold-boot cost!)
   let tooltipsPromise = null;
   let initialHoverTarget = null;
   const ensureTooltipsLoaded = () => {
@@ -3285,7 +3283,6 @@ async function boot() {
 
   const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
   runIdle(() => {
-    // Decode remaining rows once post-paint and unwrap Proxy so hot loops in #graph/#index run on dense V8 array!
     for (let i = 0; i < modCount; i++) {
       if (!rawRows[i]) decodePplRow(i);
     }
@@ -3296,7 +3293,6 @@ async function boot() {
 
   populateHeader(baked?.edge);
   syncFilterUi();
-  // Create & position the 52 virtual row slots in the SAME synchronous turn as first render -> 0.000 CLS!
   initPool();
   syncResponsiveIndexPreset(false);
   const firstSearchUs = +Math.max(1, runSearch(true)).toFixed(1);
@@ -3313,6 +3309,7 @@ async function boot() {
   else if (location.hash === '#journal') switchView('journal');
   else if (location.hash === '#control') switchView('control');
   else if (location.hash === '#lab') switchView('lab');
+  else if (location.hash === '#engine') switchView('engine');
   else if (location.hash === '#verify') ensureKernelDrawer(true);
   else if (location.hash === '#live') toggleLive(true, 'parallel');
   else if (location.hash === '#live-physproof') toggleLive(true, 'main');
@@ -3321,11 +3318,15 @@ async function boot() {
 
   import(assetUrl('/telemetry.js'))
     .then(({ startTelemetry }) =>
-      startTelemetry({ coldBootMs: bootMs, wasmBytes: wasmLen, wasmSearchUs: firstSearchUs })
+      startTelemetry({ coldBootMs: bootMs, wasmBytes: wasmLen, wasmSearchUs: firstSearchUs }, (rm) => {
+        if (!livePaneEl.hidden || !rm) return;
+        if (rm.main?.build) latestBuild = rm.main.build;
+        if (rm['lean-os']?.build) latestLeanOsBuild = rm['lean-os'].build;
+        applyBakedLiveHeader(rm.main?.status, rm['lean-os']?.status, rm.soc?.status);
+      })
     )
     .catch(() => {});
 
-  // Strictly post-paint zero-cost WebMCP registration ONLY for agentic browsers exposing modelContext
   if ('modelContext' in navigator || 'modelContext' in document) {
     runIdle(() => {
       import(assetUrl('/webmcp.js'))
@@ -3336,7 +3337,6 @@ async function boot() {
     });
   }
 
-  // Strictly post-paint idle enrichment: PP-XXXX tags, scopes, BibTeX, nanoda_lib badges & /soc.json Silicon links
   runIdle(() => {
     Promise.allSettled([
       ensureTagsManifestLoaded(),

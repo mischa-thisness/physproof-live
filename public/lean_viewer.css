@@ -1,11 +1,16 @@
 /* PhysProof Live — Lazy-Loaded Lean 4 Source & Math Viewer Stylesheet
    Loaded strictly on demand by /lean_viewer.js (+0 B cold boot, strict CSP style-src 'self'). */
 
+:root {
+  --lv-w: clamp(500px, 44vw, 880px);
+  --lv-dossier-w: clamp(340px, 24vw, 460px);
+}
+
 .lv-drawer {
   position: fixed;
-  top: 40px;
+  top: 35px;
   right: 0;
-  bottom: 24px;
+  bottom: 25px;
   width: min(860px, 68vw);
   z-index: 56;
   display: flex;
@@ -21,6 +26,49 @@
   left: 0;
   border-left: 0;
   z-index: 62;
+}
+
+/* Paired side-by-side layout: [ Active View ] | [ MODULE DOSSIER ] | [ SOURCE VIEWER ] */
+body.has-lv-dossier .lv-drawer:not(.is-maximized) {
+  width: var(--lv-w);
+  box-shadow: -10px 0 28px rgba(0, 0, 0, 0.72);
+}
+body.has-lv-dossier #mod-dossier:not([hidden]) {
+  position: fixed;
+  top: 35px;
+  bottom: 25px;
+  right: var(--lv-w);
+  left: auto;
+  width: var(--lv-dossier-w);
+  max-width: none;
+  max-height: none;
+  flex: none;
+  z-index: 55;
+  border-left: 1px solid var(--neon, #38e8ff);
+  border-right: 1px solid var(--rule-hi, #273244);
+  border-top: 0;
+  box-shadow: -18px 0 46px rgba(0, 0, 0, 0.92);
+}
+body.has-lv-dossier #md-gh-link {
+  background: rgba(52, 211, 153, 0.22);
+  border-color: var(--pure, #34d399);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.42);
+}
+@media (max-width: 1439px) and (min-width: 1040px) {
+  :root {
+    --lv-w: clamp(440px, 48vw, 660px);
+    --lv-dossier-w: clamp(300px, 27vw, 390px);
+  }
+  body.has-lv-dossier #mod-dossier .md-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.has-lv-dossier #mod-dossier .md-kpi:nth-child(4n) {
+    border-right: 1px solid var(--rule);
+  }
+  body.has-lv-dossier #mod-dossier .md-kpi:nth-child(2n) {
+    border-right: 0;
+  }
 }
 
 .lv-hdr {
@@ -688,6 +736,17 @@
   white-space: nowrap;
 }
 
+@media (max-width: 1039px) {
+  body.has-lv-dossier .lv-drawer:not(.is-maximized) { width: 100vw; left: 0; border-left: 0; }
+  body.has-lv-dossier #mod-dossier:not([hidden]) {
+    right: 0;
+    left: 0;
+    width: 100vw;
+    z-index: 54;
+    border-left: 0;
+    border-right: 0;
+  }
+}
 @media (max-width: 900px) {
   .lv-drawer { width: 100vw; left: 0; border-left: 0; }
   .lv-doc-card { margin-left: 14px; }

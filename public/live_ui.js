@@ -1616,8 +1616,12 @@ export function createLiveUi(ctx) {
       (activeRooms.has('lean-os') ? leanOsLiveRoom.ch.session?.viewers || 0 : 0) +
       (activeRooms.has('soc') ? socLiveRoom.ch.session?.viewers || 0 : 0);
 
-    if (liveDotEl) liveDotEl.className = anyOn ? 'dot streaming' : 'dot online';
-    if (paneDotEl) paneDotEl.className = anyOn ? 'dot streaming' : 'dot online';
+    const buildHot =
+      effectiveRunStatus(ctx.getLatestBuild?.()) === 'running' ||
+      effectiveRunStatus(ctx.getLatestLeanOsBuild?.()) === 'running';
+    const anyHot = anyOn || buildHot;
+    if (liveDotEl) liveDotEl.className = anyHot ? 'dot streaming' : 'dot';
+    if (paneDotEl) paneDotEl.className = anyHot ? 'dot streaming' : 'dot online';
     const liveLblEl = el('live-label');
     if (liveLblEl) liveLblEl.textContent = activeCnt >= 2 ? `LIVE (${activeCnt})` : 'LIVE';
 
@@ -1635,6 +1639,7 @@ export function createLiveUi(ctx) {
     if (socLiveDotEl) socLiveDotEl.className = socOn ? 'dot streaming' : 'dot online';
     if (rvLiveDotEl) rvLiveDotEl.className = loOn ? 'dot streaming' : anyOn ? 'dot online' : 'dot';
     if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE' : 'LIVE FEED';
+    ctx.setLiveRoomsActive?.(activeCnt);
     ctx.setMainSessionActive(mainOn);
     ctx.syncIndexLivePresetChrome();
     const gc = ctx.getGraphController();
@@ -1752,6 +1757,7 @@ export function createLiveUi(ctx) {
     }
     if (!fromHistorySelect) {
       ctx.setLatestBuild(build);
+      ctx.syncIndexLivePresetChrome();
     }
     if (Array.isArray(build.modules) && build.modules.length) {
       let modAdded = false;

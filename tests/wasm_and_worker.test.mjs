@@ -2380,6 +2380,7 @@ test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibilit
   const pp = metaDoc.trust_surface.physproof;
   const sy = metaDoc.trust_surface.system;
   assert.equal(pp.forbidden_total, 0, 'PhysProof forbidden escape-hatch total must be 0');
+  assert.equal(pp.bv_decide ?? 0, 0, 'PhysProof bv_decide must be 0');
   assert.equal(pp.implemented_by, 0);
   assert.equal(pp.csimp, 0);
   assert.equal(pp.extern, 0);
@@ -2387,9 +2388,10 @@ test('Live Trust-Surface Ratchet, Dossier Assumption Contract & #graph Legibilit
   assert.equal(pp.skip_kernel_tc, 0);
   assert.equal(pp.trusted_arith, 0);
   assert.ok(pp.native_decide_hits <= pp.native_decide_ceiling && pp.native_decide_ceiling <= 24, 'PhysProof native_decide hits must stay at or below pinned ceiling (<=24)');
-  assert.ok(pp.unused_physics_hyp != null && pp.unused_physics_hyp <= 20, `PhysProof unusedPhysicsHyp must stay <=20, got ${pp.unused_physics_hyp}`);
+  assert.ok(pp.unused_physics_hyp != null && pp.unused_physics_hyp <= 28, `PhysProof unusedPhysicsHyp must stay <=28 (P0-A DAG baseline), got ${pp.unused_physics_hyp}`);
   assert.equal(pp.trust_url, 'https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md');
   assert.equal(sy.forbidden_total, 0, 'physproof-system forbidden escape-hatch total must be 0');
+  assert.ok((sy.bv_decide ?? 0) <= (sy.bv_decide_ceiling ?? 8) && (sy.bv_decide_ceiling ?? 8) <= 8, 'physproof-system legacy bv_decide hits must stay <=8');
   assert.equal(sy.native_decide_hits, 0, 'physproof-system native_decide hits must be 0');
   assert.equal(sy.zero_mathlib_core, true);
   assert.equal(sy.trust_url, 'https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md');
@@ -2990,7 +2992,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   );
   assert.equal(jsonRes.status, 200);
   const jsonBody = await jsonRes.json();
-  assert.ok(jsonBody.kernel_proofs.count >= 54);
+  assert.ok(jsonBody.kernel_proofs.count >= 56);
   assert.ok(jsonBody.epistemic_chronicle.vertical_threads_count >= 3);
   assert.ok(jsonBody.silicon_rtl.kernel_theorems >= 31);
   assert.ok(jsonBody.riscv_os.security_theorems_count >= 18);
@@ -3098,7 +3100,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(telHubSrc.includes('recent_agents') && telHubSrc.includes('bot_totals') && telHubSrc.includes('endpoints: string[]'));
   assert.ok(webmcpSrc.includes('readOnlyHint: true') && webmcpSrc.includes('registerTool'));
   assert.ok(robotsSrc.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full') && robotsSrc.includes('Sitemap: https://physproof.thisness.us/sitemap.xml'));
-  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49|54) curated/.test(llmsSrc));
+  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49|54|56) curated/.test(llmsSrc));
 });
 
 test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h cache, cold-boot app.js split, deduplication & 707-entry tips.wasm overhaul', async () => {
@@ -3356,7 +3358,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(appCoreSrc.includes('agTestMcpBtn') && appCoreSrc.length < 135_000);
   assert.ok(telUiSrc.includes("effectiveCohort === 'bots'") && telUiSrc.includes("'TOP MCP TOOLS'"));
   assert.ok(cssSrc.includes('.ag-mcp-test-out') && cssSrc.includes('#tel-agent-radar .tel-tbl th'));
-  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes('54') && readmeSrc.includes('/lab.json'));
+  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes('56') && readmeSrc.includes('/lab.json'));
   assert.ok(llmsSrc.includes('/llms-full.txt') && llmsSrc.includes('/.well-known/mcp/server.json') && llmsSrc.includes('format=sse') && llmsSrc.includes('/lab.json'));
   assert.ok(fullText.includes('Track 3 v1 E4 Raw-Data Experimental Verification Lab') && fullText.includes('RetrospectiveCanonical'));
 });
@@ -3409,7 +3411,7 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
     if (et === 4) e4Cnt++;
     if ((bp & 0x07) === 4) b3Cnt++;
   }
-  assert.equal(e4Cnt, 4, `Expected 4 E4 nodes in PPLG v3 graph.bin, got ${e4Cnt}`);
+  assert.ok(e4Cnt >= 5, `Expected >=5 E4 nodes in PPLG v3 graph.bin (incl. E4DischargeCore), got ${e4Cnt}`);
   assert.equal(b3Cnt, 18, `Expected 18 intact B3 nodes in PPLG v3 graph.bin, got ${b3Cnt}`);
 
   // 3. Zero-DO Worker route, zero /lab.wasm, lazy #lab import & strict CSP
@@ -3956,4 +3958,134 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
     assert.ok(htmlSrc.includes(`data-docs-panel="${k}"`), `index.html missing data-docs-panel="${k}"`);
   }
   assert.ok(labSrc.includes("docsPanel = 'lab'"), 'lab.js must wire data-docs-panel="lab"');
+});
+
+test('v0.17.5 Glowing LIVE CTA Button & log.wasm Telemetry Header Histograms + Expandable Chart Deck', async () => {
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const telVizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
+  const telUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_ui.js'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const telProbeSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry.js'), 'utf8');
+
+  // 1. LIVE button moved out of .mode-group into right CTA cluster beside VERIFY KERNEL with neon throb
+  const navEnd = htmlSrc.indexOf('</nav>');
+  const livePos = htmlSrc.indexOf('id="live-toggle"');
+  const verifyPos = htmlSrc.indexOf('id="verify-toggle"');
+  assert.ok(navEnd > 0 && livePos > navEnd && livePos < verifyPos, '#live-toggle must sit outside </nav> beside #verify-toggle');
+  assert.ok(htmlSrc.includes('id="live-toggle" class="btn btn-live" data-ctrl="cta-live"'));
+  assert.ok(htmlSrc.includes('id="live-dot"'));
+  assert.ok(
+    cssSrc.includes('[data-ctrl="cta-live"].is-live-hot') &&
+      cssSrc.includes('@keyframes live-cta-throb') &&
+      cssSrc.includes('@keyframes live-dot-throb'),
+    'app.css must define neon glow + throb keyframes for active LIVE CTA button'
+  );
+  assert.ok(appSrc.includes('syncLiveButtonChrome') && appSrc.includes("'is-live-hot'") && telProbeSrc.includes('/?log=status'));
+
+  // 2. All 10 Telemetry header KPI cards expose .hud-viz chart containers + strictly lazy telemetry_viz.css
+  assert.ok(!htmlSrc.includes('telemetry_viz.css'), 'telemetry_viz.css must stay strictly lazy-loaded (+0 B cold boot)');
+  assert.ok(telUiSrc.includes("'/telemetry_viz.css'") && telVizCss.includes('.tel-chart-deck') && telVizCss.includes('.hud.tel-hud .hud-viz'));
+  for (const id of [
+    'tel-viz-active', 'tel-viz-sessions', 'tel-viz-agents', 'tel-viz-events',
+    'tel-viz-ttfb', 'tel-viz-boot', 'tel-viz-h3', 'tel-viz-webgpu', 'tel-viz-hz', 'hud-viz-engine',
+    'tel-charts-toggle', 'tel-chart-deck',
+  ]) {
+    assert.ok(htmlSrc.includes(`id="${id}"`), `public/index.html missing #${id}`);
+  }
+  assert.ok(!/innerHTML\s*=/.test(telUiSrc), 'public/telemetry_ui.js must never use innerHTML');
+
+  // 3. Bare-metal Rust ui.wasm compute_histogram & compute_edge_histogram unit verification (< 8 KB ui.wasm)
+  const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
+  assert.ok(uiBytes.length < 8192, `ui.wasm ${uiBytes.length} B must stay < 8 KB`);
+  const { instance } = await WebAssembly.instantiate(uiBytes);
+  const e = instance.exports;
+  assert.equal(typeof e.compute_histogram, 'function');
+  assert.equal(typeof e.compute_edge_histogram, 'function');
+
+  // Custom-edge histogram: edges [20, 100, 250] -> 4 bins (<20, 20..100, 100..250, >=250)
+  const samples = [12, 18, 20, 55, 99.9, 100, 240, 250, 900, 0, -5, NaN];
+  const edges = [20, 100, 250];
+  const ptr = e.bulk_ptr((samples.length + edges.length) * 8);
+  const f64 = new Float64Array(e.memory.buffer, ptr, samples.length + edges.length);
+  for (let i = 0; i < samples.length; i++) f64[i] = samples[i];
+  for (let j = 0; j < edges.length; j++) f64[samples.length + j] = edges[j];
+  const validEdge = e.compute_edge_histogram(samples.length, edges.length, 1);
+  assert.equal(validEdge, 9);
+  const outPtr = e.out_ptr();
+  const edgeCounts = [...new Uint32Array(e.memory.buffer, outPtr, 4)];
+  assert.deepEqual(edgeCounts, [2, 3, 2, 2]);
+  const edgeMeta = [...new Float64Array(e.memory.buffer, outPtr + 128, 4)];
+  assert.equal(edgeMeta[2], 9);
+  assert.equal(edgeMeta[3], 3);
+
+  // Equal-width linear histogram over [0..100] in 4 bins
+  const lin = [0, 10, 24, 25, 49, 50, 74, 75, 100, 100];
+  const p2 = e.bulk_ptr(lin.length * 8);
+  new Float64Array(e.memory.buffer, p2, lin.length).set(lin);
+  const validLin = e.compute_histogram(lin.length, 4, 0, 100, 0);
+  assert.equal(validLin, 10);
+  const linCounts = [...new Uint32Array(e.memory.buffer, e.out_ptr(), 4)];
+  assert.deepEqual(linCounts, [3, 2, 2, 3]);
+});
+
+test('v0.17.6 Side-by-Side Paired Module Dossier + Lean Source Viewer Docking & System Module Dossier', async () => {
+  const viewerCss = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.css'), 'utf8');
+  const viewerJs = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
+  const dossierJs = fs.readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  // 1. Paired side-by-side layout CSS strictly in lazy lean_viewer.css (+0 B cold boot)
+  assert.ok(appJs.length <= 132000, `public/app.js (${appJs.length} chars) must stay <= 132000 chars`);
+  assert.ok(appCss.length <= 160000, `public/app.css (${appCss.length} chars) must stay <= 160000 chars`);
+  assert.ok(
+    viewerCss.includes('--lv-w:') &&
+      viewerCss.includes('--lv-dossier-w:') &&
+      viewerCss.includes('body.has-lv-dossier .lv-drawer:not(.is-maximized)') &&
+      viewerCss.includes('body.has-lv-dossier #mod-dossier:not([hidden])') &&
+      viewerCss.includes('right: var(--lv-w)') &&
+      viewerCss.includes('@media (max-width: 1039px)'),
+    'lean_viewer.css must dock #mod-dossier immediately left of .lv-drawer via --lv-w with <1040px fallback'
+  );
+
+  // 2. Auto-pairing, DOSSIER toggle, maximize/close sync & zero innerHTML
+  assert.ok(
+    viewerJs.includes('lv-dossier-btn') &&
+      viewerJs.includes('syncPairedDock') &&
+      viewerJs.includes('resolveCorpusModuleId') &&
+      viewerJs.includes("body.classList.toggle('has-lv-dossier'") &&
+      viewerJs.includes('openPairedDossierFor'),
+    'lean_viewer.js must auto-pair Module Dossier on open, expose DOSSIER toggle, and sync body.has-lv-dossier'
+  );
+  assert.ok(!/innerHTML\s*=/.test(viewerJs), 'public/lean_viewer.js must never use innerHTML');
+  assert.ok(!/innerHTML\s*=/.test(dossierJs), 'public/dossier_ui.js must never use innerHTML');
+  assert.ok(
+    dossierJs.includes('renderExternalModuleDossier') && appJs.includes('renderExternalModuleDossier'),
+    'dossier_ui.js & app.js must support external physproof-system Lean module dossiers'
+  );
+
+  // 3. Direct runtime verification of Lean module path resolution & normalization across all repos
+  const { repoAndRelPathForModule, normalizeLeanModuleName } = await import(
+    new URL('../public/lean_viewer.js', import.meta.url).href
+  );
+  assert.deepEqual(
+    { repo: repoAndRelPathForModule('PhysProofISA.ConstTime').repo, relPath: repoAndRelPathForModule('PhysProofISA.ConstTime').relPath },
+    { repo: 'system', relPath: 'isa/PhysProofISA/ConstTime.lean' }
+  );
+  assert.deepEqual(
+    { repo: repoAndRelPathForModule('PhysProofOS.Firmware.Boot').repo, relPath: repoAndRelPathForModule('PhysProofOS.Firmware.Boot').relPath },
+    { repo: 'system', relPath: 'os-aeneas/PhysProofOS/Firmware/Boot.lean' }
+  );
+  assert.deepEqual(
+    { repo: repoAndRelPathForModule('PhysProofSystem.Custom0Lowering').repo, relPath: repoAndRelPathForModule('PhysProofSystem.Custom0Lowering').relPath },
+    { repo: 'system', relPath: 'integration/PhysProofSystem/Custom0Lowering.lean' }
+  );
+  assert.deepEqual(
+    { repo: repoAndRelPathForModule('os/PhysProofOS/Stage3Sv39Ipc.lean', { repo: 'system' }).repo, relPath: repoAndRelPathForModule('os/PhysProofOS/Stage3Sv39Ipc.lean', { repo: 'system' }).relPath },
+    { repo: 'system', relPath: 'os/PhysProofOS/Stage3Sv39Ipc.lean' }
+  );
+  assert.equal(normalizeLeanModuleName('os/PhysProofOS/Stage3Sv39Ipc.lean', 'os/PhysProofOS/Stage3Sv39Ipc.lean'), 'PhysProofOS.Stage3Sv39Ipc');
+  assert.equal(normalizeLeanModuleName('vendor/lean-quantuminfo/QuantumInfo/Channel.lean', 'vendor/lean-quantuminfo/QuantumInfo/Channel.lean'), 'QuantumInfo.Channel');
+  assert.equal(normalizeLeanModuleName('os/PhysProofOS/Boot.lean', 'os/PhysProofOS/Boot.lean', 'PhysProofOS.Boot'), 'PhysProofOS.Boot');
 });

@@ -299,7 +299,7 @@ function sendTelemetry(payload, useBeacon = false) {
   }).catch(() => {});
 }
 
-export function startTelemetry(appMetrics = {}) {
+export function startTelemetry(appMetrics = {}, onLiveStatus = null) {
   const sid = getSid();
   let resizeCount = 0;
   let loafCount = 0;
@@ -486,10 +486,21 @@ export function startTelemetry(appMetrics = {}) {
     }
   };
 
+  const pollLiveStatus = () => {
+    if (typeof onLiveStatus !== 'function') return;
+    fetch('/?log=status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.rooms) onLiveStatus(d.rooms);
+      })
+      .catch(() => {});
+  };
+
   // 36s cadence guarantees 2nd idle tick crosses >=70s (72s) while staying comfortably inside 90s ACTIVE_TTL_MS
   const hbTimer = setInterval(() => {
     if (document.visibilityState === 'visible') {
       flushVitalsOrKeepalive(false);
+      pollLiveStatus();
     }
   }, 36000);
 

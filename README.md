@@ -20,7 +20,7 @@
 
 ## Connect Any AI Agent (Read-Only · Zero Auth · Open CORS)
 
-Any external AI agent, IDE, or research script can inspect every live layer (Lean 4 corpus & Trust Surface, 54 `nanoda_lib` proofs, Track 3 `E4` raw-data Bell verification lab, verified Silicon RTL, verified RISC-V OS, Track 5A/5B symplectic & neural control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry) directly with zero authentication:
+Any external AI agent, IDE, or research script can inspect every live layer (Lean 4 corpus & Trust Surface, 56 `nanoda_lib` proofs, Track 3 `E4` raw-data Bell verification lab, verified Silicon RTL, verified RISC-V OS, Track 5A/5B symplectic & neural control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry) directly with zero authentication:
 
 ```json
 {
@@ -36,7 +36,7 @@ Any external AI agent, IDE, or research script can inspect every live layer (Lea
 - **Live Content Negotiation on `GET /`:**
   - `curl -H "Accept: text/markdown" https://physproof.thisness.us/` (or `/?format=md`) — Live multi-layer Markdown briefing with `X-Markdown-Tokens` and `Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full`
   - `curl -H "Accept: application/json" https://physproof.thisness.us/` (or `/?format=json`) — Real-time structured JSON overview
-- **Complete Single-GET Dossier:** [`GET /llms-full.txt`](https://physproof.thisness.us/llms-full.txt) (edge-rendered complete Markdown dump across all `PP-XXXX` tags, 54 proofs, Silicon, OS, Control, Track 3 `E4` Lab, Chronicle & Telemetry) · concise index at [`/llms.txt`](https://physproof.thisness.us/llms.txt)
+- **Complete Single-GET Dossier:** [`GET /llms-full.txt`](https://physproof.thisness.us/llms-full.txt) (edge-rendered complete Markdown dump across all `PP-XXXX` tags, 56 proofs, Silicon, OS, Control, Track 3 `E4` Lab, Chronicle & Telemetry) · concise index at [`/llms.txt`](https://physproof.thisness.us/llms.txt)
 - **Live Server-Sent Events (SSE) & Unified Search:**
   - `GET https://physproof.thisness.us/?log=live&room=main&format=sse` (rooms: `main`, `lean-os`, `soc`, `control`; supports `Last-Event-ID`, `after_seq`, `limit`, `follow=0|1`)
   - `GET https://physproof.thisness.us/.well-known/search?q=Landauer` (Markdown by default, `Accept: application/json` for JSON)
@@ -96,7 +96,7 @@ Every compute-intensive path runs in hand-tuned `wasm32-unknown-unknown` Rust bi
 | [`physproof-system/silicon`](https://github.com/mischa-thisness/physproof-system) (synced) | `public/soc.wasm` | Lazy (`#soc`) | `#![no_std]` zero-`.bss` cycle-accurate 4-phase RTL digital twin (`fetch→decode→exec→wb`, Stage-3 Sv39 + `custom-0` parity) driving the 9-track 240Hz Logic Analyzer, Vault CE firewall attack simulation, and exact Landauer erasure counters |
 | [`crates/physproof-control/`](crates/physproof-control/) | `public/control.wasm` | Lazy (`#control`) | `#![no_std]` offline-first 240Hz lockstep `f64` symplectic mechanics & Track 5B Q4.11 Neural ZOH Duffing control integrator driving the phase-space & Lyapunov oscilloscope lab |
 | [`crates/physproof-tips/`](crates/physproof-tips/) | `public/tips.wasm` | Lazy post-paint (`WebAssembly.compileStreaming`) | `#![no_std]` zero-pointer packed `.rodata` educational catalog (`752` static two-part technical + italic plain-English intuition entries + 32 RV64 ABI + dynamic E×B & PMP rules), SIMD128 `u8x16_eq` lookup, and integer viewport `layout_box_at()` powering native `popover="manual"` OLED tooltips |
-| [`crates/physproof-kernel/`](crates/physproof-kernel/) | `public/kernel.wasm` | Lazy Web Worker (`VERIFY KERNEL`) | Unmodified upstream Rust **`nanoda_lib v0.4.33`** independent Lean 4 dependent typechecker (`8 MiB` Wasm stack) verifying **54** `lean4export v3.1.0` NDJSON closures client-side in `<250 ms` |
+| [`crates/physproof-kernel/`](crates/physproof-kernel/) | `public/kernel.wasm` | Lazy Web Worker (`VERIFY KERNEL`) | Unmodified upstream Rust **`nanoda_lib v0.4.33`** independent Lean 4 dependent typechecker (`8 MiB` Wasm stack) verifying **56** `lean4export v3.1.0` NDJSON closures client-side in `<250 ms` |
 
 ---
 
@@ -115,7 +115,8 @@ Everything lives on a **single URL** (`https://physproof.thisness.us/`) with ins
 | **`LAB`** | `7` / `E` · `#lab` | Zero-DO, lazy-loaded **4-Tab Experimental Verification Multi-Lab Suite** (`/lab.json` + `lab.js` + `ui.wasm`): (1) **Hensen 2015 `E4` Bell Test** dual inference (`p ≤ 0.039175` biased Elkouss–Wehner + `W_245 ≥ 5.2367, p ≤ 0.1910` setting-conditional `DyadicLBInt` Ville), 1-click `nanoda_lib` Wasm verify, 3-state Causal Firewall watermarked sandbox, and 100% in-RAM client-side 4TU `data.zip` SHA-256 + `DecompressionStream` verifier (`0 B` uploaded, zero bundled raw data); (2) **Landauer Calorimeter (`PP-0027`)**; (3) **ITS MAC61 Crypto (`PP-0028`)**; and (4) **Shadow & Spectral Gap (`PP-0032`)**. |
 | **`LIVE`** | `8` / `L` · `#live` | Multi-select forever append-only WebSocket drawer (`1\|2\|3` parallel columns across `PHYSPROOF LEAN`, `LEAN OS // RV64GC`, and `SILICON // SOC` via `LiveTraceRoom` DO + immutable R2 CRC32 chunks, lazy `live_ui.js`) with color-matched filter chips, 24h+date timestamps, CSS 3-line clamp + `EXPAND` (zero text truncation), semantic intelligence badges, SSE (`?log=live&room=main&format=sse`), and untruncated streaming NDJSON. |
 | **`TELEMETRY`** | `9` / `T` · `#telemetry` | Forever append-only observatory (`TelemetryHub` DO + R2 archive + Workers Analytics Engine SQL, lazy `telemetry_ui.js`) featuring a **full-width Google Colab Build Rig hero** (side-by-side multi-machine comparison & clickable Lean Viewer file targets), 10 clickable KPIs, **Live Sessions + Deep Session Inspector** (with inline cohort breakouts), **AI Agent & Bot Detection Radar** (`HUMAN \| AGENTS \| BOTS \| ALL`, `TOP MCP TOOLS`), **Wasm Engine & 9-Core Diagnostics**, and **Cloudflare Edge & Viewport Telemetry** (`edge.wasm` exact `p50`/`p95` quantiles). |
-| **`VERIFY KERNEL`** | `V` · `#verify` | Searchable, sortable, collapsible right-docked drawer fetching **54** real `lean4export v3.1.0` proof closures across `PHYSPROOF` (incl. Track 3 `E4`, Track 5A/5B α-CROWN & SDP-CROWN, `piso-audit`), `PhysProofISA`, `PhysProofOS`, `PhysProofSoC`, and `PhysProofSystem` with 1-click `VERIFY` and batch `VERIFY ALL` running `nanoda_lib` inside a dedicated Web Worker. |
+| **`ENGINE`** | `N` · `#engine` | Strictly lazy (`+0 B` cold boot, `10.3 KiB gz` `engine_ui.js`) split `PPLE v1` Autonomous Synthesis & Wave 2 Observatory parsing `/engine.bin` + lazy `/engine-nodes-<epoch>.bin` shards (`edge.wasm::validate_pple` + Ed25519 attestation) with hard epistemic UI separation between green **`KERNEL VERIFIED · nanoda_lib 0.4.33`** Class A proofs and amber **`CLASS C EMPIRICAL · UNVERIFIED BY KERNEL`** receipts (`CNL-20261208-2E61`). |
+| **`VERIFY KERNEL`** | `V` · `#verify` | Searchable, sortable, collapsible right-docked drawer fetching **56** real `lean4export v3.1.0` proof closures across `PHYSPROOF` (incl. Track 3 `E4`, Track 5A/5B α-CROWN & SDP-CROWN, Wave 2 Class A `TheoryCerts` `Mvw2Pilot` + `UvZPrimeLeptoquark`, `piso-audit`), `PhysProofISA`, `PhysProofOS`, `PhysProofSoC`, and `PhysProofSystem` with 1-click `VERIFY` and batch `VERIFY ALL` running `nanoda_lib` inside a dedicated Web Worker. |
 
 ---
 

@@ -43,16 +43,20 @@
             <button id="tab-lab" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Experimental Verification Labs (Hensen 2015 E4 Raw-Data, Landauer Calorimeter, ITS Crypto, Spectral) (7 / E)"><span>LAB</span></button>
           </div>
           <div class="nav-grp" aria-label="Observatory">
-            <button id="live-toggle" class="btn btn-live mode-btn" data-ctrl="tab" type="button" aria-pressed="false" title="Live Verification Feed Drawer: Physics, OS &amp; Silicon (8 / L)">
-              <span id="live-label">LIVE</span>
-            </button>
             <button id="tab-telemetry" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Colab Build Rig, Wasm Engine, Edge &amp; Browser Telemetry (9 / T)">
               <span>TELEMETRY</span>
+            </button>
+            <button id="tab-engine" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Autonomous Engine Observatory: Split PPLE v1, MAP-Elites &amp; Epistemic Trust Tiers (N)">
+              <span>ENGINE</span>
             </button>
           </div>
         </nav>
         <button id="agents-toggle" class="btn btn-agents hide-md" data-ctrl="ghost" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">
           <span>MCP</span>
+        </button>
+        <button id="live-toggle" class="btn btn-live" data-ctrl="cta-live" type="button" aria-pressed="false" title="Live Verification Feed Drawer: Physics, OS &amp; Silicon (8 / L)">
+          <span id="live-dot" class="dot" aria-hidden="true"></span>
+          <span id="live-label">LIVE</span>
         </button>
         <button id="verify-toggle" class="btn btn-verify" data-ctrl="cta" type="button" aria-pressed="false" title="Verify Exported Physics, E4 Raw-Data, Symplectic, OS &amp; Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)">
           <span>VERIFY KERNEL</span>
@@ -671,36 +675,55 @@
           <span id="tel-bot-badge" class="pill pill-muted">0 agent · 0 bot filtered</span>
         </div>
         <div class="tel-cohort-right">
-          <span class="tel-cohort-note hide-md">KPIs &amp; table reflect cohort · Click any KPI to filter/sort</span>
+          <span class="tel-cohort-note hide-md">Cohort histograms (ui.wasm) · Click KPI to filter/sort</span>
+          <button id="tel-charts-toggle" class="btn btn-xs" data-ctrl="chip" type="button" aria-expanded="false" aria-controls="tel-chart-deck" title="Expand full-resolution labeled histograms &amp; distributions for all header stats">HISTOGRAMS ▾</button>
           <button id="tel-open-agents" class="btn btn-xs btn-agents show-md-only" type="button" title="Open Read-Only Remote MCP &amp; Agent Discovery Hub (A)">MCP / AGENTS HUB ↗</button>
           <button class="btn btn-xs" data-docs-panel="telemetry" type="button" aria-expanded="false" title="Open Observatory OLED Council specs, bare-metal Wasm benchmark dossier &amp; production audits">DOCS ▾</button>
         </div>
       </div>
       <div class="hud tel-hud">
-        <button class="hud-cell hud-btn" id="hud-tel-active" type="button" title="Filter Live Sessions to active-now connections"><span class="k">ACTIVE NOW</span><span class="v c-live" id="t-active">—</span></button>
-        <button class="hud-cell hud-btn" id="hud-tel-sessions" type="button" title="Show all sessions in current cohort and jump to Live Sessions"><span class="k">SESSIONS</span><span class="v" id="t-sessions">—</span></button>
-        <button class="hud-cell hud-btn" id="hud-tel-agents" type="button" title="Filter Telemetry to identified AI agents &amp; MCP clients">
-          <span class="hud-main">
-            <span class="k">AI AGENTS</span>
-            <span class="v c-live" id="t-agents">—</span>
-            <span class="s" id="t-agents-sub">0 bots</span>
-          </span>
+        <button class="hud-cell hud-btn" id="hud-tel-active" type="button" title="Filter Live Sessions to active-now connections">
+          <span class="hud-main"><span class="k">ACTIVE NOW</span><span class="v c-live" id="t-active">—</span></span>
+          <span class="hud-viz tel-viz" id="tel-viz-active" aria-hidden="true"></span>
         </button>
-        <button class="hud-cell hud-btn" id="hud-tel-events" type="button" title="Focus Forever Telemetry Log event stream"><span class="k">EVENTS</span><span class="v" id="t-events">—</span></button>
-        <button class="hud-cell hud-btn" id="hud-tel-ttfb" type="button" title="Sort Live Sessions by fastest TTFB"><span class="k">MED TTFB</span><span class="v c-pure" id="t-ttfb">—</span></button>
-        <button class="hud-cell hud-btn" id="hud-tel-boot" type="button" title="Sort Live Sessions by fastest cold boot"><span class="k">MED BOOT</span><span class="v c-pure" id="t-boot">—</span></button>
-        <button class="hud-cell hud-btn" id="hud-tel-h3" type="button" title="Filter Live Sessions to HTTP/3 QUIC connections"><span class="k">HTTP/3</span><span class="v" id="t-h3">—</span></button>
-        <button class="hud-cell hud-btn" id="hud-tel-webgpu" type="button" title="Filter Live Sessions to WebGPU-capable browsers"><span class="k">WEBGPU</span><span class="v" id="t-webgpu">—</span></button>
-        <button class="hud-cell hud-btn" id="hud-tel-hz" type="button" title="Filter Live Sessions to 120Hz+ high-refresh displays"><span class="k">120HZ+</span><span class="v c-live" id="t-hz">—</span></button>
+        <button class="hud-cell hud-btn" id="hud-tel-sessions" type="button" title="Show all sessions in current cohort and jump to Live Sessions">
+          <span class="hud-main"><span class="k">SESSIONS</span><span class="v" id="t-sessions">—</span></span>
+          <span class="hud-viz tel-viz" id="tel-viz-sessions" aria-hidden="true"></span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-tel-agents" type="button" title="Filter Telemetry to identified AI agents &amp; MCP clients">
+          <span class="hud-main"><span class="k">AI AGENTS</span><span class="hud-val-line"><span class="v c-live" id="t-agents">—</span><span class="s" id="t-agents-sub">0 bots</span></span></span>
+          <span class="hud-viz tel-viz" id="tel-viz-agents" aria-hidden="true"></span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-tel-events" type="button" title="Focus Forever Telemetry Log event stream">
+          <span class="hud-main"><span class="k">EVENTS</span><span class="v" id="t-events">—</span></span>
+          <span class="hud-viz tel-viz" id="tel-viz-events" aria-hidden="true"></span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-tel-ttfb" type="button" title="Sort Live Sessions by fastest TTFB">
+          <span class="hud-main"><span class="k">MED TTFB</span><span class="v c-pure" id="t-ttfb">—</span></span>
+          <span class="hud-viz tel-viz" id="tel-viz-ttfb" aria-hidden="true"></span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-tel-boot" type="button" title="Sort Live Sessions by fastest cold boot">
+          <span class="hud-main"><span class="k">MED BOOT</span><span class="v c-pure" id="t-boot">—</span></span>
+          <span class="hud-viz tel-viz" id="tel-viz-boot" aria-hidden="true"></span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-tel-h3" type="button" title="Filter Live Sessions to HTTP/3 QUIC connections">
+          <span class="hud-main"><span class="k">HTTP/3</span><span class="v" id="t-h3">—</span></span>
+          <span class="hud-viz tel-viz" id="tel-viz-h3" aria-hidden="true"></span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-tel-webgpu" type="button" title="Filter Live Sessions to WebGPU-capable browsers">
+          <span class="hud-main"><span class="k">WEBGPU</span><span class="v" id="t-webgpu">—</span></span>
+          <span class="hud-viz tel-viz" id="tel-viz-webgpu" aria-hidden="true"></span>
+        </button>
+        <button class="hud-cell hud-btn" id="hud-tel-hz" type="button" title="Filter Live Sessions to 120Hz+ high-refresh displays">
+          <span class="hud-main"><span class="k">120HZ+</span><span class="v c-live" id="t-hz">—</span></span>
+          <span class="hud-viz tel-viz" id="tel-viz-hz" aria-hidden="true"></span>
+        </button>
         <button class="hud-cell hud-btn hud-engine" id="hud-cell-engine" type="button" title="Inspect bare-metal Wasm 9-core runtime diagnostics &amp; cold boot metrics">
-          <span class="hud-main">
-            <span class="k">WASM ENGINE</span>
-            <span class="v" id="stat-perf">—</span>
-            <span class="s" id="stat-engine-sub">PPL3 SIMD128</span>
-          </span>
-          <span class="hud-viz" id="hud-viz-engine" aria-hidden="true"></span>
+          <span class="hud-main"><span class="k">WASM ENGINE</span><span class="hud-val-line"><span class="v" id="stat-perf">—</span><span class="s" id="stat-engine-sub">PPL3 SIMD128</span></span></span>
+          <span class="hud-viz tel-viz" id="hud-viz-engine" aria-hidden="true"></span>
         </button>
       </div>
+      <div id="tel-chart-deck" class="tel-chart-deck" hidden aria-label="Telemetry Header Stats Histograms and Distributions"></div>
 
       <!-- Full-Width Hero Google Colab Build Rig & Lean 4 Compile Telemetry -->
       <section id="tel-colab-hero" class="tel-colab-hero" aria-label="Google Colab Build Rig and Lean 4 Compile Telemetry">
@@ -1221,6 +1244,7 @@ LIMIT 50</pre>
     </section>
 
     <section id="lab-view" class="lab-view" hidden aria-label="Experimental Verification Laboratories"></section>
+    <section id="engine-view" class="lab-view engine-view" hidden aria-label="Autonomous Engine Observatory"></section>
   </main>
 
   <footer class="ftr" role="contentinfo">
@@ -1381,6 +1405,7 @@ LIMIT 50</pre>
         <div class="sp-row"><kbd>7</kbd> / <kbd>E</kbd><span>Systems · Track 3 E4 Raw-Data Lab</span></div>
         <div class="sp-row"><kbd>8</kbd> / <kbd>L</kbd><span>Observatory · Parallel Live Feeds</span></div>
         <div class="sp-row"><kbd>9</kbd> / <kbd>T</kbd><span>Observatory · Edge &amp; Colab Telemetry</span></div>
+        <div class="sp-row"><kbd>N</kbd><span>Observatory · Autonomous Engine (PPLE v1)</span></div>
         <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier</span></div>
         <div class="sp-row"><kbd>A</kbd> / <kbd>0</kbd><span>Remote MCP Hub / 8-Layer Stack</span></div>
       </div>

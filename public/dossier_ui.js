@@ -940,9 +940,248 @@ export function createDossierUi(ctx) {
     renderBody(ctx.getDossiersByModPath().get(m.path) || null, loadedShard);
   }
 
+  function renderExternalModuleDossier(info, targetEl = null) {
+    const mdBodyEl = targetEl || ctx.mdBodyEl;
+    if (!mdBodyEl || !info) return;
+    const modPath = String(info.modPath || info.relPath || 'Lean Module');
+    const relPath = String(info.relPath || '');
+    const repo = info.repo || 'system';
+    const meta = ctx.getMeta?.();
+    const proofMap = ctx.getProofMap?.() || new Map();
+    const analysis = info.analysis || null;
+    const lint = analysis?.lint || null;
+
+    const isIsa = /^isa\//i.test(relPath) || modPath.startsWith('PhysProofISA.');
+    const isSoc = /^silicon\//i.test(relPath) || modPath.startsWith('PhysProofSoC.');
+    const isInt = /^integration\//i.test(relPath) || modPath.startsWith('PhysProofSystem.');
+    const isOs = /^os(?:-aeneas)?\//i.test(relPath) || modPath.startsWith('PhysProofOS.');
+    const repoSlug = repo === 'system' ? 'physproof-system' : repo === 'live' ? 'physproof-live' : 'PhysProof';
+    const layerShort = isSoc ? 'L2 SILICON' : isInt ? 'L2↔L4 INT' : isIsa ? 'L3 RV64GC ISA' : isOs ? 'L4 LEAN OS' : 'L6 THEORY';
+    const layerDesc = isSoc
+      ? 'PhysProof-SoC verified RTL & hardware refinement module (zero-Mathlib Lean 4)'
+      : isInt
+        ? 'PhysProof-System silicon-to-firmware lowering & integration proof (zero-Mathlib Lean 4)'
+        : isIsa
+          ? 'PhysProof-System RV64GC ISA formal specification & constant-time proof (zero-Mathlib Lean 4)'
+          : isOs
+            ? 'PhysProof-System verified firmware & Stage-3 Sv39 microkernel module (zero-Mathlib Lean 4)'
+            : 'Lean 4 formalization module';
+
+    const frag = document.createDocumentFragment();
+    const pEl = document.createElement('div');
+    pEl.className = 'md-path';
+    pEl.textContent = modPath.replace(/\./g, '.\u200b');
+
+    let docSummary = layerDesc;
+    const modDoc = analysis?.docBlocks?.find((b) => b.isMod) || analysis?.docBlocks?.[0];
+    if (modDoc?.text) {
+      const firstLine = modDoc.text
+        .split('\n')
+        .map((s) => s.replace(/^#+\s*/, '').trim())
+        .find((s) => s.length > 0);
+      if (firstLine) docSummary = firstLine.slice(0, 180) + (firstLine.length > 180 ? '…' : '');
+    }
+    const dEl = document.createElement('div');
+    dEl.className = 'md-desc';
+    dEl.textContent = docSummary;
+    frag.append(pEl, dEl);
+
+    const matchingProofs = [];
+    for (const [k, pr] of proofMap.entries()) {
+      if (k === modPath || pr?.module === modPath) matchingProofs.push(pr);
+    }
+
+    const badges = document.createElement('div');
+    badges.className = 'md-badges';
+    const addBadge = (txt, cls = '') => {
+      const b = document.createElement('span');
+      b.className = `badge ${cls}`.trim();
+      b.textContent = txt;
+      badges.appendChild(b);
+    };
+    addBadge(`${repoSlug.toUpperCase()} · ${layerShort}`, 'c-live');
+    if (lint) {
+      if (lint.sorrys.length > 0) addBadge(`SORRY:${lint.sorrys.length}`, 'c-sorry');
+      else if (lint.axioms.length > 0) addBadge(`AXIOM:${lint.axioms.length}`, 'c-ax');
+      else addBadge('✓ 0 SORRY · 0 CUSTOM AXIOM', 'c-pure');
+      if (lint.guards.length > 0) addBadge(`assert_pure_kernel ×${lint.guards.length}`, 'c-pure');
+      if (lint.nativeDecide.length > 0) addBadge(`! native_decide ×${lint.nativeDecide.length}`, 'c-ax');
+      if (lint.escapes.length > 0) addBadge(`! ESCAPE ×${lint.escapes.length}`, 'c-ax');
+    } else {
+      addBadge('SCANNING SOURCE…');
+    }
+    if (matchingProofs.length > 0) addBadge('NANODA_LIB WASM VERIFIABLE', 'c-pure');
+    frag.appendChild(badges);
+
+    const kpis = document.createElement('div');
+    kpis.className = 'md-kpis';
+    const cells = [
+      ['REPO', repoSlug],
+      ['LAYER', layerShort],
+      ['LOC', analysis ? analysis.lines.length.toLocaleString() : '…'],
+      ['THMS / DECLS', lint ? `${lint.theorems}/${lint.decls}` : '…'],
+      ['SORRY / AXIOM', lint ? `${lint.sorrys.length} / ${lint.axioms.length}` : '…'],
+      ['GUARDS / !ND', lint ? `${lint.guards.length} / ${lint.nativeDecide.length}` : '…'],
+    ];
+    for (const [k, v] of cells) {
+      const c = document.createElement('div');
+      c.className = 'md-kpi';
+      const ek = document.createElement('span');
+      ek.className = 'k';
+      ek.textContent = k;
+      const ev = document.createElement('span');
+      ev.className = 'v';
+      ev.textContent = v;
+      c.append(ek, ev);
+      kpis.appendChild(c);
+    }
+    frag.appendChild(kpis);
+
+    // Assumption & Trust Contract Card
+    const tsRepo = repo === 'system' ? meta?.trust_surface?.system : meta?.trust_surface?.physproof;
+    const contractCard = document.createElement('section');
+    contractCard.className = 'md-contract';
+    contractCard.setAttribute('aria-label', 'Compile-Time Assumption and Trust Contract');
+    const cHdr = document.createElement('div');
+    cHdr.className = 'md-sec-hdr';
+    const cTitle = document.createElement('span');
+    cTitle.textContent = 'ASSUMPTION & TRUST CONTRACT';
+    const cTrustLink = document.createElement('a');
+    cTrustLink.className = 'st-link';
+    cTrustLink.href = tsRepo?.trust_url || `https://github.com/mischa-thisness/${repoSlug}/blob/main/TRUST.md`;
+    cTrustLink.target = '_blank';
+    cTrustLink.rel = 'noopener';
+    cTrustLink.textContent = 'TRUST.md ↗';
+    cHdr.append(cTitle, cTrustLink);
+    contractCard.appendChild(cHdr);
+
+    const addContractRow = (label, value, cls = '') => {
+      const row = document.createElement('div');
+      row.className = 'md-contract-row';
+      const kEl = document.createElement('span');
+      kEl.className = 'md-ck';
+      kEl.textContent = label;
+      const vEl = document.createElement('span');
+      vEl.className = `md-cv ${cls}`.trim();
+      vEl.textContent = value;
+      row.append(kEl, vEl);
+      contractCard.appendChild(row);
+    };
+    addContractRow('FILE', relPath || modPath);
+    addContractRow(
+      'AXIOMS',
+      !lint
+        ? 'Scanning source declarations…'
+        : lint.sorrys.length || lint.axioms.length
+          ? `${lint.sorrys.length} sorry · ${lint.axioms.length} custom axiom`
+          : repo === 'system'
+            ? 'Zero-Mathlib Lean 4 core · standard kernel only'
+            : 'Standard kernel only (propext, Classical.choice, Quot.sound)',
+      !lint ? '' : (lint.sorrys.length ? 'c-sorry' : lint.axioms.length ? 'c-ax' : 'c-pure')
+    );
+    const forbTot = tsRepo ? (tsRepo.forbidden_total ?? 0) : 0;
+    addContractRow(
+      'ESCAPES',
+      !lint
+        ? `${forbTot} repo forbidden hooks · scanning file…`
+        : lint.escapes.length || lint.nativeDecide.length
+          ? `${lint.escapes.length} escape · ${lint.nativeDecide.length} native_decide`
+          : `${forbTot} impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 native_decide`,
+      !lint ? '' : (lint.escapes.length || lint.nativeDecide.length ? 'c-ax' : 'c-pure')
+    );
+    addContractRow(
+      'PLANE',
+      matchingProofs.length > 0
+        ? `Plane W (Browser Wasm) · nanoda_lib independent closure (${matchingProofs[0].key})`
+        : repo === 'system'
+          ? `Plane C (physproof-system CI · ${layerShort})`
+          : 'Plane C (Lean 4.36 CI kernel)',
+      matchingProofs.length > 0 ? 'c-pure' : 'c-live'
+    );
+    frag.appendChild(contractCard);
+
+    // Quick actions (nanoda_lib Wasm verify + layer cockpit jump)
+    const acts = document.createElement('div');
+    acts.className = 'md-actions';
+    for (const pr of matchingProofs.slice(0, 2)) {
+      const vb = document.createElement('button');
+      vb.type = 'button';
+      vb.className = 'btn btn-verify';
+      vb.textContent = `VERIFY KERNEL (${pr.key})`;
+      vb.addEventListener('click', () => ctx.ensureKernelDrawer(true, pr));
+      acts.appendChild(vb);
+    }
+    if (isSoc || isInt) {
+      const sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'btn';
+      sb.textContent = 'OPEN #SOC (SILICON) ↗';
+      sb.addEventListener('click', () => ctx.openSiliconView(null, 'block'));
+      acts.appendChild(sb);
+    }
+    if (isOs || isIsa || isInt) {
+      const ob = document.createElement('button');
+      ob.type = 'button';
+      ob.className = 'btn';
+      ob.textContent = 'OPEN #OS (LEAN OS) ↗';
+      ob.addEventListener('click', () => ctx.switchView('riscv'));
+      acts.appendChild(ob);
+    }
+    if (acts.childNodes.length) frag.appendChild(acts);
+
+    // Interactive theorem / declaration jump list (scrolls the paired Source Viewer)
+    const decls = analysis?.outline || [];
+    if (decls.length > 0) {
+      const sec = document.createElement('div');
+      sec.className = 'md-sec';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      hdr.textContent = `DECLARATIONS (${decls.length} · CLICK TO JUMP IN SOURCE)`;
+      const list = document.createElement('div');
+      list.className = 'md-culp-list';
+      for (const d of decls.slice(0, 24)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'md-culp-btn';
+        btn.textContent = `L${d.line} · ${d.kind} ${d.name}`;
+        btn.title = `Jump to ${d.kind} ${d.name} at line ${d.line}`;
+        btn.addEventListener('click', () => {
+          ctx.openLeanViewer?.(modPath, { repo, relPath, line: d.line });
+        });
+        list.appendChild(btn);
+      }
+      sec.append(hdr, list);
+      frag.appendChild(sec);
+    }
+
+    // Recent live traces on this module if present
+    const tr = ctx.liveTracesByMod?.get(modPath);
+    if (tr?.length) {
+      const sec = document.createElement('div');
+      sec.className = 'md-sec';
+      const hdr = document.createElement('div');
+      hdr.className = 'md-sec-hdr';
+      hdr.textContent = `RECENT LIVE TRACES (${tr.length})`;
+      sec.appendChild(hdr);
+      for (const ev of tr.slice(-4).reverse()) {
+        const r = document.createElement('div');
+        r.className = `g-trace-mini kind-${ev.kind || 'status'}`;
+        if (ev.seq > 0) ctx.applyFreshGlow(r, ctx.mainTraceFreshAt, ev.seq, 'ev-fresh');
+        const st = document.createElement('strong');
+        st.textContent = `${(ev.kind || 'status').toUpperCase()} #${ev.seq || 0} `;
+        r.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
+        sec.appendChild(r);
+      }
+      frag.appendChild(sec);
+    }
+
+    mdBodyEl.replaceChildren(frag);
+  }
+
   return {
     areaToDossierSlug,
     ensureDossierShardLoaded,
     renderModuleDossier,
+    renderExternalModuleDossier,
   };
 }

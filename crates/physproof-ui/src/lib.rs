@@ -547,3 +547,120 @@ pub unsafe extern "C" fn lab_parse_zip(zip_len: u32, suf_len: u32) -> u32 {
         4
     }
 }
+
+// ============================================================================
+// 4. Bare-Metal Telemetry Histogram & Distribution Engine (#telemetry KPIs)
+// ============================================================================
+
+/// Zero-alloc equal-width histogram over `f64` values in `bulk_ptr()[0..count*8]`.
+/// Writes `u32[bins]` (bins <= 32) at `out_ptr() + 0` and `f64[4]` `[lo, hi, valid, max_bin]` at `out_ptr() + 128`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_histogram(
+    count: u32,
+    bins: u32,
+    min_val: f64,
+    max_val: f64,
+    positive_only: u32,
+) -> u32 {
+    let base = heap_base();
+    unsafe {
+        if !ensure_bytes(base + OFF_BULK) { return 0; }
+        let out = (base + OFF_OUT) as *mut u32;
+        let meta = (base + OFF_OUT + 128) as *mut f64;
+        core::ptr::write_bytes(out, 0, 32);
+        core::ptr::write_bytes(meta, 0, 4);
+        let b = (bins as usize).clamp(1, 32);
+        let n = count as usize;
+        if n == 0 { return 0; }
+        let inp = (base + OFF_BULK) as *const f64;
+        let mut lo = min_val;
+        let mut hi = max_val;
+        let pos_only = positive_only != 0;
+        if hi <= lo {
+            lo = f64::INFINITY;
+            hi = f64::NEG_INFINITY;
+            let mut i = 0usize;
+            while i < n {
+                let v = *inp.add(i);
+                if v.is_finite() && (!pos_only || v > 0.0) {
+                    if v < lo { lo = v; }
+                    if v > hi { hi = v; }
+                }
+                i += 1;
+            }
+            if !lo.is_finite() || !hi.is_finite() { return 0; }
+            if hi <= lo { hi = lo + 1.0; }
+        }
+        let inv_span = (b as f64) / (hi - lo);
+        let mut valid = 0u32;
+        let mut max_bin = 0u32;
+        let mut i = 0usize;
+        while i < n {
+            let v = *inp.add(i);
+            if v.is_finite() && (!pos_only || v > 0.0) {
+                let idx = if v <= lo {
+                    0usize
+                } else if v >= hi {
+                    b - 1
+                } else {
+                    (((v - lo) * inv_span) as usize).min(b - 1)
+                };
+                let next = *out.add(idx) + 1;
+                *out.add(idx) = next;
+                if next > max_bin { max_bin = next; }
+                valid += 1;
+            }
+            i += 1;
+        }
+        *meta.add(0) = lo;
+        *meta.add(1) = hi;
+        *meta.add(2) = valid as f64;
+        *meta.add(3) = max_bin as f64;
+        valid
+    }
+}
+
+/// Zero-alloc custom-edge histogram over `f64` values at `bulk_ptr()[0..count*8]` with ascending
+/// upper edges at `bulk_ptr()[count*8..(count+edge_count)*8]`. Writes `u32[edge_count+1]` at `out_ptr()`
+/// and `f64[4]` `[first_edge, last_edge, valid, max_bin]` at `out_ptr() + 128`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_edge_histogram(
+    count: u32,
+    edge_count: u32,
+    positive_only: u32,
+) -> u32 {
+    let base = heap_base();
+    unsafe {
+        if !ensure_bytes(base + OFF_BULK) { return 0; }
+        let out = (base + OFF_OUT) as *mut u32;
+        let meta = (base + OFF_OUT + 128) as *mut f64;
+        core::ptr::write_bytes(out, 0, 32);
+        core::ptr::write_bytes(meta, 0, 4);
+        let n = count as usize;
+        let ec = (edge_count as usize).min(31);
+        if n == 0 || ec == 0 { return 0; }
+        let inp = (base + OFF_BULK) as *const f64;
+        let edges = inp.add(n);
+        let pos_only = positive_only != 0;
+        let mut valid = 0u32;
+        let mut max_bin = 0u32;
+        let mut i = 0usize;
+        while i < n {
+            let v = *inp.add(i);
+            if v.is_finite() && (if pos_only { v > 0.0 } else { v >= 0.0 }) {
+                let mut b = 0usize;
+                while b < ec && v >= *edges.add(b) { b += 1; }
+                let next = *out.add(b) + 1;
+                *out.add(b) = next;
+                if next > max_bin { max_bin = next; }
+                valid += 1;
+            }
+            i += 1;
+        }
+        *meta.add(0) = *edges.add(0);
+        *meta.add(1) = *edges.add(ec - 1);
+        *meta.add(2) = valid as f64;
+        *meta.add(3) = max_bin as f64;
+        valid
+    }
+}

@@ -53,9 +53,9 @@
         "live_axioms": 79,
         "vendored_axioms": 0,
         "native_decide": 24,
-        "unused_physics_hyp": 19,
+        "unused_physics_hyp": 28,
         "val_404_dois": 0,
-        "wasm_proofs": 54
+        "wasm_proofs": 56
       },
       "deltas": {
         "dual_b3_e3": 1,
@@ -67,9 +67,9 @@
         "live_axioms": 0,
         "vendored_axioms": 0,
         "native_decide": 0,
-        "unused_physics_hyp": -2,
+        "unused_physics_hyp": 7,
         "val_404_dois": -1,
-        "wasm_proofs": 24
+        "wasm_proofs": 26
       },
       "touched_modules": {
         "added": [

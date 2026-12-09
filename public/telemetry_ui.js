@@ -1,9 +1,51 @@
 // PhysProof Live — Lazy Forever Cloudflare & Browser Telemetry Observatory
 // Loaded strictly on demand via import(assetUrl('/telemetry_ui.js')) when #telemetry or #agents-pop opens.
 
+import { loadUiWasm, uiHistogramEdges, uiHistogramLinear } from './ui_wasm.js';
+
 const TEL_KIND_NUM = { boot: 0, resize: 1, gpu: 2, vitals: 3, heartbeat: 4, leave: 5, agent_req: 6 };
 const TEL_ROW_H = 24;
 const TEL_POOL_SIZE = 64;
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const TTFB_EDGES = [25, 50, 75, 100, 150, 250, 400, 700, 1200];
+const TTFB_LABELS = ['<25ms', '25–50ms', '50–75ms', '75–100ms', '100–150ms', '150–250ms', '250–400ms', '400–700ms', '700–1.2s', '1.2s+'];
+const BOOT_EDGES = [10, 20, 30, 45, 70, 110, 180, 300, 600];
+const BOOT_LABELS = ['<10ms', '10–20ms', '20–30ms', '30–45ms', '45–70ms', '70–110ms', '110–180ms', '180–300ms', '300–600ms', '600ms+'];
+const HZ_EDGES = [65, 95, 125, 175];
+const HZ_LABELS = ['≤60Hz', '75–90Hz', '120Hz', '144–165Hz', '240Hz+'];
+const HZ_TICKS = ['≤60', '75+', '120', '144', '240+'];
+const RECENCY_EDGES = [90_000, 600_000, 3_600_000, 21_600_000, 86_400_000, 604_800_000];
+const RECENCY_LABELS = ['≤90s LIVE', '≤10m', '≤1h', '≤6h', '≤24h', '≤7d', '7d+'];
+
+function svgEl(tag, attrs = {}) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+  return n;
+}
+
+function edgePosX(val, edges, W) {
+  if (!Number.isFinite(val) || val <= 0 || !edges.length) return -1;
+  const bins = edges.length + 1;
+  const slot = W / bins;
+  if (val < edges[0]) return Math.max(1, (val / edges[0]) * slot);
+  for (let i = 1; i < edges.length; i++) {
+    if (val < edges[i]) {
+      const frac = (val - edges[i - 1]) / Math.max(1e-6, edges[i] - edges[i - 1]);
+      return (i + frac) * slot;
+    }
+  }
+  const tail = edges[edges.length - 1];
+  return Math.min(W - 1, (edges.length + Math.min(0.92, (val - tail) / Math.max(tail, 1))) * slot);
+}
+
+function ensureTelemetryVizCss(assetUrl) {
+  if (typeof document === 'undefined' || document.getElementById('tel-viz-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'tel-viz-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl ? assetUrl('/telemetry_viz.css') : '/telemetry_viz.css';
+  document.head.appendChild(link);
+}
 
 function getSessionActorClass(s) {
   if (!s) return 'human';
@@ -27,7 +69,10 @@ export function createTelemetryUi(ctx) {
     applyFreshGlow,
     stampFreshBatch,
     loadLogWasmFactory,
+    assetUrl,
   } = ctx;
+
+  ensureTelemetryVizCss(assetUrl);
 
   const sessionsBody = el('sessions-body');
   const breakdownsEl = el('breakdowns');
@@ -54,6 +99,8 @@ export function createTelemetryUi(ctx) {
   const hudTelH3Btn = el('hud-tel-h3');
   const hudTelWebgpuBtn = el('hud-tel-webgpu');
   const hudTelHzBtn = el('hud-tel-hz');
+  const telChartsToggleBtn = el('tel-charts-toggle');
+  const telChartDeckEl = el('tel-chart-deck');
   const telSessionFilterPillEl = el('tel-session-filter-pill');
   const telArchiveStatsEl = el('tel-archive-stats');
   const telWasmDiagEl = el('tel-wasm-diag');
@@ -77,6 +124,11 @@ export function createTelemetryUi(ctx) {
   let earliestTelSeqLoaded = 0;
   let telLogStore = null;
   let telLogLoading = false;
+  let uiWasmExp = null;
+  loadUiWasm().then((e) => {
+    uiWasmExp = e;
+    if (lastHeaderVizCtx) renderTelemetryHeaderCharts(lastHeaderVizCtx);
+  }).catch(() => {});
   let telFallbackEvents = [];
   const telFallbackSeqSet = new Set();
   let telMatchedIndices = [];
@@ -94,6 +146,8 @@ export function createTelemetryUi(ctx) {
   let sessionQuickFilter = 'all'; // 'all' | 'active' | 'h3' | 'webgpu' | 'hz'
   let sessionSortBy = 'recent'; // 'recent' | 'ttfb' | 'boot'
   let lastCohortAgg = null; // { total, maps } for inline Deep Session Inspector aggregate breakouts (#46)
+  let telChartsOpen = false;
+  let lastHeaderVizCtx = null;
   let archiveLoaded = false;
   let lastTelSnapshot = null;
   let agentsPopLoaded = false;
@@ -480,6 +534,7 @@ export function createTelemetryUi(ctx) {
       telFallbackEvents = [];
       telFallbackSeqSet.clear();
       renderTelEvents();
+      if (lastHeaderVizCtx) renderTelemetryHeaderCharts(lastHeaderVizCtx);
       ctx.onSparkWasmReady();
     } catch (_) {
       telLogLoading = false;
@@ -573,6 +628,684 @@ export function createTelemetryUi(ctx) {
     return run;
   }
 
+  function calcHistEdges(vals, edges, positiveOnly = true) {
+    if (uiWasmExp && typeof uiWasmExp.compute_edge_histogram === 'function') {
+      return uiHistogramEdges(uiWasmExp, vals, edges, positiveOnly);
+    }
+    const ec = edges.length;
+    const counts = new Uint32Array(ec + 1);
+    let valid = 0;
+    let maxBin = 0;
+    for (let i = 0; i < vals.length; i++) {
+      const v = vals[i];
+      if (!Number.isFinite(v) || (positiveOnly ? v <= 0 : v < 0)) continue;
+      let b = 0;
+      while (b < ec && v >= edges[b]) b++;
+      counts[b]++;
+      if (counts[b] > maxBin) maxBin = counts[b];
+      valid++;
+    }
+    return { counts, valid, maxBin };
+  }
+
+  function calcHistLinear(vals, bins = 12, minVal = 0, maxVal = 0, positiveOnly = false) {
+    if (uiWasmExp && typeof uiWasmExp.compute_histogram === 'function') {
+      return uiHistogramLinear(uiWasmExp, vals, bins, minVal, maxVal, positiveOnly);
+    }
+    const counts = new Uint32Array(bins);
+    let lo = minVal;
+    let hi = maxVal;
+    if (hi <= lo) {
+      lo = Infinity;
+      hi = -Infinity;
+      for (let i = 0; i < vals.length; i++) {
+        const v = vals[i];
+        if (!Number.isFinite(v) || (positiveOnly && v <= 0)) continue;
+        if (v < lo) lo = v;
+        if (v > hi) hi = v;
+      }
+      if (!Number.isFinite(lo) || !Number.isFinite(hi)) return { counts, valid: 0, maxBin: 0, minVal: 0, maxVal: 0 };
+      if (hi <= lo) hi = lo + 1;
+    }
+    let valid = 0;
+    let maxBin = 0;
+    const inv = bins / (hi - lo);
+    for (let i = 0; i < vals.length; i++) {
+      const v = vals[i];
+      if (!Number.isFinite(v) || (positiveOnly && v <= 0)) continue;
+      const idx = v <= lo ? 0 : v >= hi ? bins - 1 : Math.min(bins - 1, Math.floor((v - lo) * inv));
+      counts[idx]++;
+      if (counts[idx] > maxBin) maxBin = counts[idx];
+      valid++;
+    }
+    return { counts, valid, maxBin, minVal: lo, maxVal: hi };
+  }
+
+  function mountTelViz(vizId, svg, caption, hostBtn = null, liveTip = '') {
+    const box = el(vizId);
+    if (!box) return;
+    const cap = document.createElement('span');
+    cap.className = 'hud-viz-cap';
+    cap.textContent = caption;
+    box.replaceChildren(svg, cap);
+    if (hostBtn && liveTip) hostBtn.dataset.tipLive = liveTip;
+  }
+
+  function collectLoadedTelEventsSample() {
+    const n = telLogStore ? telLogStore.count() : telFallbackEvents.length;
+    const out = [];
+    if (!n) return out;
+    const step = n > 2000 ? Math.ceil(n / 2000) : 1;
+    for (let i = 0; i < n; i += step) {
+      const ev = telLogStore ? telLogStore.get(i) : telFallbackEvents[i];
+      if (ev) out.push(ev);
+    }
+    return out;
+  }
+
+  function renderTelemetryHeaderCharts(info) {
+    lastHeaderVizCtx = info;
+    const {
+      allArr,
+      arr,
+      humanCount,
+      agentCount,
+      botCount,
+      agentPairs,
+      qTtfb,
+      qBoot,
+      effectiveCohort,
+      totalEventsCount,
+    } = info;
+    const W = 120;
+    const H = 28;
+    const now = Date.now();
+
+    const makeBaseSvg = (withMid = true) => {
+      const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+      if (withMid) svg.appendChild(svgEl('line', { x1: 0, y1: Math.round(H * 0.5), x2: W, y2: Math.round(H * 0.5), class: 'hsvg-grid-mid' }));
+      svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+      return svg;
+    };
+
+    // 1. ACTIVE NOW — 7-bucket session recency decay histogram
+    const recAges = arr.map((s) => (s.live ? 1 : Math.max(1000, now - (s.last_seen || now))));
+    const recHist = calcHistEdges(recAges, RECENCY_EDGES, false);
+    {
+      const svg = makeBaseSvg();
+      const B = recHist.counts.length;
+      const maxC = Math.max(1, recHist.maxBin);
+      const slotW = W / B;
+      const bw = Math.max(5, slotW - 2.6);
+      const clsList = ['hsvg-bar-neon', 'hsvg-bar-live', 'hsvg-bar-live-dim', 'hsvg-bar-live-dim', 'hsvg-bar', 'hsvg-bar-slate', 'hsvg-bar-slate'];
+      for (let i = 0; i < B; i++) {
+        const c = recHist.counts[i];
+        const bh = c > 0 ? Math.max(2.5, Math.round((H - 4) * Math.sqrt(c / maxC))) : 1;
+        const x = +(i * slotW + 1.3).toFixed(1);
+        svg.appendChild(svgEl('rect', { x, y: H - 1 - bh, width: bw.toFixed(1), height: bh, class: c > 0 ? clsList[i] : 'hsvg-bar-muted' }));
+        if (i === 0 && c > 0) {
+          svg.appendChild(svgEl('circle', { cx: (x + bw * 0.5).toFixed(1), cy: Math.max(2.2, H - 1 - bh - 2.2).toFixed(1), r: 1.8, class: 'hsvg-dot-neon' }));
+        }
+      }
+      const in1h = recHist.counts[0] + recHist.counts[1] + recHist.counts[2];
+      const in24h = in1h + recHist.counts[3] + recHist.counts[4];
+      const tip = RECENCY_LABELS.map((l, i) => `${l}:${recHist.counts[i]}`).join(' · ');
+      mountTelViz('tel-viz-active', svg, `${in1h} ≤1h · ${in24h} ≤24h`, hudTelActiveBtn, tip);
+    }
+
+    // 2. SESSIONS — 12-bucket chronological arrival bars + area sparkline
+    const firstTsVals = arr.map((s) => Number(s.first_seen || s.last_seen || 0)).filter((t) => t > 0);
+    const sessHist = calcHistLinear(firstTsVals, 12, 0, 0, true);
+    {
+      const svg = makeBaseSvg();
+      const B = sessHist.counts.length;
+      const maxC = Math.max(1, sessHist.maxBin);
+      const slotW = W / B;
+      const bw = Math.max(3, slotW - 2.2);
+      const pts = [];
+      for (let i = 0; i < B; i++) {
+        const c = sessHist.counts[i];
+        const bh = c > 0 ? Math.max(2, Math.round(((H - 5) * c) / maxC)) : 0;
+        const x = +(i * slotW + 1.1).toFixed(1);
+        if (bh > 0) {
+          svg.appendChild(svgEl('rect', { x, y: H - 1 - bh, width: bw.toFixed(1), height: bh, class: 'hsvg-bar-live-dim' }));
+        }
+        const px = +(i * slotW + slotW * 0.5).toFixed(1);
+        const py = +(H - 2 - ((H - 6) * c) / maxC).toFixed(1);
+        pts.push([px, py]);
+      }
+      if (sessHist.valid > 0) {
+        const lineD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
+        const areaD = `${lineD} L${pts[B - 1][0]} ${H - 1} L${pts[0][0]} ${H - 1} Z`;
+        svg.appendChild(svgEl('path', { d: areaD, class: 'hsvg-area-live' }));
+        svg.appendChild(svgEl('path', { d: lineD, class: 'hsvg-line-live' }));
+        svg.appendChild(svgEl('circle', { cx: pts[B - 1][0], cy: pts[B - 1][1], r: 1.8, class: 'hsvg-dot-neon' }));
+      }
+      const pops = new Set(arr.map((s) => s.colo).filter(Boolean)).size;
+      const spanDays = sessHist.maxVal > sessHist.minVal ? Math.max(1, Math.round((sessHist.maxVal - sessHist.minVal) / 86_400_000)) : 1;
+      const tip = `${arr.length} ${effectiveCohort} sessions · ${pops} CF PoPs · ${spanDays}d window · peak ${sessHist.maxBin}/bin`;
+      mountTelViz('tel-viz-sessions', svg, `${pops} PoPs · peak ${sessHist.maxBin}/bin`, hudTelSessionsBtn, tip);
+    }
+
+    // 3. AI AGENTS — top actor-mix stacked ribbon + top-6 AI agent family histogram
+    {
+      const svg = makeBaseSvg(false);
+      const totAll = Math.max(1, humanCount + agentCount + botCount);
+      const segs = [
+        [humanCount, 'hsvg-bar-pure'],
+        [agentCount, 'hsvg-bar-neon'],
+        [botCount, 'hsvg-bar-sorry'],
+      ];
+      let cx = 0;
+      for (const [val, cls] of segs) {
+        if (!val) continue;
+        const sw = Math.max(2, (W * val) / totAll);
+        svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 4, class: cls }));
+        cx += sw;
+      }
+      const topA = (agentPairs || []).slice(0, 6);
+      const maxA = Math.max(1, ...topA.map((x) => Number(x[1]) || 0));
+      const slots = Math.max(4, topA.length);
+      const slotW = W / slots;
+      const bw = Math.max(6, slotW - 3);
+      for (let i = 0; i < topA.length; i++) {
+        const cnt = Number(topA[i][1]) || 0;
+        const bh = cnt > 0 ? Math.max(2.5, Math.round(((H - 9) * Math.sqrt(cnt / maxA)))) : 1;
+        svg.appendChild(svgEl('rect', {
+          x: (i * slotW + 1.5).toFixed(1),
+          y: H - 1 - bh,
+          width: bw.toFixed(1),
+          height: bh,
+          class: i === 0 ? 'hsvg-bar-neon' : i === 1 ? 'hsvg-bar-live' : 'hsvg-bar-pillar',
+        }));
+      }
+      const agPct = Math.round((100 * agentCount) / totAll);
+      const topName = topA[0] ? String(topA[0][0]).replace(/\s*\([^)]*\)/, '').slice(0, 12) : 'listening';
+      const tip = `Mix: ${humanCount} human · ${agentCount} AI agents (${agPct}%) · ${botCount} bots${topA.length ? ` | Top: ${topA.slice(0, 3).map(([k, v]) => `${k} (${v})`).join(', ')}` : ''}`;
+      mountTelViz('tel-viz-agents', svg, `${agPct}% agt · #1 ${topName}`, hudTelAgentsBtn, tip);
+    }
+
+    // 4. EVENTS — event-kind mix ribbon + 12-bin temporal burst histogram (or session event-count log histogram)
+    const evSample = collectLoadedTelEventsSample();
+    {
+      const svg = makeBaseSvg(false);
+      const kindCounts = { boot: 0, vitals: 0, resize: 0, gpu: 0, agent_req: 0, leave: 0, heartbeat: 0 };
+      const evTs = [];
+      for (const e of evSample) {
+        const k = e.kind || 'boot';
+        kindCounts[k] = (kindCounts[k] || 0) + 1;
+        if (e.ts > 0) evTs.push(e.ts);
+      }
+      const kindSegs = [
+        [kindCounts.boot, 'hsvg-bar-pure'],
+        [kindCounts.vitals, 'hsvg-bar-neon'],
+        [kindCounts.resize, 'hsvg-bar-live'],
+        [kindCounts.gpu, 'hsvg-bar-sorry'],
+        [kindCounts.agent_req, 'hsvg-bar-pillar'],
+        [kindCounts.leave, 'hsvg-bar-ax'],
+      ];
+      const kindTot = Math.max(1, kindSegs.reduce((a, x) => a + x[0], 0));
+      let cx = 0;
+      for (const [val, cls] of kindSegs) {
+        if (!val) continue;
+        const sw = Math.max(2, (W * val) / kindTot);
+        svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 4, class: cls }));
+        cx += sw;
+      }
+      const evHist = evTs.length >= 4
+        ? calcHistLinear(evTs, 12, 0, 0, true)
+        : calcHistEdges(arr.map((s) => Number(s.event_count) || 0), [2, 5, 10, 25, 50, 100, 250, 500], true);
+      const B = evHist.counts.length;
+      const maxC = Math.max(1, evHist.maxBin);
+      const slotW = W / B;
+      const bw = Math.max(3.5, slotW - 2);
+      for (let i = 0; i < B; i++) {
+        const c = evHist.counts[i];
+        const bh = c > 0 ? Math.max(2, Math.round(((H - 9) * Math.sqrt(c / maxC)))) : 1;
+        svg.appendChild(svgEl('rect', {
+          x: (i * slotW + 1).toFixed(1),
+          y: H - 1 - bh,
+          width: bw.toFixed(1),
+          height: bh,
+          class: c > 0 ? (i === B - 1 ? 'hsvg-bar-neon' : 'hsvg-bar-live') : 'hsvg-bar-muted',
+        }));
+      }
+      const activeKinds = kindSegs.filter((x) => x[0] > 0).length;
+      const avgPerSess = allArr.length > 0 ? Math.round(totalEventsCount / allArr.length) : 0;
+      const tip = `Kinds in window: boot ${kindCounts.boot} · vitals ${kindCounts.vitals} · gpu ${kindCounts.gpu} · resize ${kindCounts.resize} · agent ${kindCounts.agent_req} · leave ${kindCounts.leave}`;
+      mountTelViz('tel-viz-events', svg, `${avgPerSess}/sess · ${activeKinds || 1} kinds`, hudTelEventsBtn, tip);
+    }
+
+    // 5. MED TTFB — 10-bin log-scale latency histogram + p50/p95 needles
+    const ttfbVals = arr.map((s) => Number(s.ttfb_ms) || 0).filter((v) => v > 0);
+    const ttfbHist = calcHistEdges(ttfbVals, TTFB_EDGES, true);
+    {
+      const svg = makeBaseSvg();
+      const B = ttfbHist.counts.length;
+      const maxC = Math.max(1, ttfbHist.maxBin);
+      const slotW = W / B;
+      const bw = Math.max(4, slotW - 2);
+      for (let i = 0; i < B; i++) {
+        const c = ttfbHist.counts[i];
+        const bh = c > 0 ? Math.max(2.5, Math.round(((H - 4) * c) / maxC)) : 1;
+        const cls = c === 0 ? 'hsvg-bar-muted' : i <= 3 ? 'hsvg-bar-pure' : i <= 5 ? 'hsvg-bar-live' : 'hsvg-bar-sorry';
+        svg.appendChild(svgEl('rect', { x: (i * slotW + 1).toFixed(1), y: H - 1 - bh, width: bw.toFixed(1), height: bh, class: cls }));
+      }
+      const x50 = edgePosX(qTtfb.p50, TTFB_EDGES, W);
+      const x95 = edgePosX(qTtfb.p95, TTFB_EDGES, W);
+      if (x95 > 0) svg.appendChild(svgEl('line', { x1: x95.toFixed(1), y1: 1, x2: x95.toFixed(1), y2: H - 1, class: 'hsvg-cursor-p95' }));
+      if (x50 > 0) svg.appendChild(svgEl('line', { x1: x50.toFixed(1), y1: 0.5, x2: x50.toFixed(1), y2: H - 1, class: 'hsvg-cursor-p50' }));
+      const cap = qTtfb.p95 ? `p95 ${qTtfb.p95.toFixed(0)}ms · n=${ttfbHist.valid}` : `${ttfbHist.valid} samples`;
+      const tip = qTtfb.p50 ? `p50 ${qTtfb.p50.toFixed(1)}ms · p95 ${qTtfb.p95.toFixed(1)}ms · n=${ttfbHist.valid} (log.wasm)` : 'Awaiting TTFB samples';
+      mountTelViz('tel-viz-ttfb', svg, cap, hudTelTtfbBtn, tip);
+    }
+
+    // 6. MED BOOT — 10-bin log-scale cold-boot histogram + 20ms SLA dashed cursor + p50
+    const bootVals = arr.map((s) => Number(s.cold_boot_ms) || 0).filter((v) => v > 0);
+    const bootHist = calcHistEdges(bootVals, BOOT_EDGES, true);
+    {
+      const svg = makeBaseSvg();
+      const B = bootHist.counts.length;
+      const maxC = Math.max(1, bootHist.maxBin);
+      const slotW = W / B;
+      const bw = Math.max(4, slotW - 2);
+      for (let i = 0; i < B; i++) {
+        const c = bootHist.counts[i];
+        const bh = c > 0 ? Math.max(2.5, Math.round(((H - 4) * c) / maxC)) : 1;
+        const cls = c === 0 ? 'hsvg-bar-muted' : i <= 1 ? 'hsvg-bar-pure' : i <= 4 ? 'hsvg-bar-live' : 'hsvg-bar-sorry';
+        svg.appendChild(svgEl('rect', { x: (i * slotW + 1).toFixed(1), y: H - 1 - bh, width: bw.toFixed(1), height: bh, class: cls }));
+      }
+      const xSla = edgePosX(20, BOOT_EDGES, W);
+      const x50 = edgePosX(qBoot.p50, BOOT_EDGES, W);
+      if (xSla > 0) svg.appendChild(svgEl('line', { x1: xSla.toFixed(1), y1: 0.5, x2: xSla.toFixed(1), y2: H - 1, class: 'hsvg-cursor-sla' }));
+      if (x50 > 0) svg.appendChild(svgEl('line', { x1: x50.toFixed(1), y1: 0.5, x2: x50.toFixed(1), y2: H - 1, class: 'hsvg-cursor-p50' }));
+      const under20 = bootHist.valid > 0 ? Math.round((100 * (bootHist.counts[0] + bootHist.counts[1])) / bootHist.valid) : 0;
+      const cap = qBoot.p95 ? `p95 ${qBoot.p95.toFixed(0)}ms · ${under20}% ≤20ms` : `${bootHist.valid} samples`;
+      const tip = qBoot.p50 ? `p50 ${qBoot.p50.toFixed(1)}ms · p95 ${qBoot.p95.toFixed(1)}ms · ${under20}% ≤20ms SLA (log.wasm)` : 'Awaiting cold boot samples';
+      mountTelViz('tel-viz-boot', svg, cap, hudTelBootBtn, tip);
+    }
+
+    // 7. HTTP/3 — protocol stacked ribbon + 3 comparative columns (H3 / H2 / H1)
+    let cH3 = 0;
+    let cH2 = 0;
+    let cH1 = 0;
+    for (const s of arr) {
+      const p = String(s.http_proto || '');
+      if (p.includes('3')) cH3++;
+      else if (p.includes('2')) cH2++;
+      else if (p) cH1++;
+    }
+    {
+      const svg = makeBaseSvg(false);
+      const pTot = Math.max(1, cH3 + cH2 + cH1);
+      const pSegs = [
+        [cH3, 'hsvg-bar-pure', 'H3'],
+        [cH2, 'hsvg-bar-h2', 'H2'],
+        [cH1, 'hsvg-bar-sorry', 'H1'],
+      ];
+      let cx = 0;
+      for (const [val, cls] of pSegs) {
+        if (!val) continue;
+        const sw = Math.max(2, (W * val) / pTot);
+        svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 4, class: cls }));
+        cx += sw;
+      }
+      const maxP = Math.max(1, cH3, cH2, cH1);
+      const slotW = W / 3;
+      for (let i = 0; i < 3; i++) {
+        const [val, cls, lbl] = pSegs[i];
+        const bh = val > 0 ? Math.max(3, Math.round(((H - 10) * val) / maxP)) : 1;
+        const x = +(i * slotW + 4).toFixed(1);
+        const bw = +(slotW - 8).toFixed(1);
+        svg.appendChild(svgEl('rect', { x, y: H - 1 - bh, width: bw, height: bh, class: val > 0 ? cls : 'hsvg-bar-muted' }));
+        const t = svgEl('text', { x: (i * slotW + slotW * 0.5).toFixed(1), y: H - 3, 'text-anchor': 'middle', class: 'hsvg-bar-lbl' });
+        t.textContent = lbl;
+        svg.appendChild(t);
+      }
+      const tip = `HTTP/3 QUIC: ${cH3} (${Math.round((100 * cH3) / pTot)}%) · HTTP/2: ${cH2} · HTTP/1.x: ${cH1}`;
+      mountTelViz('tel-viz-h3', svg, `H3 ${cH3} · H2 ${cH2} · H1 ${cH1}`, hudTelH3Btn, tip);
+    }
+
+    // 8. WEBGPU — 4-tier GPU capability ladder (+SG / WGPU / GL2 / NONE)
+    let gSg = 0;
+    let gWgpu = 0;
+    let gGl2 = 0;
+    let gNone = 0;
+    for (const s of arr) {
+      if (s.webgpu && s.subgroups) gSg++;
+      else if (s.webgpu) gWgpu++;
+      else if (s.detail?.client?.webgl2 || (s.gpu_summary && !/none|unknown|edge/i.test(s.gpu_summary))) gGl2++;
+      else gNone++;
+    }
+    {
+      const svg = makeBaseSvg(false);
+      const gTot = Math.max(1, gSg + gWgpu + gGl2 + gNone);
+      const gSegs = [
+        [gSg, 'hsvg-bar-neon', '+SG'],
+        [gWgpu, 'hsvg-bar-pure', 'WG'],
+        [gGl2, 'hsvg-bar-sorry', 'GL2'],
+        [gNone, 'hsvg-bar-slate', 'NO'],
+      ];
+      let cx = 0;
+      for (const [val, cls] of gSegs) {
+        if (!val) continue;
+        const sw = Math.max(2, (W * val) / gTot);
+        svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 4, class: cls }));
+        cx += sw;
+      }
+      const maxG = Math.max(1, gSg, gWgpu, gGl2, gNone);
+      const slotW = W / 4;
+      for (let i = 0; i < 4; i++) {
+        const [val, cls] = gSegs[i];
+        const bh = val > 0 ? Math.max(3, Math.round(((H - 9) * val) / maxG)) : 1;
+        svg.appendChild(svgEl('rect', {
+          x: (i * slotW + 2.5).toFixed(1),
+          y: H - 1 - bh,
+          width: (slotW - 5).toFixed(1),
+          height: bh,
+          class: val > 0 ? cls : 'hsvg-bar-muted',
+        }));
+      }
+      const tip = `WebGPU+Subgroups: ${gSg} · WebGPU: ${gWgpu} · WebGL2: ${gGl2} · None/Edge: ${gNone}`;
+      mountTelViz('tel-viz-webgpu', svg, `${gSg} +SG · ${gWgpu} WG · ${gGl2} GL2`, hudTelWebgpuBtn, tip);
+    }
+
+    // 9. 120HZ+ — 5-tier display refresh-rate histogram
+    const hzVals = arr.map((s) => Number(s.hz) || 0).filter((v) => v > 0);
+    const hzHist = calcHistEdges(hzVals, HZ_EDGES, true);
+    {
+      const svg = makeBaseSvg();
+      const B = hzHist.counts.length;
+      const maxC = Math.max(1, hzHist.maxBin);
+      const slotW = W / B;
+      const bw = Math.max(7, slotW - 3.5);
+      const hzCls = ['hsvg-bar-slate', 'hsvg-bar', 'hsvg-bar-live', 'hsvg-bar-live', 'hsvg-bar-neon'];
+      for (let i = 0; i < B; i++) {
+        const c = hzHist.counts[i];
+        const bh = c > 0 ? Math.max(2.5, Math.round(((H - 4) * c) / maxC)) : 1;
+        svg.appendChild(svgEl('rect', {
+          x: (i * slotW + 1.75).toFixed(1),
+          y: H - 1 - bh,
+          width: bw.toFixed(1),
+          height: bh,
+          class: c > 0 ? hzCls[i] : 'hsvg-bar-muted',
+        }));
+      }
+      const c240 = hzHist.counts[4];
+      const c120 = hzHist.counts[2] + hzHist.counts[3];
+      const tip = HZ_LABELS.map((l, i) => `${l}: ${hzHist.counts[i]}`).join(' · ');
+      mountTelViz('tel-viz-hz', svg, `${c240} @240 · ${c120} @120Hz`, hudTelHzBtn, tip);
+    }
+
+    if (telChartsOpen) {
+      renderTelemetryChartDeck({
+        allArr,
+        arr,
+        ttfbHist,
+        bootHist,
+        hzHist,
+        qTtfb,
+        qBoot,
+        protoCounts: [cH3, cH2, cH1],
+        gpuCounts: [gSg, gWgpu, gGl2, gNone],
+        effectiveCohort,
+      });
+    }
+  }
+
+  function renderTelemetryChartDeck(data) {
+    if (!telChartDeckEl || !telChartsOpen) return;
+    const { allArr, arr, ttfbHist, bootHist, hzHist, qTtfb, qBoot, protoCounts, gpuCounts, effectiveCohort } = data;
+    const grid = document.createElement('div');
+    grid.className = 'tcd-grid';
+
+    const makeCard = (title, statTxt) => {
+      const card = document.createElement('div');
+      card.className = 'tcd-card';
+      const hdr = document.createElement('div');
+      hdr.className = 'tcd-hdr';
+      const tl = document.createElement('span');
+      tl.className = 'tcd-title';
+      tl.textContent = title;
+      const st = document.createElement('span');
+      st.className = 'tcd-stat';
+      st.textContent = statTxt;
+      hdr.append(tl, st);
+      const ro = document.createElement('div');
+      ro.className = 'tcd-readout';
+      card.append(hdr);
+      return { card, ro };
+    };
+
+    const makeLatencyDeckCard = (title, hist, labels, edges, q, colorFn, slaVal = 0) => {
+      const statTxt = q.p50 ? `p50 ${q.p50.toFixed(1)}ms · p95 ${q.p95.toFixed(1)}ms` : `${hist.valid} samples`;
+      const { card, ro } = makeCard(title, statTxt);
+      const W = 280;
+      const H = 104;
+      const padB = 16;
+      const padT = slaVal > 0 ? 22 : 14;
+      const plotH = H - padB - padT;
+      const svg = svgEl('svg', { class: 'tcd-svg', viewBox: `0 0 ${W} ${H}` });
+      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH * 0.5, x2: W, y2: padT + plotH * 0.5, class: 'hsvg-grid-mid' }));
+      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH, x2: W, y2: padT + plotH, class: 'hsvg-grid' }));
+      const B = hist.counts.length;
+      const maxC = Math.max(1, hist.maxBin);
+      const slotW = W / B;
+      const bw = Math.max(12, slotW - 5);
+      const defaultHtml = () => {
+        ro.replaceChildren(
+          document.createTextNode(`${effectiveCohort.toUpperCase()} cohort · n=${hist.valid} · hover bars for bin breakdown`)
+        );
+      };
+      defaultHtml();
+      for (let i = 0; i < B; i++) {
+        const c = hist.counts[i];
+        const bh = c > 0 ? Math.max(3, Math.round((plotH * c) / maxC)) : 1.5;
+        const x = +(i * slotW + 2.5).toFixed(1);
+        const y = +(padT + plotH - bh).toFixed(1);
+        const rect = svgEl('rect', { x, y, width: bw.toFixed(1), height: bh, class: `tcd-bar ${c > 0 ? colorFn(i) : 'hsvg-bar-muted'}` });
+        const pct = hist.valid > 0 ? Math.round((100 * c) / hist.valid) : 0;
+        rect.addEventListener('mouseenter', () => {
+          const s = document.createElement('strong');
+          s.textContent = labels[i];
+          ro.replaceChildren(s, document.createTextNode(` ${c} sessions (${pct}% of measured)`));
+        });
+        rect.addEventListener('mouseleave', defaultHtml);
+        svg.appendChild(rect);
+        if (c > 0) {
+          const vt = svgEl('text', { x: (x + bw * 0.5).toFixed(1), y: (y - 3).toFixed(1), 'text-anchor': 'middle', class: 'tcd-val-txt' });
+          vt.textContent = String(c);
+          svg.appendChild(vt);
+        }
+        if (i % 2 === 0 || i === B - 1) {
+          const at = svgEl('text', { x: (x + bw * 0.5).toFixed(1), y: H - 3, 'text-anchor': 'middle', class: 'tcd-axis-txt' });
+          at.textContent = labels[i].replace(/ms$/, '').split('–')[0];
+          svg.appendChild(at);
+        }
+      }
+      if (slaVal > 0) {
+        const xSla = edgePosX(slaVal, edges, W);
+        if (xSla > 0) {
+          svg.appendChild(svgEl('line', { x1: xSla.toFixed(1), y1: 11, x2: xSla.toFixed(1), y2: padT + plotH, class: 'hsvg-cursor-sla' }));
+          const lt = svgEl('text', { x: (xSla + 3).toFixed(1), y: 8.5, class: 'tcd-leg-txt' });
+          lt.textContent = `${slaVal}ms SLA`;
+          svg.appendChild(lt);
+        }
+      }
+      const x50 = edgePosX(q.p50, edges, W);
+      const x95 = edgePosX(q.p95, edges, W);
+      if (x95 > 0) svg.appendChild(svgEl('line', { x1: x95.toFixed(1), y1: padT, x2: x95.toFixed(1), y2: padT + plotH, class: 'hsvg-cursor-p95' }));
+      if (x50 > 0) svg.appendChild(svgEl('line', { x1: x50.toFixed(1), y1: padT - 2, x2: x50.toFixed(1), y2: padT + plotH, class: 'hsvg-cursor-p50' }));
+      card.append(svg, ro);
+      return card;
+    };
+
+    // Card 1: TTFB Latency Histogram
+    grid.appendChild(
+      makeLatencyDeckCard(
+        'EDGE TTFB DISTRIBUTION (LOG BINS)',
+        ttfbHist,
+        TTFB_LABELS,
+        TTFB_EDGES,
+        qTtfb,
+        (i) => (i <= 3 ? 'hsvg-bar-pure' : i <= 5 ? 'hsvg-bar-live' : 'hsvg-bar-sorry')
+      )
+    );
+
+    // Card 2: Cold Boot Latency Histogram with 20ms SLA marker
+    grid.appendChild(
+      makeLatencyDeckCard(
+        'WASM COLD BOOT DISTRIBUTION',
+        bootHist,
+        BOOT_LABELS,
+        BOOT_EDGES,
+        qBoot,
+        (i) => (i <= 1 ? 'hsvg-bar-pure' : i <= 4 ? 'hsvg-bar-live' : 'hsvg-bar-sorry'),
+        20
+      )
+    );
+
+    // Card 3: Refresh Rate + GPU / HTTP/3 Capability Bars
+    {
+      const c240 = hzHist.counts[4] || 0;
+      const { card, ro } = makeCard('DISPLAY HZ · GPU · TRANSPORT', `${c240} @240Hz · ${gpuCounts[0]} +SG`);
+      const W = 280;
+      const H = 96;
+      const padB = 16;
+      const padT = 12;
+      const plotH = H - padB - padT;
+      const svg = svgEl('svg', { class: 'tcd-svg', viewBox: `0 0 ${W} ${H}` });
+      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH, x2: W, y2: padT + plotH, class: 'hsvg-grid' }));
+      svg.appendChild(svgEl('line', { x1: 140, y1: padT - 4, x2: 140, y2: padT + plotH, class: 'hsvg-grid-mid' }));
+      const setDefaultRo = () => {
+        ro.replaceChildren(document.createTextNode(`Left: Hz tiers (n=${hzHist.valid}) · Right: GPU & QUIC (${arr.length} sess)`));
+      };
+      setDefaultRo();
+      const leftBars = HZ_LABELS.map((lbl, i) => ({
+        lbl: HZ_TICKS[i],
+        full: lbl,
+        val: hzHist.counts[i],
+        cls: ['hsvg-bar-slate', 'hsvg-bar', 'hsvg-bar-live', 'hsvg-bar-live', 'hsvg-bar-neon'][i],
+      }));
+      const rightBars = [
+        { lbl: '+SG', full: 'WebGPU + Subgroups', val: gpuCounts[0], cls: 'hsvg-bar-neon' },
+        { lbl: 'WG', full: 'WebGPU (base)', val: gpuCounts[1], cls: 'hsvg-bar-pure' },
+        { lbl: 'GL2', full: 'WebGL2 only', val: gpuCounts[2], cls: 'hsvg-bar-sorry' },
+        { lbl: 'H3', full: 'HTTP/3 QUIC', val: protoCounts[0], cls: 'hsvg-bar-pure' },
+        { lbl: 'H2', full: 'HTTP/2', val: protoCounts[1], cls: 'hsvg-bar-h2' },
+      ];
+      const drawHalf = (bars, xOff, halfW) => {
+        const maxV = Math.max(1, ...bars.map((b) => b.val));
+        const sw = halfW / bars.length;
+        const bw = Math.max(12, sw - 6);
+        bars.forEach((b, i) => {
+          const bh = b.val > 0 ? Math.max(3, Math.round((plotH * b.val) / maxV)) : 1.5;
+          const x = +(xOff + i * sw + 3).toFixed(1);
+          const y = +(padT + plotH - bh).toFixed(1);
+          const rect = svgEl('rect', { x, y, width: bw.toFixed(1), height: bh, class: `tcd-bar ${b.val > 0 ? b.cls : 'hsvg-bar-muted'}` });
+          rect.addEventListener('mouseenter', () => {
+            const st = document.createElement('strong');
+            st.textContent = b.full;
+            ro.replaceChildren(st, document.createTextNode(` · ${b.val} sessions (${Math.round((100 * b.val) / Math.max(1, arr.length))}%)`));
+          });
+          rect.addEventListener('mouseleave', setDefaultRo);
+          svg.appendChild(rect);
+          if (b.val > 0) {
+            const vt = svgEl('text', { x: (x + bw * 0.5).toFixed(1), y: Math.max(9, y - 2.5).toFixed(1), 'text-anchor': 'middle', class: 'tcd-val-txt' });
+            vt.textContent = String(b.val);
+            svg.appendChild(vt);
+          }
+          const at = svgEl('text', { x: (x + bw * 0.5).toFixed(1), y: H - 3, 'text-anchor': 'middle', class: 'tcd-axis-txt' });
+          at.textContent = b.lbl;
+          svg.appendChild(at);
+        });
+      };
+      drawHalf(leftBars, 2, 132);
+      drawHalf(rightBars, 146, 132);
+      card.append(svg, ro);
+      grid.appendChild(card);
+    }
+
+    // Card 4: 12-Bucket Chronological Actor-Stacked Session Timeline (Human / Agent / Bot)
+    {
+      const tsAll = allArr.map((s) => Number(s.first_seen || s.last_seen || 0)).filter((t) => t > 0);
+      const minT = tsAll.length ? Math.min(...tsAll) : 0;
+      const maxT = tsAll.length ? Math.max(...tsAll) : 0;
+      const span = Math.max(1, maxT - minT);
+      const B = 12;
+      const hBins = new Uint32Array(B);
+      const aBins = new Uint32Array(B);
+      const bBins = new Uint32Array(B);
+      for (const s of allArr) {
+        const t = Number(s.first_seen || s.last_seen || 0);
+        if (!t) continue;
+        const idx = Math.min(B - 1, Math.floor(((t - minT) * B) / (span + 1)));
+        const cls = getSessionActorClass(s);
+        if (cls === 'agent') aBins[idx]++;
+        else if (cls === 'bot') bBins[idx]++;
+        else hBins[idx]++;
+      }
+      let maxStack = 1;
+      for (let i = 0; i < B; i++) maxStack = Math.max(maxStack, hBins[i] + aBins[i] + bBins[i]);
+      const spanDays = span >= 86_400_000 ? `${(span / 86_400_000).toFixed(1)}d` : `${Math.max(1, Math.round(span / 3_600_000))}h`;
+      const { card, ro } = makeCard('SESSION ARRIVALS BY ACTOR', `${allArr.length} total · ${spanDays}`);
+      const W = 280;
+      const H = 96;
+      const padB = 16;
+      const padT = 12;
+      const plotH = H - padB - padT;
+      const svg = svgEl('svg', { class: 'tcd-svg', viewBox: `0 0 ${W} ${H}` });
+      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH * 0.5, x2: W, y2: padT + plotH * 0.5, class: 'hsvg-grid-mid' }));
+      svg.appendChild(svgEl('line', { x1: 0, y1: padT + plotH, x2: W, y2: padT + plotH, class: 'hsvg-grid' }));
+      const setDef = () => {
+        ro.replaceChildren(document.createTextNode('Stacked: emerald Human · cyan AI Agents · amber Bots'));
+      };
+      setDef();
+      const slotW = W / B;
+      const bw = Math.max(10, slotW - 5);
+      for (let i = 0; i < B; i++) {
+        const tot = hBins[i] + aBins[i] + bBins[i];
+        const x = +(i * slotW + 2.5).toFixed(1);
+        let curY = padT + plotH;
+        const segs = [
+          [hBins[i], 'hsvg-bar-pure'],
+          [aBins[i], 'hsvg-bar-neon'],
+          [bBins[i], 'hsvg-bar-sorry'],
+        ];
+        for (const [val, cls] of segs) {
+          if (!val) continue;
+          const sh = Math.max(2, Math.round((plotH * val) / maxStack));
+          curY -= sh;
+          const r = svgEl('rect', { x, y: curY.toFixed(1), width: bw.toFixed(1), height: sh, class: `tcd-bar ${cls}` });
+          r.addEventListener('mouseenter', () => {
+            const tStart = minT + (span * i) / B;
+            const st = document.createElement('strong');
+            st.textContent = minT ? fmtDateClock(tStart, false) : `Bin #${i + 1}`;
+            ro.replaceChildren(st, document.createTextNode(` · ${hBins[i]} human · ${aBins[i]} agent · ${bBins[i]} bot`));
+          });
+          r.addEventListener('mouseleave', setDef);
+          svg.appendChild(r);
+        }
+        if (tot > 0) {
+          const vt = svgEl('text', { x: (x + bw * 0.5).toFixed(1), y: Math.max(9, curY - 2.5).toFixed(1), 'text-anchor': 'middle', class: 'tcd-val-txt' });
+          vt.textContent = String(tot);
+          svg.appendChild(vt);
+        }
+      }
+      if (minT && maxT) {
+        const l0 = svgEl('text', { x: 2, y: H - 3, class: 'tcd-axis-txt' });
+        l0.textContent = fmtDateClock(minT, false);
+        const l1 = svgEl('text', { x: W - 2, y: H - 3, 'text-anchor': 'end', class: 'tcd-axis-txt' });
+        l1.textContent = fmtDateClock(maxT, false);
+        svg.append(l0, l1);
+      }
+      card.append(svg, ro);
+      grid.appendChild(card);
+    }
+
+    telChartDeckEl.replaceChildren(grid);
+  }
+
   function renderTelemetryTables() {
     const allArr = [...sessionsMap.values()].sort((a, b) => b.last_seen - a.last_seen);
     const humanArr = [];
@@ -638,7 +1371,7 @@ export function createTelemetryUi(ctx) {
       effectiveCohort
     );
     if (el('t-agents')) el('t-agents').textContent = fmtNum(totalAgentSessions);
-    if (el('t-agents-sub')) el('t-agents-sub').textContent = `${fmtNum(totalGenericBots)} bots · ${fmtNum(totalHumanSessions)} human`;
+    if (el('t-agents-sub')) el('t-agents-sub').textContent = `${fmtNum(totalGenericBots)}b · ${fmtNum(totalHumanSessions)}h`;
 
     const active = useSnapTotals
       ? Number(snapCohortTotals.active_sessions) || 0
@@ -679,6 +1412,29 @@ export function createTelemetryUi(ctx) {
     el('t-hz').textContent = useSnapTotals
       ? `${Number(snapCohortTotals.high_hz_pct) || 0}%`
       : `${arr.length ? Math.round((100 * arr.filter((s) => s.hz >= 100).length) / total) : 0}%`;
+
+    const agentChartPairs = snapAgentPairs && snapAgentPairs.length
+      ? snapAgentPairs
+      : (() => {
+          const m = new Map();
+          for (const s of agentArr) {
+            const lbl = s.agent_name || s.browser || 'AI Agent';
+            m.set(lbl, (m.get(lbl) || 0) + 1);
+          }
+          return [...m.entries()].sort((a, b) => b[1] - a[1]);
+        })();
+    renderTelemetryHeaderCharts({
+      allArr,
+      arr,
+      humanCount: totalHumanSessions,
+      agentCount: totalAgentSessions,
+      botCount: totalGenericBots,
+      agentPairs: agentChartPairs,
+      qTtfb,
+      qBoot,
+      effectiveCohort,
+      totalEventsCount: Math.max(totalTelEvents, telLogStore ? telLogStore.count() : telFallbackEvents.length),
+    });
 
     const frag = document.createDocumentFragment();
     let displayArr = arr;
@@ -1546,6 +2302,15 @@ export function createTelemetryUi(ctx) {
   hudTelH3Btn?.addEventListener('click', toggleQuickFilter('h3'));
   hudTelWebgpuBtn?.addEventListener('click', toggleQuickFilter('webgpu'));
   hudTelHzBtn?.addEventListener('click', toggleQuickFilter('hz'));
+  if (telChartsToggleBtn && telChartDeckEl) {
+    telChartsToggleBtn.addEventListener('click', () => {
+      telChartsOpen = !telChartsOpen;
+      telChartDeckEl.hidden = !telChartsOpen;
+      telChartsToggleBtn.setAttribute('aria-expanded', telChartsOpen ? 'true' : 'false');
+      telChartsToggleBtn.textContent = telChartsOpen ? 'HISTOGRAMS ▴' : 'HISTOGRAMS ▾';
+      if (telChartsOpen && lastHeaderVizCtx) renderTelemetryHeaderCharts(lastHeaderVizCtx);
+    });
+  }
   telSessionFilterPillEl?.addEventListener('click', () => {
     sessionQuickFilter = 'all';
     sessionSortBy = 'recent';
