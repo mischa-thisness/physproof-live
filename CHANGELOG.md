@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Accessible README Technical Explainers (`README.md`):** Added unobtrusive italic conceptual explainers immediately after the header summary, across the read-only AI agent MCP hub, throughout *Why PhysProof Live Exists*, and alongside all 10 Rust→Wasm cores, all 11 single-URL views (`INDEX` through `VERIFY KERNEL`), the edge multiplexer/CSP architecture, performance and privacy gates, local dev commands, and companion ecosystem links (`physproof-forge` and `lean-quantum-info` added) — keeping all exact specs, links, and `md_viewer.js`-compatible single-line italics intact.
+
 ### Added
 - **Air-Gapped `engine-attest.yml` Signed Dry-Run Receipt Export & Wave 2 `PPLE v1` Fixture (`.github/workflows/engine-attest.yml`, `fixtures/pple_v1_wave2_dry_run_engine.bin`):**
   - Extended Stage-2 air-gapped `.github/workflows/engine-attest.yml` to derive the 32-byte raw Ed25519 public key from `ENGINE_ATTEST_ED25519_PRIVKEY`, self-verify every signature immediately after signing, emit a structured `pple-attestation-receipt/v1` JSON receipt (`engine-attest-receipt.json` + `$GITHUB_STEP_SUMMARY`) uploaded via SHA-pinned `actions/upload-artifact` (`v7.0.2`), and staged a verified `1,119 B` 6-episode Wave 2 `PPLE v1` dry-run fixture (`fixtures/pple_v1_wave2_dry_run_engine.bin`, outside `public/` for `+0 B` cold boot) for live CI dry-run verification without R2 mutation (`dry_run=true`).
