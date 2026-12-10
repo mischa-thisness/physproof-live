@@ -1,5 +1,5 @@
 // Lazy-loaded Offline-First 240Hz Symplectic Mechanics & Verified Neural ZOH Control Laboratory
-// Pure Canvas2D v1 · control.wasm (5.7 KB) + 592-cell Q4.11 CROWN overlay + nanoda_lib Two-Plane · 0 DO writes offline.
+// Pure Canvas2D v1 · control.wasm (6.8 KB) + 592-cell Q4.11 CROWN overlay + nanoda_lib Two-Plane · 0 DO writes offline.
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);

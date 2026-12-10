@@ -888,7 +888,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const botCsrs = [
       ['satp (MMU)', `${hex64(s.satp)} · ${satpStr} (walks: ${s.mmuWalks})`],
       ['mcycle / minstret', `${s.mcycle} / ${s.minstret}`],
-      ['misa', `${hex64(s.misa)} (RV64IMAFDC + S/U)`],
+      ['misa', `${hex64(s.misa)} (RV64IM + Zicsr + S/U)`],
     ];
     for (const [ck, cv] of botCsrs) {
       const row = document.createElement('div');

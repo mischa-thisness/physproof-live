@@ -1013,6 +1013,7 @@ def _scan_escape_hatches(files: list[Path], hyg: Any, repo_root: Path | None = N
     nd_files = 0
     modify_allow = getattr(hyg, "MODIFY_ENV_TCB_ALLOWLIST", set())
     mask_aesop = getattr(hyg, "mask_aesop_unsafe", None)
+    mask_bt = getattr(hyg, "mask_backtick_names", None)
     for fp in files:
         rel = ""
         if repo_root is not None:
@@ -1022,16 +1023,17 @@ def _scan_escape_hatches(files: list[Path], hyg: Any, repo_root: Path | None = N
                 rel = fp.as_posix()
         src = fp.read_text(encoding="utf-8", errors="replace")
         _, code_only = hyg.lex_lean(src)
-        code_no_aesop = mask_aesop(code_only) if callable(mask_aesop) else hyg.AESOP_ATTR_RE.sub("", code_only)
+        code_scan = (mask_bt(code_only) if callable(mask_bt) else code_only).replace("«", "").replace("»", "")
+        code_no_aesop = mask_aesop(code_scan) if callable(mask_aesop) else hyg.AESOP_ATTR_RE.sub("", code_scan)
         for label, pat in hyg.ZERO_ESCAPE_HATCH_PATTERNS:
             if label == "modifyEnv" and rel in modify_allow:
                 continue
-            target = code_no_aesop if label == "unsafe" else code_only
+            target = code_no_aesop if label == "unsafe" else code_scan
             hits = len(pat.findall(target))
             if hits:
                 k = key_map.get(label, label)
                 counts[k] = counts.get(k, 0) + hits
-        f_nd = len(hyg.NATIVE_DECIDE_RE.findall(code_only))
+        f_nd = len(hyg.NATIVE_DECIDE_RE.findall(code_scan))
         if f_nd:
             nd_hits += f_nd
             nd_files += 1
@@ -1095,7 +1097,7 @@ def compute_trust_surface(repo: Path, system_dir: Path | None) -> dict[str, Any]
     }
     if system_dir and system_dir.is_dir():
         sys_files: list[Path] = []
-        for sub in ("isa", "os", "os-aeneas", "silicon", "integration"):
+        for sub in ("isa", "os", "os-aeneas", "silicon", "integration", "scripts"):
             base = system_dir / sub
             if not base.is_dir():
                 continue
@@ -1173,17 +1175,21 @@ def main() -> None:
     formalization_full, formalization_compact = extract_formalization_yaml(repo)
 
     lean_files: list[tuple[Path, str, str, bool]] = []
+    root_lean_p = repo / "PhysProof.lean"
+    if root_lean_p.is_file():
+        lean_files.append((root_lean_p, "PhysProof.lean", "PhysProof", False))
     for p in sorted((repo / "PhysProof").rglob("*.lean")):
         rel = p.relative_to(repo).as_posix()
         mod_name = rel[:-5].replace("/", ".")
         lean_files.append((p, rel, mod_name, False))
 
-    vendor_root = repo / "vendor" / "lean-quantuminfo"
-    if vendor_root.is_dir():
-        for p in sorted(vendor_root.rglob("*.lean")):
-            rel = p.relative_to(repo).as_posix()
-            sub = p.relative_to(vendor_root).as_posix()[:-5].replace("/", ".")
-            lean_files.append((p, rel, sub, True))
+    for vsub in ("lean-quantuminfo", "elliptic-pde"):
+        vendor_root = repo / "vendor" / vsub
+        if vendor_root.is_dir():
+            for p in sorted(vendor_root.rglob("*.lean")):
+                rel = p.relative_to(repo).as_posix()
+                sub = p.relative_to(vendor_root).as_posix()[:-5].replace("/", ".")
+                lean_files.append((p, rel, sub, True))
 
     modules = []
     mod_imports: dict[str, list[str]] = {}
@@ -1530,6 +1536,12 @@ def main() -> None:
     assert len(header) == 64
 
     bin_blob = bytes(header) + bytes(area_table_buf) + bytes(records_buf) + bytes(strings_buf)
+    if len(modules) > 8192:
+        raise RuntimeError(f"PPL3 module count ({len(modules)}) exceeds physproof.wasm OUT_CAP (8192)")
+    if len(strings_buf) > 0xC0000:
+        raise RuntimeError(f"PPL3 string pool ({len(strings_buf)} B) exceeds physproof.wasm LOWER_CAP (786432 B)")
+    if len(bin_blob) > 0xE0000:
+        raise RuntimeError(f"PPL3 physproof.bin ({len(bin_blob)} B) exceeds physproof.wasm BIN_CAP (917504 B)")
     bin_sha256 = hashlib.sha256(bin_blob).hexdigest()
     (out_dir / "physproof.bin").write_bytes(bin_blob)
 

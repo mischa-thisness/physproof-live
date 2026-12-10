@@ -155,10 +155,10 @@
     },
     {
       "key": "neural_duffing_whole_tree",
-      "tier": "PhysProof · 5B Full 592",
+      "tier": "PhysProof · 5B Full 592 (Desktop)",
       "module": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly",
       "decl": "PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok",
-      "summary": "Whole-domain 592-cell gap-free CROWN BaB certificate across 16 zero-Mathlib shards (133 KB gz, axioms=[propext], 0 stack trap) (PP-0147).",
+      "summary": "Whole-domain 592-cell gap-free CROWN BaB certificate across 16 zero-Mathlib shards (133 KB gz, axioms=[propext], ~1.13 GiB Wasm32 RAM / ~18s desktop; use Plane 2 leaf spot-check on mobile) (PP-0147).",
       "url": "/proof-neural_duffing_whole_tree.ndjson.gz",
       "gz_bytes": 133026,
       "raw_bytes": 843597

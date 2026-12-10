@@ -808,7 +808,7 @@ const DISCOVERY_PREFIX_BLOB: &[u8] = concat!(
 const LIVE_DATA_EXACT_BLOB: &[u8] = concat!(
     "/meta.json\0/soc.json\0/lean-os.json\0/proofs.json\0/tags.json\0",
     "/env-manifest.json\0/chronicle.json\0/history.json\0/control-cert.json\0",
-    "/physproof.bin\0/graph.bin\0/soc-die.bin\0"
+    "/lab.json\0/engine.bin\0/physproof.bin\0/graph.bin\0/soc-die.bin\0"
 )
 .as_bytes();
 
@@ -1046,6 +1046,11 @@ fn is_live_data_path(path: &[u8]) -> bool {
     }
     if starts_with(path, b"/proof-") && ends_with(path, b".ndjson.gz") && path.len() > 17 {
         if is_valid_slug_segment(unsafe { path.get_unchecked(7..path.len() - 10) }) {
+            return true;
+        }
+    }
+    if starts_with(path, b"/engine-nodes-") && ends_with(path, b".bin") && path.len() > 18 {
+        if is_valid_slug_segment(unsafe { path.get_unchecked(14..path.len() - 4) }) {
             return true;
         }
     }
@@ -1485,11 +1490,14 @@ pub unsafe extern "C" fn check_scanner_path(len: u32) -> u32 {
 pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
     let hlen = html_len as usize;
     let mlen = meta_len as usize;
+    if mlen < 7 {
+        return 0;
+    }
     let base = scratch_base();
     let out_start = (base + hlen + mlen + 15) & !15;
     let meta_ptr = (base + hlen) as *const u8;
-    let boot_len = if mlen >= 6 { unsafe { rd_u32_le(meta_ptr, 2) as usize } } else { 0 };
-    let out_cap = hlen.saturating_add(boot_len).saturating_add(16384);
+    let boot_len = unsafe { rd_u32_le(meta_ptr, 2) as usize };
+    let out_cap = hlen.saturating_add(mlen).saturating_add(1024);
     if !unsafe { ensure_bytes(out_start.saturating_add(out_cap)) } {
         return 0;
     }
@@ -1497,9 +1505,13 @@ pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
     unsafe {
         let html = base as *const u8;
         let mp = (base + hlen) as *const u8;
+        let mp_end = mp.add(mlen);
         let out = out_start as *mut u8;
 
         let rev_len = rd_u16_le(mp, 0) as usize;
+        if 6usize.saturating_add(rev_len).saturating_add(boot_len) >= mlen {
+            return 0;
+        }
         let rev_ptr = mp.add(6);
         let boot_ptr = rev_ptr.add(rev_len);
         let ids_hdr = boot_ptr.add(boot_len);
@@ -1513,17 +1525,25 @@ pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
         let n_ids = num_ids.min(24);
         let mut idx = 0usize;
         while idx < n_ids {
+            if cur.add(3) > mp_end {
+                break;
+            }
             let il = *cur as usize;
             let vl = u16::from_le_bytes([*cur.add(1), *cur.add(2)]) as usize;
             let ip = cur.add(3);
             let vp = ip.add(il);
+            let next_cur = vp.add(vl);
+            if next_cur > mp_end {
+                break;
+            }
             id_ptrs[idx] = ip;
             id_lens[idx] = il;
             val_ptrs[idx] = vp;
             val_lens[idx] = vl;
-            cur = vp.add(vl);
+            cur = next_cur;
             idx += 1;
         }
+        let n_ids = idx;
 
         let mut i = 0usize;
         let mut o = 0usize;

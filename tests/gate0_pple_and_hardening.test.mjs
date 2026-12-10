@@ -281,7 +281,10 @@ test('Gate 0 P0-C source invariants: fail-closed auth, ALLOWED_ROOMS, LIMIT 50, 
   const roomSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const attestYml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'engine-attest.yml'), 'utf8');
 
-  assert.ok(workerSrc.includes("ALLOWED_ROOMS = new Set(['main', 'lean-os', 'soc', 'engine']"), 'ALLOWED_ROOMS must restrict to 4 rooms');
+  assert.ok(
+    workerSrc.includes("ALLOWED_ROOMS = new Set(['main', 'lean-os', 'soc', 'control', 'engine']"),
+    'ALLOWED_ROOMS must restrict strictly to the 5 canonical rooms (main, lean-os, soc, control, engine)'
+  );
   assert.ok(workerSrc.includes('if (!expected) return false;'), 'isAuthorizedSyncBypass must fail closed');
   assert.ok(workerSrc.includes('ENGINE_INGEST_TOKEN'), 'worker must enforce room-scoped ENGINE_INGEST_TOKEN');
   assert.ok(workerSrc.includes("crypto.subtle.verify('Ed25519'"), 'worker must verify Ed25519 via workerd WebCrypto');
@@ -315,26 +318,47 @@ h.check_file(
 )
 assert not v['escape_hatch'], f'Unexpected FP: {v}'
 
-# 2. Live escape hatches MUST fail closed
+# 2. Live escape hatches MUST fail closed (incl. dot-qualified, Char/raw-string lexer tricks & nested attrs)
 for sample in [
     'theorem t : True := by bv_decide',
     'def x := Lean.ofReduceBool',
     'def y := ofReduceNat',
     'def z := Environment.addDeclCore (doCheck := false)',
+    'def z2 := env.addDeclCore 0 d none false',
     'def s := setEnv env',
+    'def s2 := MonadEnv.setEnv env',
     'def m := modifyEnv f',
+    'def m2 := MonadEnv.modifyEnv f',
     'def a := sorryAx Prop false',
     'add_aesop_rules unsafe ; unsafe def pwn := 0',
+    '@[aesop safe [apply], extern "system"] opaque badExt : Nat',
+    'def q : Char := \\'\"\\' -- \" /-\\nunsafe def hiddenAfterChar : Nat := 0\\n-- -/',
+    'def rs := r#\"\\\\\"#\\nunsafe def hiddenAfterRaw : Nat := 0',
 ]:
     v2 = collections.defaultdict(list)
     h.check_file('PhysProof/Target/Test.lean', '/-! T. -/\\n' + sample + '\\n', set(), v2)
     assert v2['escape_hatch'], f'Missed escape hatch: {sample}'
 
-# 3. Non-TCB run_elab / initialize / IO. MUST fail closed
-for sample in ['run_elab do pure ()', 'initialize x : IO.Ref Nat ← IO.mkRef 0']:
+# 3. Non-TCB run_elab / initialize / elab / #eval / IO. (incl. _root_.IO., guillemets, s! interp) MUST fail closed
+for sample in [
+    'run_elab do pure ()',
+    'initialize x : IO.Ref Nat ← IO.mkRef 0',
+    'def sneak := _root_.IO.Process.run { cmd := \"sh\" }',
+    'def sneak2 := «IO».«Process».run { cmd := \"sh\" }',
+    'def sneak3 := do pure s!\"{← IO.mkRef 0}\"',
+    'elab \"pwn\" : command => pure ()',
+    '#eval (1 + 1)',
+]:
     v3 = collections.defaultdict(list)
     h.check_file('PhysProof/Target/Test.lean', '/-! T. -/\\n' + sample + '\\n', set(), v3)
     assert v3['non_tcb_meta_io'], f'Missed non-TCB meta/IO: {sample}'
+
+# 4. Leading '-' filename injection MUST raise ValueError
+try:
+    h.is_immutable_path('--help')
+    raise AssertionError('Expected --help path to fail closed')
+except ValueError:
+    pass
 
 # 4. IMMUTABLE_PATHS must catch GapCorrectness*, Linter, TRUST.md, lakefile.toml, .github/*
 for p in [

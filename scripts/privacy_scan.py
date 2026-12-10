@@ -21,15 +21,35 @@ SKIP_DIRS = {
     "_fresh",
 }
 
-SKIP_EXTS = {".wasm", ".bin", ".woff2", ".png", ".jpg", ".ico", ".lock"}
+SKIP_EXTS = {".wasm", ".bin", ".woff2", ".png", ".jpg", ".ico", ".lock", ".pyc"}
 
 PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("Windows user home path", re.compile(r"[A-Za-z]:\\Users\\[^\\\s\"']+", re.IGNORECASE)),
     ("macOS user home path", re.compile(r"/Users/[A-Za-z0-9._-]+/")),
     ("Linux user home path", re.compile(r"/home/[A-Za-z0-9._-]+/")),
-    ("Personal Gmail/email", re.compile(r"[A-Za-z0-9._%+-]+@gmail\.com", re.IGNORECASE)),
-    ("Cloudflare/GitHub token", re.compile(r"\b(?:ghp_|gho_|github_pat_|cfut_|op_service_account)[A-Za-z0-9_-]{12,}")),
-    ("Private key block", re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----")),
+    ("Local file URI", re.compile(r"file:///(?:[A-Za-z]:/|Users/|home/)", re.IGNORECASE)),
+    (
+        "Personal email",
+        re.compile(
+            r"\b[A-Za-z0-9._%+-]+@(?:gmail|googlemail|icloud|proton|protonmail|fastmail|yahoo|outlook|hotmail)\.[A-Za-z]{2,}\b",
+            re.IGNORECASE,
+        ),
+    ),
+    ("Tailscale FQDN", re.compile(r"\b[A-Za-z0-9-]+\.[A-Za-z0-9-]+\.ts\.net\b", re.IGNORECASE)),
+    (
+        "Private/Tailscale IPv4",
+        re.compile(
+            r"(?<![0-9.])(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])|192\.168|172\.(?:1[6-9]|2\d|3[01])|10\.(?:\d{1,2}|1\d\d|2[0-4]\d|25[0-5]))\.(?:\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(?:\d{1,2}|1\d\d|2[0-4]\d|25[0-5])(?![0-9./])"
+        ),
+    ),
+    (
+        "Secret/API token",
+        re.compile(
+            r"\b(?:ghp_|gho_|github_pat_|cfut_|op_service_account_?|crsr_|whsec_|sk-[A-Za-z0-9]|ya29\.|xox[bpoas]-|AIzaSy)[A-Za-z0-9_.-]{10,}"
+            r"|\bAKIA[0-9A-Z]{16}\b"
+        ),
+    ),
+    ("Private key block", re.compile(r"-----BEGIN (?:RSA |OPENSSH |EC |ED25519 |PGP )?PRIVATE KEY-----")),
 ]
 
 

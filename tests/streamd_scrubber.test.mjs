@@ -11,13 +11,44 @@ import json, sys
 sys.path.insert(0, r'${path.join(ROOT, 'scripts')}')
 import physproof_streamd as s
 
-dirty = ("Read C:" + "\\\\Use" + "rs\\\\Alice\\\\secret.lean and /Use" + "rs/bob/key with ghp" + "_1234567890abcdef123456 and ya29" + ".a0AfH6SMBxyz12345 at 100.100.42.9 and 172.28.0.12 mail foo@example.com")
+dirty = ("Read C:" + "\\\\Use" + "rs\\\\Alice\\\\secret.lean and /Use" + "rs/bob/key with ghp" + "_1234567890abcdef123456 and ya29" + ".a0AfH6SMBxyz12345 at 100" + ".100.42.9 and 172" + ".28.0.12 mail foo@example.com")
 clean = s.scrub_text(dirty, ["SecretWord"])
 assert "Alice" not in clean and "bob" not in clean
-assert "ghp_" not in clean and "ya29." not in clean and "100.100.42.9" not in clean and "172.28.0.12" not in clean and "foo@example.com" not in clean
+assert "ghp_" not in clean and "ya29." not in clean and ("100" + ".100.42.9") not in clean and ("172" + ".28.0.12") not in clean and "foo@example.com" not in clean
 
-nested = s.scrub_obj({"host": {"note": "172.28.0.12 alice@" + "example.org"}, "arr": ["10.0.0.5"]}, [])
-assert "172.28.0.12" not in nested["host"]["note"] and "example.org" not in nested["host"]["note"] and "10.0.0.5" not in nested["arr"][0]
+nested = s.scrub_obj({"host": {"note": "172" + ".28.0.12 alice@" + "example.org"}, "arr": ["10" + ".0.0.5"]}, [])
+assert ("172" + ".28.0.12") not in nested["host"]["note"] and "example.org" not in nested["host"]["note"] and ("10" + ".0.0.5") not in nested["arr"][0]
+
+# split_ingest_batches must enforce <= 256 KiB and <= 100 rows AND defer terminal build status to final batch
+big_payload = {
+    "session_id": "test-run",
+    "active": True,
+    "clear": True,
+    "events": [{"kind": "lean", "text": "x" * 2200} for _ in range(135)],
+    "build": {
+        "run_id": "run-1",
+        "status": "completed",
+        "host": {"cpu_model": "Xeon"},
+        "summary": {"elapsed_s": 12.5},
+        "samples": [{"cpu_pct": 55.0, "ram_used_gb": 8.0, "ram_total_gb": 32.0} for _ in range(120)],
+        "modules": [{"module": f"PhysProof.M{i}", "elapsed_ms": 10.0} for i in range(45)],
+    },
+}
+parts = s.split_ingest_batches(big_payload)
+assert len(parts) >= 4, f"Expected >= 4 split batches, got {len(parts)}"
+assert parts[0].get("clear") is True
+for idx, part in enumerate(parts):
+    raw_len = len(json.dumps(part, ensure_ascii=False).encode("utf-8"))
+    rows = len(part.get("events", [])) + len(part.get("build", {}).get("samples", [])) + len(part.get("build", {}).get("modules", []))
+    assert raw_len <= 256 * 1024, f"Batch {idx} exceeded 256 KiB ({raw_len} B)"
+    assert rows <= 100, f"Batch {idx} exceeded 100 rows ({rows})"
+    if idx > 0:
+        assert "clear" not in part
+build_parts = [p["build"] for p in parts if "build" in p]
+assert all(bp["status"] == "running" for bp in build_parts[:-1]), "Intermediate build batches must stay 'running'"
+assert build_parts[-1]["status"] == "completed" and build_parts[-1].get("summary") == {"elapsed_s": 12.5}
+assert sum(len(bp.get("samples", [])) for bp in build_parts) == 120
+assert sum(len(bp.get("modules", [])) for bp in build_parts) == 45
 
 # Allowlist must reject SYSTEM_MESSAGE and USER_INPUT
 assert s.parse_transcript_line(json.dumps({"type": "SYSTEM_MESSAGE", "thinking": "secret"}), []) == []

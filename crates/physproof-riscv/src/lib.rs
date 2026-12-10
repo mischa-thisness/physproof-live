@@ -82,7 +82,7 @@ static mut SNAP: CpuSnapshot = CpuSnapshot {
     regs: [0; 32],
     pc: RESET_PC,
     mstatus: 0x0000_000A_0000_1800,
-    misa: 0x8000_0000_0014_112D, // RV64IMAFDC + S + U
+    misa: 0x8000_0000_0014_1100, // RV64IM + S + U
     mtvec: 0,
     mepc: 0,
     mcause: 0,
@@ -598,7 +598,7 @@ pub unsafe extern "C" fn reset() {
     SNAP.regs = [0; 32];
     SNAP.pc = RESET_PC;
     SNAP.mstatus = 0x0000_000A_0000_1800;
-    SNAP.misa = 0x8000_0000_0014_112D;
+    SNAP.misa = 0x8000_0000_0014_1100;
     SNAP.mtvec = 0;
     MSCRATCH = 0;
     SNAP.mepc = 0;
@@ -902,27 +902,38 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                 let res = if funct7 == 1 {
                     match funct3 {
                         0 => a.wrapping_mul(b),
+                        1 => (((a as i64 as i128) * (b as i64 as i128)) >> 64) as u64,
+                        2 => (((a as i64 as i128) * (b as u64 as i128)) >> 64) as u64,
                         3 => (((a as u128) * (b as u128)) >> 64) as u64,
                         4 => if b == 0 { u64::MAX } else { ((a as i64).wrapping_div(b as i64)) as u64 },
                         5 => if b == 0 { u64::MAX } else { a / b },
                         6 => if b == 0 { a } else { ((a as i64).wrapping_rem(b as i64)) as u64 },
                         7 => if b == 0 { a } else { a % b },
-                        _ => 0,
+                        _ => {
+                            trap(2, word as u64);
+                            continue;
+                        }
                     }
-                } else {
-                    match (funct3, (word >> 30) & 1) {
+                } else if funct7 == 0 || funct7 == 0b0100000 {
+                    match (funct3, funct7) {
                         (0, 0) => a.wrapping_add(b),
-                        (0, 1) => a.wrapping_sub(b),
+                        (0, 0b0100000) => a.wrapping_sub(b),
                         (1, 0) => a << (b & 0x3F),
                         (2, 0) => u64::from((a as i64) < (b as i64)),
                         (3, 0) => u64::from(a < b),
                         (4, 0) => a ^ b,
                         (5, 0) => a >> (b & 0x3F),
-                        (5, 1) => ((a as i64) >> (b & 0x3F)) as u64,
+                        (5, 0b0100000) => ((a as i64) >> (b & 0x3F)) as u64,
                         (6, 0) => a | b,
                         (7, 0) => a & b,
-                        _ => 0,
+                        _ => {
+                            trap(2, word as u64);
+                            continue;
+                        }
                     }
+                } else {
+                    trap(2, word as u64);
+                    continue;
                 };
                 set_reg(rd, res);
             }
@@ -937,20 +948,26 @@ pub unsafe extern "C" fn step(max_cycles: u32) -> u32 {
                         5 => if b == 0 { u32::MAX } else { a / b },
                         6 => if b == 0 { a } else { ((a as i32).wrapping_rem(b as i32)) as u32 },
                         7 => if b == 0 { a } else { a % b },
-                        _ => 0,
-                    }
-                } else {
-                    match (funct3, (word >> 30) & 1) {
-                        (0, 0) => a.wrapping_add(b),
-                        (0, 1) => a.wrapping_sub(b),
-                        (1, 0) => a << (b & 0x1F),
-                        (5, 0) => a >> (b & 0x1F),
-                        (5, 1) => ((a as i32) >> (b & 0x1F)) as u32,
                         _ => {
                             trap(2, word as u64);
                             continue;
                         }
                     }
+                } else if funct7 == 0 || funct7 == 0b0100000 {
+                    match (funct3, funct7) {
+                        (0, 0) => a.wrapping_add(b),
+                        (0, 0b0100000) => a.wrapping_sub(b),
+                        (1, 0) => a << (b & 0x1F),
+                        (5, 0) => a >> (b & 0x1F),
+                        (5, 0b0100000) => ((a as i32) >> (b & 0x1F)) as u32,
+                        _ => {
+                            trap(2, word as u64);
+                            continue;
+                        }
+                    }
+                } else {
+                    trap(2, word as u64);
+                    continue;
                 };
                 set_reg(rd, (res32 as i32) as i64 as u64);
             }

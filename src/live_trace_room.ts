@@ -232,6 +232,8 @@ export interface ArchiveManifest {
   chain_tip_sha256?: string;
   chunks: ArchiveChunkMeta[];
   rollups?: ArchiveChunkMeta[];
+  sessions_synced_at?: number;
+  session_chunks?: ArchiveChunkMeta[];
 }
 
 // Initial WebSocket hello tail size for instant <10ms first paint; full history from #1
@@ -654,8 +656,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
     };
   }
 
-  private readAllRunSummaries(limit = MAX_RUN_SUMMARIES): BuildRunSummary[] {
+  private readAllRunSummaries(limit = MAX_RUN_SUMMARIES, offset = 0): BuildRunSummary[] {
     const safeLimit = Math.max(1, Math.min(MAX_RUN_SUMMARIES, Math.floor(limit) || MAX_RUN_SUMMARIES));
+    const safeOffset = Math.max(0, Math.floor(offset) || 0);
     const rows = this.ctx.storage.sql
       .exec<{
         run_id: string;
@@ -675,8 +678,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
                 sample_count, module_count, last_cpu_pct, last_ram_used_gb
          FROM build_runs
          ORDER BY updated_at DESC
-         LIMIT ?`,
-        safeLimit
+         LIMIT ? OFFSET ?`,
+        safeLimit,
+        safeOffset
       )
       .toArray();
 
@@ -877,6 +881,29 @@ export class LiveTraceRoom extends DurableObject<Env> {
 
   async getAllBuildRuns(): Promise<BuildRunSummary[]> {
     return this.readAllRunSummaries();
+  }
+
+  async getBuildRunsPage(opts: { limit?: number; offset?: number } = {}): Promise<{
+    total_runs: number;
+    offset: number;
+    has_more: boolean;
+    runs: BuildRunSummary[];
+  }> {
+    const safeOffset = Math.max(0, Math.floor(opts.offset || 0));
+    const runs = this.readAllRunSummaries(opts.limit, safeOffset);
+    const metaRuns = this.ctx.storage.sql
+      .exec<{ total_build_runs: number }>('SELECT total_build_runs FROM session_meta WHERE id = 1')
+      .toArray()[0];
+    const total =
+      metaRuns && metaRuns.total_build_runs >= 0
+        ? Math.max(metaRuns.total_build_runs, safeOffset + runs.length)
+        : safeOffset + runs.length;
+    return {
+      total_runs: total,
+      offset: safeOffset,
+      has_more: safeOffset + runs.length < total,
+      runs,
+    };
   }
 
   private recordBuildIngest(

@@ -13,9 +13,9 @@ on:
         type: boolean
         default: false
       lean_os_tag:
-        description: "mischa-thisness/lean-os release tag containing leanos_*.ndjson.gz assets"
+        description: "mischa-thisness/physproof-system release tag containing leanos_*/soc_*.ndjson.gz assets"
         type: string
-        default: "v0.4.0"
+        default: "v0.7.0"
 
 permissions:
   contents: read
@@ -126,7 +126,7 @@ jobs:
             curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/history.json?nocache=1" -o _fresh/live-history.json || rm -f _fresh/live-history.json
           fi
 
-      - name: Extract fresh PPL3 + PPLG v2 + tags.json + meta.json + dossier shards + chronicle + history
+      - name: Extract fresh PPL3 + PPLG v3 + tags.json + meta.json + dossier shards + chronicle + history
         run: |
           HIST_ARGS=""
           if [ -s "_fresh/live-history.json" ]; then
@@ -134,7 +134,7 @@ jobs:
           fi
           python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json $HIST_ARGS
 
-      - name: Verify 12-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
+      - name: Verify 14-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
         run: |
           python scripts/verify_dossiers.py --physproof-dir _physproof_src --system-dir _physproof_system_src --env-manifest _fresh/env-manifest.json --citation-lock _physproof_src/citation_lock.json
 

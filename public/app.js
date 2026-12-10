@@ -6,7 +6,7 @@ const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
 const QUERY_PTR = 0x00100;
 const OUT_PTR = 0x00400;
-const BIN_PTR = 0x03000;
+const BIN_PTR = 0x08400;
 const POOL_SIZE = 52;
 
 if (new URLSearchParams(location.search).get('mode') === 'tv') {
@@ -215,7 +215,7 @@ let wasmInstance = null;
 let wasmMemory = null;
 let queryView = null;
 let outU32 = null;
-let activeIds = new Uint32Array(2048);
+let activeIds = new Uint32Array(8192);
 let rows = [];
 let pathToRowId = new Map();
 let meta = null;
@@ -1156,22 +1156,8 @@ function runSearch(resetScroll = true) {
   const wasmSort = sortMode >= 12 ? 0 : sortMode;
   let hits;
   let parsedLiveOnly = false;
-  if (wasmInstance.exports.parse_and_search_v4) {
-    hits = wasmInstance.exports.parse_and_search_v4(
-      written,
-      areaFilter,
-      reqFlags,
-      forbidFlags,
-      scopeFilter,
-      wasmSort,
-      sortDir
-    );
-    parsedLiveOnly = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 508, 1)[0] !== 0;
-  } else if (wasmInstance.exports.search_v3) {
-    hits = wasmInstance.exports.search_v3(written, areaFilter, reqFlags, forbidFlags, 0, 255, scopeFilter, wasmSort, sortDir);
-  } else {
-    hits = wasmInstance.exports.search(written, areaFilter, reqFlags & 0x0f, wasmSort);
-  }
+  hits = wasmInstance.exports.parse_and_search_v4(written, areaFilter, reqFlags, forbidFlags, scopeFilter, wasmSort, sortDir);
+  parsedLiveOnly = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 508, 1)[0] !== 0;
   const effLiveOnly = liveOnlyFilter || parsedLiveOnly;
 
   let outCount = 0;
@@ -1379,7 +1365,7 @@ function renderEngineHudViz() {
     svg.appendChild(svgEl('circle', { cx: last[0], cy: last[1], r: 2, class: 'hsvg-dot-live' }));
   }
   const bootTxt = coldBootMsLast > 0 ? `boot ${coldBootMsLast.toFixed(0)}ms` : '1-RTT boot';
-  mountHudViz('hud-viz-engine', svg, `${bootTxt} · 9 wasm cores`);
+  mountHudViz('hud-viz-engine', svg, `${bootTxt} · 10 wasm cores`);
 }
 
 function renderHudMicroViz(allRows) {
@@ -2835,14 +2821,6 @@ function wireEvents() {
     el('tel-wasm-diag')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  if (el('brand-home') && !provToggleBtn) {
-    el('brand-home').addEventListener('click', (e) => {
-      e.preventDefault();
-      if (!livePaneEl.hidden) toggleLive(false);
-      if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
-      switchView('index');
-    });
-  }
   tabIndexBtn.addEventListener('click', () => openTabView('index', false));
   tabGraphBtn.addEventListener('click', () => openTabView('graph', true));
   liveToggleBtn.addEventListener('click', () => {
@@ -3038,12 +3016,16 @@ async function boot() {
   wasmMemory = mem;
   globalThis.__pplWasm = { exports: instance.exports, memory: mem };
 
+  const binCap = wasmInstance.exports.bin_cap ? wasmInstance.exports.bin_cap() : 0xe0000;
+  if (binBuf.byteLength > binCap) throw new Error(`PPL3 ${binBuf.byteLength}B > ${binCap}B`);
   const u8 = new Uint8Array(mem.buffer);
   u8.set(new Uint8Array(binBuf), BIN_PTR);
   const modCount = wasmInstance.exports.init();
+  const outCap = Math.max(modCount, wasmInstance.exports.out_cap ? wasmInstance.exports.out_cap() : 8192);
 
   queryView = new Uint8Array(mem.buffer, QUERY_PTR, 768);
-  outU32 = new Uint32Array(mem.buffer, OUT_PTR, 2048);
+  outU32 = new Uint32Array(mem.buffer, OUT_PTR, outCap);
+  if (activeIds.length < outCap) activeIds = new Uint32Array(outCap);
 
   const dv = new DataView(mem.buffer);
   const binVer = dv.getUint32(BIN_PTR + 4, true);

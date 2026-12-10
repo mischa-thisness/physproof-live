@@ -41,7 +41,7 @@ TOUCHED_KEYS = (
     "refactored_or_repaired",
     "root_gates",
 )
-MOD_RE = re.compile(r"^(PhysProof|ClassicalInfo|QuantumInfo)(\.[A-Za-z0-9_']+)+$")
+MOD_RE = re.compile(r"^(?:PhysProof|(?:PhysProof|ClassicalInfo|QuantumInfo|EllipticPdes)(?:\.[A-Za-z0-9_']+)+)$")
 SHA_RE = re.compile(r"^[0-9a-f]{7,40}$")
 TAG_RE = re.compile(r"^PP-\d{4}$")
 DATE_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")

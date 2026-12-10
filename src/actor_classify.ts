@@ -187,7 +187,7 @@ export const KNOWN_AGENT_SIGNATURES: ReadonlyArray<{
 const AGENT_DISCOVERY_PATH_RE =
   /^\/(?:llms(?:-full)?\.txt|openapi\.json|sitemap\.xml|mcp(?:\b|\/)|\.well-known\/(?:mcp|agent-skills|api-catalog|agent(?:-card)?\.json|search))/i;
 const LIVE_DATA_PATH_RE =
-  /^\/(?:meta\.json|soc\.json|lean-os\.json|proofs\.json|tags\.json|env-manifest\.json|chronicle\.json|history\.json|control-cert\.json|dossier-[a-zA-Z0-9_-]+\.json|proof-[a-zA-Z0-9_-]+\.ndjson\.gz|physproof\.bin|graph\.bin|soc-die\.bin)$|^\/*\?(?:log=|format=(?:md|markdown|json)\b)/i;
+  /^\/(?:meta\.json|soc\.json|lean-os\.json|proofs\.json|tags\.json|env-manifest\.json|chronicle\.json|history\.json|control-cert\.json|lab\.json|engine\.bin|engine-nodes-[0-9]+\.bin|dossier-[a-zA-Z0-9_-]+\.json|proof-[a-zA-Z0-9_-]+\.ndjson\.gz|physproof\.bin|graph\.bin|soc-die\.bin)$|^\/*\?(?:log=|format=(?:md|markdown|json)\b)/i;
 const CLI_CLIENT_RE =
   /\b(curl|wget|python-httpx|python-requests|aiohttp|urllib|Go-http-client|node-fetch|undici|axios|reqwest|Bun|Deno|httpie|PowerShell)\b/i;
 

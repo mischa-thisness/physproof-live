@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Hybrid 1C Citation Lockfile Refresher + 12-Gate Offline Dossier & E3 Calibration Verifier.
+"""Hybrid 1C Citation Lockfile Refresher + 14-Gate Offline Dossier & E3 Calibration Verifier.
 
 Modes:
   1. Default (100% offline CI, <100 ms, zero network calls):
-     Enforces all 12 governance gates across `dossiers/<area>/<Subsector>.json`,
+     Enforces all 14 governance gates across `dossiers/<area>/<Subsector>.json`,
      `PhysProof/citation_lock.json`, `public/data/env-manifest.json`, `public/data/soc.json`,
      and the Automated 4-Pair E3 Calibration Suite.
   2. `--refresh-citations` (authoring-time ONLY, stdlib `urllib` only):
@@ -601,7 +601,10 @@ def validate_dossier_schema(doc: Any, label: str) -> list[str]:
         return errs
 
     mod = doc["module"]
-    if not isinstance(mod, str) or not re.match(r"^(PhysProof|ClassicalInfo|QuantumInfo)(\.[A-Za-z0-9_']+)+$", mod):
+    if not isinstance(mod, str) or not re.match(
+        r"^(?:PhysProof|(?:PhysProof|ClassicalInfo|QuantumInfo|EllipticPdes)(?:\.[A-Za-z0-9_']+)+)$",
+        mod,
+    ):
         errs.append(f"{label}: invalid module name {mod!r}")
 
     fp = doc["fingerprints"]
@@ -1059,7 +1062,7 @@ def verify_all_gates(
                 uc = doc["provenance"]["upstream_code"]
                 if not uc or (up["repo"] and up["repo"].lower() not in uc["repo"].lower()) or (up["commit"] and not uc["commit"].startswith(up["commit"][:8])):
                     errors.append(f"[Gate 8] {rel_lbl}: upstream_code mismatch against LICENSES/third-party-manifest.json ({up})")
-            elif not mod.startswith(("ClassicalInfo.", "QuantumInfo.")):
+            elif not mod.startswith(("ClassicalInfo.", "QuantumInfo.", "EllipticPdes.")):
                 if doc["provenance"]["code_license"] != "CC0-1.0" or doc["provenance"]["upstream_code"] is not None:
                     errors.append(f"[Gate 8] {rel_lbl}: in-house CC0-1.0 module must not declare third-party license/upstream")
 

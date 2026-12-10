@@ -1351,17 +1351,64 @@ export class TelemetryHub extends DurableObject<Env> {
     }
 
     const totalSessions = this.counters.total_sessions;
+    let sessionShardsWritten = 0;
 
     if (written > 0 || forcePartial) {
-      const allSessions = this.ctx.storage.sql
-        .exec<StoredSessionRow>('SELECT * FROM sessions ORDER BY first_seen ASC')
-        .toArray();
-      const sNdjson = allSessions.map((r) => JSON.stringify(r)).join('\n') + (allSessions.length ? '\n' : '');
-      const sBytes = new TextEncoder().encode(sNdjson);
-      await this.env.CORPUS_R2.put('archive/telemetry/sessions-latest.ndjson', sBytes, {
-        httpMetadata: { contentType: 'application/x-ndjson; charset=utf-8' },
-        customMetadata: { count: String(allSessions.length), crc32: crc32HexWasm(sBytes) },
-      });
+      // Bounded O(1)-memory incremental session archiving (500 rows/page max in V8 RAM, zero OOM at 100k+ sessions)
+      const sinceTs = forcePartial && !Array.isArray(manifest.session_chunks) ? 0 : (manifest.sessions_synced_at || 0);
+      let sOff = 0;
+      let maxSeenTs = sinceTs;
+      if (!Array.isArray(manifest.session_chunks)) manifest.session_chunks = [];
+      while (sessionShardsWritten < 4) {
+        const pageRows = this.ctx.storage.sql
+          .exec<StoredSessionRow>(
+            'SELECT * FROM sessions WHERE last_seen > ? ORDER BY last_seen ASC, sid ASC LIMIT ? OFFSET ?',
+            sinceTs,
+            ARCHIVE_CHUNK_SIZE,
+            sOff
+          )
+          .toArray();
+        if (!pageRows.length) break;
+        const minTs = pageRows[0].last_seen;
+        const maxTs = pageRows[pageRows.length - 1].last_seen;
+        if (maxTs > maxSeenTs) maxSeenTs = maxTs;
+        const shardIdx = manifest.session_chunks.length + 1;
+        const sNdjson = pageRows.map((r) => JSON.stringify(r)).join('\n') + '\n';
+        const sBytes = new TextEncoder().encode(sNdjson);
+        const sCrc = crc32HexWasm(sBytes);
+        const sKey = `archive/telemetry/sessions-delta-${padSeq(shardIdx)}.ndjson`;
+        await this.env.CORPUS_R2.put(sKey, sBytes, {
+          httpMetadata: { contentType: 'application/x-ndjson; charset=utf-8' },
+          customMetadata: { count: String(pageRows.length), crc32: sCrc, min_ts: String(minTs), max_ts: String(maxTs) },
+        });
+        manifest.session_chunks.push({
+          key: sKey,
+          min_seq: minTs,
+          max_seq: maxTs,
+          count: pageRows.length,
+          bytes: sBytes.byteLength,
+          crc32: sCrc,
+          sealed_at: Date.now(),
+        });
+        sessionShardsWritten += 1;
+        sOff += pageRows.length;
+        if (pageRows.length < ARCHIVE_CHUNK_SIZE) break;
+      }
+      if (maxSeenTs > sinceTs) {
+        manifest.sessions_synced_at = maxSeenTs;
+      }
+      // Keep single-file convenience snapshot only while totalSessions <= 2000 (strictly bounded <8 MiB RAM)
+      if (totalSessions <= 2000 && (sessionShardsWritten > 0 || forcePartial)) {
+        const boundedSessions = this.ctx.storage.sql
+          .exec<StoredSessionRow>('SELECT * FROM sessions ORDER BY first_seen ASC LIMIT 2000')
+          .toArray();
+        const sNdjson = boundedSessions.map((r) => JSON.stringify(r)).join('\n') + (boundedSessions.length ? '\n' : '');
+        const sBytes = new TextEncoder().encode(sNdjson);
+        await this.env.CORPUS_R2.put('archive/telemetry/sessions-latest.ndjson', sBytes, {
+          httpMetadata: { contentType: 'application/x-ndjson; charset=utf-8' },
+          customMetadata: { count: String(boundedSessions.length), crc32: crc32HexWasm(sBytes) },
+        });
+      }
 
       const manifestJson = JSON.stringify(manifest);
       this.ctx.storage.sql.exec(

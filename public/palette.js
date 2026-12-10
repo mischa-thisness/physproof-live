@@ -1,5 +1,5 @@
 // PhysProof Live — Thin DOM Shim for Bare-Metal Rust `ui.wasm` Command Palette (⌘K)
-import { loadUiWasm } from './ui_wasm.js';
+const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
 
 const ui = await loadUiWasm();
 const enc = new TextEncoder();
@@ -15,7 +15,8 @@ export function createCommandPalette(actions) {
     ['VIEWS', '7 · Track 3 E4 Experimental Lab', '7 / E', () => actions.switchView('lab')],
     ['VIEWS', '8 · Toggle Parallel Live Feeds Drawer', '8 / L', () => actions.toggleLive()],
     ['VIEWS', '9 · Edge, Browser & Colab Telemetry', '9 / T', () => actions.switchView('telemetry')],
-    ['GLOBAL', 'Verify 48 Proofs in Browser (nanoda_lib)', 'V', () => actions.toggleVerify()],
+    ['VIEWS', 'N · Autonomous Engine Observatory', 'N', () => actions.switchView('engine')],
+    ['GLOBAL', 'Verify 56 Proofs in Browser (nanoda_lib)', 'V', () => actions.toggleVerify()],
     ['GLOBAL', '8-Layer Stack & Trust Surface Map', '0', () => actions.toggleStack()],
     ['GLOBAL', 'Read-Only Remote MCP & Agent Hub', 'A', () => actions.toggleAgents()],
     ['GLOBAL', 'Build Provenance, Toolchain & Copy Build', '', () => actions.toggleProv()],

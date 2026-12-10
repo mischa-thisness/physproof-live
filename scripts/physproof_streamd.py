@@ -192,43 +192,140 @@ def _post_single_batch(endpoint: str, token: str, payload: dict[str, Any]) -> di
         return json.loads(resp.read().decode("utf-8"))
 
 
-def post_batch(endpoint: str, token: str, payload: dict[str, Any]) -> dict[str, Any]:
-    """Send an ingest batch without truncation, splitting oversized event lists across sequential POSTs."""
-    events = payload.get("events")
-    if not isinstance(events, list) or len(events) <= 1:
-        return _post_single_batch(endpoint, token, payload)
+MAX_BATCH_BYTES = 200 * 1024  # Safely under Worker MAX_INGEST_BYTES = 256 KiB
+MAX_BATCH_ROWS = 90           # Safely under Worker MAX_INGEST_ROWS = 100
 
+
+def _batch_row_count(p: dict[str, Any]) -> int:
+    evs = p.get("events")
+    bld = p.get("build") if isinstance(p.get("build"), dict) else {}
+    smps = bld.get("samples") if isinstance(bld, dict) else None
+    mods = bld.get("modules") if isinstance(bld, dict) else None
+    return (
+        (len(evs) if isinstance(evs, list) else 0)
+        + (len(smps) if isinstance(smps, list) else 0)
+        + (len(mods) if isinstance(mods, list) else 0)
+    )
+
+
+def split_ingest_batches(
+    payload: dict[str, Any],
+    max_bytes: int = MAX_BATCH_BYTES,
+    max_rows: int = MAX_BATCH_ROWS,
+) -> list[dict[str, Any]]:
+    """Split an ingest payload into sequential batches obeying Worker <=256 KiB and <=100-row caps without truncation."""
     encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    if len(encoded) <= 512 * 1024:
-        return _post_single_batch(endpoint, token, payload)
+    if len(encoded) <= max_bytes and _batch_row_count(payload) <= max_rows:
+        return [payload]
 
-    # Split large event batches cleanly so zero bytes are ever dropped or truncated
     base_meta = {k: v for k, v in payload.items() if k not in ("events", "build")}
-    last_res: dict[str, Any] = {"ok": True}
-    chunk: list[dict[str, Any]] = []
-    chunk_bytes = 0
+    events = list(payload.get("events") or []) if isinstance(payload.get("events"), list) else []
+    raw_build = payload.get("build") if isinstance(payload.get("build"), dict) else None
+
+    batches: list[dict[str, Any]] = []
     first_chunk = True
+
+    def make_sub() -> dict[str, Any]:
+        nonlocal first_chunk
+        sub = dict(base_meta)
+        if not first_chunk:
+            sub.pop("clear", None)
+        first_chunk = False
+        return sub
+
+    # 1. Partition trace events respecting both byte and row ceilings
+    ev_chunk: list[dict[str, Any]] = []
+    ev_bytes = 0
     for ev in events:
         ev_sz = len(json.dumps(ev, ensure_ascii=False).encode("utf-8"))
-        if chunk and chunk_bytes + ev_sz > 400 * 1024:
-            sub = dict(base_meta)
-            sub["events"] = chunk
-            if not first_chunk:
-                sub.pop("clear", None)
-            last_res = _post_single_batch(endpoint, token, sub)
-            first_chunk = False
-            chunk = []
-            chunk_bytes = 0
-        chunk.append(ev)
-        chunk_bytes += ev_sz
+        if ev_chunk and (len(ev_chunk) >= max_rows or ev_bytes + ev_sz > max_bytes):
+            sub = make_sub()
+            sub["events"] = ev_chunk
+            batches.append(sub)
+            ev_chunk = []
+            ev_bytes = 0
+        ev_chunk.append(ev)
+        ev_bytes += ev_sz
 
-    final_sub = dict(base_meta)
-    final_sub["events"] = chunk
-    if not first_chunk:
-        final_sub.pop("clear", None)
-    if "build" in payload:
-        final_sub["build"] = payload["build"]
-    return _post_single_batch(endpoint, token, final_sub) if (chunk or "build" in payload) else last_res
+    if not raw_build:
+        if ev_chunk or not batches:
+            sub = make_sub()
+            if ev_chunk:
+                sub["events"] = ev_chunk
+            batches.append(sub)
+        return batches
+
+    if ev_chunk:
+        sub = make_sub()
+        sub["events"] = ev_chunk
+        batches.append(sub)
+
+    # 2. Partition build samples + modules while deferring terminal status ('completed'/'failed') to the final batch
+    samples = list(raw_build.get("samples") or []) if isinstance(raw_build.get("samples"), list) else []
+    modules = list(raw_build.get("modules") or []) if isinstance(raw_build.get("modules"), list) else []
+    final_status = raw_build.get("status")
+    build_base = {k: v for k, v in raw_build.items() if k not in ("samples", "modules", "status", "summary", "host")}
+    total_build_items = len(samples) + len(modules)
+
+    if total_build_items == 0:
+        sub = make_sub()
+        sub["build"] = dict(raw_build)
+        batches.append(sub)
+        return batches
+
+    s_idx = 0
+    m_idx = 0
+    first_build = True
+    while s_idx < len(samples) or m_idx < len(modules):
+        b_part = dict(build_base)
+        if first_build and "host" in raw_build:
+            b_part["host"] = raw_build["host"]
+        first_build = False
+
+        take_s: list[Any] = []
+        take_m: list[Any] = []
+        part_bytes = len(json.dumps(b_part, ensure_ascii=False).encode("utf-8")) + 256
+        while s_idx < len(samples) and len(take_s) < max_rows:
+            item_sz = len(json.dumps(samples[s_idx], ensure_ascii=False).encode("utf-8"))
+            if take_s and part_bytes + item_sz > max_bytes:
+                break
+            take_s.append(samples[s_idx])
+            part_bytes += item_sz
+            s_idx += 1
+        while m_idx < len(modules) and (len(take_s) + len(take_m)) < max_rows:
+            item_sz = len(json.dumps(modules[m_idx], ensure_ascii=False).encode("utf-8"))
+            if (take_s or take_m) and part_bytes + item_sz > max_bytes:
+                break
+            take_m.append(modules[m_idx])
+            part_bytes += item_sz
+            m_idx += 1
+
+        is_last = s_idx >= len(samples) and m_idx >= len(modules)
+        if take_s:
+            b_part["samples"] = take_s
+        if take_m:
+            b_part["modules"] = take_m
+        if is_last:
+            if final_status is not None:
+                b_part["status"] = final_status
+            if "summary" in raw_build:
+                b_part["summary"] = raw_build["summary"]
+        else:
+            b_part["status"] = "running"
+
+        sub = make_sub()
+        sub["build"] = b_part
+        batches.append(sub)
+
+    return batches
+
+
+def post_batch(endpoint: str, token: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Send an ingest batch without truncation, splitting oversized payloads across sequential POSTs."""
+    last_res: dict[str, Any] = {"ok": True}
+    for sub in split_ingest_batches(payload):
+        last_res = _post_single_batch(endpoint, token, sub)
+    return last_res
 
 
 def parse_transcript_line(raw_line: str, extra_terms: list[str]) -> list[dict[str, Any]]:

@@ -6,18 +6,21 @@ use core::panic::PanicInfo;
 
 // Fixed linear memory layout inside imported 2 MiB (32 pages, non-growing) WebAssembly.Memory.
 // Address 0x00000..0x000FF is intentionally reserved so pointers are strictly non-null in LLVM IR.
-const QUERY_PTR: usize = 0x00100;   // 768 B UTF-8 lowercased query scratch
-const OUT_PTR: usize = 0x00400;     // up to 2816 u32 matched module indices
-const BIN_PTR: usize = 0x03000;     // PPL3 packed binary corpus (~272 KiB)
-const LOWER_PTR: usize = 0x80000;   // SIMD128 lowercased UTF-8 string pool shadow
-const RADIX_A: usize = 0x100000;        // 4096 x u64 (32 KiB) LSD radix ping buffer
-const RADIX_B: usize = 0x108000;        // 4096 x u64 (32 KiB) LSD radix pong buffer
-const RADIX_CNT: usize = 0x110000;      // 256 x u32 (1 KiB) counting histogram
-const HUD_VIZ_PTR: usize = 0x111000;    // 128 x u32 (512 B) flat #index HUD micro-viz stats
-const EB_COUNTS_PTR: usize = 0x111800;  // 32 x u32 (128 B) 4x5 E x B matrix + row/col sums
-const SCRATCH_A_PTR: usize = 0x112000;  // 16 KiB input scratch A (emp u8 / curve f32)
-const SCRATCH_B_PTR: usize = 0x116000;  // 16 KiB input scratch B (br u8)
-const SCRATCH_OUT_PTR: usize = 0x11A000;// 16 KiB output scratch (bezier f32[6] / curve xy f32[2*N])
+const QUERY_PTR: usize = 0x00100;       // 768 B UTF-8 lowercased query scratch
+const OUT_PTR: usize = 0x00400;         // up to 8192 u32 matched module indices (32 KiB)
+const OUT_CAP: usize = 8192;
+const BIN_PTR: usize = 0x08400;         // PPL3 packed binary corpus (up to 896 KiB = 0xE0000 B)
+const BIN_CAP: usize = 0xE0000;
+const LOWER_PTR: usize = 0xE8400;       // SIMD128 lowercased UTF-8 string pool shadow (up to 768 KiB = 0xC0000 B)
+const LOWER_CAP: usize = 0xC0000;
+const RADIX_A: usize = 0x1A8400;        // 8192 x u64 (64 KiB) LSD radix ping buffer
+const RADIX_B: usize = 0x1B8400;        // 8192 x u64 (64 KiB) LSD radix pong buffer
+const RADIX_CNT: usize = 0x1C8400;      // 256 x u32 (1 KiB) counting histogram
+const HUD_VIZ_PTR: usize = 0x1C9000;    // 128 x u32 (512 B) flat #index HUD micro-viz stats
+const EB_COUNTS_PTR: usize = 0x1C9800;  // 32 x u32 (128 B) 4x5 E x B matrix + row/col sums
+const SCRATCH_A_PTR: usize = 0x1CA000;  // 16 KiB input scratch A (emp u8 / curve f32)
+const SCRATCH_B_PTR: usize = 0x1CE000;  // 16 KiB input scratch B (br u8)
+const SCRATCH_OUT_PTR: usize = 0x1D2000;// 16 KiB output scratch (bezier f32[6] / curve xy f32[2*N])
 
 #[panic_handler]
 fn panic(_info: &PanicInfo) -> ! {
@@ -46,7 +49,7 @@ pub unsafe extern "C" fn init() -> u32 {
     unsafe {
         let mod_count = rd_u32(BIN_PTR + 8);
         let str_off = rd_u32(BIN_PTR + 48) as usize;
-        let str_len = rd_u32(BIN_PTR + 52) as usize;
+        let str_len = (rd_u32(BIN_PTR + 52) as usize).min(LOWER_CAP);
 
         let src = (BIN_PTR + str_off) as *const u8;
         let dst = LOWER_PTR as *mut u8;
@@ -256,7 +259,7 @@ unsafe fn sort_hits(rec_base: usize, out: *mut u32, n: usize, sort_mode: u32, so
             return;
         }
         let asc = sort_dir == 1;
-        let cap = n.min(4096);
+        let cap = n.min(OUT_CAP);
         let mut src = RADIX_A as *mut u64;
         let mut dst = RADIX_B as *mut u64;
         let cnt = RADIX_CNT as *mut u32;
@@ -394,8 +397,10 @@ pub unsafe extern "C" fn search_v3(
                     continue;
                 }
             }
-            *out.add(hits as usize) = i;
-            hits += 1;
+            if (hits as usize) < OUT_CAP {
+                *out.add(hits as usize) = i;
+                hits += 1;
+            }
             i += 1;
         }
         if hits > 1 && (sort_mode != 0 || sort_dir != 0) {
@@ -403,6 +408,26 @@ pub unsafe extern "C" fn search_v3(
         }
         hits
     }
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn out_ptr() -> u32 {
+    OUT_PTR as u32
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn out_cap() -> u32 {
+    OUT_CAP as u32
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn bin_ptr() -> u32 {
+    BIN_PTR as u32
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn bin_cap() -> u32 {
+    BIN_CAP as u32
 }
 
 /// Legacy v2 entrypoint (forwards to search_v3 for full backward compatibility).

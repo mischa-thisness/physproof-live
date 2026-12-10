@@ -12,7 +12,7 @@
  *                                and immutable R2 archive seal (`archive-flush`) -> LiveTraceRoom + TelemetryHub + R2
  * - POST / (default JSON)     -> Passive browser/viewport/GPU telemetry -> Workers Analytics Engine + TelemetryHub DO (append-only forever) + R2 archive
  * - PUT /                     -> Constant-time Bearer-authenticated R2 publisher (`X-PhysProof-File`) validated in bare-metal `edge.wasm`
- * - GET /physproof.bin        -> R2 live PPL2 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
+ * - GET /physproof.bin        -> R2 live PPL3 packed binary (`application/x-protobuf`, RFC 9842 `Use-As-Dictionary`)
  * - GET /graph.bin            -> R2 live PPLG GPU-aligned dependency DAG binary
  * - GET /tags.json            -> R2 permanent PP-XXXX tags, HeadlineScopeLedger grades, formalization.yaml & references.bib
  * - GET /env-manifest.json    -> R2 Tier-2 compiler-generated #formalization_env_json v1/v2 snapshot (optional)
@@ -65,17 +65,24 @@ import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.17.6';
-const ROOT_CACHE_PATH = '/__edge_root_v36';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v36';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v36';
+const ASSET_REV = '0.17.7';
+const ROOT_CACHE_PATH = '/__edge_root_v37';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v37';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v37';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
-const ALLOWED_ROOMS = new Set(['main', 'lean-os', 'soc', 'engine'] as const);
-type AllowedRoom = 'main' | 'lean-os' | 'soc' | 'engine';
+const ALLOWED_ROOMS = new Set(['main', 'lean-os', 'soc', 'control', 'engine'] as const);
+type AllowedRoom = 'main' | 'lean-os' | 'soc' | 'control' | 'engine';
 const MAX_INGEST_BYTES = 256 * 1024;
 const MAX_INGEST_ROWS = 100;
+const TEL_BEACON_BURST_WINDOW_MS = 30_000;
+const TEL_BEACON_BURST_MAX = 24;
+const TEL_GLOBAL_WINDOW_MS = 10_000;
+const TEL_GLOBAL_NEW_SID_MAX = 60;
+const telBeaconBurst = new Map<string, { winStart: number; count: number }>();
+let telGlobalWinStart = 0;
+let telGlobalNewSids = 0;
 
 const EARLY_HINTS_LINK = [
   `</app.css?v=${ASSET_REV}>; rel=preload; as=style`,
@@ -207,6 +214,9 @@ const SECURITY_HEADERS: Record<string, string> = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' wss:; img-src 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'self'",
 };
 
 function jsonResponse(data: unknown, status = 200, extra: Record<string, string> = {}): Response {
@@ -348,6 +358,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/history.json',
   '/control-cert.json',
   '/lab.json',
+  '/engine.bin',
   '/physproof.bin',
   '/graph.bin',
   '/soc-die.bin',
@@ -363,6 +374,7 @@ function isAllowedEdgeAgentPath(pathname: string): boolean {
   if (pathname.startsWith('/.well-known/') || pathname.startsWith('/mcp/')) return true;
   if (/^\/dossier-[a-zA-Z0-9_-]{1,64}\.json$/.test(pathname)) return true;
   if (/^\/proof-[a-zA-Z0-9_-]{1,64}\.ndjson\.gz$/.test(pathname)) return true;
+  if (/^\/engine-nodes-[0-9]{1,8}\.bin$/.test(pathname)) return true;
   return false;
 }
 
@@ -1241,8 +1253,23 @@ async function handleLogQuery(
       }
       return readonlyJsonResponse({ error: 'build_run_not_found' }, 404);
     }
-    const [runs, latest] = await Promise.all([stub.getAllBuildRuns(), stub.getBuildSnapshot()]);
-    return readonlyJsonResponse({ room, total_runs: runs.length, runs, latest }, 200, { 'Cache-Control': 'no-store' });
+    const offset = parseOptionalInt(url.searchParams.get('offset')) ?? 0;
+    const [page, latest] = await Promise.all([
+      stub.getBuildRunsPage({ limit, offset }),
+      stub.getBuildSnapshot(),
+    ]);
+    return readonlyJsonResponse(
+      {
+        room,
+        total_runs: page.total_runs,
+        offset: page.offset,
+        has_more: page.has_more,
+        runs: page.runs,
+        latest,
+      },
+      200,
+      { 'Cache-Control': 'no-store' }
+    );
   }
 
   if (logType === 'archive') {
@@ -1254,32 +1281,28 @@ async function handleLogQuery(
         return null;
       }
     };
-    let [mainManifest, leanOsManifest, socManifest, engineManifest, telemetryManifest] = await Promise.all([
-      readJson('archive/live/main/manifest.json'),
-      readJson('archive/live/lean-os/manifest.json'),
-      readJson('archive/live/soc/manifest.json'),
-      readJson('archive/live/engine/manifest.json'),
-      readJson('archive/telemetry/manifest.json'),
-    ]);
     const forceSync =
       url.searchParams.get('sync') === '1' && (await isAuthorizedSyncBypass(request, env));
-    // Auto-seal initial immutable R2 archive & apply one-time day-1 backfill if not yet sealed
-    if (!mainManifest || !leanOsManifest || !socManifest || !engineManifest || !telemetryManifest || forceSync) {
+    // Public GET /?log=archive is strictly read-only; seal/backfill runs ONLY on authorized ?sync=1 (or POST archive-flush).
+    if (forceSync) {
       await Promise.all([
         env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
         env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
         env.LIVE_TRACE.getByName('soc').syncArchiveToR2('soc', true),
+        env.LIVE_TRACE.getByName('control').syncArchiveToR2('control', true),
         env.LIVE_TRACE.getByName('engine').syncArchiveToR2('engine', true),
         env.TELEMETRY_HUB.getByName('global').ensureInitialBackfillAndArchive(),
       ]);
-      [mainManifest, leanOsManifest, socManifest, engineManifest, telemetryManifest] = await Promise.all([
+    }
+    const [mainManifest, leanOsManifest, socManifest, controlManifest, engineManifest, telemetryManifest] =
+      await Promise.all([
         readJson('archive/live/main/manifest.json'),
         readJson('archive/live/lean-os/manifest.json'),
         readJson('archive/live/soc/manifest.json'),
+        readJson('archive/live/control/manifest.json'),
         readJson('archive/live/engine/manifest.json'),
         readJson('archive/telemetry/manifest.json'),
       ]);
-    }
     return readonlyJsonResponse(
       {
         retention: 'forever',
@@ -1288,6 +1311,7 @@ async function handleLogQuery(
           live_main: mainManifest,
           live_lean_os: leanOsManifest,
           live_soc: socManifest,
+          live_control: controlManifest,
           live_engine: engineManifest,
           telemetry: telemetryManifest,
         },
@@ -1338,7 +1362,7 @@ async function handleSourceQuery(
     const fetchRaw = async (r: string) => {
       const ghRaw = `https://raw.githubusercontent.com/mischa-thisness/${repoSlug}/${r}/${rawPath}`;
       return fetch(ghRaw, {
-        headers: { 'User-Agent': 'physproof-live/0.17.4 (+https://physproof.thisness.us)' },
+        headers: { 'User-Agent': `physproof-live/${ASSET_REV} (+https://physproof.thisness.us)` },
       });
     };
 
@@ -2144,10 +2168,11 @@ async function handleArchiveFlush(request: Request, env: Env): Promise<Response>
   const authErr = await requireIngestBearer(request, env, 'main');
   if (authErr) return authErr;
 
-  const [mainArc, leanOsArc, socArc, engineArc, telArc] = await Promise.all([
+  const [mainArc, leanOsArc, socArc, controlArc, engineArc, telArc] = await Promise.all([
     env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
     env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
     env.LIVE_TRACE.getByName('soc').syncArchiveToR2('soc', true),
+    env.LIVE_TRACE.getByName('control').syncArchiveToR2('control', true),
     env.LIVE_TRACE.getByName('engine').syncArchiveToR2('engine', true),
     env.TELEMETRY_HUB.getByName('global').syncArchiveToR2(true),
   ]);
@@ -2158,6 +2183,7 @@ async function handleArchiveFlush(request: Request, env: Env): Promise<Response>
       live_main: mainArc,
       live_lean_os: leanOsArc,
       live_soc: socArc,
+      live_control: controlArc,
       live_engine: engineArc,
       telemetry: telArc,
     },
@@ -2172,11 +2198,23 @@ async function handleTelemetryIngest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const contentLen = parseInt(request.headers.get('content-length') || '0', 10);
-  if (contentLen > 131072) return jsonResponse({ error: 'payload_too_large' }, 413);
+  if (Number.isFinite(contentLen) && contentLen > 131072) {
+    return jsonResponse({ error: 'payload_too_large' }, 413);
+  }
+
+  let rawText: string;
+  try {
+    rawText = await request.text();
+  } catch (_) {
+    return jsonResponse({ error: 'invalid_body' }, 400);
+  }
+  if (new TextEncoder().encode(rawText).byteLength > 131072) {
+    return jsonResponse({ error: 'payload_too_large' }, 413);
+  }
 
   let payload: ClientTelemetryPayload;
   try {
-    payload = (await request.json()) as ClientTelemetryPayload;
+    payload = JSON.parse(rawText) as ClientTelemetryPayload;
   } catch (_) {
     return jsonResponse({ error: 'invalid_json' }, 400);
   }
@@ -2184,6 +2222,30 @@ async function handleTelemetryIngest(
   const edge = extractEdgeContext(request, 'browser-js');
   const sid = (payload.sid || crypto.randomUUID()).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
   const kind = (payload.kind || 'boot').slice(0, 16);
+
+  // Per-session & per-isolate burst guard prevents unauthenticated POST floods from hammering DO SQLite
+  const now = Date.now();
+  const existingBurst = telBeaconBurst.get(sid);
+  if (existingBurst && now - existingBurst.winStart < TEL_BEACON_BURST_WINDOW_MS) {
+    if (existingBurst.count >= TEL_BEACON_BURST_MAX) {
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store', ...SECURITY_HEADERS } });
+    }
+    existingBurst.count += 1;
+  } else {
+    if (now - telGlobalWinStart >= TEL_GLOBAL_WINDOW_MS) {
+      telGlobalWinStart = now;
+      telGlobalNewSids = 0;
+    }
+    if (telGlobalNewSids >= TEL_GLOBAL_NEW_SID_MAX) {
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store', ...SECURITY_HEADERS } });
+    }
+    telGlobalNewSids += 1;
+    if (telBeaconBurst.size >= 512) {
+      const oldestSid = telBeaconBurst.keys().next().value;
+      if (oldestSid) telBeaconBurst.delete(oldestSid);
+    }
+    telBeaconBurst.set(sid, { winStart: now, count: 1 });
+  }
 
   // Write every substantive telemetry event to Workers Analytics Engine (skip 0-delta idle keepalives)
   if (kind !== 'heartbeat') {
@@ -2828,6 +2890,8 @@ async function dispatchFetch(
           { 'Cache-Control': 'public, max-age=60' }
         );
       }
+      const ed25519Sig = obj.customMetadata?.ed25519_sig || '';
+      const crc32Meta = obj.customMetadata?.crc32 || '';
       return new Response(obj.body, {
         status: 200,
         headers: {
@@ -2835,6 +2899,8 @@ async function dispatchFetch(
           'Cache-Control': 'public, max-age=120, stale-while-revalidate=3600',
           ETag: obj.httpEtag,
           'X-Corpus-Source': 'r2',
+          ...(ed25519Sig ? { 'X-PhysProof-Ed25519-Sig': ed25519Sig } : {}),
+          ...(crc32Meta ? { 'X-PhysProof-CRC32': crc32Meta } : {}),
           ...SECURITY_HEADERS,
           ...READONLY_AGENT_HEADERS,
         },

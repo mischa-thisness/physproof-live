@@ -38,18 +38,21 @@ const READONLY_TOOLS = [
   },
   {
     name: 'physproof_read_live_feed',
-    description: 'Read recent forever append-only live feed events from LiveTraceRoom (rooms: main, lean-os, soc).',
+    description: 'Read recent forever append-only live feed events from LiveTraceRoom (rooms: main, lean-os, soc, control, engine).',
     inputSchema: {
       type: 'object',
       properties: {
-        room: { type: 'string', enum: ['main', 'lean-os', 'soc'], default: 'main' },
+        room: { type: 'string', enum: ['main', 'lean-os', 'soc', 'control', 'engine'], default: 'main' },
         limit: { type: 'integer', minimum: 1, maximum: 100, default: 30 },
       },
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true },
     async execute(args = {}) {
-      const room = args.room === 'lean-os' || args.room === 'soc' ? args.room : 'main';
+      const room =
+        args.room === 'lean-os' || args.room === 'soc' || args.room === 'control' || args.room === 'engine'
+          ? args.room
+          : 'main';
       const limit = Math.max(1, Math.min(100, Number(args.limit) || 30));
       return fetchJson(`/?log=live&room=${encodeURIComponent(room)}&limit=${limit}`);
     },

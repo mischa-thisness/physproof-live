@@ -102,6 +102,7 @@ META_IO_TCB_ALLOWLIST: set[str] = {
     "PhysProof/Linter.lean",
     "PhysProof/Axioms/MathLibDebt.lean",
     "PhysProof/Axioms/LiveAxiomInventory.lean",
+    "PhysProof/Util/AxiomCooccurrence.lean",
     "PhysProof/Util/ProbePremises.lean",
     "PhysProof/Util/PhysTagAttribute.lean",
     "PhysProof/Util/HeadlineScope.lean",
@@ -113,10 +114,23 @@ META_IO_TCB_ALLOWLIST: set[str] = {
     "PhysProof/Util/AssertPureKernel.lean",
     "PhysProof/Util/ProbeDegenerate.lean",
     "PhysProof/Util/SorryCarriers.lean",
+    "PhysProof/Validation/Omnibus.lean",
     "PhysProof/Validation/RootGates.lean",
     "PhysProof/Validation/PermanentSorryRegistry.lean",
     "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
     "PhysProof/Foundations/Metatheory/PisoAuditCli.lean",
+}
+
+EVAL_LEGACY_ALLOWLIST: set[str] = {
+    "PhysProof/Computable/HydrogenSpectrum.lean",
+    "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+    "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+    "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+}
+
+VENDOR_SORRY_PINNED_CEILINGS: dict[str, int] = {
+    "vendor/elliptic-pde": 0,
+    "vendor/lean-quantuminfo": 13,
 }
 
 # Exact per-file ceiling for `native_decide` tactic invocations (ratchets down only).
@@ -136,30 +150,39 @@ AESOP_ATTR_RE = re.compile(
     r"(?:@\[|\battribute\s*\[)\s*aesop\b(?:[^\[\]\n;]|\[[^\[\]\n;]*\])*\]"
     r"|\badd_aesop_rules\b(?:\s*\([^)\n;]*\)|\s+(?:safe|unsafe|norm|\d+%?|apply|forward|constructors|cases|tactic|simp|destruct|unfold|erule))+"
 )
-NATIVE_DECIDE_RE = re.compile(r"(?<![`.])\bnative_decide\b")
+NATIVE_DECIDE_RE = re.compile(r"(?<!`)\bnative_decide\b")
+SORRY_TOKEN_RE = re.compile(r"(?<!`)\bsorry\b")
+EVAL_CMD_RE = re.compile(r"(?<!`)#eval\b")
 ZERO_ESCAPE_HATCH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("implemented_by", re.compile(r"(?<![`.])\bimplemented_by\b")),
-    ("csimp", re.compile(r"(?<![`.])\bcsimp\b")),
-    ("@[extern]", re.compile(r"(?:@\[[^\]]*\bextern\b|\battribute\s*\[[^\]]*\bextern\b)")),
-    ("debug.skipKernelTC", re.compile(r"(?<![`.])\b(?:debug\.)?skipKernelTC\b")),
-    ("trustedArith", re.compile(r"(?<![`.])\btrustedArith\b")),
-    ("unsafe", re.compile(r"(?<![`.])\bunsafe\b")),
+    ("implemented_by", re.compile(r"(?<!`)\bimplemented_by\b")),
+    ("csimp", re.compile(r"(?<!`)\bcsimp\b")),
+    ("@[extern]", re.compile(r"(?:@\[|\battribute\s*\[)(?:[^\[\]\n]|\[[^\[\]\n]*\])*\bextern\b")),
+    ("debug.skipKernelTC", re.compile(r"(?<!`)\b(?:debug\.)?skipKernelTC\b")),
+    ("trustedArith", re.compile(r"(?<!`)\btrustedArith\b")),
+    ("unsafe", re.compile(r"(?<!`)\bunsafe\b")),
     (
         "ofReduceBool/ofReduceNat/trustCompiler",
-        re.compile(r"(?<![`.])\b(?:_root_\.)?(?:Lean\.)?(?:ofReduceBool|ofReduceNat|trustCompiler)\b"),
+        re.compile(r"(?<!`)\b(?:_root_\.)?(?:Lean\.)?(?:ofReduceBool|ofReduceNat|trustCompiler)\b"),
     ),
-    ("bv_decide", re.compile(r"(?<![`.])\bbv_decide\b")),
-    ("addDeclCore", re.compile(r"(?<![`.])\b(?:_root_\.)?(?:Lean\.)?(?:Environment\.)?addDeclCore\b")),
+    ("bv_decide", re.compile(r"(?<!`)\bbv_decide\b")),
+    ("addDeclCore", re.compile(r"(?<!`)\baddDeclCore\b")),
     ("doCheck := false", re.compile(r"\bdoCheck\s*:=\s*false\b")),
-    ("setEnv", re.compile(r"(?<![`.])\b(?:_root_\.)?(?:Lean\.)?setEnv\b")),
-    ("modifyEnv", re.compile(r"(?<![`.])\b(?:_root_\.)?(?:Lean\.)?modifyEnv\b")),
-    ("sorryAx", re.compile(r"(?<![`.])\b(?:_root_\.)?sorryAx\b")),
+    ("setEnv", re.compile(r"(?<!`)\bsetEnv\b")),
+    ("modifyEnv", re.compile(r"(?<!`)\bmodifyEnv\b")),
+    ("sorryAx", re.compile(r"(?<!`)\bsorryAx\b")),
 ]
 NON_TCB_META_IO_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("run_elab", re.compile(r"(?<![`.])\brun_elab\b")),
-    ("run_cmd", re.compile(r"(?<![`.])\brun_cmd\b")),
-    ("initialize", re.compile(r"(?<![`.])\binitialize\b")),
-    ("IO.", re.compile(r"(?<![`.])\bIO\.[A-Za-z_]")),
+    ("run_elab", re.compile(r"(?<!`)\brun_elab\b")),
+    ("run_cmd", re.compile(r"(?<!`)\brun_cmd\b")),
+    ("initialize", re.compile(r"(?<!`)\binitialize\b")),
+    ("elab", re.compile(r"(?<!`)\belab(?:_rules)?\b")),
+    (
+        "meta_elab_attr",
+        re.compile(
+            r"(?:@\[|\battribute\s*\[)(?:[^\[\]\n]|\[[^\[\]\n]*\])*\b(?:command_elab|term_elab|tactic|macro|init)\b"
+        ),
+    ),
+    ("IO.", re.compile(r"(?<!`)\bIO\.[A-Za-z_]")),
 ]
 LAKEFILE_FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("skipKernelTC", re.compile(r"\b(?:debug\.)?skipKernelTC\b")),
@@ -167,17 +190,22 @@ LAKEFILE_FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("implemented_by", re.compile(r"\bimplemented_by\b")),
     ("csimp", re.compile(r"\bcsimp\b")),
     ("unsafe", re.compile(r"\bunsafe\b")),
-    ("extern", re.compile(r"@\[[^\]]*\bextern\b|\battribute\s*\[[^\]]*\bextern\b")),
+    ("extern", re.compile(r"(?:@\[|\battribute\s*\[)(?:[^\[\]\n]|\[[^\[\]\n]*\])*\bextern\b")),
     ("ofReduceBool/trustCompiler", re.compile(r"\b(?:Lean\.)?(?:ofReduceBool|ofReduceNat|trustCompiler)\b")),
     ("addDeclCore", re.compile(r"\baddDeclCore\b")),
     ("doCheck := false", re.compile(r"\bdoCheck\s*:=\s*false\b")),
-    ("--trust flag", re.compile(r"--trust(?:=|\s+)[1-9]")),
+    ("--trust flag", re.compile(r"(?:--trust|-t)(?:=|\s+)[1-9]|\b-t[1-9]\b")),
 ]
 
 # Paths quarantined from autonomous RSI edits (`CNL-20261208-15A8` Gate 0 P0-B + `CNL-20261208-2E61` G0-Sec).
 IMMUTABLE_EXACT_PATHS: set[str] = {
+    "PhysProof.lean",
     "PhysProof/Linter.lean",
     "PhysProof/Axioms/LiveAxiomInventory.lean",
+    "PhysProof/Axioms/MathLibDebt.lean",
+    "PhysProof/Axioms/DegenerateStatements.lean",
+    "PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean",
+    "PhysProof/Foundations/Metatheory/PisoAuditCli.lean",
     "PhysProof/Targets/TheoryCerts/Contract.lean",
     "TRUST.md",
     "README.md",
@@ -203,6 +231,7 @@ IMMUTABLE_EXACT_PATHS: set[str] = {
     "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
 }
 IMMUTABLE_PREFIXES: tuple[str, ...] = (
+    "PhysProof/Axioms/",
     "PhysProof/Validation/",
     "PhysProof/Util/",
     "LICENSES/",
@@ -212,11 +241,30 @@ IMMUTABLE_PREFIXES: tuple[str, ...] = (
 GAP_CORRECTNESS_RE = re.compile(r"^PhysProof/Foundations/ItFromBit/GapCorrectness[^/]*\.lean$")
 
 
-def is_immutable_path(rel: str) -> bool:
+BACKTICK_NAME_LIT_RE = re.compile(
+    r"(?<![A-Za-z0-9_'])`+[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*"
+)
+
+
+def mask_backtick_names(code_only: str) -> str:
+    """Mask pure Lean `Name` literals (e.g. `` `Lean.ofReduceBool ``) while keeping syntax quotations `` `(...) ``."""
+    return BACKTICK_NAME_LIT_RE.sub(lambda m: " " * len(m.group(0)), code_only)
+
+
+def normalize_immutable_input_path(rel: str) -> str:
+    if any(ord(c) < 32 for c in rel):
+        raise ValueError(f"Control character forbidden in path: {rel!r}")
     norm = rel.replace("\\", "/")
     while norm.startswith("./"):
         norm = norm[2:]
     norm = norm.lstrip("/")
+    if norm.startswith("-"):
+        raise ValueError(f"Leading '-' option-like filename forbidden: {rel!r}")
+    return norm
+
+
+def is_immutable_path(rel: str) -> bool:
+    norm = normalize_immutable_input_path(rel)
     if norm in IMMUTABLE_EXACT_PATHS:
         return True
     if any(norm.startswith(pref) for pref in IMMUTABLE_PREFIXES):
@@ -265,123 +313,184 @@ class BlockComment:
     body: str
 
 
-def lex_lean(src: str) -> tuple[list[BlockComment], str]:
-    """Nesting-aware Lean 4 lexer returning all block comments (incl. nested) and code-only view."""
+_CHAR_LIT_RE = re.compile(r"^'(?:\\x[0-9a-fA-F]{2}|\\u[0-9a-fA-F]{4}|\\.|[^'\\\n])'")
+
+
+def _is_lean_ident_char(ch: str) -> bool:
+    return ch.isalnum() or ch in "_'₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ" or (ord(ch) > 127 and not ch.isspace())
+
+
+def _raw_str_hashes(src: str, pos: int) -> int:
     n = len(src)
-    i = 0
+    if pos >= n or src[pos] != "r":
+        return 0
+    if pos > 0 and _is_lean_ident_char(src[pos - 1]):
+        return 0
+    j = pos + 1
+    while j < n and src[j] == "#":
+        j += 1
+    k = j - (pos + 1)
+    return k if (k >= 1 and j < n and src[j] == '"') else 0
+
+
+def lex_lean(src: str) -> tuple[list[BlockComment], str]:
+    """Nesting-aware Lean 4 lexer handling Char literals, raw strings, `{...}` interpolations & nested comments."""
+    n = len(src)
     line = 1
     code_chars: list[str] = []
     blocks: list[BlockComment] = []
-    # Stack of open block comments: (kind, start_idx, body_start_idx, start_line, depth)
-    stack: list[tuple[str, int, int, int, int]] = []
 
-    while i < n:
-        ch = src[i]
-        nxt = src[i + 1] if i + 1 < n else ""
-        if stack:
-            if ch == "/" and nxt == "-":
-                third = src[i + 2] if i + 2 < n else ""
-                if third == "!":
-                    kind = "moddoc"
-                    bstart = i + 3
-                    adv = 3
-                elif third == "-" and (i + 3 >= n or src[i + 3] != "/"):
-                    kind = "decldoc"
-                    bstart = i + 3
-                    adv = 3
-                else:
-                    kind = "plain"
-                    bstart = i + 2
-                    adv = 2
-                stack.append((kind, i, bstart, line, len(stack) + 1))
-                code_chars.append(" " * adv)
-                i += adv
-            elif ch == "-" and nxt == "/":
-                kind, s_idx, b_start, s_line, dep = stack.pop()
-                blocks.append(
-                    BlockComment(
-                        kind=kind,
-                        start_idx=s_idx,
-                        end_idx=i + 2,
-                        start_line=s_line,
-                        end_line=line,
-                        depth=dep,
-                        body=src[b_start:i],
-                    )
-                )
-                code_chars.append("  ")
-                i += 2
-            else:
-                if ch == "\n":
-                    line += 1
-                    code_chars.append("\n")
-                else:
-                    code_chars.append(" ")
-                i += 1
-            continue
-
-        # Outside block comments
-        if ch == "/" and nxt == "-":
-            third = src[i + 2] if i + 2 < n else ""
-            if third == "!":
-                kind = "moddoc"
-                bstart = i + 3
-                adv = 3
-            elif third == "-" and (i + 3 >= n or src[i + 3] != "/"):
-                kind = "decldoc"
-                bstart = i + 3
-                adv = 3
-            else:
-                kind = "plain"
-                bstart = i + 2
-                adv = 2
-            stack.append((kind, i, bstart, line, 1))
-            code_chars.append(" " * adv)
-            i += adv
-        elif ch == "-" and nxt == "-":
-            while i < n and src[i] != "\n":
-                code_chars.append(" ")
-                i += 1
-        elif ch == '"':
-            code_chars.append('"')
-            i += 1
-            while i < n:
-                c2 = src[i]
-                if c2 == "\\" and i + 1 < n:
-                    if src[i + 1] == "\n":
-                        line += 1
-                        code_chars.append(" \n")
+    def lex_span(i: int, stop_on_rbrace: bool) -> int:
+        nonlocal line
+        stack: list[tuple[str, int, int, int, int]] = []
+        brace_depth = 1 if stop_on_rbrace else 0
+        while i < n:
+            ch = src[i]
+            nxt = src[i + 1] if i + 1 < n else ""
+            if stack:
+                if ch == "/" and nxt == "-":
+                    third = src[i + 2] if i + 2 < n else ""
+                    if third == "!":
+                        kind, bstart, adv = "moddoc", i + 3, 3
+                    elif third == "-" and (i + 3 >= n or src[i + 3] != "/"):
+                        kind, bstart, adv = "decldoc", i + 3, 3
                     else:
-                        code_chars.append("  ")
+                        kind, bstart, adv = "plain", i + 2, 2
+                    stack.append((kind, i, bstart, line, len(stack) + 1))
+                    code_chars.append(" " * adv)
+                    i += adv
+                elif ch == "-" and nxt == "/":
+                    kind, s_idx, b_start, s_line, dep = stack.pop()
+                    blocks.append(
+                        BlockComment(
+                            kind=kind,
+                            start_idx=s_idx,
+                            end_idx=i + 2,
+                            start_line=s_line,
+                            end_line=line,
+                            depth=dep,
+                            body=src[b_start:i],
+                        )
+                    )
+                    code_chars.append("  ")
                     i += 2
-                elif c2 == '"':
-                    code_chars.append('"')
-                    i += 1
-                    break
                 else:
-                    if c2 == "\n":
+                    if ch == "\n":
                         line += 1
                         code_chars.append("\n")
                     else:
                         code_chars.append(" ")
                     i += 1
-        elif ch == "«":
-            code_chars.append(ch)
-            i += 1
-            while i < n and src[i] != "»":
-                if src[i] == "\n":
-                    line += 1
-                code_chars.append(src[i])
+                continue
+
+            if stop_on_rbrace:
+                if ch == "{":
+                    brace_depth += 1
+                    code_chars.append("{")
+                    i += 1
+                    continue
+                if ch == "}":
+                    brace_depth -= 1
+                    code_chars.append("}")
+                    i += 1
+                    if brace_depth == 0:
+                        return i
+                    continue
+
+            if ch == "/" and nxt == "-":
+                third = src[i + 2] if i + 2 < n else ""
+                if third == "!":
+                    kind, bstart, adv = "moddoc", i + 3, 3
+                elif third == "-" and (i + 3 >= n or src[i + 3] != "/"):
+                    kind, bstart, adv = "decldoc", i + 3, 3
+                else:
+                    kind, bstart, adv = "plain", i + 2, 2
+                stack.append((kind, i, bstart, line, 1))
+                code_chars.append(" " * adv)
+                i += adv
+                continue
+
+            if ch == "-" and nxt == "-":
+                while i < n and src[i] != "\n":
+                    code_chars.append(" ")
+                    i += 1
+                continue
+
+            raw_k = _raw_str_hashes(src, i)
+            if raw_k > 0:
+                end_tok = '"' + ("#" * raw_k)
+                open_len = 2 + raw_k
+                code_chars.append('"' + (" " * (open_len - 1)))
+                i += open_len
+                while i < n:
+                    if src.startswith(end_tok, i):
+                        code_chars.append((" " * (len(end_tok) - 1)) + '"')
+                        i += len(end_tok)
+                        break
+                    if src[i] == "\n":
+                        line += 1
+                        code_chars.append("\n")
+                    else:
+                        code_chars.append(" ")
+                    i += 1
+                continue
+
+            if ch == "'" and (i == 0 or not _is_lean_ident_char(src[i - 1])):
+                m_ch = _CHAR_LIT_RE.match(src[i:])
+                if m_ch:
+                    code_chars.append(" " * len(m_ch.group(0)))
+                    i += len(m_ch.group(0))
+                    continue
+
+            if ch == '"':
+                is_interp = i >= 2 and src[i - 1] == "!" and _is_lean_ident_char(src[i - 2])
+                code_chars.append('"')
                 i += 1
-            if i < n:
-                code_chars.append(src[i])
+                while i < n:
+                    c2 = src[i]
+                    if c2 == "\\" and i + 1 < n:
+                        if src[i + 1] == "\n":
+                            line += 1
+                            code_chars.append(" \n")
+                        else:
+                            code_chars.append("  ")
+                        i += 2
+                    elif c2 == '"':
+                        code_chars.append('"')
+                        i += 1
+                        break
+                    elif is_interp and c2 == "{":
+                        code_chars.append("{")
+                        i = lex_span(i + 1, stop_on_rbrace=True)
+                    else:
+                        if c2 == "\n":
+                            line += 1
+                            code_chars.append("\n")
+                        else:
+                            code_chars.append(" ")
+                        i += 1
+                continue
+
+            if ch == "«":
+                code_chars.append(ch)
                 i += 1
-        else:
+                while i < n and src[i] != "»":
+                    if src[i] == "\n":
+                        line += 1
+                    code_chars.append(src[i])
+                    i += 1
+                if i < n:
+                    code_chars.append(src[i])
+                    i += 1
+                continue
+
             if ch == "\n":
                 line += 1
             code_chars.append(ch)
             i += 1
+        return i
 
+    lex_span(0, stop_on_rbrace=False)
     return blocks, "".join(code_chars)
 
 
@@ -519,12 +628,13 @@ def check_file(
             ln = target.count("\n", 0, m.start()) + 1
             violations["pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
 
-    # 9. Zero unpinned compiler/kernel escape hatches (lexer-stripped code_only view)
-    code_no_aesop = mask_aesop_unsafe(code_only)
+    # 9. Zero unpinned compiler/kernel escape hatches (backtick-masked, guillemet-normalized code_only view)
+    code_scan = mask_backtick_names(code_only).replace("«", "").replace("»", "")
+    code_no_aesop = mask_aesop_unsafe(code_scan)
     for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
         if label == "modifyEnv" and rel in MODIFY_ENV_TCB_ALLOWLIST:
             continue
-        target = code_no_aesop if label == "unsafe" else code_only
+        target = code_no_aesop if label == "unsafe" else code_scan
         for m in rx.finditer(target):
             ln = target.count("\n", 0, m.start()) + 1
             violations["escape_hatch"].append(
@@ -534,17 +644,23 @@ def check_file(
     # 9b. Ban elaborator-time IO / metaprogramming hooks outside the TCB allowlist
     if rel not in META_IO_TCB_ALLOWLIST:
         for label, rx in NON_TCB_META_IO_PATTERNS:
-            for m in rx.finditer(code_only):
-                ln = code_only.count("\n", 0, m.start()) + 1
+            for m in rx.finditer(code_scan):
+                ln = code_scan.count("\n", 0, m.start()) + 1
                 violations["non_tcb_meta_io"].append(
                     f"{rel}:{ln}: forbidden non-TCB elaborator/IO hook `{label}` (`{m.group(0).strip()}`)"
                 )
+        if rel not in EVAL_LEGACY_ALLOWLIST:
+            for m in EVAL_CMD_RE.finditer(code_scan):
+                ln = code_scan.count("\n", 0, m.start()) + 1
+                violations["non_tcb_meta_io"].append(
+                    f"{rel}:{ln}: forbidden non-TCB `#eval` compile-time execution hook"
+                )
 
-    nd_matches = list(NATIVE_DECIDE_RE.finditer(code_only))
+    nd_matches = list(NATIVE_DECIDE_RE.finditer(code_scan))
     if nd_matches:
         pinned = NATIVE_DECIDE_PINNED_COUNTS.get(rel, 0)
         if len(nd_matches) > pinned:
-            first_ln = code_only.count("\n", 0, nd_matches[0].start()) + 1
+            first_ln = code_scan.count("\n", 0, nd_matches[0].start()) + 1
             violations["unpinned_native_decide"].append(
                 f"{rel}:{first_ln}: {len(nd_matches)} `native_decide` hit(s) exceeds pinned ceiling {pinned}"
             )
@@ -593,11 +709,20 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
         violations["trust_md_parity"].append("HeadlineScopeLedger.lean: missing `assert_headline_scope_count`")
         return
     ledger_total = int(m_count.group(1))
-    active = ledger_txt.split("assert_headline_scope_count")[0].split("/--\nerror:")[0]
+    active = re.split(r"/--\r?\nerror:", ledger_txt.split("assert_headline_scope_count")[0])[0]
     ledger_grades = {
         g: len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
         for g in ("whole", "clauses", "conditional_on", "toy_model")
     }
+    other_grades_total = sum(
+        len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
+        for g in ("more_general", "special_case", "statement_only", "refutes")
+    )
+    if sum(ledger_grades.values()) + other_grades_total != ledger_total:
+        violations["trust_md_parity"].append(
+            f"HeadlineScopeLedger.lean: sum of grades ({sum(ledger_grades.values()) + other_grades_total}) "
+            f"!= assert_headline_scope_count {ledger_total}"
+        )
 
     m_trust = TRUST_HEADLINE_RE.search(trust_txt)
     if not m_trust:
@@ -720,6 +845,7 @@ def check_vendor_tree(
             )
 
     scanned = 0
+    sorry_by_tree: dict[str, int] = defaultdict(int)
     for p in sorted(vendor_root.rglob("*.lean")):
         if ".lake" in p.parts:
             continue
@@ -727,6 +853,7 @@ def check_vendor_tree(
         rel = p.relative_to(repo).as_posix()
         src = p.read_text(encoding="utf-8", errors="replace")
         _, code_only = lex_lean(src)
+        code_scan = mask_backtick_names(code_only).replace("«", "").replace("»", "")
         src_no_urls = URL_SPAN_RE.sub(lambda m: " " * len(m.group(0)), src)
 
         # 1. Zero PII / local paths / secrets
@@ -736,31 +863,39 @@ def check_vendor_tree(
                 ln = target.count("\n", 0, m.start()) + 1
                 violations["vendor_pii_or_secret"].append(f"{rel}:{ln}: [{label}] `{m.group(0)[:40]}`")
 
-        # 2. Zero forbidden escape hatches, zero meta/IO hooks & zero native_decide in vendor/
-        code_no_aesop = mask_aesop_unsafe(code_only)
+        # 2. Zero forbidden escape hatches, zero meta/IO/#eval hooks & zero native_decide in vendor/
+        code_no_aesop = mask_aesop_unsafe(code_scan)
         for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
-            target = code_no_aesop if label == "unsafe" else code_only
+            target = code_no_aesop if label == "unsafe" else code_scan
             for m in rx.finditer(target):
                 ln = target.count("\n", 0, m.start()) + 1
                 violations["vendor_escape_hatch"].append(
                     f"{rel}:{ln}: forbidden escape hatch `{label}` in vendor/ (`{m.group(0).strip()}`)"
                 )
         for label, rx in NON_TCB_META_IO_PATTERNS:
-            for m in rx.finditer(code_only):
-                ln = code_only.count("\n", 0, m.start()) + 1
+            for m in rx.finditer(code_scan):
+                ln = code_scan.count("\n", 0, m.start()) + 1
                 violations["vendor_meta_io"].append(
                     f"{rel}:{ln}: forbidden elaborator/IO hook `{label}` in vendor/ (`{m.group(0).strip()}`)"
                 )
-        nd_matches = list(NATIVE_DECIDE_RE.finditer(code_only))
+        for m in EVAL_CMD_RE.finditer(code_scan):
+            ln = code_scan.count("\n", 0, m.start()) + 1
+            violations["vendor_meta_io"].append(
+                f"{rel}:{ln}: forbidden `#eval` compile-time execution hook in vendor/"
+            )
+        nd_matches = list(NATIVE_DECIDE_RE.finditer(code_scan))
         if nd_matches:
-            first_ln = code_only.count("\n", 0, nd_matches[0].start()) + 1
+            first_ln = code_scan.count("\n", 0, nd_matches[0].start()) + 1
             violations["vendor_native_decide"].append(
                 f"{rel}:{first_ln}: {len(nd_matches)} `native_decide` hit(s) forbidden in vendor/"
             )
 
-        # 3. Sub-license purity check for pure Apache-2.0 vendored trees
+        # 3. Sub-license purity & per-tree vendored sorry ceiling ratchet
         parts = rel.split("/")
         tree_key = f"vendor/{parts[1]}" if len(parts) >= 2 else ""
+        sorry_hits = len(SORRY_TOKEN_RE.findall(code_scan))
+        if sorry_hits:
+            sorry_by_tree[tree_key] += sorry_hits
         tree_meta = registered.get(tree_key)
         if tree_meta and str(tree_meta.get("license") or "").strip().lower() == "apache-2.0":
             for label, rx in APACHE_FORBIDDEN_SUBLICENSE_PATTERNS:
@@ -770,7 +905,68 @@ def check_vendor_tree(
                     violations["vendor_sublicense_mismatch"].append(
                         f"{rel}:{ln}: unexpected `{label}` inside pure Apache-2.0 tree `{tree_key}`"
                     )
+
+    for tree_key, total_sorrys in sorted(sorry_by_tree.items()):
+        ceiling = VENDOR_SORRY_PINNED_CEILINGS.get(tree_key, 0)
+        if total_sorrys > ceiling:
+            violations["vendor_sorry_ceiling"].append(
+                f"{tree_key}/: {total_sorrys} `sorry` token(s) exceeds pinned ceiling {ceiling}"
+            )
     return scanned
+
+
+def check_all_lean_barrel(repo: Path, violations: dict[str, list[str]]) -> None:
+    """Enforce `PhysProof.lean` 3-line contract & `PhysProof/All.lean` sorted barrel completeness."""
+    all_p = repo / "PhysProof" / "All.lean"
+    root_gates_p = repo / "PhysProof" / "Validation" / "RootGates.lean"
+    if not all_p.is_file() and not root_gates_p.is_file():
+        return
+
+    root_p = repo / "PhysProof.lean"
+    if root_p.is_file():
+        root_lines = root_p.read_text(encoding="utf-8", errors="replace").splitlines()
+        if len(root_lines) != 3 or root_lines[0].strip() != "import PhysProof.Validation.RootGates":
+            violations["barrel_completeness"].append(
+                f"PhysProof.lean: must remain exact 3 lines importing `PhysProof.Validation.RootGates` (found {len(root_lines)} lines)"
+            )
+
+    if not all_p.is_file():
+        violations["barrel_completeness"].append("PhysProof/All.lean: missing root barrel file")
+        return
+
+    all_txt = all_p.read_text(encoding="utf-8", errors="replace")
+    _, all_code = lex_lean(all_txt)
+    imported_mods = [
+        m.group(1).replace("«", "").replace("»", "")
+        for m in re.finditer(r"^[ \t]*(?:public\s+)?import\s+([^\s]+)", all_code, re.MULTILINE)
+    ]
+    if imported_mods != sorted(imported_mods):
+        violations["barrel_completeness"].append(
+            "PhysProof/All.lean: imports must be strictly sorted alphabetically"
+        )
+    if len(imported_mods) != len(set(imported_mods)):
+        violations["barrel_completeness"].append(
+            "PhysProof/All.lean: duplicate module imports detected"
+        )
+
+    excluded = {"PhysProof/All.lean", "PhysProof/Validation/RootGates.lean"}
+    disk_mods = sorted(
+        p.relative_to(repo).as_posix()[:-5].replace("/", ".")
+        for p in (repo / "PhysProof").rglob("*.lean")
+        if ".lake" not in p.parts and p.relative_to(repo).as_posix() not in excluded
+    )
+    imp_set = set(imported_mods)
+    disk_set = set(disk_mods)
+    orphaned = sorted(disk_set - imp_set)
+    stale = sorted(imp_set - disk_set)
+    for mod in orphaned:
+        violations["barrel_completeness"].append(
+            f"PhysProof/All.lean: orphaned module on disk missing from All.lean (`{mod}` — would bypass RootGates.lean!)"
+        )
+    for mod in stale:
+        violations["barrel_completeness"].append(
+            f"PhysProof/All.lean: imported module `{mod}` does not exist on disk"
+        )
 
 
 def resolve_physproof_dir(cli_dir: str | None) -> Path:
@@ -803,6 +999,11 @@ def main() -> int:
         default=None,
         help="Fail closed if any of the given repo-relative changed paths hits IMMUTABLE_PATHS quarantine",
     )
+    parser.add_argument(
+        "--check-immutable-stdin0",
+        action="store_true",
+        help="Read NUL-delimited repo-relative changed paths from stdin and check IMMUTABLE_PATHS quarantine",
+    )
     args = parser.parse_args()
 
     repo = resolve_physproof_dir(args.physproof_dir)
@@ -825,6 +1026,7 @@ def main() -> int:
         src = p.read_text(encoding="utf-8", errors="replace")
         check_file(rel, src, protected_apache, violations)
 
+    check_all_lean_barrel(repo, violations)
     check_lakefiles(repo, violations)
     check_trust_md_parity(repo, violations)
     vendored_trees = check_third_party_manifest(repo, violations)
@@ -832,12 +1034,22 @@ def main() -> int:
     if args.vendor_audit:
         vendor_files_scanned = check_vendor_tree(repo, vendored_trees, violations)
 
+    changed_to_check: list[str] = []
     if args.check_immutable_paths is not None:
-        for ch in args.check_immutable_paths:
+        changed_to_check.extend(args.check_immutable_paths)
+    if args.check_immutable_stdin0:
+        raw_in = sys.stdin.buffer.read()
+        for part in raw_in.split(b"\x00"):
+            if part:
+                changed_to_check.append(part.decode("utf-8", errors="strict"))
+    for ch in changed_to_check:
+        try:
             if is_immutable_path(ch):
                 violations["immutable_path_violation"].append(
                     f"{ch}: quarantined under IMMUTABLE_PATHS (autonomous modification forbidden)"
                 )
+        except ValueError as exc:
+            violations["immutable_path_violation"].append(f"{ch}: invalid path ({exc})")
 
     dt = time.perf_counter() - t0
     total = sum(len(v) for v in violations.values())

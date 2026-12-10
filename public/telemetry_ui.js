@@ -1,7 +1,7 @@
 // PhysProof Live — Lazy Forever Cloudflare & Browser Telemetry Observatory
 // Loaded strictly on demand via import(assetUrl('/telemetry_ui.js')) when #telemetry or #agents-pop opens.
 
-import { loadUiWasm, uiHistogramEdges, uiHistogramLinear } from './ui_wasm.js';
+const { loadUiWasm, uiHistogramEdges, uiHistogramLinear } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
 
 const TEL_KIND_NUM = { boot: 0, resize: 1, gpu: 2, vitals: 3, heartbeat: 4, leave: 5, agent_req: 6 };
 const TEL_ROW_H = 24;
@@ -2186,7 +2186,7 @@ export function createTelemetryUi(ctx) {
       ['riscv.wasm', 'Lazy (#os)', 'Cycle-accurate RV64GC + 8-PMP + Sv39 MMU emulator'],
       ['soc.wasm', 'Lazy (#soc)', '4-phase RTL simulator, Vault CE firewall & Landauer CSRs'],
       ['control.wasm', 'Lazy (#control)', 'Q4.11 ReLU MLP ZOH & symplectic integrators'],
-      ['tips.wasm', 'Lazy (Hover)', '752-entry two-part technical + plain-English rollover catalog'],
+      ['tips.wasm', 'Lazy (Hover)', '753-entry two-part technical + plain-English rollover catalog'],
       ['kernel.wasm', 'Lazy (Worker)', 'Upstream Rust nanoda_lib 0.4.33 independent Lean 4 kernel'],
     ];
     const frag = document.createDocumentFragment();

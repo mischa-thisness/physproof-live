@@ -1,6 +1,6 @@
 // PhysProof Live — Thin DOM Shim for Bare-Metal Rust `ui.wasm` 6-Tier Modular Frame Engine
 // All viewport classification, priority folding, 4K 3-col packing, presets & auto-reclaim execute in #![no_std] Rust Wasm.
-import { loadUiWasm } from './ui_wasm.js';
+const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
 
 const ui = await loadUiWasm();
 const STORAGE_KEY = 'ppl_frames_v1';

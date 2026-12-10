@@ -396,7 +396,7 @@ fn resolve_rv_pmp(raw: &[u8], flags: u32) -> u32 {
     1
 }
 
-const E_TIER_META: [(&str, &str, &str, &str, u8); 4] = [
+const E_TIER_META: [(&str, &str, &str, &str, u8); 5] = [
     (
         "E0",
         "Pure Math",
@@ -424,6 +424,13 @@ const E_TIER_META: [(&str, &str, &str, &str, u8); 4] = [
         "Laboratory measurement coupled directly to formal theory inside the Lean 4 kernel with zero external script gap.",
         "Real-world lab measurements are verified right inside the mathematical proof checker itself, leaving no untrusted Python script bridging theory and data.",
         TONE_PURE,
+    ),
+    (
+        "E4",
+        "Raw-Data Verified",
+        "Published trial-level experimental counts and anytime-valid martingale / likelihood bounds verified inside the Lean 4 kernel with client-RAM SHA-256 raw archive replay.",
+        "Goes beyond summary error bars all the way to raw laboratory event records\u{2014}reproducing exact trial counts privately in browser RAM and checking the statistical proof in Lean.",
+        TONE_LIVE,
     ),
 ];
 
@@ -466,7 +473,7 @@ const B_TIER_META: [(&str, &str, &str, &str, u8); 5] = [
 ];
 
 fn parse_e_idx(s: &[u8]) -> Option<usize> {
-    if s.len() >= 2 && s[0] == b'E' && s[1] >= b'0' && s[1] <= b'3' {
+    if s.len() >= 2 && s[0] == b'E' && s[1] >= b'0' && s[1] <= b'4' {
         Some((s[1] - b'0') as usize)
     } else {
         None
@@ -614,7 +621,7 @@ fn resolve_badge(norm: &[u8], flags: u32) -> u32 {
     if is_pp_tag(norm) {
         return find_exact(KIND_KEY, b"row.badge.pp");
     }
-    if (norm.len() >= 3 && norm[0] == b'E' && norm[1] >= b'0' && norm[1] <= b'3' && norm[2] == b' ')
+    if (norm.len() >= 3 && norm[0] == b'E' && norm[1] >= b'0' && norm[1] <= b'4' && norm[2] == b' ')
         || contains(norm, b"CANDIDATE BRIDGE")
     {
         return resolve_eb_cell(norm, 1);

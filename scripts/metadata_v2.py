@@ -1067,10 +1067,15 @@ def build_metadata_v2_and_pplg(
         # SPDX & SoC B3 bridge
         spdx_rec = third_party.get(mpath)
         if not spdx_rec:
+            is_epde = m["vendored"] and str(m.get("rel") or "").startswith("vendor/elliptic-pde/")
             spdx_rec = {
-                "license": "MIT" if m["vendored"] else "CC0-1.0",
-                "upstream_repo": "https://github.com/Timeroot/Lean-QuantumInfo" if m["vendored"] else "",
-                "upstream_commit": "",
+                "license": "Apache-2.0" if is_epde else ("MIT" if m["vendored"] else "CC0-1.0"),
+                "upstream_repo": (
+                    "https://github.com/alejandro-soto-franco/EllipticPDE"
+                    if is_epde
+                    else ("https://github.com/Timeroot/Lean-QuantumInfo" if m["vendored"] else "")
+                ),
+                "upstream_commit": "216a5e796a8296878a5fe70b9bb4cfa4d0ea6538" if is_epde else "",
                 "source_path": m["rel"],
                 "copyright": "",
             }

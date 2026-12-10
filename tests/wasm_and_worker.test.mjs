@@ -25,7 +25,7 @@ function readAppBundle() {
 
 const QUERY_PTR = 0x00100;
 const OUT_PTR = 0x00400;
-const BIN_PTR = 0x03000;
+const BIN_PTR = 0x08400;
 
 async function loadWasmFixture() {
   const wasmBytes = fs.readFileSync(WASM_PATH);
@@ -34,12 +34,17 @@ async function loadWasmFixture() {
 
   const mem = new WebAssembly.Memory({ initial: 32, maximum: 32 });
   const { instance } = await WebAssembly.instantiate(wasmBytes, { env: { memory: mem } });
+  assert.equal(instance.exports.bin_ptr(), BIN_PTR);
+  assert.equal(instance.exports.out_ptr(), OUT_PTR);
+  assert.equal(instance.exports.out_cap(), 8192);
+  assert.equal(instance.exports.bin_cap(), 0xe0000);
+  assert.ok(binBuf.byteLength <= instance.exports.bin_cap(), 'physproof.bin must fit inside BIN_CAP (896 KiB)');
   const u8 = new Uint8Array(mem.buffer);
   u8.set(binBuf, BIN_PTR);
   const modCount = instance.exports.init();
   const dv = new DataView(mem.buffer);
   const queryView = new Uint8Array(mem.buffer, QUERY_PTR, 768);
-  const outU32 = new Uint32Array(mem.buffer, OUT_PTR, 2048);
+  const outU32 = new Uint32Array(mem.buffer, OUT_PTR, 8192);
 
   return { instance, u8, dv, queryView, outU32, modCount, meta, wasmBytes, binBuf };
 }
@@ -1428,17 +1433,17 @@ test('PhysProof-SoC v0.2 manifest (soc.json) + soc.wasm cycle-accurate Stage-3/c
   assert.equal(socDoc.schema, 'physproof-soc-manifest/v1');
   assert.equal(socDoc.version, '0.2.0');
   assert.equal(socDoc.axiom_audit.passed, true);
-  assert.equal(socDoc.axiom_audit.theorem_count, 31);
+  assert.equal(socDoc.axiom_audit.theorem_count, 48);
   assert.equal(socDoc.mutant_kill_feed.passed, true);
-  assert.equal(socDoc.mutant_kill_feed.killed_count, 9);
-  assert.equal(socDoc.mutant_kill_feed.total_count, 9);
+  assert.equal(socDoc.mutant_kill_feed.killed_count, 11);
+  assert.equal(socDoc.mutant_kill_feed.total_count, 11);
   assert.equal(socDoc.eda.verilator.status, 'pass');
   assert.equal(socDoc.eda.iverilog_tb.status, 'pass');
   assert.equal(socDoc.eda.yosys_ecp5.status, 'pass');
   assert.equal(socDoc.eda.yosys_equiv.status, 'pass');
-  assert.equal(Object.keys(socDoc.eda.yosys_ecp5.modules).length, 9);
-  assert.equal(Object.keys(socDoc.eda.yosys_equiv.modules).length, 8);
-  assert.equal(socDoc.silicon_scope_ledger.length, 10);
+  assert.equal(Object.keys(socDoc.eda.yosys_ecp5.modules).length, 10);
+  assert.equal(Object.keys(socDoc.eda.yosys_equiv.modules).length, 9);
+  assert.equal(socDoc.silicon_scope_ledger.length, 13);
   assert.equal(Object.keys(socDoc.roms).length, 10);
   assert.ok(socWasm.length < 32 * 1024, `Expected compact zero-bss soc.wasm <32 KB, got ${socWasm.length}`);
 
@@ -3286,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.15.1');
+  assert.equal(initJson.result.serverInfo.version, '0.17.7');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3319,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.15.1');
+    assert.equal(doc.version, '0.17.7');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3774,7 +3779,7 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   const pplMem = new WebAssembly.Memory({ initial: 32, maximum: 32 });
   const { instance: pplInst } = await WebAssembly.instantiate(pplBytes, { env: { memory: pplMem } });
   const binBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'physproof.bin'));
-  new Uint8Array(pplMem.buffer).set(binBuf, 0x03000);
+  new Uint8Array(pplMem.buffer).set(binBuf, BIN_PTR);
   const modCount = pplInst.exports.init();
   assert.ok(modCount > 1000);
   const runV4 = (q) => {
@@ -4088,4 +4093,89 @@ test('v0.17.6 Side-by-Side Paired Module Dossier + Lean Source Viewer Docking & 
   assert.equal(normalizeLeanModuleName('os/PhysProofOS/Stage3Sv39Ipc.lean', 'os/PhysProofOS/Stage3Sv39Ipc.lean'), 'PhysProofOS.Stage3Sv39Ipc');
   assert.equal(normalizeLeanModuleName('vendor/lean-quantuminfo/QuantumInfo/Channel.lean', 'vendor/lean-quantuminfo/QuantumInfo/Channel.lean'), 'QuantumInfo.Channel');
   assert.equal(normalizeLeanModuleName('os/PhysProofOS/Boot.lean', 'os/PhysProofOS/Boot.lean', 'PhysProofOS.Boot'), 'PhysProofOS.Boot');
+});
+
+test('v0.17.7 Full-Repository Audit Hardening: 8192-cap PPL3 map, ?v= ui_wasm cache-busting, ZIP overflow immunity, RV64M mulh/mulhsu & illegal R-type traps, read-only log=archive & Ed25519 headers', async () => {
+  // 1. ui_wasm.js ?v= cache-busting across all 4 consumers
+  for (const f of ['frames.js', 'palette.js', 'lab.js', 'telemetry_ui.js']) {
+    const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
+    assert.ok(
+      src.includes('`./ui_wasm.js${new URL(import.meta.url).search}`'),
+      `public/${f} must propagate ?v= search params to ./ui_wasm.js`
+    );
+  }
+
+  // 2. ui.wasm::lab_parse_zip 32-bit usize wrap-around immunity on crafted ZIP headers
+  const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
+  const { instance: uiInst } = await WebAssembly.instantiate(uiBytes);
+  const ue = uiInst.exports;
+  const craftedZip = new Uint8Array(128);
+  const zdv = new DataView(craftedZip.buffer);
+  // Central Directory at offset 0 with lfh = 0xfffffff0 (would wrap lfh + 30 -> 14 without checked_add!)
+  zdv.setUint32(0, 0x02014b50, true);
+  zdv.setUint16(10, 0, true);
+  zdv.setUint32(20, 4, true);
+  zdv.setUint32(24, 4, true);
+  zdv.setUint16(28, 5, true); // "a.txt"
+  zdv.setUint32(42, 0xfffffff0, true);
+  craftedZip.set(new TextEncoder().encode('a.txt'), 46);
+  // EOCD at offset 106
+  zdv.setUint32(106, 0x06054b50, true);
+  zdv.setUint16(116, 1, true);
+  zdv.setUint32(122, 0, true);
+  const qPtr = ue.query_ptr();
+  const bPtr = ue.bulk_ptr(craftedZip.byteLength);
+  new Uint8Array(ue.memory.buffer, bPtr, craftedZip.byteLength).set(craftedZip);
+  const { written: sufLen } = new TextEncoder().encodeInto('a.txt', new Uint8Array(ue.memory.buffer, qPtr, 256));
+  assert.equal(ue.lab_parse_zip(craftedZip.byteLength, sufLen), 5, 'Overflowing lfh=0xfffffff0 must fail cleanly with code 5 without trapping');
+
+  // 3. riscv.wasm RV64M mulh / mulhsu + illegal R-type mcause=2 trap
+  const rvBytes = fs.readFileSync(path.join(ROOT, 'public', 'riscv.wasm'));
+  const { instance: rvInst } = await WebAssembly.instantiate(rvBytes);
+  const rv = rvInst.exports;
+  rv.clear_dram();
+  rv.reset();
+  const dramDv = new DataView(rv.memory.buffer, rv.dram_ptr(), 64);
+  // addi x5, x0, -3 (0xffd00293); addi x6, x0, 4 (0x00400313); mulh x7, x5, x6 (0x026293b3 -> -12 >> 64 = -1);
+  // mulhsu x8, x5, x6 (0x0262a433 -> (-3 * 4) >> 64 = -1); illegal R-type funct7=0x7f (0xfe6284b3 -> mcause=2)
+  const prog = [0xffd00293, 0x00400313, 0x026293b3, 0x0262a433, 0xfe6284b3];
+  prog.forEach((w, idx) => dramDv.setUint32(idx * 4, w >>> 0, true));
+  rv.set_rom_len(prog.length * 4);
+  rv.step(16);
+  const snapDv = new DataView(rv.memory.buffer, rv.snapshot_ptr(), 440);
+  assert.equal(snapDv.getBigUint64(7 * 8, true), 0xffffffffffffffffn, 'mulh(-3, 4) high 64 bits must be -1');
+  assert.equal(snapDv.getBigUint64(8 * 8, true), 0xffffffffffffffffn, 'mulhsu(-3, 4) high 64 bits must be -1');
+  assert.equal(snapDv.getUint32(388, true), 1, 'Illegal R-type funct7=0x7f must trap');
+  assert.equal(snapDv.getBigUint64(296, true), 2n, 'Illegal R-type trap must set mcause = 2');
+
+  // 4. edge.wasm classify_actor recognizes /lab.json and /engine.bin as programmatic api-agent endpoints
+  const edgeBytes = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
+  const { classifyTelemetryActorFallback } = await import('../src/actor_classify.ts');
+  assert.equal(
+    classifyTelemetryActorFallback({ ua: 'curl/8.7.1', accept: 'application/json', path: '/lab.json', access_mode: 'edge-http' }).actor_class,
+    'agent'
+  );
+  assert.equal(
+    classifyTelemetryActorFallback({ ua: 'curl/8.7.1', accept: 'application/octet-stream', path: '/engine.bin', access_mode: 'edge-http' }).actor_class,
+    'agent'
+  );
+  assert.ok(edgeBytes.length < 16384);
+
+  // 5. Worker source invariants: explicit CSP in SECURITY_HEADERS, read-only GET /?log=archive, Ed25519 response header, /engine.bin in wrangler.jsonc
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+  assert.ok(workerSrc.includes("'Content-Security-Policy':") && workerSrc.includes("'Permissions-Policy':"));
+  assert.ok(workerSrc.includes("'X-PhysProof-Ed25519-Sig': ed25519Sig"));
+  assert.ok(workerSrc.includes('if (forceSync) {') && !workerSrc.includes('!mainManifest || !leanOsManifest'));
+  assert.ok(wranglerSrc.includes('"/engine.bin"') && wranglerSrc.includes('"/engine-nodes-*.bin"'));
+
+  // 6. tips.wasm dynamic E4 badge/tier resolution + #tab-engine ID coverage
+  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
+  const { instance: tInst } = await WebAssembly.instantiate(tipsBytes);
+  const te = tInst.exports;
+  const tIn = new Uint8Array(te.memory.buffer, te.in_ptr(), te.in_cap());
+  const nTabEng = new TextEncoder().encodeInto('tab-engine', tIn).written;
+  assert.equal(te.resolve(1, nTabEng, 0), 1, 'tips.wasm KIND_ID must resolve #tab-engine');
+  const nE4 = new TextEncoder().encodeInto('E4', tIn).written;
+  assert.equal(te.resolve(24, nE4, 1), 1, 'tips.wasm KIND_EB_CELL must resolve dynamic E4 tier');
 });

@@ -464,15 +464,17 @@ export async function verifyHashChain(episodes, chainTipHex) {
   };
 }
 
-/** Inspect response attestation headers (`X-PhysProof-Ed25519-Sig`, `ETag`, `X-Corpus-Source`). */
+/** Inspect response attestation headers (`X-PhysProof-Ed25519-Sig`, `X-PhysProof-CRC32`, `ETag`, `X-Corpus-Source`). */
 export function inspectAttestationHeaders(headers) {
   const get = (k) => (headers && typeof headers.get === 'function' ? headers.get(k) || '' : '');
   const ed25519Sig = get('X-PhysProof-Ed25519-Sig');
+  const crc32 = get('X-PhysProof-CRC32');
   const etag = get('ETag');
   const source = get('X-Corpus-Source');
   return {
     ed25519Sig,
     hasEd25519Header: Boolean(ed25519Sig),
+    crc32,
     etag,
     source,
   };
@@ -807,7 +809,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       addKv(
         'R2 LIVE ENGINE ARCHIVE',
         state.archiveManifest
-          ? `${state.archiveManifest.total_events ?? 0} events · ${state.archiveManifest.chunk_count ?? 0} SHA-256 chunks`
+          ? `${state.archiveManifest.total_archived_events ?? state.archiveManifest.total_events ?? 0} events · ${(Array.isArray(state.archiveManifest.chunks) ? state.archiveManifest.chunks.length : state.archiveManifest.chunk_count) ?? 0} SHA-256 chunks`
           : 'No archived room=engine chunks sealed yet'
       );
       addKv(
@@ -834,12 +836,17 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           const tier = classifyTrustTier({ ...run, inFlight: true });
           const tdTier = el('td');
           tdTier.append(el('span', tier.badgeClass, tier.label));
+          const hostLbl =
+            run.cpu_model ||
+            run.runtime_tier ||
+            (typeof run.host === 'string' ? run.host : run.host?.cpu_model || run.host?.provider) ||
+            '—';
           tr.append(
             el('td', '', run.run_id || run.id || '—'),
             tdTier,
             el('td', '', run.status || 'in_flight'),
-            el('td', '', run.host || '—'),
-            el('td', '', fmtTime(run.updated_ms || run.ts_ms || 0))
+            el('td', '', hostLbl),
+            el('td', '', fmtTime(run.updated_at || run.updated_ms || run.ts_ms || 0))
           );
           tbody.append(tr);
         }

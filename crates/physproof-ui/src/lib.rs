@@ -504,7 +504,8 @@ pub unsafe extern "C" fn lab_parse_zip(zip_len: u32, suf_len: u32) -> u32 {
 
         let mut e = 0usize;
         while e < cd_entries {
-            if pos + 46 > n || rd32(pos) != 0x02014b50 { return 3; }
+            let Some(name_start) = pos.checked_add(46) else { return 3; };
+            if name_start > n || rd32(pos) != 0x02014b50 { return 3; }
             let method = rd16(pos + 10);
             let comp_size = rd32(pos + 20);
             let uncomp_size = rd32(pos + 24);
@@ -512,9 +513,10 @@ pub unsafe extern "C" fn lab_parse_zip(zip_len: u32, suf_len: u32) -> u32 {
             let extra_len = rd16(pos + 30);
             let cmt_len = rd16(pos + 32);
             let lfh = rd32(pos + 42);
-            let name_start = pos + 46;
-            pos += 46 + name_len + extra_len + cmt_len;
-            if name_start + name_len > n { return 3; }
+            let Some(name_end) = name_start.checked_add(name_len) else { return 3; };
+            let Some(next_pos) = name_end.checked_add(extra_len).and_then(|v| v.checked_add(cmt_len)) else { return 3; };
+            if name_end > n { return 3; }
+            pos = next_pos;
 
             if name_len >= sl {
                 let cmp_off = name_start + name_len - sl;
@@ -529,9 +531,14 @@ pub unsafe extern "C" fn lab_parse_zip(zip_len: u32, suf_len: u32) -> u32 {
                     k += 1;
                 }
                 if ok {
-                    if lfh + 30 > n || rd32(lfh) != 0x04034b50 { return 5; }
-                    let data_start = lfh + 30 + rd16(lfh + 26) + rd16(lfh + 28);
-                    if data_start + comp_size > n { return 6; }
+                    let Some(lfh_hdr_end) = lfh.checked_add(30) else { return 5; };
+                    if lfh_hdr_end > n || rd32(lfh) != 0x04034b50 { return 5; }
+                    let Some(data_start) = lfh_hdr_end
+                        .checked_add(rd16(lfh + 26))
+                        .and_then(|v| v.checked_add(rd16(lfh + 28)))
+                    else { return 5; };
+                    let Some(data_end) = data_start.checked_add(comp_size) else { return 6; };
+                    if data_end > n { return 6; }
                     let out = (base + OFF_OUT) as *mut u32;
                     *out.add(0) = method as u32;
                     *out.add(1) = comp_size as u32;

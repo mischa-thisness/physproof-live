@@ -1,6 +1,6 @@
 // PhysProof Live — Lazy-Loaded Track 3 v1 Raw-Data Experimental Verification Cockpit (#lab)
 // Zero cold-boot bytes on / · Zero DO RPCs · Zero /lab.wasm (reuses ui.wasm + kernel.wasm) · Zero 4TU bytes on R2/Git · Strict CSP.
-import { loadUiWasm } from './ui_wasm.js';
+const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
 
 const uiWasm = await loadUiWasm();
 const textEnc = new TextEncoder();

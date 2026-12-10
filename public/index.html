@@ -718,7 +718,7 @@
           <span class="hud-main"><span class="k">120HZ+</span><span class="v c-live" id="t-hz">—</span></span>
           <span class="hud-viz tel-viz" id="tel-viz-hz" aria-hidden="true"></span>
         </button>
-        <button class="hud-cell hud-btn hud-engine" id="hud-cell-engine" type="button" title="Inspect bare-metal Wasm 9-core runtime diagnostics &amp; cold boot metrics">
+        <button class="hud-cell hud-btn hud-engine" id="hud-cell-engine" type="button" title="Inspect bare-metal Wasm 10-core runtime diagnostics &amp; cold boot metrics">
           <span class="hud-main"><span class="k">WASM ENGINE</span><span class="hud-val-line"><span class="v" id="stat-perf">—</span><span class="s" id="stat-engine-sub">PPL3 SIMD128</span></span></span>
           <span class="hud-viz tel-viz" id="hud-viz-engine" aria-hidden="true"></span>
         </button>
@@ -902,8 +902,8 @@ LIMIT 50</pre>
           <div id="ev-stream" class="tel-ev-stream"></div>
 
           <div class="tel-sec-hdr">
-            <span>WASM ENGINE &amp; 9-CORE RUNTIME DIAGNOSTICS</span>
-            <span id="tel-wasm-pill" class="pill c-pure">9 CORES · ZERO GLUE</span>
+            <span>WASM ENGINE &amp; 10-CORE RUNTIME DIAGNOSTICS</span>
+            <span id="tel-wasm-pill" class="pill c-pure">10 CORES · ZERO GLUE</span>
           </div>
           <div id="tel-wasm-diag" class="tel-wasm-diag"></div>
         </aside>
@@ -995,7 +995,7 @@ LIMIT 50</pre>
           </div>
 
           <div class="tel-sec-hdr">
-            <span>COMPILE-TIME SILICON SCOPE LEDGER (SOC-001..SOC-010 · ZERO OVERCLAIMING)</span>
+            <span>COMPILE-TIME SILICON SCOPE LEDGER (SOC-001..SOC-013 · ZERO OVERCLAIMING)</span>
             <a class="mono-link" href="https://github.com/mischa-thisness/physproof-system/tree/main/silicon" target="_blank" rel="noopener">mischa-thisness/physproof-system/silicon ↗</a>
           </div>
           <div class="tel-tbl-wrap soc-ledger-wrap">
@@ -1017,7 +1017,7 @@ LIMIT 50</pre>
         <aside class="soc-right">
           <div class="tel-sec-hdr">
             <span>ADVERSARIAL HW MUTANT KILL-FEED (MUST FAIL LEAN 4)</span>
-            <span id="soc-mutant-pill" class="pill c-pure">6/6 KILLED</span>
+            <span id="soc-mutant-pill" class="pill c-pure">11/11 KILLED</span>
           </div>
           <div id="soc-mutants" class="soc-mutants"></div>
 
@@ -1158,7 +1158,7 @@ LIMIT 50</pre>
       <div class="ctrl-grid">
         <div class="ctrl-left">
           <aside class="ctrl-hud-strip" aria-label="Live Control and Symplectic Telemetry">
-            <div class="soc-hud-cell"><span class="ghud-k">ENGINE</span><span class="ghud-v c-pure">control.wasm (5.7 KB)</span></div>
+            <div class="soc-hud-cell"><span class="ghud-k">ENGINE</span><span class="ghud-v c-pure">control.wasm (6.8 KB)</span></div>
             <div class="soc-hud-cell"><span class="ghud-k">STEPS / TIME</span><span class="ghud-v"><span id="ctrl-hud-step">0</span> · <span id="ctrl-hud-time">t=0.0</span></span></div>
             <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k3">LYAPUNOV V(x,v)</span><span class="ghud-v c-pure" id="ctrl-hud-verlet-dh">0.00e+0</span></div>
             <div class="soc-hud-cell"><span class="ghud-k" id="ctrl-hud-k4">CTRL u(x,v)</span><span class="ghud-v c-live" id="ctrl-hud-shadow-dh">0.00e+0</span></div>
@@ -1362,7 +1362,7 @@ LIMIT 50</pre>
       <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY · Agent/Bot Radar ↗</span></button>
       <button class="stack-row stack-row-accent" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n">Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 9 tools · Markdown · /.well-known ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n">Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0) ↗</span></button>
-      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">54</span> proofs) · Aeneas · rustc TV ↗</span></button>
+      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">56</span> proofs) · Aeneas · rustc TV ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n">Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n">RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS) ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 11/11 mutants ↗</span></button>
@@ -1377,7 +1377,7 @@ LIMIT 50</pre>
       </div>
       <div class="st-row">
         <span class="stack-l">L6</span>
-        <span id="st-pp-line" class="st-line">0 impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 skipKernelTC · 0 trustedArith · 24/24 pinned !ND · 20 unusedPhysHyp</span>
+        <span id="st-pp-line" class="st-line">0 impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 skipKernelTC · 0 trustedArith · 24/24 pinned !ND · 28 unusedPhysHyp</span>
         <a id="st-pp-link" class="st-link" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md ↗</a>
       </div>
       <div class="st-row">
@@ -1395,7 +1395,7 @@ LIMIT 50</pre>
     </div>
     <div class="sp-grid">
       <div class="sp-sec">
-        <div class="sp-title">VIEWS &amp; DRAWERS (1–9)</div>
+        <div class="sp-title">VIEWS &amp; DRAWERS (1–9, N)</div>
         <div class="sp-row"><kbd>1</kbd><span>Corpus · Module Index</span></div>
         <div class="sp-row"><kbd>2</kbd> / <kbd>G</kbd><span>Corpus · WebGPU Proof Graph</span></div>
         <div class="sp-row"><kbd>3</kbd> / <kbd>J</kbd><span>Corpus · Epistemic Chronicle</span></div>
@@ -1417,7 +1417,7 @@ LIMIT 50</pre>
         <div class="sp-row"><kbd>Shift+H</kbd><span>Toggle compact / expanded HUD</span></div>
         <div class="sp-row"><kbd>↑</kbd><kbd>↓</kbd><span>Move index cursor</span></div>
         <div class="sp-row"><kbd>Space</kbd><span>Open module dossier / Graph play</span></div>
-        <div class="sp-row"><kbd>Enter</kbd><span>Open .lean source on GitHub</span></div>
+        <div class="sp-row"><kbd>Enter</kbd><span>Open dossier / Lean 4 source viewer</span></div>
         <div class="sp-row"><kbd>F</kbd><span>Toggle Graph live camera follow</span></div>
         <div class="sp-row"><kbd>Esc</kbd><span>Unwind popover → maximize → drawer</span></div>
         <div class="sp-row"><kbd>?</kbd><span>Toggle this shortcut card</span></div>
