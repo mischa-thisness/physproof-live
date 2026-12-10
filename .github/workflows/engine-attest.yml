@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       pple_artifact_path:
-        description: "Path inside workspace (or downloaded artifact) of PPLE v1 engine.bin"
+        description: "Workspace-relative path(s) of PPLE v1 binaries (comma-separated, e.g. fixtures/engine.bin,fixtures/engine-nodes-1.bin)"
         required: false
         default: ""
         type: string
@@ -89,6 +89,7 @@ jobs:
           python scripts/check_lean_hygiene.py --physproof-dir _physproof_src --vendor-audit
 
       - name: Verify pinned Rust nanoda_lib Wasm closures & PPLE v1 structure + Ed25519 sign
+        id: attest
         env:
           TARGET_SHA: ${{ inputs.physproof_sha }}
           PPLE_PATH: ${{ inputs.pple_artifact_path }}
@@ -99,164 +100,13 @@ jobs:
           ENGINE_ATTEST_ED25519_PRIVKEY: ${{ secrets.ENGINE_ATTEST_ED25519_PRIVKEY }}
           SYNC_TOKEN: ${{ secrets.PHYSPROOF_SYNC_TOKEN }}
           SYNC_URL: ${{ vars.PHYSPROOF_SYNC_URL }}
-        run: |
-          node --input-type=module - <<'EOF'
-          import crypto from 'node:crypto';
-          import fs from 'node:fs';
-          import path from 'node:path';
-          import zlib from 'node:zlib';
-
-          // 1. Verify pinned nanoda_lib kernel.wasm integrity & optional exported proof closures
-          const kernelWasmPath = path.resolve('public/kernel.wasm');
-          const kernelBytes = fs.readFileSync(kernelWasmPath);
-          const kernelSha = crypto.createHash('sha256').update(kernelBytes).digest('hex');
-          console.log(`Pinned nanoda_lib kernel.wasm sha256=${kernelSha} (${kernelBytes.length} B)`);
-
-          const verifiedClosures = [];
-          if (process.env.CLOSURE_GLOB) {
-            const { instance } = await WebAssembly.instantiate(kernelBytes, {
-              env: { on_progress: () => {} },
-            });
-            const { memory, alloc, dealloc, verify_ndjson } = instance.exports;
-            const enc = new TextEncoder();
-            const dec = new TextDecoder();
-            const files = process.env.CLOSURE_GLOB.split(',').map((s) => s.trim()).filter(Boolean);
-            for (const spec of files) {
-              const [fpath, decl] = spec.split(':');
-              if (!fpath || !decl) throw new Error(`Invalid closure spec '${spec}' (expected path:decl)`);
-              const raw = zlib.gunzipSync(fs.readFileSync(fpath));
-              const tBytes = enc.encode(decl);
-              const inPtr = alloc(raw.length);
-              const tPtr = alloc(Math.max(1, tBytes.length));
-              new Uint8Array(memory.buffer, inPtr, raw.length).set(raw);
-              new Uint8Array(memory.buffer, tPtr, tBytes.length).set(tBytes);
-              const packed = verify_ndjson(inPtr, raw.length, tPtr, tBytes.length);
-              const outPtr = Number(packed >> 32n);
-              const outLen = Number(packed & 0xffffffffn);
-              const report = JSON.parse(dec.decode(new Uint8Array(memory.buffer, outPtr, outLen).slice()));
-              dealloc(inPtr, raw.length);
-              dealloc(tPtr, Math.max(1, tBytes.length));
-              dealloc(outPtr, outLen);
-              if (!report.ok || !report.target_found || !report.target_is_proof || !report.standard_axioms_only) {
-                throw new Error(`nanoda_lib rejected ${decl}: ${JSON.stringify(report)}`);
-              }
-              verifiedClosures.push({ decl, decls_checked: report.decls_checked, axioms: report.axioms });
-              console.log(`nanoda_lib VERIFIED ${decl}: ${report.decls_checked} decls`);
-            }
-          }
-
-          // 2. Validate PPLE v1 via bare-metal edge.wasm validate_pple
-          if (!process.env.PPLE_PATH) {
-            console.log('No pple_artifact_path provided; attestation preflight passed (dry scaffold mode).');
-            process.exit(0);
-          }
-          const payload = fs.readFileSync(process.env.PPLE_PATH);
-          const payloadSha = crypto.createHash('sha256').update(payload).digest('hex');
-          const edgeWasm = fs.readFileSync(path.resolve('src/edge.wasm'));
-          const edgeSha = crypto.createHash('sha256').update(edgeWasm).digest('hex');
-          const { instance: edgeInst } = await WebAssembly.instantiate(edgeWasm);
-          const { memory: eMem, scratch_ptr, validate_pple } = edgeInst.exports;
-          const ptr = scratch_ptr(payload.length);
-          if (!ptr) throw new Error('edge.wasm scratch_ptr OOM');
-          new Uint8Array(eMem.buffer, ptr, payload.length).set(payload);
-          const errCode = validate_pple(payload.length);
-          if (errCode !== 0) {
-            throw new Error(`edge.wasm validate_pple rejected ${process.env.PPLE_PATH} with code=${errCode}`);
-          }
-          const crc32Hex = new DataView(payload.buffer, payload.byteOffset + payload.byteLength - 4, 4)
-            .getUint32(0, true)
-            .toString(16)
-            .padStart(8, '0');
-          console.log(`edge.wasm validate_pple PASSED (${payload.length} B, crc32=${crc32Hex}, sha256=${payloadSha})`);
-
-          // 3. Ed25519 sign inside protected engine-attest Environment
-          const privPem = process.env.ENGINE_ATTEST_ED25519_PRIVKEY;
-          if (!privPem) {
-            if (process.env.DRY_RUN === 'true') {
-              console.log('Dry-run without ENGINE_ATTEST_ED25519_PRIVKEY: validation complete.');
-              process.exit(0);
-            }
-            throw new Error('ENGINE_ATTEST_ED25519_PRIVKEY secret not configured in engine-attest Environment');
-          }
-          const privKey = crypto.createPrivateKey(privPem);
-          const pubKey = crypto.createPublicKey(privKey);
-          const pubSpkiDer = pubKey.export({ type: 'spki', format: 'der' });
-          const pubRawHex = pubSpkiDer.subarray(pubSpkiDer.length - 32).toString('hex');
-          const sigBuf = crypto.sign(null, payload, privKey);
-          const sigHex = sigBuf.toString('hex');
-          const selfVerified = crypto.verify(null, payload, pubKey, sigBuf);
-          if (!selfVerified) {
-            throw new Error('FATAL: Ed25519 self-verification failed immediately after signing');
-          }
-          console.log(`Ed25519 signed PPLE v1 (sig=${sigHex.slice(0, 16)}..., pubkey=${pubRawHex.slice(0, 16)}..., self_verified=true)`);
-
-          const receipt = {
-            schema: 'pple-attestation-receipt/v1',
-            environment: 'engine-attest',
-            air_gapped_zero_lean_runner: true,
-            dry_run: process.env.DRY_RUN === 'true',
-            r2_published: false,
-            physproof_sha: process.env.TARGET_SHA,
-            pple_artifact_path: process.env.PPLE_PATH,
-            pple_bytes: payload.length,
-            pple_sha256: payloadSha,
-            pple_crc32_hex: crc32Hex,
-            edge_wasm_sha256: edgeSha,
-            edge_wasm_validate_pple: errCode,
-            kernel_wasm_sha256: kernelSha,
-            verified_closures: verifiedClosures,
-            ed25519_pubkey_hex: pubRawHex,
-            ed25519_sig_hex: sigHex,
-            ed25519_self_verified: selfVerified,
-            github_run_id: process.env.RUN_ID || '',
-            github_run_attempt: process.env.RUN_ATTEMPT || '',
-            signed_at_utc: new Date().toISOString(),
-          };
-
-          if (process.env.DRY_RUN === 'true') {
-            fs.writeFileSync('engine-attest-receipt.json', JSON.stringify(receipt, null, 2) + '\n');
-            console.log('DRY_RUN=true; skipping R2 PUT. Receipt written to engine-attest-receipt.json:');
-            console.log(JSON.stringify(receipt, null, 2));
-            if (process.env.GITHUB_STEP_SUMMARY) {
-              fs.appendFileSync(
-                process.env.GITHUB_STEP_SUMMARY,
-                `## Air-Gapped Ed25519 Dry-Run Attestation Receipt\n\n\`\`\`json\n${JSON.stringify(receipt, null, 2)}\n\`\`\`\n`
-              );
-            }
-            process.exit(0);
-          }
-          if (!process.env.SYNC_TOKEN || !process.env.SYNC_URL) {
-            throw new Error('SYNC_TOKEN / SYNC_URL required for non-dry-run publish');
-          }
-          const baseName = path.basename(process.env.PPLE_PATH);
-          const targetFile = baseName === 'engine.bin' ? 'engine/engine.bin' : `engine/${baseName}`;
-          const res = await fetch(`${process.env.SYNC_URL.replace(/\/$/, '')}/`, {
-            method: 'PUT',
-            headers: {
-              Authorization: `Bearer ${process.env.SYNC_TOKEN}`,
-              'X-PhysProof-File': targetFile,
-              'X-PhysProof-Sha': process.env.TARGET_SHA,
-              'X-PhysProof-Ed25519-Sig': sigHex,
-              'User-Agent': 'physproof-engine-attest/1.0',
-            },
-            body: payload,
-          });
-          const bodyText = await res.text();
-          if (!res.ok) {
-            throw new Error(`Worker PUT ${targetFile} failed (${res.status}): ${bodyText}`);
-          }
-          receipt.r2_published = true;
-          fs.writeFileSync('engine-attest-receipt.json', JSON.stringify(receipt, null, 2) + '\n');
-          console.log(`Published Ed25519-attested ${targetFile}: ${bodyText}`);
-          EOF
+        run: node scripts/engine_attest.mjs
 
       - name: Upload signed attestation receipt artifact
-        if: ${{ success() && inputs.pple_artifact_path != '' }}
+        if: ${{ success() && steps.attest.outputs.receipt_written == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: engine-attest-receipt-${{ github.run_id }}
-          path: |
-            engine-attest-receipt.json
-            ${{ inputs.pple_artifact_path }}
+          path: ${{ steps.attest.outputs.upload_paths }}
           retention-days: 30
           if-no-files-found: error
