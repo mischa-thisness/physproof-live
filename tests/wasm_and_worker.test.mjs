@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.17.9');
+  assert.equal(initJson.result.serverInfo.version, '0.17.10');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.17.9');
+    assert.equal(doc.version, '0.17.10');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4230,4 +4230,101 @@ test('Live TOOL symbology: 2-tier glyph + short-code chips with multiplicity col
   assert.ok(liveSrc.includes('document.createElementNS(SVG_NS,'), 'tool glyphs must use CSP-safe createElementNS');
   assert.ok(liveSrc.includes('!rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null'), 'RAW mode must keep verbatim invoked text');
   assert.ok(cssSrc.includes('.ev-body-tools') && cssSrc.includes('.ev-tchip-ico') && cssSrc.includes('.ev-tchip.tc-cloud'));
+});
+
+test('Live feed Wave 1+2: Q.E.D. proof receipts, typed fault symbology, status strips, think pills, burst grouping & EKG pulse tape', async () => {
+  const {
+    parseProofReceipt,
+    parseFaultEvent,
+    parseStatusStrip,
+    splitThinkSegments,
+    groupDiagnosticBursts,
+    buildEkgTapeSamples,
+  } = await import('../public/live_ui.js');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  // Wave 1A: Kernel-verified Proof Receipts (SUB_BUILT=4, SUB_AXIOM=7)
+  const cleanBuilt = parseProofReceipt('✔ [6384/6385] Built PhysProof.QuantumInfo.TraceDistance (24s)', 4);
+  assert.ok(cleanBuilt && cleanBuilt.isCleanProof);
+  assert.equal(cleanBuilt.code, 'PROVED');
+  assert.equal(cleanBuilt.icon, 'qed');
+  assert.equal(cleanBuilt.leaf, 'TraceDistance');
+  assert.equal(cleanBuilt.dur, '24s');
+  assert.equal(cleanBuilt.done, 6384);
+  assert.equal(cleanBuilt.total, 6385);
+
+  const warnBuilt = parseProofReceipt('⚠ [6374/6387] Built PhysProof.QuantumInfo.Ket (3.4s)', 4);
+  assert.ok(warnBuilt && !warnBuilt.isCleanProof);
+  assert.equal(warnBuilt.code, 'BUILT');
+  assert.equal(warnBuilt.icon, 'warn');
+
+  const buildDone = parseProofReceipt('Build completed successfully (6381 jobs).', 4);
+  assert.ok(buildDone && buildDone.isCleanProof && buildDone.jobs === 6381);
+
+  const pureAx = parseProofReceipt("'foo' depends on axioms: [propext, Classical.choice, Quot.sound]", 7);
+  assert.ok(pureAx && pureAx.isCleanProof && pureAx.code === 'PURE');
+  const dirtyAx = parseProofReceipt("'foo' depends on axioms: [propext, sorryAx]", 7);
+  assert.ok(dirtyAx && !dirtyAx.isCleanProof && dirtyAx.code === 'SORRYAX');
+  // Thinking prose must NEVER produce a kernel proof receipt
+  assert.equal(parseProofReceipt('All complete and verified!', 1), null);
+
+  // Wave 1B: Typed Fault Symbology (SUB_ERROR=5, SUB_SORRY=6, SUB_STATUS=0 fail)
+  const goalErr = parseFaultEvent('error: PhysProof/QuantumInfo/MState.lean:598:6: unsolved goals', 5);
+  assert.equal(goalErr.code, 'GOAL');
+  assert.equal(goalErr.icon, 'goal');
+  assert.equal(goalErr.fileLeaf, 'MState.lean');
+  assert.equal(goalErr.modPath, 'PhysProof.QuantumInfo.MState');
+  assert.equal(goalErr.line, 598);
+  assert.equal(goalErr.col, 6);
+
+  assert.equal(parseFaultEvent('error: Foo/Bar.lean:12:4: type mismatch', 5).code, 'TYPE');
+  assert.equal(parseFaultEvent('error: Foo/Bar.lean:12:4: unknown identifier `x`', 5).code, 'IDENT');
+  assert.equal(parseFaultEvent('error: Foo/Bar.lean:12:4: tactic `simp` failed', 5).code, 'TACT');
+  assert.equal(parseFaultEvent('error: deterministic timeout at `whnf`', 5).code, 'TIME');
+  assert.equal(parseFaultEvent('✖ [6378/6387] Building PhysProof.QuantumInfo.MState (6.7s)', 5).code, 'FAIL');
+  assert.equal(parseFaultEvent('warning: PhysProof/QuantumInfo/Qubit.lean:76:10: declaration uses `sorry`', 6).code, 'SORRY');
+  assert.equal(parseFaultEvent('Colab build failed (A + B)', 0).code, 'FAIL');
+
+  // Wave 1C: Status telemetry strips & Think inline code/lead segmentation
+  const syncSt = parseStatusStrip("Synced 11 local file(s), 1 deleted to Colab 'physproof' @ 29e345e2da");
+  assert.equal(syncSt.code, 'SYNC');
+  assert.ok(syncSt.detail.includes('11 files') && syncSt.detail.includes('1 del') && syncSt.detail.includes('@29e345e2'));
+  const rigSt = parseStatusStrip('Colab Rig: gce-colab-8vcpu-51gb · 8vCPU Intel Xeon · 50.99GB RAM');
+  assert.equal(rigSt.code, 'RIG');
+  assert.ok(rigSt.detail.includes('8 vCPU') && rigSt.detail.includes('51 GB'));
+  const startSt = parseStatusStrip('Colab build started: A.One + A.Two + A.Three + A.Four');
+  assert.equal(startSt.code, 'BUILD');
+  assert.ok(startSt.detail.includes('4 targets'));
+
+  const thinkSeg = splitThinkSegments('Symmetry property `eq_comm` resolves the mismatch. Next try `norm_num`.');
+  assert.ok(thinkSeg.lead.some((t) => t.kind === 'code' && t.value === 'eq_comm'));
+  assert.ok(thinkSeg.rest.some((t) => t.kind === 'code' && t.value === 'norm_num'));
+
+  // Wave 2A: Same-file diagnostic burst grouping + expansion
+  const rawItems = [
+    { type: 'ev', sub: 6, inFold: false, ev: { seq: 103, ts: 3000, module: 'PhysProof.QuantumInfo.Qubit', text: 'warning: PhysProof/QuantumInfo/Qubit.lean:82:10: declaration uses `sorry`' } },
+    { type: 'ev', sub: 6, inFold: false, ev: { seq: 102, ts: 2000, module: 'PhysProof.QuantumInfo.Qubit', text: 'warning: PhysProof/QuantumInfo/Qubit.lean:76:10: declaration uses `sorry`' } },
+    { type: 'ev', sub: 6, inFold: false, ev: { seq: 101, ts: 1000, module: 'PhysProof.QuantumInfo.Qubit', text: 'warning: PhysProof/QuantumInfo/Qubit.lean:72:8: declaration uses `sorry`' } },
+    { type: 'ev', sub: 4, inFold: false, ev: { seq: 100, ts: 500, module: 'PhysProof.QuantumInfo.TraceDistance', text: '✔ [6384/6385] Built PhysProof.QuantumInfo.TraceDistance (24s)' } },
+  ];
+  const grouped = groupDiagnosticBursts(rawItems, new Set());
+  assert.equal(grouped.length, 2);
+  assert.equal(grouped[0].type, 'burst');
+  assert.equal(grouped[0].count, 3);
+  assert.deepEqual(grouped[0].lines.map((l) => l.line), [72, 76, 82]);
+  const expanded = groupDiagnosticBursts(rawItems, new Set([grouped[0].key]));
+  assert.equal(expanded.length, 5); // 1 burst header + 3 children + 1 built event
+
+  // Wave 2B: EKG pulse tape samples ordered oldest->newest with counts
+  const ekg = buildEkgTapeSamples(grouped, 96);
+  assert.equal(ekg.samples.length, 2);
+  assert.equal(ekg.samples[0].idx, 1); // older Built on left
+  assert.equal(ekg.samples[1].idx, 0); // newer Sorry burst on right
+  assert.equal(ekg.counts.proved, 1);
+  assert.equal(ekg.counts.sorry, 3);
+
+  // Structural & CSS invariants
+  assert.ok(liveSrc.includes("className = 'live-ekg-bar'") && liveSrc.includes('renderBurstRowNode'));
+  assert.ok(cssSrc.includes('.ev-proved') && cssSrc.includes('.ev-pr-bar') && cssSrc.includes('.ev-loc-btn') && cssSrc.includes('.ev-burst') && cssSrc.includes('.live-ekg-bar'));
 });

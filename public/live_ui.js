@@ -141,6 +141,51 @@ const TOOL_GLYPH_SHAPES = {
     ['path', { d: 'M7 1.8l4.5 2.6v5.2L7 12.2 2.5 9.6V4.4z' }],
     ['circle', { cx: '7', cy: '7', r: '1.4' }],
   ],
+  qed: [
+    ['rect', { x: '3', y: '2.5', width: '8', height: '9', fill: 'currentColor', stroke: 'none' }],
+  ],
+  check: [
+    ['path', { d: 'M2.4 7.3l3.1 3.2L11.6 4' }],
+  ],
+  warn: [
+    ['path', { d: 'M7 2L12.3 11.4H1.7z' }],
+    ['path', { d: 'M7 5.7v2.6M7 10v.15' }],
+  ],
+  sorry: [
+    ['path', { d: 'M7 1.8L12.2 7 7 12.2 1.8 7z' }],
+  ],
+  goal: [
+    ['path', { d: 'M2.6 2.4v9.2M2.6 7h3.3M8.8 4.6l2.8 4.8M11.6 4.6L8.8 9.4' }],
+  ],
+  type: [
+    ['path', { d: 'M2.3 5.2h9.4M2.3 8.8h9.4M9.4 2.4l-4.8 9.2' }],
+  ],
+  ident: [
+    ['path', { d: 'M7 1.8L12.2 7 7 12.2 1.8 7z' }],
+    ['path', { d: 'M5.9 5.5a1.2 1.2 0 0 1 2.2.6c0 .7-1.1 1-1.1 1.7M7 9.8v.15' }],
+  ],
+  tact: [
+    ['circle', { cx: '7', cy: '7', r: '4.6' }],
+    ['path', { d: 'M3.7 10.3l6.6-6.6' }],
+  ],
+  timeout: [
+    ['circle', { cx: '7', cy: '7', r: '4.6' }],
+    ['path', { d: 'M7 4v3.2l2.3 1.4M11.3 2.3l1.1 1.1' }],
+  ],
+  fail: [
+    ['path', { d: 'M3.1 3.1l7.8 7.8M10.9 3.1l-7.8 7.8' }],
+  ],
+  sync: [
+    ['path', { d: 'M2.4 5h9.2l-2-2M11.6 9H2.4l2 2' }],
+  ],
+  rig: [
+    ['rect', { x: '2.2', y: '2.5', width: '9.6', height: '3.6' }],
+    ['rect', { x: '2.2', y: '7.9', width: '9.6', height: '3.6' }],
+    ['path', { d: 'M4.4 4.3h1M4.4 9.7h1' }],
+  ],
+  play: [
+    ['path', { d: 'M4 2.6l7.3 4.4L4 11.4z' }],
+  ],
 };
 
 // Tier 1: Exact 1:1 core built-in tool symbology
@@ -286,6 +331,511 @@ function buildToolChipsFragment(chips) {
     frag.appendChild(chip);
   }
   return frag;
+}
+
+const PURE_STANDARD_AXIOMS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+
+function leanFileToModule(relPath) {
+  const clean = String(relPath || '').trim().replace(/^\.\//, '').replace(/\.lean$/i, '');
+  if (!clean) return '';
+  return clean.replace(/\//g, '.');
+}
+
+export function parseProofReceipt(text, effSub) {
+  if (effSub !== SUB_BUILT && effSub !== SUB_AXIOM) return null;
+  const raw = String(text || '').trim();
+  if (!raw) return null;
+
+  if (effSub === SUB_BUILT) {
+    const hasWarn = raw.startsWith('⚠');
+    const clean = raw.replace(/^[✔✓⚠]\s*/, '').trim();
+    const mMod = /^(?:\[(\d+)\/(\d+)\]\s*)?Built\s+([A-Za-z0-9_.]+)(?:\s*\(([^)]+)\))?/.exec(clean);
+    if (mMod) {
+      const done = mMod[1] ? Number(mMod[1]) : 0;
+      const total = mMod[2] ? Number(mMod[2]) : 0;
+      const mod = mMod[3];
+      const dur = mMod[4] || '';
+      const segs = mod.split('.');
+      const leaf = segs[segs.length - 1] || mod;
+      return {
+        kind: 'built_mod',
+        code: hasWarn ? 'BUILT' : 'PROVED',
+        icon: hasWarn ? 'warn' : 'qed',
+        tone: hasWarn ? 'pr-warn' : 'pr-qed',
+        isCleanProof: !hasWarn,
+        mod,
+        leaf,
+        dur,
+        done,
+        total,
+        raw,
+      };
+    }
+    const mDone = /^Build completed successfully(?:\s*\((\d+)\s+jobs?\))?/i.exec(clean);
+    if (mDone) {
+      const jobs = mDone[1] ? Number(mDone[1]) : 0;
+      return {
+        kind: 'build_complete',
+        code: 'PROVED',
+        icon: 'qed',
+        tone: 'pr-qed',
+        isCleanProof: true,
+        headline: 'Build completed',
+        jobs,
+        raw,
+      };
+    }
+    return null;
+  }
+
+  // SUB_AXIOM: clean kernel axiom closure vs custom/sorryAx
+  const mAx = /depends on axioms:\s*\[([^\]]*)\]/i.exec(raw);
+  if (mAx) {
+    const axioms = mAx[1].split(',').map((a) => a.trim()).filter(Boolean);
+    const hasCustom = axioms.some((a) => !PURE_STANDARD_AXIOMS.has(a));
+    const hasSorryAx = axioms.some((a) => /sorryax/i.test(a));
+    return {
+      kind: 'axiom_check',
+      code: hasSorryAx ? 'SORRYAX' : hasCustom ? 'AXIOM' : 'PURE',
+      icon: hasCustom || hasSorryAx ? 'warn' : 'qed',
+      tone: hasCustom || hasSorryAx ? 'pr-warn' : 'pr-qed',
+      isCleanProof: !hasCustom && !hasSorryAx,
+      axioms,
+      headline: raw.split('depends on axioms:')[0].trim().replace(/['`"]/g, ''),
+      raw,
+    };
+  }
+  if (/uncached pass/i.test(raw)) {
+    return {
+      kind: 'uncached_pass',
+      code: 'VERIFIED',
+      icon: 'qed',
+      tone: 'pr-qed',
+      isCleanProof: true,
+      headline: raw,
+      raw,
+    };
+  }
+  return null;
+}
+
+export function parseFaultEvent(text, effSub, fallbackMod = '') {
+  const raw = String(text || '').trim();
+  if (!raw) return null;
+  const low = raw.toLowerCase();
+  const isColabFail = effSub === SUB_STATUS && /^colab build failed/i.test(raw);
+  if (effSub !== SUB_ERROR && effSub !== SUB_SORRY && !isColabFail) return null;
+
+  let filePath = '';
+  let fileLeaf = '';
+  let modPath = fallbackMod || '';
+  let line = 0;
+  let col = 0;
+  let msg = raw;
+
+  const mLoc = /^(?:error|warning):\s*([A-Za-z0-9_./-]+\.lean):(\d+)(?::(\d+))?:\s*(.+)$/s.exec(raw);
+  if (mLoc) {
+    filePath = mLoc[1];
+    fileLeaf = filePath.split('/').pop() || filePath;
+    if (!modPath) modPath = leanFileToModule(filePath);
+    line = Number(mLoc[2]) || 0;
+    col = Number(mLoc[3]) || 0;
+    msg = mLoc[4].trim();
+  } else {
+    const mLakeFail = /^✖\s*(?:\[(\d+)\/(\d+)\]\s*)?(Building|Ran)\s+([A-Za-z0-9_.]+)(?:\s*\(([^)]+)\))?/i.exec(raw);
+    if (mLakeFail) {
+      modPath = mLakeFail[4] || modPath;
+      const segs = modPath.split('.');
+      fileLeaf = segs[segs.length - 1] || modPath;
+      msg = `${mLakeFail[3]} ${fileLeaf}${mLakeFail[5] ? ` (${mLakeFail[5]})` : ''}`;
+    } else if (isColabFail) {
+      const mTargets = /\(([^)]+)\)/.exec(raw);
+      const targets = mTargets ? mTargets[1].split('+').map((s) => s.trim()).filter(Boolean) : [];
+      msg = targets.length ? `Colab build failed · ${targets.length} target${targets.length === 1 ? '' : 's'}` : raw;
+    } else if (/^error:\s*/i.test(raw)) {
+      msg = raw.replace(/^error:\s*/i, '').trim();
+    }
+  }
+
+  let spec;
+  if (effSub === SUB_SORRY || /declaration uses ['`"]sorry['`"]/i.test(low)) {
+    spec = { code: 'SORRY', icon: 'sorry', tone: 'fc-sorry', label: 'Open proof hole (sorry)' };
+    if (/^declaration uses ['`"]sorry['`"]$/i.test(msg)) msg = 'declaration uses sorry';
+  } else if (/unsolved goals/.test(low)) {
+    spec = { code: 'GOAL', icon: 'goal', tone: 'fc-err', label: 'Unsolved Lean goal' };
+  } else if (/type mismatch|application type mismatch|failed to synthesize|has type/.test(low)) {
+    spec = { code: 'TYPE', icon: 'type', tone: 'fc-err', label: 'Type mismatch' };
+  } else if (/unknown identifier|unknown constant|unknown tactic|unknown namespace/.test(low)) {
+    spec = { code: 'IDENT', icon: 'ident', tone: 'fc-err', label: 'Unknown symbol' };
+  } else if (/tactic .* failed|rewrite.*failed|simp made no progress|linarith failed|omega failed|ring failed/.test(low)) {
+    spec = { code: 'TACT', icon: 'tact', tone: 'fc-err', label: 'Tactic failed' };
+  } else if (/deterministic timeout|maxheartbeats|maximum recursion depth|deep recursion/.test(low)) {
+    spec = { code: 'TIME', icon: 'timeout', tone: 'fc-err', label: 'Timeout / heartbeat limit' };
+  } else if (isColabFail || /^✖|build failed/.test(low)) {
+    spec = { code: 'FAIL', icon: 'fail', tone: 'fc-err', label: 'Build failure' };
+  } else {
+    spec = { code: 'ERR', icon: 'fail', tone: 'fc-err', label: 'Lean diagnostic error' };
+  }
+
+  return {
+    ...spec,
+    filePath,
+    fileLeaf,
+    modPath,
+    line,
+    col,
+    msg,
+    raw,
+  };
+}
+
+export function parseStatusStrip(text) {
+  const raw = String(text || '').trim();
+  if (!raw) return null;
+
+  const mSync = /^Synced\s+(\d+)\s+local file\(s\)(?:,\s*(\d+)\s+deleted)?\s+to\s+Colab\s+'([^']+)'\s+@\s+([0-9a-f]+)/i.exec(raw);
+  if (mSync) {
+    const bits = [`${mSync[1]} file${mSync[1] === '1' ? '' : 's'}`];
+    if (mSync[2] && Number(mSync[2]) > 0) bits.push(`${mSync[2]} del`);
+    bits.push(`@${mSync[4].slice(0, 8)}`);
+    return { code: 'SYNC', icon: 'sync', tone: 'st-sync', detail: bits.join(' · '), raw };
+  }
+
+  const mRig = /^Colab Rig:\s*(.+)$/i.exec(raw);
+  if (mRig) {
+    const parts = mRig[1].split('·').map((s) => s.trim()).filter(Boolean);
+    const tier = parts[0] || '';
+    const vcpu = (mRig[1].match(/\b(\d+)\s*v?cpu\b/i) || [])[1];
+    const ram = (mRig[1].match(/\b(\d+(?:\.\d+)?)\s*GB\s*RAM\b/i) || [])[1];
+    const gpu = (mRig[1].match(/\b(H100|A100|L4|T4|G4|RTX PRO 6000|V6E1|TPU)\b/i) || [])[1];
+    const bits = [gpu ? gpu.toUpperCase() : '', vcpu ? `${vcpu} vCPU` : '', ram ? `${Math.round(Number(ram))} GB` : '', tier].filter(Boolean);
+    return { code: 'RIG', icon: 'rig', tone: 'st-rig', detail: bits.join(' · ') || mRig[1], raw };
+  }
+
+  const mStart = /^Colab build started:\s*(.+)$/i.exec(raw);
+  if (mStart) {
+    const targets = mStart[1].split('+').map((s) => s.trim()).filter(Boolean);
+    const leaves = targets.slice(0, 3).map((t) => t.split('.').pop() || t);
+    const more = targets.length > 3 ? ` +${targets.length - 3}` : '';
+    const detail = targets.length > 1 ? `${targets.length} targets · ${leaves.join(', ')}${more}` : (leaves[0] || mStart[1]);
+    return { code: 'BUILD', icon: 'play', tone: 'st-build', detail, raw };
+  }
+
+  if (raw.startsWith('$ ')) {
+    return { code: 'CMD', icon: 'exec', tone: 'st-cmd', detail: raw.slice(2).trim(), raw };
+  }
+  return null;
+}
+
+export function splitThinkSegments(text) {
+  const raw = String(text || '');
+  if (!raw) return { lead: [], rest: [] };
+  let splitIdx = -1;
+  const maxLead = Math.min(raw.length, 170);
+  for (let i = 18; i < maxLead; i++) {
+    const ch = raw[i];
+    if (ch === '\n') { splitIdx = i; break; }
+    if ((ch === '.' || ch === '!' || ch === '?') && i + 1 < raw.length && /\s/.test(raw[i + 1])) {
+      splitIdx = i + 1;
+      break;
+    }
+  }
+  const tokenize = (str) => {
+    if (!str) return [];
+    const out = [];
+    const re = /`([^`\n]{1,64})`/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > last) out.push({ kind: 'text', value: str.slice(last, m.index) });
+      out.push({ kind: 'code', value: m[1] });
+      last = m.index + m[0].length;
+    }
+    if (last < str.length) out.push({ kind: 'text', value: str.slice(last) });
+    return out;
+  };
+  if (splitIdx > 0 && splitIdx < raw.length - 4) {
+    return { lead: tokenize(raw.slice(0, splitIdx)), rest: tokenize(raw.slice(splitIdx)) };
+  }
+  return { lead: tokenize(raw), rest: [] };
+}
+
+function appendThinkTokens(parent, tokens) {
+  for (const tk of tokens) {
+    if (tk.kind === 'code') {
+      const code = document.createElement('code');
+      code.className = 'ev-code';
+      code.textContent = tk.value;
+      parent.appendChild(code);
+    } else {
+      parent.appendChild(document.createTextNode(tk.value));
+    }
+  }
+}
+
+function buildThinkFragment(text) {
+  const frag = document.createDocumentFragment();
+  const { lead, rest } = splitThinkSegments(text);
+  if (lead.length) {
+    const leadEl = document.createElement('span');
+    leadEl.className = 'ev-lead';
+    appendThinkTokens(leadEl, lead);
+    frag.appendChild(leadEl);
+  }
+  if (rest.length) appendThinkTokens(frag, rest);
+  return frag;
+}
+
+function buildProofReceiptFragment(receipt, onOpenMod) {
+  const frag = document.createDocumentFragment();
+  const badge = document.createElement('span');
+  badge.className = `ev-pr-badge ${receipt.tone}`;
+  badge.title = receipt.raw;
+  const code = document.createElement('span');
+  code.className = 'ev-tchip-code';
+  code.textContent = receipt.code;
+  badge.append(createToolGlyphSvg(receipt.icon), code);
+  frag.appendChild(badge);
+
+  if (receipt.kind === 'built_mod') {
+    const modBtn = document.createElement('button');
+    modBtn.type = 'button';
+    modBtn.className = 'ev-pr-mod';
+    modBtn.textContent = receipt.leaf;
+    modBtn.title = `Open ${receipt.mod} in Lean 4 source viewer`;
+    modBtn.addEventListener('click', () => onOpenMod?.(receipt.mod));
+    frag.appendChild(modBtn);
+
+    if (receipt.dur) {
+      const dur = document.createElement('span');
+      dur.className = 'ev-pr-pill';
+      dur.textContent = receipt.dur;
+      frag.appendChild(dur);
+    }
+    if (receipt.total > 0 && receipt.done > 0) {
+      const prog = document.createElement('progress');
+      prog.className = 'ev-pr-bar';
+      prog.value = Math.min(receipt.done, receipt.total);
+      prog.max = receipt.total;
+      prog.title = `Lake build job ${receipt.done} of ${receipt.total}`;
+      const frac = document.createElement('span');
+      frac.className = 'ev-pr-frac';
+      frac.textContent = `${receipt.done}/${receipt.total}`;
+      frag.append(prog, frac);
+    }
+  } else if (receipt.kind === 'build_complete') {
+    const txt = document.createElement('span');
+    txt.className = 'ev-pr-txt';
+    txt.textContent = receipt.jobs ? `${receipt.headline} · ${receipt.jobs} jobs` : receipt.headline;
+    frag.appendChild(txt);
+  } else if (receipt.kind === 'axiom_check') {
+    if (receipt.headline) {
+      const hl = document.createElement('span');
+      hl.className = 'ev-pr-txt';
+      hl.textContent = receipt.headline;
+      frag.appendChild(hl);
+    }
+    const ax = document.createElement('span');
+    ax.className = 'ev-pr-pill';
+    ax.textContent = receipt.axioms.length ? receipt.axioms.join(' · ') : '0 axioms';
+    frag.appendChild(ax);
+  } else if (receipt.headline) {
+    const txt = document.createElement('span');
+    txt.className = 'ev-pr-txt';
+    txt.textContent = receipt.headline;
+    frag.appendChild(txt);
+  }
+  return frag;
+}
+
+function buildFaultFragment(fault, onOpenLoc) {
+  const frag = document.createDocumentFragment();
+  const badge = document.createElement('span');
+  badge.className = `ev-fc-badge ${fault.tone}`;
+  badge.title = `${fault.label} · ${fault.raw}`;
+  const code = document.createElement('span');
+  code.className = 'ev-tchip-code';
+  code.textContent = fault.code;
+  badge.append(createToolGlyphSvg(fault.icon), code);
+  frag.appendChild(badge);
+
+  if (fault.fileLeaf && fault.line > 0) {
+    const locBtn = document.createElement('button');
+    locBtn.type = 'button';
+    locBtn.className = 'ev-loc-btn';
+    locBtn.textContent = fault.col > 0 ? `${fault.fileLeaf}:${fault.line}:${fault.col}` : `${fault.fileLeaf}:${fault.line}`;
+    locBtn.title = `Jump to ${fault.filePath || fault.modPath} line ${fault.line} in Lean 4 viewer`;
+    locBtn.addEventListener('click', () => onOpenLoc?.(fault.modPath || fault.filePath, fault.line));
+    frag.appendChild(locBtn);
+  }
+
+  if (fault.msg) {
+    const msg = document.createElement('span');
+    msg.className = 'ev-fc-msg';
+    msg.textContent = fault.msg;
+    frag.appendChild(msg);
+  }
+  return frag;
+}
+
+function buildStatusStripFragment(st) {
+  const frag = document.createDocumentFragment();
+  const badge = document.createElement('span');
+  badge.className = `ev-st-badge ${st.tone}`;
+  badge.title = st.raw;
+  const code = document.createElement('span');
+  code.className = 'ev-tchip-code';
+  code.textContent = st.code;
+  badge.append(createToolGlyphSvg(st.icon), code);
+  const det = document.createElement('span');
+  det.className = 'ev-st-detail';
+  det.textContent = st.detail;
+  det.title = st.raw;
+  frag.append(badge, det);
+  return frag;
+}
+
+export function groupDiagnosticBursts(rawItems, expandedSet) {
+  if (!Array.isArray(rawItems) || !rawItems.length) return [];
+  const out = [];
+  let run = [];
+  let runKey = '';
+  let runFault = null;
+  let runSub = -1;
+
+  const flushBurst = () => {
+    if (!run.length) return;
+    if (run.length === 1) {
+      out.push(run[0].item);
+    } else {
+      let minSeq = Infinity;
+      let maxSeq = 0;
+      let latestTs = 0;
+      const seenLines = new Set();
+      const lines = [];
+      for (const r of run) {
+        const s = Number(r.item.ev?.seq) || 0;
+        if (s > 0 && s < minSeq) minSeq = s;
+        if (s > maxSeq) maxSeq = s;
+        if (!latestTs && r.item.ev?.ts) latestTs = r.item.ev.ts;
+        if (r.fault.line > 0 && !seenLines.has(r.fault.line)) {
+          seenLines.add(r.fault.line);
+          lines.push({ line: r.fault.line, col: r.fault.col || 0 });
+        }
+      }
+      lines.sort((a, b) => a.line - b.line);
+      const key = Number.isFinite(minSeq) && minSeq > 0 ? `b-${minSeq}` : `b-${out.length}`;
+      const expanded = Boolean(expandedSet && expandedSet.has(key));
+      out.push({
+        type: 'burst',
+        key,
+        sub: runSub,
+        fault: runFault,
+        count: run.length,
+        modPath: runFault.modPath || run[0].item.ev?.module || '',
+        fileLeaf: runFault.fileLeaf || (run[0].item.ev?.module || '').split('.').pop() || 'file',
+        lines,
+        latestTs,
+        maxSeq,
+        expanded,
+      });
+      if (expanded) {
+        for (const r of run) {
+          out.push({ ...r.item, inFold: true });
+        }
+      }
+    }
+    run = [];
+    runKey = '';
+    runFault = null;
+    runSub = -1;
+  };
+
+  for (const item of rawItems) {
+    if (item.type === 'ev' && !item.inFold && (item.sub === SUB_SORRY || item.sub === SUB_ERROR)) {
+      const fault = parseFaultEvent(item.ev?.text || '', item.sub, item.ev?.module || '');
+      const target = fault ? (fault.modPath || item.ev?.module || fault.fileLeaf) : '';
+      if (fault && target) {
+        const sig = `${item.sub}|${fault.code}|${target}`;
+        if (sig === runKey) {
+          run.push({ item, fault });
+          continue;
+        }
+        flushBurst();
+        run = [{ item, fault }];
+        runKey = sig;
+        runFault = fault;
+        runSub = item.sub;
+        continue;
+      }
+    }
+    flushBurst();
+    out.push(item);
+  }
+  flushBurst();
+  return out;
+}
+
+export function buildEkgTapeSamples(displayItems, maxSlots = 96) {
+  if (!Array.isArray(displayItems) || !displayItems.length) {
+    return { samples: [], counts: { proved: 0, error: 0, sorry: 0 } };
+  }
+  const picked = [];
+  const counts = { proved: 0, error: 0, sorry: 0 };
+  for (let i = 0; i < displayItems.length && picked.length < maxSlots; i++) {
+    const it = displayItems[i];
+    if (!it || it.inFold) continue;
+    let color = '#334155';
+    let heightFrac = 0.28;
+    let tip = '';
+    if (it.type === 'fold') {
+      color = '#2c3647';
+      heightFrac = 0.24;
+      tip = `${it.count} folded notices${it.mod ? ` · ${it.mod}` : ''}`;
+    } else if (it.type === 'burst') {
+      const isSorry = it.sub === SUB_SORRY;
+      color = isSorry ? '#fbbf24' : '#f87171';
+      heightFrac = isSorry ? 0.8 : 1.0;
+      if (isSorry) counts.sorry += it.count;
+      else counts.error += it.count;
+      tip = `${it.fault.code} ×${it.count} · ${it.fileLeaf}`;
+    } else {
+      const ev = it.ev || {};
+      const sub = it.sub;
+      const sm = SUB_META[sub] || SUB_META[SUB_STATUS];
+      if (sub === SUB_BUILT || sub === SUB_AXIOM) {
+        const pr = parseProofReceipt(ev.text || '', sub);
+        const isClean = pr ? pr.isCleanProof : !(ev.text || '').startsWith('⚠');
+        color = isClean ? '#34d399' : '#fbbf24';
+        heightFrac = isClean ? 1.0 : 0.78;
+        if (isClean) counts.proved += 1;
+      } else if (sub === SUB_ERROR) {
+        color = '#f87171';
+        heightFrac = 1.0;
+        counts.error += 1;
+      } else if (sub === SUB_SORRY) {
+        color = '#fbbf24';
+        heightFrac = 0.76;
+        counts.sorry += 1;
+      } else if (sub === SUB_TOOL) {
+        color = '#d97706';
+        heightFrac = 0.54;
+      } else if (sub === SUB_THINK) {
+        color = '#38bdf8';
+        heightFrac = 0.68;
+      } else if (sub === SUB_STATUS) {
+        color = '#64748b';
+        heightFrac = 0.4;
+      }
+      const seqBit = ev.seq ? `#${ev.seq} · ` : '';
+      const modBit = ev.module ? ` · ${ev.module.split('.').pop()}` : '';
+      const snip = String(ev.text || '').replace(/\s+/g, ' ').trim().slice(0, 64);
+      tip = `${seqBit}${sm.tag}${modBit}${snip ? ` — ${snip}` : ''}`;
+    }
+    picked.push({ idx: i, color, heightFrac, tip });
+  }
+  picked.reverse(); // Oldest on left -> newest on right
+  return { samples: picked, counts };
 }
 
 // Minimal 12-line guard used only before log.wasm finishes instantiating (log.wasm owns full classification)
@@ -518,27 +1068,44 @@ export function createLiveUi(ctx) {
   }
 
   function detectSemanticIntel(ev, effSub) {
+    // Kernel-verified proofs (SUB_BUILT/SUB_AXIOM) and diagnostics (SUB_ERROR/SUB_SORRY)
+    // render their own dedicated Q.E.D. / Fault symbology badges directly in the row body.
+    if (effSub === SUB_BUILT || effSub === SUB_AXIOM || effSub === SUB_ERROR || effSub === SUB_SORRY || effSub === SUB_TOOL) {
+      return null;
+    }
     const t = String(ev?.text || '').toLowerCase();
     if (!t) return null;
-    if (effSub === SUB_ERROR || effSub === SUB_SORRY || /\b(blocker|blocked|failed|panic|timeout)\b/.test(t)) {
+    if (/\b(blocker|blocked|panic|timeout)\b/.test(t)) {
       return { label: 'BLOCKER', cls: 'ev-intel-err' };
     }
-    if (/\b(reject|rejected|invalid|revert|wrong approach|backtrack)\b/.test(t)) {
+    if (/\b(wrong approach|backtrack|revert|discarded)\b/.test(t)) {
       return { label: 'REJECTED', cls: 'ev-intel-warn' };
     }
-    if (/\b(retry|retrying|attempt|fallback|workaround)\b/.test(t)) {
+    if (/\b(retry|retrying|fallback|workaround)\b/.test(t)) {
       return { label: 'RETRY', cls: 'ev-intel-warn' };
     }
-    if (/\b(0 sorry|proved|verified|uncached pass|complete|discharged)\b/.test(t)) {
-      return { label: 'PROVED', cls: 'ev-intel-pure' };
-    }
-    if (/\b(audit|axiom|guard|gate|check)\b/.test(t)) {
+    if (/\b(audit|axiom|guard|gate)\b/.test(t)) {
       return { label: 'AUDIT', cls: 'ev-intel-live' };
     }
-    if (/\b(next:|next step|plan:|todo:|will now)\b/.test(t)) {
+    if (/\b(next:|next step|plan:|will now)\b/.test(t)) {
       return { label: 'NEXT', cls: 'ev-intel-live' };
     }
     return null;
+  }
+
+  function openSourceLocation(modPath, line = 0, room = 'main') {
+    if (!modPath) return;
+    if (room === 'soc' || modPath.startsWith('PhysProofSoC.') || modPath.startsWith('PhysProofSystem.') || modPath.startsWith('rtl/')) {
+      ctx.switchView('soc');
+      return;
+    }
+    if (room === 'lean-os' || modPath.startsWith('PhysProofOS.') || modPath.startsWith('PhysProofISA.') || modPath.startsWith('LeanOS.') || modPath.startsWith('firmware/')) {
+      ctx.switchView('riscv');
+      return;
+    }
+    if (ctx.openLeanViewer) {
+      ctx.openLeanViewer(modPath, line > 0 ? { line } : {});
+    }
   }
 
   function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, onBodyToggle = null } = {}) {
@@ -563,13 +1130,23 @@ export function createLiveUi(ctx) {
     hdr.append(tag, ts);
 
     let bodyTxt = ev.text || '';
-    if (!rawMode && effSub === SUB_BUILT && bodyTxt.startsWith('⚠ ')) {
-      bodyTxt = bodyTxt.slice(2);
+    const proofReceipt = !rawMode ? parseProofReceipt(bodyTxt, effSub) : null;
+    const faultSpec = !rawMode && !proofReceipt ? parseFaultEvent(bodyTxt, effSub, ev.module || '') : null;
+    const statusStrip = !rawMode && !proofReceipt && !faultSpec && effSub === SUB_STATUS ? parseStatusStrip(bodyTxt) : null;
+    const toolChips = !rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null;
+
+    if (proofReceipt?.isCleanProof) {
+      wrap.classList.add('ev-proved');
+      tag.textContent = 'PROVED';
+    } else if (!rawMode && effSub === SUB_BUILT && bodyTxt.startsWith('⚠ ')) {
+      if (!proofReceipt) bodyTxt = bodyTxt.slice(2);
       const sw = document.createElement('span');
       sw.className = 'ev-subwarn';
       sw.textContent = 'WARN';
       sw.title = 'Built with compiler warnings (click folded notices below to inspect)';
       hdr.append(sw);
+    } else if (faultSpec && effSub === SUB_STATUS) {
+      wrap.classList.add('ev-error');
     }
 
     const intel = !rawMode ? detectSemanticIntel(ev, effSub) : null;
@@ -619,14 +1196,26 @@ export function createLiveUi(ctx) {
     }
 
     const bodyKey = `${room}:${ev.seq || 0}:${ev.ts || 0}`;
-    const toolChips = !rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null;
-    const isLong = !rawMode && !toolChips && (bodyTxt.length > 200 || (bodyTxt.match(/\n/g) || []).length >= 3);
+    const isStructured = Boolean(toolChips || proofReceipt || faultSpec || statusStrip);
+    const isLong = !rawMode && !isStructured && (bodyTxt.length > 200 || (bodyTxt.match(/\n/g) || []).length >= 3);
     const isExpanded = expandedBodyKeys.has(bodyKey);
 
     const body = document.createElement('div');
     if (toolChips) {
       body.className = 'ev-body ev-body-tools';
       body.appendChild(buildToolChipsFragment(toolChips));
+    } else if (proofReceipt) {
+      body.className = 'ev-body ev-body-proof';
+      body.appendChild(buildProofReceiptFragment(proofReceipt, (m) => openSourceLocation(m, 0, room)));
+    } else if (faultSpec) {
+      body.className = 'ev-body ev-body-fault';
+      body.appendChild(buildFaultFragment(faultSpec, (m, ln) => openSourceLocation(m, ln, room)));
+    } else if (statusStrip) {
+      body.className = 'ev-body ev-body-status';
+      body.appendChild(buildStatusStripFragment(statusStrip));
+    } else if (!rawMode && effSub === SUB_THINK) {
+      body.className = `ev-body ev-body-think${isLong && !isExpanded ? ' is-clamped' : ''}`;
+      body.appendChild(buildThinkFragment(bodyTxt));
     } else {
       body.className = `ev-body${isLong && !isExpanded ? ' is-clamped' : ''}`;
       body.textContent = bodyTxt;
@@ -694,6 +1283,72 @@ export function createLiveUi(ctx) {
       : `Expand ${item.count} folded lines (${fullParts.join(' · ')}) inline`;
     btn.addEventListener('click', () => onToggle(item.key));
     return btn;
+  }
+
+  function renderBurstRowNode(item, room, onToggle) {
+    const row = document.createElement('div');
+    row.className = `ev-burst ${item.fault.tone}${item.expanded ? ' is-open' : ''}`;
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'ev-burst-toggle';
+    toggle.setAttribute('aria-expanded', item.expanded ? 'true' : 'false');
+    toggle.title = item.expanded
+      ? `Collapse ${item.count} ${item.fault.label.toLowerCase()} diagnostics`
+      : `Expand ${item.count} ${item.fault.label.toLowerCase()} diagnostics inline`;
+
+    const caret = document.createElement('span');
+    caret.className = 'ev-fold-caret';
+    caret.textContent = item.expanded ? '▾' : '▸';
+
+    const badge = document.createElement('span');
+    badge.className = `ev-fc-badge ${item.fault.tone}`;
+    const code = document.createElement('span');
+    code.className = 'ev-tchip-code';
+    code.textContent = item.fault.code;
+    const cnt = document.createElement('span');
+    cnt.className = 'ev-tchip-cnt';
+    cnt.textContent = `×${item.count}`;
+    badge.append(createToolGlyphSvg(item.fault.icon), code, cnt);
+
+    const fileEl = document.createElement('span');
+    fileEl.className = 'ev-burst-file';
+    fileEl.textContent = item.fileLeaf;
+    fileEl.title = item.modPath || item.fileLeaf;
+
+    toggle.append(caret, badge, fileEl);
+    toggle.addEventListener('click', () => onToggle(item.key));
+    row.appendChild(toggle);
+
+    if (item.lines && item.lines.length) {
+      const lnWrap = document.createElement('span');
+      lnWrap.className = 'ev-burst-lines';
+      for (const ln of item.lines.slice(0, 8)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ev-loc-btn ev-burst-ln';
+        b.textContent = `:${ln.line}`;
+        b.title = `Jump to ${item.fileLeaf} line ${ln.line} in Lean 4 viewer`;
+        b.addEventListener('click', () => openSourceLocation(item.modPath, ln.line, room));
+        lnWrap.appendChild(b);
+      }
+      if (item.lines.length > 8) {
+        const more = document.createElement('span');
+        more.className = 'ev-burst-more';
+        more.textContent = `+${item.lines.length - 8}`;
+        lnWrap.appendChild(more);
+      }
+      row.appendChild(lnWrap);
+    }
+
+    if (item.latestTs) {
+      const tsEl = document.createElement('span');
+      tsEl.className = 'ev-fold-ts';
+      tsEl.textContent = fmtDateClock(item.latestTs, true);
+      tsEl.title = fmtFullLocalUtc(item.latestTs);
+      row.appendChild(tsEl);
+    }
+    return row;
   }
 
   function drawSparkline(canvas, seriesList, maxVal, isLive = false) {
@@ -876,11 +1531,95 @@ export function createLiveUi(ctx) {
     vSpacer.appendChild(vWin);
     opts.feedEl.replaceChildren(vSpacer);
 
+    // Wave 2: Interactive Live EKG Event-Tape Minimap mounted right above each room feed
+    let ekgBarEl = null;
+    let ekgCanvasEl = null;
+    let ekgStatEl = null;
+    let ekgSamples = [];
+    if (opts.feedEl.parentElement) {
+      ekgBarEl = document.createElement('div');
+      ekgBarEl.className = 'live-ekg-bar';
+      ekgBarEl.hidden = true;
+      const ekgLbl = document.createElement('span');
+      ekgLbl.className = 'live-ekg-lbl';
+      ekgLbl.textContent = 'PULSE';
+      ekgCanvasEl = document.createElement('canvas');
+      ekgCanvasEl.className = 'live-ekg';
+      ekgCanvasEl.height = 14;
+      ekgCanvasEl.setAttribute('aria-label', 'Live event timeline pulse tape; click any tick to jump');
+      ekgStatEl = document.createElement('span');
+      ekgStatEl.className = 'live-ekg-stat';
+      ekgBarEl.append(ekgLbl, ekgCanvasEl, ekgStatEl);
+      opts.feedEl.parentElement.insertBefore(ekgBarEl, opts.feedEl);
+
+      const sampleAtClientX = (clientX) => {
+        if (!ekgSamples.length || !ekgCanvasEl) return null;
+        const rect = ekgCanvasEl.getBoundingClientRect();
+        if (rect.width <= 0) return null;
+        const frac = Math.max(0, Math.min(0.9999, (clientX - rect.left) / rect.width));
+        return ekgSamples[Math.floor(frac * ekgSamples.length)] || null;
+      };
+      ekgCanvasEl.addEventListener('mousemove', (e) => {
+        const s = sampleAtClientX(e.clientX);
+        if (s) ekgCanvasEl.title = `${s.tip} · click to jump`;
+      });
+      ekgCanvasEl.addEventListener('click', (e) => {
+        const s = sampleAtClientX(e.clientX);
+        if (!s || !ch.offsets || s.idx >= ch.offsets.length) return;
+        ch.pinnedTop = s.idx === 0;
+        opts.feedEl.scrollTop = Math.max(0, ch.offsets[s.idx] - 6);
+        renderVisibleWindow(true);
+      });
+    }
+
+    function renderEkgTape() {
+      if (!ekgBarEl || !ekgCanvasEl || !ekgStatEl) return;
+      const { samples, counts } = buildEkgTapeSamples(ch.displayItems, 96);
+      ekgSamples = samples;
+      if (samples.length < 2) {
+        ekgBarEl.hidden = true;
+        return;
+      }
+      ekgBarEl.hidden = false;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cssW = Math.max(80, Math.floor(ekgCanvasEl.clientWidth || opts.feedEl.clientWidth - 110 || 180));
+      const cssH = 14;
+      const targetW = Math.round(cssW * dpr);
+      const targetH = Math.round(cssH * dpr);
+      if (ekgCanvasEl.width !== targetW || ekgCanvasEl.height !== targetH) {
+        ekgCanvasEl.width = targetW;
+        ekgCanvasEl.height = targetH;
+      }
+      const c2d = ekgCanvasEl.getContext('2d');
+      if (c2d) {
+        c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        c2d.clearRect(0, 0, cssW, cssH);
+        const n = samples.length;
+        const step = cssW / n;
+        const barW = Math.max(1.2, Math.min(3.2, step - 0.8));
+        for (let i = 0; i < n; i++) {
+          const s = samples[i];
+          const bh = Math.max(3, Math.round((cssH - 2) * s.heightFrac));
+          const x = i * step + (step - barW) * 0.5;
+          c2d.fillStyle = s.color;
+          c2d.fillRect(x, cssH - bh - 1, barW, bh);
+        }
+      }
+      const bits = [];
+      if (counts.proved) bits.push(`∎${counts.proved}`);
+      if (counts.error) bits.push(`✕${counts.error}`);
+      if (counts.sorry) bits.push(`◇${counts.sorry}`);
+      ekgStatEl.textContent = bits.join(' ');
+      ekgStatEl.title = `Window pulse (${samples.length} items): ${counts.proved} proved · ${counts.error} error · ${counts.sorry} sorry`;
+    }
+
     const heightBySeq = new Map();
     const FOLD_ROW_H = 26;
+    const BURST_ROW_H = 30;
 
     function estimateItemHeight(item) {
       if (item.type === 'fold') return FOLD_ROW_H;
+      if (item.type === 'burst') return BURST_ROW_H;
       const ev = item.ev;
       const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
       if (cached) return cached;
@@ -1063,23 +1802,24 @@ export function createLiveUi(ctx) {
         }
       }
 
-      ch.displayItems = items;
+      const finalItems = useFolding ? groupDiagnosticBursts(items, ch.expandedFolds) : items;
+      ch.displayItems = finalItems;
       ch.signalCount = signalCount;
       ch.foldedCount = foldedCount;
       ch.renderVer++;
 
-      const n = items.length;
+      const n = finalItems.length;
       ch.heights = new Float32Array(n);
       ch.offsets = new Float32Array(n + 1);
       let y = 0;
       let addedAboveH = 0;
       for (let i = 0; i < n; i++) {
-        const it = items[i];
+        const it = finalItems[i];
         const h = estimateItemHeight(it);
         ch.heights[i] = h;
         ch.offsets[i] = y;
         if (reason === 'live' && prevMaxSeq > 0) {
-          const seqVal = it.type === 'fold' ? it.maxSeq : Number(it.ev?.seq) || 0;
+          const seqVal = (it.type === 'fold' || it.type === 'burst') ? it.maxSeq : Number(it.ev?.seq) || 0;
           if (seqVal > prevMaxSeq) addedAboveH += h;
         }
         y += h;
@@ -1118,6 +1858,7 @@ export function createLiveUi(ctx) {
     function renderVisibleWindow(force = false) {
       ch.renderScheduled = false;
       if (livePaneEl.hidden) return;
+      if (force || ch.lastWinVer !== ch.renderVer) renderEkgTape();
       const n = ch.displayItems.length;
       if (n === 0) {
         vWin.style.transform = 'translate3d(0,0,0)';
@@ -1151,6 +1892,8 @@ export function createLiveUi(ctx) {
         let node;
         if (item.type === 'fold') {
           node = renderFoldRowNode(item, toggleFoldKey);
+        } else if (item.type === 'burst') {
+          node = renderBurstRowNode(item, room, toggleFoldKey);
         } else {
           node = renderTraceEventNode(item.ev, room, item.sub, {
             inFold: item.inFold,
