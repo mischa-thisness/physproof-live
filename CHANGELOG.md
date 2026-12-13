@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Fixed
+- **v0.17.16 Pill-First Left Alignment & Right-Aligned Model + Timestamp (`public/{live_ui.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Moved timestamps to the right end immediately after the model tag (`AGY 00:38:20`, `neon-hi 21:28:29`) across inline rows, tool bursts, and non-inline `THINK`/`LEAN` headers so every live feed entry leads directly on the left with its symbology pill (`[∎ PROVED]`, `[⚠ BUILT]`, `[◇ SORRY]`, `[▤ READ]`), and clarified Lake build DAG step tooltips (`done/total`).
 - **v0.17.15 Drop Redundant Text Prefix on Pill-Encoded Live Feed Rows (`public/live_ui.js`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - Removed the duplicate `.ev-tag` label (`BUILT`, `TOOL`, `ERROR`, `SORRY`, `STATUS`) from single-line `.ev-inline` and `.ev-tool-burst` rows since the symbology pills (`[⚠ BUILT]`, `[∎ PROVED]`, `[▤ READ]`, `[⊢ GOAL]`, `[◇ SORRY]`, `[⇄ SYNC]`) already carry the event type cleanly. Non-inline `THINK`/`LEAN` and `RAW` rows keep `.ev-tag`.
 - **v0.17.14 Fix Initial Boot Double Live Feed Footer (`public/{index.html,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**

@@ -786,10 +786,11 @@ function buildProofReceiptFragment(receipt, onOpenMod) {
       prog.className = 'ev-pr-bar';
       prog.value = Math.min(receipt.done, receipt.total);
       prog.max = receipt.total;
-      prog.title = `Lake build job ${receipt.done} of ${receipt.total}`;
+      prog.title = `Lake build DAG step ${receipt.done} of ${receipt.total} (cached Mathlib + PhysProof compile jobs)`;
       const frac = document.createElement('span');
       frac.className = 'ev-pr-frac';
       frac.textContent = `${receipt.done}/${receipt.total}`;
+      frac.title = prog.title;
       frag.append(prog, frac);
     }
   } else if (receipt.kind === 'build_complete') {
@@ -1377,7 +1378,7 @@ export function createLiveUi(ctx) {
     if (ev.seq) ts.title = `Event #${ev.seq} · ${fmtFullLocalUtc(ev.ts || Date.now())}`;
     else ts.title = fmtFullLocalUtc(ev.ts || Date.now());
 
-    hdr.append(tag, ts);
+    hdr.append(tag);
 
     let bodyTxt = ev.text || '';
     const proofReceipt = !rawMode ? parseProofReceipt(bodyTxt, effSub) : null;
@@ -1482,19 +1483,24 @@ export function createLiveUi(ctx) {
     }
 
     if (isInline) {
-      // Single-line compact layout: [TIME] [PILLS/RECEIPT/FAULT...] [MOD] [MODEL] (pill carries type)
+      // Single-line compact layout: [PILLS/RECEIPT/FAULT...] [MOD] [MODEL] [TIME]
       wrap.classList.add('ev-inline');
       if (toolChips && toolChips.every((c) => c.tone === 'tc-hud')) wrap.classList.add('ev-hud-quiet');
       const tailMod = makeModNode();
       const tailMdl = makeModelNode();
-      wrap.append(ts, body);
+      wrap.append(body);
       if (tailMod) wrap.appendChild(tailMod);
       if (tailMdl) wrap.appendChild(tailMdl);
+      wrap.appendChild(ts);
     } else {
-      const mdlNode = makeModelNode();
       const modNode = makeModNode();
-      if (mdlNode) hdr.appendChild(mdlNode);
+      const mdlNode = makeModelNode();
       if (modNode) hdr.appendChild(modNode);
+      const tail = document.createElement('span');
+      tail.className = 'ev-meta-r';
+      if (mdlNode) tail.appendChild(mdlNode);
+      tail.appendChild(ts);
+      hdr.appendChild(tail);
       wrap.append(hdr, body);
     }
     if (isLong) {
@@ -1652,7 +1658,7 @@ export function createLiveUi(ctx) {
     turns.className = 'ev-tb-cnt';
     turns.textContent = `${item.count}t`;
 
-    btn.append(caret, ts, strip, turns);
+    btn.append(caret, strip, turns);
     if (item.model) {
       const mdl = document.createElement('span');
       mdl.className = 'ev-mdl';
@@ -1660,6 +1666,7 @@ export function createLiveUi(ctx) {
       mdl.title = item.model;
       btn.appendChild(mdl);
     }
+    if (item.latestTs) btn.appendChild(ts);
     btn.addEventListener('click', () => onToggle(item.key));
     return btn;
   }
