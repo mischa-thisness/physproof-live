@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.17.7');
+  assert.equal(initJson.result.serverInfo.version, '0.17.8');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.17.7');
+    assert.equal(doc.version, '0.17.8');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4178,4 +4178,16 @@ test('v0.17.7 Full-Repository Audit Hardening: 8192-cap PPL3 map, ?v= ui_wasm ca
   assert.equal(te.resolve(1, nTabEng, 0), 1, 'tips.wasm KIND_ID must resolve #tab-engine');
   const nE4 = new TextEncoder().encodeInto('E4', tIn).written;
   assert.equal(te.resolve(24, nE4, 1), 1, 'tips.wasm KIND_EB_CELL must resolve dynamic E4 tier');
+});
+
+test('Session Intel .lib-mod OLED chip styling & Gemini Aurora live compute glow', () => {
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  assert.ok(cssSrc.includes('@property --aurora-angle') && cssSrc.includes('--aurora-stops:') && cssSrc.includes('@keyframes aurora-spin'));
+  assert.ok(cssSrc.includes('.lib-k{') && cssSrc.includes('.lib-mod{') && cssSrc.includes('.lib-stats{'));
+  assert.ok(cssSrc.includes('[data-ctrl="cta-live"].is-live-hot,.live-intel-bar.is-live-hot .lib-mod'));
+  assert.ok(appSrc.includes('function isSessionFresh('));
+  assert.ok(liveSrc.includes('function isSessionLive(') && liveSrc.includes("liveIntelBarEl.classList.toggle('is-live-hot'"));
 });

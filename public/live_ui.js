@@ -1326,6 +1326,7 @@ export function createLiveUi(ctx) {
         ch.reconnectAttempt = 0;
         pingTimer = setInterval(() => {
           if (ws.readyState === WebSocket.OPEN) ws.send('ping');
+          syncCombinedLiveChrome();
         }, 25000);
       });
 
@@ -1544,6 +1545,24 @@ export function createLiveUi(ctx) {
     },
   });
 
+  function isSessionLive(s) {
+    if (!s?.active) return false;
+    const last = Number(s.updated_at || s.started_at || 0);
+    return !(last > 0 && Date.now() - last > 5 * 60 * 1000);
+  }
+
+  function isAnyLiveHot() {
+    const buildHot =
+      effectiveRunStatus(ctx.getLatestBuild?.()) === 'running' ||
+      effectiveRunStatus(ctx.getLatestLeanOsBuild?.()) === 'running';
+    return (
+      isSessionLive(mainLiveRoom.ch.session) ||
+      isSessionLive(leanOsLiveRoom.ch.session) ||
+      isSessionLive(socLiveRoom.ch.session) ||
+      buildHot
+    );
+  }
+
   function updateLiveIntelDigest() {
     if (!liveIntelBarEl) return;
     const sampleEvs = [];
@@ -1586,6 +1605,7 @@ export function createLiveUi(ctx) {
     st.textContent = `${builtCnt} built · ${errCnt} err/sorry${lastThink ? ` · "${lastThink}…"` : ''}`;
     frag.appendChild(st);
     liveIntelBarEl.replaceChildren(frag);
+    liveIntelBarEl.classList.toggle('is-live-hot', isAnyLiveHot());
     liveIntelBarEl.hidden = false;
   }
 
@@ -1606,9 +1626,9 @@ export function createLiveUi(ctx) {
   }
 
   function syncCombinedLiveChrome() {
-    const mainOn = Boolean(mainLiveRoom.ch.session?.active);
-    const loOn = Boolean(leanOsLiveRoom.ch.session?.active);
-    const socOn = Boolean(socLiveRoom.ch.session?.active);
+    const mainOn = isSessionLive(mainLiveRoom.ch.session);
+    const loOn = isSessionLive(leanOsLiveRoom.ch.session);
+    const socOn = isSessionLive(socLiveRoom.ch.session);
     const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0) + (socOn ? 1 : 0);
     const anyOn = activeCnt > 0;
     const totalViewers =
@@ -1620,6 +1640,7 @@ export function createLiveUi(ctx) {
       effectiveRunStatus(ctx.getLatestBuild?.()) === 'running' ||
       effectiveRunStatus(ctx.getLatestLeanOsBuild?.()) === 'running';
     const anyHot = anyOn || buildHot;
+    if (liveIntelBarEl) liveIntelBarEl.classList.toggle('is-live-hot', anyHot);
     if (liveDotEl) liveDotEl.className = anyHot ? 'dot streaming' : 'dot';
     if (paneDotEl) paneDotEl.className = anyHot ? 'dot streaming' : 'dot online';
     const liveLblEl = el('live-label');

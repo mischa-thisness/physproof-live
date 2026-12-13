@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added & Fixed
+- **v0.17.8 Session Intel OLED Chip & Live Compute Gemini Aurora Glow (`public/{app.css,app.js,live_ui.js}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Styled `#live-intel-bar` children (`.lib-k`, `.lib-mod`, `.lib-stats`) inside `@layer components` so the active Lean module button renders as a crisp dark OLED obsidian/cyan monospace chip in standby instead of an unstyled browser-default grey button.
+  - Added a rotating Google/Gemini-style multi-color Aurora rim + soft breathing outer halo (`@property --aurora-angle`, `--aurora-stops`, `aurora-spin`, `live-cta-throb`, `live-dot-throb`, `prefers-reduced-motion` safe) on both the header `LIVE` CTA (`[data-ctrl="cta-live"].is-live-hot`) and the `SESSION INTEL` active module chip (`.live-intel-bar.is-live-hot .lib-mod`) whenever live compute or proofs are actively running, gated by 5-minute client-side session freshness checks (`isSessionFresh` / `isSessionLive`) and 25 s WS ping ticks.
+
 ### Fixed & Hardened
 - **v0.17.7 Full-Repository Security, Memory-Safety, Cache-Busting & Forever-Scale Audit Hardening (`crates/physproof-{wasm,ui,edge,riscv,tips}/src/`, `src/{worker,live_trace_room,telemetry_hub,agent_interop,actor_classify}.ts`, `wrangler.jsonc`, `public/{app,frames,palette,lab,telemetry_ui,engine_ui,riscv_ui,control_ui,webmcp}.js`, `public/{index.html,llms.txt,data/soc.json}`, `scripts/{extract_physproof,physproof_streamd,privacy_scan}.py`, `.github/workflows/ci.yml`, `package.json`, `server.json`, `AGENTS.md`, `README.md`, `tests/*.test.mjs`):**
   - **Expanded `physproof.wasm` 2 MiB Linear-Memory Map (`P0-1`, `+0 B` cold boot):** Re-packed fixed imported linear memory so `OUT_PTR` holds **`8,192`** matched indices (up from `2,048` JS / `2,816` Wasm), `BIN_PTR` (`0x08400`) holds **`896 KiB`** (up from `500 KiB`), `LOWER_PTR` (`0xE8400`) holds **`768 KiB`** (up from `512 KiB`), and `RADIX_A`/`RADIX_B` hold `8,192 × u64` (`64 KiB` each), exporting `out_ptr`/`out_cap`/`bin_ptr`/`bin_cap` with bounds guards in `init()`/`search_v3` and hard capacity assertions in `scripts/extract_physproof.py`.

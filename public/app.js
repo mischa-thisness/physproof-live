@@ -1856,15 +1856,21 @@ function syncIndexLivePresetChrome() {
   }
 }
 
+function isSessionFresh(s) {
+  if (!s?.active) return false;
+  const last = Number(s.updated_at || s.started_at || 0);
+  return !(last > 0 && Date.now() - last > BUILD_STALE_MS);
+}
+
 function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
   bakedLiveSessions = { main: mainSession || null, leanOs: leanOsSession || null, soc: socSession || null };
   if (liveUi) {
     liveUi.updateLiveHeader(mainSession, leanOsSession, socSession);
     return;
   }
-  const mainOn = Boolean(mainSession?.active);
-  const loOn = Boolean(leanOsSession?.active);
-  const socOn = Boolean(socSession?.active);
+  const mainOn = isSessionFresh(mainSession);
+  const loOn = isSessionFresh(leanOsSession);
+  const socOn = isSessionFresh(socSession);
   mainSessionActive = mainOn;
   const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0) + (socOn ? 1 : 0);
   liveRoomsActiveCount = activeCnt;
