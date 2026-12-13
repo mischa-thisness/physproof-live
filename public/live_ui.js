@@ -1482,12 +1482,12 @@ export function createLiveUi(ctx) {
     }
 
     if (isInline) {
-      // Single-line compact layout: [TAG] [TIME] [PILLS/RECEIPT/FAULT...] [MOD] [MODEL]
+      // Single-line compact layout: [TIME] [PILLS/RECEIPT/FAULT...] [MOD] [MODEL] (pill carries type)
       wrap.classList.add('ev-inline');
       if (toolChips && toolChips.every((c) => c.tone === 'tc-hud')) wrap.classList.add('ev-hud-quiet');
       const tailMod = makeModNode();
       const tailMdl = makeModelNode();
-      wrap.append(tag, ts, body);
+      wrap.append(ts, body);
       if (tailMod) wrap.appendChild(tailMod);
       if (tailMdl) wrap.appendChild(tailMdl);
     } else {
@@ -1639,10 +1639,6 @@ export function createLiveUi(ctx) {
     caret.className = 'ev-fold-caret';
     caret.textContent = item.expanded ? '▾' : '▸';
 
-    const tag = document.createElement('span');
-    tag.className = 'ev-tag';
-    tag.textContent = 'TOOL';
-
     const ts = document.createElement('span');
     ts.className = 'ev-ts';
     ts.textContent = item.latestTs ? fmtCompactLiveTs(item.latestTs) : '';
@@ -1656,7 +1652,7 @@ export function createLiveUi(ctx) {
     turns.className = 'ev-tb-cnt';
     turns.textContent = `${item.count}t`;
 
-    btn.append(caret, tag, ts, strip, turns);
+    btn.append(caret, ts, strip, turns);
     if (item.model) {
       const mdl = document.createElement('span');
       mdl.className = 'ev-mdl';
