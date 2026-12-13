@@ -112,9 +112,6 @@ const areaSelect = el('area-select');
 const sortSelect = el('sort-select');
 const auditPresetSelect = el('audit-preset-select');
 const colPresetGroupEl = el('col-preset-group');
-const colPresetLiveBtn = el('col-preset-live');
-const colLiveDotEl = el('col-live-dot');
-const colLiveCntEl = el('col-live-cnt');
 const hudToggleBtn = el('hud-toggle');
 const hudExpandBtn = el('hud-expand');
 const hudCompactEl = el('hud-compact');
@@ -230,7 +227,8 @@ let liveOnlyFilter = false;
 let colPreset = 'core'; // effective preset: 'wide' | 'core' | 'audit' | 'live'
 let userColPreset = 'core'; // narrow/cramped viewport preset: 'core' | 'audit' | 'live'
 let wideAuto = false;
-let forceLiveProfiler = false;
+let autoLiveCols = false;
+let liveQueryOnly = false;
 const WIDE_INDEX_MIN_PX = 1480;
 let searchLatencyHist = [];
 let coldBootMsLast = 0;
@@ -1030,11 +1028,26 @@ function syncFilterUi() {
   el('hud-cell-pillars')?.classList.toggle('is-active-filter', (reqFlags & FLAG_PILLAR) !== 0);
 }
 
+function wantsLiveColumns() {
+  return sortMode === 12 || sortMode === 13 || liveOnlyFilter || liveQueryOnly;
+}
+
 function computeEffectiveColPreset() {
-  if (wideAuto && !isCompactViewport() && !(forceLiveProfiler && hasProfiledColabData())) {
-    return 'wide';
-  }
+  if (autoLiveCols && wantsLiveColumns()) return 'live';
+  if (wideAuto && !isCompactViewport()) return 'wide';
   return userColPreset;
+}
+
+function applyColPresetChrome() {
+  indexPaneEl.dataset.preset = colPreset;
+  if (controlsEl) {
+    controlsEl.classList.toggle('is-wide-cols', colPreset === 'wide');
+  }
+  if (colPresetGroupEl) {
+    for (const b of colPresetGroupEl.querySelectorAll('.fbtn')) {
+      b.classList.toggle('active', b.dataset.preset === colPreset);
+    }
+  }
 }
 
 function syncResponsiveIndexPreset(forceRender = false) {
@@ -1042,66 +1055,27 @@ function syncResponsiveIndexPreset(forceRender = false) {
   const nextWide = !isCompactViewport() && paneW >= WIDE_INDEX_MIN_PX;
   const prevPreset = colPreset;
   wideAuto = nextWide;
-  if (!nextWide) forceLiveProfiler = false;
   colPreset = computeEffectiveColPreset();
-  indexPaneEl.dataset.preset = colPreset;
-  if (controlsEl) {
-    controlsEl.classList.toggle('is-wide-cols', colPreset === 'wide');
-  }
-  if (colPresetGroupEl) {
-    for (const b of colPresetGroupEl.querySelectorAll('.fbtn')) {
-      b.classList.toggle('active', b.dataset.preset === (colPreset === 'wide' ? '' : colPreset));
-    }
-  }
+  applyColPresetChrome();
   if (forceRender || prevPreset !== colPreset) {
     updateColumnHeaders();
     renderPool(true);
   }
 }
 
-function setColPreset(name, autoSortLive = false) {
+function setColPreset(name) {
   if (!PRESET_HEADERS[name] || name === 'wide') return;
-  if (wideAuto && !isCompactViewport()) {
-    if (name === 'live') {
-      if (hasProfiledColabData()) {
-        forceLiveProfiler = !forceLiveProfiler;
-        userColPreset = forceLiveProfiler ? 'live' : 'core';
-      } else {
-        forceLiveProfiler = false;
-        sortMode = 13;
-        sortDir = 0;
-        if (sortSelect) sortSelect.value = '13';
-      }
-    } else {
-      forceLiveProfiler = false;
-      userColPreset = name;
-    }
+  if (name === 'live') {
+    autoLiveCols = true;
   } else {
-    forceLiveProfiler = false;
+    autoLiveCols = false;
     userColPreset = name;
   }
   colPreset = computeEffectiveColPreset();
-  indexPaneEl.dataset.preset = colPreset;
-  if (controlsEl) {
-    controlsEl.classList.toggle('is-wide-cols', colPreset === 'wide');
-  }
-  if (colPresetGroupEl) {
-    for (const b of colPresetGroupEl.querySelectorAll('.fbtn')) {
-      b.classList.toggle('active', b.dataset.preset === (colPreset === 'wide' ? '' : colPreset));
-    }
-  }
-  if (autoSortLive && name === 'live' && sortMode === 0) {
-    sortMode = 13;
-    sortDir = 0;
-    if (sortSelect) sortSelect.value = '13';
-  }
+  applyColPresetChrome();
   updateColumnHeaders();
   syncLiveConnections();
-  if (autoSortLive && name === 'live' && wasmInstance) {
-    runSearch(true);
-  } else {
-    renderPool(true);
-  }
+  renderPool(true);
 }
 
 function applyAuditPreset(name) {
@@ -1158,6 +1132,19 @@ function runSearch(resetScroll = true) {
   let parsedLiveOnly = false;
   hits = wasmInstance.exports.parse_and_search_v4(written, areaFilter, reqFlags, forbidFlags, scopeFilter, wasmSort, sortDir);
   parsedLiveOnly = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 508, 1)[0] !== 0;
+  if (parsedLiveOnly !== liveQueryOnly) {
+    liveQueryOnly = parsedLiveOnly;
+    if (liveQueryOnly) autoLiveCols = true;
+    else if (!wantsLiveColumns()) autoLiveCols = false;
+  } else if (!wantsLiveColumns()) {
+    autoLiveCols = false;
+  }
+  const nextPreset = computeEffectiveColPreset();
+  const presetChanged = nextPreset !== colPreset;
+  if (presetChanged) {
+    colPreset = nextPreset;
+    applyColPresetChrome();
+  }
   const effLiveOnly = liveOnlyFilter || parsedLiveOnly;
 
   let outCount = 0;
@@ -1169,7 +1156,7 @@ function runSearch(resetScroll = true) {
       const p = rows[id]?.path;
       if (!p) continue;
       if (cellSet && !cellSet.has(p)) continue;
-      if (effLiveOnly && !(colabByMod.has(p) || liveTracesByMod.has(p))) continue;
+      if (effLiveOnly && !(colabByMod.has(p) || liveTracesByMod.has(p) || builtWallByMod.has(p))) continue;
       activeIds[outCount++] = id;
     }
   } else {
@@ -1217,7 +1204,7 @@ function runSearch(resetScroll = true) {
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
   recordEngineLatencySample(dtUs);
   updateColumnHeaders();
-  renderPool(false, resetScroll ? 0 : -1);
+  renderPool(presetChanged, resetScroll ? 0 : -1);
   return dtUs;
 }
 
@@ -1778,7 +1765,7 @@ function flushIndexLiveRefresh() {
   indexLiveDirty = false;
   indexLiveNeedsSearch = false;
   indexLiveNeedsPulse = false;
-  if (needsPulse) pulseIndexLivePreset();
+  if (needsPulse) syncIndexLivePresetChrome();
   if (currentMode === 'index' && rows.length) {
     if (needsSearch) runSearch(false);
     else renderPool(true);
@@ -1797,21 +1784,6 @@ function scheduleIndexLiveRefresh(needsSearch = false, pulse = false) {
   }, 140);
 }
 
-let colLiveBurstTimer = null;
-function pulseIndexLivePreset() {
-  syncIndexLivePresetChrome();
-  if (!colPresetLiveBtn || currentMode !== 'index') return;
-  colPresetLiveBtn.classList.remove('is-live-burst');
-  requestAnimationFrame(() => {
-    colPresetLiveBtn.classList.add('is-live-burst');
-  });
-  if (colLiveBurstTimer) clearTimeout(colLiveBurstTimer);
-  colLiveBurstTimer = setTimeout(() => {
-    colPresetLiveBtn.classList.remove('is-live-burst');
-    colLiveBurstTimer = null;
-  }, 700);
-}
-
 function syncLiveButtonChrome() {
   const buildHot =
     effectiveRunStatus(latestBuild) === 'running' ||
@@ -1826,34 +1798,7 @@ function syncLiveButtonChrome() {
 }
 
 function syncIndexLivePresetChrome() {
-  const buildRunning = effectiveRunStatus(latestBuild) === 'running';
-  const liveHot = mainSessionActive || buildRunning;
   syncLiveButtonChrome();
-  const touchedMods = new Set();
-  for (const k of liveTracesByMod.keys()) if (k.startsWith('PhysProof.') || k.startsWith('QuantumInfo.')) touchedMods.add(k);
-  for (const k of colabByMod.keys()) if (k.startsWith('PhysProof.') || k.startsWith('QuantumInfo.')) touchedMods.add(k);
-  for (const k of builtWallByMod.keys()) if (k.startsWith('PhysProof.') || k.startsWith('QuantumInfo.')) touchedMods.add(k);
-  const touchedCount = touchedMods.size;
-  if (colPresetLiveBtn) {
-    colPresetLiveBtn.classList.toggle('is-live-active', liveHot);
-    colPresetLiveBtn.title = liveHot
-      ? `LIVE activity streaming (${touchedCount} touched modules) — click for live trace & Colab profiler columns`
-      : 'Live trace touches and Colab Lean 4 profiler timings';
-  }
-  if (colPresetGroupEl) {
-    colPresetGroupEl.classList.toggle('has-live-pill', liveHot || hasProfiledColabData());
-  }
-  if (colLiveDotEl) {
-    colLiveDotEl.className = liveHot ? 'dot streaming' : touchedCount > 0 ? 'dot online' : 'dot';
-  }
-  if (colLiveCntEl) {
-    if (liveHot && touchedCount > 0) {
-      colLiveCntEl.textContent = String(touchedCount);
-      colLiveCntEl.hidden = false;
-    } else {
-      colLiveCntEl.hidden = true;
-    }
-  }
 }
 
 function isSessionFresh(s) {
@@ -1960,7 +1905,7 @@ function ensureLiveUiLoaded() {
 
 function syncLiveConnections() {
   const drawerOpen = !livePaneEl.hidden;
-  const indexNeedsLive = currentMode === 'index' && (colPreset === 'live' || liveOnlyFilter || sortMode === 13);
+  const indexNeedsLive = currentMode === 'index' && (colPreset === 'live' || liveOnlyFilter || sortMode === 12 || sortMode === 13);
   const needsAny =
     currentMode === 'graph' ||
     currentMode === 'riscv' ||
@@ -2466,6 +2411,8 @@ function wireEvents() {
   sortSelect.addEventListener('change', () => {
     sortMode = parseInt(sortSelect.value, 10);
     sortDir = 0;
+    if (sortMode === 12 || sortMode === 13) autoLiveCols = true;
+    else if (!wantsLiveColumns()) autoLiveCols = false;
     syncLiveConnections();
     runSearch(true);
   });
@@ -2482,7 +2429,7 @@ function wireEvents() {
   if (colPresetGroupEl) {
     colPresetGroupEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fbtn');
-      if (btn?.dataset.preset) setColPreset(btn.dataset.preset, true);
+      if (btn?.dataset.preset) setColPreset(btn.dataset.preset);
     });
   }
 
@@ -2530,6 +2477,8 @@ function wireEvents() {
         if (bit === FLAG_VENDOR && (forbidFlags & FLAG_VENDOR)) reqFlags &= ~FLAG_VENDOR;
       } else if (b.dataset.liveOnly) {
         liveOnlyFilter = !liveOnlyFilter;
+        if (liveOnlyFilter) autoLiveCols = true;
+        else if (!wantsLiveColumns()) autoLiveCols = false;
       }
       syncFilterUi();
       syncLiveConnections();

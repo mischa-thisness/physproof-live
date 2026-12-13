@@ -1544,9 +1544,9 @@ test('v0.10.3 Observatory UX invariants: collapsible HUD, live preset pulse, 6-s
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const headersSrc = fs.readFileSync(path.join(ROOT, 'public', '_headers'), 'utf8');
 
-  // 1. Collapsible dense Index HUD + live preset indicator
+  // 1. Collapsible dense Index HUD + auto-revealed live columns (redundant #col-preset-live removed in v0.17.9)
   assert.ok(htmlSrc.includes('id="hud-toggle"') && htmlSrc.includes('id="hud-compact"'));
-  assert.ok(htmlSrc.includes('id="col-preset-live"') && appSrc.includes('pulseIndexLivePreset'));
+  assert.ok(!htmlSrc.includes('id="col-preset-live"') && appSrc.includes('wantsLiveColumns') && appSrc.includes('autoLiveCols'));
 
   // 2. Live feed event row omits visible #seq prefix while preserving 24h+date timestamp & seq tooltip
   assert.ok(readAppBundle().includes('ts.textContent = fmtDateClock(ev.ts || Date.now(), true);'));
@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.17.8');
+  assert.equal(initJson.result.serverInfo.version, '0.17.9');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.17.8');
+    assert.equal(doc.version, '0.17.9');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4190,4 +4190,44 @@ test('Session Intel .lib-mod OLED chip styling & Gemini Aurora live compute glow
   assert.ok(cssSrc.includes('[data-ctrl="cta-live"].is-live-hot,.live-intel-bar.is-live-hot .lib-mod'));
   assert.ok(appSrc.includes('function isSessionFresh('));
   assert.ok(liveSrc.includes('function isSessionLive(') && liveSrc.includes("liveIntelBarEl.classList.toggle('is-live-hot'"));
+});
+
+test('Live TOOL symbology: 2-tier glyph + short-code chips with multiplicity collapse & RAW preservation', async () => {
+  const { parseToolInvocations, resolveToolSymbology } = await import('../public/live_ui.js');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  // Screenshot-representative batch collapses duplicates in first-seen order
+  const chips = parseToolInvocations(
+    'invoked: update_focus, read_file, read_file, read_file, mcp_colab-cloud-hub_cloud_cloud_status, run_command'
+  );
+  assert.ok(Array.isArray(chips), 'invoked: payload must parse into structured tool chips');
+  assert.deepEqual(
+    chips.map((c) => [c.code, c.icon, c.tone, c.count]),
+    [
+      ['FOC', 'focus', 'tc-hud', 1],
+      ['READ', 'read', 'tc-read', 3],
+      ['CLD', 'cloud', 'tc-cloud', 1],
+      ['EXEC', 'exec', 'tc-exec', 1],
+    ]
+  );
+  assert.equal(chips[1].rawDetail, 'read_file ×3');
+  assert.equal(chips[2].rawDetail, 'mcp_colab-cloud-hub_cloud_cloud_status');
+
+  // Tier 2 MCP namespace families & unknown fallbacks
+  assert.equal(resolveToolSymbology('mcp_cortex-memory_vault_cortex_recall').code, 'MEM');
+  assert.equal(resolveToolSymbology('mcp_homelab-hub_netops_peer_status').code, 'MESH');
+  assert.equal(resolveToolSymbology('mcp_custom_unknown_tool').code, 'MCP');
+  assert.equal(resolveToolSymbology('edit_file').code, 'EDIT');
+  assert.equal(resolveToolSymbology('write_file').code, 'WRIT');
+  assert.equal(resolveToolSymbology('invoke_subagent').code, 'AGNT');
+
+  // Non-invoked text falls back cleanly to plain text (returns null)
+  assert.equal(parseToolInvocations('plain status note'), null);
+  assert.equal(parseToolInvocations('invoked:   '), null);
+
+  // Strict CSP DOM SVG rendering, RAW bypass, and CSS styling present
+  assert.ok(liveSrc.includes('document.createElementNS(SVG_NS,'), 'tool glyphs must use CSP-safe createElementNS');
+  assert.ok(liveSrc.includes('!rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null'), 'RAW mode must keep verbatim invoked text');
+  assert.ok(cssSrc.includes('.ev-body-tools') && cssSrc.includes('.ev-tchip-ico') && cssSrc.includes('.ev-tchip.tc-cloud'));
 });

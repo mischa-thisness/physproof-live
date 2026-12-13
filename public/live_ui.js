@@ -44,6 +44,250 @@ const SUB_META = [
 
 const LIVE_KIND_NUM = { status: 0, thinking: 1, tool: 2, lean: 3 };
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+// Geometric 14x14 monochrome stroke glyphs for TOOL live-feed chips (strict-CSP DOM-built SVG)
+const TOOL_GLYPH_SHAPES = {
+  read: [
+    ['path', { d: 'M3 1.75h5.5L11 4.25v8H3z' }],
+    ['path', { d: 'M5 6.5h4M5 9h3' }],
+  ],
+  edit: [
+    ['path', { d: 'M2.5 11.5h2.2l6.6-6.6-2.2-2.2-6.6 6.6z' }],
+    ['path', { d: 'M8.5 11.5h3.25' }],
+  ],
+  write: [
+    ['path', { d: 'M3 1.75h8v10.5H3z' }],
+    ['path', { d: 'M7 5v4M5 7h4' }],
+  ],
+  exec: [
+    ['path', { d: 'M2.25 4l3.25 3-3.25 3' }],
+    ['path', { d: 'M7 10.25h4.75' }],
+  ],
+  find: [
+    ['circle', { cx: '6.1', cy: '6.1', r: '3.6' }],
+    ['path', { d: 'M8.9 8.9l3 3' }],
+  ],
+  web: [
+    ['circle', { cx: '7', cy: '7', r: '4.8' }],
+    ['path', { d: 'M2.4 7h9.2M7 2.2c1.5 1.4 1.5 8.2 0 9.6M7 2.2c-1.5 1.4-1.5 8.2 0 9.6' }],
+  ],
+  agent: [
+    ['circle', { cx: '7', cy: '2.8', r: '1.4' }],
+    ['circle', { cx: '3.3', cy: '11.2', r: '1.4' }],
+    ['circle', { cx: '10.7', cy: '11.2', r: '1.4' }],
+    ['path', { d: 'M7 4.2v2.4M7 6.6L3.3 9.8M7 6.6l3.7 3.2' }],
+  ],
+  flow: [
+    ['path', { d: 'M7 1.8l4.8 5.2L7 12.2 2.2 7z' }],
+    ['circle', { cx: '7', cy: '7', r: '1.3' }],
+  ],
+  task: [
+    ['circle', { cx: '7', cy: '7', r: '4.8' }],
+    ['path', { d: 'M7 4.2V7l2.2 1.4' }],
+  ],
+  focus: [
+    ['circle', { cx: '7', cy: '7', r: '3.4' }],
+    ['path', { d: 'M7 1.5v2M7 10.5v2M1.5 7h2M10.5 7h2' }],
+  ],
+  plan: [
+    ['path', { d: 'M2.2 3.8l1.1 1.1 1.7-1.9M6.5 4h5.3M2.2 7.2h1.6M6.5 7.2h5.3M2.2 10.4h1.6M6.5 10.4h5.3' }],
+  ],
+  ask: [
+    ['path', { d: 'M2.5 2.75h9v6.5H6l-2.5 2v-2h-1z' }],
+  ],
+  cloud: [
+    ['path', { d: 'M4.2 10.5h6.1a2.3 2.3 0 0 0 .3-4.6A3.2 3.2 0 0 0 4.4 5a2.7 2.7 0 0 0-.2 5.5z' }],
+  ],
+  mem: [
+    ['ellipse', { cx: '7', cy: '3.7', rx: '4.2', ry: '1.6' }],
+    ['path', { d: 'M2.8 3.7v6.6c0 .9 1.9 1.6 4.2 1.6s4.2-.7 4.2-1.6V3.7' }],
+    ['path', { d: 'M2.8 7c0 .9 1.9 1.6 4.2 1.6s4.2-.7 4.2-1.6' }],
+  ],
+  mesh: [
+    ['circle', { cx: '7', cy: '2.8', r: '1.3' }],
+    ['circle', { cx: '2.9', cy: '10.7', r: '1.3' }],
+    ['circle', { cx: '11.1', cy: '10.7', r: '1.3' }],
+    ['path', { d: 'M6.3 4L3.6 9.5M7.7 4l2.7 5.5M4.2 10.7h5.6' }],
+  ],
+  comm: [
+    ['circle', { cx: '7', cy: '7.5', r: '1.1' }],
+    ['path', { d: 'M4.5 5a3.5 3.5 0 0 0 0 5M9.5 5a3.5 3.5 0 0 1 0 5M2.6 3.2a6.2 6.2 0 0 0 0 8.6M11.4 3.2a6.2 6.2 0 0 1 0 8.6' }],
+  ],
+  research: [
+    ['path', { d: 'M7 1.6l1.5 3.9 3.9 1.5-3.9 1.5L7 12.4 5.5 8.5 1.6 7l3.9-1.5z' }],
+  ],
+  dev: [
+    ['rect', { x: '4', y: '1.75', width: '6', height: '10.5', rx: '1' }],
+    ['path', { d: 'M6.2 10.25h1.6' }],
+  ],
+  os: [
+    ['rect', { x: '2', y: '2.5', width: '10', height: '9', rx: '0.8' }],
+    ['path', { d: 'M2 5.2h10' }],
+  ],
+  hub: [
+    ['rect', { x: '2.2', y: '2.2', width: '3.8', height: '3.8' }],
+    ['rect', { x: '8', y: '2.2', width: '3.8', height: '3.8' }],
+    ['rect', { x: '2.2', y: '8', width: '3.8', height: '3.8' }],
+    ['rect', { x: '8', y: '8', width: '3.8', height: '3.8' }],
+  ],
+  audio: [
+    ['path', { d: 'M3 5.5v3M5.7 3v8M8.3 4.5v5M11 6v2' }],
+  ],
+  mcp: [
+    ['path', { d: 'M5.2 2v2.6M8.8 2v2.6M3.6 4.6h6.8v2.2a3.4 3.4 0 0 1-6.8 0zM7 10.2V12' }],
+  ],
+  tool: [
+    ['path', { d: 'M7 1.8l4.5 2.6v5.2L7 12.2 2.5 9.6V4.4z' }],
+    ['circle', { cx: '7', cy: '7', r: '1.4' }],
+  ],
+};
+
+// Tier 1: Exact 1:1 core built-in tool symbology
+const BUILTIN_TOOL_MAP = {
+  read_file: { code: 'READ', icon: 'read', tone: 'tc-read', label: 'Read file' },
+  view_file: { code: 'READ', icon: 'read', tone: 'tc-read', label: 'Read file' },
+  view_file_outline: { code: 'READ', icon: 'read', tone: 'tc-read', label: 'File outline' },
+  view_code_item: { code: 'READ', icon: 'read', tone: 'tc-read', label: 'Code item' },
+  edit_file: { code: 'EDIT', icon: 'edit', tone: 'tc-write', label: 'Edit file' },
+  replace_file_content: { code: 'EDIT', icon: 'edit', tone: 'tc-write', label: 'Edit file' },
+  multi_replace_file_content: { code: 'EDIT', icon: 'edit', tone: 'tc-write', label: 'Multi-edit file' },
+  write_file: { code: 'WRIT', icon: 'write', tone: 'tc-write', label: 'Write file' },
+  write_to_file: { code: 'WRIT', icon: 'write', tone: 'tc-write', label: 'Write file' },
+  run_command: { code: 'EXEC', icon: 'exec', tone: 'tc-exec', label: 'Run command' },
+  send_command_input: { code: 'EXEC', icon: 'exec', tone: 'tc-exec', label: 'Command input' },
+  command_status: { code: 'EXEC', icon: 'exec', tone: 'tc-exec', label: 'Command status' },
+  grep_search: { code: 'FIND', icon: 'find', tone: 'tc-read', label: 'Search text' },
+  find_by_name: { code: 'FIND', icon: 'find', tone: 'tc-read', label: 'Find files' },
+  list_dir: { code: 'FIND', icon: 'find', tone: 'tc-read', label: 'List directory' },
+  file_search: { code: 'FIND', icon: 'find', tone: 'tc-read', label: 'Search files' },
+  search_web: { code: 'WEB', icon: 'web', tone: 'tc-net', label: 'Web search' },
+  read_url_content: { code: 'WEB', icon: 'web', tone: 'tc-net', label: 'Fetch URL' },
+  read_browser_page: { code: 'WEB', icon: 'web', tone: 'tc-net', label: 'Browser page' },
+  browser_subagent: { code: 'WEB', icon: 'web', tone: 'tc-net', label: 'Browser agent' },
+  invoke_subagent: { code: 'AGNT', icon: 'agent', tone: 'tc-orch', label: 'Subagent' },
+  define_subagent: { code: 'AGNT', icon: 'agent', tone: 'tc-orch', label: 'Define agent' },
+  manage_subagents: { code: 'AGNT', icon: 'agent', tone: 'tc-orch', label: 'Manage agents' },
+  send_message: { code: 'AGNT', icon: 'agent', tone: 'tc-orch', label: 'Agent message' },
+  run_workflow: { code: 'FLOW', icon: 'flow', tone: 'tc-orch', label: 'Workflow' },
+  swarm: { code: 'FLOW', icon: 'flow', tone: 'tc-orch', label: 'Swarm' },
+  manage_task: { code: 'TASK', icon: 'task', tone: 'tc-meta', label: 'Background task' },
+  schedule: { code: 'TASK', icon: 'task', tone: 'tc-meta', label: 'Schedule' },
+  update_focus: { code: 'FOC', icon: 'focus', tone: 'tc-hud', label: 'Update focus' },
+  update_steps: { code: 'PLAN', icon: 'plan', tone: 'tc-hud', label: 'Update steps' },
+  ask_question: { code: 'ASK', icon: 'ask', tone: 'tc-meta', label: 'Ask user' },
+  call_mcp_tool: { code: 'MCP', icon: 'mcp', tone: 'tc-mcp', label: 'MCP tool' },
+  list_resources: { code: 'MCP', icon: 'mcp', tone: 'tc-mcp', label: 'MCP resources' },
+  read_resource: { code: 'MCP', icon: 'mcp', tone: 'tc-mcp', label: 'MCP resource' },
+  search_marketplace: { code: 'PLUG', icon: 'hub', tone: 'tc-meta', label: 'Plugin catalog' },
+  list_plugin_accounts: { code: 'PLUG', icon: 'hub', tone: 'tc-meta', label: 'Plugin accounts' },
+};
+
+// Tier 2: Namespace-family matchers for all MCP tools
+const MCP_FAMILY_RULES = [
+  [/colab|cloud|gcp|cloudflare/, { code: 'CLD', icon: 'cloud', tone: 'tc-cloud', label: 'Cloud compute' }],
+  [/cortex|memory|vault|kg_/, { code: 'MEM', icon: 'mem', tone: 'tc-mem', label: 'Memory vault' }],
+  [/homelab|netops|peer|tailscale|ts_|smarthome/, { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Peer mesh' }],
+  [/council|research/, { code: 'RSRH', icon: 'research', tone: 'tc-orch', label: 'Research' }],
+  [/grok|beeper|fastmail|gmail|mail|sms|msg/, { code: 'COMM', icon: 'comm', tone: 'tc-net', label: 'Comms' }],
+  [/pixel|presence|mobile|android/, { code: 'DEV', icon: 'dev', tone: 'tc-meta', label: 'Device bridge' }],
+  [/windows|win_|desktop/, { code: 'OS', icon: 'os', tone: 'tc-meta', label: 'OS bridge' }],
+  [/sonos|audio/, { code: 'AUD', icon: 'audio', tone: 'tc-meta', label: 'Audio' }],
+  [/life|finance|privacy|keep|gcal|gdrive|gdocs|gsheets|gslides|photos|atlas|command|routine/, { code: 'HUB', icon: 'hub', tone: 'tc-meta', label: 'Workspace hub' }],
+];
+
+export function resolveToolSymbology(rawName) {
+  const name = String(rawName || '').trim();
+  const low = name.toLowerCase();
+  if (!low) return { code: 'TOOL', icon: 'tool', tone: 'tc-meta', label: 'Tool' };
+  const exact = BUILTIN_TOOL_MAP[low];
+  if (exact) return exact;
+  if (low.startsWith('mcp_') || low.includes('_mcp_') || low.includes('-bridge')) {
+    for (const [re, spec] of MCP_FAMILY_RULES) {
+      if (re.test(low)) return spec;
+    }
+    return { code: 'MCP', icon: 'mcp', tone: 'tc-mcp', label: 'MCP tool' };
+  }
+  const clean = low.replace(/[^a-z0-9]/g, '').slice(0, 4).toUpperCase();
+  return { code: clean || 'TOOL', icon: 'tool', tone: 'tc-meta', label: name };
+}
+
+export function parseToolInvocations(text) {
+  const s = String(text || '').trim();
+  const m = /^invoked:\s*(.+)$/i.exec(s);
+  if (!m) return null;
+  const rawNames = m[1].split(',').map((t) => t.trim()).filter(Boolean);
+  if (!rawNames.length) return null;
+
+  const grouped = [];
+  const byKey = new Map();
+  for (const rawName of rawNames) {
+    const spec = resolveToolSymbology(rawName);
+    const key = `${spec.icon}|${spec.code}|${spec.tone}`;
+    let entry = byKey.get(key);
+    if (!entry) {
+      entry = { ...spec, count: 0, rawCounts: new Map() };
+      byKey.set(key, entry);
+      grouped.push(entry);
+    }
+    entry.count += 1;
+    entry.rawCounts.set(rawName, (entry.rawCounts.get(rawName) || 0) + 1);
+  }
+  return grouped.map((g) => {
+    const rawDetail = [...g.rawCounts.entries()]
+      .map(([n, c]) => (c > 1 ? `${n} ×${c}` : n))
+      .join(', ');
+    return {
+      code: g.code,
+      icon: g.icon,
+      tone: g.tone,
+      label: g.label,
+      count: g.count,
+      rawDetail,
+    };
+  });
+}
+
+function createToolGlyphSvg(iconName) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'ev-tchip-ico');
+  svg.setAttribute('viewBox', '0 0 14 14');
+  svg.setAttribute('width', '12');
+  svg.setAttribute('height', '12');
+  svg.setAttribute('aria-hidden', 'true');
+  const shapes = TOOL_GLYPH_SHAPES[iconName] || TOOL_GLYPH_SHAPES.tool;
+  for (const [tag, attrs] of shapes) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    svg.appendChild(node);
+  }
+  return svg;
+}
+
+function buildToolChipsFragment(chips) {
+  const frag = document.createDocumentFragment();
+  for (const c of chips) {
+    const chip = document.createElement('span');
+    chip.className = `ev-tchip ${c.tone}`;
+    chip.title = `${c.label} · ${c.rawDetail}`;
+    chip.setAttribute('aria-label', c.count > 1 ? `${c.code} ×${c.count}: ${c.rawDetail}` : `${c.code}: ${c.rawDetail}`);
+
+    const code = document.createElement('span');
+    code.className = 'ev-tchip-code';
+    code.textContent = c.code;
+    chip.append(createToolGlyphSvg(c.icon), code);
+
+    if (c.count > 1) {
+      const cnt = document.createElement('span');
+      cnt.className = 'ev-tchip-cnt';
+      cnt.textContent = `×${c.count}`;
+      chip.appendChild(cnt);
+    }
+    frag.appendChild(chip);
+  }
+  return frag;
+}
+
 // Minimal 12-line guard used only before log.wasm finishes instantiating (log.wasm owns full classification)
 function classifyEventLight(ev) {
   if (!ev) return SUB_STATUS;
@@ -375,12 +619,18 @@ export function createLiveUi(ctx) {
     }
 
     const bodyKey = `${room}:${ev.seq || 0}:${ev.ts || 0}`;
-    const isLong = !rawMode && (bodyTxt.length > 200 || (bodyTxt.match(/\n/g) || []).length >= 3);
+    const toolChips = !rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null;
+    const isLong = !rawMode && !toolChips && (bodyTxt.length > 200 || (bodyTxt.match(/\n/g) || []).length >= 3);
     const isExpanded = expandedBodyKeys.has(bodyKey);
 
     const body = document.createElement('div');
-    body.className = `ev-body${isLong && !isExpanded ? ' is-clamped' : ''}`;
-    body.textContent = bodyTxt;
+    if (toolChips) {
+      body.className = 'ev-body ev-body-tools';
+      body.appendChild(buildToolChipsFragment(toolChips));
+    } else {
+      body.className = `ev-body${isLong && !isExpanded ? ' is-clamped' : ''}`;
+      body.textContent = bodyTxt;
+    }
 
     wrap.append(hdr, body);
     if (isLong) {

@@ -17,7 +17,7 @@ const [
 
 const LIVE_FOOTNOTE_IDS = new Set([
   'head-sha', 'stat-pure', 'stat-decls', 'stat-perf', 't-sessions',
-  't-ttfb', 't-boot', 'ghud-blast', 'live-tz-pill', 'col-preset-live', 'tel-bot-badge',
+  't-ttfb', 't-boot', 'ghud-blast', 'live-tz-pill', 'tel-bot-badge',
 ]);
 
 const DATA_ATTRS = [
