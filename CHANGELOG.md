@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Fixed
+- **v0.17.13 HUD Micro-Chart Proximity Pinning (`public/app.css`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Pinned each `#hud` `.hud-viz` micro-chart directly next to its `.hud-main` stat text (`justify-content: flex-start; gap: 10px`, `.hud-main { flex: 0 1 auto }`, left-aligned `.hud-viz`) and raised cell dividers to `--rule-hi` so charts pair unambiguously with their own metric without empty-gap drift or KPI truncation.
 - **v0.17.12 Smooth Live Slide-Fade Arrivals, Collapsible Live Search Bar & Half-Height HUD Stats (`public/{index.html,live_ui.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - **Smooth FLIP Slide-Fade Live Arrivals:** Replaced jarring instant push-downs when new live events arrive at the top with a GPU-composited FLIP glide (`vWin.animate` from `-actualSlidePx` to `0` over `300 ms` `cubic-bezier(0.22, 1, 0.36, 1)`) paired with a soft `.ev-enter` fade-in (`320 ms`) and gentler phosphor dissolve glow (`prefers-reduced-motion` safe).
   - **Collapsible Live Search & Jump Toolbar:** Collapsed `#live-search-bar` by default (freeing `~34 px` vertically for feed entries) with a vector search-lens toggle button (`#live-search-toggle`) in `#live-filter-bar`, `/` keyboard shortcut inside `#live-pane`, `Escape` clear/collapse, and `.has-query` active indicator.
