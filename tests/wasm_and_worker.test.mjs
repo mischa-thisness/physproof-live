@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.17.11');
+  assert.equal(initJson.result.serverInfo.version, '0.17.12');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.17.11');
+    assert.equal(doc.version, '0.17.12');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4385,4 +4385,23 @@ test('Live feed v0.17.11: single-line inline rows, unified footer, short tags, t
   // Single-line layout + single unified status bar (no double footer, no PST pill)
   assert.ok(liveSrc.includes("wrap.classList.add('ev-inline')") && liveSrc.includes('renderToolBurstRowNode'));
   assert.ok(cssSrc.includes('.ev-inline{') && cssSrc.includes('.live-streams[data-cols="1"] .live-col-hdr,.live-streams[data-cols="1"] .live-col-ftr{display:none}') && cssSrc.includes('.live-pane.is-parallel .live-ftr,#live-tz-pill{display:none}'));
+});
+
+test('Live feed & HUD v0.17.12: smooth FLIP slide-fade arrival, collapsible live search toggle & half-height HUD with charts', () => {
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  // 1. Smooth FLIP slide-fade arrival (compositor transform + ev-enter + reduced-motion guard)
+  assert.ok(liveSrc.includes('ch.slideAnim = vWin.animate(') && liveSrc.includes("node.classList.add('ev-enter')"));
+  assert.ok(cssSrc.includes('@keyframes live-enter') && cssSrc.includes('.ev-enter{animation:live-enter'));
+
+  // 2. Collapsible live search bar + magnifying lens toggle + / shortcut
+  assert.ok(htmlSrc.includes('id="live-search-toggle"') && htmlSrc.includes('id="live-search-bar" class="live-search-bar" role="search" hidden'));
+  assert.ok(liveSrc.includes('function setLiveSearchOpen(') && liveSrc.includes("e.key === '/'"));
+  assert.ok(cssSrc.includes('.lf-search-btn{') && cssSrc.includes('.live-search-bar[hidden]{display:none}'));
+
+  // 3. Half-height HUD preserving all 6 micro-charts side-by-side from 1180px+
+  assert.ok(cssSrc.includes('.hud-cells .hud-main{display:grid;grid-template-columns:auto minmax(0,1fr);') && cssSrc.includes('@media (min-width:1180px){'));
+  assert.ok(cssSrc.includes('.hud-cells{min-height:38px}') && cssSrc.includes('.hud-cells .hud-svg{height:15px}'));
 });

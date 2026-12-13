@@ -1211,6 +1211,8 @@ export function createLiveUi(ctx) {
   const liveFeedLeanOsEl = el('live-feed-lean-os');
   const liveFeedSocEl = el('live-feed-soc');
   const liveSearchEl = el('live-search');
+  const liveSearchBarEl = el('live-search-bar');
+  const liveSearchToggleEl = el('live-search-toggle');
   const liveJumpStartBtn = el('live-jump-start');
   const liveJumpEndBtn = el('live-jump-end');
   const liveViewModeEl = el('live-view-mode');
@@ -1837,6 +1839,8 @@ export function createLiveUi(ctx) {
       lastWinFirst: -1,
       lastWinLast: -1,
       lastWinVer: -1,
+      pendingSlideSeq: 0,
+      slideAnim: null,
     };
 
     const vSpacer = document.createElement('div');
@@ -2162,6 +2166,9 @@ export function createLiveUi(ctx) {
         opts.feedEl.scrollTop = Math.min(prevTop, Math.max(0, y - (opts.feedEl.clientHeight || 120)));
       } else if (wasPinned && !ch.query) {
         opts.feedEl.scrollTop = 0;
+        if (reason === 'live' && prevMaxSeq > 0 && addedAboveH > 0) {
+          ch.pendingSlideSeq = ch.pendingSlideSeq ? Math.min(ch.pendingSlideSeq, prevMaxSeq) : prevMaxSeq;
+        }
       } else if (reason === 'live' && !ch.query && prevTop > 0 && addedAboveH > 0) {
         opts.feedEl.scrollTop = prevTop + addedAboveH;
       }
@@ -2213,6 +2220,8 @@ export function createLiveUi(ctx) {
       const frag = document.createDocumentFragment();
       const renderedPairs = [];
       const isRaw = liveViewMode === 'raw';
+      const slideSeq = ch.pendingSlideSeq;
+      ch.pendingSlideSeq = 0;
       for (let i = first; i < last; i++) {
         const item = ch.displayItems[i];
         if (!item) continue;
@@ -2238,16 +2247,22 @@ export function createLiveUi(ctx) {
             applyFreshGlow(node, ch.freshAt, glowKey, 'ev-fresh');
           }
         }
+        const itemSeq = (item.type === 'fold' || item.type === 'burst' || item.type === 'tool_burst')
+          ? (item.maxSeq || 0)
+          : (Number(item.ev?.seq) || 0);
+        if (slideSeq > 0 && itemSeq > slideSeq) node.classList.add('ev-enter');
         frag.appendChild(node);
-        renderedPairs.push([i, item, node]);
+        renderedPairs.push([i, item, node, itemSeq]);
       }
       vWin.style.transform = `translate3d(0,${ch.offsets[first]}px,0)`;
       vWin.replaceChildren(frag);
 
       let deltaTotal = 0;
       let deltaAbove = 0;
-      for (const [idx, item, node] of renderedPairs) {
+      let actualSlidePx = 0;
+      for (const [idx, item, node, itemSeq] of renderedPairs) {
         const mh = node.offsetHeight;
+        if (slideSeq > 0 && itemSeq > slideSeq && mh > 0) actualSlidePx += mh;
         if (mh > 12 && Math.abs(mh - ch.heights[idx]) > 2) {
           if (item.type === 'ev' && item.ev?.seq > 0) heightBySeq.set(item.ev.seq, mh);
           const diff = mh - ch.heights[idx];
@@ -2270,6 +2285,17 @@ export function createLiveUi(ctx) {
         } else if (deltaAbove !== 0 && sTop > 0) {
           opts.feedEl.scrollTop = Math.max(0, sTop + deltaAbove);
         }
+      }
+      if (actualSlidePx > 0 && first === 0 && ch.pinnedTop && !ch.query && typeof vWin.animate === 'function' && !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+        if (ch.slideAnim) { try { ch.slideAnim.cancel(); } catch (_) {} }
+        const shift = Math.min(220, Math.round(actualSlidePx));
+        ch.slideAnim = vWin.animate(
+          [
+            { transform: `translate3d(0,${-shift}px,0)` },
+            { transform: 'translate3d(0,0,0)' },
+          ],
+          { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
       }
     }
 
@@ -4128,12 +4154,52 @@ export function createLiveUi(ctx) {
       }
     });
   }
+  function setLiveSearchOpen(open, focusInput = false) {
+    if (!liveSearchBarEl) return;
+    liveSearchBarEl.hidden = !open;
+    if (liveSearchToggleEl) {
+      liveSearchToggleEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+      liveSearchToggleEl.classList.toggle('is-open', open);
+    }
+    if (open && focusInput && liveSearchEl) {
+      liveSearchEl.focus();
+      liveSearchEl.select();
+    }
+  }
+  if (liveSearchToggleEl && liveSearchBarEl) {
+    liveSearchToggleEl.addEventListener('click', () => {
+      setLiveSearchOpen(liveSearchBarEl.hidden, true);
+    });
+  }
+  if (livePaneEl && liveSearchBarEl) {
+    livePaneEl.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (e.target?.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          e.preventDefault();
+          setLiveSearchOpen(true, true);
+        }
+      }
+    });
+  }
   if (liveSearchEl) {
     liveSearchEl.addEventListener('input', () => {
       const q = liveSearchEl.value;
+      if (liveSearchToggleEl) liveSearchToggleEl.classList.toggle('has-query', Boolean(q.trim()));
       mainLiveRoom.setSearchQuery(q);
       leanOsLiveRoom.setSearchQuery(q);
       socLiveRoom.setSearchQuery(q);
+    });
+    liveSearchEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (liveSearchEl.value) {
+          liveSearchEl.value = '';
+          liveSearchEl.dispatchEvent(new Event('input'));
+        } else {
+          setLiveSearchOpen(false, false);
+        }
+        e.stopPropagation();
+      }
     });
   }
   if (liveJumpStartBtn) {
