@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Fixed
+- **v0.17.17 Expandable High-DPI Colab Live Charts (`public/{live_ui.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Expanded `.rig-spark` in `#live-rig-strip` & `#lean-os-rig-strip` from a fixed `140×22 px` box to a flexible `flex: 1 1 160px; height: 26px` live oscilloscope chart filling all remaining horizontal whitespace, expanded `.build-canvas` in `#tel-colab-hero` from `54 px` to `78 px`, and upgraded `drawSparkline()` with automatic DPR backing-store sizing, translucent vertical area fills, 25%/50%/75% gridlines, and responsive resize redraws.
 - **v0.17.16 Pill-First Left Alignment & Right-Aligned Model + Timestamp (`public/{live_ui.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - Moved timestamps to the right end immediately after the model tag (`AGY 00:38:20`, `neon-hi 21:28:29`) across inline rows, tool bursts, and non-inline `THINK`/`LEAN` headers so every live feed entry leads directly on the left with its symbology pill (`[∎ PROVED]`, `[⚠ BUILT]`, `[◇ SORRY]`, `[▤ READ]`), and clarified Lake build DAG step tooltips (`done/total`).
 - **v0.17.15 Drop Redundant Text Prefix on Pill-Encoded Live Feed Rows (`public/live_ui.js`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**

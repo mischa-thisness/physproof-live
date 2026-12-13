@@ -1675,8 +1675,18 @@ export function createLiveUi(ctx) {
     if (!canvas) return;
     const ctx2d = canvas.getContext('2d');
     if (!ctx2d) return;
-    const w = canvas.width;
-    const h = canvas.height;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cssW = Math.max(60, Math.floor(canvas.clientWidth || canvas.width || 180));
+    const cssH = Math.max(18, Math.floor(canvas.clientHeight || canvas.height || 26));
+    const bw = Math.round(cssW * dpr);
+    const bh = Math.round(cssH * dpr);
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+    }
+    const w = cssW;
+    const h = cssH;
+    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx2d.clearRect(0, 0, w, h);
     ctx2d.fillStyle = '#020305';
     ctx2d.fillRect(0, 0, w, h);
@@ -1684,8 +1694,12 @@ export function createLiveUi(ctx) {
     ctx2d.strokeStyle = '#12161e';
     ctx2d.lineWidth = 1;
     ctx2d.beginPath();
-    ctx2d.moveTo(0, Math.round(h * 0.5) + 0.5);
-    ctx2d.lineTo(w, Math.round(h * 0.5) + 0.5);
+    const gridFracs = h >= 44 ? [0.25, 0.5, 0.75] : [0.5];
+    for (const f of gridFracs) {
+      const gy = Math.round(h * f) + 0.5;
+      ctx2d.moveTo(0, gy);
+      ctx2d.lineTo(w, gy);
+    }
     ctx2d.stroke();
 
     let top = maxVal || 0;
@@ -1697,34 +1711,58 @@ export function createLiveUi(ctx) {
     }
 
     const sharedSparkWasm = ctx.getSharedSparkWasm();
+    const maxBins = Math.min(512, Math.max(64, Math.round(w)));
     for (const s of seriesList) {
       const vals = s.vals;
       if (!vals || vals.length < 2) continue;
-      ctx2d.strokeStyle = s.color;
-      ctx2d.lineWidth = 1.5;
-      ctx2d.beginPath();
       let endX = 0;
       let endY = 0;
-      const proj = sharedSparkWasm ? sharedSparkWasm.projectSparkline(vals, Math.max(64, w), w, h, top) : null;
-      if (proj && proj.pts >= 2) {
-        const xy = proj.xy;
-        ctx2d.moveTo(xy[0], xy[1]);
-        for (let i = 1; i < proj.pts; i++) ctx2d.lineTo(xy[i * 2], xy[i * 2 + 1]);
-        endX = xy[(proj.pts - 1) * 2];
-        endY = xy[(proj.pts - 1) * 2 + 1];
-      } else {
-        const step = w / Math.max(1, vals.length - 1);
-        for (let i = 0; i < vals.length; i++) {
-          const x = i * step;
-          const clamped = Math.max(0, Math.min(top, vals[i]));
-          const y = h - 3 - (clamped / top) * (h - 6);
-          if (i === 0) ctx2d.moveTo(x, y);
-          else ctx2d.lineTo(x, y);
-          endX = x;
-          endY = y;
+      let firstX = 0;
+      const proj = sharedSparkWasm ? sharedSparkWasm.projectSparkline(vals, maxBins, w, h, top) : null;
+      const traceLine = () => {
+        ctx2d.beginPath();
+        if (proj && proj.pts >= 2) {
+          const xy = proj.xy;
+          firstX = xy[0];
+          ctx2d.moveTo(xy[0], xy[1]);
+          for (let i = 1; i < proj.pts; i++) ctx2d.lineTo(xy[i * 2], xy[i * 2 + 1]);
+          endX = xy[(proj.pts - 1) * 2];
+          endY = xy[(proj.pts - 1) * 2 + 1];
+        } else {
+          const step = w / Math.max(1, vals.length - 1);
+          firstX = 0;
+          for (let i = 0; i < vals.length; i++) {
+            const x = i * step;
+            const clamped = Math.max(0, Math.min(top, vals[i]));
+            const y = h - 3 - (clamped / top) * (h - 6);
+            if (i === 0) ctx2d.moveTo(x, y);
+            else ctx2d.lineTo(x, y);
+            endX = x;
+            endY = y;
+          }
         }
-      }
+      };
+
+      // Translucent vertical area fill under each live series
+      traceLine();
+      ctx2d.lineTo(endX, h);
+      ctx2d.lineTo(firstX, h);
+      ctx2d.closePath();
+      const grad = ctx2d.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, s.color);
+      grad.addColorStop(1, 'transparent');
+      ctx2d.save();
+      ctx2d.globalAlpha = 0.16;
+      ctx2d.fillStyle = grad;
+      ctx2d.fill();
+      ctx2d.restore();
+
+      // Crisp primary curve
+      traceLine();
+      ctx2d.strokeStyle = s.color;
+      ctx2d.lineWidth = 1.5;
       ctx2d.stroke();
+
       if (isLive) {
         ctx2d.save();
         ctx2d.globalAlpha = 0.28;
@@ -1775,7 +1813,9 @@ export function createLiveUi(ctx) {
       const diskIo = (last.disk_r_mbs || 0) + (last.disk_w_mbs || 0);
       const netIo = (last.net_rx_mbs || 0) + (last.net_tx_mbs || 0);
       els.metrics.textContent =
-        `CPU ${last.cpu_pct.toFixed(0)}% · RAM ${last.ram_used_gb.toFixed(1)}/${last.ram_total_gb.toFixed(0)}GB · IO ${diskIo.toFixed(1)}MB/s · NET ${netIo.toFixed(1)}MB/s`;
+        `CPU ${last.cpu_pct.toFixed(0)}% · RAM ${last.ram_used_gb.toFixed(1)}/${last.ram_total_gb.toFixed(0)}G · IO ${diskIo.toFixed(1)} · NET ${netIo.toFixed(1)}`;
+      els.metrics.title =
+        `CPU ${last.cpu_pct.toFixed(1)}% (cyan) · RAM ${last.ram_used_gb.toFixed(2)}/${last.ram_total_gb.toFixed(0)} GB (green) · Disk IO ${diskIo.toFixed(1)} MB/s · Net ${netIo.toFixed(1)} MB/s`;
     } else {
       els.metrics.textContent = sm.cache_status || build.target || 'awaiting samples…';
     }
@@ -4224,6 +4264,20 @@ export function createLiveUi(ctx) {
       if (buildRunSelectEl.value) selectBuildRun(buildRunSelectEl.value);
     });
   }
+  let rigResizeRaf = 0;
+  window.addEventListener('resize', () => {
+    if (rigResizeRaf) return;
+    rigResizeRaf = requestAnimationFrame(() => {
+      rigResizeRaf = 0;
+      const b = currentRenderedBuild || ctx.getLatestBuild?.();
+      if (b && (!livePaneEl.hidden || ctx.getCurrentMode() === 'telemetry')) {
+        renderBuildTelemetry(b);
+      }
+      const lo = ctx.getLatestLeanOsBuild?.();
+      if (lo && !livePaneEl.hidden) renderCompactRigStrip(lo, leanOsRigEls, 'LEAN-OS');
+    });
+  });
+
   document.addEventListener('visibilitychange', () => {
     if (!isPageVisible()) return;
     mainLiveRoom.flushOnVisible();
