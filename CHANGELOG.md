@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Fixed
+- **v0.17.14 Fix Initial Boot Double Live Feed Footer (`public/{index.html,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Added initial `data-cols="1"` on `#live-streams` in `public/index.html` and added `.live-pane:not(.is-parallel) .live-col-hdr/.live-col-ftr { display: none }` so single-stream `#live` strictly renders one footer line from initial load (no duplicate `.live-col-ftr` stacked above `.live-ftr`).
 - **v0.17.13 HUD Micro-Chart Proximity Pinning (`public/app.css`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - Pinned each `#hud` `.hud-viz` micro-chart directly next to its `.hud-main` stat text (`justify-content: flex-start; gap: 10px`, `.hud-main { flex: 0 1 auto }`, left-aligned `.hud-viz`) and raised cell dividers to `--rule-hi` so charts pair unambiguously with their own metric without empty-gap drift or KPI truncation.
 - **v0.17.12 Smooth Live Slide-Fade Arrivals, Collapsible Live Search Bar & Half-Height HUD Stats (`public/{index.html,live_ui.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
