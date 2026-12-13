@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.17.10');
+  assert.equal(initJson.result.serverInfo.version, '0.17.11');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.17.10');
+    assert.equal(doc.version, '0.17.11');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4327,4 +4327,62 @@ test('Live feed Wave 1+2: Q.E.D. proof receipts, typed fault symbology, status s
   // Structural & CSS invariants
   assert.ok(liveSrc.includes("className = 'live-ekg-bar'") && liveSrc.includes('renderBurstRowNode'));
   assert.ok(cssSrc.includes('.ev-proved') && cssSrc.includes('.ev-pr-bar') && cssSrc.includes('.ev-loc-btn') && cssSrc.includes('.ev-burst') && cssSrc.includes('.live-ekg-bar'));
+});
+
+test('Live feed v0.17.11: single-line inline rows, unified footer, short tags, tool-turn burst folding & 3-room symbology', async () => {
+  const {
+    shortModelTag,
+    fmtCompactLiveTs,
+    parseProofReceipt,
+    parseFaultEvent,
+    parseStatusStrip,
+    groupDiagnosticBursts,
+  } = await import('../public/live_ui.js');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  // Short model tags & smart same-day timestamps
+  assert.equal(shortModelTag('gemini-4-neon-high'), 'neon-hi');
+  assert.equal(shortModelTag('gemini-4-neon-xhigh'), 'neon-xhi');
+  assert.equal(shortModelTag('Antigravity'), 'AGY');
+  assert.equal(shortModelTag('LibreLane SKY130A'), 'SKY130');
+  const baseNow = new Date(2026, 11, 12, 23, 50, 0).getTime();
+  assert.match(fmtCompactLiveTs(new Date(2026, 11, 12, 21, 28, 29).getTime(), baseNow), /^\d{2}:\d{2}:\d{2}$/);
+  assert.match(fmtCompactLiveTs(new Date(2026, 11, 11, 21, 28, 29).getTime(), baseNow), /^12-11 \d{2}:\d{2}:\d{2}$/);
+
+  // 3-room symbology: Lean OS, Silicon SoC, Main build banners & failure bullets
+  const osProved = parseProofReceipt('[PROVED] superopt_csrrwi_warl (12 insns, 48 B): Zicsr fusion (-29.4% size) [394.6ms]', 3);
+  assert.ok(osProved && osProved.isCleanProof && osProved.code === 'PROVED' && osProved.headline === 'superopt_csrrwi_warl');
+  const socPass = parseProofReceipt('PhysProof-SoC v0.1.1 PASS: 19/19 kernel theorems, 6/6 HW mutants killed, soc.wasm 13465 B.', 3);
+  assert.ok(socPass && socPass.isCleanProof && socPass.code === 'PASS' && socPass.pill.includes('19/19 thms'));
+  const socMan = parseProofReceipt('manifest_updated soc/manifest.json · v0.1.1 · 19 kernel thms · 6/6 mutants killed', 3);
+  assert.ok(socMan && socMan.code === 'SYNC' && socMan.headline === 'manifest');
+  const supDone = parseProofReceipt('Superopt loop complete: superopt 12 insns (48 B) vs baseline 17 insns (68 B) · 0 sorry', 0);
+  assert.ok(supDone && supDone.isCleanProof && supDone.code === 'PROVED');
+
+  const osRej = parseFaultEvent('[REJECTED] cand1_drop_pmp_cfg (11 insns, 44 B): CSR write dropped -> Lean kernel counterexample', 0);
+  assert.ok(osRej && osRej.code === 'REJ' && osRej.msg.includes('counterexample'));
+  const failBul = parseFaultEvent('- PhysProof.QuantumInfo.DPI', 3);
+  assert.ok(failBul && failBul.code === 'FAIL' && failBul.fileLeaf === 'DPI');
+
+  assert.equal(parseStatusStrip('=== Colab lake build PhysProof.QuantumInfo.Entanglement (CPUs=8) ===').code, 'BUILD');
+  assert.equal(parseStatusStrip('[1/5 LEAN] Building PhysProofSoC v0.2 kernel proofs...').code, 'LEAN');
+  assert.equal(parseStatusStrip('[SKY130] Running LibreLane 3.0.17 RTL-to-GDSII...').code, 'ASIC');
+
+  // Consecutive TOOL turn folding
+  const toolItems = [
+    { type: 'ev', sub: 2, inFold: false, ev: { seq: 202, ts: 2000, model: 'gemini-4-neon-high', text: 'invoked: read_file, run_command' } },
+    { type: 'ev', sub: 2, inFold: false, ev: { seq: 201, ts: 1000, model: 'gemini-4-neon-high', text: 'invoked: update_focus, read_file, read_file' } },
+    { type: 'ev', sub: 1, inFold: false, ev: { seq: 200, ts: 500, model: 'gemini-4-neon-high', text: 'Checking matrix norm.' } },
+  ];
+  const tb = groupDiagnosticBursts(toolItems, new Set());
+  assert.equal(tb.length, 2);
+  assert.equal(tb[0].type, 'tool_burst');
+  assert.equal(tb[0].count, 2);
+  const readChip = tb[0].chips.find((c) => c.code === 'READ');
+  assert.equal(readChip.count, 3);
+
+  // Single-line layout + single unified status bar (no double footer, no PST pill)
+  assert.ok(liveSrc.includes("wrap.classList.add('ev-inline')") && liveSrc.includes('renderToolBurstRowNode'));
+  assert.ok(cssSrc.includes('.ev-inline{') && cssSrc.includes('.live-streams[data-cols="1"] .live-col-hdr,.live-streams[data-cols="1"] .live-col-ftr{display:none}') && cssSrc.includes('.live-pane.is-parallel .live-ftr,#live-tz-pill{display:none}'));
 });

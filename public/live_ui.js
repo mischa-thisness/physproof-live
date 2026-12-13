@@ -335,6 +335,47 @@ function buildToolChipsFragment(chips) {
 
 const PURE_STANDARD_AXIOMS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
 
+const SHORT_MODEL_RULES = [
+  [/^gemini-[0-9.]+-neon-xhigh$/i, 'neon-xhi'],
+  [/^gemini-[0-9.]+-neon-high$/i, 'neon-hi'],
+  [/^gemini-[0-9.]+-neon-low$/i, 'neon-lo'],
+  [/^gemini-[0-9.]+-hydrogen.*high$/i, 'hydro-hi'],
+  [/^gemini-[0-9.]+-pro/i, 'gem-pro'],
+  [/^gemini-[0-9.]+-flash/i, 'gem-fl'],
+  [/^antigravity$/i, 'AGY'],
+  [/^lean 4 bv_decide$/i, 'bv_decide'],
+  [/^lean 4 kernel/i, 'kernel'],
+  [/^lean 4 \+ qemu$/i, 'QEMU'],
+  [/^physproof-soc gatekeeper$/i, 'SoC'],
+  [/^physproof-soc ci$/i, 'SoC-CI'],
+  [/^librelane sky130/i, 'SKY130'],
+];
+
+export function shortModelTag(model) {
+  const s = String(model || '').trim();
+  if (!s) return '';
+  for (const [re, short] of SHORT_MODEL_RULES) {
+    if (re.test(s)) return short;
+  }
+  return s.length > 12 ? `${s.slice(0, 11)}…` : s;
+}
+
+export function fmtCompactLiveTs(tsMs, nowMs = Date.now()) {
+  const d = new Date(tsMs || nowMs);
+  const now = new Date(nowMs);
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const ss = String(d.getSeconds()).padStart(2, '0');
+  const sameDay =
+    d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() &&
+    d.getDate() === now.getDate();
+  if (sameDay) return `${hh}:${mm}:${ss}`;
+  const mo = String(d.getMonth() + 1).padStart(2, '0');
+  const da = String(d.getDate()).padStart(2, '0');
+  return `${mo}-${da} ${hh}:${mm}:${ss}`;
+}
+
 function leanFileToModule(relPath) {
   const clean = String(relPath || '').trim().replace(/^\.\//, '').replace(/\.lean$/i, '');
   if (!clean) return '';
@@ -342,7 +383,7 @@ function leanFileToModule(relPath) {
 }
 
 export function parseProofReceipt(text, effSub) {
-  if (effSub !== SUB_BUILT && effSub !== SUB_AXIOM) return null;
+  if (effSub !== SUB_BUILT && effSub !== SUB_AXIOM && effSub !== SUB_LEAN && effSub !== SUB_STATUS) return null;
   const raw = String(text || '').trim();
   if (!raw) return null;
 
@@ -388,31 +429,104 @@ export function parseProofReceipt(text, effSub) {
     return null;
   }
 
-  // SUB_AXIOM: clean kernel axiom closure vs custom/sorryAx
-  const mAx = /depends on axioms:\s*\[([^\]]*)\]/i.exec(raw);
-  if (mAx) {
-    const axioms = mAx[1].split(',').map((a) => a.trim()).filter(Boolean);
-    const hasCustom = axioms.some((a) => !PURE_STANDARD_AXIOMS.has(a));
-    const hasSorryAx = axioms.some((a) => /sorryax/i.test(a));
-    return {
-      kind: 'axiom_check',
-      code: hasSorryAx ? 'SORRYAX' : hasCustom ? 'AXIOM' : 'PURE',
-      icon: hasCustom || hasSorryAx ? 'warn' : 'qed',
-      tone: hasCustom || hasSorryAx ? 'pr-warn' : 'pr-qed',
-      isCleanProof: !hasCustom && !hasSorryAx,
-      axioms,
-      headline: raw.split('depends on axioms:')[0].trim().replace(/['`"]/g, ''),
-      raw,
-    };
+  if (effSub === SUB_AXIOM) {
+    const mAx = /depends on axioms:\s*\[([^\]]*)\]/i.exec(raw);
+    if (mAx) {
+      const axioms = mAx[1].split(',').map((a) => a.trim()).filter(Boolean);
+      const hasCustom = axioms.some((a) => !PURE_STANDARD_AXIOMS.has(a));
+      const hasSorryAx = axioms.some((a) => /sorryax/i.test(a));
+      return {
+        kind: 'axiom_check',
+        code: hasSorryAx ? 'SORRYAX' : hasCustom ? 'AXIOM' : 'PURE',
+        icon: hasCustom || hasSorryAx ? 'warn' : 'qed',
+        tone: hasCustom || hasSorryAx ? 'pr-warn' : 'pr-qed',
+        isCleanProof: !hasCustom && !hasSorryAx,
+        axioms,
+        headline: raw.split('depends on axioms:')[0].trim().replace(/['`"]/g, ''),
+        raw,
+      };
+    }
+    if (/uncached pass/i.test(raw)) {
+      return {
+        kind: 'uncached_pass',
+        code: 'VERIFIED',
+        icon: 'qed',
+        tone: 'pr-qed',
+        isCleanProof: true,
+        headline: raw,
+        raw,
+      };
+    }
+    return null;
   }
-  if (/uncached pass/i.test(raw)) {
+
+  if (effSub === SUB_LEAN) {
+    // Lean OS: [PROVED] superopt_csrrwi_warl (12 insns, 48 B): ... (-29.4% size, ...)
+    const mOsProved = /^\[PROVED\]\s+([^\s(]+)\s*\(([^)]+)\):\s*(.+)$/i.exec(raw);
+    if (mOsProved) {
+      const cand = mOsProved[1];
+      const stats = mOsProved[2].replace(/\s*insns?/i, 'i').replace(/\s+B\b/, 'B');
+      const pct = (mOsProved[3].match(/-\d+(?:\.\d+)?%\s*(?:size|cyc)/i) || [])[0] || '';
+      const ms = (mOsProved[3].match(/\[(\d+(?:\.\d+)?\s*ms)\]/) || [])[1] || '';
+      return {
+        kind: 'lean_os_proved',
+        code: 'PROVED',
+        icon: 'qed',
+        tone: 'pr-qed',
+        isCleanProof: true,
+        headline: cand,
+        pill: [stats, pct, ms].filter(Boolean).join(' · '),
+        raw,
+      };
+    }
+    // Silicon SoC: PhysProof-SoC v0.1.1 PASS: 19/19 kernel theorems, 6/6 HW mutants killed, soc.wasm 13465 B.
+    const mSocPass = /^PhysProof-SoC\s+(v[0-9.]+)\s+PASS:\s*(.+)$/i.exec(raw);
+    if (mSocPass) {
+      const thms = (mSocPass[2].match(/(\d+\/\d+)\s+kernel\s+theorems?/i) || [])[1];
+      const muts = (mSocPass[2].match(/(\d+\/\d+)\s+HW\s+mutants/i) || [])[1];
+      const wasmB = (mSocPass[2].match(/soc\.wasm\s+(\d+)\s*B/i) || [])[1];
+      const bits = [thms ? `${thms} thms` : '', muts ? `${muts} mut` : '', wasmB ? `${(Number(wasmB) / 1024).toFixed(1)}KB` : ''].filter(Boolean);
+      return {
+        kind: 'soc_pass',
+        code: 'PASS',
+        icon: 'qed',
+        tone: 'pr-qed',
+        isCleanProof: true,
+        headline: `SoC ${mSocPass[1]}`,
+        pill: bits.join(' · ') || mSocPass[2].slice(0, 60),
+        raw,
+      };
+    }
+    // Silicon SoC manifest sync: manifest_updated soc/manifest.json · v0.1.1 · 19 kernel thms · 6/6 mutants killed · equiv=pass · ecp5=pass
+    const mMan = /^manifest_updated\s+\S+\s*·\s*(.+)$/i.exec(raw);
+    if (mMan) {
+      const concise = mMan[1].replace(/kernel thms/i, 'thms').replace(/mutants killed/i, 'mut');
+      return {
+        kind: 'manifest',
+        code: 'SYNC',
+        icon: 'check',
+        tone: 'pr-qed',
+        isCleanProof: true,
+        headline: 'manifest',
+        pill: concise,
+        raw,
+      };
+    }
+    return null;
+  }
+
+  // SUB_STATUS: Superopt loop complete
+  const mSupDone = /^Superopt loop complete:\s*(.+)$/i.exec(raw);
+  if (mSupDone) {
+    const concise = mSupDone[1].replace(/\s*insns?/gi, 'i').replace(/superopt\s+/i, '').replace(/baseline\s+/i, 'base ');
     return {
-      kind: 'uncached_pass',
-      code: 'VERIFIED',
+      kind: 'superopt_done',
+      code: 'PROVED',
       icon: 'qed',
       tone: 'pr-qed',
       isCleanProof: true,
-      headline: raw,
+      headline: 'Superopt',
+      pill: concise,
       raw,
     };
   }
@@ -424,7 +538,9 @@ export function parseFaultEvent(text, effSub, fallbackMod = '') {
   if (!raw) return null;
   const low = raw.toLowerCase();
   const isColabFail = effSub === SUB_STATUS && /^colab build failed/i.test(raw);
-  if (effSub !== SUB_ERROR && effSub !== SUB_SORRY && !isColabFail) return null;
+  const isOsRejected = effSub === SUB_STATUS && /^\[REJECTED\]\s+/i.test(raw);
+  const isTargetFailBullet = effSub === SUB_LEAN && /^-\s+(PhysProof[A-Za-z0-9_.]*)$/.test(raw);
+  if (effSub !== SUB_ERROR && effSub !== SUB_SORRY && !isColabFail && !isOsRejected && !isTargetFailBullet) return null;
 
   let filePath = '';
   let fileLeaf = '';
@@ -441,6 +557,32 @@ export function parseFaultEvent(text, effSub, fallbackMod = '') {
     line = Number(mLoc[2]) || 0;
     col = Number(mLoc[3]) || 0;
     msg = mLoc[4].trim();
+  } else if (isOsRejected) {
+    const mRej = /^\[REJECTED\]\s+([^\s(]+)\s*\(([^)]+)\):\s*(.+)$/i.exec(raw);
+    if (mRej) {
+      fileLeaf = mRej[1];
+      const stats = mRej[2].replace(/\s*insns?/i, 'i').replace(/\s+B\b/, 'B');
+      const hasCx = /counterexample/i.test(mRej[3]);
+      msg = `${fileLeaf} · ${stats}${hasCx ? ' · counterexample' : ''}`;
+      return {
+        code: 'REJ',
+        icon: 'tact',
+        tone: 'fc-sorry',
+        label: 'Candidate rejected by Lean kernel counterexample',
+        filePath: '',
+        fileLeaf,
+        modPath,
+        line: 0,
+        col: 0,
+        msg,
+        raw,
+      };
+    }
+  } else if (isTargetFailBullet) {
+    const mBul = /^-\s+(PhysProof[A-Za-z0-9_.]*)$/.exec(raw);
+    modPath = mBul ? mBul[1] : modPath;
+    fileLeaf = modPath.split('.').pop() || modPath;
+    msg = `${fileLeaf} failed`;
   } else {
     const mLakeFail = /^✖\s*(?:\[(\d+)\/(\d+)\]\s*)?(Building|Ran)\s+([A-Za-z0-9_.]+)(?:\s*\(([^)]+)\))?/i.exec(raw);
     if (mLakeFail) {
@@ -471,7 +613,7 @@ export function parseFaultEvent(text, effSub, fallbackMod = '') {
     spec = { code: 'TACT', icon: 'tact', tone: 'fc-err', label: 'Tactic failed' };
   } else if (/deterministic timeout|maxheartbeats|maximum recursion depth|deep recursion/.test(low)) {
     spec = { code: 'TIME', icon: 'timeout', tone: 'fc-err', label: 'Timeout / heartbeat limit' };
-  } else if (isColabFail || /^✖|build failed/.test(low)) {
+  } else if (isColabFail || isTargetFailBullet || /^✖|build failed/.test(low)) {
     spec = { code: 'FAIL', icon: 'fail', tone: 'fc-err', label: 'Build failure' };
   } else {
     spec = { code: 'ERR', icon: 'fail', tone: 'fc-err', label: 'Lean diagnostic error' };
@@ -519,6 +661,33 @@ export function parseStatusStrip(text) {
     const more = targets.length > 3 ? ` +${targets.length - 3}` : '';
     const detail = targets.length > 1 ? `${targets.length} targets · ${leaves.join(', ')}${more}` : (leaves[0] || mStart[1]);
     return { code: 'BUILD', icon: 'play', tone: 'st-build', detail, raw };
+  }
+
+  const mBanner = /^===\s*Colab lake build\s+([A-Za-z0-9_.]+)(?:\s*\(CPUs=(\d+)\))?\s*===$/i.exec(raw);
+  if (mBanner) {
+    const leaf = mBanner[1].split('.').pop() || mBanner[1];
+    return { code: 'BUILD', icon: 'play', tone: 'st-build', detail: `${leaf}${mBanner[2] ? ` · ${mBanner[2]} vCPU` : ''}`, raw };
+  }
+
+  const mPhase = /^\[(\d+\/\d+)\s+([A-Z0-9_-]+)\]\s*(.+)$/i.exec(raw);
+  if (mPhase) {
+    return { code: mPhase[2].slice(0, 4).toUpperCase(), icon: 'play', tone: 'st-build', detail: `${mPhase[1]} · ${mPhase[3].replace(/\.{3}$/, '')}`, raw };
+  }
+
+  const mEda = /^\[(SKY130|ECP5|YOSYS|VERILATOR|EDA)\]\s*(.+)$/i.exec(raw);
+  if (mEda) {
+    const tagMap = { SKY130: 'ASIC', VERILATOR: 'SIM', YOSYS: 'SYN', ECP5: 'FPGA', EDA: 'EDA' };
+    const code = tagMap[mEda[1].toUpperCase()] || mEda[1].slice(0, 4).toUpperCase();
+    return { code, icon: 'rig', tone: 'st-rig', detail: `${mEda[1].toUpperCase()} · ${mEda[2].replace(/\.{3}$/, '')}`, raw };
+  }
+
+  const mSuperStart = /^Starting lean-os autonomous bv_decide superoptimization loop\s*\(([^)]+)\)/i.exec(raw);
+  if (mSuperStart) {
+    return { code: 'OPT', icon: 'play', tone: 'st-build', detail: mSuperStart[1], raw };
+  }
+
+  if (/^Some required targets logged failures:/i.test(raw)) {
+    return { code: 'FAIL', icon: 'fail', tone: 'st-fail', detail: 'Target failures below', raw };
   }
 
   if (raw.startsWith('$ ')) {
@@ -644,6 +813,12 @@ function buildProofReceiptFragment(receipt, onOpenMod) {
     txt.className = 'ev-pr-txt';
     txt.textContent = receipt.headline;
     frag.appendChild(txt);
+    if (receipt.pill) {
+      const p = document.createElement('span');
+      p.className = 'ev-pr-pill';
+      p.textContent = receipt.pill;
+      frag.appendChild(p);
+    }
   }
   return frag;
 }
@@ -702,6 +877,63 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
   let runKey = '';
   let runFault = null;
   let runSub = -1;
+  let toolRun = [];
+
+  const flushToolRun = () => {
+    if (!toolRun.length) return;
+    if (toolRun.length === 1) {
+      out.push(toolRun[0].item);
+    } else {
+      let minSeq = Infinity;
+      let maxSeq = 0;
+      let latestTs = 0;
+      let model = '';
+      const merged = [];
+      const byChip = new Map();
+      for (const tr of toolRun) {
+        const s = Number(tr.item.ev?.seq) || 0;
+        if (s > 0 && s < minSeq) minSeq = s;
+        if (s > maxSeq) maxSeq = s;
+        if (!latestTs && tr.item.ev?.ts) latestTs = tr.item.ev.ts;
+        if (!model && tr.item.ev?.model) model = tr.item.ev.model;
+        for (const c of tr.chips) {
+          const ck = `${c.icon}|${c.code}|${c.tone}`;
+          let e = byChip.get(ck);
+          if (!e) {
+            e = { ...c, count: 0, rawParts: [] };
+            byChip.set(ck, e);
+            merged.push(e);
+          }
+          e.count += c.count;
+          if (c.rawDetail && !e.rawParts.includes(c.rawDetail)) e.rawParts.push(c.rawDetail);
+        }
+      }
+      const chips = merged.map((e) => ({
+        code: e.code,
+        icon: e.icon,
+        tone: e.tone,
+        label: e.label,
+        count: e.count,
+        rawDetail: e.rawParts.join(', '),
+      }));
+      const key = Number.isFinite(minSeq) && minSeq > 0 ? `tb-${minSeq}` : `tb-${out.length}`;
+      const expanded = Boolean(expandedSet && expandedSet.has(key));
+      out.push({
+        type: 'tool_burst',
+        key,
+        chips,
+        count: toolRun.length,
+        model,
+        latestTs,
+        maxSeq,
+        expanded,
+      });
+      if (expanded) {
+        for (const tr of toolRun) out.push({ ...tr.item, inFold: true });
+      }
+    }
+    toolRun = [];
+  };
 
   const flushBurst = () => {
     if (!run.length) return;
@@ -752,6 +984,15 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
   };
 
   for (const item of rawItems) {
+    if (item.type === 'ev' && !item.inFold && item.sub === SUB_TOOL) {
+      const chips = parseToolInvocations(item.ev?.text || '');
+      if (chips) {
+        flushBurst();
+        toolRun.push({ item, chips });
+        continue;
+      }
+    }
+    flushToolRun();
     if (item.type === 'ev' && !item.inFold && (item.sub === SUB_SORRY || item.sub === SUB_ERROR)) {
       const fault = parseFaultEvent(item.ev?.text || '', item.sub, item.ev?.module || '');
       const target = fault ? (fault.modPath || item.ev?.module || fault.fileLeaf) : '';
@@ -772,6 +1013,7 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
     flushBurst();
     out.push(item);
   }
+  flushToolRun();
   flushBurst();
   return out;
 }
@@ -792,6 +1034,10 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 96) {
       color = '#2c3647';
       heightFrac = 0.24;
       tip = `${it.count} folded notices${it.mod ? ` · ${it.mod}` : ''}`;
+    } else if (it.type === 'tool_burst') {
+      color = '#d97706';
+      heightFrac = 0.56;
+      tip = `TOOL ×${it.count} turns · ${it.chips.map((c) => (c.count > 1 ? `${c.code}×${c.count}` : c.code)).join(' ')}`;
     } else if (it.type === 'burst') {
       const isSorry = it.sub === SUB_SORRY;
       color = isSorry ? '#fbbf24' : '#f87171';
@@ -970,6 +1216,7 @@ export function createLiveUi(ctx) {
   const liveViewModeEl = el('live-view-mode');
   const liveCatChipsEl = el('live-cat-chips');
   const liveTzPillEl = el('live-tz-pill');
+  const liveFtrSummaryEl = el('live-ftr-summary');
   const liveHistoryMainEl = el('live-history-main');
   const liveHistoryLeanOsEl = el('live-history-lean-os');
   const liveHistorySocEl = el('live-history-soc');
@@ -1123,7 +1370,8 @@ export function createLiveUi(ctx) {
 
     const ts = document.createElement('span');
     ts.className = 'ev-ts';
-    ts.textContent = fmtDateClock(ev.ts || Date.now(), true);
+    if (rawMode) ts.textContent = fmtDateClock(ev.ts || Date.now(), true);
+    else ts.textContent = fmtCompactLiveTs(ev.ts || Date.now());
     if (ev.seq) ts.title = `Event #${ev.seq} · ${fmtFullLocalUtc(ev.ts || Date.now())}`;
     else ts.title = fmtFullLocalUtc(ev.ts || Date.now());
 
@@ -1132,12 +1380,13 @@ export function createLiveUi(ctx) {
     let bodyTxt = ev.text || '';
     const proofReceipt = !rawMode ? parseProofReceipt(bodyTxt, effSub) : null;
     const faultSpec = !rawMode && !proofReceipt ? parseFaultEvent(bodyTxt, effSub, ev.module || '') : null;
-    const statusStrip = !rawMode && !proofReceipt && !faultSpec && effSub === SUB_STATUS ? parseStatusStrip(bodyTxt) : null;
+    const statusStrip = !rawMode && !proofReceipt && !faultSpec && (effSub === SUB_STATUS || effSub === SUB_LEAN) ? parseStatusStrip(bodyTxt) : null;
     const toolChips = !rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null;
+    const isInline = Boolean(toolChips || proofReceipt || faultSpec || statusStrip);
 
     if (proofReceipt?.isCleanProof) {
       wrap.classList.add('ev-proved');
-      tag.textContent = 'PROVED';
+      tag.textContent = proofReceipt.code === 'PASS' ? 'PASS' : 'PROVED';
     } else if (!rawMode && effSub === SUB_BUILT && bodyTxt.startsWith('⚠ ')) {
       if (!proofReceipt) bodyTxt = bodyTxt.slice(2);
       const sw = document.createElement('span');
@@ -1145,8 +1394,8 @@ export function createLiveUi(ctx) {
       sw.textContent = 'WARN';
       sw.title = 'Built with compiler warnings (click folded notices below to inspect)';
       hdr.append(sw);
-    } else if (faultSpec && effSub === SUB_STATUS) {
-      wrap.classList.add('ev-error');
+    } else if (faultSpec && (effSub === SUB_STATUS || effSub === SUB_LEAN)) {
+      wrap.classList.add(faultSpec.tone === 'fc-sorry' ? 'ev-sorry' : 'ev-error');
     }
 
     const intel = !rawMode ? detectSemanticIntel(ev, effSub) : null;
@@ -1157,27 +1406,37 @@ export function createLiveUi(ctx) {
       hdr.append(it);
     }
 
-    if (ev.model) {
+    const modAlreadyShown = Boolean(
+      (proofReceipt && (proofReceipt.mod || proofReceipt.headline)) ||
+      (faultSpec && faultSpec.fileLeaf)
+    );
+
+    const makeModelNode = () => {
+      if (!ev.model) return null;
       const mdl = document.createElement('span');
-      mdl.textContent = ev.model;
-      hdr.append(mdl);
-    }
-    if (ev.module) {
+      mdl.className = 'ev-mdl';
+      mdl.textContent = rawMode ? ev.model : shortModelTag(ev.model);
+      mdl.title = ev.model;
+      return mdl;
+    };
+
+    const makeModNode = () => {
+      if (!ev.module || (isInline && modAlreadyShown)) return null;
       const mod = document.createElement('span');
       mod.className = 'ev-mod';
-      mod.textContent = ev.module;
+      mod.textContent = isInline ? (ev.module.split('.').pop() || ev.module) : ev.module;
       if (room === 'soc' || ev.module.startsWith('PhysProofSoC.') || ev.module.startsWith('PhysProofSystem.') || ev.module.startsWith('rtl/') || ev.module.startsWith('crates/soc-wasm')) {
-        mod.title = 'Open PhysProof-SoC Silicon Observatory (#soc)';
+        mod.title = `${ev.module} · Open PhysProof-SoC Silicon Observatory (#soc)`;
         mod.addEventListener('click', () => {
           ctx.switchView('soc');
         });
       } else if (room === 'lean-os' || ev.module.startsWith('PhysProofOS.') || ev.module.startsWith('PhysProofISA.') || ev.module.startsWith('LeanOS.') || ev.module.startsWith('firmware/')) {
-        mod.title = 'Open Lean OS Firmware & Stage-3 Microkernel (#os)';
+        mod.title = `${ev.module} · Open Lean OS Firmware & Stage-3 Microkernel (#os)`;
         mod.addEventListener('click', () => {
           ctx.switchView('riscv');
         });
       } else {
-        mod.title = 'Open beautified Lean 4 source viewer (Shift+click for Graph/Index)';
+        mod.title = `${ev.module} · Open beautified Lean 4 source viewer (Shift+click for Graph/Index)`;
         mod.addEventListener('click', (clickEv) => {
           if (!clickEv.shiftKey && ctx.openLeanViewer) {
             ctx.openLeanViewer(ev.module);
@@ -1192,12 +1451,11 @@ export function createLiveUi(ctx) {
           ctx.focusIndexQuery(ev.module);
         });
       }
-      hdr.append(mod);
-    }
+      return mod;
+    };
 
     const bodyKey = `${room}:${ev.seq || 0}:${ev.ts || 0}`;
-    const isStructured = Boolean(toolChips || proofReceipt || faultSpec || statusStrip);
-    const isLong = !rawMode && !isStructured && (bodyTxt.length > 200 || (bodyTxt.match(/\n/g) || []).length >= 3);
+    const isLong = !rawMode && !isInline && (bodyTxt.length > 180 || (bodyTxt.match(/\n/g) || []).length >= 3);
     const isExpanded = expandedBodyKeys.has(bodyKey);
 
     const body = document.createElement('div');
@@ -1221,7 +1479,22 @@ export function createLiveUi(ctx) {
       body.textContent = bodyTxt;
     }
 
-    wrap.append(hdr, body);
+    if (isInline) {
+      // Single-line compact layout: [TAG] [TIME] [PILLS/RECEIPT/FAULT...] [MOD] [MODEL]
+      wrap.classList.add('ev-inline');
+      if (toolChips && toolChips.every((c) => c.tone === 'tc-hud')) wrap.classList.add('ev-hud-quiet');
+      const tailMod = makeModNode();
+      const tailMdl = makeModelNode();
+      wrap.append(tag, ts, body);
+      if (tailMod) wrap.appendChild(tailMod);
+      if (tailMdl) wrap.appendChild(tailMdl);
+    } else {
+      const mdlNode = makeModelNode();
+      const modNode = makeModNode();
+      if (mdlNode) hdr.appendChild(mdlNode);
+      if (modNode) hdr.appendChild(modNode);
+      wrap.append(hdr, body);
+    }
     if (isLong) {
       const toggleBtn = document.createElement('button');
       toggleBtn.type = 'button';
@@ -1274,7 +1547,7 @@ export function createLiveUi(ctx) {
     if (item.latestTs) {
       const tsEl = document.createElement('span');
       tsEl.className = 'ev-fold-ts';
-      tsEl.textContent = fmtDateClock(item.latestTs, true);
+      tsEl.textContent = fmtCompactLiveTs(item.latestTs);
       tsEl.title = fmtFullLocalUtc(item.latestTs);
       btn.append(tsEl);
     }
@@ -1344,11 +1617,53 @@ export function createLiveUi(ctx) {
     if (item.latestTs) {
       const tsEl = document.createElement('span');
       tsEl.className = 'ev-fold-ts';
-      tsEl.textContent = fmtDateClock(item.latestTs, true);
+      tsEl.textContent = fmtCompactLiveTs(item.latestTs);
       tsEl.title = fmtFullLocalUtc(item.latestTs);
       row.appendChild(tsEl);
     }
     return row;
+  }
+
+  function renderToolBurstRowNode(item, onToggle) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `ev ev-tool ev-inline ev-tool-burst${item.expanded ? ' is-open' : ''}`;
+    btn.setAttribute('aria-expanded', item.expanded ? 'true' : 'false');
+    btn.title = item.expanded
+      ? `Collapse ${item.count} consecutive tool turns`
+      : `Expand ${item.count} consecutive tool turns inline`;
+
+    const caret = document.createElement('span');
+    caret.className = 'ev-fold-caret';
+    caret.textContent = item.expanded ? '▾' : '▸';
+
+    const tag = document.createElement('span');
+    tag.className = 'ev-tag';
+    tag.textContent = 'TOOL';
+
+    const ts = document.createElement('span');
+    ts.className = 'ev-ts';
+    ts.textContent = item.latestTs ? fmtCompactLiveTs(item.latestTs) : '';
+    if (item.latestTs) ts.title = fmtFullLocalUtc(item.latestTs);
+
+    const strip = document.createElement('span');
+    strip.className = 'ev-body ev-body-tools';
+    strip.appendChild(buildToolChipsFragment(item.chips));
+
+    const turns = document.createElement('span');
+    turns.className = 'ev-tb-cnt';
+    turns.textContent = `${item.count}t`;
+
+    btn.append(caret, tag, ts, strip, turns);
+    if (item.model) {
+      const mdl = document.createElement('span');
+      mdl.className = 'ev-mdl';
+      mdl.textContent = shortModelTag(item.model);
+      mdl.title = item.model;
+      btn.appendChild(mdl);
+    }
+    btn.addEventListener('click', () => onToggle(item.key));
+    return btn;
   }
 
   function drawSparkline(canvas, seriesList, maxVal, isLive = false) {
@@ -1614,19 +1929,22 @@ export function createLiveUi(ctx) {
     }
 
     const heightBySeq = new Map();
-    const FOLD_ROW_H = 26;
-    const BURST_ROW_H = 30;
+    const FOLD_ROW_H = 24;
+    const BURST_ROW_H = 28;
 
     function estimateItemHeight(item) {
       if (item.type === 'fold') return FOLD_ROW_H;
-      if (item.type === 'burst') return BURST_ROW_H;
+      if (item.type === 'burst' || item.type === 'tool_burst') return BURST_ROW_H;
       const ev = item.ev;
       const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
       if (cached) return cached;
+      if (liveViewMode !== 'raw' && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || item.sub === SUB_STATUS)) {
+        return 27;
+      }
       const text = ev?.text || '';
       const bodyKey = `${room}:${ev?.seq || 0}:${ev?.ts || 0}`;
-      const isLong = liveViewMode !== 'raw' && (text.length > 200 || (text.match(/\n/g) || []).length >= 3);
-      if (isLong && !expandedBodyKeys.has(bodyKey)) return 108;
+      const isLong = liveViewMode !== 'raw' && (text.length > 180 || (text.match(/\n/g) || []).length >= 3);
+      if (isLong && !expandedBodyKeys.has(bodyKey)) return 92;
       const w = Math.max(240, (opts.feedEl.clientWidth || 380) - 34);
       const cpl = Math.max(28, Math.floor(w / 7.2));
       let lines = 0;
@@ -1640,27 +1958,36 @@ export function createLiveUi(ctx) {
         }
       }
       lines += Math.max(1, Math.ceil(lineLen / cpl));
-      return Math.min(2400, 38 + lines * 18);
+      return Math.min(2400, 34 + lines * 18);
     }
 
     function updateHistoryFooter() {
-      if (!opts.historyEl) return;
       const loaded = ch.store ? ch.store.count() : ch.fallbackEvents.length;
       const matched = ch.matchedIndices.length;
       const serverTotal = Math.max(loaded, ch.totalServerEvents || 0);
       const minS = ch.earliestSeq || (ch.store ? ch.store.minSeq() : 0);
       const maxS = ch.seq || (ch.store ? ch.store.maxSeq() : 0);
-      const rangeTxt = minS && maxS ? `#${maxS}→#${minS}` : `#${maxS}`;
+      const rangeTxt = minS && maxS ? `#${maxS}→#${minS}` : maxS ? `#${maxS}` : '';
+      let summaryTxt;
       if (ch.query || liveCatFilters.size || liveViewMode === 'clean' || liveViewMode === 'diag') {
-        opts.historyEl.textContent = `${fmtNum(matched)}/${fmtNum(loaded)} shown · ${liveViewMode.toUpperCase()} (${rangeTxt})`;
+        summaryTxt = `${fmtNum(matched)}/${fmtNum(loaded)} · ${liveViewMode.toUpperCase()}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
       } else if (ch.hydrating && loaded < serverTotal) {
-        opts.historyEl.textContent = `SYNCING ${fmtNum(loaded)}/${fmtNum(serverTotal)} (${rangeTxt})…`;
+        summaryTxt = `SYNC ${fmtNum(loaded)}/${fmtNum(serverTotal)}${rangeTxt ? ` · ${rangeTxt}` : ''}…`;
       } else if (!ch.hydratedAll && loaded < serverTotal) {
-        opts.historyEl.textContent = `${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded (${rangeTxt}) · scroll or search for #1`;
+        summaryTxt = `${fmtNum(loaded)}/${fmtNum(serverTotal)}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
       } else if (liveViewMode === 'signal' && ch.foldedCount > 0) {
-        opts.historyEl.textContent = `ALL ${fmtNum(loaded)} (${fmtNum(ch.signalCount)} signal · ${fmtNum(ch.foldedCount)} folded)`;
+        summaryTxt = `${fmtNum(loaded)} · ${fmtNum(ch.signalCount)} sig · ${fmtNum(ch.foldedCount)} fold`;
       } else {
-        opts.historyEl.textContent = `ALL ${fmtNum(loaded)} (${rangeTxt}) · log.wasm`;
+        summaryTxt = `${fmtNum(loaded)}${rangeTxt ? ` · ${rangeTxt}` : ''}`;
+      }
+      ch.footerSummary = summaryTxt;
+      if (opts.historyEl) {
+        opts.historyEl.textContent = summaryTxt;
+        opts.historyEl.title = `Forever append-only log (${room}) · ${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded`;
+      }
+      if (liveFtrSummaryEl && activeRooms.size === 1 && activeRooms.has(room)) {
+        liveFtrSummaryEl.textContent = summaryTxt;
+        liveFtrSummaryEl.title = `Forever append-only log (${room}) · ${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded`;
       }
     }
 
@@ -1819,7 +2146,7 @@ export function createLiveUi(ctx) {
         ch.heights[i] = h;
         ch.offsets[i] = y;
         if (reason === 'live' && prevMaxSeq > 0) {
-          const seqVal = (it.type === 'fold' || it.type === 'burst') ? it.maxSeq : Number(it.ev?.seq) || 0;
+          const seqVal = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst') ? it.maxSeq : Number(it.ev?.seq) || 0;
           if (seqVal > prevMaxSeq) addedAboveH += h;
         }
         y += h;
@@ -1894,6 +2221,8 @@ export function createLiveUi(ctx) {
           node = renderFoldRowNode(item, toggleFoldKey);
         } else if (item.type === 'burst') {
           node = renderBurstRowNode(item, room, toggleFoldKey);
+        } else if (item.type === 'tool_burst') {
+          node = renderToolBurstRowNode(item, toggleFoldKey);
         } else {
           node = renderTraceEventNode(item.ev, room, item.sub, {
             inFold: item.inFold,
@@ -2614,8 +2943,19 @@ export function createLiveUi(ctx) {
 
   function syncCombinedRate() {
     if (!liveRateEl) return;
-    const totalRate = mainLiveRoom.ch.lastRate + leanOsLiveRoom.ch.lastRate + socLiveRoom.ch.lastRate;
-    liveRateEl.textContent = `${totalRate} ev/s · #${mainLiveRoom.ch.seq}/${leanOsLiveRoom.ch.seq}/${socLiveRoom.ch.seq}`;
+    let activeRate = 0;
+    if (activeRooms.has('main')) activeRate += mainLiveRoom.ch.lastRate;
+    if (activeRooms.has('lean-os')) activeRate += leanOsLiveRoom.ch.lastRate;
+    if (activeRooms.has('soc')) activeRate += socLiveRoom.ch.lastRate;
+    liveRateEl.textContent = `${activeRate} ev/s`;
+    liveRateEl.title = `Active event rate · #${mainLiveRoom.ch.seq}/${leanOsLiveRoom.ch.seq}/${socLiveRoom.ch.seq}`;
+  }
+
+  function syncUnifiedFooter() {
+    if (!liveFtrSummaryEl || activeRooms.size !== 1) return;
+    const only = [...activeRooms][0];
+    const target = only === 'lean-os' ? leanOsLiveRoom : only === 'soc' ? socLiveRoom : mainLiveRoom;
+    if (target.ch.footerSummary) liveFtrSummaryEl.textContent = target.ch.footerSummary;
   }
 
   function syncCombinedLiveChrome() {
@@ -2718,6 +3058,8 @@ export function createLiveUi(ctx) {
       }
     }
     syncCombinedLiveChrome();
+    syncCombinedRate();
+    syncUnifiedFooter();
     syncLiveJumpChrome();
     syncLiveConnections();
     updateLiveIntelDigest();
