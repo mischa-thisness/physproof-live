@@ -1142,7 +1142,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.18.20',
+        version: '0.18.21',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -1209,7 +1209,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.18.20',
+            version: '0.18.21',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -1334,7 +1334,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.18.20',
+        version: '0.18.21',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -1354,7 +1354,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.18.20',
+          version: '0.18.21',
           description:
             'Strictly read-only live MCP server inspecting Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 73 nanoda_lib proofs, Track 5A/5B control certificates, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
           websiteUrl: `${origin}/`,
@@ -1461,7 +1461,7 @@ export async function handleDiscoveryRoute(
         description:
           'Read-only live formal verification observatory exposing Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 73 nanoda_lib proofs, Track 3 E4 raw-data Bell lab, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
         url: `${origin}/`,
-        version: '0.18.20',
+        version: '0.18.21',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -1530,7 +1530,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.18.20',
+          version: '0.18.21',
           description:
             'Strictly read-only live data, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 5A/5B control certificates, and Lean 4 corpus APIs for PhysProof Live.',
           license: { name: 'MIT / CC0-1.0' },
