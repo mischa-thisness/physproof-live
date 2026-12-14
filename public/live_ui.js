@@ -331,6 +331,19 @@ function createExpandDotsSvg() {
   return svg;
 }
 
+function createUpArrowSvg() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'live-top-ico');
+  svg.setAttribute('viewBox', '0 0 14 14');
+  svg.setAttribute('width', '11');
+  svg.setAttribute('height', '11');
+  svg.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(SVG_NS, 'path');
+  p.setAttribute('d', 'M7 11.2V2.8M3.4 6.4L7 2.8l3.6 3.6');
+  svg.appendChild(p);
+  return svg;
+}
+
 function buildToolChipsFragment(chips) {
   const frag = document.createDocumentFragment();
   for (const c of chips) {
@@ -1924,6 +1937,7 @@ export function createLiveUi(ctx) {
       lastWinVer: -1,
       pendingSlideSeq: 0,
       slideAnim: null,
+      jumpingTop: false,
     };
 
     const vSpacer = document.createElement('div');
@@ -1970,8 +1984,49 @@ export function createLiveUi(ctx) {
         if (!s || !ch.offsets || s.idx >= ch.offsets.length) return;
         ch.pinnedTop = s.idx === 0;
         opts.feedEl.scrollTop = Math.max(0, ch.offsets[s.idx] - 6);
+        syncTopFab();
         renderVisibleWindow(true);
       });
+    }
+
+    // Floating jump-to-top pill anchored per live stream column (auto-shows when scrolled down)
+    let topFabEl = null;
+    let topFabCntEl = null;
+    let topJumpTimer = null;
+    if (opts.feedEl.parentElement) {
+      topFabEl = document.createElement('button');
+      topFabEl.type = 'button';
+      topFabEl.className = 'live-top-fab';
+      topFabEl.tabIndex = -1;
+      topFabEl.title = 'Jump to latest at top';
+      topFabEl.setAttribute('aria-label', 'Jump to latest at top');
+      topFabCntEl = document.createElement('span');
+      topFabCntEl.className = 'live-top-cnt';
+      topFabCntEl.hidden = true;
+      topFabEl.append(createUpArrowSvg(), topFabCntEl);
+      topFabEl.addEventListener('click', () => jumpToEnd({ smooth: true }));
+      opts.feedEl.parentElement.insertBefore(topFabEl, opts.feedEl.nextSibling);
+    }
+
+    function syncTopFab() {
+      if (!topFabEl || !topFabCntEl) return;
+      const sTop = opts.feedEl.scrollTop || 0;
+      const unseen = ch.unseenLive || 0;
+      const show = !ch.jumpingTop && (sTop > 120 || unseen > 0);
+      topFabEl.classList.toggle('is-shown', show);
+      topFabEl.classList.toggle('is-unread', unseen > 0);
+      topFabEl.tabIndex = show ? 0 : -1;
+      if (unseen > 0) {
+        topFabCntEl.textContent = `+${fmtNum(unseen)}`;
+        topFabCntEl.hidden = false;
+        const lbl = `Jump to latest at top (+${fmtNum(unseen)} new)`;
+        topFabEl.title = lbl;
+        topFabEl.setAttribute('aria-label', lbl);
+      } else {
+        topFabCntEl.hidden = true;
+        topFabEl.title = 'Jump to latest at top';
+        topFabEl.setAttribute('aria-label', 'Jump to latest at top');
+      }
     }
 
     function renderEkgTape() {
@@ -2255,6 +2310,7 @@ export function createLiveUi(ctx) {
       } else if (reason === 'live' && !ch.query && prevTop > 0 && addedAboveH > 0) {
         opts.feedEl.scrollTop = prevTop + addedAboveH;
       }
+      syncTopFab();
 
       updateHistoryFooter();
       if (!livePaneEl.hidden) renderVisibleWindow(true);
@@ -2363,10 +2419,12 @@ export function createLiveUi(ctx) {
         ch.offsets[n] = y;
         ch.totalHeight = y;
         vSpacer.style.height = `${Math.max(y, vpH)}px`;
-        if (ch.pinnedTop && !ch.query) {
-          opts.feedEl.scrollTop = 0;
-        } else if (deltaAbove !== 0 && sTop > 0) {
-          opts.feedEl.scrollTop = Math.max(0, sTop + deltaAbove);
+        if (!ch.jumpingTop) {
+          if (ch.pinnedTop && !ch.query) {
+            opts.feedEl.scrollTop = 0;
+          } else if (deltaAbove !== 0 && sTop > 0) {
+            opts.feedEl.scrollTop = Math.max(0, sTop + deltaAbove);
+          }
         }
       }
       if (actualSlidePx > 0 && first === 0 && ch.pinnedTop && !ch.query && typeof vWin.animate === 'function' && !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
@@ -2393,11 +2451,19 @@ export function createLiveUi(ctx) {
       () => {
         const sTop = opts.feedEl.scrollTop;
         const atTop = sTop < 48;
-        ch.pinnedTop = atTop;
+        if (atTop && ch.jumpingTop) {
+          ch.jumpingTop = false;
+          if (topJumpTimer) {
+            clearTimeout(topJumpTimer);
+            topJumpTimer = null;
+          }
+        }
+        ch.pinnedTop = atTop || ch.jumpingTop;
         if (atTop && ch.unseenLive > 0) {
           ch.unseenLive = 0;
           syncLiveJumpChrome();
         }
+        syncTopFab();
         if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected && ch.totalHeight > 0) {
           const rem = ch.totalHeight - (sTop + (opts.feedEl.clientHeight || 500));
           if (rem < 900) hydrateFullHistory(2);
@@ -2638,6 +2704,7 @@ export function createLiveUi(ctx) {
           }
           if (!ch.pinnedTop && !ch.query) {
             ch.unseenLive += signalLive.length || (liveViewMode === 'raw' ? addedLive.length : 0);
+            syncTopFab();
             syncLiveJumpChrome();
           }
         } else if (addedHello.length && !ch.didInitialGlow) {
@@ -2721,18 +2788,47 @@ export function createLiveUi(ctx) {
 
     async function jumpToStart() {
       ch.pinnedTop = false;
+      ch.jumpingTop = false;
+      if (topJumpTimer) {
+        clearTimeout(topJumpTimer);
+        topJumpTimer = null;
+      }
       if (!ch.hydratedAll && ch.wantConnected) {
         await hydrateFullHistory(Infinity);
       }
       opts.feedEl.scrollTop = Math.max(0, ch.totalHeight - opts.feedEl.clientHeight);
+      syncTopFab();
       syncLiveJumpChrome();
       renderVisibleWindow(true);
     }
 
-    function jumpToEnd() {
+    function jumpToEnd({ smooth = false } = {}) {
       ch.pinnedTop = true;
       ch.unseenLive = 0;
+      const sTop = opts.feedEl.scrollTop || 0;
+      const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+      if (smooth && sTop > 0 && sTop <= 2400 && !reduced && typeof opts.feedEl.scrollTo === 'function') {
+        ch.jumpingTop = true;
+        if (topJumpTimer) clearTimeout(topJumpTimer);
+        topJumpTimer = setTimeout(() => {
+          ch.jumpingTop = false;
+          topJumpTimer = null;
+          if ((opts.feedEl.scrollTop || 0) > 4) opts.feedEl.scrollTop = 0;
+          syncTopFab();
+          renderVisibleWindow(true);
+        }, 480);
+        syncTopFab();
+        syncLiveJumpChrome();
+        opts.feedEl.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      ch.jumpingTop = false;
+      if (topJumpTimer) {
+        clearTimeout(topJumpTimer);
+        topJumpTimer = null;
+      }
       opts.feedEl.scrollTop = 0;
+      syncTopFab();
       syncLiveJumpChrome();
       renderVisibleWindow(true);
     }

@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Fixed
+- **v0.17.19 Floating Per-Column Live Feed Jump-to-Top Pill (`public/{live_ui.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Mounted a sleek floating `.live-top-fab` jump-to-top button inside every `#live` stream column (`PHYSPROOF LEAN`, `LEAN OS`, `SILICON`) that auto-appears when scrolled past `120 px`, shows an unread cyan `+N` badge whenever new live events arrive while scrolled down, and smoothly returns to the top (`scrollTo` for short scroll distances, instant zero-jank jump for deep virtualized history, `prefers-reduced-motion` aware).
 - **v0.17.18 Symbolic `THINK` Glyph & De-Emphasized Overflow-Dots Expand Toggle (`public/{live_ui.js,tooltips.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - Replaced the plain `THINK` text heading on non-raw `#live` reasoning entries with a strict-CSP 14×14 monochrome stroke SVG thought-bubble symbol (`.ev-tag-sym` / `.ev-tag-ico`, preserving `data-live-tag="THINK"` + `aria-label` so `tips.wasm` hover cards and `RAW` mode continue working seamlessly), vertically centered `.ev-meta`, and harmonized `.ev-intel` pills (`AUDIT`, `NEXT`, `RETRY`, `REJECTED`, `BLOCKER`) with the softer OLED pill border/tint grammar.
   - De-emphasized `.ev-expand-btn` from a bright cyan bordered `EXPAND (N chars) ▾` box into a muted, borderless 3-dot overflow cue paired with an inline caret (`••• ▾` / `••• ▴`, full char count in hover tooltip & `aria-label`) while keeping `.ev-fold` compiler chatter rows unchanged.

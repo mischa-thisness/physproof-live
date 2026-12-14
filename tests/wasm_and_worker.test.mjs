@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.17.18');
+  assert.equal(initJson.result.serverInfo.version, '0.17.19');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.17.18');
+    assert.equal(doc.version, '0.17.19');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4421,4 +4421,13 @@ test('Live feed v0.17.18: symbolic THINK thought-bubble glyph, tooltips wiring &
   assert.ok(liveSrc.includes('function createExpandDotsSvg()') && liveSrc.includes("toggleBtn.append(createExpandDotsSvg(), caret)"));
   assert.ok(!liveSrc.includes('EXPAND (${bodyTxt.length} chars)'));
   assert.ok(cssSrc.includes('.ev-expand-btn{display:inline-flex;') && cssSrc.includes('border:1px solid transparent') && cssSrc.includes('.ev-expand-dots{') && cssSrc.includes('.ev-expand-caret{'));
+});
+
+test('Live feed v0.17.19: floating per-column jump-to-top pill with unseen badge & smooth return', () => {
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  assert.ok(liveSrc.includes('function createUpArrowSvg()') && liveSrc.includes("topFabEl.className = 'live-top-fab'"));
+  assert.ok(liveSrc.includes('function syncTopFab()') && liveSrc.includes('jumpToEnd({ smooth: true })'));
+  assert.ok(cssSrc.includes('.live-col{position:relative;') && cssSrc.includes('.live-top-fab{') && cssSrc.includes('.live-top-fab.is-shown{') && cssSrc.includes('.live-top-fab.is-unread{'));
 });
