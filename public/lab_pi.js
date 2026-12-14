@@ -449,6 +449,16 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   }
 
   hostEl.textContent = '';
+  const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
+  const leanMod = (el, mod) => { if (el && mod) el.dataset.leanMod = mod; return el; };
+  const piStatusTipKey = (k) => ({
+    proved: 'lab.pi.status_proved',
+    falsified: 'lab.pi.status_falsified',
+    audit: 'lab.pi.status_audit',
+    obstruction: 'lab.pi.status_frontier',
+    empirical: 'lab.pi.status_empirical',
+    progress: 'lab.pi.status_progress',
+  }[k] || 'lab.pi.status_progress');
   const root = domEl('div', 'pi-lab-root');
   const proofMap = typeof getProofMap === 'function' ? getProofMap() : new Map();
 
@@ -469,7 +479,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   const provedDispCount = (doc.dispatches || []).filter((d) => String(d.status).toUpperCase() === 'PROVED & KERNEL-VERIFIED').length;
 
   // === Epistemic Notice Bar ===
-  const notice = domEl('div', 'pi-notice-bar');
+  const notice = tip(domEl('div', 'pi-notice-bar'), 'lab.pi.charter');
   const noticeLeft = domEl('div', '');
   noticeLeft.append(
     domEl('span', 'pi-notice-tag', 'EPISTEMIC CONTRACT · WAVE ' + (doc.wave || 1)),
@@ -492,18 +502,21 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       '10M dec · 10⁸ hex',
       'χ²=2.784 (p=0.972) · 4.19M FFT bins · Colab 10⁸ BC sweep',
       'c-live',
+      'lab.pi.kpi_baseline',
     ],
     [
       'LEAN 4 CAMPAIGN TARGETS',
       `${provedCount} / ${allTargets.length} PROVED`,
       provedCount > 0 ? 'Audited standard axioms only' : 'In active formalization & blind /lean-audit (0 premature claims)',
       provedCount > 0 ? 'c-pure' : 'c-sorry',
+      'lab.pi.kpi_targets',
     ],
     [
       'COLAB FALSIFICATIONS LOGGED',
       `${falsifiedCount} FALSIFIED`,
       'Live counterexamples steering Lean 4 /theorem-solve pivots',
       'c-ax',
+      'lab.pi.kpi_falsifications',
     ],
     [
       'KERNEL VERIFICATIONS (nanoda_lib)',
@@ -514,10 +527,11 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
           ? '118,315 native decls verified · 1-click Wasm activates as .ndjson.gz land'
           : '1-click browser verification activates automatically as .ndjson.gz land'),
       kernelClosuresCount > 0 || nativeVerifiedCount > 0 ? 'c-pure' : 'c-pillar',
+      'lab.pi.kpi_kernel',
     ],
   ];
-  for (const [k, v, sub, cls] of kpis) {
-    const tile = domEl('div', 'pi-kpi');
+  for (const [k, v, sub, cls, tk] of kpis) {
+    const tile = tip(domEl('div', 'pi-kpi'), tk);
     tile.append(domEl('span', 'pi-kpi-k', k), domEl('span', `pi-kpi-v ${cls}`, v), domEl('span', 'pi-kpi-sub', sub));
     kpiStrip.appendChild(tile);
   }
@@ -525,7 +539,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   // === 3-Rung Campaign Scoreboard ===
   const sbSec = domEl('section', 'lab-card');
   sbSec.setAttribute('aria-label', '3-Rung Campaign Scoreboard');
-  const sbHdr = domEl('div', 'pi-sec-hdr');
+  const sbHdr = tip(domEl('div', 'pi-sec-hdr'), 'lab.pi.kpi_targets');
   sbHdr.append(
     domEl('span', 'pi-sec-title', '3-RUNG CAMPAIGN SCOREBOARD · EQUIDISTRIBUTION, μ(π) & HYPOTHESIS A'),
     domEl('span', 'pi-sec-sub', 'Honest epistemic status per theorem target · 1-Click nanoda_lib Wasm hook')
@@ -534,26 +548,27 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   for (const rung of doc.rungs || []) {
     const col = domEl('div', 'pi-rung-col');
     const rMeta = statusPillMeta(rung.status);
-    const rTop = domEl('div', 'pi-rung-top');
-    rTop.append(domEl('span', 'pi-rung-num', `RUNG ${rung.num} · ${rung.owner_lane || ''}`), domEl('span', rMeta.pillCls, rMeta.label));
-    col.append(rTop, domEl('h3', 'pi-rung-title', rung.title), domEl('p', 'pi-rung-sum', rung.summary));
+    const rungKey = rung.num === 1 ? 'lab.pi.rung1' : rung.num === 2 ? 'lab.pi.rung2' : 'lab.pi.rung3';
+    const rTop = tip(domEl('div', 'pi-rung-top'), rungKey);
+    rTop.append(domEl('span', 'pi-rung-num', `RUNG ${rung.num} · ${rung.owner_lane || ''}`), tip(domEl('span', rMeta.pillCls, rMeta.label), piStatusTipKey(rMeta.key)));
+    col.append(rTop, tip(domEl('h3', 'pi-rung-title', rung.title), rungKey), domEl('p', 'pi-rung-sum', rung.summary));
 
     const tgList = domEl('div', 'pi-rung-targets');
     for (const tgt of rung.targets || []) {
       const tm = statusPillMeta(tgt.status);
       const card = domEl('div', `pi-tgt-card ${tm.cardCls}`);
       const hdr = domEl('div', 'pi-tgt-hdr');
-      hdr.append(domEl('span', 'pi-tgt-title', tgt.title), domEl('span', tm.pillCls, tm.label));
+      hdr.append(domEl('span', 'pi-tgt-title', tgt.title), tip(domEl('span', tm.pillCls, tm.label), piStatusTipKey(tm.key)));
       const plain = domEl('div', 'pi-tgt-plain', tgt.plain_english || '');
       const metaRow = domEl('div', 'pi-tgt-meta');
-      if (tgt.module) metaRow.appendChild(domEl('span', 'pi-code-chip', `${tgt.module}${tgt.decl ? '.' + tgt.decl : ''}`));
+      if (tgt.module) metaRow.appendChild(leanMod(domEl('span', 'pi-code-chip', `${tgt.module}${tgt.decl ? '.' + tgt.decl : ''}`), tgt.module));
       if (Array.isArray(tgt.axioms) && tgt.axioms.length) {
-        metaRow.appendChild(domEl('span', 'pi-code-chip', `axioms: [${tgt.axioms.join(', ')}]`));
+        metaRow.appendChild(tip(domEl('span', 'pi-code-chip', `axioms: [${tgt.axioms.join(', ')}]`), 'lab.quest.axioms'));
       }
       if (tgt.evidence_note) {
-        metaRow.appendChild(domEl('span', 'pi-code-chip', tgt.evidence_note));
+        metaRow.appendChild(tip(domEl('span', 'pi-code-chip', tgt.evidence_note), piStatusTipKey(tm.key)));
       } else if (!Array.isArray(tgt.axioms) || !tgt.axioms.length) {
-        metaRow.appendChild(domEl('span', 'pi-code-chip', 'audit pending'));
+        metaRow.appendChild(tip(domEl('span', 'pi-code-chip', 'audit pending'), 'lab.pi.status_audit'));
       }
 
       const acts = domEl('div', 'pi-tgt-acts');
@@ -564,29 +579,31 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
           const btnLbl = closures.length === 1 && !pc.label
             ? 'VERIFY IN WASM KERNEL'
             : `VERIFY IN WASM KERNEL · ${pc.label || pc.key}`;
-          const btnKernel = domEl('button', 'btn btn-xs btn-verify', btnLbl);
+          const btnKernel = tip(domEl('button', 'btn btn-xs btn-verify', btnLbl), 'lab.pi.kpi_kernel');
           btnKernel.type = 'button';
           if (pc.decls_checked || pc.gz_mib) {
-            btnKernel.title = `${pc.decl || pc.key} · ${pc.decls_checked ? pc.decls_checked.toLocaleString('en-US') + ' decls · ' : ''}${pc.gz_mib ? pc.gz_mib + ' MiB gz · ' : ''}${pc.verify_ms ? (pc.verify_ms / 1000).toFixed(2) + 's in kernel.wasm' : 'nanoda_lib 0.4.33'}`;
+            btnKernel.dataset.tipLive = `${pc.decl || pc.key} · ${pc.decls_checked ? pc.decls_checked.toLocaleString('en-US') + ' decls · ' : ''}${pc.gz_mib ? pc.gz_mib + ' MiB gz · ' : ''}${pc.verify_ms ? (pc.verify_ms / 1000).toFixed(2) + 's in kernel.wasm' : 'nanoda_lib 0.4.33'}`;
           }
           btnKernel.addEventListener('click', () => onVerifyProof?.(pc.key));
           acts.appendChild(btnKernel);
         }
       } else if (isProved && tgt.native_nanoda?.verified) {
-        const natPill = domEl(
-          'span',
-          'pi-pill pi-st-proved',
-          tgt.native_nanoda.badge || 'NATIVE NANODA_LIB 0.4.33 VERIFIED'
+        const natPill = tip(
+          domEl('span', 'pi-pill pi-st-proved', tgt.native_nanoda.badge || 'NATIVE NANODA_LIB 0.4.33 VERIFIED'),
+          'lab.pi.kpi_kernel'
         );
-        if (tgt.native_nanoda.note) natPill.title = tgt.native_nanoda.note;
+        if (tgt.native_nanoda.note) natPill.dataset.tipLive = tgt.native_nanoda.note;
         acts.appendChild(natPill);
       } else {
-        const btnKernel = domEl(
-          'button',
-          'btn btn-xs',
-          tm.key === 'obstruction'
-            ? 'OPEN FRONTIER PROBLEM · UNPROVED IN ZFC'
-            : (isProved ? 'COLAB LEAN v4.36.0 + BLIND 3-MODE VERIFIED' : 'AWAITING KERNEL EXPORT')
+        const btnKernel = tip(
+          domEl(
+            'button',
+            'btn btn-xs',
+            tm.key === 'obstruction'
+              ? 'OPEN FRONTIER PROBLEM · UNPROVED IN ZFC'
+              : (isProved ? 'COLAB LEAN v4.36.0 + BLIND 3-MODE VERIFIED' : 'AWAITING KERNEL EXPORT')
+          ),
+          piStatusTipKey(tm.key)
         );
         btnKernel.type = 'button';
         btnKernel.disabled = true;
@@ -594,12 +611,12 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       }
 
       if (tgt.module && isProved && tgt.in_corpus === true) {
-        const btnSrc = domEl('button', 'btn btn-xs', 'LEAN SOURCE');
+        const btnSrc = leanMod(domEl('button', 'btn btn-xs', 'LEAN SOURCE'), tgt.module);
         btnSrc.type = 'button';
         btnSrc.addEventListener('click', () => onOpenSource?.(tgt.module));
         acts.appendChild(btnSrc);
       } else if (tgt.module && onOpenInIndex) {
-        const btnIdx = domEl('button', 'btn btn-xs', 'SEARCH CORPUS');
+        const btnIdx = leanMod(domEl('button', 'btn btn-xs', 'SEARCH CORPUS'), tgt.module);
         btnIdx.type = 'button';
         btnIdx.addEventListener('click', () => onOpenInIndex('Equidistribution'));
         acts.appendChild(btnIdx);
@@ -619,14 +636,14 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   // --- Left: Live BBP Hex & Binary Spigot ---
   const bbpCard = domEl('section', 'lab-card');
   bbpCard.setAttribute('aria-label', 'Live BBP Hex and Binary Spigot in Rust Wasm');
-  const bbpHdr = domEl('div', 'lab-card-hdr');
+  const bbpHdr = tip(domEl('div', 'lab-card-hdr'), 'lab.pi.bbp_bench');
   bbpHdr.append(
     domEl('span', 'lab-card-title', 'LIVE BBP HEX & BINARY SPIGOT · ui.wasm (#![no_std] RUST)'),
-    domEl('span', 'pill c-pure', 'O(log d) SPACE · <5 ms')
+    tip(domEl('span', 'pill c-pure', 'O(log d) SPACE · <5 ms'), 'lab.pi.bbp_space')
   );
 
   const bbpCtrl = domEl('div', 'pi-ctrl-row');
-  const dInput = document.createElement('input');
+  const dInput = tip(document.createElement('input'), 'lab.pi.bbp_offset');
   dInput.type = 'number';
   dInput.id = 'pi-bbp-offset';
   dInput.className = 'pi-num-in';
@@ -636,7 +653,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   dInput.value = '0';
   dInput.setAttribute('aria-label', 'Zero-indexed hexadecimal digit offset d');
 
-  const cSelect = document.createElement('select');
+  const cSelect = tip(document.createElement('select'), 'lab.pi.bbp_digits');
   cSelect.id = 'pi-bbp-chunks';
   cSelect.className = 'pi-sel';
   cSelect.setAttribute('aria-label', 'Number of hex digits to compute');
@@ -647,15 +664,15 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     if (val === '2') o.selected = true;
     cSelect.appendChild(o);
   }
-  const btnBbpRun = domEl('button', 'btn btn-xs btn-verify', 'EXTRACT DIGITS');
+  const btnBbpRun = tip(domEl('button', 'btn btn-xs btn-verify', 'EXTRACT DIGITS'), 'lab.pi.bbp_bench');
   btnBbpRun.type = 'button';
   btnBbpRun.id = 'pi-bbp-run';
-  bbpCtrl.append(domEl('span', 'lab-kv-k', 'HEX OFFSET d ='), dInput, cSelect, btnBbpRun);
+  bbpCtrl.append(tip(domEl('span', 'lab-kv-k', 'HEX OFFSET d ='), 'lab.pi.bbp_offset'), dInput, cSelect, btnBbpRun);
 
-  const presets = domEl('div', 'pi-presets');
+  const presets = tip(domEl('div', 'pi-presets'), 'lab.pi.bbp_checkpoints');
   presets.appendChild(domEl('span', 'lab-kv-k', 'CHECKPOINTS:'));
   for (const dVal of [0, 8, 1000, 10000, 100000, 1000000]) {
-    const pb = domEl('button', 'btn btn-xs', `d=${dVal.toLocaleString('en-US')}`);
+    const pb = tip(domEl('button', 'btn btn-xs', `d=${dVal.toLocaleString('en-US')}`), 'lab.pi.bbp_checkpoints');
     pb.type = 'button';
     pb.addEventListener('click', () => {
       dInput.value = String(dVal);
@@ -666,20 +683,23 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   }
 
   const bbpStage = domEl('div', 'pi-bbp-stage');
-  const bbpHexLbl = domEl('div', 'pi-bbp-hex-lbl', 'ISOLATED HEXADECIMAL DIGITS OF π');
-  const bbpHexOut = domEl('div', 'pi-bbp-hex', '—');
+  const bbpHexLbl = tip(domEl('div', 'pi-bbp-hex-lbl', 'ISOLATED HEXADECIMAL DIGITS OF π'), 'lab.pi.bbp_output');
+  const bbpHexOut = tip(domEl('div', 'pi-bbp-hex', '—'), 'lab.pi.bbp_output');
   bbpHexOut.id = 'pi-bbp-hex-out';
-  const bbpBinOut = domEl('div', 'pi-bbp-bin', '—');
+  const bbpBinOut = tip(domEl('div', 'pi-bbp-bin', '—'), 'lab.pi.bbp_output');
   bbpBinOut.id = 'pi-bbp-bin-out';
-  const bbpMatchOut = domEl('div', 'pi-bbp-match', '');
+  const bbpMatchOut = tip(domEl('div', 'pi-bbp-match', ''), 'lab.pi.bbp_checkpoints');
   bbpMatchOut.hidden = true;
   const bbpKv = domEl('div', 'lab-kv-grid');
   bbpStage.append(bbpHexLbl, bbpHexOut, bbpBinOut, bbpMatchOut, bbpKv);
 
-  const bbpFormula = domEl(
-    'div',
-    'pi-bbp-formula',
-    'BBP (1995): π = Σ_{k≥0} 16^{-k} (4/(8k+1) − 2/(8k+4) − 1/(8k+5) − 1/(8k+6)). Computes hex digit d directly via 16^{d−k} mod (8k+j) in #![no_std] Rust Wasm without computing preceding digits.'
+  const bbpFormula = tip(
+    domEl(
+      'div',
+      'pi-bbp-formula',
+      'BBP (1995): π = Σ_{k≥0} 16^{-k} (4/(8k+1) − 2/(8k+4) − 1/(8k+5) − 1/(8k+6)). Computes hex digit d directly via 16^{d−k} mod (8k+j) in #![no_std] Rust Wasm without computing preceding digits.'
+    ),
+    'lab.pi.bbp_formula'
   );
 
   function updateBbp() {
@@ -696,13 +716,13 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       bbpMatchOut.hidden = true;
     }
     bbpKv.textContent = '';
-    for (const [k, v, cls] of [
-      ['WASM COMPUTE TIME', `${res.elapsedMs.toFixed(2)} ms (client CPU)`, 'c-pure'],
-      ['EQUIVALENT DECIMAL DEPTH', `~digit ${res.approxDecimalDepth.toLocaleString('en-US')}`, 'c-live'],
-      ['ENGINE', 'ui.wasm::pi_bbp_span (Kahan f64 + u64 modexp)', ''],
-      ['MEMORY SPACE', 'O(1) stack / O(log d) arithmetic', 'c-pure'],
+    for (const [k, v, cls, tk] of [
+      ['WASM COMPUTE TIME', `${res.elapsedMs.toFixed(2)} ms (client CPU)`, 'c-pure', 'lab.pi.bbp_time'],
+      ['EQUIVALENT DECIMAL DEPTH', `~digit ${res.approxDecimalDepth.toLocaleString('en-US')}`, 'c-live', 'lab.pi.bbp_dec_depth'],
+      ['ENGINE', 'ui.wasm::pi_bbp_span (Kahan f64 + u64 modexp)', '', 'lab.pi.bbp_bench'],
+      ['MEMORY SPACE', 'O(1) stack / O(log d) arithmetic', 'c-pure', 'lab.pi.bbp_space'],
     ]) {
-      const cell = domEl('div', 'lab-kv-cell');
+      const cell = tip(domEl('div', 'lab-kv-cell'), tk);
       cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
       bbpKv.appendChild(cell);
     }
@@ -716,10 +736,10 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   // --- Right: Bailey-Crandall Chaotic Attractor Explorer ---
   const bcCard = domEl('section', 'lab-card');
   bcCard.setAttribute('aria-label', 'Bailey-Crandall Chaotic Attractor Explorer in Rust Wasm');
-  const bcHdr = domEl('div', 'lab-card-hdr');
+  const bcHdr = tip(domEl('div', 'lab-card-hdr'), 'lab.pi.bc_bench');
   bcHdr.append(
     domEl('span', 'lab-card-title', 'BAILEY–CRANDALL CHAOTIC ATTRACTOR · x_n = (16 x_{n−1} + R(n)) mod 1'),
-    domEl('span', 'pill c-live', 'HYPOTHESIS A EXPLORER · ui.wasm')
+    tip(domEl('span', 'pill c-live', 'HYPOTHESIS A EXPLORER · ui.wasm'), 'lab.pi.rung3')
   );
 
   let bcExactMode = true;
@@ -727,14 +747,14 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   const bcControls = domEl('div', 'pi-bc-controls');
   const modeRow = domEl('div', 'pi-ctrl-row');
   const modeGrp = domEl('div', 'pi-mode-group');
-  const btnModeExact = domEl('button', 'fbtn active', 'EXACT BBP-ANCHORED (π)');
+  const btnModeExact = tip(domEl('button', 'fbtn active', 'EXACT BBP-ANCHORED (π)'), 'lab.pi.bc_mode_exact');
   btnModeExact.type = 'button';
-  const btnModeShadow = domEl('button', 'fbtn', 'FREE f64 CHAOTIC SHADOW (λ=ln 16)');
+  const btnModeShadow = tip(domEl('button', 'fbtn', 'FREE f64 CHAOTIC SHADOW (λ=ln 16)'), 'lab.pi.bc_mode_shadow');
   btnModeShadow.type = 'button';
   modeGrp.append(btnModeExact, btnModeShadow);
 
-  const stepsLbl = domEl('span', 'pill', 'N = 512 steps');
-  const stepsSl = document.createElement('input');
+  const stepsLbl = tip(domEl('span', 'pill', 'N = 512 steps'), 'lab.pi.bc_steps');
+  const stepsSl = tip(document.createElement('input'), 'lab.pi.bc_steps');
   stepsSl.type = 'range';
   stepsSl.id = 'pi-bc-steps';
   stepsSl.min = '64';
@@ -744,11 +764,11 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   stepsSl.setAttribute('aria-label', 'Number of Bailey-Crandall steps N');
   modeRow.append(modeGrp, stepsLbl, stepsSl);
 
-  const harmRow = domEl('div', 'pi-harm-row');
+  const harmRow = tip(domEl('div', 'pi-harm-row'), 'lab.pi.bc_harmonic');
   harmRow.appendChild(domEl('span', 'lab-kv-k', 'WEYL HARMONIC h:'));
   const harmBtns = new Map();
   for (const hVal of [1, 2, 3, 5, 7, 10, 16]) {
-    const hb = domEl('button', `fbtn${hVal === 1 ? ' active' : ''}`, `h=${hVal}`);
+    const hb = tip(domEl('button', `fbtn${hVal === 1 ? ' active' : ''}`, `h=${hVal}`), 'lab.pi.bc_harmonic');
     hb.type = 'button';
     hb.addEventListener('click', () => {
       bcHarmonic = hVal;
@@ -762,9 +782,9 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
 
   const bcKv = domEl('div', 'lab-kv-grid');
   const bcCharts = domEl('div', 'pi-bc-charts');
-  const cBoxHist = domEl('div', 'pi-chart-box');
-  const cBoxSpiral = domEl('div', 'pi-chart-box');
-  const cBoxDisc = domEl('div', 'pi-chart-box');
+  const cBoxHist = tip(domEl('div', 'pi-chart-box'), 'lab.pi.bc_chart_hist');
+  const cBoxSpiral = tip(domEl('div', 'pi-chart-box'), 'lab.pi.bc_chart_spiral');
+  const cBoxDisc = tip(domEl('div', 'pi-chart-box'), 'lab.pi.bc_chart_disc');
   bcCharts.append(cBoxHist, cBoxSpiral, cBoxDisc);
 
   function updateBc() {
@@ -774,15 +794,15 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
 
     bcKv.textContent = '';
     const tailRow = res.exactMode
-      ? ['BBP TAIL |x_N − {16^{N−1}π}|', `${res.finalTail.toExponential(2)} (< 1/(64N²))`, 'c-live']
-      : ['FREE f64 SHADOW DRIFT', `O(1) past n=14 (λ=ln 16) · true tail ${res.finalTail.toExponential(2)}`, 'c-sorry'];
-    for (const [k, v, cls] of [
-      [`WEYL SUM |W_${res.harmonic}(N)|`, `${res.weylMag.toFixed(5)} (√N·|W| = ${res.sqrtNMag.toFixed(3)})`, 'c-live'],
-      ['DIAPHONY x_n vs {n·π}', `${res.diaphBc.toFixed(5)} vs ${res.diaphLin.toFixed(5)} (${(res.diaphBc / Math.max(1e-9, res.diaphLin)).toFixed(1)}×)`, 'c-pure'],
+      ? ['BBP TAIL |x_N − {16^{N−1}π}|', `${res.finalTail.toExponential(2)} (< 1/(64N²))`, 'c-live', 'lab.pi.bc_tail']
+      : ['FREE f64 SHADOW DRIFT', `O(1) past n=14 (λ=ln 16) · true tail ${res.finalTail.toExponential(2)}`, 'c-sorry', 'lab.pi.bc_tail'];
+    for (const [k, v, cls, tk] of [
+      [`WEYL SUM |W_${res.harmonic}(N)|`, `${res.weylMag.toFixed(5)} (√N·|W| = ${res.sqrtNMag.toFixed(3)})`, 'c-live', 'lab.pi.bc_weyl'],
+      ['DIAPHONY x_n vs {n·π}', `${res.diaphBc.toFixed(5)} vs ${res.diaphLin.toFixed(5)} (${(res.diaphBc / Math.max(1e-9, res.diaphLin)).toFixed(1)}×)`, 'c-pure', 'lab.pi.bc_diaphony'],
       tailRow,
-      ['16-BIN χ²(15) · WASM TIME', `χ² = ${res.chi2.toFixed(2)} · ${res.elapsedMs.toFixed(2)} ms`, ''],
+      ['16-BIN χ²(15) · WASM TIME', `χ² = ${res.chi2.toFixed(2)} · ${res.elapsedMs.toFixed(2)} ms`, '', 'lab.pi.bc_chi2'],
     ]) {
-      const cell = domEl('div', 'lab-kv-cell');
+      const cell = tip(domEl('div', 'lab-kv-cell'), tk);
       cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
       bcKv.appendChild(cell);
     }
@@ -826,10 +846,13 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   stepsSl.addEventListener('input', updateBc);
   updateBc();
 
-  const bcNote = domEl(
-    'div',
-    'pi-bbp-formula',
-    'R(n) = (120n²−89n+16)/(512n⁴−1024n³+712n²−206n+21). Exact mode re-anchors via BBP every 8 steps to defeat the λ = ln 16 float64 Lyapunov horizon (n = 14); Shadow mode runs pure f64 to demonstrate chaotic sensitivity.'
+  const bcNote = tip(
+    domEl(
+      'div',
+      'pi-bbp-formula',
+      'R(n) = (120n²−89n+16)/(512n⁴−1024n³+712n²−206n+21). Exact mode re-anchors via BBP every 8 steps to defeat the λ = ln 16 float64 Lyapunov horizon (n = 14); Shadow mode runs pure f64 to demonstrate chaotic sensitivity.'
+    ),
+    'lab.pi.bc_formula'
   );
   bcCard.append(bcHdr, bcControls, bcKv, bcCharts, bcNote);
 
@@ -841,28 +864,28 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     const sw = doc.colab_1e8_sweep;
     sweepCard = domEl('section', 'lab-card');
     sweepCard.setAttribute('aria-label', 'Google Colab 10^8-Step Scaling Telemetry');
-    const swHdr = domEl('div', 'lab-card-hdr');
+    const swHdr = tip(domEl('div', 'lab-card-hdr'), 'lab.pi.colab_scaling');
     swHdr.append(
       domEl('span', 'lab-card-title', 'GOOGLE COLAB 10⁸-STEP BAILEY–CRANDALL SCALING & TAIL BOUND TELEMETRY'),
-      domEl('span', 'pi-pill pi-st-empirical', sw.classification || 'EMPIRICAL COLAB SWEEP')
+      tip(domEl('span', 'pi-pill pi-st-empirical', sw.classification || 'EMPIRICAL COLAB SWEEP'), 'lab.pi.status_empirical')
     );
     const swGrid = domEl('div', 'pi-emp-grid');
-    const swChartWrap = domEl('div', 'pi-chart-box');
+    const swChartWrap = tip(domEl('div', 'pi-chart-box'), 'lab.pi.colab_weyl_sep');
     swChartWrap.append(
       domEl('div', 'pi-chart-title', 'WEYL |S₁(N)| ACROSS N = 10² .. 10⁸ (COLAB 80-BIT C+OpenMP OVER CERTIFIED HEX π)'),
       buildColabSweepSvg(sw.checkpoints)
     );
     const swKv = domEl('div', 'lab-kv-grid');
     const tb = sw.tail_bound_summary || {};
-    for (const [k, v, cls] of [
-      ['EXACT TAIL BOUND TESTED (10⁸ STEPS)', `${tb.bound_formula || '0 < tail(n) < 1/(64n²)'} · ${tb.violations ?? 0} violations`, 'c-pure'],
-      ['64·n²·tail(n) MONOTONE RANGE', `${tb.min_64n2_tail} (n=1) → ${tb.max_64n2_tail} (n=10⁸)`, 'c-live'],
-      ['CARRY COLLISIONS OVER 10⁸', `k=1: ${tb.k1_collisions} · k=2: ${tb.k2_collisions} · k=3: ${tb.k3_collisions} · k=4: ${tb.k4_collisions}`, 'c-sorry'],
-      ['WEYL SEPARATION AT N = 10⁸', '|S₁(x)| = 5.93e-5 vs |S₁(nπ)| = 2.10e-8 (2,825× gap)', 'c-live'],
-      ['HOT-SPOT MAX RATIO (k=1 @ 10⁸)', '1.000879 (converging smoothly toward 1.0)', 'c-pure'],
-      ['COMPUTE ENGINE', sw.engine || 'Google Colab High-RAM', ''],
+    for (const [k, v, cls, tk] of [
+      ['EXACT TAIL BOUND TESTED (10⁸ STEPS)', `${tb.bound_formula || '0 < tail(n) < 1/(64n²)'} · ${tb.violations ?? 0} violations`, 'c-pure', 'lab.pi.colab_tail'],
+      ['64·n²·tail(n) MONOTONE RANGE', `${tb.min_64n2_tail} (n=1) → ${tb.max_64n2_tail} (n=10⁸)`, 'c-live', 'lab.pi.colab_tail'],
+      ['CARRY COLLISIONS OVER 10⁸', `k=1: ${tb.k1_collisions} · k=2: ${tb.k2_collisions} · k=3: ${tb.k3_collisions} · k=4: ${tb.k4_collisions}`, 'c-sorry', 'lab.pi.colab_carry'],
+      ['WEYL SEPARATION AT N = 10⁸', '|S₁(x)| = 5.93e-5 vs |S₁(nπ)| = 2.10e-8 (2,825× gap)', 'c-live', 'lab.pi.colab_weyl_sep'],
+      ['HOT-SPOT MAX RATIO (k=1 @ 10⁸)', '1.000879 (converging smoothly toward 1.0)', 'c-pure', 'lab.pi.colab_carry'],
+      ['COMPUTE ENGINE', sw.engine || 'Google Colab High-RAM', '', 'lab.pi.colab_scaling'],
     ]) {
-      const cell = domEl('div', 'lab-kv-cell');
+      const cell = tip(domEl('div', 'lab-kv-cell'), tk);
       cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
       swKv.appendChild(cell);
     }
@@ -875,7 +898,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   feedSec.id = 'pi-discovery-feed';
   feedSec.setAttribute('aria-label', 'Forever Append-Only Pi Lab Discovery Feed');
 
-  const feedBar = domEl('div', 'pi-feed-bar');
+  const feedBar = tip(domEl('div', 'pi-feed-bar'), 'lab.pi.notebook');
   const dispatches = Array.isArray(doc.dispatches) ? doc.dispatches : [];
   feedBar.append(
     domEl('span', 'pi-sec-title', `LIVE LAB NOTEBOOK & DISCOVERY FEED · ${dispatches.length} APPEND-ONLY DISPATCHES`),
@@ -914,7 +937,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       const hdr = domEl('div', 'pi-disp-hdr');
       hdr.append(
         domEl('span', 'pi-disp-seq', `#${dp.seq}`),
-        domEl('span', sm.pillCls, sm.label),
+        tip(domEl('span', sm.pillCls, sm.label), piStatusTipKey(sm.key)),
         domEl('span', 'pill', dp.rung || `Wave ${dp.wave || 1}`),
         domEl('span', 'pill pill-muted', `@${dp.author || 'swarm'}`),
         domEl('span', 'pi-disp-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
@@ -934,19 +957,19 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       c3.append(domEl('span', 'pi-disp-k', '3 · EVIDENCE (METRICS / LEAN 4 DECL / #PRINT AXIOMS / KERNEL STATUS)'));
       c3.appendChild(domEl('div', 'pi-disp-v', ev.summary || '—'));
       const evMeta = domEl('div', 'pi-tgt-meta');
-      if (ev.module) evMeta.appendChild(domEl('span', 'pi-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`));
-      if (Array.isArray(ev.axioms) && ev.axioms.length) evMeta.appendChild(domEl('span', 'pi-code-chip', `axioms: [${ev.axioms.join(', ')}]`));
-      if (ev.kernel_status) evMeta.appendChild(domEl('span', 'pi-code-chip', ev.kernel_status));
+      if (ev.module) evMeta.appendChild(leanMod(domEl('span', 'pi-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`), ev.module));
+      if (Array.isArray(ev.axioms) && ev.axioms.length) evMeta.appendChild(tip(domEl('span', 'pi-code-chip', `axioms: [${ev.axioms.join(', ')}]`), 'lab.quest.axioms'));
+      if (ev.kernel_status) evMeta.appendChild(tip(domEl('span', 'pi-code-chip', ev.kernel_status), piStatusTipKey(sm.key)));
       if (Array.isArray(ev.proof_closures) && ev.proof_closures.length) {
         for (const pc of ev.proof_closures) {
           if (!pc?.key) continue;
-          const bVer = domEl('button', 'btn btn-xs btn-verify', `VERIFY IN WASM · ${pc.label || pc.key}`);
+          const bVer = tip(domEl('button', 'btn btn-xs btn-verify', `VERIFY IN WASM · ${pc.label || pc.key}`), 'lab.pi.kpi_kernel');
           bVer.type = 'button';
           bVer.addEventListener('click', () => onVerifyProof?.(pc.key));
           evMeta.appendChild(bVer);
         }
       } else if (ev.proof_key) {
-        const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN WASM KERNEL');
+        const bVer = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN WASM KERNEL'), 'lab.pi.kpi_kernel');
         bVer.type = 'button';
         bVer.addEventListener('click', () => onVerifyProof?.(ev.proof_key));
         evMeta.appendChild(bVer);
@@ -966,7 +989,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   }
 
   for (const [k, lbl] of filterSpecs) {
-    const fb = domEl('button', `fbtn${k === 'all' ? ' active' : ''}`, lbl);
+    const fb = tip(domEl('button', `fbtn${k === 'all' ? ' active' : ''}`, lbl), k === 'all' ? 'lab.pi.notebook' : piStatusTipKey(k));
     fb.type = 'button';
     fb.addEventListener('click', () => {
       activeFilter = k;
@@ -980,7 +1003,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
 
   // LiveTraceRoom optional non-truncating Pi event feed (read-only)
   const liveStrip = domEl('div', 'pi-live-strip');
-  const liveHdr = domEl('div', 'pi-sec-hdr');
+  const liveHdr = tip(domEl('div', 'pi-sec-hdr'), 'lab.pi.notebook');
   liveHdr.append(
     domEl('span', 'pi-sec-title', 'LIVE TRACE STREAM · PhysProof.NumberTheory.Pi EVENTS (LiveTraceRoom)'),
     domEl('span', 'pill pill-muted', 'READ-ONLY POLL · ZERO TRUNCATION')
@@ -1012,7 +1035,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
         const tsStr = e.ts ? new Date(e.ts).toISOString().slice(11, 19) + ' UTC' : '';
         row.append(
           domEl('span', 'pi-live-ts', tsStr),
-          domEl('span', 'pi-code-chip', e.module || e.kind || 'live'),
+          leanMod(domEl('span', 'pi-code-chip', e.module || e.kind || 'live'), e.module || ''),
           domEl('span', 'pi-live-txt', String(e.text || ''))
         );
         liveList.appendChild(row);
@@ -1031,14 +1054,14 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   const emp = doc.empirical_baseline || {};
   const empSec = domEl('section', 'lab-card');
   empSec.setAttribute('aria-label', 'Verified 10 Million Digit Empirical Baseline and 4-Tier Decidability');
-  const empHdr = domEl('div', 'lab-card-hdr');
+  const empHdr = tip(domEl('div', 'lab-card-hdr'), 'lab.pi.kpi_baseline');
   empHdr.append(
     domEl('span', 'lab-card-title', '10,000,000-DIGIT EMPIRICAL BASELINE & 4-TIER DECIDABILITY LADDER'),
-    domEl('span', 'pi-pill pi-st-empirical', emp.classification || 'EMPIRICAL MEASUREMENT')
+    tip(domEl('span', 'pi-pill pi-st-empirical', emp.classification || 'EMPIRICAL MEASUREMENT'), 'lab.pi.status_empirical')
   );
 
   const empGrid = domEl('div', 'pi-emp-grid');
-  const digitBox = domEl('div', 'pi-chart-box');
+  const digitBox = tip(domEl('div', 'pi-chart-box'), 'lab.pi.kpi_baseline');
   digitBox.append(
     domEl('div', 'pi-chart-title', 'SINGLE-DIGIT EQUIDISTRIBUTION (N = 10,000,000 · SHA-256 c3d3dd4b…edf1)'),
     buildDigit10MSvg(emp.single_digit_chi2?.per_digit || [])
@@ -1050,15 +1073,15 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   const cmp = emp.compressibility || {};
   const cf = emp.continued_fraction_20k || {};
   const cc = emp.coupon_collector || {};
-  for (const [k, v, cls] of [
-    ['2²³-PT FFT PERIODOGRAM (4.19M BINS)', `Max ${fft.observed_max_power} vs Gumbel ${fft.expected_gumbel_max} (p = ${fft.p_value}) · 0 hidden waves`, 'c-pure'],
-    ['BROWNIAN WALK & HURST EXPONENT', `H = ${rw.hurst_H} · Final z = +${rw.final_z} · 94.23% positive (Lévy Arcsine Law)`, 'c-live'],
-    ['LZMA COMPRESSION vs CSPRNG (2M)', `π: ${cmp.pi_lzma_bytes?.toLocaleString('en-US')} B vs CSPRNG: ${cmp.csprng_lzma_bytes?.toLocaleString('en-US')} B (+${cmp.diff_bytes} B)`, ''],
-    ['19,999 SIMPLE CONTINUED FRACTIONS', `Khinchin ${cf.khinchin_observed} (exact ${cf.khinchin_exact}) · Lévy ${cf.levy_observed} (exact ${cf.levy_exact})`, 'c-pure'],
-    ['GOOD OVERLAPPING 5-GRAMS (100k BINS)', '100,000 / 100,000 seen · Δψ² = 89,861.6 (z = −0.33)', 'c-live'],
-    ['COUPON COLLECTOR (6-DIGIT CODES)', `999,962 / 1,000,000 seen · ${cc.k6_missing_at_10m} missing vs ${cc.k6_expected_missing} Poisson`, ''],
+  for (const [k, v, cls, tk] of [
+    ['2²³-PT FFT PERIODOGRAM (4.19M BINS)', `Max ${fft.observed_max_power} vs Gumbel ${fft.expected_gumbel_max} (p = ${fft.p_value}) · 0 hidden waves`, 'c-pure', 'lab.pi.baseline_fft'],
+    ['BROWNIAN WALK & HURST EXPONENT', `H = ${rw.hurst_H} · Final z = +${rw.final_z} · 94.23% positive (Lévy Arcsine Law)`, 'c-live', 'lab.pi.baseline_hurst'],
+    ['LZMA COMPRESSION vs CSPRNG (2M)', `π: ${cmp.pi_lzma_bytes?.toLocaleString('en-US')} B vs CSPRNG: ${cmp.csprng_lzma_bytes?.toLocaleString('en-US')} B (+${cmp.diff_bytes} B)`, '', 'lab.pi.baseline_lzma'],
+    ['19,999 SIMPLE CONTINUED FRACTIONS', `Khinchin ${cf.khinchin_observed} (exact ${cf.khinchin_exact}) · Lévy ${cf.levy_observed} (exact ${cf.levy_exact})`, 'c-pure', 'lab.pi.baseline_cf'],
+    ['GOOD OVERLAPPING 5-GRAMS (100k BINS)', '100,000 / 100,000 seen · Δψ² = 89,861.6 (z = −0.33)', 'c-live', 'lab.pi.baseline_ngrams'],
+    ['COUPON COLLECTOR (6-DIGIT CODES)', `999,962 / 1,000,000 seen · ${cc.k6_missing_at_10m} missing vs ${cc.k6_expected_missing} Poisson`, '', 'lab.pi.baseline_ngrams'],
   ]) {
-    const cell = domEl('div', 'lab-kv-cell');
+    const cell = tip(domEl('div', 'lab-kv-cell'), tk);
     cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
     empKv.appendChild(cell);
   }
@@ -1066,7 +1089,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
 
   const tiersGrid = domEl('div', 'pi-tiers-grid');
   for (const t of emp.decidability_tiers || []) {
-    const tc = domEl('div', `pi-tier-card is-${t.tone || 'live'}`);
+    const tc = tip(domEl('div', `pi-tier-card is-${t.tone || 'live'}`), 'lab.pi.decidability');
     tc.append(
       domEl('span', 'pi-tier-name', t.tier),
       domEl('span', `pi-tier-verdict c-${t.tone || 'live'}`, t.verdict),
@@ -1074,7 +1097,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     );
     tiersGrid.appendChild(tc);
   }
-  empSec.append(empHdr, empGrid, domEl('div', 'lab-sub-hdr', 'THE 4-TIER LOGIC & DECIDABILITY LADDER OF π'), tiersGrid);
+  empSec.append(empHdr, empGrid, tip(domEl('div', 'lab-sub-hdr', 'THE 4-TIER LOGIC & DECIDABILITY LADDER OF π'), 'lab.pi.decidability'), tiersGrid);
 
   root.append(notice, kpiStrip, benchGrid, sbSec);
   if (sweepCard) root.appendChild(sweepCard);

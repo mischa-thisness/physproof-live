@@ -1879,7 +1879,7 @@ test('v0.12.0 log.wasm semantic classifier, signal folding, local timestamps, di
 test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP formatters, layout_box & thin Popover DOM shim', async () => {
   const tipsWasmPath = path.join(ROOT, 'public', 'tips.wasm');
   const tipsBytes = fs.readFileSync(tipsWasmPath);
-  assert.ok(tipsBytes.length > 50_000 && tipsBytes.length <= 320_000, `Unexpected tips.wasm size: ${tipsBytes.length}`);
+  assert.ok(tipsBytes.length > 50_000 && tipsBytes.length <= 380_000, `Unexpected tips.wasm size: ${tipsBytes.length}`);
 
   const { instance } = await WebAssembly.instantiate(tipsBytes);
   const e = instance.exports;
@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.12');
+  assert.equal(initJson.result.serverInfo.version, '0.18.13');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.12');
+    assert.equal(doc.version, '0.18.13');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3700,8 +3700,8 @@ test('Gate 0 Contract Harness (CNL-20261208-E8E3): decoupled SSR_TOKEN_RE across
   }
   assert.ok(SSR_TOKEN_RE instanceof RegExp);
 
-  // 3. Exhaustive 752/752 tips.wasm DOM-resolution parity & hard size guards (2x prose + plain-English intuition, 86.5 KB Br-11 lazy)
-  assert.ok(tipsBytes.length <= 320_000, `tips.wasm ${tipsBytes.length} B exceeds 320 KB lazy cap`);
+  // 3. Exhaustive 898/898 tips.wasm DOM-resolution parity & hard size guards (2x prose + plain-English intuition, ~103 KB Br-11 lazy)
+  assert.ok(tipsBytes.length <= 380_000, `tips.wasm ${tipsBytes.length} B exceeds 380 KB lazy cap`);
   assert.ok(appSrc.length <= 135_000, `public/app.js ${appSrc.length} B exceeds 135 KB hard cap`);
   const { instance } = await WebAssembly.instantiate(tipsBytes);
   const te = instance.exports;
@@ -4855,4 +4855,70 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   assert.ok(htmlSrc.includes('id="live-active-proofs"'));
   assert.ok(liveSrc.includes('function renderLiveActiveProofs()') && liveSrc.includes("if (kind !== 'backfill')") && liveIntelCss.includes('.live-active-proofs{') && liveIntelCss.includes('.lap-chip.is-working{'));
   assert.ok(/ASSET_REV = '0\.(?:18\.1\d|19\.\d+|[2-9]\d\.\d+)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:4[4-9]|[5-9]\d)'/.test(workerSrc));
+});
+
+test('v0.18.13 Comprehensive Lab 1-7 Dual-Layer Rollover Explainers in tips.wasm & Lean Module Hover Chips', async () => {
+  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
+  const { instance } = await WebAssembly.instantiate(tipsBytes);
+  const e = instance.exports;
+  const mem = new Uint8Array(e.memory.buffer);
+  const inBuf = new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap());
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const resolve = (kind, key) => {
+    const { written } = enc.encodeInto(String(key), inBuf);
+    if (!e.resolve(kind, written, 0)) return null;
+    return {
+      title: dec.decode(mem.subarray(e.res_title_ptr(), e.res_title_ptr() + e.res_title_len())),
+      tag: dec.decode(mem.subarray(e.res_tag_ptr(), e.res_tag_ptr() + e.res_tag_len())),
+      body: dec.decode(mem.subarray(e.res_body_ptr(), e.res_body_ptr() + e.res_body_len())),
+    };
+  };
+
+  assert.ok(e.entry_count() >= 880, `Expected >=880 tips.wasm entries with Lab 1-7 explainers, got ${e.entry_count()}`);
+
+  // 1. All 7 Lab tabs + shared toolbar IDs resolve with dual-layer technical + \x1e intuition text
+  for (const id of [
+    'lab-tab-bell', 'lab-tab-landauer', 'lab-tab-crypto', 'lab-tab-spectral',
+    'lab-tab-pi', 'lab-tab-quest', 'lab-tab-zeta',
+    'lab-causal-pill', 'lab-docs-toggle', 'lab-manifest-link', 'lab-verify-status',
+  ]) {
+    const r = resolve(1, id);
+    assert.ok(r && r.title.length >= 6 && r.body.includes('\x1e'), `Missing dual-layer KIND_ID tip for #${id}`);
+  }
+
+  // 2. Every single 'lab.*' data-tip-key referenced across Labs 1-7 resolves 100% in tips.wasm KIND_KEY (3)
+  const labFiles = ['lab.js', 'lab_pi.js', 'lab_quest.js', 'lab_zeta.js'];
+  const referencedKeys = new Set();
+  for (const f of labFiles) {
+    const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
+    assert.ok(src.includes('leanMod') || src.includes('dataset.leanMod'), `public/${f} must wire data-lean-mod hover chips`);
+    if (f !== 'lab.js') {
+      assert.ok(!/\.style\.|innerHTML\s*=/.test(src) && !src.includes('⚡'), `public/${f} must preserve strict CSP (zero inline styles, zero innerHTML, zero ⚡)`);
+    }
+    for (const m of src.matchAll(/'(lab\.[a-z0-9_.]+)'/g)) {
+      referencedKeys.add(m[1]);
+    }
+  }
+  assert.ok(referencedKeys.size >= 85, `Expected >=85 unique lab.* rollover keys wired across Labs 1-7, found ${referencedKeys.size}`);
+  for (const k of referencedKeys) {
+    const r = resolve(3, k);
+    assert.ok(r && r.title.length >= 6 && r.body.length >= 120 && r.body.includes('\x1e'), `Unresolved or malformed KIND_KEY tip for '${k}'`);
+  }
+
+  // 3. Explicit coverage spot-check on Labs 5, 6, 7 core concepts
+  for (const k of [
+    'lab.pi.bbp_bench', 'lab.pi.bc_mode_shadow', 'lab.pi.bc_chart_spiral', 'lab.pi.colab_scaling', 'lab.pi.baseline_cf', 'lab.pi.decidability',
+    'lab.quest.charter', 'lab.quest.cu_meter', 'lab.quest.go_gate', 'lab.quest.etier_e4', 'lab.quest.kernel_scope', 'lab.quest.sigma_pull', 'lab.quest.evalue',
+    'lab.zeta.kpi_g6', 'lab.zeta.dpp_pauli', 'lab.zeta.dpp_chart_plancherel', 'lab.zeta.slocc_falsifies', 'lab.zeta.slocc_cutoff', 'lab.zeta.atlas', 'lab.zeta.gates',
+  ]) {
+    const r = resolve(3, k);
+    assert.ok(r && r.body.split('\x1e')[1]?.trim().length >= 50, `Lab 5-7 tip '${k}' must include rich plain-English intuition after \\x1e`);
+  }
+
+  // 4. Cold-boot guardrails remain strictly preserved (+0 B on app.js/app.css)
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  assert.ok(appJs.length <= 132_000, `public/app.js (${appJs.length} B) exceeded 132 KB guardrail`);
+  assert.ok(appCss.length <= 160_000, `public/app.css (${appCss.length} B) exceeded 160 KB guardrail`);
 });

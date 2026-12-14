@@ -478,16 +478,19 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   let kReqId = 0;
 
   // === Top Toolbar ===
+  const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
   const toolbar = domEl('div', 'lab-toolbar');
   const tbLeft = domEl('div', 'lab-tb-left');
   const tbBadge = domEl('span', 'badge badge-live lab-e4-badge', 'E4 RAW-DATA LAB');
   const tbTitle = domEl('span', 'lab-tb-title', manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
   const causalPill = domEl('span', 'pill lab-causal-pill lab-causal-retro', 'CAUSAL: RetrospectiveCanonical');
+  causalPill.id = 'lab-causal-pill';
   tbLeft.append(tbBadge, tbTitle, causalPill);
 
   const tbRight = domEl('div', 'lab-tb-right');
   const btnSource = domEl('button', 'btn btn-xs', 'MICROKERNEL LEAN');
   btnSource.type = 'button';
+  btnSource.dataset.leanMod = 'PhysProof.Validation.RawData.MicroKernel';
   btnSource.title = 'Open PhysProof.Validation.RawData.MicroKernel in beautified Lean 4 viewer';
   btnSource.addEventListener('click', () => {
     if (onOpenSource) onOpenSource('PhysProof.Validation.RawData.MicroKernel');
@@ -505,11 +508,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   btnGraph.addEventListener('click', () => onOpenInGraph?.());
 
   const jsonLink = domEl('a', 'btn btn-xs', 'LAB.JSON ↗');
+  jsonLink.id = 'lab-manifest-link';
   jsonLink.href = '/lab.json';
   jsonLink.target = '_blank';
   jsonLink.rel = 'noopener';
 
   const btnDocs = domEl('button', 'btn btn-xs', 'DOCS ▾');
+  btnDocs.id = 'lab-docs-toggle';
   btnDocs.type = 'button';
   btnDocs.dataset.docsPanel = 'lab';
   btnDocs.setAttribute('aria-expanded', 'false');
@@ -670,7 +675,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   // ---------------------------------------------------------------------------
   const p1 = domEl('section', 'lab-card lab-p1');
   p1.setAttribute('aria-label', 'Dual Inference and nanoda_lib Wasm Verification');
-  const p1Hdr = domEl('div', 'lab-card-hdr');
+  const p1Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.p_binom');
   p1Hdr.append(
     domEl('span', 'lab-card-title', 'PANEL 1 · DUAL INFERENCE & IN-BROWSER nanoda_lib KERNEL CHECK'),
     domEl('span', 'pill c-pure', 'PP-0035 · propext ONLY')
@@ -679,7 +684,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const dualRow = domEl('div', 'lab-dual-row');
 
   // Card 1A: Fixed-Horizon Biased Elkouss-Wehner (Headline Primary)
-  const ewBox = domEl('div', 'lab-stat-box lab-stat-primary');
+  const ewBox = tip(domEl('div', 'lab-stat-box lab-stat-primary'), 'lab.bell.p_binom');
   ewBox.append(
     domEl('div', 'lab-stat-k', 'HEADLINE FIXED-HORIZON · BIASED ELKOUSS–WEHNER'),
     domEl('div', 'lab-stat-v c-live', 'p ≤ 0.039175'),
@@ -687,7 +692,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   );
 
   // Card 1B: Honest Anytime-Valid Setting-Conditional Ville (SAVI)
-  const villeBox = domEl('div', 'lab-stat-box');
+  const villeBox = tip(domEl('div', 'lab-stat-box'), 'lab.bell.p_ville');
   villeBox.append(
     domEl('div', 'lab-stat-k', 'ANYTIME-VALID SAVI · SETTING-CONDITIONAL DYADIC VILLE'),
     domEl('div', 'lab-stat-v c-pure', 'W₂₄₅ ≥ 5.2367 · p ≤ 0.1910'),
@@ -791,11 +796,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   });
 
   // 4 Negative Controls Strip
-  const ncHdr = domEl('div', 'lab-sub-hdr', '4 KERNEL-PROVED NEGATIVE CONTROLS (PP-0151 · INSIDE CLOSURE)');
+  const ncHdr = tip(domEl('div', 'lab-sub-hdr', '4 KERNEL-PROVED NEGATIVE CONTROLS (PP-0151 · INSIDE CLOSURE)'), 'lab.bell.neg_controls');
   const ncList = domEl('div', 'lab-nc-grid');
   for (const nc of manifest.negative_controls || []) {
-    const item = domEl('div', 'lab-nc-item');
-    item.title = nc.decl || '';
+    const item = tip(domEl('div', 'lab-nc-item'), 'lab.bell.neg_controls');
+    if (nc.decl) item.dataset.tipLive = nc.decl;
     item.append(
       domEl('div', 'lab-nc-lbl', `✓ ${nc.label}`),
       domEl('div', 'lab-nc-sub', nc.summary)
@@ -812,7 +817,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   p2.id = 'lab-sandbox-panel';
   p2.setAttribute('aria-label', 'Published Fig. 4a Counts and Post-Hoc Sandbox');
 
-  const p2Hdr = domEl('div', 'lab-card-hdr');
+  const p2Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.fig4a');
   const p2Badge = domEl('span', 'pill c-live', 'S = 2.4225 > 2.0 LHV (2√2 = 2.8284)');
   p2Hdr.append(
     domEl('span', 'lab-card-title', 'PANEL 2 · arXiv:1508.05949 FIG. 4a COUNTS & POST-HOC SANDBOX'),
@@ -820,7 +825,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   );
 
   // Un-dismissible Watermark Banner (hidden only while status === RetrospectiveCanonical)
-  const watermark = domEl('div', 'lab-sandbox-watermark');
+  const watermark = tip(domEl('div', 'lab-sandbox-watermark'), 'lab.bell.firewall_states');
   watermark.id = 'lab-sandbox-watermark';
   watermark.hidden = true;
   watermark.setAttribute('role', 'alert');
@@ -830,7 +835,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   );
 
   // 8-Bar SVG Chart
-  const chartWrap = domEl('div', 'lab-chart-wrap');
+  const chartWrap = tip(domEl('div', 'lab-chart-wrap'), 'lab.bell.fig4a');
   chartWrap.appendChild(buildFig4aSvg(fig4aSettings));
 
   // Interactive Sandbox Controls (Kill Switch K2)
@@ -867,7 +872,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   slRow.append(winWrap, lossWrap);
 
-  const sbReadout = domEl('div', 'lab-sb-readout');
+  const sbReadout = tip(domEl('div', 'lab-sb-readout'), 'lab.bell.p_ville');
   sbReadout.id = 'lab-sb-readout';
 
   const sbBtns = domEl('div', 'lab-sb-btns');
@@ -976,13 +981,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   // ---------------------------------------------------------------------------
   const p3 = domEl('section', 'lab-card lab-p3');
   p3.setAttribute('aria-label', 'Client-Side Raw Data Drop Verifier');
-  const p3Hdr = domEl('div', 'lab-card-hdr');
+  const p3Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.heralding');
   p3Hdr.append(
     domEl('span', 'lab-card-title', 'PANEL 3 · 100% IN-RAM CLIENT-SIDE RAW-DATA VERIFIER'),
     domEl('span', 'pill c-pure', '0 BYTES UPLOADED · ZERO 4TU ON R2')
   );
 
-  const p3Guide = domEl('div', 'lab-drop-guide');
+  const p3Guide = tip(domEl('div', 'lab-drop-guide'), 'lab.bell.heralding');
   const p3Steps = domEl('div', 'lab-p3-steps');
   const dlBtn = domEl('a', 'btn btn-verify lab-dl-btn', 'STEP 1: DOWNLOAD data.zip FROM 4TU (149 KB) ↗');
   dlBtn.href = manifest.provenance?.raw_archive_url || 'https://doi.org/10.4121/uuid:6e19e9b2-4a2d-40b5-8dd3-a660bf3c0a31';
@@ -1201,7 +1206,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   // ---------------------------------------------------------------------------
   const p4 = domEl('section', 'lab-card lab-p4');
   p4.setAttribute('aria-label', 'Honest Trusted Computing Base and Provenance');
-  const p4Hdr = domEl('div', 'lab-card-hdr');
+  const p4Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.tcb');
   p4Hdr.append(
     domEl('span', 'lab-card-title', 'PANEL 4 · HONEST TCB & 5-STAGE PROVENANCE BOUNDARY'),
     domEl('span', 'pill c-sorry', 'heraldingFilterKernelChecked = false')
@@ -1218,12 +1223,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     ['zeroBundledRawData', `${String(Boolean(manifest.provenance?.zero_bundled_raw_data))} (CC0-1.0 vs 4TU Art. 4/9)`, 'c-pure'],
   ];
   for (const [k, v, cls] of tcbRows) {
-    const cell = domEl('div', 'lab-kv-cell');
+    const cell = tip(domEl('div', 'lab-kv-cell'), 'lab.bell.tcb');
     cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
     tcbGrid.appendChild(cell);
   }
 
-  const stageHdr = domEl('div', 'lab-sub-hdr', '5-STAGE END-TO-END PROVENANCE & TRUST CHAIN');
+  const stageHdr = tip(domEl('div', 'lab-sub-hdr', '5-STAGE END-TO-END PROVENANCE & TRUST CHAIN'), 'lab.bell.provenance');
   const stages = [
     ['1. External Archive (TCB)', '4TU.ResearchData data.zip (SHA-256 c28eb0f0…), DOI 10.1038/nature15759 — never hosted on R2 or Git.'],
     ['2. Client-RAM Filter (TCB)', 'Browser-side integer heralding filter (heraldingFilterKernelChecked = false): 4,746 rows -> 245 heralded trials.'],
@@ -1233,15 +1238,18 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   ];
   const stageList = domEl('ol', 'lab-stage-list');
   for (const [sTitle, sDesc] of stages) {
-    const li = domEl('li', 'lab-stage-item');
+    const li = tip(domEl('li', 'lab-stage-item'), 'lab.bell.provenance');
     li.append(domEl('span', 'lab-stage-k', sTitle), domEl('span', 'lab-stage-v', sDesc));
     stageList.appendChild(li);
   }
 
-  const firewallNote = domEl(
-    'div',
-    'lab-firewall-box',
-    '3-State Causal Firewall: RetrospectiveCanonical (fixed protocol replay on Hensen 2015) · PostHocSandboxInvalid (any interactive parameter edit locks un-dismissible watermark) · ProspectivePreCommitted (reserved for pre-registered hash-committed future runs).'
+  const firewallNote = tip(
+    domEl(
+      'div',
+      'lab-firewall-box',
+      '3-State Causal Firewall: RetrospectiveCanonical (fixed protocol replay on Hensen 2015) · PostHocSandboxInvalid (any interactive parameter edit locks un-dismissible watermark) · ProspectivePreCommitted (reserved for pre-registered hash-committed future runs).'
+    ),
+    'lab.bell.firewall_states'
   );
 
   p4.append(p4Hdr, tcbGrid, stageHdr, stageList, firewallNote);
@@ -1254,16 +1262,16 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   landPanel.hidden = true;
   {
     const c1 = domEl('section', 'lab-card');
-    const h1 = domEl('div', 'lab-card-hdr');
+    const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.landauer.emin');
     h1.append(domEl('span', 'lab-card-title', 'LANDAUER THERMODYNAMIC CALORIMETER · E_min = N · k_B T ln 2'), domEl('span', 'pill c-pure', 'PP-0027 · DUAL B3+E3'));
     const intro = domEl('div', 'lab-verify-hint', 'Every logically irreversible bit erasure (1→0) must dissipate at least k_B T ln 2 joules as heat. Adjust reservoir temperature T and erased bits N to compare against experimental optical-trap calorimeters and PhysProof-SoC hardware CSR merasure.');
     const slRow = domEl('div', 'lab-slider-row');
-    const tWrap = domEl('label', 'lab-slider-lbl');
+    const tWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.landauer.temp');
     const tVal = domEl('span', 'pill', 'T = 300 K (room temp)');
     const tSl = document.createElement('input');
     tSl.type = 'range'; tSl.min = '4'; tSl.max = '400'; tSl.step = '1'; tSl.value = '300';
     tWrap.append(tVal, tSl);
-    const nWrap = domEl('label', 'lab-slider-lbl');
+    const nWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.landauer.bits');
     const nVal = domEl('span', 'pill', 'N = 1,000 bits erased');
     const nSl = document.createElement('input');
     nSl.type = 'range'; nSl.min = '0'; nSl.max = '6'; nSl.step = '0.1'; nSl.value = '3';
@@ -1282,13 +1290,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       const totEv = totJ / 1.602176634e-19;
       const cmosJ = N * 5e-17;
       kv.textContent = '';
-      for (const [k, v, cls] of [
-        ['PER-BIT BOUND (k_B T ln 2)', `${perBitZj.toFixed(4)} zJ/bit`, 'c-live'],
-        ['TOTAL MINIMUM HEAT (N bits)', `${(totJ * 1e18).toFixed(3)} aJ (${totEv.toFixed(2)} eV)`, 'c-pure'],
-        ['SKY130 CMOS EST. (~50 aJ/bit)', `${(cmosJ * 1e15).toFixed(2)} fJ (${Math.round(cmosJ / Math.max(1e-30, totJ)).toLocaleString()}× Landauer)`, 'c-sorry'],
-        ['BÉRUT 2012 / JUN 2014 LAB', 'Measured 1.05 ± 0.10 k_B T ln 2 (E3 kernel witness)', 'c-pure'],
+      for (const [k, v, cls, tk] of [
+        ['PER-BIT BOUND (k_B T ln 2)', `${perBitZj.toFixed(4)} zJ/bit`, 'c-live', 'lab.landauer.emin'],
+        ['TOTAL MINIMUM HEAT (N bits)', `${(totJ * 1e18).toFixed(3)} aJ (${totEv.toFixed(2)} eV)`, 'c-pure', 'lab.landauer.emin'],
+        ['SKY130 CMOS EST. (~50 aJ/bit)', `${(cmosJ * 1e15).toFixed(2)} fJ (${Math.round(cmosJ / Math.max(1e-30, totJ)).toLocaleString()}× Landauer)`, 'c-sorry', 'lab.landauer.cmos'],
+        ['BÉRUT 2012 / JUN 2014 LAB', 'Measured 1.05 ± 0.10 k_B T ln 2 (E3 kernel witness)', 'c-pure', 'lab.landauer.emin'],
       ]) {
-        const cell = domEl('div', 'lab-kv-cell');
+        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
         cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
         kv.appendChild(cell);
       }
@@ -1299,6 +1307,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const acts = domEl('div', 'lab-verify-bar');
     const bSrc = domEl('button', 'btn btn-xs', 'OPEN LANDAUER LEAN SOURCE');
     bSrc.type = 'button';
+    bSrc.dataset.leanMod = 'PhysProof.Foundations.InformationThermodynamics.Landauer';
     bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Foundations.InformationThermodynamics.Landauer'));
     const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY LANDAUER RTL IN KERNEL');
     bVer.type = 'button';
@@ -1314,21 +1323,21 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   cryptoPanel.hidden = true;
   {
     const c1 = domEl('section', 'lab-card');
-    const h1 = domEl('div', 'lab-card-hdr');
+    const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.crypto.tag');
     h1.append(domEl('span', 'lab-card-title', 'WEGMAN–CARTER MAC61 OVER MERSENNE PRIME F_{2^61−1}'), domEl('span', 'pill c-pure', 'PP-0028 · P=NP-INVARIANT'));
     const intro = domEl('div', 'lab-verify-hint', 'Unlike RSA or AES (which assume computational hardness), Wegman–Carter polynomial authentication over p = 2⁶¹ − 1 = 2,305,843,009,213,693,951 gives an exact information-theoretic forgery bound ε ≤ 1/p even against an unbounded adversary.');
     const inputs = domEl('div', 'lab-slider-row');
-    const mkNum = (lbl, val) => {
-      const w = domEl('label', 'lab-slider-lbl');
+    const mkNum = (lbl, val, tk) => {
+      const w = tip(domEl('label', 'lab-slider-lbl'), tk);
       w.appendChild(domEl('span', 'pill', lbl));
       const inp = document.createElement('input');
       inp.type = 'text'; inp.className = 'log-search-in'; inp.value = String(val);
       w.appendChild(inp);
       return { w, inp };
     };
-    const fK1 = mkNum('SECRET KEY k₁ (mod p)', '7');
-    const fK2 = mkNum('ONE-TIME PAD k₂ (mod p)', '13');
-    const fMsg = mkNum('MESSAGE BLOCK m (mod p)', '42');
+    const fK1 = mkNum('SECRET KEY k₁ (mod p)', '7', 'lab.crypto.keys');
+    const fK2 = mkNum('ONE-TIME PAD k₂ (mod p)', '13', 'lab.crypto.keys');
+    const fMsg = mkNum('MESSAGE BLOCK m (mod p)', '42', 'lab.crypto.msg');
     inputs.append(fK1.w, fK2.w, fMsg.w);
     const kv = domEl('div', 'lab-kv-grid');
     const P61 = (1n << 61n) - 1n;
@@ -1339,13 +1348,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       const msg = parseBig(fMsg.inp.value);
       const tag = (k1 * msg + k2) % P61;
       kv.textContent = '';
-      for (const [k, v, cls] of [
-        ['COMPUTED TAG (k₁·m + k₂ mod p)', `${tag.toString()} (0x${tag.toString(16)})`, 'c-pure'],
-        ['EXACT FORGERY BOUND ε', '≤ 1 / (2⁶¹ − 1) ≈ 4.3368 × 10⁻¹⁹ (unconditional)', 'c-live'],
-        ['BRANCHLESS RTL FOLD', 'Single-cycle Mersenne fold (hi + lo) proved in pp_mac61_unit', 'c-pure'],
-        ['SHANNON / rANS BOUND', 'SourceCoding.lean (Dual B3+E3) · zero computational axioms', ''],
+      for (const [k, v, cls, tk] of [
+        ['COMPUTED TAG (k₁·m + k₂ mod p)', `${tag.toString()} (0x${tag.toString(16)})`, 'c-pure', 'lab.crypto.tag'],
+        ['EXACT FORGERY BOUND ε', '≤ 1 / (2⁶¹ − 1) ≈ 4.3368 × 10⁻¹⁹ (unconditional)', 'c-live', 'lab.crypto.tag'],
+        ['BRANCHLESS RTL FOLD', 'Single-cycle Mersenne fold (hi + lo) proved in pp_mac61_unit', 'c-pure', 'lab.crypto.rtl'],
+        ['SHANNON / rANS BOUND', 'SourceCoding.lean (Dual B3+E3) · zero computational axioms', '', 'lab.crypto.rtl'],
       ]) {
-        const cell = domEl('div', 'lab-kv-cell');
+        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
         cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
         kv.appendChild(cell);
       }
@@ -1357,6 +1366,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const acts = domEl('div', 'lab-verify-bar');
     const bSrc = domEl('button', 'btn btn-xs', 'OPEN SOURCE CODING LEAN');
     bSrc.type = 'button';
+    bSrc.dataset.leanMod = 'PhysProof.Foundations.InformationTheory.SourceCoding';
     bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Foundations.InformationTheory.SourceCoding'));
     const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY MAC61 BOUND IN KERNEL');
     bVer.type = 'button';
@@ -1372,16 +1382,16 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   specPanel.hidden = true;
   {
     const c1 = domEl('section', 'lab-card');
-    const h1 = domEl('div', 'lab-card-hdr');
+    const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.spectral.shadow');
     h1.append(domEl('span', 'lab-card-title', 'EXACT SHADOW HAMILTONIAN & SPECTRAL GAP CALCULATOR'), domEl('span', 'pill c-live', 'PP-0016 · PP-0032'));
     const intro = domEl('div', 'lab-verify-hint', 'Explore the exact kernel-proved modified (shadow) Hamiltonian H̃_HO of Störmer–Verlet versus explicit Euler geometric blowup (1 + h²ω²)^k, plus Hastings exponential correlation length ξ = v_LR / Δ.');
     const slRow = domEl('div', 'lab-slider-row');
-    const hWrap = domEl('label', 'lab-slider-lbl');
+    const hWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.spectral.step');
     const hLbl = domEl('span', 'pill', 'step h = 0.35');
     const hSl = document.createElement('input');
     hSl.type = 'range'; hSl.min = '0.05'; hSl.max = '1.95'; hSl.step = '0.05'; hSl.value = '0.35';
     hWrap.append(hLbl, hSl);
-    const gWrap = domEl('label', 'lab-slider-lbl');
+    const gWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.spectral.gap');
     const gLbl = domEl('span', 'pill', 'spectral gap Δ = 0.50');
     const gSl = document.createElement('input');
     gSl.type = 'range'; gSl.min = '0.05'; gSl.max = '2.00'; gSl.step = '0.05'; gSl.value = '0.50';
@@ -1399,13 +1409,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       const euler100 = Math.pow(1 + hw2, 100);
       const xi = 2 / gap;
       kv.textContent = '';
-      for (const [k, v, cls] of [
-        ['VERLET SHADOW BOUND |H_k−H₀|/H₀', denom > 0 ? `≤ ${(shadowBound * 100).toFixed(2)}% FOR ALL k ∈ ℕ` : 'UNSTABLE (|hω| ≥ 2)', denom > 0 ? 'c-pure' : 'c-ax'],
-        ['EXPLICIT EULER @ k=100 STEPS', `${euler100 > 1e6 ? euler100.toExponential(2) : euler100.toFixed(1)}× H₀ (blowup!)`, 'c-ax'],
-        ['CORRELATION LENGTH ξ (v_LR=2)', `${xi.toFixed(2)} lattice sites (decay ~ e^{-r/${xi.toFixed(2)}})`, 'c-live'],
-        ['KERNEL VERIFIED CLOSURES', 'verletHO_shadow_iterate_kernel & explicitEulerHO_energy_iterate_kernel', 'c-pure'],
+      for (const [k, v, cls, tk] of [
+        ['VERLET SHADOW BOUND |H_k−H₀|/H₀', denom > 0 ? `≤ ${(shadowBound * 100).toFixed(2)}% FOR ALL k ∈ ℕ` : 'UNSTABLE (|hω| ≥ 2)', denom > 0 ? 'c-pure' : 'c-ax', 'lab.spectral.shadow'],
+        ['EXPLICIT EULER @ k=100 STEPS', `${euler100 > 1e6 ? euler100.toExponential(2) : euler100.toFixed(1)}× H₀ (blowup!)`, 'c-ax', 'lab.spectral.shadow'],
+        ['CORRELATION LENGTH ξ (v_LR=2)', `${xi.toFixed(2)} lattice sites (decay ~ e^{-r/${xi.toFixed(2)}})`, 'c-live', 'lab.spectral.hastings'],
+        ['KERNEL VERIFIED CLOSURES', 'verletHO_shadow_iterate_kernel & explicitEulerHO_energy_iterate_kernel', 'c-pure', 'lab.spectral.shadow'],
       ]) {
-        const cell = domEl('div', 'lab-kv-cell');
+        const cell = tip(domEl('div', 'lab-kv-cell'), tk);
         cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
         kv.appendChild(cell);
       }
@@ -1416,6 +1426,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const acts = domEl('div', 'lab-verify-bar');
     const bSrc = domEl('button', 'btn btn-xs', 'OPEN SYMPLECTIC LEAN');
     bSrc.type = 'button';
+    bSrc.dataset.leanMod = 'PhysProof.Physics.Classical.Symplectic';
     bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Physics.Classical.Symplectic'));
     const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY SHADOW IN KERNEL');
     bVer.type = 'button';
