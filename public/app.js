@@ -3204,7 +3204,14 @@ async function boot() {
     if (!tooltipsPromise) {
       tooltipsPromise = import(assetUrl('/tooltips.js'))
         .then((mod) => {
-          if (typeof mod.initTooltips === 'function') mod.initTooltips(initialHoverTarget);
+          if (typeof mod.initTooltips === 'function') {
+            mod.initTooltips(initialHoverTarget, {
+              getRows: () => rows,
+              ensureTagsManifestLoaded,
+              ensureSocManifestLoaded,
+              getProofMap: () => proofMap,
+            });
+          }
         })
         .catch(() => {
           tooltipsPromise = null;

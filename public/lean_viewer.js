@@ -450,7 +450,29 @@ function analyzeLeanSource(content) {
       lint.decls++;
       if (kind === 'theorem' || kind === 'lemma') lint.theorems++;
       if (kind === 'axiom') lint.axioms.push({ name, line: lineNo });
-      outline.push({ kind, name, line: lineNo });
+      // Attach immediately preceding /-- ... -/ docstring (if any) + formal signature preview
+      let doc = '';
+      for (let dIdx = docBlocks.length - 1; dIdx >= 0; dIdx--) {
+        const db = docBlocks[dIdx];
+        if (!db.isMod && lineNo - db.endLine >= 1 && lineNo - db.endLine <= 3) {
+          doc = db.text.replace(/\s+/g, ' ').trim().slice(0, 320);
+          break;
+        }
+        if (db.endLine < lineNo - 3) break;
+      }
+      const sigLines = [];
+      for (let s = i; s < Math.min(lines.length, i + 4); s++) {
+        const sl = lines[s].replace(/--.*$/, '').trim();
+        if (!sl) break;
+        const cut = sl.indexOf(':=');
+        if (cut >= 0) {
+          if (cut > 0) sigLines.push(sl.slice(0, cut).trim());
+          break;
+        }
+        sigLines.push(sl);
+      }
+      const sig = sigLines.join(' ').replace(/\s+/g, ' ').trim().slice(0, 220);
+      outline.push({ kind, name, line: lineNo, doc, sig });
     }
   }
 
@@ -934,6 +956,18 @@ export function createLeanViewer(ctx = {}) {
       else if (matchSet.has(lineNo)) rowCls += ' is-match';
       row.className = rowCls;
       row.dataset.line = String(lineNo);
+      const declMeta = declByLine.get(lineNo);
+      if (declMeta) {
+        row.dataset.tipTitle = `${declMeta.kind} ${declMeta.name}`;
+        row.dataset.tipTag = `LEAN 4 · L${lineNo}`;
+        row.dataset.tipTone = declMeta.kind === 'axiom' ? 'ax' : (declMeta.kind === 'theorem' || declMeta.kind === 'lemma') ? 'pure' : 'live';
+        row.dataset.tip = declMeta.doc
+          ? `${declMeta.doc}\x1e${declMeta.sig || `${declMeta.kind} ${declMeta.name}`}`
+          : (declMeta.sig || `Lean 4 ${declMeta.kind} declaration at line ${lineNo}`);
+      } else {
+        const impMatch = /^\s*import\s+((?:PhysProof|ClassicalInfo|QuantumInfo|EllipticPdes|LeanOS)[A-Za-z0-9_.]*)/.exec(lines[i]);
+        if (impMatch) row.dataset.leanMod = impMatch[1];
+      }
 
       const lnEl = document.createElement('span');
       lnEl.className = 'lv-ln';
@@ -1070,7 +1104,8 @@ export function createLeanViewer(ctx = {}) {
     const axSet = new Set(lint.axioms.map((a) => a.line));
     const escSet = new Set(lint.escapes);
     const guardSet = new Set(lint.guards);
-    const declSet = new Set(curSource.analysis.outline.map((o) => o.line));
+    const declByLine = new Map(curSource.analysis.outline.map((o) => [o.line, o]));
+    const declSet = new Set(declByLine.keys());
     const matchSet = new Set(matchLines);
 
     const codeWrap = document.createElement('div');
@@ -1110,6 +1145,18 @@ export function createLeanViewer(ctx = {}) {
       else if (sorrySet.has(lineNo)) rowCls += ' is-sorry';
       row.className = rowCls;
       row.dataset.line = String(lineNo);
+      const declMeta = declByLine.get(lineNo);
+      if (declMeta) {
+        row.dataset.tipTitle = `${declMeta.kind} ${declMeta.name}`;
+        row.dataset.tipTag = `LEAN 4 · L${lineNo}`;
+        row.dataset.tipTone = declMeta.kind === 'axiom' ? 'ax' : (declMeta.kind === 'theorem' || declMeta.kind === 'lemma') ? 'pure' : 'live';
+        row.dataset.tip = declMeta.doc
+          ? `${declMeta.doc}\x1e${declMeta.sig || `${declMeta.kind} ${declMeta.name}`}`
+          : (declMeta.sig || `Lean 4 ${declMeta.kind} declaration at line ${lineNo}`);
+      } else {
+        const impMatch = /^\s*import\s+((?:PhysProof|ClassicalInfo|QuantumInfo|EllipticPdes|LeanOS)[A-Za-z0-9_.]*)/.exec(lines[i]);
+        if (impMatch) row.dataset.leanMod = impMatch[1];
+      }
 
       const lnEl = document.createElement('span');
       lnEl.className = 'lv-ln';

@@ -1080,14 +1080,17 @@ LIMIT 50</pre>
       </div>
 
       <div class="j-shell">
-        <section id="journal-brief" class="j-sec j-sec-wide" aria-label="Start Here Campaign Overview">
+        <section id="journal-brief" class="j-sec j-sec-wide" aria-label="Journal KPI Strip">
           <div id="journal-brief-host" class="j-brief-host"></div>
         </section>
 
         <section id="journal-dispatches" class="j-sec j-sec-wide" aria-label="Auto-Checkpoint and Live Field Dispatches">
           <div class="tel-sec-hdr">
-            <span>RECENT FIELD DISPATCHES &amp; AUTO-CHECKPOINTS <small>(automated between-phase summaries · CI threshold hits + live session check-ins)</small></span>
-            <span id="journal-dispatches-pill" class="pill c-live">AUTO-JOURNAL</span>
+            <span>RECENT FIELD DISPATCHES &amp; AUTO-CHECKPOINTS <small>(CI threshold checkpoints + live session [DISPATCH] check-ins)</small></span>
+            <span class="tel-hdr-actions">
+              <button id="journal-dispatches-toggle" class="btn btn-xs" type="button" hidden>ALL</button>
+              <span id="journal-dispatches-pill" class="pill c-live">AUTO-JOURNAL</span>
+            </span>
           </div>
           <div id="journal-dispatches-host" class="j-dispatches-host"></div>
         </section>

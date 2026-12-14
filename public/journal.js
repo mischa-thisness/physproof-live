@@ -921,7 +921,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       for (const m of mods.slice(0, limit)) {
         const chip = domEl('button', isCrown ? 'j-mod-chip j-chip-crown' : 'j-mod-chip', shortMod(m));
         chip.type = 'button';
-        chip.title = `${m} — click to open Module Dossier`;
+        chip.dataset.leanMod = m;
         chip.addEventListener('click', () => onOpenModuleDossier?.(m));
         chips.appendChild(chip);
       }
@@ -1322,6 +1322,8 @@ export async function mountJournalView(rootEl, opts = {}) {
       for (const ly of th.layers || []) {
         const row = domEl('button', 'j-thread-layer');
         row.type = 'button';
+        if (ly.jump_kind === 'module' && ly.jump_target) row.dataset.leanMod = ly.jump_target;
+        else if (ly.jump_kind === 'verify' && ly.jump_target) row.dataset.leanDecl = ly.jump_target;
         row.append(
           domEl('span', 'j-layer-tag', ly.layer),
           (() => {
@@ -1456,7 +1458,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         for (const mod of list || []) {
           const btn = domEl('button', `j-mod-chip ${cls}`);
           btn.type = 'button';
-          btn.title = `${mod} — open Lean source / Module Dossier`;
+          btn.dataset.leanMod = mod;
           btn.append(domEl('span', 'j-chip-tag', badge), document.createTextNode(leafMod(mod)));
           btn.addEventListener('click', (ev) => {
             ev.stopPropagation();
@@ -1618,32 +1620,6 @@ export async function mountJournalView(rootEl, opts = {}) {
     const histPts = Array.isArray(historyDoc?.points) ? historyDoc.points.length : 0;
     const totalCatches = milestones.reduce((a, m) => a + (m.adversarial_audit_catches?.length || 0), 0);
 
-    const card = domEl('div', 'j-brief-card');
-    const top = domEl('div', 'j-brief-top');
-    const copy = domEl('div', 'j-brief-copy');
-    copy.append(
-      domEl('span', 'j-brief-kicker', 'START HERE · WHAT IS THIS JOURNAL?'),
-      domEl('h2', 'j-brief-h', 'A compiler-checked lab notebook from blackboard physics to real silicon'),
-      domEl(
-        'p',
-        'j-brief-p',
-        'PhysProof formalizes modern physics inside the Lean 4 theorem prover so every derivation is checked mechanically by a tiny independent kernel — from high-level physics (L6) down to RISC-V OS firmware (L4) and physical chip gates (L1). Every number below is cross-checked directly against compiled code with zero hidden shortcuts.'
-      )
-    );
-    const acts = domEl('div', 'j-brief-acts');
-    if (onOpenLive) {
-      const liveBtn = domEl('button', 'btn btn-xs btn-verify', 'WATCH LIVE STREAM ↗');
-      liveBtn.type = 'button';
-      liveBtn.title = 'Open the real-time Lean 4 proof & Colab build stream';
-      liveBtn.addEventListener('click', () => onOpenLive());
-      acts.appendChild(liveBtn);
-    }
-    const verBtn = domEl('button', 'btn btn-xs', 'VERIFY A PROOF ON YOUR CPU');
-    verBtn.type = 'button';
-    verBtn.addEventListener('click', () => onVerifyProof?.(threads[0]?.proof_key || ''));
-    acts.appendChild(verBtn);
-    top.append(copy, acts);
-
     const kpis = domEl('div', 'j-brief-kpis');
     const addKpi = (k, v, cls, sub) => {
       const b = domEl('div', 'j-bkpi');
@@ -1656,44 +1632,28 @@ export async function mountJournalView(rootEl, opts = {}) {
       'c-pure',
       projMods > 0
         ? `${fmtNum(projMods)} Lean modules · ${fmtNum(totalThms)} theorems · ${transPct}%⊤ transitive`
-        : 'Computer-checked Lean 4 physics modules with zero proof gaps'
+        : 'Computer-checked Lean 4 physics modules'
     );
     addKpi(
       'REALITY ANCHORS',
       `${fmtNum(headM.e3_modules ?? ebData.e3Total)} lab · ${fmtNum(headM.b3_edges ?? ebData.b3Total)} chip`,
       'j-d-crown',
-      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns tied to both lab data and silicon RTL · ${fmtNum(headM.wasm_proofs ?? 56)} Wasm proofs`
+      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns · ${fmtNum(headM.wasm_proofs ?? 56)} nanoda_lib Wasm proofs`
     );
     addKpi(
       'OPEN PROOF DEBT',
       `${fmtNum(totalSorrys)} sorry · ${fmtNum(headM.live_axioms ?? 79)} ax`,
       'c-sorry',
-      `0 forbidden escape hatches · ${totalCatches} shortcuts caught & fixed before merge`
+      `0 forbidden escape hatches · ${totalCatches} shortcuts caught pre-merge`
     );
     addKpi(
       'JOURNAL CADENCE',
       `${fmtNum(histPts)} snapshots · ${milestones.length} phases`,
       'c-live',
-      `Auto-logged on every PhysProof push (${autoDispatches.length} checkpoints) + live session Field Dispatches`
+      `${autoDispatches.length} CI auto-checkpoints · ${liveDispatches.length} live dispatches`
     );
 
-    const qs = domEl('div', 'j-brief-qs');
-    qs.appendChild(domEl('span', 'j-brief-qlbl', 'EXPLORE BY QUESTION:'));
-    for (const [label, secId] of [
-      ['What changed recently?', 'journal-dispatches'],
-      ['Where are the biggest next wins?', 'journal-frontier'],
-      ['See math proved to a microchip', 'journal-threads'],
-      ['How is proof rigor graded?', 'journal-eb-matrix'],
-      ['What shortcuts did auditors catch?', 'journal-catches'],
-    ]) {
-      const qb = domEl('button', 'j-q-btn', label);
-      qb.type = 'button';
-      qb.addEventListener('click', () => jumpToSection(secId));
-      qs.appendChild(qb);
-    }
-
-    card.append(top, kpis, qs);
-    briefHostEl.replaceChildren(card);
+    briefHostEl.replaceChildren(kpis);
   }
 
   let showAllDispatches = false;
@@ -1703,25 +1663,18 @@ export async function mountJournalView(rootEl, opts = {}) {
     if (dispatchesPillEl) {
       dispatchesPillEl.textContent = `${liveDispatches.length} LIVE · ${autoDispatches.length} AUTO-CI`;
     }
-    const frag = document.createDocumentFragment();
-    const cad = domEl('div', 'j-cadence-bar');
-    const cadLeft = domEl('span');
-    cadLeft.append(
-      domEl('strong', '', 'HOW JOURNALING TRIGGERS: '),
-      document.createTextNode('Every PhysProof push auto-appends to history.json & emits an Auto-Checkpoint card here when thresholds move (ΔWasm, ΔE3/B3, ΔWhole, ΔAxioms). Live agent check-ins ([DISPATCH]) stream in above; major multi-day arcs become signed Campaign Chapters below.')
-    );
-    cad.appendChild(cadLeft);
-    if (merged.length > 4) {
-      const tog = domEl('button', 'btn btn-xs', showAllDispatches ? 'SHOW LATEST 4' : `SHOW ALL ${merged.length}`);
-      tog.type = 'button';
-      tog.addEventListener('click', () => {
-        showAllDispatches = !showAllDispatches;
-        renderDispatches();
-      });
-      cad.appendChild(tog);
+    const togBtn = rootEl.querySelector('#journal-dispatches-toggle');
+    if (togBtn) {
+      togBtn.hidden = merged.length <= 4;
+      togBtn.textContent = showAllDispatches ? 'LATEST 4' : `ALL ${merged.length}`;
+      if (!togBtn.dataset.wired) {
+        togBtn.dataset.wired = '1';
+        togBtn.addEventListener('click', () => {
+          showAllDispatches = !showAllDispatches;
+          renderDispatches();
+        });
+      }
     }
-    frag.appendChild(cad);
-
     const grid = domEl('div', 'j-disp-list');
     if (!merged.length) {
       grid.appendChild(domEl('div', 'j-empty', 'No post-milestone auto-dispatches or live dispatches recorded yet.'));
@@ -1754,6 +1707,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         if (d.isLive && d.module) {
           const mb = domEl('button', 'j-mod-chip j-chip-cyan', leafMod(d.module));
           mb.type = 'button';
+          mb.dataset.leanMod = d.module;
           mb.addEventListener('click', () => (onOpenSource ? onOpenSource(d.module) : onOpenModuleDossier?.(d.module)));
           foot.appendChild(mb);
         }
@@ -1777,8 +1731,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         grid.appendChild(card);
       }
     }
-    frag.appendChild(grid);
-    dispatchesHostEl.replaceChildren(frag);
+    dispatchesHostEl.replaceChildren(grid);
   }
 
   function renderFrontier(activeRows = rows) {
@@ -1809,7 +1762,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       const top = domEl('div', 'j-front-row-top');
       const btn = domEl('button', 'j-front-mod', shortMod(modPath));
       btn.type = 'button';
-      btn.title = `${modPath} — open Module Dossier`;
+      btn.dataset.leanMod = modPath;
       btn.addEventListener('click', () => onOpenModuleDossier?.(modPath));
       const bWrap = domEl('span', 'j-front-badges');
       for (const [txt, cls] of badges) bWrap.appendChild(domEl('span', `pill ${cls}`, txt));
@@ -1878,7 +1831,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       if (ac.module) {
         const mb = domEl('button', 'j-mod-chip j-chip-fix', leafMod(ac.module));
         mb.type = 'button';
-        mb.title = `${ac.module} — inspect fixed Lean source`;
+        mb.dataset.leanMod = ac.module;
         mb.addEventListener('click', () => (onOpenSource ? onOpenSource(ac.module) : onOpenModuleDossier?.(ac.module)));
         hdr.appendChild(mb);
       }

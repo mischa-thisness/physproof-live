@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.1');
+  assert.equal(initJson.result.serverInfo.version, '0.18.2');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.1');
+    assert.equal(doc.version, '0.18.2');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4519,5 +4519,60 @@ test('v0.18.0 Live Intelligence (B1-B5 + Field Dispatches), Auto-Journal Dispatc
 
   assert.ok(htmlSrc.includes('id="journal-brief"') && htmlSrc.includes('id="journal-dispatches"') && htmlSrc.includes('id="journal-frontier"') && htmlSrc.includes('id="journal-catches"'));
   assert.ok(liveIntelCss.includes('.ev-dispatch{') && liveIntelCss.includes('.ev-breakthrough{') && liveIntelCss.includes('.is-causal-echo'));
-  assert.ok(journalCss.includes('.j-brief-card{') && journalCss.includes('.j-front-grid{') && journalCss.includes('.j-top-fab{'));
+  assert.ok(journalCss.includes('.j-brief-kpis{') && journalCss.includes('.j-front-grid{') && journalCss.includes('.j-top-fab{'));
+});
+
+test('v0.18.2 Utility-first #journal & Global Lean Theorem/Module Hover Descriptions', async () => {
+  const { formatLeanHoverTip } = await import('../public/lean_tips.js');
+  const journalSrc = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
+  const tooltipsSrc = fs.readFileSync(path.join(ROOT, 'public', 'tooltips.js'), 'utf8');
+  const lvSrc = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
+
+  // 1. #journal removes prose wall & redundant LIVE/VERIFY buttons
+  assert.ok(!journalSrc.includes('START HERE · WHAT IS THIS JOURNAL?'));
+  assert.ok(!journalSrc.includes('WATCH LIVE STREAM ↗'));
+  assert.ok(!journalSrc.includes('VERIFY A PROOF ON YOUR CPU'));
+  assert.ok(!journalSrc.includes('HOW JOURNALING TRIGGERS:'));
+  assert.ok(tooltipsSrc.includes("import(assetUrl('/lean_tips.js'))"), 'lean_tips.js must be lazily loaded from tooltips.js');
+
+  // 2. Global Lean theorem & module hover formatter resolves theorems, proofs, OS, Silicon & modules
+  const sampleRow = {
+    path: 'PhysProof.Thermo.LandauerErasure',
+    desc: 'Formalizes Landauer k_B T ln 2 bit-erasure heat bound.',
+    area: 'InformationThermodynamics',
+    theorems: 22,
+    decls: 35,
+    loc: 420,
+    depth: 16,
+    sorrys: 0,
+    axioms: 0,
+    blast: 0,
+    scopeGrade: 'whole',
+    status: 'PURE',
+  };
+  const sampleCat = {
+    rowByPath: new Map([['PhysProof.Thermo.LandauerErasure', sampleRow]]),
+    rowByShort: new Map([['Thermo.LandauerErasure', sampleRow]]),
+    rowByLeaf: new Map([['LandauerErasure', sampleRow]]),
+    tagByDecl: new Map([['PhysProof.landauer_erasure_bound', { id: 'PP-0027', label: 'Landauer Erasure Bound', decl: 'PhysProof.landauer_erasure_bound', module: 'PhysProof.Thermo.LandauerErasure', scope: { grade: 'whole', detail: 'Exact k_B T ln 2 per bit' } }]]),
+    tagsByMod: new Map([['PhysProof.Thermo.LandauerErasure', [{ id: 'PP-0027', label: 'Landauer Erasure Bound', scope: { grade: 'whole', detail: 'Exact k_B T ln 2 per bit' } }]]]),
+    proofByDecl: new Map([['leanos_boot_ok', { key: 'leanos_boot_ok', decl: 'PhysProofOS.boot_ok', module: 'PhysProofOS.BootProof', summary: 'Proves RV64GC boot ROM reaches OK without trapping.' }]]),
+    osThmByName: new Map([['stage3_superopt_boots_ok', { module: 'PhysProofOS.Stage3Sv39Ipc', name: 'stage3_superopt_boots_ok', property: '193-insn Stage-3 superopt ROM with live Sv39 and MAC61.', axioms: ['propext'], sorrys: 0 }]]),
+    socByName: new Map([['ir_vault_gate_blocks_non_mmode', { theorem: 'PhysProofSoC.RtlIr.ir_vault_gate_blocks_non_mmode', block: 'pp_vault_gate', label: 'CE Vault Gate', tier: 'lean_kernel_proved' }]]),
+  };
+
+  const thmTip = formatLeanHoverTip('PhysProof.landauer_erasure_bound', sampleCat);
+  assert.ok(thmTip && thmTip.title === 'PhysProof.landauer_erasure_bound' && thmTip.tag.includes('PP-0027') && thmTip.body.includes('k_B T ln 2'));
+  const modTip = formatLeanHoverTip('LandauerErasure.lean:42:4', sampleCat);
+  assert.ok(modTip && modTip.title === 'PhysProof.Thermo.LandauerErasure' && modTip.body.includes('Landauer') && modTip.tag.includes('PP-0027'));
+  const prfTip = formatLeanHoverTip('leanos_boot_ok', sampleCat);
+  assert.ok(prfTip && prfTip.tag.includes('NANODA_LIB') && prfTip.body.includes('RV64GC'));
+  const osTip = formatLeanHoverTip('stage3_superopt_boots_ok', sampleCat);
+  assert.ok(osTip && osTip.tag.includes('LEAN OS') && osTip.body.includes('Sv39'));
+  const socTip = formatLeanHoverTip('ir_vault_gate_blocks_non_mmode', sampleCat);
+  assert.ok(socTip && socTip.tag.includes('SILICON') && socTip.body.includes('CE Vault Gate'));
+  assert.equal(formatLeanHoverTip('unknown_xyz_token', sampleCat), null);
+
+  // 3. Lean source viewer attaches declaration docstring/signature + import hover metadata
+  assert.ok(lvSrc.includes('row.dataset.tipTitle = `${declMeta.kind} ${declMeta.name}`') && lvSrc.includes('row.dataset.leanMod = impMatch[1]'));
 });

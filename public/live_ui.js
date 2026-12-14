@@ -1104,6 +1104,7 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
     const modBtn = document.createElement('button');
     modBtn.type = 'button';
     modBtn.className = 'ev-pr-mod';
+    modBtn.dataset.leanMod = receipt.mod;
     modBtn.textContent = receipt.leaf;
     modBtn.title = impact?.physicsNote
       ? `${receipt.mod} · ${impact.physicsNote}`
@@ -1235,6 +1236,7 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
     const modBtn = document.createElement('button');
     modBtn.type = 'button';
     modBtn.className = 'ev-pr-mod';
+    modBtn.dataset.leanMod = dp.module;
     modBtn.textContent = dp.leaf || dp.module;
     modBtn.title = `Open ${dp.module} in Lean 4 source viewer`;
     modBtn.addEventListener('click', () => onOpenMod?.(dp.module));
@@ -1324,6 +1326,7 @@ function buildFaultFragment(fault, onOpenLoc) {
     const locBtn = document.createElement('button');
     locBtn.type = 'button';
     locBtn.className = 'ev-loc-btn';
+    if (fault.modPath) locBtn.dataset.leanMod = fault.modPath;
     locBtn.textContent = fault.col > 0 ? `${fault.fileLeaf}:${fault.line}:${fault.col}` : `${fault.fileLeaf}:${fault.line}`;
     locBtn.title = `Jump to ${fault.filePath || fault.modPath} line ${fault.line} in Lean 4 viewer`;
     locBtn.addEventListener('click', () => onOpenLoc?.(fault.modPath || fault.filePath, fault.line));
@@ -2023,6 +2026,7 @@ export function createLiveUi(ctx) {
       if (!ev.module || (isInline && modAlreadyShown)) return null;
       const mod = document.createElement('span');
       mod.className = 'ev-mod';
+      mod.dataset.leanMod = ev.module;
       mod.textContent = isInline ? (ev.module.split('.').pop() || ev.module) : ev.module;
       if (room === 'soc' || ev.module.startsWith('PhysProofSoC.') || ev.module.startsWith('PhysProofSystem.') || ev.module.startsWith('rtl/') || ev.module.startsWith('crates/soc-wasm')) {
         mod.title = `${ev.module} · Open PhysProof-SoC Silicon Observatory (#soc)`;
@@ -2174,6 +2178,7 @@ export function createLiveUi(ctx) {
     if (item.mod) {
       const modEl = document.createElement('span');
       modEl.className = 'ev-fold-mod';
+      modEl.dataset.leanMod = item.mod;
       const segs = item.mod.split('.');
       const leaf = segs.length > 2 ? segs.slice(-2).join('.') : item.mod.replace(/^PhysProof\./, '');
       modEl.textContent = item.multiMod ? `${leaf}…` : leaf;
@@ -2222,6 +2227,7 @@ export function createLiveUi(ctx) {
 
     const fileEl = document.createElement('span');
     fileEl.className = 'ev-burst-file';
+    if (item.modPath) fileEl.dataset.leanMod = item.modPath;
     fileEl.textContent = item.fileLeaf;
     fileEl.title = item.modPath || item.fileLeaf;
 
@@ -3728,6 +3734,7 @@ export function createLiveUi(ctx) {
       const mb = document.createElement('button');
       mb.type = 'button';
       mb.className = 'lib-mod';
+      mb.dataset.leanMod = lastMod;
       mb.textContent = lastMod.split('.').slice(-2).join('.');
       mb.title = `Latest focus: ${lastMod} (click to open Lean Viewer)`;
       mb.addEventListener('click', () => ctx.openLeanViewer?.(lastMod));

@@ -56,26 +56,26 @@ const enc = new TextEncoder();
 const dec = new TextDecoder();
 let wasmPromise = null;
 let initialized = false;
+let leanTipsMod = null;
+let leanTipsPromise = null;
+let leanCtx = null;
+
+function ensureLeanTips() {
+  if (leanTipsMod) return Promise.resolve(leanTipsMod);
+  return (leanTipsPromise ||= import(assetUrl('/lean_tips.js')).then((m) => {
+    leanTipsMod = m; if (leanCtx) m.setLeanTipContext?.(leanCtx); return m;
+  }).catch(() => null));
+}
 
 async function loadTipsWasm() {
-  if (!wasmPromise) {
-    wasmPromise = (async () => {
-      const url = assetUrl('/tips.wasm');
-      let inst;
-      if (typeof WebAssembly.compileStreaming === 'function') {
-        try {
-          inst = await WebAssembly.instantiate(await WebAssembly.compileStreaming(fetch(url)));
-        } catch (_) {
-          inst = (await WebAssembly.instantiate(await (await fetch(url)).arrayBuffer())).instance;
-        }
-      } else {
-        inst = (await WebAssembly.instantiate(await (await fetch(url)).arrayBuffer())).instance;
-      }
-      const e = inst.exports;
-      return { e, mem: new Uint8Array(e.memory.buffer), inBuf: new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap()) };
-    })();
-  }
-  return wasmPromise;
+  return (wasmPromise ||= (async () => {
+    const url = assetUrl('/tips.wasm');
+    let inst;
+    try { inst = await WebAssembly.instantiate(await WebAssembly.compileStreaming(fetch(url))); }
+    catch (_) { inst = (await WebAssembly.instantiate(await (await fetch(url)).arrayBuffer())).instance; }
+    const e = inst.exports;
+    return { e, mem: new Uint8Array(e.memory.buffer), inBuf: new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap()) };
+  })());
 }
 
 const writeKey = (inBuf, s) => (s ? enc.encodeInto(String(s), inBuf).written : 0);
@@ -132,6 +132,7 @@ function resolveElement(w, el) {
   if (el.id && (r = queryWasm(w, KIND_ID, el.id))) return r;
   if (ds.tipKey && (r = queryWasm(w, KIND_KEY, ds.tipKey))) return r;
   if (ds.tip) return { title: ds.tipTitle || '', tag: ds.tipTag || '', tone: ds.tipTone || 'neutral', body: ds.tip };
+  if ((r = leanTipsMod?.resolveLeanElement?.(el))) return r;
 
   for (const [k, pre] of DATA_ATTRS) {
     if (ds[k] && (r = queryWasm(w, KIND_ATTR, pre + ds[k]))) return r;
@@ -210,13 +211,17 @@ function resolveElement(w, el) {
   return nativeTitle ? { title: '', tag: '', tone: 'neutral', body: nativeTitle, isFallback: true } : null;
 }
 
-export async function initTooltips(initialHoverEl = null) {
+export async function initTooltips(initialHoverEl = null, ctx = null) {
+  if (ctx) {
+    leanCtx = ctx;
+    leanTipsMod?.setLeanTipContext?.(ctx);
+  }
   if (initialized || typeof document === 'undefined') return;
   initialized = true;
 
   let w;
   try {
-    w = await loadTipsWasm();
+    [w] = await Promise.all([loadTipsWasm(), ensureLeanTips()]);
   } catch (_) {
     initialized = false;
     return;
@@ -378,7 +383,9 @@ export async function initTooltips(initialHoverEl = null) {
     }, fromFocus ? 120 : warm ? WARM_DELAY_MS : SHOW_DELAY_MS);
   }
 
-  document.addEventListener('pointerover', (e) => {
+  const on = (t, ev, fn, o = { passive: true }) => t.addEventListener(ev, fn, o);
+  const hideIfAny = () => { if (activeTarget || pendingTarget) hide(); };
+  on(document, 'pointerover', (e) => {
     if (e.pointerType === 'touch' || e.target?.nodeType !== 1) return;
     lastClientX = Math.round(e.clientX);
     if (suppressedTarget && !suppressedTarget.contains(e.target)) {
@@ -386,9 +393,8 @@ export async function initTooltips(initialHoverEl = null) {
       if (!activeTarget && !pendingTarget) restoreTitles();
     }
     schedule(e.target, false);
-  }, { passive: true });
-
-  document.addEventListener('pointerout', (e) => {
+  });
+  on(document, 'pointerout', (e) => {
     if (e.pointerType === 'touch') return;
     const next = e.relatedTarget;
     if (suppressedTarget && (!next || !suppressedTarget.contains(next))) {
@@ -397,39 +403,31 @@ export async function initTooltips(initialHoverEl = null) {
     }
     const anchor = activeTarget || pendingTarget;
     if (anchor && (!next || !anchor.contains(next))) hide();
-  }, { passive: true });
-
-  document.addEventListener('pointermove', (e) => {
-    if (pendingTarget && e.pointerType !== 'touch') lastClientX = Math.round(e.clientX);
-  }, { passive: true });
-  document.addEventListener('focusin', (e) => {
-    if (e.target?.nodeType === 1 && e.target.matches?.(':focus-visible')) {
-      lastClientX = -1;
-      schedule(e.target, true);
-    }
-  }, { passive: true });
-  document.addEventListener('focusout', () => hide(), { passive: true });
-  document.addEventListener('pointerdown', (e) => {
+  });
+  on(document, 'pointermove', (e) => { if (pendingTarget && e.pointerType !== 'touch') lastClientX = Math.round(e.clientX); });
+  on(document, 'focusin', (e) => {
+    if (e.target?.nodeType === 1 && e.target.matches?.(':focus-visible')) { lastClientX = -1; schedule(e.target, true); }
+  });
+  on(document, 'focusout', () => hide());
+  on(document, 'pointerdown', (e) => {
     const t = e.target?.nodeType === 1 ? e.target : null;
     suppressedTarget = activeTarget || pendingTarget || (t ? findMatch(t)?.el : null) || t;
     if (t) stashTitles(t, suppressedTarget);
     hide(true);
-  }, { passive: true });
-  document.addEventListener('scroll', () => { if (activeTarget || pendingTarget) hide(); }, { capture: true, passive: true });
-  window.addEventListener('wheel', () => { if (activeTarget || pendingTarget) hide(); }, { passive: true });
-  window.addEventListener('keydown', (e) => {
+  });
+  on(document, 'scroll', hideIfAny, { capture: true, passive: true });
+  on(window, 'wheel', hideIfAny);
+  on(window, 'keydown', (e) => {
     if (e.key === 'Escape') { hide(); return; }
-    if (activeTarget || pendingTarget) {
-      queueMicrotask(() => {
-        const a = activeTarget || pendingTarget;
-        if (a && (!a.isConnected || a.closest('[hidden]'))) hide();
-      });
-    }
-  }, { passive: true });
-  window.addEventListener('hashchange', () => hide(), { passive: true });
-  window.addEventListener('ppl:view-change', () => hide(), { passive: true });
-  window.addEventListener('blur', () => { suppressedTarget = null; hide(); }, { passive: true });
-  window.addEventListener('resize', () => hide(), { passive: true });
+    if (activeTarget || pendingTarget) queueMicrotask(() => {
+      const a = activeTarget || pendingTarget;
+      if (a && (!a.isConnected || a.closest('[hidden]'))) hide();
+    });
+  });
+  on(window, 'hashchange', () => hide());
+  on(window, 'ppl:view-change', () => hide());
+  on(window, 'blur', () => { suppressedTarget = null; hide(); });
+  on(window, 'resize', () => hide());
 
   if (initialHoverEl && initialHoverEl.isConnected && initialHoverEl.matches?.(':hover')) {
     schedule(initialHoverEl, false);
