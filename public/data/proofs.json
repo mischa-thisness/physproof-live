@@ -712,6 +712,26 @@
       "url": "/proof-c3a_cms_drell_yan_e35.ndjson.gz",
       "gz_bytes": 75233,
       "raw_bytes": 472406
+    },
+    {
+      "key": "c4_cosmology_ldlt_e35",
+      "tier": "Wave 3 · C4 Cosmology LDL^T E3.5 (<45ms)",
+      "module": "PhysProof.Validation.RawData.CosmologyLDLCert",
+      "decl": "PhysProof.Validation.RawData.CosmologyLDLCert.c4_cosmology_ldlt_e35_certificate",
+      "summary": "Campaign C4+B4 (etier=5, RetrospectiveCanonical): Init-only exact rational LDL^T ellipsoid certificate (C=[[33/10000,-61/5000],[-61/5000,561/10000]]) over FP64 BlackJAX 1.7.1 NSS, DESI DR2 z=2.330 transpose guard, Efstathiou critical Delta M_zp*=-0.02688 mag, 4-SN prior-reversal dichotomy & wrong-sign mutant (554 decls, propext only, 14.38 MiB Wasm32).",
+      "url": "/proof-c4_cosmology_ldlt_e35.ndjson.gz",
+      "gz_bytes": 141397,
+      "raw_bytes": 892076
+    },
+    {
+      "key": "c2_lvk_kerr_area_e35",
+      "tier": "Wave 3 · C2 LVK Kerr Area E3.5 (<10ms · 0 Axioms)",
+      "module": "PhysProof.Validation.RawData.LvkKerrAreaCert",
+      "decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.c2_lvk_kerr_area_e35_certificate",
+      "summary": "Campaign C2+B3 (etier=5, RetrospectiveCanonical): 0-axiom Init-only spinning Kerr area & t0-sweep ringdown certificate on GW250114 (exact IAU 2015 8*pi*(GM_sun/c^2)^2 bracket, +15.47 ms disjoint CC0 GWOSC H1-to-ringdown gate, Zenodo 17018009 220/220+221 sweeps, O4a Malmquist P_det=0.652104 & O4b GR concordance; 193 decls, 0 axioms, 9.06 MiB Wasm32).",
+      "url": "/proof-c2_lvk_kerr_area_e35.ndjson.gz",
+      "gz_bytes": 28147,
+      "raw_bytes": 176829
     }
   ]
 }

@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.19');
+  assert.equal(initJson.result.serverInfo.version, '0.18.20');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.19');
+    assert.equal(doc.version, '0.18.20');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4868,7 +4868,7 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   assert.ok(interopSrc.includes('mainStub.getActiveModules') && interopSrc.includes('active_modules:'));
   assert.ok(htmlSrc.includes('id="live-active-proofs"'));
   assert.ok(liveSrc.includes('function renderLiveActiveProofs()') && liveSrc.includes("if (kind !== 'backfill')") && liveIntelCss.includes('.live-active-proofs{') && liveIntelCss.includes('.lap-chip.is-working{'));
-  assert.ok(/ASSET_REV = '0\.(?:18\.1\d|19\.\d+|[2-9]\d\.\d+)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:4[4-9]|[5-9]\d)'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '0\.(?:18\.[1-9]\d|19\.\d+|[2-9]\d\.\d+)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:4[4-9]|[5-9]\d)'/.test(workerSrc));
 });
 
 test('v0.18.13 Comprehensive Lab 1-7 Dual-Layer Rollover Explainers in tips.wasm & Lean Module Hover Chips', async () => {

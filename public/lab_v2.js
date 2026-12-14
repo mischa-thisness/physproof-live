@@ -328,37 +328,37 @@ export function computeBridgeMetrics(bridgeId, params = {}) {
       curvatureDecades: Number((2 * Math.log10(6.5e9 / 62.7)).toFixed(1)),
       objects,
       leanModules: [
+        'PhysProof.Validation.RawData.LvkKerrAreaCert',
+        'PhysProof.Foundations.Holography.KerrAreaSpinBridge',
         'PhysProof.Validation.CosmologyGravity.KerrPoleOnShadow',
         'PhysProof.Foundations.Holography.AreaTheoremGW250114',
         'PhysProof.Validation.CosmologyGravity.GW250114MassesTest',
       ],
+      c2LiveSummary: 'GW250114 disjoint +15.473 ms (CC0 H1->t0=0M) · rd220_221_6M dA=+138,392 km^2 · O4a P_det=0.652104 · O4b GR 76.9-79.8% (full-IMR & pickled .npy quarantined)',
+      proofKey: 'c2_lvk_kerr_area_e35',
       negativeControl: 'PLANNED negative control (W1 Lean, not yet merged): substituting a Schwarzschild M^2 area proxy or full-IMR inspiral+ringdown covariance is intended to be rejected (W0 quarantined the 240000 < 400000 proxy).',
-      provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1 etier=3 · KerrRingdownShadowBridge): nine_mass_decade_bridge_refuted refutes the 9-decade overclaim (exact 8.02 mass / 16 curvature decades); gw250114_tau_refutes_schwarzschild_band refutes Schwarzschild damping; sgra_shadow_resolves_kerr_spin_refuted proves GRMHD spread exceeds spin shift.',
+      provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1+W3 · KerrRingdownShadowBridge + KerrAreaSpinBridge + LvkKerrAreaCert): nine_mass_decade_bridge_refuted (exact 8.02 mass / 16 curvature decades); gw250114_tau_refutes_schwarzschild_band; sgra_shadow_resolves_kerr_spin_refuted; Schwarzschild proxy counterexample dA=-95.90 km^2; disjoint_gate_excludes_overlap & zero_pDet_blind_region_mutant.',
     };
   }
-  // B4: ILLUSTRATIVE float64 preview of a Delta M_zp-conditioned (w_0, w_a) ellipse (NOT rational LDL^T, NOT kernel-checked)
+  // B4: Wave 3 C4 kernel-certified exact rational LDL^T covariance & affine Delta M_zp ray (CosmologyLDLCert + ExpansionGrowthBridge)
   const deltaMzp = Math.max(-0.08, Math.min(0.08, Number.isFinite(Number(params.deltaMzp)) ? Number(params.deltaMzp) : 0.0));
-  // G6-sourced baseline: DESI DR2 + CMB + DESY5 (arXiv:2503.14738 tab:cosmo_constraints) w0 = -0.752 +/- 0.057, wa = -0.86 (+0.23/-0.20)
-  const w0Base = -0.752;
-  const waBase = -0.86;
-  const sigmaW0 = 0.057;
-  const sigmaWa = 0.215;
-  // UI placeholders (NOT G6-sourced): correlation rho and linear pull toward LambdaCDM per -0.04 mag recalibration
-  const rho = -0.8;
-  const pullPer004 = 0.6;
-  const pull = Math.max(-0.5, Math.min(1.5, (-deltaMzp / 0.04) * pullPer004));
-  const w0Center = w0Base + pull * (-1.0 - w0Base);
-  const waCenter = waBase + pull * (0.0 - waBase);
+  // Exact rational witness from PhysProof.Validation.RawData.CosmologyLDLCert (BlackJAX 1.7.1 FP64 NSS, CMB+DESI+DESY5 v1.2)
+  const w0Base = -0.75346;
+  const waBase = -0.84452;
+  const dw0Slope = 3.866;
+  const dwaSlope = -11.31725;
+  const w0Center = w0Base + dw0Slope * deltaMzp;
+  const waCenter = waBase + dwaSlope * deltaMzp;
+  const d0 = 33 / 10000;
+  const l10 = -122 / 33;
+  const d1 = 3629 / 330000;
   const dw0 = w0Center - (-1.0);
   const dwa = waCenter - 0.0;
-  const invDet = 1 / (1 - rho * rho);
-  const qForm = invDet * (
-    (dw0 * dw0) / (sigmaW0 * sigmaW0)
-    - (2 * rho * dw0 * dwa) / (sigmaW0 * sigmaWa)
-    + (dwa * dwa) / (sigmaWa * sigmaWa)
-  );
+  const y0 = dw0;
+  const y1 = dwa - l10 * y0;
+  const qForm = (y0 * y0) / d0 + (y1 * y1) / d1;
   const mahalanobisSigma = Math.sqrt(Math.max(0, qForm));
-  const lcdmExcluded2Sig = mahalanobisSigma > 2.4477; // 2-dof 95% chi2 = 5.991 -> sqrt = 2.4477
+  const lcdmExcluded2Sig = qForm > 5.991465; // exact 2-dof 95% chi^2_crit (2-sigma = 6.180074 -> critical Delta M_zp* = -0.02688 mag)
   const h0Early = 68.43;
   const h0EarlyUnc = 0.27;
   const h0Shoes = 73.04;
@@ -366,25 +366,31 @@ export function computeBridgeMetrics(bridgeId, params = {}) {
   const sigmaH0 = Math.abs(h0Shoes - h0Early) / Math.hypot(h0EarlyUnc, h0ShoesUnc);
   return {
     bridgeId: 'B4',
-    illustrative: true,
+    illustrative: false,
+    ldltCertified: true,
     deltaMzp: Number(deltaMzp.toFixed(3)),
     w0Base,
     waBase,
-    w0Center: Number(w0Center.toFixed(3)),
-    waCenter: Number(waCenter.toFixed(3)),
+    w0Center: Number(w0Center.toFixed(4)),
+    waCenter: Number(waCenter.toFixed(4)),
+    mahalanobisD2: Number(qForm.toFixed(2)),
     mahalanobisSigma: Number(mahalanobisSigma.toFixed(2)),
     lcdmExcluded2Sig,
+    criticalDeltaMzpStar: -0.02688,
     sigmaH0: Number(sigmaH0.toFixed(2)),
-    placeholderNote: 'ILLUSTRATIVE: center & marginal widths from G6 (DESI+CMB+DESY5); rho = -0.8 and the 0.6 pull per -0.04 mag are UI placeholders, not G6 values. Float64, not rational LDL^T.',
+    placeholderNote: 'C4 KERNEL-CERTIFIED LDL^T WITNESS (CosmologyLDLCert + ExpansionGrowthBridge): exact C=[[33/10000,-61/5000],[-61/5000,561/10000]] (L10=-122/33, D2=3629/330000) from FP64 BlackJAX 1.7.1 NSS; critical Delta M_zp*=-0.02688 mag; browser slider evaluates the certified affine ray in float64.',
+    priorDichotomy: 'Pantheon+ (+0.26->-4.25) & DES-Dovekie (+1.99->-2.38): PRIOR_SENSITIVE_HOLD · Union3 & DESY5 v1.2: PRIOR_ROBUST (until Efstathiou -0.036 mag collapses d^2 19.14->4.47)',
+    proofKey: 'c4_cosmology_ldlt_e35',
     h0Early: `${h0Early} +/- ${h0EarlyUnc} (P-ACT-LB2) · r_d=147.57 +/- 0.19 Mpc`,
     h0Late: `${h0Shoes} +/- ${h0ShoesUnc} (SH0ES) -> ${sigmaH0.toFixed(2)} sigma vs P-ACT-LB2 · CCHP JWST TRGB 70.39 +/- 1.94`,
-    efstathiouOffset: 'Efstathiou 2408.07175: -0.0360 +/- 0.0080 mag (conservative prose-SE); -0.04 mag low-z recalibration cuts DES5Y w0wa dchi2 7.4 -> 2.5 (vs DES5Y LambdaCDM)',
-    desiTransposeGuard: 'Planned typed (z_bin, ObservableTag) matching to catch the DESI DR2 Lya z=2.330 (DH_over_rs, DM_over_rs) row-order inversion.',
+    efstathiouOffset: 'Efstathiou 2408.07175: -0.0360 +/- 0.0080 mag (DES5Y dchi2 7.4 -> 2.5); C4 NSS -0.036 mag collapses d^2 19.14 -> 4.47 & flips Delta ln B +3.46 -> -4.11',
+    desiTransposeGuard: 'VERIFIED (CosmologyLDLCert): typed (z_bin, ObservableTag) guard caught DESI DR2 Lya z=2.330 (DH_over_rs, DM_over_rs) transpose (max diff 0.000974 vs G6 TeX).',
     leanModules: [
+      'PhysProof.Validation.RawData.CosmologyLDLCert',
       'PhysProof.Validation.CosmologyGravity.CMBTest',
     ],
     negativeControl: 'PLANNED negative control (W1/W3 Lean, not yet merged): permuting the DESI DR2 z=2.330 columns, or claiming Delta M_zp = 0 unconditionally, is intended to fail the typed-tag & rational LDL^T checks.',
-    provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1 etier=3 · ExpansionGrowthBridge): photon_number_nonconservation_breaks_etherington breaks d_L=(1+z)^2 d_A for 0<tau<1; desi_dr2_lya_dm_dh_swap_refuted catches the Lya z=2.330 swap (>50 sigma); indefinite_covariance_breaks_chi2_nonneg exhibits quadForm2 = -1/3 < 0.',
+    provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1+W3 · ExpansionGrowthBridge + CosmologyLDLCert): desi_dr2_lya_dm_dh_swap_refuted (>50 sigma); indefiniteLDLMutant (exact Schur d1=-91/82500 rejected); wrong-sign +0.036 mag mutant worsens d^2 -> 47.83 (>47); priorRobust_and_reversal_disjoint.',
   };
 }
 
@@ -663,7 +669,7 @@ function buildB4Svg(metrics) {
   ll.textContent = 'LambdaCDM (-1, 0)';
   svg.appendChild(ll);
   const illus = svgEl('text', { x: W - padR - 2, y: padT + 10, class: 'lv2-svg-note', 'text-anchor': 'end' });
-  illus.textContent = 'ILLUSTRATIVE FLOAT64 (rho=-0.8 placeholder)';
+  illus.textContent = 'C4 KERNEL-CERTIFIED LDL^T (CosmologyLDLCert · client SVG)';
   svg.appendChild(illus);
   return svg;
 }
@@ -887,7 +893,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       ['E4', 'etier=4 (E4)'],
       ['E5', 'etier=5 (E3.5)'],
       ['W2', 'WAVE 2 (CPU / L4)'],
-      ['W3', 'WAVE 3 (FP64 A100 / H100)'],
+      ['W3', 'WAVE 3 (FP64 COSMO & LVK)'],
     ];
     const fBtns = new Map();
     const cardsGrid = domEl('div', 'lv2-camp-grid');
@@ -948,6 +954,10 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
           tip(domEl('span', sp.cls, sp.label), 'lab.v2.spdx_firewall'),
           domEl('span', stPillCls, stLabel)
         );
+        if (c.fp64_hardware) {
+          const fbNote = c.gpu_fallback_reason ? ' (A100/H100 503 fallback)' : '';
+          badgeRow.appendChild(domEl('span', 'lv2-pill lv2-st-gate', `FP64: ${c.fp64_hardware}${fbNote}`));
+        }
 
         const tupleBar = buildFourTupleBar(c, tm);
 
@@ -1196,41 +1206,44 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         svgBox.appendChild(buildB3Svg(metrics));
         for (const [k, v, cls] of [
           ['MASS & CURVATURE SPAN', `${metrics.massDecades} mass decades · ${metrics.curvatureDecades} curvature decades (M^-2) · 62.7 Msun GW250114 -> 6.5e9 Msun M87*`, 'is-neon'],
+          ['C2 WAVE 3 LIVE WITNESS', metrics.c2LiveSummary, 'is-pure'],
           ['LEAVER l=m=2 QNM APPROX (FLOAT64)', `M*omega_220 = ${metrics.mOmega220} · Q_220 = ${metrics.qualityQ220}`, 'is-pure'],
-          ['SHADOW d_sh / (GM/c^2)', `${metrics.dShadowUnits} (d_crit=${metrics.dCritUnits} × alpha_1=${metrics.alpha1})`, metrics.inGrmhdBand ? 'is-pure' : 'is-crit'],
-          ['GRMHD alpha_1 IN [1.06, 1.15]', metrics.inGrmhdBand ? 'INSIDE CANONICAL BAND' : 'OUTSIDE CANONICAL GRMHD BAND', metrics.inGrmhdBand ? 'is-pure' : 'is-crit'],
+          ['SHADOW d_sh / (GM/c^2)', `${metrics.dShadowUnits} (d_crit=${metrics.dCritUnits} × alpha_1=${metrics.alpha1}) · ${metrics.inGrmhdBand ? 'IN [1.06, 1.15]' : 'OUTSIDE GRMHD BAND'}`, metrics.inGrmhdBand ? 'is-pure' : 'is-crit'],
         ]) {
           const kv = tip(domEl('div', 'lv2-kv'), 'lab.v2.b3_kerr');
           kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
           metricGrid.appendChild(kv);
         }
-        eqText = 'A_Kerr(M, chi) = 8 pi (G M / c^2)^2 (1 + sqrt(1 - chi^2))  |  d_sh = alpha_1 * d_crit(M, chi), alpha_1 in [1.06, 1.15]';
+        eqText = 'A_Kerr(M, chi) = 8 pi (G M / c^2)^2 (1 + sqrt(1 - chi^2))  |  IAU 2015 k0 in [54.79996, 54.79997] km^2/Msun^2  |  d_sh = alpha_1 * d_crit';
       } else {
         metrics = computeBridgeMetrics('B4', { deltaMzp: state.b4DeltaMzp });
         const w1 = domEl('label', 'lv2-slider-wrap');
         w1.appendChild(domEl('span', 'lv2-slider-lbl', `Photometric Zero-Point Shift Delta M_zp: ${state.b4DeltaMzp >= 0 ? '+' : ''}${state.b4DeltaMzp.toFixed(3)} mag`));
         const s1 = document.createElement('input');
-        s1.type = 'range'; s1.min = '-0.06'; s1.max = '0.06'; s1.step = '0.005'; s1.value = String(state.b4DeltaMzp);
+        s1.type = 'range'; s1.min = '-0.06'; s1.max = '0.06'; s1.step = '0.004'; s1.value = String(state.b4DeltaMzp);
         s1.addEventListener('input', () => { state.b4DeltaMzp = Number(s1.value); renderActiveBridge(); });
         w1.appendChild(s1);
-        const btnZero = domEl('button', 'lv2-chip-btn', 'RESET Delta M_zp = 0');
+        const btnZero = domEl('button', 'lv2-chip-btn', 'RESET 0.000');
         btnZero.type = 'button';
         btnZero.addEventListener('click', () => { state.b4DeltaMzp = 0.0; renderActiveBridge(); });
-        ctrlRow.append(w1, btnZero);
+        const btnEfst = domEl('button', 'lv2-chip-btn', 'EFSTATHIOU -0.036 mag');
+        btnEfst.type = 'button';
+        btnEfst.addEventListener('click', () => { state.b4DeltaMzp = -0.036; renderActiveBridge(); });
+        ctrlRow.append(w1, btnZero, btnEfst);
         left.appendChild(domEl('div', 'lv2-warn-box', metrics.placeholderNote));
         svgBox.appendChild(buildB4Svg(metrics));
         for (const [k, v, cls] of [
-          ['ILLUSTRATIVE (w_0, w_a) CENTER', `w_0 = ${metrics.w0Center} · w_a = ${metrics.waCenter} (G6 base: -0.752, -0.86)`, 'is-neon'],
-          ['ILLUSTRATIVE FLOAT64 DISTANCE TO LambdaCDM', `${metrics.mahalanobisSigma} sigma (${metrics.lcdmExcluded2Sig ? 'DISJOINT @ 95%' : 'OVERLAPS LambdaCDM @ 95%'}) · not rational LDL^T`, metrics.lcdmExcluded2Sig ? 'is-sorry' : 'is-pure'],
-          ['GATE G6 H_0 LADDER', `${metrics.h0Early} · ${metrics.h0Late}`, 'is-crit'],
-          ['EFSTATHIOU OFFSET & DESI z=2.330 GUARD', `${metrics.efstathiouOffset} · ${metrics.desiTransposeGuard}`, 'is-pure'],
+          ['C4 LDL^T (w_0, w_a) RAY CENTER', `w_0 = ${metrics.w0Center} · w_a = ${metrics.waCenter} (Delta M_zp* = ${metrics.criticalDeltaMzpStar} mag)`, 'is-neon'],
+          ['CERTIFIED LDL^T d^2 TO LambdaCDM', `d^2 = ${metrics.mahalanobisD2} (${metrics.mahalanobisSigma} sigma · ${metrics.lcdmExcluded2Sig ? 'DISJOINT @ 95%' : 'INSIDE LambdaCDM 95%'})`, metrics.lcdmExcluded2Sig ? 'is-sorry' : 'is-pure'],
+          ['4-SN PRIOR-REVERSAL DICHOTOMY', metrics.priorDichotomy, 'is-pure'],
+          ['GATE G6 H_0 LADDER & EFSTATHIOU', `${metrics.h0Early} · ${metrics.h0Late}`, 'is-crit'],
         ]) {
           const kv = tip(domEl('div', 'lv2-kv'), 'lab.v2.b4_cosmo');
           kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
           metricGrid.appendChild(kv);
         }
         eqText = bm.merged
-          ? 'W1 LEAN PROVED (ExpansionGrowthBridge): E(z)^2 > 0, physical d_L = (1+z)^2 d_A, BAO (H_0, r_d) invariance & quadForm2_ge_marginal_sq rational LDL^T bounds (above slider is client float64 preview)'
+          ? 'W1+W3 LEAN PROVED (ExpansionGrowthBridge + CosmologyLDLCert): C=[[33/10000,-61/5000],[-61/5000,561/10000]], L10=-122/33, D2=3629/330000, d^2 < 6.18 across ALL Delta M in [-0.044, -0.028] mag'
           : 'PLANNED W1/W3 RATIONAL LDL^T TARGET: E(z) > 0,  d_L(z) = (1 + z)^2 d_A(z),  (x - mu)^T (L D L^T)^{-1} (x - mu) <= chi^2_crit';
       }
 
@@ -1252,6 +1265,13 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       );
 
       const modRow = domEl('div', 'lv2-tags-row');
+      if (metrics.proofKey) {
+        const bWasm = domEl('button', 'btn btn-xs btn-verify', `VERIFY ${metrics.proofKey} (nanoda_lib)`);
+        bWasm.type = 'button';
+        bWasm.dataset.proofKey = metrics.proofKey;
+        bWasm.addEventListener('click', () => onVerifyProof?.(metrics.proofKey));
+        modRow.appendChild(bWasm);
+      }
       const primaryMods = Array.isArray(bMeta.lean_modules) ? bMeta.lean_modules : [];
       const seenMods = new Set();
       for (const m of primaryMods) {

@@ -132,11 +132,26 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   rootEl.appendChild(loading);
 
   let doc;
+  const proofsByKey = new Map();
   try {
-    let res = await fetch('/lab-quest.json', { cache: 'no-store' });
+    const [qRes0, pRes0] = await Promise.all([
+      fetch('/lab-quest.json', { cache: 'no-store' }),
+      fetch('/proofs.json').catch(() => null),
+    ]);
+    let res = qRes0;
     if (!res.ok) res = await fetch('/data/lab-quest.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     doc = await res.json();
+    let pDoc = null;
+    if (pRes0 && pRes0.ok) {
+      pDoc = await pRes0.json().catch(() => null);
+    } else {
+      const pf = await fetch('/data/proofs.json').catch(() => null);
+      if (pf && pf.ok) pDoc = await pf.json().catch(() => null);
+    }
+    if (Array.isArray(pDoc?.proofs)) {
+      for (const p of pDoc.proofs) if (p?.key) proofsByKey.set(String(p.key), p);
+    }
   } catch (err) {
     rootEl.textContent = '';
     rootEl.appendChild(domEl('div', 'lab-err-msg', `Failed to load /lab-quest.json: ${err.message || err}`));
@@ -158,12 +173,11 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     if (Array.isArray(item.proof_keys)) {
       for (const k of item.proof_keys) if (k && !keys.includes(String(k))) keys.push(String(k));
     }
-    const pMap = typeof getProofMap === 'function' ? getProofMap() : null;
-    if (keys.length === 0 && pMap && typeof pMap.has === 'function') {
+    if (keys.length === 0 && proofsByKey.size > 0) {
       const txt = `${item.detail || ''} ${item.plain_english || ''}`;
       const toks = txt.match(/\b[a-z][a-z0-9_]{4,}\b/g) || [];
       for (const tok of toks) {
-        if (pMap.has(tok) && !keys.includes(tok)) keys.push(tok);
+        if (proofsByKey.has(tok) && !keys.includes(tok)) keys.push(tok);
       }
     }
     return keys;
@@ -176,10 +190,10 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     if (item.proof_url && item.decl) {
       return { key: primaryKey, url: item.proof_url, decl: item.decl, module: item.module || '', gz_bytes: item.gz_bytes || 0 };
     }
-    const hit = primaryKey && pMap ? pMap.get(primaryKey) : null;
+    const hit = (primaryKey ? proofsByKey.get(primaryKey) : null) || (item.module && pMap ? pMap.get(item.module) : null);
     if (hit && hit.url && hit.decl) {
       return {
-        key: primaryKey,
+        key: primaryKey || hit.key || '',
         url: hit.url,
         decl: hit.decl,
         module: item.module || hit.module || '',

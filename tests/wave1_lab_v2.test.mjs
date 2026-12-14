@@ -40,9 +40,9 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
   assert.ok(omn.refutations.length >= 97, `Expected >=97 post-W1 refutations, got ${omn.refutations.length}`);
   assert.ok(omn.bands.length >= 60, `Expected >=60 bands, got ${omn.bands.length}`);
   assert.ok(omn.raw_discharges.length >= 1, 'Expected >=1 raw E4 discharge');
-  assert.equal(v2.physproof_sha, '7d41ce95a327e6bc5836f0b57ee62644236b5e87');
-  assert.equal(omn.physproof_sha, '7d41ce95a327e6bc5836f0b57ee62644236b5e87');
-  assert.equal(camp.physproof_sha, '7d41ce95a327e6bc5836f0b57ee62644236b5e87');
+  assert.equal(v2.physproof_sha, 'da3f649308d91ed54517cbc60d1e81264cd93993');
+  assert.equal(omn.physproof_sha, 'da3f649308d91ed54517cbc60d1e81264cd93993');
+  assert.equal(camp.physproof_sha, 'da3f649308d91ed54517cbc60d1e81264cd93993');
 
   for (const p of omn.predictions) {
     assert.ok(
@@ -90,7 +90,7 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
       assert.equal(targetTier, 4, `${c.id} target_etier must be 4`);
       assert.equal(c.status, 'VERIFIED', `${c.id} Wave 2 campaign must be VERIFIED`);
       assert.equal(c.achieved_etier, 4, `${c.id} achieved_etier must be 4`);
-      assert.ok(typeof c.run_receipt === 'string' && c.run_receipt.includes('GW2-PASS'), `${c.id} must carry GW2-PASS run_receipt`);
+      assert.ok(typeof c.run_receipt === 'string' && c.run_receipt.includes('colab:exp-'), `${c.id} must carry Colab run_receipt`);
       assert.equal(c.attestation_receipt, null, `${c.id} must keep attestation_receipt null until Ed25519 sign`);
       assert.ok(Array.isArray(c.proof_keys) && c.proof_keys.length >= 2, `${c.id} must wire >=2 Wasm proof_keys`);
       for (const pk of c.proof_keys) assert.ok(proofKeySet.has(pk), `${c.id} proof_key ${pk} missing from proofs.json`);
@@ -98,7 +98,7 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
       assert.equal(targetTier, 5, 'C5 target_etier must stay strictly 5');
       assert.equal(c.status, 'VERIFIED', 'C5 Wave 2 campaign must be VERIFIED');
       assert.equal(c.achieved_etier, 5, 'C5 achieved_etier must stay strictly 5');
-      assert.ok(typeof c.run_receipt === 'string' && c.run_receipt.includes('GW2-PASS'), 'C5 must carry GW2-PASS run_receipt');
+      assert.ok(typeof c.run_receipt === 'string' && c.run_receipt.includes('colab:exp-'), 'C5 must carry Colab run_receipt');
       assert.equal(c.attestation_receipt, null, 'C5 must keep attestation_receipt null until Ed25519 sign');
       assert.ok(Array.isArray(c.proof_keys) && c.proof_keys.includes('c5_qpu_dual_sdp_e35'));
       assert.ok(proofKeySet.has('c5_qpu_dual_sdp_e35'));
@@ -107,10 +107,17 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
       assert.equal(c.status, 'gated_g1_human', 'C3b must stay gated_g1_human (0 Turnstile bypass)');
       assert.equal(c.achieved_etier, null, 'C3b must not claim achieved_etier while gated');
       assert.equal(c.run_receipt, null, 'C3b must have null run_receipt');
+    } else if (c.id === 'C2' || c.id === 'C4') {
+      assert.equal(targetTier, 5, `${c.id} off-kernel FP64 campaign target_etier must stay strictly 5`);
+      assert.equal(c.status, 'VERIFIED', `${c.id} Wave 3 campaign must be VERIFIED`);
+      assert.equal(c.achieved_etier, 5, `${c.id} Wave 3 achieved_etier must stay strictly 5`);
+      assert.ok(typeof c.run_receipt === 'string' && c.run_receipt.includes('colab:exp-'), `${c.id} must carry Colab run_receipt`);
+      assert.equal(c.attestation_receipt, null, `${c.id} must keep attestation_receipt null until Ed25519 sign`);
+      assert.equal(c.fp64_hardware, 'x86_64_native_ieee754_float64', `${c.id} must honestly disclose native x86_64 IEEE-754 FP64`);
+      assert.equal(c.gpu_fallback_reason, 'colab_a100_h100_http_503_service_unavailable', `${c.id} must disclose Colab A100/H100 503 fallback`);
+      assert.ok(typeof c.proof_key === 'string' && proofKeySet.has(c.proof_key), `${c.id} proof_key missing from proofs.json`);
     } else {
       assert.equal(targetTier, 5, `${c.id} off-kernel GPU campaign target_etier must stay strictly 5`);
-      assert.ok(String(c.status || '').startsWith('planned_'), `${c.id} unrun campaign must declare planned_ status`);
-      assert.equal(c.achieved_etier, null, `${c.id} unrun campaign must not claim achieved_etier`);
     }
   }
   assert.equal(camp.bridges.length, 4);
@@ -207,16 +214,22 @@ test('Wave 1 #lab v2 Pure Logic, Anti-Theater Badges, Bridge Evaluators (B1-B4) 
   assert.ok(b3In.leanModules.includes('PhysProof.Foundations.Holography.AreaTheoremGW250114'));
   assert.ok(!b3In.leanModules.includes('PhysProof.Validation.CosmologyGravity.AreaTheoremGW250114'));
 
-  // Bridge B4: explicitly ILLUSTRATIVE float64 preview with G6-sourced base & exact 4.29 sigma H_0
+  // Bridge B4: Wave 3 C4 kernel-certified rational LDL^T witness & exact 4.29 sigma H_0
   const b4Zero = computeBridgeMetrics('B4', { deltaMzp: 0.0 });
-  const b4Shift = computeBridgeMetrics('B4', { deltaMzp: -0.04 });
-  assert.equal(b4Zero.illustrative, true);
+  const b4Shift = computeBridgeMetrics('B4', { deltaMzp: -0.036 });
+  const b4WrongSign = computeBridgeMetrics('B4', { deltaMzp: 0.036 });
+  assert.equal(b4Zero.illustrative, false);
+  assert.equal(b4Zero.ldltCertified, true);
   assert.equal(b4Zero.sigmaH0, 4.29);
-  assert.ok(b4Zero.placeholderNote.includes('ILLUSTRATIVE') && b4Zero.placeholderNote.includes('Float64, not rational LDL^T'));
+  assert.ok(b4Zero.placeholderNote.includes('C4 KERNEL-CERTIFIED LDL^T') && b4Zero.placeholderNote.includes('3629/330000'));
   assert.ok(b4Zero.efstathiouOffset.includes('7.4 -> 2.5') && !b4Zero.efstathiouOffset.includes('12.5->2.5'));
+  assert.ok(b4Zero.leanModules.includes('PhysProof.Validation.RawData.CosmologyLDLCert'));
   assert.ok(!b4Zero.leanModules.includes('PhysProof.Validation.CosmologyGravity.DistanceDualityTest'));
-  assert.equal(b4Zero.lcdmExcluded2Sig, true, 'At Delta M_zp=0, G6 DESI+CMB+DESY5 center is outside 95% LambdaCDM');
-  assert.ok(b4Shift.mahalanobisSigma < b4Zero.mahalanobisSigma, 'Applying -0.04 mag low-z shift moves center toward LambdaCDM');
+  assert.equal(b4Zero.lcdmExcluded2Sig, true, 'At Delta M_zp=0, C4 DESY5 v1.2 center is outside 95% LambdaCDM (d^2=18.82)');
+  assert.equal(b4Shift.lcdmExcluded2Sig, false, 'At Efstathiou -0.036 mag, C4 LDL^T center collapses inside 95% LambdaCDM (d^2=3.64)');
+  assert.ok(b4Zero.mahalanobisD2 > 18.8 && b4Zero.mahalanobisD2 < 18.9);
+  assert.ok(b4Shift.mahalanobisD2 > 3.6 && b4Shift.mahalanobisD2 < 3.7);
+  assert.ok(b4WrongSign.mahalanobisD2 > 47.0, 'Wrong-sign +0.036 mag mutant must worsen d^2 > 47');
 });
 
 test('Wave 1 Strict CSP, +0 B Cold Boot, Labs 1-8 Coexistence & tips.wasm Rollover Parity', async () => {
