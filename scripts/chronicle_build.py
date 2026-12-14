@@ -651,18 +651,19 @@ def build_chronicle_and_history(
     for pt in seeded:
         upsert_point(pt, prefer_new=True)
 
-    # Load existing live history (explicit --existing-history or out_dir/history.json)
-    for cand in (existing_history_path, out_dir / "history.json"):
+    # Load existing live history (explicit --existing-history, out_dir/history.json, and repo baseline)
+    # without breaking on the first file so transient R2 fetch misses never drop historical CI checkpoints.
+    repo_hist_fallback = chronicle_src_path.parent.parent / "public" / "data" / "history.json"
+    for cand in (existing_history_path, out_dir / "history.json", repo_hist_fallback):
         if cand and cand.is_file():
             try:
-                old_h = json.loads(cand.read_text(encoding="utf-8"))
+                old_h = json.loads(cand.read_text(encoding="utf-8-sig"))
                 if old_h.get("schema") == "ppl-history-v1" and isinstance(old_h.get("points"), list):
                     for pt in old_h["points"]:
                         if isinstance(pt, dict) and pt.get("physproof_sha") and isinstance(pt.get("metrics"), dict):
                             # Keep curated milestones authoritative; preserve CI-appended commits
                             if pt.get("source") != "milestone":
                                 upsert_point(pt, prefer_new=False)
-                break
             except Exception:
                 pass
 

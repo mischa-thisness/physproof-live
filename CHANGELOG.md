@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Fixed
+- **CI `sync-corpus` Fix & Auto-Heal Drift Guard (`tests/wasm_and_worker.test.mjs`, `.github/workflows/ci.yml`):**
+  - Fixed the `PHYSPROOF_DATA_DIR=_fresh` mismatch in `tests/wasm_and_worker.test.mjs` where `chronicle.json` and `history.json` were hardcoded to committed `public/data/` instead of `DATA_DIR` (which had blocked all `physproof-updated` R2 syncs since Dec 9 `78767b4a3d`), and replaced exact-equality corpus count assertions (`e3Total`, `b3Total`, `dualMods`, `b3Cnt`, `live_axioms`) with monotonic growth-safe checks.
+  - Added a 6-hour scheduled SHA drift-heal safety net (`cron: "17 */6 * * *"`), manual `workflow_dispatch` `sync_corpus` trigger, separate per-event concurrency groups, and post-publish live `/meta.json?nocache=1` SHA verification in `.github/workflows/ci.yml`.
 - **v0.18.14 Clean `PhysProof` Title/Header, Rainbow Proof Favicon & Subtle Live/Working Index Glow (`public/{index.html,favicon.svg,app.js,app.css,live_intel.css,lab_pi.css,lab_quest.css,lab_zeta.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - **Tagline-Free `PhysProof` Title & Header:** Simplified `<title>` from `PhysProof — Bare-Metal Live Index` to `PhysProof` and removed `#brand-tagline` from the top brand bar.
   - **Rainbow Proof SVG Favicon (`public/favicon.svg`):** Replaced the green/cyan icon with a crisp OLED-black prismatic **Rainbow Proof** turnstile (`⊢`) SVG featuring a 6-stop diagonal spectrum gradient, subtle rainbow rim, and luminous Q.E.D. tip node, cache-busted via `/favicon.svg?v=0.18.14`.
