@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.8');
+  assert.equal(initJson.result.serverInfo.version, '0.18.9');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.8');
+    assert.equal(doc.version, '0.18.9');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3795,9 +3795,9 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
   assert.equal(pureRes.liveOnly, 0);
   assert.equal(runV4('is:live bell').liveOnly, 1, 'is:live must set live_only bit in hud_viz_ptr()[127]');
 
-  // 2. Lazy public/ui.wasm (< 8 KB): frames 6-tier layout + 4K 3-col + auto-reclaim + palette_search + lab math
+  // 2. Lazy public/ui.wasm (< 12 KB): frames 6-tier layout + 4K 3-col + auto-reclaim + palette_search + lab math + pi/zeta explorers
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 8192, `public/ui.wasm ${uiBytes.length} B must stay < 8 KB`);
+  assert.ok(uiBytes.length < 12288, `public/ui.wasm ${uiBytes.length} B must stay < 12 KB`);
   const { instance: uiInst } = await WebAssembly.instantiate(uiBytes);
   const ue = uiInst.exports;
   // View 1 (soc): 4K 2560px with no drawer -> want3Col=1, colCollapsed=0
@@ -4000,9 +4000,9 @@ test('v0.17.5 Glowing LIVE CTA Button & log.wasm Telemetry Header Histograms + E
   }
   assert.ok(!/innerHTML\s*=/.test(telUiSrc), 'public/telemetry_ui.js must never use innerHTML');
 
-  // 3. Bare-metal Rust ui.wasm compute_histogram & compute_edge_histogram unit verification (< 8 KB ui.wasm)
+  // 3. Bare-metal Rust ui.wasm compute_histogram & compute_edge_histogram unit verification (< 12 KB ui.wasm)
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 8192, `ui.wasm ${uiBytes.length} B must stay < 8 KB`);
+  assert.ok(uiBytes.length < 12288, `ui.wasm ${uiBytes.length} B must stay < 12 KB`);
   const { instance } = await WebAssembly.instantiate(uiBytes);
   const e = instance.exports;
   assert.equal(typeof e.compute_histogram, 'function');
@@ -4580,7 +4580,7 @@ test('v0.18.2 Utility-first #journal & Global Lean Theorem/Module Hover Descript
 test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attractor, append-only lab-pi.json, lazy CSP & hash routing', async () => {
   const { runBbpHexSpigot, runBaileyCrandallExplorer, statusPillMeta, resolveTargetProofClosures } = await import('../public/lab_pi.js');
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 8192, `public/ui.wasm ${uiBytes.length} B must stay < 8192 B`);
+  assert.ok(uiBytes.length < 12288, `public/ui.wasm ${uiBytes.length} B must stay < 12288 B`);
   const { instance } = await WebAssembly.instantiate(uiBytes);
   const ue = instance.exports;
 

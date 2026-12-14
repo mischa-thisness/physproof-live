@@ -42,6 +42,7 @@ import {
 import { isScannerProbePath } from './actor_classify';
 import { processLabPiManifestPut } from './lab_pi_guard';
 import { processLabQuestManifestPut } from './lab_quest_guard';
+import { processLabZetaManifestPut } from './lab_zeta_guard';
 import {
   crc32HexWasm,
   validatePpl2Wasm,
@@ -67,10 +68,10 @@ import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.8';
-const ROOT_CACHE_PATH = '/__edge_root_v42';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v42';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v42';
+const ASSET_REV = '0.18.9';
+const ROOT_CACHE_PATH = '/__edge_root_v43';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v43';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v43';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -362,6 +363,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/lab.json',
   '/lab-pi.json',
   '/lab-quest.json',
+  '/lab-zeta.json',
   '/lab-v2.json',
   '/lab-omnibus.json',
   '/lab-campaigns.json',
@@ -2644,6 +2646,15 @@ async function handleSyncUpload(
     return jsonResponse(res.body, res.status);
   }
 
+  if (target === 'lab/zeta-manifest.json' || target === 'lab-zeta.json') {
+    const text = await request.text();
+    const res = await processLabZetaManifestPut(text, env.CORPUS_R2, crc32HexWasm);
+    if (res.status === 200) {
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-zeta.json']));
+    }
+    return jsonResponse(res.body, res.status);
+  }
+
   if (target === 'head/lab-quest.json' || target === 'lab-quest.json' || target === 'lab/quest.json') {
     const text = await request.text();
     const res = await processLabQuestManifestPut(text, env.CORPUS_R2, crc32HexWasm);
@@ -3063,6 +3074,10 @@ async function dispatchFetch(
 
   if (pathname === '/lab-pi.json') {
     return handleLabPiManifest(request, env, ctx);
+  }
+
+  if (pathname === '/lab-zeta.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-zeta.json', 'lab/zeta-manifest.json', '/data/lab-zeta.json');
   }
 
   if (pathname === '/lab-quest.json') {

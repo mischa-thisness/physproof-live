@@ -808,7 +808,7 @@ const DISCOVERY_PREFIX_BLOB: &[u8] = concat!(
 const LIVE_DATA_EXACT_BLOB: &[u8] = concat!(
     "/meta.json\0/soc.json\0/lean-os.json\0/proofs.json\0/tags.json\0",
     "/env-manifest.json\0/chronicle.json\0/history.json\0/control-cert.json\0",
-    "/lab.json\0/lab-pi.json\0/lab-quest.json\0/lab-v2.json\0/lab-omnibus.json\0/lab-campaigns.json\0",
+    "/lab.json\0/lab-pi.json\0/lab-quest.json\0/lab-zeta.json\0/lab-v2.json\0/lab-omnibus.json\0/lab-campaigns.json\0",
     "/engine.bin\0/physproof.bin\0/graph.bin\0/soc-die.bin\0"
 )
 .as_bytes();

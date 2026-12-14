@@ -529,6 +529,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-spectral', key: 'spectral', label: '4. SHADOW & SPECTRAL GAP (PP-0032)' },
     { id: 'lab-tab-pi', key: 'pi', label: '5. THE π LAB · NORMALITY & BBP' },
     { id: 'lab-tab-quest', key: 'quest', label: '6. EMPIRICAL QUEST · 4-WAVE EXPEDITION' },
+    { id: 'lab-tab-zeta', key: 'zeta', label: '7. ZETA & CHAOS · DPP & SLOCC' },
   ];
   const labTabBtns = new Map();
   const labPanels = new Map();
@@ -543,6 +544,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const questPanel = domEl('div', 'lab-quest-panel');
   questPanel.id = 'lab-quest-panel';
   questPanel.hidden = true;
+  let zetaLabController = null;
+  let zetaLabLoading = false;
+  const zetaPanel = domEl('div', 'lab-zeta-panel');
+  zetaPanel.id = 'lab-zeta-panel';
+  zetaPanel.hidden = true;
 
   async function ensurePiLabMounted() {
     if (piLabController || piLabLoading) return;
@@ -582,26 +588,50 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureZetaLabMounted() {
+    if (zetaLabController || zetaLabLoading) return;
+    zetaLabLoading = true;
+    try {
+      const { mountZetaLabPanel } = await import(`./lab_zeta.js${new URL(import.meta.url).search}`);
+      zetaLabController = await mountZetaLabPanel(zetaPanel, {
+        onVerifyProof,
+        onOpenSource,
+        onOpenInIndex,
+        onOpenLive,
+        getProofMap,
+      });
+    } catch (err) {
+      zetaPanel.textContent = `ZETA & CHAOS LAB ERR: ${err.message || err}`;
+    } finally {
+      zetaLabLoading = false;
+    }
+  }
+
   function syncToolbarForTab(key) {
     const isPi = key === 'pi';
     const isQuest = key === 'quest';
-    const hideBellCtrls = isPi || isQuest;
+    const isZeta = key === 'zeta';
+    const hideBellCtrls = isPi || isQuest || isZeta;
     tbBadge.textContent = isPi
       ? 'THE π LAB · 3-RUNG'
       : isQuest
         ? 'EMPIRICAL QUEST · 4-WAVE'
-        : 'E4 RAW-DATA LAB';
+        : isZeta
+          ? 'ZETA & CHAOS · CC0-1.0'
+          : 'E4 RAW-DATA LAB';
     tbTitle.textContent = isPi
       ? 'Equidistribution, Irrationality & the Borel Normality Barrier'
       : isQuest
         ? 'Four-Wave Split-Kernel Expedition (C1–C5 · B1–B4 · room=lab)'
-        : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
+        : isZeta
+          ? '1D Fermion Slater DPP, Procrustean SLOCC & Strogatz 7-Perspective Atlas'
+          : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
     causalPill.hidden = hideBellCtrls;
     btnSource.hidden = hideBellCtrls;
     btnIndex.hidden = hideBellCtrls;
     btnGraph.hidden = hideBellCtrls;
-    jsonLink.href = isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : '/lab.json';
-    jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : 'LAB.JSON ↗';
+    jsonLink.href = isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : isZeta ? '/lab-zeta.json' : '/lab.json';
+    jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : isZeta ? 'LAB-ZETA.JSON ↗' : 'LAB.JSON ↗';
   }
 
   function setActiveLab(key, notify = true) {
@@ -618,6 +648,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     syncToolbarForTab(target);
     if (target === 'pi') ensurePiLabMounted();
     if (target === 'quest') ensureQuestLabMounted();
+    if (target === 'zeta') ensureZetaLabMounted();
     if (notify && typeof onTabChange === 'function') onTabChange(target);
   }
   for (const t of labTabsSpec) {
@@ -1396,8 +1427,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('spectral', specPanel);
   labPanels.set('pi', piPanel);
   labPanels.set('quest', questPanel);
+  labPanels.set('zeta', zetaPanel);
 
-  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel);
+  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel);
   setActiveLab(initialTab || 'bell', false);
 
   return {
@@ -1415,6 +1447,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       if (questLabController) {
         questLabController.destroy?.();
         questLabController = null;
+      }
+      if (zetaLabController) {
+        zetaLabController.destroy?.();
+        zetaLabController = null;
       }
       if (kWorker) {
         kWorker.terminate();

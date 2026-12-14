@@ -2260,7 +2260,7 @@ async function ensureControlMounted() {
 
 function parseLabHash(h) {
   if (h === '#lab' || h === '#lab/hensen2015_e4' || h === '#lab/bell') return 'bell';
-  if (h === '#lab/pi' || h === '#lab/quest' || h === '#lab/landauer' || h === '#lab/crypto' || h === '#lab/spectral') return h.slice(5);
+  if (h === '#lab/pi' || h === '#lab/quest' || h === '#lab/zeta' || h === '#lab/landauer' || h === '#lab/crypto' || h === '#lab/spectral') return h.slice(5);
   return null;
 }
 

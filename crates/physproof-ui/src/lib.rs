@@ -706,8 +706,8 @@ fn sin_cos_turns(u: f64) -> (f64, f64) {
     let q = (f * 4.0 + 0.5) as u32;
     let r = (f - (q as f64) * 0.25) * TAU;
     let r2 = r * r;
-    let s = r * (1.0 - r2 * (1.0 / 6.0 - r2 * (1.0 / 120.0 - r2 * (1.0 / 5040.0 - r2 / 362880.0))));
-    let c = 1.0 - r2 * (0.5 - r2 * (1.0 / 24.0 - r2 * (1.0 / 720.0 - r2 / 40320.0)));
+    let s = r * (1.0 - r2 * (1.0 / 6.0 - r2 * (1.0 / 120.0 - r2 * (1.0 / 5040.0 - r2 * (1.0 / 362880.0 - r2 / 39916800.0)))));
+    let c = 1.0 - r2 * (0.5 - r2 * (1.0 / 24.0 - r2 * (1.0 / 720.0 - r2 * (1.0 / 40320.0 - r2 / 3628800.0))));
     match q & 3 {
         0 => (s, c),
         1 => (c, -s),
@@ -1000,4 +1000,206 @@ pub unsafe extern "C" fn pi_bailey_crandall_run(
         *out_meta.add(7) = chi2;
     }
     sample_cnt as u32
+}
+
+// ============================================================================
+// 6. Bare-Metal #lab/zeta Engines: 1D Ring Fermion Slater DPP & SLOCC/Prime-Box
+// ============================================================================
+
+#[inline(never)]
+fn clamp_f64(x: f64, lo: f64, hi: f64) -> f64 {
+    if x != x || x < lo { lo } else if x > hi { hi } else { x }
+}
+
+#[inline(never)]
+fn ln_f64(x: f64) -> f64 {
+    if x <= 0.0 { return 0.0; }
+    let bits = x.to_bits();
+    let mut e = ((bits >> 52) & 0x7ff) as i32 - 1023;
+    let mut m = f64::from_bits((bits & 0x000f_ffff_ffff_ffff) | 0x3ff0_0000_0000_0000);
+    if m > 1.4142135623730951 { m *= 0.5; e += 1; }
+    let t = (m - 1.0) / (m + 1.0);
+    let t2 = t * t;
+    let p = 1.0 + t2 * (1.0 / 3.0 + t2 * (0.2 + t2 * (1.0 / 7.0 + t2 * (1.0 / 9.0 + t2 / 11.0))));
+    (e as f64) * 0.6931471805599453 + 2.0 * t * p
+}
+
+#[inline(never)]
+fn exp_neg_f64(x: f64) -> f64 {
+    const LN2: f64 = 0.6931471805599453;
+    if x <= 0.0 { return 1.0; }
+    let k = (x / LN2 + 0.5) as i32;
+    let r = (k as f64) * LN2 - x;
+    let p = 1.0 + r * (1.0 + r * (0.5 + r * (1.0 / 6.0 + r * (1.0 / 24.0 + r / 120.0))));
+    p * f64::from_bits(((1023 - k) as u64) << 52)
+}
+
+#[inline(never)]
+fn h2_nats(p: f64) -> f64 {
+    if p <= 1e-15 || p >= 1.0 - 1e-15 { 0.0 } else { -(p * ln_f64(p) + (1.0 - p) * ln_f64(1.0 - p)) }
+}
+
+#[inline(never)]
+fn pos0(x: f64) -> f64 {
+    if x > 0.0 { x } else { 0.0 }
+}
+
+/// Bare-metal 1D ring N-fermion Slater 2-point DPP correlation R_2^(N)(0, r/N) vs Dyson 1 - sinc^2(pi*r).
+/// Writes `samples` tuples `[r, r2_finite_n, r2_dyson, sinc2_val]` (`f64[4]`) at `bulk_ptr()`,
+/// and `f64[6]` summary `[r2_at_0, quad_coeff_n, quad_coeff_inf, max_abs_diff, poisson_ctrl, n]` at `out_ptr()`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn zeta_fermion_dpp_sweep(
+    n_fermions: u32,
+    r_max: f64,
+    samples: u32,
+) -> u32 {
+    const PI: f64 = 3.141592653589793;
+    const PI2_OVER_3: f64 = 3.289868133696453;
+    let base = heap_base();
+    let m = if samples < 2 { 2 } else if samples > 256 { 256 } else { samples } as usize;
+    if !unsafe { ensure_bytes(base + OFF_BULK + m * 32) } { return 0; }
+    let n = (if n_fermions < 2 { 2 } else if n_fermions > 128 { 128 } else { n_fermions }) as f64;
+    let rmax = clamp_f64(r_max, 0.05, 8.0);
+    let pts = (base + OFF_BULK) as *mut f64;
+    let out = (base + OFF_OUT) as *mut f64;
+    let step = rmax / ((m - 1) as f64);
+    let mut max_diff = 0.0f64;
+    let mut i = 0usize;
+    while i < m {
+        let r = (i as f64) * step;
+        let (mut r2_n, mut r2_inf, mut sinc2) = (0.0, 0.0, 1.0);
+        if r > 1e-12 {
+            let sp = sin_cos_turns(0.5 * r).0;
+            let sn = sin_cos_turns(0.5 * r / n).0;
+            let kn = if sn.abs() < 1e-15 { 1.0 } else { sp / (n * sn) };
+            let sc = sp / (PI * r);
+            sinc2 = sc * sc;
+            r2_n = pos0(1.0 - kn * kn);
+            r2_inf = pos0(1.0 - sinc2);
+            let d = (r2_n - r2_inf).abs();
+            if d > max_diff { max_diff = d; }
+        }
+        unsafe {
+            *pts.add(i * 4) = r;
+            *pts.add(i * 4 + 1) = r2_n;
+            *pts.add(i * 4 + 2) = r2_inf;
+            *pts.add(i * 4 + 3) = sinc2;
+        }
+        i += 1;
+    }
+    unsafe {
+        *out.add(0) = 0.0;
+        *out.add(1) = PI2_OVER_3 * (1.0 - 1.0 / (n * n));
+        *out.add(2) = PI2_OVER_3;
+        *out.add(3) = max_diff;
+        *out.add(4) = 1.0;
+        *out.add(5) = n;
+    }
+    m as u32
+}
+
+/// Bare-metal Procrustean 2-qubit SLOCC filter, unit-diagonal Schur-Hadamard CPTPMap dephasing contrast,
+/// and Fin 3 x Fin 2 (2^a * 3^b <= C) multiplicative prime-box vs additive-cutoff entanglement inspector.
+/// Writes `f64[16]` summary at `out_ptr()` and `65` sweep points `[phi, s_post_nats, p_succ]` (`f64[3]`) at `bulk_ptr()`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn zeta_slocc_prime_bench(
+    theta: f64,
+    filter_phi: f64,
+    hadamard_c: f64,
+    cutoff_c: u32,
+    beta: f64,
+) -> u32 {
+    const INV_TAU: f64 = 0.15915494309189535;
+    const HALF_PI: f64 = 1.5707963267948966;
+    const QUART_PI: f64 = 0.7853981633974483;
+    const CURVE_N: usize = 65;
+
+    let base = heap_base();
+    if !unsafe { ensure_bytes(base + OFF_BULK + CURVE_N * 24) } { return 0; }
+    let th = clamp_f64(theta, 0.01, QUART_PI);
+    let ph = clamp_f64(filter_phi, 0.0, HALF_PI);
+    let c = clamp_f64(hadamard_c, -1.0, 1.0);
+    let b_param = clamp_f64(beta, 0.0, 4.0);
+
+    let (st, ct) = sin_cos_turns(th * INV_TAU);
+    let p0 = ct * ct;
+    let p1 = st * st;
+    let s_init = h2_nats(p0);
+
+    let mut q0_sel = 0.0f64;
+    let mut sp_sel = 0.0f64;
+    let mut ps_sel = 0.0f64;
+    let pts = (base + OFF_BULK) as *mut f64;
+    let mut k = 0usize;
+    while k <= CURVE_N {
+        let phi_k = if k == CURVE_N { ph } else { HALF_PI * (k as f64) * (1.0 / 64.0) };
+        let (sf, cf) = sin_cos_turns(phi_k * INV_TAU);
+        let m = if sf > cf { sf } else { cf };
+        let inv_m = if m > 1e-15 { 1.0 / m } else { 1.0 };
+        let w0 = (sf * inv_m * ct) * (sf * inv_m * ct);
+        let w1 = (cf * inv_m * st) * (cf * inv_m * st);
+        let ps = w0 + w1;
+        let q0 = if ps > 1e-30 { w0 / ps } else { 0.0 };
+        let sp = h2_nats(q0);
+        if k == CURVE_N {
+            q0_sel = q0;
+            sp_sel = sp;
+            ps_sel = ps;
+        } else {
+            let p = k * 3;
+            unsafe {
+                *pts.add(p) = phi_k;
+                *pts.add(p + 1) = sp;
+                *pts.add(p + 2) = ps;
+            }
+        }
+        k += 1;
+    }
+
+    let diff = p0 - p1;
+    let s_had_deph = h2_nats(0.5 * (1.0 + sqrt_f64(diff * diff + 4.0 * c * c * p0 * p1)));
+    let mi_had = pos0(2.0 * s_init - s_had_deph);
+
+    let w2 = exp_neg_f64(0.34657359027997264 * b_param);
+    let w3 = exp_neg_f64(0.5493061443340549 * b_param);
+    let cut = if cutoff_c < 1 { 1 } else { cutoff_c };
+    let (mut g00, mut g11, mut g01) = (0.0f64, 0.0f64, 0.0f64);
+    let (mut mask, mut active_cnt) = (0u32, 0u32);
+    let (mut pow2, mut wa, mut a) = (1u32, 1.0f64, 0usize);
+    while a < 3 {
+        let m0 = if pow2 <= cut { mask |= 1u32 << a; active_cnt += 1; wa } else { 0.0 };
+        let m1 = if pow2 * 3 <= cut { mask |= 1u32 << (a + 3); active_cnt += 1; wa * w3 } else { 0.0 };
+        g00 += m0 * m0;
+        g11 += m1 * m1;
+        g01 += m0 * m1;
+        pow2 <<= 1;
+        wa *= w2;
+        a += 1;
+    }
+    let tr = g00 + g11;
+    let inv_tr = if tr > 1e-30 { 1.0 / tr } else { 0.0 };
+    let det = pos0((g00 * g11 - g01 * g01) * inv_tr * inv_tr);
+    let eb0 = 0.5 * (1.0 + sqrt_f64(pos0(1.0 - 4.0 * det)));
+    let s_prime = h2_nats(eb0);
+
+    let out = (base + OFF_OUT) as *mut f64;
+    unsafe {
+        *out.add(0) = s_init;
+        *out.add(1) = sp_sel;
+        *out.add(2) = ps_sel;
+        *out.add(3) = q0_sel;
+        *out.add(4) = if p0 > 1e-12 && p1 > 1e-12 { 2.0 } else { 1.0 };
+        *out.add(5) = if q0_sel > 1e-12 && q0_sel < 1.0 - 1e-12 { 2.0 } else { 1.0 };
+        *out.add(6) = s_had_deph;
+        *out.add(7) = mi_had;
+        *out.add(8) = s_prime;
+        *out.add(9) = 2.0 * s_prime;
+        *out.add(10) = det;
+        *out.add(11) = if det > 1e-12 { 2.0 } else { 1.0 };
+        *out.add(12) = active_cnt as f64;
+        *out.add(13) = mask as f64;
+        *out.add(14) = eb0;
+        *out.add(15) = 1.0 - eb0;
+    }
+    CURVE_N as u32
 }
