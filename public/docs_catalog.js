@@ -47,6 +47,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: '2026-12-14', title: 'Going Deep on π: 255k Live Digits, 10M Scan & 4-Tier Decidability', repo: 'physproof', path: 'docs/research/2026-12-14_pi_deep_analysis_dossier.md' },
           { kind: 'DR', tag: 'DR-20261214-CE6C', title: '5 Colab-GPU Campaigns, 4 Measure Bridges & #lab v2 Dossier', repo: 'physproof', path: 'docs/research/DR-20261214-CE6C_colab_gpu_empirical_bridges_and_lab_v2.md' },
           { kind: 'DR', tag: 'DR-20261209-0407', title: 'AlphaProof Code Primary Due Diligence Audit', repo: 'system', path: 'docs/research/DR-20261209-0407_alphaproof_code_physproof.md' },
           { kind: 'DR', tag: 'DR-20261209-9BB2', title: 'Agentic Verified RSI: NL -> Lean 4 -> Machine Code', repo: 'system', path: 'docs/research/DR-20261209-9BB2_agentic_verified_rsi_nl_lean_kernel.md' },
@@ -63,6 +64,7 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'LAUNCH', title: 'The π Lab (#lab/pi): 3-Rung Normality & Irrationality Prompt', repo: 'physproof', path: 'docs/blueprints/2026-12-14_pi_campaign_launch_prompt.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /swarm /goal Expedition Prompt (#lab/quest)', repo: 'physproof', path: 'docs/blueprints/2026-12-14_empirical_grounding_swarm_launch_prompt.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Empirical Grounding, GPU Discovery & #lab v2 Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-14_empirical_grounding_and_lab_v2_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tier-0 Pure-CIC Zero-Axiom 5-Stage Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md' },
@@ -82,6 +84,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: '2026-12-14', title: 'Going Deep on π: 255k Live Digits, 10M Scan & 4-Tier Decidability', repo: 'physproof', path: 'docs/research/2026-12-14_pi_deep_analysis_dossier.md' },
+          { kind: 'SPEC', tag: 'LAUNCH', title: 'The π Lab (#lab/pi): 3-Rung Normality & Irrationality Prompt', repo: 'physproof', path: 'docs/blueprints/2026-12-14_pi_campaign_launch_prompt.md' },
           { kind: 'CNL', tag: 'CNL-20261214-15F6', title: 'Colab-GPU Empirical Grounding, 4 Bridges & #lab v2 Charter', repo: 'physproof', path: 'docs/council/CNL-20261214-15F6_empirical_grounding_colab_gpu_and_lab_v2.md' },
           { kind: 'DR', tag: 'DR-20261214-CE6C', title: '5 Colab-GPU Campaigns, 4 Measure Bridges & #lab v2 Dossier', repo: 'physproof', path: 'docs/research/DR-20261214-CE6C_colab_gpu_empirical_bridges_and_lab_v2.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /swarm /goal Expedition Prompt (#lab/quest)', repo: 'physproof', path: 'docs/blueprints/2026-12-14_empirical_grounding_swarm_launch_prompt.md' },
@@ -175,8 +179,15 @@ export const PANEL_DOCS = {
   },
   lab: {
     title: 'EMPIRICAL GROUNDING & EXPERIMENTAL LAB DOCS',
-    subtitle: 'Council charters, Deep Research dossiers, master plans & launch prompts governing #lab, #lab/quest, and PPLG v3 E4/E3.5.',
+    subtitle: 'Council charters, Deep Research dossiers, master plans & launch prompts governing #lab, #lab/pi, #lab/quest, and PPLG v3 E4/E3.5.',
     groups: [
+      {
+        label: 'THE π LAB (#LAB/PI) — NORMALITY & IRRATIONALITY',
+        items: [
+          { kind: 'DR', tag: '2026-12-14', title: 'Going Deep on π: 255k Live Digits, 10M Scan & 4-Tier Decidability', repo: 'physproof', path: 'docs/research/2026-12-14_pi_deep_analysis_dossier.md' },
+          { kind: 'SPEC', tag: 'LAUNCH', title: 'The π Lab (#lab/pi): 3-Rung Normality & Irrationality Prompt', repo: 'physproof', path: 'docs/blueprints/2026-12-14_pi_campaign_launch_prompt.md' },
+        ],
+      },
       {
         label: 'EMPIRICAL GROUNDING & #LAB V2 EXPEDITION',
         items: [

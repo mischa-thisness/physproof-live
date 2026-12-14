@@ -65,10 +65,10 @@ import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.3';
-const ROOT_CACHE_PATH = '/__edge_root_v40';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v40';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v40';
+const ASSET_REV = '0.18.4';
+const ROOT_CACHE_PATH = '/__edge_root_v41';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v41';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v41';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
