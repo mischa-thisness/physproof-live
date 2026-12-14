@@ -59,11 +59,11 @@
 .lap-chip-main{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;background:transparent;border:0;color:var(--ink);font:500 10px/1.35 var(--font);cursor:pointer;min-width:0;max-width:210px}
 .lap-chip-main:hover{color:#fff}
 .lap-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lap-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;background:var(--live)}
-.lap-dot.is-working{background:var(--neon-core,#fff);box-shadow:0 0 6px var(--neon,#38e8ff);animation:live-dot-throb 2s ease-in-out infinite}
-.lap-dot.is-built{background:var(--pure)}
-.lap-dot.is-failed{background:var(--ax)}
-.lap-dot.is-sorry{background:var(--sorry)}
+.lap-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;background:var(--live);box-shadow:0 0 4px rgba(56,189,248,.65),0 0 8px rgba(56,189,248,.28)}
+.lap-dot.is-working{background:#bae6fd;box-shadow:0 0 6px var(--neon,#38e8ff);animation:ldot-glow 2.4s ease-in-out infinite}
+.lap-dot.is-built{background:var(--pure);box-shadow:0 0 4px rgba(52,211,153,.5)}
+.lap-dot.is-failed{background:var(--ax);box-shadow:0 0 4px rgba(248,113,113,.55)}
+.lap-dot.is-sorry{background:var(--sorry);box-shadow:0 0 4px rgba(251,191,36,.5)}
 .lap-new{font-size:8px;font-weight:700;letter-spacing:.05em;padding:0 3px;border-radius:2px;background:rgba(192,132,252,.18);color:#e9d5ff;flex-shrink:0}
 .lap-meta{font-size:9px;color:var(--ink-3);font-variant-numeric:tabular-nums;flex-shrink:0}
 .lap-chip.is-working .lap-meta{color:#7dd3fc;font-weight:700}
@@ -72,5 +72,4 @@
 .lap-chip.is-sorry .lap-meta{color:#fde68a}
 .lap-chip-src{padding:2px 5px;background:transparent;border:0;border-left:1px solid rgba(148,163,184,.16);color:var(--ink-3);font:600 9.5px/1.35 var(--font);cursor:pointer;flex-shrink:0}
 .lap-chip-src:hover{color:var(--live);background:rgba(56,189,248,.12)}
-.c-ldot.is-working{background:var(--neon-core,#fff);box-shadow:0 0 6px var(--neon,#38e8ff);animation:live-dot-throb 2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.live-col-hdr.is-causal-echo,.live-mode-group .fbtn.is-causal-echo,.lap-dot.is-working,.c-ldot.is-working{animation:none}}
+@media (prefers-reduced-motion:reduce){.live-col-hdr.is-causal-echo,.live-mode-group .fbtn.is-causal-echo,.lap-dot.is-working{animation:none}}

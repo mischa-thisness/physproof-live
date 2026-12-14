@@ -141,7 +141,6 @@
 .pi-tier-desc{font-size:10.5px;color:var(--ink-2);line-height:1.42}
 
 /* Rollover explainer hover cues */
-.pi-lab-root div[data-tip-key],.pi-lab-root span[data-tip-key],.pi-lab-root h3[data-tip-key]{cursor:help}
 .pi-lab-root .pi-kpi[data-tip-key]:hover,.pi-lab-root .lab-kv-cell[data-tip-key]:hover,.pi-lab-root .pi-chart-box[data-tip-key]:hover,.pi-lab-root .pi-tier-card[data-tip-key]:hover{border-color:var(--live)}
 .pi-lab-root [data-tip-key]:hover>.pi-kpi-k,.pi-lab-root [data-tip-key]:hover>.lab-kv-k,.pi-lab-root [data-tip-key]:hover>.pi-chart-title{text-decoration:underline dotted var(--live);text-underline-offset:3px}
 .pi-lab-root [data-lean-mod]{cursor:pointer}

@@ -144,7 +144,6 @@
 .lq-refs-row{display:flex;flex-wrap:wrap;gap:4px}
 
 /* Rollover explainer hover cues */
-.lq-root div[data-tip-key],.lq-root span[data-tip-key]{cursor:help}
 .lq-root .lq-kpi[data-tip-key]:hover,.lq-root .lq-sku-card[data-tip-key]:hover,.lq-root .lq-stat-chip[data-tip-key]:hover,.lq-root .lq-delta-row[data-tip-key]:hover{border-color:var(--live)}
 .lq-root [data-tip-key]:hover>.lq-kpi-k,.lq-root [data-tip-key]:hover>.lq-stat-k{text-decoration:underline dotted var(--live);text-underline-offset:3px}
 .lq-root [data-lean-mod],.lq-root [data-lean-decl]{cursor:pointer}

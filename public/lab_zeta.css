@@ -167,7 +167,6 @@
 .zt-live-txt{overflow-wrap:anywhere;line-height:1.4}
 
 /* Rollover explainer hover cues */
-.zt-lab-root div[data-tip-key],.zt-lab-root span[data-tip-key],.zt-lab-root th[data-tip-key],.zt-lab-root tr[data-tip-key]{cursor:help}
 .zt-lab-root .zt-kpi[data-tip-key]:hover,.zt-lab-root .lab-kv-cell[data-tip-key]:hover,.zt-lab-root .zt-chart-box[data-tip-key]:hover,.zt-lab-root .zt-slider-box[data-tip-key]:hover{border-color:var(--live)}
 .zt-lab-root [data-tip-key]:hover>.zt-kpi-k,.zt-lab-root [data-tip-key]:hover>.lab-kv-k,.zt-lab-root [data-tip-key]:hover>.zt-chart-title{text-decoration:underline dotted var(--live);text-underline-offset:3px}
 .zt-lab-root [data-lean-mod]{cursor:pointer}

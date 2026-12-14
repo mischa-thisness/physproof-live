@@ -726,9 +726,11 @@ function bindRowSlot(slot, modId) {
   }
 
   const li = liveInfoFor(m.path);
-  const hideDot = !li;
+  const hideDot = !li, isW = li?.status === 'working';
   if (slot.hDot !== hideDot) { slot.sLdot.hidden = hideDot; slot.hDot = hideDot; }
-  slot.sLdot.classList.toggle('is-working', li?.status === 'working');
+  slot.sLdot.classList.toggle('is-working', isW);
+  slot.el.classList.toggle('is-live', !hideDot);
+  slot.el.classList.toggle('is-working', isW);
   slot.btnGraph.hidden = Boolean(m.isVirtual);
 
   const pr = proofMap.get(m.path);

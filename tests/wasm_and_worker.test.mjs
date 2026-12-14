@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.13');
+  assert.equal(initJson.result.serverInfo.version, '0.18.14');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.13');
+    assert.equal(doc.version, '0.18.14');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3909,8 +3909,8 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
   assert.ok(appSrc.includes("import(assetUrl('/lean_viewer.js'))") && !htmlSrc.includes('lean_viewer.css'), 'Lean Viewer JS & CSS must stay strictly lazy-loaded (+0 B cold boot)');
   assert.ok(viewerJs.includes('renderLatexNodes') && viewerJs.includes('analyzeLeanSource') && viewerCss.includes('.lv-drawer'));
 
-  // 2. Clean header, zero-emoji controls, zero cursor: help, & 2-part plain-English tooltips
-  assert.ok(htmlSrc.includes('id="brand-tagline"') && htmlSrc.includes('stack-pop-left'));
+  // 2. Clean header (tagline-free PhysProof title), zero-emoji controls, zero cursor: help, & 2-part plain-English tooltips
+  assert.ok(htmlSrc.includes('<title>PhysProof</title>') && !htmlSrc.includes('id="brand-tagline"') && htmlSrc.includes('stack-pop-left'));
   assert.ok(!cssSrc.includes('cursor: help'), 'Hover tooltips must never switch pointer to cursor: help');
   assert.ok(tipsJs.includes("'\\x1e'") && cssSrc.includes('.ppl-tip-int'));
   for (const f of ['kernel_ui.js', 'dossier_ui.js', 'control_ui.js', 'soc_ui.js', 'lab.js']) {
@@ -4916,9 +4916,14 @@ test('v0.18.13 Comprehensive Lab 1-7 Dual-Layer Rollover Explainers in tips.wasm
     assert.ok(r && r.body.split('\x1e')[1]?.trim().length >= 50, `Lab 5-7 tip '${k}' must include rich plain-English intuition after \\x1e`);
   }
 
-  // 4. Cold-boot guardrails remain strictly preserved (+0 B on app.js/app.css)
+  // 4. Cold-boot guardrails remain strictly preserved (+0 B on app.js/app.css) + v0.18.14 rainbow proof favicon & subtle live/working Index glow
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const favSvg = fs.readFileSync(path.join(ROOT, 'public', 'favicon.svg'), 'utf8');
   assert.ok(appJs.length <= 132_000, `public/app.js (${appJs.length} B) exceeded 132 KB guardrail`);
   assert.ok(appCss.length <= 160_000, `public/app.css (${appCss.length} B) exceeded 160 KB guardrail`);
+  assert.ok(htmlSrc.includes('<title>PhysProof</title>') && !htmlSrc.includes('Bare-Metal Live Index') && !htmlSrc.includes('brand-tagline'));
+  assert.ok(favSvg.includes('linearGradient id="rb"') && favSvg.includes('#ff3b6b') && favSvg.includes('#38bdf8') && favSvg.includes('#c084fc'));
+  assert.ok(appCss.includes('.vrow.is-working{') && appCss.includes('.c-ldot{') && appCss.includes('@keyframes ldot-glow') && appJs.includes("slot.el.classList.toggle('is-working', isW)"));
 });
