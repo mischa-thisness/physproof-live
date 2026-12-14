@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#000000" />
   <meta name="description" content="Pure single-URL bare-metal observatory for PhysProof &amp; physproof-system (OS + SoC): Rust Wasm SIMD128 index, WebGPU dependency DAG, in-browser nanoda_lib Lean 4 kernel, live Colab profiler telemetry, RISC-V rv64gc OS emulator, and verified RTL Silicon Observatory." />
   <title>PhysProof</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.18.14" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.18.15" />
   <link rel="preload" href="/app.css" as="style" />
   <link rel="preload" href="/fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="modulepreload" href="/app.js" />
@@ -441,6 +441,12 @@
           <button id="graph-more-toggle" class="btn g-more-btn" type="button" aria-expanded="false" title="More graph controls">CTRLS</button>
         </div>
         <div class="graph-ctrls" id="graph-ctrls">
+          <div id="graph-wire-group" class="flag-group g-seg g-wire-seg" role="group" aria-label="Edge wire visibility">
+            <button class="fbtn active" data-wires="smart" type="button" title="Smart optical fibers: quiet dark sky at rest, crisp hover/selection cones, verified E3/B3 bridges &amp; live causality">SMART</button>
+            <button class="fbtn" data-wires="bundled" type="button" title="Holten hierarchical edge bundling: cross-domain imports merged into translucent optical fiber trunks">BUNDLED</button>
+            <button class="fbtn" data-wires="all" type="button" title="Show full dependency wire mesh">ALL</button>
+          </div>
+          <button id="graph-live-focus" class="btn" type="button" aria-pressed="false" title="Spotlight live &amp; recent-session built/working/failed proofs by dimming untouched background modules">FOCUS</button>
           <button id="graph-delta-btn" class="btn" type="button" aria-pressed="false" title="Milestone DELTA Overlay: dim untouched modules &amp; scrub structural impact across phases">DELTA</button>
           <button id="graph-frontier" class="btn" type="button" aria-pressed="false" title="Isolate open-frontier modules (permanent gaps, direct sorrys, custom axioms, pinned !ND)">FRONTIER</button>
           <button id="graph-candidates" class="btn" type="button" aria-pressed="false" title="Show opt-in dashed B1–B2 bridge arcs and E2 empirical closure arcs">CANDIDATES</button>
@@ -472,6 +478,16 @@
       <div class="graph-stage" id="graph-stage">
         <canvas id="graph-canvas" class="graph-canvas"></canvas>
         <canvas id="graph-overlay" class="graph-overlay"></canvas>
+
+        <!-- Top-Left Precision Live Signal Scoreboard & Quick-Jump Rail (Session Accomplishment Map) -->
+        <aside id="graph-live-rail" class="graph-live-rail" hidden aria-label="Session Build and Live Proof Signal">
+          <div class="glr-hdr">
+            <span class="glr-title" id="glr-title">SESSION SIGNAL</span>
+            <span class="glr-counts" id="glr-counts"></span>
+            <button id="glr-focus-btn" class="glr-focus-btn" type="button" aria-pressed="false" title="Dim untouched modules to spotlight session accomplishments &amp; active builds">SPOTLIGHT</button>
+          </div>
+          <div class="glr-chips" id="glr-chips"></div>
+        </aside>
 
         <!-- Right-Side Docked Node Inspector (Top-Right) & Legend Key (Bottom-Right) -->
         <div id="graph-inspector" class="graph-inspector"></div>
@@ -505,7 +521,7 @@
               <span class="ghud-leg-hdr">SHAPE · ROLE &amp; TRUST <small>(click to isolate)</small></span>
               <div class="ghud-shapes" id="ghud-shapes"></div>
             </div>
-            <div class="ghud-leg-foot" id="ghud-leg-foot">Diameter = LOC mass · Core/ring = declarations · Expanding ring = live burst</div>
+            <div class="ghud-leg-foot" id="ghud-leg-foot">Diameter = LOC mass · Hover = 1-hop fibers · Emerald halo = built · Crimson = fail</div>
           </div>
         </aside>
 

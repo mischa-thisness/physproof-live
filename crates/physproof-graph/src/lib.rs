@@ -33,6 +33,7 @@ struct GraphState {
     node_count: usize,
     edge_count: usize,
     area_count: usize,
+    edges_off: usize,
     // CSR adjacency
     out_off_ptr: usize,
     out_adj_ptr: usize,
@@ -61,7 +62,11 @@ struct GraphState {
     debt_xy_ptr: usize,          // f32[V * 2]
     pillars_xy_ptr: usize,       // f32[V * 2]
     scale_xy_ptr: usize,         // f32[V * 2]
-    cur_pos_ptr: usize,          // f32[V * 2] (current interpolated positions for hit-testing)
+    cur_pos_ptr: usize,          // f32[V * 2] (current physics/morph positions for hit-testing & GPU sync)
+    vel_xy_ptr: usize,           // f32[V * 2] (anchored spring-damper velocity buffer)
+    edge_ctrl_ptr: usize,        // f32[E * 2] (Holten hierarchical bundled Bezier control points)
+    sub_cent_ptr: usize,         // f32[64 * 2] (sub-sector gateway hubs for edge bundling)
+    hover_tag_ptr: usize,        // u8[V] (0=none, 1=hovered, 2=direct upstream, 3=direct downstream)
     cone_tag_ptr: usize,         // u8[V] (0=none, 1=upstream/selected, 2=downstream)
     silicon_tag_ptr: usize,      // u8[V] (0=none, 1=direct B3 SoC, 2=upstream cone)
     delta_roles_ptr: usize,      // u8[V] (0=none, 1=dual, 2=added, 3=b3, 4=e3, 5=fix, 6=gate)
@@ -96,6 +101,7 @@ static mut G: GraphState = GraphState {
     node_count: 0,
     edge_count: 0,
     area_count: 0,
+    edges_off: 0,
     out_off_ptr: 0,
     out_adj_ptr: 0,
     in_off_ptr: 0,
@@ -123,6 +129,10 @@ static mut G: GraphState = GraphState {
     pillars_xy_ptr: 0,
     scale_xy_ptr: 0,
     cur_pos_ptr: 0,
+    vel_xy_ptr: 0,
+    edge_ctrl_ptr: 0,
+    sub_cent_ptr: 0,
+    hover_tag_ptr: 0,
     cone_tag_ptr: 0,
     silicon_tag_ptr: 0,
     delta_roles_ptr: 0,
@@ -340,6 +350,7 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         G.node_count = v;
         G.edge_count = e;
         G.area_count = a;
+        G.edges_off = edges_off;
 
         G.out_off_ptr = bump((v + 1) * 4, 4);
         G.out_adj_ptr = bump(e.max(1) * 4, 4);
@@ -370,6 +381,10 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         G.pillars_xy_ptr = bump(v * 8, 16);
         G.scale_xy_ptr = bump(v * 8, 16);
         G.cur_pos_ptr = bump(v * 8, 16);
+        G.vel_xy_ptr = bump(v * 8, 16);
+        G.edge_ctrl_ptr = bump(e.max(1) * 8, 16);
+        G.sub_cent_ptr = bump(64 * 8, 16);
+        G.hover_tag_ptr = bump(v, 4);
         G.cone_tag_ptr = bump(v, 4);
         G.silicon_tag_ptr = bump(v, 4);
         G.delta_roles_ptr = bump(v, 4);
@@ -412,6 +427,8 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         let cur_pos = G.cur_pos_ptr as *mut f32;
 
         core::ptr::write_bytes(G.sub_bounds_ptr as *mut u8, 0, 64 * 8);
+        core::ptr::write_bytes(G.vel_xy_ptr as *mut u8, 0, v * 8);
+        core::ptr::write_bytes(G.hover_tag_ptr as *mut u8, 0, v);
 
         let mut i = 0usize;
         while i < v {
@@ -1367,6 +1384,7 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
         *sum.add(5) = G.tainted_total;
         *sum.add(6) = root_cnt as u32;
         *sum.add(7) = G.max_loc;
+        compute_edge_bundles(G.active_layout);
         v as u32
     }
 }
@@ -1860,6 +1878,326 @@ pub unsafe extern "C" fn compute_delta_constellation(
     }
 }
 
+/// SIMD128 anchored spring-damper physics step (4 floats/op).
+/// Pulls `cur_pos` smoothly toward the active layout anchor (`home`) with critically/tightly damped
+/// Hookean elasticity, preserving spatial memory while enabling live build shockwaves, failure shudders,
+/// and organic layout morph transitions. Snaps to exact home & zeroes velocity once settled; returns `1`
+/// while moving and `0` when completely still.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn step_physics(layout_mode: u32, dt: f32) -> u32 {
+    unsafe {
+        let total = G.node_count * 2;
+        if total == 0 {
+            return 0;
+        }
+        G.active_layout = layout_mode;
+        let cur = G.cur_pos_ptr as *mut f32;
+        let vel = G.vel_xy_ptr as *mut f32;
+        let target = match layout_mode {
+            1 => G.layers_xy_ptr as *const f32,
+            2 => G.debt_xy_ptr as *const f32,
+            3 => G.pillars_xy_ptr as *const f32,
+            4 => G.scale_xy_ptr as *const f32,
+            _ => G.radial_xy_ptr as *const f32,
+        };
+        if cur.is_null() || vel.is_null() || target.is_null() {
+            return 0;
+        }
+        let h = dt.clamp(0.001, 0.033);
+        // Tight precision-optical spring (omega_n ~ 7.2 rad/s, damping ratio ~ 0.86)
+        let vk = f32x4_splat(52.0);
+        let vd = f32x4_splat(12.4);
+        let vh = f32x4_splat(h);
+        let veps = f32x4_splat(1.5e-4);
+        let vzero = f32x4_splat(0.0);
+        let mut moving_vec = i32x4_splat(0);
+        let mut i = 0usize;
+        while i + 4 <= total {
+            let c = v128_load(cur.add(i) as *const v128);
+            let v = v128_load(vel.add(i) as *const v128);
+            let t = v128_load(target.add(i) as *const v128);
+            let diff = f32x4_sub(t, c);
+            let acc = f32x4_sub(f32x4_mul(diff, vk), f32x4_mul(v, vd));
+            let nv = f32x4_add(v, f32x4_mul(acc, vh));
+            let nc = f32x4_add(c, f32x4_mul(nv, vh));
+            let active = v128_or(
+                f32x4_gt(f32x4_abs(f32x4_sub(t, nc)), veps),
+                f32x4_gt(f32x4_abs(nv), veps),
+            );
+            moving_vec = v128_or(moving_vec, active);
+            v128_store(cur.add(i) as *mut v128, v128_bitselect(nc, t, active));
+            v128_store(vel.add(i) as *mut v128, v128_bitselect(nv, vzero, active));
+            i += 4;
+        }
+        let mut moving = v128_any_true(moving_vec);
+        while i < total {
+            let c = *cur.add(i);
+            let v = *vel.add(i);
+            let t = *target.add(i);
+            let acc = (t - c) * 52.0 - v * 12.4;
+            let nv = v + acc * h;
+            let nc = c + nv * h;
+            if (t - nc).abs() > 1.5e-4 || nv.abs() > 1.5e-4 {
+                *cur.add(i) = nc;
+                *vel.add(i) = nv;
+                moving = true;
+            } else {
+                *cur.add(i) = t;
+                *vel.add(i) = 0.0;
+            }
+            i += 1;
+        }
+        if moving { 1 } else { 0 }
+    }
+}
+
+/// Inject a tight radial outward spring impulse around `center_id` (used on BUILT / kernel-verified events).
+/// Nearby nodes recoil gently and return smoothly on their anchored springs without losing domain order.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn impulse_shockwave(center_id: i32, radius: f32, strength: f32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        if v == 0 || center_id < 0 || (center_id as usize) >= v || radius <= 1e-4 || strength <= 0.0 {
+            return 0;
+        }
+        let pos = G.cur_pos_ptr as *const f32;
+        let vel = G.vel_xy_ptr as *mut f32;
+        let cid = center_id as usize;
+        let cx = *pos.add(cid * 2);
+        let cy = *pos.add(cid * 2 + 1);
+        let r2 = radius * radius;
+        let inv_r = 1.0 / radius;
+        let cap = strength.clamp(0.0, 0.95);
+        let mut hits = 0u32;
+        let mut i = 0usize;
+        while i < v {
+            if i != cid {
+                let dx = *pos.add(i * 2) - cx;
+                let dy = *pos.add(i * 2 + 1) - cy;
+                let d2 = dx * dx + dy * dy;
+                if d2 > 1e-7 && d2 < r2 {
+                    let dist = fast_sqrt(d2);
+                    let u = 1.0 - dist * inv_r;
+                    // Smooth cubic optical falloff
+                    let fall = u * u * (3.0 - 2.0 * u);
+                    let mag = (cap * fall) / dist;
+                    *vel.add(i * 2) = (*vel.add(i * 2) + dx * mag).clamp(-0.9, 0.9);
+                    *vel.add(i * 2 + 1) = (*vel.add(i * 2 + 1) + dy * mag).clamp(-0.9, 0.9);
+                    hits += 1;
+                }
+            }
+            i += 1;
+        }
+        hits
+    }
+}
+
+/// Inject a crisp damped seismic shudder directly onto a failing node and a faint tick onto its 1-hop dependents.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn impulse_shudder(node_id: i32, strength: f32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        if v == 0 || node_id < 0 || (node_id as usize) >= v || strength <= 0.0 {
+            return 0;
+        }
+        let vel = G.vel_xy_ptr as *mut f32;
+        let u = node_id as usize;
+        let s = strength.clamp(0.0, 1.1);
+        *vel.add(u * 2) = (*vel.add(u * 2) + s).clamp(-1.1, 1.1);
+        *vel.add(u * 2 + 1) = (*vel.add(u * 2 + 1) + s * 0.22).clamp(-1.1, 1.1);
+        let in_off = G.in_off_ptr as *const u32;
+        let in_adj = G.in_adj_ptr as *const u32;
+        let mut k = *in_off.add(u) as usize;
+        let end = *in_off.add(u + 1) as usize;
+        let mut hits = 1u32;
+        while k < end {
+            let dep = *in_adj.add(k) as usize;
+            if dep < v {
+                *vel.add(dep * 2) = (*vel.add(dep * 2) - s * 0.16).clamp(-0.9, 0.9);
+                hits += 1;
+            }
+            k += 1;
+        }
+        hits
+    }
+}
+
+/// Compute O(deg) direct 1-hop hover spotlight tags (`0=none, 1=hovered, 2=direct upstream, 3=direct downstream`)
+/// into `hover_tag_ptr()`. Returns packed `(up_deg << 16) | dn_deg`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_hover_hood(center_id: i32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        let tags = G.hover_tag_ptr as *mut u8;
+        if v == 0 || tags.is_null() {
+            return 0;
+        }
+        core::ptr::write_bytes(tags, 0, v);
+        if center_id < 0 || (center_id as usize) >= v {
+            return 0;
+        }
+        let c = center_id as usize;
+        *tags.add(c) = 1;
+        let out_off = G.out_off_ptr as *const u32;
+        let out_adj = G.out_adj_ptr as *const u32;
+        let mut up = 0u32;
+        let mut k = *out_off.add(c) as usize;
+        let end = *out_off.add(c + 1) as usize;
+        while k < end {
+            let dep = *out_adj.add(k) as usize;
+            if dep < v && *tags.add(dep) == 0 {
+                *tags.add(dep) = 2;
+                up += 1;
+            }
+            k += 1;
+        }
+        let in_off = G.in_off_ptr as *const u32;
+        let in_adj = G.in_adj_ptr as *const u32;
+        let mut dn = 0u32;
+        k = *in_off.add(c) as usize;
+        let i_end = *in_off.add(c + 1) as usize;
+        while k < i_end {
+            let src = *in_adj.add(k) as usize;
+            if src < v && *tags.add(src) == 0 {
+                *tags.add(src) = 3;
+                dn += 1;
+            }
+            k += 1;
+        }
+        ((up & 0xffff) << 16) | (dn & 0xffff)
+    }
+}
+
+/// Compute Holten-style hierarchical bundled quadratic Bezier control points `edge_ctrl[E * 2]`
+/// directly in linear memory for zero-copy upload to WebGPU / Canvas2D.
+/// Cross-domain edges merge into sleek translucent fiber trunks through sub-sector gateways.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn compute_edge_bundles(layout_mode: u32) -> u32 {
+    unsafe {
+        let v = G.node_count;
+        let e = G.edge_count;
+        if v == 0 || e == 0 || G.edge_ctrl_ptr == 0 || G.pplg_ptr == 0 {
+            return 0;
+        }
+        let pos = match layout_mode {
+            1 => G.layers_xy_ptr as *const f32,
+            2 => G.debt_xy_ptr as *const f32,
+            3 => G.pillars_xy_ptr as *const f32,
+            4 => G.scale_xy_ptr as *const f32,
+            _ => G.radial_xy_ptr as *const f32,
+        };
+        let ctrl = G.edge_ctrl_ptr as *mut f32;
+        let base = G.pplg_ptr;
+        let e_off = G.edges_off;
+        let sub_sec = G.sub_sector_ptr as *const u16;
+        let area_ids = G.area_ids_ptr as *const u16;
+        let hubs = G.sub_cent_ptr as *mut f32;
+
+        // Precompute normalized optical gateway hubs per sub-sector (RADIAL mode)
+        if layout_mode == 0 {
+            let mut sum_x = [0.0f32; 64];
+            let mut sum_y = [0.0f32; 64];
+            let mut cnt = [0u32; 64];
+            let mut i = 0usize;
+            while i < v {
+                let raw_s = *sub_sec.add(i) as usize;
+                let s = if raw_s < 64 { raw_s } else { (*area_ids.add(i) as usize) & 63 };
+                sum_x[s] += *pos.add(i * 2);
+                sum_y[s] += *pos.add(i * 2 + 1);
+                cnt[s] += 1;
+                i += 1;
+            }
+            let mut s = 0usize;
+            while s < 64 {
+                if cnt[s] > 0 {
+                    let cx = sum_x[s] / (cnt[s] as f32);
+                    let cy = sum_y[s] / (cnt[s] as f32);
+                    let len = fast_sqrt(cx * cx + cy * cy).max(1e-4);
+                    // Optical gateway hub sits cleanly on inner trunk ring r = 0.44
+                    *hubs.add(s * 2) = (cx / len) * 0.44;
+                    *hubs.add(s * 2 + 1) = (cy / len) * 0.44;
+                } else {
+                    *hubs.add(s * 2) = 0.0;
+                    *hubs.add(s * 2 + 1) = 0.0;
+                }
+                s += 1;
+            }
+        }
+
+        let mut ei = 0usize;
+        while ei < e {
+            let src = rd_u32(base, e_off + ei * 8) as usize;
+            let dst = rd_u32(base, e_off + ei * 8 + 4) as usize;
+            if src >= v || dst >= v {
+                *ctrl.add(ei * 2) = 0.0;
+                *ctrl.add(ei * 2 + 1) = 0.0;
+                ei += 1;
+                continue;
+            }
+            let x0 = *pos.add(dst * 2);
+            let y0 = *pos.add(dst * 2 + 1);
+            let x1 = *pos.add(src * 2);
+            let y1 = *pos.add(src * 2 + 1);
+            let mx = (x0 + x1) * 0.5;
+            let my = (y0 + y1) * 0.5;
+
+            let (cx, cy) = match layout_mode {
+                1 => {
+                    // LAYERS: horizontal-corridor bundling separates intra-lane vs cross-lane cleanly
+                    let dy = (y1 - y0).abs();
+                    if dy < 0.14 {
+                        (x0 * 0.38 + x1 * 0.62, my)
+                    } else {
+                        (x0 * 0.26 + x1 * 0.74, y0 * 0.84 + y1 * 0.16)
+                    }
+                }
+                2 | 3 => {
+                    // DEBT / PILLARS: smooth orbital bundling proportional to chord span
+                    let dx = x1 - x0;
+                    let dy = y1 - y0;
+                    let chord = fast_sqrt(dx * dx + dy * dy);
+                    let pull = (0.78 - chord * 0.16).clamp(0.46, 0.82);
+                    (mx * pull, my * pull)
+                }
+                4 => {
+                    // SCALE: restrained arch that keeps depth/LOC axes legible
+                    let dx = (x1 - x0).abs();
+                    (mx, my + 0.025 + dx * 0.045)
+                }
+                _ => {
+                    // RADIAL: Holten hierarchical edge bundling through sub-sector optical gateways
+                    let rs = *sub_sec.add(src) as usize;
+                    let rd = *sub_sec.add(dst) as usize;
+                    let ss = if rs < 64 { rs } else { (*area_ids.add(src) as usize) & 63 };
+                    let sd = if rd < 64 { rd } else { (*area_ids.add(dst) as usize) & 63 };
+                    let hsx = *hubs.add(ss * 2);
+                    let hsy = *hubs.add(ss * 2 + 1);
+                    if ss == sd {
+                        // Intra-subsector: tight local arc staying cleanly inside wedge
+                        (mx * 0.86 + hsx * 0.14, my * 0.86 + hsy * 0.14)
+                    } else {
+                        let hdx = *hubs.add(sd * 2);
+                        let hdy = *hubs.add(sd * 2 + 1);
+                        let gx = (hsx + hdx) * 0.5;
+                        let gy = (hsy + hdy) * 0.5;
+                        if *area_ids.add(src) == *area_ids.add(dst) {
+                            // Same parent domain: sleek intra-domain optical bridge
+                            (mx * 0.34 + gx * 0.66, my * 0.34 + gy * 0.66)
+                        } else {
+                            // Cross-domain: high-coherence Holten trunk through shared central optical spine
+                            (mx * 0.16 + gx * 0.58, my * 0.16 + gy * 0.58)
+                        }
+                    }
+                }
+            };
+            *ctrl.add(ei * 2) = cx;
+            *ctrl.add(ei * 2 + 1) = cy;
+            ei += 1;
+        }
+        e as u32
+    }
+}
+
 /// Set active target layout mode (`0=RADIAL, 1=LAYERS, 2=DEBT, 3=PILLARS, 4=SCALE`, `>=5=cur_pos`) for `compute_aabb`.
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn set_layout_mode(mode: u32) {
@@ -1999,6 +2337,9 @@ pub unsafe extern "C" fn compute_aabb(mask_ptr: u32, mask_len: u32, out_ptr: u32
 #[unsafe(no_mangle)] pub unsafe extern "C" fn pillars_xy_ptr() -> u32 { unsafe { G.pillars_xy_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn scale_xy_ptr() -> u32 { unsafe { G.scale_xy_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn cur_pos_ptr() -> u32 { unsafe { G.cur_pos_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn vel_xy_ptr() -> u32 { unsafe { G.vel_xy_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn edge_ctrl_ptr() -> u32 { unsafe { G.edge_ctrl_ptr as u32 } }
+#[unsafe(no_mangle)] pub unsafe extern "C" fn hover_tag_ptr() -> u32 { unsafe { G.hover_tag_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn cone_tag_ptr() -> u32 { unsafe { G.cone_tag_ptr as u32 } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn pplg_version() -> u32 { unsafe { G.pplg_version } }
 #[unsafe(no_mangle)] pub unsafe extern "C" fn node_ext_ptr() -> u32 { unsafe { G.node_ext_ptr as u32 } }

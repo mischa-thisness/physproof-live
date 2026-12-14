@@ -3866,7 +3866,7 @@ export function createLiveUi(ctx) {
               });
             }
           }
-          if (updates.length) ctx.mergeLiveActiveModules?.(updates);
+          if (updates.length) ctx.mergeLiveActiveModules?.(updates, { live: kind === 'batch' });
           if (kind !== 'backfill') touchedIndex = true;
         }
         if (needsSort && kind === 'backfill') {

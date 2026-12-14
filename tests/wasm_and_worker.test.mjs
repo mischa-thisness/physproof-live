@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.14');
+  assert.equal(initJson.result.serverInfo.version, '0.18.15');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.14');
+    assert.equal(doc.version, '0.18.15');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4927,4 +4927,97 @@ test('v0.18.13 Comprehensive Lab 1-7 Dual-Layer Rollover Explainers in tips.wasm
   assert.ok(htmlSrc.includes('<title>PhysProof</title>') && !htmlSrc.includes('Bare-Metal Live Index') && !htmlSrc.includes('brand-tagline'));
   assert.ok(favSvg.includes('linearGradient id="rb"') && favSvg.includes('#ff3b6b') && favSvg.includes('#38bdf8') && favSvg.includes('#c084fc'));
   assert.ok(appCss.includes('.vrow.is-working{') && appCss.includes('.c-ldot{') && appCss.includes('@keyframes ldot-glow') && appJs.includes("slot.el.classList.toggle('is-working', isW)"));
+});
+
+test('v0.18.15 Precision Optical #graph v3: graph.wasm SIMD128 spring physics, Holten edge bundles, O(deg) hover hood, OLED bloom & live signal rail', async () => {
+  const gWasm = fs.readFileSync(path.join(ROOT, 'public', 'graph.wasm'));
+  assert.ok(gWasm.length < 32768, `Expected <32 KB graph.wasm, got ${gWasm.length}`);
+  const gBin = fs.readFileSync(path.join(DATA_DIR, 'graph.bin'));
+  const gDv = new DataView(gBin.buffer, gBin.byteOffset, gBin.byteLength);
+  const gNodes = gDv.getUint32(8, true);
+  const gEdges = gDv.getUint32(12, true);
+
+  const { instance } = await WebAssembly.instantiate(gWasm);
+  const e = instance.exports;
+  const pPtr = e.alloc_pplg(gBin.length);
+  new Uint8Array(e.memory.buffer, pPtr, gBin.length).set(gBin);
+  assert.equal(e.load_pplg(gBin.length), gNodes);
+  assert.equal(e.analyze_and_layout(9), gNodes);
+
+  // 1. Holten hierarchical edge bundling computes finite Bezier control points across all 5 layouts
+  for (let mode = 0; mode <= 4; mode++) {
+    assert.equal(e.compute_edge_bundles(mode), gEdges, `compute_edge_bundles(${mode}) must return edge count`);
+    const ctrl = new Float32Array(e.memory.buffer, e.edge_ctrl_ptr(), gEdges * 2);
+    let nonZero = 0;
+    for (let k = 0; k < Math.min(200, gEdges); k++) {
+      assert.ok(Number.isFinite(ctrl[k * 2]) && Number.isFinite(ctrl[k * 2 + 1]), `Bundled control point ${k} in mode ${mode} must be finite`);
+      if (Math.abs(ctrl[k * 2]) > 1e-4 || Math.abs(ctrl[k * 2 + 1]) > 1e-4) nonZero++;
+    }
+    assert.ok(nonZero > 20, `Expected non-trivial bundled Bezier control points in layout ${mode}`);
+  }
+
+  // 2. Anchored spring-damper physics: shockwave + failure shudder displace velocities and converge cleanly back to exact home
+  e.compute_edge_bundles(0);
+  const cur = new Float32Array(e.memory.buffer, e.cur_pos_ptr(), gNodes * 2);
+  const vel = new Float32Array(e.memory.buffer, e.vel_xy_ptr(), gNodes * 2);
+  const home = new Float32Array(e.memory.buffer, e.radial_xy_ptr(), gNodes * 2);
+  const homeX0 = home[0], homeY0 = home[1];
+
+  const waveHits = e.impulse_shockwave(0, 0.35, 0.45);
+  assert.ok(waveHits > 0, 'impulse_shockwave must displace nearby neighbor velocities');
+  const shudderHits = e.impulse_shudder(0, 0.56);
+  assert.ok(shudderHits >= 1 && Math.abs(vel[0]) > 0.2, 'impulse_shudder must kick failing node velocity');
+
+  let moving = 1;
+  let steps = 0;
+  while (moving && steps < 400) {
+    moving = e.step_physics(0, 0.016);
+    steps++;
+  }
+  assert.equal(moving, 0, 'SIMD128 step_physics must converge cleanly to 0 (0Hz idle)');
+  assert.ok(Math.abs(cur[0] - homeX0) < 1e-4 && Math.abs(cur[1] - homeY0) < 1e-4, 'Anchored spring must snap back to exact home anchor');
+  assert.equal(vel[0], 0, 'Settled velocity must snap to exact 0');
+
+  // Also verify cross-layout spring morph (RADIAL -> LAYERS) converges cleanly
+  moving = 1;
+  steps = 0;
+  while (moving && steps < 400) {
+    moving = e.step_physics(1, 0.016);
+    steps++;
+  }
+  assert.equal(moving, 0, 'Cross-layout step_physics(LAYERS) must converge to 0');
+
+  // 3. O(deg) hover neighborhood spotlight tags hovered (1), direct upstream (2), direct downstream (3)
+  let probeId = 0;
+  let hoodPacked = 0;
+  for (let i = 0; i < Math.min(200, gNodes); i++) {
+    hoodPacked = e.compute_hover_hood(i);
+    if (hoodPacked > 0) { probeId = i; break; }
+  }
+  assert.ok(hoodPacked > 0, 'Expected at least one connected module for compute_hover_hood');
+  const hood = new Uint8Array(e.memory.buffer, e.hover_tag_ptr(), gNodes);
+  assert.equal(hood[probeId], 1, 'Hovered node must be tagged 1');
+  let upCnt = 0, dnCnt = 0;
+  for (let i = 0; i < gNodes; i++) {
+    if (hood[i] === 2) upCnt++;
+    else if (hood[i] === 3) dnCnt++;
+  }
+  assert.equal(upCnt, (hoodPacked >>> 16) & 0xffff, 'Upstream hover tag count must match packed return');
+  assert.equal(dnCnt, hoodPacked & 0xffff, 'Downstream hover tag count must match packed return');
+  assert.equal(e.compute_hover_hood(-1), 0, 'compute_hover_hood(-1) must clear all hover tags');
+  assert.equal(hood[probeId], 0);
+
+  // 4. Precision Optical UI, strictly lazy graph.css (+0 B cold boot), bloom shaders & live active_modules wiring
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const graphCss = fs.readFileSync(path.join(ROOT, 'public', 'graph.css'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  assert.ok(htmlSrc.includes('id="graph-wire-group"') && htmlSrc.includes('data-wires="smart"') && htmlSrc.includes('data-wires="bundled"'));
+  assert.ok(htmlSrc.includes('id="graph-live-focus"') && htmlSrc.includes('id="graph-live-rail"') && htmlSrc.includes('id="glr-chips"'));
+  assert.ok(graphSrc.includes('WIRE_SMART') && graphSrc.includes('GLOW_NODE_WGSL') && graphSrc.includes('BLOOM_BLUR_WGSL') && graphSrc.includes('BLOOM_COMP_WGSL'));
+  assert.ok(graphSrc.includes('FIBER_PARTICLES') && graphSrc.includes('SPARK_PARTICLES') && graphSrc.includes('spawnSparkBurst') && graphSrc.includes('ingestActiveModules'));
+  assert.ok(graphSrc.includes('ensureGraphCss') && graphCss.includes('.graph-live-rail') && graphCss.includes('.glr-chip.st-built') && graphCss.includes('.glr-chip.st-failed'));
+  assert.ok(!appCss.includes('.graph-live-rail'), 'graph.css styles must stay strictly lazy (+0 B on app.css)');
+  assert.ok(appJs.includes('ingestActiveModules') && appJs.length <= 132_000 && appCss.length <= 160_000);
 });

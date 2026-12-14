@@ -6,6 +6,15 @@
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
+function ensureGraphCss() {
+  if (typeof document === 'undefined' || document.getElementById('graph-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'graph-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl('/graph.css');
+  document.head.appendChild(link);
+}
+
 const FLAG_PURE = 1;
 const FLAG_SORRY = 2;
 const FLAG_AXIOM = 4;
@@ -97,13 +106,26 @@ const SUBSECTOR_SHORT = {
   'Targets.Grid': 'GRID',
 };
 
-const EDGE_SEGS = 4; // Quadratic Bezier segments per edge (8 vertices/edge)
-const PARTICLE_COUNT = 768;
+const WIRE_SMART = 0;
+const WIRE_BUNDLED = 1;
+const WIRE_ALL = 2;
+
+const LIVE_NONE = 0;
+const LIVE_ACTIVE = 1;
+const LIVE_WORKING = 2;
+const LIVE_BUILT = 3;
+const LIVE_FAILED = 4;
+const LIVE_SORRY = 5;
+
+const EDGE_SEGS = 6; // Smooth bundled quadratic Bezier segments per edge (12 vertices/edge)
+const FIBER_PARTICLES = 1024;
+const SPARK_PARTICLES = 1024;
+const PARTICLE_COUNT = FIBER_PARTICLES + SPARK_PARTICLES;
 
 function makeComputeWgsl(useSubgroups) {
   const enableLine = useSubgroups ? 'enable subgroups;\n' : '';
   const sgLine = useSubgroups
-    ? 'let safe_i = min(i, params.count - 1u); let active_lane = select(0u, 1u, (state[safe_i].y > 0.05) & in_bounds); let sg_hits = subgroupAdd(active_lane);'
+    ? 'let safe_i = min(i, params.count - 1u); let active_lane = select(0u, 1u, ((state[safe_i].y > 0.05) || (live[safe_i].y > 0.05)) & in_bounds); let sg_hits = subgroupAdd(active_lane);'
     : 'let sg_hits = 0u;';
   return `${enableLine}
 struct Node {
@@ -122,6 +144,7 @@ struct Params {
 @group(0) @binding(1) var<storage, read> home: array<vec2<f32>>;
 @group(0) @binding(2) var<storage, read_write> state: array<vec4<f32>>;
 @group(0) @binding(3) var<uniform> params: Params;
+@group(0) @binding(4) var<storage, read_write> live: array<vec4<f32>>;
 
 @compute @workgroup_size(64)
 fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
@@ -131,7 +154,6 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   if (!in_bounds) { return; }
   var n = nodes[i];
   let h = home[i];
-  let lerp_k = clamp(params.dt * 8.5, 0.05, 0.35);
   if (params.relax > 0.5) {
     var fx: f32 = (h.x - n.x) * 0.06;
     var fy: f32 = (h.y - n.y) * 0.06;
@@ -154,26 +176,30 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     n.x = clamp(n.x + fx, -1.45, 1.45);
     n.y = clamp(n.y + fy, -1.35, 1.35);
   } else {
-    n.x = mix(n.x, h.x, lerp_k);
-    n.y = mix(n.y, h.y, lerp_k);
+    // Bit-identical sync with graph.wasm SIMD128 anchored spring-damper physics
+    n.x = h.x;
+    n.y = h.y;
   }
   nodes[i] = n;
-  // Smooth decay of live surge pulse (.y) and slow afterglow decay of thermal trail (.w)
-  let pulse_decay = pow(0.46, params.dt);
-  let heat_decay = pow(0.994, params.dt);
+  // Crisp decay of transient surge pulse (.y) & live event flash (live.y); persistent status (live.x/.w) stays intact
+  let pulse_decay = pow(0.36, params.dt);
+  let flash_decay = pow(0.24, params.dt);
+  let heat_decay = pow(0.996, params.dt);
   state[i].y = max(0.0, state[i].y * pulse_decay);
   state[i].w = max(0.0, state[i].w * heat_decay);
+  live[i].y = max(0.0, live[i].y * flash_decay);
   if (sg_hits > 0u && i == 0u) { state[0].z = state[0].z; }
 }
 `;
 }
 
+// Dual-mode 2,048 GPU particle compute shader:
+// mode=0: edge-guided fiber photon (p0 = [edge_idx, t, speed, kind], p1 = [0, 0, 0, dir])
+// mode=1: free-physics optical spark (p0 = [x, y, vx, vy], p1 = [1, life, max_life, kind_size])
 const PARTICLE_COMPUTE_WGSL = `
 struct Particle {
-  edge_idx: u32,
-  t: f32,
-  speed: f32,
-  kind: f32,
+  p0: vec4<f32>,
+  p1: vec4<f32>,
 };
 struct PParams {
   count: u32,
@@ -189,15 +215,26 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
   let i = gid.x;
   if (i >= pparams.count) { return; }
   var p = particles[i];
-  if (p.speed <= 0.0) { return; }
-  p.t = fract(p.t + p.speed * pparams.dt);
+  if (p.p1.x < 0.5) {
+    if (p.p0.z <= 0.0) { return; }
+    p.p0.y = fract(p.p0.y + p.p0.z * pparams.dt);
+  } else {
+    if (p.p1.y <= 0.0) { return; }
+    let drag = exp(-4.1 * pparams.dt);
+    p.p0.z = p.p0.z * drag;
+    p.p0.w = p.p0.w * drag;
+    p.p0.x = p.p0.x + p.p0.z * pparams.dt;
+    p.p0.y = p.p0.y + p.p0.w * pparams.dt;
+    p.p1.y = max(0.0, p.p1.y - pparams.dt);
+  }
   particles[i] = p;
 }
 `;
 
 // View uniform (64 bytes = 16 f32s):
 // [0..1] pan.xy, [2] zoom, [3] aspect, [4] has_sel, [5] time, [6] vp_w, [7] vp_h,
-// [8] layout_mode, [9] lens_mode, [10] has_search, [11] size_mode, [12] show_candidates, [13..15] pad
+// [8] layout_mode, [9] lens_mode, [10] has_search, [11] size_mode, [12] show_candidates,
+// [13] wire_mode (0=SMART,1=BUNDLED,2=ALL), [14] has_hover, [15] live_focus
 const EDGE_WGSL = `
 struct Node {
   x: f32,
@@ -218,9 +255,9 @@ struct View {
   has_search: f32,
   size_mode: f32,
   show_candidates: f32,
-  pad1: f32,
-  pad2: f32,
-  pad3: f32,
+  wire_mode: f32,
+  has_hover: f32,
+  live_focus: f32,
 };
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> edges: array<vec2<u32>>;
@@ -229,40 +266,30 @@ struct View {
 @group(0) @binding(4) var<uniform> view: View;
 @group(0) @binding(5) var<storage, read> metrics: array<vec4<f32>>;
 @group(0) @binding(6) var<storage, read> edge_ext: array<u32>;
+@group(0) @binding(7) var<storage, read> edge_ctrl: array<vec2<f32>>;
+@group(0) @binding(8) var<storage, read> live: array<vec4<f32>>;
 
 struct VSOut {
   @builtin(position) pos: vec4<f32>,
   @location(0) col: vec4<f32>,
 };
 
-fn bezier_pt(p0: vec2<f32>, p1: vec2<f32>, t: f32, layout_mode: f32) -> vec2<f32> {
-  var c = (p0 + p1) * 0.5;
-  if (layout_mode > 0.5 && layout_mode < 1.5) {
-    // Topological layers: lane-aligned horizontal sweep reduces spider-webbing
-    c = vec2<f32>(p0.x * 0.35 + p1.x * 0.65, p0.y * 0.82 + p1.y * 0.18);
-  } else if (layout_mode > 3.5) {
-    // SCALE scatter: gentle upward bow keeps depth/LOC axes clean
-    c = c + vec2<f32>(0.0, 0.05);
-  } else {
-    // Radial, Debt & Pillar orbits: bundle smoothly toward center
-    c = c * 0.72;
-  }
+fn bezier_bundled(p0: vec2<f32>, p1: vec2<f32>, c: vec2<f32>, t: f32) -> vec2<f32> {
   let u = 1.0 - t;
   return u * u * p0 + 2.0 * u * t * c + t * t * p1;
 }
 
 @vertex
 fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
-  let e_idx = vid / 8u;
-  let local = vid % 8u;
+  let e_idx = vid / 12u;
+  let local = vid % 12u;
   let seg = local / 2u;
   let end = local % 2u;
-  let t = f32(seg + end) * 0.25;
+  let t = f32(seg + end) * (1.0 / 6.0);
 
   let e = edges[e_idx];
   let e_pack = edge_ext[e_idx];
   let e_kind = (e_pack >> 16u) & 255u;
-  // Hide candidate edges (kind >= 5) from WebGPU solid pass (opt-in dashed candidates render crisply on 2D overlay)
   if (e_kind >= 5u) {
     var hidden_out: VSOut;
     hidden_out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
@@ -271,17 +298,6 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
   }
   let src_id = e.x;
   let dst_id = e.y;
-  let ns = nodes[src_id];
-  let nd = nodes[dst_id];
-  // p0 = dst (dependency), p1 = src (dependent)
-  let pt = bezier_pt(vec2<f32>(nd.x, nd.y), vec2<f32>(ns.x, ns.y), t, view.layout_mode);
-  let cx = (pt.x + view.pan.x) * view.zoom / view.aspect;
-  let cy = (pt.y + view.pan.y) * view.zoom;
-
-  let s_cone = state[src_id].x;
-  let d_cone = state[dst_id].x;
-  let live_heat = max(state[src_id].y, state[dst_id].y);
-  let trail_heat = max(state[src_id].w, state[dst_id].w);
   let s_bits = u32(state[src_id].z + 0.5);
   let d_bits = u32(state[dst_id].z + 0.5);
   if (((s_bits | d_bits) & 256u) != 0u) {
@@ -290,96 +306,158 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
     hide_e.col = vec4<f32>(0.0);
     return hide_e;
   }
+
+  let ns = nodes[src_id];
+  let nd = nodes[dst_id];
+  let s_cone = state[src_id].x;
+  let d_cone = state[dst_id].x;
+  let s_live = live[src_id];
+  let d_live = live[dst_id];
+  let s_st = u32(s_live.x + 0.5);
+  let d_st = u32(d_live.x + 0.5);
+  let s_hov = u32(s_live.z + 0.5);
+  let d_hov = u32(d_live.z + 0.5);
+  let live_flash = max(s_live.y, d_live.y);
+  let trail_heat = max(state[src_id].w, state[dst_id].w);
   let s_si_dir = (s_bits & 64u) != 0u;
   let d_si_dir = (d_bits & 64u) != 0u;
   let s_si_any = (s_bits & 192u) != 0u;
   let d_si_any = (d_bits & 192u) != 0u;
 
-  var col = vec4<f32>(0.20, 0.28, 0.40, 0.24);
+  let is_smart = view.wire_mode < 0.5;
+  let is_bundled = view.wire_mode >= 0.5 && view.wire_mode < 1.5;
+
+  // Base optical background fiber density: whisper-quiet dark sky in SMART, sleek Holten trunks in BUNDLED, classic in ALL
+  var base_a = select(select(0.16, 0.115, is_bundled), 0.024, is_smart);
   if (view.layout_mode > 0.5 && view.layout_mode < 1.5) {
-    let cross_lane = abs(ns.y - nd.y) > 0.22;
-    col.a = select(0.16, 0.08, cross_lane);
+    let cross_lane = abs(ns.y - nd.y) > 0.18;
+    base_a = base_a * select(1.15, 0.45, cross_lane);
   } else if (view.layout_mode > 3.5) {
-    col.a = 0.11;
+    base_a = base_a * 0.65;
   }
+  var col = vec4<f32>(0.22, 0.36, 0.54, base_a);
+
+  // Lens-specific semantic tinting (kept clean in SMART so background never clogs)
+  let lens_scale = select(1.0, 0.38, is_smart);
   if (view.lens_mode > 0.5 && view.lens_mode < 1.5) {
-    // BLAST lens: highlight sorry/axiom contagion paths
+    // BLAST lens: sorry/axiom contagion paths
     let sc = epist[src_id].x;
     let dc = epist[dst_id].x;
     if ((dc == 3.0 || dc == 1.0) && (sc == 1.0 || sc == 3.0)) {
-      col = vec4<f32>(0.98, 0.75, 0.14, 0.34);
+      col = vec4<f32>(0.98, 0.75, 0.14, select(0.30, 0.20, is_smart));
     } else if ((dc == 4.0 || dc == 2.0) && (sc == 2.0 || sc == 4.0)) {
-      col = vec4<f32>(0.97, 0.44, 0.44, 0.30);
+      col = vec4<f32>(0.97, 0.44, 0.44, select(0.28, 0.20, is_smart));
     } else {
-      col = vec4<f32>(0.12, 0.32, 0.26, 0.14);
-    }
-    if (view.layout_mode > 0.5 && view.layout_mode < 1.5 && abs(ns.y - nd.y) > 0.22) {
-      col.a = col.a * 0.55;
+      col = vec4<f32>(0.12, 0.30, 0.24, base_a * 0.7);
     }
   } else if (view.lens_mode > 1.5 && view.lens_mode < 2.5) {
-    // HEAT lens
     let h = max(trail_heat, max(epist[src_id].z, epist[dst_id].z));
-    col = vec4<f32>(0.14 + h * 0.20, 0.20 + h * 0.54, 0.30 + h * 0.67, 0.10 + h * 0.45);
+    col = vec4<f32>(0.14 + h * 0.22, 0.22 + h * 0.54, 0.34 + h * 0.64, base_a + h * 0.36);
   } else if (view.lens_mode > 2.5 && view.lens_mode < 3.5) {
-    // SILICON lens: highlight PhysProof-SoC RTL theory modules & their upstream proof cone
     if (s_si_any && d_si_any) {
       if (s_si_dir || d_si_dir) {
-        col = vec4<f32>(0.13, 0.85, 0.96, 0.76);
+        col = vec4<f32>(0.13, 0.85, 0.96, 0.74);
       } else {
-        col = vec4<f32>(0.20, 0.83, 0.60, 0.42);
+        col = vec4<f32>(0.20, 0.83, 0.60, select(0.42, 0.28, is_smart));
       }
     } else {
-      col = vec4<f32>(0.08, 0.11, 0.16, 0.04);
+      col = vec4<f32>(0.08, 0.11, 0.16, 0.0);
     }
   } else if (view.lens_mode > 3.5 && view.lens_mode < 4.5) {
-    // MASS lens: brighten edges connecting heavy LOC/decl modules
     let mw = max(metrics[src_id].x, metrics[dst_id].x);
-    col = vec4<f32>(0.16 + mw * 0.65, 0.32 + mw * 0.38, 0.48 + mw * 0.36, 0.08 + mw * 0.26);
+    col = vec4<f32>(0.16 + mw * 0.65, 0.32 + mw * 0.38, 0.48 + mw * 0.36, base_a + mw * 0.20 * lens_scale);
   } else if (view.lens_mode > 4.5 && view.lens_mode < 5.5) {
-    // TRUST lens: tint edges toward guarded emerald / wasm cyan / warning coral
     let st = metrics[src_id].z;
     let dt = metrics[dst_id].z;
     if ((st > 4.5 && st < 5.5) || (dt > 4.5 && dt < 5.5)) {
-      col = vec4<f32>(0.97, 0.44, 0.44, 0.30);
+      col = vec4<f32>(0.97, 0.44, 0.44, 0.26 * lens_scale);
     } else if ((st > 2.5 && st < 3.5) || (dt > 2.5 && dt < 3.5)) {
-      col = vec4<f32>(0.18, 0.84, 0.96, 0.32);
-    } else if (st > 0.5 && st < 2.5 && dt > 0.5 && dt < 2.5) {
-      col = vec4<f32>(0.20, 0.78, 0.58, 0.18);
+      col = vec4<f32>(0.18, 0.84, 0.96, 0.28 * lens_scale);
     } else {
-      col = vec4<f32>(0.14, 0.18, 0.25, 0.10);
+      col = vec4<f32>(0.14, 0.20, 0.28, base_a);
     }
   } else if (view.lens_mode > 5.5 && view.lens_mode < 6.5) {
-    // CHURN lens: illuminate active frontier edges
     let ch = max(metrics[src_id].w, metrics[dst_id].w);
-    col = vec4<f32>(0.16 + ch * 0.82, 0.24 + ch * 0.42, 0.42 - ch * 0.18, 0.07 + ch * 0.36);
+    col = vec4<f32>(0.16 + ch * 0.82, 0.24 + ch * 0.42, 0.42 - ch * 0.18, base_a + ch * 0.28 * lens_scale);
   } else if (view.lens_mode > 9.5) {
-    // EMPIRICAL lens: dim ordinary import edges so solid emerald E3 witnesses & magenta E2 arcs dominate
-    col = vec4<f32>(0.10, 0.14, 0.20, 0.06);
+    col = vec4<f32>(0.10, 0.14, 0.20, select(0.04, 0.014, is_smart));
   } else if (view.lens_mode > 6.5) {
-    // CONSTRUCTIVE / SCOPE / KERNEL COST lenses: highlight type-interface coupling
-    col = select(vec4<f32>(0.14, 0.20, 0.30, 0.12), vec4<f32>(0.24, 0.48, 0.72, 0.26), e_kind == 2u);
+    col = select(vec4<f32>(0.14, 0.20, 0.30, base_a), vec4<f32>(0.24, 0.48, 0.72, base_a + 0.10 * lens_scale), e_kind == 2u);
   }
 
-  // Verified semantic edges always stand out clearly: solid Emerald = E3 kernel-discharged, solid Gold = B3 verified
+  // Verified semantic edges: restrained in default STATUS/SMART (zero green diagonal wall!), luminous in EMPIRICAL/SILICON lenses
+  let is_emp_lens = view.lens_mode > 9.5;
+  let is_si_lens = view.lens_mode > 2.5 && view.lens_mode < 3.5;
   if (e_kind == 3u) {
-    col = vec4<f32>(0.06, 0.82, 0.56, 0.92);
+    let ea = select(select(0.22, 0.055, is_smart), 0.54, is_emp_lens);
+    col = vec4<f32>(0.08, 0.86, 0.58, ea);
   } else if (e_kind == 4u) {
-    col = vec4<f32>(0.98, 0.80, 0.12, 0.92);
+    col = vec4<f32>(0.98, 0.80, 0.14, select(0.50, 0.86, is_si_lens));
   }
 
+  // Live Build / Fail / Working causality edges (persistent session accomplishment fibers)
+  var is_signal_edge = (e_kind == 4u) || (e_kind == 3u && is_emp_lens);
+  if (s_st == 4u || d_st == 4u) {
+    // FAILED fault causality: crisp crimson
+    col = vec4<f32>(0.99, 0.34, 0.38, 0.70 + live_flash * 0.25);
+    is_signal_edge = true;
+  } else if (s_st == 2u) {
+    // WORKING node's upstream imports: cyan-amber dependency inflow
+    col = vec4<f32>(0.28, 0.82, 0.99, 0.52 + live_flash * 0.32);
+    is_signal_edge = true;
+  } else if (d_st == 2u) {
+    // Downstream dependents waiting on a WORKING node
+    col = vec4<f32>(0.98, 0.74, 0.20, 0.34 + live_flash * 0.26);
+    is_signal_edge = true;
+  } else if (s_st == 3u && d_st == 3u) {
+    // Both BUILT this session: luminous emerald verified bridge
+    col = vec4<f32>(0.14, 0.88, 0.58, 0.54 + live_flash * 0.34);
+    is_signal_edge = true;
+  } else if (d_st == 3u && d_live.y > 0.05) {
+    // Freshly BUILT downstream unlock ripple
+    col = vec4<f32>(0.14, 0.90, 0.62, 0.18 + d_live.y * 0.68);
+    is_signal_edge = true;
+  } else if (s_st == 3u && s_live.y > 0.05) {
+    col = vec4<f32>(0.22, 0.80, 0.98, 0.16 + s_live.y * 0.52);
+    is_signal_edge = true;
+  }
+
+  // Selection cone & zero-click Hover 1-hop X-ray spotlight override
   if (view.has_sel > 0.5) {
     if ((s_cone > 0.5 && s_cone < 1.5) && (d_cone > 0.5 && d_cone < 1.5)) {
-      col = vec4<f32>(0.22, 0.74, 0.97, 0.76);
+      col = vec4<f32>(0.22, 0.80, 0.99, 0.78);
     } else if ((s_cone > 1.5) && (d_cone > 1.5 || (d_cone > 0.5 && d_cone < 1.5))) {
-      col = vec4<f32>(0.20, 0.83, 0.60, 0.76);
+      col = vec4<f32>(0.16, 0.88, 0.60, 0.78);
     } else {
-      col = vec4<f32>(0.08, 0.10, 0.14, 0.04);
+      col.a = select(0.016, 0.0, is_smart);
     }
-  } else if (live_heat > 0.08) {
-    col = vec4<f32>(0.22, 0.74, 0.97, 0.28 + live_heat * 0.62);
-  } else if (trail_heat > 0.15 && view.lens_mode < 0.5) {
-    col = vec4<f32>(0.22, 0.74, 0.97, 0.18 + trail_heat * 0.32);
+  } else if (view.has_hover > 0.5) {
+    if (s_hov == 1u && d_hov == 2u) {
+      // Direct upstream import of hovered node (cyan)
+      col = vec4<f32>(0.24, 0.84, 1.00, 0.84);
+    } else if (d_hov == 1u && s_hov == 3u) {
+      // Direct downstream dependent of hovered node (emerald)
+      col = vec4<f32>(0.16, 0.90, 0.62, 0.84);
+    } else if (!is_signal_edge) {
+      col.a = col.a * 0.35;
+    }
+  } else if (view.live_focus > 0.5 && !is_signal_edge) {
+    col.a = 0.0;
   }
+
+  if (col.a <= 0.002) {
+    var skip_e: VSOut;
+    skip_e.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
+    skip_e.col = vec4<f32>(0.0);
+    return skip_e;
+  }
+
+  // Subtle directional gradient along fiber (dimmer at dependency base, crisper arriving at dependent)
+  col.a = col.a * (0.76 + 0.24 * t);
+
+  let pt = bezier_bundled(vec2<f32>(nd.x, nd.y), vec2<f32>(ns.x, ns.y), edge_ctrl[e_idx], t);
+  let cx = (pt.x + view.pan.x) * view.zoom / view.aspect;
+  let cy = (pt.y + view.pan.y) * view.zoom;
 
   var out: VSOut;
   out.pos = vec4<f32>(cx, cy, 0.0, 1.0);
@@ -393,6 +471,9 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
 }
 `;
 
+// Dual-mode optical particle renderer (additive blended):
+// mode=0: tangent-aligned tapered light streaks gliding along Holten-bundled Bezier fibers
+// mode=1: velocity-stretched free-physics micro-sparks emitted on BUILT / FAILED / WORKING events
 const PARTICLE_RENDER_WGSL = `
 struct Node {
   x: f32,
@@ -401,10 +482,8 @@ struct Node {
   radius: f32,
 };
 struct Particle {
-  edge_idx: u32,
-  t: f32,
-  speed: f32,
-  kind: f32,
+  p0: vec4<f32>,
+  p1: vec4<f32>,
 };
 struct View {
   pan: vec2<f32>,
@@ -419,14 +498,15 @@ struct View {
   has_search: f32,
   size_mode: f32,
   show_candidates: f32,
-  pad1: f32,
-  pad2: f32,
-  pad3: f32,
+  wire_mode: f32,
+  has_hover: f32,
+  live_focus: f32,
 };
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> edges: array<vec2<u32>>;
 @group(0) @binding(2) var<storage, read> particles: array<Particle>;
 @group(0) @binding(3) var<uniform> view: View;
+@group(0) @binding(4) var<storage, read> edge_ctrl: array<vec2<f32>>;
 
 struct VSOut {
   @builtin(position) pos: vec4<f32>,
@@ -434,17 +514,12 @@ struct VSOut {
   @location(1) col: vec4<f32>,
 };
 
-fn bezier_pt(p0: vec2<f32>, p1: vec2<f32>, t: f32, layout_mode: f32) -> vec2<f32> {
-  var c = (p0 + p1) * 0.5;
-  if (layout_mode > 0.5 && layout_mode < 1.5) {
-    c = vec2<f32>(p0.x * 0.35 + p1.x * 0.65, p0.y * 0.82 + p1.y * 0.18);
-  } else if (layout_mode > 3.5) {
-    c = c + vec2<f32>(0.0, 0.05);
-  } else {
-    c = c * 0.72;
-  }
-  let u = 1.0 - t;
-  return u * u * p0 + 2.0 * u * t * c + t * t * p1;
+fn particle_color(kind: f32) -> vec3<f32> {
+  if (kind < 0.5) { return vec3<f32>(0.24, 0.84, 1.00); } // 0: optical cyan (upstream / inflow)
+  if (kind < 1.5) { return vec3<f32>(0.16, 0.92, 0.64); } // 1: pure emerald (downstream / built)
+  if (kind < 2.5) { return vec3<f32>(0.99, 0.84, 0.26); } // 2: radiant gold (milestone / B3)
+  if (kind < 3.5) { return vec3<f32>(1.00, 0.36, 0.40); } // 3: crisp crimson (fail / fault)
+  return vec3<f32>(0.99, 0.74, 0.18);                     // 4: warm amber (working / sorry)
 }
 
 @vertex
@@ -456,47 +531,86 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let q = quad[vid];
   let p = particles[iid];
   var out: VSOut;
-  if (p.speed <= 0.0) {
-    out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
-    out.uv = q;
-    out.col = vec4<f32>(0.0);
+  out.uv = q;
+
+  let inv_w = 2.0 / max(1.0, view.vp_w);
+  let inv_h = 2.0 / max(1.0, view.vp_h);
+
+  if (p.p1.x < 0.5) {
+    // Fiber-guided optical photon streak
+    if (p.p0.z <= 0.0) {
+      out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
+      out.col = vec4<f32>(0.0);
+      return out;
+    }
+    let e_idx = u32(p.p0.x + 0.5);
+    let e = edges[e_idx];
+    let ns = nodes[e.x];
+    let nd = nodes[e.y];
+    let p0 = vec2<f32>(nd.x, nd.y);
+    let p1 = vec2<f32>(ns.x, ns.y);
+    let c = edge_ctrl[e_idx];
+    let t_raw = p.p0.y;
+    let t = select(t_raw, 1.0 - t_raw, p.p1.w < 0.0);
+    let u = 1.0 - t;
+    let pt = u * u * p0 + 2.0 * u * t * c + t * t * p1;
+    var tan_w = 2.0 * u * (c - p0) + 2.0 * t * (p1 - c);
+    if (p.p1.w < 0.0) { tan_w = -tan_w; }
+    // Convert world tangent to pixel tangent for crisp directional streak orientation
+    let tan_px = vec2<f32>(tan_w.x * view.zoom * view.vp_w / max(0.1, view.aspect), tan_w.y * view.zoom * view.vp_h);
+    let tlen = length(tan_px);
+    let dir = select(vec2<f32>(1.0, 0.0), tan_px / tlen, tlen > 1e-4);
+    let perp = vec2<f32>(-dir.y, dir.x);
+
+    let len_px = 7.5;
+    let wid_px = 2.1;
+    let off_px = dir * (q.x * len_px) + perp * (q.y * wid_px);
+    let cx = (pt.x + view.pan.x) * view.zoom / view.aspect;
+    let cy = (pt.y + view.pan.y) * view.zoom;
+    let fade = sin(t_raw * 3.14159265);
+    let rgb = particle_color(p.p0.w);
+    out.pos = vec4<f32>(cx + off_px.x * inv_w, cy + off_px.y * inv_h, 0.0, 1.0);
+    out.col = vec4<f32>(rgb, 0.88 * (0.20 + 0.80 * fade));
+    return out;
+  } else {
+    // Free-physics optical spark (BUILT starburst / FAILED snap / WORKING tick)
+    let life = p.p1.y;
+    let max_l = max(0.01, p.p1.z);
+    if (life <= 0.0) {
+      out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
+      out.col = vec4<f32>(0.0);
+      return out;
+    }
+    let lf = clamp(life / max_l, 0.0, 1.0);
+    let kind_sz = p.p1.w;
+    let kind = floor(kind_sz);
+    let sz_frac = fract(kind_sz);
+    let base_r = 2.0 + sz_frac * 3.2;
+    let vel_px = vec2<f32>(p.p0.z * view.zoom * view.vp_w / max(0.1, view.aspect), p.p0.w * view.zoom * view.vp_h);
+    let vlen = length(vel_px);
+    let dir = select(vec2<f32>(1.0, 0.0), vel_px / vlen, vlen > 1e-4);
+    let perp = vec2<f32>(-dir.y, dir.x);
+    let stretch = min(11.0, base_r + vlen * 0.022);
+    let off_px = dir * (q.x * stretch) + perp * (q.y * base_r);
+    let cx = (p.p0.x + view.pan.x) * view.zoom / view.aspect;
+    let cy = (p.p0.y + view.pan.y) * view.zoom;
+    let rgb = particle_color(kind);
+    let alpha = lf * lf * 0.96;
+    out.pos = vec4<f32>(cx + off_px.x * inv_w, cy + off_px.y * inv_h, 0.0, 1.0);
+    out.col = vec4<f32>(rgb, alpha);
     return out;
   }
-  let e = edges[p.edge_idx];
-  let ns = nodes[e.x];
-  let nd = nodes[e.y];
-  let pt = bezier_pt(vec2<f32>(nd.x, nd.y), vec2<f32>(ns.x, ns.y), p.t, view.layout_mode);
-
-  var col = vec4<f32>(0.22, 0.74, 0.97, 0.92); // 0: upstream cyan
-  var r_px = 3.1;
-  if (p.kind > 0.5 && p.kind < 1.5) {
-    col = vec4<f32>(0.20, 0.83, 0.60, 0.92); // 1: downstream emerald
-  } else if (p.kind > 1.5 && p.kind < 2.5) {
-    col = vec4<f32>(0.75, 0.52, 0.99, 0.68); // 2: ambient pillar violet
-    r_px = 2.4;
-  } else if (p.kind > 2.5) {
-    col = vec4<f32>(0.98, 0.75, 0.14, 0.95); // 3: debt/tool amber
-  }
-  let fade = sin(p.t * 3.14159265);
-  col.a = col.a * (0.35 + 0.65 * fade);
-
-  let cx = (pt.x + view.pan.x) * view.zoom / view.aspect;
-  let cy = (pt.y + view.pan.y) * view.zoom;
-  let rx = (r_px * 2.0) / max(1.0, view.vp_w);
-  let ry = (r_px * 2.0) / max(1.0, view.vp_h);
-
-  out.pos = vec4<f32>(cx + q.x * rx, cy + q.y * ry, 0.0, 1.0);
-  out.uv = q;
-  out.col = col;
-  return out;
 }
 
 @fragment
 fn fs(in: VSOut) -> @location(0) vec4<f32> {
-  let d = length(in.uv);
-  if (d > 1.0) { discard; }
-  let glow = pow(1.0 - d, 1.6);
-  return vec4<f32>(in.col.rgb, in.col.a * glow);
+  // Elliptical optical core + soft exponential tail
+  let r2 = in.uv.x * in.uv.x + in.uv.y * in.uv.y;
+  if (r2 > 1.0) { discard; }
+  let core = exp(-r2 * 4.8);
+  let hot = exp(-r2 * 14.0) * 0.65;
+  let rgb = mix(in.col.rgb, vec3<f32>(1.0, 1.0, 1.0), hot);
+  return vec4<f32>(rgb, in.col.a * core);
 }
 `;
 
@@ -520,9 +634,9 @@ struct View {
   has_search: f32,
   size_mode: f32,
   show_candidates: f32,
-  pad1: f32,
-  pad2: f32,
-  pad3: f32,
+  wire_mode: f32,
+  has_hover: f32,
+  live_focus: f32,
 };
 @group(0) @binding(0) var<storage, read> nodes: array<Node>;
 @group(0) @binding(1) var<storage, read> state: array<vec4<f32>>;
@@ -531,6 +645,7 @@ struct View {
 @group(0) @binding(4) var<storage, read> metrics: array<vec4<f32>>;
 @group(0) @binding(5) var<storage, read> dyn_radii: array<f32>;
 @group(0) @binding(6) var<storage, read> ext_meta: array<vec4<f32>>;
+@group(0) @binding(7) var<storage, read> live: array<vec4<f32>>;
 
 struct VSOut {
   @builtin(position) pos: vec4<f32>,
@@ -540,6 +655,7 @@ struct VSOut {
   @location(3) heat: f32,
   @location(4) shape: f32,
   @location(5) decl_d: f32,
+  @location(6) live_st: f32,
 };
 
 @vertex
@@ -554,9 +670,12 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let ep = epist[iid];
   let mt = metrics[iid];
   let em = ext_meta[iid];
+  let lv = live[iid];
   let flags = (n.flags_meta >> 16u) & 0xffffu;
   let cone = st.x;
-  let live = st.y;
+  let live_p = max(st.y, lv.y);
+  let lv_st = u32(lv.x + 0.5);
+  let hov_tag = u32(lv.z + 0.5);
   let z_bits = u32(st.z + 0.5);
   if ((z_bits & 256u) != 0u) {
     var hide_n: VSOut;
@@ -567,6 +686,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     hide_n.heat = 0.0;
     hide_n.shape = 0.0;
     hide_n.decl_d = 0.0;
+    hide_n.live_st = 0.0;
     return hide_n;
   }
   let is_focus = (z_bits & 1u) != 0u;
@@ -577,18 +697,16 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let is_si_cone = (z_bits & 128u) != 0u;
   let trail = st.w;
 
-  var base_col = vec3<f32>(0.20, 0.83, 0.60);
+  var base_col = vec3<f32>(0.14, 0.72, 0.52);
   var r_mult = 1.0;
-  var alpha = 0.92;
+  var alpha = 0.84;
 
   if (view.lens_mode < 0.5) {
-    // STATUS lens
     if ((flags & 2u) != 0u) { base_col = vec3<f32>(0.98, 0.75, 0.14); }
     else if ((flags & 4u) != 0u) { base_col = vec3<f32>(0.97, 0.44, 0.44); }
-    else if ((flags & 8u) != 0u) { base_col = vec3<f32>(0.45, 0.52, 0.64); }
+    else if ((flags & 8u) != 0u) { base_col = vec3<f32>(0.42, 0.49, 0.62); }
     if (is_pillar) { r_mult = 1.18; }
   } else if (view.lens_mode < 1.5) {
-    // BLAST lens (ep.x: 0=transPure, 1=transSorry, 2=transAxiom, 3=rootSorry, 4=rootAxiom, 5=vendor)
     if (ep.x > 3.5 && ep.x < 4.5) {
       base_col = vec3<f32>(0.98, 0.34, 0.38);
       r_mult = 1.20 + ep.y * 1.25;
@@ -605,8 +723,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
       base_col = vec3<f32>(0.18, 0.84, 0.58);
     }
   } else if (view.lens_mode < 2.5) {
-    // HEAT lens (session trail + Colab compile heat)
-    let h = clamp(max(trail, ep.z), 0.0, 1.0);
+    let h = clamp(max(max(trail, lv.w), ep.z), 0.0, 1.0);
     if (h < 0.04) {
       base_col = vec3<f32>(0.16, 0.22, 0.30);
     } else if (h < 0.45) {
@@ -616,7 +733,6 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     }
     r_mult = 0.88 + h * 0.95;
   } else if (view.lens_mode < 3.5) {
-    // SILICON lens (PhysProof-SoC direct RTL modules + upstream theorem proof cone)
     if (is_si_dir) {
       base_col = vec3<f32>(0.13, 0.88, 0.98);
       r_mult = 1.45;
@@ -631,7 +747,6 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
       alpha = 0.14;
     }
   } else if (view.lens_mode < 4.5) {
-    // MASS lens (LOC & Declaration Density Plasma/Viridis Spectrum)
     let m = clamp(mt.x * 0.65 + mt.y * 0.35, 0.0, 1.0);
     if (m < 0.28) {
       base_col = mix(vec3<f32>(0.18, 0.24, 0.38), vec3<f32>(0.14, 0.62, 0.66), m / 0.28);
@@ -644,35 +759,15 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     }
     r_mult = 0.92 + m * 0.36;
   } else if (view.lens_mode < 5.5) {
-    // TRUST lens (0=std, 1=guarded, 2=scoped_ledger, 3=wasm, 4=perm_gap, 5=!ND/unsafe, 6=vendor)
     let tc = mt.z;
-    if (tc > 5.5) {
-      base_col = vec3<f32>(0.38, 0.44, 0.54);
-      alpha = 0.65;
-    } else if (tc > 4.5) {
-      base_col = vec3<f32>(0.98, 0.36, 0.42);
-      r_mult = 1.38;
-      alpha = 1.0;
-    } else if (tc > 3.5) {
-      base_col = vec3<f32>(0.98, 0.75, 0.14);
-      r_mult = 1.28;
-      alpha = 1.0;
-    } else if (tc > 2.5) {
-      base_col = vec3<f32>(0.16, 0.88, 0.98);
-      r_mult = 1.42;
-      alpha = 1.0;
-    } else if (tc > 1.5) {
-      base_col = vec3<f32>(0.76, 0.52, 0.99);
-      r_mult = 1.24;
-      alpha = 1.0;
-    } else if (tc > 0.5) {
-      base_col = vec3<f32>(0.20, 0.83, 0.60);
-    } else {
-      base_col = vec3<f32>(0.36, 0.46, 0.60);
-      alpha = 0.72;
-    }
+    if (tc > 5.5) { base_col = vec3<f32>(0.38, 0.44, 0.54); alpha = 0.65; }
+    else if (tc > 4.5) { base_col = vec3<f32>(0.98, 0.36, 0.42); r_mult = 1.38; alpha = 1.0; }
+    else if (tc > 3.5) { base_col = vec3<f32>(0.98, 0.75, 0.14); r_mult = 1.28; alpha = 1.0; }
+    else if (tc > 2.5) { base_col = vec3<f32>(0.16, 0.88, 0.98); r_mult = 1.42; alpha = 1.0; }
+    else if (tc > 1.5) { base_col = vec3<f32>(0.76, 0.52, 0.99); r_mult = 1.24; alpha = 1.0; }
+    else if (tc > 0.5) { base_col = vec3<f32>(0.20, 0.83, 0.60); }
+    else { base_col = vec3<f32>(0.36, 0.46, 0.60); alpha = 0.72; }
   } else if (view.lens_mode < 6.5) {
-    // CHURN lens (Git evolution & frontier velocity)
     let ch = clamp(mt.w, 0.0, 1.0);
     if (ch < 0.22) {
       base_col = mix(vec3<f32>(0.16, 0.20, 0.34), vec3<f32>(0.20, 0.48, 0.76), ch / 0.22);
@@ -684,95 +779,88 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
       r_mult = 1.0 + (ch - 0.58) * 0.85;
     }
   } else if (view.lens_mode < 7.5) {
-    // CONSTRUCTIVE lens (em.x: -1 = Prop-only, 0..1 = data_computable ratio)
-    if (em.x < -0.5) {
-      base_col = vec3<f32>(0.62, 0.48, 0.96);
-      alpha = 0.72;
-    } else if (em.x >= 0.80) {
-      base_col = vec3<f32>(0.20, 0.86, 0.62);
-      r_mult = 1.18;
-      alpha = 0.98;
-    } else if (em.x >= 0.30) {
-      base_col = vec3<f32>(0.22, 0.76, 0.97);
-      r_mult = 1.05;
-    } else {
-      base_col = vec3<f32>(0.98, 0.72, 0.18);
-      alpha = 0.86;
-    }
+    if (em.x < -0.5) { base_col = vec3<f32>(0.62, 0.48, 0.96); alpha = 0.72; }
+    else if (em.x >= 0.80) { base_col = vec3<f32>(0.20, 0.86, 0.62); r_mult = 1.18; alpha = 0.98; }
+    else if (em.x >= 0.30) { base_col = vec3<f32>(0.22, 0.76, 0.97); r_mult = 1.05; }
+    else { base_col = vec3<f32>(0.98, 0.72, 0.18); alpha = 0.86; }
   } else if (view.lens_mode < 8.5) {
-    // SCOPE lens (em.y: 0=ungraded, 1=whole, 2=more_general, 3=clauses, 4=special_case, 5=conditional_on, 6=toy_model, 7=statement_only, 8=refutes)
     let sg = em.y;
-    if (sg > 7.5) {
-      base_col = vec3<f32>(0.76, 0.52, 0.99);
-      r_mult = 1.35;
-    } else if (sg > 5.5) {
-      base_col = vec3<f32>(0.98, 0.38, 0.44);
-      r_mult = 1.42;
-      alpha = 1.0;
-    } else if (sg > 4.5) {
-      base_col = vec3<f32>(0.98, 0.75, 0.14);
-      r_mult = 1.35;
-      alpha = 1.0;
-    } else if (sg > 2.5) {
-      base_col = vec3<f32>(0.18, 0.84, 0.98);
-      r_mult = 1.35;
-      alpha = 1.0;
-    } else if (sg > 0.5) {
-      base_col = vec3<f32>(0.18, 0.86, 0.58);
-      r_mult = 1.35;
-      alpha = 1.0;
-    } else {
-      base_col = vec3<f32>(0.22, 0.28, 0.38);
-      alpha = 0.32;
-    }
+    if (sg > 7.5) { base_col = vec3<f32>(0.76, 0.52, 0.99); r_mult = 1.35; }
+    else if (sg > 5.5) { base_col = vec3<f32>(0.98, 0.38, 0.44); r_mult = 1.42; alpha = 1.0; }
+    else if (sg > 4.5) { base_col = vec3<f32>(0.98, 0.75, 0.14); r_mult = 1.35; alpha = 1.0; }
+    else if (sg > 2.5) { base_col = vec3<f32>(0.18, 0.84, 0.98); r_mult = 1.35; alpha = 1.0; }
+    else if (sg > 0.5) { base_col = vec3<f32>(0.18, 0.86, 0.58); r_mult = 1.35; alpha = 1.0; }
+    else { base_col = vec3<f32>(0.22, 0.28, 0.38); alpha = 0.32; }
   } else if (view.lens_mode < 9.5) {
-    // KERNEL COST lens (em.z: normalized log2(elab_ms) or log2(expr_dag_nodes))
     let kc = clamp(em.z, 0.0, 1.0);
-    if (kc < 0.28) {
-      base_col = mix(vec3<f32>(0.14, 0.20, 0.34), vec3<f32>(0.14, 0.62, 0.74), kc / 0.28);
-    } else if (kc < 0.62) {
-      base_col = mix(vec3<f32>(0.14, 0.62, 0.74), vec3<f32>(0.99, 0.78, 0.22), (kc - 0.28) / 0.34);
-    } else {
-      base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.34, 0.76), (kc - 0.62) / 0.38);
-      r_mult = 1.08 + (kc - 0.62) * 0.85;
-    }
+    if (kc < 0.28) { base_col = mix(vec3<f32>(0.14, 0.20, 0.34), vec3<f32>(0.14, 0.62, 0.74), kc / 0.28); }
+    else if (kc < 0.62) { base_col = mix(vec3<f32>(0.14, 0.62, 0.74), vec3<f32>(0.99, 0.78, 0.22), (kc - 0.28) / 0.34); }
+    else { base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.34, 0.76), (kc - 0.62) / 0.38); r_mult = 1.08 + (kc - 0.62) * 0.85; }
   } else {
-    // EMPIRICAL lens (em.w packs: emp_tier 0..7 + 8*has_citation_defect + 16*has_deep_dossier)
     let epk = u32(em.w + 0.5);
     let etier = epk & 7u;
     let has_cdef = (epk & 8u) != 0u;
-    if (etier == 4u) {
-      base_col = vec3<f32>(0.02, 0.96, 1.00);
-      r_mult = 1.66;
-      alpha = 1.0;
-    } else if (etier == 5u) {
-      base_col = vec3<f32>(0.16, 0.88, 0.92);
-      r_mult = 1.56;
-      alpha = 1.0;
-    } else if (etier == 3u) {
-      base_col = vec3<f32>(0.06, 0.88, 0.56);
-      r_mult = 1.52;
-      alpha = 1.0;
-    } else if (etier == 2u) {
-      base_col = select(vec3<f32>(0.88, 0.34, 0.94), vec3<f32>(0.99, 0.44, 0.36), has_cdef);
-      r_mult = 1.32;
-      alpha = 0.98;
-    } else if (etier == 1u) {
-      base_col = vec3<f32>(0.22, 0.78, 0.98);
-      r_mult = 1.24;
-      alpha = 0.95;
-    } else {
-      base_col = vec3<f32>(0.20, 0.26, 0.36);
-      r_mult = 0.82;
-      alpha = 0.24;
-    }
+    if (etier == 4u) { base_col = vec3<f32>(0.02, 0.96, 1.00); r_mult = 1.66; alpha = 1.0; }
+    else if (etier == 5u) { base_col = vec3<f32>(0.16, 0.88, 0.92); r_mult = 1.56; alpha = 1.0; }
+    else if (etier == 3u) { base_col = vec3<f32>(0.06, 0.88, 0.56); r_mult = 1.52; alpha = 1.0; }
+    else if (etier == 2u) { base_col = select(vec3<f32>(0.88, 0.34, 0.94), vec3<f32>(0.99, 0.44, 0.36), has_cdef); r_mult = 1.32; alpha = 0.98; }
+    else if (etier == 1u) { base_col = vec3<f32>(0.22, 0.78, 0.98); r_mult = 1.24; alpha = 0.95; }
+    else { base_col = vec3<f32>(0.20, 0.26, 0.36); r_mult = 0.82; alpha = 0.24; }
   }
 
   let shape_boost = select(0.90, 1.0, shape_id == 0u);
   let base_rad = dyn_radii[iid];
-  // Secondary orthogonal dimensionality: Declarations when sized by LOC/HUB, LOC when sized by DECLS
   let sec_dim = select(mt.y, mt.x, view.size_mode > 0.5 && view.size_mode < 1.5);
-  var r_px = max(2.0, base_rad * 0.86 * r_mult * shape_boost * clamp(sqrt(view.zoom), 0.74, 2.15));
+  var r_px = max(1.85, base_rad * 0.75 * r_mult * shape_boost * clamp(sqrt(view.zoom), 0.72, 2.15));
+
+  // Persistent Live Session Status (WORKING / BUILT / FAILED / SORRY / ACTIVE)
+  if (lv_st == 4u) {
+    base_col = vec3<f32>(1.00, 0.34, 0.38);
+    r_px = max(r_px * 1.44, 5.8);
+    alpha = 1.0;
+  } else if (lv_st == 2u) {
+    let breath = 0.5 + 0.5 * sin(view.time * 4.2 + f32(iid) * 0.7);
+    base_col = mix(vec3<f32>(0.22, 0.84, 1.00), vec3<f32>(0.99, 0.80, 0.24), breath * 0.42);
+    r_px = max(r_px * 1.38, 5.4) + breath * 1.1;
+    alpha = 1.0;
+  } else if (lv_st == 3u) {
+    // BUILT accomplishment jewel: crisp luminous emerald-mint
+    base_col = mix(vec3<f32>(0.12, 0.92, 0.62), vec3<f32>(0.95, 0.99, 0.76), clamp(lv.y * 0.65, 0.0, 0.65));
+    r_px = max(r_px * 1.26, 4.6) + lv.y * 3.4;
+    alpha = 1.0;
+  } else if (lv_st == 5u) {
+    base_col = vec3<f32>(0.99, 0.75, 0.14);
+    r_px = max(r_px * 1.24, 4.5);
+    alpha = 1.0;
+  } else if (lv_st == 1u) {
+    base_col = mix(base_col, vec3<f32>(0.24, 0.82, 0.99), 0.58);
+    r_px = r_px * 1.12;
+    alpha = 0.98;
+  }
+
+  // Live Focus spotlight: softly dim untouched modules so accomplishments & live work own the screen
+  if (view.live_focus > 0.5 && lv_st == 0u && hov_tag == 0u && !is_focus && !is_match) {
+    alpha = min(alpha, 0.17);
+  }
+
+  // Hover 1-hop X-ray spotlight (zero node movement — rock-steady under pointer!)
+  if (view.has_hover > 0.5 && view.has_sel < 0.5) {
+    if (hov_tag == 1u) {
+      base_col = vec3<f32>(1.0, 1.0, 1.0);
+      r_px = r_px * 1.40;
+      alpha = 1.0;
+    } else if (hov_tag == 2u) {
+      base_col = mix(base_col, vec3<f32>(0.24, 0.84, 1.00), 0.65);
+      r_px = r_px * 1.16;
+      alpha = 1.0;
+    } else if (hov_tag == 3u) {
+      base_col = mix(base_col, vec3<f32>(0.16, 0.90, 0.62), 0.65);
+      r_px = r_px * 1.16;
+      alpha = 1.0;
+    } else if (lv_st == 0u && view.has_search < 0.5) {
+      alpha = min(alpha, 0.24);
+    }
+  }
 
   if (view.has_search > 0.5) {
     if (is_match) {
@@ -796,18 +884,13 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     }
   }
 
-  // Persistent session heat glow + live pulse kind tint
-  if (trail > 0.08 && view.lens_mode < 1.5) {
-    base_col = mix(base_col, vec3<f32>(0.22, 0.74, 0.97), clamp(trail * 0.42, 0.0, 0.42));
-    r_px = r_px + trail * 1.8;
-  }
-  if (live > 0.04) {
-    var pcol = vec3<f32>(0.22, 0.74, 0.97); // thinking cyan
-    if (ep.w > 0.5 && ep.w < 1.5) { pcol = vec3<f32>(0.98, 0.75, 0.14); } // tool amber
-    else if (ep.w > 1.5 && ep.w < 2.5) { pcol = vec3<f32>(0.20, 0.88, 0.62); } // lean emerald
-    else if (ep.w > 2.5) { pcol = vec3<f32>(0.99, 0.36, 0.40); } // error red
-    base_col = mix(base_col, pcol, clamp(live, 0.0, 1.0));
-    r_px = r_px + live * 5.8;
+  if (live_p > 0.04) {
+    var pcol = vec3<f32>(0.24, 0.82, 1.00);
+    if (ep.w > 0.5 && ep.w < 1.5) { pcol = vec3<f32>(0.98, 0.75, 0.14); }
+    else if (ep.w > 1.5 && ep.w < 2.5) { pcol = vec3<f32>(0.16, 0.92, 0.62); }
+    else if (ep.w > 2.5) { pcol = vec3<f32>(1.00, 0.34, 0.38); }
+    base_col = mix(base_col, pcol, clamp(live_p * 0.85, 0.0, 0.85));
+    r_px = r_px + live_p * 4.2;
     alpha = 1.0;
   }
 
@@ -820,10 +903,11 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   out.pos = vec4<f32>(cx + q.x * rx, cy + q.y * ry, 0.0, 1.0);
   out.uv = q;
   out.col = vec4<f32>(base_col, alpha);
-  out.pulse = live;
-  out.heat = trail;
+  out.pulse = live_p;
+  out.heat = max(trail, lv.w);
   out.shape = f32(shape_id);
   out.decl_d = sec_dim;
+  out.live_st = f32(lv_st);
   return out;
 }
 
@@ -834,20 +918,15 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
   var inner_mask: f32 = 1.0;
 
   if (sh == 1u) {
-    // Diamond (PP-XXXX Pillar)
     d = (abs(in.uv.x) + abs(in.uv.y)) * 0.98;
   } else if (sh == 2u) {
-    // Flat-top Hexagon (Wasm / SoC Verified)
     let p = abs(in.uv);
     d = max(p.y * 1.12, p.x * 0.96 + p.y * 0.56);
   } else if (sh == 3u) {
-    // Up-Triangle (Direct Sorry / Open Gap)
     d = max(-in.uv.y / 0.65, (abs(in.uv.x) * 0.8660254 + in.uv.y * 0.5) / 0.48);
   } else if (sh == 4u) {
-    // Square (Axiom / !ND / Unsafe trust boundary)
     d = max(abs(in.uv.x), abs(in.uv.y)) * 1.18;
   } else if (sh == 5u) {
-    // Hollow Ring (Vendored external library)
     if (d < 0.40) { discard; }
     inner_mask = smoothstep(0.40, 0.56, d);
   }
@@ -855,19 +934,224 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
   if (d > 1.0) { discard; }
   let edge = smoothstep(1.0, 0.74, d) * inner_mask;
   let rim = select(0.0, smoothstep(0.68, 0.90, d) * 0.35, sh != 0u && sh != 5u);
-  let ring = select(0.0, smoothstep(0.56, 0.84, d) * (1.0 - smoothstep(0.84, 1.0, d)), in.pulse > 0.06);
-  let halo = select(0.0, (1.0 - d) * 0.35 * in.heat, in.heat > 0.12);
-  // Orthogonal secondary dimensionality (Declaration density / LOC mass):
-  // - Luminous inner nucleus scales continuously with decl_d
-  // - Dense high-declaration modules (decl_d >= 0.54) gain a crisp concentric double-shell ring
+  let ring = select(0.0, smoothstep(0.56, 0.84, d) * (1.0 - smoothstep(0.84, 1.0, d)), in.pulse > 0.06 || in.live_st > 1.5);
   let dd = clamp(in.decl_d, 0.0, 1.0);
-  let core_glow = select(0.0, smoothstep(0.54, 0.10, d) * dd * dd * 0.58, sh != 5u);
+  let core_glow = select(0.0, smoothstep(0.54, 0.10, d) * (dd * dd * 0.52 + select(0.0, 0.32, in.live_st > 1.5)), sh != 5u);
   let has_shell = sh != 5u && dd > 0.54;
-  let shell_groov = select(1.0, 1.0 - 0.46 * smoothstep(0.54, 0.65, d) * (1.0 - smoothstep(0.70, 0.80, d)), has_shell);
-  let shell_hi = select(0.0, smoothstep(0.74, 0.88, d) * (1.0 - smoothstep(0.92, 1.0, d)) * ((dd - 0.54) / 0.46) * 0.55, has_shell);
+  let shell_groov = select(1.0, 1.0 - 0.44 * smoothstep(0.54, 0.65, d) * (1.0 - smoothstep(0.70, 0.80, d)), has_shell);
+  let shell_hi = select(0.0, smoothstep(0.74, 0.88, d) * (1.0 - smoothstep(0.92, 1.0, d)) * ((dd - 0.54) / 0.46) * 0.52, has_shell);
   let body_col = in.col.rgb * shell_groov;
-  let c = mix(body_col, vec3<f32>(0.84, 0.97, 1.0), clamp(ring * 0.95 + halo + rim + core_glow + shell_hi, 0.0, 1.0));
+  let hi_tint = select(vec3<f32>(0.86, 0.98, 1.0), vec3<f32>(1.0, 0.95, 0.86), in.live_st > 2.5 && in.live_st < 3.5);
+  let c = mix(body_col, hi_tint, clamp(ring * 0.85 + rim + core_glow + shell_hi, 0.0, 1.0));
   return vec4<f32>(c, in.col.a * edge);
+}
+`;
+
+// Restrained Half-Res OLED Bloom Emitter Pass (renders ONLY active live / hover / landmark optical halos)
+const GLOW_NODE_WGSL = `
+struct Node {
+  x: f32,
+  y: f32,
+  flags_meta: u32,
+  radius: f32,
+};
+struct View {
+  pan: vec2<f32>,
+  zoom: f32,
+  aspect: f32,
+  has_sel: f32,
+  time: f32,
+  vp_w: f32,
+  vp_h: f32,
+  layout_mode: f32,
+  lens_mode: f32,
+  has_search: f32,
+  size_mode: f32,
+  show_candidates: f32,
+  wire_mode: f32,
+  has_hover: f32,
+  live_focus: f32,
+};
+@group(0) @binding(0) var<storage, read> nodes: array<Node>;
+@group(0) @binding(1) var<storage, read> state: array<vec4<f32>>;
+@group(0) @binding(2) var<uniform> view: View;
+@group(0) @binding(3) var<storage, read> dyn_radii: array<f32>;
+@group(0) @binding(4) var<storage, read> ext_meta: array<vec4<f32>>;
+@group(0) @binding(5) var<storage, read> live: array<vec4<f32>>;
+
+struct VSOut {
+  @builtin(position) pos: vec4<f32>,
+  @location(0) uv: vec2<f32>,
+  @location(1) col: vec4<f32>,
+};
+
+@vertex
+fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSOut {
+  var quad = array<vec2<f32>, 6>(
+    vec2<f32>(-1.0, -1.0), vec2<f32>(1.0, -1.0), vec2<f32>(-1.0, 1.0),
+    vec2<f32>(-1.0,  1.0), vec2<f32>(1.0, -1.0), vec2<f32>( 1.0, 1.0)
+  );
+  let q = quad[vid];
+  let st = state[iid];
+  let z_bits = u32(st.z + 0.5);
+  var out: VSOut;
+  out.uv = q;
+  if ((z_bits & 256u) != 0u) {
+    out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
+    out.col = vec4<f32>(0.0);
+    return out;
+  }
+
+  let lv = live[iid];
+  let lv_st = u32(lv.x + 0.5);
+  let hov_tag = u32(lv.z + 0.5);
+  let is_focus = (z_bits & 1u) != 0u;
+  let is_match = (z_bits & 2u) != 0u;
+  let is_pillar = (z_bits & 4u) != 0u;
+  let is_si_dir = (z_bits & 64u) != 0u;
+  let epk = u32(ext_meta[iid].w + 0.5);
+  let etier = epk & 7u;
+  let flash = max(st.y, lv.y);
+
+  var glow_rgb = vec3<f32>(0.0);
+  var energy = 0.0;
+  var r_scale = 2.8;
+
+  if (lv_st == 4u) {
+    let pulse = 0.80 + 0.20 * sin(view.time * 5.2);
+    glow_rgb = vec3<f32>(1.00, 0.24, 0.30);
+    energy = 0.82 * pulse + flash * 0.45;
+    r_scale = 4.2;
+  } else if (lv_st == 2u) {
+    let breath = 0.72 + 0.28 * sin(view.time * 3.8 + f32(iid) * 0.7);
+    glow_rgb = vec3<f32>(0.22, 0.82, 1.00);
+    energy = 0.64 * breath + flash * 0.35;
+    r_scale = 3.8;
+  } else if (lv_st == 3u) {
+    glow_rgb = mix(vec3<f32>(0.10, 0.90, 0.58), vec3<f32>(0.98, 0.86, 0.32), clamp(flash * 0.55, 0.0, 0.55));
+    energy = 0.44 + flash * 0.75;
+    r_scale = 3.6 + flash * 1.4;
+  } else if (lv_st == 5u) {
+    glow_rgb = vec3<f32>(0.98, 0.72, 0.14);
+    energy = 0.40 + flash * 0.35;
+    r_scale = 3.2;
+  } else if (is_focus || hov_tag == 1u || is_match) {
+    glow_rgb = vec3<f32>(0.36, 0.86, 1.00);
+    energy = 0.52;
+    r_scale = 3.5;
+  } else if (lv_st == 1u || flash > 0.08) {
+    glow_rgb = vec3<f32>(0.22, 0.78, 0.98);
+    energy = 0.20 + flash * 0.45;
+    r_scale = 3.0;
+  } else if (view.live_focus < 0.5 && view.has_sel < 0.5 && view.has_hover < 0.5) {
+    // Restrained optical starlight on verified landmarks when idle/standby
+    if (etier == 4u) {
+      glow_rgb = vec3<f32>(0.02, 0.96, 1.00);
+      energy = 0.24;
+      r_scale = 3.1;
+    } else if (is_si_dir) {
+      glow_rgb = vec3<f32>(0.98, 0.80, 0.14);
+      energy = 0.22;
+      r_scale = 2.9;
+    } else if (is_pillar) {
+      glow_rgb = vec3<f32>(0.72, 0.48, 0.98);
+      energy = 0.14;
+      r_scale = 2.5;
+    }
+  }
+
+  if (energy <= 0.01) {
+    out.pos = vec4<f32>(2.0, 2.0, 0.0, 1.0);
+    out.col = vec4<f32>(0.0);
+    return out;
+  }
+
+  let n = nodes[iid];
+  let r_px = max(4.0, dyn_radii[iid] * clamp(sqrt(view.zoom), 0.74, 2.15)) * r_scale;
+  let cx = (n.x + view.pan.x) * view.zoom / view.aspect;
+  let cy = (n.y + view.pan.y) * view.zoom;
+  let rx = (r_px * 2.0) / max(1.0, view.vp_w);
+  let ry = (r_px * 2.0) / max(1.0, view.vp_h);
+
+  out.pos = vec4<f32>(cx + q.x * rx, cy + q.y * ry, 0.0, 1.0);
+  out.col = vec4<f32>(glow_rgb, energy);
+  return out;
+}
+
+@fragment
+fn fs(in: VSOut) -> @location(0) vec4<f32> {
+  let r2 = dot(in.uv, in.uv);
+  if (r2 > 1.0) { discard; }
+  let fall = exp(-r2 * 4.2) * (1.0 - r2);
+  return vec4<f32>(in.col.rgb, in.col.a * fall);
+}
+`;
+
+// 9-tap separable Gaussian blur for half-res OLED HDR bloom
+const BLOOM_BLUR_WGSL = `
+struct BlurDir {
+  step: vec2<f32>,
+  pad: vec2<f32>,
+};
+@group(0) @binding(0) var src_tex: texture_2d<f32>;
+@group(0) @binding(1) var src_smp: sampler;
+@group(0) @binding(2) var<uniform> bdir: BlurDir;
+
+struct VSOut {
+  @builtin(position) pos: vec4<f32>,
+  @location(0) uv: vec2<f32>,
+};
+
+@vertex
+fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
+  var p = array<vec2<f32>, 3>(
+    vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0)
+  );
+  let xy = p[vid];
+  var out: VSOut;
+  out.pos = vec4<f32>(xy, 0.0, 1.0);
+  out.uv = vec2<f32>(xy.x * 0.5 + 0.5, 0.5 - xy.y * 0.5);
+  return out;
+}
+
+@fragment
+fn fs(in: VSOut) -> @location(0) vec4<f32> {
+  let d = bdir.step;
+  var acc = textureSample(src_tex, src_smp, in.uv) * 0.227027;
+  acc += (textureSample(src_tex, src_smp, in.uv + d * 1.384615) + textureSample(src_tex, src_smp, in.uv - d * 1.384615)) * 0.316216;
+  acc += (textureSample(src_tex, src_smp, in.uv + d * 3.230769) + textureSample(src_tex, src_smp, in.uv - d * 3.230769)) * 0.070270;
+  return acc;
+}
+`;
+
+// Restrained tone-mapped additive composite onto #000000 OLED swapchain
+const BLOOM_COMP_WGSL = `
+@group(0) @binding(0) var bloom_tex: texture_2d<f32>;
+@group(0) @binding(1) var bloom_smp: sampler;
+
+struct VSOut {
+  @builtin(position) pos: vec4<f32>,
+  @location(0) uv: vec2<f32>,
+};
+
+@vertex
+fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
+  var p = array<vec2<f32>, 3>(
+    vec2<f32>(-1.0, -1.0), vec2<f32>(3.0, -1.0), vec2<f32>(-1.0, 3.0)
+  );
+  let xy = p[vid];
+  var out: VSOut;
+  out.pos = vec4<f32>(xy, 0.0, 1.0);
+  out.uv = vec2<f32>(xy.x * 0.5 + 0.5, 0.5 - xy.y * 0.5);
+  return out;
+}
+
+@fragment
+fn fs(in: VSOut) -> @location(0) vec4<f32> {
+  let raw = textureSample(bloom_tex, bloom_smp, in.uv).rgb;
+  // Soft shoulder prevents overlapping blooms from washing out into harsh blobs
+  let toned = (raw / (vec3<f32>(1.0) + raw * 0.55)) * 0.58;
+  return vec4<f32>(toned, 1.0);
 }
 `;
 
@@ -876,13 +1160,50 @@ function shortModName(path) {
   return parts.length > 2 ? parts.slice(-2).join('.') : path;
 }
 
+function classifyLiveStatusForEvent(ev) {
+  if (!ev) return LIVE_ACTIVE;
+  const k = (ev.kind || 'status').toLowerCase();
+  const low = String(ev.text || '').trimStart().toLowerCase();
+  if (low.startsWith('error:') || low.startsWith('✖') || low.includes(': error:') || low.includes('build failed') || low.includes('exit=1')) {
+    return LIVE_FAILED;
+  }
+  if (low.includes("declaration uses 'sorry'") || low.includes('declaration uses `sorry`')) {
+    return LIVE_SORRY;
+  }
+  if (
+    low.includes('] built ') ||
+    low.startsWith('built ') ||
+    low.includes('build completed successfully') ||
+    low.includes('uncached pass') ||
+    low.includes('does not depend on any axioms')
+  ) {
+    return LIVE_BUILT;
+  }
+  if (low.includes('] building ') || low.startsWith('building ') || low.includes('] compiling ')) {
+    return LIVE_WORKING;
+  }
+  if (k === 'tool' || k === 'thinking') return LIVE_ACTIVE;
+  return LIVE_ACTIVE;
+}
+
+function statusStringToLiveCode(st) {
+  if (st === 'failed' || st === 'error') return LIVE_FAILED;
+  if (st === 'working' || st === 'building' || st === 'running') return LIVE_WORKING;
+  if (st === 'built' || st === 'ok' || st === 'verified') return LIVE_BUILT;
+  if (st === 'sorry') return LIVE_SORRY;
+  if (st === 'active') return LIVE_ACTIVE;
+  return LIVE_NONE;
+}
+
 function pulseKindForEvent(ev) {
+  const ls = classifyLiveStatusForEvent(ev);
+  if (ls === LIVE_FAILED) return 3;
+  if (ls === LIVE_BUILT) return 2;
+  if (ls === LIVE_SORRY) return 1;
   const k = (ev?.kind || 'status').toLowerCase();
-  const txt = (ev?.text || '').toLowerCase();
-  if (txt.includes('error') || txt.includes('failed') || txt.includes('exit=1')) return 3;
   if (k === 'lean') return 2;
   if (k === 'tool') return 1;
-  return 0; // thinking / status
+  return 0; // thinking / status / working
 }
 
 function colorForPulseKind(pk, alpha = 1) {
@@ -920,6 +1241,7 @@ export async function mountGraphBlueprinter({
   onOpenInIndex,
   onOpenLiveFeed,
 }) {
+  ensureGraphCss();
   const graphWasmUrl = assetUrl('/graph.wasm');
   const [res, tagsDoc, graphWasmMod] = await Promise.all([
     fetch('/graph.bin').then((r) => (r.ok ? r : fetch('/data/graph.bin'))),
@@ -996,6 +1318,13 @@ export async function mountGraphBlueprinter({
   const sizeGroupEl = el('graph-size-group');
   const legFootEl = el('ghud-leg-foot');
   const moreBtn = el('graph-more-toggle');
+  const wireGroupEl = el('graph-wire-group');
+  const liveFocusBtn = el('graph-live-focus');
+  const liveRailEl = el('graph-live-rail');
+  const liveRailTitleEl = el('glr-title');
+  const liveRailCountsEl = el('glr-counts');
+  const liveRailChipsEl = el('glr-chips');
+  const liveRailFocusBtn = el('glr-focus-btn');
   const followBtn = el('graph-follow');
   const candidatesBtn = el('graph-candidates');
   const groupSelectEl = el('graph-group-select');
@@ -1551,10 +1880,16 @@ export async function mountGraphBlueprinter({
 
   const layouts = [radialXY, layersXY, debtXY, pillarsXY, scaleXY];
   const curPos = new Float32Array(graphWasm.memory.buffer, graphWasm.cur_pos_ptr(), nodeCount * 2);
+  const edgeCtrlF32 = new Float32Array(graphWasm.memory.buffer, graphWasm.edge_ctrl_ptr(), Math.max(1, edgeCount) * 2);
+  const hoverTagU8 = new Uint8Array(graphWasm.memory.buffer, graphWasm.hover_tag_ptr(), nodeCount);
   let targetPos = radialXY;
 
   // Per-node live/selection/heat state: [coneTag, livePulse, flagsBits(focus|match|pillar), heatTrail]
   const stateF32 = new Float32Array(nodeCount * 4);
+  // Persistent live session state buffer: [liveStatus(0..5), eventFlash(0..1), hoverTag(0..3), recency(0..1)]
+  const liveF32 = new Float32Array(nodeCount * 4);
+  const sessionLiveById = new Map(); // id -> { status: number, ts: number, elapsed_ms: number, traces: number, text: string }
+  const builtToasts = []; // [{ nodeId, ts, label }]
   const searchMatchMask = new Uint8Array(nodeCount);
   const nodeHeat = new Float32Array(nodeCount);
   const colabModStats = new Map(); // modPath -> BuildModule
@@ -1857,31 +2192,71 @@ function isNoiseTraceEvent(ev) {
     camTarget = { panX: -cx, panY: -cy + 0.04 / z, zoom: z };
   }
 
-  // Dynamic GPU/CPU Particle Pool (768 particles)
-  // Particle layout (16B): u32 edge_idx, f32 t, f32 speed, f32 kind
-  const particleBufRaw = new ArrayBuffer(PARTICLE_COUNT * 16);
-  const particleU32 = new Uint32Array(particleBufRaw);
+  // Dual-Mode GPU/CPU Particle Pool (2,048 particles × 32B = 64 KB):
+  // [0..FIBER_PARTICLES-1]: fiber photons (p0=[edge_idx, t, speed, kind], p1=[0, 0, 0, dir])
+  // [FIBER_PARTICLES..PARTICLE_COUNT-1]: free-physics optical sparks (p0=[x, y, vx, vy], p1=[1, life, maxLife, kind+szFrac])
+  const particleBufRaw = new ArrayBuffer(PARTICLE_COUNT * 32);
   const particleF32 = new Float32Array(particleBufRaw);
   let particlesDirty = true;
+  let sparkCursor = FIBER_PARTICLES;
+  let sparksActiveUntil = 0;
+  const pendingSparkSlices = [];
 
-  // Pre-collect pillar-connected edges for subtle ambient standby proof-flow (skip hidden barrels)
-  const pillarEdges = [];
-  const nonBarrelAmbient = [];
-  for (let i = 0; i < edgeCount; i++) {
-    const s = edgesU32[i * 2];
-    const d = edgesU32[i * 2 + 1];
-    if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
-    if (nonBarrelAmbient.length < 240) nonBarrelAmbient.push(i);
-    if (pillarIds.has(s) || pillarIds.has(d)) pillarEdges.push(i);
+  function spawnSparkBurst(nodeId, kind, count = 28, speedScale = 1.0) {
+    if (nodeId < 0 || nodeId >= nodeCount || count <= 0) return;
+    const x0 = curPos[nodeId * 2];
+    const y0 = curPos[nodeId * 2 + 1];
+    const n = Math.min(count, SPARK_PARTICLES);
+    const startSlot = sparkCursor;
+    let firstCount = 0;
+    let wrapCount = 0;
+    for (let k = 0; k < n; k++) {
+      const slot = sparkCursor;
+      sparkCursor++;
+      if (sparkCursor >= PARTICLE_COUNT) sparkCursor = FIBER_PARTICLES;
+      if (slot >= startSlot) firstCount++;
+      else wrapCount++;
+      const ang = (k / n) * Math.PI * 2 + ((k * 0.6180339) % 1) * 0.35;
+      const spd = (0.10 + ((k * 17) % 13) * 0.016) * speedScale;
+      const life = 0.55 + ((k * 11) % 7) * 0.075;
+      const szFrac = 0.15 + ((k * 7) % 10) * 0.07;
+      const pKind = kind === 1 && k % 4 === 0 ? 2 : kind; // subtle gold accent sparks on BUILT
+      const base = slot * 8;
+      particleF32[base] = x0;
+      particleF32[base + 1] = y0;
+      particleF32[base + 2] = Math.cos(ang) * spd;
+      particleF32[base + 3] = Math.sin(ang) * spd;
+      particleF32[base + 4] = 1.0; // mode=1 free-physics spark
+      particleF32[base + 5] = life;
+      particleF32[base + 6] = life;
+      particleF32[base + 7] = pKind + Math.min(0.95, szFrac);
+    }
+    if (firstCount > 0) pendingSparkSlices.push({ start: startSlot, count: firstCount });
+    if (wrapCount > 0) pendingSparkSlices.push({ start: FIBER_PARTICLES, count: wrapCount });
+    sparksActiveUntil = Math.max(sparksActiveUntil, performance.now() + 1450);
   }
-  const fallbackAmbientEdges = pillarEdges.length ? pillarEdges : nonBarrelAmbient;
+
+  function writeFiberParticle(pIdx, eIdx, t0, speed, kind, dir = 1) {
+    const base = pIdx * 8;
+    particleF32[base] = eIdx;
+    particleF32[base + 1] = t0;
+    particleF32[base + 2] = speed;
+    particleF32[base + 3] = kind;
+    particleF32[base + 4] = 0.0; // mode=0 fiber photon
+    particleF32[base + 5] = 0.0;
+    particleF32[base + 6] = 0.0;
+    particleF32[base + 7] = dir;
+  }
 
   function rebuildParticles() {
     let pIdx = 0;
+    const cap = FIBER_PARTICLES;
+
     if (selectedId >= 0) {
       const upEdges = [];
       const dnEdges = [];
       for (let i = 0; i < edgeCount; i++) {
+        if (edgeKindArr[i] >= EDGE_KIND_BRIDGE_CANDIDATE) continue;
         const s = edgesU32[i * 2];
         const d = edgesU32[i * 2 + 1];
         if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
@@ -1892,86 +2267,100 @@ function isNoiseTraceEvent(ev) {
       }
       const total = upEdges.length + dnEdges.length;
       if (total > 0) {
-        const upQuota = Math.min(PARTICLE_COUNT, Math.round((PARTICLE_COUNT * upEdges.length) / total));
-        for (let k = 0; k < upQuota && upEdges.length; k++) {
-          const eIdx = upEdges[k % upEdges.length];
-          particleU32[pIdx * 4] = eIdx;
-          particleF32[pIdx * 4 + 1] = (k * 0.6180339) % 1;
-          particleF32[pIdx * 4 + 2] = 0.28 + ((k * 17) % 11) * 0.025;
-          particleF32[pIdx * 4 + 3] = 0; // cyan upstream
-          pIdx++;
+        const budget = Math.min(cap, Math.max(48, total * 3));
+        const upQuota = Math.min(budget, Math.round((budget * upEdges.length) / total));
+        for (let k = 0; k < upQuota && upEdges.length && pIdx < cap; k++) {
+          writeFiberParticle(pIdx++, upEdges[k % upEdges.length], (k * 0.6180339) % 1, 0.26 + ((k * 17) % 9) * 0.022, 0, 1);
         }
-        for (let k = 0; pIdx < PARTICLE_COUNT && dnEdges.length; k++) {
-          const eIdx = dnEdges[k % dnEdges.length];
-          particleU32[pIdx * 4] = eIdx;
-          particleF32[pIdx * 4 + 1] = (k * 0.381966) % 1;
-          particleF32[pIdx * 4 + 2] = 0.28 + ((k * 13) % 11) * 0.025;
-          particleF32[pIdx * 4 + 3] = 1; // emerald downstream
-          pIdx++;
+        for (let k = 0; pIdx < budget && dnEdges.length && pIdx < cap; k++) {
+          writeFiberParticle(pIdx++, dnEdges[k % dnEdges.length], (k * 0.381966) % 1, 0.26 + ((k * 13) % 9) * 0.022, 1, 1);
         }
       }
-    } else if (lensMode === LENS_SILICON) {
-      // Flow luminous cyan/emerald particles up the PhysProof -> PhysProof-SoC RTL proof cone
-      const pool = siliconEdges.length ? siliconEdges : fallbackAmbientEdges;
-      const n = pool.length ? Math.min(420, PARTICLE_COUNT) : 0;
-      for (let k = 0; k < n; k++) {
-        const eIdx = pool[k % pool.length];
-        const s = edgesU32[eIdx * 2];
-        const d = edgesU32[eIdx * 2 + 1];
-        particleU32[pIdx * 4] = eIdx;
-        particleF32[pIdx * 4 + 1] = (k * 0.6180339) % 1;
-        particleF32[pIdx * 4 + 2] = 0.24 + ((k * 13) % 9) * 0.022;
-        particleF32[pIdx * 4 + 3] = siliconDirectIds.has(s) || siliconDirectIds.has(d) ? 0 : 1; // cyan direct / emerald cone
-        pIdx++;
-      }
-    } else if (lensMode === LENS_BLAST) {
-      // Flow particles outward from top sorry/axiom culprits along contagion edges
-      const debtEdges = [];
+    } else if (hoveredId >= 0) {
+      // Zero-click hover spotlight: crisp directional photons along immediate 1-hop fibers
+      const upEdges = [];
+      const dnEdges = [];
       for (let i = 0; i < edgeCount; i++) {
+        if (edgeKindArr[i] >= EDGE_KIND_BRIDGE_CANDIDATE) continue;
         const s = edgesU32[i * 2];
         const d = edgesU32[i * 2 + 1];
         if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
-        if (debtHop[d] === 0 || debtHop[d] === 1) debtEdges.push(i);
+        if (s === hoveredId) upEdges.push(i);
+        else if (d === hoveredId) dnEdges.push(i);
       }
-      const pool = debtEdges.length ? debtEdges : fallbackAmbientEdges;
-      const n = pool.length ? Math.min(360, PARTICLE_COUNT) : 0;
-      for (let k = 0; k < n; k++) {
-        particleU32[pIdx * 4] = pool[k % pool.length];
-        particleF32[pIdx * 4 + 1] = (k * 0.6180339) % 1;
-        particleF32[pIdx * 4 + 2] = 0.22 + ((k * 7) % 9) * 0.02;
-        particleF32[pIdx * 4 + 3] = 3; // amber contagion
-        pIdx++;
+      const upN = Math.min(260, upEdges.length * 4);
+      const dnN = Math.min(260, dnEdges.length * 4);
+      for (let k = 0; k < upN && upEdges.length && pIdx < cap; k++) {
+        writeFiberParticle(pIdx++, upEdges[k % upEdges.length], (k * 0.6180339) % 1, 0.34 + ((k * 7) % 7) * 0.025, 0, 1);
       }
-    } else if (fallbackAmbientEdges.length) {
-      // Ambient gentle proof flow along PP-XXXX pillar cones
-      const n = Math.min(260, PARTICLE_COUNT);
-      for (let k = 0; k < n; k++) {
-        particleU32[pIdx * 4] = fallbackAmbientEdges[k % fallbackAmbientEdges.length];
-        particleF32[pIdx * 4 + 1] = (k * 0.6180339) % 1;
-        particleF32[pIdx * 4 + 2] = 0.14 + ((k * 11) % 7) * 0.018;
-        particleF32[pIdx * 4 + 3] = k % 3 === 0 ? 2 : 1; // pillar violet / emerald
-        pIdx++;
+      for (let k = 0; k < dnN && dnEdges.length && pIdx < cap; k++) {
+        writeFiberParticle(pIdx++, dnEdges[k % dnEdges.length], (k * 0.381966) % 1, 0.34 + ((k * 11) % 7) * 0.025, 1, 1);
+      }
+    } else {
+      // Active Live Build Causality Photons (converging into WORKING nodes, pulsing FAILED faults)
+      // Standby stays completely still when nothing is actively working/failing!
+      const workEdges = [];
+      const failEdges = [];
+      for (let i = 0; i < edgeCount; i++) {
+        if (edgeKindArr[i] >= EDGE_KIND_BRIDGE_CANDIDATE) continue;
+        const s = edgesU32[i * 2];
+        const d = edgesU32[i * 2 + 1];
+        if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
+        const sst = liveF32[s * 4];
+        const dst = liveF32[d * 4];
+        if (sst === LIVE_FAILED || dst === LIVE_FAILED) failEdges.push(i);
+        else if (sst === LIVE_WORKING) workEdges.push(i);
+      }
+      if (workEdges.length || failEdges.length) {
+        const wN = Math.min(360, workEdges.length * 4);
+        for (let k = 0; k < wN && pIdx < cap; k++) {
+          writeFiberParticle(pIdx++, workEdges[k % workEdges.length], (k * 0.6180339) % 1, 0.38 + ((k * 11) % 9) * 0.024, 0, 1);
+        }
+        const fN = Math.min(220, failEdges.length * 4);
+        for (let k = 0; k < fN && pIdx < cap; k++) {
+          writeFiberParticle(pIdx++, failEdges[k % failEdges.length], (k * 0.381966) % 1, 0.32 + ((k * 7) % 7) * 0.022, 3, 1);
+        }
+      } else if (lensMode === LENS_SILICON && siliconEdges.length) {
+        const n = Math.min(280, siliconEdges.length * 2, cap);
+        for (let k = 0; k < n && pIdx < cap; k++) {
+          const eIdx = siliconEdges[k % siliconEdges.length];
+          const s = edgesU32[eIdx * 2];
+          const d = edgesU32[eIdx * 2 + 1];
+          writeFiberParticle(pIdx++, eIdx, (k * 0.6180339) % 1, 0.22 + ((k * 13) % 7) * 0.018, siliconDirectIds.has(s) || siliconDirectIds.has(d) ? 0 : 1, 1);
+        }
+      } else if (lensMode === LENS_BLAST) {
+        const debtEdges = [];
+        for (let i = 0; i < edgeCount; i++) {
+          if (edgeKindArr[i] >= EDGE_KIND_BRIDGE_CANDIDATE) continue;
+          const s = edgesU32[i * 2];
+          const d = edgesU32[i * 2 + 1];
+          if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
+          if (debtHop[d] === 0 || debtHop[d] === 1) debtEdges.push(i);
+        }
+        const n = Math.min(240, debtEdges.length * 2, cap);
+        for (let k = 0; k < n && pIdx < cap; k++) {
+          writeFiberParticle(pIdx++, debtEdges[k % debtEdges.length], (k * 0.6180339) % 1, 0.20 + ((k * 7) % 7) * 0.018, 4, 1);
+        }
       }
     }
-    while (pIdx < PARTICLE_COUNT) {
-      particleU32[pIdx * 4] = 0;
-      particleF32[pIdx * 4 + 1] = 0;
-      particleF32[pIdx * 4 + 2] = 0; // inactive
-      particleF32[pIdx * 4 + 3] = 0;
-      pIdx++;
+
+    while (pIdx < cap) {
+      writeFiberParticle(pIdx++, 0, 0, 0, 0, 1);
     }
     particlesDirty = true;
   }
 
-  // Live arcs, active comets, topological shockwave ripples, expanding burst rings & replay timeline
-  const traceArcs = []; // [{ srcId, dstId, ts, pulseKind }]
-  const burstRings = []; // [{ nodeId, ts, pulseKind, maxR }]
+  // Live focus comets (short-lived), tight optical burst shockwaves, downstream ripples & replay timeline
+  const traceArcs = []; // [{ srcId, dstId, ts, pulseKind }] — capped strictly to 3 short-lived (2.2s) filaments
+  const burstRings = []; // [{ nodeId, ts, pulseKind, maxR, doubleRing }]
   const rippleQueue = []; // [{ nodeId, fireAt, strength, pulseKind }]
   const traceTimeline = []; // Chronological events resolved to a module node
   const seenSeqs = new Set();
 
   let layoutMode = LAYOUT_RADIAL;
   let lensMode = LENS_STATUS;
+  let wireMode = WIRE_SMART;
+  let liveFocusEnabled = false;
   let panX = 0;
   let panY = 0.04;
   let zoom = 0.82;
@@ -1985,11 +2374,15 @@ function isNoiseTraceEvent(ev) {
   let searchMatches = [];
   let hasSearch = false;
   let stateDirty = true;
+  let liveDirty = true;
   let epistDirty = true;
   let homeDirty = true;
+  let edgeCtrlDirty = true;
   let running = true;
   let backendName = 'Canvas 2D';
   let subgroupsEnabled = false;
+  let workingLiveCount = 0;
+  let failedLiveCount = 0;
 
   function defaultCameraForLayout(idx) {
     const rect = canvas.getBoundingClientRect();
@@ -2040,26 +2433,215 @@ function isNoiseTraceEvent(ev) {
     return { up: (packed >>> 16) & 0xffff, down: packed & 0xffff };
   }
 
-  function triggerTopologicalRipple(centerId, pulseKind, now) {
+  function triggerTopologicalRipple(centerId, pulseKind, now, downstreamOnly = false) {
     const visited = new Uint8Array(nodeCount);
     visited[centerId] = 1;
     let frontier = [centerId];
-    for (let hop = 1; hop <= 3 && frontier.length; hop++) {
+    for (let hop = 1; hop <= 2 && frontier.length; hop++) {
       const next = [];
       for (const u of frontier) {
         for (const v of inAdj[u]) {
           if (!visited[v]) { visited[v] = 1; next.push(v); }
         }
-        for (const v of outAdj[u]) {
-          if (!visited[v]) { visited[v] = 1; next.push(v); }
+        if (!downstreamOnly) {
+          for (const v of outAdj[u]) {
+            if (!visited[v]) { visited[v] = 1; next.push(v); }
+          }
         }
       }
-      const fireAt = now + hop * 115;
-      const strength = Math.max(0.32, 0.9 - hop * 0.22);
-      for (const v of next.slice(0, 96)) {
+      const fireAt = now + hop * 95;
+      const strength = Math.max(0.28, 0.78 - hop * 0.24);
+      for (const v of next.slice(0, 64)) {
         rippleQueue.push({ nodeId: v, fireAt, strength, pulseKind });
       }
       frontier = next;
+    }
+  }
+
+  function fmtDurShort(ms) {
+    if (!ms || ms <= 0) return '';
+    return ms >= 1000 ? `${(ms / 1000).toFixed(ms >= 10000 ? 0 : 1)}s` : `${Math.round(ms)}ms`;
+  }
+
+  function renderLiveSignalRail() {
+    workingLiveCount = 0;
+    failedLiveCount = 0;
+    let builtCnt = 0;
+    let sorryCnt = 0;
+    let activeCnt = 0;
+    for (const entry of sessionLiveById.values()) {
+      if (entry.status === LIVE_FAILED) failedLiveCount++;
+      else if (entry.status === LIVE_WORKING) workingLiveCount++;
+      else if (entry.status === LIVE_BUILT) builtCnt++;
+      else if (entry.status === LIVE_SORRY) sorryCnt++;
+      else if (entry.status === LIVE_ACTIVE) activeCnt++;
+    }
+    if (!liveRailEl) return;
+    if (sessionLiveById.size === 0) {
+      liveRailEl.hidden = true;
+      return;
+    }
+    liveRailEl.hidden = false;
+    liveRailEl.classList.toggle('has-fail', failedLiveCount > 0);
+    liveRailEl.classList.toggle('is-live', liveStreamActive || workingLiveCount > 0);
+    if (liveRailTitleEl) {
+      liveRailTitleEl.textContent =
+        failedLiveCount > 0
+          ? 'FAULT DETECTED'
+          : workingLiveCount > 0 || liveStreamActive
+            ? 'LIVE SIGNAL'
+            : 'SESSION MAP';
+    }
+    if (liveRailCountsEl) {
+      const frag = document.createDocumentFragment();
+      const pushStat = (cls, txt) => {
+        const sp = document.createElement('span');
+        sp.className = cls;
+        sp.textContent = txt;
+        frag.appendChild(sp);
+      };
+      if (builtCnt > 0) pushStat('glr-stat-built', `✓ ${builtCnt} BUILT`);
+      if (workingLiveCount > 0) pushStat('glr-stat-work', `◉ ${workingLiveCount} WORKING`);
+      if (failedLiveCount > 0) pushStat('glr-stat-fail', `✕ ${failedLiveCount} FAIL`);
+      if (sorryCnt > 0) pushStat('glr-stat-sorry', `▲ ${sorryCnt} SORRY`);
+      if (!builtCnt && !workingLiveCount && !failedLiveCount && !sorryCnt && activeCnt > 0) {
+        pushStat('glr-stat-work', `· ${activeCnt} TOUCHED`);
+      }
+      liveRailCountsEl.replaceChildren(frag);
+    }
+    if (liveRailFocusBtn) {
+      liveRailFocusBtn.setAttribute('aria-pressed', liveFocusEnabled ? 'true' : 'false');
+    }
+    if (liveRailChipsEl) {
+      const prio = (st) => (st === LIVE_FAILED ? 5 : st === LIVE_WORKING ? 4 : st === LIVE_SORRY ? 3 : st === LIVE_BUILT ? 2 : 1);
+      const ranked = [...sessionLiveById.entries()]
+        .filter(([id]) => !isHiddenBarrel(id) && rows[id])
+        .sort((a, b) => prio(b[1].status) - prio(a[1].status) || (b[1].ts || 0) - (a[1].ts || 0))
+        .slice(0, 6);
+      const frag = document.createDocumentFragment();
+      for (const [id, info] of ranked) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const stCls =
+          info.status === LIVE_FAILED
+            ? 'st-failed'
+            : info.status === LIVE_WORKING
+              ? 'st-working'
+              : info.status === LIVE_BUILT
+                ? 'st-built'
+                : info.status === LIVE_SORRY
+                  ? 'st-sorry'
+                  : 'st-active';
+        btn.className = `glr-chip ${stCls}`;
+        btn.title = `${rows[id].path} — click to fly & inspect dependency cone`;
+        const dot = document.createElement('span');
+        dot.className = 'glr-chip-dot';
+        const nm = document.createElement('span');
+        nm.className = 'glr-chip-nm';
+        nm.textContent = (rows[id].path || '').split('.').slice(-1)[0] || shortModName(rows[id].path);
+        btn.append(dot, nm);
+        const dur = fmtDurShort(info.elapsed_ms);
+        if (dur) {
+          const msEl = document.createElement('span');
+          msEl.className = 'glr-chip-ms';
+          msEl.textContent = dur;
+          btn.appendChild(msEl);
+        }
+        btn.addEventListener('click', () => flyToNode(id, 2.5, true));
+        frag.appendChild(btn);
+      }
+      liveRailChipsEl.replaceChildren(frag);
+    }
+  }
+
+  function setNodeLiveStatus(id, nextCode, { ts = Date.now(), elapsed_ms = 0, traces = 0, flash = 0, triggerImpulse = false, text = '' } = {}) {
+    if (id < 0 || id >= nodeCount || isHiddenBarrel(id) || nextCode === LIVE_NONE) return false;
+    const prev = sessionLiveById.get(id);
+    let effCode = nextCode;
+    // Preserve high-signal outcomes unless explicitly superseded by a newer build/working/fail state
+    if (prev && prev.status !== LIVE_NONE) {
+      if (nextCode === LIVE_ACTIVE && prev.status >= LIVE_WORKING) {
+        effCode = prev.status;
+      } else if (prev.status === LIVE_BUILT && nextCode === LIVE_SORRY && ts < prev.ts) {
+        effCode = LIVE_BUILT;
+      }
+    }
+    const statusChanged = !prev || prev.status !== effCode;
+    const nextRec = {
+      status: effCode,
+      ts: Math.max(prev?.ts || 0, ts || 0),
+      elapsed_ms: elapsed_ms || prev?.elapsed_ms || 0,
+      traces: Math.max(prev?.traces || 0, traces || 0),
+      text: text || prev?.text || '',
+      lastImpulseAt: prev?.lastImpulseAt || 0,
+    };
+    sessionLiveById.set(id, nextRec);
+
+    const recency = effCode === LIVE_FAILED || effCode === LIVE_WORKING || effCode === LIVE_BUILT ? 1.0 : 0.65;
+    liveF32[id * 4] = effCode;
+    if (flash > 0) liveF32[id * 4 + 1] = Math.max(liveF32[id * 4 + 1], flash);
+    liveF32[id * 4 + 3] = Math.max(liveF32[id * 4 + 3], recency);
+    liveDirty = true;
+
+    const now = performance.now();
+    if (triggerImpulse && (statusChanged || now - nextRec.lastImpulseAt > 450)) {
+      nextRec.lastImpulseAt = now;
+      if (effCode === LIVE_BUILT) {
+        graphWasm.impulse_shockwave?.(id, 0.25, 0.40);
+        layoutMoving = true;
+        spawnSparkBurst(id, 1, 34, 1.0);
+        burstRings.push({ nodeId: id, ts: now, pulseKind: 2, maxR: 34, doubleRing: true });
+        if (burstRings.length > 40) burstRings.shift();
+        const dur = fmtDurShort(nextRec.elapsed_ms);
+        builtToasts.push({ nodeId: id, ts: now, label: dur ? `✓ BUILT ${dur}` : '✓ BUILT' });
+        if (builtToasts.length > 12) builtToasts.shift();
+        triggerTopologicalRipple(id, 2, now, true);
+      } else if (effCode === LIVE_FAILED) {
+        graphWasm.impulse_shudder?.(id, 0.56);
+        layoutMoving = true;
+        spawnSparkBurst(id, 3, 26, 0.88);
+        burstRings.push({ nodeId: id, ts: now, pulseKind: 3, maxR: 32, doubleRing: true });
+        if (burstRings.length > 40) burstRings.shift();
+      } else if (effCode === LIVE_WORKING) {
+        spawnSparkBurst(id, 0, 12, 0.52);
+        burstRings.push({ nodeId: id, ts: now, pulseKind: 0, maxR: 22, doubleRing: false });
+        if (burstRings.length > 40) burstRings.shift();
+      } else if (effCode === LIVE_SORRY) {
+        spawnSparkBurst(id, 4, 14, 0.60);
+        burstRings.push({ nodeId: id, ts: now, pulseKind: 1, maxR: 24, doubleRing: false });
+        if (burstRings.length > 40) burstRings.shift();
+      }
+    }
+    return statusChanged;
+  }
+
+  function ingestActiveModules(list, { triggerImpulses = false } = {}) {
+    if (!Array.isArray(list) || !list.length) return;
+    let changed = false;
+    for (const m of list) {
+      if (!m?.module) continue;
+      const id = resolveModuleId(m.module);
+      if (id < 0) continue;
+      const code = statusStringToLiveCode(m.status || 'active');
+      if (code === LIVE_NONE) continue;
+      const prev = sessionLiveById.get(id);
+      const isFreshTransition = triggerImpulses && (!prev || prev.status !== code);
+      if (
+        setNodeLiveStatus(id, code, {
+          ts: +m.ts || Date.now(),
+          elapsed_ms: +m.elapsed_ms || 0,
+          traces: +m.traces || 0,
+          flash: isFreshTransition ? 1.0 : 0,
+          triggerImpulse: isFreshTransition,
+        })
+      ) {
+        changed = true;
+      }
+    }
+    renderLiveSignalRail();
+    if (changed) {
+      rebuildParticles();
+      lastOverlayTs = 0;
     }
   }
 
@@ -2072,7 +2654,18 @@ function isNoiseTraceEvent(ev) {
     }
     calloutEl.hidden = false;
     calloutEl.className = `graph-callout ${kindClassName(ev)}`;
-    if (callTagEl) callTagEl.textContent = (ev.kind || 'status').toUpperCase();
+    const ls = classifyLiveStatusForEvent(ev);
+    const tagTxt =
+      ls === LIVE_BUILT
+        ? 'BUILT ✓'
+        : ls === LIVE_FAILED
+          ? 'FAILED ✕'
+          : ls === LIVE_WORKING
+            ? 'BUILDING'
+            : ls === LIVE_SORRY
+              ? 'SORRY'
+              : (ev.kind || 'status').toUpperCase();
+    if (callTagEl) callTagEl.textContent = tagTxt;
     const clock = ev.ts ? fmtLocalClock(ev.ts) : '';
     const bits = [ev.seq ? `#${ev.seq}` : '', clock, ev.model || ''].filter(Boolean);
     if (callMetaEl) callMetaEl.textContent = bits.join(' · ');
@@ -2086,7 +2679,6 @@ function isNoiseTraceEvent(ev) {
     const wy = curPos[id * 2 + 1];
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
     const finalZoom = Math.max(zoom, targetZoom);
-    // On mobile, shift selected node into the upper visible half above the <=44% bottom sheet
     const yShift = isMobile && select ? 0.44 / finalZoom : 0;
     camTarget = { panX: -wx, panY: -wy + yShift, zoom: finalZoom };
     if (select) {
@@ -2097,45 +2689,56 @@ function isNoiseTraceEvent(ev) {
   }
 
   let lastTraceNode = -1;
+  const BUILT_MS_RE = /\(([\d.]+)(ms|s)\)/;
   function animateEventOnGraph(ev, { followCamera = false, paintCallout = true } = {}) {
     const id = resolveModuleId(ev?.module);
     if (id < 0) return -1;
     const now = performance.now();
     const pk = pulseKindForEvent(ev);
+    const ls = classifyLiveStatusForEvent(ev);
+    const noise = isNoiseTraceEvent(ev);
+    const dm = typeof ev?.text === 'string' ? BUILT_MS_RE.exec(ev.text) : null;
+    const durMs = dm ? Math.round(parseFloat(dm[1]) * (dm[2] === 's' ? 1000 : 1)) : 0;
 
-    stateF32[id * 4 + 1] = 1.0;
-    nodeHeat[id] = Math.min(1.0, Math.max(nodeHeat[id], 0.35) + 0.35);
-    stateF32[id * 4 + 3] = nodeHeat[id];
-    epistF32[id * 4 + 3] = pk;
-    stateDirty = true;
-    epistDirty = true;
+    if (!noise) {
+      stateF32[id * 4 + 1] = 1.0;
+      nodeHeat[id] = Math.min(1.0, Math.max(nodeHeat[id], 0.35) + 0.30);
+      stateF32[id * 4 + 3] = nodeHeat[id];
+      epistF32[id * 4 + 3] = pk;
+      stateDirty = true;
+      epistDirty = true;
 
-    if (lastTraceNode >= 0 && lastTraceNode !== id) {
-      traceArcs.push({ srcId: lastTraceNode, dstId: id, ts: now, pulseKind: pk });
-      if (traceArcs.length > 64) traceArcs.shift();
-    }
-    lastTraceNode = id;
+      const statusChanged = setNodeLiveStatus(id, ls, {
+        ts: ev.ts || Date.now(),
+        elapsed_ms: ls === LIVE_BUILT ? durMs : 0,
+        flash: 1.0,
+        triggerImpulse: ls === LIVE_BUILT || ls === LIVE_FAILED || ls === LIVE_WORKING || ls === LIVE_SORRY,
+        text: ev.text || '',
+      });
+      renderLiveSignalRail();
+      if (statusChanged) rebuildParticles();
 
-    // Expanding concentric burst shockwave ring (surges outward then fades cleanly)
-    burstRings.push({ nodeId: id, ts: now, pulseKind: pk, maxR: pk === 2 ? 36 : 26 });
-    if (burstRings.length > 48) burstRings.shift();
+      // Keep at most 3 short-lived (2.2s) subtle focus comets instead of 60s crisscrossing noodles
+      if (lastTraceNode >= 0 && lastTraceNode !== id && (ls === LIVE_BUILT || ls === LIVE_FAILED || ls === LIVE_WORKING)) {
+        traceArcs.push({ srcId: lastTraceNode, dstId: id, ts: now, pulseKind: pk });
+        if (traceArcs.length > 3) traceArcs.shift();
+      }
+      lastTraceNode = id;
 
-    // Animated topological shockwave ripple: 3-hop wave on LEAN compile, subtle 1-hop surge on tool/thinking
-    if (pk === 2) {
-      triggerTopologicalRipple(id, pk, now);
-    } else {
-      const nbrs = [...inAdj[id].slice(0, 12), ...outAdj[id].slice(0, 12)];
-      for (const v of nbrs) {
-        rippleQueue.push({ nodeId: v, fireAt: now + 90, strength: 0.42, pulseKind: pk });
+      if (ls === LIVE_ACTIVE) {
+        burstRings.push({ nodeId: id, ts: now, pulseKind: pk, maxR: 20, doubleRing: false });
+        if (burstRings.length > 40) burstRings.shift();
       }
     }
-    if (paintCallout) {
+
+    if (paintCallout && !noise) {
       calloutDismissed = false;
       showCallout(ev, id);
     }
-    if (followCamera) {
+    if (followCamera && !noise) {
       camTarget = { panX: -curPos[id * 2], panY: -curPos[id * 2 + 1], zoom: Math.max(zoom, 1.9) };
     }
+    lastOverlayTs = 0;
     return id;
   }
 
@@ -2695,7 +3298,30 @@ function isNoiseTraceEvent(ev) {
       if (hit !== hoveredId) {
         hoveredId = hit;
         canvas.style.cursor = hit >= 0 ? 'pointer' : 'grab';
-        if (selectedId < 0) updateInspector(hit, null);
+        // O(deg) zero-drift hover 1-hop spotlight in graph.wasm (nodes stay rock-steady for clicking!)
+        if (graphWasm.compute_hover_hood) {
+          graphWasm.compute_hover_hood(selectedId < 0 ? hit : -1);
+          for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = hoverTagU8[i];
+          liveDirty = true;
+        }
+        if (selectedId < 0) {
+          rebuildParticles();
+          updateInspector(hit, null);
+        }
+      }
+    }
+  });
+  canvas.addEventListener('pointerleave', () => {
+    if (hoveredId >= 0) {
+      hoveredId = -1;
+      if (graphWasm.compute_hover_hood) {
+        graphWasm.compute_hover_hood(-1);
+        for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = 0;
+        liveDirty = true;
+      }
+      if (selectedId < 0) {
+        rebuildParticles();
+        updateInspector(-1, null);
       }
     }
   });
@@ -2752,7 +3378,10 @@ function isNoiseTraceEvent(ev) {
     layoutMode = idx;
     targetPos = layouts[idx] || radialXY;
     graphWasm.set_layout_mode(idx);
+    graphWasm.compute_edge_bundles?.(idx);
+    edgeCtrlDirty = true;
     homeDirty = true;
+    layoutMoving = true;
     if (layoutGroupEl) {
       for (const b of layoutGroupEl.querySelectorAll('.fbtn')) {
         b.classList.toggle('active', b.dataset.layout === name);
@@ -2761,6 +3390,30 @@ function isNoiseTraceEvent(ev) {
     if (!followEnabled) {
       camTarget = defaultCameraForLayout(idx);
     }
+    lastOverlayTs = 0;
+  }
+
+  function setWireMode(name) {
+    const next = name === 'bundled' ? WIRE_BUNDLED : name === 'all' ? WIRE_ALL : WIRE_SMART;
+    wireMode = next;
+    if (wireGroupEl) {
+      for (const b of wireGroupEl.querySelectorAll('.fbtn')) {
+        b.classList.toggle('active', b.dataset.wires === name);
+      }
+    }
+    lastOverlayTs = 0;
+  }
+
+  function setLiveFocus(enabled) {
+    liveFocusEnabled = Boolean(enabled);
+    if (liveFocusBtn) {
+      liveFocusBtn.setAttribute('aria-pressed', liveFocusEnabled ? 'true' : 'false');
+      liveFocusBtn.classList.toggle('active', liveFocusEnabled);
+    }
+    if (liveRailFocusBtn) {
+      liveRailFocusBtn.setAttribute('aria-pressed', liveFocusEnabled ? 'true' : 'false');
+    }
+    lastOverlayTs = 0;
   }
 
   function setSizeMetric(name) {
@@ -3101,6 +3754,18 @@ function isNoiseTraceEvent(ev) {
       if (b?.dataset.sizeMetric) setSizeMetric(b.dataset.sizeMetric);
     });
   }
+  if (wireGroupEl) {
+    wireGroupEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.fbtn');
+      if (b?.dataset.wires) setWireMode(b.dataset.wires);
+    });
+  }
+  if (liveFocusBtn) {
+    liveFocusBtn.addEventListener('click', () => setLiveFocus(!liveFocusEnabled));
+  }
+  if (liveRailFocusBtn) {
+    liveRailFocusBtn.addEventListener('click', () => setLiveFocus(!liveFocusEnabled));
+  }
   if (moreBtn && barEl) {
     moreBtn.addEventListener('click', () => {
       const open = barEl.classList.toggle('is-expanded');
@@ -3254,6 +3919,20 @@ function isNoiseTraceEvent(ev) {
         });
         device.queue.writeBuffer(stateBuf, 0, stateF32);
 
+        const liveBuf = device.createBuffer({
+          size: liveF32.byteLength,
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+        });
+        device.queue.writeBuffer(liveBuf, 0, liveF32);
+        liveDirty = false;
+
+        const edgeCtrlBuf = device.createBuffer({
+          size: Math.max(16, edgeCtrlF32.byteLength),
+          usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
+        });
+        device.queue.writeBuffer(edgeCtrlBuf, 0, edgeCtrlF32);
+        edgeCtrlDirty = false;
+
         const epistBuf = device.createBuffer({
           size: epistF32.byteLength,
           usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
@@ -3295,6 +3974,8 @@ function isNoiseTraceEvent(ev) {
         const computeParamBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         const particleParamBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
         const viewBuf = device.createBuffer({ size: 64, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+        const blurDirHBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+        const blurDirVBuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
 
         const computeMod = device.createShaderModule({ code: makeComputeWgsl(subgroupsEnabled) });
         const compErr = (await computeMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
@@ -3310,6 +3991,7 @@ function isNoiseTraceEvent(ev) {
             { binding: 1, resource: { buffer: homeBuf } },
             { binding: 2, resource: { buffer: stateBuf } },
             { binding: 3, resource: { buffer: computeParamBuf } },
+            { binding: 4, resource: { buffer: liveBuf } },
           ],
         });
 
@@ -3332,6 +4014,14 @@ function isNoiseTraceEvent(ev) {
           color: { srcFactor: 'src-alpha', dstFactor: 'one-minus-src-alpha', operation: 'add' },
           alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add' },
         };
+        const blendAdd = {
+          color: { srcFactor: 'src-alpha', dstFactor: 'one', operation: 'add' },
+          alpha: { srcFactor: 'one', dstFactor: 'one', operation: 'add' },
+        };
+        const blendCompAdd = {
+          color: { srcFactor: 'one', dstFactor: 'one', operation: 'add' },
+          alpha: { srcFactor: 'zero', dstFactor: 'one', operation: 'add' },
+        };
 
         const edgeMod = device.createShaderModule({ code: EDGE_WGSL });
         const edgeErr = (await edgeMod.getCompilationInfo()).messages.find((m) => m.type === 'error');
@@ -3352,6 +4042,8 @@ function isNoiseTraceEvent(ev) {
             { binding: 4, resource: { buffer: viewBuf } },
             { binding: 5, resource: { buffer: metricsBuf } },
             { binding: 6, resource: { buffer: edgeExtBuf } },
+            { binding: 7, resource: { buffer: edgeCtrlBuf } },
+            { binding: 8, resource: { buffer: liveBuf } },
           ],
         });
 
@@ -3361,7 +4053,7 @@ function isNoiseTraceEvent(ev) {
         const pRendPipe = await device.createRenderPipelineAsync({
           layout: 'auto',
           vertex: { module: pRendMod, entryPoint: 'vs' },
-          fragment: { module: pRendMod, entryPoint: 'fs', targets: [{ format, blend }] },
+          fragment: { module: pRendMod, entryPoint: 'fs', targets: [{ format, blend: blendAdd }] },
           primitive: { topology: 'triangle-list' },
         });
         const pRendBG = device.createBindGroup({
@@ -3371,6 +4063,7 @@ function isNoiseTraceEvent(ev) {
             { binding: 1, resource: { buffer: edgeBuf } },
             { binding: 2, resource: { buffer: particleBuf } },
             { binding: 3, resource: { buffer: viewBuf } },
+            { binding: 4, resource: { buffer: edgeCtrlBuf } },
           ],
         });
 
@@ -3393,18 +4086,94 @@ function isNoiseTraceEvent(ev) {
             { binding: 4, resource: { buffer: metricsBuf } },
             { binding: 5, resource: { buffer: radiiBuf } },
             { binding: 6, resource: { buffer: extMetaBuf } },
+            { binding: 7, resource: { buffer: liveBuf } },
           ],
         });
+
+        // Restrained Half-Res Separable OLED HDR Bloom Pipeline (gracefully optional)
+        let bloom = null;
+        try {
+          const bloomFormat = 'rgba8unorm';
+          const glowMod = device.createShaderModule({ code: GLOW_NODE_WGSL });
+          const blurMod = device.createShaderModule({ code: BLOOM_BLUR_WGSL });
+          const compMod = device.createShaderModule({ code: BLOOM_COMP_WGSL });
+          const [ge, be, ce] = await Promise.all([
+            glowMod.getCompilationInfo(),
+            blurMod.getCompilationInfo(),
+            compMod.getCompilationInfo(),
+          ]);
+          if (
+            !ge.messages.some((m) => m.type === 'error') &&
+            !be.messages.some((m) => m.type === 'error') &&
+            !ce.messages.some((m) => m.type === 'error')
+          ) {
+            const glowPipe = await device.createRenderPipelineAsync({
+              layout: 'auto',
+              vertex: { module: glowMod, entryPoint: 'vs' },
+              fragment: { module: glowMod, entryPoint: 'fs', targets: [{ format: bloomFormat, blend: blendAdd }] },
+              primitive: { topology: 'triangle-list' },
+            });
+            const pBloomPipe = await device.createRenderPipelineAsync({
+              layout: 'auto',
+              vertex: { module: pRendMod, entryPoint: 'vs' },
+              fragment: { module: pRendMod, entryPoint: 'fs', targets: [{ format: bloomFormat, blend: blendAdd }] },
+              primitive: { topology: 'triangle-list' },
+            });
+            const blurPipe = await device.createRenderPipelineAsync({
+              layout: 'auto',
+              vertex: { module: blurMod, entryPoint: 'vs' },
+              fragment: { module: blurMod, entryPoint: 'fs', targets: [{ format: bloomFormat }] },
+              primitive: { topology: 'triangle-list' },
+            });
+            const compPipe = await device.createRenderPipelineAsync({
+              layout: 'auto',
+              vertex: { module: compMod, entryPoint: 'vs' },
+              fragment: { module: compMod, entryPoint: 'fs', targets: [{ format, blend: blendCompAdd }] },
+              primitive: { topology: 'triangle-list' },
+            });
+            const glowBG = device.createBindGroup({
+              layout: glowPipe.getBindGroupLayout(0),
+              entries: [
+                { binding: 0, resource: { buffer: nodeBuf } },
+                { binding: 1, resource: { buffer: stateBuf } },
+                { binding: 2, resource: { buffer: viewBuf } },
+                { binding: 3, resource: { buffer: radiiBuf } },
+                { binding: 4, resource: { buffer: extMetaBuf } },
+                { binding: 5, resource: { buffer: liveBuf } },
+              ],
+            });
+            const pBloomBG = device.createBindGroup({
+              layout: pBloomPipe.getBindGroupLayout(0),
+              entries: [
+                { binding: 0, resource: { buffer: nodeBuf } },
+                { binding: 1, resource: { buffer: edgeBuf } },
+                { binding: 2, resource: { buffer: particleBuf } },
+                { binding: 3, resource: { buffer: viewBuf } },
+                { binding: 4, resource: { buffer: edgeCtrlBuf } },
+              ],
+            });
+            const sampler = device.createSampler({ magFilter: 'linear', minFilter: 'linear' });
+            bloom = {
+              format: bloomFormat,
+              glowPipe, glowBG, pBloomPipe, pBloomBG, blurPipe, compPipe, sampler,
+              blurDirHBuf, blurDirVBuf,
+              bw: 0, bh: 0, texA: null, texB: null, viewA: null, viewB: null,
+              blurHBG: null, blurVBG: null, compBG: null,
+            };
+          }
+        } catch (_) {
+          bloom = null;
+        }
 
         resizeCanvases();
         const ctx = canvas.getContext('webgpu');
         ctx.configure({ device, format, alphaMode: 'opaque' });
         backendName = subgroupsEnabled ? 'WebGPU WGSL+SG' : 'WebGPU WGSL';
         gpuCtx = {
-          device, ctx, homeBuf, stateBuf, epistBuf, metricsBuf, radiiBuf, particleBuf,
+          device, ctx, homeBuf, stateBuf, liveBuf, edgeCtrlBuf, epistBuf, metricsBuf, radiiBuf, particleBuf,
           computeParamBuf, particleParamBuf, viewBuf,
           computePipe, computeBG, pCompPipe, pCompBG,
-          edgePipe, edgeBG, pRendPipe, pRendBG, nodePipe, nodeBG,
+          edgePipe, edgeBG, pRendPipe, pRendBG, nodePipe, nodeBG, bloom,
         };
       }
     } catch (err) {
@@ -3491,11 +4260,55 @@ function isNoiseTraceEvent(ev) {
   const edgeBuckets = new Map();
   const HEAT_EDGE_COLORS = Array.from({ length: 16 }, (_, b) => `rgba(56, 189, 248, ${(0.18 + (b / 15) * 0.45).toFixed(2)})`);
   const PARTICLE_PALETTES = [
-    Array.from({ length: 16 }, (_, b) => `rgba(56,189,248,${(0.9 * (0.35 + (0.65 * b) / 15)).toFixed(2)})`),
-    Array.from({ length: 16 }, (_, b) => `rgba(52,211,153,${(0.9 * (0.35 + (0.65 * b) / 15)).toFixed(2)})`),
-    Array.from({ length: 16 }, (_, b) => `rgba(192,132,252,${(0.75 * (0.35 + (0.65 * b) / 15)).toFixed(2)})`),
-    Array.from({ length: 16 }, (_, b) => `rgba(251,191,36,${(0.9 * (0.35 + (0.65 * b) / 15)).toFixed(2)})`),
+    Array.from({ length: 16 }, (_, b) => `rgba(56,214,255,${(0.9 * (0.25 + (0.75 * b) / 15)).toFixed(2)})`),
+    Array.from({ length: 16 }, (_, b) => `rgba(38,234,162,${(0.9 * (0.25 + (0.75 * b) / 15)).toFixed(2)})`),
+    Array.from({ length: 16 }, (_, b) => `rgba(252,214,66,${(0.9 * (0.25 + (0.75 * b) / 15)).toFixed(2)})`),
+    Array.from({ length: 16 }, (_, b) => `rgba(255,92,102,${(0.95 * (0.25 + (0.75 * b) / 15)).toFixed(2)})`),
+    Array.from({ length: 16 }, (_, b) => `rgba(251,191,36,${(0.9 * (0.25 + (0.75 * b) / 15)).toFixed(2)})`),
   ];
+
+  function ensureBloomTargets(w, h) {
+    if (!gpuCtx?.bloom) return null;
+    const b = gpuCtx.bloom;
+    const bw = Math.max(2, Math.floor(w / 2));
+    const bh = Math.max(2, Math.floor(h / 2));
+    if (b.bw === bw && b.bh === bh && b.texA && b.texB) return b;
+    try { b.texA?.destroy?.(); b.texB?.destroy?.(); } catch (_) {}
+    const { device } = gpuCtx;
+    const usage = GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING;
+    b.texA = device.createTexture({ size: [bw, bh], format: b.format, usage });
+    b.texB = device.createTexture({ size: [bw, bh], format: b.format, usage });
+    b.viewA = b.texA.createView();
+    b.viewB = b.texB.createView();
+    b.bw = bw;
+    b.bh = bh;
+    device.queue.writeBuffer(b.blurDirHBuf, 0, new Float32Array([1.35 / bw, 0, 0, 0]));
+    device.queue.writeBuffer(b.blurDirVBuf, 0, new Float32Array([0, 1.35 / bh, 0, 0]));
+    b.blurHBG = device.createBindGroup({
+      layout: b.blurPipe.getBindGroupLayout(0),
+      entries: [
+        { binding: 0, resource: b.viewA },
+        { binding: 1, resource: b.sampler },
+        { binding: 2, resource: { buffer: b.blurDirHBuf } },
+      ],
+    });
+    b.blurVBG = device.createBindGroup({
+      layout: b.blurPipe.getBindGroupLayout(0),
+      entries: [
+        { binding: 0, resource: b.viewB },
+        { binding: 1, resource: b.sampler },
+        { binding: 2, resource: { buffer: b.blurDirVBuf } },
+      ],
+    });
+    b.compBG = device.createBindGroup({
+      layout: b.compPipe.getBindGroupLayout(0),
+      entries: [
+        { binding: 0, resource: b.viewA },
+        { binding: 1, resource: b.sampler },
+      ],
+    });
+    return b;
+  }
 
   function drawOverlay(w, h, dpr, cssW, cssH, dt) {
     if (!o2d) return;
@@ -3508,15 +4321,17 @@ function isNoiseTraceEvent(ev) {
     const toPxX = (wx) => (wx + panX) * sxMul + halfW;
     const toPxY = (wy) => halfH - (wy + panY) * syMul;
     const toPx = (wx, wy) => [toPxX(wx), toPxY(wy)];
+    const hasHover = hoveredId >= 0 && selectedId < 0;
 
-    // 1. Full-parity 2D fallback renderer when WebGPU is unavailable (zero per-edge allocations, batched strokes)
+    // 1. Full-parity 2D fallback renderer when WebGPU is unavailable (Holten bundles, SMART/BUNDLED/ALL, hover X-ray, additive sparks)
     if (!gpuCtx) {
       o2d.fillStyle = '#000000';
       o2d.fillRect(0, 0, w, h);
       o2d.lineWidth = Math.max(1, dpr * 0.75);
       for (const arr of edgeBuckets.values()) arr.length = 0;
+      const isSmart = wireMode === WIRE_SMART;
+      const isBundled = wireMode === WIRE_BUNDLED;
       const isLayers = layoutMode === LAYOUT_LAYERS;
-      const isScale = layoutMode === LAYOUT_SCALE;
 
       for (let i = 0; i < edgeCount; i++) {
         const ek = edgeKindArr[i];
@@ -3524,74 +4339,85 @@ function isNoiseTraceEvent(ev) {
         const s = edgesU32[i * 2];
         const d = edgesU32[i * 2 + 1];
         if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
+        const sc = stateF32[s * 4];
+        const dc = stateF32[d * 4];
+        const sst = liveF32[s * 4];
+        const dst = liveF32[d * 4];
+        const shv = liveF32[s * 4 + 2];
+        const dhv = liveF32[d * 4 + 2];
         const x0 = curPos[d * 2];
         const y0 = curPos[d * 2 + 1];
         const x1 = curPos[s * 2];
         const y1 = curPos[s * 2 + 1];
-        const sc = stateF32[s * 4];
-        const dc = stateF32[d * 4];
-        let stroke = deltaMilestone
-          ? 'rgba(48, 66, 92, 0.06)'
-          : isLayers
-            ? (Math.abs(y1 - y0) > 0.22 ? 'rgba(48, 66, 92, 0.08)' : 'rgba(48, 66, 92, 0.16)')
-            : isScale ? 'rgba(48, 66, 92, 0.11)' : 'rgba(48, 66, 92, 0.22)';
+
+        let stroke = null;
+        let isSig = ek === EDGE_KIND_BRIDGE_VERIFIED || (ek === EDGE_KIND_EMPIRICAL_VALIDATES && lensMode === LENS_EMPIRICAL);
         if (deltaMilestone) {
-          // Keep background wireframe uniformly dimmed (~6%) while DELTA ghost arcs shine on top
-        } else if (ek === EDGE_KIND_EMPIRICAL_VALIDATES) {
-          stroke = (nodeEmpTier[s] === 4 || nodeEmpTier[d] === 4) ? 'rgba(5, 245, 255, 0.96)' : 'rgba(16, 210, 142, 0.92)';
-        } else if (ek === EDGE_KIND_BRIDGE_VERIFIED) {
-          stroke = 'rgba(250, 204, 21, 0.92)';
+          stroke = isSmart ? null : 'rgba(48, 66, 92, 0.05)';
         } else if (selectedId >= 0) {
-          if (sc === 1 && dc === 1) stroke = 'rgba(56, 189, 248, 0.78)';
-          else if (sc === 2 && (dc === 2 || dc === 1)) stroke = 'rgba(52, 211, 153, 0.78)';
+          if (sc === 1 && dc === 1) stroke = 'rgba(56, 204, 252, 0.78)';
+          else if (sc === 2 && (dc === 2 || dc === 1)) stroke = 'rgba(42, 224, 154, 0.78)';
           else continue;
-        } else if (lensMode === LENS_BLAST) {
-          const dcls = epistF32[d * 4];
-          const scls = epistF32[s * 4];
-          if ((dcls === 3 || dcls === 1) && (scls === 1 || scls === 3)) stroke = 'rgba(251, 191, 36, 0.34)';
-          else if ((dcls === 4 || dcls === 2) && (scls === 2 || scls === 4)) stroke = 'rgba(248, 113, 113, 0.30)';
-          else stroke = 'rgba(28, 74, 58, 0.14)';
-        } else if (lensMode === LENS_HEAT) {
-          const ht = Math.max(stateF32[s * 4 + 3], stateF32[d * 4 + 3], epistF32[s * 4 + 2], epistF32[d * 4 + 2]);
-          if (ht < 0.08) stroke = 'rgba(34, 48, 68, 0.12)';
-          else stroke = HEAT_EDGE_COLORS[Math.min(15, Math.max(0, (ht * 15) | 0))];
-        } else if (lensMode === LENS_SILICON) {
-          const sSi = siliconDirectIds.has(s) || siliconConeIds.has(s);
-          const dSi = siliconDirectIds.has(d) || siliconConeIds.has(d);
-          if (sSi && dSi) {
-            stroke = siliconDirectIds.has(s) || siliconDirectIds.has(d)
-              ? 'rgba(34, 211, 238, 0.72)'
-              : 'rgba(52, 211, 153, 0.42)';
-          } else {
+        } else if (hasHover) {
+          if (shv === 1 && dhv === 2) stroke = 'rgba(60, 214, 255, 0.84)';
+          else if (dhv === 1 && shv === 3) stroke = 'rgba(40, 230, 158, 0.84)';
+          else if (sst === LIVE_FAILED || dst === LIVE_FAILED) stroke = 'rgba(252, 86, 96, 0.74)';
+          else if (sst === LIVE_WORKING) stroke = 'rgba(72, 208, 252, 0.56)';
+          else if (sst === LIVE_BUILT && dst === LIVE_BUILT) stroke = 'rgba(36, 224, 148, 0.50)';
+          else if (ek === EDGE_KIND_BRIDGE_VERIFIED) stroke = 'rgba(250, 204, 21, 0.52)';
+          else continue;
+        } else {
+          if (ek === EDGE_KIND_EMPIRICAL_VALIDATES) {
+            stroke =
+              lensMode === LENS_EMPIRICAL
+                ? ((nodeEmpTier[s] === 4 || nodeEmpTier[d] === 4) ? 'rgba(5, 245, 255, 0.88)' : 'rgba(16, 218, 148, 0.48)')
+                : isSmart ? 'rgba(16, 218, 148, 0.055)' : 'rgba(16, 218, 148, 0.22)';
+          } else if (ek === EDGE_KIND_BRIDGE_VERIFIED) {
+            stroke = lensMode === LENS_SILICON ? 'rgba(250, 204, 21, 0.86)' : 'rgba(250, 204, 21, 0.50)';
+          } else if (sst === LIVE_FAILED || dst === LIVE_FAILED) {
+            stroke = 'rgba(252, 86, 96, 0.74)';
+            isSig = true;
+          } else if (sst === LIVE_WORKING) {
+            stroke = 'rgba(72, 208, 252, 0.56)';
+            isSig = true;
+          } else if (dst === LIVE_WORKING) {
+            stroke = 'rgba(250, 188, 52, 0.36)';
+            isSig = true;
+          } else if (sst === LIVE_BUILT && dst === LIVE_BUILT) {
+            stroke = 'rgba(36, 224, 148, 0.52)';
+            isSig = true;
+          } else if (dst === LIVE_BUILT && liveF32[d * 4 + 1] > 0.05) {
+            stroke = 'rgba(36, 228, 156, 0.62)';
+            isSig = true;
+          } else if (lensMode === LENS_SILICON) {
+            const sSi = siliconDirectIds.has(s) || siliconConeIds.has(s);
+            const dSi = siliconDirectIds.has(d) || siliconConeIds.has(d);
+            if (sSi && dSi) stroke = siliconDirectIds.has(s) || siliconDirectIds.has(d) ? 'rgba(34, 211, 238, 0.72)' : 'rgba(52, 211, 153, 0.36)';
+            else continue;
+          } else if (lensMode === LENS_BLAST) {
+            const dcls = epistF32[d * 4];
+            const scls = epistF32[s * 4];
+            if ((dcls === 3 || dcls === 1) && (scls === 1 || scls === 3)) stroke = isSmart ? 'rgba(251, 191, 36, 0.22)' : 'rgba(251, 191, 36, 0.32)';
+            else if ((dcls === 4 || dcls === 2) && (scls === 2 || scls === 4)) stroke = isSmart ? 'rgba(248, 113, 113, 0.22)' : 'rgba(248, 113, 113, 0.30)';
+            else stroke = isSmart ? null : 'rgba(28, 74, 58, 0.10)';
+          } else if (liveFocusEnabled && !isSig) {
             continue;
+          } else if (isSmart) {
+            stroke = 'rgba(56, 86, 128, 0.024)';
+          } else if (isBundled) {
+            stroke = isLayers && Math.abs(y1 - y0) > 0.18 ? 'rgba(56, 86, 128, 0.045)' : 'rgba(56, 86, 128, 0.085)';
+          } else {
+            stroke = isLayers && Math.abs(y1 - y0) > 0.18 ? 'rgba(56, 86, 128, 0.08)' : 'rgba(56, 86, 128, 0.16)';
           }
-        } else if (lensMode === LENS_MASS) {
-          const mw = Math.max(metricsF32[s * 4], metricsF32[d * 4]);
-          stroke = mw > 0.72 ? 'rgba(251, 191, 36, 0.24)' : mw > 0.45 ? 'rgba(56, 189, 248, 0.18)' : 'rgba(42, 62, 86, 0.10)';
-        } else if (lensMode === LENS_TRUST) {
-          const stc = metricsF32[s * 4 + 2];
-          const dtc = metricsF32[d * 4 + 2];
-          if (stc === 5 || dtc === 5) stroke = 'rgba(248, 113, 113, 0.28)';
-          else if (stc === 3 || dtc === 3) stroke = 'rgba(34, 211, 238, 0.28)';
-          else stroke = 'rgba(42, 92, 74, 0.14)';
-        } else if (lensMode === LENS_CHURN) {
-          const ch = Math.max(metricsF32[s * 4 + 3], metricsF32[d * 4 + 3]);
-          stroke = ch > 0.62 ? 'rgba(251, 163, 40, 0.30)' : ch > 0.30 ? 'rgba(56, 189, 248, 0.18)' : 'rgba(36, 48, 70, 0.09)';
-        } else if (lensMode === LENS_EMPIRICAL) {
-          stroke = 'rgba(30, 42, 60, 0.06)';
-        } else if (lensMode >= LENS_CONSTRUCTIVE) {
-          stroke = ek === EDGE_KIND_TYPE_INTERFACE ? 'rgba(56, 148, 212, 0.24)' : 'rgba(34, 48, 68, 0.11)';
         }
+        if (!stroke) continue;
         const p0x = toPxX(x0);
         const p0y = toPxY(y0);
         const p1x = toPxX(x1);
         const p1y = toPxY(y1);
         if ((p0x < -40 && p1x < -40) || (p0x > w + 40 && p1x > w + 40) || (p0y < -40 && p1y < -40) || (p0y > h + 40 && p1y > h + 40)) continue;
-        let cx = (x0 + x1) * 0.5;
-        let cy = (y0 + y1) * 0.5;
-        if (isLayers) { cx = x0 * 0.35 + x1 * 0.65; cy = y0 * 0.82 + y1 * 0.18; }
-        else if (isScale) { cy += 0.05; }
-        else { cx *= 0.72; cy *= 0.72; }
+        const cx = edgeCtrlF32[i * 2];
+        const cy = edgeCtrlF32[i * 2 + 1];
         let bucket = edgeBuckets.get(stroke);
         if (!bucket) { bucket = []; edgeBuckets.set(stroke, bucket); }
         bucket.push(p0x, p0y, toPxX(cx), toPxY(cy), p1x, p1y);
@@ -3607,42 +4433,66 @@ function isNoiseTraceEvent(ev) {
         o2d.stroke();
       }
 
-      // 2D fallback directional flow particles (zero allocations)
+      // 2D fallback dual-mode optical particles (additive glow)
+      o2d.save();
+      o2d.globalCompositeOperation = 'lighter';
+      const sparkDrag = Math.exp(-4.1 * dt);
       for (let k = 0; k < PARTICLE_COUNT; k++) {
-        const sp = particleF32[k * 4 + 2];
-        if (sp <= 0) continue;
-        const t = (particleF32[k * 4 + 1] + sp * dt) % 1;
-        particleF32[k * 4 + 1] = t;
-        const eIdx = particleU32[k * 4];
-        const s = edgesU32[eIdx * 2];
-        const d = edgesU32[eIdx * 2 + 1];
-        if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
-        const x0 = curPos[d * 2];
-        const y0 = curPos[d * 2 + 1];
-        const x1 = curPos[s * 2];
-        const y1 = curPos[s * 2 + 1];
-        let cx = (x0 + x1) * 0.5;
-        let cy = (y0 + y1) * 0.5;
-        if (isLayers) { cx = x0 * 0.35 + x1 * 0.65; cy = y0 * 0.82 + y1 * 0.18; }
-        else if (isScale) { cy += 0.05; }
-        else { cx *= 0.72; cy *= 0.72; }
-        const u = 1 - t;
-        const uu = u * u;
-        const ut2 = 2 * u * t;
-        const tt = t * t;
-        const px = toPxX(uu * x0 + ut2 * cx + tt * x1);
-        const py = toPxY(uu * y0 + ut2 * cy + tt * y1);
-        if (px < -8 || px > w + 8 || py < -8 || py > h + 8) continue;
-        const pk = particleF32[k * 4 + 3] | 0;
-        const pal = PARTICLE_PALETTES[pk] || PARTICLE_PALETTES[3];
-        const bin = Math.min(15, Math.max(0, (Math.sin(t * Math.PI) * 15) | 0));
-        o2d.fillStyle = pal[bin];
-        o2d.beginPath();
-        o2d.arc(px, py, (pk === 2 ? 2.1 : 2.7) * dpr, 0, Math.PI * 2);
-        o2d.fill();
+        const base = k * 8;
+        const mode = particleF32[base + 4];
+        if (mode < 0.5) {
+          const sp = particleF32[base + 2];
+          if (sp <= 0) continue;
+          const tRaw = (particleF32[base + 1] + sp * dt) % 1;
+          particleF32[base + 1] = tRaw;
+          const t = particleF32[base + 7] < 0 ? 1 - tRaw : tRaw;
+          const eIdx = Math.round(particleF32[base]);
+          const s = edgesU32[eIdx * 2];
+          const d = edgesU32[eIdx * 2 + 1];
+          if (isHiddenBarrel(s) || isHiddenBarrel(d)) continue;
+          const x0 = curPos[d * 2];
+          const y0 = curPos[d * 2 + 1];
+          const x1 = curPos[s * 2];
+          const y1 = curPos[s * 2 + 1];
+          const cx = edgeCtrlF32[eIdx * 2];
+          const cy = edgeCtrlF32[eIdx * 2 + 1];
+          const u = 1 - t;
+          const px = toPxX(u * u * x0 + 2 * u * t * cx + t * t * x1);
+          const py = toPxY(u * u * y0 + 2 * u * t * cy + t * t * y1);
+          if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
+          const pk = Math.min(4, Math.max(0, Math.round(particleF32[base + 3])));
+          const pal = PARTICLE_PALETTES[pk] || PARTICLE_PALETTES[0];
+          const bin = Math.min(15, Math.max(0, (Math.sin(tRaw * Math.PI) * 15) | 0));
+          o2d.fillStyle = pal[bin];
+          o2d.beginPath();
+          o2d.arc(px, py, 2.2 * dpr, 0, Math.PI * 2);
+          o2d.fill();
+        } else {
+          let life = particleF32[base + 5];
+          if (life <= 0) continue;
+          const maxL = Math.max(0.01, particleF32[base + 6]);
+          particleF32[base + 2] *= sparkDrag;
+          particleF32[base + 3] *= sparkDrag;
+          particleF32[base] += particleF32[base + 2] * dt;
+          particleF32[base + 1] += particleF32[base + 3] * dt;
+          life = Math.max(0, life - dt);
+          particleF32[base + 5] = life;
+          const px = toPxX(particleF32[base]);
+          const py = toPxY(particleF32[base + 1]);
+          if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
+          const lf = life / maxL;
+          const pk = Math.min(4, Math.max(0, Math.floor(particleF32[base + 7])));
+          const pal = PARTICLE_PALETTES[pk] || PARTICLE_PALETTES[1];
+          const bin = Math.min(15, Math.max(0, (lf * lf * 15) | 0));
+          o2d.fillStyle = pal[bin];
+          o2d.beginPath();
+          o2d.arc(px, py, (1.6 + lf * 1.8) * dpr, 0, Math.PI * 2);
+          o2d.fill();
+        }
       }
+      o2d.restore();
 
-      // 2D fallback nodes
+      // 2D fallback nodes (with persistent live states, hover spotlight & restrained additive glow)
       for (let i = 0; i < nodeCount; i++) {
         if (isHiddenBarrel(i)) continue;
         const px = toPxX(curPos[i * 2]);
@@ -3650,19 +4500,21 @@ function isNoiseTraceEvent(ev) {
         if (px < -16 || px > w + 16 || py < -16 || py > h + 16) continue;
         const flags = nodeFlags[i];
         const cone = stateF32[i * 4];
-        const live = stateF32[i * 4 + 1];
-        const trail = stateF32[i * 4 + 3];
+        const live = Math.max(stateF32[i * 4 + 1], liveF32[i * 4 + 1]);
+        const lvSt = liveF32[i * 4];
+        const hovTag = liveF32[i * 4 + 2];
+        const trail = Math.max(stateF32[i * 4 + 3], liveF32[i * 4 + 3]);
         const epClass = epistF32[i * 4];
         const epBlast = epistF32[i * 4 + 1];
         const epColab = epistF32[i * 4 + 2];
-        let col = '#34d399';
+        let col = '#2ecc96';
         let rMult = 1;
-        let alpha = 0.92;
+        let alpha = 0.90;
         if (lensMode === LENS_STATUS) {
           if (flags & FLAG_SORRY) col = '#fbbf24';
           else if (flags & FLAG_AXIOM) col = '#f87171';
           else if (flags & FLAG_VENDOR) col = '#64748b';
-          if (pillarIds.has(i)) rMult = 1.25;
+          if (pillarIds.has(i)) rMult = 1.2;
         } else if (lensMode === LENS_BLAST) {
           if (epClass === 4) { col = '#f85a62'; rMult = 1.25 + epBlast * 1.4; }
           else if (epClass === 3) { col = '#fcc220'; rMult = 1.25 + epBlast * 1.4; }
@@ -3723,7 +4575,19 @@ function isNoiseTraceEvent(ev) {
           else { col = '#33425c'; rMult = 0.82; alpha = 0.24; }
         }
 
+        if (lvSt === LIVE_FAILED) { col = '#ff5761'; rMult = Math.max(rMult, 1.44); alpha = 1.0; }
+        else if (lvSt === LIVE_WORKING) { col = '#38d2ff'; rMult = Math.max(rMult, 1.38); alpha = 1.0; }
+        else if (lvSt === LIVE_BUILT) { col = '#1ee89c'; rMult = Math.max(rMult, 1.28); alpha = 1.0; }
+        else if (lvSt === LIVE_SORRY) { col = '#fbbf24'; rMult = Math.max(rMult, 1.22); alpha = 1.0; }
+
         const isMatched = (stateF32[i * 4 + 2] & 2) !== 0;
+        if (liveFocusEnabled && lvSt === LIVE_NONE && hovTag === 0 && i !== selectedId && !isMatched) alpha = Math.min(alpha, 0.17);
+        if (hasHover) {
+          if (hovTag === 1) { col = '#ffffff'; rMult *= 1.38; alpha = 1; }
+          else if (hovTag === 2) { col = '#38d2ff'; rMult *= 1.15; alpha = 1; }
+          else if (hovTag === 3) { col = '#2ae69e'; rMult *= 1.15; alpha = 1; }
+          else if (lvSt === LIVE_NONE && !hasSearch) alpha = Math.min(alpha, 0.24);
+        }
         if (deltaMilestone) alpha = 0.1;
         else if (hasSearch) alpha = isMatched ? 1 : 0.14;
         if (selectedId >= 0) alpha = i === selectedId ? 1 : cone > 0 ? 0.96 : hasSearch ? alpha : 0.13;
@@ -3731,16 +4595,20 @@ function isNoiseTraceEvent(ev) {
         const rad = Math.max(1.9, nodeRadii[i] * rMult * (sh === SHAPE_CIRCLE ? 0.90 : 0.84) * Math.min(2.0, Math.max(0.74, Math.sqrt(zoom))) * dpr * 0.58);
         const secDim = sizeMode === SIZE_DECLS ? metricsF32[i * 4] : metricsF32[i * 4 + 1];
 
-        if (trail > 0.12 && alpha > 0.2) {
-          o2d.globalAlpha = Math.min(0.42, trail * 0.45);
-          o2d.fillStyle = '#38bdf8';
+        // Restrained optical halo on Canvas2D for live/built/failed nodes
+        if (lvSt >= LIVE_WORKING && alpha > 0.4) {
+          o2d.save();
+          o2d.globalCompositeOperation = 'lighter';
+          o2d.globalAlpha = lvSt === LIVE_FAILED ? 0.30 : lvSt === LIVE_WORKING ? 0.26 : 0.20 + live * 0.22;
+          o2d.fillStyle = lvSt === LIVE_FAILED ? '#ff3d47' : lvSt === LIVE_WORKING ? '#38bdf8' : '#16e094';
           o2d.beginPath();
-          o2d.arc(px, py, rad + trail * 6 * dpr, 0, Math.PI * 2);
+          o2d.arc(px, py, rad * 2.5, 0, Math.PI * 2);
           o2d.fill();
+          o2d.restore();
         }
         o2d.globalAlpha = alpha;
-        const drawCol = live > 0.12 ? colorForPulseKind(epistF32[i * 4 + 3], 1) : (i === selectedId || (hasSearch && isMatched)) ? '#ffffff' : col;
-        const drawR = rad + live * 4.5 * dpr;
+        const drawCol = (i === selectedId || (hasSearch && isMatched)) ? '#ffffff' : col;
+        const drawR = rad + live * 3.2 * dpr;
         if (sh === SHAPE_RING) {
           o2d.strokeStyle = drawCol;
           o2d.lineWidth = Math.max(1.4, drawR * 0.38);
@@ -3751,7 +4619,6 @@ function isNoiseTraceEvent(ev) {
           o2d.fillStyle = drawCol;
           traceNodeShape2d(o2d, px, py, drawR, sh);
           o2d.fill();
-          // Orthogonal secondary dimensionality (Declaration density / LOC): luminous core + double-shell ring
           if (secDim > 0.45 && drawR >= 3.0 * dpr) {
             o2d.fillStyle = 'rgba(224, 247, 255, 0.55)';
             o2d.beginPath();
@@ -3769,7 +4636,6 @@ function isNoiseTraceEvent(ev) {
       }
       o2d.globalAlpha = 1;
     } else if (deltaMilestone) {
-      // Subtle OLED veil over WebGPU's 14% dimmed background nodes so untouched ~1,650 nodes sit at ~10% wireframe
       o2d.fillStyle = 'rgba(0, 0, 0, 0.32)';
       o2d.fillRect(0, 0, w, h);
     }
@@ -3778,13 +4644,38 @@ function isNoiseTraceEvent(ev) {
     o2d.save();
     o2d.font = `600 ${Math.round(10 * dpr)}px ui-monospace, monospace`;
     if (layoutMode === LAYOUT_RADIAL) {
-      // Subtle radial sub-sector divider rays + parent domain bracket arcs + crisp 2-tier labels
+      // Precision optical instrument astrolabe: ultra-faint domain sector arcs + inner optical trunk ring + sub-sector hairlines
       const [cx0, cy0] = toPx(0, 0);
       const [rSubArcX] = toPx(0.985, 0);
       const rSubArcPx = Math.abs(rSubArcX - cx0);
+      const [rInnerX] = toPx(0.44, 0);
+      const rInnerPx = Math.abs(rInnerX - cx0);
+
+      // Faint translucent alternating domain sector contour washes (gives immediate geography without wire clutter)
+      for (let si = 0; si < areaSectorLabels.length; si++) {
+        const sec = areaSectorLabels[si];
+        if (si % 2 !== 0) continue;
+        o2d.fillStyle = 'rgba(56, 189, 248, 0.022)';
+        o2d.beginPath();
+        o2d.arc(cx0, cy0, rSubArcPx * 0.99, -sec.a0 - sec.span, -sec.a0, false);
+        o2d.arc(cx0, cy0, rInnerPx * 0.34, -sec.a0, -sec.a0 - sec.span, true);
+        o2d.closePath();
+        o2d.fill();
+      }
+      // Precision optical reference rings (subtle hairline astrolabe reticle)
+      o2d.strokeStyle = 'rgba(148, 163, 184, 0.08)';
       o2d.lineWidth = 1;
-      o2d.setLineDash([3 * dpr, 4 * dpr]);
-      o2d.strokeStyle = 'rgba(139, 148, 165, 0.16)';
+      o2d.beginPath();
+      o2d.arc(cx0, cy0, rInnerPx, 0, Math.PI * 2);
+      o2d.stroke();
+      o2d.strokeStyle = 'rgba(148, 163, 184, 0.13)';
+      o2d.beginPath();
+      o2d.arc(cx0, cy0, rSubArcPx * 0.99, 0, Math.PI * 2);
+      o2d.stroke();
+
+      o2d.lineWidth = 1;
+      o2d.setLineDash([2 * dpr, 5 * dpr]);
+      o2d.strokeStyle = 'rgba(139, 148, 165, 0.14)';
       for (const ss of subSectorMeta) {
         if (!ss.isSub) continue;
         const [xIn, yIn] = toPx(0.20 * Math.cos(ss.a0), 0.20 * Math.sin(ss.a0));
@@ -3995,68 +4886,168 @@ function isNoiseTraceEvent(ev) {
     }
     o2d.restore();
 
-    // 3. Live Exploration Curved Arcs + Shooting Trace Comets
+    // 3. Short-Lived Optical Focus Comets (max 3, dissolve cleanly in 2.2s — zero 60s noodle clutter!)
     const now = performance.now();
     for (let i = traceArcs.length - 1; i >= 0; i--) {
       const a = traceArcs[i];
       const age = (now - a.ts) / 1000;
-      if (age > 60) {
+      if (age > 2.2) {
         traceArcs.splice(i, 1);
         continue;
       }
-      const alpha = Math.max(0.18, 1 - age / 60);
+      const p = age / 2.2;
+      const alpha = (1 - p) * (1 - p) * 0.55;
       const [x1, y1] = toPx(curPos[a.srcId * 2], curPos[a.srcId * 2 + 1]);
       const [x2, y2] = toPx(curPos[a.dstId * 2], curPos[a.dstId * 2 + 1]);
-      const mx = (x1 + x2) * 0.5 + (y1 - y2) * 0.16;
-      const my = (y1 + y2) * 0.5 + (x2 - x1) * 0.16;
-      o2d.strokeStyle = colorForPulseKind(a.pulseKind, +(alpha * 0.85).toFixed(2));
-      o2d.lineWidth = (age < 1.2 ? 2.4 : 1.5) * dpr;
+      const mx = (x1 + x2) * 0.5 + (y1 - y2) * 0.10;
+      const my = (y1 + y2) * 0.5 + (x2 - x1) * 0.10;
+      o2d.strokeStyle = colorForPulseKind(a.pulseKind, +alpha.toFixed(3));
+      o2d.lineWidth = 1.2 * dpr;
       o2d.beginPath();
       o2d.moveTo(x1, y1);
       o2d.quadraticCurveTo(mx, my, x2, y2);
       o2d.stroke();
 
-      // Animated bright comet travelling src -> dst over first 700ms
-      if (age < 0.7) {
-        const t = age / 0.7;
+      if (age < 0.55) {
+        const t = age / 0.55;
         const u = 1 - t;
         const bx = u * u * x1 + 2 * u * t * mx + t * t * x2;
         const by = u * u * y1 + 2 * u * t * my + t * t * y2;
         o2d.fillStyle = '#ffffff';
         o2d.beginPath();
-        o2d.arc(bx, by, 3.6 * dpr, 0, Math.PI * 2);
+        o2d.arc(bx, by, 2.8 * dpr, 0, Math.PI * 2);
         o2d.fill();
       }
     }
 
-    // 3b. Expanding Live Burst Shockwave Rings (surges outward then dissolves cleanly)
+    // 3b. Tight Optical Burst Shockwave Rings (precision single or concentric double rings)
     for (let i = burstRings.length - 1; i >= 0; i--) {
       const br = burstRings[i];
       const age = (now - br.ts) / 1000;
-      if (age > 1.65) {
+      if (age > 1.05) {
         burstRings.splice(i, 1);
         continue;
       }
-      const p = age / 1.65;
+      const p = age / 1.05;
       const ease = 1 - Math.pow(1 - p, 3);
       const [bx, by] = toPx(curPos[br.nodeId * 2], curPos[br.nodeId * 2 + 1]);
-      if (bx < -40 || bx > w + 40 || by < -40 || by > h + 40) continue;
+      if (bx < -48 || bx > w + 48 || by < -48 || by > h + 48) continue;
       const ringR = (5 + ease * br.maxR) * dpr;
-      const ringAlpha = Math.max(0, (1 - p) * (1 - p) * 0.88);
+      const ringAlpha = Math.max(0, (1 - p) * (1 - p) * 0.90);
       o2d.strokeStyle = colorForPulseKind(br.pulseKind, +ringAlpha.toFixed(3));
-      o2d.lineWidth = Math.max(1, (2.2 - p * 1.4) * dpr);
+      o2d.lineWidth = Math.max(1, (1.8 - p * 1.1) * dpr);
       o2d.beginPath();
       o2d.arc(bx, by, ringR, 0, Math.PI * 2);
       o2d.stroke();
+      if (br.doubleRing && p > 0.08) {
+        const p2 = (p - 0.08) / 0.92;
+        const r2 = (4 + (1 - Math.pow(1 - p2, 2.5)) * (br.maxR * 0.62)) * dpr;
+        const a2 = Math.max(0, (1 - p2) * (1 - p2) * 0.62);
+        o2d.strokeStyle = br.pulseKind === 2 ? `rgba(250, 204, 21, ${a2.toFixed(3)})` : colorForPulseKind(br.pulseKind, +a2.toFixed(3));
+        o2d.lineWidth = Math.max(0.8, 1.1 * dpr);
+        o2d.beginPath();
+        o2d.arc(bx, by, r2, 0, Math.PI * 2);
+        o2d.stroke();
+      }
+    }
+
+    // 3c. Persistent Session Accomplishment & Live Fault Optical Reticles (WORKING / BUILT / FAILED / SORRY)
+    if (sessionLiveById.size > 0 && !deltaMilestone) {
+      const spin = (now * 0.0022) % (Math.PI * 2);
+      o2d.save();
+      for (const [id, info] of sessionLiveById.entries()) {
+        if (isHiddenBarrel(id)) continue;
+        const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
+        if (px < -32 || px > w + 32 || py < -32 || py > h + 32) continue;
+        const baseR = Math.max(4.6, nodeRadii[id] * Math.min(2.0, Math.max(0.74, Math.sqrt(zoom))) * dpr * 0.66);
+        if (info.status === LIVE_WORKING) {
+          // Precision 3-segment rotating optical compilation reticle
+          const r = baseR + 5.2 * dpr;
+          o2d.strokeStyle = 'rgba(56, 212, 255, 0.92)';
+          o2d.lineWidth = 1.6 * dpr;
+          for (let seg = 0; seg < 3; seg++) {
+            const a0 = spin + seg * ((Math.PI * 2) / 3);
+            o2d.beginPath();
+            o2d.arc(px, py, r, a0, a0 + 1.25);
+            o2d.stroke();
+          }
+        } else if (info.status === LIVE_FAILED) {
+          // Crisp crimson fault crosshair + outer warning diamond
+          const r = baseR + 6.0 * dpr;
+          o2d.strokeStyle = 'rgba(255, 82, 92, 0.96)';
+          o2d.lineWidth = 1.8 * dpr;
+          traceNodeShape2d(o2d, px, py, r, SHAPE_DIAMOND);
+          o2d.stroke();
+          o2d.strokeStyle = 'rgba(255, 82, 92, 0.55)';
+          o2d.lineWidth = 1.0 * dpr;
+          o2d.beginPath();
+          o2d.moveTo(px - r - 4 * dpr, py); o2d.lineTo(px - r + 2 * dpr, py);
+          o2d.moveTo(px + r - 2 * dpr, py); o2d.lineTo(px + r + 4 * dpr, py);
+          o2d.moveTo(px, py - r - 4 * dpr); o2d.lineTo(px, py - r + 2 * dpr);
+          o2d.moveTo(px, py + r - 2 * dpr); o2d.lineTo(px, py + r + 4 * dpr);
+          o2d.stroke();
+        } else if (info.status === LIVE_BUILT) {
+          // Persistent luminous emerald accomplishment bezel ring
+          const r = baseR + 3.6 * dpr;
+          o2d.strokeStyle = 'rgba(24, 232, 152, 0.86)';
+          o2d.lineWidth = 1.45 * dpr;
+          o2d.beginPath();
+          o2d.arc(px, py, r, 0, Math.PI * 2);
+          o2d.stroke();
+        } else if (info.status === LIVE_SORRY) {
+          const r = baseR + 4.0 * dpr;
+          o2d.strokeStyle = 'rgba(251, 191, 36, 0.82)';
+          o2d.lineWidth = 1.3 * dpr;
+          traceNodeShape2d(o2d, px, py, r, SHAPE_TRI);
+          o2d.stroke();
+        }
+      }
+      // Ephemeral rising "✓ BUILT 1.4s" optical confirmation chips (3.2s lifetime)
+      o2d.font = `700 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      o2d.textAlign = 'center';
+      o2d.textBaseline = 'bottom';
+      for (let i = builtToasts.length - 1; i >= 0; i--) {
+        const bt = builtToasts[i];
+        const age = (now - bt.ts) / 1000;
+        if (age > 3.2) {
+          builtToasts.splice(i, 1);
+          continue;
+        }
+        const [px, py] = toPx(curPos[bt.nodeId * 2], curPos[bt.nodeId * 2 + 1]);
+        const lift = Math.min(1, age / 0.5) * 12 * dpr;
+        const alpha = age < 2.2 ? 0.96 : Math.max(0, 1 - (age - 2.2));
+        const tw = o2d.measureText(bt.label).width;
+        const bw = tw + 10 * dpr;
+        const bh = 15 * dpr;
+        const ty = py - 14 * dpr - lift;
+        o2d.globalAlpha = alpha;
+        o2d.fillStyle = 'rgba(2, 14, 10, 0.90)';
+        o2d.fillRect(px - bw * 0.5, ty - bh, bw, bh);
+        o2d.strokeStyle = 'rgba(24, 232, 152, 0.82)';
+        o2d.lineWidth = 1;
+        o2d.strokeRect(px - bw * 0.5, ty - bh, bw, bh);
+        o2d.fillStyle = '#a7f3d0';
+        o2d.fillText(bt.label, px, ty - 2 * dpr);
+      }
+      o2d.globalAlpha = 1;
+      o2d.restore();
     }
 
     // 4. Special Node Beacons: PP-XXXX Diamond Pillars, nanoda_lib Kernel Rings, Search Reticles
-    o2d.lineWidth = 1.4 * dpr;
+    const isDimmedBeacon = (id) => {
+      if (deltaMilestone) return true;
+      if (selectedId >= 0) return id !== selectedId && stateF32[id * 4] === 0;
+      if (hasHover) return liveF32[id * 4 + 2] === 0 && liveF32[id * 4] === LIVE_NONE;
+      if (liveFocusEnabled) return liveF32[id * 4] === LIVE_NONE;
+      return false;
+    };
+    o2d.lineWidth = 1.3 * dpr;
     for (const pid of pillarIds) {
       const [px, py] = toPx(curPos[pid * 2], curPos[pid * 2 + 1]);
       if (px < -16 || px > w + 16 || py < -16 || py > h + 16) continue;
-      const s = (selectedId >= 0 && pid !== selectedId && stateF32[pid * 4] === 0 ? 4.5 : 6.8) * dpr;
-      o2d.strokeStyle = selectedId >= 0 && stateF32[pid * 4] === 0 && pid !== selectedId ? 'rgba(192,132,252,0.22)' : '#c084fc';
+      const dim = isDimmedBeacon(pid);
+      const s = (dim ? 4.4 : 6.4) * dpr;
+      o2d.strokeStyle = dim ? 'rgba(192,132,252,0.16)' : 'rgba(192,132,252,0.85)';
       o2d.beginPath();
       o2d.moveTo(px, py - s);
       o2d.lineTo(px + s, py);
@@ -4070,9 +5061,10 @@ function isNoiseTraceEvent(ev) {
         const id = pathToId.get(modPath);
         if (id == null) continue;
         const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
-        o2d.strokeStyle = lensMode === LENS_SILICON && !siliconDirectIds.has(id) ? 'rgba(52,211,153,0.22)' : '#34d399';
-        o2d.lineWidth = 1.5 * dpr;
-        traceNodeShape2d(o2d, px, py, 8.2 * dpr, SHAPE_HEX);
+        const dim = isDimmedBeacon(id) || (lensMode === LENS_SILICON && !siliconDirectIds.has(id));
+        o2d.strokeStyle = dim ? 'rgba(52,211,153,0.16)' : 'rgba(52,211,153,0.88)';
+        o2d.lineWidth = 1.4 * dpr;
+        traceNodeShape2d(o2d, px, py, 7.6 * dpr, SHAPE_HEX);
         o2d.stroke();
       }
     }
@@ -4080,53 +5072,55 @@ function isNoiseTraceEvent(ev) {
       for (const sid of siliconDirectIds) {
         const [px, py] = toPx(curPos[sid * 2], curPos[sid * 2 + 1]);
         if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
-        const dimmed = selectedId >= 0 && sid !== selectedId && stateF32[sid * 4] === 0;
-        o2d.strokeStyle = dimmed ? 'rgba(34,211,238,0.24)' : '#22d3ee';
-        o2d.lineWidth = (lensMode === LENS_SILICON ? 2.0 : 1.5) * dpr;
-        traceNodeShape2d(o2d, px, py, (lensMode === LENS_SILICON ? 10.2 : 8.5) * dpr, SHAPE_HEX);
+        const dimmed = isDimmedBeacon(sid);
+        o2d.strokeStyle = dimmed ? 'rgba(34,211,238,0.18)' : '#22d3ee';
+        o2d.lineWidth = (lensMode === LENS_SILICON ? 1.9 : 1.4) * dpr;
+        traceNodeShape2d(o2d, px, py, (lensMode === LENS_SILICON ? 9.8 : 8.0) * dpr, SHAPE_HEX);
         o2d.stroke();
         if (lensMode === LENS_SILICON && !dimmed) {
           o2d.strokeStyle = 'rgba(52, 211, 153, 0.55)';
           o2d.lineWidth = 1.1 * dpr;
-          traceNodeShape2d(o2d, px, py, 14.5 * dpr, SHAPE_HEX);
+          traceNodeShape2d(o2d, px, py, 14.0 * dpr, SHAPE_HEX);
           o2d.stroke();
         }
       }
     }
-    // 4b. Verified E3 Emerald Edges, Verified B3 Solid Gold Anchors & Opt-In Candidate Arcs (suppressed in DELTA mode)
+    // 4b. Verified E3/E4 Empirical Arcs (cleanly scoped to EMPIRICAL lens or focused node — zero green wall on default STATUS!),
+    //     Verified B3 Solid Gold Anchors & Opt-In Candidate Arcs (suppressed in DELTA mode)
     if (hasPplgV2 && !deltaMilestone) {
       o2d.save();
-      // Solid Emerald E3 & Electric-Cyan E4 witness arcs (always visible on EMPIRICAL lens or when endpoint selected/unfiltered)
-      if (e3EdgeIds.length && (lensMode === LENS_EMPIRICAL || lensMode === LENS_STATUS || selectedId >= 0)) {
-        o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.2 : 1.5) * dpr;
+      const wantAllE3 = lensMode === LENS_EMPIRICAL && !hasHover && selectedId < 0 && !liveFocusEnabled;
+      const focusNode = selectedId >= 0 ? selectedId : hasHover ? hoveredId : -1;
+      if (e3EdgeIds.length && (wantAllE3 || focusNode >= 0)) {
+        o2d.lineWidth = (wantAllE3 ? 1.2 : 1.5) * dpr;
         o2d.setLineDash([]);
-        o2d.strokeStyle = 'rgba(16, 224, 143, 0.88)';
+        o2d.strokeStyle = wantAllE3 ? 'rgba(16, 224, 143, 0.44)' : 'rgba(16, 224, 143, 0.85)';
         o2d.beginPath();
         let hasE4Arc = false;
         for (const ei of e3EdgeIds) {
           const s = edgesU32[ei * 2];
           const d = edgesU32[ei * 2 + 1];
-          if (selectedId >= 0 && s !== selectedId && d !== selectedId) continue;
+          if (focusNode >= 0 && s !== focusNode && d !== focusNode) continue;
           if (nodeEmpTier[s] === 4 || nodeEmpTier[d] === 4) { hasE4Arc = true; continue; }
           const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
           const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
-          const [cx, cy] = toPx((curPos[d * 2] + curPos[s * 2]) * 0.36, (curPos[d * 2 + 1] + curPos[s * 2 + 1]) * 0.36);
+          const [cx, cy] = toPx(edgeCtrlF32[ei * 2], edgeCtrlF32[ei * 2 + 1]);
           o2d.moveTo(x0, y0);
           o2d.quadraticCurveTo(cx, cy, x1, y1);
         }
         o2d.stroke();
         if (hasE4Arc) {
-          o2d.strokeStyle = 'rgba(5, 245, 255, 0.96)';
-          o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.8 : 1.9) * dpr;
+          o2d.strokeStyle = 'rgba(5, 245, 255, 0.92)';
+          o2d.lineWidth = (wantAllE3 ? 2.0 : 1.8) * dpr;
           o2d.beginPath();
           for (const ei of e3EdgeIds) {
             const s = edgesU32[ei * 2];
             const d = edgesU32[ei * 2 + 1];
-            if (selectedId >= 0 && s !== selectedId && d !== selectedId) continue;
+            if (focusNode >= 0 && s !== focusNode && d !== focusNode) continue;
             if (nodeEmpTier[s] !== 4 && nodeEmpTier[d] !== 4) continue;
             const [x0, y0] = toPx(curPos[d * 2], curPos[d * 2 + 1]);
             const [x1, y1] = toPx(curPos[s * 2], curPos[s * 2 + 1]);
-            const [cx, cy] = toPx((curPos[d * 2] + curPos[s * 2]) * 0.36, (curPos[d * 2 + 1] + curPos[s * 2 + 1]) * 0.36);
+            const [cx, cy] = toPx(edgeCtrlF32[ei * 2], edgeCtrlF32[ei * 2 + 1]);
             o2d.moveTo(x0, y0);
             o2d.quadraticCurveTo(cx, cy, x1, y1);
           }
@@ -4135,12 +5129,13 @@ function isNoiseTraceEvent(ev) {
       }
       // Electric-Cyan E4 raw-data verified halos (strictly E4 under PPLG v3!)
       if (e4NodeIds.size && (lensMode === LENS_EMPIRICAL || lensMode === LENS_STATUS || selectedId >= 0)) {
-        o2d.strokeStyle = '#05f5ff';
-        o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.4 : 1.6) * dpr;
+        o2d.lineWidth = (lensMode === LENS_EMPIRICAL ? 2.2 : 1.5) * dpr;
         o2d.setLineDash([]);
         for (const eid of e4NodeIds) {
+          const dim = isDimmedBeacon(eid);
+          o2d.strokeStyle = dim ? 'rgba(5, 245, 255, 0.18)' : '#05f5ff';
           const [px, py] = toPx(curPos[eid * 2], curPos[eid * 2 + 1]);
-          const r = Math.max(4.5, nodeRadii[eid] * Math.min(2.2, Math.max(0.76, Math.sqrt(zoom))) * dpr * 0.72) + 3.2 * dpr;
+          const r = Math.max(4.5, nodeRadii[eid] * Math.min(2.2, Math.max(0.76, Math.sqrt(zoom))) * dpr * 0.68) + 3.0 * dpr;
           o2d.beginPath();
           o2d.arc(px, py, r, 0, Math.PI * 2);
           o2d.stroke();
@@ -4148,13 +5143,14 @@ function isNoiseTraceEvent(ev) {
       }
       // Solid Gold B3 verified hardware anchors (strictly B3!)
       if (b3VerifiedIds.size) {
-        o2d.strokeStyle = '#facc15';
-        o2d.lineWidth = (lensMode === LENS_SILICON ? 2.2 : 1.6) * dpr;
+        o2d.lineWidth = (lensMode === LENS_SILICON ? 2.1 : 1.5) * dpr;
         o2d.setLineDash([]);
         for (const bid of b3VerifiedIds) {
           const [px, py] = toPx(curPos[bid * 2], curPos[bid * 2 + 1]);
           if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
-          traceNodeShape2d(o2d, px, py, 10.6 * dpr, SHAPE_HEX);
+          const dim = isDimmedBeacon(bid);
+          o2d.strokeStyle = dim ? 'rgba(250, 204, 21, 0.18)' : '#facc15';
+          traceNodeShape2d(o2d, px, py, 9.8 * dpr, SHAPE_HEX);
           o2d.stroke();
         }
       }
@@ -4268,6 +5264,22 @@ function isNoiseTraceEvent(ev) {
       const mTags = tagsByModId.get(focusId);
       const tagPrefix = mTags?.length ? `[${mTags[0].id}] ` : '';
       tryLabel(focusId, `${tagPrefix}${rows[focusId].path}`, '#38bdf8', '#ffffff', true);
+    }
+    // Priority 1.1: Always pin crisp optical labels for FAILED and actively WORKING builds (and recent BUILT in liveFocus)
+    if (!deltaMilestone && sessionLiveById.size > 0) {
+      o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      for (const [id, info] of sessionLiveById.entries()) {
+        if (id === focusId || isHiddenBarrel(id) || !rows[id]) continue;
+        const leaf = (rows[id].path || '').split('.').slice(-1)[0] || shortModName(rows[id].path);
+        if (info.status === LIVE_FAILED) {
+          tryLabel(id, `[FAIL] ${leaf}`, 'rgba(255, 82, 92, 0.92)', '#fecaca', true);
+        } else if (info.status === LIVE_WORKING) {
+          tryLabel(id, `[BUILD] ${leaf}`, 'rgba(56, 212, 255, 0.88)', '#e0f2fe', false);
+        } else if (info.status === LIVE_BUILT && liveFocusEnabled) {
+          const dur = fmtDurShort(info.elapsed_ms);
+          tryLabel(id, dur ? `✓ ${leaf} ${dur}` : `✓ ${leaf}`, 'rgba(24, 232, 152, 0.72)', '#a7f3d0', false);
+        }
+      }
     }
     // 4b. Milestone DELTA Overlay Constellation (or Verified E3/B3 + Opt-In Candidates)
     if (deltaMilestone && deltaRoleById.size > 0) {
@@ -4496,19 +5508,34 @@ function isNoiseTraceEvent(ev) {
       }
     }
 
-    // SIMD128 layout morph in graph.wasm (4 floats/op) + convergence detection
+    // SIMD128 anchored spring-damper physics in graph.wasm (0Hz idle once settled; preserves step_layout fallback)
     const lerpK = Math.min(0.35, Math.max(0.05, dt * 8.5));
     if (homeDirty) layoutMoving = true;
+    const wasMoving = layoutMoving;
     if (layoutMoving) {
-      layoutMoving = graphWasm.step_layout(layoutMode, lerpK) !== 0;
+      layoutMoving = graphWasm.step_physics
+        ? graphWasm.step_physics(layoutMode, dt) !== 0
+        : graphWasm.step_layout(layoutMode, lerpK) !== 0;
     }
     if (!gpuCtx) {
-      const pulseDecay = Math.pow(0.46, dt);
-      const heatDecay = Math.pow(0.994, dt);
+      const pulseDecay = Math.pow(0.36, dt);
+      const flashDecay = Math.pow(0.24, dt);
+      const heatDecay = Math.pow(0.996, dt);
       for (let i = 0; i < nodeCount; i++) {
         stateF32[i * 4 + 1] *= pulseDecay;
         stateF32[i * 4 + 3] *= heatDecay;
+        liveF32[i * 4 + 1] *= flashDecay;
         nodeHeat[i] = stateF32[i * 4 + 3];
+      }
+    } else if (sessionLiveById.size > 0) {
+      // Mirror GPU flash decay in CPU shadow array for active session nodes so hover/cone uploads never re-fire expired flashes
+      const pulseDecay = Math.pow(0.36, dt);
+      const flashDecay = Math.pow(0.24, dt);
+      for (const id of sessionLiveById.keys()) {
+        if (liveF32[id * 4 + 1] > 1e-3) liveF32[id * 4 + 1] *= flashDecay;
+        else liveF32[id * 4 + 1] = 0;
+        if (stateF32[id * 4 + 1] > 1e-3) stateF32[id * 4 + 1] *= pulseDecay;
+        else stateF32[id * 4 + 1] = 0;
       }
     }
 
@@ -4517,18 +5544,27 @@ function isNoiseTraceEvent(ev) {
 
     if (gpuCtx) {
       const {
-        device, ctx, homeBuf, stateBuf, epistBuf, metricsBuf, radiiBuf, particleBuf,
+        device, ctx, homeBuf, stateBuf, liveBuf, edgeCtrlBuf, epistBuf, metricsBuf, radiiBuf, particleBuf,
         computeParamBuf, particleParamBuf, viewBuf,
         computePipe, computeBG, pCompPipe, pCompBG,
         edgePipe, edgeBG, pRendPipe, pRendBG, nodePipe, nodeBG,
       } = gpuCtx;
-      if (homeDirty) {
-        device.queue.writeBuffer(homeBuf, 0, targetPos);
+      // Sync bit-identical SIMD128 physics curPos ONLY while moving (0 bytes uploaded at rest!)
+      if (homeDirty || wasMoving) {
+        device.queue.writeBuffer(homeBuf, 0, relaxEnabled ? targetPos : curPos);
         homeDirty = false;
+      }
+      if (edgeCtrlDirty) {
+        device.queue.writeBuffer(edgeCtrlBuf, 0, edgeCtrlF32);
+        edgeCtrlDirty = false;
       }
       if (stateDirty) {
         device.queue.writeBuffer(stateBuf, 0, stateF32);
         stateDirty = false;
+      }
+      if (liveDirty) {
+        device.queue.writeBuffer(liveBuf, 0, liveF32);
+        liveDirty = false;
       }
       if (epistDirty) {
         device.queue.writeBuffer(epistBuf, 0, epistF32);
@@ -4543,8 +5579,16 @@ function isNoiseTraceEvent(ev) {
         radiiDirty = false;
       }
       if (particlesDirty) {
-        device.queue.writeBuffer(particleBuf, 0, particleBufRaw);
+        // Upload only the fiber photon half [0..FIBER_PARTICLES) so in-flight burst sparks keep gliding smoothly
+        device.queue.writeBuffer(particleBuf, 0, particleF32, 0, FIBER_PARTICLES * 8);
         particlesDirty = false;
+      }
+      if (pendingSparkSlices.length) {
+        for (let si = 0; si < pendingSparkSlices.length; si++) {
+          const sl = pendingSparkSlices[si];
+          device.queue.writeBuffer(particleBuf, sl.start * 32, particleF32, sl.start * 8, sl.count * 8);
+        }
+        pendingSparkSlices.length = 0;
       }
 
       cParamsU32[0] = nodeCount;
@@ -4572,9 +5616,9 @@ function isNoiseTraceEvent(ev) {
       vParamsF32[10] = hasSearch ? 1.0 : 0.0;
       vParamsF32[11] = sizeMode;
       vParamsF32[12] = showCandidates ? 1.0 : 0.0;
-      vParamsF32[13] = 0;
-      vParamsF32[14] = 0;
-      vParamsF32[15] = 0;
+      vParamsF32[13] = wireMode;
+      vParamsF32[14] = hoveredId >= 0 && selectedId < 0 ? 1.0 : 0.0;
+      vParamsF32[15] = liveFocusEnabled ? 1.0 : 0.0;
       device.queue.writeBuffer(viewBuf, 0, vParamsF32);
 
       const enc = device.createCommandEncoder();
@@ -4586,6 +5630,37 @@ function isNoiseTraceEvent(ev) {
       cpass.setBindGroup(0, pCompBG);
       cpass.dispatchWorkgroups(Math.ceil(PARTICLE_COUNT / 64));
       cpass.end();
+
+      // Restrained Half-Res Separable OLED HDR Bloom (glow emitters + sparks -> H-blur -> V-blur)
+      const b = ensureBloomTargets(w, h);
+      if (b) {
+        const gpass = enc.beginRenderPass({
+          colorAttachments: [{ view: b.viewA, clearValue: { r: 0, g: 0, b: 0, a: 0 }, loadOp: 'clear', storeOp: 'store' }],
+        });
+        gpass.setPipeline(b.glowPipe);
+        gpass.setBindGroup(0, b.glowBG);
+        gpass.draw(6, nodeCount);
+        gpass.setPipeline(b.pBloomPipe);
+        gpass.setBindGroup(0, b.pBloomBG);
+        gpass.draw(6, PARTICLE_COUNT);
+        gpass.end();
+
+        const hpass = enc.beginRenderPass({
+          colorAttachments: [{ view: b.viewB, clearValue: { r: 0, g: 0, b: 0, a: 0 }, loadOp: 'clear', storeOp: 'store' }],
+        });
+        hpass.setPipeline(b.blurPipe);
+        hpass.setBindGroup(0, b.blurHBG);
+        hpass.draw(3);
+        hpass.end();
+
+        const vpass = enc.beginRenderPass({
+          colorAttachments: [{ view: b.viewA, clearValue: { r: 0, g: 0, b: 0, a: 0 }, loadOp: 'clear', storeOp: 'store' }],
+        });
+        vpass.setPipeline(b.blurPipe);
+        vpass.setBindGroup(0, b.blurVBG);
+        vpass.draw(3);
+        vpass.end();
+      }
 
       const rpass = enc.beginRenderPass({
         colorAttachments: [
@@ -4600,20 +5675,30 @@ function isNoiseTraceEvent(ev) {
       rpass.setPipeline(edgePipe);
       rpass.setBindGroup(0, edgeBG);
       rpass.draw(edgeCount * EDGE_SEGS * 2);
-      rpass.setPipeline(pRendPipe);
-      rpass.setBindGroup(0, pRendBG);
-      rpass.draw(6, PARTICLE_COUNT);
       rpass.setPipeline(nodePipe);
       rpass.setBindGroup(0, nodeBG);
       rpass.draw(6, nodeCount);
+      rpass.setPipeline(pRendPipe);
+      rpass.setBindGroup(0, pRendBG);
+      rpass.draw(6, PARTICLE_COUNT);
+      if (b) {
+        rpass.setPipeline(b.compPipe);
+        rpass.setBindGroup(0, b.compBG);
+        rpass.draw(3);
+      }
       rpass.end();
       device.queue.submit([enc.finish()]);
     }
 
-    // Only redraw Canvas2D label/HUD overlay when WebGPU is absent or visual state actually changed (0Hz idle overlay cost!)
-    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${sizeMode}|${showCandidates ? 1 : 0}|${activeShapeFilter}|${deltaMilestone?.id || ''}|${customIsolateSet?.label || ''}|${w}x${h}`;
-    const hasAnimOverlay = traceArcs.length > 0 || burstRings.length > 0 || activeCalloutEvent !== null;
-    const overlayDirty = !gpuCtx || layoutMoving || dragging || camTarget !== null || camKey !== lastCamKey;
+    // Only redraw Canvas2D overlay when WebGPU is absent or visual state/reticles actually animate (0Hz idle Standby!)
+    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${sizeMode}|${wireMode}|${liveFocusEnabled ? 1 : 0}|${showCandidates ? 1 : 0}|${activeShapeFilter}|${deltaMilestone?.id || ''}|${customIsolateSet?.label || ''}|${sessionLiveById.size}|${w}x${h}`;
+    const hasAnimOverlay =
+      traceArcs.length > 0 ||
+      burstRings.length > 0 ||
+      builtToasts.length > 0 ||
+      workingLiveCount > 0 ||
+      (!gpuCtx && ts < sparksActiveUntil);
+    const overlayDirty = !gpuCtx || layoutMoving || wasMoving || dragging || camTarget !== null || camKey !== lastCamKey;
     if (overlayDirty || (hasAnimOverlay && ts - lastOverlayTs >= 33)) {
       drawOverlay(w, h, dpr, cssW, cssH, dt);
       lastOverlayTs = ts;
@@ -4644,6 +5729,7 @@ function isNoiseTraceEvent(ev) {
       const mdl = session.model ? ` · ${session.model}` : '';
       hudStreamEl.textContent = liveStreamActive ? `LIVE (${v}v${mdl})` : `STANDBY (${v}v · ${traceTimeline.length} ev)`;
     }
+    renderLiveSignalRail();
     syncScrubberUi();
   }
 
@@ -4653,12 +5739,18 @@ function isNoiseTraceEvent(ev) {
       traceTimeline.length = 0;
       seenSeqs.clear();
       traceArcs.length = 0;
+      builtToasts.length = 0;
       tracesByModId.clear();
+      sessionLiveById.clear();
       nodeHeat.fill(0);
+      liveF32.fill(0);
       for (let i = 0; i < nodeCount; i++) stateF32[i * 4 + 3] = 0;
       replayCursor = -1;
       lastTraceNode = -1;
       stateDirty = true;
+      liveDirty = true;
+      renderLiveSignalRail();
+      rebuildParticles();
     }
     if (!Array.isArray(events) || !events.length) {
       syncScrubberUi();
@@ -4694,48 +5786,57 @@ function isNoiseTraceEvent(ev) {
     }
 
     if (kind === 'hello' || kind === 'reset') {
-      // Paint glowing heat trail incrementally across newly resolved events (O(new) instead of O(total)!)
+      // Populate calm Standby Session Accomplishment Map from history (zero bouncing jump-arcs!)
       const total = traceTimeline.length;
-      const now = performance.now();
       const batchLen = newlyResolved.length;
+      let statusChanged = false;
       for (let k = 0; k < batchLen; k++) {
-        const { id, pk } = newlyResolved[k];
+        const { ev, id, pk } = newlyResolved[k];
         const recency = 0.25 + 0.75 * ((k + 1) / batchLen);
         if (recency * 0.85 > nodeHeat[id]) {
           nodeHeat[id] = Math.min(1.0, recency * 0.85);
           stateF32[id * 4 + 3] = nodeHeat[id];
         }
         epistF32[id * 4 + 3] = pk;
+        if (!isNoiseTraceEvent(ev)) {
+          const ls = classifyLiveStatusForEvent(ev);
+          const dm = typeof ev?.text === 'string' ? BUILT_MS_RE.exec(ev.text) : null;
+          const durMs = dm ? Math.round(parseFloat(dm[1]) * (dm[2] === 's' ? 1000 : 1)) : 0;
+          if (
+            setNodeLiveStatus(id, ls, {
+              ts: ev.ts || 0,
+              elapsed_ms: ls === LIVE_BUILT ? durMs : 0,
+              flash: 0,
+              triggerImpulse: false,
+              text: ev.text || '',
+            })
+          ) {
+            statusChanged = true;
+          }
+        }
       }
       stateDirty = true;
       epistDirty = true;
-
-      // Seed recent exploration trail arcs (tail 14 only)
       traceArcs.length = 0;
       lastTraceNode = -1;
-      const tailStart = Math.max(0, total - 14);
-      for (let k = tailStart; k < total; k++) {
-        const ev = traceTimeline[k];
-        const id = resolveModuleId(ev.module);
-        if (id < 0) continue;
-        if (lastTraceNode >= 0 && lastTraceNode !== id) {
-          traceArcs.push({ srcId: lastTraceNode, dstId: id, ts: now - (total - k) * 900, pulseKind: pulseKindForEvent(ev) });
-        }
-        lastTraceNode = id;
-      }
       replayCursor = total - 1;
-      let chosenEv = traceTimeline[replayCursor];
-      for (let k = total - 1; k >= 0; k--) {
-        if (!isNoiseTraceEvent(traceTimeline[k])) {
-          chosenEv = traceTimeline[k];
-          break;
+      renderLiveSignalRail();
+      if (statusChanged) rebuildParticles();
+      // Only show callout on initial load if live feed is actively streaming right now
+      if (liveStreamActive) {
+        let chosenEv = traceTimeline[replayCursor];
+        for (let k = total - 1; k >= 0; k--) {
+          if (!isNoiseTraceEvent(traceTimeline[k])) {
+            chosenEv = traceTimeline[k];
+            break;
+          }
+        }
+        const latestId = resolveModuleId(chosenEv.module);
+        if (latestId >= 0) {
+          showCallout(chosenEv, latestId);
         }
       }
-      const latestId = resolveModuleId(chosenEv.module);
-      if (latestId >= 0) {
-        stateF32[latestId * 4 + 1] = 0.85;
-        showCallout(chosenEv, latestId);
-      }
+      lastOverlayTs = 0;
     } else {
       // Live incoming batch
       const pinnedAtHead = !isPlaying && replayCursor >= traceTimeline.length - newlyResolved.length - 1;
@@ -4761,8 +5862,8 @@ function isNoiseTraceEvent(ev) {
       const ms = (m.elab_ms || 0) + (m.kernel_ms || 0) + (m.elapsed_ms || 0) * 0.25;
       if (ms > maxMs) maxMs = ms;
     }
-    let lastId = -1;
-    const now = performance.now();
+    const isRunning = build.status === 'running';
+    let statusChanged = false;
     for (const m of build.modules) {
       if (!m?.module) continue;
       colabModStats.set(m.module, m);
@@ -4773,19 +5874,29 @@ function isNoiseTraceEvent(ev) {
       epistF32[id * 4 + 2] = Math.max(epistF32[id * 4 + 2], norm);
       nodeHeat[id] = Math.max(nodeHeat[id], norm * 0.72);
       stateF32[id * 4 + 3] = nodeHeat[id];
-      stateF32[id * 4 + 1] = Math.max(stateF32[id * 4 + 1], 0.7);
-      epistF32[id * 4 + 3] = m.status === 'failed' ? 3 : 2;
-      if (lastId >= 0 && lastId !== id) {
-        traceArcs.push({ srcId: lastId, dstId: id, ts: now - 1500, pulseKind: m.status === 'failed' ? 3 : 2 });
-        if (traceArcs.length > 64) traceArcs.shift();
+      const nextCode = m.status === 'failed' ? LIVE_FAILED : m.status === 'building' || m.status === 'running' ? LIVE_WORKING : LIVE_BUILT;
+      const prev = sessionLiveById.get(id);
+      const isFresh = isRunning && (!prev || prev.status !== nextCode);
+      if (
+        setNodeLiveStatus(id, nextCode, {
+          ts: build.updated_at || Date.now(),
+          elapsed_ms: m.elapsed_ms || 0,
+          flash: isFresh ? 1.0 : 0,
+          triggerImpulse: isFresh,
+        })
+      ) {
+        statusChanged = true;
       }
-      lastId = id;
+      epistF32[id * 4 + 3] = nextCode === LIVE_FAILED ? 3 : 2;
     }
     stateDirty = true;
     epistDirty = true;
+    renderLiveSignalRail();
+    if (statusChanged) rebuildParticles();
     if (selectedId >= 0) {
       updateInspector(selectedId, computeCone(selectedId));
     }
+    lastOverlayTs = 0;
   }
 
   resizeCanvases();
@@ -4826,6 +5937,7 @@ function isNoiseTraceEvent(ev) {
     },
     ingestTraceEvents,
     ingestBuildSnapshot,
+    ingestActiveModules,
     updateStreamSession,
     refreshSiliconMap(nextMap) {
       rebuildSiliconAndShapes(nextMap);
@@ -4844,6 +5956,8 @@ function isNoiseTraceEvent(ev) {
     setLayout,
     setLens,
     setSizeMetric,
+    setWireMode,
+    setLiveFocus,
     setFollow,
     async setDeltaMilestone(msId, chronicleDoc = null) {
       const doc = await ensureDeltaChronicle(chronicleDoc);
@@ -4872,6 +5986,7 @@ function isNoiseTraceEvent(ev) {
     },
     setRelax(enabled) {
       relaxEnabled = Boolean(enabled);
+      homeDirty = true;
     },
     togglePlay() {
       scrubPlayBtn?.click();
@@ -4887,14 +6002,21 @@ function isNoiseTraceEvent(ev) {
       zoom = def.zoom;
       camTarget = null;
       selectedId = -1;
+      hoveredId = -1;
       activeShapeFilter = -1;
       activeGroupFilter = '';
       frontierOnly = false;
+      setLiveFocus(false);
       customIsolateSet = null;
       deltaMilestone = null;
       deltaRoleById.clear();
       deltaGhostEdges = [];
       renderDeltaScrubber();
+      if (graphWasm.compute_hover_hood) {
+        graphWasm.compute_hover_hood(-1);
+        for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = 0;
+        liveDirty = true;
+      }
       if (groupSelectEl) groupSelectEl.value = '';
       if (frontierBtn) {
         frontierBtn.setAttribute('aria-pressed', 'false');
@@ -4921,6 +6043,10 @@ function isNoiseTraceEvent(ev) {
       window.removeEventListener('resize', onWinResize);
       canvasRO?.disconnect();
       calloutRO?.disconnect();
+      try {
+        gpuCtx?.bloom?.texA?.destroy?.();
+        gpuCtx?.bloom?.texB?.destroy?.();
+      } catch (_) {}
     },
   };
 }

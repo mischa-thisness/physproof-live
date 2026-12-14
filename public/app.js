@@ -230,7 +230,7 @@ const VIRTUAL_BASE = {
   statClass: 'c-live', trustStr: 'LIVE', trustClass: 'c-live', scopeStr: '—', scopeClass: '', churnStr: '—',
   auditFlagsStr: 'LIVE', auditFlagsClass: 'c-live', ageStr: '0d', ageRevStr: 'live', mobileStatStr: 'LIVE · NEW', mobileMetaStr: 'in-flight',
 };
-function mergeLiveActiveModules(list) {
+function mergeLiveActiveModules(list, opts = null) {
   if (!Array.isArray(list) || !list.length) return false;
   let chg = false;
   for (const m of list) {
@@ -247,6 +247,7 @@ function mergeLiveActiveModules(list) {
       chg = true;
     }
   }
+  if (chg) graphController?.ingestActiveModules?.(list, { triggerImpulses: !!opts?.live });
   return chg;
 }
 function liveInfoFor(p) {
@@ -1990,42 +1991,23 @@ function ensureGraphMounted() {
         ]);
       } catch (_) {}
       const { mountGraphBlueprinter } = await import(assetUrl('/graph.js'));
-      graphController = await mountGraphBlueprinter({
-        canvas: graphCanvasEl,
-        overlayCanvas: graphOverlayEl,
-        statusEl: graphStatusEl,
-        inspectorEl: graphInspectorEl,
-        rows,
-        meta,
-        proofMap,
-        siliconMap: siliconTheoryMap,
-        tagsDocPromise: ensureTagsManifestLoaded(),
-        loadChronicle: () => ensureChronicleLoaded(),
-        onVerifyModule: (proof) => ensureKernelDrawer(true, proof),
-        onOpenSilicon: (blockId) => openSiliconView(blockId, 'block'),
-        onOpenRiscv: () => switchView('riscv'),
-        onOpenDossier: (modId) => openModuleDossier(modId),
-        onRenderDossier: (modId, hostEl) => ensureDossierUiLoaded().then((ui) => ui.renderModuleDossier(modId, hostEl)),
-        onOpenSource: (modPath) => openLeanViewer(modPath),
-        onOpenInIndex: (modPath) => {
-          switchView('index');
-          qInput.value = modPath;
-          runSearch(true);
-        },
-        onOpenLiveFeed: () => toggleLive(true, 'main'),
+      const gc = await mountGraphBlueprinter({
+        canvas: graphCanvasEl, overlayCanvas: graphOverlayEl, statusEl: graphStatusEl, inspectorEl: graphInspectorEl,
+        rows, meta, proofMap, siliconMap: siliconTheoryMap, tagsDocPromise: ensureTagsManifestLoaded(),
+        loadChronicle: ensureChronicleLoaded, onVerifyModule: (p) => ensureKernelDrawer(true, p),
+        onOpenSilicon: (b) => openSiliconView(b, 'block'), onOpenRiscv: () => switchView('riscv'),
+        onOpenDossier: openModuleDossier, onOpenSource: openLeanViewer, onOpenLiveFeed: () => toggleLive(true, 'main'),
+        onRenderDossier: (id, h) => ensureDossierUiLoaded().then((ui) => ui.renderModuleDossier(id, h)),
+        onOpenInIndex: (p) => { switchView('index'); qInput.value = p; runSearch(true); },
       });
-      const mainSess = liveUi?.getMainSession?.() || bakedLiveSessions?.main || null;
-      if (mainSess) {
-        graphController.updateStreamSession(mainSess);
-      }
-      if (latestBuild?.modules) {
-        graphController.ingestBuildSnapshot(latestBuild);
-      }
-      if (recentMainTraceEvents.length) {
-        graphController.ingestTraceEvents(recentMainTraceEvents, 'hello', mainSess);
-      }
-      graphController.setPaused(currentMode !== 'graph');
-      return graphController;
+      graphController = gc;
+      const ms = liveUi?.getMainSession?.() || bakedLiveSessions?.main || null;
+      if (ms) gc.updateStreamSession(ms);
+      if (liveActiveByMod.size) gc.ingestActiveModules?.([...liveActiveByMod.values()]);
+      if (latestBuild?.modules) gc.ingestBuildSnapshot(latestBuild);
+      if (recentMainTraceEvents.length) gc.ingestTraceEvents(recentMainTraceEvents, 'hello', ms);
+      gc.setPaused(currentMode !== 'graph');
+      return gc;
     } catch (err) {
       graphStatusEl.textContent = `GRAPH ERR: ${err.message || err}`;
       return null;

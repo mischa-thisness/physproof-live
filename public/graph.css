@@ -1,0 +1,114 @@
+/* PhysProof Live — Strictly Lazy #graph Precision Optical Instrument Styles (+0 B cold boot on app.css) */
+.graph-live-rail {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-width: min(440px, calc(100% - 480px));
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid #17202c;
+  padding: 5px 8px;
+  font-size: 10px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  backdrop-filter: blur(4px);
+}
+.graph-live-rail[hidden] { display: none; }
+.graph-live-rail.has-fail {
+  border-color: rgba(248, 113, 113, 0.58);
+  box-shadow: 0 0 14px rgba(248, 113, 113, 0.14);
+}
+.graph-live-rail.is-live {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.10);
+}
+.glr-hdr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.glr-title {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.graph-live-rail.is-live .glr-title { color: var(--live); }
+.graph-live-rail.has-fail .glr-title { color: var(--ax); }
+.glr-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+.glr-stat-built { color: var(--pure); }
+.glr-stat-work { color: var(--live); }
+.glr-stat-fail { color: var(--ax); }
+.glr-stat-sorry { color: var(--sorry); }
+.glr-focus-btn {
+  background: transparent;
+  border: 1px solid var(--rule-hi);
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.glr-focus-btn:hover { border-color: var(--live); color: var(--ink); }
+.glr-focus-btn[aria-pressed="true"] {
+  border-color: var(--pure);
+  color: var(--pure);
+  background: rgba(52, 211, 153, 0.12);
+}
+.glr-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.glr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1.5px 6px;
+  background: #04070c;
+  border: 1px solid #18212f;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 9.5px;
+  cursor: pointer;
+  max-width: 190px;
+  transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+}
+.glr-chip:hover { border-color: var(--live); color: #fff; background: #07121e; }
+.glr-chip-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.glr-chip-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.glr-chip-ms { color: var(--ink-3); font-size: 8.5px; flex-shrink: 0; }
+.glr-chip.st-built { border-color: rgba(52, 211, 153, 0.35); color: #d1fae5; }
+.glr-chip.st-built .glr-chip-dot { background: var(--pure); box-shadow: 0 0 6px var(--pure); }
+.glr-chip.st-working { border-color: rgba(56, 189, 248, 0.48); color: #e0f2fe; }
+.glr-chip.st-working .glr-chip-dot { background: var(--live); box-shadow: 0 0 6px var(--live); }
+.glr-chip.st-failed {
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #fee2e2;
+  background: rgba(248, 113, 113, 0.08);
+}
+.glr-chip.st-failed .glr-chip-dot { background: var(--ax); box-shadow: 0 0 7px var(--ax); }
+.glr-chip.st-sorry { border-color: rgba(251, 191, 36, 0.45); color: #fef3c7; }
+.glr-chip.st-sorry .glr-chip-dot { background: var(--sorry); }
+.glr-chip.st-active { border-color: rgba(56, 189, 248, 0.24); }
+.glr-chip.st-active .glr-chip-dot { background: var(--live); }
+
+@container (max-width: 920px) {
+  .graph-live-rail { top: 8px; left: 8px; max-width: calc(100% - 318px); padding: 4px 7px; }
+}
+@container (max-width: 680px) {
+  .graph-live-rail { top: 6px; left: 6px; max-width: calc(100% - 12px); padding: 4px 6px; }
+  .graph-live-rail .glr-chips { max-height: 24px; overflow: hidden; }
+  .graph-stage:has(.graph-inspector.is-open) .graph-live-rail { display: none; }
+}
