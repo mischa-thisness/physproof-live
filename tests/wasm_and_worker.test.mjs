@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.7');
+  assert.equal(initJson.result.serverInfo.version, '0.18.8');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.7');
+    assert.equal(doc.version, '0.18.8');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4578,7 +4578,7 @@ test('v0.18.2 Utility-first #journal & Global Lean Theorem/Module Hover Descript
 });
 
 test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attractor, append-only lab-pi.json, lazy CSP & hash routing', async () => {
-  const { runBbpHexSpigot, runBaileyCrandallExplorer, statusPillMeta } = await import('../public/lab_pi.js');
+  const { runBbpHexSpigot, runBaileyCrandallExplorer, statusPillMeta, resolveTargetProofClosures } = await import('../public/lab_pi.js');
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
   assert.ok(uiBytes.length < 8192, `public/ui.wasm ${uiBytes.length} B must stay < 8192 B`);
   const { instance } = await WebAssembly.instantiate(uiBytes);
@@ -4754,6 +4754,8 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
   assert.ok(r2Tgt?.native_nanoda?.verified === true && r2Tgt.native_nanoda.decls_checked === 118315);
   const wallTgt = allTargets.find((t) => t.id === 'r3-borel-normality-wall');
   assert.equal(wallTgt?.status, 'PINNED FRONTIER OBSTRUCTION', 'Open Hypothesis A must stay honestly pinned');
+  const mockProofMap = new Map([['PhysProof.NumberTheory.Pi.HypothesisABarrier', { key: 'pi_bc_decay_barrier' }]]);
+  assert.deepEqual(resolveTargetProofClosures(wallTgt, mockProofMap), [], 'Open obstruction card must never inherit sibling module proofMap button');
   assert.ok(labPiDoc.dispatches.length >= 14, `Expected >=14 append-only dispatches in Wave 2, got ${labPiDoc.dispatches.length}`);
   for (let i = 0; i < 8; i++) {
     assert.equal(labPiDoc.dispatches[i].seq, i + 1);

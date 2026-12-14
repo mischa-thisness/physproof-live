@@ -415,6 +415,16 @@ function buildDigit10MSvg(perDigit) {
   return svg;
 }
 
+export function resolveTargetProofClosures(tgt, proofMap = null) {
+  const tm = statusPillMeta(tgt?.status);
+  if (tm.key !== 'proved') return [];
+  if (Array.isArray(tgt?.proof_closures) && tgt.proof_closures.length) {
+    return tgt.proof_closures.filter((pc) => pc && pc.key);
+  }
+  const fallbackKey = tgt?.proof_key || proofMap?.get?.(tgt?.module)?.key || null;
+  return fallbackKey ? [{ key: fallbackKey, label: '' }] : [];
+}
+
 export async function mountPiLabPanel(hostEl, hooks = {}) {
   const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenLive, getProofMap } = hooks;
   ensurePiLabCss();
@@ -548,11 +558,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
 
       const acts = domEl('div', 'pi-tgt-acts');
       const isProved = tm.key === 'proved';
-      const closures = Array.isArray(tgt.proof_closures) && tgt.proof_closures.length
-        ? tgt.proof_closures.filter((pc) => pc && pc.key)
-        : (tgt.proof_key || proofMap?.get?.(tgt.module)?.key
-          ? [{ key: tgt.proof_key || proofMap.get(tgt.module).key, label: '' }]
-          : []);
+      const closures = resolveTargetProofClosures(tgt, proofMap);
       if (closures.length) {
         for (const pc of closures) {
           const btnLbl = closures.length === 1 && !pc.label
@@ -566,7 +572,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
           btnKernel.addEventListener('click', () => onVerifyProof?.(pc.key));
           acts.appendChild(btnKernel);
         }
-      } else if (tgt.native_nanoda?.verified) {
+      } else if (isProved && tgt.native_nanoda?.verified) {
         const natPill = domEl(
           'span',
           'pi-pill pi-st-proved',
@@ -578,7 +584,9 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
         const btnKernel = domEl(
           'button',
           'btn btn-xs',
-          isProved ? 'COLAB LEAN v4.36.0 + BLIND 3-MODE VERIFIED' : 'AWAITING KERNEL EXPORT'
+          tm.key === 'obstruction'
+            ? 'OPEN FRONTIER PROBLEM · UNPROVED IN ZFC'
+            : (isProved ? 'COLAB LEAN v4.36.0 + BLIND 3-MODE VERIFIED' : 'AWAITING KERNEL EXPORT')
         );
         btnKernel.type = 'button';
         btnKernel.disabled = true;
