@@ -71,8 +71,10 @@ export function statusPillCls(status) {
 
 function buildFourTupleBar({ etier, scope_kind, causal_status, kernel_scope, off_kernel_scope }) {
   const bar = domEl('div', 'lq-tuple-bar');
-  const em = etierBadgeMeta(etier, scope_kind);
-  bar.appendChild(tip(domEl('span', em.cls, em.label), etierTipKey(etier, scope_kind)));
+  if (etier !== undefined && etier !== null) {
+    const em = etierBadgeMeta(etier, scope_kind);
+    bar.appendChild(tip(domEl('span', em.cls, em.label), etierTipKey(etier, scope_kind)));
+  }
   bar.appendChild(tip(domEl('span', 'lq-pill lq-st-gate', `causal=${causal_status || 'RetrospectiveCanonical'}`), 'lab.quest.causal'));
 
   const items = [
@@ -573,7 +575,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       )
     );
 
-    const hasTupleMeta = item.etier !== undefined || Boolean(item.kernel_scope) || Boolean(item.off_kernel_scope);
+    const hasTupleMeta = (item.etier !== undefined && item.etier !== null) || Boolean(item.kernel_scope) || Boolean(item.off_kernel_scope);
     const tupleBar = hasTupleMeta ? buildFourTupleBar(item) : null;
 
     const actions = domEl('div', 'lq-sol-actions');
@@ -599,7 +601,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     }
     for (const ek of cardKeys) {
       if (!ek || ek === primaryKey) continue;
-      const bExtra = tip(domEl('button', 'btn btn-xs', `VERIFY ${ek}`), 'lab.quest.verify_wasm');
+      const bExtra = tip(domEl('button', 'btn btn-xs btn-verify', `VERIFY ${ek} (nanoda_lib)`), 'lab.quest.verify_wasm');
       bExtra.type = 'button';
       bExtra.dataset.proofKey = String(ek);
       bExtra.addEventListener('click', () => onVerifyProof?.(ek));
@@ -717,7 +719,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       dcard.appendChild(stats);
     }
     dcard.appendChild(domEl('p', 'lq-disc-plain', d.plain_english || d.detail || ''));
-    if (d.etier !== undefined || d.kernel_scope || d.off_kernel_scope) {
+    if ((d.etier !== undefined && d.etier !== null) || d.kernel_scope || d.off_kernel_scope) {
       dcard.appendChild(buildFourTupleBar(d));
     }
     if (Array.isArray(d.primary_refs) && d.primary_refs.length > 0) {
