@@ -1,0 +1,1729 @@
+// PhysProof Live — Strictly Lazy 5-Lens, 3-Shard #lab v2 Cockpit (ppl-lab-v2)
+// Zero cold-boot bytes on / · 3-shard lazy fetch (/lab-v2.json, /lab-campaigns.json, /lab-omnibus.json) · Zero inline styles · Zero innerHTML · Strict CSP.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ASSET_V = (() => {
+  try {
+    return new URL(import.meta.url).searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+})();
+const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
+export const ENGINE_ATTEST_PUBKEY_PREFIX = 'cb554d2ca0ddd333';
+
+export const V2_LENSES = Object.freeze([
+  Object.freeze({ id: 'campaigns', num: 'LENS 1', label: 'Campaigns E4/E3.5', shard: '/lab-campaigns.json', budget: '<=25 KiB gz', tipKey: 'lab.v2.lens_campaigns' }),
+  Object.freeze({ id: 'bridges', num: 'LENS 2', label: '4 Measure Bridges', shard: '/lab-v2.json', budget: '<=36 KiB gz', tipKey: 'lab.v2.lens_bridges' }),
+  Object.freeze({ id: 'omnibus', num: 'LENS 3', label: 'Omnibus Ledger', shard: '/lab-omnibus.json', budget: '<=65 KiB gz (lazy)', tipKey: 'lab.v2.lens_omnibus' }),
+  Object.freeze({ id: 'micro_labs', num: 'LENS 4', label: 'Foundational Micro-Labs', shard: 'Labs 1-7 + #lab/pi', budget: '0 B extra', tipKey: 'lab.v2.lens_microlabs' }),
+  Object.freeze({ id: 'telemetry', num: 'LENS 5', label: 'Expedition & GPU Telemetry', shard: '/lab-quest.json', budget: 'room=lab WS', tipKey: 'lab.v2.lens_telemetry' }),
+]);
+
+function ensureLabV2Css() {
+  if (typeof document === 'undefined' || document.getElementById('lab-v2-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'lab-v2-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl('/lab_v2.css');
+  document.head.appendChild(link);
+}
+
+function domEl(tag, cls = '', text = null) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== null && text !== undefined) node.textContent = String(text);
+  return node;
+}
+
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+  }
+  return node;
+}
+
+const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
+const leanMod = (el, mod) => { if (el && mod) el.dataset.leanMod = mod; return el; };
+
+export function etierV2Meta(etier) {
+  const n = Number(etier);
+  if (n === 4) {
+    return {
+      label: 'etier=4 (E4 · 100% RAW KERNEL)',
+      short: 'E4 · RAW KERNEL',
+      cls: 'lv2-pill lv2-st-e4',
+      cardCls: 'is-e4',
+      tipKey: 'lab.quest.etier_e4',
+    };
+  }
+  if (n === 5) {
+    return {
+      label: 'etier=5 (E3.5 · OFF-KERNEL GPU SPLIT)',
+      short: 'E3.5 · OFF-KERNEL',
+      cls: 'lv2-pill lv2-st-e5',
+      cardCls: 'is-e5',
+      tipKey: 'lab.quest.etier_e35',
+    };
+  }
+  if (n === 3) {
+    return {
+      label: 'etier=3 (E3 · FORMAL BRIDGE)',
+      short: 'E3 · BRIDGE',
+      cls: 'lv2-pill lv2-st-e3',
+      cardCls: 'is-e3',
+      tipKey: 'lab.quest.etier_e3',
+    };
+  }
+  return {
+    label: `etier=${Number.isFinite(n) ? n : 0}`,
+    short: `etier=${Number.isFinite(n) ? n : 0}`,
+    cls: 'lv2-pill lv2-st-muted',
+    cardCls: '',
+    tipKey: 'lab.quest.etier_kernel',
+  };
+}
+
+/**
+ * Honest campaign badge: a campaign's etier is its TARGET until a signed run receipt exists.
+ * Achieved only when status is DONE/VERIFIED AND an attestation/run receipt is present.
+ */
+export function campaignTierMeta(c = {}) {
+  const em = etierV2Meta(c.etier);
+  const st = String(c.status || '').toUpperCase();
+  const achieved = Boolean(c.attestation_receipt || c.run_receipt) && /DONE|VERIFIED/.test(st);
+  if (achieved) return { ...em, achieved: true, scopePrefix: '' };
+  const n = Number(c.etier);
+  const wave = String(c.wave || 'W?');
+  return {
+    label: `TARGET etier=${Number.isFinite(n) ? n : 0} · PLANNED ${wave} (no run receipt yet)`,
+    short: `TARGET E${n === 5 ? '3.5' : n} · PLANNED`,
+    cls: 'lv2-pill lv2-st-target',
+    cardCls: `${em.cardCls} is-planned`.trim(),
+    tipKey: em.tipKey,
+    achieved: false,
+    scopePrefix: 'TARGET ',
+  };
+}
+
+/**
+ * Honest bridge badge: B1-B4 are etier=3 formal bridges over published summaries ONLY once the
+ * W1 Lean lands (lean_status === 'merged' with theorem names). Until then: LEAN PENDING preview.
+ */
+export function bridgeTierMeta(b = {}) {
+  const merged = String(b.lean_status || '').toLowerCase() === 'merged' && Array.isArray(b.theorems) && b.theorems.length > 0;
+  if (merged) {
+    return { ...etierV2Meta(3), merged: true, scopePrefix: '' };
+  }
+  return {
+    label: `${b.wave || 'W1'} · LEAN PENDING · ILLUSTRATIVE UI PREVIEW (not kernel-checked)`,
+    short: `${b.wave || 'W1'} · LEAN PENDING`,
+    cls: 'lv2-pill lv2-st-target',
+    cardCls: 'is-planned',
+    tipKey: 'lab.v2.lean_pending',
+    merged: false,
+    scopePrefix: 'PLANNED ',
+  };
+}
+
+export function spdxTierMeta(tier) {
+  const t = String(tier || '').toUpperCase();
+  if (t === 'CC0_PUBLIC_DOMAIN') {
+    return { label: 'G0-SPDX: CC0 / PUBLIC DOMAIN', cls: 'lv2-pill lv2-st-cc0', fwCls: 'is-cc0' };
+  }
+  if (t === 'PERMISSIVE_RUNTIME') {
+    return { label: 'G0-SPDX: PERMISSIVE RUNTIME', cls: 'lv2-pill lv2-st-perm', fwCls: 'is-perm' };
+  }
+  if (t === 'CC_BY_4_RUNTIME_ONLY') {
+    return { label: 'G0-SPDX: CC-BY-4.0 RUNTIME-ONLY (0 B R2/GIT)', cls: 'lv2-pill lv2-st-ccby', fwCls: 'is-ccby' };
+  }
+  if (t === 'SPDX_NULL_EPHEMERAL_TMP_ONLY') {
+    return { label: 'G0-SPDX: spdx=null WIPED /tmp ONLY', cls: 'lv2-pill lv2-st-null', fwCls: 'is-null' };
+  }
+  return { label: `G0-SPDX: ${t || 'UNCLASSIFIED'}`, cls: 'lv2-pill lv2-st-muted', fwCls: '' };
+}
+
+export function classifyPaddingBand(ratio) {
+  if (ratio === null || ratio === undefined || !Number.isFinite(Number(ratio))) {
+    return { band: 'na', label: 'exact / N/A', cls: 'lv2-pill lv2-st-muted' };
+  }
+  const r = Number(ratio);
+  if (r <= 2.0) return { band: 'tight', label: `${r.toFixed(2)}x tight`, cls: 'lv2-pill lv2-st-tight' };
+  if (r <= 10.0) return { band: 'moderate', label: `${r.toFixed(2)}x`, cls: 'lv2-pill lv2-st-mod' };
+  if (r <= 100.0) return { band: 'padded', label: `${r.toFixed(1)}x padded`, cls: 'lv2-pill lv2-st-padded' };
+  return { band: 'wide', label: `${r >= 1000 ? r.toExponential(1) : r.toFixed(0)}x wide`, cls: 'lv2-pill lv2-st-wide' };
+}
+
+export function filterOmnibusRows(rows, opts = {}) {
+  const list = Array.isArray(rows) ? rows : [];
+  const q = String(opts.query || '').trim().toLowerCase();
+  const dom = String(opts.domain || 'ALL');
+  const pr = String(opts.priorRegime || 'ALL');
+  const cm = String(opts.containmentMode || 'ALL');
+  const pad = String(opts.paddingBand || 'ALL');
+  const sortBy = String(opts.sortBy || 'padding_desc');
+
+  const out = list.filter((r) => {
+    if (dom !== 'ALL' && (r.dom || '') !== dom) return false;
+    if (pr !== 'ALL' && (r.prior_regime || 'DirectPriorFree') !== pr) return false;
+    if (cm !== 'ALL' && (r.containment_mode || '') !== cm) return false;
+    if (pad !== 'ALL') {
+      const band = classifyPaddingBand(r.padding_ratio).band;
+      if (pad === 'gt10' && !(r.padding_ratio !== null && r.padding_ratio !== undefined && Number(r.padding_ratio) > 10)) {
+        return false;
+      } else if (pad === 'le10' && !(r.padding_ratio !== null && r.padding_ratio !== undefined && Number(r.padding_ratio) <= 10)) {
+        return false;
+      } else if (pad !== 'gt10' && pad !== 'le10' && band !== pad) {
+        return false;
+      }
+    }
+    if (q) {
+      const hay = `${r.id || ''} ${r.datum || ''} ${r.name || ''} ${r.thm || ''} ${r.mod || ''} ${r.dom || ''} ${r.doi || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  out.sort((a, b) => {
+    if (sortBy === 'padding_desc') {
+      const pa = a.padding_ratio === null || a.padding_ratio === undefined ? -1 : Number(a.padding_ratio);
+      const pb = b.padding_ratio === null || b.padding_ratio === undefined ? -1 : Number(b.padding_ratio);
+      if (pb !== pa) return pb - pa;
+    } else if (sortBy === 'padding_asc') {
+      const pa = a.padding_ratio === null || a.padding_ratio === undefined ? 1e18 : Number(a.padding_ratio);
+      const pb = b.padding_ratio === null || b.padding_ratio === undefined ? 1e18 : Number(b.padding_ratio);
+      if (pa !== pb) return pa - pb;
+    } else if (sortBy === 'year_desc') {
+      const ya = Number(a.yr || 0);
+      const yb = Number(b.yr || 0);
+      if (yb !== ya) return yb - ya;
+    } else if (sortBy === 'domain') {
+      const dCmp = String(a.dom || '').localeCompare(String(b.dom || ''));
+      if (dCmp !== 0) return dCmp;
+    }
+    return String(a.id || a.datum || '').localeCompare(String(b.id || b.datum || ''));
+  });
+  return out;
+}
+
+/**
+ * Pure deterministic float64 bridge evaluator for Lens 2 (B1-B4) — an ILLUSTRATIVE UI preview.
+ * Not kernel-checked; W1 Lean bridges (etier=3) supersede these once merged.
+ */
+export function computeBridgeMetrics(bridgeId, params = {}) {
+  if (bridgeId === 'B1') {
+    const branch = params.branch === 'volkov' ? 'volkov' : 'akn';
+    const aeAkn = { id: 'ae_akn', label: 'Fan 2023 a_e (AKN19/24)', val: 137.035999166, unc: 0.000000015, cls: 'lv2-svg-bar-neon' };
+    // Volkov24 branch: Delta A_1^(10) = 0.846 x (alpha/pi)^5 shifts alpha^-1 by ~6.7e-9 -> ...1593
+    const aeVolkov = { id: 'ae_volkov', label: 'Fan 2023 a_e (Volkov24)', val: 137.0359991593, unc: 0.000000015, cls: 'lv2-svg-bar-live' };
+    const rb = { id: 'rb87', label: 'Morel 2020 Rb-87 recoil', val: 137.035999206, unc: 0.000000011, cls: 'lv2-svg-bar-pure' };
+    const cs = { id: 'cs133', label: 'Parker 2018 Cs-133 recoil', val: 137.035999046, unc: 0.000000027, cls: 'lv2-svg-bar-crit' };
+    const activeAe = branch === 'volkov' ? aeVolkov : aeAkn;
+    const sigmaRbCs = Math.abs(rb.val - cs.val) / Math.hypot(rb.unc, cs.unc);
+    const sigmaAeRb = Math.abs(activeAe.val - rb.val) / Math.hypot(activeAe.unc, rb.unc);
+    const sigmaAeCs = Math.abs(activeAe.val - cs.val) / Math.hypot(activeAe.unc, cs.unc);
+    // Same a_e measurement under two theory branches => fully correlated; shift / sigma_exp (not quadrature)
+    const sigmaAknVolkov = Math.abs(aeAkn.val - aeVolkov.val) / aeAkn.unc;
+    return {
+      bridgeId: 'B1',
+      branch,
+      points: [rb, activeAe, branch === 'volkov' ? aeAkn : aeVolkov, cs],
+      sigmaRbCs: Number(sigmaRbCs.toFixed(2)),
+      sigmaAeRb: Number(sigmaAeRb.toFixed(2)),
+      sigmaAeCs: Number(sigmaAeCs.toFixed(2)),
+      sigmaAknVolkov: Number(sigmaAknVolkov.toFixed(2)),
+      qhePrecisionPpb: '18-24 ppb (calculable-capacitor R_K; CODATA alias quarantined)',
+      hydrogenLadder: 'Meyer 2000 1S-2S + PSI Mu-MASS 2S-2P (2025 update)',
+      leanModules: [
+        'PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2',
+        'PhysProof.Validation.ParticlePhysics.ElectronGMinus2Test',
+        'PhysProof.Validation.CondensedMatter.CasimirQHETest',
+        'PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest',
+      ],
+      negativeControl: 'PLANNED negative control (W1 Lean, not yet merged): swapping the Cs-133 recoil into the Rb-87 band, or dropping the 5-loop A_2^(10) branch delta, is intended to be rejected by the kernel.',
+      provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1 etier=3 · AlphaFourWayBridge): five_loop_branch_resolves_recoil_clash_refuted proves the <0.44 sigma 5-loop shift cannot bridge the 5.49 sigma Rb-Cs clash; muonium_lamb_inconsistent_with_hydrogen_band refutes the hydrogen Lamb shift band (>4 sigma).',
+    };
+  }
+  if (bridgeId === 'B2') {
+    const tauBottle = Number.isFinite(Number(params.tauBottle)) ? Number(params.tauBottle) : 877.75;
+    const tauBottleUnc = 0.36;
+    const tauBeam = Number.isFinite(Number(params.tauBeam)) ? Number(params.tauBeam) : 887.7;
+    const tauBeamUnc = 2.2;
+    const lam = Number.isFinite(Number(params.lambdaRatio)) ? Number(params.lambdaRatio) : 1.27641;
+    const sigmaBottleBeam = Math.abs(tauBeam - tauBottle) / Math.hypot(tauBottleUnc, tauBeamUnc);
+    // Delta_R^V-free ratio: 2*Ft_0+ / (f_n^R * tau_n * ln(2) * (1 + 3*lambda^2)) ~= 1 under SM first-row consistency
+    const ft0Plus = 3072.24; // Hardy-Towner 2020 (s)
+    const fNeutronR = 1.71386; // f_n (1 + delta_R') = 1.6887 x 1.014902
+    const vud0PlusSq = 0.94815; // |V_ud(0+ -> 0+)|^2 = 0.97373^2
+    const ratioBottle = (2 * ft0Plus) / (fNeutronR * tauBottle * Math.LN2 * (1 + 3 * lam * lam));
+    const ratioBeam = (2 * ft0Plus) / (fNeutronR * tauBeam * Math.LN2 * (1 + 3 * lam * lam));
+    const vudBottleSq = vud0PlusSq * ratioBottle;
+    const vudBeamSq = vud0PlusSq * ratioBeam;
+    const vus = 0.22431;
+    const vub = 0.00382;
+    const deficitBottle = 1 - (vudBottleSq + vus * vus + vub * vub);
+    const deficitBeam = 1 - (vudBeamSq + vus * vus + vub * vub);
+    return {
+      bridgeId: 'B2',
+      tauBottle,
+      tauBottleUnc,
+      tauBeam,
+      tauBeamUnc,
+      lambdaRatio: lam,
+      sigmaBottleBeam: Number(sigmaBottleBeam.toFixed(2)),
+      ratioBottle: Number(ratioBottle.toFixed(5)),
+      ratioBeam: Number(ratioBeam.toFixed(5)),
+      deficitBottle: Number(deficitBottle.toFixed(5)),
+      deficitBeam: Number(deficitBeam.toFixed(5)),
+      ln2QuarantineNote: 'Exact ln(2) lifetime convention enforced: direct 879.55 s superallowed formula & HistoricalPDG2022GlobalFit quarantined in Wave 0.',
+      leanModules: [
+        'PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula',
+        'PhysProof.Validation.ParticlePhysics.CPViolationTest',
+      ],
+      negativeControl: 'PLANNED negative control (W1 Lean, not yet merged): inserting an uncancelled Delta_R^V radiative correction, or dropping ln(2), is intended to break the exact ratio identity.',
+      provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1 etier=3 · VudNeutronSuperallowedRatio): beam_lifetime_restores_superallowed_vud_refuted proves NIST beam tau_n=887.7 s fails the Delta_R^V-free ratio concordance and lies outside the InputBox band (>4.3 sigma from UCNtau 877.75 s).',
+    };
+  }
+  if (bridgeId === 'B3') {
+    const alpha1 = Math.max(1.0, Math.min(1.25, Number.isFinite(Number(params.alpha1)) ? Number(params.alpha1) : 1.10));
+    const spinChi = Math.max(0.0, Math.min(0.99, Number.isFinite(Number(params.spinChi)) ? Number(params.spinChi) : 0.68));
+    const inGrmhdBand = alpha1 >= 1.06 && alpha1 <= 1.15;
+    // Berti-Cardoso-Will / Leaver l=m=2 approximate rational enclosure (M*omega_220)
+    const mOmega = 1.5251 - 1.1568 * Math.pow(1 - spinChi, 0.1292);
+    const qualityQ = 0.7 + 1.4187 * Math.pow(1 - spinChi, -0.499);
+    // Critical shadow diameter in units of GM/c^2 (2*sqrt(27) ~= 10.3923 for Schwarzschild, mild spin shift)
+    const dCrit = 10.3923 * (1 - 0.045 * spinChi * spinChi);
+    const dShadow = alpha1 * dCrit;
+    const objects = [
+      { id: 'GW250114', name: 'LVK GW250114 (Remnant)', massMsun: 62.7, log10M: 1.797, probe: 'l=m=2 Ringdown + Spinning A_Kerr(M,chi)' },
+      { id: 'SgrA', name: 'EHT Sgr A* (230 GHz)', massMsun: 4.3e6, log10M: 6.633, probe: 'Shadow ring theta_d = 48.7 +/- 7.0 uas' },
+      { id: 'M87', name: 'EHT M87* (230 GHz)', massMsun: 6.5e9, log10M: 9.813, probe: 'Shadow ring theta_d = 42.0 +/- 3.0 uas' },
+    ];
+    return {
+      bridgeId: 'B3',
+      alpha1: Number(alpha1.toFixed(3)),
+      spinChi: Number(spinChi.toFixed(2)),
+      inGrmhdBand,
+      mOmega220: Number(mOmega.toFixed(4)),
+      qualityQ220: Number(qualityQ.toFixed(3)),
+      dCritUnits: Number(dCrit.toFixed(3)),
+      dShadowUnits: Number(dShadow.toFixed(3)),
+      massDecades: Number(Math.log10(6.5e9 / 62.7).toFixed(2)),
+      curvatureDecades: Number((2 * Math.log10(6.5e9 / 62.7)).toFixed(1)),
+      objects,
+      leanModules: [
+        'PhysProof.Validation.CosmologyGravity.KerrPoleOnShadow',
+        'PhysProof.Foundations.Holography.AreaTheoremGW250114',
+        'PhysProof.Validation.CosmologyGravity.GW250114MassesTest',
+      ],
+      negativeControl: 'PLANNED negative control (W1 Lean, not yet merged): substituting a Schwarzschild M^2 area proxy or full-IMR inspiral+ringdown covariance is intended to be rejected (W0 quarantined the 240000 < 400000 proxy).',
+      provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1 etier=3 · KerrRingdownShadowBridge): nine_mass_decade_bridge_refuted refutes the 9-decade overclaim (exact 8.02 mass / 16 curvature decades); gw250114_tau_refutes_schwarzschild_band refutes Schwarzschild damping; sgra_shadow_resolves_kerr_spin_refuted proves GRMHD spread exceeds spin shift.',
+    };
+  }
+  // B4: ILLUSTRATIVE float64 preview of a Delta M_zp-conditioned (w_0, w_a) ellipse (NOT rational LDL^T, NOT kernel-checked)
+  const deltaMzp = Math.max(-0.08, Math.min(0.08, Number.isFinite(Number(params.deltaMzp)) ? Number(params.deltaMzp) : 0.0));
+  // G6-sourced baseline: DESI DR2 + CMB + DESY5 (arXiv:2503.14738 tab:cosmo_constraints) w0 = -0.752 +/- 0.057, wa = -0.86 (+0.23/-0.20)
+  const w0Base = -0.752;
+  const waBase = -0.86;
+  const sigmaW0 = 0.057;
+  const sigmaWa = 0.215;
+  // UI placeholders (NOT G6-sourced): correlation rho and linear pull toward LambdaCDM per -0.04 mag recalibration
+  const rho = -0.8;
+  const pullPer004 = 0.6;
+  const pull = Math.max(-0.5, Math.min(1.5, (-deltaMzp / 0.04) * pullPer004));
+  const w0Center = w0Base + pull * (-1.0 - w0Base);
+  const waCenter = waBase + pull * (0.0 - waBase);
+  const dw0 = w0Center - (-1.0);
+  const dwa = waCenter - 0.0;
+  const invDet = 1 / (1 - rho * rho);
+  const qForm = invDet * (
+    (dw0 * dw0) / (sigmaW0 * sigmaW0)
+    - (2 * rho * dw0 * dwa) / (sigmaW0 * sigmaWa)
+    + (dwa * dwa) / (sigmaWa * sigmaWa)
+  );
+  const mahalanobisSigma = Math.sqrt(Math.max(0, qForm));
+  const lcdmExcluded2Sig = mahalanobisSigma > 2.4477; // 2-dof 95% chi2 = 5.991 -> sqrt = 2.4477
+  const h0Early = 68.43;
+  const h0EarlyUnc = 0.27;
+  const h0Shoes = 73.04;
+  const h0ShoesUnc = 1.04;
+  const sigmaH0 = Math.abs(h0Shoes - h0Early) / Math.hypot(h0EarlyUnc, h0ShoesUnc);
+  return {
+    bridgeId: 'B4',
+    illustrative: true,
+    deltaMzp: Number(deltaMzp.toFixed(3)),
+    w0Base,
+    waBase,
+    w0Center: Number(w0Center.toFixed(3)),
+    waCenter: Number(waCenter.toFixed(3)),
+    mahalanobisSigma: Number(mahalanobisSigma.toFixed(2)),
+    lcdmExcluded2Sig,
+    sigmaH0: Number(sigmaH0.toFixed(2)),
+    placeholderNote: 'ILLUSTRATIVE: center & marginal widths from G6 (DESI+CMB+DESY5); rho = -0.8 and the 0.6 pull per -0.04 mag are UI placeholders, not G6 values. Float64, not rational LDL^T.',
+    h0Early: `${h0Early} +/- ${h0EarlyUnc} (P-ACT-LB2) · r_d=147.57 +/- 0.19 Mpc`,
+    h0Late: `${h0Shoes} +/- ${h0ShoesUnc} (SH0ES) -> ${sigmaH0.toFixed(2)} sigma vs P-ACT-LB2 · CCHP JWST TRGB 70.39 +/- 1.94`,
+    efstathiouOffset: 'Efstathiou 2408.07175: -0.0360 +/- 0.0080 mag (conservative prose-SE); -0.04 mag low-z recalibration cuts DES5Y w0wa dchi2 7.4 -> 2.5 (vs DES5Y LambdaCDM)',
+    desiTransposeGuard: 'Planned typed (z_bin, ObservableTag) matching to catch the DESI DR2 Lya z=2.330 (DH_over_rs, DM_over_rs) row-order inversion.',
+    leanModules: [
+      'PhysProof.Validation.CosmologyGravity.CMBTest',
+    ],
+    negativeControl: 'PLANNED negative control (W1/W3 Lean, not yet merged): permuting the DESI DR2 z=2.330 columns, or claiming Delta M_zp = 0 unconditionally, is intended to fail the typed-tag & rational LDL^T checks.',
+    provedNegativeControl: 'KERNEL-PROVED NEGATIVE CONTROLS (W1 etier=3 · ExpansionGrowthBridge): photon_number_nonconservation_breaks_etherington breaks d_L=(1+z)^2 d_A for 0<tau<1; desi_dr2_lya_dm_dh_swap_refuted catches the Lya z=2.330 swap (>50 sigma); indefinite_covariance_breaks_chi2_nonneg exhibits quadForm2 = -1/3 < 0.',
+  };
+}
+
+function fmtBytes(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v) || v < 0) return '—';
+  if (v < 1024) return `${v} B`;
+  if (v < 1024 * 1024) return `${(v / 1024).toFixed(2)} KiB`;
+  return `${(v / (1024 * 1024)).toFixed(2)} MiB`;
+}
+
+function fmtNumVal(v) {
+  if (v === null || v === undefined || !Number.isFinite(Number(v))) return '—';
+  const n = Number(v);
+  if (n === 0) return '0';
+  const abs = Math.abs(n);
+  if (abs >= 1e5 || abs < 1e-3) return n.toExponential(3);
+  return Number(n.toPrecision(6)).toString();
+}
+
+function fmtBound(kind, lo, hi) {
+  const k = String(kind || '?');
+  if (lo !== null && lo !== undefined && hi !== null && hi !== undefined) {
+    const lBr = k === 'Ioc' || k === 'Ioo' ? '(' : '[';
+    const rBr = k === 'Ico' || k === 'Ioo' ? ')' : ']';
+    return `${lBr}${fmtNumVal(lo)}, ${fmtNumVal(hi)}${rBr}`;
+  }
+  if (lo !== null && lo !== undefined) return `${k} >= ${fmtNumVal(lo)}`;
+  if (hi !== null && hi !== undefined) return `${k} <= ${fmtNumVal(hi)}`;
+  return k;
+}
+
+async function fetchJsonWithFallback(primary, fallback) {
+  for (const url of [primary, fallback]) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return await res.json();
+    } catch (_) {}
+  }
+  throw new Error(`Unable to fetch ${primary} or ${fallback}`);
+}
+
+function buildFourTupleBar({ etier, target_etier, causal_status, kernel_scope, off_kernel_scope }, overrideMeta = null) {
+  const bar = domEl('div', 'lv2-tuple-bar');
+  const em = overrideMeta || etierV2Meta(target_etier ?? etier);
+  const pfx = em.scopePrefix || '';
+  bar.appendChild(tip(domEl('span', em.cls, em.label), em.tipKey));
+  bar.appendChild(tip(domEl('span', 'lv2-pill lv2-st-gate', `causal=${causal_status || 'RetrospectiveCanonical'}`), 'lab.quest.causal'));
+  for (const [k, v] of [
+    [`${pfx}KERNEL SCOPE`, kernel_scope || '—'],
+    [`${pfx}OFF-KERNEL SCOPE`, off_kernel_scope || 'None'],
+  ]) {
+    const row = tip(domEl('div', 'lv2-tuple-row'), 'lab.quest.kernel_scope');
+    row.append(domEl('span', 'lv2-tuple-k', k), domEl('span', 'lv2-tuple-v', v));
+    bar.appendChild(row);
+  }
+  return bar;
+}
+
+function buildPaddingHistogramSvg(rows) {
+  const counts = { tight: 0, moderate: 0, padded: 0, wide: 0, na: 0 };
+  for (const r of rows) {
+    const b = classifyPaddingBand(r.padding_ratio).band;
+    counts[b] = (counts[b] || 0) + 1;
+  }
+  const bars = [
+    { key: 'tight', label: '<=2x tight', cls: 'lv2-svg-bar-pure', n: counts.tight },
+    { key: 'moderate', label: '2-10x mod', cls: 'lv2-svg-bar-live', n: counts.moderate },
+    { key: 'padded', label: '10-100x pad', cls: 'lv2-svg-bar-warn', n: counts.padded },
+    { key: 'wide', label: '>100x wide', cls: 'lv2-svg-bar-crit', n: counts.wide },
+    { key: 'na', label: 'exact / N/A', cls: 'lv2-svg-bar-pillar', n: counts.na },
+  ];
+  const maxN = Math.max(1, ...bars.map((b) => b.n));
+  const W = 440;
+  const H = 128;
+  const padL = 86;
+  const padR = 46;
+  const barW = W - padL - padR;
+  const svg = svgEl('svg', {
+    class: 'lv2-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': 'Omnibus padding_ratio distribution across verified intervals',
+  });
+  bars.forEach((b, i) => {
+    const y = 10 + i * 22;
+    const w = Math.max(b.n > 0 ? 3 : 0, Math.round((b.n / maxN) * barW));
+    const lbl = svgEl('text', { x: padL - 8, y: y + 12, class: 'lv2-svg-axis', 'text-anchor': 'end' });
+    lbl.textContent = b.label;
+    svg.appendChild(lbl);
+    svg.appendChild(svgEl('rect', { x: padL, y: y + 2, width: barW, height: 13, rx: 1.5, class: 'lv2-cu-bg' }));
+    if (w > 0) {
+      svg.appendChild(svgEl('rect', { x: padL, y: y + 2, width: w, height: 13, rx: 1.5, class: b.cls }));
+    }
+    const val = svgEl('text', { x: padL + barW + 6, y: y + 12, class: 'lv2-svg-lbl' });
+    val.textContent = String(b.n);
+    svg.appendChild(val);
+  });
+  return svg;
+}
+
+function buildB1Svg(metrics) {
+  const W = 520;
+  const H = 172;
+  const padL = 172;
+  const padR = 22;
+  const plotW = W - padL - padR;
+  const minX = 137.03599899;
+  const maxX = 137.03599924;
+  const toX = (v) => padL + ((v - minX) / (maxX - minX)) * plotW;
+
+  const svg = svgEl('svg', {
+    class: 'lv2-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': 'Fine-structure constant 4-way comparison showing Rb-87, Cs-133, and dual 5-loop QED a_e branches',
+  });
+  for (const tick of [137.03599902, 137.03599909, 137.03599916, 137.03599923]) {
+    const x = toX(tick);
+    svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: 12, x2: x.toFixed(1), y2: H - 26, class: 'lv2-svg-grid' }));
+    const t = svgEl('text', { x: x.toFixed(1), y: H - 10, class: 'lv2-svg-axis', 'text-anchor': 'middle' });
+    t.textContent = `.${tick.toFixed(9).slice(-6)}`;
+    svg.appendChild(t);
+  }
+  const foot = svgEl('text', { x: padL - 10, y: H - 10, class: 'lv2-svg-axis', 'text-anchor': 'end' });
+  foot.textContent = '137.035999 +';
+  svg.appendChild(foot);
+
+  metrics.points.forEach((pt, idx) => {
+    const y = 30 + idx * 30;
+    const cx = toX(pt.val);
+    const xLo = toX(pt.val - pt.unc);
+    const xHi = toX(pt.val + pt.unc);
+    const lbl = svgEl('text', { x: padL - 8, y: y + 4, class: 'lv2-svg-lbl', 'text-anchor': 'end' });
+    lbl.textContent = pt.label;
+    svg.appendChild(lbl);
+    svg.appendChild(svgEl('line', { x1: xLo.toFixed(1), y1: y, x2: xHi.toFixed(1), y2: y, class: 'lv2-svg-err' }));
+    svg.appendChild(svgEl('line', { x1: xLo.toFixed(1), y1: y - 5, x2: xLo.toFixed(1), y2: y + 5, class: 'lv2-svg-err' }));
+    svg.appendChild(svgEl('line', { x1: xHi.toFixed(1), y1: y - 5, x2: xHi.toFixed(1), y2: y + 5, class: 'lv2-svg-err' }));
+    svg.appendChild(svgEl('circle', { cx: cx.toFixed(1), cy: y, r: 4.5, class: pt.cls }));
+  });
+  return svg;
+}
+
+function buildB2Svg(metrics) {
+  const W = 520;
+  const H = 132;
+  const padL = 160;
+  const padR = 26;
+  const plotW = W - padL - padR;
+  const minX = 874;
+  const maxX = 893;
+  const toX = (v) => padL + ((v - minX) / (maxX - minX)) * plotW;
+
+  const svg = svgEl('svg', {
+    class: 'lv2-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': 'Neutron lifetime UCN bottle versus cold-neutron beam tension comparison',
+  });
+  for (const tick of [875, 880, 885, 890]) {
+    const x = toX(tick);
+    svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: 12, x2: x.toFixed(1), y2: H - 24, class: 'lv2-svg-grid' }));
+    const t = svgEl('text', { x: x.toFixed(1), y: H - 9, class: 'lv2-svg-axis', 'text-anchor': 'middle' });
+    t.textContent = `${tick} s`;
+    svg.appendChild(t);
+  }
+  const rows = [
+    { label: 'UCNtau Bottle', val: metrics.tauBottle, unc: metrics.tauBottleUnc, cls: 'lv2-svg-bar-pure' },
+    { label: 'Quarantined 879.55 s', val: 879.55, unc: 0.45, cls: 'lv2-svg-bar-warn' },
+    { label: 'NIST Cold Beam', val: metrics.tauBeam, unc: metrics.tauBeamUnc, cls: 'lv2-svg-bar-crit' },
+  ];
+  rows.forEach((r, idx) => {
+    const y = 30 + idx * 30;
+    const lbl = svgEl('text', { x: padL - 8, y: y + 4, class: 'lv2-svg-lbl', 'text-anchor': 'end' });
+    lbl.textContent = r.label;
+    svg.appendChild(lbl);
+    const xLo = toX(r.val - r.unc);
+    const xHi = toX(r.val + r.unc);
+    svg.appendChild(svgEl('line', { x1: xLo.toFixed(1), y1: y, x2: xHi.toFixed(1), y2: y, class: 'lv2-svg-err' }));
+    svg.appendChild(svgEl('circle', { cx: toX(r.val).toFixed(1), cy: y, r: 4.5, class: r.cls }));
+  });
+  return svg;
+}
+
+function buildB3Svg(metrics) {
+  const W = 520;
+  const H = 148;
+  const padL = 44;
+  const padR = 26;
+  const plotW = W - padL - padR;
+  const toX = (logM) => padL + ((logM - 1) / 9.5) * plotW;
+
+  const svg = svgEl('svg', {
+    class: 'lv2-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': '8.02-decade Kerr mass ladder (16 curvature decades) from GW250114 to Sgr A* and M87*',
+  });
+  // GRMHD calibration band visual indicator
+  for (let d = 1; d <= 10; d += 1) {
+    const x = toX(d);
+    svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: 18, x2: x.toFixed(1), y2: H - 30, class: 'lv2-svg-grid' }));
+    const t = svgEl('text', { x: x.toFixed(1), y: H - 12, class: 'lv2-svg-axis', 'text-anchor': 'middle' });
+    t.textContent = `10^${d}`;
+    svg.appendChild(t);
+  }
+  svg.appendChild(svgEl('line', { x1: padL, y1: 68, x2: W - padR, y2: 68, class: 'lv2-svg-err' }));
+  const clsMap = ['lv2-svg-bar-neon', 'lv2-svg-bar-pure', 'lv2-svg-bar-pillar'];
+  metrics.objects.forEach((obj, idx) => {
+    const x = toX(obj.log10M);
+    svg.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: 68, r: 6.5, class: clsMap[idx] || 'lv2-svg-bar-neon' }));
+    const lbl = svgEl('text', { x: x.toFixed(1), y: idx === 1 ? 46 : 94, class: 'lv2-svg-lbl', 'text-anchor': 'middle' });
+    lbl.textContent = obj.id;
+    svg.appendChild(lbl);
+    const sub = svgEl('text', { x: x.toFixed(1), y: idx === 1 ? 58 : 107, class: 'lv2-svg-val', 'text-anchor': 'middle' });
+    sub.textContent = idx === 0 ? '62.7 Msun' : idx === 1 ? '4.3e6 Msun' : '6.5e9 Msun';
+    svg.appendChild(sub);
+  });
+  return svg;
+}
+
+function buildB4Svg(metrics) {
+  const W = 520;
+  const H = 166;
+  const padL = 56;
+  const padR = 24;
+  const padT = 16;
+  const padB = 30;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const toX = (w0) => padL + ((w0 - (-1.25)) / 0.75) * plotW;
+  const toY = (wa) => padT + ((0.5 - wa) / 2.2) * plotH;
+
+  const svg = svgEl('svg', {
+    class: 'lv2-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': 'Illustrative float64 Delta M_zp-conditioned (w_0, w_a) ellipse relative to LambdaCDM (-1, 0)',
+  });
+  for (const w0t of [-1.2, -1.0, -0.8, -0.6]) {
+    const x = toX(w0t);
+    svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: padT, x2: x.toFixed(1), y2: H - padB, class: 'lv2-svg-grid' }));
+    const t = svgEl('text', { x: x.toFixed(1), y: H - 10, class: 'lv2-svg-axis', 'text-anchor': 'middle' });
+    t.textContent = `w0=${w0t.toFixed(1)}`;
+    svg.appendChild(t);
+  }
+  for (const wat of [0.0, -0.8, -1.5]) {
+    const y = toY(wat);
+    svg.appendChild(svgEl('line', { x1: padL, y1: y.toFixed(1), x2: W - padR, y2: y.toFixed(1), class: 'lv2-svg-grid' }));
+    const t = svgEl('text', { x: padL - 6, y: (y + 3).toFixed(1), class: 'lv2-svg-axis', 'text-anchor': 'end' });
+    t.textContent = wat.toFixed(1);
+    svg.appendChild(t);
+  }
+  // G6-sourced baseline (DESI+CMB+DESY5: w0=-0.752, wa=-0.86) + illustrative shifted ellipse
+  const baseX = toX(metrics.w0Base ?? -0.752);
+  const baseY = toY(metrics.waBase ?? -0.86);
+  svg.appendChild(svgEl('ellipse', {
+    cx: baseX.toFixed(1), cy: baseY.toFixed(1), rx: 44, ry: 22,
+    transform: `rotate(24 ${baseX.toFixed(1)} ${baseY.toFixed(1)})`,
+    class: 'lv2-svg-ell-lcdm',
+  }));
+  const shX = toX(metrics.w0Center);
+  const shY = toY(metrics.waCenter);
+  svg.appendChild(svgEl('ellipse', {
+    cx: shX.toFixed(1), cy: shY.toFixed(1), rx: 44, ry: 22,
+    transform: `rotate(24 ${shX.toFixed(1)} ${shY.toFixed(1)})`,
+    class: 'lv2-svg-ell-shift',
+  }));
+  svg.appendChild(svgEl('circle', { cx: shX.toFixed(1), cy: shY.toFixed(1), r: 4, class: 'lv2-svg-bar-warn' }));
+  // LambdaCDM (-1, 0) marker
+  const lx = toX(-1.0);
+  const ly = toY(0.0);
+  svg.appendChild(svgEl('circle', { cx: lx.toFixed(1), cy: ly.toFixed(1), r: 5, class: 'lv2-svg-bar-pure' }));
+  const ll = svgEl('text', { x: (lx - 8).toFixed(1), y: (ly - 7).toFixed(1), class: 'lv2-svg-lbl', 'text-anchor': 'end' });
+  ll.textContent = 'LambdaCDM (-1, 0)';
+  svg.appendChild(ll);
+  const illus = svgEl('text', { x: W - padR - 2, y: padT + 10, class: 'lv2-svg-note', 'text-anchor': 'end' });
+  illus.textContent = 'ILLUSTRATIVE FLOAT64 (rho=-0.8 placeholder)';
+  svg.appendChild(illus);
+  return svg;
+}
+
+function buildCuBarSvg(spentCu, capCu) {
+  const cap = Math.max(0.01, Number(capCu) || 40);
+  const spent = Math.max(0, Number(spentCu) || 0);
+  const frac = Math.min(1, spent / cap);
+  const W = 240;
+  const H = 10;
+  const fillW = Math.max(spent > 0 ? 3 : 0, Math.round(frac * (W - 2)));
+  const svg = svgEl('svg', {
+    class: 'lv2-cu-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': `Colab CU meter ${spent.toFixed(2)} of ${cap.toFixed(1)} CU program cap`,
+  });
+  svg.appendChild(svgEl('rect', { x: 0.5, y: 0.5, width: W - 1, height: H - 1, rx: 2, class: 'lv2-cu-bg' }));
+  if (fillW > 0) {
+    svg.appendChild(svgEl('rect', {
+      x: 1, y: 1, width: fillW, height: H - 2, rx: 1.5,
+      class: frac >= 0.75 ? 'lv2-cu-fill-warn' : 'lv2-cu-fill',
+    }));
+  }
+  return svg;
+}
+
+export async function mountLabV2Panel(rootEl, opts = {}) {
+  ensureLabV2Css();
+  const {
+    initialLens = 'campaigns',
+    onLensChange = null,
+    onSwitchLabTab = null,
+    onVerifyProof = null,
+    onOpenSource = null,
+    onOpenInIndex = null,
+  } = opts;
+
+  rootEl.textContent = '';
+  const wrap = domEl('div', 'lv2-root');
+  rootEl.appendChild(wrap);
+
+  let activeLens = V2_LENSES.some((l) => l.id === initialLens) ? initialLens : 'campaigns';
+  let v2Doc = null;
+  let campaignsDoc = null;
+  let omnibusDoc = null;
+  let questDoc = null;
+  let campaignsPromise = null;
+  let omnibusPromise = null;
+  let questPromise = null;
+
+  const loadingHint = domEl('div', 'lv2-banner', 'Loading /lab-v2.json (2-tier lazy 3-shard #lab v2 metadata)…');
+  wrap.appendChild(loadingHint);
+
+  try {
+    v2Doc = await fetchJsonWithFallback('/lab-v2.json', '/data/lab-v2.json');
+  } catch (err) {
+    wrap.textContent = '';
+    wrap.appendChild(domEl('div', 'lab-err-msg', `Failed to load #lab v2 metadata: ${err.message || err}`));
+    return { setLens() {}, getLens: () => activeLens, destroy() {} };
+  }
+
+  wrap.textContent = '';
+
+  const engineStatusEl = tip(
+    domEl('span', 'lv2-pill lv2-st-e4', `ED25519 ENGINE-ATTEST PINNED · ${ENGINE_ATTEST_PUBKEY_PREFIX}…`),
+    'lab.v2.cu_receipt'
+  );
+
+  // === Top Banner ===
+  const banner = tip(domEl('div', 'lv2-banner'), 'lab.v2.architecture');
+  const bLeft = domEl('div', 'lv2-banner-left');
+  bLeft.append(
+    domEl('span', 'lv2-banner-tag', `PPL-LAB-V2 · ${v2Doc.charter_id || 'CNL-20261214-15F6'}`),
+    domEl(
+      'span',
+      '',
+      'Two-tier lazy 3-shard empirical observatory · +0 B cold boot on / · 0 B PPLG v3 ABI drift · zero bundled non-CC0 raw data.'
+    )
+  );
+  const bRight = domEl('div', 'lv2-banner-right');
+  const shaShort = String(v2Doc.physproof_sha || '').slice(0, 10) || 'pinned';
+  bRight.append(
+    domEl('span', 'lv2-pill lv2-st-neon', `PhysProof @ ${shaShort}`),
+    engineStatusEl
+  );
+  banner.append(bLeft, bRight);
+  wrap.appendChild(banner);
+
+  // === Top KPI Strip ===
+  const os = v2Doc.omnibus_summary || {};
+  const kpiGrid = domEl('div', 'lv2-kpi-grid');
+  const kpis = [
+    ['OMNIBUS PREDICTIONS', String(os.predictions_count ?? 258), `DirectPriorFree: ${os.prior_regimes?.DirectPriorFree ?? 249} · Cond: ${os.prior_regimes?.ConditionalBranch ?? 9}`, 'is-pure', 'lab.v2.prior_regime'],
+    ['REFUTATIONS & BANDS', `${os.refutations_count ?? 95} / ${os.bands_count ?? 60}`, 'Falsified rival bands / paper enclosures', 'is-live', 'lab.v2.lens_omnibus'],
+    ['PADDED >10x BOUNDS', String(os.padded_gt_10x_count ?? 101), 'Exposed transparently via padding_ratio', 'is-sorry', 'lab.v2.padding_ratio'],
+    ['RAW E4 DISCHARGES', String(os.raw_e4_count ?? 1), '100% raw-count kernel closures (etier=4)', 'is-neon', 'lab.quest.etier_e4'],
+    ['3-SHARD GZIP BUDGET', `${fmtBytes(v2Doc.shards?.lab_omnibus?.gz_bytes)} / ${fmtBytes(v2Doc.shards?.lab_campaigns?.gz_bytes)}`, 'Omnibus (<=65 KiB) / Campaigns (<=25 KiB)', 'is-pure', 'lab.v2.architecture'],
+  ];
+  for (const [k, v, s, cls, tk] of kpis) {
+    const cell = tip(domEl('div', 'lv2-kpi'), tk);
+    cell.append(domEl('span', 'lv2-kpi-k', k), domEl('span', `lv2-kpi-v ${cls}`.trim(), v), domEl('span', 'lv2-kpi-s', s));
+    kpiGrid.appendChild(cell);
+  }
+  wrap.appendChild(kpiGrid);
+
+  // === 5-Lens Navigation Bar ===
+  const lensBar = domEl('div', 'lv2-lens-bar');
+  lensBar.setAttribute('role', 'tablist');
+  lensBar.setAttribute('aria-label', 'Empirical Lab v2 Five Lenses');
+  const lensBtns = new Map();
+  const lensPanels = new Map();
+
+  for (const lens of V2_LENSES) {
+    const btn = tip(domEl('button', `lv2-lens-btn${lens.id === activeLens ? ' active' : ''}`), lens.tipKey);
+    btn.type = 'button';
+    btn.id = `lv2-lens-btn-${lens.id}`;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', lens.id === activeLens ? 'true' : 'false');
+    btn.append(
+      domEl('span', 'lv2-lens-num', lens.num),
+      domEl('span', 'lv2-lens-lbl', lens.label),
+      domEl('span', 'lv2-lens-meta', `${lens.shard} · ${lens.budget}`)
+    );
+    btn.addEventListener('click', () => setLens(lens.id, true));
+    lensBtns.set(lens.id, btn);
+    lensBar.appendChild(btn);
+
+    const panel = domEl('div', 'lv2-lens-panel');
+    panel.id = `lv2-panel-${lens.id}`;
+    panel.hidden = lens.id !== activeLens;
+    lensPanels.set(lens.id, panel);
+  }
+  wrap.appendChild(lensBar);
+  for (const panel of lensPanels.values()) wrap.appendChild(panel);
+
+  // Lazy shard loaders
+  function ensureCampaignsDoc() {
+    if (!campaignsPromise) {
+      campaignsPromise = fetchJsonWithFallback('/lab-campaigns.json', '/data/lab-campaigns.json')
+        .then((d) => { campaignsDoc = d; return d; });
+    }
+    return campaignsPromise;
+  }
+
+  function ensureOmnibusDoc() {
+    if (!omnibusPromise) {
+      omnibusPromise = fetchJsonWithFallback('/lab-omnibus.json', '/data/lab-omnibus.json')
+        .then((d) => { omnibusDoc = d; return d; });
+    }
+    return omnibusPromise;
+  }
+
+  function ensureQuestDoc() {
+    if (!questPromise) {
+      questPromise = fetchJsonWithFallback('/lab-quest.json', '/data/lab-quest.json')
+        .then((d) => { questDoc = d; return d; });
+    }
+    return questPromise;
+  }
+
+  // -------------------------------------------------------------------------
+  // LENS 1: CAMPAIGNS E4 / E3.5 (/lab-campaigns.json, <=25 KiB gz)
+  // -------------------------------------------------------------------------
+  let lens1Mounted = false;
+  async function mountLens1() {
+    if (lens1Mounted) return;
+    lens1Mounted = true;
+    const host = lensPanels.get('campaigns');
+    host.textContent = '';
+    host.appendChild(domEl('div', 'lv2-panel', 'Fetching /lab-campaigns.json (<=25 KiB gz)…'));
+    let doc;
+    try {
+      doc = await ensureCampaignsDoc();
+    } catch (err) {
+      host.textContent = '';
+      host.appendChild(domEl('div', 'lab-err-msg', `Campaign shard error: ${err.message || err}`));
+      lens1Mounted = false;
+      return;
+    }
+
+    host.textContent = '';
+    const panel = domEl('section', 'lv2-panel');
+    const hdr = domEl('div', 'lv2-panel-hdr');
+    hdr.append(
+      domEl('span', 'lv2-panel-title', 'LENS 1 · COLAB-GPU CAMPAIGNS (C1–C5 · SPLIT C3a/C3b)'),
+      domEl('span', 'lv2-panel-sub', 'Target 4-tuple (etier, causal_status, kernel_scope, off_kernel_scope) · achieved badge requires signed run receipt')
+    );
+
+    // Lane-B budget & G0-SPDX 4-tier firewall bar
+    const lb = doc.lane_b_budget || {};
+    const fw = doc.spdx_firewall || {};
+    const fwGrid = domEl('div', 'lv2-firewall-grid');
+    const fwItems = [
+      ['CC0_PUBLIC_DOMAIN', 'May enter PhysProof (CC0-1.0) & R2 digests; zero bundled raw files.', 'is-cc0'],
+      ['PERMISSIVE_RUNTIME', 'MIT / Apache-2.0 / BSD tooling confined to physproof-forge runtime.', 'is-perm'],
+      ['CC_BY_4_RUNTIME_ONLY', 'Attribution-pinned runtime reads only; 0 B copied into PhysProof or R2.', 'is-ccby'],
+      ['SPDX_NULL_EPHEMERAL_TMP', `Wiped /tmp RAM-disk only · zero_non_cc0=${String(Boolean(fw.zero_non_cc0_in_physproof_and_r2))}`, 'is-null'],
+    ];
+    for (const [k, v, cls] of fwItems) {
+      const c = tip(domEl('div', `lv2-fw-cell ${cls}`), 'lab.v2.spdx_firewall');
+      c.append(domEl('span', 'lv2-fw-k', k), domEl('span', 'lv2-fw-v', v));
+      fwGrid.appendChild(c);
+    }
+
+    const budgetBar = tip(domEl('div', 'lv2-filter-row'), 'lab.v2.cu_receipt');
+    budgetBar.append(
+      domEl('span', 'lv2-pill lv2-st-neon', `LANE-B CAP: ${lb.program_cap_cu ?? 40} CU PROGRAM`),
+      domEl('span', 'lv2-pill lv2-st-live', `PER-RUN <= ${lb.per_run_cap_cu ?? 15} CU · DAILY <= ${lb.daily_cap_cu ?? 25} CU`),
+      domEl('span', 'lv2-pill lv2-st-pure', `RESERVE FLOOR >= ${lb.reserve_floor_cu ?? 3500} CU`),
+      domEl('span', 'lv2-pill lv2-st-warn', `TTL WATCHDOG: ${lb.gpu_ttl_minutes ?? 90}m GPU / ${lb.cpu_ttl_minutes ?? 120}m CPU`),
+      domEl('span', 'lv2-pill lv2-st-crit', `LOCAL GPU BAN: ${lb.daytime_local_gpu_ban || '07:00-01:00'}`)
+    );
+
+    // Filter controls
+    let campFilter = 'ALL';
+    const filterBar = domEl('div', 'lv2-filter-row');
+    const filterDefs = [
+      ['ALL', 'ALL CAMPAIGNS (6)'],
+      ['E4', 'TARGET etier=4'],
+      ['E5', 'TARGET etier=5'],
+      ['W2', 'WAVE 2 (CPU / L4)'],
+      ['W3', 'WAVE 3 (FP64 A100 / H100)'],
+    ];
+    const fBtns = new Map();
+    const cardsGrid = domEl('div', 'lv2-camp-grid');
+
+    function renderCampaignCards() {
+      const list = Array.isArray(doc.campaigns) ? doc.campaigns : [];
+      const shown = list.filter((c) => {
+        const tierNum = Number(c.target_etier ?? c.etier);
+        if (campFilter === 'E4') return tierNum === 4;
+        if (campFilter === 'E5') return tierNum === 5;
+        if (campFilter === 'W2') return String(c.wave || '').includes('W2');
+        if (campFilter === 'W3') return String(c.wave || '').includes('W3');
+        return true;
+      });
+      cardsGrid.textContent = '';
+      for (const c of shown) {
+        const tm = campaignTierMeta(c);
+        const sp = spdxTierMeta(c.spdx_tier);
+        const card = domEl('article', `lv2-camp-card ${tm.cardCls}`.trim());
+
+        const top = domEl('div', 'lv2-camp-top');
+        top.append(
+          domEl('span', 'lv2-camp-id', `${c.id} · ${c.wave || 'W?'}`),
+          domEl('span', 'lv2-pill lv2-st-gate', `GATE ${c.gate || 'G0'}`)
+        );
+        const title = domEl('h3', 'lv2-camp-title', c.title || c.id);
+
+        const badgeRow = domEl('div', 'lv2-tags-row');
+        badgeRow.append(
+          domEl('span', 'lv2-pill lv2-st-neon', `SKU: ${c.sku || 'cpu-highram'}`),
+          domEl('span', 'lv2-pill lv2-st-live', `BUDGET: ${Number(c.cu_budget ?? 0).toFixed(2)} CU`),
+          tip(domEl('span', sp.cls, sp.label), 'lab.v2.spdx_firewall'),
+          domEl('span', tm.achieved ? 'lv2-pill lv2-st-e4' : 'lv2-pill lv2-st-target', tm.achieved ? `STATUS: ${String(c.status).toUpperCase()}` : `STATUS: ${String(c.status || `PLANNED_${c.wave || 'W2'}`).toUpperCase()}`)
+        );
+
+        const tupleBar = buildFourTupleBar(c, tm);
+
+        const metaGrid = domEl('div', 'lv2-meta-grid');
+        const merkleText = c.merkle_root
+          ? `${String(c.merkle_root).slice(0, 24)}…`
+          : 'Client File.slice() SHA-256 Merkle pinned on Wave 2/3 run (0 B raw data bundled)';
+        const receiptText = c.attestation_receipt
+          ? `Ed25519 verified · ${String(c.attestation_receipt).slice(0, 24)}…`
+          : `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}… · ${c.wave || 'W2'} CU receipt pending run`;
+        const kvRows = [
+          ['G0-SPDX ATTRIBUTION / FIREWALL', c.spdx_label || '—', '', 'lab.v2.spdx_firewall'],
+          ['MERKLE / ARCHIVE PROVENANCE', merkleText, c.merkle_root ? 'is-pure' : '', 'lab.v2.merkle_pin'],
+          ['ED25519 ENGINE-ATTEST CU RECEIPT', receiptText, c.attestation_receipt ? 'is-pure' : 'is-sorry', 'lab.v2.cu_receipt'],
+          ['TARGETS', Array.isArray(c.targets) ? c.targets.join(' · ') : '—', 'is-neon', 'lab.v2.lens_campaigns'],
+        ];
+        for (const [k, v, vCls, tk] of kvRows) {
+          const kv = tip(domEl('div', 'lv2-kv'), tk);
+          kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${vCls}`.trim(), v));
+          metaGrid.appendChild(kv);
+        }
+
+        const actions = domEl('div', 'lv2-actions');
+        if (c.proof_key || (Array.isArray(c.raw_discharges_linked) && c.raw_discharges_linked.length > 0)) {
+          const pk = c.proof_key || 'hensen2015_e4';
+          const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY BASELINE IN BROWSER (nanoda_lib)');
+          bVer.type = 'button';
+          bVer.addEventListener('click', () => onVerifyProof?.(pk));
+          actions.appendChild(bVer);
+        }
+        if (c.lean_module) {
+          const bMod = leanMod(domEl('button', 'btn btn-xs', `LEAN: ${c.lean_module.split('.').pop()}`), c.lean_module);
+          bMod.type = 'button';
+          bMod.addEventListener('click', () => onOpenSource?.(c.lean_module));
+          actions.appendChild(bMod);
+        } else if (c.id === 'C1') {
+          const bMod = leanMod(domEl('button', 'btn btn-xs', 'OPEN MICROKERNEL.LEAN'), 'PhysProof.Validation.RawData.MicroKernel');
+          bMod.type = 'button';
+          bMod.addEventListener('click', () => onOpenSource?.('PhysProof.Validation.RawData.MicroKernel'));
+          actions.appendChild(bMod);
+        }
+
+        card.append(top, title, badgeRow, tupleBar, metaGrid);
+        if (actions.childNodes.length > 0) card.appendChild(actions);
+        cardsGrid.appendChild(card);
+      }
+    }
+
+    for (const [k, label] of filterDefs) {
+      const b = domEl('button', `lv2-chip-btn${k === campFilter ? ' active' : ''}`, label);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        campFilter = k;
+        for (const [fk, fb] of fBtns.entries()) fb.classList.toggle('active', fk === k);
+        renderCampaignCards();
+      });
+      fBtns.set(k, b);
+      filterBar.appendChild(b);
+    }
+
+    renderCampaignCards();
+    panel.append(hdr, budgetBar, fwGrid, filterBar, cardsGrid);
+    host.appendChild(panel);
+  }
+
+  // -------------------------------------------------------------------------
+  // LENS 2: 4 MEASURE BRIDGES (B1-B4, consumes /lab-v2.json + /lab-campaigns.json)
+  // -------------------------------------------------------------------------
+  let lens2Mounted = false;
+  async function mountLens2() {
+    if (lens2Mounted) return;
+    lens2Mounted = true;
+    const host = lensPanels.get('bridges');
+    host.textContent = '';
+
+    // Try enriching with /lab-campaigns.json bridges[] (falls back cleanly to /lab-v2.json bridge_cards)
+    let fullBridges = v2Doc.bridge_cards || [];
+    try {
+      const cDoc = await ensureCampaignsDoc();
+      if (Array.isArray(cDoc?.bridges) && cDoc.bridges.length) fullBridges = cDoc.bridges;
+    } catch (_) {}
+
+    const allMerged = fullBridges.length > 0 && fullBridges.every((b) => bridgeTierMeta(b).merged);
+    const panel = domEl('section', 'lv2-panel');
+    const hdr = domEl('div', 'lv2-panel-hdr');
+    hdr.append(
+      domEl('span', 'lv2-panel-title', 'LENS 2 · 4 CROSS-DOMAIN MEASURE BRIDGES (B1–B4)'),
+      domEl(
+        'span',
+        'lv2-panel-sub',
+        allMerged
+          ? 'Formal etier=3 published-summary bridges verified in Lean 4'
+          : 'W1 Lean bridges pending merge — illustrative float64 UI preview until etier=3 theorems land'
+      )
+    );
+
+    const bridgeTabs = domEl('div', 'lv2-bridge-tabs');
+    const stageHost = domEl('div', 'lv2-bridge-body');
+    const bBtns = new Map();
+    let activeBridge = 'B1';
+    const state = {
+      b1Branch: 'akn',
+      b2TauBottle: 877.75,
+      b2TauBeam: 887.7,
+      b3Alpha1: 1.10,
+      b3SpinChi: 0.68,
+      b4DeltaMzp: 0.0,
+    };
+
+    const bridgeTipKeys = { B1: 'lab.v2.b1_alpha', B2: 'lab.v2.b2_ckm', B3: 'lab.v2.b3_kerr', B4: 'lab.v2.b4_cosmo' };
+
+    function cleanBridgeTitle(b) {
+      return String(b?.title || b?.id || '').replace(/9\s+Mass\s+Decades/i, '8.02 Mass / 16 Curvature Decades');
+    }
+
+    function renderActiveBridge() {
+      const bMeta = fullBridges.find((b) => b.id === activeBridge) || fullBridges[0] || { id: activeBridge, title: activeBridge };
+      const bm = bridgeTierMeta(bMeta);
+      stageHost.textContent = '';
+
+      // Left column: interactive chart + sliders
+      const left = domEl('div', 'lv2-bridge-stage');
+      // Right column: 4-tuple honesty, equations, negative control, Lean chips
+      const right = domEl('div', 'lv2-bridge-stage');
+
+      const lTop = domEl('div', 'lv2-camp-top');
+      lTop.append(
+        tip(domEl('span', 'lv2-camp-id', `${bMeta.id} · ${cleanBridgeTitle(bMeta)}`), bridgeTipKeys[activeBridge]),
+        domEl('span', 'lv2-pill lv2-st-gate', `WAVE ${bMeta.wave || 'W1'} · GATE ${bMeta.gate || 'G8'}`)
+      );
+      left.appendChild(lTop);
+      if (!bm.merged) {
+        left.appendChild(
+          domEl(
+            'div',
+            'lv2-warn-box',
+            `${bMeta.wave || 'W1'} · LEAN PENDING · ILLUSTRATIVE UI PREVIEW (not kernel-checked). Float64 diagnostic preview; switches to etier=3 formal bridge once ${bMeta.id} Lean theorems merge.`
+          )
+        );
+      }
+
+      const ctrlRow = domEl('div', 'lv2-ctrl-row');
+      const svgBox = domEl('div', 'lv2-svg-box');
+      const metricGrid = domEl('div', 'lv2-meta-grid');
+      let eqText = '';
+      let metrics;
+
+      if (activeBridge === 'B1') {
+        metrics = computeBridgeMetrics('B1', { branch: state.b1Branch });
+        const bAkn = domEl('button', `lv2-chip-btn${state.b1Branch === 'akn' ? ' active' : ''}`, '5-LOOP BRANCH: AKN19/24');
+        bAkn.type = 'button';
+        bAkn.addEventListener('click', () => { state.b1Branch = 'akn'; renderActiveBridge(); });
+        const bVol = domEl('button', `lv2-chip-btn${state.b1Branch === 'volkov' ? ' active' : ''}`, '5-LOOP BRANCH: VOLKOV24');
+        bVol.type = 'button';
+        bVol.addEventListener('click', () => { state.b1Branch = 'volkov'; renderActiveBridge(); });
+        ctrlRow.append(domEl('span', 'lv2-pill lv2-st-neon', 'DUAL 5-LOOP QED TOGGLE'), bAkn, bVol);
+        svgBox.appendChild(buildB1Svg(metrics));
+        for (const [k, v, cls] of [
+          ['Rb-87 vs Cs-133 RECOIL SPLIT', `${metrics.sigmaRbCs} sigma (Morel 2020 vs Parker 2018)`, 'is-crit'],
+          ['AKN19/24 vs VOLKOV24 SHIFT', `${metrics.sigmaAknVolkov} sigma (dual 5-loop A_2^(10) branch)`, 'is-neon'],
+          [`ACTIVE a_e (${state.b1Branch.toUpperCase()}) vs Rb / Cs`, `${metrics.sigmaAeRb} sigma vs Rb · ${metrics.sigmaAeCs} sigma vs Cs`, 'is-sorry'],
+          ['QHE R_K & HYDROGEN LADDER', `${metrics.qhePrecisionPpb} · ${metrics.hydrogenLadder}`, 'is-pure'],
+        ]) {
+          const kv = tip(domEl('div', 'lv2-kv'), 'lab.v2.b1_alpha');
+          kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
+          metricGrid.appendChild(kv);
+        }
+        eqText = 'a_e(alpha) = sum_{n=1}^{5} A_2^{(2n)} (alpha/pi)^n + a_e^{had+EW}  [dual branch: AKN19/24 vs Volkov24]';
+      } else if (activeBridge === 'B2') {
+        metrics = computeBridgeMetrics('B2', { tauBottle: state.b2TauBottle, tauBeam: state.b2TauBeam });
+        const w1 = domEl('label', 'lv2-slider-wrap');
+        w1.appendChild(domEl('span', 'lv2-slider-lbl', `UCN Bottle tau_n: ${state.b2TauBottle.toFixed(2)} s`));
+        const s1 = document.createElement('input');
+        s1.type = 'range'; s1.min = '876.0'; s1.max = '882.0'; s1.step = '0.05'; s1.value = String(state.b2TauBottle);
+        s1.addEventListener('input', () => { state.b2TauBottle = Number(s1.value); renderActiveBridge(); });
+        w1.appendChild(s1);
+
+        const w2 = domEl('label', 'lv2-slider-wrap');
+        w2.appendChild(domEl('span', 'lv2-slider-lbl', `NIST Beam tau_n: ${state.b2TauBeam.toFixed(1)} s`));
+        const s2 = document.createElement('input');
+        s2.type = 'range'; s2.min = '882.0'; s2.max = '892.0'; s2.step = '0.1'; s2.value = String(state.b2TauBeam);
+        s2.addEventListener('input', () => { state.b2TauBeam = Number(s2.value); renderActiveBridge(); });
+        w2.appendChild(s2);
+
+        ctrlRow.append(w1, w2);
+        svgBox.appendChild(buildB2Svg(metrics));
+        for (const [k, v, cls] of [
+          ['BOTTLE vs BEAM TENSION', `${metrics.sigmaBottleBeam} sigma (canonical UCNtau 877.75 s vs Beam 887.7 s = 4.4-5.1 sigma)`, 'is-crit'],
+          ['DELTA_R^V-FREE RATIO (BOTTLE / BEAM)', `${metrics.ratioBottle} / ${metrics.ratioBeam}`, 'is-neon'],
+          ['1st-ROW CKM UNITARITY DEFICIT', `Bottle: ${metrics.deficitBottle} · Beam: ${metrics.deficitBeam}`, 'is-sorry'],
+          ['WAVE 0 QUARANTINE GUARD', metrics.ln2QuarantineNote, 'is-pure'],
+        ]) {
+          const kv = tip(domEl('div', 'lv2-kv'), 'lab.v2.b2_ckm');
+          kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
+          metricGrid.appendChild(kv);
+        }
+        eqText = '2 Ft_{0+} / [f_n * tau_n * ln(2) * (1 + 3 lambda^2)] = 1 + delta_NS  (Delta_R^V cancels identically)';
+      } else if (activeBridge === 'B3') {
+        metrics = computeBridgeMetrics('B3', { alpha1: state.b3Alpha1, spinChi: state.b3SpinChi });
+        const w1 = domEl('label', 'lv2-slider-wrap');
+        w1.appendChild(domEl('span', 'lv2-slider-lbl', `GRMHD alpha_1 calibration: ${state.b3Alpha1.toFixed(2)} (canonical [1.06, 1.15])`));
+        const s1 = document.createElement('input');
+        s1.type = 'range'; s1.min = '1.00'; s1.max = '1.22'; s1.step = '0.01'; s1.value = String(state.b3Alpha1);
+        s1.addEventListener('input', () => { state.b3Alpha1 = Number(s1.value); renderActiveBridge(); });
+        w1.appendChild(s1);
+
+        const w2 = domEl('label', 'lv2-slider-wrap');
+        w2.appendChild(domEl('span', 'lv2-slider-lbl', `Kerr dimensionless spin chi: ${state.b3SpinChi.toFixed(2)}`));
+        const s2 = document.createElement('input');
+        s2.type = 'range'; s2.min = '0.00'; s2.max = '0.98'; s2.step = '0.02'; s2.value = String(state.b3SpinChi);
+        s2.addEventListener('input', () => { state.b3SpinChi = Number(s2.value); renderActiveBridge(); });
+        w2.appendChild(s2);
+
+        ctrlRow.append(w1, w2);
+        svgBox.appendChild(buildB3Svg(metrics));
+        for (const [k, v, cls] of [
+          ['MASS & CURVATURE SPAN', `${metrics.massDecades} mass decades · ${metrics.curvatureDecades} curvature decades (M^-2) · 62.7 Msun GW250114 -> 6.5e9 Msun M87*`, 'is-neon'],
+          ['LEAVER l=m=2 QNM APPROX (FLOAT64)', `M*omega_220 = ${metrics.mOmega220} · Q_220 = ${metrics.qualityQ220}`, 'is-pure'],
+          ['SHADOW d_sh / (GM/c^2)', `${metrics.dShadowUnits} (d_crit=${metrics.dCritUnits} × alpha_1=${metrics.alpha1})`, metrics.inGrmhdBand ? 'is-pure' : 'is-crit'],
+          ['GRMHD alpha_1 IN [1.06, 1.15]', metrics.inGrmhdBand ? 'INSIDE CANONICAL BAND' : 'OUTSIDE CANONICAL GRMHD BAND', metrics.inGrmhdBand ? 'is-pure' : 'is-crit'],
+        ]) {
+          const kv = tip(domEl('div', 'lv2-kv'), 'lab.v2.b3_kerr');
+          kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
+          metricGrid.appendChild(kv);
+        }
+        eqText = 'A_Kerr(M, chi) = 8 pi (G M / c^2)^2 (1 + sqrt(1 - chi^2))  |  d_sh = alpha_1 * d_crit(M, chi), alpha_1 in [1.06, 1.15]';
+      } else {
+        metrics = computeBridgeMetrics('B4', { deltaMzp: state.b4DeltaMzp });
+        const w1 = domEl('label', 'lv2-slider-wrap');
+        w1.appendChild(domEl('span', 'lv2-slider-lbl', `Photometric Zero-Point Shift Delta M_zp: ${state.b4DeltaMzp >= 0 ? '+' : ''}${state.b4DeltaMzp.toFixed(3)} mag`));
+        const s1 = document.createElement('input');
+        s1.type = 'range'; s1.min = '-0.06'; s1.max = '0.06'; s1.step = '0.005'; s1.value = String(state.b4DeltaMzp);
+        s1.addEventListener('input', () => { state.b4DeltaMzp = Number(s1.value); renderActiveBridge(); });
+        w1.appendChild(s1);
+        const btnZero = domEl('button', 'lv2-chip-btn', 'RESET Delta M_zp = 0');
+        btnZero.type = 'button';
+        btnZero.addEventListener('click', () => { state.b4DeltaMzp = 0.0; renderActiveBridge(); });
+        ctrlRow.append(w1, btnZero);
+        left.appendChild(domEl('div', 'lv2-warn-box', metrics.placeholderNote));
+        svgBox.appendChild(buildB4Svg(metrics));
+        for (const [k, v, cls] of [
+          ['ILLUSTRATIVE (w_0, w_a) CENTER', `w_0 = ${metrics.w0Center} · w_a = ${metrics.waCenter} (G6 base: -0.752, -0.86)`, 'is-neon'],
+          ['ILLUSTRATIVE FLOAT64 DISTANCE TO LambdaCDM', `${metrics.mahalanobisSigma} sigma (${metrics.lcdmExcluded2Sig ? 'DISJOINT @ 95%' : 'OVERLAPS LambdaCDM @ 95%'}) · not rational LDL^T`, metrics.lcdmExcluded2Sig ? 'is-sorry' : 'is-pure'],
+          ['GATE G6 H_0 LADDER', `${metrics.h0Early} · ${metrics.h0Late}`, 'is-crit'],
+          ['EFSTATHIOU OFFSET & DESI z=2.330 GUARD', `${metrics.efstathiouOffset} · ${metrics.desiTransposeGuard}`, 'is-pure'],
+        ]) {
+          const kv = tip(domEl('div', 'lv2-kv'), 'lab.v2.b4_cosmo');
+          kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
+          metricGrid.appendChild(kv);
+        }
+        eqText = bm.merged
+          ? 'W1 LEAN PROVED (ExpansionGrowthBridge): E(z)^2 > 0, physical d_L = (1+z)^2 d_A, BAO (H_0, r_d) invariance & quadForm2_ge_marginal_sq rational LDL^T bounds (above slider is client float64 preview)'
+          : 'PLANNED W1/W3 RATIONAL LDL^T TARGET: E(z) > 0,  d_L(z) = (1 + z)^2 d_A(z),  (x - mu)^T (L D L^T)^{-1} (x - mu) <= chi^2_crit';
+      }
+
+      left.append(ctrlRow, svgBox, metricGrid);
+
+      // Right column: Epistemic honesty 4-tuple + formal bridge formula + negative control + Lean source chips
+      right.append(
+        domEl(
+          'div',
+          'lv2-panel-title',
+          bm.merged
+            ? `FORMAL BRIDGE CONTRACT · ${bMeta.theorem_count || bMeta.theorems?.length || 0} KERNEL-PROVED THEOREMS`
+            : 'PLANNED BRIDGE CONTRACT (W1 LEAN PENDING — NOT KERNEL-CHECKED)'
+        ),
+        domEl('div', 'lv2-panel-sub', bMeta.headline || ''),
+        buildFourTupleBar(bMeta, bm),
+        domEl('div', 'lv2-eq-box', eqText),
+        domEl('div', 'lv2-neg-box', bm.merged && metrics.provedNegativeControl ? metrics.provedNegativeControl : metrics.negativeControl)
+      );
+
+      const modRow = domEl('div', 'lv2-tags-row');
+      const primaryMods = Array.isArray(bMeta.lean_modules) ? bMeta.lean_modules : [];
+      const seenMods = new Set();
+      for (const m of primaryMods) {
+        seenMods.add(m);
+        const b = leanMod(domEl('button', 'btn btn-xs btn-verify', `BRIDGE LEAN: ${m.split('.').pop()}`), m);
+        b.type = 'button';
+        b.addEventListener('click', () => onOpenSource?.(m));
+        modRow.appendChild(b);
+      }
+      for (const m of metrics.leanModules) {
+        if (seenMods.has(m)) continue;
+        seenMods.add(m);
+        const b = leanMod(domEl('button', 'btn btn-xs', `RELATED LEAN: ${m.split('.').pop()}`), m);
+        b.type = 'button';
+        b.addEventListener('click', () => onOpenSource?.(m));
+        modRow.appendChild(b);
+      }
+      right.appendChild(modRow);
+
+      if (bm.merged && Array.isArray(bMeta.theorems) && bMeta.theorems.length > 0) {
+        const thmRow = domEl('div', 'lv2-tags-row');
+        for (const thm of bMeta.theorems) {
+          const shortThm = String(thm).split('.').slice(-1)[0];
+          const chip = domEl('span', 'lv2-code-chip', shortThm);
+          chip.title = String(thm);
+          if (primaryMods[0]) leanMod(chip, primaryMods[0]);
+          thmRow.appendChild(chip);
+        }
+        right.appendChild(thmRow);
+      }
+
+      stageHost.append(left, right);
+    }
+
+    for (const b of fullBridges) {
+      const bm = bridgeTierMeta(b);
+      const btn = tip(domEl('button', `lv2-bridge-tab${b.id === activeBridge ? ' active' : ''}`), bridgeTipKeys[b.id] || 'lab.v2.lens_bridges');
+      btn.type = 'button';
+      btn.id = `lv2-bridge-btn-${b.id.toLowerCase()}`;
+      const top = domEl('div', 'lv2-bt-top');
+      top.append(domEl('span', 'lv2-bt-id', `${b.id} · ${b.wave || 'W1'}`), domEl('span', bm.cls, bm.short));
+      btn.append(top, domEl('span', 'lv2-bt-title', cleanBridgeTitle(b)), domEl('span', 'lv2-bt-sub', b.headline));
+      btn.addEventListener('click', () => {
+        activeBridge = b.id;
+        for (const [bid, elBtn] of bBtns.entries()) elBtn.classList.toggle('active', bid === b.id);
+        renderActiveBridge();
+      });
+      bBtns.set(b.id, btn);
+      bridgeTabs.appendChild(btn);
+    }
+
+    renderActiveBridge();
+    panel.append(hdr, bridgeTabs, stageHost);
+    host.appendChild(panel);
+  }
+
+  // -------------------------------------------------------------------------
+  // LENS 3: OMNIBUS LEDGER (/lab-omnibus.json, STRICTLY LAZY ON LENS OPEN)
+  // -------------------------------------------------------------------------
+  let lens3Mounted = false;
+  async function mountLens3() {
+    if (lens3Mounted) return;
+    lens3Mounted = true;
+    const host = lensPanels.get('omnibus');
+    host.textContent = '';
+    host.appendChild(domEl('div', 'lv2-panel', 'Lazy-fetching /lab-omnibus.json (<=65 KiB gz · 414 Omnibus entries)…'));
+    let doc;
+    try {
+      doc = await ensureOmnibusDoc();
+    } catch (err) {
+      host.textContent = '';
+      host.appendChild(domEl('div', 'lab-err-msg', `Omnibus shard error: ${err.message || err}`));
+      lens3Mounted = false;
+      return;
+    }
+
+    host.textContent = '';
+    const panel = domEl('section', 'lv2-panel');
+    const counts = doc.counts || {};
+    const hdr = domEl('div', 'lv2-panel-hdr');
+    hdr.append(
+      domEl(
+        'span',
+        'lv2-panel-title',
+        `LENS 3 · OMNIBUS LEDGER (${counts.predictions ?? doc.predictions?.length ?? 0} PRED · ${counts.refutations ?? doc.refutations?.length ?? 0} REF · ${counts.bands ?? doc.bands?.length ?? 0} BANDS · ${counts.raw_discharges ?? doc.raw_discharges?.length ?? 0} E4)`
+      ),
+      domEl('span', 'lv2-panel-sub', 'Zero-churn padding_ratio, containment_mode & prior_regime disclosure (0 GlobalFitQuarantined)')
+    );
+
+    // Top summary + padding histogram
+    const topGrid = domEl('div', 'lv2-omn-top');
+    const histBox = tip(domEl('div', 'lv2-svg-box'), 'lab.v2.padding_ratio');
+    histBox.append(
+      domEl('div', 'lv2-kv-k', 'PREDICTIONS PADDING_RATIO DISTRIBUTION (BOUND WIDTH / 2*SIGMA)'),
+      buildPaddingHistogramSvg(doc.predictions || [])
+    );
+
+    const domBox = domEl('div', 'lv2-meta-grid');
+    const prCounts = { DirectPriorFree: 0, ConditionalBranch: 0, GlobalFitQuarantined: 0 };
+    const cmCounts = { strict_subset: 0, interval_overlap: 0 };
+    for (const p of doc.predictions || []) {
+      const k = p.prior_regime || 'DirectPriorFree';
+      prCounts[k] = (prCounts[k] || 0) + 1;
+      const cm = p.containment_mode || 'strict_subset';
+      cmCounts[cm] = (cmCounts[cm] || 0) + 1;
+    }
+    for (const [k, v, cls, tk] of [
+      ['PRIOR REGIME: DIRECT PRIOR-FREE', String(prCounts.DirectPriorFree), 'is-pure', 'lab.v2.prior_regime'],
+      ['PRIOR REGIME: CONDITIONAL BRANCH', String(prCounts.ConditionalBranch), 'is-neon', 'lab.v2.prior_regime'],
+      ['GLOBAL-FIT QUARANTINED IN REGISTRY', `${prCounts.GlobalFitQuarantined} (Gate GW0 enforces 0)`, prCounts.GlobalFitQuarantined === 0 ? 'is-pure' : 'is-crit', 'lab.v2.prior_regime'],
+      ['CONTAINMENT: STRICT_SUBSET / OVERLAP', `${cmCounts.strict_subset} / ${cmCounts.interval_overlap}`, 'is-neon', 'lab.v2.containment_mode'],
+    ]) {
+      const kv = tip(domEl('div', 'lv2-kv'), tk);
+      kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
+      domBox.appendChild(kv);
+    }
+    topGrid.append(histBox, domBox);
+
+    // Registry sub-tabs & filter controls
+    let regKind = 'predictions';
+    let page = 0;
+    const PAGE_SIZE = 50;
+    const fState = { query: '', domain: 'ALL', priorRegime: 'ALL', containmentMode: 'ALL', paddingBand: 'ALL', sortBy: 'padding_desc' };
+
+    const subBar = domEl('div', 'lv2-filter-row');
+    const regDefs = [
+      ['predictions', `PREDICTIONS (${(doc.predictions || []).length})`],
+      ['refutations', `REFUTATIONS (${(doc.refutations || []).length})`],
+      ['bands', `BANDS (${(doc.bands || []).length})`],
+      ['raw_discharges', `RAW E4 (${(doc.raw_discharges || []).length})`],
+    ];
+    const regBtns = new Map();
+
+    const ctrlBar = domEl('div', 'lv2-filter-row');
+    const searchIn = domEl('input', 'lv2-search');
+    searchIn.type = 'search';
+    searchIn.placeholder = 'Filter by experiment, theorem, module, DOI…';
+
+    const mkSelect = (optsList, ariaLabel) => {
+      const s = domEl('select', 'lv2-select');
+      s.setAttribute('aria-label', ariaLabel);
+      for (const [val, text] of optsList) {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = text;
+        s.appendChild(o);
+      }
+      return s;
+    };
+
+    const domains = Array.from(new Set([
+      ...(doc.predictions || []).map((r) => r.dom),
+      ...(doc.refutations || []).map((r) => r.dom),
+      ...(doc.bands || []).map((r) => r.dom),
+    ].filter(Boolean))).sort();
+
+    const selDom = mkSelect([['ALL', 'Domain: ALL'], ...domains.map((d) => [d, d])], 'Filter by physics domain');
+    const selPr = mkSelect([
+      ['ALL', 'PriorRegime: ALL'],
+      ['DirectPriorFree', 'DirectPriorFree'],
+      ['ConditionalBranch', 'ConditionalBranch'],
+    ], 'Filter by prior_regime');
+    const selCm = mkSelect([
+      ['ALL', 'Containment: ALL'],
+      ['strict_subset', 'strict_subset'],
+      ['interval_overlap', 'interval_overlap'],
+    ], 'Filter by containment_mode');
+    const selPad = mkSelect([
+      ['ALL', 'Padding: ALL'],
+      ['gt10', 'Padded >10x'],
+      ['wide', 'Wide >100x'],
+      ['padded', 'Padded 10-100x'],
+      ['moderate', 'Moderate 2-10x'],
+      ['tight', 'Tight <=2x'],
+      ['na', 'Exact / N/A'],
+    ], 'Filter by padding_ratio');
+    const selSort = mkSelect([
+      ['padding_desc', 'Sort: padding_ratio desc'],
+      ['padding_asc', 'Sort: padding_ratio asc'],
+      ['year_desc', 'Sort: year desc'],
+      ['domain', 'Sort: domain A-Z'],
+      ['id', 'Sort: ID A-Z'],
+    ], 'Sort Omnibus rows');
+
+    ctrlBar.append(searchIn, selDom, selPr, selCm, selPad, selSort);
+
+    const tblWrap = domEl('div', 'lv2-tbl-wrap');
+    const pager = domEl('div', 'lv2-pager');
+
+    function renderTable() {
+      const srcRows = Array.isArray(doc[regKind]) ? doc[regKind] : [];
+      const isPred = regKind === 'predictions';
+      const isBand = regKind === 'bands';
+      const isRef = regKind === 'refutations';
+      const isRaw = regKind === 'raw_discharges';
+
+      selPr.disabled = !isPred;
+      selCm.disabled = !(isPred || isBand);
+      selPad.disabled = !(isPred || isBand);
+
+      const filtered = isRaw
+        ? srcRows
+        : filterOmnibusRows(srcRows, {
+            query: fState.query,
+            domain: fState.domain,
+            priorRegime: isPred ? fState.priorRegime : 'ALL',
+            containmentMode: isPred || isBand ? fState.containmentMode : 'ALL',
+            paddingBand: isPred || isBand ? fState.paddingBand : 'ALL',
+            sortBy: fState.sortBy,
+          });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (page >= totalPages) page = totalPages - 1;
+      const start = page * PAGE_SIZE;
+      const slice = filtered.slice(start, start + PAGE_SIZE);
+
+      const tbl = domEl('table', 'lv2-tbl');
+      const thead = document.createElement('thead');
+      const htr = document.createElement('tr');
+      const headers = isRaw
+        ? ['E4 DISCHARGE ID', 'TIER / CAUSAL', 'TRIALS', 'FIXED p / VILLE p', 'KERNEL SCOPE', 'OFF-KERNEL SCOPE']
+        : isRef
+          ? ['DATUM / THEOREM', 'DOMAIN', 'MEASUREMENT', 'REFUTED RIVAL BAND']
+          : isBand
+            ? ['DATUM / THEOREM', 'DOMAIN', 'MEASUREMENT', 'PAPER BAND', 'CONTAINMENT', 'PADDING RATIO']
+            : ['EXPERIMENT / THEOREM', 'DOMAIN', 'MEASUREMENT', 'THEORETICAL BOUND', 'CONTAINMENT', 'PADDING RATIO', 'PRIOR REGIME'];
+      for (const h of headers) htr.appendChild(domEl('th', '', h));
+      thead.appendChild(htr);
+
+      const tbody = document.createElement('tbody');
+      if (slice.length === 0) {
+        const tr = document.createElement('tr');
+        const td = domEl('td', '', 'No Omnibus records match the current filter.');
+        td.colSpan = headers.length;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      } else {
+        for (const r of slice) {
+          const tr = document.createElement('tr');
+          if (isRaw) {
+            const c0 = document.createElement('td');
+            c0.append(domEl('span', 'lv2-exp-name', r.id), domEl('span', 'lv2-exp-sub', r.module || ''));
+            const c1 = document.createElement('td');
+            const em = etierV2Meta(r.etier);
+            c1.append(domEl('span', em.cls, em.short), domEl('span', 'lv2-exp-sub', r.causal_status || 'RetrospectiveCanonical'));
+            const c2 = domEl('td', 'num', r.n_trials !== null && r.n_trials !== undefined ? `n=${r.n_trials}` : '—');
+            const c3 = domEl('td', 'num', `p<=${r.fixed_horizon_p_bound ?? '—'} / Ville<=${r.anytime_ville_p_bound ?? '—'}`);
+            const c4 = domEl('td', '', r.kernel_scope || '—');
+            const c5 = domEl('td', '', r.off_kernel_scope || 'None');
+            tr.append(c0, c1, c2, c3, c4, c5);
+          } else {
+            const c0 = document.createElement('td');
+            const nameEl = domEl('span', 'lv2-exp-name', r.name || r.id || r.datum || '—');
+            const subEl = domEl('span', 'lv2-exp-sub', `${r.thm || ''}${r.yr ? ` (${r.yr})` : ''}`);
+            if (r.mod) {
+              leanMod(nameEl, r.mod);
+              nameEl.addEventListener('click', () => onOpenSource?.(r.mod));
+            }
+            c0.append(nameEl, subEl);
+            const cDom = domEl('td', '', r.dom || 'CoreValidation');
+            const measStr = r.val !== null && r.val !== undefined
+              ? `${fmtNumVal(r.val)}${r.unc ? ` +/- ${fmtNumVal(r.unc)}` : ''}`
+              : '—';
+            const cMeas = domEl('td', 'num', measStr);
+
+            if (isRef) {
+              const cRiv = domEl('td', 'num', fmtBound(r.rk, r.rlo, r.rhi));
+              tr.append(c0, cDom, cMeas, cRiv);
+            } else {
+              const cBnd = domEl('td', 'num', fmtBound(r.bk, r.blo, r.bhi));
+              const cCm = document.createElement('td');
+              const cmVal = r.containment_mode || 'strict_subset';
+              cCm.appendChild(
+                tip(
+                  domEl('span', cmVal === 'interval_overlap' ? 'lv2-pill lv2-st-warn' : 'lv2-pill lv2-st-e4', cmVal),
+                  'lab.v2.containment_mode'
+                )
+              );
+              const cPad = document.createElement('td');
+              const pm = classifyPaddingBand(r.padding_ratio);
+              cPad.appendChild(tip(domEl('span', pm.cls, pm.label), 'lab.v2.padding_ratio'));
+              tr.append(c0, cDom, cMeas, cBnd, cCm, cPad);
+              if (isPred) {
+                const cPr = document.createElement('td');
+                const prVal = r.prior_regime || 'DirectPriorFree';
+                cPr.appendChild(
+                  tip(
+                    domEl('span', prVal === 'ConditionalBranch' ? 'lv2-pill lv2-st-cond' : 'lv2-pill lv2-st-e4', prVal),
+                    'lab.v2.prior_regime'
+                  )
+                );
+                tr.appendChild(cPr);
+              }
+            }
+          }
+          tbody.appendChild(tr);
+        }
+      }
+      tbl.append(thead, tbody);
+      tblWrap.replaceChildren(tbl);
+
+      pager.textContent = '';
+      const info = domEl(
+        'span',
+        '',
+        `Showing ${filtered.length ? start + 1 : 0}-${Math.min(filtered.length, start + PAGE_SIZE)} of ${filtered.length} matching records (${srcRows.length} total in ${regKind})`
+      );
+      const navBtns = domEl('div', 'lv2-actions');
+      const bPrev = domEl('button', 'btn btn-xs', 'PREV');
+      bPrev.type = 'button';
+      bPrev.disabled = page <= 0;
+      bPrev.addEventListener('click', () => { page = Math.max(0, page - 1); renderTable(); });
+      const bNext = domEl('button', 'btn btn-xs', 'NEXT');
+      bNext.type = 'button';
+      bNext.disabled = page >= totalPages - 1;
+      bNext.addEventListener('click', () => { page = Math.min(totalPages - 1, page + 1); renderTable(); });
+      navBtns.append(bPrev, domEl('span', 'lv2-pill lv2-st-muted', `PAGE ${page + 1}/${totalPages}`), bNext);
+      pager.append(info, navBtns);
+    }
+
+    for (const [k, label] of regDefs) {
+      const b = domEl('button', `lv2-chip-btn${k === regKind ? ' active' : ''}`, label);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        regKind = k;
+        page = 0;
+        for (const [rk, rb] of regBtns.entries()) rb.classList.toggle('active', rk === k);
+        renderTable();
+      });
+      regBtns.set(k, b);
+      subBar.appendChild(b);
+    }
+
+    searchIn.addEventListener('input', () => { fState.query = searchIn.value; page = 0; renderTable(); });
+    selDom.addEventListener('change', () => { fState.domain = selDom.value; page = 0; renderTable(); });
+    selPr.addEventListener('change', () => { fState.priorRegime = selPr.value; page = 0; renderTable(); });
+    selCm.addEventListener('change', () => { fState.containmentMode = selCm.value; page = 0; renderTable(); });
+    selPad.addEventListener('change', () => { fState.paddingBand = selPad.value; page = 0; renderTable(); });
+    selSort.addEventListener('change', () => { fState.sortBy = selSort.value; page = 0; renderTable(); });
+
+    renderTable();
+    panel.append(hdr, topGrid, subBar, ctrlBar, tblWrap, pager);
+    host.appendChild(panel);
+  }
+
+  // -------------------------------------------------------------------------
+  // LENS 4: FOUNDATIONAL MICRO-LABS (Preserves Labs 1-7 + #lab/pi + #lab/zeta)
+  // -------------------------------------------------------------------------
+  let lens4Mounted = false;
+  function mountLens4() {
+    if (lens4Mounted) return;
+    lens4Mounted = true;
+    const host = lensPanels.get('micro_labs');
+    host.textContent = '';
+
+    const panel = domEl('section', 'lv2-panel');
+    const hdr = domEl('div', 'lv2-panel-hdr');
+    hdr.append(
+      domEl('span', 'lv2-panel-title', 'LENS 4 · FOUNDATIONAL MICRO-LABS & SPECIALIST COCKPITS'),
+      domEl('span', 'lv2-panel-sub', '100% preserved alongside #lab v2 — 1-click launch into Labs 1–7, #lab/pi & #lab/zeta')
+    );
+
+    const microGrid = domEl('div', 'lv2-micro-grid');
+    const labs = [
+      {
+        tab: 'bell', badge: 'LAB 1 · E4 RAW-DATA', cls: 'is-pure',
+        title: 'Hensen 2015 Loophole-Free Bell Test',
+        desc: 'Client-RAM >=2.60 GB File.slice() WebCrypto SHA-256 Merkle streaming verifier, 3-state Causal Firewall, and 1-click nanoda_lib Wasm verification (928 decls, propext only).',
+        btn: 'OPEN HENSEN 2015 BELL LAB ->',
+      },
+      {
+        tab: 'landauer', badge: 'LAB 2 · PP-0027 · B3+E3', cls: 'is-pure',
+        title: 'Landauer Bit-Erasure Calorimeter',
+        desc: 'Interactive thermodynamic floor E_min = N * k_B T ln 2 versus SKY130 CMOS dissipation and Bérut 2012 / Jun 2014 optical-trap calorimeters.',
+        btn: 'OPEN LANDAUER CALORIMETER ->',
+      },
+      {
+        tab: 'crypto', badge: 'LAB 3 · PP-0028 · ITS', cls: '',
+        title: 'Wegman-Carter ITS MAC61 over F_{2^61-1}',
+        desc: 'Unconditional information-theoretic forgery bound eps <= 1/(2^61-1) proved P=NP-invariant in both Lean 4 and PhysProof-SoC RTL.',
+        btn: 'OPEN ITS MAC61 LAB ->',
+      },
+      {
+        tab: 'spectral', badge: 'LAB 4 · PP-0016 / PP-0032', cls: '',
+        title: 'Symplectic Shadow & Spectral Gap',
+        desc: 'Exact Störmer-Verlet modified shadow Hamiltonian stability (h < 2) vs explicit Euler blowup, paired with Hastings exponential correlation length.',
+        btn: 'OPEN SHADOW & SPECTRAL LAB ->',
+      },
+      {
+        tab: 'pi', badge: 'LAB 5 · #lab/pi · 3-RUNG', cls: 'is-pillar',
+        title: 'The pi Lab · Normality & BBP',
+        desc: 'Bare-metal Rust Wasm BBP hex spigot, Bailey-Crandall dynamical shadow workbench, 9 nanoda_lib Wasm closures, and append-only research notebook.',
+        btn: 'OPEN #LAB/PI ->',
+      },
+      {
+        tab: 'zeta', badge: 'LAB 7 · #lab/zeta · CC0', cls: 'is-sorry',
+        title: 'The Zeta, Quantum Chaos & Entanglement Lab',
+        desc: '1D Fermion Slater DPP vs Dyson sine-kernel sweep, Procrustean 2-qubit SLOCC filter, Strogatz 7-perspective atlas, and 6-gate RH/ERH scorecard.',
+        btn: 'OPEN #LAB/ZETA ->',
+      },
+    ];
+    for (const item of labs) {
+      const card = domEl('article', `lv2-micro-card ${item.cls}`.trim());
+      card.append(
+        domEl('span', 'lv2-pill lv2-st-neon', item.badge),
+        domEl('h3', 'lv2-micro-title', item.title),
+        domEl('p', 'lv2-micro-desc', item.desc)
+      );
+      const b = domEl('button', 'btn btn-xs btn-verify', item.btn);
+      b.type = 'button';
+      b.addEventListener('click', () => onSwitchLabTab?.(item.tab));
+      card.appendChild(b);
+      microGrid.appendChild(card);
+    }
+
+    // Shard byte-budget & provenance manifest card
+    const provHdr = domEl('div', 'lv2-panel-title', '3-SHARD PROVENANCE & COLD-BOOT INVARIANTS');
+    const provGrid = domEl('div', 'lv2-meta-grid');
+    const sh = v2Doc.shards || {};
+    const pr = v2Doc.provenance || {};
+    for (const [k, v, cls] of [
+      ['/lab-omnibus.json', `${fmtBytes(sh.lab_omnibus?.gz_bytes)} gz / ${fmtBytes(sh.lab_omnibus?.raw_bytes)} raw (cap <=65 KiB gz)`, 'is-pure'],
+      ['/lab-campaigns.json', `${fmtBytes(sh.lab_campaigns?.gz_bytes)} gz / ${fmtBytes(sh.lab_campaigns?.raw_bytes)} raw (cap <=25 KiB gz)`, 'is-pure'],
+      ['COLD-BOOT & PPLG v3 DRIFT', `cold_boot_delta=${pr.cold_boot_delta_bytes ?? 0} B · pplg_v3_abi_drift=${pr.pplg_v3_abi_drift_bytes ?? 0} B`, 'is-neon'],
+      ['ZERO BUNDLED RAW DATA', `zero_bundled_raw_data=${String(Boolean(pr.zero_bundled_raw_data ?? true))} · PhysProof SHA ${(v2Doc.physproof_sha || '').slice(0, 12)}`, 'is-pure'],
+    ]) {
+      const kv = tip(domEl('div', 'lv2-kv'), 'lab.v2.architecture');
+      kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
+      provGrid.appendChild(kv);
+    }
+
+    panel.append(hdr, microGrid, provHdr, provGrid);
+    host.appendChild(panel);
+  }
+
+  // -------------------------------------------------------------------------
+  // LENS 5: EXPEDITION & COLAB GPU TELEMETRY (#lab/quest + /lab-quest.json)
+  // -------------------------------------------------------------------------
+  let lens5Mounted = false;
+  async function mountLens5() {
+    if (lens5Mounted) return;
+    lens5Mounted = true;
+    const host = lensPanels.get('telemetry');
+    host.textContent = '';
+    host.appendChild(domEl('div', 'lv2-panel', 'Fetching live /lab-quest.json expedition telemetry…'));
+    let qDoc;
+    try {
+      qDoc = await ensureQuestDoc();
+    } catch (err) {
+      host.textContent = '';
+      host.appendChild(domEl('div', 'lab-err-msg', `Expedition telemetry error: ${err.message || err}`));
+      lens5Mounted = false;
+      return;
+    }
+
+    host.textContent = '';
+    const panel = domEl('section', 'lv2-panel');
+    const hdr = domEl('div', 'lv2-panel-hdr');
+    hdr.append(
+      domEl('span', 'lv2-panel-title', 'LENS 5 · EXPEDITION & COLAB GPU TELEMETRY (#lab/quest · room=lab)'),
+      domEl('span', 'lv2-panel-sub', 'Forever append-only manifest & WebSocket feed — launch full cockpit for live WS ticker & browser verification')
+    );
+
+    const cu = qDoc.cu_budget || {};
+    const spent = Number(cu.spent_cu ?? 0);
+    const cap = Number(cu.cap_cu ?? cu.program_cap_cu ?? 40);
+    const kpiRow = domEl('div', 'lv2-kpi-grid');
+    const cuCell = tip(domEl('div', 'lv2-kpi'), 'lab.quest.cu_meter');
+    cuCell.append(
+      domEl('span', 'lv2-kpi-k', 'LANE-B CU SPEND'),
+      domEl('span', 'lv2-kpi-v is-neon', `${spent.toFixed(2)} / ${cap.toFixed(1)} CU`),
+      buildCuBarSvg(spent, cap),
+      domEl('span', 'lv2-kpi-s', `Reserve floor >= ${Number(cu.reserve_floor_cu ?? 3500).toLocaleString('en-US')} CU`)
+    );
+    kpiRow.appendChild(cuCell);
+
+    for (const [k, v, s, cls] of [
+      ['THINGS SOLVED', String((qDoc.solved || []).length), 'Kernel-verified breakthroughs', 'is-pure'],
+      ['BLOCKERS BROKEN', String((qDoc.blockers || []).length), 'Diagnosed & bypassed honestly', 'is-sorry'],
+      ['EMPIRICAL WALL', String((qDoc.discoveries || []).length), 'Cross-measure tensions & bounds', 'is-live'],
+      ['APPEND-ONLY LOG', `${(qDoc.entries || []).length} dispatches`, 'Zero truncation · room=lab', 'is-neon'],
+    ]) {
+      const c = domEl('div', 'lv2-kpi');
+      c.append(domEl('span', 'lv2-kpi-k', k), domEl('span', `lv2-kpi-v ${cls}`.trim(), v), domEl('span', 'lv2-kpi-s', s));
+      kpiRow.appendChild(c);
+    }
+
+    const waveGrid = domEl('div', 'lv2-tel-waves');
+    for (const w of qDoc.waves || []) {
+      const st = String(w.status || '').toUpperCase();
+      const wCls = st.includes('DONE') ? 'is-done' : st.includes('ACTIVE') ? 'is-active' : '';
+      const wBud = w.cu_budget ?? w.budget_cu;
+      const wSpent = Number(w.cu_spent ?? 0);
+      const card = domEl('div', `lv2-tel-wave ${wCls}`.trim());
+      card.append(
+        domEl('span', 'lv2-camp-id', `${w.id} · ${st || 'QUEUED'}`),
+        domEl('span', 'lv2-bt-title', w.name || w.title || w.id),
+        domEl('span', 'lv2-bt-sub', `Gate ${w.gate || '—'} · ${wSpent.toFixed(2)} / ${wBud !== undefined ? Number(wBud).toFixed(2) : '—'} CU`)
+      );
+      waveGrid.appendChild(card);
+    }
+
+    const ctaRow = domEl('div', 'lv2-actions');
+    const bFull = domEl('button', 'btn btn-verify', 'OPEN FULL #LAB/QUEST COCKPIT (LIVE room=lab WS & CARDS) ->');
+    bFull.type = 'button';
+    bFull.addEventListener('click', () => onSwitchLabTab?.('quest'));
+    const bIdx = domEl('button', 'btn btn-xs', 'OPEN VALIDATION IN #INDEX');
+    bIdx.type = 'button';
+    bIdx.addEventListener('click', () => onOpenInIndex?.('PhysProof.Validation'));
+    ctaRow.append(bFull, bIdx, domEl('span', 'lv2-pill lv2-st-e4', `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}…`));
+
+    panel.append(hdr, kpiRow, waveGrid, ctaRow);
+    host.appendChild(panel);
+  }
+
+  function setLens(lensId, notify = true) {
+    const target = lensBtns.has(lensId) ? lensId : 'campaigns';
+    activeLens = target;
+    for (const [id, btn] of lensBtns.entries()) {
+      const on = id === target;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    for (const [id, p] of lensPanels.entries()) {
+      p.hidden = id !== target;
+    }
+    if (target === 'campaigns') mountLens1();
+    else if (target === 'bridges') mountLens2();
+    else if (target === 'omnibus') mountLens3();
+    else if (target === 'micro_labs') mountLens4();
+    else if (target === 'telemetry') mountLens5();
+    if (notify && typeof onLensChange === 'function') onLensChange(target);
+  }
+
+  setLens(activeLens, false);
+
+  return {
+    setLens(lensId) {
+      setLens(lensId, false);
+    },
+    getLens() {
+      return activeLens;
+    },
+    destroy() {
+      wrap.textContent = '';
+    },
+  };
+}

@@ -535,10 +535,20 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-pi', key: 'pi', label: '5. THE π LAB · NORMALITY & BBP' },
     { id: 'lab-tab-quest', key: 'quest', label: '6. EMPIRICAL QUEST · 4-WAVE EXPEDITION' },
     { id: 'lab-tab-zeta', key: 'zeta', label: '7. ZETA & CHAOS · DPP & SLOCC' },
+    { id: 'lab-tab-v2', key: 'v2', label: '8. EMPIRICAL LAB v2 · 5-LENS ATLAS' },
   ];
+  const V2_LENS_ALIASES = Object.freeze({
+    v2: 'campaigns',
+    campaigns: 'campaigns',
+    bridges: 'bridges',
+    omnibus: 'omnibus',
+    microlabs: 'micro_labs',
+    micro_labs: 'micro_labs',
+  });
   const labTabBtns = new Map();
   const labPanels = new Map();
   let activeLabKey = 'bell';
+  let activeV2Lens = 'campaigns';
   let piLabController = null;
   let piLabLoading = false;
   const piPanel = domEl('div', 'lab-pi-panel');
@@ -554,6 +564,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const zetaPanel = domEl('div', 'lab-zeta-panel');
   zetaPanel.id = 'lab-zeta-panel';
   zetaPanel.hidden = true;
+  let v2LabController = null;
+  let v2LabLoading = false;
+  const v2Panel = domEl('div', 'lab-v2-panel');
+  v2Panel.id = 'lab-v2-panel';
+  v2Panel.hidden = true;
 
   async function ensurePiLabMounted() {
     if (piLabController || piLabLoading) return;
@@ -612,36 +627,87 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureV2LabMounted(initialLens = 'campaigns') {
+    activeV2Lens = initialLens || 'campaigns';
+    if (v2LabController) {
+      v2LabController.setLens?.(activeV2Lens);
+      return;
+    }
+    if (v2LabLoading) return;
+    v2LabLoading = true;
+    try {
+      const { mountLabV2Panel } = await import(`./lab_v2.js${new URL(import.meta.url).search}`);
+      v2LabController = await mountLabV2Panel(v2Panel, {
+        initialLens: activeV2Lens,
+        onLensChange: (lensId) => {
+          activeV2Lens = lensId;
+          syncToolbarForTab('v2');
+          if (typeof onTabChange === 'function') {
+            const slug = lensId === 'campaigns' ? 'v2' : lensId === 'micro_labs' ? 'v2' : lensId === 'telemetry' ? 'v2' : lensId;
+            onTabChange(slug);
+          }
+        },
+        onSwitchLabTab: (tabKey) => setActiveLab(tabKey, true),
+        onVerifyProof,
+        onOpenSource,
+        onOpenInIndex,
+      });
+    } catch (err) {
+      v2Panel.textContent = `EMPIRICAL LAB v2 ERR: ${err.message || err}`;
+    } finally {
+      v2LabLoading = false;
+    }
+  }
+
   function syncToolbarForTab(key) {
     const isPi = key === 'pi';
     const isQuest = key === 'quest';
     const isZeta = key === 'zeta';
-    const hideBellCtrls = isPi || isQuest || isZeta;
+    const isV2 = key === 'v2';
+    const hideBellCtrls = isPi || isQuest || isZeta || isV2;
     tbBadge.textContent = isPi
       ? 'THE π LAB · 3-RUNG'
       : isQuest
         ? 'EMPIRICAL QUEST · 4-WAVE'
         : isZeta
           ? 'ZETA & CHAOS · CC0-1.0'
-          : 'E4 RAW-DATA LAB';
+          : isV2
+            ? 'EMPIRICAL LAB v2 · 5-LENS'
+            : 'E4 RAW-DATA LAB';
     tbTitle.textContent = isPi
       ? 'Equidistribution, Irrationality & the Borel Normality Barrier'
       : isQuest
         ? 'Four-Wave Split-Kernel Expedition (C1–C5 · B1–B4 · room=lab)'
         : isZeta
           ? '1D Fermion Slater DPP, Procrustean SLOCC & Strogatz 7-Perspective Atlas'
-          : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
+          : isV2
+            ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
+            : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
     causalPill.hidden = hideBellCtrls;
     btnSource.hidden = hideBellCtrls;
     btnIndex.hidden = hideBellCtrls;
     btnGraph.hidden = hideBellCtrls;
-    jsonLink.href = isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : isZeta ? '/lab-zeta.json' : '/lab.json';
-    jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : isZeta ? 'LAB-ZETA.JSON ↗' : 'LAB.JSON ↗';
+    if (isV2) {
+      const shardHref = activeV2Lens === 'omnibus'
+        ? '/lab-omnibus.json'
+        : activeV2Lens === 'campaigns'
+          ? '/lab-campaigns.json'
+          : activeV2Lens === 'telemetry'
+            ? '/lab-quest.json'
+            : '/lab-v2.json';
+      jsonLink.href = shardHref;
+      jsonLink.textContent = `${shardHref.slice(1).toUpperCase()} ↗`;
+    } else {
+      jsonLink.href = isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : isZeta ? '/lab-zeta.json' : '/lab.json';
+      jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : isZeta ? 'LAB-ZETA.JSON ↗' : 'LAB.JSON ↗';
+    }
   }
 
   function setActiveLab(key, notify = true) {
-    const target = labTabBtns.has(key) ? key : 'bell';
+    const v2LensTarget = Object.prototype.hasOwnProperty.call(V2_LENS_ALIASES, key) ? V2_LENS_ALIASES[key] : null;
+    const target = v2LensTarget ? 'v2' : (labTabBtns.has(key) ? key : 'bell');
     activeLabKey = target;
+    if (v2LensTarget) activeV2Lens = v2LensTarget;
     for (const [k, b] of labTabBtns.entries()) {
       const on = k === target;
       b.classList.toggle('active', on);
@@ -654,7 +720,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (target === 'pi') ensurePiLabMounted();
     if (target === 'quest') ensureQuestLabMounted();
     if (target === 'zeta') ensureZetaLabMounted();
-    if (notify && typeof onTabChange === 'function') onTabChange(target);
+    if (target === 'v2') ensureV2LabMounted(activeV2Lens);
+    if (notify && typeof onTabChange === 'function') {
+      onTabChange(v2LensTarget && key !== 'v2' ? key : target);
+    }
   }
   for (const t of labTabsSpec) {
     const b = domEl('button', `fbtn lab-suite-tab${t.key === 'bell' ? ' active' : ''}`, t.label);
@@ -1439,8 +1508,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('pi', piPanel);
   labPanels.set('quest', questPanel);
   labPanels.set('zeta', zetaPanel);
+  labPanels.set('v2', v2Panel);
 
-  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel);
+  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel);
   setActiveLab(initialTab || 'bell', false);
 
   return {
@@ -1462,6 +1532,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       if (zetaLabController) {
         zetaLabController.destroy?.();
         zetaLabController = null;
+      }
+      if (v2LabController) {
+        v2LabController.destroy?.();
+        v2LabController = null;
       }
       if (kWorker) {
         kWorker.terminate();
