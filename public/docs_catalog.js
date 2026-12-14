@@ -31,6 +31,10 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Tier-0 Pure-CIC Zero-Axiom Stack: CMOS to Lab', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
+          { kind: 'CNL', tag: 'CNL-20261212-8DD8', title: 'Defer Four-Plane Kernel RSI; 3-Card RV64 Spike', repo: 'system', path: 'docs/council/CNL-20261212-8DD8_verified_kernel_rsi_charter.md' },
+          { kind: 'CNL', tag: 'CNL-20261209-2612', title: 'AlphaProof Code Clean-Room Integration Charter', repo: 'system', path: 'docs/council/CNL-20261209-2612_alphaproof_code_charter.md' },
+          { kind: 'CNL', tag: 'CNL-20261209-F1FD', title: 'Reject NoCompiler; Indigenous Epistemic Gates', repo: 'system', path: 'docs/council/CNL-20261209-F1FD_nocompiler_rejection_epistemic_gates.md' },
           { kind: 'CNL', tag: 'CNL-20261208-15A8', title: 'PhysProof RSI Charter & Gate-0 Hardening', repo: 'physproof', path: 'docs/council/CNL-20261208-15A8_physproof_rsi_charter.md' },
           { kind: 'CNL', tag: 'CNL-20261208-CE02', title: 'Six 2026 Stack Upgrades & TRUST.md Hygiene', repo: 'physproof', path: 'docs/council/CNL-20261208-CE02_physproof_six_upgrades_blueprint.md' },
           { kind: 'CNL', tag: 'CNL-20261208-BE56', title: 'abc / Vojta Pivot: CyclicUniverse & StatementFidelity', repo: 'physproof', path: 'docs/council/CNL-20261208-BE56_abc_vojta_physproof.md' },
@@ -42,6 +46,9 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261209-0407', title: 'AlphaProof Code Primary Due Diligence Audit', repo: 'system', path: 'docs/research/DR-20261209-0407_alphaproof_code_physproof.md' },
+          { kind: 'DR', tag: 'DR-20261209-9BB2', title: 'Agentic Verified RSI: NL -> Lean 4 -> Machine Code', repo: 'system', path: 'docs/research/DR-20261209-9BB2_agentic_verified_rsi_nl_lean_kernel.md' },
+          { kind: 'DR', tag: 'DR-20261209-7728', title: 'NoCompiler v0.1.5 Integration Audit', repo: 'system', path: 'docs/research/DR-20261209-7728_nocompiler_physproof_integration.md' },
           { kind: 'DR', tag: 'DR-20261208-35C9', title: 'RSI Across the 8-Layer Physics-to-Silicon Stack', repo: 'physproof', path: 'docs/research/DR-20261208-35C9_physproof_rsi_methodologies.md' },
           { kind: 'DR', tag: 'DR-20261208-DDFC', title: 'alphaXiv & 2026 Papers Relevance Audit', repo: 'physproof', path: 'docs/research/DR-20261208-DDFC_alphaxiv_physproof_relevance.md' },
           { kind: 'DR', tag: 'DR-20261208-538B', title: 'abc & Vojta Conjectures: Lean 4 Integration Audit', repo: 'physproof', path: 'docs/research/DR-20261208-538B_abc_vojta_physproof.md' },
@@ -54,6 +61,8 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tier-0 Pure-CIC Zero-Axiom 5-Stage Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Clean-Room PhysProof.QuantumInfo Replacement Blueprint', repo: 'physproof', path: 'docs/blueprints/2026-12-12_cleanroom_physproof_quantuminfo_scope.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Out-of-Band Metadata v2 Architectural Upgrade', repo: 'physproof', path: 'docs/blueprints/2026-12-05_metadata_architecture_deep_upgrade.md' },
           { kind: 'TRUST', tag: 'TRUST.md', title: 'Layer 6 Trust Surface & Escape-Hatch Contract', repo: 'physproof', path: 'TRUST.md' },
           { kind: 'INDEX', tag: 'PhysProof', title: 'Complete PhysProof Docs Index (docs/README.md)', repo: 'physproof', path: 'docs/README.md' },
@@ -69,6 +78,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Tier-0 Pure-CIC Zero-Axiom Stack: CMOS to Lab', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tier-0 Pure-CIC Zero-Axiom Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261208-15A8', title: 'PhysProof RSI Charter & Gate-0 Hardening', repo: 'physproof', path: 'docs/council/CNL-20261208-15A8_physproof_rsi_charter.md' },
           { kind: 'DR', tag: 'DR-20261208-35C9', title: 'RSI Methodologies Across the 8-Layer Stack', repo: 'physproof', path: 'docs/research/DR-20261208-35C9_physproof_rsi_methodologies.md' },
           { kind: 'CNL', tag: 'CNL-20261208-CE02', title: 'Six 2026 Stack Upgrades & TRUST.md Hygiene', repo: 'physproof', path: 'docs/council/CNL-20261208-CE02_physproof_six_upgrades_blueprint.md' },
@@ -91,6 +102,10 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & DEEP RESEARCH',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Tier-0 Pure-CIC Carve-Out & BitVec Type-Cone Ruling', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
+          { kind: 'CNL', tag: 'CNL-20261212-8DD8', title: 'Defer Four-Plane Kernel RSI; 3-Card RV64 Spike', repo: 'system', path: 'docs/council/CNL-20261212-8DD8_verified_kernel_rsi_charter.md' },
+          { kind: 'CNL', tag: 'CNL-20261209-F1FD', title: 'Reject NoCompiler; Ship Indigenous Epistemic Gates', repo: 'system', path: 'docs/council/CNL-20261209-F1FD_nocompiler_rejection_epistemic_gates.md' },
+          { kind: 'CNL', tag: 'CNL-20261209-2612', title: 'AlphaProof Code Clean-Room Integration Charter', repo: 'system', path: 'docs/council/CNL-20261209-2612_alphaproof_code_charter.md' },
           { kind: 'CNL', tag: 'CNL-20261207-3370', title: 'Lock Zero-Churn physproof-system Phase 1', repo: 'system', path: 'docs/council/CNL-20261207-3370_phase1_physproof_nullg_tacit.md' },
           { kind: 'DR', tag: 'DR-20261206-TACIT', title: 'Tacit Research Kernel-Checked Machine-Code Superopt', repo: 'system', path: 'docs/research/DR-20261206-TACIT_tacit_research_physproof_nullg.md' },
           { kind: 'CNL', tag: 'CNL-20261207-D1C5', title: 'Lock physproof-system to Zero-Mathlib 2A Boundary', repo: 'physproof', path: 'docs/council/CNL-20261207-D1C5_track5_floatlib_symlean_numeric_tiles.md' },
@@ -113,6 +128,8 @@ export const PANEL_DOCS = {
       {
         label: 'SILICON BLUEPRINT & COUNCIL',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Option-C Hybrid CMOS Static Discipline (Cmos0 / SOC-014)', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tier-0 Pure-CIC Zero-Axiom Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'PhysProof-SoC Architectural Blueprint (v0.1 → v1.0)', repo: 'system', path: 'docs/blueprints/2026-12-05_physproof_soc_blueprint.md' },
           { kind: 'CNL', tag: 'CNL-20261207-3370', title: 'Phase 1 Zero-Churn physproof-system Lock', repo: 'system', path: 'docs/council/CNL-20261207-3370_phase1_physproof_nullg_tacit.md' },
           { kind: 'DR', tag: 'DR-20261206-TACIT', title: 'Tacit Research Kernel-Checked Hardware/Code Opt', repo: 'system', path: 'docs/research/DR-20261206-TACIT_tacit_research_physproof_nullg.md' },
@@ -134,6 +151,7 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Tier-0 CIC_0 Duffing & Symplectic 18-Closure Sweep', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
           { kind: 'CNL', tag: 'CNL-20261207-F8B5', title: 'Ship Track 5A Symplectic First; Gate Two-Plane 5B', repo: 'physproof', path: 'docs/council/CNL-20261207-F8B5_track5_neural_control_symplectic.md' },
           { kind: 'CNL', tag: 'CNL-20261207-D1C5', title: 'Two-Plane 1D Core, FloatLib & SymLean Numeric Tiles', repo: 'physproof', path: 'docs/council/CNL-20261207-D1C5_track5_floatlib_symlean_numeric_tiles.md' },
         ],
@@ -155,6 +173,8 @@ export const PANEL_DOCS = {
       {
         label: 'TRACK 3 E4 GOVERNANCE',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Tier-0 CIC_0 Hensen E4 Cut-Set & EmpiricalKernel0', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tier-0 Pure-CIC Zero-Axiom Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261207-D2AB', title: 'Track 3 E4: Two-Cone Micro-Kernel, PPLG v3 & #lab', repo: 'physproof', path: 'docs/council/CNL-20261207-D2AB_track3_e4_raw_data_verification.md' },
           { kind: 'DR', tag: 'DR-20261206-T3E4', title: 'Track 3: Pure-Kernel E4 Raw-Data Discovery Loop', repo: 'physproof', path: 'docs/research/DR-20261206-T3E4_track3_raw_data_e4_discovery_loop.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Track 3 v1 E4 Council-Locked Execution Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-07_track3_e4_session_plan.md' },
