@@ -1872,6 +1872,9 @@ function ensureLiveUiLoaded() {
           setLatestBuild: (b) => { latestBuild = b; },
           getLatestLeanOsBuild: () => latestLeanOsBuild,
           setLatestLeanOsBuild: (b) => { latestLeanOsBuild = b; },
+          siliconTheoryMap,
+          ensureTagsManifestLoaded,
+          ensureSocManifestLoaded,
           getGraphController: () => graphController,
           getRiscvController: () => riscvController,
           getSocController: () => socController,
@@ -2217,6 +2220,7 @@ function ensureJournalMounted() {
         onOpenSiliconBlock: (blockId) => openSiliconView(blockId, 'block'),
         onOpenRiscv: () => switchView('riscv'),
         onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
+        onOpenLive: () => toggleLive(true),
       });
       return journalController;
     } catch (err) {

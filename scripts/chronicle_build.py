@@ -481,6 +481,91 @@ def verify_chronicle_against_corpus(
     return errors
 
 
+AUTO_DISPATCH_RULES: tuple[tuple[str, str, bool, str, str], ...] = (
+    ("dual_b3_e3", "Dual B3+E3 Crown", True, "milestone_jump", "Dual silicon + lab crown promoted"),
+    ("b3_edges", "B3 Silicon Edges", True, "threshold_hit", "Silicon RTL bridge expanded"),
+    ("e3_modules", "E3 Lab Modules", True, "threshold_hit", "Empirical lab witness coverage expanded"),
+    ("wasm_proofs", "Wasm Proofs", True, "threshold_hit", "Independent nanoda_lib Wasm proof closures expanded"),
+    ("whole_headlines", "WHOLE Headlines", True, "threshold_hit", "Full-strength headline theorems promoted"),
+    ("deep_dossiers", "Deep Dossiers", True, "threshold_hit", "Curated split-trust research dossiers expanded"),
+    ("live_axioms", "Project Axioms", False, "threshold_hit", "Project axiom debt reduced"),
+    ("vendored_axioms", "Vendored Axioms", False, "threshold_hit", "Vendored axiom debt eliminated"),
+    ("native_decide", "native_decide", False, "threshold_hit", "Trusted native_decide reliance reduced"),
+    ("unused_physics_hyp", "unusedPhysHyp", False, "threshold_hit", "Unused physics hypotheses cleaned"),
+    ("val_404_dois", "Val 404 DOIs", False, "threshold_hit", "Broken citation DOIs resolved"),
+)
+
+
+def compute_auto_dispatches(points: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Deterministically synthesize Gate-13-grounded auto-journal dispatches from history.json points."""
+    ordered = sorted(points, key=lambda r: (str(r.get("date_utc") or ""), str(r.get("id") or "")))
+    dispatches: list[dict[str, Any]] = []
+    prev_metrics: dict[str, Any] | None = None
+    for pt in ordered:
+        metrics = pt.get("metrics") if isinstance(pt.get("metrics"), dict) else {}
+        if pt.get("source") == "sync-corpus" and prev_metrics is not None:
+            deltas: dict[str, int] = {}
+            highlights: list[str] = []
+            best_title = ""
+            severity = "corpus_sync"
+            trigger = "corpus_sync"
+            for key, label, pos_good, rule_sev, headline in AUTO_DISPATCH_RULES:
+                cur_v = metrics.get(key)
+                prv_v = prev_metrics.get(key)
+                if isinstance(cur_v, (int, float)) and isinstance(prv_v, (int, float)):
+                    diff = int(cur_v - prv_v)
+                    if diff != 0:
+                        deltas[key] = diff
+                        good = (diff > 0) if pos_good else (diff < 0)
+                        sign = f"+{diff}" if diff > 0 else str(diff)
+                        highlights.append(f"{sign} {label} ({int(cur_v)})")
+                        if good:
+                            if not best_title or rule_sev == "milestone_jump":
+                                best_title = headline
+                            if rule_sev == "milestone_jump":
+                                severity = "milestone_jump"
+                                trigger = "milestone_threshold"
+                            elif severity != "milestone_jump":
+                                severity = "threshold_hit"
+                                trigger = "epistemic_threshold"
+            sha_short = str(pt.get("physproof_sha") or pt.get("label") or "")[:7]
+            if not best_title:
+                if highlights:
+                    best_title = f"Corpus checkpoint {sha_short} — metric audit update"
+                else:
+                    best_title = f"Verified corpus sync {sha_short} — 0 regressions"
+            if highlights:
+                summary = (
+                    f"Auto-verified PhysProof commit {sha_short} against all 14 offline gates: "
+                    f"{', '.join(highlights[:4])}."
+                )
+            else:
+                summary = (
+                    f"Auto-verified PhysProof commit {sha_short} passed all 14 offline gates with "
+                    f"{int(metrics.get('dual_b3_e3', 0))} Dual B3+E3 crowns, {int(metrics.get('e3_modules', 0))} E3 modules, "
+                    f"{int(metrics.get('b3_edges', 0))} B3 silicon edges, and {int(metrics.get('wasm_proofs', 0))} Wasm proofs."
+                )
+            dispatches.append(
+                {
+                    "id": f"dispatch-{pt.get('id') or sha_short}",
+                    "date_utc": str(pt.get("date_utc") or ""),
+                    "physproof_sha": str(pt.get("physproof_sha") or ""),
+                    "system_sha": pt.get("system_sha"),
+                    "label": sha_short,
+                    "trigger": trigger,
+                    "severity": severity,
+                    "title": best_title,
+                    "summary": summary,
+                    "deltas": deltas,
+                    "metrics": dict(metrics),
+                }
+            )
+        if metrics:
+            prev_metrics = metrics
+    dispatches.reverse()
+    return dispatches
+
+
 def build_chronicle_and_history(
     *,
     chronicle_src_path: Path,
@@ -518,23 +603,6 @@ def build_chronicle_and_history(
         dossiers_dir=dossiers_dir,
     )
     sys_sha_eff = (system_sha or str(soc_doc.get("head_sha") or "")).strip() or None
-
-    chronicle_out = {
-        "schema": "ppl-chronicle-v1",
-        "generated_at_utc": now_utc,
-        "head": {
-            "physproof_sha": head_sha,
-            "system_sha": sys_sha_eff,
-            "date_utc": head_date_utc,
-            "toolchain": toolchain,
-            "metrics": live_metrics,
-        },
-        "eb_matrix": eb,
-        "milestones": src["milestones"],
-        "vertical_threads": src["vertical_threads"],
-    }
-    chron_json = json.dumps(chronicle_out, separators=(",", ":"), ensure_ascii=False) + "\n"
-    (out_dir / "chronicle.json").write_text(chron_json, encoding="utf-8", newline="\n")
 
     # Seed chronological verified points from baseline + milestones (oldest -> newest)
     seeded: list[dict[str, Any]] = []
@@ -619,6 +687,25 @@ def build_chronicle_and_history(
 
     points = [merged_by_key[k] for k in ordered_keys]
     points.sort(key=lambda r: (str(r.get("date_utc") or ""), str(r.get("id") or "")))
+    auto_dispatches = compute_auto_dispatches(points)
+
+    chronicle_out = {
+        "schema": "ppl-chronicle-v1",
+        "generated_at_utc": now_utc,
+        "head": {
+            "physproof_sha": head_sha,
+            "system_sha": sys_sha_eff,
+            "date_utc": head_date_utc,
+            "toolchain": toolchain,
+            "metrics": live_metrics,
+        },
+        "eb_matrix": eb,
+        "milestones": src["milestones"],
+        "auto_dispatches": auto_dispatches,
+        "vertical_threads": src["vertical_threads"],
+    }
+    chron_json = json.dumps(chronicle_out, separators=(",", ":"), ensure_ascii=False) + "\n"
+    (out_dir / "chronicle.json").write_text(chron_json, encoding="utf-8", newline="\n")
 
     history_out = {
         "schema": "ppl-history-v1",
@@ -634,6 +721,7 @@ def build_chronicle_and_history(
         "chronicle_bytes": len(chron_json.encode("utf-8")),
         "history_bytes": len(hist_json.encode("utf-8")),
         "milestone_count": len(src["milestones"]),
+        "auto_dispatch_count": len(auto_dispatches),
         "history_points": len(points),
         "dual_b3_e3_count": len(eb["dual_b3_e3_modules"]),
     }

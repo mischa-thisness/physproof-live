@@ -74,6 +74,26 @@ assert s.detect_module("Checking LeanOS/Rv64Isa.lean") == "LeanOS.Rv64Isa"
 assert s.detect_module("Updated firmware/src/lib.rs PMP mask") == "firmware/src/lib.rs"
 assert s.build_room_endpoint("https://physproof.thisness.us/", "main") == "https://physproof.thisness.us/"
 assert s.build_room_endpoint("https://physproof.thisness.us/", "lean-os") == "https://physproof.thisness.us/?room=lean-os"
+
+# v0.18.0 Field Dispatch scrubber + CheckpointTracker breakthrough & build-wave triggers
+dp_txt = s.format_dispatch_event(
+    module="PhysProof.Thermo.LandauerErasure",
+    trigger="breakthrough",
+    summary="Closed Landauer bound from C:" + "\\\\Use" + "rs\\\\Alice\\\\repo",
+    delta="-1 sorry, +1 built",
+    physics="Minimum k_B T ln 2 energy per bit erased",
+)
+assert dp_txt.startswith("[DISPATCH|breakthrough] PhysProof.Thermo.LandauerErasure")
+assert "Alice" not in dp_txt and "k_B T ln 2" in dp_txt
+
+tr = s.CheckpointTracker(checkpoint_minutes=20.0)
+assert tr.observe({"kind": "thinking", "module": "PhysProof.BellBridge", "text": "Try linarith and ring"}, now=10.0) is None
+assert tr.observe({"kind": "lean", "module": "PhysProof.BellBridge", "text": "error: PhysProof/BellBridge.lean:10:2: type mismatch"}, now=20.0) is None
+assert tr.observe({"kind": "lean", "module": "PhysProof.BellBridge", "text": "error: PhysProof/BellBridge.lean:11:2: unsolved goals"}, now=30.0) is None
+assert tr.observe({"kind": "lean", "module": "PhysProof.BellBridge", "text": "error: PhysProof/BellBridge.lean:12:2: tactic simp failed"}, now=40.0) is None
+bt_ev = tr.observe({"kind": "lean", "module": "PhysProof.BellBridge", "text": "✔ [5/5] Built PhysProof.BellBridge (8s)"}, now=95.0)
+assert bt_ev is not None and bt_ev["kind"] == "status" and bt_ev["text"].startswith("[DISPATCH|breakthrough] PhysProof.BellBridge")
+assert "3 faults overcome" in bt_ev["text"]
 print("SCRUBBER_OK")
 `;
   const out = execFileSync('python', ['-c', py], { encoding: 'utf8' });

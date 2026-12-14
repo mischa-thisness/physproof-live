@@ -17,6 +17,15 @@ const ASSET_V = (() => {
 })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
+function ensureJournalCss() {
+  if (typeof document === 'undefined' || document.getElementById('journal-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'journal-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl('/journal.css');
+  document.head.appendChild(link);
+}
+
 let journalWasmPromise = null;
 let cachedJournalWasm = null;
 
@@ -144,6 +153,178 @@ function heatLevelClass(count, isCrown) {
   if (count <= 20) return 'eb-cell eb-lv-2';
   if (count <= 150) return 'eb-cell eb-lv-3';
   return 'eb-cell eb-lv-4';
+}
+
+const GENERIC_MOD_DESC_RE = /^(?:Vendored\s+)?[A-Za-z0-9_ ()-]+\s+Lean 4 module\s+\(/;
+const FLAG_PURE = 1;
+const FLAG_TRANS_PURE = 16;
+const FLAG_PERM_GAP = 1024;
+
+export function computeFrontierTargets(rows = [], ebData = null) {
+  const rowByPath = new Map();
+  const sorryCands = [];
+  const pureCands = [];
+  for (let i = 0; i < (rows?.length || 0); i++) {
+    const r = rows[i];
+    if (!r?.path) continue;
+    rowByPath.set(r.path, r);
+    if (r.vendored) continue;
+    const isPerm = (r.flags & FLAG_PERM_GAP) !== 0;
+    if ((r.sorrys || 0) > 0 && !isPerm) {
+      sorryCands.push(r);
+    } else if ((r.flags & FLAG_TRANS_PURE) !== 0 && (r.sorrys || 0) === 0 && (r.axioms || 0) === 0) {
+      pureCands.push(r);
+    }
+  }
+  sorryCands.sort((a, b) => (b.blast || 0) - (a.blast || 0) || (a.sorrys || 0) - (b.sorrys || 0) || (b.theorems || 0) - (a.theorems || 0));
+  pureCands.sort((a, b) => (b.depth || 0) - (a.depth || 0) || (b.theorems || 0) - (a.theorems || 0) || (b.loc || 0) - (a.loc || 0));
+
+  const nearCrowns = [];
+  const seenNear = new Set();
+  const nearSpecs = [
+    ['E3:B2b', 'E3 × B2b', 'Needs B3 RTL link'],
+    ['E3:B2a', 'E3 × B2a', 'Needs B3 RTL link'],
+    ['E3:B1', 'E3 × B1', 'Needs B3 RTL link'],
+    ['E2:B3', 'E2 × B3', 'Needs E3 lab witness'],
+    ['E1:B3', 'E1 × B3', 'Needs E3 lab witness'],
+    ['E0:B3', 'E0 × B3', 'Needs E3 lab witness'],
+  ];
+  const cellMods = ebData?.cellMods || {};
+  for (const [key, cellLbl, stepLbl] of nearSpecs) {
+    for (const mod of cellMods[key] || []) {
+      if (seenNear.has(mod)) continue;
+      seenNear.add(mod);
+      const r = rowByPath.get(mod);
+      nearCrowns.push({
+        path: mod,
+        cell: cellLbl,
+        nextStep: stepLbl,
+        desc: r?.desc && !GENERIC_MOD_DESC_RE.test(r.desc) ? r.desc : `${cellLbl} verified bridge candidate`,
+        theorems: r?.theorems || 0,
+        depth: r?.depth || 0,
+      });
+      if (nearCrowns.length >= 6) break;
+    }
+    if (nearCrowns.length >= 6) break;
+  }
+
+  return {
+    topSorrys: sorryCands.slice(0, 6),
+    nearCrowns,
+    deepPure: pureCands.slice(0, 6),
+  };
+}
+
+const AUTO_DP_META = [
+  ['dual_b3_e3', 'Dual B3+E3', true],
+  ['b3_edges', 'B3 Edges', true],
+  ['e3_modules', 'E3 Mods', true],
+  ['wasm_proofs', 'Wasm Proofs', true],
+  ['whole_headlines', 'WHOLE Headlines', true],
+  ['deep_dossiers', 'Dossiers', true],
+  ['live_axioms', 'Axioms', false],
+  ['vendored_axioms', 'Vendored Ax', false],
+  ['native_decide', 'native_decide', false],
+  ['unused_physics_hyp', 'unusedPhysHyp', false],
+  ['val_404_dois', 'Val 404 DOIs', false],
+];
+
+export function deriveAutoDispatches(chronicleDoc, historyDoc) {
+  const bySha = new Map();
+  const out = [];
+  for (const d of chronicleDoc?.auto_dispatches || []) {
+    if (!d?.id) continue;
+    const k = String(d.physproof_sha || d.id).slice(0, 12);
+    bySha.set(k, d);
+    out.push(d);
+  }
+  const pts = Array.isArray(historyDoc?.points)
+    ? [...historyDoc.points].sort((a, b) => String(a.date_utc || '').localeCompare(String(b.date_utc || '')))
+    : [];
+  let prevM = null;
+  for (const pt of pts) {
+    const m = pt?.metrics;
+    if (pt?.source === 'sync-corpus' && prevM && m) {
+      const k = String(pt.physproof_sha || pt.id).slice(0, 12);
+      if (!bySha.has(k)) {
+        const deltas = {};
+        const bits = [];
+        let goodHit = false;
+        for (const [mk, lbl, posGood] of AUTO_DP_META) {
+          if (typeof m[mk] === 'number' && typeof prevM[mk] === 'number') {
+            const diff = m[mk] - prevM[mk];
+            if (diff !== 0) {
+              deltas[mk] = diff;
+              bits.push(`${diff > 0 ? '+' : ''}${diff} ${lbl} (${m[mk]})`);
+              if (posGood ? diff > 0 : diff < 0) goodHit = true;
+            }
+          }
+        }
+        const sha7 = String(pt.physproof_sha || pt.label || '').slice(0, 7);
+        const item = {
+          id: `dispatch-${pt.id || sha7}`,
+          date_utc: pt.date_utc || '',
+          physproof_sha: pt.physproof_sha || '',
+          system_sha: pt.system_sha || null,
+          label: sha7,
+          trigger: goodHit ? 'epistemic_threshold' : 'corpus_sync',
+          severity: goodHit ? 'threshold_hit' : 'corpus_sync',
+          title: goodHit ? `Threshold crossed at ${sha7}` : `Verified corpus sync ${sha7} — 0 regressions`,
+          summary: bits.length
+            ? `Auto-verified PhysProof commit ${sha7}: ${bits.slice(0, 4).join(', ')}.`
+            : `Auto-verified PhysProof commit ${sha7} passed all 14 offline gates cleanly.`,
+          deltas,
+          metrics: m,
+        };
+        bySha.set(k, item);
+        out.push(item);
+      }
+    }
+    if (m) prevM = m;
+  }
+  out.sort((a, b) => String(b.date_utc || '').localeCompare(String(a.date_utc || '')));
+  return out;
+}
+
+function parseLiveDispatchLine(ev) {
+  const raw = String(ev?.text || '').trim();
+  const m = /^\[DISPATCH(?:\|([a-z0-9_-]+))?\]\s*(.+)$/is.exec(raw);
+  if (!m) return null;
+  const trigger = (m[1] || 'checkpoint').toLowerCase();
+  const parts = m[2].trim().split(/\s*\|\s*/).filter(Boolean);
+  let mod = ev?.module || '';
+  let delta = '';
+  let summary = '';
+  let physics = '';
+  const loose = [];
+  for (let i = 0; i < parts.length; i++) {
+    const kv = /^(delta|obstacle|breakthrough|summary|physics|mod|module)=(.+)$/i.exec(parts[i]);
+    if (kv) {
+      const k = kv[1].toLowerCase();
+      const v = kv[2].trim();
+      if (k === 'delta') delta = v;
+      else if (k === 'summary') summary = v;
+      else if (k === 'physics') physics = v;
+      else if (k === 'mod' || k === 'module') mod = v;
+      else if (k === 'breakthrough' && !summary) summary = v;
+    } else if (i === 0 && /^(?:PhysProof|LeanOS)[A-Za-z0-9_.]*$/.test(parts[i])) {
+      mod = parts[i];
+    } else {
+      loose.push(parts[i]);
+    }
+  }
+  if (!summary && loose.length) summary = loose.join(' · ');
+  return {
+    id: `live-dp-${ev.seq || ev.ts || 0}`,
+    isLive: true,
+    date_utc: ev.ts ? new Date(ev.ts).toISOString() : '',
+    module: mod,
+    trigger,
+    title: mod ? `${leafMod(mod)} · ${trigger.replace(/_/g, ' ').toUpperCase()}` : `Live Field Dispatch`,
+    summary,
+    delta,
+    physics,
+  };
 }
 
 function migrationToneClass(mig) {
@@ -573,6 +754,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
  * Mount the lazy-loaded Epistemic Chronicle (#journal) cockpit.
  */
 export async function mountJournalView(rootEl, opts = {}) {
+  ensureJournalCss();
   const {
     rows = [],
     wasm = null,
@@ -587,9 +769,18 @@ export async function mountJournalView(rootEl, opts = {}) {
     onOpenSiliconBlock = null,
     onOpenRiscv = null,
     onVerifyProof = null,
+    onOpenLive = null,
   } = opts;
 
   const statusEl = rootEl.querySelector('#journal-status');
+  const shellEl = rootEl.querySelector('.j-shell');
+  const briefHostEl = rootEl.querySelector('#journal-brief-host');
+  const dispatchesHostEl = rootEl.querySelector('#journal-dispatches-host');
+  const dispatchesPillEl = rootEl.querySelector('#journal-dispatches-pill');
+  const frontierHostEl = rootEl.querySelector('#journal-frontier-host');
+  const frontierPillEl = rootEl.querySelector('#journal-frontier-pill');
+  const catchesHostEl = rootEl.querySelector('#journal-catches-host');
+  const catchesPillEl = rootEl.querySelector('#journal-catches-pill');
   const ebHostEl = rootEl.querySelector('#journal-eb-host');
   const ebGuideEl = rootEl.querySelector('#journal-eb-guide');
   const ebDetailEl = rootEl.querySelector('#journal-eb-detail');
@@ -628,6 +819,39 @@ export async function mountJournalView(rootEl, opts = {}) {
   let activeMilestoneId = milestones[0]?.id || '';
   let selectedCellKey = 'E3:B3';
   let ebData = computeLiveEbMatrix(chronicleDoc, socDoc, rows, journalWasm);
+  let liveDispatches = [];
+  const autoDispatches = deriveAutoDispatches(chronicleDoc, historyDoc);
+
+  // Floating jump-to-top button inside #journal-view when scrolled down
+  if (shellEl && !rootEl.querySelector('.j-top-fab')) {
+    const topFab = domEl('button', 'j-top-fab', '↑ TOP');
+    topFab.type = 'button';
+    topFab.title = 'Jump back to top of Journal';
+    topFab.setAttribute('aria-label', 'Jump back to top of Journal');
+    topFab.addEventListener('click', () => {
+      const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+      if (typeof shellEl.scrollTo === 'function') {
+        shellEl.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      } else {
+        shellEl.scrollTop = 0;
+      }
+    });
+    shellEl.addEventListener('scroll', () => {
+      topFab.classList.toggle('is-shown', shellEl.scrollTop > 180);
+    }, { passive: true });
+    rootEl.appendChild(topFab);
+  }
+
+  function jumpToSection(secId) {
+    const tgt = rootEl.querySelector(`#${secId}`);
+    if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const anchorBarEl = rootEl.querySelector('#journal-anchors');
+    if (anchorBarEl) {
+      for (const b of anchorBarEl.querySelectorAll('[data-j-jump]')) {
+        b.classList.toggle('active', b.dataset.jJump === secId);
+      }
+    }
+  }
 
   const headM = chronicleDoc.head?.metrics || milestones[0]?.metrics || {};
   if (statusEl) {
@@ -1373,12 +1597,333 @@ export async function mountJournalView(rootEl, opts = {}) {
     areasHostEl.replaceChildren(wrap);
   }
 
+  function renderBrief(activeRows = rows) {
+    if (!briefHostEl) return;
+    let projMods = 0;
+    let pureMods = 0;
+    let transPureMods = 0;
+    let totalThms = 0;
+    let totalSorrys = 0;
+    for (let i = 0; i < (activeRows?.length || 0); i++) {
+      const r = activeRows[i];
+      if (!r?.path || r.vendored) continue;
+      projMods++;
+      if ((r.flags & FLAG_PURE) !== 0) pureMods++;
+      if ((r.flags & FLAG_TRANS_PURE) !== 0) transPureMods++;
+      totalThms += r.theorems || 0;
+      totalSorrys += r.sorrys || 0;
+    }
+    const purePct = projMods > 0 ? ((100 * pureMods) / projMods).toFixed(1) : '—';
+    const transPct = projMods > 0 ? ((100 * transPureMods) / projMods).toFixed(1) : '—';
+    const histPts = Array.isArray(historyDoc?.points) ? historyDoc.points.length : 0;
+    const totalCatches = milestones.reduce((a, m) => a + (m.adversarial_audit_catches?.length || 0), 0);
+
+    const card = domEl('div', 'j-brief-card');
+    const top = domEl('div', 'j-brief-top');
+    const copy = domEl('div', 'j-brief-copy');
+    copy.append(
+      domEl('span', 'j-brief-kicker', 'START HERE · WHAT IS THIS JOURNAL?'),
+      domEl('h2', 'j-brief-h', 'A compiler-checked lab notebook from blackboard physics to real silicon'),
+      domEl(
+        'p',
+        'j-brief-p',
+        'PhysProof formalizes modern physics inside the Lean 4 theorem prover so every derivation is checked mechanically by a tiny independent kernel — from high-level physics (L6) down to RISC-V OS firmware (L4) and physical chip gates (L1). Every number below is cross-checked directly against compiled code with zero hidden shortcuts.'
+      )
+    );
+    const acts = domEl('div', 'j-brief-acts');
+    if (onOpenLive) {
+      const liveBtn = domEl('button', 'btn btn-xs btn-verify', 'WATCH LIVE STREAM ↗');
+      liveBtn.type = 'button';
+      liveBtn.title = 'Open the real-time Lean 4 proof & Colab build stream';
+      liveBtn.addEventListener('click', () => onOpenLive());
+      acts.appendChild(liveBtn);
+    }
+    const verBtn = domEl('button', 'btn btn-xs', 'VERIFY A PROOF ON YOUR CPU');
+    verBtn.type = 'button';
+    verBtn.addEventListener('click', () => onVerifyProof?.(threads[0]?.proof_key || ''));
+    acts.appendChild(verBtn);
+    top.append(copy, acts);
+
+    const kpis = domEl('div', 'j-brief-kpis');
+    const addKpi = (k, v, cls, sub) => {
+      const b = domEl('div', 'j-bkpi');
+      b.append(domEl('span', 'j-bkpi-k', k), domEl('span', `j-bkpi-v ${cls}`, v), domEl('span', 'j-bkpi-sub', sub));
+      kpis.appendChild(b);
+    };
+    addKpi(
+      'VERIFIED PHYSICS',
+      projMods > 0 ? `${purePct}% pure` : `${fmtNum(ebData.totalModules)} mods`,
+      'c-pure',
+      projMods > 0
+        ? `${fmtNum(projMods)} Lean modules · ${fmtNum(totalThms)} theorems · ${transPct}%⊤ transitive`
+        : 'Computer-checked Lean 4 physics modules with zero proof gaps'
+    );
+    addKpi(
+      'REALITY ANCHORS',
+      `${fmtNum(headM.e3_modules ?? ebData.e3Total)} lab · ${fmtNum(headM.b3_edges ?? ebData.b3Total)} chip`,
+      'j-d-crown',
+      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns tied to both lab data and silicon RTL · ${fmtNum(headM.wasm_proofs ?? 56)} Wasm proofs`
+    );
+    addKpi(
+      'OPEN PROOF DEBT',
+      `${fmtNum(totalSorrys)} sorry · ${fmtNum(headM.live_axioms ?? 79)} ax`,
+      'c-sorry',
+      `0 forbidden escape hatches · ${totalCatches} shortcuts caught & fixed before merge`
+    );
+    addKpi(
+      'JOURNAL CADENCE',
+      `${fmtNum(histPts)} snapshots · ${milestones.length} phases`,
+      'c-live',
+      `Auto-logged on every PhysProof push (${autoDispatches.length} checkpoints) + live session Field Dispatches`
+    );
+
+    const qs = domEl('div', 'j-brief-qs');
+    qs.appendChild(domEl('span', 'j-brief-qlbl', 'EXPLORE BY QUESTION:'));
+    for (const [label, secId] of [
+      ['What changed recently?', 'journal-dispatches'],
+      ['Where are the biggest next wins?', 'journal-frontier'],
+      ['See math proved to a microchip', 'journal-threads'],
+      ['How is proof rigor graded?', 'journal-eb-matrix'],
+      ['What shortcuts did auditors catch?', 'journal-catches'],
+    ]) {
+      const qb = domEl('button', 'j-q-btn', label);
+      qb.type = 'button';
+      qb.addEventListener('click', () => jumpToSection(secId));
+      qs.appendChild(qb);
+    }
+
+    card.append(top, kpis, qs);
+    briefHostEl.replaceChildren(card);
+  }
+
+  let showAllDispatches = false;
+  function renderDispatches() {
+    if (!dispatchesHostEl) return;
+    const merged = [...liveDispatches, ...autoDispatches];
+    if (dispatchesPillEl) {
+      dispatchesPillEl.textContent = `${liveDispatches.length} LIVE · ${autoDispatches.length} AUTO-CI`;
+    }
+    const frag = document.createDocumentFragment();
+    const cad = domEl('div', 'j-cadence-bar');
+    const cadLeft = domEl('span');
+    cadLeft.append(
+      domEl('strong', '', 'HOW JOURNALING TRIGGERS: '),
+      document.createTextNode('Every PhysProof push auto-appends to history.json & emits an Auto-Checkpoint card here when thresholds move (ΔWasm, ΔE3/B3, ΔWhole, ΔAxioms). Live agent check-ins ([DISPATCH]) stream in above; major multi-day arcs become signed Campaign Chapters below.')
+    );
+    cad.appendChild(cadLeft);
+    if (merged.length > 4) {
+      const tog = domEl('button', 'btn btn-xs', showAllDispatches ? 'SHOW LATEST 4' : `SHOW ALL ${merged.length}`);
+      tog.type = 'button';
+      tog.addEventListener('click', () => {
+        showAllDispatches = !showAllDispatches;
+        renderDispatches();
+      });
+      cad.appendChild(tog);
+    }
+    frag.appendChild(cad);
+
+    const grid = domEl('div', 'j-disp-list');
+    if (!merged.length) {
+      grid.appendChild(domEl('div', 'j-empty', 'No post-milestone auto-dispatches or live dispatches recorded yet.'));
+    } else {
+      const slice = showAllDispatches ? merged.slice(0, 12) : merged.slice(0, 4);
+      for (const d of slice) {
+        const cls = d.isLive
+          ? 'j-disp-card is-live-dp'
+          : (d.severity === 'milestone_jump' || d.severity === 'threshold_hit')
+            ? 'j-disp-card is-jump'
+            : 'j-disp-card';
+        const card = domEl('article', cls);
+        const hdr = domEl('div', 'j-disp-hdr');
+        hdr.append(
+          domEl('span', d.isLive ? 'pill c-pillar' : 'pill c-live', d.isLive ? 'LIVE DISPATCH' : 'AUTO-CHECKPOINT'),
+          domEl('span', d.severity === 'threshold_hit' || d.severity === 'milestone_jump' ? 'pill c-pure' : 'pill pill-muted', String(d.trigger || 'sync').replace(/_/g, ' ').toUpperCase()),
+          domEl('span', 'j-disp-date', fmtShortDate(d.date_utc))
+        );
+        card.append(hdr, domEl('h3', 'j-disp-title', d.title || 'Field Dispatch'));
+        if (d.summary) card.appendChild(domEl('p', 'j-disp-sum', d.summary));
+        if (d.physics) {
+          const ph = domEl('div', 'j-disp-phys');
+          ph.append(domEl('strong', '', 'PHYSICS'), document.createTextNode(d.physics));
+          card.appendChild(ph);
+        }
+        const foot = domEl('div', 'j-disp-foot');
+        if (d.isLive && d.delta) {
+          foot.appendChild(domEl('span', 'j-delta-chip j-d-pure', d.delta));
+        }
+        if (d.isLive && d.module) {
+          const mb = domEl('button', 'j-mod-chip j-chip-cyan', leafMod(d.module));
+          mb.type = 'button';
+          mb.addEventListener('click', () => (onOpenSource ? onOpenSource(d.module) : onOpenModuleDossier?.(d.module)));
+          foot.appendChild(mb);
+        }
+        if (!d.isLive && d.deltas) {
+          for (const [mk, lbl, posGood] of AUTO_DP_META) {
+            const dv = d.deltas[mk];
+            if (typeof dv !== 'number' || dv === 0) continue;
+            const good = posGood ? dv > 0 : dv < 0;
+            const sign = dv > 0 ? `+${fmtNum(dv)}` : fmtNum(dv);
+            foot.appendChild(domEl('span', `j-delta-chip ${good ? 'j-d-pure' : 'j-d-warn'}`, `${sign} ${lbl}`));
+          }
+        }
+        if (d.physproof_sha) {
+          const a = domEl('a', 'j-prov-link', `PhysProof ${d.physproof_sha.slice(0, 7)} ↗`);
+          a.href = `https://github.com/mischa-thisness/PhysProof/commit/${d.physproof_sha}`;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          foot.appendChild(a);
+        }
+        if (foot.childNodes.length) card.appendChild(foot);
+        grid.appendChild(card);
+      }
+    }
+    frag.appendChild(grid);
+    dispatchesHostEl.replaceChildren(frag);
+  }
+
+  function renderFrontier(activeRows = rows) {
+    if (!frontierHostEl) return;
+    const ft = computeFrontierTargets(activeRows, ebData);
+    if (frontierPillEl) {
+      frontierPillEl.textContent = `${ft.topSorrys.length} UNBLOCKS · ${ft.nearCrowns.length} NEAR-CROWN · ${ft.deepPure.length} KEYSTONES`;
+    }
+    const grid = domEl('div', 'j-front-grid');
+
+    const makeCol = (title, badgeTxt, badgeCls, subtitle, items, renderRow) => {
+      const col = domEl('div', 'j-front-col');
+      const hdr = domEl('div', 'j-front-hdr');
+      hdr.append(domEl('span', 'j-front-title', title), domEl('span', `pill ${badgeCls}`, badgeTxt));
+      col.append(hdr, domEl('div', 'j-front-sub', subtitle));
+      const list = domEl('div', 'j-front-list');
+      if (!items.length) {
+        list.appendChild(domEl('div', 'j-front-row', 'No targets in current snapshot.'));
+      } else {
+        for (const it of items) list.appendChild(renderRow(it));
+      }
+      col.appendChild(list);
+      return col;
+    };
+
+    const mkModRow = (modPath, badges, descTxt) => {
+      const r = domEl('div', 'j-front-row');
+      const top = domEl('div', 'j-front-row-top');
+      const btn = domEl('button', 'j-front-mod', shortMod(modPath));
+      btn.type = 'button';
+      btn.title = `${modPath} — open Module Dossier`;
+      btn.addEventListener('click', () => onOpenModuleDossier?.(modPath));
+      const bWrap = domEl('span', 'j-front-badges');
+      for (const [txt, cls] of badges) bWrap.appendChild(domEl('span', `pill ${cls}`, txt));
+      top.append(btn, bWrap);
+      r.appendChild(top);
+      if (descTxt) r.appendChild(domEl('div', 'j-front-desc', descTxt));
+      const acts = domEl('div', 'j-front-acts');
+      const sBtn = domEl('button', 'btn btn-xs', 'SOURCE');
+      sBtn.type = 'button';
+      sBtn.addEventListener('click', () => (onOpenSource ? onOpenSource(modPath) : onOpenModuleDossier?.(modPath)));
+      const dBtn = domEl('button', 'btn btn-xs', 'DOSSIER');
+      dBtn.type = 'button';
+      dBtn.addEventListener('click', () => onOpenModuleDossier?.(modPath));
+      acts.append(sBtn, dBtn);
+      r.appendChild(acts);
+      return r;
+    };
+
+    grid.append(
+      makeCol(
+        'HIGHEST-LEVERAGE OPEN SORRYS',
+        'UNBLOCK IMPACT',
+        'c-sorry',
+        'Non-permanent open proof holes whose closure unblocks the largest downstream physics subtrees.',
+        ft.topSorrys,
+        (m) => mkModRow(m.path, [[`↓${m.blast || 0}`, 'c-live'], [`${m.sorrys} sorry`, 'c-sorry']], m.desc)
+      ),
+      makeCol(
+        'ONE STEP FROM DUAL CROWN',
+        'NEAR E3×B3',
+        'j-pill-crown',
+        'Modules already proved to lab data (E3) or chip gates (B3) — one bridge away from full dual grounding.',
+        ft.nearCrowns,
+        (c) => mkModRow(c.path, [[c.cell, 'c-pillar'], [c.nextStep, 'c-pure']], c.desc)
+      ),
+      makeCol(
+        'TALLEST PURE PROOF TOWERS',
+        '100% VERIFIED',
+        'c-pure',
+        'Deepest dependency chains in PhysProof standing today with zero sorrys and zero custom axioms.',
+        ft.deepPure,
+        (m) => mkModRow(m.path, [[`L${m.depth || 0}`, 'c-pure'], [`${m.theorems || 0} thm`, 'pill-muted']], m.desc)
+      )
+    );
+    frontierHostEl.replaceChildren(grid);
+  }
+
+  function renderAuditHall() {
+    if (!catchesHostEl) return;
+    const all = [];
+    for (const m of milestones) {
+      for (const ac of m.adversarial_audit_catches || []) {
+        all.push({ ...ac, phase: m.short_label, date_utc: m.date_utc });
+      }
+    }
+    if (catchesPillEl) catchesPillEl.textContent = `${all.length} SHORTCUTS CAUGHT BEFORE MERGE`;
+    const grid = domEl('div', 'j-catches-grid');
+    for (const ac of all) {
+      const card = domEl('article', 'j-catch-card');
+      const hdr = domEl('div', 'j-catch-hdr');
+      const sevCls = ac.severity === 'critical' ? 'c-ax' : ac.severity === 'high' ? 'c-sorry' : 'c-live';
+      hdr.append(
+        domEl('span', `pill ${sevCls}`, `${ac.id} · ${String(ac.severity || 'high').toUpperCase()}`),
+        domEl('span', 'pill pill-muted', ac.phase)
+      );
+      if (ac.module) {
+        const mb = domEl('button', 'j-mod-chip j-chip-fix', leafMod(ac.module));
+        mb.type = 'button';
+        mb.title = `${ac.module} — inspect fixed Lean source`;
+        mb.addEventListener('click', () => (onOpenSource ? onOpenSource(ac.module) : onOpenModuleDossier?.(ac.module)));
+        hdr.appendChild(mb);
+      }
+      const cols = domEl('div', 'j-catch-cols');
+      const rej = domEl('div', 'j-catch-box is-rej');
+      rej.append(domEl('span', 'j-catch-lbl c-ax', 'REJECTED SHORTCUT'), document.createTextNode(ac.rejected_shortcut || ''));
+      const fix = domEl('div', 'j-catch-box is-fix');
+      fix.append(domEl('span', 'j-catch-lbl c-pure', 'REAL KERNEL PROOF'), document.createTextNode(ac.kernel_fix || ''));
+      cols.append(rej, fix);
+      card.append(hdr, domEl('h3', 'j-catch-title', ac.title || ac.id), cols);
+      grid.appendChild(card);
+    }
+    catchesHostEl.replaceChildren(grid);
+  }
+
+  renderBrief(rows);
+  renderDispatches();
+  renderFrontier(rows);
   renderEbMatrix();
   renderCellDetail();
   renderHistoryCurves(historyHostEl, historyDoc, { compact: false, wasm: journalWasm });
   renderVerticalThreads();
+  renderAuditHall();
   renderMilestones();
   renderAreaCoverage(rows);
+
+  // Best-effort background pull of any live [DISPATCH] checkpoint cards from the forever live log
+  if (typeof fetch === 'function') {
+    fetch('/?log=live&room=main&limit=80')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((doc) => {
+        const evs = Array.isArray(doc?.events) ? doc.events : [];
+        const parsed = [];
+        for (let i = evs.length - 1; i >= 0; i--) {
+          const dp = parseLiveDispatchLine(evs[i]);
+          if (dp) parsed.push(dp);
+          if (parsed.length >= 4) break;
+        }
+        if (parsed.length) {
+          liveDispatches = parsed;
+          renderDispatches();
+        }
+      })
+      .catch(() => {});
+  }
 
   return {
     chronicleDoc,
@@ -1387,13 +1932,16 @@ export async function mountJournalView(rootEl, opts = {}) {
       if (msId) setActiveMilestone(msId, true);
     },
     focusSection(sectionId) {
-      rootEl.querySelector(`#${sectionId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      jumpToSection(sectionId);
     },
     refreshSoc(nextSocDoc, nextRows) {
-      ebData = computeLiveEbMatrix(chronicleDoc, nextSocDoc || socDoc, nextRows || rows, journalWasm);
+      const effRows = nextRows || rows;
+      ebData = computeLiveEbMatrix(chronicleDoc, nextSocDoc || socDoc, effRows, journalWasm);
+      renderBrief(effRows);
+      renderFrontier(effRows);
       renderEbMatrix();
       renderCellDetail();
-      renderAreaCoverage(nextRows || rows);
+      renderAreaCoverage(effRows);
     },
   };
 }

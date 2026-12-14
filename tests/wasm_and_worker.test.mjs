@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.17.20');
+  assert.equal(initJson.result.serverInfo.version, '0.18.1');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.17.20');
+    assert.equal(doc.version, '0.18.1');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4430,4 +4430,94 @@ test('Live feed v0.17.19: floating per-column jump-to-top pill with unseen badge
   assert.ok(liveSrc.includes('function createUpArrowSvg()') && liveSrc.includes("topFabEl.className = 'live-top-fab'"));
   assert.ok(liveSrc.includes('function syncTopFab()') && liveSrc.includes('jumpToEnd({ smooth: true })'));
   assert.ok(cssSrc.includes('.live-col{position:relative;') && cssSrc.includes('.live-top-fab{') && cssSrc.includes('.live-top-fab.is-shown{') && cssSrc.includes('.live-top-fab.is-unread{'));
+});
+
+test('v0.18.0 Live Intelligence (B1-B5 + Field Dispatches), Auto-Journal Dispatches & Legible #journal Modules', async () => {
+  const {
+    parseDispatchEvent,
+    extractTacticFingerprints,
+    computeProofYield,
+    detectBreakthroughArcs,
+    resolveModuleImpact,
+  } = await import('../public/live_ui.js');
+  const { computeFrontierTargets, deriveAutoDispatches } = await import('../public/journal.js');
+  const chronicleDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'chronicle.json'), 'utf8'));
+  const historyDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'history.json'), 'utf8'));
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const liveIntelCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const journalCss = fs.readFileSync(path.join(ROOT, 'public', 'journal.css'), 'utf8');
+
+  // 1. Structured [DISPATCH] parser + Physics Marginalia
+  const dp = parseDispatchEvent(
+    '[DISPATCH|breakthrough] PhysProof.Thermo.LandauerErasure | delta=-2 sorry, +1 built | obstacle=3 GOAL faults | breakthrough=Closed via linarith | physics=Links k_B T ln 2 dissipation directly to silicon gates'
+  );
+  assert.ok(dp && dp.trigger === 'breakthrough' && dp.leaf === 'LandauerErasure');
+  assert.equal(dp.delta, '-2 sorry, +1 built');
+  assert.ok(dp.physics.includes('k_B T ln 2'));
+  assert.equal(parseDispatchEvent('ordinary status text'), null);
+
+  // 2. B1 Breakthrough Struggle Arc detection (newest-first displayItems)
+  const items = [
+    { type: 'ev', sub: 4, inFold: false, ev: { seq: 110, ts: 600_000, module: 'PhysProof.BellBridge', text: '✔ [10/10] Built PhysProof.BellBridge (12s)' } },
+    { type: 'ev', sub: 1, inFold: false, ev: { seq: 105, ts: 300_000, module: 'PhysProof.BellBridge', text: 'Retrying with linarith and ring after wrong approach.' } },
+    { type: 'ev', sub: 5, inFold: false, ev: { seq: 102, ts: 120_000, module: 'PhysProof.BellBridge', text: 'error: PhysProof/BellBridge.lean:40:2: unsolved goals' } },
+    { type: 'ev', sub: 5, inFold: false, ev: { seq: 101, ts: 60_000, module: 'PhysProof.BellBridge', text: 'error: PhysProof/BellBridge.lean:38:2: type mismatch' } },
+  ];
+  const arcs = detectBreakthroughArcs(items);
+  assert.ok(arcs.has(110));
+  const arc = arcs.get(110);
+  assert.equal(arc.attempts, 3);
+  assert.ok(arc.faultCodes.includes('TYPE') && arc.faultCodes.includes('GOAL'));
+  assert.equal(arc.durationMs, 540_000);
+
+  // 3. B2+B5 Module impact (blast radius, PP tag, silicon bridge, physics marginalia)
+  const rowMap = new Map([['PhysProof.Thermo.LandauerErasure', { blast: 47, flags: 256, desc: 'Formalizes k_B T ln 2 Landauer erasure bound.' }]]);
+  const silMap = new Map([['PhysProof.Thermo.LandauerErasure', { block: 'landauer_counter', theorem: 'landauer_bound' }]]);
+  const tagMap = new Map([['PhysProof.Thermo.LandauerErasure', ['PP-0027']]]);
+  const imp = resolveModuleImpact('PhysProof.Thermo.LandauerErasure', rowMap, silMap, tagMap);
+  assert.equal(imp.blast, 47);
+  assert.equal(imp.isPillar, true);
+  assert.deepEqual(imp.ppTags, ['PP-0027']);
+  assert.equal(imp.bridge.targetRoom, 'soc');
+  assert.ok(imp.physicsNote.includes('Landauer'));
+
+  // 4. B3 Colab proof-yield & compute efficiency
+  const yld = computeProofYield({
+    host: { cu_per_hr: 0.26 },
+    summary: { elapsed_s: 360, cu_per_hr: 0.26 },
+    modules: [
+      { module: 'A', elapsed_ms: 10_000, status: 'ok' },
+      { module: 'B', elapsed_ms: 20_000, status: 'ok' },
+      { module: 'C', elapsed_ms: 30_000, status: 'ok' },
+    ],
+  });
+  assert.ok(yld && Math.round(yld.modsPerHr) === 30 && yld.medianSec === 20 && yld.usdPerMod > 0);
+
+  // 5. B4 Tactic fingerprint extractor
+  const fp = extractTacticFingerprints([
+    { kind: 'thinking', text: 'Use bv_decide then simp and ring; fallback to bv_decide.' },
+    { kind: 'lean', text: 'tactic linarith failed after simp' },
+  ]);
+  assert.ok(fp.total >= 5 && fp.buckets[0].count >= 2);
+
+  // 6. Auto-Journal dispatches + Legible #journal Frontier & CSS
+  assert.ok(Array.isArray(chronicleDoc.auto_dispatches) && chronicleDoc.auto_dispatches.length >= 4);
+  const autoDps = deriveAutoDispatches(chronicleDoc, historyDoc);
+  assert.ok(autoDps.length >= 4);
+  const front = computeFrontierTargets(
+    [
+      { path: 'PhysProof.A', sorrys: 1, axioms: 0, blast: 90, flags: 34, theorems: 10, depth: 8, desc: 'Key bridge theorem' },
+      { path: 'PhysProof.Perm', sorrys: 1, axioms: 0, blast: 500, flags: 1058, theorems: 5, depth: 5, desc: 'Permanent open problem' },
+      { path: 'PhysProof.PureDeep', sorrys: 0, axioms: 0, blast: 0, flags: 17, theorems: 42, depth: 62, loc: 900, desc: 'Deep pure tower' },
+    ],
+    { cellMods: { 'E3:B2b': ['PhysProof.NearCrown'] } }
+  );
+  assert.equal(front.topSorrys.length, 1);
+  assert.equal(front.topSorrys[0].path, 'PhysProof.A');
+  assert.equal(front.nearCrowns[0].path, 'PhysProof.NearCrown');
+  assert.equal(front.deepPure[0].path, 'PhysProof.PureDeep');
+
+  assert.ok(htmlSrc.includes('id="journal-brief"') && htmlSrc.includes('id="journal-dispatches"') && htmlSrc.includes('id="journal-frontier"') && htmlSrc.includes('id="journal-catches"'));
+  assert.ok(liveIntelCss.includes('.ev-dispatch{') && liveIntelCss.includes('.ev-breakthrough{') && liveIntelCss.includes('.is-causal-echo'));
+  assert.ok(journalCss.includes('.j-brief-card{') && journalCss.includes('.j-front-grid{') && journalCss.includes('.j-top-fab{'));
 });

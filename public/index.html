@@ -1061,24 +1061,56 @@ LIMIT 50</pre>
       </div>
     </section>
 
-    <!-- Lazy-Loaded Epistemic Chronicle, 4x5 E x B Verification Frontier Matrix, History Curves & L6->L0 Threads (#journal) -->
+    <!-- Lazy-Loaded Epistemic Chronicle, Newcomer Overview, Auto-Dispatches, Frontier, E x B Matrix, History Curves & L6->L0 Threads (#journal) -->
     <section id="journal-view" class="journal-view" hidden aria-label="Epistemic Chronicle, E by B Frontier Matrix and Vertical Proof Threads">
       <div class="journal-bar">
         <div id="journal-anchors" class="flag-group g-seg" role="navigation" aria-label="Journal sections">
-          <button class="fbtn active" type="button" data-j-jump="journal-eb-matrix">E × B MATRIX</button>
-          <button class="fbtn" type="button" data-j-jump="journal-history">HISTORY CURVES</button>
+          <button class="fbtn active" type="button" data-j-jump="journal-brief">OVERVIEW</button>
+          <button class="fbtn" type="button" data-j-jump="journal-dispatches">DISPATCHES</button>
+          <button class="fbtn" type="button" data-j-jump="journal-frontier">NEXT WINS</button>
           <button class="fbtn" type="button" data-j-jump="journal-threads">L6 → L0 THREADS</button>
+          <button class="fbtn" type="button" data-j-jump="journal-eb-matrix">E × B MATRIX</button>
+          <button class="fbtn" type="button" data-j-jump="journal-history">HISTORY CURVES</button>
           <button class="fbtn" type="button" data-j-jump="journal-milestones">MILESTONES</button>
-          <button class="fbtn" type="button" data-j-jump="journal-areas">AREA COVERAGE</button>
+          <button class="fbtn" type="button" data-j-jump="journal-catches">AUDIT CATCHES</button>
+          <button class="fbtn" type="button" data-j-jump="journal-areas">AREAS</button>
         </div>
         <span id="journal-status" class="pill pill-muted">LOADING CHRONICLE…</span>
         <button class="btn btn-xs" data-docs-panel="journal" type="button" aria-expanded="false" title="Open Epistemic Chronicle, RSI Charter, Metadata v2 &amp; PPLE v1 research/council docs">DOCS ▾</button>
       </div>
 
       <div class="j-shell">
+        <section id="journal-brief" class="j-sec j-sec-wide" aria-label="Start Here Campaign Overview">
+          <div id="journal-brief-host" class="j-brief-host"></div>
+        </section>
+
+        <section id="journal-dispatches" class="j-sec j-sec-wide" aria-label="Auto-Checkpoint and Live Field Dispatches">
+          <div class="tel-sec-hdr">
+            <span>RECENT FIELD DISPATCHES &amp; AUTO-CHECKPOINTS <small>(automated between-phase summaries · CI threshold hits + live session check-ins)</small></span>
+            <span id="journal-dispatches-pill" class="pill c-live">AUTO-JOURNAL</span>
+          </div>
+          <div id="journal-dispatches-host" class="j-dispatches-host"></div>
+        </section>
+
+        <section id="journal-frontier" class="j-sec j-sec-wide" aria-label="Next Breakthroughs and Highest-Leverage Frontier">
+          <div class="tel-sec-hdr">
+            <span>NEXT BREAKTHROUGHS · HIGHEST-LEVERAGE FRONTIER <small>(live from 1,719-module corpus · biggest unblocks, one-step-from-Crown candidates &amp; deepest pure towers)</small></span>
+            <span id="journal-frontier-pill" class="pill c-pure">LIVE FRONTIER</span>
+          </div>
+          <div id="journal-frontier-host" class="j-frontier-host"></div>
+        </section>
+
+        <section id="journal-threads" class="j-sec j-sec-wide" aria-label="Vertical Full-Stack Proof Thread Cards L6 Physics to L0 Silicon">
+          <div class="tel-sec-hdr">
+            <span>VERTICAL FULL-STACK PROOF THREADS (L6 PHYSICS → L0 SILICON) <small>(end-to-end proofs connecting physics theorems down to real microchip gates · 1-click CPU verify)</small></span>
+            <span class="pill c-pure">3 VERIFIED PILLARS · 0 ESCAPE HATCHES</span>
+          </div>
+          <div id="journal-threads-host" class="j-threads-host"></div>
+        </section>
+
         <section id="journal-eb-matrix" class="j-sec" aria-label="4 by 5 E by B Verification Frontier Matrix">
           <div class="tel-sec-hdr">
-            <span>4 × 5 E × B VERIFICATION FRONTIER MATRIX <small>(E0–E3 Empirical Lab Grounding × B0–B3 Silicon Bridge Grounding · live across all modules)</small></span>
+            <span>4 × 5 E × B VERIFICATION FRONTIER MATRIX <small>(how close each theorem is to real lab data [E0→E3] and real microchip silicon [B0→B3])</small></span>
             <span class="tel-hdr-actions">
               <span class="j-ms-prefix">MIGRATION SNAPSHOT:</span>
               <div id="journal-eb-milestones" class="flag-group g-seg" role="group" aria-label="Select milestone migration vectors"></div>
@@ -1093,31 +1125,31 @@ LIMIT 50</pre>
 
         <section id="journal-history" class="j-sec" aria-label="Auto-Appended Longitudinal Epistemic Health Curves">
           <div class="tel-sec-hdr">
-            <span>LONGITUDINAL EPISTEMIC HEALTH CURVES <small>(auto-appended /history.json · dot size encodes change magnitude · click legend to isolate)</small></span>
+            <span>LONGITUDINAL EPISTEMIC HEALTH CURVES <small>(auto-logged on every PhysProof commit · proof rigor climbing while debt &amp; shortcuts fall)</small></span>
             <a class="btn btn-xs" href="/history.json" target="_blank" rel="noopener">HISTORY.JSON ↗</a>
           </div>
           <div id="journal-history-host" class="j-history-host"></div>
         </section>
 
-        <section id="journal-threads" class="j-sec" aria-label="Vertical Full-Stack Proof Thread Cards L6 Physics to L0 Silicon">
+        <section id="journal-catches" class="j-sec j-sec-wide" aria-label="Adversarial Audit Hall of Fame">
           <div class="tel-sec-hdr">
-            <span>VERTICAL FULL-STACK PROOF THREADS (L6 PHYSICS → L0 SILICON) <small>(clickable Module Dossier, #soc RTL block &amp; 1-click nanoda_lib 0.4.33 Wasm verify)</small></span>
-            <span class="pill c-pure">3 VERIFIED PILLARS · 0 ESCAPE HATCHES</span>
+            <span>ADVERSARIAL AUDIT HALL OF FAME <small>(shortcuts &amp; subtle loopholes caught and rejected before merge — proof the verifier never fakes green)</small></span>
+            <span id="journal-catches-pill" class="pill c-sorry">EPISTEMIC IMMUNITY</span>
           </div>
-          <div id="journal-threads-host" class="j-threads-host"></div>
+          <div id="journal-catches-host" class="j-catches-host"></div>
         </section>
 
-        <section id="journal-milestones" class="j-sec" aria-label="Compiler-Verified Epistemic Milestones">
+        <section id="journal-milestones" class="j-sec j-sec-wide" aria-label="Compiler-Verified Epistemic Milestones">
           <div class="tel-sec-hdr">
-            <span>COMPILER-VERIFIED EPISTEMIC CHRONICLE <small>(reverse-chronological 3-repo signed commits · Gate 13–14 verified · pre-merge adversarial audit catches)</small></span>
+            <span>COMPILER-VERIFIED CAMPAIGN CHAPTERS <small>(major curated phases · 3-repo signed commits · Gate 13–14 verified against live corpus)</small></span>
             <a class="btn btn-xs" href="/chronicle.json" target="_blank" rel="noopener">CHRONICLE.JSON ↗</a>
           </div>
           <div id="journal-milestones-host" class="j-milestones-host"></div>
         </section>
 
-        <section id="journal-areas" class="j-sec" aria-label="Area Epistemic Coverage Breakdown">
+        <section id="journal-areas" class="j-sec j-sec-wide" aria-label="Area Epistemic Coverage Breakdown">
           <div class="tel-sec-hdr">
-            <span>AREA EPISTEMIC COVERAGE BREAKDOWN <small>(live purity, theorem density, proof depth &amp; debt across every research area)</small></span>
+            <span>AREA EPISTEMIC COVERAGE BREAKDOWN <small>(click any physics domain to filter the live module index)</small></span>
             <span id="journal-areas-pill" class="pill pill-muted">LIVE CORPUS</span>
           </div>
           <div id="journal-areas-host" class="j-areas-host"></div>

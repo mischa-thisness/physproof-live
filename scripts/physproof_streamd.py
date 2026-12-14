@@ -46,6 +46,262 @@ LEAN_PATH_RE = re.compile(r"PhysProof[/\\]([A-Za-z0-9_/\\]+)\.lean")
 LEAN_OS_MODULE_RE = re.compile(r"\b((?:PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Za-z0-9_]+)+)\b")
 LEAN_OS_PATH_RE = re.compile(r"(PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|LeanOS)[/\\]([A-Za-z0-9_/\\]+)\.lean")
 LEAN_OS_RUST_RE = re.compile(r"\b(firmware[/\\]src[/\\][A-Za-z0-9_./-]+\.rs)\b")
+BUILT_MOD_RE = re.compile(r"(?:^[✔✓⚠]\s*)?(?:\[\d+/\d+\]\s*)?Built\s+([A-Za-z0-9_.]+)(?:\s*\(([^)]+)\))?")
+TACTIC_TOKENS_RE = re.compile(
+    r"\b(bv_decide|simp_all|simp|nlinarith|linarith|positivity|omega|field_simp|norm_num|ring|aesop|grind|decide|exact|apply|rw|refine)\b"
+)
+FAULT_KIND_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("SORRY", re.compile(r"declaration uses ['`\"]sorry['`\"]", re.I)),
+    ("GOAL", re.compile(r"unsolved goals", re.I)),
+    ("TYPE", re.compile(r"type mismatch|failed to synthesize|has type", re.I)),
+    ("IDENT", re.compile(r"unknown identifier|unknown constant|unknown tactic", re.I)),
+    ("TACT", re.compile(r"tactic .* failed|simp made no progress|linarith failed|omega failed|ring failed", re.I)),
+    ("TIME", re.compile(r"deterministic timeout|maxheartbeats|maximum recursion depth", re.I)),
+)
+
+
+def _clean_dispatch_field(val: str, max_len: int = 240) -> str:
+    return re.sub(r"\s+", " ", (val or "").replace("|", "/")).strip()[:max_len]
+
+
+def format_dispatch_event(
+    *,
+    module: str = "",
+    trigger: str = "checkpoint",
+    summary: str = "",
+    delta: str = "",
+    physics: str = "",
+    obstacle: str = "",
+    breakthrough: str = "",
+    extra_terms: list[str] | None = None,
+) -> str:
+    """Format a zero-PII structured [DISPATCH|<trigger>] status event compatible with log.wasm & RAW logs."""
+    trig = re.sub(r"[^a-z0-9_-]", "", (trigger or "checkpoint").lower())[:24] or "checkpoint"
+    mod = _clean_dispatch_field(scrub_text(module or "PhysProof", extra_terms), 96)
+    parts = [f"[DISPATCH|{trig}] {mod}"]
+    for key, val, limit in (
+        ("delta", delta, 120),
+        ("obstacle", obstacle, 180),
+        ("breakthrough", breakthrough, 180),
+        ("summary", summary, 260),
+        ("physics", physics, 200),
+    ):
+        clean_v = _clean_dispatch_field(scrub_text(val, extra_terms), limit)
+        if clean_v:
+            parts.append(f"{key}={clean_v}")
+    return " | ".join(parts)
+
+
+def generate_dispatch_summary(
+    context: dict[str, Any],
+    *,
+    llm_cmd: str | None = None,
+    extra_terms: list[str] | None = None,
+) -> dict[str, str]:
+    """Synthesize a Field Dispatch via an optional local/subscription --llm-cmd or deterministic fallback."""
+    mod = str(context.get("module") or "PhysProof")
+    faults = int(context.get("fault_count") or 0)
+    fault_kinds = [str(x) for x in (context.get("fault_kinds") or [])][:4]
+    tactics = [str(x) for x in (context.get("tactics") or [])][:4]
+    built_count = int(context.get("built_count") or 0)
+    dur_s = int(context.get("elapsed_s") or 0)
+    dur_str = f"{dur_s // 60}m{dur_s % 60:02d}s" if dur_s >= 60 else f"{max(1, dur_s)}s"
+
+    delta_bits: list[str] = []
+    if built_count > 0:
+        delta_bits.append(f"+{built_count} built")
+    if faults > 0:
+        delta_bits.append(f"{faults} faults overcome")
+    if dur_s > 0:
+        delta_bits.append(dur_str)
+    default_delta = ", ".join(delta_bits) or "checkpoint verified"
+    default_obstacle = (
+        f"Hit {faults} Lean diagnostics ({', '.join(fault_kinds) or 'compiler checks'})"
+        if faults > 0
+        else ""
+    )
+    default_breakthrough = (
+        f"Converged via {', '.join(tactics)} in {dur_str}"
+        if tactics
+        else (f"Clean build converged in {dur_str}" if built_count > 0 else "")
+    )
+    default_summary = (
+        f"{mod.split('.')[-1]} reached checkpoint ({default_delta})"
+        + (f" using {', '.join(tactics)}" if tactics else "")
+        + "."
+    )
+
+    if llm_cmd and llm_cmd.strip():
+        prompt_payload = scrub_obj(
+            {
+                "task": "Return compact JSON with keys summary, obstacle, breakthrough, physics (each <= 160 chars, zero PII, grounded strictly in facts).",
+                "facts": {
+                    "module": mod,
+                    "trigger": context.get("trigger", "checkpoint"),
+                    "delta": default_delta,
+                    "fault_count": faults,
+                    "fault_kinds": fault_kinds,
+                    "tactics": tactics,
+                    "recent_thinking": [str(t)[:220] for t in (context.get("recent_thinking") or [])[-3:]],
+                },
+            },
+            extra_terms,
+        )
+        try:
+            proc = subprocess.run(
+                llm_cmd,
+                shell=True,
+                input=json.dumps(prompt_payload, ensure_ascii=False),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=15,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                raw_out = proc.stdout.strip()
+                m_json = re.search(r"\{[\s\S]*\}", raw_out)
+                if m_json:
+                    parsed = json.loads(m_json.group(0))
+                    if isinstance(parsed, dict):
+                        return {
+                            "delta": default_delta,
+                            "obstacle": _clean_dispatch_field(scrub_text(str(parsed.get("obstacle") or default_obstacle), extra_terms), 180),
+                            "breakthrough": _clean_dispatch_field(scrub_text(str(parsed.get("breakthrough") or default_breakthrough), extra_terms), 180),
+                            "summary": _clean_dispatch_field(scrub_text(str(parsed.get("summary") or default_summary), extra_terms), 260),
+                            "physics": _clean_dispatch_field(scrub_text(str(parsed.get("physics") or ""), extra_terms), 200),
+                        }
+        except Exception:
+            pass
+
+    return {
+        "delta": default_delta,
+        "obstacle": default_obstacle,
+        "breakthrough": default_breakthrough,
+        "summary": default_summary,
+        "physics": "",
+    }
+
+
+class CheckpointTracker:
+    """Event-driven epistemic checkpoint detector (breakthroughs, build waves, focus check-ins)."""
+
+    def __init__(
+        self,
+        *,
+        checkpoint_minutes: float = 20.0,
+        llm_cmd: str | None = None,
+        extra_terms: list[str] | None = None,
+    ) -> None:
+        self.checkpoint_s = max(60.0, float(checkpoint_minutes) * 60.0)
+        self.llm_cmd = llm_cmd
+        self.extra_terms = extra_terms or []
+        self.active_module = ""
+        self.focus_started = time.monotonic()
+        self.last_dispatch = 0.0
+        self.faults_by_mod: dict[str, int] = {}
+        self.fault_kinds_by_mod: dict[str, list[str]] = {}
+        self.tactics_by_mod: dict[str, dict[str, int]] = {}
+        self.thinking_by_mod: dict[str, list[str]] = {}
+        self.built_in_wave = 0
+        self.wave_started = time.monotonic()
+
+    def observe(self, ev: dict[str, Any], now: float | None = None) -> dict[str, Any] | None:
+        t = time.monotonic() if now is None else now
+        kind = str(ev.get("kind") or "")
+        text = str(ev.get("text") or "")
+        mod = str(ev.get("module") or detect_module(text) or self.active_module)
+
+        if mod:
+            if mod != self.active_module:
+                prev_mod = self.active_module
+                prev_dur = t - self.focus_started
+                prev_thinks = len(self.thinking_by_mod.get(prev_mod, []))
+                self.active_module = mod
+                self.focus_started = t
+                if prev_mod and prev_dur >= self.checkpoint_s and prev_thinks >= 4 and (t - self.last_dispatch) >= 60.0:
+                    return self._emit(prev_mod, "focus_checkpoint", int(prev_dur), t)
+
+        if mod:
+            for m_tac in TACTIC_TOKENS_RE.finditer(text):
+                tk = m_tac.group(1)
+                bag = self.tactics_by_mod.setdefault(mod, {})
+                bag[tk] = bag.get(tk, 0) + 1
+
+        if kind == "thinking" and mod:
+            hist = self.thinking_by_mod.setdefault(mod, [])
+            hist.append(text[:260])
+            if len(hist) > 6:
+                del hist[:-6]
+            return None
+
+        if kind == "lean":
+            is_err = text.lower().startswith("error:") or "declaration uses 'sorry'" in text.lower() or "declaration uses `sorry`" in text.lower()
+            if is_err and mod:
+                self.faults_by_mod[mod] = self.faults_by_mod.get(mod, 0) + 1
+                kinds = self.fault_kinds_by_mod.setdefault(mod, [])
+                for fk, rx in FAULT_KIND_RULES:
+                    if rx.search(text) and fk not in kinds:
+                        kinds.append(fk)
+                        break
+                return None
+
+            m_built = BUILT_MOD_RE.search(text)
+            if m_built:
+                bmod = m_built.group(1)
+                self.built_in_wave += 1
+                f_cnt = self.faults_by_mod.get(bmod, 0)
+                if f_cnt >= 3 and not text.lstrip().startswith("⚠"):
+                    return self._emit(bmod, "breakthrough", int(max(1.0, t - self.focus_started)), t, built_count=1)
+            if "Build completed successfully" in text and self.built_in_wave >= 1 and (t - self.last_dispatch) >= 30.0:
+                target_mod = mod or self.active_module or "PhysProof"
+                ev_out = self._emit(
+                    target_mod,
+                    "build_wave",
+                    int(max(1.0, t - self.wave_started)),
+                    t,
+                    built_count=self.built_in_wave,
+                )
+                self.built_in_wave = 0
+                self.wave_started = t
+                return ev_out
+        return None
+
+    def _emit(self, mod: str, trigger: str, elapsed_s: int, now: float, built_count: int = 0) -> dict[str, Any]:
+        self.last_dispatch = now
+        tactic_bag = self.tactics_by_mod.get(mod, {})
+        top_tactics = [k for k, _ in sorted(tactic_bag.items(), key=lambda kv: -kv[1])[:4]]
+        info = generate_dispatch_summary(
+            {
+                "module": mod,
+                "trigger": trigger,
+                "fault_count": self.faults_by_mod.pop(mod, 0),
+                "fault_kinds": self.fault_kinds_by_mod.pop(mod, []),
+                "tactics": top_tactics,
+                "built_count": built_count,
+                "elapsed_s": elapsed_s,
+                "recent_thinking": self.thinking_by_mod.get(mod, []),
+            },
+            llm_cmd=self.llm_cmd,
+            extra_terms=self.extra_terms,
+        )
+        msg = format_dispatch_event(
+            module=mod,
+            trigger=trigger,
+            summary=info["summary"],
+            delta=info["delta"],
+            physics=info["physics"],
+            obstacle=info["obstacle"],
+            breakthrough=info["breakthrough"],
+            extra_terms=self.extra_terms,
+        )
+        return {
+            "kind": "status",
+            "module": mod,
+            "model": "Dispatch",
+            "text": msg,
+            "ts": int(time.time() * 1000),
+        }
 
 
 def load_extra_redactions(redact_file: Path | None) -> list[str]:
@@ -369,7 +625,14 @@ def parse_transcript_line(raw_line: str, extra_terms: list[str]) -> list[dict[st
     return events
 
 
-def stream_command(cmd: str, endpoint: str, token: str, session_id: str, extra_terms: list[str]) -> int:
+def stream_command(
+    cmd: str,
+    endpoint: str,
+    token: str,
+    session_id: str,
+    extra_terms: list[str],
+    tracker: CheckpointTracker | None = None,
+) -> int:
     proc = subprocess.Popen(
         cmd,
         shell=True,
@@ -398,14 +661,17 @@ def stream_command(cmd: str, endpoint: str, token: str, session_id: str, extra_t
         sys.stdout.write(line)
         clean = scrub_text(line.rstrip("\r\n"), extra_terms)
         if clean:
-            buf.append(
-                {
-                    "kind": "lean",
-                    "module": detect_module(clean),
-                    "text": clean,
-                    "ts": int(time.time() * 1000),
-                }
-            )
+            ev = {
+                "kind": "lean",
+                "module": detect_module(clean),
+                "text": clean,
+                "ts": int(time.time() * 1000),
+            }
+            buf.append(ev)
+            if tracker is not None:
+                disp = tracker.observe(ev)
+                if disp:
+                    buf.append(disp)
         now = time.monotonic()
         if buf and (len(buf) >= 12 or now - last_flush >= 0.08):
             mod = next((e["module"] for e in reversed(buf) if e.get("module")), "")
@@ -420,7 +686,13 @@ def stream_command(cmd: str, endpoint: str, token: str, session_id: str, extra_t
 
 
 def tail_transcript(
-    path: Path, endpoint: str, token: str, session_id: str, extra_terms: list[str], from_end: bool
+    path: Path,
+    endpoint: str,
+    token: str,
+    session_id: str,
+    extra_terms: list[str],
+    from_end: bool,
+    tracker: CheckpointTracker | None = None,
 ) -> None:
     print(f"Tailing {path.name} -> {endpoint} (strict PLANNER_RESPONSE allowlist + zero-PII scrubber)")
     with path.open("r", encoding="utf-8", errors="replace") as f:
@@ -431,7 +703,13 @@ def tail_transcript(
         while True:
             line = f.readline()
             if line:
-                buf.extend(parse_transcript_line(line, extra_terms))
+                parsed_evs = parse_transcript_line(line, extra_terms)
+                for ev in parsed_evs:
+                    buf.append(ev)
+                    if tracker is not None:
+                        disp = tracker.observe(ev)
+                        if disp:
+                            buf.append(disp)
             now = time.monotonic()
             if buf and (len(buf) >= 8 or now - last_flush >= 0.15):
                 mod = next((e["module"] for e in reversed(buf) if e.get("module")), "")
@@ -464,6 +742,16 @@ def main() -> int:
     parser.add_argument("--from-start", action="store_true", help="Replay existing transcript entries from start")
     parser.add_argument("--cmd", help="Run a Lean/shell command and stream stdout/stderr live")
     parser.add_argument("--emit", help="Emit a single sanitized status/thinking event and exit")
+    parser.add_argument("--emit-dispatch", action="store_true", help="Emit a single structured [DISPATCH] Field Dispatch checkpoint card")
+    parser.add_argument("--trigger", default="checkpoint", help="Dispatch trigger label (checkpoint, build_wave, breakthrough, focus_checkpoint)")
+    parser.add_argument("--delta", default="", help="Verified mechanical delta string for --emit-dispatch")
+    parser.add_argument("--obstacle", default="", help="Mathematical obstacle description for --emit-dispatch")
+    parser.add_argument("--breakthrough", default="", help="Winning tactic / breakthrough description for --emit-dispatch")
+    parser.add_argument("--physics", default="", help="Plain-English physical meaning marginalia for --emit-dispatch")
+    parser.add_argument("--summary", default="", help="Concise 1-2 sentence dispatch summary for --emit-dispatch")
+    parser.add_argument("--auto-dispatch", action="store_true", help="Emit event-driven [DISPATCH] checkpoint cards during --cmd / --transcript")
+    parser.add_argument("--llm-cmd", default="", help="Optional local/subscription CLI command for --auto-dispatch JSON synthesis")
+    parser.add_argument("--checkpoint-minutes", type=float, default=20.0, help="Active focus threshold in minutes for --auto-dispatch")
     parser.add_argument("--kind", default="thinking", choices=["thinking", "tool", "lean", "status"])
     parser.add_argument("--module", default="")
     parser.add_argument("--model", default="Gemini")
@@ -476,12 +764,43 @@ def main() -> int:
     token = resolve_token(args.token)
     endpoint = build_room_endpoint(args.endpoint, args.room)
     session_id = args.session or ("lean-os-live" if args.room == "lean-os" else "physproof-main")
+    tracker = (
+        CheckpointTracker(checkpoint_minutes=args.checkpoint_minutes, llm_cmd=args.llm_cmd or None, extra_terms=extra)
+        if args.auto_dispatch
+        else None
+    )
 
     if args.build_json:
         raw = json.loads(args.build_json.read_text(encoding="utf-8"))
         clean_payload = scrub_obj(raw, extra)
         clean_payload.setdefault("session_id", session_id)
         res = post_batch(endpoint, token, clean_payload)
+        print(json.dumps(res))
+        return 0
+
+    if args.emit_dispatch:
+        mod = args.module or detect_module(args.summary or args.breakthrough or "")
+        msg = format_dispatch_event(
+            module=mod,
+            trigger=args.trigger,
+            summary=args.summary,
+            delta=args.delta,
+            physics=args.physics,
+            obstacle=args.obstacle,
+            breakthrough=args.breakthrough,
+            extra_terms=extra,
+        )
+        res = post_batch(
+            endpoint,
+            token,
+            {
+                "session_id": session_id,
+                "active": args.active,
+                "active_module": mod,
+                "model": args.model or "Dispatch",
+                "events": [{"kind": "status", "module": mod, "model": args.model or "Dispatch", "text": msg}],
+            },
+        )
         print(json.dumps(res))
         return 0
 
@@ -503,10 +822,10 @@ def main() -> int:
         return 0
 
     if args.cmd:
-        return stream_command(args.cmd, endpoint, token, session_id, extra)
+        return stream_command(args.cmd, endpoint, token, session_id, extra, tracker=tracker)
 
     if args.transcript:
-        tail_transcript(args.transcript, endpoint, token, session_id, extra, from_end=not args.from_start)
+        tail_transcript(args.transcript, endpoint, token, session_id, extra, from_end=not args.from_start, tracker=tracker)
         return 0
 
     parser.print_help()

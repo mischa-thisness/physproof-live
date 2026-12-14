@@ -45,6 +45,23 @@ const SUB_META = [
 const LIVE_KIND_NUM = { status: 0, thinking: 1, tool: 2, lean: 3 };
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
+const LIVE_ASSET_V = (() => {
+  try {
+    return new URL(import.meta.url).searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+})();
+const liveAssetUrl = (p) => (LIVE_ASSET_V ? `${p}?v=${encodeURIComponent(LIVE_ASSET_V)}` : p);
+
+function ensureLiveIntelCss() {
+  if (typeof document === 'undefined' || document.getElementById('live-intel-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'live-intel-css-link';
+  link.rel = 'stylesheet';
+  link.href = liveAssetUrl('/live_intel.css');
+  document.head.appendChild(link);
+}
 
 // Geometric 14x14 monochrome stroke glyphs for TOOL live-feed chips (strict-CSP DOM-built SVG)
 const TOOL_GLYPH_SHAPES = {
@@ -190,6 +207,13 @@ const TOOL_GLYPH_SHAPES = {
     ['path', { d: 'M4.3 8.6h5.5a2.35 2.35 0 0 0 .3-4.5A3.05 3.05 0 0 0 4.5 3.9a2.4 2.4 0 0 0-.2 4.7z' }],
     ['circle', { cx: '4.3', cy: '10.75', r: '0.95', fill: 'currentColor', stroke: 'none' }],
     ['circle', { cx: '2.45', cy: '12.45', r: '0.6', fill: 'currentColor', stroke: 'none' }],
+  ],
+  dispatch: [
+    ['circle', { cx: '7', cy: '7', r: '4.9' }],
+    ['path', { d: 'M9.4 4.6L7.9 7.9 4.6 9.4 6.1 6.1z' }],
+  ],
+  spark: [
+    ['path', { d: 'M7.5 1.8L3.4 7.7h3.2L6.1 12.2l4.5-6h-3.2z' }],
   ],
 };
 
@@ -731,6 +755,278 @@ export function parseStatusStrip(text) {
   return null;
 }
 
+const DISPATCH_TRIG_LABELS = {
+  checkpoint: 'CHECKPOINT',
+  build_wave: 'BUILD WAVE',
+  breakthrough: 'BREAKTHROUGH',
+  focus_checkpoint: 'FOCUS CHECK-IN',
+  corpus_sync: 'CORPUS SYNC',
+  milestone_threshold: 'MILESTONE',
+  epistemic_threshold: 'THRESHOLD',
+};
+
+export function parseDispatchEvent(text, fallbackMod = '') {
+  const raw = String(text || '').trim();
+  if (!raw || !/^\[DISPATCH(?:\|[a-z0-9_-]+)?\]/i.test(raw)) return null;
+  const m = /^\[DISPATCH(?:\|([a-z0-9_-]+))?\]\s*(.+)$/is.exec(raw);
+  if (!m) return null;
+  const trigger = (m[1] || 'checkpoint').toLowerCase();
+  const rest = m[2].trim();
+  const parts = rest.split(/\s*\|\s*/).filter(Boolean);
+  let module = fallbackMod || '';
+  let delta = '';
+  let obstacle = '';
+  let breakthrough = '';
+  let summary = '';
+  let physics = '';
+
+  const loose = [];
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    const kv = /^(delta|obstacle|breakthrough|summary|physics|mod|module)=(.+)$/i.exec(p);
+    if (kv) {
+      const k = kv[1].toLowerCase();
+      const v = kv[2].trim();
+      if (k === 'delta') delta = v;
+      else if (k === 'obstacle') obstacle = v;
+      else if (k === 'breakthrough') breakthrough = v;
+      else if (k === 'summary') summary = v;
+      else if (k === 'physics') physics = v;
+      else if (k === 'mod' || k === 'module') module = v;
+    } else if (i === 0 && /^(?:PhysProof|LeanOS|ClassicalInfo|QuantumInfo|EllipticPdes)[A-Za-z0-9_.]*$/.test(p)) {
+      module = p;
+    } else {
+      loose.push(p);
+    }
+  }
+  if (!summary && loose.length) summary = loose.join(' · ');
+  const leaf = module ? (module.split('.').pop() || module) : '';
+  return {
+    trigger,
+    triggerLabel: DISPATCH_TRIG_LABELS[trigger] || trigger.replace(/_/g, ' ').toUpperCase(),
+    module,
+    leaf,
+    delta,
+    obstacle,
+    breakthrough,
+    summary,
+    physics,
+    raw,
+  };
+}
+
+const TACTIC_FAMILY_SPECS = [
+  { id: 'bv', label: 'bv_decide', cls: 'lib-tac-bv', re: /\b(?:bv_decide|native_decide|decide)\b/g },
+  { id: 'simp', label: 'simp', cls: 'lib-tac-simp', re: /\b(?:simp_all|dsimp|simp)\b/g },
+  { id: 'alg', label: 'ring/alg', cls: 'lib-tac-alg', re: /\b(?:field_simp|norm_num|ring|abel|module)\b/g },
+  { id: 'lin', label: 'omega/lin', cls: 'lib-tac-lin', re: /\b(?:nlinarith|linarith|positivity|gcongr|omega)\b/g },
+  { id: 'auto', label: 'aesop/grind', cls: 'lib-tac-auto', re: /\b(?:aesop|grind|tauto)\b/g },
+  { id: 'term', label: 'rw/exact', cls: 'lib-tac-term', re: /\b(?:refine|induction|cases|exact|apply|rw)\b/g },
+];
+
+export function extractTacticFingerprints(events) {
+  const counts = new Map();
+  let total = 0;
+  for (const ev of events || []) {
+    if (!ev?.text) continue;
+    if (ev.kind !== 'thinking' && ev.kind !== 'lean') continue;
+    const txt = String(ev.text);
+    for (const sp of TACTIC_FAMILY_SPECS) {
+      sp.re.lastIndex = 0;
+      let m;
+      while ((m = sp.re.exec(txt)) !== null) {
+        counts.set(sp.id, (counts.get(sp.id) || 0) + 1);
+        total++;
+      }
+    }
+  }
+  const buckets = [];
+  if (total > 0) {
+    for (const sp of TACTIC_FAMILY_SPECS) {
+      const c = counts.get(sp.id) || 0;
+      if (c > 0) {
+        buckets.push({ id: sp.id, label: sp.label, cls: sp.cls, count: c, pct: Math.round((100 * c) / total) });
+      }
+    }
+    buckets.sort((a, b) => b.count - a.count);
+  }
+  return { total, buckets };
+}
+
+export function computeProofYield(build, recentEvs = []) {
+  const h = build?.host || {};
+  const sm = build?.summary || {};
+  const cuRate = Number(sm.cu_per_hr || h.cu_per_hr || 0);
+  const bMods = Array.isArray(build?.modules) ? build.modules.filter((m) => m && m.status !== 'failed') : [];
+
+  let count = bMods.length;
+  let spanSec = Number(sm.elapsed_s || 0);
+  const durs = [];
+  for (const m of bMods) {
+    if (Number(m.elapsed_ms) > 0) durs.push(Number(m.elapsed_ms) / 1000);
+  }
+  if (count > 1 && spanSec <= 0) {
+    const tsList = bMods.map((m) => Number(m.ts) || 0).filter((t) => t > 0).sort((a, b) => a - b);
+    if (tsList.length >= 2) spanSec = (tsList[tsList.length - 1] - tsList[0]) / 1000;
+  }
+  if (count === 0 && Array.isArray(recentEvs) && recentEvs.length) {
+    const builtEvs = [];
+    for (const ev of recentEvs) {
+      if (!ev?.text) continue;
+      const pr = parseProofReceipt(ev.text, SUB_BUILT);
+      if (pr?.kind === 'built_mod') {
+        builtEvs.push({ ts: Number(ev.ts) || 0, dur: pr.dur });
+        const dm = /^(\d+(?:\.\d+)?)\s*(ms|s|m)$/i.exec(pr.dur || '');
+        if (dm) {
+          const val = Number(dm[1]);
+          const u = dm[2].toLowerCase();
+          durs.push(u === 'ms' ? val / 1000 : u === 'm' ? val * 60 : val);
+        }
+      }
+    }
+    count = builtEvs.length;
+    if (count >= 2) {
+      const tsList = builtEvs.map((x) => x.ts).filter((t) => t > 0).sort((a, b) => a - b);
+      if (tsList.length >= 2) spanSec = Math.max(spanSec, (tsList[tsList.length - 1] - tsList[0]) / 1000);
+    }
+  }
+  if (count <= 0) return null;
+  const effSpan = Math.max(spanSec, durs.reduce((a, b) => a + b, 0), 1);
+  const modsPerHr = (count * 3600) / effSpan;
+  durs.sort((a, b) => a - b);
+  const medianSec = durs.length ? durs[Math.floor(durs.length / 2)] : 0;
+  const usdPerMod = cuRate > 0 && modsPerHr > 0 ? (cuRate * 0.1) / modsPerHr : 0;
+  return { count, modsPerHr, medianSec, usdPerMod, cuRate };
+}
+
+function fmtShortElapsed(ms) {
+  const s = Math.max(1, Math.round(ms / 1000));
+  if (s < 60) return `${s}s`;
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return m >= 10 || rem === 0 ? `${m}m` : `${m}m${String(rem).padStart(2, '0')}s`;
+}
+
+export function detectBreakthroughArcs(displayItems) {
+  const arcs = new Map();
+  if (!Array.isArray(displayItems) || !displayItems.length) return arcs;
+  const open = new Map();
+  const MAX_GAP_MS = 60 * 60 * 1000;
+
+  const touchStruggle = (modKey, ts, count, faultCode, text = '') => {
+    if (!modKey) return;
+    let st = open.get(modKey);
+    if (st && ts > 0 && st.lastTs > 0 && ts - st.lastTs > MAX_GAP_MS) {
+      st = null;
+    }
+    if (!st) {
+      st = { attempts: 0, faultCodes: new Set(), firstTs: ts || 0, lastTs: ts || 0, tactics: new Map() };
+      open.set(modKey, st);
+    }
+    st.attempts += count;
+    if (faultCode) st.faultCodes.add(faultCode);
+    if (ts > 0) {
+      if (!st.firstTs || ts < st.firstTs) st.firstTs = ts;
+      if (ts > st.lastTs) st.lastTs = ts;
+    }
+    if (text) {
+      for (const sp of TACTIC_FAMILY_SPECS) {
+        sp.re.lastIndex = 0;
+        if (sp.re.test(text)) st.tactics.set(sp.label, (st.tactics.get(sp.label) || 0) + 1);
+      }
+    }
+  };
+
+  for (let i = displayItems.length - 1; i >= 0; i--) {
+    const it = displayItems[i];
+    if (!it) continue;
+    if (it.type === 'burst') {
+      const k = it.modPath || it.fileLeaf || '';
+      touchStruggle(k, Number(it.latestTs) || 0, it.count || 1, it.fault?.code || 'ERR');
+      continue;
+    }
+    if (it.type !== 'ev' || it.inFold || !it.ev) continue;
+    const ev = it.ev;
+    const sub = it.sub;
+    const ts = Number(ev.ts) || 0;
+    const txt = String(ev.text || '');
+
+    if (sub === SUB_ERROR || sub === SUB_SORRY || (sub === SUB_STATUS && /^\[REJECTED\]/i.test(txt))) {
+      const f = parseFaultEvent(txt, sub, ev.module || '');
+      const k = f?.modPath || ev.module || f?.fileLeaf || '';
+      touchStruggle(k, ts, 1, f?.code || (sub === SUB_SORRY ? 'SORRY' : 'ERR'), txt);
+      continue;
+    }
+    if (sub === SUB_THINK && ev.module) {
+      const low = txt.toLowerCase();
+      if (/\b(wrong approach|backtrack|revert|discarded|retry|retrying|blocker|blocked)\b/.test(low)) {
+        touchStruggle(ev.module, ts, 1, 'RETRY', txt);
+      } else if (open.has(ev.module)) {
+        touchStruggle(ev.module, ts, 0, '', txt);
+      }
+      continue;
+    }
+    if (sub === SUB_BUILT || sub === SUB_AXIOM || sub === SUB_LEAN) {
+      const pr = parseProofReceipt(txt, sub);
+      if (pr && (pr.kind === 'built_mod' || pr.kind === 'lean_os_proved' || pr.kind === 'soc_pass')) {
+        const keys = [pr.mod, ev.module, pr.headline, pr.leaf].filter(Boolean);
+        let hitKey = '';
+        let st = null;
+        for (const k of keys) {
+          if (open.has(k)) { hitKey = k; st = open.get(k); break; }
+        }
+        if (st && st.attempts >= 2 && (ts === 0 || st.lastTs === 0 || ts - st.lastTs <= MAX_GAP_MS)) {
+          const seq = Number(ev.seq) || 0;
+          if (seq > 0) {
+            const topTac = [...st.tactics.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t]) => t);
+            arcs.set(seq, {
+              attempts: st.attempts,
+              faultCodes: [...st.faultCodes].slice(0, 3),
+              durationMs: ts > st.firstTs && st.firstTs > 0 ? ts - st.firstTs : 0,
+              tactics: topTac,
+            });
+          }
+          open.delete(hitKey);
+        }
+      }
+    }
+  }
+  return arcs;
+}
+
+const GENERIC_DESC_RE = /^(?:Vendored\s+)?[A-Za-z0-9_ ()-]+\s+Lean 4 module\s+\(/;
+
+export function resolveModuleImpact(modPath, rowByPath, siliconMap, tagsByMod) {
+  if (!modPath) return null;
+  const row = rowByPath?.get(modPath) || null;
+  const sil = siliconMap?.get(modPath) || null;
+  const ppTags = tagsByMod?.get(modPath) || [];
+  let bridge = null;
+  if (sil || modPath.startsWith('PhysProofSoC.') || modPath.startsWith('PhysProofSystem.') || modPath.startsWith('rtl/')) {
+    bridge = {
+      label: sil ? 'L6↔L2 RTL' : 'L2 SILICON',
+      targetRoom: 'soc',
+      view: 'soc',
+      detail: sil?.block ? `${sil.block} (${sil.theorem || 'verified RTL bridge'})` : 'PhysProof-SoC Silicon Observatory',
+    };
+  } else if (modPath.startsWith('PhysProofOS.') || modPath.startsWith('PhysProofISA.') || modPath.startsWith('LeanOS.') || modPath.startsWith('firmware/')) {
+    bridge = {
+      label: 'L4↔L3 OS',
+      targetRoom: 'lean-os',
+      view: 'riscv',
+      detail: 'Lean OS RV64GC Firmware & Stage-3 Microkernel',
+    };
+  }
+  const blast = row ? Number(row.blast) || 0 : 0;
+  const impIn = row?.impStr ? (Number(String(row.impStr).split('/')[0]) || 0) : 0;
+  const depth = row ? Number(row.depth) || 0 : 0;
+  const theorems = row ? Number(row.theorems) || 0 : 0;
+  const rawDesc = row?.desc ? String(row.desc).trim() : '';
+  const physicsNote = rawDesc && !GENERIC_DESC_RE.test(rawDesc) ? rawDesc : '';
+  if (!blast && impIn < 2 && depth < 12 && !ppTags.length && !bridge && !physicsNote) return null;
+  return { blast, impIn, depth, theorems, ppTags, bridge, physicsNote, isPillar: Boolean(row && (row.flags & 256)) };
+}
+
 export function splitThinkSegments(text) {
   const raw = String(text || '');
   if (!raw) return { lead: [], rest: [] };
@@ -790,15 +1086,18 @@ function buildThinkFragment(text) {
   return frag;
 }
 
-function buildProofReceiptFragment(receipt, onOpenMod) {
+function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, impact = null, onOpenBridge = null } = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
-  badge.className = `ev-pr-badge ${receipt.tone}`;
-  badge.title = receipt.raw;
+  const isBt = Boolean(breakthrough);
+  badge.className = `ev-pr-badge ${isBt ? 'pr-bt' : receipt.tone}`;
+  badge.title = isBt
+    ? `Breakthrough after ${breakthrough.attempts} faults (${breakthrough.faultCodes.join(', ')}) · ${receipt.raw}`
+    : receipt.raw;
   const code = document.createElement('span');
   code.className = 'ev-tchip-code';
-  code.textContent = receipt.code;
-  badge.append(createToolGlyphSvg(receipt.icon), code);
+  code.textContent = isBt ? 'BREAKTHROUGH' : receipt.code;
+  badge.append(createToolGlyphSvg(isBt ? 'spark' : receipt.icon), code);
   frag.appendChild(badge);
 
   if (receipt.kind === 'built_mod') {
@@ -806,7 +1105,9 @@ function buildProofReceiptFragment(receipt, onOpenMod) {
     modBtn.type = 'button';
     modBtn.className = 'ev-pr-mod';
     modBtn.textContent = receipt.leaf;
-    modBtn.title = `Open ${receipt.mod} in Lean 4 source viewer`;
+    modBtn.title = impact?.physicsNote
+      ? `${receipt.mod} · ${impact.physicsNote}`
+      : `Open ${receipt.mod} in Lean 4 source viewer`;
     modBtn.addEventListener('click', () => onOpenMod?.(receipt.mod));
     frag.appendChild(modBtn);
 
@@ -815,6 +1116,52 @@ function buildProofReceiptFragment(receipt, onOpenMod) {
       dur.className = 'ev-pr-pill';
       dur.textContent = receipt.dur;
       frag.appendChild(dur);
+    }
+    if (isBt) {
+      const arc = document.createElement('span');
+      arc.className = 'ev-bt-arc';
+      const fStr = breakthrough.faultCodes.length ? ` (${breakthrough.faultCodes.join('/')})` : '';
+      const dStr = breakthrough.durationMs > 0 ? ` → ${fmtShortElapsed(breakthrough.durationMs)}` : '';
+      arc.textContent = `${breakthrough.attempts} faults${fStr}${dStr}`;
+      arc.title = breakthrough.tactics.length
+        ? `Overcame ${breakthrough.attempts} diagnostics using ${breakthrough.tactics.join(', ')}`
+        : `Overcame ${breakthrough.attempts} diagnostics before compiling clean`;
+      frag.appendChild(arc);
+    }
+    if (impact?.blast > 0) {
+      const bl = document.createElement('span');
+      bl.className = 'ev-impact-chip ic-blast';
+      bl.textContent = `↓${impact.blast}`;
+      bl.title = `${impact.blast} downstream physics modules depend on ${receipt.leaf} in the Lean DAG`;
+      frag.appendChild(bl);
+    } else if (impact?.impIn >= 2) {
+      const fi = document.createElement('span');
+      fi.className = 'ev-impact-chip ic-blast';
+      fi.textContent = `↙${impact.impIn}`;
+      fi.title = `Imported directly by ${impact.impIn} modules${impact.depth ? ` · DAG depth L${impact.depth}` : ''}`;
+      frag.appendChild(fi);
+    } else if (impact?.depth >= 12) {
+      const dp = document.createElement('span');
+      dp.className = 'ev-impact-chip';
+      dp.textContent = `L${impact.depth}`;
+      dp.title = `DAG proof depth L${impact.depth}${impact.theorems ? ` · ${impact.theorems} theorems` : ''}`;
+      frag.appendChild(dp);
+    }
+    if (impact?.ppTags?.length) {
+      const pp = document.createElement('span');
+      pp.className = 'ev-impact-chip ic-pillar';
+      pp.textContent = impact.ppTags[0];
+      pp.title = `Pillar theorem tag: ${impact.ppTags.join(', ')}`;
+      frag.appendChild(pp);
+    }
+    if (impact?.bridge) {
+      const br = document.createElement('button');
+      br.type = 'button';
+      br.className = 'ev-impact-chip ic-bridge';
+      br.textContent = impact.bridge.label;
+      br.title = `${impact.bridge.detail} — click to inspect`;
+      br.addEventListener('click', (e) => { e.stopPropagation(); onOpenBridge?.(impact.bridge); });
+      frag.appendChild(br);
     }
     if (receipt.total > 0 && receipt.done > 0) {
       const prog = document.createElement('progress');
@@ -849,12 +1196,115 @@ function buildProofReceiptFragment(receipt, onOpenMod) {
     txt.className = 'ev-pr-txt';
     txt.textContent = receipt.headline;
     frag.appendChild(txt);
+    if (isBt) {
+      const arc = document.createElement('span');
+      arc.className = 'ev-bt-arc';
+      const dStr = breakthrough.durationMs > 0 ? ` → ${fmtShortElapsed(breakthrough.durationMs)}` : '';
+      arc.textContent = `${breakthrough.attempts} retries${dStr}`;
+      frag.appendChild(arc);
+    }
     if (receipt.pill) {
       const p = document.createElement('span');
       p.className = 'ev-pr-pill';
       p.textContent = receipt.pill;
       frag.appendChild(p);
     }
+  }
+  return frag;
+}
+
+function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpenBridge = null } = {}) {
+  const frag = document.createDocumentFragment();
+  const head = document.createElement('div');
+  head.className = 'ev-dp-head';
+
+  const badge = document.createElement('span');
+  badge.className = 'ev-dp-badge';
+  const bCode = document.createElement('span');
+  bCode.className = 'ev-tchip-code';
+  bCode.textContent = 'DISPATCH';
+  badge.append(createToolGlyphSvg('dispatch'), bCode);
+  head.appendChild(badge);
+
+  const trig = document.createElement('span');
+  trig.className = 'ev-dp-trig';
+  trig.textContent = dp.triggerLabel;
+  head.appendChild(trig);
+
+  if (dp.module) {
+    const modBtn = document.createElement('button');
+    modBtn.type = 'button';
+    modBtn.className = 'ev-pr-mod';
+    modBtn.textContent = dp.leaf || dp.module;
+    modBtn.title = `Open ${dp.module} in Lean 4 source viewer`;
+    modBtn.addEventListener('click', () => onOpenMod?.(dp.module));
+    head.appendChild(modBtn);
+  }
+  if (dp.delta) {
+    const dl = document.createElement('span');
+    dl.className = 'ev-dp-delta';
+    dl.textContent = dp.delta;
+    head.appendChild(dl);
+  }
+  if (impact?.blast > 0) {
+    const bl = document.createElement('span');
+    bl.className = 'ev-impact-chip ic-blast';
+    bl.textContent = `↓${impact.blast}`;
+    bl.title = `${impact.blast} downstream modules depend on ${dp.leaf || dp.module}`;
+    head.appendChild(bl);
+  }
+  if (impact?.ppTags?.length) {
+    const pp = document.createElement('span');
+    pp.className = 'ev-impact-chip ic-pillar';
+    pp.textContent = impact.ppTags[0];
+    head.appendChild(pp);
+  }
+  if (impact?.bridge) {
+    const br = document.createElement('button');
+    br.type = 'button';
+    br.className = 'ev-impact-chip ic-bridge';
+    br.textContent = impact.bridge.label;
+    br.title = `${impact.bridge.detail} — click to inspect`;
+    br.addEventListener('click', (e) => { e.stopPropagation(); onOpenBridge?.(impact.bridge); });
+    head.appendChild(br);
+  }
+  frag.appendChild(head);
+
+  if (dp.summary) {
+    const body = document.createElement('div');
+    body.className = 'ev-dp-body';
+    body.textContent = dp.summary;
+    frag.appendChild(body);
+  }
+  if (dp.obstacle || dp.breakthrough) {
+    const kv = document.createElement('div');
+    kv.className = 'ev-dp-kv';
+    if (dp.obstacle) {
+      const r = document.createElement('div');
+      const k = document.createElement('span');
+      k.className = 'ev-dp-k is-obs';
+      k.textContent = 'OBSTACLE';
+      r.append(k, document.createTextNode(dp.obstacle));
+      kv.appendChild(r);
+    }
+    if (dp.breakthrough) {
+      const r = document.createElement('div');
+      const k = document.createElement('span');
+      k.className = 'ev-dp-k is-win';
+      k.textContent = 'BREAKTHROUGH';
+      r.append(k, document.createTextNode(dp.breakthrough));
+      kv.appendChild(r);
+    }
+    frag.appendChild(kv);
+  }
+  const phys = dp.physics || impact?.physicsNote || '';
+  if (phys) {
+    const pn = document.createElement('div');
+    pn.className = 'ev-physics-note';
+    const pl = document.createElement('strong');
+    pl.textContent = 'PHYSICS';
+    pn.append(pl, document.createTextNode(phys));
+    frag.appendChild(pn);
   }
   return frag;
 }
@@ -1243,6 +1693,7 @@ export function createLiveUi(ctx) {
   } = ctx;
 
   const livePaneEl = ctx.livePaneEl;
+  ensureLiveIntelCss();
   const liveFeedEl = el('live-feed');
   const liveFeedLeanOsEl = el('live-feed-lean-os');
   const liveFeedSocEl = el('live-feed-soc');
@@ -1314,6 +1765,80 @@ export function createLiveUi(ctx) {
   const spCpuValEl = el('sp-cpu-val');
   const spRamValEl = el('sp-ram-val');
   const spIoValEl = el('sp-io-val');
+
+  // Lazy O(1) module catalog index (PPL3 rows + tags.json + siliconTheoryMap) for live DAG blast, PP-XXXX, bridge & physics marginalia
+  let cachedRowArr = null;
+  const rowByPath = new Map();
+  const tagsByMod = new Map();
+  let tagsLoaded = false;
+
+  function ensureModuleCatalogIndex() {
+    const r = ctx.getRows?.();
+    if (Array.isArray(r) && r !== cachedRowArr) {
+      cachedRowArr = r;
+      rowByPath.clear();
+      for (let i = 0; i < r.length; i++) {
+        if (r[i]?.path) rowByPath.set(r[i].path, r[i]);
+      }
+    }
+    if (!tagsLoaded && typeof ctx.ensureTagsManifestLoaded === 'function') {
+      tagsLoaded = true;
+      ctx.ensureTagsManifestLoaded().then((doc) => {
+        const list = Array.isArray(doc?.tags) ? doc.tags : (Array.isArray(doc) ? doc : []);
+        for (const t of list) {
+          const id = t?.id || t?.tag;
+          const mod = t?.module || t?.path;
+          if (!id || !mod) continue;
+          const arr = tagsByMod.get(mod) || [];
+          if (!arr.includes(id)) arr.push(id);
+          tagsByMod.set(mod, arr);
+        }
+      }).catch(() => {});
+      ctx.ensureSocManifestLoaded?.().catch?.(() => {});
+    }
+  }
+
+  function lookupModuleImpact(modPath) {
+    if (!modPath) return null;
+    ensureModuleCatalogIndex();
+    return resolveModuleImpact(modPath, rowByPath, ctx.siliconTheoryMap, tagsByMod);
+  }
+
+  const causalEchoTimers = new Map();
+  function pulseCausalEcho(targetRoom, label) {
+    if (!targetRoom) return;
+    const colEl = targetRoom === 'soc' ? liveColSocEl : targetRoom === 'lean-os' ? liveColLeanOsEl : liveColMainEl;
+    const hdrEl = colEl?.querySelector?.('.live-col-hdr');
+    const tabBtn = livePaneEl?.querySelector?.(`[data-live-mode="${targetRoom}"]`);
+    for (const node of [hdrEl, tabBtn]) {
+      if (!node) continue;
+      node.classList.remove('is-causal-echo');
+      void node.offsetWidth;
+      node.classList.add('is-causal-echo');
+    }
+    if (hdrEl) {
+      let tag = hdrEl.querySelector('.live-col-echo-tag');
+      if (!tag) {
+        tag = document.createElement('span');
+        tag.className = 'live-col-echo-tag';
+        hdrEl.querySelector('.live-col-title')?.appendChild(tag);
+      }
+      tag.textContent = label || 'L6↔HW ECHO';
+    }
+    if (causalEchoTimers.has(targetRoom)) clearTimeout(causalEchoTimers.get(targetRoom));
+    causalEchoTimers.set(targetRoom, setTimeout(() => {
+      hdrEl?.classList.remove('is-causal-echo');
+      tabBtn?.classList.remove('is-causal-echo');
+      const t = hdrEl?.querySelector('.live-col-echo-tag');
+      if (t) t.remove();
+      causalEchoTimers.delete(targetRoom);
+    }, 3200));
+  }
+
+  function openBridgeTarget(bridge) {
+    if (!bridge) return;
+    if (bridge.view) ctx.switchView(bridge.view);
+  }
 
   const activeRooms = new Set(['main']); // Multi-select room toggles: 'main', 'lean-os', 'soc' (#38)
   let liveMode = 'main'; // derived: 'parallel' if >=2 rooms else single room name
@@ -1393,7 +1918,7 @@ export function createLiveUi(ctx) {
     }
   }
 
-  function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, onBodyToggle = null } = {}) {
+  function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, breakthrough = null, onBodyToggle = null } = {}) {
     const effSub = sub != null ? sub : classifyEventLight(ev);
     const sm = SUB_META[effSub] || SUB_META[SUB_STATUS];
     const wrap = document.createElement('div');
@@ -1423,12 +1948,41 @@ export function createLiveUi(ctx) {
     hdr.append(tag);
 
     let bodyTxt = ev.text || '';
-    const proofReceipt = !rawMode ? parseProofReceipt(bodyTxt, effSub) : null;
-    const faultSpec = !rawMode && !proofReceipt ? parseFaultEvent(bodyTxt, effSub, ev.module || '') : null;
-    const statusStrip = !rawMode && !proofReceipt && !faultSpec && (effSub === SUB_STATUS || effSub === SUB_LEAN) ? parseStatusStrip(bodyTxt) : null;
+    const dispatchSpec = !rawMode && effSub === SUB_STATUS ? parseDispatchEvent(bodyTxt, ev.module || '') : null;
+    const proofReceipt = !rawMode && !dispatchSpec ? parseProofReceipt(bodyTxt, effSub) : null;
+    const faultSpec = !rawMode && !dispatchSpec && !proofReceipt ? parseFaultEvent(bodyTxt, effSub, ev.module || '') : null;
+    const statusStrip = !rawMode && !dispatchSpec && !proofReceipt && !faultSpec && (effSub === SUB_STATUS || effSub === SUB_LEAN) ? parseStatusStrip(bodyTxt) : null;
     const toolChips = !rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null;
     const isInline = Boolean(toolChips || proofReceipt || faultSpec || statusStrip);
+    const resolvedMod = dispatchSpec?.module || proofReceipt?.mod || ev.module || '';
+    const impact = !rawMode && resolvedMod ? lookupModuleImpact(resolvedMod) : null;
 
+    if (dispatchSpec) {
+      wrap.classList.add('ev-dispatch');
+      const tail = document.createElement('span');
+      tail.className = 'ev-meta-r';
+      if (ev.model) {
+        const mdl = document.createElement('span');
+        mdl.className = 'ev-mdl';
+        mdl.textContent = shortModelTag(ev.model);
+        mdl.title = ev.model;
+        tail.appendChild(mdl);
+      }
+      tail.appendChild(ts);
+      const frag = buildDispatchCardFragment(dispatchSpec, {
+        impact,
+        onOpenMod: (m) => openSourceLocation(m, 0, room),
+        onOpenBridge: openBridgeTarget,
+      });
+      const headRow = frag.querySelector('.ev-dp-head');
+      if (headRow) headRow.appendChild(tail);
+      wrap.appendChild(frag);
+      return wrap;
+    }
+
+    if (breakthrough && proofReceipt) {
+      wrap.classList.add('ev-breakthrough');
+    }
     if (proofReceipt?.isCleanProof) {
       wrap.classList.add('ev-proved');
       tag.textContent = proofReceipt.code === 'PASS' ? 'PASS' : 'PROVED';
@@ -1509,7 +2063,11 @@ export function createLiveUi(ctx) {
       body.appendChild(buildToolChipsFragment(toolChips));
     } else if (proofReceipt) {
       body.className = 'ev-body ev-body-proof';
-      body.appendChild(buildProofReceiptFragment(proofReceipt, (m) => openSourceLocation(m, 0, room)));
+      body.appendChild(buildProofReceiptFragment(proofReceipt, (m) => openSourceLocation(m, 0, room), {
+        breakthrough,
+        impact,
+        onOpenBridge: openBridgeTarget,
+      }));
     } else if (faultSpec) {
       body.className = 'ev-body ev-body-fault';
       body.appendChild(buildFaultFragment(faultSpec, (m, ln) => openSourceLocation(m, ln, room)));
@@ -1534,10 +2092,27 @@ export function createLiveUi(ctx) {
       if (tailMod) wrap.appendChild(tailMod);
       if (tailMdl) wrap.appendChild(tailMdl);
       wrap.appendChild(ts);
+      if (breakthrough && impact?.physicsNote) {
+        const pn = document.createElement('div');
+        pn.className = 'ev-physics-note';
+        const pl = document.createElement('strong');
+        pl.textContent = 'PHYSICS';
+        pn.append(pl, document.createTextNode(impact.physicsNote));
+        wrap.appendChild(pn);
+      }
     } else {
       const modNode = makeModNode();
       const mdlNode = makeModelNode();
       if (modNode) hdr.appendChild(modNode);
+      if (!rawMode && impact?.bridge && (effSub === SUB_THINK || effSub === SUB_LEAN)) {
+        const br = document.createElement('button');
+        br.type = 'button';
+        br.className = 'ev-impact-chip ic-bridge';
+        br.textContent = impact.bridge.label;
+        br.title = `${impact.bridge.detail} — click to inspect`;
+        br.addEventListener('click', (e) => { e.stopPropagation(); openBridgeTarget(impact.bridge); });
+        hdr.appendChild(br);
+      }
       const tail = document.createElement('span');
       tail.className = 'ev-meta-r';
       if (mdlNode) tail.appendChild(mdlNode);
@@ -1860,7 +2435,24 @@ export function createLiveUi(ctx) {
           ? `${cuRate} CU/hr`
           : '';
     const elap = sm.elapsed_s ? `${Number(sm.elapsed_s).toFixed(1)}s` : '';
-    els.cu.textContent = [elap, cuUsed].filter(Boolean).join(' · ');
+    const yieldStats = computeProofYield(build, defaultBadge === 'COLAB' ? recentMainTraceEvents : []);
+    const yieldBits = [];
+    if (yieldStats && yieldStats.modsPerHr >= 0.5) {
+      yieldBits.push(`${yieldStats.modsPerHr >= 10 ? Math.round(yieldStats.modsPerHr) : yieldStats.modsPerHr.toFixed(1)} mod/h`);
+      if (yieldStats.medianSec > 0) {
+        yieldBits.push(yieldStats.medianSec >= 10 ? `${Math.round(yieldStats.medianSec)}s med` : `${yieldStats.medianSec.toFixed(1)}s med`);
+      }
+      if (yieldStats.usdPerMod > 0) {
+        const pStr = yieldStats.usdPerMod < 0.01
+          ? `${(yieldStats.usdPerMod * 100).toFixed(2)}¢/mod`
+          : `$${yieldStats.usdPerMod.toFixed(2)}/mod`;
+        yieldBits.push(`~${pStr}`);
+      }
+    }
+    els.cu.textContent = [elap, cuUsed, ...yieldBits].filter(Boolean).join(' · ');
+    if (yieldStats) {
+      els.cu.title = `Live proof yield: ${yieldStats.count} compiled modules · ${yieldStats.modsPerHr.toFixed(1)} modules/hr · ${yieldStats.medianSec > 0 ? `${yieldStats.medianSec.toFixed(1)}s median compile · ` : ''}est. $${yieldStats.usdPerMod.toFixed(4)}/module at $0.10/CU`;
+    }
 
     if (last) {
       const diskIo = (last.disk_r_mbs || 0) + (last.disk_w_mbs || 0);
@@ -2080,6 +2672,9 @@ export function createLiveUi(ctx) {
       const ev = item.ev;
       const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
       if (cached) return cached;
+      if (liveViewMode !== 'raw' && item.sub === SUB_STATUS && typeof ev?.text === 'string' && ev.text.startsWith('[DISPATCH')) {
+        return 88;
+      }
       if (liveViewMode !== 'raw' && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || item.sub === SUB_STATUS)) {
         return 27;
       }
@@ -2273,6 +2868,7 @@ export function createLiveUi(ctx) {
 
       const finalItems = useFolding ? groupDiagnosticBursts(items, ch.expandedFolds) : items;
       ch.displayItems = finalItems;
+      ch.breakthroughMap = useFolding ? detectBreakthroughArcs(finalItems) : new Map();
       ch.signalCount = signalCount;
       ch.foldedCount = foldedCount;
       ch.renderVer++;
@@ -2375,6 +2971,7 @@ export function createLiveUi(ctx) {
           node = renderTraceEventNode(item.ev, room, item.sub, {
             inFold: item.inFold,
             rawMode: isRaw,
+            breakthrough: ch.breakthroughMap?.get(Number(item.ev?.seq) || 0) || null,
             onBodyToggle: (seq) => {
               if (seq > 0) heightBySeq.delete(seq);
               rebuildIndexAndOffsets('toggle', 0);
@@ -2701,6 +3298,15 @@ export function createLiveUi(ctx) {
           const signalLive = addedLive.filter((e) => classifyEventLight(e) < SUB_WARN);
           if (signalLive.length) {
             stampFreshBatch(ch.freshAt, signalLive, keyFn, false);
+            for (let k = signalLive.length - 1; k >= 0; k--) {
+              const ev = signalLive[k];
+              if (!ev?.module) continue;
+              const imp = lookupModuleImpact(ev.module);
+              if (imp?.bridge && imp.bridge.targetRoom && imp.bridge.targetRoom !== room) {
+                pulseCausalEcho(imp.bridge.targetRoom, `${imp.bridge.label} · ${ev.module.split('.').pop()}`);
+                break;
+              }
+            }
           }
           if (!ch.pinnedTop && !ch.query) {
             ch.unseenLive += signalLive.length || (liveViewMode === 'raw' ? addedLive.length : 0);
@@ -3131,6 +3737,38 @@ export function createLiveUi(ctx) {
     st.className = 'lib-stats';
     st.textContent = `${builtCnt} built · ${errCnt} err/sorry${lastThink ? ` · "${lastThink}…"` : ''}`;
     frag.appendChild(st);
+
+    const fp = extractTacticFingerprints(sampleEvs);
+    if (fp.total >= 2 && fp.buckets.length) {
+      const tacWrap = document.createElement('span');
+      tacWrap.className = 'lib-tactics';
+      tacWrap.title = `Session Lean 4 tactic fingerprint (${fp.total} mentions): ${fp.buckets.map((b) => `${b.label} ${b.count} (${b.pct}%)`).join(' · ')}`;
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'lib-tac-svg');
+      svg.setAttribute('viewBox', '0 0 46 6');
+      svg.setAttribute('width', '46');
+      svg.setAttribute('height', '6');
+      svg.setAttribute('aria-hidden', 'true');
+      let curX = 0;
+      for (const b of fp.buckets) {
+        const w = Math.max(2, (46 * b.count) / fp.total);
+        const rect = document.createElementNS(SVG_NS, 'rect');
+        rect.setAttribute('x', curX.toFixed(1));
+        rect.setAttribute('y', '0');
+        rect.setAttribute('width', Math.min(46 - curX, w).toFixed(1));
+        rect.setAttribute('height', '6');
+        rect.setAttribute('class', b.cls);
+        svg.appendChild(rect);
+        curX += w;
+        if (curX >= 46) break;
+      }
+      const tacTxt = document.createElement('span');
+      tacTxt.className = 'lib-tac-txt';
+      tacTxt.textContent = fp.buckets.slice(0, 3).map((b) => `${b.label} ${b.count}`).join(' · ');
+      tacWrap.append(svg, tacTxt);
+      frag.appendChild(tacWrap);
+    }
+
     liveIntelBarEl.replaceChildren(frag);
     liveIntelBarEl.classList.toggle('is-live-hot', isAnyLiveHot());
     liveIntelBarEl.hidden = false;

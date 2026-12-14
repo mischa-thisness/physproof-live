@@ -1,0 +1,32 @@
+/* PhysProof Live — Strictly Lazy Live Feed Intelligence & Field Dispatch Stylesheet (+0 B cold boot) */
+.ev-dispatch{border-left:2px solid color-mix(in srgb,var(--pillar) 75%,var(--live));background:linear-gradient(90deg,rgba(192,132,252,.09),rgba(56,189,248,.03) 46%,transparent);padding:6px 8px}
+.ev-dp-head{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:3px}
+.ev-dp-badge{--tc:#c084fc;display:inline-flex;align-items:center;gap:4px;padding:1px 6px 1px 5px;border-radius:var(--radius-ctrl);border:1px solid rgba(192,132,252,.48);background:rgba(192,132,252,.13);color:#e9d5ff;font-size:9.5px;line-height:1.4;letter-spacing:.07em;font-weight:700}
+.ev-dp-trig{font-size:9px;font-weight:700;letter-spacing:.06em;padding:0 5px;border-radius:var(--radius-ctrl);border:1px solid rgba(56,189,248,.32);background:rgba(56,189,248,.08);color:#7dd3fc}
+.ev-dp-delta{font-size:9.5px;padding:0 5px;border-radius:var(--radius-ctrl);border:1px solid rgba(52,211,153,.32);background:#020d08;color:#a7f3d0;font-variant-numeric:tabular-nums}
+.ev-dp-body{font-size:11.5px;line-height:1.45;color:var(--ink-0);white-space:normal}
+.ev-dp-kv{margin-top:3px;display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--ink-2)}
+.ev-dp-k{font-weight:700;letter-spacing:.04em;color:var(--ink-3);margin-right:4px}
+.ev-dp-k.is-obs{color:var(--sorry)}.ev-dp-k.is-win{color:var(--pure)}
+.ev-physics-note{margin-top:3px;padding:2px 6px;border-left:2px solid rgba(56,189,248,.38);background:rgba(56,189,248,.04);font-size:10.5px;line-height:1.38;color:var(--ink-2);white-space:normal}
+.ev-physics-note strong{color:var(--live);font-weight:600;font-size:9.5px;letter-spacing:.06em;margin-right:5px}
+
+.ev-breakthrough{border-left:2px solid #fbbf24;background:linear-gradient(90deg,rgba(251,191,36,.10),rgba(52,211,153,.05) 45%,transparent)}
+.ev-pr-badge.pr-bt{--tc:#fbbf24;border-color:rgba(251,191,36,.62);background:linear-gradient(90deg,rgba(251,191,36,.18),rgba(52,211,153,.14));color:#fef08a}
+.ev-bt-arc{font-size:9.5px;padding:0 5px;border-radius:var(--radius-ctrl);border:1px solid rgba(251,191,36,.34);background:rgba(251,191,36,.07);color:#fde68a;font-variant-numeric:tabular-nums}
+
+.ev-impact-chip{display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:700;line-height:1.4;letter-spacing:.04em;padding:0 4px;border-radius:var(--radius-ctrl);border:1px solid var(--rule-hi);background:#05080f;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-impact-chip.ic-blast{border-color:rgba(56,189,248,.32);color:#7dd3fc;background:rgba(56,189,248,.07)}
+.ev-impact-chip.ic-pillar{border-color:rgba(192,132,252,.38);color:#d8b4fe;background:rgba(192,132,252,.09)}
+.ev-impact-chip.ic-bridge{border-color:rgba(52,211,153,.42);color:#6ee7b7;background:rgba(52,211,153,.10);cursor:pointer;font-family:inherit}
+.ev-impact-chip.ic-bridge:hover{border-color:var(--pure);color:#fff;background:rgba(52,211,153,.18)}
+
+.lib-tactics{display:inline-flex;align-items:center;gap:5px;padding-left:6px;margin-left:2px;border-left:1px solid var(--rule-hi);flex-shrink:0}
+.lib-tac-svg{width:46px;height:6px;display:block;flex:0 0 auto;border-radius:1px;overflow:hidden;background:#0a0f18}
+.lib-tac-txt{font-size:9.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lib-tac-bv{fill:#c084fc}.lib-tac-simp{fill:#38bdf8}.lib-tac-alg{fill:#34d399}.lib-tac-lin{fill:#fbbf24}.lib-tac-auto{fill:#f472b6}.lib-tac-term{fill:#64748b}
+
+@keyframes causal-echo-pulse{0%{box-shadow:inset 0 0 0 1px rgba(52,211,153,.72),0 0 10px rgba(56,189,248,.28)}100%{box-shadow:inset 0 0 0 1px transparent,0 0 0 transparent}}
+.live-col-hdr.is-causal-echo,.live-mode-group .fbtn.is-causal-echo{animation:causal-echo-pulse 2.2s ease-out 1;border-color:rgba(52,211,153,.55)}
+.live-col-echo-tag{font-size:8.5px;font-weight:700;letter-spacing:.06em;padding:0 4px;border-radius:var(--radius-ctrl);border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.12);color:#6ee7b7;margin-left:4px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.live-col-hdr.is-causal-echo,.live-mode-group .fbtn.is-causal-echo{animation:none}}
