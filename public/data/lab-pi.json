@@ -172,7 +172,7 @@
           "in_corpus": true,
           "native_nanoda": {
             "verified": true,
-            "badge": "NATIVE NANODA_LIB 0.4.33 (118,315 DECLS · 193 MiB GZ) + LEAN v4.36 ROOTGATES",
+            "badge": "NATIVE NANODA_LIB 0.4.33 (118,315 DECLS · 193 MiB GZ)",
             "decls_checked": 118315,
             "gz_mib": 193.05,
             "raw_gib": 1.22,
