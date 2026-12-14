@@ -134,8 +134,11 @@ test('Wave 2 Multi-Closure UI Wiring, Receipt Honesty & DataCite DOI Fallback', 
   assert.ok(v2Js.includes('proof_keys') && v2Js.includes('wasm_proofs'), 'lab_v2.js must support multi-closure proof_keys/wasm_proofs');
   assert.ok(v2Js.includes('dataset.proofKey') && v2Js.includes('dataset.campaignId'), 'lab_v2.js must annotate campaign & proof-key hooks');
 
-  // lab_quest.js auto-resolution via getProofMap & strict CSP
-  assert.ok(questJs.includes('resolveCardClosure') && questJs.includes('getProofMap'), 'lab_quest.js must resolve proof_key closures via getProofMap');
+  // lab_quest.js auto-resolution via getProofMap, compact Wave 2 detail/title support, anti-fabrication guards & strict CSP
+  assert.ok(questJs.includes('extractCardProofKeys') && questJs.includes('resolveCardClosure') && questJs.includes('getProofMap'), 'lab_quest.js must resolve proof_key closures via getProofMap');
+  assert.ok(questJs.includes('item.plain_english || item.detail'), 'lab_quest.js must render compact detail fields on append-only Wave 2 cards');
+  assert.ok(questJs.includes('w.name || w.title || w.id'), 'lab_quest.js must render wave title fallback cleanly');
+  assert.ok(questJs.includes('hasTupleMeta'), 'lab_quest.js must never fabricate default etier=0 badges when card omits etier');
   assert.ok(questJs.includes('proof_keys'), 'lab_quest.js must render extra proof_keys buttons');
   const qCode = questJs.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.ok(!/innerHTML\s*=/.test(questJs), 'lab_quest.js must never use innerHTML');
