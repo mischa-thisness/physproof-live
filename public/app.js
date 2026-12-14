@@ -107,95 +107,39 @@ const PRESET_HEADERS = {
 };
 
 const el = (id) => document.getElementById(id);
-const qInput = el('q');
-const areaSelect = el('area-select');
-const sortSelect = el('sort-select');
-const auditPresetSelect = el('audit-preset-select');
-const colPresetGroupEl = el('col-preset-group');
-const hudToggleBtn = el('hud-toggle');
-const hudExpandBtn = el('hud-expand');
-const hudCompactEl = el('hud-compact');
-const hudCompactTxtEl = el('hud-compact-txt');
-const indexActiveFilterEl = el('index-active-filter');
-const indexActiveFilterTxtEl = el('index-active-filter-txt');
-const indexActiveClearBtn = el('index-active-clear');
-const moreFiltersBtn = el('more-filters-btn');
-const moreFiltersPop = el('more-filters-pop');
-const moreFlagChipsEl = el('more-flag-chips');
-const scopeSelect = el('scope-select');
-const filtersResetBtn = el('filters-reset-btn');
-const tblHdrEl = el('tbl-hdr');
-const modDossierEl = el('mod-dossier');
-const mdBodyEl = el('md-body');
-const mdCloseBtn = el('md-close');
-const mdGraphBtn = el('md-graph-btn');
-const mdGhLink = el('md-gh-link');
-const matchCountEl = el('match-count');
-const viewportEl = el('viewport');
-const spacerEl = el('spacer');
-const watchAreasEl = el('watch-areas');
-const hudEl = el('hud');
-const controlsEl = el('index-controls');
-const indexPaneEl = el('index-pane');
-const graphViewEl = el('graph-view');
-const riscvViewEl = el('riscv-view');
-const socViewEl = el('soc-view');
-const journalViewEl = el('journal-view');
-const controlViewEl = el('control-view');
-const labViewEl = el('lab-view');
-const engineViewEl = el('engine-view');
-const livePaneEl = el('live-pane');
-const kernelDrawerEl = el('kernel-drawer');
-const telemetryViewEl = el('telemetry-view');
-const headShaBtn = el('head-sha');
-const indexCellPillEl = el('index-cell-pill');
-const indexCellLblEl = el('index-cell-lbl');
-const indexCellClearBtn = el('index-cell-clear');
-
-const tabIndexBtn = el('tab-index');
-const tabGraphBtn = el('tab-graph');
-const liveToggleBtn = el('live-toggle');
-const tabTelBtn = el('tab-telemetry');
-const tabRiscvBtn = el('tab-riscv');
-const tabSocBtn = el('tab-soc');
-const tabJournalBtn = el('tab-journal');
-const tabControlBtn = el('tab-control');
-const tabLabBtn = el('tab-lab');
-const tabEngineBtn = el('tab-engine');
-const verifyToggleBtn = el('verify-toggle');
-const liveCloseBtn = el('live-close');
-const kernelCloseBtn = el('kernel-close');
+const [
+  qInput, areaSelect, sortSelect, auditPresetSelect, colPresetGroupEl, hudToggleBtn, hudExpandBtn,
+  hudCompactEl, hudCompactTxtEl, indexActiveFilterEl, indexActiveFilterTxtEl, indexActiveClearBtn,
+  moreFiltersBtn, moreFiltersPop, moreFlagChipsEl, scopeSelect, filtersResetBtn, tblHdrEl,
+  modDossierEl, mdBodyEl, mdCloseBtn, mdGraphBtn, mdGhLink, matchCountEl, viewportEl, spacerEl,
+  watchAreasEl, hudEl, controlsEl, indexPaneEl, graphViewEl, riscvViewEl, socViewEl, journalViewEl,
+  controlViewEl, labViewEl, engineViewEl, livePaneEl, kernelDrawerEl, telemetryViewEl, headShaBtn,
+  indexCellPillEl, indexCellLblEl, indexCellClearBtn, tabIndexBtn, tabGraphBtn, liveToggleBtn,
+  tabTelBtn, tabRiscvBtn, tabSocBtn, tabJournalBtn, tabControlBtn, tabLabBtn, tabEngineBtn,
+  verifyToggleBtn, liveCloseBtn, kernelCloseBtn, kernelStatusEl, kernelListEl, kernelResultEl,
+  graphCanvasEl, graphOverlayEl, graphStatusEl, graphInspectorEl, graphRelaxBtn, graphResetBtn,
+  shortcutsBtn, shortcutsPop, shortcutsCloseBtn, stackToggleBtn, stackPop, stackCloseBtn,
+  agentsToggleBtn, agentsPop, agentsCloseBtn, telOpenAgentsBtn, agPopOpenTelBtn, agTestMcpBtn,
+  agMcpTestOutEl, agCopyMcpUrlBtn, agCopyMcpJsonBtn, agCopyMdCurlBtn, liveStatusEl, rvViewRtlBtn,
+  rvLiveToggleBtn, rvLiveLabelEl,
+] = [
+  'q', 'area-select', 'sort-select', 'audit-preset-select', 'col-preset-group', 'hud-toggle', 'hud-expand',
+  'hud-compact', 'hud-compact-txt', 'index-active-filter', 'index-active-filter-txt', 'index-active-clear',
+  'more-filters-btn', 'more-filters-pop', 'more-flag-chips', 'scope-select', 'filters-reset-btn', 'tbl-hdr',
+  'mod-dossier', 'md-body', 'md-close', 'md-graph-btn', 'md-gh-link', 'match-count', 'viewport', 'spacer',
+  'watch-areas', 'hud', 'index-controls', 'index-pane', 'graph-view', 'riscv-view', 'soc-view', 'journal-view',
+  'control-view', 'lab-view', 'engine-view', 'live-pane', 'kernel-drawer', 'telemetry-view', 'head-sha',
+  'index-cell-pill', 'index-cell-lbl', 'index-cell-clear', 'tab-index', 'tab-graph', 'live-toggle',
+  'tab-telemetry', 'tab-riscv', 'tab-soc', 'tab-journal', 'tab-control', 'tab-lab', 'tab-engine',
+  'verify-toggle', 'live-close', 'kernel-close', 'kernel-status', 'kernel-list', 'kernel-result',
+  'graph-canvas', 'graph-overlay', 'graph-status', 'graph-inspector', 'graph-relax', 'graph-reset',
+  'shortcuts-btn', 'shortcuts-pop', 'shortcuts-close', 'stack-toggle', 'stack-pop', 'stack-close',
+  'agents-toggle', 'agents-pop', 'agents-close', 'tel-open-agents', 'ag-pop-open-tel', 'ag-test-mcp',
+  'ag-mcp-test-out', 'ag-copy-mcp-url', 'ag-copy-mcp-json', 'ag-copy-md-curl', 'live-status-text', 'rv-view-rtl',
+  'rv-live-toggle', 'rv-live-label',
+].map(el);
 const compactMq = window.matchMedia('(max-width: 767px)');
 const isCompactViewport = () => compactMq.matches;
-const kernelStatusEl = el('kernel-status');
-const kernelListEl = el('kernel-list');
-const kernelResultEl = el('kernel-result');
-const graphCanvasEl = el('graph-canvas');
-const graphOverlayEl = el('graph-overlay');
-const graphStatusEl = el('graph-status');
-const graphInspectorEl = el('graph-inspector');
-const graphRelaxBtn = el('graph-relax');
-const graphResetBtn = el('graph-reset');
-const shortcutsBtn = el('shortcuts-btn');
-const shortcutsPop = el('shortcuts-pop');
-const shortcutsCloseBtn = el('shortcuts-close');
-const stackToggleBtn = el('stack-toggle');
-const stackPop = el('stack-pop');
-const stackCloseBtn = el('stack-close');
-const agentsToggleBtn = el('agents-toggle');
-const agentsPop = el('agents-pop');
-const agentsCloseBtn = el('agents-close');
-const telOpenAgentsBtn = el('tel-open-agents');
-const agPopOpenTelBtn = el('ag-pop-open-tel');
-const agTestMcpBtn = el('ag-test-mcp');
-const agMcpTestOutEl = el('ag-mcp-test-out');
-const agCopyMcpUrlBtn = el('ag-copy-mcp-url');
-const agCopyMcpJsonBtn = el('ag-copy-mcp-json');
-const agCopyMdCurlBtn = el('ag-copy-md-curl');
-const liveStatusEl = el('live-status-text');
-const rvViewRtlBtn = el('rv-view-rtl');
-const rvLiveToggleBtn = el('rv-live-toggle');
-const rvLiveLabelEl = el('rv-live-label');
 const isPageVisible = () => document.visibilityState === 'visible';
 
 let latestBuild = null;
@@ -227,12 +171,12 @@ let liveOnlyFilter = false;
 let colPreset = 'core'; // effective preset: 'wide' | 'core' | 'audit' | 'live'
 let userColPreset = 'core'; // narrow/cramped viewport preset: 'core' | 'audit' | 'live'
 let wideAuto = false;
-let autoLiveCols = false;
+let autoLiveCols = true;
 let liveQueryOnly = false;
 const WIDE_INDEX_MIN_PX = 1480;
 let searchLatencyHist = [];
 let coldBootMsLast = 0;
-let sortMode = 0;
+let sortMode = 13;
 let sortDir = 0; // 0 = default (desc / A-Z), 1 = reversed (asc / Z-A)
 let openDossierId = -1;
 let lastSpacerCount = -1;
@@ -276,6 +220,46 @@ let tagsManifestPromise = null;
 const colabByMod = new Map();
 const builtWallByMod = new Map();
 const liveTracesByMod = new Map();
+const liveActiveByMod = new Map();
+let virtualRows = [];
+const rowAt = (id) => (id >= rows.length ? virtualRows[id - rows.length] : rows[id]);
+const LIVE_MOD_RE = /^(?:PhysProof|QuantumInfo|ClassicalInfo)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
+const VIRTUAL_BASE = {
+  isVirtual: true, desc: 'In-flight live proof (pending next PPL3 snapshot)',
+  locStr: '—', thmDeclStr: '—', thmPctStr: '—', depthStr: '—', impStr: '—', blastStr: 'LIVE', blastClass: 'c-live',
+  statClass: 'c-live', trustStr: 'LIVE', trustClass: 'c-live', scopeStr: '—', scopeClass: '', churnStr: '—',
+  auditFlagsStr: 'LIVE', auditFlagsClass: 'c-live', ageStr: '0d', ageRevStr: 'live', mobileStatStr: 'LIVE · NEW', mobileMetaStr: 'in-flight',
+};
+function mergeLiveActiveModules(list) {
+  if (!Array.isArray(list) || !list.length) return false;
+  let chg = false;
+  for (const m of list) {
+    const p = m?.module;
+    if (!p || !LIVE_MOD_RE.test(p)) continue;
+    const o = liveActiveByMod.get(p), ts = Math.max(o?.ts || 0, +m.ts || 0), traces = Math.max(o?.traces || 0, +m.traces || 0);
+    const elapsed_ms = +m.elapsed_ms || o?.elapsed_ms || 0, status = m.status || o?.status || 'active';
+    if (!o || ts !== o.ts || traces !== o.traces || status !== o.status || elapsed_ms !== o.elapsed_ms) {
+      liveActiveByMod.set(p, {
+        module: p, ts, traces, elapsed_ms, status,
+        elab_ms: +m.elab_ms || o?.elab_ms || 0, kernel_ms: +m.kernel_ms || o?.kernel_ms || 0,
+        heartbeats: +m.heartbeats || o?.heartbeats || 0, run_id: m.run_id || o?.run_id || '',
+      });
+      chg = true;
+    }
+  }
+  return chg;
+}
+function liveInfoFor(p) {
+  const la = liveActiveByMod.get(p), tr = liveTracesByMod.get(p), cb = colabByMod.get(p), bw = builtWallByMod.get(p);
+  if (!la && !tr?.length && !cb && !bw) return null;
+  return {
+    traces: Math.max(tr?.length || 0, la?.traces || 0),
+    wallMs: cb?.elapsed_ms || la?.elapsed_ms || bw?.ms || 0,
+    ts: Math.max(la?.ts || 0, cb?.ts || 0, bw?.ts || 0, tr?.length ? tr[tr.length - 1].ts || 0 : 0),
+    status: cb?.status === 'failed' ? 'failed' : la?.status || (cb || bw ? 'built' : 'active'),
+    cb: cb || la,
+  };
+}
 
 function hasProfiledColabData() {
   for (const m of colabByMod.values()) {
@@ -639,124 +623,42 @@ async function openSiliconView(blockId = null, targetView = 'block', targetLens 
 }
 
 const pool = [];
+const mkEl = (tag, cls, txt, tip) => {
+  const n = document.createElement(tag);
+  if (tag === 'button') n.type = 'button';
+  if (cls) n.className = cls;
+  if (txt) n.textContent = txt;
+  if (tip) n.title = tip;
+  return n;
+};
+const CELL_CLS = ['c-num c-s1', 'c-num c-s2', 'c-num c-s3', 'c-num c-s4', 'c-blast c-s5', 'c-stat c-s6', 'c-num c-s7 hide-md', 'c-stat c-w c-s8', 'c-stat c-w c-s9', 'c-num c-w c-s10', 'c-stat c-w c-s11', 'c-num c-w c-s12', 'c-num c-w c-s13'];
 function initPool(minCount = 0) {
   const vh = viewportEl?.clientHeight || window.innerHeight || 1080;
   const target = Math.max(POOL_SIZE, minCount, Math.ceil(vh / Math.max(18, rowHeight)) + 16);
   if (pool.length >= target) return;
   const frag = document.createDocumentFragment();
   for (let i = pool.length; i < target; i++) {
-    const rowEl = document.createElement('div');
-    rowEl.className = 'vrow';
+    const rowEl = mkEl('div', 'vrow');
     rowEl.style.transform = 'translate3d(0,-9999px,0)';
     rowEl.tabIndex = -1;
     rowEl.setAttribute('role', 'option');
-
-    const sMod = document.createElement('span');
-    sMod.className = 'c-mod';
-    const sLdot = document.createElement('span');
-    sLdot.className = 'c-ldot';
-    sLdot.hidden = true;
-    const sPp = document.createElement('span');
-    sPp.className = 'c-pp';
-    sPp.hidden = true;
-    const sSil = document.createElement('button');
-    sSil.type = 'button';
-    sSil.className = 'c-sil';
-    sSil.textContent = 'SILICON';
-    sSil.hidden = true;
-    const sPath = document.createElement('span');
-    sPath.className = 'c-path';
-    const sActs = document.createElement('span');
-    sActs.className = 'c-acts';
-
-    const btnGraph = document.createElement('button');
-    btnGraph.type = 'button';
-    btnGraph.className = 'r-act';
-    btnGraph.textContent = '⌖';
-    btnGraph.title = 'Fly to module in #graph Observatory';
-
-    const btnVer = document.createElement('button');
-    btnVer.type = 'button';
-    btnVer.className = 'r-act r-act-v';
-    btnVer.textContent = 'K';
-    btnVer.title = 'Verify in browser Lean 4 kernel (nanoda_lib Wasm)';
-    btnVer.hidden = true;
-
-    const btnSrc = document.createElement('button');
-    btnSrc.type = 'button';
-    btnSrc.className = 'r-act r-act-src';
-    btnSrc.textContent = '‹›';
-    btnSrc.title = 'Open beautified Lean 4 source viewer';
-
+    const sMod = mkEl('span', 'c-mod'), sLdot = mkEl('span', 'c-ldot'), sPp = mkEl('span', 'c-pp');
+    const sSil = mkEl('button', 'c-sil', 'SILICON'), sPath = mkEl('span', 'c-path'), sActs = mkEl('span', 'c-acts');
+    const btnGraph = mkEl('button', 'r-act', '⌖', 'Fly to module in #graph Observatory');
+    const btnVer = mkEl('button', 'r-act r-act-v', 'K', 'Verify in browser Lean 4 kernel (nanoda_lib Wasm)');
+    const btnSrc = mkEl('button', 'r-act r-act-src', '‹›', 'Open beautified Lean 4 source viewer');
+    sLdot.hidden = sPp.hidden = sSil.hidden = btnVer.hidden = true;
     sActs.append(btnGraph, btnVer, btnSrc);
     sMod.append(sLdot, sPp, sSil, sPath, sActs);
-
-    const s1 = document.createElement('span');
-    s1.className = 'c-num c-s1';
-    const s2 = document.createElement('span');
-    s2.className = 'c-num c-s2';
-    const s3 = document.createElement('span');
-    s3.className = 'c-num c-s3';
-    const s4 = document.createElement('span');
-    s4.className = 'c-num c-s4';
-    const s5 = document.createElement('span');
-    s5.className = 'c-blast c-s5';
-    const s6 = document.createElement('span');
-    s6.className = 'c-stat c-s6';
-    const s7 = document.createElement('span');
-    s7.className = 'c-num c-s7 hide-md';
-    const s8 = document.createElement('span');
-    s8.className = 'c-stat c-w c-s8';
-    const s9 = document.createElement('span');
-    s9.className = 'c-stat c-w c-s9';
-    const s10 = document.createElement('span');
-    s10.className = 'c-num c-w c-s10';
-    const s11 = document.createElement('span');
-    s11.className = 'c-stat c-w c-s11';
-    const s12 = document.createElement('span');
-    s12.className = 'c-num c-w c-s12';
-    const s13 = document.createElement('span');
-    s13.className = 'c-num c-w c-s13';
-    const sDesc = document.createElement('span');
-    sDesc.className = 'c-desc';
-    const sMobMeta = document.createElement('span');
-    sMobMeta.className = 'c-mob-meta';
-
-    rowEl.append(sMod, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, sDesc, sMobMeta);
+    const cs = CELL_CLS.map((c) => mkEl('span', c));
+    const sDesc = mkEl('span', 'c-desc'), sMobMeta = mkEl('span', 'c-mob-meta');
+    rowEl.append(sMod, ...cs, sDesc, sMobMeta);
+    const [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13] = cs;
     const slot = {
-      el: rowEl,
-      sLdot,
-      sPp,
-      sSil,
-      sPath,
-      btnGraph,
-      btnVer,
-      btnSrc,
-      s1,
-      s2,
-      s3,
-      s4,
-      s5,
-      s6,
-      s7,
-      s8,
-      s9,
-      s10,
-      s11,
-      s12,
-      s13,
-      sDesc,
-      sMobMeta,
-      boundIdx: -2,
-      boundY: -9999,
-      rowPos: -1,
-      isActive: false,
-      t: new Array(15),
-      c: new Array(15),
-      hPp: true,
-      hSil: true,
-      hDot: true,
-      hVer: true,
+      el: rowEl, sLdot, sPp, sSil, sPath, btnGraph, btnVer, btnSrc,
+      s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, sDesc, sMobMeta,
+      boundIdx: -2, boundY: -9999, rowPos: -1, isActive: false,
+      t: new Array(15), c: new Array(15), hPp: true, hSil: true, hDot: true, hVer: true,
     };
     rowEl.addEventListener('mouseenter', () => {
       if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
@@ -770,27 +672,23 @@ function initPool(minCount = 0) {
     });
     sSil.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (slot.boundIdx >= 0 && rows[slot.boundIdx]) {
-        const sil = siliconTheoryMap.get(rows[slot.boundIdx].path);
-        if (sil) openSiliconView(sil.block, 'block');
-      }
+      const rm = slot.boundIdx >= 0 ? rowAt(slot.boundIdx) : null;
+      if (rm) { const sil = siliconTheoryMap.get(rm.path); if (sil) openSiliconView(sil.block, 'block'); }
     });
     btnGraph.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (slot.boundIdx >= 0 && rows[slot.boundIdx]) {
-        flyToGraphModule(rows[slot.boundIdx].path);
-      }
+      const rm = slot.boundIdx >= 0 ? rowAt(slot.boundIdx) : null;
+      if (rm && !rm.isVirtual) flyToGraphModule(rm.path);
     });
     btnVer.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (slot.boundIdx >= 0 && rows[slot.boundIdx]) {
-        const pr = proofMap.get(rows[slot.boundIdx].path);
-        if (pr) ensureKernelDrawer(true, pr);
-      }
+      const rm = slot.boundIdx >= 0 ? rowAt(slot.boundIdx) : null;
+      if (rm) { const pr = proofMap.get(rm.path); if (pr) ensureKernelDrawer(true, pr); }
     });
     btnSrc.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (slot.boundIdx >= 0 && rows[slot.boundIdx]) openLeanViewer(rows[slot.boundIdx].path);
+      const rm = slot.boundIdx >= 0 ? rowAt(slot.boundIdx) : null;
+      if (rm) openLeanViewer(rm.path);
     });
 
     pool.push(slot);
@@ -805,7 +703,8 @@ const setCell = (node, slot, idx, txt, cls) => {
 };
 
 function bindRowSlot(slot, modId) {
-  const m = rows[modId];
+  const m = rowAt(modId);
+  if (!m) return;
   slot.sPath.textContent = m.path;
   slot.sDesc.textContent = m.desc;
 
@@ -826,10 +725,11 @@ function bindRowSlot(slot, modId) {
     slot.sSil.hidden = true; slot.hSil = true;
   }
 
-  const traces = liveTracesByMod.get(m.path);
-  const cb = colabByMod.get(m.path);
-  const hideDot = !(traces?.length || cb);
+  const li = liveInfoFor(m.path);
+  const hideDot = !li;
   if (slot.hDot !== hideDot) { slot.sLdot.hidden = hideDot; slot.hDot = hideDot; }
+  slot.sLdot.classList.toggle('is-working', li?.status === 'working');
+  slot.btnGraph.hidden = Boolean(m.isVirtual);
 
   const pr = proofMap.get(m.path);
   const hideVer = !pr;
@@ -837,8 +737,6 @@ function bindRowSlot(slot, modId) {
 
   const isCompact = isCompactViewport();
   if (colPreset === 'wide' && !isCompact) {
-    const bw = builtWallByMod.get(m.path);
-    const wallMs = cb?.elapsed_ms > 0 ? cb.elapsed_ms : bw?.ms || 0;
     setCell(slot.s1, slot, 1, m.locStr, 'c-num c-s1');
     setCell(slot.s2, slot, 2, m.thmDeclStr, 'c-num c-s2');
     setCell(slot.s3, slot, 3, m.thmPctStr, 'c-num c-s3');
@@ -851,10 +749,13 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s10, slot, 10, m.churnStr, 'c-num c-w c-s10');
     setCell(slot.s11, slot, 11, m.auditFlagsStr, `c-stat c-w c-s11 ${m.auditFlagsClass}`);
     setCell(slot.s12, slot, 12, m.ageStr, 'c-num c-w c-s12');
-    if (cb?.status === 'failed') setCell(slot.s13, slot, 13, 'FAIL', 'c-num c-w c-s13 c-ax');
-    else if (wallMs > 0 && traces?.length) setCell(slot.s13, slot, 13, `●${traces.length} ${fmtMsCompact(wallMs)}`, 'c-num c-w c-s13 c-live');
-    else if (wallMs > 0) setCell(slot.s13, slot, 13, `✓ ${fmtMsCompact(wallMs)}`, 'c-num c-w c-s13 c-pure');
-    else if (traces?.length) setCell(slot.s13, slot, 13, `● ${traces.length}`, 'c-num c-w c-s13 c-live');
+    if (li?.status === 'working') setCell(slot.s13, slot, 13, li.traces ? `●LIVE ${li.traces}` : '● LIVE', 'c-num c-w c-s13 c-live');
+    else if (li?.status === 'failed') setCell(slot.s13, slot, 13, 'FAIL', 'c-num c-w c-s13 c-ax');
+    else if (li?.status === 'sorry') setCell(slot.s13, slot, 13, li.traces ? `◆ ${li.traces}` : 'SORRY', 'c-num c-w c-s13 c-sorry');
+    else if (li?.wallMs > 0 && li.traces) setCell(slot.s13, slot, 13, `●${li.traces} ${fmtMsCompact(li.wallMs)}`, 'c-num c-w c-s13 c-live');
+    else if (li?.wallMs > 0) setCell(slot.s13, slot, 13, `✓ ${fmtMsCompact(li.wallMs)}`, 'c-num c-w c-s13 c-pure');
+    else if (li?.traces) setCell(slot.s13, slot, 13, `● ${li.traces}`, 'c-num c-w c-s13 c-live');
+    else if (li) setCell(slot.s13, slot, 13, li.status === 'built' ? 'BUILT ✓' : 'LIVE', `c-num c-w c-s13 ${li.status === 'built' ? 'c-pure' : 'c-live'}`);
     else setCell(slot.s13, slot, 13, '—', 'c-num c-w c-s13');
   } else if (colPreset === 'audit' && !isCompact) {
     setCell(slot.s1, slot, 1, m.thmPctStr, 'c-num c-s1');
@@ -865,28 +766,23 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s6, slot, 6, m.churnStr, 'c-num c-s6');
     setCell(slot.s7, slot, 7, m.auditFlagsStr, `c-stat c-s7 hide-md ${m.auditFlagsClass}`);
   } else if (colPreset === 'live' && !isCompact) {
-    const bw = builtWallByMod.get(m.path);
-    const wallMs = cb?.elapsed_ms > 0 ? cb.elapsed_ms : bw?.ms || 0;
-    const profiled = hasProfiledColabData();
-    setCell(slot.s1, slot, 1, traces?.length ? `● ${traces.length}` : '—', `c-num c-s1 ${traces?.length ? 'c-live' : ''}`);
-    if (profiled) {
+    const cb = li?.cb, wallMs = li?.wallMs || 0;
+    setCell(slot.s1, slot, 1, li?.traces ? `● ${li.traces}` : li ? '●' : '—', `c-num c-s1 ${li ? 'c-live' : ''}`);
+    if (hasProfiledColabData()) {
       setCell(slot.s2, slot, 2, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s2 ${wallMs > 0 ? 'c-sorry' : ''}`);
       setCell(slot.s3, slot, 3, cb?.elab_ms > 0 ? fmtMsCompact(cb.elab_ms) : '—', 'c-num c-s3');
       setCell(slot.s4, slot, 4, cb?.kernel_ms > 0 ? fmtMsCompact(cb.kernel_ms) : '—', `c-num c-s4 ${cb?.kernel_ms > 0 ? 'c-pure' : ''}`);
       setCell(slot.s5, slot, 5, cb?.heartbeats > 0 ? fmtCompactNum(cb.heartbeats) : '—', 'c-num c-s5');
-      setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
-      setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
     } else {
-      const builtStatus = cb?.status === 'failed' ? 'FAIL' : (cb || bw) ? 'BUILT ✓' : '—';
-      const builtCls = cb?.status === 'failed' ? 'c-ax' : (cb || bw) ? 'c-pure' : '';
-      setCell(slot.s2, slot, 2, builtStatus, `c-stat c-s2 ${builtCls}`);
+      const st = li?.status || '';
+      const [bTxt, bCls] = st === 'working' ? ['WORKING', 'c-live'] : st === 'failed' ? ['FAIL', 'c-ax'] : st === 'sorry' ? ['SORRY', 'c-sorry'] : (st === 'built' || wallMs > 0) ? ['BUILT ✓', 'c-pure'] : li ? ['LIVE', 'c-live'] : ['—', ''];
+      setCell(slot.s2, slot, 2, bTxt, `c-stat c-s2 ${bCls}`);
       setCell(slot.s3, slot, 3, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s3 ${wallMs > 0 ? 'c-sorry' : ''}`);
-      const lastTs = Math.max(cb?.ts || 0, bw?.ts || 0, traces?.length ? traces[traces.length - 1].ts || 0 : 0);
-      setCell(slot.s4, slot, 4, lastTs > 0 ? fmtClock(lastTs) : '—', `c-num c-s4 ${lastTs > 0 ? 'c-live' : ''}`);
+      setCell(slot.s4, slot, 4, li?.ts > 0 ? fmtClock(li.ts) : '—', `c-num c-s4 ${li?.ts > 0 ? 'c-live' : ''}`);
       setCell(slot.s5, slot, 5, pr ? `${m.status} ·K` : m.statusRich, `c-stat c-s5 ${m.statClass}`);
-      setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
-      setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
     }
+    setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
+    setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
   } else {
     setCell(slot.s1, slot, 1, m.locStr, 'c-num c-s1');
     setCell(slot.s2, slot, 2, m.thmDeclStr, 'c-num c-s2');
@@ -1034,8 +930,9 @@ function wantsLiveColumns() {
 }
 
 function computeEffectiveColPreset() {
-  if (autoLiveCols && wantsLiveColumns()) return 'live';
+  if (autoLiveCols && (sortMode === 12 || liveOnlyFilter || liveQueryOnly)) return 'live';
   if (wideAuto && !isCompactViewport()) return 'wide';
+  if (autoLiveCols && wantsLiveColumns()) return 'live';
   return userColPreset;
 }
 
@@ -1079,49 +976,26 @@ function setColPreset(name) {
   renderPool(true);
 }
 
+const AUDIT_PRESETS = {
+  'top-sorry': [FLAG_SORRY, FLAG_VENDOR, 6, 'core', false],
+  'deep-pure': [FLAG_TRANS_PURE, 0, 7, 'core', false],
+  'compiler-trusted': [FLAG_ND, FLAG_VENDOR, 6, 'audit', false],
+  pillars: [FLAG_PILLAR, 0, 11, 'core', false],
+  'hot-frontier': [0, FLAG_VENDOR, 10, 'audit', false],
+  'slow-colab': [0, 0, 12, 'live', true],
+  'perm-gaps': [FLAG_PERM_GAP, 0, 6, 'audit', false],
+};
 function applyAuditPreset(name) {
-  reqFlags = 0;
-  forbidFlags = 0;
-  scopeFilter = -1;
-  liveOnlyFilter = false;
-  sortDir = 0;
-  if (name === 'top-sorry') {
-    reqFlags = FLAG_SORRY;
-    forbidFlags = FLAG_VENDOR;
-    sortMode = 6;
-    setColPreset('core');
-  } else if (name === 'deep-pure') {
-    reqFlags = FLAG_TRANS_PURE;
-    sortMode = 7;
-    setColPreset('core');
-  } else if (name === 'compiler-trusted') {
-    reqFlags = FLAG_ND;
-    forbidFlags = FLAG_VENDOR;
-    sortMode = 6;
-    setColPreset('audit');
-  } else if (name === 'pillars') {
-    reqFlags = FLAG_PILLAR;
-    sortMode = 11;
-    setColPreset('core');
-  } else if (name === 'hot-frontier') {
-    forbidFlags = FLAG_VENDOR;
-    sortMode = 10;
-    setColPreset('audit');
-  } else if (name === 'slow-colab') {
-    liveOnlyFilter = true;
-    sortMode = 12;
-    setColPreset('live');
-  } else if (name === 'perm-gaps') {
-    reqFlags = FLAG_PERM_GAP;
-    sortMode = 6;
-    setColPreset('audit');
+  scopeFilter = -1; sortDir = 0;
+  const spec = AUDIT_PRESETS[name];
+  if (spec) {
+    [reqFlags, forbidFlags, sortMode, , liveOnlyFilter] = spec;
+    setColPreset(spec[3]);
   } else {
-    sortMode = 0;
+    reqFlags = forbidFlags = 0; liveOnlyFilter = false; sortMode = 0;
   }
   sortSelect.value = String(sortMode);
-  syncFilterUi();
-  syncLiveConnections();
-  runSearch(true);
+  syncFilterUi(); syncLiveConnections(); runSearch(true);
 }
 
 function runSearch(resetScroll = true) {
@@ -1149,6 +1023,7 @@ function runSearch(resetScroll = true) {
   const effLiveOnly = liveOnlyFilter || parsedLiveOnly;
 
   let outCount = 0;
+  virtualRows = [];
   const hasCellSet = Boolean(customModuleSet && customModuleSet.paths.size > 0);
   if (effLiveOnly || hasCellSet) {
     const cellSet = hasCellSet ? customModuleSet.paths : null;
@@ -1157,7 +1032,7 @@ function runSearch(resetScroll = true) {
       const p = rows[id]?.path;
       if (!p) continue;
       if (cellSet && !cellSet.has(p)) continue;
-      if (effLiveOnly && !(colabByMod.has(p) || liveTracesByMod.has(p) || builtWallByMod.has(p))) continue;
+      if (effLiveOnly && !liveInfoFor(p)) continue;
       activeIds[outCount++] = id;
     }
   } else {
@@ -1165,20 +1040,25 @@ function runSearch(resetScroll = true) {
     outCount = hits;
   }
 
+  if ((sortMode === 13 || effLiveOnly) && !hasCellSet && areaFilter === -1 && reqFlags === 0 && scopeFilter === -1 && liveActiveByMod.size) {
+    const qLow = qInput.value.replace(/\b-?is:[a-z0-9_-]+/gi, '').trim().toLowerCase();
+    for (const [p, la] of liveActiveByMod) {
+      if (pathToRowId.get(p) !== undefined || (qLow && !p.toLowerCase().includes(qLow)) || outCount >= activeIds.length) continue;
+      const st = la.status === 'working' ? 'WORKING' : 'IN-FLIGHT';
+      virtualRows.push({ ...VIRTUAL_BASE, path: p, status: st, statusRich: st, url: `https://github.com/mischa-thisness/PhysProof/blob/main/${p.replace(/\./g, '/')}.lean` });
+      activeIds[outCount++] = rows.length + virtualRows.length - 1;
+    }
+  }
+
   if ((sortMode === 12 || sortMode === 13) && outCount > 1) {
     const tmp = Array.from(activeIds.subarray(0, outCount));
     const asc = sortDir === 1;
     const score = (id) => {
-      const p = rows[id]?.path;
-      if (sortMode === 12) return colabByMod.get(p)?.elapsed_ms || builtWallByMod.get(p)?.ms || 0;
-      const tr = liveTracesByMod.get(p);
-      const cb = colabByMod.get(p);
-      const bw = builtWallByMod.get(p);
-      return Math.max(
-        tr?.length ? tr[tr.length - 1].ts || tr.length : 0,
-        cb?.ts || (cb ? 1 : 0),
-        bw?.ts || 0
-      );
+      const p = rowAt(id)?.path;
+      const li = p ? liveInfoFor(p) : null;
+      if (!li) return 0;
+      if (sortMode === 12) return li.wallMs || 0;
+      return (li.status === 'working' ? 2e15 : 1e15) + (li.ts || li.traces || 1);
     };
     tmp.sort((a, b) => {
       const ka = score(a);
@@ -1201,11 +1081,12 @@ function runSearch(resetScroll = true) {
   } else if (activeCursor >= activeCount) {
     activeCursor = Math.max(0, activeCount - 1);
   }
-  matchCountEl.textContent = `${activeCount}/${rows.length}`;
+  matchCountEl.textContent = virtualRows.length ? `${activeCount}/${rows.length}+` : `${activeCount}/${rows.length}`;
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
   recordEngineLatencySample(dtUs);
   updateColumnHeaders();
-  renderPool(presetChanged, resetScroll ? 0 : -1);
+  if (!livePaneEl.hidden) liveUi?.refreshActiveProofs?.();
+  renderPool(presetChanged || sortMode >= 12 || virtualRows.length > 0, resetScroll ? 0 : -1);
   return dtUs;
 }
 
@@ -1263,6 +1144,10 @@ function ensureDossierUiLoaded() {
 }
 
 async function openModuleDossier(modId, ext = null) {
+  if (!ext && modId >= rows.length) {
+    const vm = rowAt(modId);
+    if (vm) return openModuleDossier(-1, { modPath: vm.path, repo: 'physproof', relPath: `${vm.path.replace(/\./g, '/')}.lean`, githubUrl: vm.url, label: 'LIVE IN-FLIGHT' });
+  }
   if (!modDossierEl || !mdBodyEl || (!ext && (modId < 0 || modId >= rows.length))) return;
   const already = !ext && openDossierId === modId && !openExternalDossierInfo && !modDossierEl.hidden && mdBodyEl.childElementCount > 0;
   openDossierId = ext ? -1 : modId;
@@ -1859,6 +1744,17 @@ function ensureLiveUiLoaded() {
           colabByMod,
           builtWallByMod,
           liveTracesByMod,
+          liveActiveByMod,
+          mergeLiveActiveModules,
+          getPathToRowId: () => pathToRowId,
+          openModuleDossierByPath,
+          setIndexLiveMode: (toggleOnly = false) => {
+            if (currentMode !== 'index') switchView('index');
+            if (toggleOnly && sortMode === 13) liveOnlyFilter = !liveOnlyFilter;
+            else { sortMode = 13; sortDir = 0; autoLiveCols = true; }
+            if (sortSelect) sortSelect.value = '13';
+            syncFilterUi(); syncResponsiveIndexPreset(false); syncLiveConnections(); runSearch(true);
+          },
           mainTraceFreshAt,
           buildSnapshotsByRunId,
           recentMainTraceEvents,
@@ -2031,6 +1927,7 @@ function toggleLive(forceState, forceMode = null) {
   if (next && !kernelDrawerEl.hidden) ensureKernelDrawer(false);
   if (next && isCompactViewport()) closeModuleDossier();
   livePaneEl.hidden = !next;
+  syncResponsiveIndexPreset(false);
   if (next) {
     ensureLiveUiLoaded().then((ui) => {
       if (!ui || livePaneEl.hidden) return;
@@ -2334,70 +2231,37 @@ function switchView(mode, subTab = null) {
     if (!kernelDrawerEl.hidden) kernelDrawerEl.hidden = true;
   }
   currentMode = mode;
-  const isIndex = mode === 'index';
-  const isGraph = mode === 'graph';
-  const isTel = mode === 'telemetry';
-  const isRiscv = mode === 'riscv';
-  const isSoc = mode === 'soc';
-  const isJournal = mode === 'journal';
-  const isControl = mode === 'control';
-  const isLab = mode === 'lab';
-  const isEngine = mode === 'engine';
-  indexPaneEl.hidden = !isIndex;
-  graphViewEl.hidden = !isGraph;
-  telemetryViewEl.hidden = !isTel;
-  riscvViewEl.hidden = !isRiscv;
-  if (socViewEl) socViewEl.hidden = !isSoc;
-  if (journalViewEl) journalViewEl.hidden = !isJournal;
-  if (controlViewEl) controlViewEl.hidden = !isControl;
-  if (labViewEl) labViewEl.hidden = !isLab;
-  if (engineViewEl) engineViewEl.hidden = !isEngine;
-
+  const isGraph = mode === 'graph', isTel = mode === 'telemetry', isRiscv = mode === 'riscv', isSoc = mode === 'soc', isControl = mode === 'control';
+  for (const [elRef, key] of [
+    [indexPaneEl, 'index'], [graphViewEl, 'graph'], [telemetryViewEl, 'telemetry'], [riscvViewEl, 'riscv'],
+    [socViewEl, 'soc'], [journalViewEl, 'journal'], [controlViewEl, 'control'], [labViewEl, 'lab'], [engineViewEl, 'engine'],
+  ]) if (elRef) elRef.hidden = mode !== key;
   graphController?.setPaused(!isGraph);
   socController?.setPaused(!isSoc);
   controlController?.setPaused(!isControl);
   if (!isTel) telemetryUi?.deactivate();
-
+  const setHash = (h) => { if (location.hash !== h) history.replaceState(null, '', h); };
   if (isTel) {
     livePaneEl.hidden = true;
-    ensureTelemetryUiLoaded().then((ui) => {
-      if (currentMode === 'telemetry') ui?.activate();
-    });
-    if (location.hash !== '#telemetry') history.replaceState(null, '', '#telemetry');
-  } else if (isGraph) {
-    ensureGraphMounted();
-    if (location.hash !== '#graph') history.replaceState(null, '', '#graph');
-  } else if (isRiscv) {
-    ensureRiscvMounted();
-    if (location.hash !== '#os') history.replaceState(null, '', '#os');
-  } else if (isSoc) {
-    ensureSocMounted();
-    if (location.hash !== '#soc') history.replaceState(null, '', '#soc');
-  } else if (isJournal) {
-    ensureJournalMounted();
-    if (location.hash !== '#journal') history.replaceState(null, '', '#journal');
-  } else if (isControl) {
-    ensureControlMounted();
-    if (location.hash !== '#control') history.replaceState(null, '', '#control');
-  } else if (isLab) {
+    ensureTelemetryUiLoaded().then((ui) => { if (currentMode === 'telemetry') ui?.activate(); });
+    setHash('#telemetry');
+  } else if (isGraph) { ensureGraphMounted(); setHash('#graph'); }
+  else if (isRiscv) { ensureRiscvMounted(); if (location.hash !== '#os') history.replaceState(null, '', '#os'); }
+  else if (isSoc) { ensureSocMounted(); setHash('#soc'); }
+  else if (mode === 'journal') { ensureJournalMounted(); setHash('#journal'); }
+  else if (isControl) { ensureControlMounted(); setHash('#control'); }
+  else if (mode === 'lab') {
     ensureLabMounted(subTab);
     const effTab = subTab || labController?.getActiveLab?.() || null;
-    const targetHash = effTab && effTab !== 'bell'
-      ? `#lab/${effTab}`
-      : (parseLabHash(location.hash) ? location.hash : '#lab');
-    if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
-  } else if (isEngine) {
-    ensureEngineMounted();
-    if (location.hash !== '#engine') history.replaceState(null, '', '#engine');
-  } else {
-    if (/^#(?:telemetry|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(location.hash)) {
-      history.replaceState(null, '', '/');
-    }
+    setHash(effTab && effTab !== 'bell' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab'));
+  } else if (mode === 'engine') { ensureEngineMounted(); setHash('#engine'); }
+  else {
+    if (/^#(?:telemetry|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(location.hash)) history.replaceState(null, '', '/');
     renderPool(false);
   }
   syncLiveConnections();
   syncNavState();
-  if (isRiscv || isSoc || isTel || isJournal || isControl) ensureFramesLoaded(mode);
+  if (isRiscv || isSoc || isTel || mode === 'journal' || isControl) ensureFramesLoaded(mode);
   window.dispatchEvent(new CustomEvent('ppl:view-change', { detail: { view: mode } }));
 }
 
@@ -2759,6 +2623,8 @@ function wireEvents() {
       sortDir = 0;
     }
     sortSelect.value = String(sortMode);
+    if (sortMode === 12 || sortMode === 13) autoLiveCols = true;
+    else if (!wantsLiveColumns()) autoLiveCols = false;
     syncLiveConnections();
     runSearch(true);
   });
@@ -2954,9 +2820,9 @@ function wireEvents() {
     if (e.key === 'Enter' && !inInput && activeCount > 0) {
       e.preventDefault();
       const id = activeIds[activeCursor];
-      const m = rows[id];
+      const m = rowAt(id);
       if (m) {
-        if (openDossierId === id && modDossierEl && !modDossierEl.hidden) openLeanViewer(m.path);
+        if (!m.isVirtual && openDossierId === id && modDossierEl && !modDossierEl.hidden) openLeanViewer(m.path);
         else openModuleDossier(id);
       }
     }
@@ -2987,6 +2853,10 @@ async function boot() {
 
   const [wasmBytes, binBuf, metaJson] = await Promise.all([wasmPromise, binPromise, metaPromise]);
   meta = metaJson;
+  if (baked?.liveModules) mergeLiveActiveModules(baked.liveModules);
+  if (baked?.live?.active && baked.live.active_module) {
+    mergeLiveActiveModules([{ module: baked.live.active_module, ts: baked.live.updated_at || Date.now(), status: 'working' }]);
+  }
   if (baked?.live || baked?.liveLeanOs || baked?.liveSoc) {
     applyBakedLiveHeader(baked.live, baked.liveLeanOs, baked.liveSoc);
   }
@@ -3271,6 +3141,7 @@ async function boot() {
   });
 
   populateHeader(baked?.edge);
+  if (sortSelect) sortSelect.value = String(sortMode);
   syncFilterUi();
   initPool();
   syncResponsiveIndexPreset(false);
@@ -3298,7 +3169,11 @@ async function boot() {
   import(assetUrl('/telemetry.js'))
     .then(({ startTelemetry }) =>
       startTelemetry({ coldBootMs: bootMs, wasmBytes: wasmLen, wasmSearchUs: firstSearchUs }, (rm) => {
-        if (!livePaneEl.hidden || !rm) return;
+        if (!rm) return;
+        if (mergeLiveActiveModules(rm.main?.active_modules)) {
+          scheduleIndexLiveRefresh(sortMode === 13 || liveOnlyFilter, false);
+        }
+        if (!livePaneEl.hidden) return;
         if (rm.main?.build) latestBuild = rm.main.build;
         if (rm['lean-os']?.build) latestLeanOsBuild = rm['lean-os'].build;
         applyBakedLiveHeader(rm.main?.status, rm['lean-os']?.status, rm.soc?.status);
@@ -3344,8 +3219,8 @@ async function boot() {
         if (openDossierId >= 0) openModuleDossier(openDossierId);
       }
     });
-    if (baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active) {
-      ensureLiveUiLoaded();
+    if (sortMode === 13 || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active) {
+      ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
     }
   });
 }

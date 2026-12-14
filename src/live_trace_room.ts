@@ -203,6 +203,47 @@ export interface LiveSessionState {
   archived_up_to_seq?: number;
 }
 
+export interface LiveActiveModule {
+  module: string;
+  ts: number;
+  traces: number;
+  elapsed_ms: number;
+  elab_ms?: number;
+  kernel_ms?: number;
+  heartbeats?: number;
+  status: 'working' | 'built' | 'failed' | 'sorry' | 'active';
+  run_id?: string;
+}
+
+const VALID_LEAN_MOD_RE =
+  /^(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
+const TEXT_LEAN_MOD_RE =
+  /\b(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+\b/g;
+const TEXT_LEAN_PATH_RE =
+  /\b((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\/[A-Z][A-Za-z0-9_'-]*)+)\.lean\b/g;
+const BUILT_MOD_DUR_RE =
+  /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
+
+export function isValidLeanModuleName(name: string): boolean {
+  return typeof name === 'string' && VALID_LEAN_MOD_RE.test(name.trim());
+}
+
+export function extractLeanModulesFromText(text: string): string[] {
+  if (typeof text !== 'string' || !text) return [];
+  const out = new Set<string>();
+  TEXT_LEAN_MOD_RE.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = TEXT_LEAN_MOD_RE.exec(text)) !== null) {
+    if (VALID_LEAN_MOD_RE.test(m[0])) out.add(m[0]);
+  }
+  TEXT_LEAN_PATH_RE.lastIndex = 0;
+  while ((m = TEXT_LEAN_PATH_RE.exec(text)) !== null) {
+    const dotted = m[1].replace(/\//g, '.');
+    if (VALID_LEAN_MOD_RE.test(dotted)) out.add(dotted);
+  }
+  return [...out];
+}
+
 export interface LiveEventsPage {
   first_seq: number;
   latest_seq: number;
@@ -563,6 +604,174 @@ export class LiveTraceRoom extends DurableObject<Env> {
 
   async getStatus(): Promise<LiveSessionState> {
     return this.readSessionState();
+  }
+
+  /**
+   * Bounded O(1) tail aggregation of active & recently worked-on Lean proof modules
+   * across running Colab builds, recent build_modules, active session_meta, and recent trace events.
+   * Zero full-table scans; filters out non-module slugs (e.g. `PhysProof.git`).
+   */
+  private readActiveModules(limit = 64): LiveActiveModule[] {
+    const safeLimit = Math.max(1, Math.min(128, Math.floor(limit || 64)));
+    const now = Date.now();
+    const freshCutoff = now - 5 * 60 * 1000;
+    const byMod = new Map<string, LiveActiveModule>();
+
+    const touch = (
+      mod: string,
+      ts: number,
+      patch: Partial<Omit<LiveActiveModule, 'module' | 'ts'>> = {},
+      allowStatusUpgrade = true
+    ) => {
+      const clean = (mod || '').trim();
+      if (!VALID_LEAN_MOD_RE.test(clean)) return;
+      let cur = byMod.get(clean);
+      if (!cur) {
+        cur = {
+          module: clean,
+          ts: ts || 0,
+          traces: patch.traces || 0,
+          elapsed_ms: patch.elapsed_ms || 0,
+          status: patch.status || 'active',
+        };
+        if (patch.elab_ms) cur.elab_ms = patch.elab_ms;
+        if (patch.kernel_ms) cur.kernel_ms = patch.kernel_ms;
+        if (patch.heartbeats) cur.heartbeats = patch.heartbeats;
+        if (patch.run_id) cur.run_id = patch.run_id;
+        byMod.set(clean, cur);
+        return;
+      }
+      if (ts > cur.ts) cur.ts = ts;
+      if (patch.traces) cur.traces += patch.traces;
+      if (patch.elapsed_ms && !cur.elapsed_ms) cur.elapsed_ms = patch.elapsed_ms;
+      if (patch.elab_ms && !cur.elab_ms) cur.elab_ms = patch.elab_ms;
+      if (patch.kernel_ms && !cur.kernel_ms) cur.kernel_ms = patch.kernel_ms;
+      if (patch.heartbeats && !cur.heartbeats) cur.heartbeats = patch.heartbeats;
+      if (patch.run_id && !cur.run_id) cur.run_id = patch.run_id;
+      if (allowStatusUpgrade && patch.status) {
+        if (cur.status === 'working') {
+          // Keep 'working' unless a newer explicit completion/failure superseded it
+          if ((patch.status === 'built' || patch.status === 'failed') && ts > cur.ts + 1000) {
+            cur.status = patch.status;
+          }
+        } else if (patch.status === 'working') {
+          cur.status = 'working';
+        } else if (cur.status === 'active') {
+          cur.status = patch.status;
+        }
+      }
+    };
+
+    // 1. Active session module (if fresh)
+    const sess = this.readSessionState();
+    if (sess.active && sess.active_module && isValidLeanModuleName(sess.active_module)) {
+      touch(sess.active_module, sess.updated_at || now, { status: 'working' });
+    }
+
+    // 2. Recent Colab build runs (indexed by updated_at DESC)
+    const recentRuns = this.ctx.storage.sql
+      .exec<{
+        run_id: string;
+        status: string;
+        target: string;
+        updated_at: number;
+      }>('SELECT run_id, status, target, updated_at FROM build_runs ORDER BY updated_at DESC LIMIT 12')
+      .toArray();
+    for (const r of recentRuns) {
+      const isFreshRunning = r.status === 'running' && r.updated_at > freshCutoff;
+      const runStatus: LiveActiveModule['status'] = isFreshRunning
+        ? 'working'
+        : r.status === 'failed'
+          ? 'failed'
+          : r.status === 'completed'
+            ? 'built'
+            : 'active';
+      for (const tok of (r.target || '').split(/[\s+,]+/)) {
+        if (VALID_LEAN_MOD_RE.test(tok)) {
+          touch(tok, r.updated_at || 0, { status: runStatus, run_id: r.run_id });
+        }
+      }
+    }
+
+    // 3. Recent compiled build_modules (PK reverse tail scan, O(200))
+    const modRows = this.ctx.storage.sql
+      .exec<{
+        run_id: string;
+        ts: number;
+        module: string;
+        elapsed_ms: number;
+        elab_ms: number;
+        kernel_ms: number;
+        heartbeats: number;
+        status: string;
+      }>(
+        'SELECT run_id, ts, module, elapsed_ms, elab_ms, kernel_ms, heartbeats, status FROM build_modules ORDER BY id DESC LIMIT 200'
+      )
+      .toArray();
+    for (const m of modRows) {
+      if (!VALID_LEAN_MOD_RE.test(m.module)) continue;
+      const st: LiveActiveModule['status'] =
+        m.status === 'failed' ? 'failed' : m.status === 'ok' ? 'built' : 'active';
+      touch(m.module, m.ts || 0, {
+        elapsed_ms: m.elapsed_ms > 0 ? Math.round(m.elapsed_ms) : 0,
+        elab_ms: m.elab_ms > 0 ? Math.round(m.elab_ms) : undefined,
+        kernel_ms: m.kernel_ms > 0 ? Math.round(m.kernel_ms) : undefined,
+        heartbeats: m.heartbeats > 0 ? m.heartbeats : undefined,
+        status: st,
+        run_id: m.run_id,
+      });
+    }
+
+    // 4. Recent live trace events (PK reverse tail scan, O(300))
+    const evRows = this.ctx.storage.sql
+      .exec<{ ts: number; kind: string; module: string; text: string }>(
+        'SELECT ts, kind, module, text FROM events ORDER BY seq DESC LIMIT 300'
+      )
+      .toArray();
+    for (const ev of evRows) {
+      const mods = new Set<string>();
+      if (ev.module && VALID_LEAN_MOD_RE.test(ev.module)) mods.add(ev.module);
+      const builtMatch = ev.text ? BUILT_MOD_DUR_RE.exec(ev.text) : null;
+      let builtMs = 0;
+      if (builtMatch) {
+        mods.add(builtMatch[1]);
+        const v = parseFloat(builtMatch[2]);
+        if (Number.isFinite(v) && v > 0) builtMs = Math.round(builtMatch[3] === 's' ? v * 1000 : v);
+      }
+      if (ev.text) {
+        for (const extracted of extractLeanModulesFromText(ev.text)) mods.add(extracted);
+      }
+      if (!mods.size) continue;
+      const low = (ev.text || '').toLowerCase();
+      let evStatus: LiveActiveModule['status'] = 'active';
+      if (builtMatch || low.includes('] built ') || low.startsWith('built ')) evStatus = 'built';
+      else if (low.includes(': error:') || low.startsWith('error:') || low.includes('build failed')) evStatus = 'failed';
+      else if (low.includes("declaration uses 'sorry'") || low.includes('declaration uses `sorry`')) evStatus = 'sorry';
+      else if (ev.ts > freshCutoff && (low.includes('] building ') || low.startsWith('building '))) evStatus = 'working';
+
+      for (const mod of mods) {
+        touch(mod, ev.ts || 0, {
+          traces: 1,
+          elapsed_ms: builtMatch && builtMatch[1] === mod ? builtMs : 0,
+          status: evStatus,
+        });
+      }
+    }
+
+    return [...byMod.values()]
+      .sort((a, b) => {
+        const wa = a.status === 'working' ? 1 : 0;
+        const wb = b.status === 'working' ? 1 : 0;
+        if (wa !== wb) return wb - wa;
+        if (a.ts !== b.ts) return b.ts - a.ts;
+        if (a.traces !== b.traces) return b.traces - a.traces;
+        return a.module.localeCompare(b.module);
+      })
+      .slice(0, safeLimit);
+  }
+
+  async getActiveModules(limit = 64): Promise<LiveActiveModule[]> {
+    return this.readActiveModules(limit);
   }
 
   async getEventsPage(opts: {
@@ -1616,6 +1825,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     const firstInReplay = replay.length ? replay[0].seq : 0;
     const lastInReplay = replay.length ? replay[replay.length - 1].seq : 0;
     const buildSnap = this.readBuildSnapshot();
+    const activeModules = this.readActiveModules(64);
     server.send(
       JSON.stringify({
         type: 'hello',
@@ -1624,6 +1834,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         has_more_before: sinceSeq === 0 && replay.length > 0 && firstInReplay > state.first_seq,
         has_more_after: sinceSeq > 0 && replay.length > 0 && lastInReplay < state.latest_seq,
         build: buildSnap,
+        active_modules: activeModules,
       })
     );
 

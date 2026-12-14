@@ -68,8 +68,8 @@ import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.9';
-const ROOT_CACHE_PATH = '/__edge_root_v43';
+const ASSET_REV = '0.18.10';
+const ROOT_CACHE_PATH = '/__edge_root_v44';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v43';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v43';
 
@@ -770,17 +770,29 @@ async function handleRootHtml(
       const liveStub = env.LIVE_TRACE.getByName('main');
       const leanOsStub = env.LIVE_TRACE.getByName('lean-os');
       const socStub = env.LIVE_TRACE.getByName('soc');
-      const [htmlRes, wasmRes, metaPack, liveState, liveBuild, leanOsState, leanOsBuild, socState] =
-        await Promise.all([
-          env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
-          env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
-          readLiveMeta(request, env),
-          withTimeout(liveStub.getStatus(), 350, null),
-          withTimeout(liveStub.getBuildHeader(), 350, DO_TIMEOUT),
-          withTimeout(leanOsStub.getStatus(), 350, null),
-          withTimeout(leanOsStub.getBuildHeader(), 350, DO_TIMEOUT),
-          withTimeout(socStub.getStatus(), 350, null),
-        ]);
+      const [
+        htmlRes,
+        wasmRes,
+        metaPack,
+        liveState,
+        liveBuild,
+        liveModules,
+        leanOsState,
+        leanOsBuild,
+        socState,
+      ] = await Promise.all([
+        env.ASSETS.fetch(new Request(new URL('/index.html', request.url))),
+        env.ASSETS.fetch(new Request(new URL('/physproof.wasm', request.url))),
+        readLiveMeta(request, env),
+        withTimeout(liveStub.getStatus(), 350, null),
+        withTimeout(liveStub.getBuildHeader(), 350, DO_TIMEOUT),
+        typeof liveStub.getActiveModules === 'function'
+          ? withTimeout(liveStub.getActiveModules(64), 350, [])
+          : Promise.resolve([]),
+        withTimeout(leanOsStub.getStatus(), 350, null),
+        withTimeout(leanOsStub.getBuildHeader(), 350, DO_TIMEOUT),
+        withTimeout(socStub.getStatus(), 350, null),
+      ]);
       // Only fall back to R2 on actual DO timeout (never on authoritative null -> zero R2 NoSuchKey errors!)
       const buildSnap =
         liveBuild === DO_TIMEOUT
@@ -802,6 +814,7 @@ async function handleRootHtml(
           wasmB64,
           wasmBytes: wasmBuf.byteLength,
           live: liveState,
+          liveModules: Array.isArray(liveModules) ? liveModules : [],
           liveLeanOs: leanOsState,
           liveSoc: socState,
           build: buildSnap,

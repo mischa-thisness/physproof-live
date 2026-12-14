@@ -141,6 +141,7 @@
         </select>
         <label class="sr-only" for="sort-select">Sort order</label>
         <select id="sort-select" class="sel hide-watch" aria-label="Sort modules">
+          <option value="13" selected>Sort: Live Active</option>
           <option value="0">Sort: Path</option>
           <option value="6">Sort: Blast Radius ↓</option>
           <option value="5">Sort: Debt First</option>
@@ -154,7 +155,6 @@
           <option value="11">Sort: PP-XXXX Pillars</option>
           <option value="4">Sort: Newest</option>
           <option value="12">Sort: Colab Build ↓</option>
-          <option value="13">Sort: Live Active</option>
         </select>
         <div id="col-preset-group" class="flag-group col-preset-group hide-sm" data-ctrl="seg" role="group" aria-label="Index column preset">
           <button class="fbtn active" data-preset="core" type="button" title="Core structural + epistemic columns">CORE</button>
@@ -310,6 +310,7 @@
       </div>
 
       <div id="live-intel-bar" class="live-intel-bar" hidden aria-label="Live Session Intelligence Digest"></div>
+      <div id="live-active-proofs" class="live-active-proofs" hidden aria-label="Active and recently worked-on live proofs"></div>
 
       <div id="live-streams" class="live-streams" data-mode="main" data-cols="1">
         <!-- Feed 1: PhysProof Lean 4 + Mathlib Source (room=main) -->

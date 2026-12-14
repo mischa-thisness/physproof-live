@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.9');
+  assert.equal(initJson.result.serverInfo.version, '0.18.10');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.9');
+    assert.equal(doc.version, '0.18.10');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4761,4 +4761,85 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
     assert.equal(labPiDoc.dispatches[i].seq, i + 1);
     assert.equal(labPiDoc.dispatches[i].id, `pi-disp-00${i + 1}`);
   }
+});
+
+test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live drawer Active Proofs tray', async () => {
+  const {
+    isValidLeanModuleName,
+    extractEventModules,
+    collectActiveLiveProofs,
+  } = await import('../public/live_ui.js');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const liveIntelCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const roomSrc = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const interopSrc = fs.readFileSync(path.join(ROOT, 'src', 'agent_interop.ts'), 'utf8');
+
+  // 1. Default Index sort mode is Live Active (13) with cold-boot guardrails intact
+  assert.ok(
+    htmlSrc.includes('<select id="sort-select" class="sel hide-watch" aria-label="Sort modules">\n          <option value="13" selected>Sort: Live Active</option>') ||
+      htmlSrc.includes('<select id="sort-select" class="sel hide-watch" aria-label="Sort modules">\r\n          <option value="13" selected>Sort: Live Active</option>'),
+    '#sort-select must place Sort: Live Active (13) first and selected by default'
+  );
+  assert.ok(appSrc.includes('let sortMode = 13;') && appSrc.includes('let autoLiveCols = true;'));
+  assert.ok(appSrc.includes('mergeLiveActiveModules') && appSrc.includes('baked?.liveModules'));
+  assert.ok(appSrc.length <= 132_000, `public/app.js (${appSrc.length} B) exceeds 132 KB guardrail`);
+  assert.ok(cssSrc.length <= 160_000, `public/app.css (${cssSrc.length} B) exceeds 160 KB guardrail`);
+
+  // 2. Module validator & extractor reject repo slugs like PhysProof.git and parse dotted/path modules
+  assert.equal(isValidLeanModuleName('PhysProof.git'), false);
+  assert.equal(isValidLeanModuleName('foo.lean'), false);
+  assert.equal(isValidLeanModuleName('PhysProof.Validation.RootGates'), true);
+  assert.equal(isValidLeanModuleName('PhysProof.Physics.Quantum.FermionSineDPP'), true);
+  assert.equal(isValidLeanModuleName('ClassicalInfo.Shannon'), true);
+  assert.equal(isValidLeanModuleName('QuantumInfo.Entropy'), true);
+  assert.equal(isValidLeanModuleName('PhysProofOS.Stage3Sv39Ipc'), true);
+  assert.equal(isValidLeanModuleName('PhysProofSoC.PmpFirewall'), true);
+
+  assert.deepEqual(
+    extractEventModules({
+      module: 'PhysProof.git',
+      text: '[12/37] Built PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2 (24s) — see PhysProof/NumberTheory/Pi/DigitDecidability.lean:42',
+    }).sort(),
+    [
+      'PhysProof.NumberTheory.Pi.DigitDecidability',
+      'PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2',
+    ]
+  );
+
+  // 3. collectActiveLiveProofs ranks working targets first, then recent/active/slow/err cleanly
+  const now = 1_800_000_000_000;
+  const activeMap = new Map([
+    ['PhysProof.Validation.Alpha', { ts: now - 5_000, traces: 4, elapsed_ms: 24_000, status: 'built' }],
+    ['PhysProof.Validation.Beta', { ts: now - 2_000, traces: 12, elapsed_ms: 4_000, status: 'failed' }],
+    ['PhysProof.git', { ts: now, traces: 99, elapsed_ms: 0, status: 'working' }],
+  ]);
+  const build = {
+    recent_runs: [
+      { run_id: 'r1', status: 'running', target: 'PhysProof.Validation.RootGates + PhysProof.Physics.Quantum.FermionSineDPP', updated_at: now - 10_000 },
+    ],
+  };
+  const recent = collectActiveLiveProofs({ liveActiveByMod: activeMap, latestBuild: build, sortBy: 'recent', nowMs: now });
+  assert.equal(recent.some((x) => x.module === 'PhysProof.git'), false, 'Non-module repo slug must never appear');
+  assert.equal(recent[0].isWorking, true, 'Working build targets must rank at the very top');
+  assert.equal(recent[1].isWorking, true);
+  assert.equal(recent[2].module, 'PhysProof.Validation.Beta', 'Newer non-working module ranks ahead of older');
+  assert.equal(recent[3].module, 'PhysProof.Validation.Alpha');
+
+  const slow = collectActiveLiveProofs({ liveActiveByMod: activeMap, latestBuild: build, sortBy: 'slow', nowMs: now });
+  assert.equal(slow[0].module, 'PhysProof.Validation.Alpha', 'Slow sort must put slowest compile first');
+
+  const errFirst = collectActiveLiveProofs({ liveActiveByMod: activeMap, latestBuild: build, sortBy: 'err', nowMs: now });
+  assert.equal(errFirst[0].module, 'PhysProof.Validation.Beta', 'Err sort must put failed modules first');
+
+  // 4. Server DO, SSR boot, WS hello, /?log=status & lazy Live drawer tray wiring
+  assert.ok(roomSrc.includes('async getActiveModules(') && roomSrc.includes('active_modules: activeModules'));
+  assert.ok(workerSrc.includes('liveStub.getActiveModules') && workerSrc.includes('liveModules:'));
+  assert.ok(interopSrc.includes('mainStub.getActiveModules') && interopSrc.includes('active_modules:'));
+  assert.ok(htmlSrc.includes('id="live-active-proofs"'));
+  assert.ok(liveSrc.includes('function renderLiveActiveProofs()') && liveIntelCss.includes('.live-active-proofs{') && liveIntelCss.includes('.lap-chip.is-working{'));
+  assert.ok(workerSrc.includes("ASSET_REV = '0.18.10'") && workerSrc.includes("ROOT_CACHE_PATH = '/__edge_root_v44'"));
 });
