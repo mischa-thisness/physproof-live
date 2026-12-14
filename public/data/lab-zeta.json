@@ -1,11 +1,11 @@
 {
   "schema": "ppl-lab-zeta-v1",
   "version": "1.0.0",
-  "wave": 2,
+  "wave": 3,
   "append_only": true,
   "charter_id": "CNL-20261214-1A9F",
   "research_id": "DR-20261214-6434",
-  "updated_at_utc": "2026-12-14T04:12:00Z",
+  "updated_at_utc": "2026-12-14T04:34:30Z",
   "title": "The Zeta, Quantum Chaos & Multipartite Entanglement Lab",
   "subtitle": "Bare-Metal Rust Wasm 1D Fermion Slater DPP · Procrustean 2-Qubit SLOCC Filter · Strogatz 7-Perspective Obstruction Atlas · Clean-Room CC0-1.0 Campaign",
   "epistemic_notice": "Strict epistemic boundary: interactive Rust Wasm curves illustrate finite-N free-fermion physics and quantum-information controls; riemann_hypothesis_axiom, MontgomeryPairCorrelationHolds.placeholder, and ConnesTraceFormulaHolds.placeholder remain QUARANTINED FRONTIER AXIOMS under Gate G6 HARD NO-GO. Zero new Lean 4 theorems are marked PROVED & KERNEL-VERIFIED until Colab -Dprofiler=true, standard-axiom checks ({propext, Classical.choice, Quot.sound}), and blind 3-mode /lean-audit (3/3 genuine) pass.",
@@ -144,8 +144,8 @@
       "num": 0,
       "title": "Stage 0 · A-0 Carrier Confinement & Berry–Keating Public Pins",
       "owner": "coordinator + blind-auditor",
-      "status": "IN PROGRESS",
-      "summary": "Zero-declaration CommandElabM confinement locks for both RH frontier .placeholder axioms plus 5 assert_pure_kernel pins on existing BerryKeatingDilation spectral no-go theorems inside PhysProof/Validation/RootGates.lean (<= 14 LOC, 0 #guard_msgs drift).",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "summary": "Zero-declaration CommandElabM confinement locks for both RH frontier .placeholder axioms plus 5 assert_pure_kernel pins on existing BerryKeatingDilation spectral no-go theorems inside PhysProof/Validation/RootGates.lean (+13 LOC, 0 decls added, SSH-signed commit d6030e2e, Colab build 4.9s, 19,890/19,890 jobs, 0 #guard_msgs drift).",
       "targets": [
         {
           "id": "s0-carrier-locks",
@@ -155,17 +155,17 @@
           "decl": "assert_axiom_carriers_confined",
           "plain_english": "Mechanically prevents either opaque frontier placeholder axiom in RiemannHypothesis.lean from leaking into any other module across all 1,678 PhysProof files.",
           "axioms": null,
-          "evidence_note": "A-0 Clause 0a: 0 external carriers verified across 1,678 modules; running Colab RootGates check."
+          "evidence_note": "CONFIRMED LOCKED (commit d6030e2e, +13 LOC, 0 decls): 0 external carriers across 1,678 modules; Colab RootGates EXIT 0 (4.9s)."
         },
         {
           "id": "s0-bk-pins",
           "title": "5 BerryKeatingDilation Public Spectral No-Go Pure-Kernel Pins",
-          "status": "IN PROGRESS",
+          "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.Dilation",
           "decl": "pointSpectrum_dilationClosure",
           "plain_english": "Pins already-proved empty point spectrum, purely continuous L^2(R_+) dilation closure, empty BBM point spectrum, and strict Hermite–Biehler failure directly in RootGates.lean — eliminating duplicate/proxy A-3.",
           "axioms": ["propext", "Classical.choice", "Quot.sound"],
-          "evidence_note": "A-0 Clause 0b: pinning 5 already-public theorems in RootGates.lean (Colab check active)."
+          "evidence_note": "PINNED & VERIFIED (commit d6030e2e): 5/5 assert_pure_kernel PASS, 0 #guard_msgs drift (64,415 decls, unusedPhysicsHyp=28)."
         }
       ]
     },
@@ -254,18 +254,18 @@
       "num": 3,
       "title": "Stage 3 · Atomic Barrel Registration, Blind 3/3 Audit & Docs Sync",
       "owner": "coordinator + blind-auditor + docs-publisher + live-observatory",
-      "status": "IN PROGRESS",
-      "summary": "Independent 3-mode blind /lean-audit (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor) on both leaves, single atomic All.lean + RootGates.lean pin update, Colab full-barrel build, scrubbed docs publication (DR-20261214-6434, CNL-20261214-1A9F, campaign blueprint), and live #lab/zeta final scoreboard & DOCS sync.",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "summary": "FULL PhysProof barrel build PASSED EXIT 0 (19,913/19,913 jobs in 692s, SSH-signed commits d6030e2e + fd4a8846): single atomic All.lean (+2 sorted imports) + RootGates.lean (+13 pure pins, exact 64,482/50,499 decl pin on Shot #1, unusedPhysicsHyp locked at 28, 0 violations across 1,683 files), 3/3 genuine blind audit on both leaves, and all 4 canonical docs synced into DOCS.",
       "targets": [
         {
           "id": "s3-blind-audit",
-          "title": "Blind 3-Mode /lean-audit (3/3 Genuine) + Zero Banned Identifiers + Zero PII",
-          "status": "IN PROGRESS",
+          "title": "Full PhysProof Barrel EXIT 0 (19,913/19,913 Jobs), Blind 3/3 Audit & DOCS Sync",
+          "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.All",
           "decl": "assert_pure_kernel",
-          "plain_english": "Routes both new quantum leaves around their authors through three mutually blind epistemic auditors checking for vacuity, hidden axioms, license contamination, and warrant-inflation naming.",
-          "axioms": null,
-          "evidence_note": "Requires 3/3 genuine on both leaves + check_lean_hygiene == 0 + privacy_scan == 0."
+          "plain_english": "Both new clean-room quantum leaves (514 LOC, 43/43 pure theorems) cleared independent 3-mode blind audit (3/3 genuine each) and compiled cleanly inside the full 1,683-module PhysProof barrel on Colab with zero new axioms, zero sorrys, zero hygiene violations, and zero PII.",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "evidence_note": "COMPLETE (commits d6030e2e + fd4a8846): 19,913/19,913 jobs EXIT 0 (692s) · 64,482 decls · 79 axioms · 38 headlines · 0 violations."
         }
       ]
     }
@@ -486,6 +486,54 @@
         "kernel_status": "PROVED & KERNEL-VERIFIED (3/3 GENUINE ON BOTH LEAVES)"
       },
       "next_attack": "@coordinator is merging Stage 0 + Leaf 1 + Leaf 2 atomically into PhysProof/All.lean and PhysProof/Validation/RootGates.lean for full Colab barrel verification, final blind audit, and Wave 3 #lab/zeta DOCS sync!"
+    },
+    {
+      "seq": 10,
+      "id": "zeta-disp-010",
+      "timestamp_utc": "2026-12-14T04:19:00Z",
+      "wave": 2,
+      "stage": "Stage 0 · RootGates.lean A-0 Confinement",
+      "author": "coordinator",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "tag": "STAGE 0 CONFINEMENT · EXIT 0 & STALE .OLEAN CATCH",
+      "title": "Stage 0 A-0 Confinement & 5 Berry–Keating No-Go Pins Verified (EXIT 0 in 4.9s) After Catching +132 Phantom Stale-.olean Declarations!",
+      "hypothesis": "Lock both unconfined RH frontier .placeholder axioms (MontgomeryPairCorrelationHolds.placeholder & ConnesTraceFormulaHolds.placeholder) with assert_axiom_carriers_confined and pin all 5 already-public BerryKeatingDilation spectral no-go theorems via assert_pure_kernel in PhysProof/Validation/RootGates.lean (+13 LOC, 0 declarations added, 0 #guard_msgs drift).",
+      "why_cool": "In just 13 zero-declaration lines, PhysProof mechanically quarantines both opaque RH frontier placeholders across all 1,678 modules AND permanently pins all 5 Berry–Keating / BBM / de Branges spectral obstructions directly in the root gatekeeper — completely eliminating the redundant A-3 module.",
+      "blocker": "The first standalone `lake env lean` check unexpectedly failed #guard_msgs reporting 64,547 declarations (+132 phantom declarations above the 64,415 pin!) even though Stage 0 added literally 0 declarations! Root cause: `lake env lean` loaded a stale pre-db6844d5 `PhysProof.All.olean` left cached on the shared Colab VM.",
+      "aha_pivot": "Switching from raw `lake env lean` to `physproof-colab build PhysProof.Validation.RootGates` forced Lake to refresh `PhysProof.All.olean` (4.9s, 19,890/19,890 jobs) and verified EXACT 0 #guard_msgs drift (`Found 0 errors in 64415 declarations (plus 50422 automatically generated ones)` across all 7 zero-error root linters, `unusedPhysicsHyp` locked at 28)!",
+      "evidence": {
+        "summary": "SSH-signed commit d6030e2e (+13 LOC in RootGates.lean, 0 decls added): physproof-colab build PhysProof.Validation.RootGates EXIT 0 in 4.9s (19,890/19,890 jobs); 2/2 carrier confinement locks + 5/5 BerryKeatingDilation assert_pure_kernel pins PASS; 0 #guard_msgs drift (64,415 decls + 50,422 auto, unusedPhysicsHyp = 28).",
+        "module": "PhysProof.Validation.RootGates",
+        "decl": "assert_axiom_carriers_confined",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "colab_metrics": "+13 LOC, 0 decls · 4.9s build (19,890/19,890 jobs) · 0 #guard_msgs drift",
+        "kernel_status": "PROVED & KERNEL-VERIFIED (STAGE 0 GREEN — WAVE 2 BARREL ACTIVE)"
+      },
+      "next_attack": "@coordinator is executing Wave 2 atomic barrel integration (PhysProof/All.lean + RootGates.lean single #guard_msgs refresh + full Colab build) before Wave 3 DOCS catalog sync and campaign closeout."
+    },
+    {
+      "seq": 11,
+      "id": "zeta-disp-011",
+      "timestamp_utc": "2026-12-14T04:34:30Z",
+      "wave": 3,
+      "stage": "Wave 2–3 · Full Barrel EXIT 0 & Campaign Closeout",
+      "author": "coordinator",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "tag": "WAVE 2 FULL BARREL EXIT 0 · 19,913/19,913 JOBS — CAMPAIGN COMPLETE",
+      "title": "Full PhysProof Barrel Passes EXIT 0 on Shot #1 (19,913/19,913 Jobs, 692s, Exact 64,482 Decls) & All 4 Canonical Docs Live in DOCS!",
+      "hypothesis": "Integrate Stage 0 (d6030e2e) plus both blind-audited clean-room CC0-1.0 quantum leaves (MultipartiteGramEntropy.lean 257 LOC + FermionSineDPP.lean 257 LOC, byte-identical to audited fc2add21 + 25a48856) atomically into PhysProof/All.lean and PhysProof/Validation/RootGates.lean with a single #guard_msgs pin refresh, zero errors across all 7 zero-error root linters, unusedPhysicsHyp locked at 28, and zero hygiene violations across all 1,683 project .lean files.",
+      "why_cool": "Every single gate across the entire 1,683-module PhysProof corpus cleared on the VERY FIRST full Colab build — 43 new pure-kernel theorems (0 new axioms, 0 sorrys, 0 banned names, 0 escape hatches), both RH frontier placeholders mechanically confined, 5 Berry–Keating spectral no-gos pinned, and all 4 research/council/blueprint docs live in the observatory DOCS menu!",
+      "blocker": "Full RootGates.lean runs all 8 environment linters over 114,981 total declarations (~11.5 min on Colab High-RAM). Guessing the exact new declaration count wrong by even 1 would waste an entire 11-minute Colab rebuild just to update a single #guard_msgs string.",
+      "aha_pivot": "Ran a 20-second lightweight `#lint only synTaut` declaration-count probe on Colab FIRST, predicting the EXACT integrated totals (`64,482` declarations + `50,499` auto-generated, `+67` net declarations) before touching RootGates.lean — landing the full 19,913-job Colab build `EXIT 0` on Shot #1 in 692s (`RootGates.lean` 681s) with ZERO wasted rebuilds!",
+      "evidence": {
+        "summary": "Colab full build (run colab-1797222054-3d38): EXIT 0, 19,913/19,913 jobs in 692s (RootGates.lean 681s); 0 errors across all 7 zero-error root linters over 64,482 decls (+50,499 auto-gen); unusedPhysicsHyp locked at 28 (0 new @[nolint], 0 new _-hyps); 79 live axioms untouched; 38 headlines untouched; 12 protected sorrys untouched; check_lean_hygiene --vendor-audit: 0 violations across 1,683 project .lean files; SSH-signed commits d6030e2e (Stage 0) + fd4a8846 (Wave 2); all 4 dec45848 docs synced into DOCS.",
+        "module": "PhysProof.Validation.RootGates",
+        "decl": "assert_pure_kernel",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "colab_metrics": "19,913/19,913 jobs EXIT 0 (692s) · 64,482 decls · 514 LOC · 43/43 pure · 0/1,683 hygiene violations",
+        "kernel_status": "CAMPAIGN COMPLETE · ALL 4 STAGES PROVED & KERNEL-VERIFIED"
+      },
+      "next_attack": "Campaign closed with clean green gates! Revisit trigger armed for 2027-01-15 under CNL-20261214-1A9F to check Gate G2/G5 progress on upstream RH/ERH formalizations and evaluate hoisting Section 1 of MultipartiteGramEntropy.lean into PhysProof/QuantumInfo/ if a second non-physics consumer arises."
     }
   ]
 }

@@ -31,6 +31,7 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261214-1A9F', title: 'Pivot Strogatz RH Synthesis to Post-G1 Quantum Leaves & A-0 Confinement', repo: 'physproof', path: 'docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md' },
           { kind: 'CNL', tag: 'CNL-20261214-15F6', title: 'Colab-GPU Empirical Grounding, 4 Bridges & #lab v2 Charter', repo: 'physproof', path: 'docs/council/CNL-20261214-15F6_empirical_grounding_colab_gpu_and_lab_v2.md' },
           { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Tier-0 Pure-CIC Zero-Axiom Stack: CMOS to Lab', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
           { kind: 'CNL', tag: 'CNL-20261212-8DD8', title: 'Defer Four-Plane Kernel RSI; 3-Card RV64 Spike', repo: 'system', path: 'docs/council/CNL-20261212-8DD8_verified_kernel_rsi_charter.md' },
@@ -47,6 +48,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261214-6434', title: 'Strogatz 7 RH Perspectives, Arithmetic Tensor Geometry & PhysProof Blueprint', repo: 'physproof', path: 'docs/research/DR-20261214-6434_rh_quantum_chaos_atg_physproof.md' },
           { kind: 'DR', tag: '2026-12-14', title: 'Going Deep on π: 255k Live Digits, 10M Scan & 4-Tier Decidability', repo: 'physproof', path: 'docs/research/2026-12-14_pi_deep_analysis_dossier.md' },
           { kind: 'DR', tag: 'DR-20261214-CE6C', title: '5 Colab-GPU Campaigns, 4 Measure Bridges & #lab v2 Dossier', repo: 'physproof', path: 'docs/research/DR-20261214-CE6C_colab_gpu_empirical_bridges_and_lab_v2.md' },
           { kind: 'DR', tag: 'DR-20261209-0407', title: 'AlphaProof Code Primary Due Diligence Audit', repo: 'system', path: 'docs/research/DR-20261209-0407_alphaproof_code_physproof.md' },
@@ -64,6 +66,8 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Zeta, Quantum Chaos & Entanglement Lab (#lab/zeta) Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_master_plan.md' },
+          { kind: 'SPEC', tag: 'LAUNCH', title: 'Zeta & Quantum Chaos (#lab/zeta): Waves 0–3 Live Launch Prompts', repo: 'physproof', path: 'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_launch_prompts.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'The π Lab (#lab/pi): 3-Rung Normality & Irrationality Prompt', repo: 'physproof', path: 'docs/blueprints/2026-12-14_pi_campaign_launch_prompt.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /swarm /goal Expedition Prompt (#lab/quest)', repo: 'physproof', path: 'docs/blueprints/2026-12-14_empirical_grounding_swarm_launch_prompt.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Empirical Grounding, GPU Discovery & #lab v2 Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-14_empirical_grounding_and_lab_v2_master_plan.md' },
@@ -84,6 +88,10 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261214-1A9F', title: 'Pivot Strogatz RH Synthesis to Clean-Room Quantum Leaves & A-0 Confinement', repo: 'physproof', path: 'docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md' },
+          { kind: 'DR', tag: 'DR-20261214-6434', title: 'Strogatz 7 RH Perspectives, Arithmetic Tensor Geometry & PhysProof Blueprint', repo: 'physproof', path: 'docs/research/DR-20261214-6434_rh_quantum_chaos_atg_physproof.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Zeta, Quantum Chaos & Entanglement Lab (#lab/zeta) Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_master_plan.md' },
+          { kind: 'SPEC', tag: 'LAUNCH', title: 'Zeta & Quantum Chaos (#lab/zeta): Waves 0–3 Live Launch Prompts', repo: 'physproof', path: 'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_launch_prompts.md' },
           { kind: 'DR', tag: '2026-12-14', title: 'Going Deep on π: 255k Live Digits, 10M Scan & 4-Tier Decidability', repo: 'physproof', path: 'docs/research/2026-12-14_pi_deep_analysis_dossier.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'The π Lab (#lab/pi): 3-Rung Normality & Irrationality Prompt', repo: 'physproof', path: 'docs/blueprints/2026-12-14_pi_campaign_launch_prompt.md' },
           { kind: 'CNL', tag: 'CNL-20261214-15F6', title: 'Colab-GPU Empirical Grounding, 4 Bridges & #lab v2 Charter', repo: 'physproof', path: 'docs/council/CNL-20261214-15F6_empirical_grounding_colab_gpu_and_lab_v2.md' },
@@ -179,8 +187,17 @@ export const PANEL_DOCS = {
   },
   lab: {
     title: 'EMPIRICAL GROUNDING & EXPERIMENTAL LAB DOCS',
-    subtitle: 'Council charters, Deep Research dossiers, master plans & launch prompts governing #lab, #lab/pi, #lab/quest, and PPLG v3 E4/E3.5.',
+    subtitle: 'Council charters, Deep Research dossiers, master plans & launch prompts governing #lab, #lab/pi, #lab/quest, #lab/zeta, and PPLG v3 E4/E3.5.',
     groups: [
+      {
+        label: 'ZETA, QUANTUM CHAOS & ENTANGLEMENT LAB (#LAB/ZETA)',
+        items: [
+          { kind: 'CNL', tag: 'CNL-20261214-1A9F', title: 'Pivot Strogatz RH Synthesis to Post-G1 Quantum Leaves & A-0 Confinement', repo: 'physproof', path: 'docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md' },
+          { kind: 'DR', tag: 'DR-20261214-6434', title: 'Strogatz 7 RH Perspectives, Arithmetic Tensor Geometry & PhysProof Blueprint', repo: 'physproof', path: 'docs/research/DR-20261214-6434_rh_quantum_chaos_atg_physproof.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Zeta, Quantum Chaos & Entanglement Lab (#lab/zeta) Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_master_plan.md' },
+          { kind: 'SPEC', tag: 'LAUNCH', title: 'Zeta & Quantum Chaos (#lab/zeta): Waves 0–3 Live Launch Prompts', repo: 'physproof', path: 'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_launch_prompts.md' },
+        ],
+      },
       {
         label: 'THE π LAB (#LAB/PI) — NORMALITY & IRRATIONALITY',
         items: [

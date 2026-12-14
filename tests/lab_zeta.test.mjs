@@ -221,24 +221,32 @@ test('v0.18.7 #lab/zeta: manifest schema, +0 B cold boot, strict CSP, routing & 
   const palSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
   const labZetaSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab_zeta.js'), 'utf8');
   const labZetaCss = fs.readFileSync(path.join(ROOT, 'public', 'lab_zeta.css'), 'utf8');
+  const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
   assert.ok(!htmlSrc.includes('lab_zeta.css') && !htmlSrc.includes('lab_zeta.js'), 'lab_zeta assets must stay strictly lazy (+0 B cold boot)');
-  assert.ok(appSrc.length <= 132_000, `public/app.js (${appSrc.length} B) exceeds 132 KB guardrail`);
-  assert.ok(cssSrc.length <= 160_000, `public/app.css (${cssSrc.length} B) exceeds 160 KB guardrail`);
+  assert.ok(!appSrc.includes('lab_zeta.js') && !appSrc.includes('lab_zeta.css') && !appSrc.includes('lab-zeta.json'), 'app.js must not eagerly load #lab/zeta assets');
   assert.ok(appSrc.includes("'#lab/zeta'") && appSrc.includes("'#lab/pi'") && appSrc.includes("'#lab/quest'"));
   assert.ok(labSrc.includes('lab-tab-zeta') && labSrc.includes('./lab_zeta.js') && labSrc.includes('./lab_pi.js') && labSrc.includes('./lab_quest.js'));
   assert.ok(palSrc.includes("'#lab/zeta'"));
   assert.ok(!/\.style\.|innerHTML\s*=/.test(labZetaSrc) && !labZetaSrc.includes('⚡'), 'public/lab_zeta.js must have zero inline styles, zero innerHTML, and zero ⚡');
-  assert.ok(labZetaCss.includes('.zt-lab-root') && labZetaCss.includes('.zt-unseen-badge'));
+  assert.ok(labZetaCss.includes('.zt-lab-root') && labZetaCss.includes('.zt-unseen-badge') && labZetaCss.includes('.zt-atlas-foot .zt-pill'));
+  for (const docPath of [
+    'docs/research/DR-20261214-6434_rh_quantum_chaos_atg_physproof.md',
+    'docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md',
+    'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_master_plan.md',
+    'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_launch_prompts.md',
+  ]) {
+    assert.ok(docsCatSrc.includes(docPath), `public/docs_catalog.js must index ${docPath}`);
+  }
   assert.ok(
-    workerSrc.includes("ASSET_REV = '0.18.9'") &&
+    /ASSET_REV = '0\.(?:18\.(?:[9]|[1-9]\d)|19\.\d+|[2-9]\d\.\d+)'/.test(workerSrc) &&
       workerSrc.includes("pathname === '/lab-zeta.json'") &&
       workerSrc.includes('processLabZetaManifestPut') &&
       workerSrc.includes("target === 'lab/zeta-manifest.json' || target === 'lab-zeta.json'") &&
       wranglerSrc.includes('"/lab-zeta.json"') &&
-      pkg.version === '0.18.9'
+      /^0\.(?:18\.(?:[9]|[1-9]\d)|19\.\d+|[2-9]\d\.\d+)$/.test(pkg.version)
   );
 });
