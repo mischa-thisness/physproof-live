@@ -14,6 +14,7 @@ export function createCommandPalette(actions) {
     ['VIEWS', '6 · Symplectic & Neural Control Lab', '6 / C', () => actions.switchView('control')],
     ['VIEWS', '7 · Track 3 E4 Experimental Lab', '7 / E', () => actions.switchView('lab')],
     ['VIEWS', 'π · The π Lab (BBP, Bailey–Crandall & Borel Normality)', '#lab/pi', () => actions.switchView('lab', 'pi')],
+    ['VIEWS', 'Q · Empirical Quest (4-Wave Expedition & room=lab)', '#lab/quest', () => actions.switchView('lab', 'quest')],
     ['VIEWS', '8 · Toggle Parallel Live Feeds Drawer', '8 / L', () => actions.toggleLive()],
     ['VIEWS', '9 · Edge, Browser & Colab Telemetry', '9 / T', () => actions.switchView('telemetry')],
     ['VIEWS', 'N · Autonomous Engine Observatory', 'N', () => actions.switchView('engine')],

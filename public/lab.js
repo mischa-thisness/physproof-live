@@ -90,13 +90,139 @@ export function computeSymmetricVille(kWins, kLosses, winNum, lossNum, den = 102
   return { wealth, pVille };
 }
 
+export const MIN_MERKLE_CHUNK_BYTES = 4 * 1024 * 1024;
+export const MERKLE_CHUNK_BYTES = 8 * 1024 * 1024;
+export const MAX_MERKLE_CHUNK_BYTES = 16 * 1024 * 1024;
+export const DIRECT_BUFFER_MAX_BYTES = 64 * 1024 * 1024;
+
+function bytesToHex(u8) {
+  return Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 /**
  * Compute lowercase hex SHA-256 of an ArrayBuffer / Uint8Array strictly in client RAM.
  */
 export async function sha256Hex(buf) {
   const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
   const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+  return bytesToHex(new Uint8Array(digest));
+}
+
+/**
+ * Compute binary SHA-256 Merkle root over an array of 32-byte leaf digests.
+ * Single-leaf files yield that leaf's exact SHA-256; multi-leaf levels pair adjacent
+ * 32-byte nodes (duplicating an odd trailing node) via WebCrypto SHA-256.
+ */
+export async function computeSha256MerkleRoot(leaves) {
+  if (!Array.isArray(leaves) || leaves.length === 0) {
+    const empty = await globalThis.crypto.subtle.digest('SHA-256', new Uint8Array(0));
+    return bytesToHex(new Uint8Array(empty));
+  }
+  let level = leaves;
+  const pairBuf = new Uint8Array(64);
+  while (level.length > 1) {
+    const next = [];
+    for (let i = 0; i < level.length; i += 2) {
+      const left = level[i];
+      const right = i + 1 < level.length ? level[i + 1] : left;
+      pairBuf.set(left, 0);
+      pairBuf.set(right, 32);
+      const digest = await globalThis.crypto.subtle.digest('SHA-256', pairBuf);
+      next.push(new Uint8Array(digest));
+    }
+    level = next;
+  }
+  return bytesToHex(level[0]);
+}
+
+/**
+ * Stream any File / Blob (>= 2.60 GB NIST HDF5 safe) using 4-16 MiB `File.slice()` chunks
+ * and WebCrypto SHA-256 Merkle leaf hashing with O(chunkBytes) bounded RAM (< 64 MiB delta).
+ * Never invokes whole-file `file.arrayBuffer()`.
+ */
+export async function streamFileSha256Merkle(file, opts = {}) {
+  if (!file || typeof file.slice !== 'function' || typeof file.size !== 'number') {
+    throw new Error('Expected File/Blob with numeric size and slice()');
+  }
+  const rawChunk = Number(opts.chunkBytes ?? MERKLE_CHUNK_BYTES);
+  const chunkBytes = Math.max(
+    MIN_MERKLE_CHUNK_BYTES,
+    Math.min(MAX_MERKLE_CHUNK_BYTES, Math.floor(Number.isFinite(rawChunk) ? rawChunk : MERKLE_CHUNK_BYTES))
+  );
+  const totalBytes = Math.max(0, Math.floor(file.size));
+  const totalChunks = Math.max(1, Math.ceil(totalBytes / chunkBytes));
+  const collectSmall = Boolean(opts.collectSmallBuffer) && totalBytes <= DIRECT_BUFFER_MAX_BYTES;
+  const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : null;
+
+  const leaves = [];
+  let smallParts = collectSmall ? [] : null;
+  let magicHex = '';
+  let isZip = false;
+  let isHdf5 = false;
+
+  if (totalBytes === 0) {
+    const emptyDigest = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', new Uint8Array(0)));
+    leaves.push(emptyDigest);
+  } else {
+    let chunkIndex = 0;
+    for (let offset = 0; offset < totalBytes; offset += chunkBytes) {
+      const end = Math.min(totalBytes, offset + chunkBytes);
+      const slice = file.slice(offset, end);
+      const chunkBuf = await slice.arrayBuffer();
+      const u8 = new Uint8Array(chunkBuf);
+      if (chunkIndex === 0) {
+        magicHex = bytesToHex(u8.subarray(0, Math.min(8, u8.byteLength)));
+        isZip = u8.byteLength >= 4 && u8[0] === 0x50 && u8[1] === 0x4b;
+        isHdf5 = u8.byteLength >= 4 && u8[0] === 0x89 && u8[1] === 0x48 && u8[2] === 0x44 && u8[3] === 0x46;
+        if (isHdf5) smallParts = null;
+      }
+      const leafDigest = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', u8));
+      leaves.push(leafDigest);
+      if (smallParts) {
+        smallParts.push(u8);
+      }
+      chunkIndex += 1;
+      if (onProgress) {
+        onProgress({ bytesRead: end, totalBytes, chunkIndex, totalChunks });
+      }
+    }
+  }
+
+  let smallBuffer = null;
+  if (smallParts) {
+    if (smallParts.length === 1) {
+      smallBuffer = smallParts[0];
+    } else if (smallParts.length > 1) {
+      const merged = new Uint8Array(totalBytes);
+      let pos = 0;
+      for (const part of smallParts) {
+        merged.set(part, pos);
+        pos += part.byteLength;
+      }
+      smallBuffer = merged;
+    } else {
+      smallBuffer = new Uint8Array(0);
+    }
+  }
+
+  const merkleRootHex = await computeSha256MerkleRoot(leaves);
+  const firstLeafHex = bytesToHex(leaves[0]);
+  const lastLeafHex = bytesToHex(leaves[leaves.length - 1]);
+  const singleChunkSha256Hex = leaves.length === 1 ? firstLeafHex : null;
+
+  return {
+    totalBytes,
+    chunkBytes,
+    chunkCount: leaves.length,
+    merkleRootHex,
+    firstLeafHex,
+    lastLeafHex,
+    singleChunkSha256Hex,
+    magicHex,
+    isZip,
+    isHdf5,
+    smallBuffer,
+  };
 }
 
 /**
@@ -402,6 +528,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-crypto', key: 'crypto', label: '3. ITS MAC61 CRYPTO (PP-0028)' },
     { id: 'lab-tab-spectral', key: 'spectral', label: '4. SHADOW & SPECTRAL GAP (PP-0032)' },
     { id: 'lab-tab-pi', key: 'pi', label: '5. THE π LAB · NORMALITY & BBP' },
+    { id: 'lab-tab-quest', key: 'quest', label: '6. EMPIRICAL QUEST · 4-WAVE EXPEDITION' },
   ];
   const labTabBtns = new Map();
   const labPanels = new Map();
@@ -411,6 +538,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const piPanel = domEl('div', 'lab-pi-panel');
   piPanel.id = 'lab-pi-panel';
   piPanel.hidden = true;
+  let questLabController = null;
+  let questLabLoading = false;
+  const questPanel = domEl('div', 'lab-quest-panel');
+  questPanel.id = 'lab-quest-panel';
+  questPanel.hidden = true;
 
   async function ensurePiLabMounted() {
     if (piLabController || piLabLoading) return;
@@ -431,18 +563,45 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureQuestLabMounted() {
+    if (questLabController || questLabLoading) return;
+    questLabLoading = true;
+    try {
+      const { mountQuestLabPanel } = await import(`./lab_quest.js${new URL(import.meta.url).search}`);
+      questLabController = await mountQuestLabPanel(questPanel, {
+        onVerifyProof,
+        onOpenSource,
+        onOpenInIndex,
+        onOpenLive,
+        getProofMap,
+      });
+    } catch (err) {
+      questPanel.textContent = `EMPIRICAL QUEST ERR: ${err.message || err}`;
+    } finally {
+      questLabLoading = false;
+    }
+  }
+
   function syncToolbarForTab(key) {
     const isPi = key === 'pi';
-    tbBadge.textContent = isPi ? 'THE π LAB · 3-RUNG' : 'E4 RAW-DATA LAB';
+    const isQuest = key === 'quest';
+    const hideBellCtrls = isPi || isQuest;
+    tbBadge.textContent = isPi
+      ? 'THE π LAB · 3-RUNG'
+      : isQuest
+        ? 'EMPIRICAL QUEST · 4-WAVE'
+        : 'E4 RAW-DATA LAB';
     tbTitle.textContent = isPi
       ? 'Equidistribution, Irrationality & the Borel Normality Barrier'
-      : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
-    causalPill.hidden = isPi;
-    btnSource.hidden = isPi;
-    btnIndex.hidden = isPi;
-    btnGraph.hidden = isPi;
-    jsonLink.href = isPi ? '/lab-pi.json' : '/lab.json';
-    jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : 'LAB.JSON ↗';
+      : isQuest
+        ? 'Four-Wave Split-Kernel Expedition (C1–C5 · B1–B4 · room=lab)'
+        : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
+    causalPill.hidden = hideBellCtrls;
+    btnSource.hidden = hideBellCtrls;
+    btnIndex.hidden = hideBellCtrls;
+    btnGraph.hidden = hideBellCtrls;
+    jsonLink.href = isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : '/lab.json';
+    jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : 'LAB.JSON ↗';
   }
 
   function setActiveLab(key, notify = true) {
@@ -458,6 +617,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
     syncToolbarForTab(target);
     if (target === 'pi') ensurePiLabMounted();
+    if (target === 'quest') ensureQuestLabMounted();
     if (notify && typeof onTabChange === 'function') onTabChange(target);
   }
   for (const t of labTabsSpec) {
@@ -889,27 +1049,74 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  function renderStreamMerkleReport(streamRes, metaInfo) {
+    dropOut.textContent = '';
+    const sum = domEl('div', 'lab-kv-grid');
+    const sizeGb = (streamRes.totalBytes / 1e9).toFixed(3);
+    const chunkMib = (streamRes.chunkBytes / (1024 * 1024)).toFixed(0);
+    const fmtLabel = streamRes.isHdf5
+      ? 'HDF5 BINARY (NIST / LARGE ARCHIVE)'
+      : streamRes.isZip
+        ? 'LARGE ZIP ARCHIVE (>64 MiB STREAM)'
+        : 'LARGE RAW STREAM (>64 MiB)';
+    const rows = [
+      ['INPUT', `${metaInfo.label} (${sizeGb} GB · ${streamRes.totalBytes.toLocaleString('en-US')} B)`, ''],
+      ['STREAMING MODE', `File.slice() ${chunkMib} MiB × ${streamRes.chunkCount} chunks · bounded <64 MiB RAM`, 'c-pure'],
+      ['SHA-256 MERKLE ROOT', `${streamRes.merkleRootHex.slice(0, 24)}… (${streamRes.chunkCount} leaves)`, 'c-live'],
+      ['LEAF 0 / LAST', `${streamRes.firstLeafHex.slice(0, 12)}… / ${streamRes.lastLeafHex.slice(0, 12)}…`, ''],
+      ['DETECTED FORMAT', `${fmtLabel} (magic 0x${streamRes.magicHex || '00'})`, 'c-pure'],
+      ['IN-RAM ELAPSED', `${metaInfo.elapsedMs.toFixed(1)} ms · 0 bytes uploaded`, 'c-pure'],
+    ];
+    for (const [k, v, cls] of rows) {
+      const cell = domEl('div', 'lab-kv-cell');
+      cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
+      sum.appendChild(cell);
+    }
+    dropOut.appendChild(sum);
+  }
+
   async function handleLocalFile(file) {
     if (!file) return;
     dropOut.textContent = '';
-    dropOut.appendChild(domEl('div', 'lab-verify-hint', `Inspecting ${file.name} (${file.size.toLocaleString('en-US')} B) strictly in browser RAM…`));
+    const hint = domEl('div', 'lab-verify-hint', `Streaming ${file.name} (${file.size.toLocaleString('en-US')} B) via 8 MiB File.slice() + WebCrypto SHA-256 Merkle…`);
+    dropOut.appendChild(hint);
     const t0 = performance.now();
     try {
-      const buf = await file.arrayBuffer();
-      const sha = await sha256Hex(buf);
-      const u8 = new Uint8Array(buf);
-      const isZip = u8.byteLength >= 4 && u8[0] === 0x50 && u8[1] === 0x4b;
+      const streamRes = await streamFileSha256Merkle(file, {
+        chunkBytes: MERKLE_CHUNK_BYTES,
+        collectSmallBuffer: true,
+        onProgress: ({ bytesRead, totalBytes, chunkIndex, totalChunks }) => {
+          if (totalChunks > 1) {
+            const pct = totalBytes > 0 ? ((100 * bytesRead) / totalBytes).toFixed(1) : '100.0';
+            hint.textContent = `Streaming ${file.name}: chunk ${chunkIndex}/${totalChunks} (${pct}%) · bounded <64 MiB RAM · 0 B uploaded…`;
+          }
+        },
+      });
+
+      if (!streamRes.smallBuffer || streamRes.isHdf5) {
+        renderStreamMerkleReport(streamRes, { label: file.name, elapsedMs: performance.now() - t0 });
+        return;
+      }
+
+      const u8 = streamRes.smallBuffer;
+      const sha = streamRes.singleChunkSha256Hex || (await sha256Hex(u8));
       let text;
       let label = file.name;
-      if (isZip) {
-        const extracted = await parseZipAndExtractEntry(buf, manifest.provenance?.expected_entry_name || 'bell_open_data.txt');
+      if (streamRes.isZip) {
+        const extracted = await parseZipAndExtractEntry(u8, manifest.provenance?.expected_entry_name || 'bell_open_data.txt');
         text = extracted.text;
         label = `${file.name} -> ${extracted.entryName}`;
       } else {
         text = new TextDecoder('utf-8').decode(u8);
       }
       const res = runHensenHeraldingFilter(text, manifest.heralding_spec || DEFAULT_HERALDING_SPEC);
-      renderFilterReport(res, { label, sha256: sha, isZip, elapsedMs: performance.now() - t0 });
+      renderFilterReport(res, {
+        label,
+        sha256: sha,
+        merkleRoot: streamRes.merkleRootHex,
+        isZip: streamRes.isZip,
+        elapsedMs: performance.now() - t0,
+      });
     } catch (err) {
       dropOut.textContent = '';
       dropOut.appendChild(domEl('div', 'lab-err-msg', `Client-side verification error: ${err.message || err}`));
@@ -1188,8 +1395,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   }
   labPanels.set('spectral', specPanel);
   labPanels.set('pi', piPanel);
+  labPanels.set('quest', questPanel);
 
-  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel);
+  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel);
   setActiveLab(initialTab || 'bell', false);
 
   return {
@@ -1203,6 +1411,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       if (piLabController) {
         piLabController.destroy?.();
         piLabController = null;
+      }
+      if (questLabController) {
+        questLabController.destroy?.();
+        questLabController = null;
       }
       if (kWorker) {
         kWorker.terminate();

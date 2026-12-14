@@ -1,0 +1,15 @@
+{
+  "schema": "ppl-lab-v2",
+  "version": "0.1.0",
+  "wave": 0,
+  "updated_at_utc": "2026-12-14T02:55:00Z",
+  "charter_id": "CNL-20261214-15F6",
+  "status": "wave0_bootstrap",
+  "summary": "Two-tier lazy #lab v2 metadata shard (populated with full 5-lens bridges & empirical inventory in Wave 1 after Gate G8).",
+  "lenses": ["campaigns", "bridges", "omnibus", "microlabs", "telemetry"],
+  "shards": {
+    "quest": "/lab-quest.json",
+    "omnibus": "/lab-omnibus.json",
+    "campaigns": "/lab-campaigns.json"
+  }
+}

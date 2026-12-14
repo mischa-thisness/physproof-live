@@ -289,8 +289,8 @@ test('Gate 0 P0-C source invariants: fail-closed auth, ALLOWED_ROOMS, LIMIT 50, 
   const attestYml = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'engine-attest.yml'), 'utf8');
 
   assert.ok(
-    workerSrc.includes("ALLOWED_ROOMS = new Set(['main', 'lean-os', 'soc', 'control', 'engine']"),
-    'ALLOWED_ROOMS must restrict strictly to the 5 canonical rooms (main, lean-os, soc, control, engine)'
+    workerSrc.includes("ALLOWED_ROOMS = new Set(['main', 'lean-os', 'soc', 'control', 'engine', 'lab']"),
+    'ALLOWED_ROOMS must restrict strictly to the 6 canonical rooms (main, lean-os, soc, control, engine, lab)'
   );
   assert.ok(workerSrc.includes('if (!expected) return false;'), 'isAuthorizedSyncBypass must fail closed');
   assert.ok(workerSrc.includes('ENGINE_INGEST_TOKEN'), 'worker must enforce room-scoped ENGINE_INGEST_TOKEN');

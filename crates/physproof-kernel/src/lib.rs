@@ -233,8 +233,7 @@ fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
                     let (is_p, whnf_changed) = export_file.with_tc(EnvLimit::ByName(declar.info().name), |tc| {
                         let (p, _) = tc.is_proof(*val);
                         let w_ty = tc.whnf(declar.info().ty);
-                        let w_val = tc.whnf(*val);
-                        (p, usize::from(w_ty != declar.info().ty) + usize::from(w_val != *val))
+                        (p, usize::from(w_ty != declar.info().ty))
                     });
                     target_is_proof = is_p;
                     target_whnf_steps = whnf_changed;

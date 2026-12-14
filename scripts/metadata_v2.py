@@ -32,8 +32,32 @@ EMPIRICAL_TIER_TO_NUM: dict[str, int] = {
     "E2": 2,
     "E3": 3,
     "E4": 4,
-    "E3.5": 5,  # Reserved for v2 GWOSC public-pipeline tier
+    "E3.5": 5,  # Off-kernel GPU / split-kernel pipeline tier (class_c_empirical_unverified_by_kernel)
 }
+
+
+def resolve_empirical_tier(
+    mpath: str,
+    e4_mods: set[str],
+    e35_mods: set[str],
+    mod_e3: Any,
+    l3_doc: dict[str, Any] | None,
+    own_meas: Any,
+    importing_val_meas: Any,
+) -> str:
+    """Resolve module empirical tier with strict E4 > E3.5 > E3 > L3 > E2 > E0 precedence."""
+    if mpath in e4_mods:
+        return "E4"
+    elif mpath in e35_mods:
+        return "E3.5"
+    elif mod_e3:
+        return "E3"
+    elif l3_doc and l3_doc.get("empirical", {}).get("tier"):
+        return str(l3_doc["empirical"]["tier"])
+    elif own_meas or importing_val_meas:
+        return "E2"
+    else:
+        return "E0"
 
 # Physics-domain weighting for Funnel B (Empirical Closure E2 -> E3 discovery)
 FUNNEL_B_AREA_WEIGHT: dict[str, float] = {
@@ -846,22 +870,46 @@ def build_metadata_v2_and_pplg(
         if tm:
             e3_rejected_by_mod.setdefault(tm, []).append(rj)
 
-    # 9b. Detect Track 3 E4 raw-data modules via Omnibus.rawValidationRegistry + RawDataDischarge
+    # 9b. Detect Track 3 E4 raw-data modules and E3.5 (etier=5) off-kernel split-kernel modules
     e4_mods: set[str] = set()
+    e35_mods: set[str] = set(str(x) for x in (env_raw.get("e35Modules") or []) if x)
+    for mp_l3, l3d in layer3_by_mod.items():
+        if str((l3d.get("empirical") or {}).get("tier") or "") == "E3.5":
+            e35_mods.add(mp_l3)
+    for mp_rm, rm_doc in raw_mod_metrics.items():
+        if isinstance(rm_doc, dict) and str(rm_doc.get("empiricalTier") or "") == "E3.5":
+            e35_mods.add(mp_rm)
+    for m in modules:
+        mp = m["path"]
+        if mp.startswith(("PhysProof.Validation.", "PhysProof.Targets.TheoryCerts.")):
+            m_src_path = repo / str(m.get("rel") or "")
+            if m_src_path.is_file():
+                m_txt = m_src_path.read_text(encoding="utf-8", errors="replace")
+                if (
+                    "EmpiricalTier.E3_5" in m_txt
+                    or "class_c_empirical_unverified_by_kernel" in m_txt
+                    or re.search(r"\betier\s*:=\s*5\b", m_txt)
+                ):
+                    e35_mods.add(mp)
     omnibus_src = (repo / "PhysProof" / "Validation" / "Omnibus.lean")
     has_raw_reg = omnibus_src.is_file() and "def rawValidationRegistry" in omnibus_src.read_text(encoding="utf-8", errors="replace")
     if has_raw_reg:
         for m in modules:
             mp = m["path"]
-            if mp.startswith("PhysProof.Validation.RawData."):
+            if mp.startswith("PhysProof.Validation.RawData.") and mp not in e35_mods:
                 e4_mods.add(mp)
                 if mp.endswith("Bridge"):
                     for imp in mod_imports.get(mp, ()):
-                        if imp.startswith("PhysProof.Physics.") or imp.startswith("PhysProof.Foundations.") or imp.startswith("PhysProof.Targets."):
+                        if (
+                            imp.startswith("PhysProof.Physics.")
+                            or imp.startswith("PhysProof.Foundations.")
+                            or imp.startswith("PhysProof.Targets.")
+                        ) and imp not in e35_mods:
                             e4_mods.add(imp)
                             verified_e3_edges.add((mp, imp))
                         elif imp.startswith("PhysProof.Validation.RawData."):
                             verified_e3_edges.add((mp, imp))
+    e4_mods -= e35_mods
 
     # Calibrate nanoda_closure_est_kb scaling factor from proofs.json real closures
     kb_ratios: list[float] = []
@@ -1092,6 +1140,8 @@ def build_metadata_v2_and_pplg(
 
         if mpath in e4_mods:
             emp_tier = "E4"
+        elif mpath in e35_mods:
+            emp_tier = "E3.5"
         elif mod_e3:
             emp_tier = "E3"
         elif l3_doc and l3_doc.get("empirical", {}).get("tier"):

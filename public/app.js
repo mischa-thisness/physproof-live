@@ -2260,7 +2260,7 @@ async function ensureControlMounted() {
 
 function parseLabHash(h) {
   if (h === '#lab' || h === '#lab/hensen2015_e4' || h === '#lab/bell') return 'bell';
-  if (h === '#lab/pi' || h === '#lab/landauer' || h === '#lab/crypto' || h === '#lab/spectral') return h.slice(5);
+  if (h === '#lab/pi' || h === '#lab/quest' || h === '#lab/landauer' || h === '#lab/crypto' || h === '#lab/spectral') return h.slice(5);
   return null;
 }
 
@@ -2837,9 +2837,9 @@ function wireEvents() {
 
   window.addEventListener('hashchange', () => {
     const h = location.hash;
-    const labSub = parseLabHash(h);
     const hViews = { '#telemetry': 'telemetry', '#graph': 'graph', '#os': 'riscv', '#riscv': 'riscv', '#soc': 'soc', '#journal': 'journal', '#control': 'control', '#engine': 'engine' };
     const hLive = { '#live': 'parallel', '#live-physproof': 'main', '#live-lean-os': 'lean-os', '#live-soc': 'soc' };
+    const labSub = parseLabHash(h);
     if (labSub) switchView('lab', labSub);
     else if (hViews[h]) switchView(hViews[h]);
     else if (h === '#verify') ensureKernelDrawer(true);

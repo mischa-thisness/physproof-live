@@ -1,0 +1,8 @@
+{
+  "schema": "ppl-lab-campaigns-v1",
+  "version": "0.1.0",
+  "wave": 0,
+  "updated_at_utc": "2026-12-14T02:55:00Z",
+  "status": "wave0_bootstrap",
+  "campaigns": []
+}

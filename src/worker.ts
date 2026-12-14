@@ -40,6 +40,8 @@ import {
   negotiateRootFormat,
 } from './agent_interop';
 import { isScannerProbePath } from './actor_classify';
+import { processLabPiManifestPut } from './lab_pi_guard';
+import { processLabQuestManifestPut } from './lab_quest_guard';
 import {
   crc32HexWasm,
   validatePpl2Wasm,
@@ -61,20 +63,19 @@ import {
   type HistoricalTelemetryBackfillRow,
 } from './telemetry_hub';
 import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
-import { processLabPiManifestPut } from './lab_pi_guard';
 
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.5';
-const ROOT_CACHE_PATH = '/__edge_root_v41';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v41';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v41';
+const ASSET_REV = '0.18.6';
+const ROOT_CACHE_PATH = '/__edge_root_v42';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v42';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v42';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
-const ALLOWED_ROOMS = new Set(['main', 'lean-os', 'soc', 'control', 'engine'] as const);
-type AllowedRoom = 'main' | 'lean-os' | 'soc' | 'control' | 'engine';
+const ALLOWED_ROOMS = new Set(['main', 'lean-os', 'soc', 'control', 'engine', 'lab'] as const);
+type AllowedRoom = 'main' | 'lean-os' | 'soc' | 'control' | 'engine' | 'lab';
 const MAX_INGEST_BYTES = 256 * 1024;
 const MAX_INGEST_ROWS = 100;
 const TEL_BEACON_BURST_WINDOW_MS = 30_000;
@@ -360,6 +361,10 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/control-cert.json',
   '/lab.json',
   '/lab-pi.json',
+  '/lab-quest.json',
+  '/lab-v2.json',
+  '/lab-omnibus.json',
+  '/lab-campaigns.json',
   '/engine.bin',
   '/physproof.bin',
   '/graph.bin',
@@ -1293,16 +1298,18 @@ async function handleLogQuery(
         env.LIVE_TRACE.getByName('soc').syncArchiveToR2('soc', true),
         env.LIVE_TRACE.getByName('control').syncArchiveToR2('control', true),
         env.LIVE_TRACE.getByName('engine').syncArchiveToR2('engine', true),
+        env.LIVE_TRACE.getByName('lab').syncArchiveToR2('lab', true),
         env.TELEMETRY_HUB.getByName('global').ensureInitialBackfillAndArchive(),
       ]);
     }
-    const [mainManifest, leanOsManifest, socManifest, controlManifest, engineManifest, telemetryManifest] =
+    const [mainManifest, leanOsManifest, socManifest, controlManifest, engineManifest, labManifest, telemetryManifest] =
       await Promise.all([
         readJson('archive/live/main/manifest.json'),
         readJson('archive/live/lean-os/manifest.json'),
         readJson('archive/live/soc/manifest.json'),
         readJson('archive/live/control/manifest.json'),
         readJson('archive/live/engine/manifest.json'),
+        readJson('archive/live/lab/manifest.json'),
         readJson('archive/telemetry/manifest.json'),
       ]);
     return readonlyJsonResponse(
@@ -1315,6 +1322,7 @@ async function handleLogQuery(
           live_soc: socManifest,
           live_control: controlManifest,
           live_engine: engineManifest,
+          live_lab: labManifest,
           telemetry: telemetryManifest,
         },
       },
@@ -1859,7 +1867,7 @@ async function handleLabPiManifest(
               'Content-Type': 'application/json; charset=utf-8',
               'Cache-Control': bypassCache
                 ? 'no-store'
-                : 'public, max-age=60, stale-while-revalidate=3600',
+                : 'public, max-age=120, stale-while-revalidate=86400',
               ETag: obj.httpEtag,
               'X-Corpus-Source': 'r2',
               ...SECURITY_HEADERS,
@@ -1870,6 +1878,48 @@ async function handleLabPiManifest(
       } catch (_) {}
       return withReadonlyAgentHeaders(
         await env.ASSETS.fetch(new Request(new URL('/data/lab-pi.json', request.url))),
+        { 'X-Corpus-Source': 'assets' }
+      );
+    },
+    bypassCache
+  );
+}
+
+async function handleLabShardJson(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext,
+  routePath: string,
+  r2Key: string,
+  assetFallbackPath: string
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypassCache = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+  return withEdgeCache(
+    `${url.origin}${routePath}`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get(r2Key);
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': bypassCache
+                ? 'no-store'
+                : 'public, max-age=120, stale-while-revalidate=86400',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      return withReadonlyAgentHeaders(
+        await env.ASSETS.fetch(new Request(new URL(assetFallbackPath, request.url))),
         { 'X-Corpus-Source': 'assets' }
       );
     },
@@ -2034,7 +2084,16 @@ async function handleLiveIngest(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  const room = resolveAllowedRoom(url.searchParams.get('room'));
+  let rawRoom = url.searchParams.get('room');
+  if (!rawRoom) {
+    const opHdr = request.headers.get('X-PhysProof-Op') || '';
+    const ampIdx = opHdr.indexOf('&');
+    if (ampIdx > 0) {
+      const opParams = new URLSearchParams(opHdr.slice(ampIdx + 1));
+      rawRoom = opParams.get('room');
+    }
+  }
+  const room = resolveAllowedRoom(rawRoom);
   if (!room) return jsonResponse({ error: 'invalid_room' }, 400);
 
   const authErr = await requireIngestBearer(request, env, room);
@@ -2209,12 +2268,13 @@ async function handleArchiveFlush(request: Request, env: Env): Promise<Response>
   const authErr = await requireIngestBearer(request, env, 'main');
   if (authErr) return authErr;
 
-  const [mainArc, leanOsArc, socArc, controlArc, engineArc, telArc] = await Promise.all([
+  const [mainArc, leanOsArc, socArc, controlArc, engineArc, labArc, telArc] = await Promise.all([
     env.LIVE_TRACE.getByName('main').syncArchiveToR2('main', true),
     env.LIVE_TRACE.getByName('lean-os').syncArchiveToR2('lean-os', true),
     env.LIVE_TRACE.getByName('soc').syncArchiveToR2('soc', true),
     env.LIVE_TRACE.getByName('control').syncArchiveToR2('control', true),
     env.LIVE_TRACE.getByName('engine').syncArchiveToR2('engine', true),
+    env.LIVE_TRACE.getByName('lab').syncArchiveToR2('lab', true),
     env.TELEMETRY_HUB.getByName('global').syncArchiveToR2(true),
   ]);
   return jsonResponse(
@@ -2226,6 +2286,7 @@ async function handleArchiveFlush(request: Request, env: Env): Promise<Response>
       live_soc: socArc,
       live_control: controlArc,
       live_engine: engineArc,
+      live_lab: labArc,
       telemetry: telArc,
     },
     200,
@@ -2578,17 +2639,92 @@ async function handleSyncUpload(
     const text = await request.text();
     const res = await processLabPiManifestPut(text, env.CORPUS_R2, crc32HexWasm);
     if (res.status === 200) {
-      ctx.waitUntil(
-        purgeEdgeCache(url.origin, [
-          '/lab-pi.json',
-          '/llms-full.txt',
-          ROOT_CACHE_PATH,
-          ROOT_MD_CACHE_PATH,
-          ROOT_JSON_CACHE_PATH,
-        ])
-      );
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-pi.json']));
     }
     return jsonResponse(res.body, res.status);
+  }
+
+  if (target === 'head/lab-quest.json' || target === 'lab-quest.json' || target === 'lab/quest.json') {
+    const text = await request.text();
+    const res = await processLabQuestManifestPut(text, env.CORPUS_R2, crc32HexWasm);
+    if (res.status === 200) {
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-quest.json']));
+    }
+    return jsonResponse(res.body, res.status);
+  }
+
+  if (target === 'head/lab-v2.json' || target === 'lab-v2.json') {
+    const text = await request.text();
+    if (text.length > 262144) {
+      return jsonResponse({ error: 'lab_v2_too_large' }, 400);
+    }
+    let parsed: { schema?: string };
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return jsonResponse({ error: 'invalid_lab_v2_json' }, 400);
+    }
+    if (parsed.schema !== 'ppl-lab-v2') {
+      return jsonResponse({ error: 'invalid_lab_v2_schema' }, 400);
+    }
+    const crc = crc32HexWasm(text);
+    await env.CORPUS_R2.put('head/lab-v2.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { crc32: crc },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-v2.json']));
+    return jsonResponse({ ok: true, file: 'head/lab-v2.json', bytes: text.length, crc32: crc });
+  }
+
+  if (target === 'head/lab-omnibus.json' || target === 'lab-omnibus.json') {
+    const text = await request.text();
+    if (text.length > 1048576) {
+      return jsonResponse({ error: 'lab_omnibus_too_large' }, 400);
+    }
+    let parsed: { schema?: string; predictions?: unknown[]; refutations?: unknown[]; bands?: unknown[] };
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return jsonResponse({ error: 'invalid_lab_omnibus_json' }, 400);
+    }
+    if (
+      parsed.schema !== 'ppl-lab-omnibus-v1' ||
+      !Array.isArray(parsed.predictions) ||
+      !Array.isArray(parsed.refutations) ||
+      !Array.isArray(parsed.bands)
+    ) {
+      return jsonResponse({ error: 'invalid_lab_omnibus_schema' }, 400);
+    }
+    const crc = crc32HexWasm(text);
+    await env.CORPUS_R2.put('head/lab-omnibus.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { crc32: crc },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-omnibus.json']));
+    return jsonResponse({ ok: true, file: 'head/lab-omnibus.json', bytes: text.length, crc32: crc });
+  }
+
+  if (target === 'head/lab-campaigns.json' || target === 'lab-campaigns.json') {
+    const text = await request.text();
+    if (text.length > 524288) {
+      return jsonResponse({ error: 'lab_campaigns_too_large' }, 400);
+    }
+    let parsed: { schema?: string; campaigns?: unknown[] };
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      return jsonResponse({ error: 'invalid_lab_campaigns_json' }, 400);
+    }
+    if (parsed.schema !== 'ppl-lab-campaigns-v1' || !Array.isArray(parsed.campaigns)) {
+      return jsonResponse({ error: 'invalid_lab_campaigns_schema' }, 400);
+    }
+    const crc = crc32HexWasm(text);
+    await env.CORPUS_R2.put('head/lab-campaigns.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { crc32: crc },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-campaigns.json']));
+    return jsonResponse({ ok: true, file: 'head/lab-campaigns.json', bytes: text.length, crc32: crc });
   }
 
   if (target === 'soc/manifest.json') {
@@ -2929,6 +3065,22 @@ async function dispatchFetch(
     return handleLabPiManifest(request, env, ctx);
   }
 
+  if (pathname === '/lab-quest.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-quest.json', 'head/lab-quest.json', '/data/lab-quest.json');
+  }
+
+  if (pathname === '/lab-v2.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-v2.json', 'head/lab-v2.json', '/data/lab-v2.json');
+  }
+
+  if (pathname === '/lab-omnibus.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-omnibus.json', 'head/lab-omnibus.json', '/data/lab-omnibus.json');
+  }
+
+  if (pathname === '/lab-campaigns.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-campaigns.json', 'head/lab-campaigns.json', '/data/lab-campaigns.json');
+  }
+
   if (pathname === '/soc.json') {
     return handleSocManifest(request, env, ctx);
   }
@@ -2994,7 +3146,7 @@ async function dispatchFetch(
         return handleGitHubWebhook(request, env, ctx);
       }
       const op = request.headers.get('X-PhysProof-Op');
-      if (op === 'ingest') {
+      if (op === 'ingest' || (op !== null && op.startsWith('ingest&'))) {
         return handleLiveIngest(request, env, ctx);
       }
       if (op === 'telemetry-backfill') {
