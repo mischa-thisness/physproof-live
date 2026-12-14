@@ -2988,7 +2988,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(Number(mdRes.headers.get('X-Markdown-Tokens')) > 100);
   const mdBody = await mdRes.text();
   assert.ok(mdBody.includes('# PhysProof Live — Real-Time Agent Briefing'));
-  assert.ok(/\b(?:4[89]|5\d) curated\b/.test(mdBody) && mdBody.includes('Claude-User (2)'));
+  assert.ok(/\b(?:4[89]|[5-9]\d|\d{3,}) curated\b/.test(mdBody) && mdBody.includes('Claude-User (2)'));
 
   const jsonRes = await handleRootAgentNegotiation(
     'json',
@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.6');
+  assert.equal(initJson.result.serverInfo.version, '0.18.7');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.6');
+    assert.equal(doc.version, '0.18.7');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3339,7 +3339,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(Number(fullRes.headers.get('X-Markdown-Tokens')) > 1000);
   const fullText = await fullRes.text();
   assert.ok(fullText.includes('Complete Single-GET Technical Dossier (`/llms-full.txt`)'));
-  assert.ok(fullText.includes('PP-0027') && /\b(?:4[89]|5\d) live\b/.test(fullText) && fullText.includes('PhysProofSoC'));
+  assert.ok(fullText.includes('PP-0027') && /\b(?:4[89]|[5-9]\d|\d{3,}) live\b/.test(fullText) && fullText.includes('PhysProofSoC'));
   assert.ok(fullText.includes('PhysProofOS') && fullText.includes('Track 5B Verified Neural ZOH') && fullText.includes('format=sse'));
 
   // 4. Worker SSE, /llms-full.txt cache + purge, X-MCP-Action capture, TelemetryHub mcp_tools & UI wiring
@@ -4723,4 +4723,40 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
   assert.ok(labPiSrc.includes('FREE f64 SHADOW DRIFT') && labPiSrc.includes('`./ui_wasm.js${new URL(import.meta.url).search}`'));
   assert.ok(labPiCss.includes('.pi-lab-root') && labPiCss.includes('.pi-st-falsified') && labPiCss.includes('.pi-st-proved'));
   assert.ok(workerSrc.includes("pathname === '/lab-pi.json'") && workerSrc.includes('processLabPiManifestPut') && wranglerSrc.includes('"/lab-pi.json"'));
+
+  // 6. Wave 2 (v0.18.7): 9 browser-verifiable nanoda_lib Wasm closures wired in proofs.json & lab-pi.json + Rung 2 native receipt + honest pinned obstruction
+  const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
+  assert.ok(proofsDoc.proofs.length >= 65, `proofs.json must expose >=65 closures (56 prior + 9 #lab/pi), got ${proofsDoc.proofs.length}`);
+  const proofByKey = new Map(proofsDoc.proofs.map((p) => [p.key, p]));
+  const expectedPiKeys = [
+    'pi_wall_normality',
+    'pi_bc_r_eq_bbp',
+    'pi_bc_orbit_partial',
+    'pi_saha_ml_term_limit',
+    'pi_tmd_defeat',
+    'pi_exists_incompressible',
+    'pi_bc_den_odd',
+    'pi_not_well_dist_pow_mul',
+    'pi_bc_decay_barrier',
+  ];
+  for (const k of expectedPiKeys) {
+    const p = proofByKey.get(k);
+    assert.ok(p, `Missing Wave 2 closure ${k} in public/data/proofs.json`);
+    assert.equal(p.url, `/proof-${k}.ndjson.gz`);
+    assert.ok(p.gz_bytes > 32 && p.gz_bytes < 20 * 1024 * 1024, `${k} gz_bytes must fit <20 MiB Worker cap`);
+  }
+  const allTargets = labPiDoc.rungs.flatMap((r) => r.targets || []);
+  const wiredKeys = new Set(allTargets.flatMap((t) => (t.proof_closures || []).map((c) => c.key)));
+  for (const k of expectedPiKeys) {
+    assert.ok(wiredKeys.has(k), `lab-pi.json scoreboard must wire 1-click Wasm closure ${k}`);
+  }
+  const r2Tgt = allTargets.find((t) => t.id === 'r2-openai-audit');
+  assert.ok(r2Tgt?.native_nanoda?.verified === true && r2Tgt.native_nanoda.decls_checked === 118315);
+  const wallTgt = allTargets.find((t) => t.id === 'r3-borel-normality-wall');
+  assert.equal(wallTgt?.status, 'PINNED FRONTIER OBSTRUCTION', 'Open Hypothesis A must stay honestly pinned');
+  assert.ok(labPiDoc.dispatches.length >= 14, `Expected >=14 append-only dispatches in Wave 2, got ${labPiDoc.dispatches.length}`);
+  for (let i = 0; i < 8; i++) {
+    assert.equal(labPiDoc.dispatches[i].seq, i + 1);
+    assert.equal(labPiDoc.dispatches[i].id, `pi-disp-00${i + 1}`);
+  }
 });

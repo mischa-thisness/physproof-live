@@ -562,6 +562,96 @@
       "url": "/proof-system_custom0_lowering.ndjson.gz",
       "gz_bytes": 3076106,
       "raw_bytes": 20151567
+    },
+    {
+      "key": "pi_wall_normality",
+      "tier": "The π Lab · Rung 1A (3.3s)",
+      "module": "PhysProof.NumberTheory.Pi.BorelNormality",
+      "decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_isEquidistributedModOne_pow",
+      "summary": "Wall's Theorem (1949): a real number α is Borel normal in base b ≥ 2 if and only if the sequence {b^n · α} is equidistributed mod 1 (15,336 decls, standard axioms only).",
+      "url": "/proof-pi_wall_normality.ndjson.gz",
+      "gz_bytes": 10170112,
+      "raw_bytes": 61577325
+    },
+    {
+      "key": "pi_bc_r_eq_bbp",
+      "tier": "The π Lab · Rung 1A (2.5s)",
+      "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
+      "decl": "PhysProof.NumberTheory.Pi.baileyCrandallR_succ_eq_bbpTerm",
+      "summary": "Exact identity equating the Bailey–Crandall chaotic map rational kick R(k+1) to the k-th BBP base-16 summand 4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6) (12,099 decls).",
+      "url": "/proof-pi_bc_r_eq_bbp.ndjson.gz",
+      "gz_bytes": 7611537,
+      "raw_bytes": 46186016
+    },
+    {
+      "key": "pi_bc_orbit_partial",
+      "tier": "The π Lab · Rung 1A (1.9s)",
+      "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
+      "decl": "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_eq_fract_partialSum",
+      "summary": "Bailey–Crandall (2001) orbit splitting: the chaotic recurrence x_n = (16 x_{n-1} + R(n)) mod 1 equals the fractional part of 16^{n-1} times the truncated BBP partial sum (8,368 decls).",
+      "url": "/proof-pi_bc_orbit_partial.ndjson.gz",
+      "gz_bytes": 5235516,
+      "raw_bytes": 31823473
+    },
+    {
+      "key": "pi_saha_ml_term_limit",
+      "tier": "The π Lab · Rung 1B (2.3s)",
+      "module": "PhysProof.NumberTheory.Pi.SahaSinhaSeries",
+      "decl": "PhysProof.NumberTheory.Pi.origTerm_tendsto_madhavaLeibniz",
+      "summary": "Saha–Sinha (PRL 2024) string-amplitude series limit: sending the free parameter λ → ∞ recovers every term 4·(-1)^n/(2n+1) of the classical Madhava–Leibniz π series (10,817 decls).",
+      "url": "/proof-pi_saha_ml_term_limit.ndjson.gz",
+      "gz_bytes": 6824508,
+      "raw_bytes": 41393824
+    },
+    {
+      "key": "pi_tmd_defeat",
+      "tier": "The π Lab · Rung 1B (5.0s)",
+      "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
+      "decl": "PhysProof.NumberTheory.Pi.tableMakersDilemma_defeat",
+      "summary": "Table-Maker's Dilemma Defeat: any effective irrationality exponent bound μ(α) ≤ M caps consecutive 0-runs or (b-1)-runs after digit n to O(M·n), ensuring polynomial-lookahead digit decidability (17,775 decls).",
+      "url": "/proof-pi_tmd_defeat.ndjson.gz",
+      "gz_bytes": 12339973,
+      "raw_bytes": 74953004
+    },
+    {
+      "key": "pi_exists_incompressible",
+      "tier": "The π Lab · Rung 1B (1.1s)",
+      "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
+      "decl": "PhysProof.NumberTheory.Pi.exists_incompressible_string",
+      "summary": "Plain binary-program Kolmogorov incompressibility: for every universal computable bit-machine U and length n, there exists a producible n-bit string with K_plain(U, w) ≥ n (5,881 decls).",
+      "url": "/proof-pi_exists_incompressible.ndjson.gz",
+      "gz_bytes": 3717863,
+      "raw_bytes": 22556930
+    },
+    {
+      "key": "pi_bc_den_odd",
+      "tier": "The π Lab · Rung 3 (1.9s)",
+      "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+      "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.baileyCrandallR_den_odd",
+      "summary": "Reduced rational odd-denominator invariant: for every n ≥ 1, the Bailey–Crandall kick R(n) equals a reduced rational q whose denominator q.den is strictly odd (8,711 decls).",
+      "url": "/proof-pi_bc_den_odd.ndjson.gz",
+      "gz_bytes": 5531317,
+      "raw_bytes": 33621421
+    },
+    {
+      "key": "pi_not_well_dist_pow_mul",
+      "tier": "The π Lab · Rung 3 (3.3s)",
+      "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+      "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.not_isWellDistributedModOne_pow_mul",
+      "summary": "Unconditional Petersen non-well-distribution barrier: for every base b ≥ 2 and every real α, the exponential orbit {b^n · α} is NEVER well-distributed mod 1 (13,425 decls).",
+      "url": "/proof-pi_not_well_dist_pow_mul.ndjson.gz",
+      "gz_bytes": 8554011,
+      "raw_bytes": 51762849
+    },
+    {
+      "key": "pi_bc_decay_barrier",
+      "tier": "The π Lab · Rung 3 (4.1s)",
+      "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+      "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.decay_and_irrationality_insufficient_for_hypothesisA",
+      "summary": "Flagship Rung 3 Obstruction Cartography: constructs an explicit irrational number whose BBP-like recurrence has strictly faster kick decay than π and no finite attractor, yet FAILS equidistribution—proving tail decay + irrationality alone cannot prove Hypothesis A (17,287 decls).",
+      "url": "/proof-pi_bc_decay_barrier.ndjson.gz",
+      "gz_bytes": 12075356,
+      "raw_bytes": 73378912
     }
   ]
 }

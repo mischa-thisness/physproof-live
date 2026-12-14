@@ -445,8 +445,18 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   // Compute live scoreboard totals from manifest + proofMap
   const allTargets = (doc.rungs || []).flatMap((r) => r.targets || []);
   const provedCount = allTargets.filter((t) => String(t.status).toUpperCase() === 'PROVED & KERNEL-VERIFIED').length;
-  const kernelClosuresCount = allTargets.filter((t) => Boolean(t.proof_key && (t.kernel_verified || proofMap?.has?.(t.module)))).length;
+  const wasmClosureKeySet = new Set();
+  for (const t of allTargets) {
+    if (Array.isArray(t.proof_closures) && t.proof_closures.length) {
+      for (const pc of t.proof_closures) if (pc?.key) wasmClosureKeySet.add(pc.key);
+    } else if (t.proof_key && (t.kernel_verified || proofMap?.has?.(t.module))) {
+      wasmClosureKeySet.add(t.proof_key);
+    }
+  }
+  const kernelClosuresCount = wasmClosureKeySet.size;
+  const nativeVerifiedCount = allTargets.filter((t) => Boolean(t.native_nanoda?.verified)).length;
   const falsifiedCount = (doc.dispatches || []).filter((d) => String(d.status).toUpperCase() === 'COLAB FALSIFIED').length;
+  const provedDispCount = (doc.dispatches || []).filter((d) => String(d.status).toUpperCase() === 'PROVED & KERNEL-VERIFIED').length;
 
   // === Epistemic Notice Bar ===
   const notice = domEl('div', 'pi-notice-bar');
@@ -486,10 +496,14 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       'c-ax',
     ],
     [
-      'WASM KERNEL CLOSURES (nanoda_lib)',
-      `${kernelClosuresCount} READY`,
-      '1-click browser verification activates automatically as .ndjson.gz land',
-      kernelClosuresCount > 0 ? 'c-pure' : 'c-pillar',
+      'KERNEL VERIFICATIONS (nanoda_lib)',
+      nativeVerifiedCount > 0 ? `${kernelClosuresCount} WASM · ${nativeVerifiedCount} NATIVE` : `${kernelClosuresCount} READY`,
+      kernelClosuresCount > 0
+        ? `${kernelClosuresCount} 1-click browser closures (1–5s) + 118,315-decl native μ(π)=2 receipt`
+        : (nativeVerifiedCount > 0
+          ? '118,315 native decls verified · 1-click Wasm activates as .ndjson.gz land'
+          : '1-click browser verification activates automatically as .ndjson.gz land'),
+      kernelClosuresCount > 0 || nativeVerifiedCount > 0 ? 'c-pure' : 'c-pillar',
     ],
   ];
   for (const [k, v, sub, cls] of kpis) {
@@ -525,26 +539,53 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       if (tgt.module) metaRow.appendChild(domEl('span', 'pi-code-chip', `${tgt.module}${tgt.decl ? '.' + tgt.decl : ''}`));
       if (Array.isArray(tgt.axioms) && tgt.axioms.length) {
         metaRow.appendChild(domEl('span', 'pi-code-chip', `axioms: [${tgt.axioms.join(', ')}]`));
-      } else {
-        metaRow.appendChild(domEl('span', 'pi-code-chip', tgt.evidence_note || 'audit pending'));
+      }
+      if (tgt.evidence_note) {
+        metaRow.appendChild(domEl('span', 'pi-code-chip', tgt.evidence_note));
+      } else if (!Array.isArray(tgt.axioms) || !tgt.axioms.length) {
+        metaRow.appendChild(domEl('span', 'pi-code-chip', 'audit pending'));
       }
 
       const acts = domEl('div', 'pi-tgt-acts');
       const isProved = tm.key === 'proved';
-      const proofEntry = tgt.proof_key || proofMap?.get?.(tgt.module)?.key || null;
-      const btnKernel = domEl(
-        'button',
-        proofEntry ? 'btn btn-xs btn-verify' : 'btn btn-xs',
-        proofEntry ? 'VERIFY IN WASM KERNEL' : 'AWAITING KERNEL EXPORT'
-      );
-      btnKernel.type = 'button';
-      btnKernel.disabled = !proofEntry;
-      if (proofEntry) {
-        btnKernel.addEventListener('click', () => onVerifyProof?.(proofEntry));
+      const closures = Array.isArray(tgt.proof_closures) && tgt.proof_closures.length
+        ? tgt.proof_closures.filter((pc) => pc && pc.key)
+        : (tgt.proof_key || proofMap?.get?.(tgt.module)?.key
+          ? [{ key: tgt.proof_key || proofMap.get(tgt.module).key, label: '' }]
+          : []);
+      if (closures.length) {
+        for (const pc of closures) {
+          const btnLbl = closures.length === 1 && !pc.label
+            ? 'VERIFY IN WASM KERNEL'
+            : `VERIFY IN WASM KERNEL · ${pc.label || pc.key}`;
+          const btnKernel = domEl('button', 'btn btn-xs btn-verify', btnLbl);
+          btnKernel.type = 'button';
+          if (pc.decls_checked || pc.gz_mib) {
+            btnKernel.title = `${pc.decl || pc.key} · ${pc.decls_checked ? pc.decls_checked.toLocaleString('en-US') + ' decls · ' : ''}${pc.gz_mib ? pc.gz_mib + ' MiB gz · ' : ''}${pc.verify_ms ? (pc.verify_ms / 1000).toFixed(2) + 's in kernel.wasm' : 'nanoda_lib 0.4.33'}`;
+          }
+          btnKernel.addEventListener('click', () => onVerifyProof?.(pc.key));
+          acts.appendChild(btnKernel);
+        }
+      } else if (tgt.native_nanoda?.verified) {
+        const natPill = domEl(
+          'span',
+          'pi-pill pi-st-proved',
+          tgt.native_nanoda.badge || 'NATIVE NANODA_LIB 0.4.33 VERIFIED'
+        );
+        if (tgt.native_nanoda.note) natPill.title = tgt.native_nanoda.note;
+        acts.appendChild(natPill);
+      } else {
+        const btnKernel = domEl(
+          'button',
+          'btn btn-xs',
+          isProved ? 'COLAB LEAN v4.36.0 + BLIND 3-MODE VERIFIED' : 'AWAITING KERNEL EXPORT'
+        );
+        btnKernel.type = 'button';
+        btnKernel.disabled = true;
+        acts.appendChild(btnKernel);
       }
-      acts.appendChild(btnKernel);
 
-      if (tgt.module && isProved) {
+      if (tgt.module && isProved && tgt.in_corpus === true) {
         const btnSrc = domEl('button', 'btn btn-xs', 'LEAN SOURCE');
         btnSrc.type = 'button';
         btnSrc.addEventListener('click', () => onOpenSource?.(tgt.module));
@@ -836,7 +877,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   const filterRow = domEl('div', 'pi-filter-chips');
   const filterSpecs = [
     ['all', `ALL (${dispatches.length})`],
-    ['proved', 'PROVED'],
+    ['proved', `PROVED (${provedDispCount})`],
     ['falsified', `COLAB FALSIFIED (${falsifiedCount})`],
     ['audit', 'UNDER AUDIT'],
     ['obstruction', 'OBSTRUCTION'],
@@ -888,7 +929,15 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       if (ev.module) evMeta.appendChild(domEl('span', 'pi-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`));
       if (Array.isArray(ev.axioms) && ev.axioms.length) evMeta.appendChild(domEl('span', 'pi-code-chip', `axioms: [${ev.axioms.join(', ')}]`));
       if (ev.kernel_status) evMeta.appendChild(domEl('span', 'pi-code-chip', ev.kernel_status));
-      if (ev.proof_key) {
+      if (Array.isArray(ev.proof_closures) && ev.proof_closures.length) {
+        for (const pc of ev.proof_closures) {
+          if (!pc?.key) continue;
+          const bVer = domEl('button', 'btn btn-xs btn-verify', `VERIFY IN WASM · ${pc.label || pc.key}`);
+          bVer.type = 'button';
+          bVer.addEventListener('click', () => onVerifyProof?.(pc.key));
+          evMeta.appendChild(bVer);
+        }
+      } else if (ev.proof_key) {
         const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN WASM KERNEL');
         bVer.type = 'button';
         bVer.addEventListener('click', () => onVerifyProof?.(ev.proof_key));

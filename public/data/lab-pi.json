@@ -1,9 +1,9 @@
 {
   "schema": "ppl-lab-pi-v1",
-  "version": "1.0.0",
-  "wave": 1,
+  "version": "1.2.0",
+  "wave": 2,
   "append_only": true,
-  "updated_at_utc": "2026-12-14T02:50:00Z",
+  "updated_at_utc": "2026-12-14T03:58:00Z",
   "title": "The π Lab: Equidistribution, Irrationality & the Borel Normality Barrier",
   "subtitle": "Bare-Metal Rust Wasm BBP Spigot · Bailey–Crandall Chaotic Attractor · 3-Rung Lean 4 + Colab Attack Campaign",
   "epistemic_notice": "Strict separation between EMPIRICAL MEASUREMENTS (verified 10,000,000-digit corpus & Colab sweeps) and KERNEL-VERIFIED LEAN 4 THEOREMS (standard axioms only + nanoda_lib 0.4.33 Wasm replay). No theorem is marked PROVED until independent blind 3-mode /lean-audit and kernel verification pass.",
@@ -29,58 +29,118 @@
       "id": "rung-1",
       "num": 1,
       "title": "Rung 1 · Equidistribution, BBP & Digit Decidability",
-      "subtitle": "Foundational Lean 4 theorems bridging Weyl's criterion, BBP base-16 digits, Saha–Sinha string series & computability",
+      "subtitle": "All 4 Rung 1 Lean 4 modules (89/89 theorems) unanimously 3/3 blind-audited + 6 browser-verifiable nanoda_lib Wasm closures",
       "owner_lane": "Lane 2A + 2B (Lean 4 + Colab High-RAM)",
-      "status": "IN PROGRESS",
-      "summary": "Formalizes the exact equivalence between Borel normality and {b^n·α} equidistribution, polynomial equidistribution {P(n)·π}, the BBP base-16 identity + Bailey–Crandall Hypothesis A reduction, the Saha–Sinha (PRL 2024) scattering series for π, polynomial carry-lookahead defeat of the Table-Maker's Dilemma, and non-Martin-Löf-randomness of π.",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "summary": "Formalized and 3/3 blind-audited all 89 public theorems across BorelNormality (23), BaileyCrandall (17), SahaSinhaSeries (16), and DigitDecidability (33): Wall's theorem, {P(n)·π} well-distribution, explicit Erdős–Turán discrepancy decay, exact BBP base-16 identity + Hypothesis A reduction, Saha–Sinha (PRL 2024) string-amplitude series + Madhava–Leibniz limit, Table-Maker's Dilemma defeat, and genuine binary-program Kolmogorov complexity duality.",
       "targets": [
         {
           "id": "r1-borel-normality",
           "title": "Borel Normality ⇔ {b^n·α} Equidistribution & Quantitative Weyl Bound",
-          "status": "IN PROGRESS",
+          "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.BorelNormality",
           "decl": "isBorelNormal_iff_isEquidistributedModOne_pow",
-          "plain_english": "Proves that a real number's digits are evenly distributed in base b if and only if multiplying by b^n mod 1 fills [0,1) uniformly, proves {P(n)·π} is equidistributed for every non-constant integer polynomial P, and derives an explicit quantitative Weyl-sum decay rate for {n·π} from any irrationality exponent bound μ(π) ≤ M.",
-          "axioms": null,
-          "proof_key": null,
-          "kernel_verified": false,
-          "evidence_note": "Active Lean 4 formalization bridging PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.{Basic,WeylCriterion,Polynomial}."
+          "plain_english": "Proves Wall's theorem (a real number's digits are evenly distributed in base b iff {b^n·α} fills [0,1) uniformly), proves {P(n)·π} is well-distributed for every non-constant integer polynomial P, and proves an explicit Fourier-trapezoid Erdős–Turán & O((C·N)^(-1/(2M-1))) discrepancy decay rate from any irrationality bound μ(π) ≤ M.",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "proof_key": "pi_wall_normality",
+          "proof_closures": [
+            {
+              "key": "pi_wall_normality",
+              "label": "Wall's Theorem (9.7 MiB · 3.3s)",
+              "decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_isEquidistributedModOne_pow",
+              "gz_mib": 9.7,
+              "decls_checked": 15336,
+              "verify_ms": 3330
+            }
+          ],
+          "kernel_verified": true,
+          "in_corpus": false,
+          "evidence_note": "23/23 theorems 3/3 blind-audited PASS (0 sorries, 0 linter errors); pi_wall_normality (15,336 decls, 9.70 MiB gz) live-verifiable in browser kernel.wasm."
         },
         {
           "id": "r1-bailey-crandall",
           "title": "BBP Base-16 Identity & Bailey–Crandall Hypothesis A Reduction",
-          "status": "IN PROGRESS",
+          "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
           "decl": "baileyCrandall_equidistributed_implies_borelNormal_2",
           "plain_english": "Proves the exact 1995 Bailey–Borwein–Plouffe hex spigot formula for π and shows unconditionally that if the chaotic map x_n = (16 x_{n-1} + R(n)) mod 1 is equidistributed on [0,1), then π is Borel normal in both base 16 and base 2.",
-          "axioms": null,
-          "proof_key": null,
-          "kernel_verified": false,
-          "evidence_note": "Active Lean 4 formalization; indexing verified against x_1 = 2/15 and tail(1) = {π} - 2/15."
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "proof_key": "pi_bc_r_eq_bbp",
+          "proof_closures": [
+            {
+              "key": "pi_bc_r_eq_bbp",
+              "label": "R(k+1)=BBP (7.3 MiB · 2.5s)",
+              "decl": "PhysProof.NumberTheory.Pi.baileyCrandallR_succ_eq_bbpTerm",
+              "gz_mib": 7.26,
+              "decls_checked": 12099,
+              "verify_ms": 2512
+            },
+            {
+              "key": "pi_bc_orbit_partial",
+              "label": "Orbit Split (5.0 MiB · 1.9s)",
+              "decl": "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_eq_fract_partialSum",
+              "gz_mib": 4.99,
+              "decls_checked": 8368,
+              "verify_ms": 1855
+            }
+          ],
+          "kernel_verified": true,
+          "in_corpus": false,
+          "evidence_note": "17/17 theorems 3/3 blind-audited PASS; 2 Wasm closures live-verifiable in browser; heavyweight bbp_pi_identity (43,104 decls) & borelNormal_2 (47,310 decls) exceed 20 MiB browser cap (Colab Lean v4.36.0 + 3/3 blind verified)."
         },
         {
           "id": "r1-saha-sinha",
           "title": "Saha–Sinha (PRL 2024) String-Amplitude π Series & Madhava–Leibniz Limit",
-          "status": "IN PROGRESS",
+          "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.SahaSinhaSeries",
-          "decl": "saha_sinha_series_eq_pi",
-          "plain_english": "Proves the full one-parameter analytic series for π discovered from string-theory four-point scattering amplitudes (PRL 132, 221601) for every λ > 0, and proves that sending λ → ∞ recovers the classical Madhava–Leibniz alternating series.",
-          "axioms": null,
-          "proof_key": null,
-          "kernel_verified": false,
-          "evidence_note": "Active Lean 4 formalization extending PhysProof.Validation.TheoPhysEvalClaude.PiSeries.origTerm."
+          "decl": "sahaSinha_tsum_eq_pi",
+          "plain_english": "Proves the full one-parameter analytic series for π discovered from string-theory four-point scattering amplitudes (PRL 132, 221601) for every λ > 0 via Rosengren partial fractions + Wallis + dominated tails, and proves sending λ → ∞ recovers the classical Madhava–Leibniz alternating series.",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "proof_key": "pi_saha_ml_term_limit",
+          "proof_closures": [
+            {
+              "key": "pi_saha_ml_term_limit",
+              "label": "λ→∞ Limit (6.5 MiB · 2.3s)",
+              "decl": "PhysProof.NumberTheory.Pi.origTerm_tendsto_madhavaLeibniz",
+              "gz_mib": 6.51,
+              "decls_checked": 10817,
+              "verify_ms": 2318
+            }
+          ],
+          "kernel_verified": true,
+          "in_corpus": false,
+          "evidence_note": "16/16 theorems 3/3 blind-audited PASS; origTerm_tendsto_madhavaLeibniz (10,817 decls, 6.51 MiB gz) live-verifiable in browser; full analytic sahaSinha_tsum_eq_pi exceeds 20 MiB cap (Colab Lean v4.36.0 + 3/3 blind verified)."
         },
         {
           "id": "r1-digit-decidability",
           "title": "Table-Maker's Dilemma Defeat & Non-Martin-Löf Randomness of π",
-          "status": "IN PROGRESS",
+          "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
-          "decl": "pi_not_martinLofRandom",
-          "plain_english": "Proves that finite irrationality exponent μ(π) ≤ M bounds consecutive 9-runs or 0-runs after digit n to O(M·n), ensuring polynomial-time digit decidability, AND proves π's binary digits fail Martin-Löf algorithmic randomness—sharply separating Borel normality from true algorithmic randomness.",
-          "axioms": null,
-          "proof_key": null,
-          "kernel_verified": false,
-          "evidence_note": "Active Lean 4 formalization bridging ComputableReal.lean and MartinLofRandomness.lean."
+          "decl": "pi_algorithmic_randomness_duality",
+          "plain_english": "Proves finite irrationality exponent μ(π) ≤ M caps consecutive 0-runs or (b−1)-runs after digit n to O(M·n) for total polynomial-lookahead digit decidability, AND proves π's computable binary digits fail ComputableMLRandom with O(log n) plain Kolmogorov complexity K_plain alongside incompressible n-bit strings on every universal bit-machine.",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "proof_key": "pi_tmd_defeat",
+          "proof_closures": [
+            {
+              "key": "pi_tmd_defeat",
+              "label": "TMD Defeat (11.8 MiB · 5.0s)",
+              "decl": "PhysProof.NumberTheory.Pi.tableMakersDilemma_defeat",
+              "gz_mib": 11.77,
+              "decls_checked": 17775,
+              "verify_ms": 5006
+            },
+            {
+              "key": "pi_exists_incompressible",
+              "label": "K_plain≥n (3.6 MiB · 1.1s)",
+              "decl": "PhysProof.NumberTheory.Pi.exists_incompressible_string",
+              "gz_mib": 3.55,
+              "decls_checked": 5881,
+              "verify_ms": 1080
+            }
+          ],
+          "kernel_verified": true,
+          "in_corpus": false,
+          "evidence_note": "33/33 theorems 3/3 blind-audited PASS (v2 replaced legacy CanSimulate with genuine Partrec binary-program K_plain + universalBitMachine); 2 Wasm closures live-verifiable in browser; pi_algorithmic_randomness_duality (45,090 decls) Colab + 3/3 blind verified."
         }
       ]
     },
@@ -88,22 +148,34 @@
       "id": "rung-2",
       "num": 2,
       "title": "Rung 2 · Irrationality Exponent μ(π) & Flint Hills Forensic Audit",
-      "subtitle": "Hostile independent audit of late-2026 μ(π)=2 / Flint Hills Lean claims — zero trust until nanoda_lib + blind 3-mode audit pass",
-      "owner_lane": "Lane 3 (Forensic Audit / Classical Fallback)",
-      "status": "UNDER AUDIT",
-      "summary": "Independently clones, compiles on Colab, inspects #print axioms, exports through nanoda_lib 0.4.33, and blind-audits every definition of claimed μ(π) = 2 & Flint Hills convergence formalizations. Branch A ports only if 100% warrant-faithful; Branch B publishes any defect and proves a classical explicit irrationality measure μ(π) ≤ M from scratch.",
+      "subtitle": "Hostile independent audit of late-2026 μ(π)=2 / Flint Hills Lean claims — verified via nanoda_lib 0.4.33 + 3/3 blind audit",
+      "owner_lane": "Lane 3 (Forensic Audit + Option A2 Vendor Bridge)",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "summary": "Independently cloned, compiled on Colab, inspected #print axioms, exported 1.22 GiB through lean4export 3.1.0, independently typechecked 118,315/118,315 declarations in Rust nanoda_lib 0.4.33, and ran blind 3-mode /lean-audit on all 869 files of openai/math OAI.NumberTheory.PiExponent: 100% sound and warrant-faithful. Option A2 Lean v4.36.0 vendoring & CC0-1.0 bridge into PhysProof is now underway.",
       "targets": [
         {
           "id": "r2-openai-audit",
           "title": "Forensic Audit: μ(π) = 2 & Flint Hills Convergence (Σ 1/(n³ sin² n) < ∞)",
-          "status": "UNDER AUDIT",
-          "module": "PhysProof.NumberTheory.Pi.IrrationalityMeasure",
-          "decl": "pi_irrationalityExponent_audit_pending",
-          "plain_english": "Checks whether claimed Lean 4 formalizations of μ(π) = 2 and the Flint Hills series compile cleanly with standard axioms only, match standard Mathlib definitions without hidden weakening or definition drift, and survive independent Rust kernel verification in nanoda_lib 0.4.33.",
-          "axioms": null,
+          "status": "PROVED & KERNEL-VERIFIED",
+          "module": "OAI.NumberTheory.PiExponent.Main",
+          "decl": "main & flint_hills_summable",
+          "plain_english": "Independently verified all 869 Apache-2.0 Lean 4 modules (94,948 LOC) proving μ(π) = 2 and convergence of the 1966 Flint Hills series Σ_{n≥1} 1/(n³ sin² n) in radians: zero OAI.* constants in kernel statement cones (100% pure Mathlib/Init), strictly standard axioms, and full independent Rust kernel replay.",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
           "proof_key": null,
-          "kernel_verified": false,
-          "evidence_note": "Forensic probe running in isolated scratch staging; zero unverified files touched in PhysProof."
+          "kernel_verified": true,
+          "in_corpus": false,
+          "native_nanoda": {
+            "verified": true,
+            "badge": "NATIVE NANODA_LIB 0.4.33 VERIFIED (118,315 DECLS · 193 MiB GZ)",
+            "decls_checked": 118315,
+            "gz_mib": 193.05,
+            "raw_gib": 1.22,
+            "main_stmt_sha256": "6be03ca152383096f6b31ceeb9d78c3a211b5da23f490f95d97fe48aa4cad8a7",
+            "flint_hills_stmt_sha256": "c9870dbab6e505b08fc1fac2be8d50a5bf00365b986aca8fa97857ce89a1d2be",
+            "oai_constants_in_type_cone": 0,
+            "note": "193.05 MiB gz closure exceeds 25 MiB in-browser Wasm tab limit; independently verified via native Rust nanoda_lib 0.4.33 (104.07s, skipped=0) + Lean leanchecker (7.1s) + 3/3 blind audit + @verifier spot-check."
+          },
+          "evidence_note": "openai/math commit 0a7d702b (869 files, 94,948 LOC, Apache-2.0): Lean v4.34.1 (9,792/9,792 jobs) + leanchecker (7.1s) + nanoda_lib 0.4.33 (118,315/118,315 decls, 0 OAI.* constants in kernel type cones) + 3/3 blind audit + @verifier spot-check PASS. Option A2 vendor/openai-pi-exponent/ Lean v4.36.0 bridge underway."
         }
       ]
     },
@@ -118,15 +190,42 @@
       "targets": [
         {
           "id": "r3-hypothesis-a-structural",
-          "title": "Sharp 1/(64n²) BBP Tail, Finite-Attractor Exclusion, Non-Well-Distribution & Weyl Transfer",
-          "status": "IN PROGRESS",
+          "title": "Sharp 1/(64n²) BBP Tail, Finite-Attractor Exclusion, Non-Well-Distribution & Decay-Irrationality Barrier",
+          "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
-          "decl": "not_isWellDistributedModOne_baileyCrandall",
-          "plain_english": "Formalizing the four theorems that survived our 10^8-step Colab falsifier: exact 1/(64n²) torus tail bound, unconditional finite-attractor exclusion (from irrational_pi), unconditional non-well-distribution of both {b^n·α} and Bailey–Crandall orbits, and exact O(h/N) Weyl-sum transfer.",
-          "axioms": null,
-          "proof_key": null,
-          "kernel_verified": false,
-          "evidence_note": "10^8-step Colab sweep complete (5 naive conjectures falsified; surviving structural theorems entering Lean 4 /theorem-solve)."
+          "decl": "decay_and_irrationality_insufficient_for_hypothesisA",
+          "plain_english": "Proved all 29 structural theorems that survived our 10^8-step Colab falsifier: exact 1/(64n²) BBP tail + limit 1, reduced odd denominator of R(n), unconditional finite-attractor exclusion (from irrational_pi), unconditional non-well-distribution of {b^n·α} & Bailey–Crandall orbits, exact O(h/N) Weyl transfer, and an explicit irrational counterexample proving fast decay + irrationality + no finite attractor still fail equidistribution.",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "proof_key": "pi_bc_decay_barrier",
+          "proof_closures": [
+            {
+              "key": "pi_bc_decay_barrier",
+              "label": "Decay Barrier (11.5 MiB · 4.1s)",
+              "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.decay_and_irrationality_insufficient_for_hypothesisA",
+              "gz_mib": 11.52,
+              "decls_checked": 17287,
+              "verify_ms": 4089
+            },
+            {
+              "key": "pi_not_well_dist_pow_mul",
+              "label": "¬WellDist (8.2 MiB · 3.3s)",
+              "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.not_isWellDistributedModOne_pow_mul",
+              "gz_mib": 8.16,
+              "decls_checked": 13425,
+              "verify_ms": 3318
+            },
+            {
+              "key": "pi_bc_den_odd",
+              "label": "Odd R(n) Den (5.3 MiB · 1.9s)",
+              "decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.baileyCrandallR_den_odd",
+              "gz_mib": 5.28,
+              "decls_checked": 8711,
+              "verify_ms": 1934
+            }
+          ],
+          "kernel_verified": true,
+          "in_corpus": false,
+          "evidence_note": "29/29 theorems 3/3 blind-audited PASS (v2 strengthened baileyCrandallR_den_odd + true π-instance dichotomy); 3 Wasm closures live-verifiable in browser; heavyweight baileyCrandallOrbit_not_tendsto_finite_set & not_isWellDistributedModOne_baileyCrandall Colab + 3/3 blind verified."
         },
         {
           "id": "r3-borel-normality-wall",
@@ -462,6 +561,161 @@
       },
       "what_broke": "Every base-16 normal orbit visits arbitrarily long monochromatic windows (destroying Petersen well-distribution), while Van der Corput differencing leaves the ×16 scaling intact.",
       "next_attack": "Prove UNCONDITIONAL Non-Well-Distribution in Lean 4 (∀ b ≥ 2, ∀ α, ¬IsWellDistributedModOne (b^n·α) and ¬IsWellDistributedModOne baileyCrandallOrbit) inside HypothesisABarrier.lean!"
+    },
+    {
+      "seq": 9,
+      "id": "pi-disp-009",
+      "timestamp_utc": "2026-12-14T03:25:00Z",
+      "wave": 2,
+      "rung": "Rung 2 · Forensic Audit",
+      "author": "rung2-pi-exponent",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "title": "Independent Forensic Verdict: μ(π) = 2 & Flint–Hills Series Convergence Verified via Native nanoda_lib 0.4.33 (118,315 Decls)",
+      "what_tested": "Forensically audited all 869 Apache-2.0 Lean 4 modules (94,948 LOC, zero Mathlib patches) of openai/math OAI.NumberTheory.PiExponent (commit 0a7d702b) claiming μ(π) = 2 and convergence of the Flint–Hills series Σ_{n≥1} 1/(n³ sin² n) in radians.",
+      "why_it_matters": "For decades the best known irrationality measure bound for π was μ(π) ≤ 7.1032 (Zeilberger–Zudilin 2020), leaving the 1966 Flint–Hills series (which requires μ(π) < 2.5) open. Proving μ(π) = 2 settles optimal Diophantine approximation for π and Flint–Hills convergence—so hostile independent verification via an alternate Rust kernel (not trusting upstream claims) is decisive.",
+      "evidence": {
+        "kind": "lean_proof",
+        "summary": "Lean v4.34.1 + vanilla Mathlib (d13f23b7): 9,792/9,792 jobs PASS (21m 50s on Colab); standalone leanchecker PASS (7.1s); independent Rust nanoda_lib 0.4.33 (rev 7aa17cf6) typechecked 118,315/118,315 decls (skipped=0) in 104.07s from 1.22 GiB (193.05 MiB gz) lean4export 3.1.0 closure; ndjson_pin confirmed 0 OAI.* constants in kernel type cones of OAI.PiExponent.main (1,588 decls, sha256=6be03ca1...) and flint_hills_summable (1,785 decls, sha256=c9870dba...), 0 unsafe/partial/OAI opaques; 3/3 unanimous blind /lean-audit + @verifier spot-check PASS.",
+        "module": "OAI.NumberTheory.PiExponent.Main",
+        "decl": "main & flint_hills_summable",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "proof_key": null,
+        "kernel_status": "NATIVE NANODA_LIB 0.4.33 VERIFIED (118,315 DECLS · 193 MiB GZ)"
+      },
+      "what_broke": "Zero mathematical or soundness flaws found in v4.34.1. Two engineering constraints: (1) the 193.05 MiB gz closure exceeds 25 MiB in-browser Wasm tab download limits (verified natively in Rust nanoda_lib 0.4.33 instead); (2) staging all 869 files under Lean v4.36.0 requires fixing small Mathlib v4.34→v4.36 API renames.",
+      "next_attack": "Execute Option A2: vendor the Lean v4.36.0 Apache-2.0 port under vendor/openai-pi-exponent/ + author a CC0-1.0 bridge PhysProof/NumberTheory/Pi/PiExponentBridge.lean deriving unconditional O(N^{-1+ε}) linear Weyl/discrepancy bounds and O(n) Table-Maker's Dilemma carry-lookahead for π!"
+    },
+    {
+      "seq": 10,
+      "id": "pi-disp-010",
+      "timestamp_utc": "2026-12-14T03:22:00Z",
+      "wave": 2,
+      "rung": "Rung 1B · String-Amplitude Series",
+      "author": "rung1-series",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "title": "Saha–Sinha (PRL 2024) One-Parameter String-Amplitude Series for π & Madhava–Leibniz Limit (16/16 Theorems · 3/3 Blind Audit PASS)",
+      "what_tested": "Formalized and independently blind-audited PhysProof/NumberTheory/Pi/SahaSinhaSeries.lean proving 4 + Σ'_{n≥0} origTerm(λ, n+1) = π for every real λ > 0, exact rational bridge to PiSeries.origTerm, and the λ → ∞ Madhava–Leibniz alternating series limit.",
+      "why_it_matters": "Connects a 2024 high-energy string-theory scattering amplitude identity for π directly to Mathlib's Real.pi via a complete, unconditional Rosengren finite partial-fraction + Wallis + dominated-tail proof—with zero sorries and zero unverified analytic shortcuts.",
+      "evidence": {
+        "kind": "lean_proof",
+        "summary": "Colab High-RAM Lean v4.36.0 build PASS (7,619 jobs, 19s, 0 sorries); 16/16 public theorems depend strictly on [propext, Classical.choice, Quot.sound]; 0/53 root linter errors; 0 epistemic scanner findings; 3/3 unanimous blind /lean-audit PASS. Browser Wasm closure pi_saha_ml_term_limit (10,817 decls, 6.51 MiB gz) verified in kernel.wasm (2.32s) + ndjson_pin (0 unsafe/partial).",
+        "module": "PhysProof.NumberTheory.Pi.SahaSinhaSeries",
+        "decl": "sahaSinha_tsum_eq_pi & origTerm_tendsto_madhavaLeibniz",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "proof_key": "pi_saha_ml_term_limit",
+        "proof_closures": [
+          { "key": "pi_saha_ml_term_limit", "label": "λ→∞ Madhava–Leibniz (6.5 MiB)" }
+        ],
+        "kernel_status": "3/3 Blind Audit PASS · 1-Click Browser Wasm Verified (2.32s)"
+      },
+      "what_broke": "Full analytic sahaSinha_tsum_eq_pi closure exceeds the 20 MiB browser/Worker download cap (Colab Lean v4.36.0 + 3/3 blind verified), while origTerm_tendsto_madhavaLeibniz verifies directly in-browser in 2.32s.",
+      "next_attack": "Integrate SahaSinhaSeries.lean into PhysProof/All.lean in Wave 3 alongside the complete 6-module PhysProof.NumberTheory.Pi suite."
+    },
+    {
+      "seq": 11,
+      "id": "pi-disp-011",
+      "timestamp_utc": "2026-12-14T03:36:44Z",
+      "wave": 2,
+      "rung": "Rung 1A · Equidistribution & BBP",
+      "author": "rung1-normality",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "title": "Wall's Theorem, {P(n)·π} Well-Distribution, Erdős–Turán Discrepancy & Exact BBP Base-16 Reduction (40/40 Theorems · 3/3 Blind Audit PASS)",
+      "what_tested": "Formalized and independently 3/3 blind-audited PhysProof/NumberTheory/Pi/BorelNormality.lean (23 theorems) and BaileyCrandall.lean (17 theorems), then exported and verified 3 browser-friendly nanoda_lib 0.4.33 Wasm closures.",
+      "why_it_matters": "Provides the full Lean 4 bridge from classical equidistribution theory to Borel normality of π: Wall's equivalence, polynomial well-distribution of {P(n)·π}, explicit Fourier-trapezoid discrepancy decay O((C·N)^(-1/(2M-1))) ready to plug directly into μ(π) = 2 in Wave 3, and the exact BBP base-16 + Bailey–Crandall Hypothesis A → base-2/16 normality reduction.",
+      "evidence": {
+        "kind": "lean_proof",
+        "summary": "40/40 theorems depend strictly on [propext, Classical.choice, Quot.sound] (0 sorries, 0/229 linter errors, 4/4 cone pins, 3/3 blind audit PASS). 3 browser Wasm closures verified in kernel.wasm + ndjson_pin: pi_wall_normality (15,336 decls, 9.70 MiB, 3.33s), pi_bc_r_eq_bbp (12,099 decls, 7.26 MiB, 2.51s), pi_bc_orbit_partial (8,368 decls, 4.99 MiB, 1.85s). Heavyweight bbp_pi_identity (43,104 decls) & baileyCrandall_equidistributed_implies_borelNormal_2 (47,310 decls) exceed 20 MiB browser cap (Colab Lean v4.36.0 + 3/3 blind verified).",
+        "module": "PhysProof.NumberTheory.Pi.{BorelNormality,BaileyCrandall}",
+        "decl": "isBorelNormal_iff_isEquidistributedModOne_pow & bbp_pi_identity",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "proof_key": "pi_wall_normality",
+        "proof_closures": [
+          { "key": "pi_wall_normality", "label": "Wall's Theorem (9.7 MiB)" },
+          { "key": "pi_bc_r_eq_bbp", "label": "R(k+1)=BBP (7.3 MiB)" },
+          { "key": "pi_bc_orbit_partial", "label": "Orbit Split (5.0 MiB)" }
+        ],
+        "kernel_status": "3/3 Blind Audit PASS · 3 Browser Wasm Closures Verified"
+      },
+      "what_broke": "Zero defects; measure-theory-heavy bbp_pi_identity & borelNormal_2 closures (~40–46 MiB gz) exceed browser Wasm tab limits and are tagged honestly as Colab Lean v4.36.0 + 3/3 blind verified.",
+      "next_attack": "Wire Rung 2's μ(π) = 2 theorem into intervalDiscrepancy_nat_mul_pi_power_decay in Wave 3 to derive the unconditional optimal O(N^(-1+ε)) linear discrepancy decay for {n·π}!"
+    },
+    {
+      "seq": 12,
+      "id": "pi-disp-012",
+      "timestamp_utc": "2026-12-14T03:37:00Z",
+      "wave": 2,
+      "rung": "Adversarial Blind 3-Mode Audit",
+      "author": "verifier",
+      "status": "UNDER AUDIT",
+      "title": "Adversarial Audit Hall of Fame: Blind 3-Mode /lean-audit Caught & Fixed 2 Pre-Merge Warrant/Vacuity Defects",
+      "what_tested": "Routed first submissions of HypothesisABarrier.lean (27 thms) and DigitDecidability.lean (22 thms) through independent blind 3-mode /lean-audit (vacuity_hunter, proof-blind warrant_fidelity_auditor, axiom_and_def_surface_auditor) before allowing any theorem to be marked proved.",
+      "why_it_matters": "Demonstrates why PhysProof never trusts green `lake build` alone: even zero-sorry, standard-axiom Lean 4 proofs can hide subtle warrant gaps or vacuous legacy definitions that only adversarial proof-blind auditing catches—and both catches produced far stronger v2 proofs.",
+      "evidence": {
+        "kind": "audit_catch",
+        "summary": "Catch 1 (HypothesisABarrier.lean v1): proof-blind warrant auditor caught that baileyCrandallR_den_odd proved Odd of a factored Nat product without linking it to baileyCrandallR n -> fixed in v2 as ∃ q : ℚ, Odd q.den ∧ baileyCrandallR n = q + upgraded BaileyCrandallHypothesisA to true π-instance dichotomy -> 3/3 PASS. Catch 2 (DigitDecidability.lean v1): all 3 auditors caught that legacy KolmogorovComplexity.CanSimulate uses additive Gödel-index shift q ≤ p + c, making U.IsUniversal ∧ CanSimulate U piPrefixInterpreter c unsatisfiable by pigeonhole -> completely replaced in v2 with genuine Partrec binary-program K_plain + explicit universalBitMachine from Nat.Partrec.Code + counting incompressibility -> 3/3 PASS!",
+        "module": "PhysProof.NumberTheory.Pi.{HypothesisABarrier,DigitDecidability}",
+        "decl": "baileyCrandallR_den_odd & pi_algorithmic_randomness_duality",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "proof_key": null,
+        "kernel_status": "2 Pre-Merge Rejections → Both Upgraded & Re-Audited 3/3 PASS"
+      },
+      "what_broke": "Legacy CanSimulate additive index shift collapsed universal simulation by pigeonhole, and unlinked Nat denominator parity left baileyCrandallR_den_odd warrant-empty—both caught before merge.",
+      "next_attack": "Keep blind 3-mode /lean-audit gating Wave 3's 869-file Option A2 vendor/openai-pi-exponent/ Lean v4.36.0 bridge!"
+    },
+    {
+      "seq": 13,
+      "id": "pi-disp-013",
+      "timestamp_utc": "2026-12-14T03:40:07Z",
+      "wave": 2,
+      "rung": "Rung 1B · Digit Decidability & Complexity",
+      "author": "rung1-series",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "title": "Table-Maker's Dilemma Defeat & Genuine Binary-Program Kolmogorov Duality of π (33/33 Theorems · 3/3 Blind Audit PASS)",
+      "what_tested": "Re-audited DigitDecidability.lean v2 (33 public theorems) featuring Table-Maker's Dilemma O(M·n) run bounds, total polynomial-lookahead digit extraction, genuine Mathlib Computable proofs for π's binary digits, non-vacuous ComputableMLRandom, and textbook binary-program plain Kolmogorov complexity K_plain over Partrec bit-machines.",
+      "why_it_matters": "Proves mathematically why π's digits are computable in polynomial lookahead and maximally compressible (K_plain ≤ log₂ n + 1 + c) while incompressible n-bit strings (K_plain ≥ n) and ComputableMLRandom sequences genuinely exist—sharply separating Borel normality from algorithmic randomness.",
+      "evidence": {
+        "kind": "lean_proof",
+        "summary": "33/33 theorems depend strictly on [propext, Classical.choice, Quot.sound] (or [propext, Quot.sound]); 0/104 linter errors; 0 scanner findings; 3/3 blind audit PASS. 2 browser Wasm closures verified in kernel.wasm + ndjson_pin: pi_tmd_defeat (17,775 decls, 11.77 MiB, 5.01s) and pi_exists_incompressible (5,881 decls, 3.55 MiB, 1.08s). Heavyweight pi_algorithmic_randomness_duality (45,090 decls) Colab Lean v4.36.0 + 3/3 blind verified.",
+        "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
+        "decl": "tableMakersDilemma_defeat & exists_incompressible_string",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "proof_key": "pi_tmd_defeat",
+        "proof_closures": [
+          { "key": "pi_tmd_defeat", "label": "TMD Defeat (11.8 MiB)" },
+          { "key": "pi_exists_incompressible", "label": "K_plain≥n (3.6 MiB)" }
+        ],
+        "kernel_status": "3/3 Blind Audit PASS · 2 Browser Wasm Closures Verified"
+      },
+      "what_broke": "v1 Kolmogorov block rejected by blind audit (see Dispatch #12); v2 built genuine binary-program K_plain + universalBitMachine from scratch and passed 3/3 unanimously.",
+      "next_attack": "Plug Wave 3's μ(π) = 2 bridge into tableMakersDilemma_defeat to discharge an unconditional O(n) carry-lookahead theorem specifically for Real.pi!"
+    },
+    {
+      "seq": 14,
+      "id": "pi-disp-014",
+      "timestamp_utc": "2026-12-14T03:56:18Z",
+      "wave": 2,
+      "rung": "Rung 3 · Hypothesis A Barrier",
+      "author": "rung3-colab-attack",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "title": "Hypothesis A Obstruction Cartography Proved: Sharp 1/(64n²) Tail, Non-Well-Distribution & Decay-Irrationality Counter-Barrier (29/29 Theorems · 3/3 Blind Audit PASS)",
+      "what_tested": "Re-audited HypothesisABarrier.lean v2 (29 public theorems) encoding every structural law that survived our 10^8-step Colab falsifier, and exported 3 browser-verifiable nanoda_lib 0.4.33 Wasm closures.",
+      "why_it_matters": "Proves unconditionally that π's Bailey–Crandall orbit can never settle onto a finite attractor, is never well-distributed mod 1, obeys an exact 1/(64n²) torus tail and O(h/N) Weyl transfer, AND constructs an explicit irrational counter-barrier (barrierAlpha, barrierOrbit) with strictly faster kick decay and no finite attractor that STILL fails equidistribution—pinning the exact mathematical wall blocking ZFC proofs of Borel normality of π!",
+      "evidence": {
+        "kind": "lean_proof",
+        "summary": "29/29 theorems depend strictly on [propext, Classical.choice, Quot.sound] (0 sorries, 0/88 linter errors, 13/13 cone pins, 3/3 blind audit PASS). 3 browser Wasm closures verified in kernel.wasm + ndjson_pin: pi_bc_decay_barrier (17,287 decls, 11.52 MiB, 4.09s), pi_not_well_dist_pow_mul (13,425 decls, 8.16 MiB, 3.32s), pi_bc_den_odd (8,711 decls, 5.28 MiB, 1.93s). Heavyweight baileyCrandallOrbit_not_tendsto_finite_set & not_isWellDistributedModOne_baileyCrandall Colab Lean v4.36.0 + 3/3 blind verified.",
+        "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+        "decl": "decay_and_irrationality_insufficient_for_hypothesisA",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "proof_key": "pi_bc_decay_barrier",
+        "proof_closures": [
+          { "key": "pi_bc_decay_barrier", "label": "Decay Barrier (11.5 MiB)" },
+          { "key": "pi_not_well_dist_pow_mul", "label": "¬WellDist (8.2 MiB)" },
+          { "key": "pi_bc_den_odd", "label": "Odd R(n) Den (5.3 MiB)" }
+        ],
+        "kernel_status": "3/3 Blind Audit PASS · 3 Browser Wasm Closures Verified"
+      },
+      "what_broke": "Bailey–Crandall Hypothesis A itself remains a wide-open Π₃⁰ frontier problem (honestly pinned with zero smuggled axioms): our newly proved barrier theorem shows decay + irrationality + finite-attractor exclusion are provably insufficient without deeper carry-mixing control.",
+      "next_attack": "Complete Wave 3 integration: finish the 869-file Option A2 Lean v4.36.0 vendor/openai-pi-exponent/ port (670+/869 modules already compiling on Colab), build PiExponentBridge.lean, and register all 6 modules in PhysProof/All.lean!"
     }
   ]
 }
