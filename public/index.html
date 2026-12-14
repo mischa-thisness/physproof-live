@@ -19,7 +19,7 @@
   <header class="hdr" role="banner">
     <div class="hdr-top">
       <div class="brand">
-        <button id="prov-toggle" class="brand-trigger" type="button" aria-expanded="false" aria-controls="prov-pop" title="PhysProof — Build Provenance, Toolchain &amp; Edge">
+        <button id="prov-toggle" class="brand-trigger" type="button" aria-expanded="false" aria-controls="prov-pop" title="PhysProof — Mission, Build Provenance, Toolchain &amp; Edge">
           <span class="brand-name" id="brand-home">PHYSPROOF</span>
           <span class="brand-caret" aria-hidden="true">▾</span>
         </button>
@@ -27,6 +27,7 @@
         <button id="stack-toggle" class="btn btn-stack-left hide-sm" data-ctrl="ghost" type="button" aria-expanded="false" aria-controls="stack-pop" title="8-Layer Full-Stack Architecture Map (L0 Silicon Physics to L7 Observatory) (0)">
           <span>STACK</span>
         </button>
+        <span id="brand-tagline" class="brand-tagline hide-md"><span class="bt-triad">Physics · Computation · Information</span><span class="bt-desc"> — Machine-checked physics, OS &amp; silicon in Lean 4</span></span>
       </div>
       <div class="hdr-actions">
         <nav class="mode-group" role="tablist" aria-label="App view">
@@ -1321,11 +1322,15 @@ LIMIT 50</pre>
     </div>
   </footer>
 
-  <div id="prov-pop" class="prov-pop" hidden role="dialog" aria-label="Build Provenance and Edge">
+  <div id="prov-pop" class="prov-pop" hidden role="dialog" aria-label="Mission, Build Provenance and Edge">
     <div class="sp-hdr">
-      <span>BUILD PROVENANCE</span>
+      <span>PHYSPROOF · MISSION &amp; PROVENANCE</span>
       <button id="prov-close" class="btn btn-xs" data-ctrl="ghost" type="button" aria-label="Close provenance">✕</button>
     </div>
+    <p id="prov-about" class="prov-about">
+      <strong>Physics · Computation · Information</strong>
+      Formalizing mathematical physics, quantum information, and verified computing in Lean 4—connecting abstract theorems and real lab data down to a verified RISC-V OS and SKY130A silicon chip, independently checkable in your browser.
+    </p>
     <div class="prov-grid">
       <div class="prov-row">
         <span class="prov-k">TOOLCHAIN</span>
