@@ -186,6 +186,11 @@ const TOOL_GLYPH_SHAPES = {
   play: [
     ['path', { d: 'M4 2.6l7.3 4.4L4 11.4z' }],
   ],
+  think: [
+    ['path', { d: 'M4.3 8.6h5.5a2.35 2.35 0 0 0 .3-4.5A3.05 3.05 0 0 0 4.5 3.9a2.4 2.4 0 0 0-.2 4.7z' }],
+    ['circle', { cx: '4.3', cy: '10.75', r: '0.95', fill: 'currentColor', stroke: 'none' }],
+    ['circle', { cx: '2.45', cy: '12.45', r: '0.6', fill: 'currentColor', stroke: 'none' }],
+  ],
 };
 
 // Tier 1: Exact 1:1 core built-in tool symbology
@@ -293,9 +298,9 @@ export function parseToolInvocations(text) {
   });
 }
 
-function createToolGlyphSvg(iconName) {
+function createToolGlyphSvg(iconName, cls = 'ev-tchip-ico') {
   const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('class', 'ev-tchip-ico');
+  svg.setAttribute('class', cls);
   svg.setAttribute('viewBox', '0 0 14 14');
   svg.setAttribute('width', '12');
   svg.setAttribute('height', '12');
@@ -305,6 +310,23 @@ function createToolGlyphSvg(iconName) {
     const node = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
     svg.appendChild(node);
+  }
+  return svg;
+}
+
+function createExpandDotsSvg() {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'ev-expand-dots');
+  svg.setAttribute('viewBox', '0 0 13 6');
+  svg.setAttribute('width', '13');
+  svg.setAttribute('height', '6');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const cx of ['2.2', '6.5', '10.8']) {
+    const dot = document.createElementNS(SVG_NS, 'circle');
+    dot.setAttribute('cx', cx);
+    dot.setAttribute('cy', '3');
+    dot.setAttribute('r', '1.05');
+    svg.appendChild(dot);
   }
   return svg;
 }
@@ -1369,7 +1391,14 @@ export function createLiveUi(ctx) {
 
     const tag = document.createElement('span');
     tag.className = 'ev-tag';
-    tag.textContent = sm.tag;
+    if (!rawMode && effSub === SUB_THINK) {
+      tag.classList.add('ev-tag-sym');
+      tag.dataset.liveTag = sm.tag;
+      tag.setAttribute('aria-label', sm.tag);
+      tag.appendChild(createToolGlyphSvg('think', 'ev-tag-ico'));
+    } else {
+      tag.textContent = sm.tag;
+    }
 
     const ts = document.createElement('span');
     ts.className = 'ev-ts';
@@ -1506,8 +1535,19 @@ export function createLiveUi(ctx) {
     if (isLong) {
       const toggleBtn = document.createElement('button');
       toggleBtn.type = 'button';
-      toggleBtn.className = 'ev-expand-btn';
-      toggleBtn.textContent = isExpanded ? 'COLLAPSE ▴' : `EXPAND (${bodyTxt.length} chars) ▾`;
+      toggleBtn.className = `ev-expand-btn${isExpanded ? ' is-open' : ''}`;
+      toggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      const lenLabel = fmtNum(bodyTxt.length);
+      const tipLabel = isExpanded
+        ? `Collapse trace (${lenLabel} chars)`
+        : `Expand full trace (${lenLabel} chars)`;
+      toggleBtn.title = tipLabel;
+      toggleBtn.setAttribute('aria-label', tipLabel);
+      const caret = document.createElement('span');
+      caret.className = 'ev-expand-caret';
+      caret.setAttribute('aria-hidden', 'true');
+      caret.textContent = isExpanded ? '▴' : '▾';
+      toggleBtn.append(createExpandDotsSvg(), caret);
       toggleBtn.addEventListener('click', () => {
         if (expandedBodyKeys.has(bodyKey)) expandedBodyKeys.delete(bodyKey);
         else expandedBodyKeys.add(bodyKey);

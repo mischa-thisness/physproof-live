@@ -171,7 +171,7 @@ function resolveElement(w, el) {
     const fl = (cl.contains('is-locked') ? 1 : 0) | (cl.contains('is-monly') ? 2 : 0) | (cl.contains('is-off') ? 4 : 0);
     if ((r = queryWasm(w, KIND_RV_PMP, `${pid}\x1f${role}`, fl))) return r;
   }
-  if (cl.contains('ev-tag') && (r = queryWasm(w, KIND_LIVE_TAG, el.textContent))) return r;
+  if (cl.contains('ev-tag') && (r = queryWasm(w, KIND_LIVE_TAG, ds.liveTag || el.textContent))) return r;
   if (el.parentElement?.id === 'ctrl-preset-group' && (r = queryWasm(w, KIND_ACTION, el.textContent, 4))) return r;
   if (cl.contains('ctrl-trace-btn') && (r = queryWasm(w, KIND_ACTION, el.querySelector('span')?.textContent || el.textContent, 4))) return r;
 

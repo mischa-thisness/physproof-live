@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Fixed
+- **v0.17.18 Symbolic `THINK` Glyph & De-Emphasized Overflow-Dots Expand Toggle (`public/{live_ui.js,tooltips.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Replaced the plain `THINK` text heading on non-raw `#live` reasoning entries with a strict-CSP 14×14 monochrome stroke SVG thought-bubble symbol (`.ev-tag-sym` / `.ev-tag-ico`, preserving `data-live-tag="THINK"` + `aria-label` so `tips.wasm` hover cards and `RAW` mode continue working seamlessly), vertically centered `.ev-meta`, and harmonized `.ev-intel` pills (`AUDIT`, `NEXT`, `RETRY`, `REJECTED`, `BLOCKER`) with the softer OLED pill border/tint grammar.
+  - De-emphasized `.ev-expand-btn` from a bright cyan bordered `EXPAND (N chars) ▾` box into a muted, borderless 3-dot overflow cue paired with an inline caret (`••• ▾` / `••• ▴`, full char count in hover tooltip & `aria-label`) while keeping `.ev-fold` compiler chatter rows unchanged.
 - **v0.17.17 Expandable High-DPI Colab Live Charts (`public/{live_ui.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - Expanded `.rig-spark` in `#live-rig-strip` & `#lean-os-rig-strip` from a fixed `140×22 px` box to a flexible `flex: 1 1 160px; height: 26px` live oscilloscope chart filling all remaining horizontal whitespace, expanded `.build-canvas` in `#tel-colab-hero` from `54 px` to `78 px`, and upgraded `drawSparkline()` with automatic DPR backing-store sizing, translucent vertical area fills, 25%/50%/75% gridlines, and responsive resize redraws.
 - **v0.17.16 Pill-First Left Alignment & Right-Aligned Model + Timestamp (`public/{live_ui.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
