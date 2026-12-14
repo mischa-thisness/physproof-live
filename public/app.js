@@ -254,6 +254,7 @@ let controlController = null;
 let controlLoading = false;
 let labController = null;
 let labLoading = false;
+let pendingLabTab = null;
 let engineController = null;
 let engineLoading = false;
 let kernelVerifier = null;
@@ -2257,14 +2258,35 @@ async function ensureControlMounted() {
   }
 }
 
-async function ensureLabMounted() {
-  if (labController || labLoading || !labViewEl) return;
+function parseLabHash(h) {
+  if (h === '#lab' || h === '#lab/hensen2015_e4' || h === '#lab/bell') return 'bell';
+  if (h === '#lab/pi' || h === '#lab/landauer' || h === '#lab/crypto' || h === '#lab/spectral') return h.slice(5);
+  return null;
+}
+
+async function ensureLabMounted(initialTab = null) {
+  if (initialTab) pendingLabTab = initialTab;
+  if (labController) {
+    if (initialTab) labController.setLabTab?.(initialTab);
+    return;
+  }
+  if (labLoading || !labViewEl) return;
   labLoading = true;
   try {
     const { mountLabCockpit } = await import(assetUrl('/lab.js'));
+    const tabAtMount = pendingLabTab || 'bell';
     labController = await mountLabCockpit(labViewEl, {
+      initialTab: tabAtMount,
+      onTabChange: (tabKey) => {
+        const nextHash = tabKey === 'bell' ? '#lab' : `#lab/${tabKey}`;
+        if (currentMode === 'lab' && location.hash !== nextHash) {
+          history.replaceState(null, '', nextHash);
+        }
+      },
       onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
       onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
+      onOpenLive: () => toggleLive(true, 'main'),
+      getProofMap: () => proofMap,
       onOpenInIndex: (modPath) => {
         switchView('index');
         qInput.value = modPath;
@@ -2277,6 +2299,9 @@ async function ensureLabMounted() {
         }, 120);
       },
     });
+    if (pendingLabTab && pendingLabTab !== tabAtMount) {
+      labController.setLabTab?.(pendingLabTab);
+    }
     ensureFramesLoaded('lab');
   } catch (err) {
     labViewEl.textContent = `LAB ERR: ${err.message || err}`;
@@ -2302,7 +2327,7 @@ async function ensureEngineMounted() {
   }
 }
 
-function switchView(mode) {
+function switchView(mode, subTab = null) {
   if (mode !== 'index') closeModuleDossier();
   if (isCompactViewport()) {
     if (!livePaneEl.hidden) livePaneEl.hidden = true;
@@ -2355,13 +2380,17 @@ function switchView(mode) {
     ensureControlMounted();
     if (location.hash !== '#control') history.replaceState(null, '', '#control');
   } else if (isLab) {
-    ensureLabMounted();
-    if (location.hash !== '#lab') history.replaceState(null, '', '#lab');
+    ensureLabMounted(subTab);
+    const effTab = subTab || labController?.getActiveLab?.() || null;
+    const targetHash = effTab && effTab !== 'bell'
+      ? `#lab/${effTab}`
+      : (parseLabHash(location.hash) ? location.hash : '#lab');
+    if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
   } else if (isEngine) {
     ensureEngineMounted();
     if (location.hash !== '#engine') history.replaceState(null, '', '#engine');
   } else {
-    if (/^#(?:telemetry|graph|os|riscv|soc|journal|control|lab|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(location.hash)) {
+    if (/^#(?:telemetry|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(location.hash)) {
       history.replaceState(null, '', '/');
     }
     renderPool(false);
@@ -2808,9 +2837,11 @@ function wireEvents() {
 
   window.addEventListener('hashchange', () => {
     const h = location.hash;
-    const hViews = { '#telemetry': 'telemetry', '#graph': 'graph', '#os': 'riscv', '#riscv': 'riscv', '#soc': 'soc', '#journal': 'journal', '#control': 'control', '#lab': 'lab', '#engine': 'engine' };
+    const labSub = parseLabHash(h);
+    const hViews = { '#telemetry': 'telemetry', '#graph': 'graph', '#os': 'riscv', '#riscv': 'riscv', '#soc': 'soc', '#journal': 'journal', '#control': 'control', '#engine': 'engine' };
     const hLive = { '#live': 'parallel', '#live-physproof': 'main', '#live-lean-os': 'lean-os', '#live-soc': 'soc' };
-    if (hViews[h]) switchView(hViews[h]);
+    if (labSub) switchView('lab', labSub);
+    else if (hViews[h]) switchView(hViews[h]);
     else if (h === '#verify') ensureKernelDrawer(true);
     else if (hLive[h]) toggleLive(true, hLive[h]);
     else switchView('index');
@@ -3256,7 +3287,7 @@ async function boot() {
   else if (location.hash === '#soc') switchView('soc');
   else if (location.hash === '#journal') switchView('journal');
   else if (location.hash === '#control') switchView('control');
-  else if (location.hash === '#lab') switchView('lab');
+  else if (parseLabHash(location.hash)) switchView('lab', parseLabHash(location.hash));
   else if (location.hash === '#engine') switchView('engine');
   else if (location.hash === '#verify') ensureKernelDrawer(true);
   else if (location.hash === '#live') toggleLive(true, 'parallel');

@@ -318,7 +318,7 @@ function buildFig4aSvg(settings) {
 }
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
-  const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenInGraph } = hooks;
+  const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenInGraph, onOpenLive, getProofMap, initialTab, onTabChange } = hooks;
   rootEl.textContent = '';
 
   const loadingBanner = domEl('div', 'lab-loading', 'LOADING /lab.json · ZERO DO RPCS · ZERO 4TU BUNDLED…');
@@ -354,10 +354,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   // === Top Toolbar ===
   const toolbar = domEl('div', 'lab-toolbar');
   const tbLeft = domEl('div', 'lab-tb-left');
-  tbLeft.appendChild(domEl('span', 'badge badge-live lab-e4-badge', 'E4 RAW-DATA LAB'));
-  tbLeft.appendChild(domEl('span', 'lab-tb-title', manifest.title || 'Hensen 2015 Loophole-Free Bell Test'));
+  const tbBadge = domEl('span', 'badge badge-live lab-e4-badge', 'E4 RAW-DATA LAB');
+  const tbTitle = domEl('span', 'lab-tb-title', manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
   const causalPill = domEl('span', 'pill lab-causal-pill lab-causal-retro', 'CAUSAL: RetrospectiveCanonical');
-  tbLeft.appendChild(causalPill);
+  tbLeft.append(tbBadge, tbTitle, causalPill);
 
   const tbRight = domEl('div', 'lab-tb-right');
   const btnSource = domEl('button', 'btn btn-xs', 'MICROKERNEL LEAN');
@@ -401,20 +401,64 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-landauer', key: 'landauer', label: '2. LANDAUER CALORIMETER (PP-0027)' },
     { id: 'lab-tab-crypto', key: 'crypto', label: '3. ITS MAC61 CRYPTO (PP-0028)' },
     { id: 'lab-tab-spectral', key: 'spectral', label: '4. SHADOW & SPECTRAL GAP (PP-0032)' },
+    { id: 'lab-tab-pi', key: 'pi', label: '5. THE π LAB · NORMALITY & BBP' },
   ];
   const labTabBtns = new Map();
   const labPanels = new Map();
   let activeLabKey = 'bell';
-  function setActiveLab(key) {
-    activeLabKey = key;
+  let piLabController = null;
+  let piLabLoading = false;
+  const piPanel = domEl('div', 'lab-pi-panel');
+  piPanel.id = 'lab-pi-panel';
+  piPanel.hidden = true;
+
+  async function ensurePiLabMounted() {
+    if (piLabController || piLabLoading) return;
+    piLabLoading = true;
+    try {
+      const { mountPiLabPanel } = await import(`./lab_pi.js${new URL(import.meta.url).search}`);
+      piLabController = await mountPiLabPanel(piPanel, {
+        onVerifyProof,
+        onOpenSource,
+        onOpenInIndex,
+        onOpenLive,
+        getProofMap,
+      });
+    } catch (err) {
+      piPanel.textContent = `THE π LAB ERR: ${err.message || err}`;
+    } finally {
+      piLabLoading = false;
+    }
+  }
+
+  function syncToolbarForTab(key) {
+    const isPi = key === 'pi';
+    tbBadge.textContent = isPi ? 'THE π LAB · 3-RUNG' : 'E4 RAW-DATA LAB';
+    tbTitle.textContent = isPi
+      ? 'Equidistribution, Irrationality & the Borel Normality Barrier'
+      : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
+    causalPill.hidden = isPi;
+    btnSource.hidden = isPi;
+    btnIndex.hidden = isPi;
+    btnGraph.hidden = isPi;
+    jsonLink.href = isPi ? '/lab-pi.json' : '/lab.json';
+    jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : 'LAB.JSON ↗';
+  }
+
+  function setActiveLab(key, notify = true) {
+    const target = labTabBtns.has(key) ? key : 'bell';
+    activeLabKey = target;
     for (const [k, b] of labTabBtns.entries()) {
-      const on = k === key;
+      const on = k === target;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     }
     for (const [k, panel] of labPanels.entries()) {
-      panel.hidden = k !== key;
+      panel.hidden = k !== target;
     }
+    syncToolbarForTab(target);
+    if (target === 'pi') ensurePiLabMounted();
+    if (notify && typeof onTabChange === 'function') onTabChange(target);
   }
   for (const t of labTabsSpec) {
     const b = domEl('button', `fbtn lab-suite-tab${t.key === 'bell' ? ' active' : ''}`, t.label);
@@ -422,7 +466,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     b.id = t.id;
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', t.key === 'bell' ? 'true' : 'false');
-    b.addEventListener('click', () => setActiveLab(t.key));
+    b.addEventListener('click', () => setActiveLab(t.key, true));
     labTabBtns.set(t.key, b);
     labTabBar.appendChild(b);
   }
@@ -1143,11 +1187,23 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     specPanel.appendChild(c1);
   }
   labPanels.set('spectral', specPanel);
+  labPanels.set('pi', piPanel);
 
-  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel);
+  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel);
+  setActiveLab(initialTab || 'bell', false);
 
   return {
+    setLabTab(key) {
+      setActiveLab(key, false);
+    },
+    getActiveLab() {
+      return activeLabKey;
+    },
     destroy() {
+      if (piLabController) {
+        piLabController.destroy?.();
+        piLabController = null;
+      }
       if (kWorker) {
         kWorker.terminate();
         kWorker = null;

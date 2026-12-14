@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.4');
+  assert.equal(initJson.result.serverInfo.version, '0.18.5');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.4');
+    assert.equal(doc.version, '0.18.5');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4575,4 +4575,152 @@ test('v0.18.2 Utility-first #journal & Global Lean Theorem/Module Hover Descript
 
   // 3. Lean source viewer attaches declaration docstring/signature + import hover metadata
   assert.ok(lvSrc.includes('row.dataset.tipTitle = `${declMeta.kind} ${declMeta.name}`') && lvSrc.includes('row.dataset.leanMod = impMatch[1]'));
+});
+
+test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attractor, append-only lab-pi.json, lazy CSP & hash routing', async () => {
+  const { runBbpHexSpigot, runBaileyCrandallExplorer, statusPillMeta } = await import('../public/lab_pi.js');
+  const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
+  assert.ok(uiBytes.length < 8192, `public/ui.wasm ${uiBytes.length} B must stay < 8192 B`);
+  const { instance } = await WebAssembly.instantiate(uiBytes);
+  const ue = instance.exports;
+
+  // 1. Exact BBP isolated hex spigot verified against Chudnovsky 10M & AGM checkpoints
+  const labPiDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'lab-pi.json'), 'utf8'));
+  for (const [d, expHex] of [
+    [0, '243F6A88'],
+    [8, '85A308D3'],
+    [1000, '49F1C09B'],
+    [10000, '8AC8FCFB'],
+    [100000, '35EA16C4'],
+  ]) {
+    const r = runBbpHexSpigot(ue, d, 1, labPiDoc.bbp_checkpoints);
+    assert.equal(r.hex, expHex, `BBP mismatch at d=${d}: got ${r.hex}, expected ${expHex}`);
+    assert.equal(r.binary.length, 32);
+    assert.equal(r.matchedCheckpoint?.exactMatch, true, `Checkpoint match failed for d=${d}`);
+  }
+  const span2 = runBbpHexSpigot(ue, 0, 2, labPiDoc.bbp_checkpoints);
+  assert.equal(span2.hex, '243F6A8885A308D3');
+
+  // 2. Bailey-Crandall attractor exactness at n=1 (x_1 = 2/15, tail(1) = {pi} - 2/15) and scaling at N=512 / N=4096
+  const bc1 = runBaileyCrandallExplorer(ue, { steps: 1, harmonic: 1, bins: 16, exactMode: true });
+  assert.equal(ue.pi_bailey_crandall_run(1, 1, 16, 1), 1);
+  const meta1 = new Float64Array(ue.memory.buffer, ue.out_ptr() + 128, 8);
+  assert.ok(Math.abs(meta1[0] - 2 / 15) < 1e-12, `Expected x_1 = 2/15, got ${meta1[0]}`);
+  assert.ok(Math.abs((meta1[0] + meta1[6]) - (Math.PI - 3)) < 1e-9, `Expected x_1 + tail(1) = fract(pi), got ${meta1[0] + meta1[6]}`);
+  assert.ok(bc1.hist.reduce((a, b) => a + b, 0) === 16);
+
+  const bcExact = runBaileyCrandallExplorer(ue, { steps: 512, harmonic: 1, bins: 16, exactMode: true });
+  assert.equal(bcExact.hist.reduce((a, b) => a + b, 0), 512);
+  assert.ok(bcExact.finalTail > 0 && bcExact.finalTail < 1 / (64 * 512 * 512), `Sharp 1/(64n^2) tail bound violated: ${bcExact.finalTail}`);
+  assert.ok(bcExact.diaphLin < bcExact.diaphBc, `Expected {n*pi} diaphony (${bcExact.diaphLin}) < x_n diaphony (${bcExact.diaphBc})`);
+  assert.equal(bcExact.checkpoints[bcExact.checkpoints.length - 1].k, 512);
+
+  const bcShadow = runBaileyCrandallExplorer(ue, { steps: 4096, harmonic: 3, bins: 16, exactMode: false });
+  assert.equal(bcShadow.hist.reduce((a, b) => a + b, 0), 4096);
+  assert.ok(bcShadow.weylMag < 0.25 && bcShadow.diaphLin < bcShadow.diaphBc);
+
+  // Regression guard for 257 <= n_steps <= 279 (steps=270 must record final k=270 and fresh tail(270))
+  const bc270 = runBaileyCrandallExplorer(ue, { steps: 270, harmonic: 1, bins: 16, exactMode: true });
+  assert.equal(bc270.hist.reduce((a, b) => a + b, 0), 270);
+  const last270 = bc270.checkpoints[bc270.checkpoints.length - 1];
+  assert.equal(last270.k, 270, `Expected final checkpoint k=270, got ${last270.k}`);
+  assert.ok(Math.abs(bc270.finalTail - last270.tail) < 1e-15, 'out_meta tail must match k=270');
+  assert.ok(bc270.finalTail < 1 / (64 * 270 * 270) && bc270.finalTail > 0.99 / (64 * 270 * 270), `Expected tail(270) ~ 2.136e-7, got ${bc270.finalTail}`);
+
+  // 3. Forever append-only lab-pi.json schema, 3-rung scoreboard & 5-field dispatch cards
+  assert.equal(labPiDoc.schema, 'ppl-lab-pi-v1');
+  assert.equal(labPiDoc.append_only, true);
+  assert.equal(labPiDoc.rungs.length, 3);
+  assert.ok(Array.isArray(labPiDoc.dispatches) && labPiDoc.dispatches.length >= 8);
+  let prevSeq = 0;
+  for (const dp of labPiDoc.dispatches) {
+    assert.ok(dp.seq > prevSeq, `Dispatches must have strictly increasing append-only seq (${dp.seq} <= ${prevSeq})`);
+    prevSeq = dp.seq;
+    for (const k of ['what_tested', 'why_it_matters', 'evidence', 'what_broke', 'next_attack']) {
+      assert.ok(dp[k], `Dispatch #${dp.seq} missing required field '${k}'`);
+    }
+  }
+  assert.equal(statusPillMeta('PROVED & KERNEL-VERIFIED').key, 'proved');
+  assert.equal(statusPillMeta('COLAB FALSIFIED').key, 'falsified');
+  assert.equal(statusPillMeta('PINNED FRONTIER OBSTRUCTION').key, 'obstruction');
+
+  // 4. Fail-closed PUT / lab-pi.json append-only guard (200 initial, 409 shrink, 409 mutate, 503 R2 err, 200 append)
+  const { processLabPiManifestPut } = await import('../src/lab_pi_guard.ts');
+  const r2Mem = new Map();
+  let forceR2Err = false;
+  const mockR2 = {
+    async get(key) {
+      if (forceR2Err) throw new Error('simulated r2 outage');
+      const v = r2Mem.get(key);
+      return v === undefined ? null : { async text() { return v; } };
+    },
+    async put(key, val) {
+      r2Mem.set(key, val);
+    },
+  };
+  const basePayload = {
+    schema: 'ppl-lab-pi-v1',
+    append_only: true,
+    dispatches: [
+      { seq: 1, id: 'pi-disp-001' },
+      { seq: 2, id: 'pi-disp-002' },
+    ],
+  };
+  const put1 = await processLabPiManifestPut(JSON.stringify(basePayload), mockR2, () => 'deadbeef');
+  assert.equal(put1.status, 200);
+  const putShrink = await processLabPiManifestPut(
+    JSON.stringify({ ...basePayload, dispatches: [{ seq: 1, id: 'pi-disp-001' }] }),
+    mockR2,
+    () => 'deadbeef'
+  );
+  assert.equal(putShrink.status, 409);
+  assert.equal(putShrink.body.error, 'lab_pi_append_only_violation');
+  const putMutate = await processLabPiManifestPut(
+    JSON.stringify({ ...basePayload, dispatches: [{ seq: 1, id: 'pi-disp-001' }, { seq: 2, id: 'pi-disp-mutated' }] }),
+    mockR2,
+    () => 'deadbeef'
+  );
+  assert.equal(putMutate.status, 409);
+  assert.equal(putMutate.body.error, 'lab_pi_append_only_violation');
+  const putBadSeq = await processLabPiManifestPut(
+    JSON.stringify({ ...basePayload, dispatches: [{ seq: 2, id: 'a' }, { seq: 1, id: 'b' }] }),
+    mockR2,
+    () => 'deadbeef'
+  );
+  assert.equal(putBadSeq.status, 400);
+  forceR2Err = true;
+  const putErr = await processLabPiManifestPut(JSON.stringify(basePayload), mockR2, () => 'deadbeef');
+  assert.equal(putErr.status, 503);
+  assert.equal(putErr.body.error, 'lab_pi_r2_read_failed');
+  forceR2Err = false;
+  const putAppend = await processLabPiManifestPut(
+    JSON.stringify({
+      ...basePayload,
+      dispatches: [...basePayload.dispatches, { seq: 3, id: 'pi-disp-003' }],
+    }),
+    mockR2,
+    () => 'cafebabe'
+  );
+  assert.equal(putAppend.status, 200);
+  assert.equal(putAppend.body.crc32, 'cafebabe');
+
+  // 5. Cold-boot +0 B, strict CSP, zero inline styles/innerHTML, honest shadow drift label & hash routing
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const labSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab.js'), 'utf8');
+  const labPiSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab_pi.js'), 'utf8');
+  const labPiCss = fs.readFileSync(path.join(ROOT, 'public', 'lab_pi.css'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+
+  assert.ok(!htmlSrc.includes('lab_pi.css') && !htmlSrc.includes('lab_pi.js'), 'lab_pi assets must stay strictly lazy (+0 B cold boot)');
+  assert.ok(appSrc.length <= 132_000, `public/app.js (${appSrc.length} B) exceeds 132 KB guardrail`);
+  assert.ok(cssSrc.length <= 160_000, `public/app.css (${cssSrc.length} B) exceeds 160 KB guardrail`);
+  assert.ok(appSrc.includes('function parseLabHash(') && appSrc.includes("'#lab/pi'") && appSrc.includes("'#lab/hensen2015_e4'"));
+  assert.ok(labSrc.includes('lab-tab-pi') && labSrc.includes('./lab_pi.js'));
+  assert.ok(!/\.style\.|innerHTML\s*=/.test(labPiSrc) && !labPiSrc.includes('⚡'), 'public/lab_pi.js must maintain zero inline styles, zero innerHTML, and zero ⚡');
+  assert.ok(labPiSrc.includes('FREE f64 SHADOW DRIFT') && labPiSrc.includes('`./ui_wasm.js${new URL(import.meta.url).search}`'));
+  assert.ok(labPiCss.includes('.pi-lab-root') && labPiCss.includes('.pi-st-falsified') && labPiCss.includes('.pi-st-proved'));
+  assert.ok(workerSrc.includes("pathname === '/lab-pi.json'") && workerSrc.includes('processLabPiManifestPut') && wranglerSrc.includes('"/lab-pi.json"'));
 });

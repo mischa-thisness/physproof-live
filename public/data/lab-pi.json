@@ -1,0 +1,467 @@
+{
+  "schema": "ppl-lab-pi-v1",
+  "version": "1.0.0",
+  "wave": 1,
+  "append_only": true,
+  "updated_at_utc": "2026-12-14T02:50:00Z",
+  "title": "The π Lab: Equidistribution, Irrationality & the Borel Normality Barrier",
+  "subtitle": "Bare-Metal Rust Wasm BBP Spigot · Bailey–Crandall Chaotic Attractor · 3-Rung Lean 4 + Colab Attack Campaign",
+  "epistemic_notice": "Strict separation between EMPIRICAL MEASUREMENTS (verified 10,000,000-digit corpus & Colab sweeps) and KERNEL-VERIFIED LEAN 4 THEOREMS (standard axioms only + nanoda_lib 0.4.33 Wasm replay). No theorem is marked PROVED until independent blind 3-mode /lean-audit and kernel verification pass.",
+  "status_enum": [
+    "PROVED & KERNEL-VERIFIED",
+    "COLAB FALSIFIED",
+    "UNDER AUDIT",
+    "PINNED FRONTIER OBSTRUCTION",
+    "IN PROGRESS",
+    "EMPIRICAL BASELINE"
+  ],
+  "bbp_checkpoints": [
+    { "d": 0, "hex8": "243F6A88", "dec_depth": 1, "source": "Chudnovsky 10M + AGM 250k + BBP exact match" },
+    { "d": 8, "hex8": "85A308D3", "dec_depth": 10, "source": "Chudnovsky 10M + AGM 250k + BBP exact match" },
+    { "d": 1000, "hex8": "49F1C09B", "dec_depth": 1204, "source": "Independent BBP modular verification" },
+    { "d": 10000, "hex8": "8AC8FCFB", "dec_depth": 12041, "source": "Independent BBP modular verification" },
+    { "d": 100000, "hex8": "35EA16C4", "dec_depth": 120412, "source": "Chudnovsky 10M base-16 cross-check (32/32 bits)" },
+    { "d": 1000000, "hex8": "6C65E52C", "dec_depth": 1204120, "source": "Chudnovsky 10M base-16 cross-check (32/32 bits)" },
+    { "d": 8300000, "hex8": "10146C56", "dec_depth": 9994196, "source": "Chudnovsky 10M base-16 cross-check (32/32 bits)" }
+  ],
+  "rungs": [
+    {
+      "id": "rung-1",
+      "num": 1,
+      "title": "Rung 1 · Equidistribution, BBP & Digit Decidability",
+      "subtitle": "Foundational Lean 4 theorems bridging Weyl's criterion, BBP base-16 digits, Saha–Sinha string series & computability",
+      "owner_lane": "Lane 2A + 2B (Lean 4 + Colab High-RAM)",
+      "status": "IN PROGRESS",
+      "summary": "Formalizes the exact equivalence between Borel normality and {b^n·α} equidistribution, polynomial equidistribution {P(n)·π}, the BBP base-16 identity + Bailey–Crandall Hypothesis A reduction, the Saha–Sinha (PRL 2024) scattering series for π, polynomial carry-lookahead defeat of the Table-Maker's Dilemma, and non-Martin-Löf-randomness of π.",
+      "targets": [
+        {
+          "id": "r1-borel-normality",
+          "title": "Borel Normality ⇔ {b^n·α} Equidistribution & Quantitative Weyl Bound",
+          "status": "IN PROGRESS",
+          "module": "PhysProof.NumberTheory.Pi.BorelNormality",
+          "decl": "isBorelNormal_iff_isEquidistributedModOne_pow",
+          "plain_english": "Proves that a real number's digits are evenly distributed in base b if and only if multiplying by b^n mod 1 fills [0,1) uniformly, proves {P(n)·π} is equidistributed for every non-constant integer polynomial P, and derives an explicit quantitative Weyl-sum decay rate for {n·π} from any irrationality exponent bound μ(π) ≤ M.",
+          "axioms": null,
+          "proof_key": null,
+          "kernel_verified": false,
+          "evidence_note": "Active Lean 4 formalization bridging PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.{Basic,WeylCriterion,Polynomial}."
+        },
+        {
+          "id": "r1-bailey-crandall",
+          "title": "BBP Base-16 Identity & Bailey–Crandall Hypothesis A Reduction",
+          "status": "IN PROGRESS",
+          "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
+          "decl": "baileyCrandall_equidistributed_implies_borelNormal_2",
+          "plain_english": "Proves the exact 1995 Bailey–Borwein–Plouffe hex spigot formula for π and shows unconditionally that if the chaotic map x_n = (16 x_{n-1} + R(n)) mod 1 is equidistributed on [0,1), then π is Borel normal in both base 16 and base 2.",
+          "axioms": null,
+          "proof_key": null,
+          "kernel_verified": false,
+          "evidence_note": "Active Lean 4 formalization; indexing verified against x_1 = 2/15 and tail(1) = {π} - 2/15."
+        },
+        {
+          "id": "r1-saha-sinha",
+          "title": "Saha–Sinha (PRL 2024) String-Amplitude π Series & Madhava–Leibniz Limit",
+          "status": "IN PROGRESS",
+          "module": "PhysProof.NumberTheory.Pi.SahaSinhaSeries",
+          "decl": "saha_sinha_series_eq_pi",
+          "plain_english": "Proves the full one-parameter analytic series for π discovered from string-theory four-point scattering amplitudes (PRL 132, 221601) for every λ > 0, and proves that sending λ → ∞ recovers the classical Madhava–Leibniz alternating series.",
+          "axioms": null,
+          "proof_key": null,
+          "kernel_verified": false,
+          "evidence_note": "Active Lean 4 formalization extending PhysProof.Validation.TheoPhysEvalClaude.PiSeries.origTerm."
+        },
+        {
+          "id": "r1-digit-decidability",
+          "title": "Table-Maker's Dilemma Defeat & Non-Martin-Löf Randomness of π",
+          "status": "IN PROGRESS",
+          "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
+          "decl": "pi_not_martinLofRandom",
+          "plain_english": "Proves that finite irrationality exponent μ(π) ≤ M bounds consecutive 9-runs or 0-runs after digit n to O(M·n), ensuring polynomial-time digit decidability, AND proves π's binary digits fail Martin-Löf algorithmic randomness—sharply separating Borel normality from true algorithmic randomness.",
+          "axioms": null,
+          "proof_key": null,
+          "kernel_verified": false,
+          "evidence_note": "Active Lean 4 formalization bridging ComputableReal.lean and MartinLofRandomness.lean."
+        }
+      ]
+    },
+    {
+      "id": "rung-2",
+      "num": 2,
+      "title": "Rung 2 · Irrationality Exponent μ(π) & Flint Hills Forensic Audit",
+      "subtitle": "Hostile independent audit of late-2026 μ(π)=2 / Flint Hills Lean claims — zero trust until nanoda_lib + blind 3-mode audit pass",
+      "owner_lane": "Lane 3 (Forensic Audit / Classical Fallback)",
+      "status": "UNDER AUDIT",
+      "summary": "Independently clones, compiles on Colab, inspects #print axioms, exports through nanoda_lib 0.4.33, and blind-audits every definition of claimed μ(π) = 2 & Flint Hills convergence formalizations. Branch A ports only if 100% warrant-faithful; Branch B publishes any defect and proves a classical explicit irrationality measure μ(π) ≤ M from scratch.",
+      "targets": [
+        {
+          "id": "r2-openai-audit",
+          "title": "Forensic Audit: μ(π) = 2 & Flint Hills Convergence (Σ 1/(n³ sin² n) < ∞)",
+          "status": "UNDER AUDIT",
+          "module": "PhysProof.NumberTheory.Pi.IrrationalityMeasure",
+          "decl": "pi_irrationalityExponent_audit_pending",
+          "plain_english": "Checks whether claimed Lean 4 formalizations of μ(π) = 2 and the Flint Hills series compile cleanly with standard axioms only, match standard Mathlib definitions without hidden weakening or definition drift, and survive independent Rust kernel verification in nanoda_lib 0.4.33.",
+          "axioms": null,
+          "proof_key": null,
+          "kernel_verified": false,
+          "evidence_note": "Forensic probe running in isolated scratch staging; zero unverified files touched in PhysProof."
+        }
+      ]
+    },
+    {
+      "id": "rung-3",
+      "num": 3,
+      "title": "Rung 3 · Autonomous Colab Attack & Hypothesis A Obstruction Cartography",
+      "subtitle": "Closed-loop 10^8-step Colab numerical falsifier ↔ Lean 4 structural theorems mapping the exact Π₃⁰ Borel normality wall",
+      "owner_lane": "Lane 4 (Colab Compute + /theorem-solve)",
+      "status": "PINNED FRONTIER OBSTRUCTION",
+      "summary": "Runs 10^8-step Colab stress tests on Bailey–Crandall orbits, Weyl exponential sums, and candidate sub-lemmas—logging every falsified heuristic live—while formalizing surviving unconditional theorems (sharp BBP tail bounds, aperiodic orbit non-periodicity, Weyl-sum transfer) and pinning the exact open Hypothesis A barrier.",
+      "targets": [
+        {
+          "id": "r3-hypothesis-a-structural",
+          "title": "Sharp 1/(64n²) BBP Tail, Finite-Attractor Exclusion, Non-Well-Distribution & Weyl Transfer",
+          "status": "IN PROGRESS",
+          "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+          "decl": "not_isWellDistributedModOne_baileyCrandall",
+          "plain_english": "Formalizing the four theorems that survived our 10^8-step Colab falsifier: exact 1/(64n²) torus tail bound, unconditional finite-attractor exclusion (from irrational_pi), unconditional non-well-distribution of both {b^n·α} and Bailey–Crandall orbits, and exact O(h/N) Weyl-sum transfer.",
+          "axioms": null,
+          "proof_key": null,
+          "kernel_verified": false,
+          "evidence_note": "10^8-step Colab sweep complete (5 naive conjectures falsified; surviving structural theorems entering Lean 4 /theorem-solve)."
+        },
+        {
+          "id": "r3-borel-normality-wall",
+          "title": "Borel Normality of π in Any Base b ≥ 2 (Bailey–Crandall Hypothesis A)",
+          "status": "PINNED FRONTIER OBSTRUCTION",
+          "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+          "decl": "BaileyCrandallHypothesisA",
+          "plain_english": "Proving that the 1D chaotic map x_n = (16 x_{n-1} + R(n)) mod 1 visits every subinterval uniformly remains wide open in ZFC as of December 2026: algebraic geometry bounds global distance to rationals, but no known method controls carry-bit mixing under repeated ×16 shifts.",
+          "axioms": null,
+          "proof_key": null,
+          "kernel_verified": false,
+          "evidence_note": "Wide-open Π₃⁰ frontier problem; modeled strictly as an explicit conditional hypothesis with zero smuggled axioms."
+        }
+      ]
+    }
+  ],
+  "empirical_baseline": {
+    "classification": "EMPIRICAL MEASUREMENT (NOT A LEAN KERNEL PROOF)",
+    "total_digits": 10000000,
+    "sha256_fractional_10m": "c3d3dd4bd5d1051fd5995db983eb898ac0308189a20c46e80e5f67d5f415edf1",
+    "algorithms_cross_verified": [
+      "Chudnovsky Heegner binary splitting (10,000,000 decimal digits)",
+      "Gauss–Legendre / Brent–Salamin AGM (250,000 digits, 100% bit-exact)",
+      "Machin arctan identity (10,000 digits, 100% bit-exact)",
+      "BBP isolated hex spigot (32/32 bits at d = 0, 100k, 1M, 8.3M)"
+    ],
+    "single_digit_chi2": {
+      "chi2": 2.7838,
+      "df": 9,
+      "p_value": 0.9722,
+      "per_digit": [
+        { "d": 0, "count": 999440, "dev": -560, "z": -0.590, "max_lil": 0.613 },
+        { "d": 1, "count": 999333, "dev": -667, "z": -0.703, "max_lil": 0.985 },
+        { "d": 2, "count": 1000306, "dev": 306, "z": 0.323, "max_lil": 1.168 },
+        { "d": 3, "count": 999964, "dev": -36, "z": -0.038, "max_lil": 0.589 },
+        { "d": 4, "count": 1001093, "dev": 1093, "z": 1.152, "max_lil": 1.060 },
+        { "d": 5, "count": 1000466, "dev": 466, "z": 0.491, "max_lil": 1.010 },
+        { "d": 6, "count": 999337, "dev": -663, "z": -0.699, "max_lil": 0.969 },
+        { "d": 7, "count": 1000207, "dev": 207, "z": 0.218, "max_lil": 0.933 },
+        { "d": 8, "count": 999814, "dev": -186, "z": -0.196, "max_lil": 1.038 },
+        { "d": 9, "count": 1000040, "dev": 40, "z": 0.042, "max_lil": 0.969 }
+      ]
+    },
+    "kgrams": [
+      { "k": 1, "seen": 10, "total": 10, "delta_psi2": 2.784, "df": 9, "z": -1.46, "rarest": "1 (999,333)", "most_freq": "4 (1,001,093)" },
+      { "k": 2, "seen": 100, "total": 100, "delta_psi2": 88.918, "df": 90, "z": -0.08, "rarest": "32 (99,314)", "most_freq": "08 (100,816)" },
+      { "k": 3, "seen": 1000, "total": 1000, "delta_psi2": 978.997, "df": 900, "z": 1.86, "rarest": "067 (9,632)", "most_freq": "242 (10,296)" },
+      { "k": 4, "seen": 10000, "total": 10000, "delta_psi2": 8981.755, "df": 9000, "z": -0.14, "rarest": "1589 (866)", "most_freq": "8639 (1,129)" },
+      { "k": 5, "seen": 100000, "total": 100000, "delta_psi2": 89861.646, "df": 90000, "z": -0.33, "rarest": "66739 (58)", "most_freq": "03033 (147)" }
+    ],
+    "fft_8m": {
+      "fft_length": 8388608,
+      "freq_bins": 4194303,
+      "mean_power": 0.999928,
+      "observed_max_power": 14.9775,
+      "expected_gumbel_max": 15.8265,
+      "p_value": 0.7308
+    },
+    "random_walk": {
+      "final_displacement": 2882.0,
+      "final_z": 0.3173,
+      "zero_crossings": 2277,
+      "fraction_positive": 0.94227,
+      "hurst_H": 0.49765,
+      "arcsine_note": "Spending 94.23% of 10M steps positive is a classic Lévy First Arcsine Law illusion (~30.8% chance for a fair unbiased walk), while Hurst H = 0.49765 confirms zero memory."
+    },
+    "compressibility": {
+      "digits_tested": 2000000,
+      "shannon_bytes": 830483,
+      "pi_lzma_bytes": 846352,
+      "csprng_lzma_bytes": 846280,
+      "diff_bytes": 72,
+      "kolmogorov_note": "Incompressible by sliding-window coders (+72 B vs CSPRNG), yet generated by a ~150-byte Chudnovsky program: K(π_{1..N}) = log₂ N + O(1)."
+    },
+    "continued_fraction_20k": {
+      "certified_terms": 19999,
+      "khinchin_observed": 2.67102,
+      "khinchin_exact": 2.685452,
+      "levy_observed": 1.182116,
+      "levy_exact": 1.186569,
+      "max_partial_quotient": "a_431 = 20,776 (μ_eff = 2.0195)",
+      "a1_freq_obs": 0.4192,
+      "a1_freq_gauss_kuzmin": 0.4150
+    },
+    "coupon_collector": {
+      "k1_stop": 32,
+      "k2_stop": 606,
+      "k3_stop": 8555,
+      "k4_stop": 99849,
+      "k5_stop": 1369564,
+      "k6_missing_at_10m": 38,
+      "k6_expected_missing": 45.4
+    },
+    "decidability_tiers": [
+      {
+        "tier": "Tier 1 · Digit Extraction L_π",
+        "verdict": "DECIDABLE IN P",
+        "tone": "pure",
+        "detail": "O(n log² n) time (and O(log n) space for isolated hex/binary digits via BBP). Irrationality + μ(π) < ∞ cap consecutive 9-runs to O(n), defeating the Table-Maker's Dilemma."
+      },
+      {
+        "tier": "Tier 2 · First-Order Theory Th(ℝ, +, ×, <, π)",
+        "verdict": "DECIDABLE (Tarski + Lindemann)",
+        "tone": "pure",
+        "detail": "Tarski quantifier elimination reduces sentences to polynomial sign checks; Lindemann transcendence makes P(π) = 0 ⇔ P ≡ 0. Adding sin(x) defines ℤ and collapses into Gödel undecidability."
+      },
+      {
+        "tier": "Tier 3 · Pattern Existence ('Does w occur?')",
+        "verdict": "SEMI-DECIDABLE (Σ₁⁰)",
+        "tone": "live",
+        "detail": "Halts if YES, runs forever if NO. Collapses to trivial O(1) const-True if and only if π is proved disjunctive/normal."
+      },
+      {
+        "tier": "Tier 4 · Borel Normality in Base b ≥ 2",
+        "verdict": "OPEN FRONTIER (Π₃⁰)",
+        "tone": "pillar",
+        "detail": "Unproved in every integer base b ≥ 2 as of Dec 2026. Reduced to Bailey–Crandall Hypothesis A for base 16/2; no BBP formula exists in base 10."
+      }
+    ]
+  },
+  "colab_1e8_sweep": {
+    "classification": "EMPIRICAL COLAB 10^8-STEP SWEEP (NOT A LEAN PROOF)",
+    "steps": 100000000,
+    "engine": "Google Colab High-RAM · 80-bit C+OpenMP over 10^8 Chudnovsky+BBP-certified hex digits",
+    "tail_bound_summary": {
+      "bound_formula": "0 < tail(n) < 1 / (64 n²)",
+      "min_64n2_tail": 0.528596,
+      "max_64n2_tail": 0.99999999125,
+      "violations": 0,
+      "wraparounds": 0,
+      "k1_collisions": 0,
+      "k2_collisions": 1,
+      "k3_collisions": 19,
+      "k4_collisions": 64
+    },
+    "checkpoints": [
+      { "N": 100, "S1_bc": 0.0962216, "S1_lin": 0.0111487, "disc_bc": 0.109131, "transfer_diff": 0.036556, "hotspot_k1": 1.76 },
+      { "N": 300, "S1_bc": 0.0453218, "S1_lin": 0.0077277, "disc_bc": 0.057217, "transfer_diff": 0.012195, "hotspot_k1": 1.3867 },
+      { "N": 1000, "S1_bc": 0.042667, "S1_lin": 0.0022262, "disc_bc": 0.036121, "transfer_diff": 0.0036584, "hotspot_k1": 1.296 },
+      { "N": 3000, "S1_bc": 0.0093945, "S1_lin": 0.0004976, "disc_bc": 0.014329, "transfer_diff": 0.0012195, "hotspot_k1": 1.0827 },
+      { "N": 10000, "S1_bc": 0.0090079, "S1_lin": 5.316e-5, "disc_bc": 0.006903, "transfer_diff": 0.00036585, "hotspot_k1": 1.0784 },
+      { "N": 30000, "S1_bc": 0.0065184, "S1_lin": 4.945e-5, "disc_bc": 0.003675, "transfer_diff": 0.00012195, "hotspot_k1": 1.0347 },
+      { "N": 100000, "S1_bc": 0.0029477, "S1_lin": 1.721e-5, "disc_bc": 0.003205, "transfer_diff": 3.658e-5, "hotspot_k1": 1.0168 },
+      { "N": 300000, "S1_bc": 0.0008372, "S1_lin": 4.63e-6, "disc_bc": 0.0013, "transfer_diff": 1.219e-5, "hotspot_k1": 1.0093 },
+      { "N": 1000000, "S1_bc": 0.0002851, "S1_lin": 2.059e-6, "disc_bc": 0.00066, "transfer_diff": 3.658e-6, "hotspot_k1": 1.0053 },
+      { "N": 3000000, "S1_bc": 0.0003915, "S1_lin": 9.523e-8, "disc_bc": 0.000623, "transfer_diff": 1.219e-6, "hotspot_k1": 1.0029 },
+      { "N": 10000000, "S1_bc": 0.0002517, "S1_lin": 2.309e-7, "disc_bc": 0.000297, "transfer_diff": 3.658e-7, "hotspot_k1": 1.0016 },
+      { "N": 30000000, "S1_bc": 0.00013, "S1_lin": 7.307e-8, "disc_bc": 0.000198, "transfer_diff": 1.219e-7, "hotspot_k1": 1.0013 },
+      { "N": 100000000, "S1_bc": 5.932e-5, "S1_lin": 2.1e-8, "disc_bc": 8.16e-5, "transfer_diff": 3.658e-8, "hotspot_k1": 1.0009 }
+    ]
+  },
+  "dispatches": [
+    {
+      "seq": 1,
+      "id": "pi-disp-001",
+      "timestamp_utc": "2026-12-14T02:40:00Z",
+      "wave": 1,
+      "rung": "Empirical Baseline",
+      "author": "lab-pi-ui",
+      "status": "EMPIRICAL BASELINE",
+      "title": "Quadruple-Verified 10,000,000-Digit Spectral, Weyl & Continued-Fraction Baseline Seeded",
+      "what_tested": "Computed and cross-checked 10,000,000 fractional decimal digits of π across four algebraically independent families (Chudnovsky Heegner series, Gauss–Legendre AGM to 250k, Machin arctan to 10k, and BBP isolated hex spigot at d = 0, 100k, 1M, 8.3M) and ran an 8-regime statistical, spectral, dynamical, and continued-fraction sweep.",
+      "why_it_matters": "Before attacking Borel normality formally, we need an airtight empirical map separating real structure from cognitive illusions—confirming zero periodicities across 4.19M Fourier bins, verifying Lévy's Arcsine Law on the 94.23%-positive random walk, and confirming Gauss–Kuzmin / Khinchin / Lévy ergodicity across 19,999 certified simple continued-fraction terms.",
+      "evidence": {
+        "kind": "empirical",
+        "summary": "10M decimal digits (SHA-256 c3d3dd4b…edf1): χ²(9)=2.7838 (p=0.9722), Good's overlapping 5-grams Δψ²=89,861.6 (z=-0.33), 2²³-pt FFT max=14.9775 vs Gumbel 15.8265 (p=0.7308), Hurst H=0.49765, LZMA 2M within +72 B of CSPRNG, Khinchin 2.67102 vs 2.685452, BBP 32/32 bits at d=8,300,000.",
+        "module": null,
+        "decl": null,
+        "axioms": null,
+        "proof_key": null,
+        "kernel_status": "Empirical Measurement (not a Lean proof)"
+      },
+      "what_broke": "Empirical flatness to 10M (or even 314T) digits proves ZERO asymptotic Π₃⁰ theorems: finite prefixes cannot rule out a pathological digit collapse beyond any checked horizon.",
+      "next_attack": "Launch the 3-Rung Lean 4 formalization + Google Colab 10^8-step falsification campaign to prove what IS provable in pure-kernel Lean 4 and map the exact Hypothesis A obstruction."
+    },
+    {
+      "seq": 2,
+      "id": "pi-disp-002",
+      "timestamp_utc": "2026-12-14T02:46:00Z",
+      "wave": 1,
+      "rung": "Wave 1 · Wasm Lab",
+      "author": "lab-pi-ui",
+      "status": "IN PROGRESS",
+      "title": "Bare-Metal #![no_std] Rust Wasm BBP Spigot & Bailey–Crandall Explorer Live on #lab/pi",
+      "what_tested": "Compiled two zero-dependency #![no_std] Rust Wasm engines directly into public/ui.wasm (<8 KB raw, +0 B cold boot on /): (a) modular-exponentiation BBP hex/binary spigot pi_bbp_hex8/pi_bbp_span verified bit-exact up to d = 1,000,000, and (b) Bailey–Crandall chaotic attractor pi_bailey_crandall_run with dual Exact BBP-Anchored and Free-Running f64 Shadow modes, Weyl spirals, and {n·π} vs {16^n·π} diaphony curves.",
+      "why_it_matters": "Visitors can jump directly to arbitrary hexadecimal digits of π in milliseconds right inside their browser and watch why {n·π} (proved equidistributed, O(1/N) decay) behaves utterly differently from the ×16 chaotic map behind Borel normality (O(1/√N) decay, Lyapunov exponent ln 16).",
+      "evidence": {
+        "kind": "empirical",
+        "summary": "ui.wasm = 7,760 B raw (4,018 B Br-11, <8 KB cap). Exact matches: d=0 → 243F6A88 (0.09 ms), d=8 → 85A308D3, d=10,000 → 8AC8FCFB, d=100,000 → 35EA16C4, d=1,000,000 → 6C65E52C. BC Exact N=1024: D_bc=0.03871 vs D_lin=0.00079 (49× separation), tail=1.49e-8.",
+        "module": null,
+        "decl": null,
+        "axioms": null,
+        "proof_key": null,
+        "kernel_status": "Client Wasm Engine Ready · Awaiting Rung 1–3 .ndjson.gz Closures"
+      },
+      "what_broke": "Naive f64 iteration of x_n = (16 x_{n-1} + R(n)) mod 1 loses all 53 mantissa bits after just 13 steps due to Lyapunov amplification λ = ln 16 = 4 bits/step. Solved honestly by adding BBP re-anchoring every 8 steps in Exact mode while exposing Free f64 Shadow mode explicitly to illustrate chaotic sensitivity.",
+      "next_attack": "Standing by for Wave 2+ dispatches from Rung 1A (BorelNormality & BaileyCrandall), Rung 1B (SahaSinhaSeries & DigitDecidability), Rung 2 (μ(π) forensic verdict), Rung 3 (Colab 10^8 falsifications & HypothesisABarrier), and @verifier nanoda_lib .ndjson.gz proof closures."
+    },
+    {
+      "seq": 3,
+      "id": "pi-disp-003",
+      "timestamp_utc": "2026-12-14T02:49:00Z",
+      "wave": 1,
+      "rung": "Rung 1–3 · Campaign Launch",
+      "author": "lab-pi-ui",
+      "status": "PINNED FRONTIER OBSTRUCTION",
+      "title": "3-Rung Swarm Deployed Against Equidistribution, μ(π) Forensic Audit & Hypothesis A",
+      "what_tested": "Partitioned the campaign into four independent parallel workstreams guarded by an adversarial blind 3-mode verifier: Rung 1A (BorelNormality + BaileyCrandall), Rung 1B (SahaSinhaSeries + DigitDecidability), Rung 2 (hostile audit of late-2026 μ(π)=2 / Flint Hills claims), and Rung 3 (Colab 10^8-step numerical falsifier + HypothesisABarrier).",
+      "why_it_matters": "Separates genuinely machine-provable structural theorems (BBP identity, Weyl reduction, Saha–Sinha physics series, carry-lookahead decidability, aperiodicity of x_n) from unverified preprint claims and the genuine open Π₃⁰ wall of Borel normality—reporting every falsified hypothesis and mathematical obstruction transparently.",
+      "evidence": {
+        "kind": "obstruction",
+        "summary": "4 active research lanes + 1 independent blind 3-mode /lean-audit & nanoda_lib 0.4.33 verifier. Zero theorems prematurely marked proved in Wave 1.",
+        "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+        "decl": "BaileyCrandallHypothesisA",
+        "axioms": null,
+        "proof_key": null,
+        "kernel_status": "Campaign Active · 0/7 Pi Targets Signed Off Yet"
+      },
+      "what_broke": "Borel normality of π in any base b ≥ 2 remains completely unproved in ZFC: algebraic/Diophantine bounds (even μ(π) = 2) constrain global rational approximation but do not control the ergodic mixing of {16^n π} mod 1.",
+      "next_attack": "First incoming deliverables: Rung 1A public BorelNormality API, Rung 1B Saha–Sinha analytic identity, Rung 2 openai/math forensic probe, and Rung 3 Colab Sweep 1–3 numerical falsifications."
+    },
+    {
+      "seq": 4,
+      "id": "pi-disp-004",
+      "timestamp_utc": "2026-12-14T02:48:00Z",
+      "wave": 1,
+      "rung": "Rung 3 · Colab Falsifier",
+      "author": "rung3-colab-attack",
+      "status": "COLAB FALSIFIED",
+      "title": "COLAB-FALS-01: Direct IEEE-754 Float64 Bailey–Crandall Iteration Collapses at Step n = 14",
+      "what_tested": "Tested whether direct IEEE-754 float64 iteration of x_n = {16·x_{n-1} + R(n)} tracks the true rational Bailey–Crandall orbit of π against an exact 80-bit + Chudnovsky/BBP hex oracle across 10^8 steps on Google Colab.",
+      "why_it_matters": "Proves numerically why naive floating-point simulations of ×16 expanding maps cannot be used to verify π's true digit orbit past 13 steps—you must either carry exact multi-precision arithmetic or re-anchor to the BBP identity.",
+      "evidence": {
+        "kind": "falsification",
+        "summary": "Counterexample at n = 14: abs_err = 0.13495 (already 8.43e-3 at n = 13; exact Lyapunov horizon floor(53/4) = 13). Exact BBP oracle identity error <= 1.2e-51 across n = 1..60.",
+        "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+        "decl": null,
+        "axioms": null,
+        "proof_key": null,
+        "kernel_status": "Colab 10^8 Empirical Falsification"
+      },
+      "what_broke": "Every step multiplies prior rounding error by 16 (losing 4 bits of mantissa per step), erasing all 53 float64 precision bits in 14 iterations.",
+      "next_attack": "Pivot to the exact identity x_n = {{16^{n-1}·π} − tail(n)} backed by a certified 10^8-hex-digit Chudnovsky+BBP oracle (and BBP re-anchoring inside #lab/pi's live Wasm engine)."
+    },
+    {
+      "seq": 5,
+      "id": "pi-disp-005",
+      "timestamp_utc": "2026-12-14T02:48:10Z",
+      "wave": 1,
+      "rung": "Rung 3 · Colab Falsifier",
+      "author": "rung3-colab-attack",
+      "status": "COLAB FALSIFIED",
+      "title": "COLAB-FALS-02: Multi-Hex-Digit Extraction Without Tail Correction Breaks Immediately at n = 1",
+      "what_tested": "Tested the naive shortcut floor(16^k · x_n) = floor(16^k · {16^{n-1}·π}) for block lengths k = 1..4 and checked the sharp BBP tail bound 0 < tail(n) < 1/(64 n²) across all 100,000,000 steps on Colab.",
+      "why_it_matters": "Establishes exactly where discrete cylinder extraction can slip across a 16^{-k} boundary—while discovering the sharp asymptotic constant 1/64 for the continuous torus distance between x_n and {16^{n-1}·π}.",
+      "evidence": {
+        "kind": "falsification",
+        "summary": "Counterexample at n = 1 for k >= 2 (0x22 vs 0x24; collisions across 10^8: k=1: 0, k=2: 1, k=3: 19, k=4: 64; 0 wraparounds, min u/tail = 17.14). Meanwhile 64·n²·tail(n) rises strictly monotonically from 0.5286 (n=1) to 0.99999999125 (n=10^8) with 0 violations.",
+        "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+        "decl": null,
+        "axioms": null,
+        "proof_key": null,
+        "kernel_status": "Colab 10^8 Empirical Falsification"
+      },
+      "what_broke": "Because tail(n) ~ 1/(64 n²) shifts x_n strictly below {16^{n-1}·π}, whenever the remaining fractional tail falls below 16^k · tail(n) a borrow ripples across the k-th hex digit.",
+      "next_attack": "Formalize the exact sharp torus-distance theorem distInt(x_{n+1} − 16^n·π) = tail(n+1) < 1/(64·(n+1)²) in Lean 4 (zero wraparound failures on ℝ/ℤ)."
+    },
+    {
+      "seq": 6,
+      "id": "pi-disp-006",
+      "timestamp_utc": "2026-12-14T02:48:20Z",
+      "wave": 1,
+      "rung": "Rung 3 · Colab Falsifier",
+      "author": "rung3-colab-attack",
+      "status": "COLAB FALSIFIED",
+      "title": "COLAB-FALS-03: Super-CLT / Linear-Rotation Weyl Decay Falsified at N = 10^8 (2,825× Gap)",
+      "what_tested": "Tested whether Weyl exponential sums |S_h(x, N)| of the Bailey–Crandall orbit decay at linear-rotation speed O((log N)/N) or super-CLT rate O(N^{-3/4}) across 64 harmonics up to N = 100,000,000.",
+      "why_it_matters": "Shows with 10^8-step precision why Diophantine tools that crush {n·π} cannot directly force Hypothesis A: the ×16 chaotic map obeys diffusive random-walk N^{-1/2} Rayleigh scaling rather than quasi-periodic 1/N cancellation.",
+      "evidence": {
+        "kind": "falsification",
+        "summary": "At N = 10^8: |S_1(x)| = 5.932e-5 vs |S_1(n·π)| = 2.100e-8 (2,825× larger!); max_{h<=64} √N·|S_h(x)| = 2.168 (h=45), mean = 0.8562 (Rayleigh 0.8862). Weyl transfer diff <= π·h/(16·N) holds tightly at ratio 0.37626 (3.66e-8 at 10^8).",
+        "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+        "decl": null,
+        "axioms": null,
+        "proof_key": null,
+        "kernel_status": "Colab 10^8 Empirical Falsification"
+      },
+      "what_broke": "Exponential ×16 mixing destroys the rigid phase cancellation that makes {n·π} decay as O(1/N); fluctuations remain O(N^{-1/2}) across every tested harmonic h = 1..64.",
+      "next_attack": "Prove the exact O(h/N) Weyl-sum transfer bound |S_h(x, N) − S_h(16^{n-1}·π, N)| <= π·h/(16·N) in Lean 4."
+    },
+    {
+      "seq": 7,
+      "id": "pi-disp-007",
+      "timestamp_utc": "2026-12-14T02:48:30Z",
+      "wave": 1,
+      "rung": "Rung 3 · Colab Falsifier",
+      "author": "rung3-colab-attack",
+      "status": "COLAB FALSIFIED",
+      "title": "COLAB-FALS-04: Uniform Repulsion From 0 & ×16 Fixed Points Falsified (x_1 = 2/15 Is Exact Fixed Point!)",
+      "what_tested": "Tested candidate uniform repulsion bounds distInt(x_n) >= 1/(16 n) and distInt(15·x_n) >= 1/n across 10^8 steps to see if x_n stays quantitatively bounded away from 0 and the ×16 fixed points {j/15}.",
+      "why_it_matters": "Eliminates a tempting barrier strategy for ruling out periodic trapping: a normal orbit MUST make arbitrarily close O(1/n) approaches to every rational point, and Bailey–Crandall literally starts at step 1 on an exact fixed point!",
+      "evidence": {
+        "kind": "falsification",
+        "summary": "Counterexamples: x_1 = 2/15 gives distInt(15·x_1) = 0 exact (+ 27 further violations for n >= 2); at n = 20,175, x = 0.99999781 gives distInt(x_n) = 2.189e-6 < 1/(16·20175) (n·dist = 0.04417).",
+        "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+        "decl": null,
+        "axioms": null,
+        "proof_key": null,
+        "kernel_status": "Colab 10^8 Empirical Falsification"
+      },
+      "what_broke": "Borel–Cantelli forces infinitely many O(1/n) close approaches to every fixed point under equidistribution; and R(1) mod 1 = 2/15 sits squarely on a fixed point of T(x) = {16x}.",
+      "next_attack": "Pivot to unconditional Finite-Attractor Exclusion in Lean 4: prove x_n cannot converge to any finite subset of ℝ/ℤ using irrational_pi + ×16 expansion."
+    },
+    {
+      "seq": 8,
+      "id": "pi-disp-008",
+      "timestamp_utc": "2026-12-14T02:48:40Z",
+      "wave": 1,
+      "rung": "Rung 3 · Colab Falsifier",
+      "author": "rung3-colab-attack",
+      "status": "COLAB FALSIFIED",
+      "title": "COLAB-FALS-05: Well-Distribution & Van der Corput Degree Drop Falsified (Window Discrepancy Hits 0.5000)",
+      "what_tested": "Tested whether x_n is uniformly well-distributed across arbitrary shifted windows (max_m D_{L,m} → 0) and whether Van der Corput lag-k differencing drops exponential complexity across lags k = 1..16 up to 10^8 steps.",
+      "why_it_matters": "Exposes TWO deep structural barriers explaining why classical equidistribution machinery stalls on Borel normality: (1) normal orbits are NEVER well-distributed, and (2) differencing (16^k − 1)·16^n·π preserves the exact same exponential degree.",
+      "evidence": {
+        "kind": "falsification",
+        "summary": "Half-interval window discrepancy stays maximal 0.5000 up to L = 24 (pos 6,127,304) and 0.2422 at L = 128 vs 0.0156 for {n·π}; hex mono-runs 555555 at 139,317 & 000000 at 15,303,814; all 16 lag correlations stay O(N^{-1/2}) (√N·|C_10| = 1.554).",
+        "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+        "decl": "not_isWellDistributedModOne_baileyCrandall",
+        "axioms": null,
+        "proof_key": null,
+        "kernel_status": "Colab 10^8 Empirical Falsification → Entering Lean 4 Proof"
+      },
+      "what_broke": "Every base-16 normal orbit visits arbitrarily long monochromatic windows (destroying Petersen well-distribution), while Van der Corput differencing leaves the ×16 scaling intact.",
+      "next_attack": "Prove UNCONDITIONAL Non-Well-Distribution in Lean 4 (∀ b ≥ 2, ∀ α, ¬IsWellDistributedModOne (b^n·α) and ¬IsWellDistributedModOne baileyCrandallOrbit) inside HypothesisABarrier.lean!"
+    }
+  ]
+}

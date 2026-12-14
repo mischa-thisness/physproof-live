@@ -1,7 +1,9 @@
 #![no_std]
 #![no_main]
 
-use core::arch::wasm32::{memory_grow, memory_size, unreachable};
+use core::arch::wasm32::{
+    f64x2_extract_lane, f64x2_splat, f64x2_sqrt, memory_grow, memory_size, unreachable,
+};
 use core::panic::PanicInfo;
 
 unsafe extern "C" {
@@ -670,4 +672,332 @@ pub unsafe extern "C" fn compute_edge_histogram(
         *meta.add(3) = max_bin as f64;
         valid
     }
+}
+
+// ============================================================================
+// 5. Bare-Metal #lab/pi Engines: BBP Hex Spigot & Bailey-Crandall Attractor
+// ============================================================================
+
+#[inline(never)]
+fn fract01(x: f64) -> f64 {
+    let mut f = x - ((x as i64) as f64);
+    if f < 0.0 {
+        f += 1.0;
+    }
+    if f >= 1.0 {
+        f -= 1.0;
+    }
+    f
+}
+
+#[inline(always)]
+fn sqrt_f64(x: f64) -> f64 {
+    if x <= 0.0 {
+        0.0
+    } else {
+        f64x2_extract_lane::<0>(f64x2_sqrt(f64x2_splat(x)))
+    }
+}
+
+#[inline(never)]
+fn sin_cos_turns(u: f64) -> (f64, f64) {
+    const TAU: f64 = 6.283185307179586476925286766559;
+    let f = fract01(u);
+    let q = (f * 4.0 + 0.5) as u32;
+    let r = (f - (q as f64) * 0.25) * TAU;
+    let r2 = r * r;
+    let s = r * (1.0 - r2 * (1.0 / 6.0 - r2 * (1.0 / 120.0 - r2 * (1.0 / 5040.0 - r2 / 362880.0))));
+    let c = 1.0 - r2 * (0.5 - r2 * (1.0 / 24.0 - r2 * (1.0 / 720.0 - r2 / 40320.0)));
+    match q & 3 {
+        0 => (s, c),
+        1 => (c, -s),
+        2 => (-s, -c),
+        _ => (-c, s),
+    }
+}
+
+#[inline(never)]
+fn mul_mod_u64(mut a: u64, mut b: u64, m: u64) -> u64 {
+    if m < (1u64 << 32) {
+        return (a * b) % m;
+    }
+    let mut res = 0u64;
+    while b > 0 {
+        if (b & 1) != 0 {
+            res = res.wrapping_add(a);
+            if res >= m {
+                res -= m;
+            }
+        }
+        a <<= 1;
+        if a >= m {
+            a -= m;
+        }
+        b >>= 1;
+    }
+    res
+}
+
+#[inline(never)]
+fn pow16_mod(exp: u64, m: u64) -> u64 {
+    if m <= 1 {
+        return 0;
+    }
+    if exp == 0 {
+        return 1;
+    }
+    let mut res = 1u64;
+    let mut bit = 1u64 << (63 - exp.leading_zeros());
+    let fast = m < (1u64 << 32);
+    while bit > 0 {
+        res = if fast { (res * res) % m } else { mul_mod_u64(res, res, m) };
+        if (exp & bit) != 0 {
+            res = if fast { (res << 4) % m } else { mul_mod_u64(res, 16 % m, m) };
+        }
+        bit >>= 1;
+    }
+    res
+}
+
+#[inline(never)]
+fn bbp_s(j: u64, d: u64) -> f64 {
+    let mut s = 0.0f64;
+    let mut c = 0.0f64;
+    let mut k = 0u64;
+    while k <= d {
+        let m = (k << 3) + j;
+        let t = (pow16_mod(d - k, m) as f64) / (m as f64);
+        let y = t - c;
+        let next = s + y;
+        c = (next - s) - y;
+        s = next;
+        if s >= 1.0 {
+            s -= 1.0;
+        }
+        k += 1;
+    }
+    s -= c;
+    let mut p = 0.0625f64;
+    let mut i = 1u64;
+    while i <= 15 {
+        let t = p / (((d + i) << 3) + j) as f64;
+        if t < 1e-17 {
+            break;
+        }
+        s += t;
+        p *= 0.0625;
+        i += 1;
+    }
+    fract01(s)
+}
+
+#[inline(never)]
+fn bbp_pi_fract(d: u64) -> f64 {
+    fract01(4.0 * bbp_s(1, d) - 2.0 * bbp_s(4, d) - bbp_s(5, d) - bbp_s(6, d))
+}
+
+#[inline(never)]
+fn pack_hex8(mut rem: f64) -> u32 {
+    let mut bits = 0u32;
+    let mut i = 0u32;
+    while i < 8 {
+        rem *= 16.0;
+        let nib = (rem as u32) & 15;
+        rem -= nib as f64;
+        bits = (bits << 4) | nib;
+        i += 1;
+    }
+    bits
+}
+
+/// Compute 8 isolated hexadecimal digits (32 binary bits) of pi starting at 0-indexed hex offset
+/// `d = (d_hi << 32) | d_lo` using the Bailey-Borwein-Plouffe (1995) modular spigot.
+#[unsafe(no_mangle)]
+pub extern "C" fn pi_bbp_hex8(d_lo: u32, d_hi: u32) -> u32 {
+    pack_hex8(bbp_pi_fract(((d_hi as u64) << 32) | (d_lo as u64)))
+}
+
+/// Compute `chunks` (1..=16) consecutive 8-hex-digit words of pi starting at hex offset `d`,
+/// writing packed big-endian `u32[chunks]` to `out_ptr()`. Returns chunks written.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pi_bbp_span(d_lo: u32, d_hi: u32, chunks: u32) -> u32 {
+    let base = heap_base();
+    if !unsafe { ensure_bytes(base + OFF_BULK) } {
+        return 0;
+    }
+    let d0 = ((d_hi as u64) << 32) | (d_lo as u64);
+    let c = chunks.clamp(1, 16);
+    let out = (base + OFF_OUT) as *mut u32;
+    let mut i = 0u32;
+    while i < c {
+        unsafe { *out.add(i as usize) = pack_hex8(bbp_pi_fract(d0 + (i as u64) * 8)); }
+        i += 1;
+    }
+    c
+}
+
+#[inline(never)]
+fn bc_r(n: u64) -> f64 {
+    let nf = n as f64;
+    ((120.0 * nf - 89.0) * nf + 16.0)
+        / ((((512.0 * nf - 1024.0) * nf + 712.0) * nf - 206.0) * nf + 21.0)
+}
+
+#[inline(never)]
+fn bc_tail(n: u64) -> f64 {
+    let mut sum = 0.0f64;
+    let mut p = 0.0625f64;
+    let mut j = 1u64;
+    while j <= 14 {
+        let t = bc_r(n + j) * p;
+        sum += t;
+        if t < 1e-17 {
+            break;
+        }
+        p *= 0.0625;
+        j += 1;
+    }
+    sum
+}
+
+#[inline(never)]
+fn accum_harmonics(u: f64, re: &mut [f64; 8], im: &mut [f64; 8]) {
+    let (s1, c1) = sin_cos_turns(u);
+    let mut cr = c1;
+    let mut ci = s1;
+    let mut m = 0usize;
+    while m < 8 {
+        re[m] += cr;
+        im[m] += ci;
+        let nr = cr * c1 - ci * s1;
+        ci = cr * s1 + ci * c1;
+        cr = nr;
+        m += 1;
+    }
+}
+
+#[inline(never)]
+fn diaphony8(re: &[f64; 8], im: &[f64; 8], inv_k2: f64) -> f64 {
+    const SIX_OVER_PI2: f64 = 0.6079271018540266;
+    let mut acc = 0.0f64;
+    let mut j = 0usize;
+    while j < 8 {
+        let jf = (j + 1) as f64;
+        acc += (re[j] * re[j] + im[j] * im[j]) / (jf * jf);
+        j += 1;
+    }
+    sqrt_f64(SIX_OVER_PI2 * inv_k2 * acc)
+}
+
+/// Step the Bailey-Crandall (2001) chaotic recurrence `x_n = (16 * x_{n-1} + R(n)) mod 1`
+/// alongside the Weyl exponential-sum spiral `(1/k) sum e^{2 pi i h x_n}` and multi-harmonic
+/// Weyl diaphony discrepancy comparing `{16^n * pi}` (via `x_n`) against linear `{n * pi}`.
+/// `mode = 0`: free-running f64 chaotic shadow (up to 50,000 steps).
+/// `mode = 1`: BBP-anchored exact Bailey-Crandall orbit of pi (re-anchored every 8 steps, up to 2,048 steps).
+/// Writes `u32[32]` histogram at `out_ptr() + 0`, `f64[8]` summary at `out_ptr() + 128`,
+/// and `M <= 256` checkpoint tuples `[k, wh_re, wh_im, diaph_bc, diaph_lin, tail_k]` at `bulk_ptr()`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pi_bailey_crandall_run(
+    steps: u32,
+    harmonic: u32,
+    bins: u32,
+    mode: u32,
+) -> u32 {
+    const PI: f64 = 3.141592653589793;
+
+    let base = heap_base();
+    if !unsafe { ensure_bytes(base + OFF_BULK + 256 * 48) } {
+        return 0;
+    }
+    let exact_mode = mode != 0;
+    let n_steps = steps.clamp(1, if exact_mode { 2048 } else { 50_000 });
+    let h = harmonic.clamp(1, 32) as f64;
+    let b = (bins as usize).clamp(4, 32);
+
+    let out_hist = (base + OFF_OUT) as *mut u32;
+    let out_meta = (base + OFF_OUT + 128) as *mut f64;
+    let out_pts = (base + OFF_BULK) as *mut f64;
+
+    unsafe {
+        core::ptr::write_bytes(out_hist, 0, 32);
+        core::ptr::write_bytes(out_meta, 0, 8);
+    }
+
+    let mut x = 0.0f64;
+    let mut wh_re = 0.0f64;
+    let mut wh_im = 0.0f64;
+    let mut bc_re = [0.0f64; 8];
+    let mut bc_im = [0.0f64; 8];
+    let mut lin_re = [0.0f64; 8];
+    let mut lin_im = [0.0f64; 8];
+
+    let stride = ((n_steps + 139) / 140).max(if n_steps > 256 { 2 } else { 1 });
+    let mut next_sample = 1u32;
+    let mut sample_cnt = 0usize;
+
+    let mut k = 1u32;
+    while k <= n_steps {
+        let k64 = k as u64;
+        x = if exact_mode && (k == 1 || (k & 7) == 0) {
+            fract01(bbp_pi_fract(k64 - 1) - bc_tail(k64))
+        } else {
+            fract01(16.0 * x + bc_r(k64))
+        };
+
+        let bin = ((x * (b as f64)) as usize).min(b - 1);
+        unsafe { *out_hist.add(bin) += 1; }
+
+        let (sh, ch) = sin_cos_turns(h * x);
+        wh_re += ch;
+        wh_im += sh;
+
+        let kf = k as f64;
+        accum_harmonics(x, &mut bc_re, &mut bc_im);
+        accum_harmonics(kf * PI, &mut lin_re, &mut lin_im);
+
+        if k == n_steps || ((k <= 24 || k >= next_sample) && sample_cnt < 255) {
+            let inv_k = 1.0 / kf;
+            let inv_k2 = inv_k * inv_k;
+            let slot = sample_cnt.min(255);
+            let p = slot * 6;
+            unsafe {
+                *out_pts.add(p) = kf;
+                *out_pts.add(p + 1) = wh_re * inv_k;
+                *out_pts.add(p + 2) = wh_im * inv_k;
+                *out_pts.add(p + 3) = diaphony8(&bc_re, &bc_im, inv_k2);
+                *out_pts.add(p + 4) = diaphony8(&lin_re, &lin_im, inv_k2);
+                *out_pts.add(p + 5) = bc_tail(k64);
+            }
+            if sample_cnt < 256 {
+                sample_cnt += 1;
+            }
+            next_sample = k.saturating_add((k / 10).max(1).min(stride));
+        }
+        k += 1;
+    }
+
+    let inv_n = 1.0 / (n_steps as f64);
+    let inv_n2 = inv_n * inv_n;
+    let wre = wh_re * inv_n;
+    let wim = wh_im * inv_n;
+    let exp_bin = (n_steps as f64) / (b as f64);
+    let mut chi2 = 0.0f64;
+    let mut bi = 0usize;
+    while bi < b {
+        let diff = (unsafe { *out_hist.add(bi) } as f64) - exp_bin;
+        chi2 += (diff * diff) / exp_bin;
+        bi += 1;
+    }
+
+    unsafe {
+        *out_meta.add(0) = x;
+        *out_meta.add(1) = wre;
+        *out_meta.add(2) = wim;
+        *out_meta.add(3) = sqrt_f64(wre * wre + wim * wim);
+        *out_meta.add(4) = diaphony8(&bc_re, &bc_im, inv_n2);
+        *out_meta.add(5) = diaphony8(&lin_re, &lin_im, inv_n2);
+        *out_meta.add(6) = bc_tail(n_steps as u64);
+        *out_meta.add(7) = chi2;
+    }
+    sample_cnt as u32
 }

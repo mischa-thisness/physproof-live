@@ -61,11 +61,12 @@ import {
   type HistoricalTelemetryBackfillRow,
 } from './telemetry_hub';
 import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
+import { processLabPiManifestPut } from './lab_pi_guard';
 
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.4';
+const ASSET_REV = '0.18.5';
 const ROOT_CACHE_PATH = '/__edge_root_v41';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v41';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v41';
@@ -358,6 +359,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/history.json',
   '/control-cert.json',
   '/lab.json',
+  '/lab-pi.json',
   '/engine.bin',
   '/physproof.bin',
   '/graph.bin',
@@ -1836,6 +1838,45 @@ async function handleLabManifest(
   );
 }
 
+async function handleLabPiManifest(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypassCache = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+  return withEdgeCache(
+    `${url.origin}/lab-pi.json`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('lab/pi-manifest.json');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': bypassCache
+                ? 'no-store'
+                : 'public, max-age=60, stale-while-revalidate=3600',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      return withReadonlyAgentHeaders(
+        await env.ASSETS.fetch(new Request(new URL('/data/lab-pi.json', request.url))),
+        { 'X-Corpus-Source': 'assets' }
+      );
+    },
+    bypassCache
+  );
+}
+
 async function handleSocManifest(
   request: Request,
   env: Env,
@@ -2533,6 +2574,23 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'lab/manifest.json', bytes: text.length, crc32: crc });
   }
 
+  if (target === 'lab/pi-manifest.json' || target === 'lab-pi.json') {
+    const text = await request.text();
+    const res = await processLabPiManifestPut(text, env.CORPUS_R2, crc32HexWasm);
+    if (res.status === 200) {
+      ctx.waitUntil(
+        purgeEdgeCache(url.origin, [
+          '/lab-pi.json',
+          '/llms-full.txt',
+          ROOT_CACHE_PATH,
+          ROOT_MD_CACHE_PATH,
+          ROOT_JSON_CACHE_PATH,
+        ])
+      );
+    }
+    return jsonResponse(res.body, res.status);
+  }
+
   if (target === 'soc/manifest.json') {
     const text = await request.text();
     const parsed = JSON.parse(text) as {
@@ -2865,6 +2923,10 @@ async function dispatchFetch(
 
   if (pathname === '/lab.json') {
     return handleLabManifest(request, env, ctx);
+  }
+
+  if (pathname === '/lab-pi.json') {
+    return handleLabPiManifest(request, env, ctx);
   }
 
   if (pathname === '/soc.json') {
