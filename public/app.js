@@ -234,7 +234,7 @@ function mergeLiveActiveModules(list) {
   if (!Array.isArray(list) || !list.length) return false;
   let chg = false;
   for (const m of list) {
-    const p = m?.module;
+    const p = typeof m?.module === 'string' ? m.module.trim().replace(/^(PhysProof|QuantumInfo|ClassicalInfo)\.\1\./, '$1.') : '';
     if (!p || !LIVE_MOD_RE.test(p)) continue;
     const o = liveActiveByMod.get(p), ts = Math.max(o?.ts || 0, +m.ts || 0), traces = Math.max(o?.traces || 0, +m.traces || 0);
     const elapsed_ms = +m.elapsed_ms || o?.elapsed_ms || 0, status = m.status || o?.status || 'active';
@@ -749,14 +749,8 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s10, slot, 10, m.churnStr, 'c-num c-w c-s10');
     setCell(slot.s11, slot, 11, m.auditFlagsStr, `c-stat c-w c-s11 ${m.auditFlagsClass}`);
     setCell(slot.s12, slot, 12, m.ageStr, 'c-num c-w c-s12');
-    if (li?.status === 'working') setCell(slot.s13, slot, 13, li.traces ? `●LIVE ${li.traces}` : '● LIVE', 'c-num c-w c-s13 c-live');
-    else if (li?.status === 'failed') setCell(slot.s13, slot, 13, 'FAIL', 'c-num c-w c-s13 c-ax');
-    else if (li?.status === 'sorry') setCell(slot.s13, slot, 13, li.traces ? `◆ ${li.traces}` : 'SORRY', 'c-num c-w c-s13 c-sorry');
-    else if (li?.wallMs > 0 && li.traces) setCell(slot.s13, slot, 13, `●${li.traces} ${fmtMsCompact(li.wallMs)}`, 'c-num c-w c-s13 c-live');
-    else if (li?.wallMs > 0) setCell(slot.s13, slot, 13, `✓ ${fmtMsCompact(li.wallMs)}`, 'c-num c-w c-s13 c-pure');
-    else if (li?.traces) setCell(slot.s13, slot, 13, `● ${li.traces}`, 'c-num c-w c-s13 c-live');
-    else if (li) setCell(slot.s13, slot, 13, li.status === 'built' ? 'BUILT ✓' : 'LIVE', `c-num c-w c-s13 ${li.status === 'built' ? 'c-pure' : 'c-live'}`);
-    else setCell(slot.s13, slot, 13, '—', 'c-num c-w c-s13');
+    const [lt, lc] = !li ? ['—', ''] : li.status === 'working' ? [li.traces ? `●LIVE ${li.traces}` : '● LIVE', ' c-live'] : li.status === 'failed' ? ['FAIL', ' c-ax'] : li.status === 'sorry' ? [li.traces ? `◆ ${li.traces}` : 'SORRY', ' c-sorry'] : li.wallMs > 0 && li.traces ? [`●${li.traces} ${fmtMsCompact(li.wallMs)}`, ' c-live'] : li.wallMs > 0 ? [`✓ ${fmtMsCompact(li.wallMs)}`, ' c-pure'] : li.traces ? [`● ${li.traces}`, ' c-live'] : [li.status === 'built' ? 'BUILT ✓' : 'LIVE', li.status === 'built' ? ' c-pure' : ' c-live'];
+    setCell(slot.s13, slot, 13, lt, `c-num c-w c-s13${lc}`);
   } else if (colPreset === 'audit' && !isCompact) {
     setCell(slot.s1, slot, 1, m.thmPctStr, 'c-num c-s1');
     setCell(slot.s2, slot, 2, m.depthStr, 'c-num c-s2');
@@ -1041,9 +1035,9 @@ function runSearch(resetScroll = true) {
   }
 
   if ((sortMode === 13 || effLiveOnly) && !hasCellSet && areaFilter === -1 && reqFlags === 0 && scopeFilter === -1 && liveActiveByMod.size) {
-    const qLow = qInput.value.replace(/\b-?is:[a-z0-9_-]+/gi, '').trim().toLowerCase();
+    const qLow = qInput.value.replace(/\b-?is:[a-z0-9_-]+/gi, '').trim().toLowerCase(), cut = Date.now() - 864e5;
     for (const [p, la] of liveActiveByMod) {
-      if (pathToRowId.get(p) !== undefined || (qLow && !p.toLowerCase().includes(qLow)) || outCount >= activeIds.length) continue;
+      if (pathToRowId.get(p) !== undefined || (la.ts > 0 && la.ts < cut) || (qLow && !p.toLowerCase().includes(qLow)) || outCount >= activeIds.length) continue;
       const st = la.status === 'working' ? 'WORKING' : 'IN-FLIGHT';
       virtualRows.push({ ...VIRTUAL_BASE, path: p, status: st, statusRich: st, url: `https://github.com/mischa-thisness/PhysProof/blob/main/${p.replace(/\./g, '/')}.lean` });
       activeIds[outCount++] = rows.length + virtualRows.length - 1;

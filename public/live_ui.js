@@ -1662,34 +1662,45 @@ function shortColabGeo(r) {
 
 const VALID_LEAN_MOD_RE =
   /^(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
-const TEXT_LEAN_MOD_RE =
-  /\b(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+\b/g;
+const DUP_ROOT_RE =
+  /^(PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)\.\1\./;
+const TEXT_LEAN_EXPLICIT_RE =
+  /(?:\[\d+\/\d+\]\s+)?(?:Built|Building|Ran|Compiling|Checking|Verified)\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\b/g;
 const TEXT_LEAN_PATH_RE =
-  /\b((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\/[A-Z][A-Za-z0-9_'-]*)+)\.lean\b/g;
+  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
 const BUILT_DUR_MOD_RE =
   /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
 
+export function normalizeLeanModuleName(name) {
+  if (typeof name !== 'string') return '';
+  let s = name.trim().replace(/\.lean$/i, '').replace(/\//g, '.');
+  while (DUP_ROOT_RE.test(s)) s = s.replace(DUP_ROOT_RE, '$1.');
+  return VALID_LEAN_MOD_RE.test(s) ? s : '';
+}
+
 export function isValidLeanModuleName(name) {
-  return typeof name === 'string' && VALID_LEAN_MOD_RE.test(name.trim());
+  if (typeof name !== 'string') return false;
+  const s = name.trim();
+  return !DUP_ROOT_RE.test(s) && VALID_LEAN_MOD_RE.test(s);
 }
 
 export function extractEventModules(ev) {
   if (!ev) return [];
   const out = new Set();
-  if (typeof ev.module === 'string' && VALID_LEAN_MOD_RE.test(ev.module.trim())) {
-    out.add(ev.module.trim());
-  }
+  const evMod = normalizeLeanModuleName(ev.module);
+  if (evMod) out.add(evMod);
   const text = typeof ev.text === 'string' ? ev.text : '';
   if (text) {
-    TEXT_LEAN_MOD_RE.lastIndex = 0;
+    TEXT_LEAN_EXPLICIT_RE.lastIndex = 0;
     let m;
-    while ((m = TEXT_LEAN_MOD_RE.exec(text)) !== null) {
-      if (VALID_LEAN_MOD_RE.test(m[0])) out.add(m[0]);
+    while ((m = TEXT_LEAN_EXPLICIT_RE.exec(text)) !== null) {
+      const norm = normalizeLeanModuleName(m[1]);
+      if (norm) out.add(norm);
     }
     TEXT_LEAN_PATH_RE.lastIndex = 0;
     while ((m = TEXT_LEAN_PATH_RE.exec(text)) !== null) {
-      const dotted = m[1].replace(/\//g, '.');
-      if (VALID_LEAN_MOD_RE.test(dotted)) out.add(dotted);
+      const norm = normalizeLeanModuleName(m[1]);
+      if (norm) out.add(norm);
     }
   }
   return [...out];
@@ -1708,8 +1719,8 @@ export function collectActiveLiveProofs({
   const byMod = new Map();
   const freshCutoff = nowMs - 5 * 60 * 1000;
   const upsert = (mod, patch = {}) => {
-    const clean = typeof mod === 'string' ? mod.trim() : '';
-    if (!VALID_LEAN_MOD_RE.test(clean)) return;
+    const clean = normalizeLeanModuleName(mod);
+    if (!clean) return;
     let cur = byMod.get(clean);
     if (!cur) {
       const parts = clean.split('.');
@@ -1731,11 +1742,16 @@ export function collectActiveLiveProofs({
     if ((patch.wallMs || 0) > 0 && !cur.wallMs) cur.wallMs = patch.wallMs;
     if (patch.runId && !cur.runId) cur.runId = patch.runId;
     if (patch.isWorking) {
-      cur.isWorking = true;
-      cur.status = 'working';
+      if (cur.status !== 'built' && cur.status !== 'failed') {
+        cur.isWorking = true;
+        cur.status = 'working';
+      }
     } else if (patch.status) {
       if (cur.status === 'working') {
-        if ((patch.status === 'built' || patch.status === 'failed') && (patch.ts || 0) > cur.ts + 1000) {
+        if (
+          (patch.status === 'built' || patch.status === 'failed') &&
+          ((patch.runId && cur.runId && patch.runId === cur.runId) || (patch.ts || 0) >= cur.ts - 2000)
+        ) {
           cur.status = patch.status;
           cur.isWorking = false;
         }
@@ -1759,20 +1775,22 @@ export function collectActiveLiveProofs({
       });
     }
   }
-  if (mainSession?.active && mainSession.active_module) {
-    const sTs = Number(mainSession.updated_at || mainSession.started_at || 0);
-    if (!sTs || sTs > freshCutoff) {
-      upsert(mainSession.active_module, { ts: sTs || nowMs, isWorking: true, status: 'working' });
-    }
-  }
   const recentRuns = Array.isArray(latestBuild?.recent_runs) ? latestBuild.recent_runs : [];
   for (const r of recentRuns) {
     const isFreshRunning = r?.status === 'running' && Number(r.updated_at || 0) > freshCutoff;
     const rStatus = isFreshRunning ? 'working' : r?.status === 'failed' ? 'failed' : r?.status === 'completed' ? 'built' : 'active';
     for (const tok of String(r?.target || '').split(/[\s+,]+/)) {
-      if (VALID_LEAN_MOD_RE.test(tok)) {
-        upsert(tok, { ts: Number(r.updated_at || 0), isWorking: isFreshRunning, status: rStatus, runId: r.run_id || '' });
+      const norm = normalizeLeanModuleName(tok);
+      if (norm) {
+        upsert(norm, { ts: Number(r.updated_at || 0), isWorking: isFreshRunning, status: rStatus, runId: r.run_id || '' });
       }
+    }
+  }
+  if (mainSession?.active && mainSession.active_module) {
+    const sTs = Number(mainSession.updated_at || mainSession.started_at || 0);
+    const sMod = normalizeLeanModuleName(mainSession.active_module);
+    if (sMod && (!sTs || sTs > freshCutoff) && !byMod.has(sMod)) {
+      upsert(sMod, { ts: sTs || nowMs, isWorking: true, status: 'working' });
     }
   }
   if (colabByMod) {
@@ -1781,6 +1799,7 @@ export function collectActiveLiveProofs({
         ts: Number(m?.ts || 0),
         wallMs: Number(m?.elapsed_ms || 0),
         status: m?.status === 'failed' ? 'failed' : 'built',
+        runId: latestBuild?.run_id || '',
       });
     }
   }
@@ -1805,6 +1824,20 @@ export function collectActiveLiveProofs({
         }
       }
       upsert(mod, { ts: maxTs, traces: evs.length, status: st });
+    }
+  }
+
+  for (const mod of [...byMod.keys()]) {
+    const prefix = `${mod}.`;
+    let hasChild = false;
+    for (const other of byMod.keys()) {
+      if (other !== mod && other.startsWith(prefix)) {
+        hasChild = true;
+        break;
+      }
+    }
+    if (hasChild && (byMod.get(mod)?.wallMs || 0) === 0 && (byMod.get(mod)?.traces || 0) <= 2) {
+      byMod.delete(mod);
     }
   }
 
@@ -3823,16 +3856,18 @@ export function createLiveUi(ctx) {
           for (const mod of mods) {
             if (!liveTracesByMod.has(mod)) liveTracesByMod.set(mod, []);
             liveTracesByMod.get(mod).push(e);
-            updates.push({
-              module: mod,
-              ts: e.ts || Date.now(),
-              traces: liveTracesByMod.get(mod).length,
-              elapsed_ms: bm && bm[1] === mod ? builtMs : 0,
-              status: evStatus,
-            });
+            if (kind !== 'backfill') {
+              updates.push({
+                module: mod,
+                ts: e.ts || Date.now(),
+                traces: liveTracesByMod.get(mod).length,
+                elapsed_ms: bm && normalizeLeanModuleName(bm[1]) === mod ? builtMs : 0,
+                status: evStatus,
+              });
+            }
           }
           if (updates.length) ctx.mergeLiveActiveModules?.(updates);
-          touchedIndex = true;
+          if (kind !== 'backfill') touchedIndex = true;
         }
         if (needsSort && kind === 'backfill') {
           recentMainTraceEvents.sort((a, b) => (a.seq || 0) - (b.seq || 0));
@@ -3922,7 +3957,6 @@ export function createLiveUi(ctx) {
     if (!liveActiveProofsEl) return;
     const items = collectActiveLiveProofs({
       liveActiveByMod,
-      liveTracesByMod,
       colabByMod,
       builtWallByMod,
       latestBuild: ctx.getLatestBuild?.(),
@@ -3960,7 +3994,7 @@ export function createLiveUi(ctx) {
     sortGrp.setAttribute('aria-label', 'Sort active live proofs');
     const sortDefs = [
       ['recent', 'RECENT'],
-      ['active', 'MOST ACTIVE'],
+      ['active', 'ACTIVE'],
       ['slow', 'SLOW'],
       ...(errCnt ? [['err', `ERR (${errCnt})`]] : []),
     ];

@@ -217,29 +217,41 @@ export interface LiveActiveModule {
 
 const VALID_LEAN_MOD_RE =
   /^(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
-const TEXT_LEAN_MOD_RE =
-  /\b(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+\b/g;
+const DUP_ROOT_RE =
+  /^(PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)\.\1\./;
+const TEXT_LEAN_EXPLICIT_RE =
+  /(?:\[\d+\/\d+\]\s+)?(?:Built|Building|Ran|Compiling|Checking|Verified)\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\b/g;
 const TEXT_LEAN_PATH_RE =
-  /\b((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\/[A-Z][A-Za-z0-9_'-]*)+)\.lean\b/g;
+  /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
 const BUILT_MOD_DUR_RE =
   /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\s+\(([\d.]+)(ms|s)\)/;
 
+export function normalizeLeanModuleName(name: string): string {
+  if (typeof name !== 'string') return '';
+  let s = name.trim().replace(/\.lean$/i, '').replace(/\//g, '.');
+  while (DUP_ROOT_RE.test(s)) s = s.replace(DUP_ROOT_RE, '$1.');
+  return VALID_LEAN_MOD_RE.test(s) ? s : '';
+}
+
 export function isValidLeanModuleName(name: string): boolean {
-  return typeof name === 'string' && VALID_LEAN_MOD_RE.test(name.trim());
+  if (typeof name !== 'string') return false;
+  const s = name.trim();
+  return !DUP_ROOT_RE.test(s) && VALID_LEAN_MOD_RE.test(s);
 }
 
 export function extractLeanModulesFromText(text: string): string[] {
   if (typeof text !== 'string' || !text) return [];
   const out = new Set<string>();
-  TEXT_LEAN_MOD_RE.lastIndex = 0;
+  TEXT_LEAN_EXPLICIT_RE.lastIndex = 0;
   let m: RegExpExecArray | null;
-  while ((m = TEXT_LEAN_MOD_RE.exec(text)) !== null) {
-    if (VALID_LEAN_MOD_RE.test(m[0])) out.add(m[0]);
+  while ((m = TEXT_LEAN_EXPLICIT_RE.exec(text)) !== null) {
+    const norm = normalizeLeanModuleName(m[1]);
+    if (norm) out.add(norm);
   }
   TEXT_LEAN_PATH_RE.lastIndex = 0;
   while ((m = TEXT_LEAN_PATH_RE.exec(text)) !== null) {
-    const dotted = m[1].replace(/\//g, '.');
-    if (VALID_LEAN_MOD_RE.test(dotted)) out.add(dotted);
+    const norm = normalizeLeanModuleName(m[1]);
+    if (norm) out.add(norm);
   }
   return [...out];
 }
@@ -623,8 +635,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
       patch: Partial<Omit<LiveActiveModule, 'module' | 'ts'>> = {},
       allowStatusUpgrade = true
     ) => {
-      const clean = (mod || '').trim();
-      if (!VALID_LEAN_MOD_RE.test(clean)) return;
+      const clean = normalizeLeanModuleName(mod);
+      if (!clean) return;
       let cur = byMod.get(clean);
       if (!cur) {
         cur = {
@@ -650,8 +662,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
       if (patch.run_id && !cur.run_id) cur.run_id = patch.run_id;
       if (allowStatusUpgrade && patch.status) {
         if (cur.status === 'working') {
-          // Keep 'working' unless a newer explicit completion/failure superseded it
-          if ((patch.status === 'built' || patch.status === 'failed') && ts > cur.ts + 1000) {
+          if (
+            (patch.status === 'built' || patch.status === 'failed') &&
+            ((patch.run_id && cur.run_id && patch.run_id === cur.run_id) || ts >= cur.ts - 2000)
+          ) {
             cur.status = patch.status;
           }
         } else if (patch.status === 'working') {
@@ -662,20 +676,15 @@ export class LiveTraceRoom extends DurableObject<Env> {
       }
     };
 
-    // 1. Active session module (if fresh)
-    const sess = this.readSessionState();
-    if (sess.active && sess.active_module && isValidLeanModuleName(sess.active_module)) {
-      touch(sess.active_module, sess.updated_at || now, { status: 'working' });
-    }
-
-    // 2. Recent Colab build runs (indexed by updated_at DESC)
+    // 1. Recent Colab build runs (indexed by updated_at DESC)
     const recentRuns = this.ctx.storage.sql
       .exec<{
         run_id: string;
         status: string;
         target: string;
+        started_at: number;
         updated_at: number;
-      }>('SELECT run_id, status, target, updated_at FROM build_runs ORDER BY updated_at DESC LIMIT 12')
+      }>('SELECT run_id, status, target, started_at, updated_at FROM build_runs ORDER BY updated_at DESC LIMIT 12')
       .toArray();
     for (const r of recentRuns) {
       const isFreshRunning = r.status === 'running' && r.updated_at > freshCutoff;
@@ -687,10 +696,18 @@ export class LiveTraceRoom extends DurableObject<Env> {
             ? 'built'
             : 'active';
       for (const tok of (r.target || '').split(/[\s+,]+/)) {
-        if (VALID_LEAN_MOD_RE.test(tok)) {
-          touch(tok, r.updated_at || 0, { status: runStatus, run_id: r.run_id });
+        const norm = normalizeLeanModuleName(tok);
+        if (norm) {
+          touch(norm, r.updated_at || 0, { status: runStatus, run_id: r.run_id });
         }
       }
+    }
+
+    // 2. Active session module (if fresh and not already finished in recent build_modules)
+    const sess = this.readSessionState();
+    const sessMod = sess.active ? normalizeLeanModuleName(sess.active_module) : '';
+    if (sessMod && !byMod.has(sessMod)) {
+      touch(sessMod, sess.updated_at || now, { status: 'working' });
     }
 
     // 3. Recent compiled build_modules (PK reverse tail scan, O(200))
@@ -709,10 +726,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
       )
       .toArray();
     for (const m of modRows) {
-      if (!VALID_LEAN_MOD_RE.test(m.module)) continue;
+      const norm = normalizeLeanModuleName(m.module);
+      if (!norm) continue;
       const st: LiveActiveModule['status'] =
         m.status === 'failed' ? 'failed' : m.status === 'ok' ? 'built' : 'active';
-      touch(m.module, m.ts || 0, {
+      touch(norm, m.ts || 0, {
         elapsed_ms: m.elapsed_ms > 0 ? Math.round(m.elapsed_ms) : 0,
         elab_ms: m.elab_ms > 0 ? Math.round(m.elab_ms) : undefined,
         kernel_ms: m.kernel_ms > 0 ? Math.round(m.kernel_ms) : undefined,
@@ -730,11 +748,13 @@ export class LiveTraceRoom extends DurableObject<Env> {
       .toArray();
     for (const ev of evRows) {
       const mods = new Set<string>();
-      if (ev.module && VALID_LEAN_MOD_RE.test(ev.module)) mods.add(ev.module);
+      const evMod = normalizeLeanModuleName(ev.module);
+      if (evMod) mods.add(evMod);
       const builtMatch = ev.text ? BUILT_MOD_DUR_RE.exec(ev.text) : null;
       let builtMs = 0;
       if (builtMatch) {
-        mods.add(builtMatch[1]);
+        const bmNorm = normalizeLeanModuleName(builtMatch[1]);
+        if (bmNorm) mods.add(bmNorm);
         const v = parseFloat(builtMatch[2]);
         if (Number.isFinite(v) && v > 0) builtMs = Math.round(builtMatch[3] === 's' ? v * 1000 : v);
       }
@@ -752,9 +772,24 @@ export class LiveTraceRoom extends DurableObject<Env> {
       for (const mod of mods) {
         touch(mod, ev.ts || 0, {
           traces: 1,
-          elapsed_ms: builtMatch && builtMatch[1] === mod ? builtMs : 0,
+          elapsed_ms: builtMatch && normalizeLeanModuleName(builtMatch[1]) === mod ? builtMs : 0,
           status: evStatus,
         });
+      }
+    }
+
+    // Drop pure directory prefixes if a child module of the same prefix is present (e.g. PhysProof.Validation.RawData)
+    for (const mod of [...byMod.keys()]) {
+      const prefix = `${mod}.`;
+      let hasChild = false;
+      for (const other of byMod.keys()) {
+        if (other !== mod && other.startsWith(prefix)) {
+          hasChild = true;
+          break;
+        }
+      }
+      if (hasChild && (byMod.get(mod)?.elapsed_ms || 0) === 0 && (byMod.get(mod)?.traces || 0) <= 2) {
+        byMod.delete(mod);
       }
     }
 

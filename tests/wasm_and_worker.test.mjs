@@ -3291,7 +3291,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.11');
+  assert.equal(initJson.result.serverInfo.version, '0.18.12');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3324,7 +3324,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.11');
+    assert.equal(doc.version, '0.18.12');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4765,6 +4765,7 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
 
 test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live drawer Active Proofs tray', async () => {
   const {
+    normalizeLeanModuleName,
     isValidLeanModuleName,
     extractEventModules,
     collectActiveLiveProofs,
@@ -4789,8 +4790,10 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   assert.ok(appSrc.length <= 132_000, `public/app.js (${appSrc.length} B) exceeds 132 KB guardrail`);
   assert.ok(cssSrc.length <= 160_000, `public/app.css (${cssSrc.length} B) exceeds 160 KB guardrail`);
 
-  // 2. Module validator & extractor reject repo slugs like PhysProof.git and parse dotted/path modules
+  // 2. Module validator, normalizer & extractor reject repo slugs, doubled roots & directory prefixes
   assert.equal(isValidLeanModuleName('PhysProof.git'), false);
+  assert.equal(isValidLeanModuleName('PhysProof.PhysProof.Validation.RawData.E4DischargeCore'), false);
+  assert.equal(normalizeLeanModuleName('PhysProof/PhysProof/Validation/RawData/E4DischargeCore.lean'), 'PhysProof.Validation.RawData.E4DischargeCore');
   assert.equal(isValidLeanModuleName('foo.lean'), false);
   assert.equal(isValidLeanModuleName('PhysProof.Validation.RootGates'), true);
   assert.equal(isValidLeanModuleName('PhysProof.Physics.Quantum.FermionSineDPP'), true);
@@ -4802,7 +4805,7 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   assert.deepEqual(
     extractEventModules({
       module: 'PhysProof.git',
-      text: '[12/37] Built PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2 (24s) — see PhysProof/NumberTheory/Pi/DigitDecidability.lean:42',
+      text: '[12/37] Built PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2 (24s) — see /content/PhysProof/PhysProof/NumberTheory/Pi/DigitDecidability.lean:42 (ignoring PhysProof.Validation.RawData dir prefix)',
     }).sort(),
     [
       'PhysProof.NumberTheory.Pi.DigitDecidability',
@@ -4835,11 +4838,21 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   const errFirst = collectActiveLiveProofs({ liveActiveByMod: activeMap, latestBuild: build, sortBy: 'err', nowMs: now });
   assert.equal(errFirst[0].module, 'PhysProof.Validation.Beta', 'Err sort must put failed modules first');
 
+  // Completed build module in same run transitions target cleanly from working -> built
+  const completedBuild = {
+    run_id: 'r1',
+    recent_runs: [{ run_id: 'r1', status: 'running', target: 'PhysProof.Validation.RootGates', updated_at: now }],
+  };
+  const doneColab = new Map([['PhysProof.Validation.RootGates', { ts: now, elapsed_ms: 8700, status: 'ok' }]]);
+  const doneRes = collectActiveLiveProofs({ colabByMod: doneColab, latestBuild: completedBuild, nowMs: now });
+  assert.equal(doneRes[0].status, 'built');
+  assert.equal(doneRes[0].isWorking, false);
+
   // 4. Server DO, SSR boot, WS hello, /?log=status & lazy Live drawer tray wiring
   assert.ok(roomSrc.includes('async getActiveModules(') && roomSrc.includes('active_modules: activeModules'));
   assert.ok(workerSrc.includes('liveStub.getActiveModules') && workerSrc.includes('liveModules:'));
   assert.ok(interopSrc.includes('mainStub.getActiveModules') && interopSrc.includes('active_modules:'));
   assert.ok(htmlSrc.includes('id="live-active-proofs"'));
-  assert.ok(liveSrc.includes('function renderLiveActiveProofs()') && liveIntelCss.includes('.live-active-proofs{') && liveIntelCss.includes('.lap-chip.is-working{'));
+  assert.ok(liveSrc.includes('function renderLiveActiveProofs()') && liveSrc.includes("if (kind !== 'backfill')") && liveIntelCss.includes('.live-active-proofs{') && liveIntelCss.includes('.lap-chip.is-working{'));
   assert.ok(/ASSET_REV = '0\.(?:18\.1\d|19\.\d+|[2-9]\d\.\d+)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:4[4-9]|[5-9]\d)'/.test(workerSrc));
 });
