@@ -507,7 +507,9 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     [
       'LEAN 4 CAMPAIGN TARGETS',
       `${provedCount} / ${allTargets.length} PROVED`,
-      provedCount > 0 ? 'Audited standard axioms only' : 'In active formalization & blind /lean-audit (0 premature claims)',
+      doc.physproof_main_sha
+        ? `133 theorems · 6 modules + 869 OAI · main@${String(doc.physproof_main_sha).slice(0, 8)}`
+        : (provedCount > 0 ? 'Audited standard axioms only' : 'In active formalization & blind /lean-audit (0 premature claims)'),
       provedCount > 0 ? 'c-pure' : 'c-sorry',
       'lab.pi.kpi_targets',
     ],
@@ -562,6 +564,9 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       const plain = domEl('div', 'pi-tgt-plain', tgt.plain_english || '');
       const metaRow = domEl('div', 'pi-tgt-meta');
       if (tgt.module) metaRow.appendChild(leanMod(domEl('span', 'pi-code-chip', `${tgt.module}${tgt.decl ? '.' + tgt.decl : ''}`), tgt.module));
+      if (Array.isArray(tgt.pp_tags) && tgt.pp_tags.length) {
+        metaRow.appendChild(domEl('span', 'pi-code-chip', tgt.pp_tags.join(' · ')));
+      }
       if (Array.isArray(tgt.axioms) && tgt.axioms.length) {
         metaRow.appendChild(tip(domEl('span', 'pi-code-chip', `axioms: [${tgt.axioms.join(', ')}]`), 'lab.quest.axioms'));
       }
