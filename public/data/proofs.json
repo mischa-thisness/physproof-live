@@ -652,6 +652,66 @@
       "url": "/proof-pi_bc_decay_barrier.ndjson.gz",
       "gz_bytes": 12075356,
       "raw_bytes": 73378912
+    },
+    {
+      "key": "nist_19_45_e4",
+      "tier": "Wave 2 · C1 NIST Bell E4 (<150ms)",
+      "module": "PhysProof.Validation.RawData.NistBell2015Cert",
+      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_19_45_e4_certificate",
+      "summary": "Campaign C1 (etier=4, RetrospectiveCanonical): Init-only Bell16Outcome + fastPow2 + 4+4 normalize128 K=1 holdout Ville e-process certificate on NIST PRL Table S-I optimal run 19_45_nolightconeshift (182.66M pulses; calibrated strictly on quarantined 01_11; 905 decls, propext only, 32 MiB Wasm32).",
+      "url": "/proof-nist_19_45_e4.ndjson.gz",
+      "gz_bytes": 442504,
+      "raw_bytes": 2784113
+    },
+    {
+      "key": "nist_17_04_e4",
+      "tier": "Wave 2 · C1 NIST Blind E4 (<150ms)",
+      "module": "PhysProof.Validation.RawData.NistBell2015Cert",
+      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_17_04_completeblind_e4_certificate",
+      "summary": "Campaign C1 (etier=4, RetrospectiveCanonical): Init-only Bell16Outcome K=1 holdout Ville e-process certificate on the 2.60 GB Bierhorst 2018 complete-blind dataset 17_04_completeblind (356.46M pulses; settings==3->0; 905 decls, propext only, 32 MiB Wasm32).",
+      "url": "/proof-nist_17_04_e4.ndjson.gz",
+      "gz_bytes": 440925,
+      "raw_bytes": 2773633
+    },
+    {
+      "key": "nist_neg_lhv_100m",
+      "tier": "Wave 2 · C1 LHV Negative Control (<25ms)",
+      "module": "PhysProof.Validation.RawData.NistBell2015Cert",
+      "decl": "PhysProof.Validation.RawData.NistBell2015Cert.nist_negControl_lhv_biased_100M_certificate",
+      "summary": "Campaign C1 Dual-Polar Negative Control: proves exact wealth <= 1 on the worst-case 100M-trial biased LHV no-click corner and strict exact wealth < 1 on the click vertex under the 01_11 PEF weights (324 decls, propext only, 10.75 MiB Wasm32).",
+      "url": "/proof-nist_neg_lhv_100m.ndjson.gz",
+      "gz_bytes": 101236,
+      "raw_bytes": 628604
+    },
+    {
+      "key": "c5_qpu_dual_sdp_e35",
+      "tier": "Wave 2 · C5 QPU Dual-SDP E3.5 (<60ms)",
+      "module": "PhysProof.Validation.RawData.QpuShotCert",
+      "decl": "PhysProof.Validation.RawData.QpuShotCert.c5_qpu_dual_sdp_e35_certificate",
+      "summary": "Campaign C5 (etier=5, class_c_empirical_unverified_by_kernel): O(1) rational Watrous dual-SDP certificate with exact 3-basis Hoeffding finite-shot slack (M=6,144, eps=123/5000; rejecting eps=28/10000 & eps=0), trapped-ion distance decay, and effectiveSingleQubitPauli scope guard over 6 CC-BY-4.0 QPU archives (812 decls, propext only, 14.44 MiB Wasm32).",
+      "url": "/proof-c5_qpu_dual_sdp_e35.ndjson.gz",
+      "gz_bytes": 283064,
+      "raw_bytes": 1773595
+    },
+    {
+      "key": "c3a_cms_bg_free_e4",
+      "tier": "Wave 2 · C3a CERN CMS E4 (<25ms · 0 Axioms)",
+      "module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
+      "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_e4_certificate",
+      "summary": "Campaign C3a (etier=4, CC0-1.0 CERN Open Data): 0-axiom Init-only raw dimuon count & Gross-Vitells Euler-characteristic LEE certificate over 57 CMS Run 2 DoubleMuon NanoAODv9 files (88.25 GB, 94.15M events; u1_b_minus_l quarkCouplingSq=3>0 vs u1_lmu_ltau=0 HOLD; 283 decls, 0 axioms, 13.44 MiB Wasm32).",
+      "url": "/proof-c3a_cms_bg_free_e4.ndjson.gz",
+      "gz_bytes": 68201,
+      "raw_bytes": 429468
+    },
+    {
+      "key": "c3a_cms_drell_yan_e35",
+      "tier": "Wave 2 · C3a CMS CL_s E3.5 (<25ms · 0 Axioms)",
+      "module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
+      "decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_drell_yan_e35_certificate",
+      "summary": "Campaign C3a Drell-Yan CL_s Companion (etier=5, off-kernel background fit): 0-axiom Init-only Lagrange-remainder rational Poisson/Chernoff CL_s exclusion certificate linking sliceSum counts (1450/89/18 at 500/1000/1500 GeV) directly to p_sb (297 decls, 0 axioms, 13.50 MiB Wasm32).",
+      "url": "/proof-c3a_cms_drell_yan_e35.ndjson.gz",
+      "gz_bytes": 75233,
+      "raw_bytes": 472406
     }
   ]
 }

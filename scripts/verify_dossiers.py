@@ -252,8 +252,59 @@ def _check_semantic_match(bib_meta: dict[str, Any], resolved: dict[str, Any]) ->
     return len(notes) == 0, "; ".join(notes)
 
 
+def _fetch_datacite_doi(doi: str) -> dict[str, Any]:
+    """Fallback to DataCite REST API /dois/<doi> for Zenodo/CERN/NIST/HEPData/4TU DOIs."""
+    quoted = urllib.parse.quote(doi, safe="/")
+    url = f"https://api.datacite.org/dois/{quoted}"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="replace"))
+            attrs = ((data.get("data") or {}).get("attributes") or {})
+            titles = attrs.get("titles") or []
+            title = str((titles[0] or {}).get("title") or "").strip() if titles else ""
+            creators_raw = attrs.get("creators") or []
+            authors: list[str] = []
+            for a in creators_raw[:8]:
+                fam = str(a.get("familyName") or "").strip()
+                giv = str(a.get("givenName") or "").strip()
+                name = f"{fam}, {giv}".strip(", ") if fam else str(a.get("name") or "").strip()
+                if name:
+                    authors.append(name)
+            raw_yr = attrs.get("publicationYear")
+            year = int(raw_yr) if isinstance(raw_yr, int) or (isinstance(raw_yr, str) and raw_yr.isdigit()) else None
+            container = str(attrs.get("publisher") or "").strip()
+            retracted = title.lower().startswith("retracted:") or title.lower().startswith("retraction:")
+            return {
+                "ok": True,
+                "status": "verified",
+                "provider": "datacite",
+                "retracted": retracted,
+                "resolved": {
+                    "title": title,
+                    "authors": authors,
+                    "year": year,
+                    "container": container,
+                },
+            }
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return {"ok": False, "status": "not_found", "provider": "crossref+datacite", "retracted": False, "notes": "HTTP 404 from Crossref & DataCite"}
+            if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            return {"ok": False, "status": "network_error", "provider": "datacite", "retracted": False, "notes": f"DataCite HTTP {e.code}"}
+        except Exception as exc:
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            return {"ok": False, "status": "network_error", "provider": "datacite", "retracted": False, "notes": str(exc)[:120]}
+    return {"ok": False, "status": "network_error", "provider": "datacite", "retracted": False, "notes": "exhausted retries"}
+
+
 def _fetch_crossref_doi(doi: str) -> dict[str, Any]:
-    """Query Crossref /works/<doi> directly using stdlib urllib (zero doi.org HTML redirects)."""
+    """Query Crossref /works/<doi> directly using stdlib urllib (zero doi.org HTML redirects), falling back to DataCite on 404."""
     quoted = urllib.parse.quote(doi, safe="/")
     url = f"https://api.crossref.org/works/{quoted}"
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
@@ -304,7 +355,7 @@ def _fetch_crossref_doi(doi: str) -> dict[str, Any]:
             }
         except urllib.error.HTTPError as e:
             if e.code == 404:
-                return {"ok": False, "status": "not_found", "provider": "crossref", "retracted": False, "notes": "HTTP 404 from Crossref"}
+                return _fetch_datacite_doi(doi)
             if e.code in (429, 500, 502, 503, 504) and attempt < 2:
                 time.sleep(2.0 * (attempt + 1))
                 continue

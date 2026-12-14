@@ -40,9 +40,9 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
   assert.ok(omn.refutations.length >= 97, `Expected >=97 post-W1 refutations, got ${omn.refutations.length}`);
   assert.ok(omn.bands.length >= 60, `Expected >=60 bands, got ${omn.bands.length}`);
   assert.ok(omn.raw_discharges.length >= 1, 'Expected >=1 raw E4 discharge');
-  assert.equal(v2.physproof_sha, '0430c1e0a2cbfb2a06280ba13149b58dab16fb38');
-  assert.equal(omn.physproof_sha, '0430c1e0a2cbfb2a06280ba13149b58dab16fb38');
-  assert.equal(camp.physproof_sha, '0430c1e0a2cbfb2a06280ba13149b58dab16fb38');
+  assert.equal(v2.physproof_sha, '7d41ce95a327e6bc5836f0b57ee62644236b5e87');
+  assert.equal(omn.physproof_sha, '7d41ce95a327e6bc5836f0b57ee62644236b5e87');
+  assert.equal(camp.physproof_sha, '7d41ce95a327e6bc5836f0b57ee62644236b5e87');
 
   for (const p of omn.predictions) {
     assert.ok(
@@ -77,17 +77,40 @@ test('Wave 1 Shard Budgets & Epistemic Anti-Theater Integrity (lab-v2, lab-omnib
   assert.ok(camp.lane_b_budget.program_cap_cu <= 40.0);
   assert.ok(camp.lane_b_budget.reserve_floor_cu >= 3500.0);
 
+  const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
+  const proofKeySet = new Set((proofsDoc.proofs || []).map((p) => p.key));
+
   for (const c of camp.campaigns) {
     assert.equal(c.causal_status, 'RetrospectiveCanonical', `${c.id} must be RetrospectiveCanonical`);
     assert.ok(typeof c.kernel_scope === 'string' && c.kernel_scope.length > 10, `${c.id} missing kernel_scope`);
     assert.ok(typeof c.off_kernel_scope === 'string' && c.off_kernel_scope.length > 3, `${c.id} missing off_kernel_scope`);
     assert.ok(typeof c.spdx_tier === 'string' && c.spdx_tier.length > 3, `${c.id} missing spdx_tier`);
-    assert.ok(String(c.status || '').startsWith('planned_'), `${c.id} unrun campaign must declare planned_ status`);
     const targetTier = c.target_etier ?? c.etier;
     if (c.id === 'C1' || c.id === 'C3a') {
       assert.equal(targetTier, 4, `${c.id} target_etier must be 4`);
+      assert.equal(c.status, 'VERIFIED', `${c.id} Wave 2 campaign must be VERIFIED`);
+      assert.equal(c.achieved_etier, 4, `${c.id} achieved_etier must be 4`);
+      assert.ok(typeof c.run_receipt === 'string' && c.run_receipt.includes('GW2-PASS'), `${c.id} must carry GW2-PASS run_receipt`);
+      assert.equal(c.attestation_receipt, null, `${c.id} must keep attestation_receipt null until Ed25519 sign`);
+      assert.ok(Array.isArray(c.proof_keys) && c.proof_keys.length >= 2, `${c.id} must wire >=2 Wasm proof_keys`);
+      for (const pk of c.proof_keys) assert.ok(proofKeySet.has(pk), `${c.id} proof_key ${pk} missing from proofs.json`);
+    } else if (c.id === 'C5') {
+      assert.equal(targetTier, 5, 'C5 target_etier must stay strictly 5');
+      assert.equal(c.status, 'VERIFIED', 'C5 Wave 2 campaign must be VERIFIED');
+      assert.equal(c.achieved_etier, 5, 'C5 achieved_etier must stay strictly 5');
+      assert.ok(typeof c.run_receipt === 'string' && c.run_receipt.includes('GW2-PASS'), 'C5 must carry GW2-PASS run_receipt');
+      assert.equal(c.attestation_receipt, null, 'C5 must keep attestation_receipt null until Ed25519 sign');
+      assert.ok(Array.isArray(c.proof_keys) && c.proof_keys.includes('c5_qpu_dual_sdp_e35'));
+      assert.ok(proofKeySet.has('c5_qpu_dual_sdp_e35'));
+    } else if (c.id === 'C3b') {
+      assert.equal(targetTier, 5, 'C3b target_etier must stay strictly 5');
+      assert.equal(c.status, 'gated_g1_human', 'C3b must stay gated_g1_human (0 Turnstile bypass)');
+      assert.equal(c.achieved_etier, null, 'C3b must not claim achieved_etier while gated');
+      assert.equal(c.run_receipt, null, 'C3b must have null run_receipt');
     } else {
       assert.equal(targetTier, 5, `${c.id} off-kernel GPU campaign target_etier must stay strictly 5`);
+      assert.ok(String(c.status || '').startsWith('planned_'), `${c.id} unrun campaign must declare planned_ status`);
+      assert.equal(c.achieved_etier, null, `${c.id} unrun campaign must not claim achieved_etier`);
     }
   }
   assert.equal(camp.bridges.length, 4);

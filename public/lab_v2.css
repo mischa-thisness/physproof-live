@@ -81,6 +81,7 @@
 .lv2-camp-card{border:1px solid var(--rule-hi);border-left:3px solid var(--sorry);background:linear-gradient(90deg,rgba(251,191,36,.05),#02050a 42%);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .lv2-camp-card.is-e4{border-left-color:var(--pure);background:linear-gradient(90deg,rgba(52,211,153,.06),#02050a 42%)}
 .lv2-camp-card.is-planned{border-style:dashed;border-left-style:solid;border-left-color:rgba(251,191,36,.72);background:#02050a}
+.lv2-camp-card.is-gated{border-style:dashed;border-left-style:solid;border-left-color:#f87171;background:linear-gradient(90deg,rgba(239,68,68,.06),#02050a 42%)}
 .lv2-camp-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .lv2-camp-id{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--neon)}
 .lv2-camp-title{margin:0;font-size:13px;font-weight:700;color:var(--ink-0);line-height:1.35}

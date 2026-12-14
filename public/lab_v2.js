@@ -90,11 +90,25 @@ export function etierV2Meta(etier) {
  * Achieved only when status is DONE/VERIFIED AND an attestation/run receipt is present.
  */
 export function campaignTierMeta(c = {}) {
-  const em = etierV2Meta(c.etier);
+  const tierVal = c.achieved_etier ?? c.target_etier ?? c.etier;
+  const em = etierV2Meta(tierVal);
   const st = String(c.status || '').toUpperCase();
-  const achieved = Boolean(c.attestation_receipt || c.run_receipt) && /DONE|VERIFIED/.test(st);
-  if (achieved) return { ...em, achieved: true, scopePrefix: '' };
-  const n = Number(c.etier);
+  const hasReceipt = Boolean(c.attestation_receipt || c.run_receipt);
+  const achieved = hasReceipt && (/DONE|VERIFIED|COMPLETE/.test(st) || (c.achieved_etier !== null && c.achieved_etier !== undefined));
+  if (achieved) return { ...em, achieved: true, gated: false, scopePrefix: '' };
+  const n = Number(c.target_etier ?? c.etier);
+  if (/G1|HUMAN|GATED/.test(st)) {
+    return {
+      label: `G1-HUMAN GATED · TARGET etier=${Number.isFinite(n) ? n : 5} (0 Turnstile bypass)`,
+      short: 'G1-HUMAN GATED',
+      cls: 'lv2-pill lv2-st-crit',
+      cardCls: `${em.cardCls} is-gated`.trim(),
+      tipKey: em.tipKey,
+      achieved: false,
+      gated: true,
+      scopePrefix: 'TARGET ',
+    };
+  }
   const wave = String(c.wave || 'W?');
   return {
     label: `TARGET etier=${Number.isFinite(n) ? n : 0} · PLANNED ${wave} (no run receipt yet)`,
@@ -103,6 +117,7 @@ export function campaignTierMeta(c = {}) {
     cardCls: `${em.cardCls} is-planned`.trim(),
     tipKey: em.tipKey,
     achieved: false,
+    gated: false,
     scopePrefix: 'TARGET ',
   };
 }
@@ -868,18 +883,31 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     const filterBar = domEl('div', 'lv2-filter-row');
     const filterDefs = [
       ['ALL', 'ALL CAMPAIGNS (6)'],
-      ['E4', 'TARGET etier=4'],
-      ['E5', 'TARGET etier=5'],
+      ['VERIFIED', 'VERIFIED (RECEIPTED)'],
+      ['E4', 'etier=4 (E4)'],
+      ['E5', 'etier=5 (E3.5)'],
       ['W2', 'WAVE 2 (CPU / L4)'],
       ['W3', 'WAVE 3 (FP64 A100 / H100)'],
     ];
     const fBtns = new Map();
     const cardsGrid = domEl('div', 'lv2-camp-grid');
 
+    function fmtReceipt(val) {
+      if (!val) return '';
+      if (typeof val === 'string') return val.length > 36 ? `${val.slice(0, 32)}…` : val;
+      if (typeof val === 'object') {
+        const tag = val.receipt_id || val.sha256 || val.signature || val.id || '';
+        const cu = val.cu_spent !== undefined ? ` (${Number(val.cu_spent).toFixed(2)} CU)` : '';
+        return tag ? `${String(tag).slice(0, 28)}…${cu}` : `verified${cu}`;
+      }
+      return String(val);
+    }
+
     function renderCampaignCards() {
       const list = Array.isArray(doc.campaigns) ? doc.campaigns : [];
       const shown = list.filter((c) => {
-        const tierNum = Number(c.target_etier ?? c.etier);
+        const tierNum = Number(c.achieved_etier ?? c.target_etier ?? c.etier);
+        if (campFilter === 'VERIFIED') return campaignTierMeta(c).achieved;
         if (campFilter === 'E4') return tierNum === 4;
         if (campFilter === 'E5') return tierNum === 5;
         if (campFilter === 'W2') return String(c.wave || '').includes('W2');
@@ -891,6 +919,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         const tm = campaignTierMeta(c);
         const sp = spdxTierMeta(c.spdx_tier);
         const card = domEl('article', `lv2-camp-card ${tm.cardCls}`.trim());
+        card.dataset.campaignId = String(c.id || '');
 
         const top = domEl('div', 'lv2-camp-top');
         top.append(
@@ -899,29 +928,53 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         );
         const title = domEl('h3', 'lv2-camp-title', c.title || c.id);
 
+        const spentNum = c.cu_spent !== undefined && c.cu_spent !== null ? Number(c.cu_spent) : null;
+        const budgetNum = Number(c.cu_budget ?? 0);
+        const fmtCu = (v) => (v > 0 && v < 0.1 ? v.toFixed(3) : v.toFixed(2));
+        const cuText = spentNum !== null && (tm.achieved || spentNum > 0)
+          ? `CU: ${fmtCu(spentNum)} / ${budgetNum.toFixed(2)}`
+          : `BUDGET: ${budgetNum.toFixed(2)} CU`;
+        const stPillCls = tm.achieved ? 'lv2-pill lv2-st-e4' : tm.gated ? 'lv2-pill lv2-st-crit' : 'lv2-pill lv2-st-target';
+        const stLabel = tm.achieved
+          ? `STATUS: ${String(c.status || 'VERIFIED').toUpperCase()}`
+          : tm.gated
+            ? 'STATUS: G1-HUMAN GATED'
+            : `STATUS: ${String(c.status || `PLANNED_${c.wave || 'W2'}`).toUpperCase()}`;
+
         const badgeRow = domEl('div', 'lv2-tags-row');
         badgeRow.append(
           domEl('span', 'lv2-pill lv2-st-neon', `SKU: ${c.sku || 'cpu-highram'}`),
-          domEl('span', 'lv2-pill lv2-st-live', `BUDGET: ${Number(c.cu_budget ?? 0).toFixed(2)} CU`),
+          domEl('span', 'lv2-pill lv2-st-live', cuText),
           tip(domEl('span', sp.cls, sp.label), 'lab.v2.spdx_firewall'),
-          domEl('span', tm.achieved ? 'lv2-pill lv2-st-e4' : 'lv2-pill lv2-st-target', tm.achieved ? `STATUS: ${String(c.status).toUpperCase()}` : `STATUS: ${String(c.status || `PLANNED_${c.wave || 'W2'}`).toUpperCase()}`)
+          domEl('span', stPillCls, stLabel)
         );
 
         const tupleBar = buildFourTupleBar(c, tm);
 
         const metaGrid = domEl('div', 'lv2-meta-grid');
         const merkleText = c.merkle_root
-          ? `${String(c.merkle_root).slice(0, 24)}…`
+          ? `${String(c.merkle_root).slice(0, 28)}…`
           : 'Client File.slice() SHA-256 Merkle pinned on Wave 2/3 run (0 B raw data bundled)';
+        const activeReceipt = c.attestation_receipt || c.run_receipt;
         const receiptText = c.attestation_receipt
-          ? `Ed25519 verified · ${String(c.attestation_receipt).slice(0, 24)}…`
-          : `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}… · ${c.wave || 'W2'} CU receipt pending run`;
+          ? `Ed25519 attested · ${fmtReceipt(c.attestation_receipt)}`
+          : c.run_receipt
+            ? `Colab run receipt · ${fmtReceipt(c.run_receipt)} (Ed25519 attestation separate)`
+            : tm.gated
+              ? 'Awaiting 1-time human interactive HEPData download + SHA-256/ATTRIBUTION.json pin'
+              : `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}… · ${c.wave || 'W2'} CU receipt pending run`;
         const kvRows = [
           ['G0-SPDX ATTRIBUTION / FIREWALL', c.spdx_label || '—', '', 'lab.v2.spdx_firewall'],
           ['MERKLE / ARCHIVE PROVENANCE', merkleText, c.merkle_root ? 'is-pure' : '', 'lab.v2.merkle_pin'],
-          ['ED25519 ENGINE-ATTEST CU RECEIPT', receiptText, c.attestation_receipt ? 'is-pure' : 'is-sorry', 'lab.v2.cu_receipt'],
+          ['RUN / ENGINE-ATTEST CU RECEIPT', receiptText, activeReceipt ? 'is-pure' : tm.gated ? 'is-crit' : 'is-sorry', 'lab.v2.cu_receipt'],
           ['TARGETS', Array.isArray(c.targets) ? c.targets.join(' · ') : '—', 'is-neon', 'lab.v2.lens_campaigns'],
         ];
+        if (c.headline_metrics) {
+          const hmText = typeof c.headline_metrics === 'string'
+            ? c.headline_metrics
+            : Object.entries(c.headline_metrics).map(([mk, mv]) => `${mk}=${mv}`).join(' · ');
+          if (hmText) kvRows.push(['VERIFIED HEADLINE METRICS', hmText, 'is-pure', 'lab.v2.lens_campaigns']);
+        }
         for (const [k, v, vCls, tk] of kvRows) {
           const kv = tip(domEl('div', 'lv2-kv'), tk);
           kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${vCls}`.trim(), v));
@@ -929,22 +982,42 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         }
 
         const actions = domEl('div', 'lv2-actions');
-        if (c.proof_key || (Array.isArray(c.raw_discharges_linked) && c.raw_discharges_linked.length > 0)) {
-          const pk = c.proof_key || 'hensen2015_e4';
-          const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY BASELINE IN BROWSER (nanoda_lib)');
+        const pKeys = [];
+        if (Array.isArray(c.proof_keys)) {
+          for (const k of c.proof_keys) if (k && !pKeys.includes(k)) pKeys.push(String(k));
+        }
+        if (Array.isArray(c.wasm_proofs)) {
+          for (const wp of c.wasm_proofs) {
+            const wk = typeof wp === 'string' ? wp : wp?.key;
+            if (wk && !pKeys.includes(wk)) pKeys.push(String(wk));
+          }
+        }
+        if (c.proof_key && !pKeys.includes(c.proof_key)) pKeys.unshift(String(c.proof_key));
+        if (pKeys.length === 0 && Array.isArray(c.raw_discharges_linked) && c.raw_discharges_linked.length > 0) {
+          pKeys.push('hensen2015_e4');
+        }
+        for (const pk of pKeys) {
+          const bVer = domEl(
+            'button',
+            'btn btn-xs btn-verify',
+            pKeys.length > 1 ? `VERIFY ${pk} (nanoda_lib)` : 'VERIFY IN BROWSER (nanoda_lib)'
+          );
           bVer.type = 'button';
+          bVer.dataset.proofKey = pk;
           bVer.addEventListener('click', () => onVerifyProof?.(pk));
           actions.appendChild(bVer);
         }
-        if (c.lean_module) {
-          const bMod = leanMod(domEl('button', 'btn btn-xs', `LEAN: ${c.lean_module.split('.').pop()}`), c.lean_module);
+
+        const mods = [];
+        if (Array.isArray(c.lean_modules)) {
+          for (const m of c.lean_modules) if (m && !mods.includes(m)) mods.push(String(m));
+        }
+        if (c.lean_module && !mods.includes(c.lean_module)) mods.unshift(String(c.lean_module));
+        if (mods.length === 0 && c.id === 'C1') mods.push('PhysProof.Validation.RawData.MicroKernel');
+        for (const m of mods) {
+          const bMod = leanMod(domEl('button', 'btn btn-xs', `LEAN: ${m.split('.').pop()}`), m);
           bMod.type = 'button';
-          bMod.addEventListener('click', () => onOpenSource?.(c.lean_module));
-          actions.appendChild(bMod);
-        } else if (c.id === 'C1') {
-          const bMod = leanMod(domEl('button', 'btn btn-xs', 'OPEN MICROKERNEL.LEAN'), 'PhysProof.Validation.RawData.MicroKernel');
-          bMod.type = 'button';
-          bMod.addEventListener('click', () => onOpenSource?.('PhysProof.Validation.RawData.MicroKernel'));
+          bMod.addEventListener('click', () => onOpenSource?.(m));
           actions.appendChild(bMod);
         }
 

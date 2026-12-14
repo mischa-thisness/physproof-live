@@ -124,7 +124,7 @@ function fmtShortTs(ts) {
 }
 
 export async function mountQuestLabPanel(rootEl, hooks = {}) {
-  const { onVerifyProof, onOpenSource } = hooks;
+  const { onVerifyProof, onOpenSource, getProofMap } = hooks;
   ensureQuestCss();
   rootEl.textContent = '';
 
@@ -152,8 +152,18 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   let wsRetryTimer = null;
   let destroyed = false;
 
+  function resolveCardClosure(item) {
+    if (item.proof_url && item.decl) return { url: item.proof_url, decl: item.decl, gz_bytes: item.gz_bytes };
+    const pMap = typeof getProofMap === 'function' ? getProofMap() : null;
+    const hit = item.proof_key && pMap ? pMap.get(item.proof_key) : null;
+    if (hit && hit.url && hit.decl) return { url: hit.url, decl: hit.decl, gz_bytes: item.gz_bytes || hit.gz_bytes };
+    if (item.proof_key && item.decl) return { url: `/proof-${item.proof_key}.ndjson.gz`, decl: item.decl, gz_bytes: item.gz_bytes };
+    return null;
+  }
+
   function verifyClosureInCard(item, btnEl, statusEl, outEl) {
-    if (!item.proof_url || !item.decl) {
+    const resolved = resolveCardClosure(item);
+    if (!resolved) {
       if (item.proof_key && typeof onVerifyProof === 'function') {
         onVerifyProof(item.proof_key);
       }
@@ -202,8 +212,8 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     kWorker.addEventListener('message', onMsg);
     kWorker.postMessage({
       id: reqId,
-      url: item.proof_url,
-      targetDecl: item.decl,
+      url: resolved.url,
+      targetDecl: resolved.decl,
     });
   }
 
@@ -509,9 +519,11 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     const tupleBar = buildFourTupleBar(item);
 
     const actions = domEl('div', 'lq-sol-actions');
+    const resolvedClosure = resolveCardClosure(item);
     const btnVerify = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN BROWSER (nanoda_lib Wasm)'), 'lab.quest.verify_wasm');
     btnVerify.type = 'button';
-    const vStatus = tip(domEl('span', 'lq-pill lq-st-queued', item.proof_url ? 'READY · CLICK TO TYPECHECK' : 'DRAWER ONLY'), 'lab.quest.verify_wasm');
+    if (item.proof_key) btnVerify.dataset.proofKey = String(item.proof_key);
+    const vStatus = tip(domEl('span', 'lq-pill lq-st-queued', resolvedClosure ? 'READY · CLICK TO TYPECHECK' : 'DRAWER ONLY'), 'lab.quest.verify_wasm');
     const vOut = domEl('div', 'lq-verify-out', '');
     btnVerify.addEventListener('click', () => verifyClosureInCard(item, btnVerify, vStatus, vOut));
 
@@ -522,11 +534,20 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     });
 
     actions.append(btnVerify, btnSrc);
+    const extraKeys = Array.isArray(item.proof_keys) ? item.proof_keys : [];
     if (item.proof_key) {
       const btnDrawer = tip(domEl('button', 'btn btn-xs', 'VERIFY DRAWER'), 'lab.quest.verify_wasm');
       btnDrawer.type = 'button';
       btnDrawer.addEventListener('click', () => onVerifyProof?.(item.proof_key));
       actions.appendChild(btnDrawer);
+    }
+    for (const ek of extraKeys) {
+      if (!ek || ek === item.proof_key) continue;
+      const bExtra = tip(domEl('button', 'btn btn-xs', `VERIFY ${ek}`), 'lab.quest.verify_wasm');
+      bExtra.type = 'button';
+      bExtra.dataset.proofKey = String(ek);
+      bExtra.addEventListener('click', () => onVerifyProof?.(ek));
+      actions.appendChild(bExtra);
     }
     actions.appendChild(vStatus);
 

@@ -22,7 +22,7 @@ export function createCommandPalette(actions) {
     ['VIEWS', '8 · Toggle Parallel Live Feeds Drawer', '8 / L', () => actions.toggleLive()],
     ['VIEWS', '9 · Edge, Browser & Colab Telemetry', '9 / T', () => actions.switchView('telemetry')],
     ['VIEWS', 'N · Autonomous Engine Observatory', 'N', () => actions.switchView('engine')],
-    ['GLOBAL', 'Verify 56 Proofs in Browser (nanoda_lib)', 'V', () => actions.toggleVerify()],
+    ['GLOBAL', 'Verify 71 Proofs in Browser (nanoda_lib)', 'V', () => actions.toggleVerify()],
     ['GLOBAL', '8-Layer Stack & Trust Surface Map', '0', () => actions.toggleStack()],
     ['GLOBAL', 'Read-Only Remote MCP & Agent Hub', 'A', () => actions.toggleAgents()],
     ['GLOBAL', 'Build Provenance, Toolchain & Copy Build', '', () => actions.toggleProv()],
