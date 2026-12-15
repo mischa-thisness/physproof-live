@@ -480,7 +480,11 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
 
   // === Top Epistemic Notice Bar ===
   const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
-  const leanMod = (el, mod) => { if (el && mod) el.dataset.leanMod = mod; return el; };
+  const leanMod = (el, mod, decl = '') => {
+    if (el && mod) el.dataset.leanMod = mod;
+    if (el && decl) el.dataset.leanDecl = decl;
+    return el;
+  };
   const notice = tip(domEl('div', 'zt-notice-bar'), 'lab.zeta.charter');
   const noticeLeft = domEl('div', '');
   const noticeTag = domEl('span', 'zt-notice-tag', `CHARTER ${doc.charter_id || 'CNL-20261214-1A9F'} · WAVE ${doc.wave ?? 0}`);
@@ -488,7 +492,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   noticeLeft.append(noticeTag, noticeTxt);
   const noticeRight = domEl('div', 'zt-ctrl-row');
   if (onOpenLive) {
-    const btnLive = domEl('button', 'btn btn-xs', 'OPEN #LIVE FEED');
+    const btnLive = tip(domEl('button', 'btn btn-xs', 'OPEN #LIVE FEED'), 'lab.zeta.notebook');
     btnLive.type = 'button';
     btnLive.addEventListener('click', () => onOpenLive());
     noticeRight.appendChild(btnLive);
@@ -901,7 +905,10 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
         hdr.append(domEl('span', 'zt-tgt-title', tgt.title || ''), tip(domEl('span', tm.pillCls, tm.label), tm.key === 'proved' ? 'lab.pi.status_proved' : tm.key === 'blocker' ? 'lab.zeta.kpi_blockers' : tm.key === 'audit' ? 'lab.pi.status_audit' : tm.key === 'obstruction' ? 'lab.pi.status_frontier' : 'lab.pi.status_progress'));
         const plain = domEl('div', 'zt-tgt-plain', tgt.plain_english || '');
         const metaRow = domEl('div', 'zt-tgt-meta');
-        if (tgt.module) metaRow.appendChild(leanMod(domEl('span', 'zt-code-chip', `${tgt.module}${tgt.decl ? '.' + tgt.decl : ''}`), tgt.module));
+        if (tgt.module) {
+          const fullDecl = tgt.decl ? `${tgt.module}.${tgt.decl}` : '';
+          metaRow.appendChild(leanMod(domEl('span', 'zt-code-chip', `${tgt.module}${tgt.decl ? '.' + tgt.decl : ''}`), tgt.module, fullDecl));
+        }
         if (Array.isArray(tgt.axioms) && tgt.axioms.length) {
           metaRow.appendChild(tip(domEl('span', 'zt-code-chip', `axioms: [${tgt.axioms.join(', ')}]`), 'lab.quest.axioms'));
         }
@@ -941,7 +948,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   const feedTitle = domEl('span', 'zt-sec-title', '');
   const feedCtrls = domEl('div', 'zt-feed-ctrls');
 
-  const unseenBadge = domEl('button', 'zt-unseen-badge', '');
+  const unseenBadge = tip(domEl('button', 'zt-unseen-badge', ''), 'lab.zeta.notebook');
   unseenBadge.type = 'button';
   unseenBadge.id = 'zt-unseen-badge';
   unseenBadge.hidden = true;
@@ -969,7 +976,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   btnRefresh.type = 'button';
   btnRefresh.addEventListener('click', () => pollLiveData(true));
 
-  const pollMeta = domEl('span', 'pill pill-muted', 'FOREVER APPEND-ONLY');
+  const pollMeta = tip(domEl('span', 'pill pill-muted', 'FOREVER APPEND-ONLY'), 'lab.zeta.notebook');
   feedCtrls.append(unseenBadge, btnAuto, btnRefresh, pollMeta);
   feedBar.append(feedTitle, feedCtrls);
 
@@ -1018,9 +1025,10 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       const sm = zetaStatusMeta(dp.status);
       const card = domEl('article', `zt-disp-card ${sm.cardCls}`);
       const hdr = domEl('div', 'zt-disp-hdr');
+      const smTip = sm.key === 'proved' ? 'lab.pi.status_proved' : sm.key === 'blocker' ? 'lab.zeta.kpi_blockers' : sm.key === 'audit' ? 'lab.pi.status_audit' : sm.key === 'obstruction' ? 'lab.pi.status_frontier' : 'lab.pi.status_progress';
       hdr.append(
         domEl('span', 'zt-disp-seq', `#${dp.seq}`),
-        domEl('span', sm.pillCls, sm.label),
+        tip(domEl('span', sm.pillCls, sm.label), smTip),
         domEl('span', 'pill', dp.tag || dp.stage || `Wave ${dp.wave ?? 0}`),
         domEl('span', 'pill pill-muted', `@${dp.author || 'swarm'}`),
         domEl('span', 'zt-disp-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
@@ -1045,7 +1053,10 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       const c5 = domEl('div', 'zt-disp-cell is-ev');
       c5.append(domEl('span', 'zt-disp-k', '5 · HARD KERNEL & COLAB EVIDENCE'), domEl('div', 'zt-disp-v', ev.summary || '—'));
       const evMeta = domEl('div', 'zt-tgt-meta');
-      if (ev.module) evMeta.appendChild(leanMod(domEl('span', 'zt-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`), ev.module));
+      if (ev.module) {
+        const fullDecl = ev.decl ? `${ev.module}.${ev.decl}` : '';
+        evMeta.appendChild(leanMod(domEl('span', 'zt-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`), ev.module, fullDecl));
+      }
       if (Array.isArray(ev.axioms) && ev.axioms.length) evMeta.appendChild(tip(domEl('span', 'zt-code-chip', `axioms: [${ev.axioms.join(', ')}]`), 'lab.quest.axioms'));
       if (ev.colab_metrics) evMeta.appendChild(tip(domEl('span', 'zt-code-chip', ev.colab_metrics), 'lab.zeta.notebook'));
       if (ev.kernel_status) evMeta.appendChild(tip(domEl('span', 'zt-code-chip', ev.kernel_status), 'lab.pi.status_proved'));
@@ -1112,9 +1123,12 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       for (const e of rows) {
         const row = domEl('div', 'zt-live-row');
         const tsStr = e.ts ? new Date(e.ts).toISOString().slice(11, 19) + ' UTC' : '';
+        const modChip = domEl('span', 'zt-code-chip', `${e._room}:${e.module || e.kind || 'live'}`);
+        if (e.module && String(e.module).includes('.')) leanMod(modChip, String(e.module));
+        else tip(modChip, 'lab.zeta.notebook');
         row.append(
           domEl('span', 'zt-live-ts', tsStr),
-          domEl('span', 'zt-code-chip', `${e._room}:${e.module || e.kind || 'live'}`),
+          modChip,
           domEl('span', 'zt-live-txt', String(e.text || ''))
         );
         liveList.appendChild(row);

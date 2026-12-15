@@ -45,7 +45,11 @@ function svgEl(tag, attrs = {}) {
 }
 
 const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
-const leanMod = (el, mod) => { if (el && mod) el.dataset.leanMod = mod; return el; };
+const leanMod = (el, mod, decl = '') => {
+  if (el && mod) el.dataset.leanMod = mod;
+  if (el && decl) el.dataset.leanDecl = decl;
+  return el;
+};
 
 export function etierV2Meta(etier) {
   const n = Number(etier);
@@ -853,7 +857,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
     host.textContent = '';
     const panel = domEl('section', 'lv2-panel');
-    const hdr = domEl('div', 'lv2-panel-hdr');
+    const hdr = tip(domEl('div', 'lv2-panel-hdr'), 'lab.v2.lens_campaigns');
     hdr.append(
       domEl('span', 'lv2-panel-title', 'LENS 1 · COLAB-GPU CAMPAIGNS (C1–C5 · SPLIT C3a/C3b)'),
       domEl('span', 'lv2-panel-sub', 'Target 4-tuple (etier, causal_status, kernel_scope, off_kernel_scope) · achieved badge requires signed run receipt')
@@ -929,8 +933,8 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
         const top = domEl('div', 'lv2-camp-top');
         top.append(
-          domEl('span', 'lv2-camp-id', `${c.id} · ${c.wave || 'W?'}`),
-          domEl('span', 'lv2-pill lv2-st-gate', `GATE ${c.gate || 'G0'}`)
+          tip(domEl('span', 'lv2-camp-id', `${c.id} · ${c.wave || 'W?'}`), 'lab.v2.lens_campaigns'),
+          tip(domEl('span', 'lv2-pill lv2-st-gate', `GATE ${c.gate || 'G0'}`), 'lab.quest.go_gate')
         );
         const title = domEl('h3', 'lv2-camp-title', c.title || c.id);
 
@@ -949,14 +953,14 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
         const badgeRow = domEl('div', 'lv2-tags-row');
         badgeRow.append(
-          domEl('span', 'lv2-pill lv2-st-neon', `SKU: ${c.sku || 'cpu-highram'}`),
-          domEl('span', 'lv2-pill lv2-st-live', cuText),
+          tip(domEl('span', 'lv2-pill lv2-st-neon', `SKU: ${c.sku || 'cpu-highram'}`), 'lab.quest.sku'),
+          tip(domEl('span', 'lv2-pill lv2-st-live', cuText), 'lab.v2.cu_receipt'),
           tip(domEl('span', sp.cls, sp.label), 'lab.v2.spdx_firewall'),
-          domEl('span', stPillCls, stLabel)
+          tip(domEl('span', stPillCls, stLabel), tm.tipKey)
         );
         if (c.fp64_hardware) {
           const fbNote = c.gpu_fallback_reason ? ' (A100/H100 503 fallback)' : '';
-          badgeRow.appendChild(domEl('span', 'lv2-pill lv2-st-gate', `FP64: ${c.fp64_hardware}${fbNote}`));
+          badgeRow.appendChild(tip(domEl('span', 'lv2-pill lv2-st-gate', `FP64: ${c.fp64_hardware}${fbNote}`), 'lab.v2.fp64_fallback'));
         }
 
         const tupleBar = buildFourTupleBar(c, tm);
@@ -1007,13 +1011,17 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
           pKeys.push('hensen2015_e4');
         }
         for (const pk of pKeys) {
-          const bVer = domEl(
-            'button',
-            'btn btn-xs btn-verify',
-            pKeys.length > 1 ? `VERIFY ${pk} (nanoda_lib)` : 'VERIFY IN BROWSER (nanoda_lib)'
+          const bVer = tip(
+            domEl(
+              'button',
+              'btn btn-xs btn-verify',
+              pKeys.length > 1 ? `VERIFY ${pk} (nanoda_lib)` : 'VERIFY IN BROWSER (nanoda_lib)'
+            ),
+            'lab.quest.verify_wasm'
           );
           bVer.type = 'button';
           bVer.dataset.proofKey = pk;
+          bVer.dataset.tipLive = `${pk} · nanoda_lib 0.4.33 browser kernel verification`;
           bVer.addEventListener('click', () => onVerifyProof?.(pk));
           actions.appendChild(bVer);
         }
@@ -1037,8 +1045,16 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       }
     }
 
+    const campFilterTips = {
+      ALL: 'lab.v2.lens_campaigns',
+      VERIFIED: 'lab.v2.cu_receipt',
+      E4: 'lab.quest.etier_e4',
+      E5: 'lab.quest.etier_e35',
+      W2: 'lab.quest.wave_matrix',
+      W3: 'lab.quest.wave_matrix',
+    };
     for (const [k, label] of filterDefs) {
-      const b = domEl('button', `lv2-chip-btn${k === campFilter ? ' active' : ''}`, label);
+      const b = tip(domEl('button', `lv2-chip-btn${k === campFilter ? ' active' : ''}`, label), campFilterTips[k] || 'lab.v2.lens_campaigns');
       b.type = 'button';
       b.addEventListener('click', () => {
         campFilter = k;
@@ -1073,7 +1089,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
     const allMerged = fullBridges.length > 0 && fullBridges.every((b) => bridgeTierMeta(b).merged);
     const panel = domEl('section', 'lv2-panel');
-    const hdr = domEl('div', 'lv2-panel-hdr');
+    const hdr = tip(domEl('div', 'lv2-panel-hdr'), 'lab.v2.lens_bridges');
     hdr.append(
       domEl('span', 'lv2-panel-title', 'LENS 2 · 4 CROSS-DOMAIN MEASURE BRIDGES (B1–B4)'),
       domEl(
@@ -1117,34 +1133,37 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       const lTop = domEl('div', 'lv2-camp-top');
       lTop.append(
         tip(domEl('span', 'lv2-camp-id', `${bMeta.id} · ${cleanBridgeTitle(bMeta)}`), bridgeTipKeys[activeBridge]),
-        domEl('span', 'lv2-pill lv2-st-gate', `WAVE ${bMeta.wave || 'W1'} · GATE ${bMeta.gate || 'G8'}`)
+        tip(domEl('span', 'lv2-pill lv2-st-gate', `WAVE ${bMeta.wave || 'W1'} · GATE ${bMeta.gate || 'G8'}`), 'lab.quest.go_gate')
       );
       left.appendChild(lTop);
       if (!bm.merged) {
         left.appendChild(
-          domEl(
-            'div',
-            'lv2-warn-box',
-            `${bMeta.wave || 'W1'} · LEAN PENDING · ILLUSTRATIVE UI PREVIEW (not kernel-checked). Float64 diagnostic preview; switches to etier=3 formal bridge once ${bMeta.id} Lean theorems merge.`
+          tip(
+            domEl(
+              'div',
+              'lv2-warn-box',
+              `${bMeta.wave || 'W1'} · LEAN PENDING · ILLUSTRATIVE UI PREVIEW (not kernel-checked). Float64 diagnostic preview; switches to etier=3 formal bridge once ${bMeta.id} Lean theorems merge.`
+            ),
+            'lab.v2.lean_pending'
           )
         );
       }
 
       const ctrlRow = domEl('div', 'lv2-ctrl-row');
-      const svgBox = domEl('div', 'lv2-svg-box');
+      const svgBox = tip(domEl('div', 'lv2-svg-box'), bridgeTipKeys[activeBridge] || 'lab.v2.lens_bridges');
       const metricGrid = domEl('div', 'lv2-meta-grid');
       let eqText = '';
       let metrics;
 
       if (activeBridge === 'B1') {
         metrics = computeBridgeMetrics('B1', { branch: state.b1Branch });
-        const bAkn = domEl('button', `lv2-chip-btn${state.b1Branch === 'akn' ? ' active' : ''}`, '5-LOOP BRANCH: AKN19/24');
+        const bAkn = tip(domEl('button', `lv2-chip-btn${state.b1Branch === 'akn' ? ' active' : ''}`, '5-LOOP BRANCH: AKN19/24'), 'lab.v2.b1_alpha');
         bAkn.type = 'button';
         bAkn.addEventListener('click', () => { state.b1Branch = 'akn'; renderActiveBridge(); });
-        const bVol = domEl('button', `lv2-chip-btn${state.b1Branch === 'volkov' ? ' active' : ''}`, '5-LOOP BRANCH: VOLKOV24');
+        const bVol = tip(domEl('button', `lv2-chip-btn${state.b1Branch === 'volkov' ? ' active' : ''}`, '5-LOOP BRANCH: VOLKOV24'), 'lab.v2.b1_alpha');
         bVol.type = 'button';
         bVol.addEventListener('click', () => { state.b1Branch = 'volkov'; renderActiveBridge(); });
-        ctrlRow.append(domEl('span', 'lv2-pill lv2-st-neon', 'DUAL 5-LOOP QED TOGGLE'), bAkn, bVol);
+        ctrlRow.append(tip(domEl('span', 'lv2-pill lv2-st-neon', 'DUAL 5-LOOP QED TOGGLE'), 'lab.v2.b1_alpha'), bAkn, bVol);
         svgBox.appendChild(buildB1Svg(metrics));
         for (const [k, v, cls] of [
           ['Rb-87 vs Cs-133 RECOIL SPLIT', `${metrics.sigmaRbCs} sigma (Morel 2020 vs Parker 2018)`, 'is-crit'],
@@ -1159,14 +1178,14 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         eqText = 'a_e(alpha) = sum_{n=1}^{5} A_2^{(2n)} (alpha/pi)^n + a_e^{had+EW}  [dual branch: AKN19/24 vs Volkov24]';
       } else if (activeBridge === 'B2') {
         metrics = computeBridgeMetrics('B2', { tauBottle: state.b2TauBottle, tauBeam: state.b2TauBeam });
-        const w1 = domEl('label', 'lv2-slider-wrap');
+        const w1 = tip(domEl('label', 'lv2-slider-wrap'), 'lab.v2.b2_ckm');
         w1.appendChild(domEl('span', 'lv2-slider-lbl', `UCN Bottle tau_n: ${state.b2TauBottle.toFixed(2)} s`));
         const s1 = document.createElement('input');
         s1.type = 'range'; s1.min = '876.0'; s1.max = '882.0'; s1.step = '0.05'; s1.value = String(state.b2TauBottle);
         s1.addEventListener('input', () => { state.b2TauBottle = Number(s1.value); renderActiveBridge(); });
         w1.appendChild(s1);
 
-        const w2 = domEl('label', 'lv2-slider-wrap');
+        const w2 = tip(domEl('label', 'lv2-slider-wrap'), 'lab.v2.b2_ckm');
         w2.appendChild(domEl('span', 'lv2-slider-lbl', `NIST Beam tau_n: ${state.b2TauBeam.toFixed(1)} s`));
         const s2 = document.createElement('input');
         s2.type = 'range'; s2.min = '882.0'; s2.max = '892.0'; s2.step = '0.1'; s2.value = String(state.b2TauBeam);
@@ -1188,14 +1207,14 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         eqText = '2 Ft_{0+} / [f_n * tau_n * ln(2) * (1 + 3 lambda^2)] = 1 + delta_NS  (Delta_R^V cancels identically)';
       } else if (activeBridge === 'B3') {
         metrics = computeBridgeMetrics('B3', { alpha1: state.b3Alpha1, spinChi: state.b3SpinChi });
-        const w1 = domEl('label', 'lv2-slider-wrap');
+        const w1 = tip(domEl('label', 'lv2-slider-wrap'), 'lab.v2.b3_kerr');
         w1.appendChild(domEl('span', 'lv2-slider-lbl', `GRMHD alpha_1 calibration: ${state.b3Alpha1.toFixed(2)} (canonical [1.06, 1.15])`));
         const s1 = document.createElement('input');
         s1.type = 'range'; s1.min = '1.00'; s1.max = '1.22'; s1.step = '0.01'; s1.value = String(state.b3Alpha1);
         s1.addEventListener('input', () => { state.b3Alpha1 = Number(s1.value); renderActiveBridge(); });
         w1.appendChild(s1);
 
-        const w2 = domEl('label', 'lv2-slider-wrap');
+        const w2 = tip(domEl('label', 'lv2-slider-wrap'), 'lab.v2.b3_kerr');
         w2.appendChild(domEl('span', 'lv2-slider-lbl', `Kerr dimensionless spin chi: ${state.b3SpinChi.toFixed(2)}`));
         const s2 = document.createElement('input');
         s2.type = 'range'; s2.min = '0.00'; s2.max = '0.98'; s2.step = '0.02'; s2.value = String(state.b3SpinChi);
@@ -1217,20 +1236,20 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         eqText = 'A_Kerr(M, chi) = 8 pi (G M / c^2)^2 (1 + sqrt(1 - chi^2))  |  IAU 2015 k0 in [54.79996, 54.79997] km^2/Msun^2  |  d_sh = alpha_1 * d_crit';
       } else {
         metrics = computeBridgeMetrics('B4', { deltaMzp: state.b4DeltaMzp });
-        const w1 = domEl('label', 'lv2-slider-wrap');
+        const w1 = tip(domEl('label', 'lv2-slider-wrap'), 'lab.v2.b4_cosmo');
         w1.appendChild(domEl('span', 'lv2-slider-lbl', `Photometric Zero-Point Shift Delta M_zp: ${state.b4DeltaMzp >= 0 ? '+' : ''}${state.b4DeltaMzp.toFixed(3)} mag`));
         const s1 = document.createElement('input');
         s1.type = 'range'; s1.min = '-0.06'; s1.max = '0.06'; s1.step = '0.004'; s1.value = String(state.b4DeltaMzp);
         s1.addEventListener('input', () => { state.b4DeltaMzp = Number(s1.value); renderActiveBridge(); });
         w1.appendChild(s1);
-        const btnZero = domEl('button', 'lv2-chip-btn', 'RESET 0.000');
+        const btnZero = tip(domEl('button', 'lv2-chip-btn', 'RESET 0.000'), 'lab.v2.b4_cosmo');
         btnZero.type = 'button';
         btnZero.addEventListener('click', () => { state.b4DeltaMzp = 0.0; renderActiveBridge(); });
-        const btnEfst = domEl('button', 'lv2-chip-btn', 'EFSTATHIOU -0.036 mag');
+        const btnEfst = tip(domEl('button', 'lv2-chip-btn', 'EFSTATHIOU -0.036 mag'), 'lab.v2.b4_cosmo');
         btnEfst.type = 'button';
         btnEfst.addEventListener('click', () => { state.b4DeltaMzp = -0.036; renderActiveBridge(); });
         ctrlRow.append(w1, btnZero, btnEfst);
-        left.appendChild(domEl('div', 'lv2-warn-box', metrics.placeholderNote));
+        left.appendChild(tip(domEl('div', 'lv2-warn-box', metrics.placeholderNote), 'lab.v2.b4_cosmo'));
         svgBox.appendChild(buildB4Svg(metrics));
         for (const [k, v, cls] of [
           ['C4 LDL^T (w_0, w_a) RAY CENTER', `w_0 = ${metrics.w0Center} · w_a = ${metrics.waCenter} (Delta M_zp* = ${metrics.criticalDeltaMzpStar} mag)`, 'is-neon'],
@@ -1260,13 +1279,13 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         ),
         domEl('div', 'lv2-panel-sub', bMeta.headline || ''),
         buildFourTupleBar(bMeta, bm),
-        domEl('div', 'lv2-eq-box', eqText),
-        domEl('div', 'lv2-neg-box', bm.merged && metrics.provedNegativeControl ? metrics.provedNegativeControl : metrics.negativeControl)
+        tip(domEl('div', 'lv2-eq-box', eqText), bridgeTipKeys[activeBridge] || 'lab.v2.lens_bridges'),
+        tip(domEl('div', 'lv2-neg-box', bm.merged && metrics.provedNegativeControl ? metrics.provedNegativeControl : metrics.negativeControl), 'lab.v2.neg_control')
       );
 
       const modRow = domEl('div', 'lv2-tags-row');
       if (metrics.proofKey) {
-        const bWasm = domEl('button', 'btn btn-xs btn-verify', `VERIFY ${metrics.proofKey} (nanoda_lib)`);
+        const bWasm = tip(domEl('button', 'btn btn-xs btn-verify', `VERIFY ${metrics.proofKey} (nanoda_lib)`), 'lab.quest.verify_wasm');
         bWasm.type = 'button';
         bWasm.dataset.proofKey = metrics.proofKey;
         bWasm.addEventListener('click', () => onVerifyProof?.(metrics.proofKey));
@@ -1296,8 +1315,8 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         for (const thm of bMeta.theorems) {
           const shortThm = String(thm).split('.').slice(-1)[0];
           const chip = domEl('span', 'lv2-code-chip', shortThm);
-          chip.title = String(thm);
-          if (primaryMods[0]) leanMod(chip, primaryMods[0]);
+          chip.dataset.leanDecl = String(thm);
+          if (primaryMods[0]) leanMod(chip, primaryMods[0], String(thm));
           thmRow.appendChild(chip);
         }
         right.appendChild(thmRow);
@@ -1351,7 +1370,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     host.textContent = '';
     const panel = domEl('section', 'lv2-panel');
     const counts = doc.counts || {};
-    const hdr = domEl('div', 'lv2-panel-hdr');
+    const hdr = tip(domEl('div', 'lv2-panel-hdr'), 'lab.v2.lens_omnibus');
     hdr.append(
       domEl(
         'span',
@@ -1406,12 +1425,12 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     const regBtns = new Map();
 
     const ctrlBar = domEl('div', 'lv2-filter-row');
-    const searchIn = domEl('input', 'lv2-search');
+    const searchIn = tip(domEl('input', 'lv2-search'), 'lab.v2.lens_omnibus');
     searchIn.type = 'search';
     searchIn.placeholder = 'Filter by experiment, theorem, module, DOI…';
 
-    const mkSelect = (optsList, ariaLabel) => {
-      const s = domEl('select', 'lv2-select');
+    const mkSelect = (optsList, ariaLabel, tk = '') => {
+      const s = tip(domEl('select', 'lv2-select'), tk);
       s.setAttribute('aria-label', ariaLabel);
       for (const [val, text] of optsList) {
         const o = document.createElement('option');
@@ -1428,17 +1447,17 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       ...(doc.bands || []).map((r) => r.dom),
     ].filter(Boolean))).sort();
 
-    const selDom = mkSelect([['ALL', 'Domain: ALL'], ...domains.map((d) => [d, d])], 'Filter by physics domain');
+    const selDom = mkSelect([['ALL', 'Domain: ALL'], ...domains.map((d) => [d, d])], 'Filter by physics domain', 'lab.v2.lens_omnibus');
     const selPr = mkSelect([
       ['ALL', 'PriorRegime: ALL'],
       ['DirectPriorFree', 'DirectPriorFree'],
       ['ConditionalBranch', 'ConditionalBranch'],
-    ], 'Filter by prior_regime');
+    ], 'Filter by prior_regime', 'lab.v2.prior_regime');
     const selCm = mkSelect([
       ['ALL', 'Containment: ALL'],
       ['strict_subset', 'strict_subset'],
       ['interval_overlap', 'interval_overlap'],
-    ], 'Filter by containment_mode');
+    ], 'Filter by containment_mode', 'lab.v2.containment_mode');
     const selPad = mkSelect([
       ['ALL', 'Padding: ALL'],
       ['gt10', 'Padded >10x'],
@@ -1447,14 +1466,14 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       ['moderate', 'Moderate 2-10x'],
       ['tight', 'Tight <=2x'],
       ['na', 'Exact / N/A'],
-    ], 'Filter by padding_ratio');
+    ], 'Filter by padding_ratio', 'lab.v2.padding_ratio');
     const selSort = mkSelect([
       ['padding_desc', 'Sort: padding_ratio desc'],
       ['padding_asc', 'Sort: padding_ratio asc'],
       ['year_desc', 'Sort: year desc'],
       ['domain', 'Sort: domain A-Z'],
       ['id', 'Sort: ID A-Z'],
-    ], 'Sort Omnibus rows');
+    ], 'Sort Omnibus rows', 'lab.v2.padding_ratio');
 
     ctrlBar.append(searchIn, selDom, selPr, selCm, selPad, selSort);
 
@@ -1498,7 +1517,18 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
           : isBand
             ? ['DATUM / THEOREM', 'DOMAIN', 'MEASUREMENT', 'PAPER BAND', 'CONTAINMENT', 'PADDING RATIO']
             : ['EXPERIMENT / THEOREM', 'DOMAIN', 'MEASUREMENT', 'THEORETICAL BOUND', 'CONTAINMENT', 'PADDING RATIO', 'PRIOR REGIME'];
-      for (const h of headers) htr.appendChild(domEl('th', '', h));
+      const thTipMap = {
+        'CONTAINMENT': 'lab.v2.containment_mode',
+        'PADDING RATIO': 'lab.v2.padding_ratio',
+        'PRIOR REGIME': 'lab.v2.prior_regime',
+        'KERNEL SCOPE': 'lab.quest.kernel_scope',
+        'OFF-KERNEL SCOPE': 'lab.quest.kernel_scope',
+        'TIER / CAUSAL': 'lab.quest.causal',
+        'REFUTED RIVAL BAND': 'lab.v2.omnibus_refutations',
+        'PAPER BAND': 'lab.v2.omnibus_bands',
+        'THEORETICAL BOUND': 'lab.v2.lens_omnibus',
+      };
+      for (const h of headers) htr.appendChild(tip(domEl('th', '', h), thTipMap[h] || 'lab.v2.lens_omnibus'));
       thead.appendChild(htr);
 
       const tbody = document.createElement('tbody');
@@ -1513,10 +1543,12 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
           const tr = document.createElement('tr');
           if (isRaw) {
             const c0 = document.createElement('td');
-            c0.append(domEl('span', 'lv2-exp-name', r.id), domEl('span', 'lv2-exp-sub', r.module || ''));
+            const modSub = domEl('span', 'lv2-exp-sub', r.module || '');
+            if (r.module) leanMod(modSub, r.module);
+            c0.append(domEl('span', 'lv2-exp-name', r.id), modSub);
             const c1 = document.createElement('td');
             const em = etierV2Meta(r.etier);
-            c1.append(domEl('span', em.cls, em.short), domEl('span', 'lv2-exp-sub', r.causal_status || 'RetrospectiveCanonical'));
+            c1.append(tip(domEl('span', em.cls, em.short), em.tipKey), tip(domEl('span', 'lv2-exp-sub', r.causal_status || 'RetrospectiveCanonical'), 'lab.quest.causal'));
             const c2 = domEl('td', 'num', r.n_trials !== null && r.n_trials !== undefined ? `n=${r.n_trials}` : '—');
             const c3 = domEl('td', 'num', `p<=${r.fixed_horizon_p_bound ?? '—'} / Ville<=${r.anytime_ville_p_bound ?? '—'}`);
             const c4 = domEl('td', '', r.kernel_scope || '—');
@@ -1527,7 +1559,8 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
             const nameEl = domEl('span', 'lv2-exp-name', r.name || r.id || r.datum || '—');
             const subEl = domEl('span', 'lv2-exp-sub', `${r.thm || ''}${r.yr ? ` (${r.yr})` : ''}`);
             if (r.mod) {
-              leanMod(nameEl, r.mod);
+              leanMod(nameEl, r.mod, r.thm ? `${r.mod}.${r.thm}` : '');
+              leanMod(subEl, r.mod, r.thm ? `${r.mod}.${r.thm}` : '');
               nameEl.addEventListener('click', () => onOpenSource?.(r.mod));
             }
             c0.append(nameEl, subEl);
@@ -1592,8 +1625,14 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       pager.append(info, navBtns);
     }
 
+    const regTipMap = {
+      predictions: 'lab.v2.lens_omnibus',
+      refutations: 'lab.v2.omnibus_refutations',
+      bands: 'lab.v2.omnibus_bands',
+      raw_discharges: 'lab.quest.etier_e4',
+    };
     for (const [k, label] of regDefs) {
-      const b = domEl('button', `lv2-chip-btn${k === regKind ? ' active' : ''}`, label);
+      const b = tip(domEl('button', `lv2-chip-btn${k === regKind ? ' active' : ''}`, label), regTipMap[k] || 'lab.v2.lens_omnibus');
       b.type = 'button';
       b.addEventListener('click', () => {
         regKind = k;
@@ -1628,7 +1667,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     host.textContent = '';
 
     const panel = domEl('section', 'lv2-panel');
-    const hdr = domEl('div', 'lv2-panel-hdr');
+    const hdr = tip(domEl('div', 'lv2-panel-hdr'), 'lab.v2.lens_microlabs');
     hdr.append(
       domEl('span', 'lv2-panel-title', 'LENS 4 · FOUNDATIONAL MICRO-LABS & SPECIALIST COCKPITS'),
       domEl('span', 'lv2-panel-sub', '100% preserved alongside #lab v2 — 1-click launch into Labs 1–7, #lab/pi & #lab/zeta')
@@ -1673,8 +1712,16 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         btn: 'OPEN #LAB/ZETA ->',
       },
     ];
+    const microTipMap = {
+      bell: 'lab.bell.p_binom',
+      landauer: 'lab.landauer.emin',
+      crypto: 'lab.crypto.tag',
+      spectral: 'lab.spectral.shadow',
+      pi: 'lab.pi.charter',
+      zeta: 'lab.zeta.charter',
+    };
     for (const item of labs) {
-      const card = domEl('article', `lv2-micro-card ${item.cls}`.trim());
+      const card = tip(domEl('article', `lv2-micro-card ${item.cls}`.trim()), microTipMap[item.tab] || 'lab.v2.lens_microlabs');
       card.append(
         domEl('span', 'lv2-pill lv2-st-neon', item.badge),
         domEl('h3', 'lv2-micro-title', item.title),
@@ -1729,7 +1776,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
     host.textContent = '';
     const panel = domEl('section', 'lv2-panel');
-    const hdr = domEl('div', 'lv2-panel-hdr');
+    const hdr = tip(domEl('div', 'lv2-panel-hdr'), 'lab.v2.lens_telemetry');
     hdr.append(
       domEl('span', 'lv2-panel-title', 'LENS 5 · EXPEDITION & COLAB GPU TELEMETRY (#lab/quest · room=lab)'),
       domEl('span', 'lv2-panel-sub', 'Forever append-only manifest & WebSocket feed — launch full cockpit for live WS ticker & browser verification')
@@ -1748,13 +1795,13 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     );
     kpiRow.appendChild(cuCell);
 
-    for (const [k, v, s, cls] of [
-      ['THINGS SOLVED', String((qDoc.solved || []).length), 'Kernel-verified breakthroughs', 'is-pure'],
-      ['BLOCKERS BROKEN', String((qDoc.blockers || []).length), 'Diagnosed & bypassed honestly', 'is-sorry'],
-      ['EMPIRICAL WALL', String((qDoc.discoveries || []).length), 'Cross-measure tensions & bounds', 'is-live'],
-      ['APPEND-ONLY LOG', `${(qDoc.entries || []).length} dispatches`, 'Zero truncation · room=lab', 'is-neon'],
+    for (const [k, v, s, cls, tk] of [
+      ['THINGS SOLVED', String((qDoc.solved || []).length), 'Kernel-verified breakthroughs', 'is-pure', 'lab.quest.solved_kpi'],
+      ['BLOCKERS BROKEN', String((qDoc.blockers || []).length), 'Diagnosed & bypassed honestly', 'is-sorry', 'lab.quest.blocker_card'],
+      ['EMPIRICAL WALL', String((qDoc.discoveries || []).length), 'Cross-measure tensions & bounds', 'is-live', 'lab.quest.tension_wall'],
+      ['APPEND-ONLY LOG', `${(qDoc.entries || []).length} dispatches`, 'Zero truncation · room=lab', 'is-neon', 'lab.quest.live_kpi'],
     ]) {
-      const c = domEl('div', 'lv2-kpi');
+      const c = tip(domEl('div', 'lv2-kpi'), tk);
       c.append(domEl('span', 'lv2-kpi-k', k), domEl('span', `lv2-kpi-v ${cls}`.trim(), v), domEl('span', 'lv2-kpi-s', s));
       kpiRow.appendChild(c);
     }
@@ -1765,7 +1812,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       const wCls = st.includes('DONE') ? 'is-done' : st.includes('ACTIVE') ? 'is-active' : '';
       const wBud = w.cu_budget ?? w.budget_cu;
       const wSpent = Number(w.cu_spent ?? 0);
-      const card = domEl('div', `lv2-tel-wave ${wCls}`.trim());
+      const card = tip(domEl('div', `lv2-tel-wave ${wCls}`.trim()), 'lab.quest.go_gate');
       card.append(
         domEl('span', 'lv2-camp-id', `${w.id} · ${st || 'QUEUED'}`),
         domEl('span', 'lv2-bt-title', w.name || w.title || w.id),
@@ -1775,13 +1822,13 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     }
 
     const ctaRow = domEl('div', 'lv2-actions');
-    const bFull = domEl('button', 'btn btn-verify', 'OPEN FULL #LAB/QUEST COCKPIT (LIVE room=lab WS & CARDS) ->');
+    const bFull = tip(domEl('button', 'btn btn-verify', 'OPEN FULL #LAB/QUEST COCKPIT (LIVE room=lab WS & CARDS) ->'), 'lab.v2.lens_telemetry');
     bFull.type = 'button';
     bFull.addEventListener('click', () => onSwitchLabTab?.('quest'));
-    const bIdx = domEl('button', 'btn btn-xs', 'OPEN VALIDATION IN #INDEX');
+    const bIdx = tip(domEl('button', 'btn btn-xs', 'OPEN VALIDATION IN #INDEX'), 'lab.v2.lens_omnibus');
     bIdx.type = 'button';
     bIdx.addEventListener('click', () => onOpenInIndex?.('PhysProof.Validation'));
-    ctaRow.append(bFull, bIdx, domEl('span', 'lv2-pill lv2-st-e4', `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}…`));
+    ctaRow.append(bFull, bIdx, tip(domEl('span', 'lv2-pill lv2-st-e4', `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}…`), 'lab.v2.cu_receipt'));
 
     panel.append(hdr, kpiRow, waveGrid, ctaRow);
     host.appendChild(panel);

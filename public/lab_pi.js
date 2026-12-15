@@ -741,7 +741,21 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
 
   hostEl.textContent = '';
   const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
-  const leanMod = (el, mod) => { if (el && mod) el.dataset.leanMod = mod; return el; };
+  const leanMod = (el, mod, decl = '') => {
+    if (el && mod) el.dataset.leanMod = mod;
+    if (el && decl) el.dataset.leanDecl = decl;
+    return el;
+  };
+  const PI_TARGET_TIPS = {
+    'r1-borel-normality': 'lab.pi.rung1',
+    'r1-bailey-crandall': 'lab.pi.bbp_formula',
+    'r1-digit-decidability': 'lab.pi.decidability',
+    'r1-normal-witness': 'lab.pi.stoneham',
+    'r2-openai-audit': 'lab.pi.rung2',
+    'r3-hypothesis-a-structural': 'lab.pi.cb_bench',
+    'r3-hotspot-polylog': 'lab.pi.polylog',
+    'r3-borel-normality-wall': 'lab.pi.rung3',
+  };
   const piStatusTipKey = (k) => ({
     proved: 'lab.pi.status_proved',
     falsified: 'lab.pi.status_falsified',
@@ -778,7 +792,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   );
   const noticeRight = domEl('div', 'pi-ctrl-row');
   if (onOpenLive) {
-    const btnLive = domEl('button', 'btn btn-xs', 'OPEN #LIVE FEED');
+    const btnLive = tip(domEl('button', 'btn btn-xs', 'OPEN #LIVE FEED'), 'lab.pi.notebook');
     btnLive.type = 'button';
     btnLive.addEventListener('click', () => onOpenLive());
     noticeRight.appendChild(btnLive);
@@ -852,13 +866,18 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     for (const tgt of rung.targets || []) {
       const tm = statusPillMeta(tgt.status);
       const card = domEl('div', `pi-tgt-card ${tm.cardCls}`);
-      const hdr = domEl('div', 'pi-tgt-hdr');
+      const hdr = tip(domEl('div', 'pi-tgt-hdr'), PI_TARGET_TIPS[tgt.id] || rungKey);
       hdr.append(domEl('span', 'pi-tgt-title', tgt.title), tip(domEl('span', tm.pillCls, tm.label), piStatusTipKey(tm.key)));
       const plain = domEl('div', 'pi-tgt-plain', tgt.plain_english || '');
       const metaRow = domEl('div', 'pi-tgt-meta');
-      if (tgt.module) metaRow.appendChild(leanMod(domEl('span', 'pi-code-chip', `${tgt.module}${tgt.decl ? '.' + tgt.decl : ''}`), tgt.module));
+      if (tgt.module) {
+        const fullDecl = tgt.decl ? `${tgt.module}.${tgt.decl}` : '';
+        metaRow.appendChild(leanMod(domEl('span', 'pi-code-chip', `${tgt.module}${tgt.decl ? '.' + tgt.decl : ''}`), tgt.module, fullDecl));
+      }
       if (Array.isArray(tgt.pp_tags) && tgt.pp_tags.length) {
-        metaRow.appendChild(domEl('span', 'pi-code-chip', tgt.pp_tags.join(' · ')));
+        const ppChip = domEl('span', 'pi-code-chip', tgt.pp_tags.join(' · '));
+        ppChip.dataset.leanDecl = tgt.pp_tags[0];
+        metaRow.appendChild(ppChip);
       }
       if (Array.isArray(tgt.axioms) && tgt.axioms.length) {
         metaRow.appendChild(tip(domEl('span', 'pi-code-chip', `axioms: [${tgt.axioms.join(', ')}]`), 'lab.quest.axioms'));
@@ -1257,11 +1276,11 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       pKv.appendChild(cell);
     }
     const pCharts = domEl('div', 'pi-cb-charts-2');
-    const pHistBox = domEl('div', 'pi-chart-box');
+    const pHistBox = tip(domEl('div', 'pi-chart-box'), 'lab.pi.bc_chart_hist');
     const pHT = domEl('div', 'pi-chart-title');
     pHT.append(domEl('span', '', 'π 16-BIN HEX HISTOGRAM'), domEl('span', 'c-pure', `max ${res.pi.hotspotK1.toFixed(2)}×`));
     pHistBox.append(pHT, buildBarrierHistSvg(res.pi.hist, res.steps, false));
-    const pSpBox = domEl('div', 'pi-chart-box');
+    const pSpBox = tip(domEl('div', 'pi-chart-box'), 'lab.pi.bc_chart_spiral');
     const pST = domEl('div', 'pi-chart-title');
     pST.append(domEl('span', '', `π WEYL SPIRAL (h=${res.harmonic})`), domEl('span', 'c-pure', `|W|=${res.pi.weylMag.toFixed(3)}`));
     pSpBox.append(pST, buildFixedWeylSpiralSvg(res.checkpoints, false));
@@ -1287,11 +1306,11 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       bKv.appendChild(cell);
     }
     const bCharts = domEl('div', 'pi-cb-charts-2');
-    const bHistBox = domEl('div', 'pi-chart-box');
+    const bHistBox = tip(domEl('div', 'pi-chart-box'), 'lab.pi.cb_bar_side');
     const bHT = domEl('div', 'pi-chart-title');
     bHT.append(domEl('span', '', 'barrierOrbit 16-BIN HISTOGRAM'), domEl('span', 'c-ax', `bin0=${res.barrier.hist[0]}/${res.steps}`));
     bHistBox.append(bHT, buildBarrierHistSvg(res.barrier.hist, res.steps, true));
-    const bSpBox = domEl('div', 'pi-chart-box');
+    const bSpBox = tip(domEl('div', 'pi-chart-box'), 'lab.pi.cb_bar_side');
     const bST = domEl('div', 'pi-chart-title');
     bST.append(domEl('span', '', `barrierOrbit WEYL SPIRAL (h=${res.harmonic})`), domEl('span', 'c-ax', `|W|=${res.barrier.weylMag.toFixed(3)}`));
     bSpBox.append(bST, buildFixedWeylSpiralSvg(res.checkpoints, true));
@@ -1442,7 +1461,10 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       c3.append(domEl('span', 'pi-disp-k', '3 · EVIDENCE (METRICS / LEAN 4 DECL / #PRINT AXIOMS / KERNEL STATUS)'));
       c3.appendChild(domEl('div', 'pi-disp-v', ev.summary || '—'));
       const evMeta = domEl('div', 'pi-tgt-meta');
-      if (ev.module) evMeta.appendChild(leanMod(domEl('span', 'pi-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`), ev.module));
+      if (ev.module) {
+        const fullDecl = ev.decl ? `${ev.module}.${ev.decl}` : '';
+        evMeta.appendChild(leanMod(domEl('span', 'pi-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`), ev.module, fullDecl));
+      }
       if (Array.isArray(ev.axioms) && ev.axioms.length) evMeta.appendChild(tip(domEl('span', 'pi-code-chip', `axioms: [${ev.axioms.join(', ')}]`), 'lab.quest.axioms'));
       if (ev.kernel_status) evMeta.appendChild(tip(domEl('span', 'pi-code-chip', ev.kernel_status), piStatusTipKey(sm.key)));
       if (Array.isArray(ev.proof_closures) && ev.proof_closures.length) {

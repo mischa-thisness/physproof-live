@@ -271,3 +271,131 @@ test('#lab/silicon: manifest telemetry, +0 B cold boot, strict CSP, zero emoji &
       workerSrc.includes("target === 'lab/silicon-manifest.json' || target === 'lab-silicon.json'")
   );
 });
+
+test('#lab (ALL 9 Labs): exhaustive tips.wasm dual-layer tooltip parity, canvas opt-in, lean_tips & <=380 KB cap', async () => {
+  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
+  assert.ok(tipsBytes.length <= 380_000, `public/tips.wasm ${tipsBytes.length} B exceeds 380,000 B hard cap`);
+
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  assert.ok(appJs.length <= 132_000, `public/app.js ${appJs.length} B exceeds 132,000 B cold-boot cap`);
+  assert.ok(appCss.length <= 160_000, `public/app.css ${appCss.length} B exceeds 160,000 B cold-boot cap`);
+
+  const tooltipsSrc = fs.readFileSync(path.join(ROOT, 'public', 'tooltips.js'), 'utf8');
+  assert.ok(
+    tooltipsSrc.includes('!cur.dataset?.tipKey && !cur.dataset?.tip'),
+    'public/tooltips.js must allow opt-in data-tip-key / data-tip on <canvas>'
+  );
+
+  const { instance } = await WebAssembly.instantiate(tipsBytes);
+  const e = instance.exports;
+  const mem = new Uint8Array(e.memory.buffer);
+  const inBuf = new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap());
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const resolve = (kind, key) => {
+    const { written } = enc.encodeInto(String(key), inBuf);
+    if (!e.resolve(kind, written, 0)) return null;
+    return {
+      title: dec.decode(mem.subarray(e.res_title_ptr(), e.res_title_ptr() + e.res_title_len())),
+      tag: dec.decode(mem.subarray(e.res_tag_ptr(), e.res_tag_ptr() + e.res_tag_len())),
+      body: dec.decode(mem.subarray(e.res_body_ptr(), e.res_body_ptr() + e.res_body_len())),
+    };
+  };
+
+  // 1. All 9 Lab tab IDs (including #lab-tab-silicon & #lab-tab-v2) resolve in KIND_ID (1) with dual-layer plain-English intuition
+  for (const id of [
+    'lab-tab-bell',
+    'lab-tab-landauer',
+    'lab-tab-crypto',
+    'lab-tab-spectral',
+    'lab-tab-pi',
+    'lab-tab-quest',
+    'lab-tab-zeta',
+    'lab-tab-v2',
+    'lab-tab-silicon',
+  ]) {
+    const r = resolve(1, id);
+    assert.ok(r && r.title.length >= 6 && r.body.length >= 120, `tips.wasm KIND_ID malformed for #${id}`);
+    const parts = r.body.split('\x1e');
+    assert.equal(parts.length, 2, `tips.wasm KIND_ID #${id} must include \\x1e dual-layer separator`);
+    assert.ok(parts[1].trim().length >= 50, `tips.wasm KIND_ID #${id} plain-English intuition < 50 chars`);
+    assert.ok(!EMOJI_RE.test(r.title) && !EMOJI_RE.test(r.body), `tips.wasm KIND_ID #${id} must contain zero emojis`);
+  }
+
+  // 2. Every 'lab.*' key referenced across ALL 6 lab files resolves 100% in KIND_KEY (3) with rich \x1e intuition
+  const allLabFiles = ['lab.js', 'lab_pi.js', 'lab_quest.js', 'lab_zeta.js', 'lab_v2.js', 'lab_silicon.js'];
+  const allKeys = new Set();
+  const siliconKeys = new Set();
+  for (const f of allLabFiles) {
+    const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
+    assert.ok(src.includes('dataset.leanMod'), `public/${f} must wire data-lean-mod hover chips`);
+    assert.ok(!/\.style\.|innerHTML\s*=/.test(src), `public/${f} must keep strict CSP (0 .style., 0 innerHTML)`);
+    for (const m of src.matchAll(/'(lab\.[a-z0-9_.]+)'/g)) {
+      allKeys.add(m[1]);
+      if (f === 'lab_silicon.js' && m[1].startsWith('lab.silicon.')) siliconKeys.add(m[1]);
+    }
+  }
+
+  assert.ok(siliconKeys.size >= 30, `Expected >=30 unique lab.silicon.* keys in public/lab_silicon.js, found ${siliconKeys.size}`);
+  assert.ok(allKeys.size >= 135, `Expected >=135 unique lab.* keys across all 6 lab files, found ${allKeys.size}`);
+
+  const TIP_EMOJI_RE = /[\u{2600}-\u{2608}\u{260A}-\u{27BF}\u{1F300}-\u{1FAFF}]/u;
+  for (const k of allKeys) {
+    const r = resolve(3, k);
+    assert.ok(r, `tips.wasm KIND_KEY missing entry for '${k}'`);
+    assert.ok(r.title.length >= 6, `tips.wasm '${k}' title too short: '${r.title}'`);
+    assert.ok(r.body.length >= 120, `tips.wasm '${k}' body < 120 chars (${r.body.length})`);
+    const parts = r.body.split('\x1e');
+    assert.equal(parts.length, 2, `tips.wasm '${k}' missing \\x1e plain-English intuition split`);
+    assert.ok(parts[1].trim().length >= 50, `tips.wasm '${k}' plain-English intuition < 50 chars (${parts[1].trim().length})`);
+    assert.ok(!TIP_EMOJI_RE.test(r.title) && !TIP_EMOJI_RE.test(r.body), `tips.wasm '${k}' contains forbidden emoji`);
+    if (k.startsWith('lab.silicon.')) {
+      assert.ok(!EMOJI_RE.test(r.title) && !EMOJI_RE.test(r.body), `tips.wasm '${k}' contains symbol in EMOJI_RE range`);
+    }
+  }
+
+  // 3. Verify lab_silicon.js wires data-lean-mod, data-lean-decl, dynamic dual-layer data-tip, and canvas opt-in tips
+  const labSiSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab_silicon.js'), 'utf8');
+  assert.ok(
+    labSiSrc.includes('dataset.leanMod') &&
+      labSiSrc.includes('dataset.leanDecl') &&
+      labSiSrc.includes("'lab.silicon.die_canvas'") &&
+      labSiSrc.includes("'lab.silicon.butterfly_canvas'") &&
+      labSiSrc.includes("'lab.silicon.dff_scope'") &&
+      labSiSrc.includes("'lab.silicon.energy_ladder'") &&
+      labSiSrc.includes("'lab.silicon.infection_vectors'") &&
+      labSiSrc.includes('data-tip-title') &&
+      labSiSrc.includes('\\x1e'),
+    'public/lab_silicon.js must wire canvas tips, Lean hover chips, and per-item dual-layer data-tip explainers'
+  );
+
+  // 4. Verify lean_tips.js resolves PhysProofSoC.Cmos0 & CmosMutants0 via proofByMod fallback
+  const { formatLeanHoverTip } = await import('../public/lean_tips.js');
+  const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
+  const mockCat = {
+    rowByPath: new Map(),
+    rowByShort: new Map(),
+    rowByLeaf: new Map(),
+    tagByDecl: new Map(),
+    tagsByMod: new Map(),
+    proofByDecl: new Map(),
+    proofByMod: new Map(),
+    osThmByName: new Map(),
+    socByName: new Map(),
+    socByMod: new Map(),
+  };
+  for (const p of proofsDoc.proofs || []) {
+    if (p.key) mockCat.proofByDecl.set(p.key, p);
+    if (p.decl) mockCat.proofByDecl.set(p.decl, p);
+    if (p.module) {
+      const arr = mockCat.proofByMod.get(p.module) || [];
+      arr.push(p);
+      mockCat.proofByMod.set(p.module, arr);
+    }
+  }
+  const cmos0Tip = formatLeanHoverTip('PhysProofSoC.Cmos0', mockCat);
+  assert.ok(cmos0Tip && cmos0Tip.body.includes('\x1e') && cmos0Tip.tag.includes('CIC'), 'lean_tips.js must resolve PhysProofSoC.Cmos0 richly');
+  const mutTip = formatLeanHoverTip('PhysProofSoC.CmosMutants0', mockCat);
+  assert.ok(mutTip && mutTip.body.includes('\x1e') && mutTip.tag.includes('CIC'), 'lean_tips.js must resolve PhysProofSoC.CmosMutants0 richly');
+});

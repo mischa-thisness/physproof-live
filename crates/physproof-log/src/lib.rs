@@ -601,6 +601,7 @@ unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
         }
         // 8. Compiler warnings (Foldable Noise)
         if bytes_starts_with(tp, tl, b"warning:")
+            || bytes_contains(tp, tl, b": warning:")
             || bytes_contains(tp, tl, b"has been deprecated")
             || bytes_contains(tp, tl, b"designed for use with the module system")
         {

@@ -436,9 +436,12 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     if (key) seenEventKeys.add(key);
     totalFeedCount += 1;
     const row = domEl('div', 'lq-ws-row');
+    const actorEl = domEl('span', 'lq-ws-actor', actor || 'room=lab');
+    if (actor && String(actor).startsWith('PhysProof') && String(actor).includes('.')) leanMod(actorEl, String(actor));
+    else tip(actorEl, 'lab.quest.ticker');
     row.append(
       domEl('span', 'lq-ws-ts', fmtShortTs(ts)),
-      domEl('span', 'lq-ws-actor', actor || 'room=lab'),
+      actorEl,
       domEl('span', 'lq-code-chip', String(kind || 'event').toUpperCase()),
       domEl('span', 'lq-ws-msg', text || '')
     );
@@ -648,7 +651,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       domEl('h3', 'lq-sol-title', item.title || ''),
       domEl('p', 'lq-sol-plain', item.plain_english || item.detail || '')
     );
-    if (item.equation) card.appendChild(domEl('div', 'lq-eq-box', item.equation));
+    if (item.equation) card.appendChild(tip(domEl('div', 'lq-eq-box', item.equation), 'lab.quest.solved_card'));
     card.appendChild(metaRow);
     if (tupleBar) card.appendChild(tupleBar);
     card.append(actions, vOut);
@@ -687,9 +690,9 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     bcard.append(bh, domEl('h3', 'lq-blk-title', b.title || ''));
     if (b.what_broke || b.how_broken_through) {
       const bgrid = domEl('div', 'lq-blk-grid');
-      const cBroke = domEl('div', 'lq-blk-cell is-broke');
+      const cBroke = tip(domEl('div', 'lq-blk-cell is-broke'), 'lab.quest.blocker_card');
       cBroke.append(domEl('span', 'lq-blk-k', 'WHAT BROKE / OBSTRUCTION HIT'), domEl('div', 'lq-blk-v', b.what_broke || ''));
-      const cFix = domEl('div', 'lq-blk-cell is-fix');
+      const cFix = tip(domEl('div', 'lq-blk-cell is-fix'), 'lab.quest.blocker_card');
       cFix.append(domEl('span', 'lq-blk-k', 'HOW WE BROKE THROUGH'), domEl('div', 'lq-blk-v', b.how_broken_through || ''));
       bgrid.append(cBroke, cFix);
       bcard.appendChild(bgrid);
@@ -758,7 +761,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     }
     if (Array.isArray(d.primary_refs) && d.primary_refs.length > 0) {
       const refs = domEl('div', 'lq-refs-row');
-      for (const r of d.primary_refs) refs.appendChild(domEl('span', 'lq-code-chip', r));
+      for (const r of d.primary_refs) refs.appendChild(tip(domEl('span', 'lq-code-chip', r), 'lab.quest.tension_wall'));
       dcard.appendChild(refs);
     }
     discGrid.appendChild(dcard);

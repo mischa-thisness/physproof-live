@@ -15,8 +15,10 @@ export const leanCatalog = {
   tagByDecl: new Map(),
   tagsByMod: new Map(),
   proofByDecl: new Map(),
+  proofByMod: new Map(),
   osThmByName: new Map(),
   socByName: new Map(),
+  socByMod: new Map(),
 };
 
 export const LEAN_HOVER_CLASSES = [
@@ -35,6 +37,13 @@ function indexProofEntry(p) {
     leanCatalog.proofByDecl.set(p.decl, p);
     const dl = p.decl.split('.').pop();
     if (dl && !leanCatalog.proofByDecl.has(dl)) leanCatalog.proofByDecl.set(dl, p);
+  }
+  if (p.module) {
+    const arr = leanCatalog.proofByMod.get(p.module) || [];
+    if (!arr.some((x) => x.key && x.key === p.key)) {
+      arr.push(p);
+      leanCatalog.proofByMod.set(p.module, arr);
+    }
   }
 }
 
@@ -110,6 +119,8 @@ export function syncLeanRowsIndex() {
           const lf = thm.split('.').pop();
           if (lf && !leanCatalog.socByName.has(lf)) leanCatalog.socByName.set(lf, e);
         }
+        const sm = e?.module || e?.physproof_module || '';
+        if (sm && !leanCatalog.socByMod.has(sm)) leanCatalog.socByMod.set(sm, e);
       }
       for (const t of doc?.axiom_audit?.theorems || []) {
         if (t?.theorem && !leanCatalog.socByName.has(t.theorem)) {
@@ -117,6 +128,7 @@ export function syncLeanRowsIndex() {
           const lf = t.theorem.split('.').pop();
           if (lf && !leanCatalog.socByName.has(lf)) leanCatalog.socByName.set(lf, t);
         }
+        if (t?.module && !leanCatalog.socByMod.has(t.module)) leanCatalog.socByMod.set(t.module, t);
       }
     }).catch(() => {});
 
@@ -251,6 +263,34 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
       tag: tagBits.join(' · '),
       tone,
       body: `${descParts.join(' · ')}\x1e${metaParts.join(' · ')}`,
+    };
+  }
+
+  // 6. Zero-Mathlib PhysProofSoC / exported-proof module fallback (e.g. PhysProofSoC.Cmos0, CmosMutants0, RtlIr)
+  const modProofs = cat.proofByMod?.get(dotted);
+  if (Array.isArray(modProofs) && modProofs.length) {
+    const first = modProofs[0];
+    const isZeroAx = modProofs.every((p) => Array.isArray(p.axioms) ? p.axioms.length === 0 : String(p.tier || '').includes('CIC') || String(p.key || '').startsWith('cmos0_'));
+    const tech = `${dotted} exports ${modProofs.length} independent nanoda_lib proof closure${modProofs.length === 1 ? '' : 's'} (${modProofs.slice(0, 3).map((p) => p.key).join(', ')}). ${first.summary || first.title || 'Zero-Mathlib formal verification module.'}`;
+    const intuition = isZeroAx
+      ? 'Pure Tier-0 CIC_0 silicon module with zero mathematical axioms, zero quotients, and zero opaque constants—independently checkable right on your browser CPU.'
+      : 'Exported Lean 4 verification module whose theorem closures can be typechecked directly in your browser via kernel.wasm.';
+    return {
+      title: dotted,
+      tag: isZeroAx ? `SILICON MODULE · PURE CIC₀ (${modProofs.length})` : `LEAN MODULE · ${modProofs.length} CLOSURES`,
+      tone: 'pure',
+      body: `${tech}\x1e${intuition}`,
+    };
+  }
+  const socMod = cat.socByMod?.get(dotted);
+  if (socMod) {
+    const tech = socMod.summary || socMod.desc || `Zero-Mathlib PhysProof-SoC Lean 4 hardware verification module (${socMod.block || socMod.label || dotted}) proving RTL invariants with standard kernel rules.`;
+    const intuition = 'Part of the zero-Mathlib silicon proof stack connecting Lean 4 hardware specifications directly to cycle-accurate Verilog RTL and placed SKY130 silicon.';
+    return {
+      title: dotted,
+      tag: 'SILICON MODULE · ZERO MATHLIB',
+      tone: 'pure',
+      body: `${tech}\x1e${intuition}`,
     };
   }
   return null;

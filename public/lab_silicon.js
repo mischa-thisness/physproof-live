@@ -39,6 +39,58 @@ function svgEl(tag, attrs = {}) {
   return node;
 }
 
+const tip = (el, key, live = '') => {
+  if (el && key) el.setAttribute('data-tip-key', String(key));
+  if (el && live) el.setAttribute('data-tip-live', String(live));
+  return el;
+};
+
+const dynTip = (el, title, tag, tone, tech, intuition) => {
+  if (!el) return el;
+  el.setAttribute('data-tip-title', String(title || ''));
+  el.setAttribute('data-tip-tag', String(tag || ''));
+  el.setAttribute('data-tip-tone', String(tone || 'neutral'));
+  el.setAttribute('data-tip', `${String(tech || '').trim()}\x1e${String(intuition || '').trim()}`);
+  return el;
+};
+
+function mapTipTone(t) {
+  const s = String(t || '').toLowerCase();
+  if (s === 'pure' || s === 'proved') return 'pure';
+  if (s === 'neon' || s === 'cyan' || s === 'live' || s === 'progress') return 'live';
+  if (s === 'audit' || s === 'gold' || s === 'sorry') return 'sorry';
+  if (s === 'blocker' || s === 'ax' || s === 'crit') return 'ax';
+  if (s === 'obstruction' || s === 'meta' || s === 'pillar') return 'pillar';
+  return 'neutral';
+}
+
+const MUTANT_INTUITION = Object.freeze({
+  0: 'Like two polite opposing switches that never turn on together: one cleanly connects the output wire to full power (1.8 V) or ground (0 V), snapping noisy signals back into crisp 1s and 0s.',
+  1: 'Putting an NMOS transistor in the top slot is like filling a tank through a valve that shuts half a volt early: the output stalls at V_DD - V_tn instead of 1.8 V, starving downstream gates of a clean HIGH.',
+  2: 'Without a top pull-up switch, turning the bottom transistor off leaves the output wire disconnected like an unattached antenna—it floats unpredictably in MetaX instead of snapping to 1.',
+  3: 'Turning both top and bottom switches on together wires the supply straight to ground: over 1.45 mA of destructive crowbar current surges through the gate while pinning the output in limbo.',
+  4: 'Digital gates stay crisp only because peak gain exceeds 1; once gain collapses below 1, every gate shrinks signals further until 1s and 0s blur together and the butterfly eye slams shut.',
+  5: 'Named after Buridan\'s donkey stuck between identical haystacks: holding V_in right on switching midpoint V_M traps a continuous CMOS gate in MetaX because voltage cannot jump instantaneously.',
+  6: 'A sneaky sequential race that passes every static DC check: overlapping master and slave clocks open both airlock doors at once so incoming data races straight through and collides in ShortConflict.',
+});
+
+const VECTOR_INTUITION = Object.freeze({
+  'String.Internal.append': 'Tactic error-formatting boilerplate drags an opaque string helper straight into purely numerical proof closures, blocking zero-opaque CIC_0 verification until rewritten.',
+  'eq_false / eq_true': 'Innocent simp rules rewrite propositions into equalities with True or False via propext—making purely constructive finite checks look classical on paper.',
+  'and_self': 'Rewriting (P and P) = P as an equality instead of logical equivalence silently injects propext into simple boolean and arithmetic simplifications.',
+  'Eq.propIntro': 'Low-level Lean Init helper wrapping propext whenever simp, decide, or omega converts logical equivalence into propositional equality.',
+  'Int.subNatNat_elim': 'Signed-integer arithmetic helper pulled in by omega bounds; replacing it with direct constructive Nat/Int combinators eliminates propext cleanly.',
+  'Nat.le_div_iff_mul_le': 'Division-inequality simp lemma that sneaks Init propext into exact integer and rational certificates unless discharged constructively.',
+  'Lean.opaqueId': 'Internal opaque barrier inserted by grind and ring tactics; stripping it unlocks zero-opaque nanoda_lib verification and massive DAG compression.',
+});
+
+const LADDER_INTUITION = Object.freeze({
+  'landauer-300k': 'Nature\'s absolute floor for forgetting one classical bit at room temperature: no silicon, biological, or quantum computer can erase a bit cheaper without breaking the Second Law.',
+  'sky130-inv': 'Why real transistors burn ~564,000x the Landauer floor: paying 1.62 fJ buys a wide >600 mV butterfly safety cushion so room-temperature thermal noise cannot flip bits.',
+  'soc001-vault': 'Scaling from one inverter to a full 64-bit hardware capability vault gate costs ~103.7 fJ and crosses from formal RTL-IR proofs into external Yosys gate synthesis (SOC-007).',
+  'soc008-foundry': 'Real chip wires, manufacturing variations, temperature corners, and cosmic-ray bit flips live in physical silicon beyond math—explicitly fenced off under SOC-008.',
+});
+
 export function siliconStatusMeta(status) {
   const s = String(status || 'IN PROGRESS').toUpperCase();
   if (s === 'PROVED & KERNEL-VERIFIED' || s === 'PASS' || s === 'PURE CIC_0') {
@@ -1083,6 +1135,7 @@ function buildInfectionVectorsSvg(vectors, totalClosures) {
     viewBox: `0 0 ${W} ${H}`,
     role: 'img',
     'aria-label': '79-closure Init axiom and opaque infection vectors bar chart',
+    'data-tip-key': 'lab.silicon.infection_vectors',
   });
 
   const hdr = svgEl('text', { x: 4, y: 12, class: 'si-svg-sub' });
@@ -1092,11 +1145,26 @@ function buildInfectionVectorsSvg(vectors, totalClosures) {
   vectors.forEach((vec, idx) => {
     const y = padT + idx * rowH;
     const pct = Math.max(0, Math.min(1, vec.count / Math.max(1, totalClosures)));
+    const grp = svgEl('g', { class: 'si-vec-row' });
+    const kindTag = vec.kind === 'opaque' ? 'OPAQUE VECTOR' : vec.kind === 'init_omega' ? 'INIT OMEGA VECTOR' : 'INIT PROPEXT VECTOR';
+    const vecTone = vec.kind === 'opaque' ? 'ax' : vec.kind === 'init_omega' ? 'sorry' : 'pillar';
+    const vecTech = `${vec.name} appears in ${vec.count}/${totalClosures} live R2 closures (${Number(vec.pct ?? pct * 100).toFixed(1)}%). ${vec.note || ''}`;
+    const vecInt = VECTOR_INTUITION[vec.name] || 'Routine Lean Init tactic plumbing that silently pulls axioms or opaques into finite arithmetic proofs until replaced by ZeroAxiomKit combinators.';
+    dynTip(grp, `Init Vector: ${vec.name}`, `${kindTag} · ${vec.count}/${totalClosures}`, vecTone, vecTech, vecInt);
+
+    grp.appendChild(svgEl('rect', {
+      x: 0,
+      y: (y - 1).toFixed(1),
+      width: W,
+      height: rowH - 2,
+      fill: 'transparent',
+    }));
+
     const lbl = svgEl('text', { x: padL - 8, y: (y + 15).toFixed(1), class: 'si-svg-lbl', 'text-anchor': 'end' });
     lbl.textContent = vec.name;
-    svg.appendChild(lbl);
+    grp.appendChild(lbl);
 
-    svg.appendChild(svgEl('rect', {
+    grp.appendChild(svgEl('rect', {
       x: padL,
       y: (y + 3).toFixed(1),
       width: barW,
@@ -1106,7 +1174,7 @@ function buildInfectionVectorsSvg(vectors, totalClosures) {
     }));
 
     const cls = vec.kind === 'opaque' ? 'si-bar-opaque' : vec.kind === 'init_omega' ? 'si-bar-omega' : 'si-bar-propext';
-    svg.appendChild(svgEl('rect', {
+    grp.appendChild(svgEl('rect', {
       x: padL,
       y: (y + 3).toFixed(1),
       width: Math.max(3, pct * barW).toFixed(1),
@@ -1117,7 +1185,8 @@ function buildInfectionVectorsSvg(vectors, totalClosures) {
 
     const cnt = svgEl('text', { x: padL + barW + 6, y: (y + 15).toFixed(1), class: 'si-svg-lbl' });
     cnt.textContent = `${vec.count}/${totalClosures}`;
-    svg.appendChild(cnt);
+    grp.appendChild(cnt);
+    svg.appendChild(grp);
   });
 
   return svg;
@@ -1167,6 +1236,7 @@ function buildEnergyLadderSvg(rungs, liveEnergyFj) {
     viewBox: `0 0 ${W} ${H}`,
     role: 'img',
     'aria-label': 'Log-scale thermodynamic energy ladder from Landauer 2.871 zJ to SKY130 CMOS and 64-bit SOC-001 vault gate',
+    'data-tip-key': 'lab.silicon.energy_ladder',
   });
 
   // Decade ticks 10^-21 .. 10^-11 J
@@ -1215,8 +1285,19 @@ function buildEnergyLadderSvg(rungs, liveEnergyFj) {
     const col = toneColors[rg.tone] || '#38e8ff';
     const above = idx % 2 === 0;
     const stemY = above ? trackY - 30 : trackY + 30;
-    svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: trackY, x2: x.toFixed(1), y2: stemY, stroke: col, 'stroke-width': 1.4 }));
-    svg.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: trackY, r: 6.5, fill: col, stroke: '#030508', 'stroke-width': 2 }));
+    const grp = svgEl('g', { class: 'si-ladder-rung' });
+    if (rg.module) grp.setAttribute('data-lean-mod', rg.module);
+    const rgTech = `${rg.rung || rg.label}: ${rg.display} (${rg.ratio_landauer}) · ${rg.tcb_tag}. ${rg.detail || ''}`;
+    const rgInt = LADDER_INTUITION[rg.id] || 'Shows how each architectural layer trades physical switching energy for noise immunity, verification tractability, or manufacturing headroom.';
+    dynTip(grp, rg.label || rg.rung, `${rg.display} · ${rg.tcb_tag}`, mapTipTone(rg.tone), rgTech, rgInt);
+
+    const hitW = 190;
+    const hitX = Math.max(0, Math.min(W - hitW, idx === 0 ? x - 12 : idx === rungs.length - 1 ? x - hitW + 12 : x - hitW * 0.5));
+    const hitY = above ? 4 : trackY - 12;
+    const hitH = above ? trackY + 8 : H - trackY - 8;
+    grp.appendChild(svgEl('rect', { x: hitX.toFixed(1), y: hitY.toFixed(1), width: hitW, height: hitH, fill: 'transparent' }));
+    grp.appendChild(svgEl('line', { x1: x.toFixed(1), y1: trackY, x2: x.toFixed(1), y2: stemY, stroke: col, 'stroke-width': 1.4 }));
+    grp.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: trackY, r: 6.5, fill: col, stroke: '#030508', 'stroke-width': 2 }));
 
     const t1 = svgEl('text', {
       x: x.toFixed(1),
@@ -1234,16 +1315,28 @@ function buildEnergyLadderSvg(rungs, liveEnergyFj) {
       'text-anchor': idx === 0 ? 'start' : idx === rungs.length - 1 ? 'end' : 'middle',
     });
     t2.textContent = `${rg.label} (${rg.ratio_landauer})`;
-    svg.append(t1, t2);
+    grp.append(t1, t2);
+    svg.appendChild(grp);
   });
 
   // Dynamic live operating diamond from V_DD / Fanout controls
-  svg.appendChild(svgEl('polygon', {
+  const liveRatio = Math.round((liveEnergyFj * 1e6) / 2.87058017);
+  const liveGrp = svgEl('g', { class: 'si-ladder-live' });
+  dynTip(
+    liveGrp,
+    'Live SKY130 Operating Point',
+    `${liveEnergyFj.toFixed(2)} fJ / FLIP`,
+    'live',
+    `Current Lab 1 inverter switching energy E_sw = 1/2 C_L V_DD^2 = ${liveEnergyFj.toFixed(2)} fJ (${liveRatio.toLocaleString('en-US')}x Landauer k_B T ln 2 at 300 K).`,
+    'This glowing diamond glides live along the log scale whenever you adjust Supply V_DD or Fanout above—showing directly how voltage and load change heat per bit.'
+  );
+  liveGrp.appendChild(svgEl('polygon', {
     points: `${xLive.toFixed(1)},${trackY - 11} ${(xLive + 8).toFixed(1)},${trackY} ${xLive.toFixed(1)},${trackY + 11} ${(xLive - 8).toFixed(1)},${trackY}`,
     fill: '#ffffff',
     stroke: '#38e8ff',
     'stroke-width': 2,
   }));
+  svg.appendChild(liveGrp);
 
   return svg;
 }
@@ -1311,8 +1404,9 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   let seenSeq = getMaxSeq(doc);
   let unseenCount = 0;
 
-  const leanMod = (el, mod) => {
+  const leanMod = (el, mod, decl = '') => {
     if (el && mod) el.dataset.leanMod = mod;
+    if (el && decl) el.dataset.leanDecl = decl;
     return el;
   };
 
@@ -1324,11 +1418,11 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
 
   const heroTop = domEl('div', 'si-hero-top');
   const eyebrow = domEl('div', 'si-hero-eyebrow');
-  const pulsePill = domEl('span', 'si-pulse-pill');
+  const pulsePill = tip(domEl('span', 'si-pulse-pill'), 'lab.silicon.pulse_live');
   pulsePill.append(domEl('span', 'si-pulse-dot'), document.createTextNode('PULSE · 15s APPEND-ONLY'));
   eyebrow.append(
-    domEl('span', 'si-pill si-st-proved', 'TIER-0 PURE CIC₀ (axioms = ∅)'),
-    domEl('span', 'si-pill si-st-audit', 'SKY130 1.8 V · SOC-014'),
+    tip(domEl('span', 'si-pill si-st-proved', 'TIER-0 PURE CIC₀ (axioms = ∅)'), 'lab.silicon.cic0_tier'),
+    tip(domEl('span', 'si-pill si-st-audit', 'SKY130 1.8 V · SOC-014'), 'lab.silicon.soc014_badge'),
     pulsePill
   );
 
@@ -1340,7 +1434,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     heroActs.appendChild(bCmos);
   }
   if (onOpenLive) {
-    const bLive = domEl('button', 'btn btn-xs', 'OPEN #LIVE FEED');
+    const bLive = tip(domEl('button', 'btn btn-xs', 'OPEN #LIVE FEED'), 'lab.silicon.pulse_live');
     bLive.type = 'button';
     bLive.addEventListener('click', () => onOpenLive());
     heroActs.appendChild(bLive);
@@ -1349,7 +1443,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
 
   const heroTitle = domEl('h2', 'si-hero-title', 'BIT FROM ELECTRON → IT FROM BIT · THE ZERO-AXIOM CIC₀ SILICON & AXIOM ARCHAEOLOGY LAB');
   const heroSub = domEl('p', 'si-hero-sub', doc.subtitle || '');
-  const noticeBar = domEl('div', 'si-notice-txt', doc.epistemic_notice || '');
+  const noticeBar = tip(domEl('div', 'si-notice-txt', doc.epistemic_notice || ''), 'lab.silicon.epistemic_boundary');
   hero.append(heroTop, heroTitle, heroSub, noticeBar);
 
   const kpiStrip = domEl('div', 'si-kpi-strip');
@@ -1361,14 +1455,47 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     const tot = k.total_closures ?? doc.archaeology?.total_manifest ?? 79;
     const auditPass = k.blind_audit_pass || '3/3';
     const forgeMut = k.forge_mutants_killed ?? 66;
+    const kwBytes = Number(k.kernel_wasm_bytes || 483576).toLocaleString('en-US');
     kpiStrip.textContent = '';
-    for (const [label, val, sub, boxCls, vCls] of [
-      ['PURE CIC₀ VERIFIED SPINE', `${baseCic0} → ${curCic0} CLOSURES`, `${k.cic0_purified_physproof ?? 15} purified PhysProof + ${k.cic0_new_cmos0 ?? 9} Cmos0 · ${auditPass} blind /lean-audit PASS`, 'is-pure', 'c-si-pure'],
-      ['HARDWARE & FORGE MUTANTS', `${k.mutants_total ?? 6}/6 CMOS · ${forgeMut}/${forgeMut} FORGE`, 'C1–C6 live fault injection · PhysProofSoC.CmosMutants0 (0 axioms)', 'is-gold', 'c-si-gold'],
-      ['SKY130 ÷ LANDAUER FLOOR', `${(curVtc.landauerRatio / 1e5).toFixed(2)}×10⁵ × k_B T ln 2`, `${curVtc.eSwFj.toFixed(2)} fJ/flip @ ${(curVtc.vddMv / 1000).toFixed(2)} V vs 2.871 zJ (300 K)`, 'is-cyan', 'c-si-cyan'],
-      ['APPEND-ONLY EXPEDITION LOG', `${disps.length} DISPATCHES`, `${tot}/${tot} R2 NDJSON scanned · fail-closed 409 R2 guard`, 'is-meta', 'c-si-meta'],
+    for (const [label, val, sub, boxCls, vCls, tk, liveNote] of [
+      [
+        'PURE CIC₀ VERIFIED SPINE',
+        `${baseCic0} → ${curCic0} CLOSURES`,
+        `${k.cic0_purified_physproof ?? 15} purified PhysProof + ${k.cic0_new_cmos0 ?? 9} Cmos0 · ${auditPass} blind /lean-audit PASS`,
+        'is-pure',
+        'c-si-pure',
+        'lab.silicon.kpi_cic0',
+        `${baseCic0} baseline + ${k.cic0_purified_physproof ?? 15} purified + ${k.cic0_new_cmos0 ?? 9} Cmos0 = ${curCic0} pure CIC_0 (${auditPass} blind audit PASS)`,
+      ],
+      [
+        'HARDWARE & FORGE MUTANTS',
+        `${k.mutants_total ?? 6}/6 CMOS · ${forgeMut}/${forgeMut} FORGE`,
+        'C1–C6 live fault injection · PhysProofSoC.CmosMutants0 (0 axioms)',
+        'is-gold',
+        'c-si-gold',
+        'lab.silicon.kpi_mutants',
+        `${k.mutants_total ?? 6}/6 CMOS hardware mutants + ${forgeMut}/${forgeMut} physproof-forge security guard mutants killed`,
+      ],
+      [
+        'SKY130 ÷ LANDAUER FLOOR',
+        `${(curVtc.landauerRatio / 1e5).toFixed(2)}×10⁵ × k_B T ln 2`,
+        `${curVtc.eSwFj.toFixed(2)} fJ/flip @ ${(curVtc.vddMv / 1000).toFixed(2)} V vs 2.871 zJ (300 K)`,
+        'is-cyan',
+        'c-si-cyan',
+        'lab.silicon.kpi_landauer',
+        `Live: ${curVtc.eSwFj.toFixed(2)} fJ @ ${(curVtc.vddMv / 1000).toFixed(2)} V, FO=${curVtc.fanout} (${Math.round(curVtc.landauerRatio).toLocaleString('en-US')}x Landauer)`,
+      ],
+      [
+        'APPEND-ONLY EXPEDITION LOG',
+        `${disps.length} DISPATCHES`,
+        `${tot}/${tot} R2 NDJSON scanned · fail-closed 409 R2 guard`,
+        'is-meta',
+        'c-si-meta',
+        'lab.silicon.kpi_audit_log',
+        `kernel.wasm ${kwBytes} B target-cone audit · ${tot}/${tot} R2 closures · ${disps.length} append-only dispatches`,
+      ],
     ]) {
-      const tile = domEl('div', `si-kpi ${boxCls}`);
+      const tile = tip(domEl('div', `si-kpi ${boxCls}`), tk, liveNote);
       tile.append(domEl('span', 'si-kpi-k', label), domEl('span', `si-kpi-v ${vCls}`, val), domEl('span', 'si-kpi-sub', sub));
       kpiStrip.appendChild(tile);
     }
@@ -1380,14 +1507,14 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   // ===========================================================================
   const lab1 = domEl('section', 'si-sec');
   lab1.setAttribute('aria-label', 'Interactive SKY130 CMOS Transistor Die, Butterfly Eye, and Dual-Phase DFF Oscilloscope');
-  const lab1Hdr = domEl('div', 'si-sec-hdr');
+  const lab1Hdr = tip(domEl('div', 'si-sec-hdr'), 'lab.silicon.lab1_hdr');
   lab1Hdr.append(
     domEl('span', 'si-sec-title', 'LAB 1 · SKY130 CMOS TRANSISTOR DIE, BUTTERFLY NOISE-MARGIN EYE & DUAL-PHASE DFF OSCILLOSCOPE'),
     domEl('span', 'si-sec-sub', '100% client-RAM #![no_std] Rust ui.wasm · 7 tactile fault kill switches (Healthy + C1–C6)')
   );
 
   const mutants = Array.isArray(doc.mutants) && doc.mutants.length ? doc.mutants : [];
-  const killGrid = domEl('div', 'si-kill-grid');
+  const killGrid = tip(domEl('div', 'si-kill-grid'), 'lab.silicon.mutants');
   const killBtns = new Map();
 
   for (const m of mutants) {
@@ -1395,6 +1522,10 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     btn.type = 'button';
     btn.id = `si-kill-${m.id}`;
     btn.setAttribute('aria-pressed', m.id === 0 ? 'true' : 'false');
+    leanMod(btn, m.module || 'PhysProofSoC.CmosMutants0', m.theorem || '');
+    const mTech = `${m.failure_mode || ''} Lattice outcome: ${m.lattice || '—'}. Lean CIC_0 witness: ${m.theorem || m.module || 'PhysProofSoC.Cmos0'} (0 axioms).`;
+    const mInt = MUTANT_INTUITION[m.id] || 'Injects a real silicon hardware defect into the live ui.wasm CMOS model so you can verify our pure CIC_0 proofs catch it.';
+    dynTip(btn, m.name || m.code, `${m.code} · ${m.lattice || 'CMOS0'}`, mapTipTone(m.tone), mTech, mInt);
     const top = domEl('div', 'si-kill-top');
     top.append(domEl('span', 'si-kill-code', m.code), domEl('span', 'si-kill-led'));
     btn.append(top, domEl('span', 'si-kill-name', m.short || m.name));
@@ -1426,24 +1557,24 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   const verdictBox = domEl('div', 'si-verdict tone-pure');
   const verdictRow = domEl('div', 'si-verdict-row');
   const verdictLeft = domEl('div', 'si-verdict-left');
-  const verdictLatticePill = domEl('span', 'si-pill si-st-proved', 'LATTICE: High1');
-  const verdictStaticPill = domEl('span', 'si-pill si-st-proved', 'STATIC DISCIPLINE: PASS');
+  const verdictLatticePill = tip(domEl('span', 'si-pill si-st-proved', 'LATTICE: High1'), 'lab.silicon.lattice_4val');
+  const verdictStaticPill = tip(domEl('span', 'si-pill si-st-proved', 'STATIC DISCIPLINE: PASS'), 'lab.silicon.static_discipline');
   const verdictThmChip = domEl('span', 'si-code-chip', '');
   verdictLeft.append(verdictLatticePill, verdictStaticPill, verdictThmChip);
-  const verdictSrcBtn = domEl('button', 'btn btn-xs', '#SOURCE LEAN');
+  const verdictSrcBtn = leanMod(domEl('button', 'btn btn-xs', '#SOURCE LEAN'), 'PhysProofSoC.Cmos0');
   verdictSrcBtn.type = 'button';
   verdictSrcBtn.addEventListener('click', () => {
     const m = mutants.find((x) => x.id === state.mutantId) || mutants[0];
     if (m?.module) onOpenSource?.(m.module);
   });
   verdictRow.append(verdictLeft, verdictSrcBtn);
-  const verdictDesc = domEl('div', 'si-verdict-desc', '');
+  const verdictDesc = tip(domEl('div', 'si-verdict-desc', ''), 'lab.silicon.mutants');
   verdictBox.append(verdictRow, verdictDesc);
 
   // 4 Precision Sliders (V_DD, V_in, V_tn, Fanout)
   const ctrlGrid = domEl('div', 'si-ctrl-grid');
-  function makeSlider(label, min, max, step, val, fmt, onChange, presets = []) {
-    const box = domEl('div', 'si-slider-box');
+  function makeSlider(label, min, max, step, val, fmt, onChange, presets = [], tipKey = '') {
+    const box = tip(domEl('div', 'si-slider-box'), tipKey);
     const top = domEl('div', 'si-slider-top');
     const lbl = domEl('span', '', label);
     const vEl = domEl('span', 'si-slider-val', fmt(val));
@@ -1496,7 +1627,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       }
       recomputeAll();
     },
-    [['0.9V', () => 900], ['1.8V SKY130', () => 1800], ['2.5V', () => 2500]]
+    [['0.9V', () => 900], ['1.8V SKY130', () => 1800], ['2.5V', () => 2500]],
+    'lab.silicon.slider_vdd'
   );
 
   const sVin = makeSlider(
@@ -1514,7 +1646,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       ['LOW 0mV', () => 0],
       ['BURIDAN V_M', () => Math.round(curVtc.vM)],
       ['HIGH V_DD', () => state.vddMv],
-    ]
+    ],
+    'lab.silicon.slider_vin'
   );
 
   const sVtn = makeSlider(
@@ -1528,7 +1661,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       state.vtnMv = v;
       recomputeAll();
     },
-    [['350mV', () => 350], ['520mV', () => 520], ['800mV', () => 800]]
+    [['350mV', () => 350], ['520mV', () => 520], ['800mV', () => 800]],
+    'lab.silicon.slider_vtn'
   );
 
   const sFo = makeSlider(
@@ -1542,7 +1676,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       state.fanout = v;
       recomputeAll();
     },
-    [['FO1', () => 1], ['FO4', () => 4], ['FO16', () => 16]]
+    [['FO1', () => 1], ['FO4', () => 4], ['FO16', () => 16]],
+    'lab.silicon.slider_fanout'
   );
 
   ctrlGrid.append(sVdd.box, sVin.box, sVtn.box, sFo.box);
@@ -1551,10 +1686,10 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   const stage2 = domEl('div', 'si-stage-2');
 
   const dieBox = domEl('div', 'si-scope-box');
-  const dieHdr = domEl('div', 'si-scope-hdr');
+  const dieHdr = tip(domEl('div', 'si-scope-hdr'), 'lab.silicon.die_canvas');
   const dieRate = domEl('span', 'si-pill si-st-progress', 'CARRIERS LIVE · 60Hz');
   dieHdr.append(domEl('span', '', 'LIVE SKY130 CMOS TRANSISTOR CROSS-SECTION & CARRIER STREAM'), dieRate);
-  const dieCanvas = document.createElement('canvas');
+  const dieCanvas = tip(document.createElement('canvas'), 'lab.silicon.die_canvas');
   dieCanvas.className = 'si-canvas-die';
   dieCanvas.width = 720;
   dieCanvas.height = 440;
@@ -1563,10 +1698,10 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   dieBox.append(dieHdr, dieCanvas);
 
   const vtcBox = domEl('div', 'si-scope-box');
-  const vtcHdr = domEl('div', 'si-scope-hdr');
+  const vtcHdr = tip(domEl('div', 'si-scope-hdr'), 'lab.silicon.butterfly_canvas');
   const vtcMsBadge = domEl('span', 'si-pill si-st-proved', 'ui.wasm < 0.1 ms');
   vtcHdr.append(domEl('span', '', 'BUTTERFLY NOISE-MARGIN EYE DIAGRAM · V_out(V_in) vs MIRROR'), vtcMsBadge);
-  const vtcCanvas = document.createElement('canvas');
+  const vtcCanvas = tip(document.createElement('canvas'), 'lab.silicon.butterfly_canvas');
   vtcCanvas.className = 'si-canvas-vtc';
   vtcCanvas.width = 720;
   vtcCanvas.height = 440;
@@ -1604,15 +1739,15 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   const kv6 = domEl('div', 'si-kv-6');
   function renderVtcKv() {
     kv6.textContent = '';
-    for (const [k, v, s] of [
-      ['OUTPUT RAILS (V_OL / V_OH)', `${curVtc.vOl.toFixed(0)} / ${curVtc.vOh.toFixed(0)} mV`, `0 <= V_OL < V_IL < V_IH < V_OH <= ${curVtc.vddMv}`],
-      ['INPUT KNEES (V_IL / V_IH)', `${curVtc.vIl.toFixed(0)} / ${curVtc.vIh.toFixed(0)} mV`, `Buridan chasm width ${(curVtc.vIh - curVtc.vIl).toFixed(0)} mV`],
-      ['NOISE MARGINS (NM_L / NM_H)', `${curVtc.nmL.toFixed(0)} / ${curVtc.nmH.toFixed(0)} mV`, curVtc.staticOk ? 'Regenerative eye OPEN' : 'STATIC DISCIPLINE BROKEN'],
-      ['CURRENTS (I_p / I_n / I_sh)', `${curVtc.opIp.toFixed(0)} / ${curVtc.opIn.toFixed(0)} / ${curVtc.opIshort.toFixed(0)} uA`, curVtc.opIshort > 500 ? 'CROWBAR SHORT SURGE' : 'Static rail leakage ~0'],
-      ['SWITCH ENERGY (½ C V²)', `${curVtc.eSwFj.toFixed(2)} fJ`, `64-bit SOC-001 ≈ ${(curVtc.eSwFj * 64).toFixed(1)} fJ`],
-      ['LANDAUER RATIO (300 K)', `${Math.round(curVtc.landauerRatio).toLocaleString()} × kT ln 2`, 'vs 2.871 zJ thermodynamic floor'],
+    for (const [k, v, s, tk] of [
+      ['OUTPUT RAILS (V_OL / V_OH)', `${curVtc.vOl.toFixed(0)} / ${curVtc.vOh.toFixed(0)} mV`, `0 <= V_OL < V_IL < V_IH < V_OH <= ${curVtc.vddMv}`, 'lab.silicon.static_discipline'],
+      ['INPUT KNEES (V_IL / V_IH)', `${curVtc.vIl.toFixed(0)} / ${curVtc.vIh.toFixed(0)} mV`, `Buridan chasm width ${(curVtc.vIh - curVtc.vIl).toFixed(0)} mV`, 'lab.silicon.buridan_chasm'],
+      ['NOISE MARGINS (NM_L / NM_H)', `${curVtc.nmL.toFixed(0)} / ${curVtc.nmH.toFixed(0)} mV`, curVtc.staticOk ? 'Regenerative eye OPEN' : 'STATIC DISCIPLINE BROKEN', 'lab.silicon.butterfly_canvas'],
+      ['CURRENTS (I_p / I_n / I_sh)', `${curVtc.opIp.toFixed(0)} / ${curVtc.opIn.toFixed(0)} / ${curVtc.opIshort.toFixed(0)} uA`, curVtc.opIshort > 500 ? 'CROWBAR SHORT SURGE' : 'Static rail leakage ~0', 'lab.silicon.die_canvas'],
+      ['SWITCH ENERGY (½ C V²)', `${curVtc.eSwFj.toFixed(2)} fJ`, `64-bit SOC-001 ≈ ${(curVtc.eSwFj * 64).toFixed(1)} fJ`, 'lab.silicon.slider_fanout'],
+      ['LANDAUER RATIO (300 K)', `${Math.round(curVtc.landauerRatio).toLocaleString()} × kT ln 2`, 'vs 2.871 zJ thermodynamic floor', 'lab.silicon.kpi_landauer'],
     ]) {
-      const cell = domEl('div', 'si-kv-cell');
+      const cell = tip(domEl('div', 'si-kv-cell'), tk);
       cell.append(domEl('span', 'si-kv-k', k), domEl('span', 'si-kv-v', v), domEl('span', 'si-kv-s', s));
       kv6.appendChild(cell);
     }
@@ -1620,8 +1755,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
 
   // Dual-Phase Master-Slave DFF Timing Oscilloscope
   const dffBox = domEl('div', 'si-scope-box');
-  const dffHdr = domEl('div', 'si-scope-hdr');
-  const dffStatusPill = domEl('span', 'si-pill si-st-proved', 'DETERMINISTIC LATCH · High1');
+  const dffHdr = tip(domEl('div', 'si-scope-hdr'), 'lab.silicon.dff_scope');
+  const dffStatusPill = tip(domEl('span', 'si-pill si-st-proved', 'DETERMINISTIC LATCH · High1'), 'lab.silicon.dff_scope');
   dffHdr.append(domEl('span', '', 'DUAL-PHASE MASTER-SLAVE DFF TIMING OSCILLOSCOPE · ui.wasm::silicon_dff_waveform'), dffStatusPill);
 
   const dffCtrl = domEl('div', 'si-ctrl-grid-3');
@@ -1641,7 +1776,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       ['SETUP HIT 455ps', () => 455],
       ['HOLD HIT 495ps', () => 495],
       ['LATE 660ps', () => 660],
-    ]
+    ],
+    'lab.silicon.dff_data_edge'
   );
 
   const sOverlap = makeSlider(
@@ -1655,7 +1791,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       state.overlapPs = v;
       recomputeAll();
     },
-    [['0ps SAFE', () => 0], ['40ps RACE', () => 40], ['90ps C6', () => 90]]
+    [['0ps SAFE', () => 0], ['40ps RACE', () => 40], ['90ps C6', () => 90]],
+    'lab.silicon.dff_overlap'
   );
   const ovSlider = sOverlap.inp;
 
@@ -1670,17 +1807,18 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       state.tSetupPs = v;
       recomputeAll();
     },
-    [['30ps', () => 30], ['50ps SKY130', () => 50], ['100ps', () => 100]]
+    [['30ps', () => 30], ['50ps SKY130', () => 50], ['100ps', () => 100]],
+    'lab.silicon.dff_setup_hold'
   );
   dffCtrl.append(sDataEdge.box, sOverlap.box, sSetup.box);
 
-  const dffCanvas = document.createElement('canvas');
+  const dffCanvas = tip(document.createElement('canvas'), 'lab.silicon.dff_scope');
   dffCanvas.className = 'si-canvas-dff';
   dffCanvas.width = 1080;
   dffCanvas.height = 300;
   dffCanvas.setAttribute('aria-label', 'Dual-phase master-slave DFF timing oscilloscope showing phi1, phi2, D, Q_master, and Q_slave');
   const dffCtx = dffCanvas.getContext('2d');
-  const dffSummary = domEl('div', 'si-verdict-desc', '');
+  const dffSummary = tip(domEl('div', 'si-verdict-desc', ''), 'lab.silicon.dff_scope');
   dffBox.append(dffHdr, dffCtrl, dffCanvas, dffSummary);
 
   lab1.append(lab1Hdr, killGrid, verdictBox, ctrlGrid, stage2, kv6, dffBox);
@@ -1690,7 +1828,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   // ===========================================================================
   const lab2 = domEl('section', 'si-sec');
   lab2.setAttribute('aria-label', '79-Closure Axiom Archaeology and CIC_0 DAG Collapse Matrix');
-  const lab2Hdr = domEl('div', 'si-sec-hdr');
+  const lab2Hdr = tip(domEl('div', 'si-sec-hdr'), 'lab.silicon.lab2_hdr');
   lab2Hdr.append(
     domEl('span', 'si-sec-title', 'LAB 2 · 79-CLOSURE AXIOM ARCHAEOLOGY & PURE CIC₀ DAG COLLAPSE MATRIX'),
     domEl('span', 'si-sec-sub', 'Live R2 nanoda_lib telemetry · 1-click kernel.wasm verification on every closure')
@@ -1706,33 +1844,53 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     archRight.textContent = '';
 
     // Left panel: Secret Init Axiom-Infection Vectors
-    archLeft.appendChild(domEl('div', 'si-sec-title', 'SECRET Init AXIOM-INFECTION VECTORS (79/79 LIVE CLOSURES)'));
+    archLeft.appendChild(tip(domEl('div', 'si-sec-title', 'SECRET Init AXIOM-INFECTION VECTORS (79/79 LIVE CLOSURES)'), 'lab.silicon.infection_vectors'));
     const axChips = domEl('div', 'si-ax-chips');
+    const axTipMap = {
+      propext: 'lab.silicon.ax_propext',
+      'Quot.sound': 'lab.silicon.ax_quotsound',
+      'Classical.choice': 'lab.silicon.ax_choice',
+    };
     for (const ax of arch.axiom_counts || []) {
-      axChips.appendChild(domEl('span', 'si-pill si-st-audit', `${ax.name}: ${ax.count}/${arch.total_manifest || 79} (${ax.pct}%)`));
+      const tk = axTipMap[ax.name] || 'lab.silicon.infection_vectors';
+      axChips.appendChild(tip(domEl('span', 'si-pill si-st-audit', `${ax.name}: ${ax.count}/${arch.total_manifest || 79} (${ax.pct}%)`), tk, ax.note || ''));
     }
-    axChips.appendChild(domEl('span', 'si-pill si-st-proved', `PURE CIC₀: ${arch.cic0_count ?? 12}`));
-    axChips.appendChild(domEl('span', 'si-pill si-st-progress', `PROPEXT-ONLY: ${arch.propext_only_count ?? 7}`));
+    axChips.appendChild(tip(domEl('span', 'si-pill si-st-proved', `PURE CIC₀: ${arch.cic0_count ?? 12}`), 'lab.silicon.cic0_tier'));
+    axChips.appendChild(tip(domEl('span', 'si-pill si-st-progress', `PROPEXT-ONLY: ${arch.propext_only_count ?? 7}`), 'lab.silicon.ax_propext_only'));
     archLeft.appendChild(axChips);
 
     archLeft.appendChild(
       buildInfectionVectorsSvg(arch.opaque_vectors || [], arch.total_manifest || 79)
     );
     archLeft.appendChild(
-      domEl(
-        'div',
-        'si-comp-note',
-        'Empirical surprise: 59/79 closures pull opaque String.Internal.append, 38/79 pull eq_false/eq_true, 35/79 pull Eq.propIntro, and 20/79 pull Lean.opaqueId — mostly from tactic/simp Init boilerplate rather than genuine mathematical non-constructivity.'
+      tip(
+        domEl(
+          'div',
+          'si-comp-note',
+          'Empirical surprise: 59/79 closures pull opaque String.Internal.append, 38/79 pull eq_false/eq_true, 35/79 pull Eq.propIntro, and 20/79 pull Lean.opaqueId — mostly from tactic/simp Init boilerplate rather than genuine mathematical non-constructivity.'
+        ),
+        'lab.silicon.infection_vectors'
       )
     );
 
     if (Array.isArray(arch.cmos0_verified_closures) && arch.cmos0_verified_closures.length) {
-      const cmosHdr = domEl('div', 'si-kv-k', `NEW CMOS0 PURE CIC₀ SILICON CLOSURES (${arch.cmos0_verified_closures.length} · 0 AXIOMS / 0 QUOTS / 0 OPAQUES)`);
+      const cmosHdr = tip(
+        domEl('div', 'si-kv-k', `NEW CMOS0 PURE CIC₀ SILICON CLOSURES (${arch.cmos0_verified_closures.length} · 0 AXIOMS / 0 QUOTS / 0 OPAQUES)`),
+        'lab.silicon.cic0_tier'
+      );
       const cmosStrip = domEl('div', 'si-cic0-strip');
       for (const c of arch.cmos0_verified_closures) {
-        const btn = domEl('button', 'si-cic0-btn');
+        const mod = c.key === 'cmos0_all_six_mutants' || c.key === 'cmos0_soc014_bundle' ? 'PhysProofSoC.CmosMutants0' : 'PhysProofSoC.Cmos0';
+        const btn = leanMod(domEl('button', 'si-cic0-btn'), mod, c.key);
         btn.type = 'button';
-        btn.title = `${c.label} · ${c.decls} decls · ${c.gz_kb} KiB gz · ${c.ms} ms · ${c.note}`;
+        dynTip(
+          btn,
+          `${c.label} (${c.key})`,
+          `PURE CIC₀ · ${c.decls} DECLS · ${c.ms} MS`,
+          'pure',
+          `${mod} closure (${c.decls} declarations, ${c.gz_kb} KiB gz, ${c.ms} ms in nanoda_lib 0.4.33) with 0 axioms, 0 quotients, and 0 opaque constants. ${c.note || ''}`,
+          'Click to independently typecheck this zero-axiom silicon proof right on your own CPU inside kernel.wasm—no server trust required.'
+        );
         btn.append(
           document.createTextNode(c.key),
           domEl('span', 'si-cic0-meta', ` ${c.decls}d · ${c.ms}ms`)
@@ -1743,12 +1901,25 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       archLeft.append(cmosHdr, cmosStrip);
     }
 
-    const cic0Hdr = domEl('div', 'si-kv-k', `BASELINE LIVE PURE CIC₀ CLOSURES (${(arch.existing_cic0_closures || []).length}/79 · CLICK TO VERIFY IN kernel.wasm)`);
+    const cic0Hdr = tip(
+      domEl('div', 'si-kv-k', `BASELINE LIVE PURE CIC₀ CLOSURES (${(arch.existing_cic0_closures || []).length}/79 · CLICK TO VERIFY IN kernel.wasm)`),
+      'lab.silicon.cic0_tier'
+    );
     const cic0Strip = domEl('div', 'si-cic0-strip');
     for (const c of arch.existing_cic0_closures || []) {
-      const btn = domEl('button', 'si-cic0-btn');
+      const declStr = String(c.decl || '');
+      const modStr = declStr.includes('.') ? declStr.split('.').slice(0, -1).join('.') : declStr;
+      const btn = leanMod(domEl('button', 'si-cic0-btn'), modStr, declStr || c.key);
       btn.type = 'button';
-      btn.title = `${c.decl} · ${c.decls} decls · ${(c.gz_bytes / 1024).toFixed(1)} KB gz`;
+      const gzKb = (Number(c.gz_bytes || 0) / 1024).toFixed(1);
+      dynTip(
+        btn,
+        declStr || c.key,
+        `BASELINE CIC₀ · ${c.decls} DECLS · ${gzKb} KB`,
+        'pure',
+        `Baseline live R2 zero-axiom closure '${c.key}' (${c.decls} declarations, ${gzKb} KB gz) with 0 axioms, 0 quotients, and 0 opaques.`,
+        'One of the 12 foundational physics and control certificates already running in pure zero-axiom CIC_0—click to verify every step locally in kernel.wasm.'
+      );
       btn.append(
         document.createTextNode(c.key),
         domEl('span', 'si-cic0-meta', ` ${c.decls}d`)
@@ -1759,7 +1930,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     archLeft.append(cic0Hdr, cic0Strip);
 
     // Right panel: Before -> After CIC_0 Compression Bars
-    archRight.appendChild(domEl('div', 'si-sec-title', 'BEFORE → AFTER CIC₀ DAG COMPRESSION MATRIX (12 → 36 PURE CIC₀)'));
+    archRight.appendChild(tip(domEl('div', 'si-sec-title', 'BEFORE → AFTER CIC₀ DAG COMPRESSION MATRIX (12 → 36 PURE CIC₀)'), 'lab.silicon.dag_collapse'));
     const compList = domEl('div', 'si-comp-list');
     const targets = arch.compression_targets || [];
     const maxDecls = targets.reduce((mx, t) => Math.max(mx, Number(t.before_decls) || 0), 2800);
@@ -1767,26 +1938,45 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     for (const t of targets) {
       const sm = siliconStatusMeta(t.status);
       const row = domEl('article', `si-comp-row ${sm.cardCls}`);
-      const top = domEl('div', 'si-comp-top');
+      const ratio = t.after_decls > 0 ? (t.before_decls / t.after_decls).toFixed(1) : '1.0';
+      const axBeforeTxt = Array.isArray(t.axioms_before) && t.axioms_before.length ? t.axioms_before.join(', ') : 'none';
+      const compTech = `Collapsed ${t.before_decls.toLocaleString('en-US')} -> ${t.after_decls.toLocaleString('en-US')} decls (${ratio}x smaller; eliminated [${axBeforeTxt}] and ${t.init_vecs ?? 0} Init vectors). ${t.note || ''}`;
+      const compInt = `Replacing heavy BitVec, omega, and grind tactic plumbing with pure CIC_0 combinators stripped away hidden axioms and shrank this browser-checkable proof by ${ratio}x.`;
+
+      const top = dynTip(domEl('div', 'si-comp-top'), t.label, `${ratio}× CIC₀ COLLAPSE`, mapTipTone(sm.key), compTech, compInt);
       top.append(
         domEl('span', 'si-comp-title', t.label),
         domEl('span', sm.pillCls, sm.label)
       );
-      const ratio = t.after_decls > 0 ? (t.before_decls / t.after_decls).toFixed(1) : '1.0';
       const nums = domEl('div', 'si-comp-nums');
       nums.append(
-        domEl('span', 'si-code-chip', `${t.before_decls.toLocaleString()} → ${t.after_decls.toLocaleString()} decls (${ratio}×)`),
-        domEl('span', 'si-code-chip', t.after_gz_kb ? `${t.after_gz_kb} KiB gz · ${t.verify_ms ?? '—'} ms` : `${t.before_gz_kb} KB gz`),
-        domEl('span', 'si-code-chip', t.status === 'PROVED & KERNEL-VERIFIED' ? '0 axioms / 0 quots / 0 opaques' : (t.axioms_before?.length ? `axioms: ${t.axioms_before.join(', ')}` : 'axioms = ∅ (CIC₀)'))
+        tip(domEl('span', 'si-code-chip', `${t.before_decls.toLocaleString()} → ${t.after_decls.toLocaleString()} decls (${ratio}×)`), 'lab.silicon.dag_collapse'),
+        tip(domEl('span', 'si-code-chip', t.after_gz_kb ? `${t.after_gz_kb} KiB gz · ${t.verify_ms ?? '—'} ms` : `${t.before_gz_kb} KB gz`), 'lab.silicon.verify_kernel'),
+        tip(
+          domEl('span', 'si-code-chip', t.status === 'PROVED & KERNEL-VERIFIED' ? '0 axioms / 0 quots / 0 opaques' : (t.axioms_before?.length ? `axioms: ${t.axioms_before.join(', ')}` : 'axioms = ∅ (CIC₀)')),
+          'lab.silicon.cic0_tier'
+        )
       );
-      const barSvg = buildCompressionBarSvg(t.before_decls, t.after_decls, maxDecls);
+      const barSvg = dynTip(
+        buildCompressionBarSvg(t.before_decls, t.after_decls, maxDecls),
+        `${t.label} · DAG Compression`,
+        `${t.before_decls} → ${t.after_decls} DECLS`,
+        'pure',
+        compTech,
+        compInt
+      );
       const acts = domEl('div', 'si-comp-acts');
-      acts.appendChild(domEl('span', 'si-comp-note', t.note || ''));
+      acts.appendChild(tip(domEl('span', 'si-comp-note', t.note || ''), 'lab.silicon.dag_collapse'));
       const btnGrp = domEl('div', 'si-feed-ctrls');
       if (t.proof_key || t.fallback_proof_key) {
-        const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN kernel.wasm');
+        const resolvedKey = resolveProofKey(t.proof_key, t.fallback_proof_key);
+        const bVer = tip(
+          domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN kernel.wasm'),
+          'lab.silicon.verify_kernel',
+          `${resolvedKey} · ${t.after_decls} decls${t.after_gz_kb ? ` · ${t.after_gz_kb} KiB gz` : ''}${t.verify_ms ? ` · ${t.verify_ms} ms` : ''}`
+        );
         bVer.type = 'button';
-        bVer.addEventListener('click', () => onVerifyProof?.(resolveProofKey(t.proof_key, t.fallback_proof_key)));
+        bVer.addEventListener('click', () => onVerifyProof?.(resolvedKey));
         btnGrp.appendChild(bVer);
       }
       if (t.module && onOpenSource) {
@@ -1810,7 +2000,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   // ===========================================================================
   const lab3 = domEl('section', 'si-sec');
   lab3.setAttribute('aria-label', 'Thermodynamic Energy Ladder and TCB Boundaries');
-  const lab3Hdr = domEl('div', 'si-sec-hdr');
+  const lab3Hdr = tip(domEl('div', 'si-sec-hdr'), 'lab.silicon.lab3_hdr');
   lab3Hdr.append(
     domEl('span', 'si-sec-title', 'LAB 3 · THERMODYNAMIC SILICON-TO-UNIVERSE ENERGY LADDER & TCB BOUNDARIES'),
     domEl('span', 'si-sec-sub', 'Log-scale J/bit ladder (10⁻²¹ → 10⁻¹¹ J) · Live SKY130 diamond tracks V_DD & Fanout')
@@ -1823,28 +2013,35 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   renderEnergyLadder();
 
   const tcbGrid = domEl('div', 'si-tcb-grid');
-  for (const [cls, k, title, desc] of [
+  for (const [cls, k, title, desc, tk, mod] of [
     [
       'is-pure',
       'SOC-014 · IN-KERNEL CIC₀ STATIC DISCIPLINE',
       'PhysProofSoC.Cmos0 & CmosMutants0',
       'Formalizes the 4-valued switch lattice (Low0, High1, MetaX, ShortConflict), voltage-band regeneration, and all 6 mutant refutations (C1–C6) with axioms = ∅ inside Lean 4 / nanoda_lib.',
+      'lab.silicon.tcb_soc014',
+      'PhysProofSoC.Cmos0',
     ],
     [
       'is-gold',
       'SOC-007 · EXTERNAL RTL-TO-GATE SYNTHESIS',
       'Yosys Gate Netlist Bridge',
       'Maps verified RTL-IR transitions (64-bit SOC-001 Vault Gate ≈ 103.7 fJ) to SKY130 standard cells. Yosys synthesis itself sits at the explicit SOC-007 verification boundary.',
+      'lab.silicon.tcb_soc007',
+      'PhysProofSoC.RtlIr',
     ],
     [
       'is-crit',
       'SOC-008 · PHYSICAL FOUNDRY & RADIATION TCB',
       'Analog SPICE, PVT Corners & SEU Domain',
       'Physical wafer lithography, wire RC parasitics, temperature/voltage corners, and ionizing-radiation single-event upsets live strictly outside the Lean 4 kernel under SOC-008.',
+      'lab.silicon.tcb_soc008',
+      'PhysProofSoC.RefinementProof',
     ],
   ]) {
-    const card = domEl('article', `si-tcb-card ${cls}`);
-    card.append(domEl('span', 'si-tcb-k', k), domEl('div', 'si-tcb-t', title), domEl('div', 'si-tcb-d', desc));
+    const card = tip(domEl('article', `si-tcb-card ${cls}`), tk);
+    const tNode = leanMod(domEl('div', 'si-tcb-t', title), mod);
+    card.append(domEl('span', 'si-tcb-k', k), tNode, domEl('div', 'si-tcb-d', desc));
     tcbGrid.appendChild(card);
   }
   lab3.append(lab3Hdr, ladderHost, tcbGrid);
@@ -1856,11 +2053,11 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   feedSec.id = 'silicon-field-notebook';
   feedSec.setAttribute('aria-label', 'Append-Only Silicon Expedition Dispatches and Live Trace Stream');
 
-  const feedBar = domEl('div', 'si-feed-bar');
+  const feedBar = tip(domEl('div', 'si-feed-bar'), 'lab.silicon.dispatches');
   const feedTitle = domEl('span', 'si-sec-title', '');
   const feedCtrls = domEl('div', 'si-feed-ctrls');
 
-  const unseenBadge = domEl('button', 'si-unseen-badge', '');
+  const unseenBadge = tip(domEl('button', 'si-unseen-badge', ''), 'lab.silicon.dispatches');
   unseenBadge.type = 'button';
   unseenBadge.hidden = true;
   unseenBadge.addEventListener('click', () => {
@@ -1871,7 +2068,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     feedSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  const btnAuto = domEl('button', 'fbtn active', '15s LIVE POLL: ON');
+  const btnAuto = tip(domEl('button', 'fbtn active', '15s LIVE POLL: ON'), 'lab.silicon.pulse_live');
   btnAuto.type = 'button';
   btnAuto.setAttribute('aria-pressed', 'true');
   btnAuto.addEventListener('click', () => {
@@ -1882,25 +2079,25 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     syncPollTimer();
   });
 
-  const btnRefresh = domEl('button', 'btn btn-xs', 'REFRESH NOW');
+  const btnRefresh = tip(domEl('button', 'btn btn-xs', 'REFRESH NOW'), 'lab.silicon.pulse_live');
   btnRefresh.type = 'button';
   btnRefresh.addEventListener('click', () => pollLiveData(true));
 
-  const pollMeta = domEl('span', 'pill pill-muted', 'FOREVER APPEND-ONLY');
+  const pollMeta = tip(domEl('span', 'pill pill-muted', 'FOREVER APPEND-ONLY'), 'lab.silicon.pulse_live');
   feedCtrls.append(unseenBadge, btnAuto, btnRefresh, pollMeta);
   feedBar.append(feedTitle, feedCtrls);
 
   const filterRow = domEl('div', 'si-filter-chips');
   const filterBtns = new Map();
-  for (const [k, lbl] of [
-    ['all', 'ALL'],
-    ['proved', 'PROVED & KERNEL-VERIFIED'],
-    ['progress', 'IN PROGRESS'],
-    ['audit', 'UNDER BLIND AUDIT'],
-    ['blocker', 'BLOCKER / PIVOT'],
-    ['obstruction', 'TCB BOUNDARY'],
+  for (const [k, lbl, tk] of [
+    ['all', 'ALL', 'lab.silicon.dispatches'],
+    ['proved', 'PROVED & KERNEL-VERIFIED', 'lab.pi.status_proved'],
+    ['progress', 'IN PROGRESS', 'lab.pi.status_progress'],
+    ['audit', 'UNDER BLIND AUDIT', 'lab.pi.status_audit'],
+    ['blocker', 'BLOCKER / PIVOT', 'lab.zeta.kpi_blockers'],
+    ['obstruction', 'TCB BOUNDARY', 'lab.silicon.tcb_soc008'],
   ]) {
-    const fb = domEl('button', `fbtn${k === 'all' ? ' active' : ''}`, lbl);
+    const fb = tip(domEl('button', `fbtn${k === 'all' ? ' active' : ''}`, lbl), tk);
     fb.type = 'button';
     fb.addEventListener('click', () => {
       activeFilter = k;
@@ -1925,7 +2122,15 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     for (const dp of filtered) {
       const sm = siliconStatusMeta(dp.status);
       const card = domEl('article', `si-disp-card ${sm.cardCls}`);
-      const hdr = domEl('div', 'si-disp-hdr');
+      const ev = dp.evidence || {};
+      const hdr = dynTip(
+        domEl('div', 'si-disp-hdr'),
+        `Dispatch #${dp.seq} · ${dp.stage || dp.tag || 'Silicon Lab'}`,
+        sm.label,
+        mapTipTone(sm.key),
+        `${dp.title || ''}. ${ev.summary || dp.hypothesis || ''}`,
+        dp.why_cool || 'Permanent append-only silicon research entry guarded by Cloudflare R2 fail-closed 409 ETag protection.'
+      );
       hdr.append(
         domEl('span', 'si-disp-seq', `#${dp.seq}`),
         domEl('span', sm.pillCls, sm.label),
@@ -1946,15 +2151,22 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         dGrid.appendChild(cell);
       }
 
-      const ev = dp.evidence || {};
       const c5 = domEl('div', 'si-disp-cell is-ev');
       c5.append(domEl('span', 'si-disp-k', '5 · HARD KERNEL & WASM EVIDENCE'), domEl('div', 'si-disp-v', ev.summary || '—'));
       const evMeta = domEl('div', 'si-meta-row');
-      if (ev.module) evMeta.appendChild(leanMod(domEl('span', 'si-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`), ev.module));
-      if (Array.isArray(ev.axioms)) {
-        evMeta.appendChild(domEl('span', 'si-code-chip', ev.axioms.length ? `axioms: [${ev.axioms.join(', ')}]` : 'axioms = ∅ (CIC₀)'));
+      if (ev.module) {
+        const fullDecl = ev.decl ? `${ev.module}.${ev.decl}` : ev.module;
+        evMeta.appendChild(leanMod(domEl('span', 'si-code-chip', fullDecl), ev.module, fullDecl));
       }
-      if (ev.kernel_status) evMeta.appendChild(domEl('span', 'si-code-chip', ev.kernel_status));
+      if (Array.isArray(ev.axioms)) {
+        evMeta.appendChild(
+          tip(
+            domEl('span', 'si-code-chip', ev.axioms.length ? `axioms: [${ev.axioms.join(', ')}]` : 'axioms = ∅ (CIC₀)'),
+            ev.axioms.length ? 'lab.quest.axioms' : 'lab.silicon.cic0_tier'
+          )
+        );
+      }
+      if (ev.kernel_status) evMeta.appendChild(tip(domEl('span', 'si-code-chip', ev.kernel_status), 'lab.silicon.verify_kernel'));
       if (ev.module && onOpenSource) {
         const bSrc = leanMod(domEl('button', 'btn btn-xs btn-verify', 'VIEW #SOURCE'), ev.module);
         bSrc.type = 'button';
@@ -1962,7 +2174,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         evMeta.appendChild(bSrc);
       }
       if (ev.module && onOpenInIndex) {
-        const bIdx = domEl('button', 'btn btn-xs', 'INDEX');
+        const bIdx = tip(domEl('button', 'btn btn-xs', 'INDEX'), 'lab.silicon.dispatches');
         bIdx.type = 'button';
         bIdx.addEventListener('click', () => onOpenInIndex(ev.module.split('.').pop() || ev.module));
         evMeta.appendChild(bIdx);
@@ -1981,8 +2193,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
 
   // Live PULSE Stream Strip
   const liveStrip = domEl('div', 'si-live-strip');
-  const liveHdr = domEl('div', 'si-sec-hdr');
-  const liveCountPill = domEl('span', 'pill pill-muted', 'room=lab + main · 15s POLL');
+  const liveHdr = tip(domEl('div', 'si-sec-hdr'), 'lab.silicon.pulse_live');
+  const liveCountPill = tip(domEl('span', 'pill pill-muted', 'room=lab + main · 15s POLL'), 'lab.silicon.pulse_live');
   liveHdr.append(
     domEl('span', 'si-sec-title', 'LIVE PULSE TRACE · Cmos0 | ZeroAxiomKit | KernelClosures | MicroKernel | [SILICON-LAB] | CIC_0'),
     liveCountPill
@@ -2024,9 +2236,12 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       for (const e of rows) {
         const row = domEl('div', 'si-live-row');
         const tsStr = e.ts ? new Date(e.ts).toISOString().slice(11, 19) + ' UTC' : '';
+        const modChip = domEl('span', 'si-code-chip', `${e._room}:${e.module || e.kind || 'live'}`);
+        if (e.module && String(e.module).includes('.')) leanMod(modChip, String(e.module));
+        else tip(modChip, 'lab.silicon.pulse_live');
         row.append(
           domEl('span', 'si-live-ts', tsStr),
-          domEl('span', 'si-code-chip', `${e._room}:${e.module || e.kind || 'live'}`),
+          modChip,
           domEl('span', 'si-live-txt', String(e.text || ''))
         );
         liveList.appendChild(row);
@@ -2059,9 +2274,22 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         : curVtc.latticeCode === 2
           ? 'si-pill si-st-obstruction'
           : 'si-pill si-st-proved';
+    verdictLatticePill.dataset.tipLive = `Active node state: ${curVtc.latticeName} @ V_in=${curVtc.opVin.toFixed(0)} mV -> V_out=${curVtc.opVout.toFixed(0)} mV`;
     verdictStaticPill.textContent = curVtc.staticOk ? 'STATIC DISCIPLINE: PASS' : 'STATIC DISCIPLINE: VIOLATED';
     verdictStaticPill.className = curVtc.staticOk ? 'si-pill si-st-proved' : 'si-pill si-st-blocker';
+    verdictStaticPill.dataset.tipLive = `NM_L = ${curVtc.nmL.toFixed(0)} mV · NM_H = ${curVtc.nmH.toFixed(0)} mV · V_OL=${curVtc.vOl.toFixed(0)} / V_OH=${curVtc.vOh.toFixed(0)} mV`;
     verdictThmChip.textContent = activeMut.theorem || '';
+    const activeMod = activeMut.module || 'PhysProofSoC.Cmos0';
+    leanMod(verdictThmChip, activeMod, activeMut.theorem || '');
+    leanMod(verdictSrcBtn, activeMod);
+    dynTip(
+      verdictThmChip,
+      activeMut.theorem || activeMod,
+      `${activeMut.code || 'SKY130'} · PURE CIC₀ THEOREM`,
+      mapTipTone(activeMut.tone),
+      `Proved in ${activeMod} with 0 axioms, 0 quotients, and 0 opaques. ${activeMut.failure_mode || ''}`,
+      MUTANT_INTUITION[activeMut.id] || 'Formal Lean 4 theorem linking physical silicon voltages directly to the 4-valued CMOS switch lattice.'
+    );
     verdictDesc.textContent = activeMut.failure_mode || '';
 
     vtcMsBadge.textContent = `ui.wasm ${(curVtc.elapsedMs + curDff.elapsedMs).toFixed(2)} ms`;
@@ -2086,7 +2314,9 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     const holdText = curDff.dataEdgePs <= curDff.phi1EndPs
       ? 'OK (settled pre-edge)'
       : `${curDff.holdMarginPs >= 0 ? '+' : ''}${curDff.holdMarginPs.toFixed(0)} ps`;
-    dffSummary.textContent = `Sampling edge φ1↓ = ${curDff.phi1EndPs.toFixed(0)} ps · Slave open φ2↑ = ${curDff.phi2StartPs.toFixed(0)} ps · Setup margin = ${curDff.setupMarginPs >= 0 ? '+' : ''}${curDff.setupMarginPs.toFixed(0)} ps · Hold = ${holdText} · Overlap = ${curDff.effOverlapPs.toFixed(0)} ps`;
+    const dffLine = `Sampling edge φ1↓ = ${curDff.phi1EndPs.toFixed(0)} ps · Slave open φ2↑ = ${curDff.phi2StartPs.toFixed(0)} ps · Setup margin = ${curDff.setupMarginPs >= 0 ? '+' : ''}${curDff.setupMarginPs.toFixed(0)} ps · Hold = ${holdText} · Overlap = ${curDff.effOverlapPs.toFixed(0)} ps`;
+    dffStatusPill.dataset.tipLive = dffLine;
+    dffSummary.textContent = dffLine;
   }
 
   function startAnimation() {

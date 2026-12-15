@@ -497,14 +497,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     else onOpenInIndex?.('PhysProof.Validation.RawData');
   });
 
-  const btnIndex = domEl('button', 'btn btn-xs', 'LEAN MODULES');
+  const btnIndex = tip(domEl('button', 'btn btn-xs', 'LEAN MODULES'), 'lab.bell.index_graph');
   btnIndex.type = 'button';
-  btnIndex.title = 'Open PhysProof.Validation.RawData modules in Index';
   btnIndex.addEventListener('click', () => onOpenInIndex?.('PhysProof.Validation.RawData'));
 
-  const btnGraph = domEl('button', 'btn btn-xs', 'E4 IN #GRAPH');
+  const btnGraph = tip(domEl('button', 'btn btn-xs', 'E4 IN #GRAPH'), 'lab.bell.index_graph');
   btnGraph.type = 'button';
-  btnGraph.title = 'Jump to #graph EMPIRICAL lens showing E4 nodes';
   btnGraph.addEventListener('click', () => onOpenInGraph?.());
 
   const jsonLink = domEl('a', 'btn btn-xs', 'LAB.JSON ↗');
@@ -738,6 +736,23 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
                   : isSpectral
                     ? 'Symplectic Verlet Shadow Bound & Hastings Exponential Clustering'
                     : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
+    tbBadge.dataset.tipKey = isPi
+      ? 'lab.pi.charter'
+      : isQuest
+        ? 'lab.quest.charter'
+        : isZeta
+          ? 'lab.zeta.charter'
+          : isSilicon
+            ? 'lab.silicon.cic0_tier'
+            : isV2
+              ? 'lab.v2.architecture'
+              : isLandauer
+                ? 'lab.landauer.emin'
+                : isCrypto
+                  ? 'lab.crypto.tag'
+                  : isSpectral
+                    ? 'lab.spectral.shadow'
+                    : 'lab.bell.p_binom';
     causalPill.hidden = hideBellCtrls;
     btnSource.hidden = hideBellCtrls;
     btnIndex.hidden = hideBellCtrls;
@@ -832,7 +847,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   btnVerify.type = 'button';
   btnVerify.id = 'lab-verify-btn';
 
-  const btnDrawer = domEl('button', 'btn btn-xs', 'OPEN IN VERIFY DRAWER');
+  const btnDrawer = tip(domEl('button', 'btn btn-xs', 'OPEN IN VERIFY DRAWER'), 'lab.quest.verify_wasm');
   btnDrawer.type = 'button';
   btnDrawer.addEventListener('click', () => onVerifyProof?.(manifest.proof?.key || 'hensen2015_e4'));
 
@@ -972,7 +987,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   const slRow = domEl('div', 'lab-slider-row');
 
-  const winWrap = domEl('label', 'lab-slider-lbl');
+  const winWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.bell.p_ville');
   const winValTxt = domEl('span', 'pill', `w_win = ${canonWin}/1024 (${(canonWin / canonDen).toFixed(4)})`);
   const winSlider = document.createElement('input');
   winSlider.type = 'range';
@@ -984,7 +999,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   winSlider.setAttribute('aria-label', 'Win bet multiplier numerator over 1024');
   winWrap.append(winValTxt, winSlider);
 
-  const lossWrap = domEl('label', 'lab-slider-lbl');
+  const lossWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.bell.p_ville');
   const lossValTxt = domEl('span', 'pill', `w_loss = ${canonLoss}/1024 (${(canonLoss / canonDen).toFixed(4)})`);
   const lossSlider = document.createElement('input');
   lossSlider.type = 'range';
@@ -1115,7 +1130,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   const p3Guide = tip(domEl('div', 'lab-drop-guide'), 'lab.bell.heralding');
   const p3Steps = domEl('div', 'lab-p3-steps');
-  const dlBtn = domEl('a', 'btn btn-verify lab-dl-btn', 'STEP 1: DOWNLOAD data.zip FROM 4TU (149 KB) ↗');
+  const dlBtn = tip(domEl('a', 'btn btn-verify lab-dl-btn', 'STEP 1: DOWNLOAD data.zip FROM 4TU (149 KB) ↗'), 'lab.bell.heralding');
+  dlBtn.dataset.tipLive = 'TU Delft 4TU.ResearchData · 149 KB · 0 bytes mirrored on R2/Git';
   dlBtn.href = manifest.provenance?.raw_archive_url || 'https://doi.org/10.4121/uuid:6e19e9b2-4a2d-40b5-8dd3-a660bf3c0a31';
   dlBtn.target = '_blank';
   dlBtn.rel = 'noopener';
@@ -1148,7 +1164,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const btnSelfTest = domEl('button', 'btn btn-xs', 'RUN SYNTHETIC 5-ROW FILTER SELF-TEST');
   btnSelfTest.type = 'button';
   btnSelfTest.id = 'lab-selftest-btn';
-  const btnClearDrop = domEl('button', 'btn btn-xs', 'CLEAR RAM');
+  const btnClearDrop = tip(domEl('button', 'btn btn-xs', 'CLEAR RAM'), 'lab.bell.heralding');
   btnClearDrop.type = 'button';
   dropBtns.append(btnSelfTest, btnClearDrop);
 
@@ -1205,7 +1221,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         tbody.appendChild(tr);
       });
       tbl.append(thead, tbody);
-      const tblWrap = domEl('div', 'tel-tbl-wrap lab-tbl-wrap');
+      const tblWrap = tip(domEl('div', 'tel-tbl-wrap lab-tbl-wrap'), 'lab.bell.fig4a');
       tblWrap.appendChild(tbl);
       dropOut.appendChild(tblWrap);
     }
@@ -1435,7 +1451,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     bSrc.type = 'button';
     bSrc.dataset.leanMod = 'PhysProof.Foundations.InformationThermodynamics.Landauer';
     bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Foundations.InformationThermodynamics.Landauer'));
-    const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY LANDAUER RTL IN KERNEL');
+    const bVer = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY LANDAUER RTL IN KERNEL'), 'lab.quest.verify_wasm');
+    bVer.dataset.tipLive = 'soc_landauer_erasure · PhysProof-SoC Landauer RTL closure';
     bVer.type = 'button';
     bVer.addEventListener('click', () => onVerifyProof?.('soc_landauer_erasure'));
     acts.append(bSrc, bVer);
@@ -1494,7 +1511,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     bSrc.type = 'button';
     bSrc.dataset.leanMod = 'PhysProof.Foundations.InformationTheory.SourceCoding';
     bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Foundations.InformationTheory.SourceCoding'));
-    const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY MAC61 BOUND IN KERNEL');
+    const bVer = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY MAC61 BOUND IN KERNEL'), 'lab.crypto.rtl');
+    bVer.dataset.tipLive = 'leanos_wc_poly_bound · Wegman-Carter MAC61 over F_{2^61-1}';
     bVer.type = 'button';
     bVer.addEventListener('click', () => onVerifyProof?.('leanos_wc_poly_bound'));
     acts.append(bSrc, bVer);
@@ -1554,7 +1572,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     bSrc.type = 'button';
     bSrc.dataset.leanMod = 'PhysProof.Physics.Classical.Symplectic';
     bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Physics.Classical.Symplectic'));
-    const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY SHADOW IN KERNEL');
+    const bVer = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY SHADOW IN KERNEL'), 'lab.spectral.shadow');
+    bVer.dataset.tipLive = 'symplectic_verlet_shadow · verletHO_shadow_iterate_kernel';
     bVer.type = 'button';
     bVer.addEventListener('click', () => onVerifyProof?.('symplectic_verlet_shadow'));
     acts.append(bSrc, bVer);

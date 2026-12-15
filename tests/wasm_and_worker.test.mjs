@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.30');
+  assert.equal(initJson.result.serverInfo.version, '0.18.31');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.30');
+    assert.equal(doc.version, '0.18.31');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5276,4 +5276,136 @@ test('v0.18.29 Live-Aligned #graph Expedition, In-Flight Frontier Beacons & Grap
   assert.ok(graphCss.includes('.glr-chip.st-frontier') && graphCss.includes('.glr-op.op-lean') && graphCss.includes('.glr-lean-svg'));
   assert.ok(!appCss.includes('.ev-lean-pill') && !appCss.includes('.glr-op'), 'New Lean pill & graph expedition styles must stay strictly lazy (+0 B cold boot)');
   assert.ok(appCss.length <= 160_000 && appJs.length <= 132_000);
+});
+
+test('Live feed comprehensive pill symbology: all 12 subtypes, TOOL/BUILT/STATUS/NOTICE pills & 65+ CSP-safe SVG glyphs', async () => {
+  const {
+    getLiveGlyphNames,
+    getLiveEntrySubtypes,
+    resolveToolSymbology,
+    parseToolInvocations,
+    parseProofReceipt,
+    parseFaultEvent,
+    parseStatusStrip,
+    parseNoticeStrip,
+  } = await import('../public/live_ui.js');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const liveIntelCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  // 1. Complete 12-subtype registry & rich 60+ geometric stroke SVG glyph library
+  const glyphs = new Set(getLiveGlyphNames());
+  assert.ok(glyphs.size >= 60, `Expected >=60 geometric stroke glyphs, got ${glyphs.size}`);
+  const subtypes = getLiveEntrySubtypes();
+  assert.equal(subtypes.length, 12);
+  for (const s of subtypes) {
+    assert.ok(glyphs.has(s.icon), `Subtype ${s.tag} icon "${s.icon}" must exist in TOOL_GLYPH_SHAPES`);
+    assert.ok(s.tone && s.label, `Subtype ${s.tag} must define tone and label`);
+  }
+
+  // 2. Newly mapped production invoked tools (webview_browser, finish, cortex_recall, read_board, swarm_wait, generate_image)
+  assert.equal(resolveToolSymbology('webview_browser').code, 'WEB');
+  assert.equal(resolveToolSymbology('finish').code, 'DONE');
+  assert.equal(resolveToolSymbology('cortex_recall').code, 'MEM');
+  assert.equal(resolveToolSymbology('read_board').code, 'BORD');
+  assert.equal(resolveToolSymbology('swarm_wait').code, 'WAIT');
+  assert.equal(resolveToolSymbology('generate_image').code, 'IMG');
+  const prodTools = parseToolInvocations('invoked: webview_browser, finish, cortex_recall');
+  assert.deepEqual(prodTools.map((c) => c.code), ['WEB', 'DONE', 'MEM']);
+
+  // 3. BUILT & SoC/Lean-OS/Lab proof receipts across SUB_BUILT(4), SUB_TOOL(2), SUB_AXIOM(7), SUB_STATUS(0)
+  const socPassBuilt = parseProofReceipt('PhysProof-SoC v0.2.0 PASS: 48/48 kernel theorems, 11/11 HW mutants killed, soc.wasm 16578 B.', 4);
+  assert.ok(socPassBuilt && socPassBuilt.code === 'PASS' && socPassBuilt.isCleanProof && socPassBuilt.pill.includes('48/48 thms'));
+  const socManBuilt = parseProofReceipt('manifest_updated soc/manifest.json · v0.2.0 · 48 kernel thms · 11/11 mutants killed', 4);
+  assert.ok(socManBuilt && socManBuilt.code === 'SYNC' && socManBuilt.headline === 'manifest');
+  const osManBuilt = parseProofReceipt('manifest_updated riscv/lean-os.json · Lean v4.36.0 · 0 sorry · superopt 48 B', 4);
+  assert.ok(osManBuilt && osManBuilt.code === 'SYNC' && osManBuilt.pill.includes('lean-os.json'));
+  const gdsiiTool = parseProofReceipt('SKY130A LibreLane GDSII PASS: tt_um_physproof_guard 185.515x196.235 um (36404.54 um^2) · 5692 placed cells · 1345 nets', 2);
+  assert.ok(gdsiiTool && gdsiiTool.code === 'GDSII' && gdsiiTool.icon === 'chip' && gdsiiTool.isCleanProof);
+  const colabDone = parseProofReceipt('Colab build completed (PhysProof.Physics.Quantum.FermionSineDPP) in 115.7s · 0.00835 CU ($0.00084) · exit=0', 0);
+  assert.ok(colabDone && colabDone.code === 'BUILT' && colabDone.icon === 'built' && colabDone.leaf === 'FermionSineDPP');
+  const st3Done = parseProofReceipt('Stage-3 superopt complete: Phase 1 12/17 insns · Stage 3 Sv39+IPC 193/275 insns', 0);
+  assert.ok(st3Done && st3Done.code === 'PROVED' && st3Done.headline === 'Stage-3 Superopt');
+  const zeroAx = parseProofReceipt("'PhysProof.pure_thm' does not depend on any axioms", 7);
+  assert.ok(zeroAx && zeroAx.code === 'PURE' && zeroAx.axioms.length === 0);
+
+  // 4. STATUS & SoC TOOL pipeline calls
+  assert.deepEqual(
+    [
+      parseStatusStrip('Live proof session trace attached (PLANNER_RESPONSE allowlist, zero-PII).'),
+      parseStatusStrip('Live proof session trace detached.'),
+      parseStatusStrip('Colab Rig Ready: n2-highmem-8 · 8vCPU · 51GB RAM'),
+      parseStatusStrip('[2/5 MUTANTS] Running 11 adversarial hardware mutants...'),
+      parseStatusStrip('[3/5 EMIT] Emitting Verilog-2005 rtl/physproof_soc.v...'),
+      parseStatusStrip('[4/5 WASM] Testing & compiling cycle-accurate #![no_std] soc.wasm...'),
+      parseStatusStrip('[5/5 EDA] Running Verilator / Icarus TB / Yosys ECP5 + equiv...'),
+      parseStatusStrip('Starting lean-os autonomous verification & superoptimization loop (19 candidates)'),
+      parseStatusStrip('=== Colab lake env lean -DmaxHeartbeats=500000 PhysProof/Physics/Quantum/FermionSineDPP.lean ==='),
+      parseStatusStrip('[ZETA-LAB] Dispatch #9 LIVE: certified 3/3'),
+      parseStatusStrip('[GW2 LIVE] Wave 2 pushed'),
+      parseStatusStrip('Gate GW1 PASSED 100% live'),
+      parseStatusStrip('Campaign C1 NIST Bell E4 complete'),
+      parseStatusStrip('Wave 1 B1-B4 pushed'),
+      parseStatusStrip('Blind /lean-audit caught exploit'),
+      parseStatusStrip('command exited with code 0'),
+    ].map((x) => `${x.code}:${x.icon}`),
+    [
+      'LIVE:attach',
+      'IDLE:detach',
+      'RIG:rig',
+      'MUT:mutant',
+      'EMIT:rtl',
+      'WASM:wasm',
+      'EDA:chip',
+      'OPT:opt',
+      'LEAN:lean',
+      'ZETA:lab',
+      'GW2:gate',
+      'GW1:gate',
+      'C1:campaign',
+      'W1:wave',
+      'AUDIT:audit',
+      'EXIT 0:check',
+    ]
+  );
+
+  // 5. Direct `lake env lean` File:L:C: error: format + assert_pure_kernel GUARD fault
+  const guardErr = parseFaultEvent("PhysProof/Physics/Quantum/FermionSineDPP.lean:445:0: error: assert_pure_kernel failed: 'foo'", 5);
+  assert.equal(guardErr.code, 'GUARD');
+  assert.equal(guardErr.icon, 'guard');
+  assert.equal(guardErr.line, 445);
+  assert.equal(guardErr.fileLeaf, 'FermionSineDPP.lean');
+  const tcErr = parseFaultEvent('PhysProof/Physics/Quantum/FermionSineDPP.lean:393:6: error: typeclass instance problem is stuck', 5);
+  assert.equal(tcErr.code, 'TYPE');
+  assert.equal(tcErr.line, 393);
+
+  // 6. Foldable notice strips (WARN/NOTE/HINT/STEP)
+  const deprWarn = parseNoticeStrip('warning: PhysProof/Foo.lean:35:6: `if_neg` has been deprecated: Use `ite_eq_right`', 8);
+  assert.equal(deprWarn.code, 'DEPR');
+  assert.equal(deprWarn.icon, 'depr');
+  assert.equal(deprWarn.line, 35);
+  const styleWarn = parseNoticeStrip('warning: PhysProof/Foo.lean:9:100: This line exceeds the 100 character limit', 8);
+  assert.equal(styleWarn.code, 'STYLE');
+  const lintWarn = parseNoticeStrip('PhysProof/Foo.lean:368:37: warning: This simp argument is unused:', 8);
+  assert.equal(lintWarn.code, 'LINT');
+  assert.equal(lintWarn.line, 368);
+  assert.equal(parseNoticeStrip('Note: This linter can be disabled with `set_option linter.style.cdot false`', 9).code, 'NOTE');
+  assert.equal(parseNoticeStrip('  [apply] simp only [Set.mem_Ioo]', 10).code, 'APPLY');
+  assert.equal(parseNoticeStrip('Hint: Omit it from the simp argument list.', 10).code, 'HINT');
+  const stepRun = parseNoticeStrip('⚠ [22179/22232] Ran PhysProof.Physics.Quantum.JacobsonDerivation:irArts', 11);
+  assert.equal(stepRun.code, 'RUN');
+  assert.equal(stepRun.fileLeaf, 'JacobsonDerivation');
+  assert.equal(stepRun.facet, 'irArts');
+
+  // 7. Strict-lazy CSS (+0 B on app.css), full-width 4-feed quad layout, unified typography & STATUS filter chip
+  assert.ok(htmlSrc.includes('data-lf-cat="status"'));
+  assert.ok(liveSrc.includes("if (liveCatFilters.has('status')) mask |= 1 << SUB_STATUS;"));
+  assert.ok(liveSrc.includes("livePaneEl.classList.toggle('is-quad', activeRooms.size >= 4)"));
+  assert.ok(liveSrc.includes('const isLongStatusCard = Boolean(statusStrip && statusStrip.detail && statusStrip.detail.length > 135)'));
+  assert.ok(liveSrc.includes("inlineTail.className = 'ev-inline-tail'"));
+  assert.ok(liveIntelCss.includes('.ev-tag-pill,') && liveIntelCss.includes('.ev-nt-badge.nt-warn') && liveIntelCss.includes('.ev-fp-chip{'));
+  assert.ok(liveIntelCss.includes('.live-pane.is-quad{position:absolute;inset:0;flex:1 1 100%;width:100%;max-width:none;'));
+  assert.ok(liveIntelCss.includes('.live-col-hdr{flex-wrap:nowrap;') && liveIntelCss.includes('.ev-lead{color:var(--ink-0);font-weight:400}'));
+  assert.ok(!appCss.includes('.ev-tag-pill') && !appCss.includes('.is-quad') && appCss.length <= 160_000);
 });

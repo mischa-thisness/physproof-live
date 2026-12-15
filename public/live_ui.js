@@ -28,18 +28,18 @@ const NOISE_SUB_MASK = (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT) | (1 
 const DIAG_SUB_MASK = (1 << SUB_ERROR) | (1 << SUB_SORRY) | (1 << SUB_WARN);
 
 const SUB_META = [
-  { tag: 'STATUS', cls: 'ev-status' },
-  { tag: 'THINK', cls: 'ev-thinking' },
-  { tag: 'TOOL', cls: 'ev-tool' },
-  { tag: 'LEAN', cls: 'ev-lean' },
-  { tag: 'BUILT', cls: 'ev-built' },
-  { tag: 'ERROR', cls: 'ev-error' },
-  { tag: 'SORRY', cls: 'ev-sorry' },
-  { tag: 'AXIOM', cls: 'ev-axiom' },
-  { tag: 'WARN', cls: 'ev-warn' },
-  { tag: 'NOTE', cls: 'ev-note' },
-  { tag: 'HINT', cls: 'ev-hint' },
-  { tag: 'STEP', cls: 'ev-step' },
+  { tag: 'STATUS', cls: 'ev-status', icon: 'status', tone: 'tp-status', label: 'Session lifecycle & status' },
+  { tag: 'THINK', cls: 'ev-thinking', icon: 'think', tone: 'tp-think', label: 'Agent proof planning' },
+  { tag: 'TOOL', cls: 'ev-tool', icon: 'tool', tone: 'tp-tool', label: 'Tool & pipeline invocation' },
+  { tag: 'LEAN', cls: 'ev-lean', icon: 'lean', tone: 'tp-lean', label: 'Lean 4 compiler / Lake stream' },
+  { tag: 'BUILT', cls: 'ev-built', icon: 'built', tone: 'tp-built', label: 'Compiled module / verification milestone' },
+  { tag: 'ERROR', cls: 'ev-error', icon: 'fail', tone: 'tp-error', label: 'Lean typecheck or build failure' },
+  { tag: 'SORRY', cls: 'ev-sorry', icon: 'sorry', tone: 'tp-sorry', label: 'Open proof hole (sorry)' },
+  { tag: 'AXIOM', cls: 'ev-axiom', icon: 'axiom', tone: 'tp-axiom', label: '#print axioms kernel audit' },
+  { tag: 'WARN', cls: 'ev-warn', icon: 'warn', tone: 'tp-warn', label: 'Compiler linter warning' },
+  { tag: 'NOTE', cls: 'ev-note', icon: 'note', tone: 'tp-note', label: 'Compiler informational note' },
+  { tag: 'HINT', cls: 'ev-hint', icon: 'hint', tone: 'tp-hint', label: 'Automated tactic hint' },
+  { tag: 'STEP', cls: 'ev-step', icon: 'step', tone: 'tp-step', label: 'Intermediate Lake build step' },
 ];
 
 const LIVE_KIND_NUM = { status: 0, thinking: 1, tool: 2, lean: 3 };
@@ -215,7 +215,124 @@ const TOOL_GLYPH_SHAPES = {
   spark: [
     ['path', { d: 'M7.5 1.8L3.4 7.7h3.2L6.1 12.2l4.5-6h-3.2z' }],
   ],
+  built: [
+    ['path', { d: 'M7 1.7l4.6 2.6v5.4L7 12.3 2.4 9.7V4.3z' }],
+    ['path', { d: 'M2.4 4.3L7 6.9l4.6-2.6M7 6.9v5.4' }],
+  ],
+  status: [
+    ['path', { d: 'M1.5 7h2.4l1.5-3.2 2.4 6.4 1.6-3.2h3.1' }],
+  ],
+  attach: [
+    ['path', { d: 'M5.5 8.5l3-3' }],
+    ['path', { d: 'M7.6 3.7l1.2-1.2a2.1 2.1 0 0 1 3 3l-1.2 1.2' }],
+    ['path', { d: 'M6.4 10.3l-1.2 1.2a2.1 2.1 0 0 1-3-3l1.2-1.2' }],
+  ],
+  detach: [
+    ['path', { d: 'M7.8 3.6l1.1-1.1a2.1 2.1 0 0 1 3 3l-1.1 1.1' }],
+    ['path', { d: 'M6.2 10.4l-1.1 1.1a2.1 2.1 0 0 1-3-3l1.1-1.1' }],
+    ['path', { d: 'M3.1 3.1l7.8 7.8' }],
+  ],
+  axiom: [
+    ['path', { d: 'M7 1.7l4.6 1.7v3.4c0 2.9-1.9 4.8-4.6 5.6-2.7-.8-4.6-2.7-4.6-5.6V3.4z' }],
+    ['path', { d: 'M5 7l1.4 1.4L9.2 5.6' }],
+  ],
+  guard: [
+    ['path', { d: 'M7 1.7l4.6 1.7v3.4c0 2.9-1.9 4.8-4.6 5.6-2.7-.8-4.6-2.7-4.6-5.6V3.4z' }],
+    ['path', { d: 'M5.2 5.4l3.6 3.6M8.8 5.4L5.2 9' }],
+  ],
+  chip: [
+    ['rect', { x: '4', y: '4', width: '6', height: '6', rx: '0.7' }],
+    ['path', { d: 'M5.5 1.8V4M8.5 1.8V4M5.5 10v2.2M8.5 10v2.2M1.8 5.5H4M1.8 8.5H4M10 5.5h2.2M10 8.5h2.2' }],
+  ],
+  rtl: [
+    ['path', { d: 'M1.8 4.8h2.4M1.8 9.2h2.4M4.2 3.2h2.8a3.8 3.8 0 0 1 0 7.6H4.2zM10.8 7h1.6' }],
+  ],
+  wasm: [
+    ['path', { d: 'M2.2 2.4h3.2a1.6 1.6 0 0 0 3.2 0h3.2v9.2H2.2z' }],
+    ['path', { d: 'M4.3 6.8l.95 3 1.75-2.3 1.75 2.3.95-3' }],
+  ],
+  mutant: [
+    ['circle', { cx: '7', cy: '7', r: '2.3' }],
+    ['path', { d: 'M7 1.6v2.1M7 10.3v2.1M1.6 7h2.1M10.3 7h2.1M3.2 3.2l1.6 1.6M10.8 3.2L9.2 4.8M3.2 10.8l1.6-1.6M10.8 10.8L9.2 9.2' }],
+  ],
+  lean: [
+    ['path', { d: 'M3.4 2.2v9.6M3.4 7h7.2' }],
+  ],
+  opt: [
+    ['path', { d: 'M2.3 9.7a4.9 4.9 0 0 1 9.4 0' }],
+    ['path', { d: 'M7 9.7l2.5-3.6' }],
+    ['circle', { cx: '7', cy: '9.7', r: '0.95', fill: 'currentColor', stroke: 'none' }],
+  ],
+  gate: [
+    ['path', { d: 'M2.4 11.8V4h9.2v7.8M2.4 4h9.2' }],
+    ['path', { d: 'M4.9 8.2l1.5 1.5L9.5 6.5' }],
+  ],
+  wave: [
+    ['path', { d: 'M1.6 7c1.2-3.4 2.4-3.4 3.6 0s2.4 3.4 3.6 0 2.4-3.4 3.6 0' }],
+  ],
+  lab: [
+    ['path', { d: 'M5.1 2h3.8M5.8 2v3.1L2.6 10.6a1.1 1.1 0 0 0 1 1.6h6.8a1.1 1.1 0 0 0 1-1.6L8.2 5.1V2' }],
+    ['path', { d: 'M4.3 8.8h5.4' }],
+  ],
+  campaign: [
+    ['path', { d: 'M3.4 2v10.2M3.4 2.5h7.6L9.1 5.3l1.9 2.8H3.4' }],
+  ],
+  audit: [
+    ['path', { d: 'M1.6 7s2.1-3.5 5.4-3.5S12.4 7 12.4 7s-2.1 3.5-5.4 3.5S1.6 7 1.6 7z' }],
+    ['circle', { cx: '7', cy: '7', r: '1.6' }],
+  ],
+  note: [
+    ['circle', { cx: '7', cy: '7', r: '4.8' }],
+    ['path', { d: 'M7 6.4v3.4M7 4.4v.2' }],
+  ],
+  hint: [
+    ['path', { d: 'M5.2 9.4c-.9-.7-1.4-1.7-1.4-2.8a3.2 3.2 0 1 1 6.4 0c0 1.1-.5 2.1-1.4 2.8l-.4 1.1H5.6z' }],
+    ['path', { d: 'M5.6 12.1h2.8' }],
+  ],
+  apply: [
+    ['path', { d: 'M2.4 11.6L9.3 4.7M8.2 2v2M12 5.8h-2M10.8 3.2L9.6 4.4' }],
+  ],
+  step: [
+    ['circle', { cx: '7', cy: '7', r: '2.1' }],
+    ['path', { d: 'M7 1.7v1.8M7 10.5v1.8M2.4 4.3l1.6.9M10 8.8l1.6.9M2.4 9.7l1.6-.9M10 5.2l1.6-.9' }],
+  ],
+  download: [
+    ['path', { d: 'M7 2.2v6.5M4.5 6.3L7 8.8l2.5-2.5M2.6 10.2v1.6h8.8v-1.6' }],
+  ],
+  style: [
+    ['rect', { x: '2.2', y: '4.6', width: '9.6', height: '4.8', rx: '0.6' }],
+    ['path', { d: 'M4.6 4.6v2.1M7 4.6v1.5M9.4 4.6v2.1' }],
+  ],
+  depr: [
+    ['path', { d: 'M3.6 2.2h6.8M3.6 11.8h6.8M4.4 2.2c0 2.5 2.6 3.2 2.6 4.8s-2.6 2.3-2.6 4.8M9.6 2.2c0 2.5-2.6 3.2-2.6 4.8s2.6 2.3 2.6 4.8' }],
+  ],
+  lint: [
+    ['path', { d: 'M2.2 2.8h9.6L8.2 7.2v3.6l-2.4 1.2V7.2z' }],
+  ],
+  exit: [
+    ['path', { d: 'M6 2.4H3v9.2h3M7.5 7h4.2M9.6 4.9L11.7 7 9.6 9.1' }],
+  ],
+  image: [
+    ['rect', { x: '2', y: '2.5', width: '10', height: '9', rx: '0.8' }],
+    ['circle', { cx: '5.2', cy: '5.4', r: '0.9' }],
+    ['path', { d: 'M2.5 10.2l2.7-2.6 2.1 2 1.8-1.6 2.4 2.2' }],
+  ],
+  next: [
+    ['path', { d: 'M3 7h8M7.8 3.8L11 7l-3.2 3.2' }],
+  ],
+  block: [
+    ['path', { d: 'M4.8 2h4.4L12 4.8v4.4L9.2 12H4.8L2 9.2V4.8z' }],
+    ['path', { d: 'M4.6 7h4.8' }],
+  ],
 };
+
+export function getLiveGlyphNames() {
+  return Object.keys(TOOL_GLYPH_SHAPES);
+}
+
+export function getLiveEntrySubtypes() {
+  return SUB_META.map((m, id) => ({ id, ...m }));
+}
 
 // Tier 1: Exact 1:1 core built-in tool symbology
 const BUILTIN_TOOL_MAP = {
@@ -239,22 +356,42 @@ const BUILTIN_TOOL_MAP = {
   read_url_content: { code: 'WEB', icon: 'web', tone: 'tc-net', label: 'Fetch URL' },
   read_browser_page: { code: 'WEB', icon: 'web', tone: 'tc-net', label: 'Browser page' },
   browser_subagent: { code: 'WEB', icon: 'web', tone: 'tc-net', label: 'Browser agent' },
+  webview_browser: { code: 'WEB', icon: 'web', tone: 'tc-net', label: 'Browser view' },
   invoke_subagent: { code: 'AGNT', icon: 'agent', tone: 'tc-orch', label: 'Subagent' },
   define_subagent: { code: 'AGNT', icon: 'agent', tone: 'tc-orch', label: 'Define agent' },
   manage_subagents: { code: 'AGNT', icon: 'agent', tone: 'tc-orch', label: 'Manage agents' },
   send_message: { code: 'AGNT', icon: 'agent', tone: 'tc-orch', label: 'Agent message' },
   run_workflow: { code: 'FLOW', icon: 'flow', tone: 'tc-orch', label: 'Workflow' },
   swarm: { code: 'FLOW', icon: 'flow', tone: 'tc-orch', label: 'Swarm' },
+  read_board: { code: 'BORD', icon: 'flow', tone: 'tc-orch', label: 'Swarm board' },
+  swarm_wait: { code: 'WAIT', icon: 'task', tone: 'tc-orch', label: 'Swarm wait' },
+  finish: { code: 'DONE', icon: 'check', tone: 'tc-exec', label: 'Finish turn' },
   manage_task: { code: 'TASK', icon: 'task', tone: 'tc-meta', label: 'Background task' },
   schedule: { code: 'TASK', icon: 'task', tone: 'tc-meta', label: 'Schedule' },
   update_focus: { code: 'FOC', icon: 'focus', tone: 'tc-hud', label: 'Update focus' },
   update_steps: { code: 'PLAN', icon: 'plan', tone: 'tc-hud', label: 'Update steps' },
   ask_question: { code: 'ASK', icon: 'ask', tone: 'tc-meta', label: 'Ask user' },
+  generate_image: { code: 'IMG', icon: 'image', tone: 'tc-meta', label: 'Generate image' },
   call_mcp_tool: { code: 'MCP', icon: 'mcp', tone: 'tc-mcp', label: 'MCP tool' },
   list_resources: { code: 'MCP', icon: 'mcp', tone: 'tc-mcp', label: 'MCP resources' },
   read_resource: { code: 'MCP', icon: 'mcp', tone: 'tc-mcp', label: 'MCP resource' },
   search_marketplace: { code: 'PLUG', icon: 'hub', tone: 'tc-meta', label: 'Plugin catalog' },
   list_plugin_accounts: { code: 'PLUG', icon: 'hub', tone: 'tc-meta', label: 'Plugin accounts' },
+  cortex_recall: { code: 'MEM', icon: 'mem', tone: 'tc-mem', label: 'Memory recall' },
+  memory_search: { code: 'MEM', icon: 'mem', tone: 'tc-mem', label: 'Memory search' },
+  memory_store: { code: 'MEM', icon: 'mem', tone: 'tc-mem', label: 'Memory store' },
+  cloud_status: { code: 'CLD', icon: 'cloud', tone: 'tc-cloud', label: 'Cloud status' },
+  cloud_credits: { code: 'CLD', icon: 'cloud', tone: 'tc-cloud', label: 'Cloud credits' },
+  cloud_run_log: { code: 'CLD', icon: 'cloud', tone: 'tc-cloud', label: 'Cloud run log' },
+  cloud_stop_session: { code: 'CLD', icon: 'cloud', tone: 'tc-cloud', label: 'Cloud stop' },
+  homelab_status: { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Homelab status' },
+  peer_status: { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Peer status' },
+  peer_exec: { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Peer exec' },
+  peer_ask: { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Peer ask' },
+  grokbot_status: { code: 'COMM', icon: 'comm', tone: 'tc-net', label: 'Bridge status' },
+  grokbot_send_webhook: { code: 'COMM', icon: 'comm', tone: 'tc-net', label: 'Webhook notify' },
+  life_briefing: { code: 'HUB', icon: 'hub', tone: 'tc-meta', label: 'Briefing' },
+  atlas_find: { code: 'HUB', icon: 'hub', tone: 'tc-meta', label: 'Atlas find' },
 };
 
 // Tier 2: Namespace-family matchers for all MCP tools
@@ -497,9 +634,39 @@ function leanFileToModule(relPath) {
 }
 
 export function parseProofReceipt(text, effSub) {
-  if (effSub !== SUB_BUILT && effSub !== SUB_AXIOM && effSub !== SUB_LEAN && effSub !== SUB_STATUS) return null;
+  if (
+    effSub !== SUB_BUILT &&
+    effSub !== SUB_AXIOM &&
+    effSub !== SUB_LEAN &&
+    effSub !== SUB_STATUS &&
+    effSub !== SUB_TOOL
+  ) {
+    return null;
+  }
   const raw = String(text || '').trim();
   if (!raw) return null;
+
+  // Silicon GDSII tapeout signoff (can arrive via SUB_TOOL, SUB_AXIOM, SUB_BUILT, SUB_LEAN, or SUB_STATUS)
+  const mGdsii = /^SKY130A\s+LibreLane\s+GDSII\s+PASS:\s*(\S+)\s*(.*)$/i.exec(raw);
+  if (mGdsii) {
+    const topCell = mGdsii[1];
+    const rest = mGdsii[2] || '';
+    const dim = (rest.match(/(\d+(?:\.\d+)?x\d+(?:\.\d+)?\s*um)/i) || [])[1] || '';
+    const cells = (rest.match(/(\d+)\s+placed\s+cells/i) || [])[1] || '';
+    const nets = (rest.match(/(\d+)\s+nets/i) || [])[1] || '';
+    const bits = [dim ? dim.replace(/x/i, '×').replace(/\s*um/i, ' μm') : '', cells ? `${cells} cells` : '', nets ? `${nets} nets` : ''].filter(Boolean);
+    return {
+      kind: 'gdsii_pass',
+      code: 'GDSII',
+      icon: 'chip',
+      tone: 'pr-qed',
+      isCleanProof: true,
+      headline: topCell,
+      pill: bits.join(' · ') || rest.slice(0, 72),
+      raw,
+    };
+  }
+  if (effSub === SUB_TOOL) return null;
 
   if (effSub === SUB_BUILT) {
     const hasWarn = raw.startsWith('⚠');
@@ -540,7 +707,6 @@ export function parseProofReceipt(text, effSub) {
         raw,
       };
     }
-    return null;
   }
 
   if (effSub === SUB_AXIOM) {
@@ -560,7 +726,20 @@ export function parseProofReceipt(text, effSub) {
         raw,
       };
     }
-    if (/uncached pass/i.test(raw)) {
+    const mZeroAx = /(.+?)\s+does not depend on any axioms/i.exec(raw);
+    if (mZeroAx) {
+      return {
+        kind: 'axiom_check',
+        code: 'PURE',
+        icon: 'qed',
+        tone: 'pr-qed',
+        isCleanProof: true,
+        axioms: [],
+        headline: mZeroAx[1].trim().replace(/['`"]/g, ''),
+        raw,
+      };
+    }
+    if (/uncached\s+(?:pass|audit)/i.test(raw)) {
       return {
         kind: 'uncached_pass',
         code: 'VERIFIED',
@@ -574,7 +753,7 @@ export function parseProofReceipt(text, effSub) {
     return null;
   }
 
-  if (effSub === SUB_LEAN) {
+  if (effSub === SUB_BUILT || effSub === SUB_LEAN) {
     // Lean OS: [PROVED] superopt_csrrwi_warl (12 insns, 48 B): ... (-29.4% size, ...)
     const mOsProved = /^\[PROVED\]\s+([^\s(]+)\s*\(([^)]+)\):\s*(.+)$/i.exec(raw);
     if (mOsProved) {
@@ -593,7 +772,7 @@ export function parseProofReceipt(text, effSub) {
         raw,
       };
     }
-    // Silicon SoC: PhysProof-SoC v0.1.1 PASS: 19/19 kernel theorems, 6/6 HW mutants killed, soc.wasm 13465 B.
+    // Silicon SoC: PhysProof-SoC v0.2.0 PASS: 48/48 kernel theorems, 11/11 HW mutants killed, soc.wasm 16578 B.
     const mSocPass = /^PhysProof-SoC\s+(v[0-9.]+)\s+PASS:\s*(.+)$/i.exec(raw);
     if (mSocPass) {
       const thms = (mSocPass[2].match(/(\d+\/\d+)\s+kernel\s+theorems?/i) || [])[1];
@@ -611,10 +790,11 @@ export function parseProofReceipt(text, effSub) {
         raw,
       };
     }
-    // Silicon SoC manifest sync: manifest_updated soc/manifest.json · v0.1.1 · 19 kernel thms · 6/6 mutants killed · equiv=pass · ecp5=pass
-    const mMan = /^manifest_updated\s+\S+\s*·\s*(.+)$/i.exec(raw);
+    // Manifest sync (SoC & Lean OS): manifest_updated <path> · ...
+    const mMan = /^manifest_updated\s+(\S+)\s*·\s*(.+)$/i.exec(raw);
     if (mMan) {
-      const concise = mMan[1].replace(/kernel thms/i, 'thms').replace(/mutants killed/i, 'mut');
+      const concise = mMan[2].replace(/kernel thms/i, 'thms').replace(/mutants killed/i, 'mut');
+      const targetLeaf = mMan[1].split('/').pop() || mMan[1];
       return {
         kind: 'manifest',
         code: 'SYNC',
@@ -622,25 +802,67 @@ export function parseProofReceipt(text, effSub) {
         tone: 'pr-qed',
         isCleanProof: true,
         headline: 'manifest',
-        pill: concise,
+        pill: targetLeaf && !concise.includes(targetLeaf) ? `${targetLeaf} · ${concise}` : concise,
+        raw,
+      };
+    }
+    // Lean OS BootProof green summary
+    const mBootGreen = /^([A-Za-z0-9_.]+)\s+green\s*\(([^)]+)\):\s*(.+)$/i.exec(raw);
+    if (mBootGreen) {
+      const mod = mBootGreen[1];
+      const segs = mod.split('.');
+      return {
+        kind: 'colab_complete',
+        code: 'PROVED',
+        icon: 'qed',
+        tone: 'pr-qed',
+        isCleanProof: true,
+        mod,
+        leaf: segs[segs.length - 1] || mod,
+        headline: segs[segs.length - 1] || mod,
+        pill: mBootGreen[3].slice(0, 96),
         raw,
       };
     }
     return null;
   }
 
-  // SUB_STATUS: Superopt loop complete
-  const mSupDone = /^Superopt loop complete:\s*(.+)$/i.exec(raw);
+  // SUB_STATUS: Superopt loop / Stage-N superopt complete
+  const mSupDone = /^(?:Stage-(\d+)\s+)?Superopt(?:\s+loop)?\s+complete:\s*(.+)$/i.exec(raw);
   if (mSupDone) {
-    const concise = mSupDone[1].replace(/\s*insns?/gi, 'i').replace(/superopt\s+/i, '').replace(/baseline\s+/i, 'base ');
+    const concise = mSupDone[2].replace(/\s*insns?/gi, 'i').replace(/superopt\s+/i, '').replace(/baseline\s+/i, 'base ');
     return {
       kind: 'superopt_done',
       code: 'PROVED',
       icon: 'qed',
       tone: 'pr-qed',
       isCleanProof: true,
-      headline: 'Superopt',
+      headline: mSupDone[1] ? `Stage-${mSupDone[1]} Superopt` : 'Superopt',
       pill: concise,
+      raw,
+    };
+  }
+
+  // SUB_STATUS: Colab build completed (Target) in 12.7s · 0.00091 CU ... · exit=0
+  const mColabDone = /^Colab build completed(?:\s*\(([^)]+)\))?\s+in\s+([0-9.]+s)(.*)$/i.exec(raw);
+  if (mColabDone) {
+    const rawTgts = mColabDone[1] ? mColabDone[1].split('+').map((s) => s.trim()).filter(Boolean) : [];
+    const singleMod = rawTgts.length === 1 ? rawTgts[0] : '';
+    const dur = mColabDone[2];
+    const cu = (mColabDone[3].match(/([0-9.]+\s*CU)/i) || [])[1] || '';
+    const segs = singleMod ? singleMod.split('.') : [];
+    const leaf = segs.length ? segs[segs.length - 1] : rawTgts.length > 1 ? `${rawTgts.length} targets` : 'Colab build';
+    return {
+      kind: singleMod ? 'colab_complete' : 'build_complete',
+      code: 'BUILT',
+      icon: 'built',
+      tone: 'pr-qed',
+      isCleanProof: true,
+      mod: singleMod,
+      leaf,
+      headline: singleMod ? leaf : `Colab build · ${leaf}`,
+      pill: [dur, cu].filter(Boolean).join(' · '),
+      jobs: 0,
       raw,
     };
   }
@@ -663,7 +885,8 @@ export function parseFaultEvent(text, effSub, fallbackMod = '') {
   let col = 0;
   let msg = raw;
 
-  const mLoc = /^(?:error|warning):\s*([A-Za-z0-9_./-]+\.lean):(\d+)(?::(\d+))?:\s*(.+)$/s.exec(raw);
+  const mLoc = /^(?:error|warning):\s*([A-Za-z0-9_./-]+\.lean):(\d+)(?::(\d+))?:\s*(.+)$/s.exec(raw) ||
+    /^([A-Za-z0-9_./-]+\.lean):(\d+)(?::(\d+))?:\s*(?:error|warning):\s*(.+)$/s.exec(raw);
   if (mLoc) {
     filePath = mLoc[1];
     fileLeaf = filePath.split('/').pop() || filePath;
@@ -707,7 +930,14 @@ export function parseFaultEvent(text, effSub, fallbackMod = '') {
     } else if (isColabFail) {
       const mTargets = /\(([^)]+)\)/.exec(raw);
       const targets = mTargets ? mTargets[1].split('+').map((s) => s.trim()).filter(Boolean) : [];
-      msg = targets.length ? `Colab build failed · ${targets.length} target${targets.length === 1 ? '' : 's'}` : raw;
+      const dur = (raw.match(/\bin\s+([0-9.]+s)\b/i) || [])[1] || '';
+      if (targets.length === 1) {
+        modPath = targets[0];
+        fileLeaf = targets[0].split('.').pop() || targets[0];
+        msg = `Colab build failed · ${fileLeaf}${dur ? ` (${dur})` : ''}`;
+      } else {
+        msg = targets.length ? `Colab build failed · ${targets.length} targets${dur ? ` (${dur})` : ''}` : raw;
+      }
     } else if (/^error:\s*/i.test(raw)) {
       msg = raw.replace(/^error:\s*/i, '').trim();
     }
@@ -717,10 +947,12 @@ export function parseFaultEvent(text, effSub, fallbackMod = '') {
   if (effSub === SUB_SORRY || /declaration uses ['`"]sorry['`"]/i.test(low)) {
     spec = { code: 'SORRY', icon: 'sorry', tone: 'fc-sorry', label: 'Open proof hole (sorry)' };
     if (/^declaration uses ['`"]sorry['`"]$/i.test(msg)) msg = 'declaration uses sorry';
+  } else if (/assert_pure_kernel failed/.test(low)) {
+    spec = { code: 'GUARD', icon: 'guard', tone: 'fc-err', label: 'Pure-kernel axiom guard failed' };
   } else if (/unsolved goals/.test(low)) {
     spec = { code: 'GOAL', icon: 'goal', tone: 'fc-err', label: 'Unsolved Lean goal' };
-  } else if (/type mismatch|application type mismatch|failed to synthesize|has type/.test(low)) {
-    spec = { code: 'TYPE', icon: 'type', tone: 'fc-err', label: 'Type mismatch' };
+  } else if (/type mismatch|application type mismatch|failed to synthesize|has type|typeclass instance problem is stuck/.test(low)) {
+    spec = { code: 'TYPE', icon: 'type', tone: 'fc-err', label: 'Type / typeclass mismatch' };
   } else if (/unknown identifier|unknown constant|unknown tactic|unknown namespace/.test(low)) {
     spec = { code: 'IDENT', icon: 'ident', tone: 'fc-err', label: 'Unknown symbol' };
   } else if (/tactic .* failed|rewrite.*failed|simp made no progress|linarith failed|omega failed|ring failed/.test(low)) {
@@ -745,6 +977,28 @@ export function parseFaultEvent(text, effSub, fallbackMod = '') {
   };
 }
 
+const PHASE_STAGE_MAP = {
+  LEAN: { code: 'LEAN', icon: 'lean', tone: 'st-lean' },
+  MUTANTS: { code: 'MUT', icon: 'mutant', tone: 'st-warn' },
+  MUTANT: { code: 'MUT', icon: 'mutant', tone: 'st-warn' },
+  EMIT: { code: 'EMIT', icon: 'rtl', tone: 'st-rig' },
+  WASM: { code: 'WASM', icon: 'wasm', tone: 'st-sync' },
+  EDA: { code: 'EDA', icon: 'chip', tone: 'st-rig' },
+  RTL: { code: 'RTL', icon: 'rtl', tone: 'st-rig' },
+  SIM: { code: 'SIM', icon: 'wave', tone: 'st-sync' },
+  QEMU: { code: 'QEMU', icon: 'os', tone: 'st-sync' },
+  AUDIT: { code: 'AUDIT', icon: 'audit', tone: 'st-rig' },
+  BUILD: { code: 'BUILD', icon: 'built', tone: 'st-build' },
+};
+
+const EDA_STAGE_MAP = {
+  SKY130: { code: 'ASIC', icon: 'chip', tone: 'st-rig' },
+  VERILATOR: { code: 'SIM', icon: 'wave', tone: 'st-sync' },
+  YOSYS: { code: 'SYN', icon: 'rtl', tone: 'st-rig' },
+  ECP5: { code: 'FPGA', icon: 'chip', tone: 'st-build' },
+  EDA: { code: 'EDA', icon: 'chip', tone: 'st-rig' },
+};
+
 export function parseStatusStrip(text) {
   const raw = String(text || '').trim();
   if (!raw) return null;
@@ -757,7 +1011,7 @@ export function parseStatusStrip(text) {
     return { code: 'SYNC', icon: 'sync', tone: 'st-sync', detail: bits.join(' · '), raw };
   }
 
-  const mRig = /^Colab Rig:\s*(.+)$/i.exec(raw);
+  const mRig = /^Colab Rig(?:\s+Ready)?:\s*(.+)$/i.exec(raw);
   if (mRig) {
     const parts = mRig[1].split('·').map((s) => s.trim()).filter(Boolean);
     const tier = parts[0] || '';
@@ -780,24 +1034,127 @@ export function parseStatusStrip(text) {
   const mBanner = /^===\s*Colab lake build\s+([A-Za-z0-9_.]+)(?:\s*\(CPUs=(\d+)\))?\s*===$/i.exec(raw);
   if (mBanner) {
     const leaf = mBanner[1].split('.').pop() || mBanner[1];
-    return { code: 'BUILD', icon: 'play', tone: 'st-build', detail: `${leaf}${mBanner[2] ? ` · ${mBanner[2]} vCPU` : ''}`, raw };
+    return { code: 'BUILD', icon: 'play', tone: 'st-build', mod: mBanner[1], leaf, detail: `${leaf}${mBanner[2] ? ` · ${mBanner[2]} vCPU` : ''}`, raw };
+  }
+
+  const mEnvLean = /^===\s*Colab lake env lean\s+(.+?)\s*===$/i.exec(raw);
+  if (mEnvLean) {
+    const tokens = mEnvLean[1].trim().split(/\s+/);
+    const leanArg = tokens.find((t) => /\.lean$/i.test(t)) || '';
+    const flags = tokens.filter((t) => t.startsWith('-')).join(' ');
+    const mod = leanArg ? leanFileToModule(leanArg) : '';
+    const leaf = mod ? mod.split('.').pop() : (leanArg || mEnvLean[1]);
+    return {
+      code: 'LEAN',
+      icon: 'lean',
+      tone: 'st-lean',
+      mod,
+      leaf,
+      detail: [flags, !mod ? leaf : ''].filter(Boolean).join(' · ') || 'lake env lean',
+      raw,
+    };
   }
 
   const mPhase = /^\[(\d+\/\d+)\s+([A-Z0-9_-]+)\]\s*(.+)$/i.exec(raw);
   if (mPhase) {
-    return { code: mPhase[2].slice(0, 4).toUpperCase(), icon: 'play', tone: 'st-build', detail: `${mPhase[1]} · ${mPhase[3].replace(/\.{3}$/, '')}`, raw };
+    const key = mPhase[2].toUpperCase();
+    const spec = PHASE_STAGE_MAP[key] || { code: key.slice(0, 4), icon: 'play', tone: 'st-build' };
+    return { code: spec.code, icon: spec.icon, tone: spec.tone, detail: `${mPhase[1]} · ${mPhase[3].replace(/\.{3}$/, '')}`, raw };
   }
 
   const mEda = /^\[(SKY130|ECP5|YOSYS|VERILATOR|EDA)\]\s*(.+)$/i.exec(raw);
   if (mEda) {
-    const tagMap = { SKY130: 'ASIC', VERILATOR: 'SIM', YOSYS: 'SYN', ECP5: 'FPGA', EDA: 'EDA' };
-    const code = tagMap[mEda[1].toUpperCase()] || mEda[1].slice(0, 4).toUpperCase();
-    return { code, icon: 'rig', tone: 'st-rig', detail: `${mEda[1].toUpperCase()} · ${mEda[2].replace(/\.{3}$/, '')}`, raw };
+    const key = mEda[1].toUpperCase();
+    const spec = EDA_STAGE_MAP[key] || { code: key.slice(0, 4), icon: 'chip', tone: 'st-rig' };
+    return { code: spec.code, icon: spec.icon, tone: spec.tone, detail: `${key} · ${mEda[2].replace(/\.{3}$/, '')}`, raw };
   }
 
-  const mSuperStart = /^Starting lean-os autonomous bv_decide superoptimization loop\s*\(([^)]+)\)/i.exec(raw);
+  const mLabTag = /^\[([A-Z0-9_ +.-]{2,28})\]\s*(.+)$/i.exec(raw);
+  if (mLabTag && !/^(PROVED|REJECTED|DISPATCH)/i.test(mLabTag[1])) {
+    const rawTag = mLabTag[1].trim().toUpperCase();
+    const mGwTag = /\b(GW\d+)\b/.exec(rawTag);
+    if (mGwTag) {
+      return { code: mGwTag[1], icon: 'gate', tone: 'st-build', detail: `${rawTag} · ${mLabTag[2]}`, raw };
+    }
+    const rawFirst = rawTag.split(/\s+/)[0].replace(/-LAB$/i, '');
+    const shortFirst = /\d|-|\+/.test(rawFirst) ? rawFirst.slice(0, 8) : rawFirst.length <= 6 ? rawFirst : '';
+    if (/\b(DONE|COMPLETE|PASS)\b/.test(rawTag)) {
+      return { code: shortFirst || 'DONE', icon: 'check', tone: 'st-build', detail: `${rawTag} · ${mLabTag[2]}`, raw };
+    }
+    if (/\bLIVE\b/.test(rawTag)) {
+      return { code: shortFirst || 'LIVE', icon: 'attach', tone: 'st-attach', detail: `${rawTag} · ${mLabTag[2]}`, raw };
+    }
+    return { code: shortFirst || rawFirst.slice(0, 5), icon: 'lab', tone: 'st-lab', detail: mLabTag[2], raw };
+  }
+
+  const mSuperStart = /^Starting lean-os autonomous\s+(?:[a-z0-9_&]+\s+)*superoptimization loop\s*\(([^)]+)\)/i.exec(raw);
   if (mSuperStart) {
-    return { code: 'OPT', icon: 'play', tone: 'st-build', detail: mSuperStart[1], raw };
+    return { code: 'OPT', icon: 'opt', tone: 'st-build', detail: mSuperStart[1], raw };
+  }
+
+  const mStageGreen = /^(Stage-\d+)\s+(.+)$/i.exec(raw);
+  if (mStageGreen && /\b(?:green|verified|pass)/i.test(raw)) {
+    return { code: mStageGreen[1].toUpperCase(), icon: 'check', tone: 'st-build', detail: mStageGreen[2], raw };
+  }
+
+  if (/^Live proof session trace attached/i.test(raw)) {
+    const mParen = /\(([^)]+)\)/.exec(raw);
+    const detail = mParen ? `Trace attached · ${mParen[1].replace(/,\s*/g, ' · ')}` : 'Trace attached';
+    return { code: 'LIVE', icon: 'attach', tone: 'st-attach', detail, raw };
+  }
+
+  if (/^Live proof session trace detached/i.test(raw)) {
+    return { code: 'IDLE', icon: 'detach', tone: 'st-detach', detail: 'Trace detached', raw };
+  }
+
+  const mConn = /^(?:Connected to|Parallel live feed online:)\s*(.+)$/i.exec(raw);
+  if (mConn) {
+    return { code: 'CONN', icon: 'attach', tone: 'st-sync', detail: mConn[1], raw };
+  }
+
+  const mExit = /^command exited with code\s+(-?\d+)/i.exec(raw);
+  if (mExit) {
+    const rc = Number(mExit[1]);
+    return {
+      code: `EXIT ${rc}`,
+      icon: rc === 0 ? 'check' : 'fail',
+      tone: rc === 0 ? 'st-build' : 'st-fail',
+      detail: rc === 0 ? 'Command completed cleanly' : `Exited with status ${rc}`,
+      raw,
+    };
+  }
+
+  const mGate = /^Gate\s+([A-Za-z0-9_-]+)\s+(PASSED|FAILED|PASS|FAIL)\b(.*)$/i.exec(raw);
+  if (mGate) {
+    const pass = /^PASS/i.test(mGate[2]);
+    const rest = mGate[3].trim().replace(/^[:·-]\s*/, '');
+    return {
+      code: mGate[1].toUpperCase(),
+      icon: pass ? 'gate' : 'fail',
+      tone: pass ? 'st-build' : 'st-fail',
+      detail: rest ? `${mGate[2].toUpperCase()} · ${rest}` : mGate[2].toUpperCase(),
+      raw,
+    };
+  }
+
+  const mCamp = /^Campaign\s+([A-Za-z0-9_-]+)\s+(.+)$/i.exec(raw);
+  if (mCamp) {
+    return { code: mCamp[1].toUpperCase().slice(0, 5), icon: 'campaign', tone: 'st-sync', detail: mCamp[2], raw };
+  }
+
+  const mWave = /^(?:Wave\s+(\d+)|Post-W(\d+))\s+(.+)$/i.exec(raw);
+  if (mWave) {
+    const wn = mWave[1] || mWave[2];
+    const code = mWave[2] ? `W${wn}+` : `W${wn}`;
+    return { code, icon: 'wave', tone: 'st-sync', detail: mWave[3], raw };
+  }
+
+  if (/^Blind\s+\/lean-audit\b/i.test(raw)) {
+    return { code: 'AUDIT', icon: 'audit', tone: 'st-rig', detail: raw.replace(/^Blind\s+\/lean-audit\s*/i, ''), raw };
+  }
+
+  if (/\bverified in\b.*\bkernel\.wasm\b/i.test(raw)) {
+    return { code: 'KERN', icon: 'axiom', tone: 'st-build', detail: raw, raw };
   }
 
   if (/^Some required targets logged failures:/i.test(raw)) {
@@ -808,6 +1165,98 @@ export function parseStatusStrip(text) {
     return { code: 'CMD', icon: 'exec', tone: 'st-cmd', detail: raw.slice(2).trim(), raw };
   }
   return null;
+}
+
+export function parseNoticeStrip(text, effSub, fallbackMod = '') {
+  if (effSub !== SUB_WARN && effSub !== SUB_NOTE && effSub !== SUB_HINT && effSub !== SUB_STEP) return null;
+  const raw = String(text || '').trim();
+  if (!raw || raw.includes('\n')) return null;
+  const low = raw.toLowerCase();
+
+  if (effSub === SUB_WARN) {
+    let filePath = '';
+    let fileLeaf = '';
+    let modPath = fallbackMod || '';
+    let line = 0;
+    let col = 0;
+    let msg = raw;
+    const mLoc = /^warning:\s*([A-Za-z0-9_./-]+\.lean):(\d+)(?::(\d+))?:\s*(.+)$/i.exec(raw) ||
+      /^([A-Za-z0-9_./-]+\.lean):(\d+)(?::(\d+))?:\s*warning:\s*(.+)$/i.exec(raw);
+    const mFileOnly = !mLoc ? /^warning:\s*([A-Za-z0-9_./-]+\.lean):\s*(.+)$/i.exec(raw) : null;
+    if (mLoc) {
+      filePath = mLoc[1];
+      fileLeaf = filePath.split('/').pop() || filePath;
+      if (!modPath) modPath = leanFileToModule(filePath);
+      line = Number(mLoc[2]) || 0;
+      col = Number(mLoc[3]) || 0;
+      msg = mLoc[4].trim();
+    } else if (mFileOnly) {
+      filePath = mFileOnly[1];
+      fileLeaf = filePath.split('/').pop() || filePath;
+      if (!modPath) modPath = leanFileToModule(filePath);
+      msg = mFileOnly[2].trim();
+    } else if (/^warning:\s*/i.test(raw)) {
+      msg = raw.replace(/^warning:\s*/i, '').trim();
+    }
+    let code = 'WARN';
+    let icon = 'warn';
+    if (/has been deprecated|deprecated/i.test(low)) {
+      code = 'DEPR';
+      icon = 'depr';
+    } else if (/central dot|100 character limit|`show` tactic|linter\.style/i.test(low)) {
+      code = 'STYLE';
+      icon = 'style';
+    } else if (/unused|unnecessary|module system|designed for use with/i.test(low)) {
+      code = 'LINT';
+      icon = 'lint';
+    }
+    return { code, icon, tone: 'nt-warn', filePath, fileLeaf, modPath, line, col, msg, raw };
+  }
+
+  if (effSub === SUB_NOTE) {
+    const msg = raw.replace(/^note:\s*/i, '').trim();
+    return { code: 'NOTE', icon: 'note', tone: 'nt-note', msg, raw };
+  }
+
+  if (effSub === SUB_HINT) {
+    const mApply = /^\[apply\]\s*(.+)$/i.exec(raw);
+    if (mApply) {
+      return { code: 'APPLY', icon: 'apply', tone: 'nt-hint', isCode: true, msg: mApply[1].trim(), raw };
+    }
+    const msg = raw.replace(/^hint:\s*/i, '').trim();
+    return { code: 'HINT', icon: 'hint', tone: 'nt-hint', msg, raw };
+  }
+
+  // SUB_STEP
+  const clean = raw.replace(/^[✔✓⚠]\s*/, '').trim();
+  const mJob = /^(?:\[(\d+\/\d+)\]\s*)?(Ran|Replayed|Building)\s+([A-Za-z0-9_.]+)(?::([A-Za-z0-9_.:-]+))?(?:\s*\(([^)]+)\))?(.*)$/i.exec(clean);
+  if (mJob) {
+    const frac = mJob[1] || '';
+    const verb = mJob[2].toLowerCase();
+    const mod = mJob[3];
+    const facet = mJob[4] || '';
+    const dur = mJob[5] || '';
+    const segs = mod.split('.');
+    const leaf = segs[segs.length - 1] || mod;
+    const code = verb === 'replayed' ? 'REPY' : verb === 'building' ? 'BLDG' : 'RUN';
+    const icon = verb === 'replayed' ? 'sync' : verb === 'building' ? 'built' : 'step';
+    return {
+      code,
+      icon,
+      tone: 'nt-step',
+      modPath: mod,
+      fileLeaf: leaf,
+      facet,
+      frac,
+      dur,
+      msg: [facet ? `:${facet}` : '', dur, frac].filter(Boolean).join(' · '),
+      raw,
+    };
+  }
+  if (/attempting to download|decompressed/i.test(low)) {
+    return { code: 'CACH', icon: 'download', tone: 'nt-step', msg: clean, raw };
+  }
+  return { code: 'STEP', icon: 'step', tone: 'nt-step', msg: clean, raw };
 }
 
 const DISPATCH_TRIG_LABELS = {
@@ -1155,7 +1604,7 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
   badge.append(createToolGlyphSvg(isBt ? 'spark' : receipt.icon), code);
   frag.appendChild(badge);
 
-  if (receipt.kind === 'built_mod') {
+  if (receipt.kind === 'built_mod' || receipt.kind === 'colab_complete') {
     const modBtn = document.createElement('button');
     modBtn.type = 'button';
     modBtn.className = 'ev-pr-mod';
@@ -1167,10 +1616,10 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
     modBtn.addEventListener('click', () => onOpenMod?.(receipt.mod));
     frag.appendChild(modBtn);
 
-    if (receipt.dur) {
+    if (receipt.dur || receipt.pill) {
       const dur = document.createElement('span');
       dur.className = 'ev-pr-pill';
-      dur.textContent = receipt.dur;
+      dur.textContent = receipt.dur || receipt.pill;
       frag.appendChild(dur);
     }
     if (isBt) {
@@ -1397,7 +1846,31 @@ function buildFaultFragment(fault, onOpenLoc) {
   return frag;
 }
 
-function buildStatusStripFragment(st) {
+function createSubtypeTagPill(sm, cls = 'ev-tag ev-tag-pill') {
+  const pill = document.createElement('span');
+  pill.className = `${cls} ${sm.tone || 'tp-status'}`;
+  pill.dataset.liveTag = sm.tag;
+  pill.setAttribute('aria-label', sm.tag);
+  if (sm.label) pill.title = sm.label;
+  const code = document.createElement('span');
+  code.className = 'ev-tchip-code';
+  code.textContent = sm.tag;
+  pill.append(createToolGlyphSvg(sm.icon || 'status'), code);
+  return pill;
+}
+
+function buildSubtypeInlineFragment(sm, bodyTxt) {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(createSubtypeTagPill(sm, 'ev-tag ev-tag-pill'));
+  const det = document.createElement('span');
+  det.className = 'ev-st-detail';
+  det.textContent = String(bodyTxt || '').trim();
+  det.title = det.textContent;
+  frag.appendChild(det);
+  return frag;
+}
+
+function buildStatusStripFragment(st, onOpenMod) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   badge.className = `ev-st-badge ${st.tone}`;
@@ -1406,11 +1879,65 @@ function buildStatusStripFragment(st) {
   code.className = 'ev-tchip-code';
   code.textContent = st.code;
   badge.append(createToolGlyphSvg(st.icon), code);
-  const det = document.createElement('span');
-  det.className = 'ev-st-detail';
-  det.textContent = st.detail;
-  det.title = st.raw;
-  frag.append(badge, det);
+  frag.appendChild(badge);
+  if (st.mod) {
+    const modBtn = document.createElement('button');
+    modBtn.type = 'button';
+    modBtn.className = 'ev-pr-mod';
+    modBtn.dataset.leanMod = st.mod;
+    modBtn.textContent = st.leaf || st.mod;
+    modBtn.title = `Open ${st.mod} in Lean 4 source viewer`;
+    modBtn.addEventListener('click', () => onOpenMod?.(st.mod));
+    frag.appendChild(modBtn);
+  }
+  if (st.detail) {
+    const det = document.createElement('span');
+    det.className = 'ev-st-detail';
+    det.textContent = st.detail;
+    det.title = st.raw;
+    frag.appendChild(det);
+  }
+  return frag;
+}
+
+function buildNoticeStripFragment(nt, onOpenLoc) {
+  const frag = document.createDocumentFragment();
+  const badge = document.createElement('span');
+  badge.className = `ev-nt-badge ${nt.tone}`;
+  badge.title = nt.raw;
+  const code = document.createElement('span');
+  code.className = 'ev-tchip-code';
+  code.textContent = nt.code;
+  badge.append(createToolGlyphSvg(nt.icon), code);
+  frag.appendChild(badge);
+
+  if (nt.fileLeaf && nt.line > 0) {
+    const locBtn = document.createElement('button');
+    locBtn.type = 'button';
+    locBtn.className = 'ev-loc-btn ev-nt-loc';
+    if (nt.modPath) locBtn.dataset.leanMod = nt.modPath;
+    locBtn.textContent = nt.col > 0 ? `${nt.fileLeaf}:${nt.line}:${nt.col}` : `${nt.fileLeaf}:${nt.line}`;
+    locBtn.title = `Jump to ${nt.filePath || nt.modPath} line ${nt.line} in Lean 4 viewer`;
+    locBtn.addEventListener('click', () => onOpenLoc?.(nt.modPath || nt.filePath, nt.line));
+    frag.appendChild(locBtn);
+  } else if (nt.modPath && nt.fileLeaf) {
+    const modBtn = document.createElement('button');
+    modBtn.type = 'button';
+    modBtn.className = 'ev-pr-mod ev-nt-mod';
+    modBtn.dataset.leanMod = nt.modPath;
+    modBtn.textContent = nt.fileLeaf;
+    modBtn.title = `Open ${nt.modPath} in Lean 4 source viewer`;
+    modBtn.addEventListener('click', () => onOpenLoc?.(nt.modPath, 0));
+    frag.appendChild(modBtn);
+  }
+
+  if (nt.msg) {
+    const msgEl = document.createElement(nt.isCode ? 'code' : 'span');
+    msgEl.className = nt.isCode ? 'ev-code ev-nt-code' : 'ev-nt-msg';
+    msgEl.textContent = nt.msg;
+    msgEl.title = nt.raw;
+    frag.appendChild(msgEl);
+  }
   return frag;
 }
 
@@ -1740,7 +2267,7 @@ function buildHighResEkgSamples(ch, maxSlots = 220) {
   return { samples, counts, totalEvents: winLen };
 }
 
-// Minimal 12-line guard used only before log.wasm finishes instantiating (log.wasm owns full classification)
+// Minimal guard synced with log.wasm used only before log.wasm finishes instantiating
 function classifyEventLight(ev) {
   if (!ev) return SUB_STATUS;
   if (ev.kind === 'status') return SUB_STATUS;
@@ -1748,13 +2275,13 @@ function classifyEventLight(ev) {
   if (ev.kind === 'tool') return SUB_TOOL;
   const low = String(ev.text || '').trimStart().toLowerCase();
   if (!low || low.startsWith('hint:') || low.startsWith('[apply]') || low.startsWith('```')) return SUB_HINT;
-  if (low.startsWith('error:') || low.startsWith('✖') || low.includes(': error:') || low.includes('build failed')) return SUB_ERROR;
+  if (low.startsWith('error:') || low.startsWith('✖') || low.includes(': error:') || low.includes('build failed') || low.includes('lake failed') || low.includes('fatal error')) return SUB_ERROR;
   if (low.includes("declaration uses 'sorry'") || low.includes('declaration uses `sorry`')) return SUB_SORRY;
-  if (low.includes('depends on axioms:') || low.includes('uncached pass')) return SUB_AXIOM;
-  if (low.includes('] built ') || low.startsWith('built ') || low.includes('build completed successfully')) return SUB_BUILT;
-  if (low.startsWith('note:')) return SUB_NOTE;
-  if (low.startsWith('warning:')) return SUB_WARN;
-  if (low.includes('] ran ') || low.includes('] building ') || low.startsWith('ran ')) return SUB_STEP;
+  if (low.includes('depends on axioms:') || low.includes('does not depend on any axioms') || low.includes('uncached pass') || low.includes('uncached audit') || low.includes('sky130a ') || low.includes('gdsii pass')) return SUB_AXIOM;
+  if (low.includes('] built ') || low.startsWith('built ') || low.includes('build completed successfully') || low.includes('manifest_updated') || low.includes(' pass:')) return SUB_BUILT;
+  if (low.includes('] ran ') || low.includes('] replayed ') || low.includes('] building ') || low.startsWith('ran ') || low.startsWith('replayed ') || low.startsWith('building ') || low.includes('attempting to download') || low.includes('decompressed ')) return SUB_STEP;
+  if (low.startsWith('note:') || low.includes('this linter can be disabled')) return SUB_NOTE;
+  if (low.startsWith('warning:') || low.includes(': warning:') || low.includes('has been deprecated')) return SUB_WARN;
   return SUB_LEAN;
 }
 
@@ -2260,6 +2787,7 @@ export function createLiveUi(ctx) {
     if (liveCatFilters.has('think')) mask |= 1 << SUB_THINK;
     if (liveCatFilters.has('tool')) mask |= 1 << SUB_TOOL;
     if (liveCatFilters.has('built')) mask |= (1 << SUB_BUILT) | (1 << SUB_AXIOM);
+    if (liveCatFilters.has('status')) mask |= 1 << SUB_STATUS;
     if (liveCatFilters.has('err')) mask |= (1 << SUB_ERROR) | (1 << SUB_SORRY);
     return mask;
   }
@@ -2273,19 +2801,19 @@ export function createLiveUi(ctx) {
     const t = String(ev?.text || '').toLowerCase();
     if (!t) return null;
     if (/\b(blocker|blocked|panic|timeout)\b/.test(t)) {
-      return { label: 'BLOCKER', cls: 'ev-intel-err' };
+      return { label: 'BLOCKER', icon: 'block', cls: 'ev-intel-err' };
     }
     if (/\b(wrong approach|backtrack|revert|discarded)\b/.test(t)) {
-      return { label: 'REJECTED', cls: 'ev-intel-warn' };
+      return { label: 'REJECTED', icon: 'tact', cls: 'ev-intel-warn' };
     }
     if (/\b(retry|retrying|fallback|workaround)\b/.test(t)) {
-      return { label: 'RETRY', cls: 'ev-intel-warn' };
+      return { label: 'RETRY', icon: 'sync', cls: 'ev-intel-warn' };
     }
     if (/\b(audit|axiom|guard|gate)\b/.test(t)) {
-      return { label: 'AUDIT', cls: 'ev-intel-live' };
+      return { label: 'AUDIT', icon: 'audit', cls: 'ev-intel-live' };
     }
     if (/\b(next:|next step|plan:|will now)\b/.test(t)) {
-      return { label: 'NEXT', cls: 'ev-intel-live' };
+      return { label: 'NEXT', icon: 'next', cls: 'ev-intel-live' };
     }
     return null;
   }
@@ -2327,6 +2855,15 @@ export function createLiveUi(ctx) {
       tag.setAttribute('aria-label', 'Lean 4');
       tag.title = 'Lean 4 compiler / Lake toolchain stream';
       tag.appendChild(createLeanLogoSvg());
+    } else if (!rawMode) {
+      tag.classList.add('ev-tag-pill', sm.tone || 'tp-status');
+      tag.dataset.liveTag = sm.tag;
+      tag.setAttribute('aria-label', sm.tag);
+      if (sm.label) tag.title = sm.label;
+      const tCode = document.createElement('span');
+      tCode.className = 'ev-tchip-code';
+      tCode.textContent = sm.tag;
+      tag.append(createToolGlyphSvg(sm.icon || 'status'), tCode);
     } else {
       tag.textContent = sm.tag;
     }
@@ -2342,10 +2879,12 @@ export function createLiveUi(ctx) {
 
     let bodyTxt = ev.text || '';
     const dispatchSpec = !rawMode && effSub === SUB_STATUS ? parseDispatchEvent(bodyTxt, ev.module || '') : null;
-    const proofReceipt = !rawMode && !dispatchSpec ? parseProofReceipt(bodyTxt, effSub) : null;
-    const faultSpec = !rawMode && !dispatchSpec && !proofReceipt ? parseFaultEvent(bodyTxt, effSub, ev.module || '') : null;
-    const statusStrip = !rawMode && !dispatchSpec && !proofReceipt && !faultSpec && (effSub === SUB_STATUS || effSub === SUB_LEAN) ? parseStatusStrip(bodyTxt) : null;
     const toolChips = !rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null;
+    const proofReceipt = !rawMode && !dispatchSpec && !toolChips ? parseProofReceipt(bodyTxt, effSub) : null;
+    const faultSpec = !rawMode && !dispatchSpec && !toolChips && !proofReceipt ? parseFaultEvent(bodyTxt, effSub, ev.module || '') : null;
+    const statusStrip = !rawMode && !dispatchSpec && !toolChips && !proofReceipt && !faultSpec && (effSub === SUB_STATUS || effSub === SUB_LEAN || effSub === SUB_TOOL) ? parseStatusStrip(bodyTxt) : null;
+    const isLongStatusCard = Boolean(statusStrip && statusStrip.detail && statusStrip.detail.length > 135);
+    const noticeStrip = !rawMode && !dispatchSpec && !toolChips && !proofReceipt && !faultSpec && !statusStrip ? parseNoticeStrip(bodyTxt, effSub, ev.module || '') : null;
     const intel = !rawMode ? detectSemanticIntel(ev, effSub) : null;
     const leanInlineStrip = Boolean(
       !rawMode &&
@@ -2358,9 +2897,33 @@ export function createLiveUi(ctx) {
       bodyTxt.length <= 180 &&
       !bodyTxt.includes('\n')
     );
-    const isInline = Boolean(toolChips || proofReceipt || faultSpec || statusStrip || leanInlineStrip);
-    const resolvedMod = dispatchSpec?.module || proofReceipt?.mod || ev.module || '';
+    const subtypeInlineStrip = Boolean(
+      !rawMode &&
+      (effSub === SUB_STATUS || effSub === SUB_TOOL || effSub === SUB_BUILT || effSub === SUB_AXIOM) &&
+      !dispatchSpec &&
+      !toolChips &&
+      !proofReceipt &&
+      !faultSpec &&
+      !statusStrip &&
+      !noticeStrip &&
+      bodyTxt.length <= 135 &&
+      !bodyTxt.includes('\n')
+    );
+    const isInline = Boolean(toolChips || proofReceipt || faultSpec || (statusStrip && !isLongStatusCard) || noticeStrip || leanInlineStrip || subtypeInlineStrip);
+    const resolvedMod = dispatchSpec?.module || proofReceipt?.mod || statusStrip?.mod || noticeStrip?.modPath || ev.module || '';
     const impact = !rawMode && resolvedMod ? lookupModuleImpact(resolvedMod) : null;
+
+    if (isLongStatusCard) {
+      const stBadge = document.createElement('span');
+      stBadge.className = `ev-tag ev-st-badge ${statusStrip.tone}`;
+      stBadge.dataset.liveTag = sm.tag;
+      stBadge.title = statusStrip.raw;
+      const stCode = document.createElement('span');
+      stCode.className = 'ev-tchip-code';
+      stCode.textContent = statusStrip.code;
+      stBadge.append(createToolGlyphSvg(statusStrip.icon), stCode);
+      hdr.replaceChild(stBadge, tag);
+    }
 
     if (dispatchSpec) {
       wrap.classList.add('ev-dispatch');
@@ -2405,13 +2968,18 @@ export function createLiveUi(ctx) {
     if (intel) {
       const it = document.createElement('span');
       it.className = `ev-intel ${intel.cls}`;
-      it.textContent = intel.label;
+      if (intel.icon) it.appendChild(createToolGlyphSvg(intel.icon, 'ev-intel-ico'));
+      const itLbl = document.createElement('span');
+      itLbl.textContent = intel.label;
+      it.appendChild(itLbl);
       hdr.append(it);
     }
 
     const modAlreadyShown = Boolean(
       (proofReceipt && (proofReceipt.mod || proofReceipt.headline)) ||
-      (faultSpec && faultSpec.fileLeaf)
+      (faultSpec && faultSpec.fileLeaf) ||
+      (statusStrip && statusStrip.mod) ||
+      (noticeStrip && noticeStrip.fileLeaf)
     );
 
     const makeModelNode = () => {
@@ -2428,7 +2996,8 @@ export function createLiveUi(ctx) {
       const mod = document.createElement('span');
       mod.className = 'ev-mod';
       mod.dataset.leanMod = ev.module;
-      mod.textContent = isInline ? (ev.module.split('.').pop() || ev.module) : ev.module;
+      const compactMod = isInline || activeRooms.size >= 2;
+      mod.textContent = compactMod ? (ev.module.split('.').pop() || ev.module) : ev.module;
       if (room === 'soc' || ev.module.startsWith('PhysProofSoC.') || ev.module.startsWith('PhysProofSystem.') || ev.module.startsWith('rtl/') || ev.module.startsWith('crates/soc-wasm')) {
         mod.title = `${ev.module} · Open PhysProof-SoC Silicon Observatory (#soc)`;
         mod.addEventListener('click', () => {
@@ -2459,7 +3028,8 @@ export function createLiveUi(ctx) {
     };
 
     const bodyKey = `${room}:${ev.seq || 0}:${ev.ts || 0}`;
-    const isLong = !rawMode && !isInline && (bodyTxt.length > 180 || (bodyTxt.match(/\n/g) || []).length >= 3);
+    const shownBodyTxt = isLongStatusCard ? statusStrip.detail : bodyTxt;
+    const isLong = !rawMode && !isInline && (shownBodyTxt.length > 180 || (shownBodyTxt.match(/\n/g) || []).length >= 3);
     const isExpanded = expandedBodyKeys.has(bodyKey);
 
     const body = document.createElement('div');
@@ -2476,30 +3046,41 @@ export function createLiveUi(ctx) {
     } else if (faultSpec) {
       body.className = 'ev-body ev-body-fault';
       body.appendChild(buildFaultFragment(faultSpec, (m, ln) => openSourceLocation(m, ln, room)));
-    } else if (statusStrip) {
+    } else if (statusStrip && !isLongStatusCard) {
       body.className = 'ev-body ev-body-status';
-      body.appendChild(buildStatusStripFragment(statusStrip));
+      body.appendChild(buildStatusStripFragment(statusStrip, (m) => openSourceLocation(m, 0, room)));
+    } else if (noticeStrip) {
+      body.className = 'ev-body ev-body-notice';
+      body.appendChild(buildNoticeStripFragment(noticeStrip, (m, ln) => openSourceLocation(m, ln, room)));
     } else if (leanInlineStrip) {
       body.className = 'ev-body ev-body-lean';
       body.appendChild(buildLeanStripFragment(bodyTxt));
+    } else if (subtypeInlineStrip) {
+      body.className = 'ev-body ev-body-status';
+      body.appendChild(buildSubtypeInlineFragment(sm, bodyTxt));
     } else if (!rawMode && effSub === SUB_THINK) {
       body.className = `ev-body ev-body-think${isLong && !isExpanded ? ' is-clamped' : ''}`;
       body.appendChild(buildThinkFragment(bodyTxt));
+    } else if (isLongStatusCard) {
+      body.className = `ev-body ev-body-st-card${isLong && !isExpanded ? ' is-clamped' : ''}`;
+      body.textContent = statusStrip.detail;
     } else {
       body.className = `ev-body${isLong && !isExpanded ? ' is-clamped' : ''}`;
       body.textContent = bodyTxt;
     }
 
     if (isInline) {
-      // Single-line compact layout: [PILLS/RECEIPT/FAULT...] [MOD] [MODEL] [TIME]
+      // Single-line compact layout: [PILLS/RECEIPT/FAULT...] [MOD MODEL TIME]
       wrap.classList.add('ev-inline');
       if (toolChips && toolChips.every((c) => c.tone === 'tc-hud')) wrap.classList.add('ev-hud-quiet');
       const tailMod = makeModNode();
       const tailMdl = makeModelNode();
-      wrap.append(body);
-      if (tailMod) wrap.appendChild(tailMod);
-      if (tailMdl) wrap.appendChild(tailMdl);
-      wrap.appendChild(ts);
+      const inlineTail = document.createElement('span');
+      inlineTail.className = 'ev-inline-tail';
+      if (tailMod) inlineTail.appendChild(tailMod);
+      if (tailMdl) inlineTail.appendChild(tailMdl);
+      inlineTail.appendChild(ts);
+      wrap.append(body, inlineTail);
       if (breakthrough && impact?.physicsNote) {
         const pn = document.createElement('div');
         pn.className = 'ev-physics-note';
@@ -2568,15 +3149,23 @@ export function createLiveUi(ctx) {
     cnt.className = 'ev-fold-cnt';
     cnt.textContent = `${fmtNum(item.count)} folded`;
 
-    const shortParts = [];
     const fullParts = [];
-    if (item.counts.warn) { shortParts.push(`${item.counts.warn}w`); fullParts.push(`${item.counts.warn} warn`); }
-    if (item.counts.note) { shortParts.push(`${item.counts.note}n`); fullParts.push(`${item.counts.note} note`); }
-    if (item.counts.hint) { shortParts.push(`${item.counts.hint}h`); fullParts.push(`${item.counts.hint} hint`); }
-    if (item.counts.step) { shortParts.push(`${item.counts.step}s`); fullParts.push(`${item.counts.step} step`); }
     const detail = document.createElement('span');
     detail.className = 'ev-fold-parts';
-    detail.textContent = shortParts.join(' ');
+    const foldSpecs = [
+      [item.counts.warn, 'warn', 'w', 'ev-fp-warn'],
+      [item.counts.note, 'note', 'n', 'ev-fp-note'],
+      [item.counts.hint, 'hint', 'h', 'ev-fp-hint'],
+      [item.counts.step, 'step', 's', 'ev-fp-step'],
+    ];
+    for (const [n, iconName, suffix, cls] of foldSpecs) {
+      if (!n) continue;
+      fullParts.push(`${n} ${iconName}`);
+      const chip = document.createElement('span');
+      chip.className = `ev-fp-chip ${cls}`;
+      chip.append(createToolGlyphSvg(iconName, 'ev-fp-ico'), document.createTextNode(`${n}${suffix}`));
+      detail.appendChild(chip);
+    }
 
     btn.append(caret, cnt, detail);
     if (item.mod) {
@@ -2696,15 +3285,18 @@ export function createLiveUi(ctx) {
     turns.className = 'ev-tb-cnt';
     turns.textContent = `${item.count}t`;
 
-    btn.append(caret, strip, turns);
+    const inlineTail = document.createElement('span');
+    inlineTail.className = 'ev-inline-tail';
+    inlineTail.appendChild(turns);
     if (item.model) {
       const mdl = document.createElement('span');
       mdl.className = 'ev-mdl';
       mdl.textContent = shortModelTag(item.model);
       mdl.title = item.model;
-      btn.appendChild(mdl);
+      inlineTail.appendChild(mdl);
     }
-    if (item.latestTs) btn.appendChild(ts);
+    if (item.latestTs) inlineTail.appendChild(ts);
+    btn.append(caret, strip, inlineTail);
     btn.addEventListener('click', () => onToggle(item.key));
     return btn;
   }
@@ -3137,7 +3729,7 @@ export function createLiveUi(ctx) {
       if (liveViewMode !== 'raw' && item.sub === SUB_STATUS && typeof ev?.text === 'string' && ev.text.startsWith('[DISPATCH')) {
         return 88;
       }
-      if (liveViewMode !== 'raw' && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || item.sub === SUB_STATUS || (item.sub === SUB_LEAN && (ev?.text || '').length <= 180 && !(ev?.text || '').includes('\n')))) {
+      if (liveViewMode !== 'raw' && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || (item.sub === SUB_STATUS && (ev?.text || '').length <= 150) || ((item.sub === SUB_LEAN || item.sub >= SUB_WARN) && (ev?.text || '').length <= 220 && !(ev?.text || '').includes('\n')))) {
         return 27;
       }
       const text = ev?.text || '';
@@ -4419,6 +5011,7 @@ export function createLiveUi(ctx) {
       liveStreamsEl.dataset.cols = String(activeRooms.size);
     }
     livePaneEl.classList.toggle('is-parallel', activeRooms.size >= 2);
+    livePaneEl.classList.toggle('is-quad', activeRooms.size >= 4);
     if (liveColMainEl) liveColMainEl.hidden = !activeRooms.has('main');
     if (liveColLeanOsEl) liveColLeanOsEl.hidden = !activeRooms.has('lean-os');
     if (liveColSocEl) liveColSocEl.hidden = !activeRooms.has('soc');
@@ -5517,6 +6110,13 @@ export function createLiveUi(ctx) {
     });
   }
   if (liveCatChipsEl) {
+    const catGlyphs = { think: 'think', tool: 'tool', built: 'built', status: 'status', err: 'fail' };
+    for (const btn of liveCatChipsEl.querySelectorAll('.lf-chip')) {
+      const iconName = catGlyphs[btn.dataset.lfCat];
+      if (iconName && !btn.querySelector('.lf-chip-ico')) {
+        btn.prepend(createToolGlyphSvg(iconName, 'lf-chip-ico'));
+      }
+    }
     liveCatChipsEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.lf-chip');
       if (!btn?.dataset.lfCat) return;

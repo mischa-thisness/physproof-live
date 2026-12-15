@@ -298,7 +298,7 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
     let fallback = null;
     for (let cur = startEl, hops = 0; cur && cur.nodeType === 1 && hops < 6; hops++, cur = cur.parentElement) {
       if (cur.tagName === 'SECTION' || cur.tagName === 'MAIN' || cur.tagName === 'BODY') break;
-      if (cur.tagName === 'CANVAS' && !cur.id.includes('spark')) return null;
+      if (cur.tagName === 'CANVAS' && !cur.id.includes('spark') && !cur.dataset?.tipKey && !cur.dataset?.tip) return null;
       if (cur.classList.contains('vrow') && !fallback) return null;
       const tip = resolveElement(w, cur);
       if (tip) {
