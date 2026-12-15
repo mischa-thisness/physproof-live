@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.37');
+  assert.equal(initJson.result.serverInfo.version, '0.18.38');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.37');
+    assert.equal(doc.version, '0.18.38');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5512,4 +5512,68 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
   assert.equal(arcsOs.get(588)?.isMutantSweep, true);
   assert.equal(arcsOs.get(588)?.mutantsKilled, 3);
   assert.ok(appCss.length <= 160_000, `public/app.css (${appCss.length} B) must remain <= 160,000 B`);
+});
+
+test('v0.18.38 Left-pinned Pulse pill, cross-feed LEAN/WARN filters, 5th TELEMETRY live pane (default OFF) & footer Universal Agent Prompt', async () => {
+  const { shortTelemetryBrowser, parseTelemetryEventSpec, normalizeTelemetryEvent } = await import('../public/live_ui.js');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const liveIntelCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const promptTxt = fs.readFileSync(path.join(ROOT, 'public', 'agent-prompt.txt'), 'utf8');
+
+  // 1. Pulse stat pill pinned to left so new right-edge Pulse bars stay unobstructed
+  assert.ok(liveIntelCss.includes('#live-pane .live-ekg-stat{position:absolute;top:3px;left:6px;right:auto;'));
+
+  // 2. Cross-feed LEAN and WARN filter chips
+  assert.ok(htmlSrc.includes('data-lf-cat="lean"') && htmlSrc.includes('data-lf-cat="warn"'));
+  assert.ok(liveIntelCss.includes('.lf-chip-lean{') && liveIntelCss.includes('.lf-chip-warn{'));
+
+  // 3. 5th live pane (TELEMETRY) default OFF on boot + 5-col grid + synthesized telemetry card parsers
+  assert.ok(htmlSrc.includes('data-live-room="telemetry" data-live-mode="telemetry" type="button" aria-pressed="false"'));
+  assert.ok(htmlSrc.includes('id="live-col-telemetry" class="live-col" hidden'));
+  assert.ok(htmlSrc.includes('href="/?log=telemetry&amp;format=ndjson"'));
+  assert.ok(liveIntelCss.includes('.live-streams[data-cols="5"],.live-pane.is-quad .live-streams[data-cols="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}'));
+  assert.equal(shortTelemetryBrowser('Chrome 158.0.8127.108'), 'Chrome 158');
+
+  const agEv = normalizeTelemetryEvent({
+    seq: 16796, ts: 1797365000000, sid: 'abc12345', kind: 'agent_req', colo: 'DFW', browser: 'Discovery Agent',
+    summary: 'Discovery Agent [ai-agent] GET /llms-full.txt · text/html · DFW/HTTP/2',
+  });
+  assert.equal(agEv.kind, 'tool');
+  assert.equal(agEv._telSpec.badge, 'AI AGENT');
+  assert.equal(agEv._telSpec.colo, 'DFW');
+  assert.equal(agEv._telSpec.route, 'GET /llms-full.txt');
+
+  const bootEv = normalizeTelemetryEvent({
+    seq: 16810, ts: 1797365001000, sid: '62a15e40', kind: 'boot', vw: 1992, vh: 1142, dpr: 1.25, hz: 238.1,
+    browser: 'Chrome 158.0.8127.108', colo: 'SEA',
+    summary: 'Chrome 158.0.8127.108 · Windows 19.0.0 · 1992x1142@1.25x · 238.1Hz · SEA/HTTP/3',
+  });
+  assert.equal(bootEv.kind, 'status');
+  assert.equal(bootEv._telSpec.badge, 'ARRIVED');
+  assert.equal(bootEv._telSpec.title, 'Chrome 158');
+
+  const gpuSpec = parseTelemetryEventSpec({
+    kind: 'gpu', colo: 'SEA', browser: 'Chrome 158.0.8127.108',
+    summary: 'gpu=ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 Laptop GPU (0x00002C58) Direct3D11 vs_5_0 ps_5_0, D3D11) webgpu=yes subgroups=yes',
+  });
+  assert.equal(gpuSpec.badge, 'GPU');
+  assert.ok(gpuSpec.title.includes('RTX 5090'));
+  assert.ok(gpuSpec.chips.some((c) => c.txt === 'WebGPU ✓'));
+
+  const resizeEv = normalizeTelemetryEvent({ seq: 16815, kind: 'resize', summary: 'viewport -> 1992x1142 @1.25x' });
+  assert.equal(resizeEv._telSearchPrefix, 'Ran ');
+
+  // 4. Universal Agent Prompt button in footer & open-CORS /agent-prompt.txt route
+  assert.ok(htmlSrc.includes('id="copy-agent-prompt"') && htmlSrc.indexOf('id="copy-agent-prompt"') < htmlSrc.indexOf('id="copy-build"'));
+  assert.ok(workerSrc.includes("'/agent-prompt.txt'") && workerSrc.includes("pathname === '/agent-prompt.txt'"));
+  for (const toolName of [
+    'physproof_overview', 'physproof_lean_query', 'physproof_proofs_list', 'physproof_silicon_status',
+    'physproof_os_status', 'physproof_chronicle', 'physproof_live_feed', 'physproof_telemetry',
+    'physproof_search', 'physproof_read_source', 'physproof_lab_query', 'physproof_control_status',
+    'physproof_build_profile', 'physproof_graph_query',
+  ]) {
+    assert.ok(promptTxt.includes(toolName), `agent-prompt.txt must document MCP tool ${toolName}`);
+  }
+  assert.ok(promptTxt.includes('https://mcp.physproof.thisness.us/') && promptTxt.includes('/llms-full.txt') && promptTxt.includes('/?src='));
 });

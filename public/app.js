@@ -1,5 +1,4 @@
-// PhysProof Live — Pure Single-URL Bare-Metal Rust no_std Wasm SIMD128 App
-// One URL (`https://physproof.thisness.us/`): INDEX | LIVE | TELEMETRY with zero page reloads.
+// PhysProof Live — Single-URL Rust Wasm SIMD128 App
 
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
@@ -120,7 +119,7 @@ const [
   graphCanvasEl, graphOverlayEl, graphStatusEl, graphInspectorEl, graphRelaxBtn, graphResetBtn,
   shortcutsBtn, shortcutsPop, shortcutsCloseBtn, stackToggleBtn, stackPop, stackCloseBtn,
   agentsToggleBtn, agentsPop, agentsCloseBtn, telOpenAgentsBtn, agPopOpenTelBtn, agTestMcpBtn,
-  agMcpTestOutEl, agCopyMcpUrlBtn, agCopyMcpJsonBtn, agCopyMdCurlBtn, liveStatusEl, rvViewRtlBtn,
+  agMcpTestOutEl, agCopyMcpUrlBtn, agCopyMcpJsonBtn, agCopyMdCurlBtn, rvViewRtlBtn,
   rvLiveToggleBtn, rvLiveLabelEl,
 ] = [
   'q', 'area-select', 'sort-select', 'audit-preset-select', 'col-preset-group', 'hud-toggle', 'hud-expand',
@@ -135,7 +134,7 @@ const [
   'graph-canvas', 'graph-overlay', 'graph-status', 'graph-inspector', 'graph-relax', 'graph-reset',
   'shortcuts-btn', 'shortcuts-pop', 'shortcuts-close', 'stack-toggle', 'stack-pop', 'stack-close',
   'agents-toggle', 'agents-pop', 'agents-close', 'tel-open-agents', 'ag-pop-open-tel', 'ag-test-mcp',
-  'ag-mcp-test-out', 'ag-copy-mcp-url', 'ag-copy-mcp-json', 'ag-copy-md-curl', 'live-status-text', 'rv-view-rtl',
+  'ag-mcp-test-out', 'ag-copy-mcp-url', 'ag-copy-mcp-json', 'ag-copy-md-curl', 'rv-view-rtl',
   'rv-live-toggle', 'rv-live-label',
 ].map(el);
 const compactMq = window.matchMedia('(max-width: 767px)');
@@ -1678,13 +1677,6 @@ function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
   liveRoomsActiveCount = activeCnt;
   const lbl = el('live-label');
   if (lbl) lbl.textContent = activeCnt >= 2 ? `LIVE (${activeCnt})` : 'LIVE';
-  if (liveStatusEl) {
-    if (activeCnt >= 2) liveStatusEl.textContent = `${activeCnt} FEEDS LIVE`;
-    else if (mainOn) liveStatusEl.textContent = 'PHYSPROOF LIVE';
-    else if (loOn) liveStatusEl.textContent = 'OS LIVE';
-    else if (socOn) liveStatusEl.textContent = 'SILICON LIVE';
-    else liveStatusEl.textContent = 'STANDBY';
-  }
   if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'OS LIVE' : 'LIVE FEED';
   syncIndexLivePresetChrome();
 }
@@ -2610,6 +2602,17 @@ function wireEvents() {
       setTimeout(() => (code.textContent = cmd), 1100);
     } catch (_) {}
   });
+  let apTxt = '';
+  const loadAp = () => (apTxt ? Promise.resolve(apTxt) : fetch('/agent-prompt.txt').then((r) => (r.ok ? r.text() : '')).then((t) => (apTxt = t)).catch(() => ''));
+  const apBtn = el('copy-agent-prompt');
+  if (apBtn) {
+    apBtn.addEventListener('pointerenter', loadAp, { once: true });
+    apBtn.addEventListener('focus', loadAp, { once: true });
+    apBtn.addEventListener('click', async () => {
+      const l = el('agent-prompt-lbl'), t = apTxt || await loadAp();
+      if (t) try { await navigator.clipboard.writeText(t); if (l) { l.textContent = 'COPIED ✓'; setTimeout(() => (l.textContent = 'Agent Prompt'), 1300); } } catch (_) {}
+    });
+  }
 
   const setHudCollapsed = (collapsed, persist = true) => {
     hudEl.classList.toggle('is-collapsed', collapsed);

@@ -77,8 +77,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.37';
-const ROOT_CACHE_PATH = '/__edge_root_v71';
+const ASSET_REV = '0.18.38';
+const ROOT_CACHE_PATH = '/__edge_root_v72';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v49';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v49';
 
@@ -376,6 +376,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/mcp/',
   '/llms.txt',
   '/llms-full.txt',
+  '/agent-prompt.txt',
   '/ai.txt',
   '/openapi.json',
   '/robots.txt',
@@ -3392,7 +3393,7 @@ async function dispatchFetch(
   // Serve static assets (/app.css, /app.js, /telemetry.js, /*.wasm, /fonts/*, /llms.txt, /robots.txt, /control-cert.json)
   const assetRes = await env.ASSETS.fetch(request);
   if (assetRes.status !== 404) {
-    if (pathname === '/llms.txt' || pathname === '/robots.txt' || pathname === '/control-cert.json') {
+    if (pathname === '/llms.txt' || pathname === '/agent-prompt.txt' || pathname === '/robots.txt' || pathname === '/control-cert.json') {
       return withReadonlyAgentHeaders(assetRes);
     }
     return assetRes;

@@ -2659,12 +2659,193 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
   return out;
 }
 
+export function shortTelemetryBrowser(raw) {
+  const s = String(raw || '').trim();
+  if (!s || /^unknown$/i.test(s)) return 'Visitor';
+  const m = s.match(/^([A-Za-z][A-Za-z0-9 _-]{1,22}?)\s+(\d+)(?:\.\d+)+$/);
+  if (m) return `${m[1]} ${m[2]}`;
+  return s.length > 26 ? `${s.slice(0, 25)}…` : s;
+}
+
+export function parseTelemetryEventSpec(raw) {
+  const t = raw && typeof raw === 'object' ? raw : {};
+  const kind = String(t.kind || 'status').toLowerCase();
+  const sum = String(t.summary || '').trim();
+  const colo = String(t.colo || '').toUpperCase().slice(0, 6);
+  const sidShort = t.sid ? `#${String(t.sid).slice(0, 6)}` : '';
+  const browser = shortTelemetryBrowser(t.browser);
+
+  if (kind === 'agent_req') {
+    const isMcp = /\/mcp\b|\bmcp\b/i.test(sum);
+    const isAi = /\[ai-agent\]/i.test(sum);
+    const isApi = /\[api-agent\]/i.test(sum);
+    const m = sum.match(/^(.+?)\s+\[([^\]]+)\]\s+([A-Z]+)\s+(\S+)(?:\s+·\s+(.+))?$/);
+    const title = m ? m[1].trim() : browser;
+    const roleTag = m ? m[2].trim() : isAi ? 'ai-agent' : isApi ? 'api-agent' : 'bot';
+    const method = m ? m[3] : '';
+    const route = m ? m[4] : '';
+    const protoMatch = sum.match(/\b(HTTP\/[0-9.]+)\b/i);
+    const proto = protoMatch ? protoMatch[1] : '';
+    const badge = isMcp ? 'MCP' : isAi ? 'AI AGENT' : isApi ? 'API' : 'BOT';
+    const icon = isMcp ? 'mcp' : isAi ? 'agent' : isApi ? 'tool' : 'web';
+    const chips = [roleTag, proto].filter(Boolean).map((txt) => ({ txt, tone: txt === roleTag ? 'is-agent' : '' }));
+    return {
+      kind,
+      badge,
+      badgeCls: isMcp ? 'tb-mcp' : 'tb-agent',
+      icon,
+      title,
+      colo,
+      route: method && route ? `${method} ${route}` : sum,
+      chips,
+      sidShort,
+      slow: false,
+    };
+  }
+
+  if (kind === 'boot') {
+    const osM = sum.match(/\b(Windows|macOS|Mac OS|Linux|Android|iOS|ChromeOS)\b/i);
+    const osLbl = osM ? osM[1].replace(/^Windows$/i, 'Win').replace(/^Mac OS$/i, 'macOS') : '';
+    const protoM = sum.match(/\b(HTTP\/[0-9.]+)\b/i);
+    const vp = t.vw && t.vh ? `${t.vw}×${t.vh}${t.dpr && Number(t.dpr) !== 1 ? `@${Number(t.dpr)}x` : ''}` : '';
+    const hz = t.hz && Number(t.hz) > 0 ? `${Math.round(Number(t.hz))}Hz` : '';
+    const chips = [];
+    if (osLbl) chips.push({ txt: osLbl, tone: '' });
+    if (vp) chips.push({ txt: vp, tone: '' });
+    if (hz) chips.push({ txt: hz, tone: Number(t.hz) >= 115 ? 'is-ok' : '' });
+    if (protoM) chips.push({ txt: protoM[1], tone: protoM[1] === 'HTTP/3' ? 'is-ok' : '' });
+    if (sidShort) chips.push({ txt: sidShort, tone: '' });
+    return {
+      kind,
+      badge: 'ARRIVED',
+      badgeCls: 'tb-boot',
+      icon: 'attach',
+      title: browser,
+      colo,
+      route: '',
+      chips,
+      sidShort,
+      slow: false,
+    };
+  }
+
+  if (kind === 'gpu') {
+    const gM = sum.match(/gpu=(.+?)(?:\s+webgpu=|$)/i);
+    let gpuName = gM ? gM[1].trim() : 'GPU Adapter';
+    const angleM = gpuName.match(/ANGLE\s*\([^,]+,\s*([^()]+)/i);
+    if (angleM) gpuName = angleM[1].replace(/\s+Direct3D\d+.*$/i, '').trim();
+    gpuName = gpuName.replace(/\s*\(0x[0-9a-f]+\)/gi, '').trim();
+    const wgpu = /webgpu=yes/i.test(sum);
+    const sg = /subgroups=yes/i.test(sum);
+    const chips = [
+      { txt: wgpu ? 'WebGPU ✓' : 'WebGL/2D', tone: wgpu ? 'is-ok' : '' },
+      ...(sg ? [{ txt: 'Subgroups ✓', tone: 'is-ok' }] : []),
+      ...(browser !== 'Visitor' ? [{ txt: browser, tone: '' }] : []),
+    ];
+    return {
+      kind,
+      badge: 'GPU',
+      badgeCls: 'tb-gpu',
+      icon: 'chip',
+      title: gpuName || 'GPU',
+      colo,
+      route: '',
+      chips,
+      sidShort,
+      slow: false,
+    };
+  }
+
+  if (kind === 'vitals') {
+    const fcpM = sum.match(/\bfcp=([0-9.]+ms)/i);
+    const lcpM = sum.match(/\blcp=([0-9.]+)(ms)?/i);
+    const clsM = sum.match(/\bcls=([0-9.]+)/i);
+    const lcpNum = lcpM ? Number(lcpM[1]) : 0;
+    const clsNum = clsM ? Number(clsM[1]) : 0;
+    const slow = lcpNum > 2500 || clsNum > 0.25;
+    const chips = [];
+    if (fcpM) chips.push({ txt: `FCP ${fcpM[1]}`, tone: parseFloat(fcpM[1]) <= 1800 ? 'is-ok' : 'is-warn' });
+    if (lcpM) chips.push({ txt: `LCP ${lcpM[1]}ms`, tone: lcpNum <= 2500 ? 'is-ok' : 'is-warn' });
+    if (clsM) chips.push({ txt: `CLS ${clsM[1]}`, tone: clsNum <= 0.1 ? 'is-ok' : 'is-warn' });
+    if (t.hz && Number(t.hz) > 0) chips.push({ txt: `${Math.round(Number(t.hz))}Hz`, tone: '' });
+    return {
+      kind,
+      badge: 'VITALS',
+      badgeCls: slow ? 'tb-warn' : 'tb-vitals',
+      icon: 'wave',
+      title: browser,
+      colo,
+      route: chips.length ? '' : sum,
+      chips,
+      sidShort,
+      slow,
+    };
+  }
+
+  if (kind === 'leave') {
+    return {
+      kind,
+      badge: 'LEFT',
+      badgeCls: 'tb-leave',
+      icon: 'detach',
+      title: browser,
+      colo,
+      route: [sum, sidShort].filter(Boolean).join(' · '),
+      chips: [],
+      sidShort,
+      slow: false,
+    };
+  }
+
+  return {
+    kind,
+    badge: kind.toUpperCase().slice(0, 8),
+    badgeCls: 'tb-leave',
+    icon: 'step',
+    title: browser,
+    colo,
+    route: sum || kind,
+    chips: [],
+    sidShort,
+    slow: false,
+  };
+}
+
+export function normalizeTelemetryEvent(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  if (raw._tel) return raw;
+  const kind = String(raw.kind || 'status').toLowerCase();
+  const spec = parseTelemetryEventSpec(raw);
+  let mappedKind = 'status';
+  let searchPrefix = '';
+  if (kind === 'agent_req') {
+    mappedKind = 'tool';
+  } else if (kind === 'resize' || kind === 'heartbeat') {
+    mappedKind = 'lean';
+    searchPrefix = 'Ran ';
+  } else if (kind === 'vitals' && spec.slow) {
+    mappedKind = 'lean';
+    searchPrefix = 'warning: ';
+  }
+  return {
+    seq: Number(raw.seq) || 0,
+    ts: Number(raw.ts) || Date.now(),
+    kind: mappedKind,
+    text: String(raw.summary || raw.kind || ''),
+    module: String(raw.colo || ''),
+    model: String(raw.browser || ''),
+    _tel: raw,
+    _telSpec: spec,
+    _telSearchPrefix: searchPrefix,
+  };
+}
+
 export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
   if (!Array.isArray(displayItems) || !displayItems.length) {
-    return { samples: [], counts: { proved: 0, error: 0, sorry: 0 } };
+    return { samples: [], counts: { proved: 0, error: 0, sorry: 0, human: 0, agent: 0 }, totalEvents: 0 };
   }
   const picked = [];
-  const counts = { proved: 0, error: 0, sorry: 0 };
+  const counts = { proved: 0, error: 0, sorry: 0, human: 0, agent: 0 };
   for (let i = 0; i < displayItems.length && picked.length < maxSlots; i++) {
     const it = displayItems[i];
     if (!it || it.inFold || it.type === 'day_sep') continue;
@@ -2746,6 +2927,18 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
 }
 
 function ekgStyleForRawEvent(ev, sub) {
+  if (ev?._tel) {
+    const tk = String(ev._tel.kind || '').toLowerCase();
+    if (tk === 'agent_req') return { prio: 9, color: '#c084fc', peak: '#e9d5ff', heightFrac: 0.94, kind: 'agent' };
+    if (tk === 'boot') return { prio: 8.5, color: '#34d399', peak: '#a7f3d0', heightFrac: 0.96, kind: 'human' };
+    if (tk === 'gpu') return { prio: 7, color: '#22d3ee', peak: '#a5f3fc', heightFrac: 0.80, kind: 'human' };
+    if (tk === 'vitals') {
+      if (sub === SUB_WARN) return { prio: 7.5, color: '#fbbf24', peak: '#fef08a', heightFrac: 0.82, kind: 'human' };
+      return { prio: 5, color: '#38bdf8', peak: '', heightFrac: 0.56, kind: 'human' };
+    }
+    if (tk === 'leave') return { prio: 3.5, color: '#64748b', peak: '', heightFrac: 0.42, kind: '' };
+    return { prio: 1.5, color: '#334155', peak: '', heightFrac: 0.28, kind: '' };
+  }
   const txt = String(ev?.text || '');
   if (sub === SUB_BUILT || sub === SUB_AXIOM) {
     const pr = parseProofReceipt(txt, sub);
@@ -2797,7 +2990,7 @@ function buildHighResEkgSamples(ch, maxSlots = 220) {
   const subtypesArr = ch.store ? ch.store.subtypesView() : null;
   const winLen = Math.min(mLen, Math.max(maxSlots, 600));
   const bucketCount = Math.min(winLen, maxSlots);
-  const counts = { proved: 0, error: 0, sorry: 0 };
+  const counts = { proved: 0, error: 0, sorry: 0, human: 0, agent: 0 };
   const samples = [];
   // matchedIndices[0] is newest; emit oldest -> newest across [0, bucketCount)
   for (let b = 0; b < bucketCount; b++) {
@@ -2818,6 +3011,8 @@ function buildHighResEkgSamples(ch, maxSlots = 220) {
       if (st.kind === 'proved') counts.proved += 1;
       else if (st.kind === 'error') counts.error += 1;
       else if (st.kind === 'sorry') counts.sorry += 1;
+      else if (st.kind === 'human') counts.human += 1;
+      else if (st.kind === 'agent') counts.agent += 1;
       if (!best || st.prio > best.prio || (st.prio === best.prio && st.heightFrac > best.heightFrac)) {
         best = st;
         bestEv = ev;
@@ -3212,6 +3407,8 @@ export function createLiveUi(ctx) {
   const liveColLeanOsEl = el('live-col-lean-os');
   const liveColSocEl = el('live-col-soc');
   const liveColLabEl = el('live-col-lab');
+  const liveColTelemetryEl = el('live-col-telemetry');
+  const liveFeedTelemetryEl = el('live-feed-telemetry');
   const liveNdjsonTopEl = el('live-ndjson-top');
   const liveIntelBarEl = el('live-intel-bar');
   const liveStatusEl = el('live-status-text');
@@ -3220,10 +3417,12 @@ export function createLiveUi(ctx) {
   const liveStatusLeanOsEl = el('live-status-lean-os');
   const liveStatusSocEl = el('live-status-soc');
   const liveStatusLabEl = el('live-status-lab');
+  const liveStatusTelemetryEl = el('live-status-telemetry');
   const liveViewersMainEl = el('live-viewers-main');
   const liveViewersLeanOsEl = el('live-viewers-lean-os');
   const liveViewersSocEl = el('live-viewers-soc');
   const liveViewersLabEl = el('live-viewers-lab');
+  const liveViewersTelemetryEl = el('live-viewers-telemetry');
   const recentLeanOsTraceEvents = [];
   const recentLabTraceEvents = [];
 
@@ -3265,6 +3464,8 @@ export function createLiveUi(ctx) {
   const liveRateLeanOsEl = el('live-rate-lean-os');
   const liveRateSocEl = el('live-rate-soc');
   const liveRateLabEl = el('live-rate-lab');
+  const liveRateTelemetryEl = el('live-rate-telemetry');
+  const liveHistoryTelemetryEl = el('live-history-telemetry');
   const liveRigStripEl = el('live-rig-strip');
   const rigBadgeEl = el('rig-badge');
   const rigHostEl = el('rig-host');
@@ -3449,8 +3650,10 @@ export function createLiveUi(ctx) {
     let mask = 0;
     if (liveCatFilters.has('think')) mask |= 1 << SUB_THINK;
     if (liveCatFilters.has('tool')) mask |= 1 << SUB_TOOL;
+    if (liveCatFilters.has('lean')) mask |= 1 << SUB_LEAN;
     if (liveCatFilters.has('built')) mask |= (1 << SUB_BUILT) | (1 << SUB_AXIOM);
     if (liveCatFilters.has('status')) mask |= 1 << SUB_STATUS;
+    if (liveCatFilters.has('warn')) mask |= (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT);
     if (liveCatFilters.has('err')) mask |= (1 << SUB_ERROR) | (1 << SUB_SORRY);
     return mask;
   }
@@ -3622,6 +3825,60 @@ export function createLiveUi(ctx) {
       mdl.title = ev.model;
       return mdl;
     };
+
+    if (ev._tel && !rawMode) {
+      const spec = ev._telSpec || parseTelemetryEventSpec(ev._tel);
+      wrap.classList.add('ev-card-2z');
+      const cardHdr = document.createElement('div');
+      cardHdr.className = 'ev-card-hdr';
+      const mainGrp = document.createElement('span');
+      mainGrp.className = 'ev-card-main';
+      const bdg = document.createElement('span');
+      bdg.className = `ev-tel-badge ${spec.badgeCls}`;
+      const bTxt = document.createElement('span');
+      bTxt.textContent = spec.badge;
+      bdg.append(createToolGlyphSvg(spec.icon || 'wave', 'ev-tchip-ico'), bTxt);
+      const tBtn = document.createElement('button');
+      tBtn.type = 'button';
+      tBtn.className = 'ev-card-title';
+      tBtn.textContent = spec.title;
+      tBtn.title = `${spec.title} · Open full #telemetry dashboard`;
+      tBtn.addEventListener('click', () => {
+        if (!livePaneEl.hidden) ctx.toggleLive(false);
+        ctx.switchView('telemetry');
+      });
+      mainGrp.append(bdg, tBtn);
+      if (spec.colo) {
+        const cEl = document.createElement('span');
+        cEl.className = 'ev-tel-colo';
+        cEl.textContent = spec.colo;
+        cEl.title = `Cloudflare Edge PoP: ${spec.colo}`;
+        mainGrp.appendChild(cEl);
+      }
+      const tail = document.createElement('span');
+      tail.className = 'ev-inline-tail';
+      tail.appendChild(ts);
+      cardHdr.append(mainGrp, tail);
+      wrap.appendChild(cardHdr);
+      if (spec.route) {
+        const subEl = document.createElement('div');
+        subEl.className = 'ev-card-sub ev-tel-route';
+        subEl.textContent = spec.route;
+        wrap.appendChild(subEl);
+      }
+      if (spec.chips && spec.chips.length) {
+        const met = document.createElement('div');
+        met.className = 'ev-card-metrics';
+        for (const c of spec.chips) {
+          const sp = document.createElement('span');
+          sp.className = `ev-tel-chip${c.tone ? ` ${c.tone}` : ''}`;
+          sp.textContent = c.txt;
+          met.appendChild(sp);
+        }
+        wrap.appendChild(met);
+      }
+      return wrap;
+    }
 
     if (isStructured2Zone) {
       wrap.classList.add('ev-card-2z');
@@ -4696,12 +4953,20 @@ export function createLiveUi(ctx) {
         sp.textContent = txt;
         return sp;
       };
-      frag.appendChild(mkStat(`is-built${counts.proved ? ' is-nz' : ''}`, `✓ ${fmtNum(counts.proved)} built`));
-      frag.appendChild(mkStat(`is-err${counts.error ? ' is-nz' : ''}`, `✕ ${fmtNum(counts.error)} err`));
-      if (counts.sorry) frag.appendChild(mkStat('is-sorry is-nz', `◇ ${fmtNum(counts.sorry)} sorry`));
-      else frag.appendChild(mkStat('is-ev', `${fmtNum(evLabel)} ev`));
-      ekgStatEl.replaceChildren(frag);
-      ekgStatEl.title = `Pulse window (${fmtNum(evLabel)} events · ${samples.length} bars): ${fmtNum(counts.proved)} built/proved · ${fmtNum(counts.error)} errors · ${fmtNum(counts.sorry)} sorry`;
+      if (opts.isTelemetryHub) {
+        frag.appendChild(mkStat(`is-human${counts.human ? ' is-nz' : ''}`, `● ${fmtNum(counts.human)} human`));
+        frag.appendChild(mkStat(`is-agent${counts.agent ? ' is-nz' : ''}`, `✦ ${fmtNum(counts.agent)} agent`));
+        frag.appendChild(mkStat('is-ev', `${fmtNum(evLabel)} ev`));
+        ekgStatEl.replaceChildren(frag);
+        ekgStatEl.title = `Telemetry pulse (${fmtNum(evLabel)} events · ${samples.length} bars): ${fmtNum(counts.human)} human · ${fmtNum(counts.agent)} AI agent/API`;
+      } else {
+        frag.appendChild(mkStat(`is-built${counts.proved ? ' is-nz' : ''}`, `✓ ${fmtNum(counts.proved)} built`));
+        frag.appendChild(mkStat(`is-err${counts.error ? ' is-nz' : ''}`, `✕ ${fmtNum(counts.error)} err`));
+        if (counts.sorry) frag.appendChild(mkStat('is-sorry is-nz', `◇ ${fmtNum(counts.sorry)} sorry`));
+        else frag.appendChild(mkStat('is-ev', `${fmtNum(evLabel)} ev`));
+        ekgStatEl.replaceChildren(frag);
+        ekgStatEl.title = `Pulse window (${fmtNum(evLabel)} events · ${samples.length} bars): ${fmtNum(counts.proved)} built/proved · ${fmtNum(counts.error)} errors · ${fmtNum(counts.sorry)} sorry`;
+      }
     }
 
     const heightBySeq = new Map();
@@ -4719,7 +4984,7 @@ export function createLiveUi(ctx) {
       if (liveViewMode !== 'raw' && item.sub === SUB_STATUS && typeof ev?.text === 'string' && ev.text.startsWith('[DISPATCH')) {
         return 88;
       }
-      if (liveViewMode !== 'raw' && (room === 'lean-os' || room === 'soc') && (item.sub === SUB_BUILT || item.sub === SUB_LEAN || item.sub === SUB_STATUS || item.sub === SUB_TOOL)) {
+      if (liveViewMode !== 'raw' && (room === 'lean-os' || room === 'soc' || room === 'telemetry') && (item.sub === SUB_BUILT || item.sub === SUB_LEAN || item.sub === SUB_STATUS || item.sub === SUB_TOOL || item.sub === SUB_WARN)) {
         return 56;
       }
       if (liveViewMode !== 'raw' && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || (item.sub === SUB_STATUS && (ev?.text || '').length <= 150) || ((item.sub === SUB_LEAN || item.sub >= SUB_WARN) && (ev?.text || '').length <= 220 && !(ev?.text || '').includes('\n')))) {
@@ -4782,6 +5047,11 @@ export function createLiveUi(ctx) {
     }
 
     function encodeSearchText(ev, seq) {
+      if (opts.isTelemetryHub && ev._tel) {
+        const t = ev._tel;
+        const pfx = ev._telSearchPrefix || '';
+        return `${pfx}${ev.text || ''}\x1f${t.kind || ''} ${t.colo || ''} ${t.browser || ''} ${t.sid || ''} #${seq}`;
+      }
       return `${ev.text || ''}\x1f${ev.module || ''} ${ev.model || ''} ${ev.kind || ''} #${seq}`;
     }
 
@@ -5269,13 +5539,16 @@ export function createLiveUi(ctx) {
               ch.hydratedAll = true;
               break;
             }
-            const url = `/?log=live&room=${encodeURIComponent(room)}&before_seq=${cursor}&limit=1000`;
+            const url = opts.isTelemetryHub
+              ? `/?log=telemetry&before_seq=${cursor}&limit=1000`
+              : `/?log=live&room=${encodeURIComponent(room)}&before_seq=${cursor}&limit=1000`;
             const res = await fetch(url, { signal });
             if (!res.ok) break;
             const page = await res.json();
             if (page.first_seq) ch.firstServerSeq = page.first_seq;
             if (page.total_events) ch.totalServerEvents = page.total_events;
-            const evs = Array.isArray(page.events) ? page.events : [];
+            const rawEvs = Array.isArray(page.events) ? page.events : [];
+            const evs = opts.isTelemetryHub ? rawEvs.map(normalizeTelemetryEvent).filter(Boolean) : rawEvs;
             if (!evs.length) {
               ch.hydratedAll = true;
               break;
@@ -5545,10 +5818,21 @@ export function createLiveUi(ctx) {
         clearTimeout(ch.reconnectTimer);
         ch.reconnectTimer = null;
       }
-      const base = rootWsUrl('live', room);
-      const url = ch.seq > 0 ? `${base}&since_seq=${ch.seq}` : base;
+      const base = opts.isTelemetryHub ? rootWsUrl('telemetry') : rootWsUrl('live', room);
+      const url = !opts.isTelemetryHub && ch.seq > 0 ? `${base}&since_seq=${ch.seq}` : base;
       const ws = new WebSocket(url);
       ch.ws = ws;
+      const telSessionSeen = opts.isTelemetryHub ? new Map() : null;
+      const countActiveTelSessions = () => {
+        if (!telSessionSeen) return 0;
+        const cut = Date.now() - 10 * 60 * 1000;
+        let n = 0;
+        for (const [sid, ts] of telSessionSeen) {
+          if (ts >= cut) n++;
+          else telSessionSeen.delete(sid);
+        }
+        return Math.max(1, n);
+      };
 
       let pingTimer = null;
       ws.addEventListener('open', () => {
@@ -5563,6 +5847,55 @@ export function createLiveUi(ctx) {
         if (ev.data === 'pong') return;
         let msg;
         try { msg = JSON.parse(ev.data); } catch (_) { return; }
+        if (opts.isTelemetryHub) {
+          if (msg.type === 'snapshot') {
+            const nowMs = Date.now();
+            for (const s of msg.sessions || []) {
+              if (s?.sid) telSessionSeen.set(s.sid, Number(s.last_seen || s.first_seen || nowMs));
+            }
+            for (const s of msg.recent_agents || []) {
+              if (s?.sid) telSessionSeen.set(s.sid, Number(s.last_seen || s.first_seen || nowMs));
+            }
+            const evs = (Array.isArray(msg.events) ? msg.events : []).map(normalizeTelemetryEvent).filter(Boolean);
+            updateColumnHeader({
+              active: true,
+              updated_at: nowMs,
+              viewers: countActiveTelSessions(),
+              first_seq: Number(msg.totals?.first_event_seq || 0),
+              total_events: Number(msg.totals?.total_events || evs.length),
+            });
+            if (evs.length) queueEvents(evs, 'hello');
+            else if ((ch.store ? ch.store.count() : ch.fallbackEvents.length) === 0) {
+              queueEvents([{ seq: 0, ts: nowMs, kind: 'status', text: opts.emptyMsg }], 'hello');
+            }
+            if (!msg.has_more_events && evs.length) {
+              ch.hydratedAll = true;
+              updateHistoryFooter();
+            }
+          } else if (msg.type === 'update') {
+            const nowMs = Date.now();
+            if (msg.session?.sid) telSessionSeen.set(msg.session.sid, Number(msg.session.last_seen || nowMs));
+            if (msg.event) {
+              const norm = normalizeTelemetryEvent(msg.event);
+              if (norm) {
+                if (msg.event.sid) telSessionSeen.set(msg.event.sid, Number(msg.event.ts || nowMs));
+                queueEvents([norm], 'batch');
+              }
+            }
+            updateColumnHeader({
+              active: true,
+              updated_at: nowMs,
+              viewers: countActiveTelSessions(),
+              first_seq: ch.firstServerSeq,
+              total_events: Math.max(ch.totalServerEvents + (msg.event ? 1 : 0), ch.store ? ch.store.count() : ch.fallbackEvents.length),
+            });
+          } else if (msg.type === 'build' && msg.build && opts.onBuild) {
+            opts.onBuild(msg.build);
+          } else if (msg.type === 'build_delta' && msg.build_delta && opts.onBuildDelta) {
+            opts.onBuildDelta(msg.build_delta);
+          }
+          return;
+        }
         if (msg.session) updateColumnHeader(msg.session);
         if (msg.build && opts.onBuild) opts.onBuild(msg.build);
         else if (msg.build_delta && opts.onBuildDelta) opts.onBuildDelta(msg.build_delta);
@@ -5836,6 +6169,20 @@ export function createLiveUi(ctx) {
     },
   });
 
+  const telemetryLiveRoom = createLiveRoomChannel('telemetry', {
+    isTelemetryHub: true,
+    feedEl: liveFeedTelemetryEl,
+    dotEl: null,
+    statusEl: liveStatusTelemetryEl,
+    viewersEl: liveViewersTelemetryEl,
+    roomLabel: 'Telemetry // Edge',
+    rateEl: liveRateTelemetryEl,
+    historyEl: liveHistoryTelemetryEl,
+    emptyMsg: 'Connected to TelemetryHub edge stream (wss://physproof.thisness.us/?ch=telemetry).',
+    onBuild: (b) => scheduleBuildTelemetryRender(b, false),
+    onBuildDelta: (d) => applyBuildDelta(d, false),
+  });
+
   function isSessionLive(s) {
     if (!s?.active) return false;
     const last = Number(s.updated_at || s.started_at || 0);
@@ -5968,6 +6315,7 @@ export function createLiveUi(ctx) {
     if (activeRooms.has('lean-os')) unseen += leanOsLiveRoom.ch.unseenLive || 0;
     if (activeRooms.has('soc')) unseen += socLiveRoom.ch.unseenLive || 0;
     if (activeRooms.has('lab')) unseen += labLiveRoom.ch.unseenLive || 0;
+    if (activeRooms.has('telemetry')) unseen += telemetryLiveRoom.ch.unseenLive || 0;
     liveJumpEndBtn.textContent = unseen > 0 ? `↑ LIVE (+${unseen})` : '↑ LIVE';
     liveJumpEndBtn.classList.toggle('is-unread', unseen > 0);
   }
@@ -5979,8 +6327,9 @@ export function createLiveUi(ctx) {
     if (activeRooms.has('lean-os')) activeRate += leanOsLiveRoom.ch.lastRate;
     if (activeRooms.has('soc')) activeRate += socLiveRoom.ch.lastRate;
     if (activeRooms.has('lab')) activeRate += labLiveRoom.ch.lastRate;
+    if (activeRooms.has('telemetry')) activeRate += telemetryLiveRoom.ch.lastRate;
     liveRateEl.textContent = `${activeRate} ev/s`;
-    liveRateEl.title = `Active event rate · #${mainLiveRoom.ch.seq}/${leanOsLiveRoom.ch.seq}/${socLiveRoom.ch.seq}/${labLiveRoom.ch.seq}`;
+    liveRateEl.title = `Active event rate · #${mainLiveRoom.ch.seq}/${leanOsLiveRoom.ch.seq}/${socLiveRoom.ch.seq}/${labLiveRoom.ch.seq}/${telemetryLiveRoom.ch.seq}`;
   }
 
   function syncUnifiedFooter() {
@@ -5993,7 +6342,9 @@ export function createLiveUi(ctx) {
           ? socLiveRoom
           : only === 'lab'
             ? labLiveRoom
-            : mainLiveRoom;
+            : only === 'telemetry'
+              ? telemetryLiveRoom
+              : mainLiveRoom;
     if (target.ch.footerSummary) liveFtrSummaryEl.textContent = target.ch.footerSummary;
   }
 
@@ -6026,8 +6377,9 @@ export function createLiveUi(ctx) {
       renderLiveStatePill(liveStatusEl, anyOn ? 'live' : 'standby', lbl);
     }
     renderViewerPill(liveViewersTopEl, totalViewers, 'active live feeds');
+    const telOn = Boolean(telemetryLiveRoom.ch.ws && telemetryLiveRoom.ch.ws.readyState === WebSocket.OPEN);
     if (liveModeGroupEl) {
-      const liveMap = { main: mainOn, 'lean-os': loOn, soc: socOn, lab: labOn };
+      const liveMap = { main: mainOn, 'lean-os': loOn, soc: socOn, lab: labOn, telemetry: telOn };
       for (const b of liveModeGroupEl.querySelectorAll('.fbtn')) {
         const rm = b.dataset.liveRoom || b.dataset.liveMode;
         b.classList.toggle('is-streaming', Boolean(liveMap[rm]));
@@ -6066,6 +6418,7 @@ export function createLiveUi(ctx) {
     const wantLeanOs = currentMode === 'riscv' || (drawerOpen && activeRooms.has('lean-os'));
     const wantSoc = currentMode === 'soc' || (drawerOpen && activeRooms.has('soc'));
     const wantLab = drawerOpen && activeRooms.has('lab');
+    const wantTelemetry = drawerOpen && activeRooms.has('telemetry');
 
     if (wantMain) mainLiveRoom.connect();
     else mainLiveRoom.disconnect('paused');
@@ -6078,6 +6431,9 @@ export function createLiveUi(ctx) {
 
     if (wantLab) labLiveRoom.connect();
     else labLiveRoom.disconnect('paused');
+
+    if (wantTelemetry) telemetryLiveRoom.connect();
+    else telemetryLiveRoom.disconnect('paused');
   }
 
   function applyActiveRoomsUi() {
@@ -6094,11 +6450,13 @@ export function createLiveUi(ctx) {
       'lean-os': liveColLeanOsEl ? liveColLeanOsEl.hidden : true,
       soc: liveColSocEl ? liveColSocEl.hidden : true,
       lab: liveColLabEl ? liveColLabEl.hidden : true,
+      telemetry: liveColTelemetryEl ? liveColTelemetryEl.hidden : true,
     };
     if (liveColMainEl) liveColMainEl.hidden = !activeRooms.has('main');
     if (liveColLeanOsEl) liveColLeanOsEl.hidden = !activeRooms.has('lean-os');
     if (liveColSocEl) liveColSocEl.hidden = !activeRooms.has('soc');
     if (liveColLabEl) liveColLabEl.hidden = !activeRooms.has('lab');
+    if (liveColTelemetryEl) liveColTelemetryEl.hidden = !activeRooms.has('telemetry');
     const reducedMotion = Boolean(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
     if (!reducedMotion && !livePaneEl.hidden) {
       let revealedIdx = 0;
@@ -6107,6 +6465,7 @@ export function createLiveUi(ctx) {
         ['lean-os', liveColLeanOsEl],
         ['soc', liveColSocEl],
         ['lab', liveColLabEl],
+        ['telemetry', liveColTelemetryEl],
       ]) {
         if (colEl && prevColHidden[rm] && !colEl.hidden && typeof colEl.animate === 'function') {
           colEl.animate(
@@ -6157,7 +6516,7 @@ export function createLiveUi(ctx) {
       activeRooms.add('main');
       activeRooms.add('lean-os');
       activeRooms.add('soc');
-    } else if (['main', 'lean-os', 'soc', 'lab'].includes(mode)) {
+    } else if (['main', 'lean-os', 'soc', 'lab', 'telemetry'].includes(mode)) {
       activeRooms.clear();
       activeRooms.add(mode);
     } else {
@@ -7188,11 +7547,12 @@ export function createLiveUi(ctx) {
     const latestBuild = ctx.getLatestBuild();
     const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
     if (latestBuild) renderBuildTelemetry(latestBuild, false);
-    if (latestLeanOsBuild) renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'LEAN-OS');
+    if (latestLeanOsBuild) renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'OS');
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();
     socLiveRoom.refreshView();
     labLiveRoom.refreshView();
+    telemetryLiveRoom.refreshView();
   }
 
   // Wire #live and Colab build selector listeners ONCE upon lazy module creation
@@ -7206,6 +7566,7 @@ export function createLiveUi(ctx) {
     leanOsLiveRoom.refilter();
     socLiveRoom.refilter();
     labLiveRoom.refilter();
+    telemetryLiveRoom.refilter();
   };
   if (liveViewModeEl) {
     liveViewModeEl.addEventListener('click', (e) => {
@@ -7219,7 +7580,7 @@ export function createLiveUi(ctx) {
     });
   }
   if (liveCatChipsEl) {
-    const catGlyphs = { think: 'think', tool: 'tool', built: 'built', status: 'status', err: 'fail' };
+    const catGlyphs = { think: 'think', tool: 'tool', lean: 'lean', built: 'built', status: 'status', warn: 'warn', err: 'fail' };
     for (const btn of liveCatChipsEl.querySelectorAll('.lf-chip')) {
       const iconName = catGlyphs[btn.dataset.lfCat];
       if (iconName && !btn.querySelector('.lf-chip-ico')) {
@@ -7237,7 +7598,7 @@ export function createLiveUi(ctx) {
     });
   }
   if (liveModeGroupEl) {
-    const paneGlyphs = { main: 'lean', 'lean-os': 'os', soc: 'chip', lab: 'lab' };
+    const paneGlyphs = { main: 'lean', 'lean-os': 'os', soc: 'chip', lab: 'lab', telemetry: 'wave' };
     for (const btn of liveModeGroupEl.querySelectorAll('.fbtn')) {
       const rm = btn.dataset.liveRoom || btn.dataset.liveMode;
       const iconName = paneGlyphs[rm];
@@ -7320,6 +7681,7 @@ export function createLiveUi(ctx) {
       leanOsLiveRoom.setSearchQuery(q);
       socLiveRoom.setSearchQuery(q);
       labLiveRoom.setSearchQuery(q);
+      telemetryLiveRoom.setSearchQuery(q);
     });
     liveSearchEl.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -7339,6 +7701,7 @@ export function createLiveUi(ctx) {
       leanOsLiveRoom.jumpToStart();
       socLiveRoom.jumpToStart();
       labLiveRoom.jumpToStart();
+      telemetryLiveRoom.jumpToStart();
     });
   }
   if (liveJumpEndBtn) {
@@ -7347,6 +7710,7 @@ export function createLiveUi(ctx) {
       leanOsLiveRoom.jumpToEnd();
       socLiveRoom.jumpToEnd();
       labLiveRoom.jumpToEnd();
+      telemetryLiveRoom.jumpToEnd();
     });
   }
   if (buildRunSelectEl) {
@@ -7364,12 +7728,13 @@ export function createLiveUi(ctx) {
         renderBuildTelemetry(b);
       }
       const lo = ctx.getLatestLeanOsBuild?.();
-      if (lo && !livePaneEl.hidden) renderCompactRigStrip(lo, leanOsRigEls, 'LEAN-OS');
+      if (lo && !livePaneEl.hidden) renderCompactRigStrip(lo, leanOsRigEls, 'OS');
       if (!livePaneEl.hidden) {
         mainLiveRoom.refreshView();
         leanOsLiveRoom.refreshView();
         socLiveRoom.refreshView();
         labLiveRoom.refreshView();
+        telemetryLiveRoom.refreshView();
       }
     });
   });
@@ -7380,6 +7745,7 @@ export function createLiveUi(ctx) {
     leanOsLiveRoom.flushOnVisible();
     socLiveRoom.flushOnVisible();
     labLiveRoom.flushOnVisible();
+    telemetryLiveRoom.flushOnVisible();
     if (buildRenderDirty) requestAnimationFrame(flushBuildTelemetryRender);
     if (leanOsRigDirty) requestAnimationFrame(flushLeanOsRigRender);
   });

@@ -267,7 +267,7 @@
       <div id="md-body" class="md-body"></div>
     </aside>
 
-    <aside id="live-pane" class="live-pane" hidden aria-label="Live Verification Feeds: PhysProof Lean Source, OS, Silicon, and Labs">
+    <aside id="live-pane" class="live-pane" hidden aria-label="Live Verification Feeds: PhysProof Lean Source, OS, Silicon, Labs, and Telemetry">
       <div class="live-hdr">
         <span class="live-title">LIVE FEED</span>
         <div class="live-hdr-ctrls">
@@ -276,6 +276,7 @@
             <button class="fbtn live-pane-toggle" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle OS RV64GC pane on/off (Shift+click to solo)">OS</button>
             <button class="fbtn live-pane-toggle" data-live-room="soc" data-live-mode="soc" type="button" aria-pressed="false" title="Toggle PhysProof-SoC RTL &amp; EDA pane on/off (Shift+click to solo)">SILICON</button>
             <button class="fbtn live-pane-toggle" data-live-room="lab" data-live-mode="lab" type="button" aria-pressed="false" title="Toggle Empirical &amp; Math Labs pane on/off (Shift+click to solo)">LAB</button>
+            <button class="fbtn live-pane-toggle" data-live-room="telemetry" data-live-mode="telemetry" type="button" aria-pressed="false" title="Toggle Live Edge Visitors, AI Agents &amp; Telemetry pane on/off (Shift+click to solo)">TELEMETRY</button>
           </div>
           <div class="live-hdr-right">
             <button id="live-close" class="btn btn-round" type="button" aria-label="Close live feed" title="Close live feed (Esc)">✕</button>
@@ -304,9 +305,11 @@
         </div>
         <div id="live-cat-chips" class="live-cat-chips" role="group" aria-label="Filter by event category">
           <button class="btn btn-xs lf-chip lf-chip-think" data-lf-cat="think" type="button" aria-pressed="false" title="Filter to AI thinking traces">THINK</button>
-          <button class="btn btn-xs lf-chip lf-chip-tool" data-lf-cat="tool" type="button" aria-pressed="false" title="Filter to tool &amp; pipeline invocations">TOOL</button>
+          <button class="btn btn-xs lf-chip lf-chip-tool" data-lf-cat="tool" type="button" aria-pressed="false" title="Filter to tool, pipeline &amp; AI agent invocations">TOOL</button>
+          <button class="btn btn-xs lf-chip lf-chip-lean" data-lf-cat="lean" type="button" aria-pressed="false" title="Filter to Lean 4 compiler &amp; proof progress lines">LEAN</button>
           <button class="btn btn-xs lf-chip lf-chip-built" data-lf-cat="built" type="button" aria-pressed="false" title="Filter to Built / Axiom / PASS milestones">BUILT</button>
-          <button class="btn btn-xs lf-chip lf-chip-status" data-lf-cat="status" type="button" aria-pressed="false" title="Filter to Status &amp; Lifecycle events">STATUS</button>
+          <button class="btn btn-xs lf-chip lf-chip-status" data-lf-cat="status" type="button" aria-pressed="false" title="Filter to Status, Lifecycle &amp; Telemetry session events">STATUS</button>
+          <button class="btn btn-xs lf-chip lf-chip-warn" data-lf-cat="warn" type="button" aria-pressed="false" title="Filter to Warnings, Linter Notes &amp; Tactic Hints">WARN</button>
           <button class="btn btn-xs lf-chip lf-chip-err" data-lf-cat="err" type="button" aria-pressed="false" title="Filter to Errors &amp; Sorry alerts">ERR/SORRY</button>
           <button id="live-search-toggle" class="btn btn-xs lf-search-btn" type="button" aria-expanded="false" aria-controls="live-search-bar" title="Toggle live history search &amp; jump controls (/)"><svg class="ev-tchip-ico" viewBox="0 0 14 14" width="11" height="11" aria-hidden="true"><circle cx="6.1" cy="6.1" r="3.6"/><path d="M8.9 8.9l3 3"/></svg></button>
         </div>
@@ -397,6 +400,23 @@
             <span id="live-history-lab" class="live-ftr-hist">forever log</span>
             <a class="live-ftr-ndjson" href="/?log=live&amp;room=lab&amp;format=ndjson" download title="Download entire Empirical &amp; Math Labs live feed as NDJSON">NDJSON</a>
             <span id="live-rate-lab" class="live-ftr-rate">0 ev/s</span>
+          </div>
+        </section>
+
+        <!-- Feed 5: Live Edge Visitors, AI Agents, MCP & Web Vitals (TelemetryHub · default OFF) -->
+        <section id="live-col-telemetry" class="live-col" hidden aria-label="Live Edge Telemetry Feed">
+          <div class="live-col-hdr">
+            <span class="live-col-title">TELEMETRY // EDGE</span>
+            <span class="live-col-hdr-r">
+              <span id="live-status-telemetry" class="pill live-state-pill is-standby">STANDBY</span>
+              <span id="live-viewers-telemetry" class="live-viewers" hidden aria-label="Active live telemetry sessions"></span>
+            </span>
+          </div>
+          <div id="live-feed-telemetry" class="live-feed" role="log" aria-live="off"></div>
+          <div class="live-col-ftr">
+            <span id="live-history-telemetry" class="live-ftr-hist">forever log</span>
+            <a class="live-ftr-ndjson" href="/?log=telemetry&amp;format=ndjson" download title="Download entire TelemetryHub feed as NDJSON">NDJSON</a>
+            <span id="live-rate-telemetry" class="live-ftr-rate">0 ev/s</span>
           </div>
         </section>
       </div>
@@ -1346,6 +1366,9 @@ LIMIT 50</pre>
         <a class="ftr-link" href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
       </span>
       <span class="ftr-sep hide-sm" aria-hidden="true">│</span>
+      <button id="copy-agent-prompt" class="ftr-build-btn ftr-prompt-btn hide-sm" type="button" title="Copy universal AI agent prompt for full zero-auth access to PhysProof Live (MCP, source proxy, manifests, live feeds &amp; telemetry)">
+        <code id="agent-prompt-lbl">Agent Prompt</code>
+      </button>
       <button id="copy-build" class="ftr-build-btn hide-sm" type="button" title="Copy reproducible build command">
         <code id="build-cmd">lake exe cache get &amp;&amp; lake build</code>
       </button>
@@ -1526,6 +1549,7 @@ LIMIT 50</pre>
       <p><strong>Direct Machine &amp; LLM Ingestion Entrypoints (Zero Auth · Open CORS):</strong>
         <a href="/llms-full.txt">Complete Single-GET Dossier (/llms-full.txt)</a> ·
         <a href="/llms.txt">LLMs Index (/llms.txt)</a> ·
+        <a href="/agent-prompt.txt">Universal Agent Prompt (/agent-prompt.txt)</a> ·
         <a href="/?format=md">Live Markdown Briefing (/?format=md)</a> ·
         <a href="/?format=json">Live JSON Overview (/?format=json)</a> ·
         <a href="/ai.txt">AI Training Policy (/ai.txt)</a> ·

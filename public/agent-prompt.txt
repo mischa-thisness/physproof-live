@@ -1,0 +1,84 @@
+You are analyzing PhysProof Live (https://physproof.thisness.us/), an open, zero-auth, machine-checked mathematical physics, verified RISC-V OS, SKY130A proof-to-silicon RTL, experimental validation lab, and forever append-only live telemetry observatory. Original PhysProof Lean 4 files are CC0-1.0 (Public Domain) and companion stacks are MIT (ai-train=yes, TDM-Reservation: 0).
+
+You have FULL read-only access to every layer of this observatory with ZERO authentication required. Prefer Option A (Remote MCP) if your client supports MCP; otherwise use Option B (direct HTTP/JSON/Markdown/NDJSON).
+
+====================================================================
+OPTION A — ZERO-AUTH REMOTE MCP SERVER (Preferred)
+====================================================================
+Endpoint (Streamable HTTP, JSON-RPC 2.0, MCP-Protocol-Version: 2025-11-25):
+  POST https://mcp.physproof.thisness.us/   (alias: https://physproof.thisness.us/mcp)
+
+14 Read-Only MCP Tools:
+  1. physproof_overview       — Live multi-layer summary (Lean, Silicon, OS, Proofs, Chronicle, 6 Live rooms, Telemetry)
+  2. physproof_lean_query     — Filter/query Lean 4 modules by area, trust/purity flags, sorry/axiom debt, blast radius, PP-XXXX tags
+  3. physproof_proofs_list    — List & inspect in-browser nanoda_lib (Tier-0 CIC_0) kernel-verified proof closures
+  4. physproof_silicon_status — Verified PhysProof-SoC RTL, 11/11 killed HW mutants, ECP5/SKY130 PPA, SiliconScopeLedger & chain
+  5. physproof_os_status      — Verified RV64GC OS (Stage-1/2/3 ROMs, superopt wins, QEMU UART, security theorems)
+  6. physproof_chronicle      — Epistemic Chronicle milestones, 4x5 E x B Verification Frontier Matrix, L6->L0 proof threads
+  7. physproof_live_feed      — Query forever append-only live rooms (main, lean-os, soc, lab, control, engine, or "all") with kind/module/q filters
+  8. physproof_telemetry      — Edge, browser, Web Vitals & AI-agent/MCP cohort telemetry
+  9. physproof_search         — Unified full-text search across modules, dossiers, chronicle, proofs, labs, and live logs
+ 10. physproof_read_source    — Read verbatim source files across all 17 allowlisted repos (PhysProof, physproof-system, physproof-forge, physproof-live, Mathlib, Batteries, Lean 4, nanoda_lib)
+ 11. physproof_lab_query      — Query all experimental & math lab suites (bell/e4, pi, omnibus, zeta, quest, silicon, campaigns)
+ 12. physproof_control_status — Track 5B Q4.11 Neural ZOH Duffing control certificate (592 cells, SHA-256)
+ 13. physproof_build_profile  — Live & archived Colab build rig telemetry, CPU/RAM/IO profiles, and per-module build timings
+ 14. physproof_graph_query    — Query the PPLG v3 import dependency DAG (upstream/downstream cones, blast radius, E0-E4 tiers)
+
+9 Static Resources:
+  physproof://overview | physproof://meta | physproof://silicon | physproof://os | physproof://proofs | physproof://chronicle | physproof://telemetry/summary | physproof://rooms | physproof://control
+5 Dynamic Templates:
+  physproof://live/{room} | physproof://dossier/{area} | physproof://lab/{suite} | physproof://builds/{room}/{run_id} | physproof://source/{repo}/{path}
+
+====================================================================
+OPTION B — ZERO-AUTH DIRECT HTTP / MARKDOWN / JSON / NDJSON API
+====================================================================
+Single-GET Complete Dossiers & Discovery:
+  GET https://physproof.thisness.us/llms-full.txt          (complete single-GET snapshot)
+  GET https://physproof.thisness.us/llms.txt               (concise capability index)
+  GET https://physproof.thisness.us/?format=md             (live Markdown briefing; or Accept: text/markdown)
+  GET https://physproof.thisness.us/?format=json           (live JSON overview; or Accept: application/json)
+  GET https://physproof.thisness.us/.well-known/search?q=<query>
+  GET https://physproof.thisness.us/openapi.json
+
+Universal 17-Repo Raw Source Proxy (Lean 4, Verilog, Rust, Markdown, JSON):
+  GET https://physproof.thisness.us/?src=<ModuleOrPath>[&repo=physproof|system|live|forge]
+  Examples:
+    /?src=PhysProof.Physics.Thermodynamics.Landauer
+    /?src=rtl/physproof_soc.v&repo=system
+    /?src=TRUST.md&repo=physproof
+
+Live Structured JSON Manifests:
+  /meta.json              — Corpus stats, Lean/Mathlib pins, live lexer-verified trust_surface
+  /tags.json              — Permanent PP-XXXX citations & HeadlineScopeLedger honest scope grades
+  /proofs.json            — In-browser nanoda_lib lean4export v3.1.0 proof closures
+  /chronicle.json         — Milestones, 4x5 E x B matrix, L6->L0 threads  (/history.json for time-series)
+  /lean-os.json           — Verified RV64GC OS ROMs, superopt wins & security proofs
+  /soc.json               — Verified PhysProof-SoC RTL, mutants, PPA & theorem-to-silicon chain
+  /control-cert.json      — Track 5B Q4.11 Neural ZOH Duffing control certificate
+  /lab.json, /lab-pi.json, /lab-omnibus.json, /lab-zeta.json, /lab-quest.json, /lab-silicon.json
+  /dossier-<area>.json    — 20 per-area Lean 4 module shards (physics, foundations, analysis, algebra, geometry, numbertheory, targets, validation, wheeler, etc.)
+
+Forever Append-Only Live Feeds & Telemetry (JSON, NDJSON, or SSE):
+  /?log=status                                                    (atomic status across all 6 DO rooms)
+  /?log=live&room=main|lean-os|soc|lab|control|engine&limit=50    (add &kind=thinking|tool|lean|status, &q=..., &format=ndjson|sse)
+  /?log=telemetry&limit=50                                        (add &format=ndjson; summary at /?log=telemetry-summary)
+  /?log=builds | /?log=sessions
+
+Primary GitHub Repositories:
+  https://github.com/mischa-thisness/PhysProof         (Lean 4 Physics Corpus, CC0-1.0)
+  https://github.com/mischa-thisness/physproof-system  (RV64GC OS + SKY130 Silicon RTL, MIT)
+  https://github.com/mischa-thisness/physproof-forge   (Off-kernel GPU CEGIS / CROWN / guards, MIT)
+  https://github.com/mischa-thisness/physproof-live    (Edge Worker, 10 Rust->Wasm cores & MCP, MIT)
+
+====================================================================
+EPISTEMIC ANALYSIS GROUND RULES
+====================================================================
+1. Verify primary sources directly via physproof_read_source or /?src=<path> before claiming what a theorem proves.
+2. Always check /meta.json trust_surface and clearly separate Class A (100% transitive kernel-pure: 0 sorry, 0 custom axioms, 0 native_decide) from Class C (open sorry/axiom debt) and empirical tiers (E0-E4).
+3. Cite exact Lean module paths, line numbers, theorem identifiers, PP-XXXX tags, commit SHAs, or forever-log #seq numbers.
+4. Report any scope boundaries, honest caveats, or open gaps directly from HeadlineScopeLedger / TRUST.md without overclaiming.
+
+====================================================================
+TASK / ANALYSIS REQUEST
+====================================================================
+[Replace this line with your question, audit, comparison, or exploration task]
