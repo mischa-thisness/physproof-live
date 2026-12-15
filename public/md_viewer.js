@@ -508,10 +508,12 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     const line = lines[i];
     const lineNo = startLineOffset + i + 1;
 
-    if (!line.trim()) { i++; continue; }
+    const trimmed = line.trimStart();
+    if (!trimmed) { i++; continue; }
+    const c0 = trimmed.charCodeAt(0);
 
     // 0. HTML comment blocks (e.g., TRUST-SCHEMA-v1 BEGIN/END markers) — omit silently from visual prose
-    if (/^\s*<!--/.test(line)) {
+    if (c0 === 60 && trimmed.startsWith('<!--')) {
       if (!line.includes('-->')) {
         i++;
         while (i < lines.length && !lines[i].includes('-->')) i++;
@@ -521,7 +523,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     }
 
     // 1. Fenced code block (``` or ~~~) — strictly 0 ambient links
-    const fenceM = line.match(/^\s*(`{3,}|~{3,})\s*([A-Za-z0-9_.+-]*)/);
+    const fenceM = (c0 === 96 || c0 === 126) ? RE_FENCE_START.exec(line) : null;
     if (fenceM) {
       const ch = fenceM[1][0];
       const len = fenceM[1].length;
@@ -579,7 +581,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     }
 
     // 2. Display LaTeX math block ($$ ... $$) — strictly 0 ambient links
-    if (/^\s*\$\$/.test(line)) {
+    if (c0 === 36 && RE_MATH_START.test(line)) {
       const startLn = lineNo;
       const single = line.trim().match(/^\$\$(.+)\$\$$/);
       let expr = '';
@@ -611,7 +613,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     }
 
     // 3. ATX Heading (# .. ######) — strictly 0 ambient links; H2 resets sectionSeen
-    const hm = line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
+    const hm = c0 === 35 ? RE_ATX_HEADING.exec(line) : null;
     if (hm) {
       const level = hm[1].length;
       if (level <= 2 && ambientState) ambientState.sectionSeen.clear();
@@ -627,7 +629,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     }
 
     // 4. Horizontal rule
-    if (/^\s*(?:---+|\*\*\*+|___+)\s*$/.test(line)) {
+    if ((c0 === 45 || c0 === 42 || c0 === 95) && RE_HR_LINE.test(trimmed)) {
       const hr = document.createElement('hr');
       hr.className = 'lv-md-hr';
       hr.dataset.line = String(lineNo);
@@ -680,7 +682,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     }
 
     // 6. Blockquote & GitHub Alerts (> [!NOTE|TIP|IMPORTANT|WARNING|CAUTION])
-    if (/^\s*>\s?/.test(line)) {
+    if (c0 === 62 && RE_QUOTE_LINE.test(line)) {
       const startLn = lineNo;
       const qLines = [];
       while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
@@ -707,7 +709,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     }
 
     // 7. Unordered / Ordered Lists (ambient linking capped <= 2 per <li>)
-    const listM = line.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
+    const listM = (c0 === 45 || c0 === 42 || c0 === 43 || (c0 >= 48 && c0 <= 57)) ? RE_LIST_LINE.exec(line) : null;
     if (listM) {
       const startLn = lineNo;
       const isOrdered = /^\d/.test(listM[2]);
