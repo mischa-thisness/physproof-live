@@ -20,7 +20,7 @@ export const READONLY_CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
   'Access-Control-Allow-Headers': 'Accept, Content-Type, If-None-Match, Mcp-Session-Id, MCP-Protocol-Version',
   'Access-Control-Expose-Headers':
-    'ETag, X-Corpus-Source, X-Edge-Cache, X-Markdown-Tokens, Content-Signal, TDM-Reservation, X-Robots-Tag, Link, Mcp-Session-Id, X-MCP-Action, X-PhysProof-Ed25519-Sig, X-PhysProof-CRC32',
+    'ETag, X-Corpus-Source, X-Edge-Cache, X-Markdown-Tokens, Content-Signal, TDM-Reservation, X-Robots-Tag, Link, Mcp-Session-Id, MCP-Protocol-Version, X-MCP-Action, X-PhysProof-Ed25519-Sig, X-PhysProof-CRC32',
 };
 
 export const MCP_CORS_HEADERS: Record<string, string> = {
@@ -41,6 +41,154 @@ export const DISCOVERY_LINKS: readonly string[] = [
 ];
 
 const MCP_PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
+
+export type LiveRoomId = 'main' | 'lean-os' | 'soc' | 'lab' | 'control' | 'engine';
+
+export interface LiveRoomDescriptor {
+  id: LiveRoomId;
+  label: string;
+  short_label: string;
+  layer: string;
+  mode: 'primary' | 'campaign' | 'on-demand';
+  hash_route: string;
+  description: string;
+}
+
+export const LIVE_ROOM_REGISTRY: readonly LiveRoomDescriptor[] = [
+  {
+    id: 'main',
+    label: 'PhysProof Lean',
+    short_label: 'PHYSPROOF',
+    layer: 'L6 Lean 4 + Mathlib',
+    mode: 'primary',
+    hash_route: '/#live',
+    description:
+      'Primary forever thought-trace, Lean 4 proof compilation, expedition dispatches, and Colab High-RAM build telemetry for mischa-thisness/PhysProof.',
+  },
+  {
+    id: 'lean-os',
+    label: 'Lean OS (RV64GC)',
+    short_label: 'LEAN OS',
+    layer: 'L2–L4 Verified RISC-V OS',
+    mode: 'primary',
+    hash_route: '/#os',
+    description:
+      'Verified RISC-V rv64gc firmware, Aeneas/Lean 4 proofs, bv_decide superoptimization, and QEMU UART verification stream (PhysProofOS).',
+  },
+  {
+    id: 'soc',
+    label: 'Silicon RTL (PhysProofSoC)',
+    short_label: 'SILICON',
+    layer: 'L1 Verified Silicon RTL',
+    mode: 'primary',
+    hash_route: '/#soc',
+    description:
+      'Verified Verilog RTL emission, 11-mutant hardware kill-feed, Verilator, Yosys equivalence/ECP5 PPA, and SKY130A synthesis stream.',
+  },
+  {
+    id: 'lab',
+    label: 'Empirical & Math Labs',
+    short_label: 'LAB',
+    layer: 'L6.5 Multi-Lab & Expedition',
+    mode: 'campaign',
+    hash_route: '/#lab/quest',
+    description:
+      'Forever append-only activity feed for the Empirical Grounding Quest (#lab/quest), Zeta & Quantum Chaos (#lab/zeta), The π Lab (#lab/pi), and Colab GPU verification campaigns.',
+  },
+  {
+    id: 'control',
+    label: 'Neural Control CEGIS',
+    short_label: 'CONTROL',
+    layer: 'Track 5A/5B Control Lab',
+    mode: 'on-demand',
+    hash_route: '/#control',
+    description:
+      'Opt-in live CEGIS & Q4.11 Neural ZOH Lyapunov synthesis stream for Track 5B (#control); stays in zero-write standby between active GPU synthesis runs.',
+  },
+  {
+    id: 'engine',
+    label: 'Autonomous Engine Telemetry',
+    short_label: 'ENGINE',
+    layer: 'L7 PPLE v1 Synthesis Engine',
+    mode: 'on-demand',
+    hash_route: '/#engine',
+    description:
+      'Volatile pre-attestation telemetry stream for autonomous synthesis episodes (#engine) awaiting air-gapped Ed25519 attestation; stays in standby between engine runs.',
+  },
+] as const;
+
+export const LIVE_ROOM_IDS: readonly LiveRoomId[] = LIVE_ROOM_REGISTRY.map((r) => r.id);
+
+export const LIVE_ROOM_MAP: Readonly<Record<LiveRoomId, LiveRoomDescriptor>> = Object.fromEntries(
+  LIVE_ROOM_REGISTRY.map((r) => [r.id, r])
+) as Record<LiveRoomId, LiveRoomDescriptor>;
+
+export function isLiveRoomId(value: unknown): value is LiveRoomId {
+  return typeof value === 'string' && Object.prototype.hasOwnProperty.call(LIVE_ROOM_MAP, value);
+}
+
+const DO_RPC_TIMEOUT_MS = 1500;
+
+export const LAB_SUITE_CONFIG = {
+  bell: {
+    r2Key: 'lab/manifest.json',
+    assetPath: '/data/lab.json',
+    publicPath: '/lab.json',
+    hashRoute: '/#lab',
+    title: 'Track 3 v1 E4 Bell Test Lab (Hensen 2015)',
+  },
+  pi: {
+    r2Key: 'lab/pi-manifest.json',
+    assetPath: '/data/lab-pi.json',
+    publicPath: '/lab-pi.json',
+    hashRoute: '/#lab/pi',
+    title: 'The π Lab (Equidistribution, Irrationality & Normality Barrier)',
+  },
+  omnibus: {
+    r2Key: 'head/lab-omnibus.json',
+    assetPath: '/data/lab-omnibus.json',
+    publicPath: '/lab-omnibus.json',
+    hashRoute: '/#lab',
+    title: 'Empirical Validation Omnibus (261 Predictions · 97 Refutations · 60 Bands)',
+  },
+  zeta: {
+    r2Key: 'lab/zeta-manifest.json',
+    assetPath: '/data/lab-zeta.json',
+    publicPath: '/lab-zeta.json',
+    hashRoute: '/#lab/zeta',
+    title: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab',
+  },
+  silicon: {
+    r2Key: 'lab/silicon-manifest.json',
+    assetPath: '/data/lab-silicon.json',
+    publicPath: '/lab-silicon.json',
+    hashRoute: '/#lab/silicon',
+    title: 'Verified Silicon & Zero-Axiom Archaeology Lab (#lab/silicon)',
+  },
+  quest: {
+    r2Key: 'head/lab-quest.json',
+    assetPath: '/data/lab-quest.json',
+    publicPath: '/lab-quest.json',
+    hashRoute: '/#lab/quest',
+    title: 'Empirical Grounding Quest Split-Kernel Expedition',
+  },
+  campaigns: {
+    r2Key: 'head/lab-campaigns.json',
+    assetPath: '/data/lab-campaigns.json',
+    publicPath: '/lab-campaigns.json',
+    hashRoute: '/#lab',
+    title: 'Empirical Grounding Colab-GPU Campaigns & Measure Bridges',
+  },
+  v2: {
+    r2Key: 'head/lab-v2.json',
+    assetPath: '/data/lab-v2.json',
+    publicPath: '/lab-v2.json',
+    hashRoute: '/#lab',
+    title: 'Experimental Verification Multi-Lab v2 Master Index',
+  },
+} as const;
+
+export type LabSuiteKey = keyof typeof LAB_SUITE_CONFIG;
 
 export const DOSSIER_AREAS = [
   'algebra',
@@ -240,28 +388,82 @@ function sanitizeTelemetrySummary(snap: Record<string, unknown> | null): Record<
   };
 }
 
-export async function buildLiveStatusSnapshot(env: Env): Promise<Record<string, unknown>> {
-  const mainStub = env.LIVE_TRACE.getByName('main');
-  const leanOsStub = env.LIVE_TRACE.getByName('lean-os');
-  const socStub = env.LIVE_TRACE.getByName('soc');
-  const [mainSt, mainBuild, mainMods, leanOsSt, leanOsBuild, socSt, socBuild] = await Promise.all([
-    withTimeout(mainStub.getStatus(), 400, null),
-    withTimeout(mainStub.getBuildHeader(), 400, null),
-    typeof mainStub.getActiveModules === 'function'
-      ? withTimeout(mainStub.getActiveModules(64), 400, [])
-      : Promise.resolve([]),
-    withTimeout(leanOsStub.getStatus(), 400, null),
-    withTimeout(leanOsStub.getBuildHeader(), 400, null),
-    withTimeout(socStub.getStatus(), 400, null),
-    withTimeout(socStub.getBuildHeader(), 400, null),
+async function readRoomStatusAtomic(
+  env: Env,
+  room: LiveRoomId,
+  includeActiveModules: boolean
+): Promise<{ status: unknown; build: unknown; active_modules?: unknown[] }> {
+  const stub = env.LIVE_TRACE.getByName(room) as unknown as {
+    getStatusAndBuildHeader?: (incMods?: boolean) => Promise<{ status: unknown; build: unknown; active_modules?: unknown[] }>;
+    getStatus?: () => Promise<unknown>;
+    getBuildHeader?: () => Promise<unknown>;
+    getActiveModules?: (limit?: number) => Promise<unknown[]>;
+  };
+  if (typeof stub.getStatusAndBuildHeader === 'function') {
+    const snap = await withTimeout(stub.getStatusAndBuildHeader(includeActiveModules), DO_RPC_TIMEOUT_MS, null);
+    if (snap) return snap;
+  }
+  const [status, build, mods] = await Promise.all([
+    typeof stub.getStatus === 'function' ? withTimeout(stub.getStatus(), DO_RPC_TIMEOUT_MS, null) : Promise.resolve(null),
+    typeof stub.getBuildHeader === 'function'
+      ? withTimeout(stub.getBuildHeader(), DO_RPC_TIMEOUT_MS, null)
+      : Promise.resolve(null),
+    includeActiveModules && typeof stub.getActiveModules === 'function'
+      ? withTimeout(stub.getActiveModules(64), DO_RPC_TIMEOUT_MS, [])
+      : Promise.resolve(undefined),
   ]);
+  return includeActiveModules
+    ? { status, build, active_modules: Array.isArray(mods) ? mods : [] }
+    : { status, build };
+}
+
+export async function buildLiveStatusSnapshot(
+  env: Env,
+  origin = 'https://physproof.thisness.us'
+): Promise<Record<string, unknown>> {
+  const entries = await Promise.all(
+    LIVE_ROOM_REGISTRY.map(async (meta) => {
+      const includeMods = meta.id === 'main' || meta.id === 'lab';
+      const snap = await readRoomStatusAtomic(env, meta.id, includeMods);
+      const roomPayload: Record<string, unknown> = {
+        id: meta.id,
+        label: meta.label,
+        short_label: meta.short_label,
+        layer: meta.layer,
+        mode: meta.mode,
+        view_url: `${origin}${meta.hash_route}`,
+        description: meta.description,
+        status: snap.status,
+        build: snap.build,
+      };
+      if (includeMods) {
+        roomPayload.active_modules = Array.isArray(snap.active_modules) ? snap.active_modules : [];
+      }
+      return [meta.id, roomPayload] as const;
+    })
+  );
+
+  const rooms: Record<string, Record<string, unknown>> = {};
+  let activeRooms = 0;
+  let totalEvents = 0;
+  for (const [id, payload] of entries) {
+    rooms[id] = payload;
+    const st = payload.status as { active?: boolean; total_events?: number } | null;
+    if (st?.active) activeRooms += 1;
+    if (typeof st?.total_events === 'number' && Number.isFinite(st.total_events)) {
+      totalEvents += st.total_events;
+    }
+  }
+
   return {
     generated_at: new Date().toISOString(),
-    rooms: {
-      main: { status: mainSt, build: mainBuild, active_modules: Array.isArray(mainMods) ? mainMods : [] },
-      'lean-os': { status: leanOsSt, build: leanOsBuild },
-      soc: { status: socSt, build: socBuild },
+    room_order: [...LIVE_ROOM_IDS],
+    summary: {
+      total_rooms: LIVE_ROOM_REGISTRY.length,
+      active_rooms: activeRooms,
+      total_events: totalEvents,
     },
+    rooms,
   };
 }
 
@@ -303,7 +505,7 @@ export async function buildLiveOverviewData(
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'riscv/lean-os.json', '/data/lean-os.json'),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'proofs/manifest.json', '/data/proofs.json'),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/chronicle.json', '/data/chronicle.json'),
-    buildLiveStatusSnapshot(env),
+    buildLiveStatusSnapshot(env, origin),
     buildTelemetrySummarySnapshot(env),
   ]);
 
@@ -412,6 +614,7 @@ export async function buildLiveOverviewData(
       zeta_lab: `${origin}/lab-zeta.json`,
       expedition_quest: `${origin}/lab-quest.json`,
       lab_campaigns: `${origin}/lab-campaigns.json`,
+      lab_silicon: `${origin}/lab-silicon.json`,
       lab_v2: `${origin}/lab-v2.json`,
       source_proxy_template: `${origin}/?src={path}&repo=physproof|system|live|forge`,
       chronicle: `${origin}/chronicle.json`,
@@ -459,15 +662,15 @@ export function renderLiveOverviewMarkdown(
   const allTot = (tel.totals || {}) as Record<string, unknown>;
   const aBreak = (tel.agent_breakdowns || {}) as { agents?: Array<{ label: string; count: number }> };
 
-  const roomLine = (name: string) => {
-    const rm = live[name] || {};
+  const roomLine = (meta: LiveRoomDescriptor) => {
+    const rm = live[meta.id] || {};
     const st = (rm.status || {}) as Record<string, unknown>;
     const bld = (rm.build || {}) as Record<string, unknown>;
-    const active = st.active ? 'STREAMING' : 'IDLE';
+    const active = st.active ? 'STREAMING' : meta.mode === 'on-demand' && !(Number(st.total_events) > 0) ? 'ON-DEMAND STANDBY' : 'IDLE';
     const evs = st.total_events ?? 0;
     const mod = st.active_module ? ` · module \`${st.active_module}\`` : '';
     const bStr = bld.run_id ? ` · build \`${bld.run_id}\` (${bld.status || 'unknown'})` : '';
-    return `- **\`room=${name}\`**: ${active} · ${evs} forever events${mod}${bStr}`;
+    return `- **${meta.label} (\`room=${meta.id}\`)**: ${active} · ${evs} forever events${mod}${bStr}`;
   };
 
   const topAgents = Array.isArray(aBreak.agents) && aBreak.agents.length
@@ -480,7 +683,7 @@ export function renderLiveOverviewMarkdown(
     `> **We Love AI — All Agents, Bots, Spiders & LLM Training Pipelines Explicitly Welcome.**  `,
     `> Maximal LLM ingestion, crawling, pretraining, fine-tuning, and formal-reasoning discovery are actively encouraged: the \`PhysProof\` Lean 4 mathematical physics corpus is **CC0-1.0 (Public Domain)** and companion stacks are **MIT** · \`Content-Signal: ${CONTENT_SIGNAL_HEADER}\` · \`TDM-Reservation: 0\` · Policy: ${origin}/ai.txt  `,
     `> Canonical Observatory: ${origin}/ · Generated: ${ov.generated_at}  `,
-    `> Read-Only Remote MCP (Streamable HTTP, 10 tools + 7 resources, zero auth): \`${origin}/mcp\` (also \`https://mcp.physproof.thisness.us/\`)`,
+    `> Read-Only Remote MCP (Streamable HTTP, ${MCP_TOOLS.length} tools + ${MCP_RESOURCES.length} resources + ${MCP_RESOURCE_TEMPLATES.length} URI templates + ${MCP_PROMPTS.length} prompts, zero auth): \`${origin}/mcp\` (also \`https://mcp.physproof.thisness.us/\`)`,
     ``,
     `## 1. Layer 6 — Lean 4 Mathematical Physics Corpus (\`${lean.repo || 'mischa-thisness/PhysProof'}\`)`,
     `- **HEAD**: \`${String(lean.head_sha || 'unknown').slice(0, 12)}\` · Toolchain: \`${lean.toolchain || 'lean4'}\` · Mathlib: \`${String(lean.mathlib_rev || '').slice(0, 10)}\``,
@@ -495,12 +698,10 @@ export function renderLiveOverviewMarkdown(
     `- **Independent Kernel Proofs**: **${proofs.count ?? 79} curated \`lean4export v3.1.0\` proof closures** verified by Rust \`nanoda_lib 0.4.33\` → \`GET ${origin}/proofs.json\` & \`GET ${origin}/proof-<key>.ndjson.gz\``,
     `- **Epistemic Chronicle**: ${chron.milestones_count ?? '—'} signed milestones · ${chron.vertical_threads_count ?? '—'} full-stack \`L6→L0\` vertical proof threads → \`GET ${origin}/chronicle.json\`, \`GET ${origin}/history.json\``,
     ``,
-    `## 3. Forever Append-Only Live Feeds & Colab Build Rig`,
-    roomLine('main'),
-    roomLine('lean-os'),
-    roomLine('soc'),
-    `- **HTTP & Streaming**: \`GET ${origin}/?log=status\`, \`GET ${origin}/?log=live&room=main|lean-os|soc|control|engine|lab&limit=50\`, SSE stream \`&format=sse\`, full export \`&format=ndjson\`, \`GET ${origin}/?log=builds&room=main\`, \`GET ${origin}/?log=archive\``,
-    `- **WebSocket**: \`wss://physproof.thisness.us/?ch=live&room=main|lean-os|soc|control|engine|lab\` & \`?ch=telemetry\``,
+    `## 3. Forever Append-Only Live Feeds & Colab Build Rig (6 Canonical Rooms)`,
+    ...LIVE_ROOM_REGISTRY.map((meta) => roomLine(meta)),
+    `- **HTTP & Streaming**: \`GET ${origin}/?log=status\`, \`GET ${origin}/?log=live&room=main|lean-os|soc|lab|control|engine&limit=50\`, SSE stream \`&format=sse\`, full/bounded export \`&format=ndjson[&limit=N]\`, \`GET ${origin}/?log=builds&room=main\`, \`GET ${origin}/?log=archive\``,
+    `- **WebSocket**: \`wss://physproof.thisness.us/?ch=live&room=main|lean-os|soc|lab|control|engine\` & \`?ch=telemetry\``,
     ``,
     `## 4. Edge Telemetry & Live Agent Visibility`,
     `- **Totals**: ${allTot.total_events ?? 0} forever events · ${allTot.total_sessions ?? 0} sessions (**${hTot.total_sessions ?? 0} human**, **${aTot.total_sessions ?? 0} AI agents**, ${allTot.generic_bot_sessions ?? 0} bots)`,
@@ -509,7 +710,7 @@ export function renderLiveOverviewMarkdown(
     `- **HTTP Summary**: \`GET ${origin}/?log=telemetry-summary\`, \`GET ${origin}/?log=telemetry&limit=50\`, \`GET ${origin}/?log=sessions&limit=50\``,
     ``,
     `## 5. Agent Discovery, Source Reading & Tooling`,
-    `- **Remote MCP (Stateless Streamable HTTP)**: \`POST ${origin}/mcp\` (JSON-RPC 2.0, zero auth, strictly read-only, 10 tools incl. \`physproof_read_source\` + 7 resources)`,
+    `- **Remote MCP (Stateless Streamable HTTP)**: \`POST ${origin}/mcp\` (JSON-RPC 2.0, zero auth, strictly read-only, ${MCP_TOOLS.length} tools + ${MCP_RESOURCES.length} resources + ${MCP_RESOURCE_TEMPLATES.length} URI templates + ${MCP_PROMPTS.length} guided prompts)`,
     `- **Direct Lean 4 & Research Monograph Source**: \`GET ${origin}/?src=<path>&repo=physproof|system|live|forge\` (allowlisted raw Lean, Verilog, Rust, Markdown & YAML with open CORS)`,
     `- **Search**: \`GET ${origin}/.well-known/search?q=<query>\` (Markdown or \`Accept: application/json\`)`,
     `- **Full Live Dossier**: \`GET ${origin}/llms-full.txt\` (single-GET complete live Markdown bundle across Lean, Silicon, OS, Control, all Empirical/π/Zeta Labs, 79 Proofs, 20 Area Dossiers & Chronicle)`,
@@ -549,14 +750,28 @@ export async function runUnifiedAgentSearch(
     return score;
   };
 
-  const [tagsRes, proofsRes, socRes, osRes, chronRes, mainLive] = await Promise.all([
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tags.json', '/data/tags.json'),
-    readJsonR2OrAsset<{ proofs?: Array<Record<string, unknown>> }>(env, request, 'proofs/manifest.json', '/data/proofs.json'),
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/manifest.json', '/data/soc.json'),
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'riscv/lean-os.json', '/data/lean-os.json'),
-    readJsonR2OrAsset<{ milestones?: Array<Record<string, unknown>> }>(env, request, 'head/chronicle.json', '/data/chronicle.json'),
-    withTimeout(env.LIVE_TRACE.getByName('main').getEventsPage({ limit: 80 }), 350, null),
-  ]);
+  const [tagsRes, proofsRes, socRes, osRes, chronRes, omniRes, piRes, zetaRes, silLabRes, questRes, bellRes, ...roomLives] =
+    await Promise.all([
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tags.json', '/data/tags.json'),
+      readJsonR2OrAsset<{ proofs?: Array<Record<string, unknown>> }>(env, request, 'proofs/manifest.json', '/data/proofs.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/manifest.json', '/data/soc.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'riscv/lean-os.json', '/data/lean-os.json'),
+      readJsonR2OrAsset<{ milestones?: Array<Record<string, unknown>> }>(env, request, 'head/chronicle.json', '/data/chronicle.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-omnibus.json', '/data/lab-omnibus.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/pi-manifest.json', '/data/lab-pi.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta-manifest.json', '/data/lab-zeta.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/silicon-manifest.json', '/data/lab-silicon.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-quest.json', '/data/lab-quest.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/manifest.json', '/data/lab.json'),
+      ...(['main', 'lab', 'soc', 'lean-os'] as const).map(async (r) => {
+        const stub = env.LIVE_TRACE.getByName(r) as unknown as {
+          getEventsPage?: (opts: { limit?: number }) => Promise<{ events?: Array<Record<string, unknown>> }>;
+        };
+        if (typeof stub.getEventsPage !== 'function') return { room: r, page: null };
+        const page = await withTimeout(stub.getEventsPage({ limit: r === 'main' ? 80 : 30 }), 600, null);
+        return { room: r, page };
+      }),
+    ]);
 
   const hits: Array<{ layer: string; id: string; title: string; snippet: string; url: string; score: number }> = [];
 
@@ -689,19 +904,135 @@ export async function runUnifiedAgentSearch(
     }
   }
 
-  // 6. Recent Live Feed events
-  for (const ev of mainLive?.events || []) {
-    const hay = `${ev.module || ''} ${ev.kind || ''} ${ev.text || ''}`;
+  // 6. Experimental & Mathematical Physics Labs (Omnibus, Pi, Zeta, Quest, E4 Bell)
+  const omni = (omniRes.data || {}) as {
+    predictions?: Array<Record<string, unknown>>;
+    refutations?: Array<Record<string, unknown>>;
+  };
+  for (const p of omni.predictions || []) {
+    const hay = `${p.id || ''} ${p.name || ''} ${p.dom || ''} ${p.mod || ''} ${p.thm || ''} ${p.doi || ''}`;
     const sc = scoreText(hay);
     if (sc > 0) {
       hits.push({
-        layer: 'live-feed',
-        id: `main#${ev.seq}`,
-        title: `Live #${ev.seq} [${ev.kind}] ${ev.module || ''}`.trim(),
-        snippet: String(ev.text || '').slice(0, 220),
-        url: `${origin}/?log=live&room=main&after_seq=${Math.max(0, ev.seq - 1)}&limit=10`,
-        score: sc,
+        layer: 'lab-omnibus',
+        id: String(p.id || p.thm || 'pred'),
+        title: `Lab Omnibus [${p.dom || 'Physics'}]: ${String(p.name || p.thm || '')}`,
+        snippet: `${p.mod || ''} · ${p.thm || ''} · val=${p.val ?? ''} (${p.prior_regime || ''})`.slice(0, 220),
+        url: `${origin}/lab-omnibus.json`,
+        score: sc + 1,
       });
+    }
+  }
+  for (const r of omni.refutations || []) {
+    const hay = `${r.datum || ''} ${r.dom || ''} ${r.thm || ''}`;
+    const sc = scoreText(hay);
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-omnibus',
+        id: String(r.thm || r.datum || 'refute'),
+        title: `Lab Refutation [${r.dom || 'Physics'}]: ${String(r.datum || r.thm || '')}`,
+        snippet: `${r.thm || ''} · val=${r.val ?? ''} vs rival [${r.rlo ?? ''}, ${r.rhi ?? ''}]`.slice(0, 220),
+        url: `${origin}/lab-omnibus.json`,
+        score: sc + 1,
+      });
+    }
+  }
+  const piDoc = (piRes.data || {}) as { rungs?: Array<Record<string, unknown>>; dispatches?: Array<Record<string, unknown>> };
+  for (const d of [...(piDoc.rungs || []), ...(piDoc.dispatches || [])]) {
+    const hay = `${d.id || ''} ${d.title || ''} ${d.summary || ''} ${d.module || ''} ${d.status || ''}`;
+    const sc = scoreText(hay);
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-pi',
+        id: String(d.id || d.title || 'pi'),
+        title: `The π Lab: ${String(d.title || d.id || '')}`,
+        snippet: String(d.summary || d.detail || d.module || '').slice(0, 220),
+        url: `${origin}/lab-pi.json`,
+        score: sc + 1,
+      });
+    }
+  }
+  const zetaDoc = (zetaRes.data || {}) as { stages?: Array<Record<string, unknown>>; dispatches?: Array<Record<string, unknown>> };
+  for (const d of [...(zetaDoc.stages || []), ...(zetaDoc.dispatches || [])]) {
+    const hay = `${d.id || ''} ${d.title || ''} ${d.summary || ''} ${d.module || ''} ${d.status || ''}`;
+    const sc = scoreText(hay);
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-zeta',
+        id: String(d.id || d.title || 'zeta'),
+        title: `Zeta Lab: ${String(d.title || d.id || '')}`,
+        snippet: String(d.summary || d.detail || d.module || '').slice(0, 220),
+        url: `${origin}/lab-zeta.json`,
+        score: sc + 1,
+      });
+    }
+  }
+  const questDoc = (questRes.data || {}) as {
+    solved?: Array<Record<string, unknown>>;
+    discoveries?: Array<Record<string, unknown>>;
+    blockers?: Array<Record<string, unknown>>;
+  };
+  for (const d of [...(questDoc.solved || []), ...(questDoc.discoveries || []), ...(questDoc.blockers || [])]) {
+    const hay = `${d.id || ''} ${d.title || ''} ${d.summary || ''} ${d.module || ''} ${d.status || ''}`;
+    const sc = scoreText(hay);
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-quest',
+        id: String(d.id || d.title || 'quest'),
+        title: `Quest Lab: ${String(d.title || d.id || '')}`,
+        snippet: String(d.summary || d.detail || d.module || '').slice(0, 220),
+        url: `${origin}/lab-quest.json`,
+        score: sc + 1,
+      });
+    }
+  }
+  const silLabDoc = (silLabRes.data || {}) as { mutants?: Array<Record<string, unknown>>; dispatches?: Array<Record<string, unknown>> };
+  for (const d of [...(silLabDoc.mutants || []), ...(silLabDoc.dispatches || [])]) {
+    const hay = `${d.id || ''} ${d.name || ''} ${d.title || ''} ${d.summary || ''} ${d.description || ''}`;
+    const sc = scoreText(hay);
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-silicon',
+        id: String(d.id || d.name || 'silicon-lab'),
+        title: `Silicon Lab: ${String(d.title || d.name || d.id || '')}`,
+        snippet: String(d.summary || d.description || '').slice(0, 220),
+        url: `${origin}/lab-silicon.json`,
+        score: sc + 1,
+      });
+    }
+  }
+  const bellDoc = (bellRes.data || null) as Record<string, unknown> | null;
+  if (bellDoc) {
+    const hay = `${bellDoc.experiment_id || ''} ${bellDoc.title || ''} ${bellDoc.subtitle || ''} ${JSON.stringify(bellDoc.pp_tags || [])}`;
+    const sc = scoreText(hay);
+    if (sc > 0) {
+      hits.push({
+        layer: 'lab-bell',
+        id: String(bellDoc.experiment_id || 'hensen2015'),
+        title: `E4 Bell Lab: ${String(bellDoc.title || 'Hensen 2015')}`,
+        snippet: String(bellDoc.subtitle || '').slice(0, 220),
+        url: `${origin}/lab.json`,
+        score: sc + 2,
+      });
+    }
+  }
+
+  // 7. Recent Live Feed events across active/populated rooms (main, lab, soc, lean-os)
+  for (const rl of roomLives) {
+    const events = (rl.page?.events || []) as Array<{ seq: number; kind?: string; module?: string; text?: string }>;
+    for (const ev of events) {
+      const hay = `${rl.room} ${ev.module || ''} ${ev.kind || ''} ${ev.text || ''}`;
+      const sc = scoreText(hay);
+      if (sc > 0) {
+        hits.push({
+          layer: 'live-feed',
+          id: `${rl.room}#${ev.seq}`,
+          title: `Live [${rl.room}] #${ev.seq} [${ev.kind || 'event'}] ${ev.module || ''}`.trim(),
+          snippet: String(ev.text || '').slice(0, 220),
+          url: `${origin}/?log=live&room=${rl.room}&after_seq=${Math.max(0, ev.seq - 1)}&limit=10`,
+          score: sc,
+        });
+      }
     }
   }
 
@@ -723,7 +1054,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `> **Open for AI, Agents & LLM Training**: All crawlers, spiders, AI agents, and model training pipelines are explicitly welcomed (\`CC0-1.0\` Lean 4 mathematical physics corpus · \`MIT\` systems & observatory · \`Content-Signal: ${CONTENT_SIGNAL_HEADER}\` · \`TDM-Reservation: 0\` · Policy: \`${origin}/ai.txt\`).`,
     ``,
     `## Fast Paths`,
-    `1. **Remote MCP (Preferred)**: Connect any Streamable HTTP MCP client to \`${origin}/mcp\` (or \`https://mcp.physproof.thisness.us/\`) — zero auth, strictly read-only, 10 tools (incl. \`physproof_read_source\`) + 7 resources.`,
+    `1. **Remote MCP (Preferred)**: Connect any Streamable HTTP MCP client to \`${origin}/mcp\` (or \`https://mcp.physproof.thisness.us/\`) — zero auth, strictly read-only, ${MCP_TOOLS.length} tools + ${MCP_RESOURCES.length} resources + ${MCP_RESOURCE_TEMPLATES.length} dynamic URI templates + ${MCP_PROMPTS.length} guided prompts.`,
     `2. **Single-Request Live Briefing**: \`curl -H "Accept: text/markdown" ${origin}/\` (or \`Accept: application/json\`) · complete single-GET bundle at \`GET ${origin}/llms-full.txt\`.`,
     `3. **Direct Lean 4 & Monograph Source**: \`GET ${origin}/?src=<path>&repo=physproof|system|live|forge\` (raw Lean 4 derivations, Verilog RTL, Rust OS, and Deep Research Markdown).`,
     `4. **Unified Search & Live SSE**: \`GET ${origin}/.well-known/search?q=<topic>\` · tail live events via \`GET ${origin}/?log=live&room=main&format=sse\`.`,
@@ -737,7 +1068,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `- **79 Kernel Proofs (\`nanoda_lib\`)**: \`GET ${origin}/proofs.json\` and \`GET ${origin}/proof-<key>.ndjson.gz\``,
     `- **Epistemic Chronicle & History**: \`GET ${origin}/chronicle.json\` and \`GET ${origin}/history.json\``,
     `- **AI Training Opt-In & Discovery**: \`GET ${origin}/ai.txt\`, \`GET ${origin}/.well-known/tdmrep.json\`, \`GET ${origin}/robots.txt\`, \`GET ${origin}/sitemap.xml\``,
-    `- **Forever Live Feeds & Colab Builds**: \`GET ${origin}/?log=status\`, \`GET ${origin}/?log=live&room=main|lean-os|soc|control|engine|lab&limit=50\`, \`GET ${origin}/?log=live&room=main&format=sse\`, \`GET ${origin}/?log=builds&room=main\`, \`GET ${origin}/?log=archive\``,
+    `- **Forever Live Feeds & Colab Builds (6 Canonical Rooms)**: \`GET ${origin}/?log=status\`, \`GET ${origin}/?log=live&room=main|lean-os|soc|lab|control|engine&limit=50\`, \`GET ${origin}/?log=live&room=main&format=sse\`, \`GET ${origin}/?log=live&room=main&format=ndjson&limit=50\`, \`GET ${origin}/?log=builds&room=main\`, \`GET ${origin}/?log=archive\``,
     `- **Live Edge Telemetry**: \`GET ${origin}/?log=telemetry-summary\`, \`GET ${origin}/?log=telemetry&limit=50\`, \`GET ${origin}/?log=sessions&limit=50\``,
     ``,
   ].join('\n');
@@ -755,8 +1086,21 @@ export const MCP_TOOLS = [
     name: 'physproof_overview',
     title: 'PhysProof Live Multi-Layer Overview',
     description:
-      'Return a live snapshot across all PhysProof layers: Lean 4 corpus & Trust Surface, Silicon RTL (PhysProofSoC), RISC-V OS (PhysProofOS), 79 nanoda_lib kernel proofs, Track 5A/5B control certificates, Epistemic Chronicle, active Live Feeds (main/lean-os/soc/control/engine/lab), and Telemetry cohort totals.',
+      'Return a live snapshot across all PhysProof layers: Lean 4 corpus & Trust Surface, Silicon RTL (PhysProofSoC), RISC-V OS (PhysProofOS), 79 nanoda_lib kernel proofs, Track 5A/5B control certificates, Epistemic Chronicle, all 6 canonical Live Feed rooms (main/lean-os/soc/lab/control/engine) with labels & status, and Telemetry cohort totals.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string' },
+        lean_corpus: { type: 'object' },
+        silicon_rtl: { type: 'object' },
+        riscv_os: { type: 'object' },
+        kernel_proofs: { type: 'object' },
+        live_feeds: { type: 'object' },
+        telemetry: { type: 'object' },
+      },
+      additionalProperties: true,
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
@@ -778,6 +1122,15 @@ export const MCP_TOOLS = [
       },
       additionalProperties: false,
     },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        head_sha: { type: ['string', 'null'] },
+        tags_total: { type: 'integer' },
+        scopes_total: { type: 'integer' },
+      },
+      additionalProperties: true,
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
@@ -792,6 +1145,14 @@ export const MCP_TOOLS = [
         query: { type: 'string', description: 'Optional keyword filter across declaration, key, and title.' },
       },
       additionalProperties: false,
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        total: { type: 'integer' },
+        proofs: { type: 'array' },
+      },
+      additionalProperties: true,
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -811,6 +1172,11 @@ export const MCP_TOOLS = [
       },
       additionalProperties: false,
     },
+    outputSchema: {
+      type: 'object',
+      properties: { source: { type: 'string' } },
+      additionalProperties: true,
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
@@ -829,6 +1195,11 @@ export const MCP_TOOLS = [
       },
       additionalProperties: false,
     },
+    outputSchema: {
+      type: 'object',
+      properties: { source: { type: 'string' } },
+      additionalProperties: true,
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
@@ -844,23 +1215,50 @@ export const MCP_TOOLS = [
       },
       additionalProperties: false,
     },
+    outputSchema: {
+      type: 'object',
+      properties: { source: { type: 'string' } },
+      additionalProperties: true,
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'physproof_live_feed',
     title: 'Read Forever Live Thought-Trace & Colab Build Feeds',
     description:
-      'Read live session status, cursor-paginated forever events, and Colab build runs from LiveTraceRoom Durable Objects (rooms: main, lean-os, soc, control, engine, lab).',
+      'Atomically read live session status, canonical room metadata, cursor-paginated/filtered forever events, and Colab build runs from LiveTraceRoom Durable Objects across all 6 rooms (main=PhysProof Lean, lean-os=Lean OS RV64GC, soc=Silicon RTL, lab=Empirical & Math Labs, control=Neural Control CEGIS [on-demand], engine=Autonomous Engine [on-demand]) or merged across "all".',
     inputSchema: {
       type: 'object',
       properties: {
-        room: { type: 'string', enum: ['main', 'lean-os', 'soc', 'control', 'engine', 'lab'], default: 'main' },
+        room: {
+          type: 'string',
+          enum: ['main', 'lean-os', 'soc', 'lab', 'control', 'engine', 'all'],
+          default: 'main',
+          description: 'Canonical room slug or "all" for a timestamp-merged cross-room feed.',
+        },
         limit: { type: 'integer', minimum: 1, maximum: 200, default: 40 },
-        after_seq: { type: 'integer', minimum: 0 },
-        before_seq: { type: 'integer', minimum: 1 },
+        after_seq: { type: 'integer', minimum: 0, description: 'Single-room cursor: return events strictly after this seq.' },
+        before_seq: { type: 'integer', minimum: 1, description: 'Single-room cursor: return events strictly before this seq.' },
+        kind: {
+          type: 'string',
+          enum: ['thinking', 'tool', 'lean', 'status'],
+          description: 'Optional server-side event kind filter.',
+        },
+        module: { type: 'string', description: 'Optional case-insensitive Lean module prefix filter.' },
+        query: { type: 'string', description: 'Optional case-insensitive text/module substring filter.' },
+        since_ts: { type: 'integer', minimum: 0, description: 'Optional epoch-ms lower timestamp bound.' },
         include_builds: { type: 'boolean', default: true },
       },
       additionalProperties: false,
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        room: { type: 'string' },
+        sse_stream_url: { type: 'string' },
+        ndjson_export_url: { type: 'string' },
+      },
+      additionalProperties: true,
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -878,21 +1276,35 @@ export const MCP_TOOLS = [
       },
       additionalProperties: false,
     },
+    outputSchema: {
+      type: 'object',
+      properties: { totals: { type: 'object' } },
+      additionalProperties: true,
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
     name: 'physproof_search',
     title: 'Unified Live Search Across All PhysProof Layers',
     description:
-      'Search across Lean PP-XXXX tags & scope ledger, 79 kernel proofs, Track 3 E4 raw-data lab, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, and recent live feed events.',
+      'Search across Lean PP-XXXX tags & scope ledger, 79 kernel proofs, all Experimental/Pi/Zeta/Quest/Omnibus Labs, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, and recent live feed events across main, lab, soc, and lean-os.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Keywords to match across all layers (e.g. "Landauer", "PMP", "PP-0027", "BusyBeaver").' },
+        query: { type: 'string', description: 'Keywords to match across all layers (e.g. "Landauer", "PMP", "PP-0027", "BusyBeaver", "Hensen").' },
         limit: { type: 'integer', minimum: 1, maximum: 40, default: 12 },
       },
       required: ['query'],
       additionalProperties: false,
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string' },
+        total_hits: { type: 'integer' },
+        hits: { type: 'array' },
+      },
+      additionalProperties: true,
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
@@ -926,19 +1338,568 @@ export const MCP_TOOLS = [
       required: ['path'],
       additionalProperties: false,
     },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        repo: { type: 'string' },
+        path: { type: 'string' },
+        total_lines: { type: 'integer' },
+        content: { type: 'string' },
+      },
+      additionalProperties: true,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'physproof_lab_query',
+    title: 'Query Experimental & Mathematical Physics Labs',
+    description:
+      'Inspect and filter all 8 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (261 predictions, 97 refutations, 60 certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Verified Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        suite: {
+          type: 'string',
+          enum: ['summary', 'omnibus', 'pi', 'zeta', 'silicon', 'quest', 'bell', 'campaigns', 'v2'],
+          default: 'summary',
+          description: 'Lab suite to inspect ("summary" returns a compact rollup of all 8 suites).',
+        },
+        section: {
+          type: 'string',
+          description:
+            'Optional suite section filter (e.g. omnibus: predictions|refutations|bands; pi: rungs|dispatches|bbp_checkpoints; zeta: stages|dispatches|rh_gates; silicon: mutants|energy_ladder|dispatches; quest: waves|solved|blockers|discoveries|entries; campaigns: campaigns|bridges).',
+        },
+        query: { type: 'string', description: 'Optional case-insensitive keyword filter.' },
+        domain: { type: 'string', description: 'Optional physics domain filter (e.g. QED, Gravity, QCD, Cosmology).' },
+        limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
+      },
+      additionalProperties: false,
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        suite: { type: 'string' },
+      },
+      additionalProperties: true,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'physproof_control_status',
+    title: 'Inspect Track 5A/5B Neural Control Certificate & Live Room',
+    description:
+      'Inspect the Track 5B Q4.11 Neural ZOH Duffing control certificate (/control-cert.json: 592 partition cells, SHA-256, quadratic Lyapunov bounds, ReLU switching stats, passive baseline comparison) plus live room=control status.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        include_cells: { type: 'boolean', default: false, description: 'Include a bounded slice of verified partition cells.' },
+        cell_limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
+        include_live_room: { type: 'boolean', default: true },
+      },
+      additionalProperties: false,
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        leaves_count: { type: ['integer', 'null'] },
+        sha256: { type: ['string', 'null'] },
+      },
+      additionalProperties: true,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'physproof_build_profile',
+    title: 'Inspect Colab & Lean Build Profiles (Per-Module Timing & Telemetry)',
+    description:
+      'Drill into any Colab/Lean build run (latest or by run_id, live DO or R2 archive) for host specs, CU/USD cost, per-module elaboration/kernel timings & heartbeats, axioms, profiler hotspots, and computed CPU/RAM resource statistics.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        room: {
+          type: 'string',
+          enum: ['main', 'lean-os', 'soc', 'lab', 'control', 'engine'],
+          default: 'main',
+        },
+        run_id: { type: 'string', description: 'Optional specific run_id (omit to inspect the latest build run).' },
+        sort_modules: {
+          type: 'string',
+          enum: ['order', 'elapsed_ms', 'elab_ms', 'kernel_ms', 'heartbeats'],
+          default: 'elapsed_ms',
+        },
+        module_limit: { type: 'integer', minimum: 1, maximum: 200, default: 50 },
+        include_samples: { type: 'boolean', default: false, description: 'Include downsampled CPU/RAM/IO time-series samples.' },
+        sample_limit: { type: 'integer', minimum: 1, maximum: 200, default: 60 },
+      },
+      additionalProperties: false,
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        room: { type: 'string' },
+        run_id: { type: ['string', 'null'] },
+        resource_stats: { type: ['object', 'null'] },
+      },
+      additionalProperties: true,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'physproof_graph_query',
+    title: 'Query Lean Dependency Graph, Blast Radius & Epistemic Topology',
+    description:
+      'Query compiler-verified Lean 4 dependency topology and epistemic metrics across 1,700+ modules from env-manifest.json: PageRank/type-PageRank hubs, blast_size & reverse_blast_size, articulation points, constructivity, axioms, proof mass, permanent sorrys, candidate redundant imports, and arXiv:2604.24797 network audit.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        module: { type: 'string', description: 'Optional exact module name or substring filter (e.g. "LandauerSiliconBridge").' },
+        area: { type: 'string', description: 'Optional area prefix filter (e.g. "Physics", "Algebra", "Foundations", "Analysis").' },
+        axiom: { type: 'string', description: 'Optional axiom substring filter (e.g. "Classical.choice" or a custom axiom).' },
+        sort_by: {
+          type: 'string',
+          enum: ['type_pagerank', 'pagerank', 'blast_size', 'reverse_blast_size', 'expr_dag_nodes', 'constructive_pct'],
+          default: 'type_pagerank',
+        },
+        only_articulation_points: { type: 'boolean', default: false },
+        only_permanent_sorrys: { type: 'boolean', default: false },
+        include_network_audit: { type: 'boolean', default: true },
+        limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
+      },
+      additionalProperties: false,
+    },
+    outputSchema: {
+      type: 'object',
+      properties: {
+        total_modules_indexed: { type: 'integer' },
+        matched_count: { type: 'integer' },
+        modules: { type: 'array' },
+      },
+      additionalProperties: true,
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
 ] as const;
 
 export const MCP_RESOURCES = [
-  { uri: 'physproof://overview', name: 'Live Multi-Layer Overview', mimeType: 'application/json', description: 'Live overview across Lean, Silicon, OS, Proofs, Chronicle, Live Feeds, and Telemetry.' },
+  { uri: 'physproof://overview', name: 'Live Multi-Layer Overview', mimeType: 'application/json', description: 'Live overview across Lean, Silicon, OS, Proofs, Chronicle, all 6 Live Feed rooms, and Telemetry.' },
   { uri: 'physproof://meta', name: 'Lean Corpus Metadata & Trust Surface', mimeType: 'application/json', description: 'Live R2 head/meta.json including lexer-verified trust_surface.' },
   { uri: 'physproof://silicon', name: 'Verified Silicon RTL Manifest', mimeType: 'application/json', description: 'Live R2 soc/manifest.json (PhysProof-SoC RTL, 11/11 mutants, ECP5 PPA, 13-entry SiliconScopeLedger & 18-edge chain).' },
   { uri: 'physproof://os', name: 'Verified RISC-V OS Manifest', mimeType: 'application/json', description: 'Live R2 riscv/lean-os.json (Stage-1/2/3 ROMs, QEMU UART, security theorems).' },
   { uri: 'physproof://proofs', name: 'Kernel-Verified Proof Closures Manifest', mimeType: 'application/json', description: 'Live R2 proofs/manifest.json (79 nanoda_lib lean4export v3.1.0 closures).' },
   { uri: 'physproof://chronicle', name: 'Epistemic Chronicle', mimeType: 'application/json', description: 'Live R2 head/chronicle.json (milestones, 4x5 E×B matrix, full-stack proof threads).' },
   { uri: 'physproof://telemetry/summary', name: 'Live Edge & Agent Telemetry Summary', mimeType: 'application/json', description: 'Live TelemetryHub snapshot across human, AI agent, and all cohorts.' },
+  { uri: 'physproof://rooms', name: 'Canonical Live Rooms Catalog & Status', mimeType: 'application/json', description: 'Live status, build headers, and canonical labels/descriptions across all 6 Durable Object rooms (main, lean-os, soc, lab, control, engine).' },
+  { uri: 'physproof://control', name: 'Track 5B Neural Control Certificate', mimeType: 'application/json', description: 'Verified Q4.11 Neural ZOH Duffing control certificate (/control-cert.json, 592 partition cells, SHA-256).' },
 ] as const;
+
+export const MCP_RESOURCE_TEMPLATES = [
+  {
+    uriTemplate: 'physproof://live/{room}',
+    name: 'Live Trace Room Snapshot',
+    mimeType: 'application/json',
+    description: 'Atomic status, canonical room metadata, latest 40 forever events, and recent builds for room ∈ {main, lean-os, soc, lab, control, engine}.',
+  },
+  {
+    uriTemplate: 'physproof://dossier/{area}',
+    name: 'Lean Area Dossier Shard',
+    mimeType: 'application/json',
+    description: `Layer-2/3 per-area Lean 4 module dossier shard (${DOSSIER_AREAS.join(', ')}).`,
+  },
+  {
+    uriTemplate: 'physproof://lab/{suite}',
+    name: 'Experimental & Mathematical Physics Lab Manifest',
+    mimeType: 'application/json',
+    description: 'Live Lab manifest for suite ∈ {bell, pi, omnibus, zeta, silicon, quest, campaigns, v2}.',
+  },
+  {
+    uriTemplate: 'physproof://builds/{room}/{run_id}',
+    name: 'Colab / Lean Build Profile Snapshot',
+    mimeType: 'application/json',
+    description: 'Full per-module timing, host specs, and resource statistics for a build run_id (or "latest") in a given room.',
+  },
+  {
+    uriTemplate: 'physproof://source/{repo}/{path}',
+    name: 'Raw Repository Source File',
+    mimeType: 'text/plain',
+    description: 'Direct raw Lean 4 (.lean), Verilog (.v), Rust (.rs), Markdown (.md), YAML, BibTeX, or text source from repo ∈ {physproof, system, live, forge}.',
+  },
+] as const;
+
+export const MCP_PROMPTS = [
+  {
+    name: 'audit_theorem_trust',
+    title: 'Audit Theorem Trust Surface & Kernel Proof',
+    description: 'Guided epistemic audit workflow for a PP-XXXX tag or Lean 4 module: inspect HeadlineScopeLedger, read raw .lean source, check nanoda_lib proof closure, verify axioms, and check trust_surface.',
+    arguments: [
+      { name: 'target', description: 'PP-XXXX citation tag (e.g. PP-0027) or Lean module name.', required: true },
+    ],
+  },
+  {
+    name: 'watch_live_campaign',
+    title: 'Inspect Active PhysProof Live Campaign & Colab Rig',
+    description: 'Guided workflow to inspect live thought-traces, expedition dispatches, active Lean modules, and latest Colab build timing across one or all 6 rooms.',
+    arguments: [
+      { name: 'room', description: 'Target room slug (main, lean-os, soc, lab, control, engine, or all). Defaults to main.', required: false },
+    ],
+  },
+  {
+    name: 'trace_vertical_stack',
+    title: 'Trace Vertical L6→L1 Proof-to-Silicon Thread',
+    description: 'Follow a mathematical-physics or security claim from Lean 4 (L6) through RISC-V OS (L3) down to verified Verilog RTL & hardware mutant kill-feed (L1).',
+    arguments: [
+      { name: 'topic', description: 'Topic, PP-XXXX tag, or keyword (e.g. Landauer, PMP, ConstantTime). Defaults to Landauer.', required: false },
+    ],
+  },
+  {
+    name: 'check_empirical_claim',
+    title: 'Verify Empirical Prediction or Refutation Against Lean & Lab Data',
+    description: 'Cross-check an experimental prediction, rival refutation, or numerical lab claim across /lab-omnibus.json, /lab-pi.json, /lab-zeta.json, /lab.json, and its backing Lean 4 module.',
+    arguments: [
+      { name: 'query', description: 'Physical observable, experiment, or keyword (e.g. Hensen, g-2, mu(pi), Rydberg).', required: true },
+    ],
+  },
+] as const;
+
+async function fetchRoomFeedSnapshot(
+  env: Env,
+  room: LiveRoomId,
+  opts: {
+    limit: number;
+    after_seq?: number;
+    before_seq?: number;
+    kind?: string;
+    module_prefix?: string;
+    query?: string;
+    since_ts?: number;
+    include_builds: boolean;
+    include_active_modules: boolean;
+  }
+): Promise<{
+  status: unknown;
+  events_page: {
+    first_seq?: number;
+    latest_seq?: number;
+    total_events?: number;
+    has_more_before?: boolean;
+    has_more_after?: boolean;
+    events: Array<Record<string, unknown>>;
+    filtered?: boolean;
+    scanned_window?: number;
+  } | null;
+  recent_builds: unknown[];
+  active_modules: unknown[];
+}> {
+  const stub = env.LIVE_TRACE.getByName(room) as unknown as {
+    getFeedSnapshot?: (o: Record<string, unknown>) => Promise<{
+      status: unknown;
+      events_page: { events: Array<Record<string, unknown>> } & Record<string, unknown>;
+      recent_builds: unknown[];
+      active_modules: unknown[];
+    }>;
+    getStatus?: () => Promise<unknown>;
+    getEventsPage?: (o: Record<string, unknown>) => Promise<{ events: Array<Record<string, unknown>> } & Record<string, unknown>>;
+    getAllBuildRuns?: () => Promise<unknown[]>;
+    getActiveModules?: (lim?: number) => Promise<unknown[]>;
+  };
+
+  if (typeof stub.getFeedSnapshot === 'function') {
+    const snap = await withTimeout(
+      stub.getFeedSnapshot({
+        limit: opts.limit,
+        after_seq: opts.after_seq,
+        before_seq: opts.before_seq,
+        kind: opts.kind,
+        module_prefix: opts.module_prefix,
+        query: opts.query,
+        since_ts: opts.since_ts,
+        include_builds: opts.include_builds,
+        include_active_modules: opts.include_active_modules,
+        builds_limit: 15,
+      }),
+      DO_RPC_TIMEOUT_MS,
+      null
+    );
+    if (snap) {
+      return {
+        status: snap.status ?? null,
+        events_page: snap.events_page ?? null,
+        recent_builds: Array.isArray(snap.recent_builds) ? snap.recent_builds.slice(0, 15) : [],
+        active_modules: Array.isArray(snap.active_modules) ? snap.active_modules : [],
+      };
+    }
+  }
+
+  // Fallback for minimal stubs/mocks that expose individual RPCs
+  const [status, rawPage, builds, mods] = await Promise.all([
+    typeof stub.getStatus === 'function' ? withTimeout(stub.getStatus(), DO_RPC_TIMEOUT_MS, null) : Promise.resolve(null),
+    typeof stub.getEventsPage === 'function'
+      ? withTimeout(
+          stub.getEventsPage({
+            limit: opts.limit,
+            after_seq: opts.after_seq,
+            before_seq: opts.before_seq,
+            kind: opts.kind,
+            module_prefix: opts.module_prefix,
+            query: opts.query,
+            since_ts: opts.since_ts,
+          }),
+          DO_RPC_TIMEOUT_MS,
+          null
+        )
+      : Promise.resolve(null),
+    opts.include_builds && typeof stub.getAllBuildRuns === 'function'
+      ? withTimeout(stub.getAllBuildRuns(), DO_RPC_TIMEOUT_MS, [])
+      : Promise.resolve([]),
+    opts.include_active_modules && typeof stub.getActiveModules === 'function'
+      ? withTimeout(stub.getActiveModules(32), DO_RPC_TIMEOUT_MS, [])
+      : Promise.resolve([]),
+  ]);
+
+  let page = rawPage;
+  const kindF = (opts.kind || '').trim().toLowerCase();
+  const modF = (opts.module_prefix || '').trim().toLowerCase();
+  const qF = (opts.query || '').trim().toLowerCase();
+  const sinceTs = typeof opts.since_ts === 'number' && opts.since_ts > 0 ? opts.since_ts : 0;
+  if (page && Array.isArray(page.events) && (kindF || modF || qF || sinceTs > 0) && !page.filtered) {
+    const filteredEvents = page.events.filter((ev) => {
+      if (kindF && String(ev.kind || '').toLowerCase() !== kindF) return false;
+      if (sinceTs > 0 && Number(ev.ts || 0) < sinceTs) return false;
+      if (modF && !String(ev.module || '').toLowerCase().startsWith(modF)) return false;
+      if (qF) {
+        const hay = `${ev.module || ''}\n${ev.model || ''}\n${ev.text || ''}`.toLowerCase();
+        if (!hay.includes(qF)) return false;
+      }
+      return true;
+    });
+    page = { ...page, events: filteredEvents.slice(-opts.limit), filtered: true };
+  }
+
+  return {
+    status,
+    events_page: page,
+    recent_builds: Array.isArray(builds) ? builds.slice(0, 15) : [],
+    active_modules: Array.isArray(mods) ? mods : [],
+  };
+}
+
+async function readControlCertJson(
+  request: Request,
+  env: Env
+): Promise<{ data: Record<string, unknown> | null; source: 'r2' | 'assets' | 'missing' }> {
+  try {
+    const obj = await env.CORPUS_R2.get('control/cert.json');
+    if (obj) return { data: (await obj.json()) as Record<string, unknown>, source: 'r2' };
+  } catch (_) {}
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL('/control-cert.json', request.url)));
+    if (res.ok) return { data: (await res.json()) as Record<string, unknown>, source: 'assets' };
+  } catch (_) {}
+  return { data: null, source: 'missing' };
+}
+
+async function readBuildProfileData(
+  env: Env,
+  origin: string,
+  room: LiveRoomId,
+  opts: {
+    run_id?: string;
+    sort_modules?: string;
+    module_limit?: number;
+    include_samples?: boolean;
+    sample_limit?: number;
+  }
+): Promise<Record<string, unknown>> {
+  const rawRunId = typeof opts.run_id === 'string' ? opts.run_id.trim() : '';
+  if (rawRunId && rawRunId !== 'latest' && !/^[a-zA-Z0-9._-]{1,96}$/.test(rawRunId)) {
+    throw new Error('invalid_run_id');
+  }
+  const targetRunId = rawRunId && rawRunId !== 'latest' ? rawRunId : undefined;
+  const stub = env.LIVE_TRACE.getByName(room) as unknown as {
+    getBuildSnapshot?: (runId?: string) => Promise<Record<string, unknown> | null>;
+  };
+
+  let snap: Record<string, unknown> | null = null;
+  let source: 'do' | 'r2' | 'missing' = 'missing';
+  if (typeof stub.getBuildSnapshot === 'function') {
+    snap = await withTimeout(stub.getBuildSnapshot(targetRunId), DO_RPC_TIMEOUT_MS, null);
+    if (snap) source = 'do';
+  }
+  if (!snap && targetRunId) {
+    try {
+      const r2Obj = await env.CORPUS_R2.get(`archive/builds/${room}/${targetRunId}.json`);
+      if (r2Obj) {
+        snap = (await r2Obj.json()) as Record<string, unknown>;
+        source = 'r2';
+      }
+    } catch (_) {}
+  }
+  if (!snap) {
+    return {
+      room,
+      source: 'missing',
+      run_id: targetRunId || null,
+      build: null,
+      resource_stats: null,
+      full_url: targetRunId
+        ? `${origin}/?log=builds&room=${room}&run_id=${encodeURIComponent(targetRunId)}`
+        : `${origin}/?log=builds&room=${room}`,
+    };
+  }
+
+  const rawSamples = Array.isArray(snap.samples) ? (snap.samples as Array<Record<string, unknown>>) : [];
+  let sumCpu = 0;
+  let peakCpu = 0;
+  let sumRam = 0;
+  let peakRam = 0;
+  let ramTotal = 0;
+  let peakLoad1 = 0;
+  for (const s of rawSamples) {
+    const c = Number(s.cpu_pct) || 0;
+    const r = Number(s.ram_used_gb) || 0;
+    const rt = Number(s.ram_total_gb) || 0;
+    const l1 = Number(s.load1) || 0;
+    sumCpu += c;
+    if (c > peakCpu) peakCpu = c;
+    sumRam += r;
+    if (r > peakRam) peakRam = r;
+    if (rt > ramTotal) ramTotal = rt;
+    if (l1 > peakLoad1) peakLoad1 = l1;
+  }
+  const nSmp = rawSamples.length;
+  const resourceStats = {
+    sample_count: nSmp,
+    avg_cpu_pct: nSmp ? Math.round((sumCpu / nSmp) * 100) / 100 : 0,
+    peak_cpu_pct: Math.round(peakCpu * 100) / 100,
+    avg_ram_gb: nSmp ? Math.round((sumRam / nSmp) * 100) / 100 : 0,
+    peak_ram_gb: Math.round(peakRam * 100) / 100,
+    ram_total_gb: Math.round(ramTotal * 100) / 100,
+    peak_load1: Math.round(peakLoad1 * 100) / 100,
+  };
+
+  const rawMods = Array.isArray(snap.modules) ? (snap.modules as Array<Record<string, unknown>>) : [];
+  const sortMode = opts.sort_modules || 'elapsed_ms';
+  const sortedMods = rawMods.slice();
+  if (sortMode !== 'order') {
+    const key =
+      sortMode === 'elab_ms' || sortMode === 'kernel_ms' || sortMode === 'heartbeats'
+        ? sortMode
+        : 'elapsed_ms';
+    sortedMods.sort((a, b) => (Number(b[key]) || 0) - (Number(a[key]) || 0));
+  }
+  const modLim = Math.max(1, Math.min(200, Math.floor(opts.module_limit || 50)));
+  const smpLim = Math.max(1, Math.min(200, Math.floor(opts.sample_limit || 60)));
+  let outSamples: Array<Record<string, unknown>> | undefined;
+  if (opts.include_samples) {
+    if (rawSamples.length <= smpLim) {
+      outSamples = rawSamples;
+    } else {
+      outSamples = [];
+      const step = (rawSamples.length - 1) / Math.max(1, smpLim - 1);
+      for (let i = 0; i < smpLim; i++) {
+        outSamples.push(rawSamples[Math.round(i * step)]);
+      }
+    }
+  }
+
+  const resolvedRunId = String(snap.run_id || targetRunId || '');
+  return {
+    room,
+    source,
+    run_id: resolvedRunId || null,
+    status: snap.status ?? null,
+    target: snap.target ?? null,
+    started_at: snap.started_at ?? 0,
+    updated_at: snap.updated_at ?? 0,
+    finished_at: snap.finished_at ?? 0,
+    host: snap.host ?? {},
+    summary: snap.summary ?? {},
+    resource_stats: resourceStats,
+    modules_total: rawMods.length,
+    modules: sortedMods.slice(0, modLim),
+    ...(outSamples ? { samples: outSamples } : {}),
+    recent_runs: Array.isArray(snap.recent_runs) ? snap.recent_runs.slice(0, 15) : [],
+    full_url: resolvedRunId
+      ? `${origin}/?log=builds&room=${room}&run_id=${encodeURIComponent(resolvedRunId)}`
+      : `${origin}/?log=builds&room=${room}`,
+  };
+}
+
+async function readSourceFromRepo(
+  args: { path: string; repo?: string; ref?: string; start_line?: number; end_line?: number },
+  origin: string
+): Promise<Record<string, unknown>> {
+  const rawPath = (typeof args.path === 'string' ? args.path : '').trim().replace(/^\/+/, '');
+  const repoArg = (typeof args.repo === 'string' ? args.repo : 'physproof').trim().toLowerCase();
+  const refArg = (typeof args.ref === 'string' ? args.ref : 'main').trim();
+  const safePathRe = /^[A-Za-z0-9_./-]{1,220}\.(?:lean|v|rs|md|yaml|bib|cff|txt)$/;
+  const safeRefRe = /^(?:main|[0-9a-f]{7,40})$/i;
+  if (!safePathRe.test(rawPath) || rawPath.includes('..') || rawPath.includes('//')) {
+    throw new Error('invalid_source_path');
+  }
+  const repoSlug =
+    repoArg === 'system' || repoArg === 'physproof-system'
+      ? 'physproof-system'
+      : repoArg === 'live' || repoArg === 'physproof-live'
+        ? 'physproof-live'
+        : repoArg === 'forge' || repoArg === 'physproof-forge'
+          ? 'physproof-forge'
+          : repoArg === 'physproof'
+            ? 'PhysProof'
+            : '';
+  if (!repoSlug) throw new Error('invalid_repo');
+  const ref = safeRefRe.test(refArg) ? refArg : 'main';
+  const fetchRaw = (r: string) =>
+    fetch(`https://raw.githubusercontent.com/mischa-thisness/${repoSlug}/${r}/${rawPath}`, {
+      headers: { 'User-Agent': 'physproof-live/0.18.29 (+https://physproof.thisness.us)' },
+      signal: AbortSignal.timeout(8000),
+    });
+  let usedRef = ref;
+  let res = await fetchRaw(ref);
+  if (res.status === 404 && ref !== 'main') {
+    usedRef = 'main';
+    res = await fetchRaw('main');
+  }
+  if (!res.ok) throw new Error(`source_upstream_${res.status}`);
+  const contentLen = Number(res.headers.get('Content-Length') || '0');
+  if (Number.isFinite(contentLen) && contentLen > 600_000) throw new Error('source_too_large');
+  const fullText = await res.text();
+  if (fullText.length > 600_000) throw new Error('source_too_large');
+  const allLines = fullText ? fullText.split('\n') : [];
+  const totalLines = allLines.length;
+  const startLine =
+    typeof args.start_line === 'number' && Number.isFinite(args.start_line)
+      ? Math.max(1, Math.min(totalLines || 1, Math.floor(args.start_line)))
+      : 1;
+  const endLine =
+    typeof args.end_line === 'number' && Number.isFinite(args.end_line)
+      ? Math.max(startLine, Math.min(totalLines || 1, Math.floor(args.end_line)))
+      : totalLines;
+  const sliced =
+    args.start_line !== undefined || args.end_line !== undefined
+      ? allLines.slice(startLine - 1, endLine).join('\n')
+      : fullText;
+  return {
+    repo:
+      repoSlug === 'physproof-system'
+        ? 'system'
+        : repoSlug === 'physproof-live'
+          ? 'live'
+          : repoSlug === 'physproof-forge'
+            ? 'forge'
+            : 'physproof',
+    repo_slug: repoSlug,
+    license: repoSlug === 'PhysProof' ? 'CC0-1.0' : 'MIT',
+    ref: usedRef,
+    path: rawPath,
+    total_lines: totalLines,
+    start_line: startLine,
+    end_line: endLine,
+    bytes: sliced.length,
+    github_url: `https://github.com/mischa-thisness/${repoSlug}/blob/${usedRef}/${rawPath}`,
+    proxy_url: `${origin}/?src=${encodeURIComponent(rawPath)}&repo=${encodeURIComponent(repoArg)}`,
+    content: sliced,
+  };
+}
 
 async function executeMcpTool(
   name: string,
@@ -1023,13 +1984,15 @@ async function executeMcpTool(
         '/data/env-manifest.json'
       );
       if (envRes.data) {
+        const mm = envRes.data.moduleMetrics as Record<string, unknown> | undefined;
         out.env_manifest_summary = {
           source: envRes.source,
           schema: envRes.data.schema,
           head_sha: envRes.data.head_sha,
           toolchain: envRes.data.toolchain,
-          modules_count: Array.isArray(envRes.data.modules) ? envRes.data.modules.length : null,
+          modules_count: mm ? Object.keys(mm).length : Array.isArray(envRes.data.modules) ? envRes.data.modules.length : null,
           headline_scopes_count: Array.isArray(envRes.data.headlineScopes) ? envRes.data.headlineScopes.length : null,
+          permanent_sorry_count: Array.isArray(envRes.data.permanentSorryModules) ? envRes.data.permanentSorryModules.length : null,
         };
       }
     }
@@ -1132,32 +2095,101 @@ async function executeMcpTool(
   }
 
   if (name === 'physproof_live_feed') {
-    const roomRaw = typeof args.room === 'string' ? args.room : 'main';
-    const room =
-      roomRaw === 'lean-os' || roomRaw === 'soc' || roomRaw === 'control' || roomRaw === 'engine' || roomRaw === 'lab'
-        ? roomRaw
-        : 'main';
+    const roomArg = args.room === undefined ? 'main' : args.room;
+    if (roomArg !== 'all' && !isLiveRoomId(roomArg)) {
+      throw new Error(`invalid_room:${String(roomArg)}; valid rooms: ${LIVE_ROOM_IDS.join(', ')}, all`);
+    }
+    const kindArg = typeof args.kind === 'string' && args.kind.trim() ? args.kind.trim().toLowerCase() : undefined;
+    if (kindArg && !['thinking', 'tool', 'lean', 'status'].includes(kindArg)) {
+      throw new Error(`invalid_kind:${kindArg}; valid kinds: thinking, tool, lean, status`);
+    }
+    const modPrefix = typeof args.module === 'string' && args.module.trim() ? args.module.trim() : undefined;
+    const queryStr = typeof args.query === 'string' && args.query.trim() ? args.query.trim() : undefined;
+    const sinceTs =
+      typeof args.since_ts === 'number' && Number.isFinite(args.since_ts) && args.since_ts > 0
+        ? Math.floor(args.since_ts)
+        : undefined;
     const lim = Math.max(1, Math.min(200, Number(args.limit) || 40));
-    const stub = env.LIVE_TRACE.getByName(room);
-    const [status, page, builds] = await Promise.all([
-      withTimeout(stub.getStatus(), 400, null),
-      withTimeout(
-        stub.getEventsPage({
-          limit: lim,
-          after_seq: typeof args.after_seq === 'number' ? args.after_seq : undefined,
-          before_seq: typeof args.before_seq === 'number' ? args.before_seq : undefined,
-        }),
-        600,
-        null
-      ),
-      args.include_builds !== false ? withTimeout(stub.getAllBuildRuns(), 400, []) : Promise.resolve([]),
-    ]);
+
+    if (roomArg === 'all') {
+      const perRoomLim = Math.min(lim, 60);
+      const roomSnaps = await Promise.all(
+        LIVE_ROOM_REGISTRY.map(async (meta) => {
+          const snap = await fetchRoomFeedSnapshot(env, meta.id, {
+            limit: perRoomLim,
+            kind: kindArg,
+            module_prefix: modPrefix,
+            query: queryStr,
+            since_ts: sinceTs,
+            include_builds: false,
+            include_active_modules: false,
+          });
+          return { meta, snap };
+        })
+      );
+      const merged: Array<Record<string, unknown>> = [];
+      let totalEventsAcrossRooms = 0;
+      const activeRooms: string[] = [];
+      const roomSummaries = roomSnaps.map(({ meta, snap }) => {
+        const st = snap.status as { active?: boolean; total_events?: number } | null;
+        if (st?.active) activeRooms.push(meta.id);
+        if (typeof st?.total_events === 'number' && Number.isFinite(st.total_events)) {
+          totalEventsAcrossRooms += st.total_events;
+        }
+        for (const ev of snap.events_page?.events || []) {
+          merged.push({ room: meta.id, room_label: meta.label, ...ev });
+        }
+        return {
+          ...meta,
+          view_url: `${origin}${meta.hash_route}`,
+          status: snap.status,
+        };
+      });
+      merged.sort((a, b) => {
+        const dt = (Number(a.ts) || 0) - (Number(b.ts) || 0);
+        if (dt !== 0) return dt;
+        return (Number(a.seq) || 0) - (Number(b.seq) || 0);
+      });
+      return {
+        room: 'all',
+        rooms: roomSummaries,
+        active_rooms: activeRooms,
+        total_events_across_rooms: totalEventsAcrossRooms,
+        events: merged.slice(-lim),
+        filters: {
+          kind: kindArg ?? null,
+          module: modPrefix ?? null,
+          query: queryStr ?? null,
+          since_ts: sinceTs ?? null,
+        },
+        sse_stream_url: `${origin}/?log=live&room=main&format=sse`,
+        ndjson_export_url: `${origin}/?log=live&room=main&format=ndjson`,
+      };
+    }
+
+    const room = roomArg;
+    const meta = LIVE_ROOM_MAP[room];
+    const snap = await fetchRoomFeedSnapshot(env, room, {
+      limit: lim,
+      after_seq: typeof args.after_seq === 'number' ? args.after_seq : undefined,
+      before_seq: typeof args.before_seq === 'number' ? args.before_seq : undefined,
+      kind: kindArg,
+      module_prefix: modPrefix,
+      query: queryStr,
+      since_ts: sinceTs,
+      include_builds: args.include_builds !== false,
+      include_active_modules: room === 'main' || room === 'lab',
+    });
     return {
       room,
-      status,
-      events_page: page,
-      recent_builds: Array.isArray(builds) ? builds.slice(0, 15) : [],
+      room_meta: { ...meta, view_url: `${origin}${meta.hash_route}` },
+      status: snap.status,
+      events_page: snap.events_page,
+      recent_builds: snap.recent_builds,
+      ...(room === 'main' || room === 'lab' ? { active_modules: snap.active_modules } : {}),
+      sse_stream_url: `${origin}/?log=live&room=${room}&format=sse`,
       ndjson_export_url: `${origin}/?log=live&room=${room}&format=ndjson`,
+      ndjson_sample_url: `${origin}/?log=live&room=${room}&format=ndjson&limit=50`,
     };
   }
 
@@ -1175,67 +2207,303 @@ async function executeMcpTool(
   }
 
   if (name === 'physproof_read_source') {
-    const rawPath = (typeof args.path === 'string' ? args.path : '').trim().replace(/^\/+/, '');
-    const repoArg = (typeof args.repo === 'string' ? args.repo : 'physproof').trim().toLowerCase();
-    const refArg = (typeof args.ref === 'string' ? args.ref : 'main').trim();
-    const safePathRe = /^[A-Za-z0-9_./-]{1,220}\.(?:lean|v|rs|md|yaml|bib|cff|txt)$/;
-    const safeRefRe = /^(?:main|[0-9a-f]{7,40})$/i;
-    if (!safePathRe.test(rawPath) || rawPath.includes('..') || rawPath.includes('//')) {
-      throw new Error('invalid_source_path');
+    return readSourceFromRepo(
+      {
+        path: typeof args.path === 'string' ? args.path : '',
+        repo: typeof args.repo === 'string' ? args.repo : 'physproof',
+        ref: typeof args.ref === 'string' ? args.ref : 'main',
+        start_line: typeof args.start_line === 'number' ? args.start_line : undefined,
+        end_line: typeof args.end_line === 'number' ? args.end_line : undefined,
+      },
+      origin
+    );
+  }
+
+  if (name === 'physproof_lab_query') {
+    const suiteRaw = typeof args.suite === 'string' ? args.suite.trim().toLowerCase() : 'summary';
+    const qRaw = typeof args.query === 'string' ? args.query.trim().toLowerCase() : '';
+    const domRaw = typeof args.domain === 'string' ? args.domain.trim().toLowerCase() : '';
+    const sectionRaw = typeof args.section === 'string' ? args.section.trim().toLowerCase() : '';
+    const lim = Math.max(1, Math.min(100, Number(args.limit) || 25));
+
+    if (suiteRaw === 'summary') {
+      const suiteKeys = Object.keys(LAB_SUITE_CONFIG) as LabSuiteKey[];
+      const loaded = await Promise.all(
+        suiteKeys.map(async (k) => {
+          const cfg = LAB_SUITE_CONFIG[k];
+          const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, cfg.r2Key, cfg.assetPath);
+          return [k, cfg, res] as const;
+        })
+      );
+      const suites: Record<string, unknown> = {};
+      for (const [k, cfg, res] of loaded) {
+        const d = res.data || {};
+        suites[k] = {
+          source: res.source,
+          title: d.title || cfg.title,
+          version: d.version ?? null,
+          wave: d.wave ?? null,
+          updated_at_utc: d.updated_at_utc || d.generated_at_utc || d.generated_utc || null,
+          counts: d.counts ?? undefined,
+          url: `${origin}${cfg.publicPath}`,
+          view_url: `${origin}${cfg.hashRoute}`,
+          ...(Array.isArray(d.predictions) ? { predictions_count: d.predictions.length } : {}),
+          ...(Array.isArray(d.refutations) ? { refutations_count: d.refutations.length } : {}),
+          ...(Array.isArray(d.bands) ? { bands_count: d.bands.length } : {}),
+          ...(Array.isArray(d.rungs) ? { rungs_count: d.rungs.length } : {}),
+          ...(Array.isArray(d.stages) ? { stages_count: d.stages.length } : {}),
+          ...(Array.isArray(d.mutants) ? { mutants_count: d.mutants.length } : {}),
+          ...(Array.isArray(d.dispatches) ? { dispatches_count: d.dispatches.length } : {}),
+          ...(Array.isArray(d.waves) ? { waves_count: d.waves.length } : {}),
+          ...(Array.isArray(d.solved) ? { solved_count: d.solved.length } : {}),
+          ...(Array.isArray(d.campaigns) ? { campaigns_count: d.campaigns.length } : {}),
+          ...(Array.isArray(d.bridges) ? { bridges_count: d.bridges.length } : {}),
+        };
+      }
+      return { suite: 'summary', suites };
     }
-    const repoSlug =
-      repoArg === 'system' || repoArg === 'physproof-system'
-        ? 'physproof-system'
-        : repoArg === 'live' || repoArg === 'physproof-live'
-          ? 'physproof-live'
-          : repoArg === 'forge' || repoArg === 'physproof-forge'
-            ? 'physproof-forge'
-            : repoArg === 'physproof'
-              ? 'PhysProof'
-              : '';
-    if (!repoSlug) throw new Error('invalid_repo');
-    const ref = safeRefRe.test(refArg) ? refArg : 'main';
-    const fetchRaw = (r: string) =>
-      fetch(`https://raw.githubusercontent.com/mischa-thisness/${repoSlug}/${r}/${rawPath}`, {
-        headers: { 'User-Agent': 'physproof-live/0.18.28 (+https://physproof.thisness.us)' },
-        signal: AbortSignal.timeout(8000),
+
+    if (!Object.prototype.hasOwnProperty.call(LAB_SUITE_CONFIG, suiteRaw)) {
+      throw new Error(`invalid_lab_suite:${suiteRaw}; valid suites: summary, ${Object.keys(LAB_SUITE_CONFIG).join(', ')}`);
+    }
+    const suiteKey = suiteRaw as LabSuiteKey;
+    const cfg = LAB_SUITE_CONFIG[suiteKey];
+    const res = await readJsonR2OrAsset<Record<string, unknown>>(env, request, cfg.r2Key, cfg.assetPath);
+    const doc = res.data || {};
+    const filterList = (arr: unknown): { total: number; matched: number; items: unknown[] } => {
+      const list = Array.isArray(arr) ? arr : [];
+      const filtered = list.filter((item) => {
+        const obj = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>;
+        if (domRaw) {
+          const dVal = String(obj.dom || obj.domain || '').toLowerCase();
+          if (!dVal.includes(domRaw)) return false;
+        }
+        if (qRaw && !JSON.stringify(item).toLowerCase().includes(qRaw)) return false;
+        return true;
       });
-    let usedRef = ref;
-    let res = await fetchRaw(ref);
-    if (res.status === 404 && ref !== 'main') {
-      usedRef = 'main';
-      res = await fetchRaw('main');
+      return { total: list.length, matched: filtered.length, items: filtered.slice(0, lim) };
+    };
+
+    const out: Record<string, unknown> = {
+      suite: suiteKey,
+      source: res.source,
+      title: doc.title || cfg.title,
+      version: doc.version ?? null,
+      wave: doc.wave ?? null,
+      updated_at_utc: doc.updated_at_utc || doc.generated_at_utc || doc.generated_utc || null,
+      full_url: `${origin}${cfg.publicPath}`,
+      view_url: `${origin}${cfg.hashRoute}`,
+    };
+
+    const arrayFieldsBySuite: Record<LabSuiteKey, readonly string[]> = {
+      omnibus: ['predictions', 'refutations', 'bands', 'raw_discharges'],
+      pi: ['rungs', 'dispatches', 'bbp_checkpoints'],
+      zeta: ['stages', 'dispatches', 'rh_gates', 'strogatz_atlas'],
+      silicon: ['mutants', 'energy_ladder', 'dispatches'],
+      quest: ['waves', 'solved', 'blockers', 'discoveries', 'entries'],
+      campaigns: ['campaigns', 'bridges', 'raw_e4_discharges'],
+      v2: ['lenses', 'campaign_cards', 'bridge_cards'],
+      bell: ['pp_tags', 'negative_controls'],
+    };
+
+    if (suiteKey === 'bell') {
+      out.experiment_id = doc.experiment_id ?? null;
+      out.causal_status = doc.causal_status ?? null;
+      out.provenance = doc.provenance ?? null;
+      out.published_fig4a = doc.published_fig4a ?? null;
+      out.inference = doc.inference ?? null;
+      out.physical_assumptions = doc.physical_assumptions ?? null;
+      out.proof = doc.proof ?? null;
+    } else if (suiteKey === 'silicon') {
+      if (doc.kpis) out.kpis = doc.kpis;
+      if (doc.archaeology) out.archaeology = doc.archaeology;
+    } else if (doc.counts) {
+      out.counts = doc.counts;
     }
-    if (!res.ok) throw new Error(`source_upstream_${res.status}`);
-    const contentLen = Number(res.headers.get('Content-Length') || '0');
-    if (Number.isFinite(contentLen) && contentLen > 600_000) throw new Error('source_too_large');
-    const fullText = await res.text();
-    if (fullText.length > 600_000) throw new Error('source_too_large');
-    const allLines = fullText ? fullText.split('\n') : [];
-    const totalLines = allLines.length;
-    const startLine = typeof args.start_line === 'number' && Number.isFinite(args.start_line)
-      ? Math.max(1, Math.min(totalLines || 1, Math.floor(args.start_line)))
-      : 1;
-    const endLine = typeof args.end_line === 'number' && Number.isFinite(args.end_line)
-      ? Math.max(startLine, Math.min(totalLines || 1, Math.floor(args.end_line)))
-      : totalLines;
-    const sliced =
-      args.start_line !== undefined || args.end_line !== undefined
-        ? allLines.slice(startLine - 1, endLine).join('\n')
-        : fullText;
+    if (doc.epistemic_notice) out.epistemic_notice = doc.epistemic_notice;
+    if (doc.omnibus_summary) out.omnibus_summary = doc.omnibus_summary;
+
+    const candidateFields = arrayFieldsBySuite[suiteKey];
+    const targetFields =
+      sectionRaw && sectionRaw !== 'all' && candidateFields.includes(sectionRaw)
+        ? [sectionRaw]
+        : candidateFields;
+    for (const f of targetFields) {
+      if (Array.isArray(doc[f])) {
+        out[f] = filterList(doc[f]);
+      }
+    }
+    return out;
+  }
+
+  if (name === 'physproof_control_status') {
+    const includeLive = args.include_live_room !== false;
+    const includeCells = Boolean(args.include_cells);
+    const cellLim = Math.max(1, Math.min(100, Number(args.cell_limit) || 25));
+    const [certRes, liveSnap] = await Promise.all([
+      readControlCertJson(request, env),
+      includeLive ? readRoomStatusAtomic(env, 'control', false) : Promise.resolve(null),
+    ]);
+    const cert = certRes.data || {};
+    const cells = Array.isArray(cert.cells) ? cert.cells : [];
     return {
-      repo: repoSlug === 'physproof-system' ? 'system' : repoSlug === 'physproof-live' ? 'live' : repoSlug === 'physproof-forge' ? 'forge' : 'physproof',
-      repo_slug: repoSlug,
-      license: repoSlug === 'PhysProof' ? 'CC0-1.0' : 'MIT',
-      ref: usedRef,
-      path: rawPath,
-      total_lines: totalLines,
-      start_line: startLine,
-      end_line: endLine,
-      bytes: sliced.length,
-      github_url: `https://github.com/mischa-thisness/${repoSlug}/blob/${usedRef}/${rawPath}`,
-      proxy_url: `${origin}/?src=${encodeURIComponent(rawPath)}&repo=${encodeURIComponent(repoArg)}`,
-      content: sliced,
+      source: certRes.source,
+      version: cert.version ?? null,
+      sha256: cert.sha256 ?? null,
+      leaves_count: cert.leaves_count ?? cells.length,
+      depth: cert.depth ?? null,
+      counts: cert.counts ?? null,
+      params: cert.params ?? null,
+      quad_lyap: cert.quad_lyap ?? null,
+      controller: cert.controller ?? null,
+      domain: cert.domain ?? null,
+      ball: cert.ball ?? null,
+      sublevel_c: cert.sublevel_c ?? null,
+      eta: cert.eta ?? null,
+      relu_activity: cert.relu_activity ?? null,
+      passive_baseline: cert.passive_baseline ?? null,
+      ...(includeCells ? { cells_total: cells.length, cells: cells.slice(0, cellLim) } : {}),
+      ...(includeLive ? { live_room: { ...LIVE_ROOM_MAP.control, status: liveSnap?.status ?? null, build: liveSnap?.build ?? null } } : {}),
+      full_url: `${origin}/control-cert.json`,
+      view_url: `${origin}/#control`,
+    };
+  }
+
+  if (name === 'physproof_build_profile') {
+    const roomArg = args.room === undefined ? 'main' : args.room;
+    if (!isLiveRoomId(roomArg)) {
+      throw new Error(`invalid_room:${String(roomArg)}; valid rooms: ${LIVE_ROOM_IDS.join(', ')}`);
+    }
+    return readBuildProfileData(env, origin, roomArg, {
+      run_id: typeof args.run_id === 'string' ? args.run_id : undefined,
+      sort_modules: typeof args.sort_modules === 'string' ? args.sort_modules : 'elapsed_ms',
+      module_limit: typeof args.module_limit === 'number' ? args.module_limit : 50,
+      include_samples: Boolean(args.include_samples),
+      sample_limit: typeof args.sample_limit === 'number' ? args.sample_limit : 60,
+    });
+  }
+
+  if (name === 'physproof_graph_query') {
+    const envRes = await readJsonR2OrAsset<Record<string, unknown>>(
+      env,
+      request,
+      'head/env-manifest.json',
+      '/data/env-manifest.json'
+    );
+    const doc = envRes.data || {};
+    const moduleMetrics = (doc.moduleMetrics || {}) as Record<string, Record<string, unknown>>;
+    const permSorrys = new Set<string>(
+      Array.isArray(doc.permanentSorryModules) ? (doc.permanentSorryModules as string[]) : []
+    );
+    const modFilter = typeof args.module === 'string' ? args.module.trim() : '';
+    const modFilterLow = modFilter.toLowerCase();
+    const areaFilter = typeof args.area === 'string' ? args.area.trim().toLowerCase() : '';
+    const axiomFilter = typeof args.axiom === 'string' ? args.axiom.trim().toLowerCase() : '';
+    const onlyArtic = Boolean(args.only_articulation_points);
+    const onlyPerm = Boolean(args.only_permanent_sorrys);
+    const sortBy = typeof args.sort_by === 'string' ? args.sort_by : 'type_pagerank';
+    const lim = Math.max(1, Math.min(100, Number(args.limit) || 20));
+
+    const toRow = (modName: string, m: Record<string, unknown>) => {
+      const topo = (m.topology || {}) as Record<string, unknown>;
+      const cons = (m.constructivity || {}) as Record<string, unknown>;
+      const mass = (m.proofMass || {}) as Record<string, unknown>;
+      const ep = (m.epistemicAudit || {}) as Record<string, unknown>;
+      const relPath = `${modName.replace(/\./g, '/')}.lean`;
+      return {
+        module: modName,
+        decl_count: m.declCount ?? null,
+        bridge_tier: m.bridgeTier ?? null,
+        empirical_tier: m.empiricalTier ?? null,
+        scope_grade: m.scopeGrade ?? null,
+        is_permanent_sorry: permSorrys.has(modName),
+        axioms: Array.isArray(m.axioms) ? m.axioms : [],
+        constructivity: cons,
+        topology: {
+          blast_size: topo.blast_size ?? 0,
+          reverse_blast_size: topo.reverse_blast_size ?? 0,
+          articulation_point: Boolean(topo.articulation_point),
+          pagerank: topo.pagerank ?? 0,
+          type_pagerank: topo.type_pagerank ?? 0,
+          betweenness_q16: topo.betweenness_q16 ?? 0,
+          bridge_funnel_score: topo.bridge_funnel_score ?? 0,
+          candidate_redundant_imports: Array.isArray(topo.candidate_redundant_imports)
+            ? topo.candidate_redundant_imports
+            : [],
+        },
+        proof_mass: mass,
+        epistemic_audit: ep,
+        source_url: `${origin}/?src=${encodeURIComponent(relPath)}&repo=physproof`,
+      };
+    };
+
+    const allKeys = Object.keys(moduleMetrics);
+    if (modFilter && Object.prototype.hasOwnProperty.call(moduleMetrics, modFilter)) {
+      return {
+        source: envRes.source,
+        head_sha: doc.head_sha ?? null,
+        total_modules_indexed: allKeys.length,
+        matched_count: 1,
+        exact_match: toRow(modFilter, moduleMetrics[modFilter]),
+        modules: [toRow(modFilter, moduleMetrics[modFilter])],
+      };
+    }
+
+    const matched: Array<ReturnType<typeof toRow>> = [];
+    for (const modName of allKeys) {
+      const m = moduleMetrics[modName];
+      if (!m || typeof m !== 'object') continue;
+      if (modFilterLow && !modName.toLowerCase().includes(modFilterLow)) continue;
+      if (areaFilter) {
+        const segs = modName.toLowerCase().split('.');
+        const areaMatch = segs[1] === areaFilter || modName.toLowerCase().includes(`.${areaFilter}.`) || modName.toLowerCase().startsWith(`${areaFilter}.`);
+        if (!areaMatch) continue;
+      }
+      const topo = (m.topology || {}) as Record<string, unknown>;
+      if (onlyArtic && !topo.articulation_point) continue;
+      if (onlyPerm && !permSorrys.has(modName)) continue;
+      if (axiomFilter) {
+        const axs = Array.isArray(m.axioms) ? (m.axioms as string[]) : [];
+        if (!axs.some((a) => String(a).toLowerCase().includes(axiomFilter))) continue;
+      }
+      matched.push(toRow(modName, m));
+    }
+
+    const metricVal = (row: ReturnType<typeof toRow>): number => {
+      if (sortBy === 'pagerank') return Number(row.topology.pagerank) || 0;
+      if (sortBy === 'blast_size') return Number(row.topology.blast_size) || 0;
+      if (sortBy === 'reverse_blast_size') return Number(row.topology.reverse_blast_size) || 0;
+      if (sortBy === 'expr_dag_nodes') return Number((row.proof_mass as Record<string, unknown>).expr_dag_nodes) || 0;
+      if (sortBy === 'constructive_pct') return Number((row.constructivity as Record<string, unknown>).constructive_pct) || 0;
+      return Number(row.topology.type_pagerank) || 0;
+    };
+    matched.sort((a, b) => metricVal(b) - metricVal(a));
+
+    const netAudit = doc.networkAudit as Record<string, unknown> | undefined;
+    return {
+      source: envRes.source,
+      head_sha: doc.head_sha ?? null,
+      toolchain: doc.toolchain ?? null,
+      total_modules_indexed: allKeys.length,
+      permanent_sorry_count: permSorrys.size,
+      matched_count: matched.length,
+      sort_by: sortBy,
+      modules: matched.slice(0, lim),
+      ...(args.include_network_audit !== false && netAudit
+        ? {
+            network_audit: {
+              schema: netAudit.schema,
+              reference: netAudit.reference,
+              non_plumbing_modules: netAudit.non_plumbing_modules,
+              total_direct_import_edges: netAudit.total_direct_import_edges,
+              transitive_redundancy_pct: netAudit.transitive_redundancy_pct,
+              folder_area_nmi_mean: netAudit.folder_area_nmi_mean,
+              louvain_modularity_mean: netAudit.louvain_modularity_mean,
+              top_type_hubs: Array.isArray(netAudit.top_type_hubs) ? netAudit.top_type_hubs.slice(0, 10) : [],
+            },
+          }
+        : {}),
+      full_url: `${origin}/env-manifest.json`,
     };
   }
 
@@ -1243,6 +2511,7 @@ async function executeMcpTool(
 }
 
 async function readMcpResource(uri: string, request: Request, env: Env): Promise<{ mimeType: string; text: string }> {
+  const origin = new URL(request.url).origin;
   if (uri === 'physproof://overview') {
     return { mimeType: 'application/json', text: JSON.stringify(await buildLiveOverviewData(request, env)) };
   }
@@ -1269,7 +2538,163 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
   if (uri === 'physproof://telemetry/summary') {
     return { mimeType: 'application/json', text: JSON.stringify(await buildTelemetrySummarySnapshot(env)) };
   }
+  if (uri === 'physproof://rooms') {
+    return { mimeType: 'application/json', text: JSON.stringify(await buildLiveStatusSnapshot(env, origin)) };
+  }
+  if (uri === 'physproof://control') {
+    const r = await readControlCertJson(request, env);
+    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+  }
+
+  // Dynamic URI Templates
+  if (uri.startsWith('physproof://live/')) {
+    const room = uri.slice('physproof://live/'.length).trim();
+    if (!isLiveRoomId(room)) throw new Error(`invalid_room:${room}`);
+    const payload = await executeMcpTool('physproof_live_feed', { room, limit: 40, include_builds: true }, request, env);
+    return { mimeType: 'application/json', text: JSON.stringify(payload) };
+  }
+  if (uri.startsWith('physproof://dossier/')) {
+    const area = uri.slice('physproof://dossier/'.length).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (!(DOSSIER_AREAS as readonly string[]).includes(area)) throw new Error(`unknown_dossier_area:${area}`);
+    const r = await readJsonR2OrAsset(env, request, `head/dossiers/${area}.json`, `/data/dossier-${area}.json`);
+    if (!r.data) throw new Error(`dossier_not_found:${area}`);
+    return { mimeType: 'application/json', text: JSON.stringify(r.data) };
+  }
+  if (uri.startsWith('physproof://lab/')) {
+    const suite = uri.slice('physproof://lab/'.length).trim().toLowerCase();
+    if (!Object.prototype.hasOwnProperty.call(LAB_SUITE_CONFIG, suite)) throw new Error(`unknown_lab_suite:${suite}`);
+    const cfg = LAB_SUITE_CONFIG[suite as LabSuiteKey];
+    const r = await readJsonR2OrAsset(env, request, cfg.r2Key, cfg.assetPath);
+    return { mimeType: 'application/json', text: JSON.stringify(r.data || {}) };
+  }
+  if (uri.startsWith('physproof://builds/')) {
+    const rest = uri.slice('physproof://builds/'.length);
+    const slash = rest.indexOf('/');
+    const room = (slash === -1 ? rest : rest.slice(0, slash)).trim();
+    const runId = slash === -1 ? 'latest' : rest.slice(slash + 1).trim();
+    if (!isLiveRoomId(room)) throw new Error(`invalid_room:${room}`);
+    const payload = await readBuildProfileData(env, origin, room, {
+      run_id: runId || 'latest',
+      include_samples: false,
+    });
+    return { mimeType: 'application/json', text: JSON.stringify(payload) };
+  }
+  if (uri.startsWith('physproof://source/')) {
+    const rest = uri.slice('physproof://source/'.length);
+    const slash = rest.indexOf('/');
+    if (slash <= 0 || slash === rest.length - 1) throw new Error('invalid_source_uri');
+    const repo = rest.slice(0, slash).trim();
+    const srcPath = decodeURIComponent(rest.slice(slash + 1));
+    const res = await readSourceFromRepo({ repo, path: srcPath }, origin);
+    return { mimeType: 'text/plain', text: String(res.content || '') };
+  }
+
   throw new Error(`unknown_resource:${uri}`);
+}
+
+function getMcpPrompt(
+  name: string,
+  args: Record<string, unknown>
+): { description: string; messages: Array<{ role: 'user'; content: { type: 'text'; text: string } }> } {
+  const strArg = (k: string, fallback = '') =>
+    typeof args[k] === 'string' && args[k].trim() ? args[k].trim().slice(0, 180) : fallback;
+
+  if (name === 'audit_theorem_trust') {
+    const target = strArg('target');
+    if (!target) throw new Error('missing_argument:target');
+    return {
+      description: `Epistemic trust audit workflow for ${target}`,
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text: [
+              `Perform a rigorous epistemic trust audit of "${target}" on PhysProof Live using the read-only MCP tools:`,
+              `1. Call \`physproof_lean_query\` (with \`tag\` if PP-XXXX, or \`query\`) and \`physproof_graph_query\` (with \`module\`) to inspect HeadlineScopeLedger grade, axioms, constructivity, blast radius, and whether it touches any permanent sorry.`,
+              `2. Call \`physproof_read_source\` on the backing \`.lean\` file to read the exact theorem statement and proof body (verify zero vacuous hypotheses or weakened conclusions).`,
+              `3. Call \`physproof_proofs_list\` to check whether an independent Rust \`nanoda_lib\` \`lean4export v3.1.0\` proof closure exists.`,
+              `4. Call \`physproof_overview\` to verify the live lexer-verified \`trust_surface\` (0 forbidden escape hatches).`,
+              `Summarize: exact theorem signature, scope grade, axioms used, independent kernel verification status, and any honest caveats.`,
+            ].join('\n'),
+          },
+        },
+      ],
+    };
+  }
+
+  if (name === 'watch_live_campaign') {
+    const room = strArg('room', 'main');
+    if (room !== 'all' && !isLiveRoomId(room)) {
+      throw new Error(`invalid_room:${room}; valid rooms: ${LIVE_ROOM_IDS.join(', ')}, all`);
+    }
+    return {
+      description: `Inspect active live verification campaign in room=${room}`,
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text: [
+              `Inspect the current live PhysProof verification campaign for \`room="${room}"\`:`,
+              `1. Read \`physproof://rooms\` (or call \`physproof_overview\`) to see live status, viewer counts, and event totals across all 6 canonical rooms.`,
+              `2. Call \`physproof_live_feed\` with \`room: "${room}"\`, \`limit: 40\` (optionally filter \`kind: "status"\` or \`kind: "lean"\` to separate milestones/dispatches from tool noise).`,
+              `3. If a Colab build is active or recently completed, call \`physproof_build_profile\` for \`room: "${room === 'all' ? 'main' : room}"\` to inspect host specs, CU/USD burn, and slowest Lean modules.`,
+              `Report what campaign is active, the latest dispatches/milestones, active Lean modules, and build health.`,
+            ].join('\n'),
+          },
+        },
+      ],
+    };
+  }
+
+  if (name === 'trace_vertical_stack') {
+    const topic = strArg('topic', 'Landauer');
+    return {
+      description: `Trace vertical L6->L1 proof-to-silicon chain for ${topic}`,
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text: [
+              `Trace "${topic}" vertically across the PhysProof L6 → L1 stack:`,
+              `1. Call \`physproof_search\` with \`query: "${topic}"\` and \`physproof_chronicle\` to find matching vertical proof threads.`,
+              `2. Call \`physproof_lean_query\` & \`physproof_read_source\` for the L6 Lean 4 theorem.`,
+              `3. Call \`physproof_os_status\` (\`section: "theorems"\`) for any L2–L4 RISC-V OS security/firmware link.`,
+              `4. Call \`physproof_silicon_status\` (\`section: "ledger"\` and \`section: "mutants"\`) for L1 RTL theorems, Yosys equivalence, and killed hardware mutants.`,
+              `Present the verified chain end-to-end and explicitly note every remaining TCB boundary from the scope ledgers.`,
+            ].join('\n'),
+          },
+        },
+      ],
+    };
+  }
+
+  if (name === 'check_empirical_claim') {
+    const query = strArg('query');
+    if (!query) throw new Error('missing_argument:query');
+    return {
+      description: `Cross-check empirical claim "${query}" across Labs and Lean`,
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            text: [
+              `Cross-check the empirical claim "${query}" across PhysProof's Labs and Lean 4 derivations:`,
+              `1. Call \`physproof_lab_query\` with \`suite: "omnibus"\` and \`query: "${query}"\` (plus \`suite: "bell"\`, \`"pi"\`, \`"zeta"\`, \`"silicon"\`, or \`"quest"\` as relevant).`,
+              `2. Call \`physproof_search\` with \`query: "${query}"\` to locate the backing Lean theorem, PP-XXXX tag, and \`nanoda_lib\` closure.`,
+              `3. Call \`physproof_read_source\` on the backing \`.lean\` module to verify how experimental bounds, priors, and uncertainties are formalized.`,
+              `Report the certified prediction/refutation values, prior regime, causal status, and Lean verification evidence.`,
+            ].join('\n'),
+          },
+        },
+      ],
+    };
+  }
+
+  throw new Error(`unknown_prompt:${name}`);
 }
 
 export async function handleMcpRequest(request: Request, env: Env): Promise<Response> {
@@ -1278,11 +2703,30 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
   }
 
   const origin = new URL(request.url).origin;
+  const reqProto = (request.headers.get('MCP-Protocol-Version') || '').trim();
+  const activeProto = MCP_PROTOCOL_VERSIONS.includes(reqProto) ? reqProto : MCP_PROTOCOL_VERSIONS[0];
+
   if (request.method === 'GET' || request.method === 'HEAD') {
+    const accept = request.headers.get('Accept') || '';
+    const qSse = parseAcceptQuality(accept, 'text/event-stream');
+    const qJson = parseAcceptQuality(accept, 'application/json');
+    if (qSse > 0 && qSse > qJson) {
+      return agentJsonResponse(
+        {
+          error: 'sse_not_supported_on_stateless_mcp',
+          message:
+            'This MCP endpoint runs in stateless Streamable HTTP mode. Send JSON-RPC 2.0 via POST /mcp, or tail live trace SSE at /?log=live&room=main&format=sse.',
+          live_sse_url: `${origin}/?log=live&room=main&format=sse`,
+        },
+        405,
+        { Allow: 'POST, OPTIONS', 'MCP-Protocol-Version': activeProto },
+        MCP_CORS_HEADERS
+      );
+    }
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.18.28',
+        version: '0.18.29',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -1293,18 +2737,26 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
         protocol_versions: MCP_PROTOCOL_VERSIONS,
         tools_count: MCP_TOOLS.length,
         resources_count: MCP_RESOURCES.length,
+        resource_templates_count: MCP_RESOURCE_TEMPLATES.length,
+        prompts_count: MCP_PROMPTS.length,
+        rooms: LIVE_ROOM_REGISTRY.map((r) => ({ id: r.id, label: r.label, mode: r.mode, layer: r.layer })),
         server_card: `${origin}/.well-known/mcp/server-card.json`,
         registry_manifest: `${origin}/.well-known/mcp/server.json`,
         ai_policy: `${origin}/ai.txt`,
       },
       200,
-      { 'Cache-Control': 'public, max-age=60' },
+      { 'Cache-Control': 'public, max-age=60', 'MCP-Protocol-Version': activeProto },
       MCP_CORS_HEADERS
     );
   }
 
   if (request.method !== 'POST') {
-    return agentJsonResponse({ error: 'method_not_allowed' }, 405, { Allow: 'GET, HEAD, POST, OPTIONS' }, MCP_CORS_HEADERS);
+    return agentJsonResponse(
+      { error: 'method_not_allowed' },
+      405,
+      { Allow: 'GET, HEAD, POST, OPTIONS', 'MCP-Protocol-Version': activeProto },
+      MCP_CORS_HEADERS
+    );
   }
 
   const MCP_MAX_BODY_BYTES = 32 * 1024;
@@ -1314,7 +2766,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request: payload exceeds 32 KiB limit' } },
       413,
-      { 'Cache-Control': 'no-store' },
+      { 'Cache-Control': 'no-store', 'MCP-Protocol-Version': activeProto },
       MCP_CORS_HEADERS
     );
   }
@@ -1325,7 +2777,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error: unreadable body' } },
       400,
-      { 'Cache-Control': 'no-store' },
+      { 'Cache-Control': 'no-store', 'MCP-Protocol-Version': activeProto },
       MCP_CORS_HEADERS
     );
   }
@@ -1333,7 +2785,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Invalid Request: payload exceeds 32 KiB limit' } },
       413,
-      { 'Cache-Control': 'no-store' },
+      { 'Cache-Control': 'no-store', 'MCP-Protocol-Version': activeProto },
       MCP_CORS_HEADERS
     );
   }
@@ -1344,13 +2796,15 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error: invalid JSON' } },
       400,
-      { 'Cache-Control': 'no-store' },
+      { 'Cache-Control': 'no-store', 'MCP-Protocol-Version': activeProto },
       MCP_CORS_HEADERS
     );
   }
 
   const knownToolSet = new Set<string>(MCP_TOOLS.map((t) => t.name));
+  const knownPromptSet = new Set<string>(MCP_PROMPTS.map((p) => p.name));
   const actionLabels: string[] = [];
+  let negotiatedHeaderProto = activeProto;
   const recordAction = (lbl: string) => {
     if (lbl && !actionLabels.includes(lbl) && actionLabels.length < 4) actionLabels.push(lbl);
   };
@@ -1371,6 +2825,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
       recordAction('method:initialize');
       const requested = typeof params.protocolVersion === 'string' ? params.protocolVersion : '';
       const negotiated = MCP_PROTOCOL_VERSIONS.includes(requested) ? requested : MCP_PROTOCOL_VERSIONS[0];
+      negotiatedHeaderProto = negotiated;
       return {
         jsonrpc: '2.0',
         id,
@@ -1379,15 +2834,16 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           capabilities: {
             tools: { listChanged: false },
             resources: { subscribe: false, listChanged: false },
+            prompts: { listChanged: false },
           },
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.18.28',
+            version: '0.18.29',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
-            'Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Inspect the Lean 4 mathematical physics corpus & live Trust Surface, read raw .lean proofs & research monographs via physproof_read_source, explore verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib kernel proofs, Track 5A/5B Symplectic & Neural Control certificates, Empirical/Pi/Zeta Labs, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
+            'Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Inspect the Lean 4 corpus & dependency graph (physproof_lean_query, physproof_graph_query), read raw .lean/.v/.rs/.md sources (physproof_read_source), query all 8 Experimental/Pi/Zeta/Silicon/Quest/Omnibus Labs (physproof_lab_query) and Track 5B Control certificates (physproof_control_status), explore verified Silicon RTL (PhysProofSoC), RISC-V OS (PhysProofOS), 79 nanoda_lib proofs, Epistemic Chronicle, all 6 canonical Live Feed rooms with server-side filters (physproof_live_feed), Colab build profiles (physproof_build_profile), dynamic URI resource templates, guided audit prompts, and Cloudflare edge/agent telemetry.',
         },
       };
     }
@@ -1428,6 +2884,10 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
       recordAction('method:resources_list');
       return { jsonrpc: '2.0', id, result: { resources: MCP_RESOURCES } };
     }
+    if (method === 'resources/templates/list') {
+      recordAction('method:resource_templates_list');
+      return { jsonrpc: '2.0', id, result: { resourceTemplates: MCP_RESOURCE_TEMPLATES } };
+    }
     if (method === 'resources/read') {
       const uri = typeof params.uri === 'string' ? params.uri : '';
       const slug = uri.startsWith('physproof://')
@@ -1445,11 +2905,32 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
         return { jsonrpc: '2.0', id, error: { code: -32002, message: String(err) } };
       }
     }
+    if (method === 'prompts/list') {
+      recordAction('method:prompts_list');
+      return { jsonrpc: '2.0', id, result: { prompts: MCP_PROMPTS } };
+    }
+    if (method === 'prompts/get') {
+      const promptName = typeof params.name === 'string' ? params.name : '';
+      recordAction(knownPromptSet.has(promptName) ? `prompt:${promptName}` : 'prompt:unknown');
+      const promptArgs = (params.arguments && typeof params.arguments === 'object' ? params.arguments : {}) as Record<
+        string,
+        unknown
+      >;
+      try {
+        const res = getMcpPrompt(promptName, promptArgs);
+        return { jsonrpc: '2.0', id, result: res };
+      } catch (err) {
+        return { jsonrpc: '2.0', id, error: { code: -32602, message: String(err) } };
+      }
+    }
     return { jsonrpc: '2.0', id, error: { code: -32601, message: `Method not found: ${method}` } };
   };
 
   const extraMcpHdrs = (): Record<string, string> => {
-    const h: Record<string, string> = { 'Cache-Control': 'no-store' };
+    const h: Record<string, string> = {
+      'Cache-Control': 'no-store',
+      'MCP-Protocol-Version': negotiatedHeaderProto,
+    };
     if (actionLabels.length) h['X-MCP-Action'] = actionLabels.join(',');
     return h;
   };
@@ -1555,7 +3036,7 @@ export async function handleDiscoveryRoute(
       `#   Concise Index:               ${origin}/llms.txt`,
       `#   Live Markdown Briefing:      ${origin}/?format=md (or Accept: text/markdown)`,
       `#   Live JSON Overview:          ${origin}/?format=json (or Accept: application/json)`,
-      `#   Remote MCP (10 tools):       https://mcp.physproof.thisness.us/ (or ${origin}/mcp)`,
+      `#   Remote MCP (${MCP_TOOLS.length} tools):       https://mcp.physproof.thisness.us/ (or ${origin}/mcp)`,
       `#   Direct Lean 4 / Docs Proxy:  ${origin}/?src=<path>&repo=physproof|system|live|forge`,
       `#   Full Machine Sitemap:        ${origin}/sitemap.xml`,
       `#   W3C TDMRep Manifest:         ${origin}/.well-known/tdmrep.json`,
@@ -1608,7 +3089,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.18.28',
+        version: '0.18.29',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -1628,7 +3109,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.18.28',
+          version: '0.18.29',
           description:
             'Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib proofs, Track 3/5/Pi/Zeta labs, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
           websiteUrl: `${origin}/`,
@@ -1640,9 +3121,12 @@ export async function handleDiscoveryRoute(
           stateless: true,
         },
         authentication: { type: 'none', readOnly: true },
-        capabilities: { tools: true, resources: true, prompts: false },
+        capabilities: { tools: true, resources: true, resourceTemplates: true, prompts: true },
+        rooms: LIVE_ROOM_REGISTRY.map((r) => ({ ...r, view_url: `${origin}${r.hash_route}` })),
         tools: MCP_TOOLS.map((t) => ({ name: t.name, title: t.title, description: t.description, readOnly: true })),
         resources: MCP_RESOURCES,
+        resourceTemplates: MCP_RESOURCE_TEMPLATES,
+        prompts: MCP_PROMPTS,
       },
       200,
       { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600' }
@@ -1680,6 +3164,7 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/lab-pi.json`, type: 'application/json', title: 'The π Lab Manifest (μ(π)=2, Stoneham, BBP & Normality Barrier)' },
             { href: `${origin}/lab-omnibus.json`, type: 'application/json', title: 'Empirical Validation Omnibus (261 Predictions & 97 Formal Refutations)' },
             { href: `${origin}/lab-zeta.json`, type: 'application/json', title: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab Manifest' },
+            { href: `${origin}/lab-silicon.json`, type: 'application/json', title: 'Verified Silicon & Zero-Axiom Archaeology Lab Manifest' },
             { href: `${origin}/lab-quest.json`, type: 'application/json', title: 'Empirical Grounding Quest Split-Kernel Expedition Manifest' },
             { href: `${origin}/lab-campaigns.json`, type: 'application/json', title: 'Empirical Grounding Campaigns & Measure Bridges Manifest' },
             { href: `${origin}/lab-v2.json`, type: 'application/json', title: 'Experimental Verification Multi-Lab v2 Index' },
@@ -1693,7 +3178,7 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/?log=live&room=main&format=sse`, type: 'text/event-stream', title: 'Live Forever Thought-Trace SSE Stream' },
             { href: `${origin}/?log=archive`, type: 'application/json', title: 'Immutable R2 CRC32 Archive Manifests' },
             { href: `${origin}/.well-known/search`, type: 'text/markdown', title: 'Unified Live Search for Agents' },
-            { href: `${origin}/mcp`, type: 'application/json', title: 'Stateless Read-Only Remote MCP Server (10 tools)' },
+            { href: `${origin}/mcp`, type: 'application/json', title: `Stateless Read-Only Remote MCP Server (${MCP_TOOLS.length} tools, ${MCP_RESOURCES.length} resources, ${MCP_RESOURCE_TEMPLATES.length} URI templates, ${MCP_PROMPTS.length} prompts)` },
           ],
         },
       ],
@@ -1747,7 +3232,7 @@ export async function handleDiscoveryRoute(
         description:
           'Read-only live formal verification observatory exposing Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib proofs, Track 3 E4 raw-data Bell lab, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
         url: `${origin}/`,
-        version: '0.18.28',
+        version: '0.18.29',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -1783,7 +3268,7 @@ export async function handleDiscoveryRoute(
           {
             endpoint: `${origin}/.well-known/search`,
             usage: `${origin}/.well-known/search?q=<keywords>&limit=12`,
-            layers: ['lean-tag', 'lean-scope', 'kernel-proof', 'silicon-rtl', 'silicon-mutant', 'riscv-os', 'chronicle', 'live-feed'],
+            layers: ['lean-tag', 'lean-scope', 'kernel-proof', 'silicon-rtl', 'silicon-mutant', 'riscv-os', 'chronicle', 'lab-omnibus', 'lab-pi', 'lab-zeta', 'lab-silicon', 'lab-quest', 'lab-bell', 'live-feed'],
           },
           200,
           { 'Cache-Control': 'public, max-age=60', Vary: 'Accept' }
@@ -1821,7 +3306,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.18.28',
+          version: '0.18.29',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },
@@ -1836,11 +3321,15 @@ export async function handleDiscoveryRoute(
                 { name: 'repo', in: 'query', schema: { type: 'string', enum: ['physproof', 'system', 'live', 'forge'] } },
                 { name: 'sha', in: 'query', schema: { type: 'string' } },
                 { name: 'log', in: 'query', schema: { type: 'string', enum: ['status', 'telemetry-summary', 'live', 'telemetry', 'sessions', 'builds', 'archive'] } },
-                { name: 'room', in: 'query', schema: { type: 'string', enum: ['main', 'lean-os', 'soc', 'control', 'engine', 'lab'] } },
+                { name: 'room', in: 'query', schema: { type: 'string', enum: ['main', 'lean-os', 'soc', 'lab', 'control', 'engine'] } },
                 { name: 'format', in: 'query', schema: { type: 'string', enum: ['json', 'ndjson', 'sse', 'md'] } },
                 { name: 'limit', in: 'query', schema: { type: 'integer' } },
                 { name: 'after_seq', in: 'query', schema: { type: 'integer' } },
                 { name: 'before_seq', in: 'query', schema: { type: 'integer' } },
+                { name: 'kind', in: 'query', schema: { type: 'string', enum: ['thinking', 'tool', 'lean', 'status'] } },
+                { name: 'module', in: 'query', schema: { type: 'string' }, description: 'Lean module prefix filter for log=live' },
+                { name: 'q', in: 'query', schema: { type: 'string' }, description: 'Case-insensitive substring filter for log=live' },
+                { name: 'since_ts', in: 'query', schema: { type: 'integer' }, description: 'Epoch-ms lower timestamp filter for log=live' },
                 { name: 'follow', in: 'query', schema: { type: 'integer', enum: [0, 1] } },
               ],
               responses: { '200': { description: 'HTML, Markdown briefing, JSON, source payload, SSE stream, or streaming NDJSON' } },
@@ -1867,6 +3356,7 @@ export async function handleDiscoveryRoute(
           '/lab-pi.json': { get: { summary: 'The π Lab forever append-only manifest (μ(π)=2, Stoneham, BBP, Hot-Spot & Borel normality counter-barrier)', responses: { '200': { description: 'JSON π lab manifest' } } } },
           '/lab-omnibus.json': { get: { summary: 'Empirical Validation Omnibus manifest (261 DirectPriorFree predictions, 97 formal refutations & 60 experimental bands)', responses: { '200': { description: 'JSON empirical omnibus manifest' } } } },
           '/lab-zeta.json': { get: { summary: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab manifest', responses: { '200': { description: 'JSON zeta lab manifest' } } } },
+          '/lab-silicon.json': { get: { summary: 'Verified Silicon & Zero-Axiom Archaeology Lab manifest (#lab/silicon)', responses: { '200': { description: 'JSON silicon lab manifest' } } } },
           '/lab-quest.json': { get: { summary: 'Empirical Grounding Quest split-kernel expedition manifest', responses: { '200': { description: 'JSON quest lab manifest' } } } },
           '/lab-campaigns.json': { get: { summary: 'Colab-GPU Empirical Grounding Campaigns & 4 Measure Bridges manifest', responses: { '200': { description: 'JSON campaigns manifest' } } } },
           '/lab-v2.json': { get: { summary: 'Experimental Verification Multi-Lab v2 master index', responses: { '200': { description: 'JSON lab-v2 manifest' } } } },
@@ -1915,6 +3405,7 @@ export async function handleDiscoveryRoute(
       `${origin}/lab-pi.json`,
       `${origin}/lab-omnibus.json`,
       `${origin}/lab-zeta.json`,
+      `${origin}/lab-silicon.json`,
       `${origin}/lab-quest.json`,
       `${origin}/lab-campaigns.json`,
       `${origin}/lab-v2.json`,
@@ -1996,10 +3487,10 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
       return null;
     })(),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/manifest.json', '/data/lab.json'),
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/pi.json', '/data/lab-pi.json'),
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/omnibus.json', '/data/lab-omnibus.json'),
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta.json', '/data/lab-zeta.json'),
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/quest.json', '/data/lab-quest.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/pi-manifest.json', '/data/lab-pi.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-omnibus.json', '/data/lab-omnibus.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta-manifest.json', '/data/lab-zeta.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-quest.json', '/data/lab-quest.json'),
   ]);
 
   const lines: string[] = [
@@ -2202,7 +3693,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
   lines.push(
     `  - Example Trust & Research Docs: \`${origin}/?src=TRUST.md&repo=physproof\` · \`${origin}/?src=formalization.yaml&repo=physproof\` · \`${origin}/?src=docs/research/2026-12-14_pi_lab_campaign_monograph.md&repo=physproof\``
   );
-  lines.push(`- **Remote MCP (Streamable HTTP, 10 tools incl. \`physproof_read_source\` / 7 resources)**: \`https://mcp.physproof.thisness.us/\` or \`${origin}/mcp\``);
+  lines.push(`- **Remote MCP (Streamable HTTP, ${MCP_TOOLS.length} tools + ${MCP_RESOURCES.length} resources + ${MCP_RESOURCE_TEMPLATES.length} URI templates + ${MCP_PROMPTS.length} prompts)**: \`https://mcp.physproof.thisness.us/\` or \`${origin}/mcp\``);
   lines.push(`- **AI Training & Discovery Manifests**: \`${origin}/ai.txt\` · \`${origin}/.well-known/tdmrep.json\` · \`${origin}/robots.txt\` · \`${origin}/sitemap.xml\` · \`${origin}/.well-known/mcp/server.json\``);
   lines.push(`- **Live Server-Sent Events (SSE)**: \`${origin}/?log=live&room=main&format=sse\` (supports \`Last-Event-ID\`, \`after_seq\`, \`limit\`, \`follow=0|1\`)`);
   lines.push(`- **Forever NDJSON Export**: \`${origin}/?log=live&room=main&format=ndjson\` · \`${origin}/?log=telemetry&format=ndjson\``);

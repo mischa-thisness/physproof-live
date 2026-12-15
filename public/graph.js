@@ -1160,15 +1160,127 @@ function shortModName(path) {
   return parts.length > 2 ? parts.slice(-2).join('.') : path;
 }
 
-function classifyLiveStatusForEvent(ev) {
-  if (!ev) return LIVE_ACTIVE;
-  const k = (ev.kind || 'status').toLowerCase();
-  const low = String(ev.text || '').trimStart().toLowerCase();
+const GRAPH_SVG_NS = 'http://www.w3.org/2000/svg';
+const GRAPH_LEAN_MOD_RE = /^(?:PhysProof|QuantumInfo|ClassicalInfo)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
+const GRAPH_DUP_ROOT_RE = /^(PhysProof|QuantumInfo|ClassicalInfo)\.\1\./;
+const GRAPH_TEXT_DOTTED_RE = /\b((?:PhysProof|QuantumInfo|ClassicalInfo)(?:\.[A-Z][A-Za-z0-9_'-]*)+)\b/g;
+const GRAPH_TEXT_SLASH_RE = /(?:^|[\s(`'"[\]:,/])((?:(?:PhysProof|QuantumInfo|ClassicalInfo)\/)+[A-Z][A-Za-z0-9_'-]*(?:\/[A-Z][A-Za-z0-9_'-]*)*)\.lean\b/g;
+const GRAPH_TEXT_LEAF_RE = /(?:^|[\s(`'"[\]:,/])([A-Z][A-Za-z0-9_]{2,})\.lean\b/g;
+
+const GRAPH_TACTIC_SPECS = [
+  { id: 'bv', label: 'bv_decide', cls: 'glr-tac-bv', re: /\b(?:bv_decide|native_decide|decide)\b/g },
+  { id: 'simp', label: 'simp', cls: 'glr-tac-simp', re: /\b(?:simp_all|dsimp|simp)\b/g },
+  { id: 'alg', label: 'ring/alg', cls: 'glr-tac-alg', re: /\b(?:field_simp|norm_num|ring|abel|module)\b/g },
+  { id: 'lin', label: 'omega/lin', cls: 'glr-tac-lin', re: /\b(?:nlinarith|linarith|positivity|gcongr|omega)\b/g },
+  { id: 'auto', label: 'aesop/grind', cls: 'glr-tac-auto', re: /\b(?:aesop|grind|tauto)\b/g },
+  { id: 'term', label: 'rw/exact', cls: 'glr-tac-term', re: /\b(?:refine|induction|cases|exact|apply|rw)\b/g },
+];
+
+const GRAPH_AUDIT_RE = /\b(?:audit|axiom|axioms|cic_0|propext|zero[-_ ]?axiom|assert_pure_kernel|pure_kernel|linter|opaque|closure|closures|guard|gate|escape hatch)\b/i;
+const GRAPH_EXPED_RE = /\b(?:parallel execution|independent tracks|purification sweep|expedition|breakthrough|subagent|swarm|five .* tracks|all \d+ closures)\b/i;
+const GRAPH_SEMANTIC_HINTS = [
+  [/\bkerr\b.*\barea\b|\bgw250114\b/i, ['KerrAreaSpinBridge', 'KerrRingdownShadowBridge']],
+  [/\bcosmolog\w*\b.*\bldl|\bdesi\b|\bexpansion\s*growth/i, ['ExpansionGrowthBridge']],
+  [/\bcms\b.*\bdimuon|\bdrell[- ]?yan/i, ['CmsDimuon', 'CMSDimuon', 'MicroKernel']],
+  [/\bnist\b.*\b(?:100m|lhv|bell)/i, ['Hensen2015', 'MicroKernel']],
+  [/\bzero[-_ ]?axiom\s*kit\b/i, ['PhysProof.Util.ZeroAxiomKit']],
+  [/\bassert_pure_kernel\b|\bassertpurekernel\b/i, ['PhysProof.Util.AssertPureKernel']],
+  [/\bheadline\s*scope\s*ledger\b/i, ['PhysProof.Validation.HeadlineScopeLedger']],
+  [/\broot\s*gates?\b/i, ['PhysProof.Validation.RootGates']],
+  [/\btag\s*registry\b/i, ['PhysProof.Validation.TagRegistry']],
+  [/\bmicro\s*kernel\b/i, ['PhysProof.Validation.RawData.MicroKernel']],
+];
+
+export function normalizeGraphModPath(name) {
+  if (typeof name !== 'string') return '';
+  let s = name.trim().replace(/\.lean$/i, '').replace(/[\\/]/g, '.');
+  while (GRAPH_DUP_ROOT_RE.test(s)) s = s.replace(GRAPH_DUP_ROOT_RE, '$1.');
+  if (s === 'PhysProof.git') return '';
+  return GRAPH_LEAN_MOD_RE.test(s) ? s : '';
+}
+
+export function extractGraphTactics(text) {
+  if (typeof text !== 'string' || !text) return [];
+  const hits = [];
+  for (const sp of GRAPH_TACTIC_SPECS) {
+    sp.re.lastIndex = 0;
+    let cnt = 0;
+    while (sp.re.exec(text) !== null) cnt++;
+    if (cnt > 0) hits.push({ id: sp.id, label: sp.label, cls: sp.cls, count: cnt });
+  }
+  return hits;
+}
+
+export function extractEventModuleCandidates(ev, leafLookup = null, virtualLeafLookup = null) {
+  if (!ev) return [];
+  const out = [];
+  const seen = new Set();
+  const push = (m) => {
+    const clean = normalizeGraphModPath(m);
+    if (clean && !seen.has(clean)) {
+      seen.add(clean);
+      out.push(clean);
+    }
+  };
+  if (ev.module) push(ev.module);
+  const text = typeof ev.text === 'string' ? ev.text : '';
+  if (!text) return out;
+
+  let m;
+  GRAPH_TEXT_DOTTED_RE.lastIndex = 0;
+  while ((m = GRAPH_TEXT_DOTTED_RE.exec(text)) !== null) push(m[1]);
+  GRAPH_TEXT_SLASH_RE.lastIndex = 0;
+  while ((m = GRAPH_TEXT_SLASH_RE.exec(text)) !== null) push(m[1]);
+
+  if (leafLookup || virtualLeafLookup) {
+    GRAPH_TEXT_LEAF_RE.lastIndex = 0;
+    while ((m = GRAPH_TEXT_LEAF_RE.exec(text)) !== null) {
+      const stem = m[1];
+      const hit = leafLookup?.get(stem) || virtualLeafLookup?.get(stem);
+      if (hit) push(hit);
+    }
+    if (ev.kind === 'thinking' || (ev.kind === 'status' && text.startsWith('[DISPATCH'))) {
+      for (const [re, targets] of GRAPH_SEMANTIC_HINTS) {
+        if (!re.test(text)) continue;
+        for (const t of targets) {
+          if (t.includes('.')) push(t);
+          else {
+            const hit = leafLookup?.get(t) || virtualLeafLookup?.get(t);
+            if (hit) push(hit);
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+export function classifyLiveActivityOp(ev) {
+  const k = (ev?.kind || 'status').toLowerCase();
+  const text = String(ev?.text || '');
+  const low = text.trimStart().toLowerCase();
+  const tactics = k === 'thinking' || k === 'lean' ? extractGraphTactics(text) : [];
+  const isAudit = GRAPH_AUDIT_RE.test(text);
+  const isExpeditionFanout = GRAPH_EXPED_RE.test(text);
+
+  if (k === 'status' && low.startsWith('[dispatch')) {
+    return {
+      kind: 'dispatch',
+      code: 'DISPATCH',
+      label: 'DISPATCH',
+      count: 1,
+      pulseKind: 4,
+      inward: false,
+      tactics,
+      isAudit,
+      isExpeditionFanout: true,
+    };
+  }
   if (low.startsWith('error:') || low.startsWith('✖') || low.includes(': error:') || low.includes('build failed') || low.includes('exit=1')) {
-    return LIVE_FAILED;
+    return { kind: 'fail', code: 'FAIL', label: 'FAIL ✕', count: 1, pulseKind: 3, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
   if (low.includes("declaration uses 'sorry'") || low.includes('declaration uses `sorry`')) {
-    return LIVE_SORRY;
+    return { kind: 'sorry', code: 'SORRY', label: 'SORRY', count: 1, pulseKind: 1, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
   if (
     low.includes('] built ') ||
@@ -1177,12 +1289,136 @@ function classifyLiveStatusForEvent(ev) {
     low.includes('uncached pass') ||
     low.includes('does not depend on any axioms')
   ) {
-    return LIVE_BUILT;
+    const mBuiltMod = /(?:\[\d+\/\d+\]\s+)?built\s+([A-Za-z0-9_.:-]+)/i.exec(text);
+    const builtTarget = mBuiltMod ? mBuiltMod[1] : '';
+    const isToolchainDep =
+      Boolean(builtTarget) &&
+      !/^(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.|$)/.test(builtTarget);
+    if (isToolchainDep) {
+      return { kind: 'lean', code: 'LEAN', label: 'L∃∀N', count: 1, pulseKind: 2, inward: false, tactics, isAudit, isExpeditionFanout: false };
+    }
+    return { kind: 'built', code: 'BUILT', label: 'BUILT ✓', count: 1, pulseKind: 2, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
   if (low.includes('] building ') || low.startsWith('building ') || low.includes('] compiling ')) {
-    return LIVE_WORKING;
+    return { kind: 'working', code: 'BUILD', label: 'BUILDING', count: 1, pulseKind: 0, inward: false, tactics, isAudit, isExpeditionFanout: false };
   }
-  if (k === 'tool' || k === 'thinking') return LIVE_ACTIVE;
+  if (k === 'tool') {
+    const mInv = /^invoked:\s*(.+)$/i.exec(text.trim());
+    const rawNames = mInv ? mInv[1].split(',').map((s) => s.trim().toLowerCase()).filter(Boolean) : [];
+    const counts = { agent: 0, edit: 0, exec: 0, read: 0, other: 0 };
+    for (const nm of rawNames) {
+      if (nm.includes('subagent') || nm === 'swarm' || nm === 'run_workflow' || nm === 'send_message') counts.agent++;
+      else if (nm.includes('edit') || nm.includes('write') || nm.includes('replace')) counts.edit++;
+      else if (nm.includes('command') || nm.includes('exec')) counts.exec++;
+      else if (nm.includes('read') || nm.includes('view') || nm.includes('grep') || nm.includes('find') || nm.includes('list') || nm.includes('search')) counts.read++;
+      else counts.other++;
+    }
+    const total = rawNames.length || 1;
+    if (counts.agent > 0) {
+      return {
+        kind: 'agent',
+        code: 'AGNT',
+        label: counts.agent > 1 ? `AGNT ×${counts.agent}` : 'AGNT',
+        count: counts.agent,
+        allCounts: counts,
+        pulseKind: 4,
+        inward: false,
+        tactics,
+        isAudit: false,
+        isExpeditionFanout: true,
+      };
+    }
+    if (counts.edit > 0) {
+      return {
+        kind: 'edit',
+        code: 'EDIT',
+        label: counts.edit > 1 ? `EDIT ×${counts.edit}` : 'EDIT',
+        count: counts.edit,
+        allCounts: counts,
+        pulseKind: 1,
+        inward: false,
+        tactics,
+        isAudit: false,
+        isExpeditionFanout: false,
+      };
+    }
+    if (counts.exec > 0) {
+      return {
+        kind: 'exec',
+        code: 'EXEC',
+        label: counts.exec > 1 ? `EXEC ×${counts.exec}` : 'EXEC',
+        count: counts.exec,
+        allCounts: counts,
+        pulseKind: 2,
+        inward: false,
+        tactics,
+        isAudit: false,
+        isExpeditionFanout: false,
+      };
+    }
+    if (counts.read > 0) {
+      return {
+        kind: 'read',
+        code: 'READ',
+        label: counts.read > 1 ? `READ ×${counts.read}` : 'READ',
+        count: counts.read,
+        allCounts: counts,
+        pulseKind: 0,
+        inward: true,
+        tactics,
+        isAudit: false,
+        isExpeditionFanout: false,
+      };
+    }
+    return {
+      kind: 'read',
+      code: 'TOOL',
+      label: total > 1 ? `TOOL ×${total}` : 'TOOL',
+      count: total,
+      allCounts: counts,
+      pulseKind: 0,
+      inward: true,
+      tactics,
+      isAudit: false,
+      isExpeditionFanout: false,
+    };
+  }
+  if (k === 'thinking') {
+    if (isAudit) {
+      return { kind: 'audit', code: 'AUDIT', label: 'AUDIT', count: 1, pulseKind: 4, inward: false, tactics, isAudit: true, isExpeditionFanout };
+    }
+    return { kind: 'think', code: 'THINK', label: 'THINK', count: 1, pulseKind: 0, inward: false, tactics, isAudit: false, isExpeditionFanout };
+  }
+  if (k === 'lean') {
+    return { kind: 'lean', code: 'LEAN', label: 'L∃∀N', count: 1, pulseKind: 2, inward: false, tactics, isAudit, isExpeditionFanout: false };
+  }
+  return { kind: 'status', code: 'LIVE', label: 'LIVE', count: 1, pulseKind: 0, inward: false, tactics, isAudit, isExpeditionFanout };
+}
+
+function createGraphLeanSvg(cls = 'glr-lean-svg') {
+  const svg = document.createElementNS(GRAPH_SVG_NS, 'svg');
+  svg.setAttribute('class', cls);
+  svg.setAttribute('viewBox', '0 0 44.5 11');
+  svg.setAttribute('width', '36');
+  svg.setAttribute('height', '9');
+  svg.setAttribute('aria-hidden', 'true');
+  const t = document.createElementNS(GRAPH_SVG_NS, 'path');
+  t.setAttribute('class', 'glr-lean-turnstile');
+  t.setAttribute('d', 'M1.6 1.7V9.3M1.6 5.5H5.2');
+  const w = document.createElementNS(GRAPH_SVG_NS, 'path');
+  w.setAttribute('class', 'glr-lean-word');
+  w.setAttribute('d', 'M9.5 1.8V9.2H14.8M17.4 1.8H22.8V9.2H17.4M18.3 5.5H22.8M25.4 1.8L29.0 9.2L32.6 1.8M26.9 4.9H31.1M35.5 9.2V1.8L41.8 9.2V1.8');
+  svg.append(t, w);
+  return svg;
+}
+
+function classifyLiveStatusForEvent(ev, preOp = null) {
+  if (!ev) return LIVE_ACTIVE;
+  const op = preOp || classifyLiveActivityOp(ev);
+  if (op.kind === 'fail') return LIVE_FAILED;
+  if (op.kind === 'sorry') return LIVE_SORRY;
+  if (op.kind === 'built') return LIVE_BUILT;
+  if (op.kind === 'working') return LIVE_WORKING;
   return LIVE_ACTIVE;
 }
 
@@ -1196,28 +1432,23 @@ function statusStringToLiveCode(st) {
 }
 
 function pulseKindForEvent(ev) {
-  const ls = classifyLiveStatusForEvent(ev);
-  if (ls === LIVE_FAILED) return 3;
-  if (ls === LIVE_BUILT) return 2;
-  if (ls === LIVE_SORRY) return 1;
-  const k = (ev?.kind || 'status').toLowerCase();
-  if (k === 'lean') return 2;
-  if (k === 'tool') return 1;
-  return 0; // thinking / status / working
+  return classifyLiveActivityOp(ev).pulseKind;
 }
 
 function colorForPulseKind(pk, alpha = 1) {
-  if (pk === 1) return `rgba(251, 191, 36, ${alpha})`; // amber
-  if (pk === 2) return `rgba(52, 211, 153, ${alpha})`; // emerald
-  if (pk === 3) return `rgba(248, 113, 113, ${alpha})`; // red
-  return `rgba(56, 189, 248, ${alpha})`; // cyan
+  if (pk === 1) return `rgba(251, 191, 36, ${alpha})`; // amber (edit / sorry)
+  if (pk === 2) return `rgba(52, 211, 153, ${alpha})`; // emerald (built / exec / lean)
+  if (pk === 3) return `rgba(248, 113, 113, ${alpha})`; // crimson (fail)
+  if (pk === 4) return `rgba(192, 132, 252, ${alpha})`; // violet (audit / agent / dispatch)
+  return `rgba(56, 189, 248, ${alpha})`; // cyan (think / read / working)
 }
 
 function kindClassName(ev) {
-  const pk = pulseKindForEvent(ev);
-  if (pk === 1) return 'kind-tool';
-  if (pk === 2) return 'kind-lean';
-  if (pk === 3) return 'kind-error';
+  const op = classifyLiveActivityOp(ev);
+  if (op.kind === 'fail') return 'kind-error';
+  if (op.kind === 'built' || op.kind === 'exec' || op.kind === 'lean') return 'kind-lean';
+  if (op.kind === 'edit' || op.kind === 'sorry') return 'kind-tool';
+  if (op.kind === 'audit' || op.kind === 'agent' || op.kind === 'dispatch') return 'kind-audit';
   return 'kind-thinking';
 }
 
@@ -1466,12 +1697,28 @@ export async function mountGraphBlueprinter({
 
   const pathToId = new Map();
   const suffixToId = new Map();
+  const leafToPath = new Map();
+  const leafAmbiguous = new Set();
   const resolvedModCache = new Map();
   const nodePaths = new Array(nodeCount);
   for (let i = 0; i < rows.length && i < nodeCount; i++) {
     const p = rows[i].path;
     nodePaths[i] = p;
     pathToId.set(p, i);
+    const lastDot = p.lastIndexOf('.');
+    const leaf = lastDot >= 0 ? p.slice(lastDot + 1) : p;
+    if (leaf && leaf.length >= 4) {
+      const existing = leafToPath.get(leaf);
+      if (!existing) {
+        leafToPath.set(leaf, p);
+      } else if (existing.startsWith('PhysProof.') && !p.startsWith('PhysProof.')) {
+        // Keep first-party PhysProof module over vendored duplicate
+      } else if (!existing.startsWith('PhysProof.') && p.startsWith('PhysProof.')) {
+        leafToPath.set(leaf, p);
+      } else {
+        leafAmbiguous.add(leaf);
+      }
+    }
     // Index trailing dot-separated suffixes once for O(1) resolution without linear scans
     let dot = p.indexOf('.');
     while (dot >= 0) {
@@ -1480,6 +1727,7 @@ export async function mountGraphBlueprinter({
       dot = p.indexOf('.', dot + 1);
     }
   }
+  for (const amb of leafAmbiguous) leafToPath.delete(amb);
 
   // Index PP-XXXX pillar tags onto module IDs
   const allTags = Array.isArray(tagsDoc?.tags) ? tagsDoc.tags : [];
@@ -2297,10 +2545,27 @@ function isNoiseTraceEvent(ev) {
         writeFiberParticle(pIdx++, dnEdges[k % dnEdges.length], (k * 0.381966) % 1, 0.34 + ((k * 11) % 7) * 0.025, 1, 1);
       }
     } else {
-      // Active Live Build Causality Photons (converging into WORKING nodes, pulsing FAILED faults)
-      // Standby stays completely still when nothing is actively working/failing!
+      // Active Live Build & Live Expedition Causality Photons (converging into WORKING / live focus nodes, pulsing FAILED faults)
+      // Standby stays completely still when nothing is actively streaming/working/failing!
       const workEdges = [];
       const failEdges = [];
+      const focusInEdges = [];
+      const focusOutEdges = [];
+      const hotFocusIds = new Set();
+      if (isLiveExpeditionHot()) {
+        if (lastFocusTarget.id >= 0) hotFocusIds.add(lastFocusTarget.id);
+        for (const ft of recentFocusRing) {
+          if (ft.id >= 0) hotFocusIds.add(ft.id);
+          else if (ft.virtualMod) {
+            const v = frontierVirtualByMod.get(ft.virtualMod);
+            if (v?.anchorIds?.length) hotFocusIds.add(v.anchorIds[0]);
+          }
+          if (hotFocusIds.size >= 6) break;
+        }
+        for (const v of frontierVirtualByMod.values()) {
+          if (v.anchorIds?.length) hotFocusIds.add(v.anchorIds[0]);
+        }
+      }
       for (let i = 0; i < edgeCount; i++) {
         if (edgeKindArr[i] >= EDGE_KIND_BRIDGE_CANDIDATE) continue;
         const s = edgesU32[i * 2];
@@ -2310,15 +2575,27 @@ function isNoiseTraceEvent(ev) {
         const dst = liveF32[d * 4];
         if (sst === LIVE_FAILED || dst === LIVE_FAILED) failEdges.push(i);
         else if (sst === LIVE_WORKING) workEdges.push(i);
+        else if (hotFocusIds.size > 0) {
+          if (hotFocusIds.has(s)) focusInEdges.push(i);
+          else if (hotFocusIds.has(d)) focusOutEdges.push(i);
+        }
       }
-      if (workEdges.length || failEdges.length) {
-        const wN = Math.min(360, workEdges.length * 4);
+      if (workEdges.length || failEdges.length || focusInEdges.length || focusOutEdges.length) {
+        const wN = Math.min(320, workEdges.length * 4);
         for (let k = 0; k < wN && pIdx < cap; k++) {
           writeFiberParticle(pIdx++, workEdges[k % workEdges.length], (k * 0.6180339) % 1, 0.38 + ((k * 11) % 9) * 0.024, 0, 1);
         }
         const fN = Math.min(220, failEdges.length * 4);
         for (let k = 0; k < fN && pIdx < cap; k++) {
           writeFiberParticle(pIdx++, failEdges[k % failEdges.length], (k * 0.381966) % 1, 0.32 + ((k * 7) % 7) * 0.022, 3, 1);
+        }
+        const inN = Math.min(220, focusInEdges.length * 3);
+        for (let k = 0; k < inN && pIdx < cap; k++) {
+          writeFiberParticle(pIdx++, focusInEdges[k % focusInEdges.length], (k * 0.6180339) % 1, 0.28 + ((k * 9) % 8) * 0.02, 0, 1);
+        }
+        const outN = Math.min(220, focusOutEdges.length * 3);
+        for (let k = 0; k < outN && pIdx < cap; k++) {
+          writeFiberParticle(pIdx++, focusOutEdges[k % focusOutEdges.length], (k * 0.381966) % 1, 0.26 + ((k * 13) % 8) * 0.02, 1, 1);
         }
       } else if (lensMode === LENS_SILICON && siliconEdges.length) {
         const n = Math.min(280, siliconEdges.length * 2, cap);
@@ -2351,11 +2628,257 @@ function isNoiseTraceEvent(ev) {
   }
 
   // Live focus comets (short-lived), tight optical burst shockwaves, downstream ripples & replay timeline
-  const traceArcs = []; // [{ srcId, dstId, ts, pulseKind }] — capped strictly to 3 short-lived (2.2s) filaments
-  const burstRings = []; // [{ nodeId, ts, pulseKind, maxR, doubleRing }]
+  const traceArcs = []; // [{ srcId, srcVirt, dstId, dstVirt, ts, pulseKind }] — up to 10 short-lived (3.0s) tactical comets
+  const burstRings = []; // [{ nodeId, virtualMod, ts, pulseKind, maxR, doubleRing, inward }]
   const rippleQueue = []; // [{ nodeId, fireAt, strength, pulseKind }]
-  const traceTimeline = []; // Chronological events resolved to a module node
+  const traceTimeline = []; // Chronological live events resolved to indexed nodes or in-flight frontier beacons
   const seenSeqs = new Set();
+
+  // In-Flight Frontier Satellite Beacons (for brand-new modules like PhysProof.Util.ZeroAxiomKit pending next PPLG extract)
+  const frontierVirtualByMod = new Map();
+  const virtualLeafToPath = new Map();
+  const tracesByVirtualMod = new Map();
+  const liveOpCounts = { think: 0, audit: 0, read: 0, exec: 0, edit: 0, agent: 0, lean: 0 };
+  const liveOpPulseAt = { think: 0, audit: 0, read: 0, exec: 0, edit: 0, agent: 0, lean: 0 };
+  const liveTacticCounts = new Map();
+  const recentFocusRing = []; // [{ id, virtualMod, ts, opKind }] newest first, max 8
+  const lastToastAtByKey = new Map();
+  let latestExpeditionHeadline = null; // { code, mod, text, ts, kind }
+  let lastFocusTarget = { id: -1, virtualMod: '' };
+  let lastLiveBatchAt = 0;
+  let selectedVirtualMod = '';
+  let hoveredVirtualMod = '';
+
+  function isLiveExpeditionHot() {
+    return (
+      liveStreamActive ||
+      workingLiveCount > 0 ||
+      (lastLiveBatchAt > 0 && performance.now() - lastLiveBatchAt < 120000)
+    );
+  }
+
+  function findAnchorSiblings(modPath) {
+    const parts = modPath.split('.');
+    const anchors = [];
+    const seen = new Set();
+    for (let depth = parts.length - 1; depth >= 2 && anchors.length < 3; depth--) {
+      const pref = `${parts.slice(0, depth).join('.')}.`;
+      for (let i = 0; i < nodeCount && anchors.length < 3; i++) {
+        if (isHiddenBarrel(i) || seen.has(i)) continue;
+        if (nodePaths[i]?.startsWith(pref)) {
+          seen.add(i);
+          anchors.push(i);
+        }
+      }
+    }
+    if (!anchors.length) {
+      const areaKey = (parts[1] || '').toLowerCase();
+      for (const [aid, name] of areaNames.entries()) {
+        if (name.toLowerCase() === areaKey) {
+          for (let i = 0; i < nodeCount && anchors.length < 3; i++) {
+            if (!isHiddenBarrel(i) && areaIds[i] === aid) {
+              anchors.push(i);
+            }
+          }
+          break;
+        }
+      }
+    }
+    if (!anchors.length && nodeCount > 0) anchors.push(0);
+    return anchors;
+  }
+
+  function upsertFrontierVirtual(modPath, patch = {}) {
+    const clean = normalizeGraphModPath(modPath);
+    if (!clean || resolveModuleId(clean) >= 0) return null;
+    let rec = frontierVirtualByMod.get(clean);
+    const isNew = !rec;
+    if (!rec) {
+      const leaf = clean.split('.').slice(-1)[0] || clean;
+      rec = {
+        module: clean,
+        leaf,
+        status: LIVE_WORKING,
+        ts: Date.now(),
+        elapsed_ms: 0,
+        traces: 0,
+        text: '',
+        lastOp: 'LIVE',
+        lastImpulseAt: 0,
+        anchorIds: findAnchorSiblings(clean),
+        slotIdx: frontierVirtualByMod.size,
+      };
+      frontierVirtualByMod.set(clean, rec);
+      virtualLeafToPath.set(leaf, clean);
+    }
+    if ((patch.ts || 0) > rec.ts) rec.ts = patch.ts;
+    if ((patch.traces || 0) > rec.traces) rec.traces = patch.traces;
+    if ((patch.elapsed_ms || 0) > 0) rec.elapsed_ms = patch.elapsed_ms;
+    if (patch.text) rec.text = patch.text;
+    if (patch.lastOp) rec.lastOp = patch.lastOp;
+    if (patch.status && patch.status !== LIVE_NONE) {
+      if (patch.status === LIVE_FAILED || patch.status === LIVE_BUILT || patch.status === LIVE_WORKING || patch.status === LIVE_SORRY) {
+        rec.status = patch.status;
+      } else if (isNew) {
+        rec.status = LIVE_WORKING;
+      }
+    }
+    if (Array.isArray(patch.coAnchorIds)) {
+      for (const aid of patch.coAnchorIds) {
+        if (aid >= 0 && aid < nodeCount && !isHiddenBarrel(aid) && !rec.anchorIds.includes(aid) && rec.anchorIds.length < 4) {
+          rec.anchorIds.push(aid);
+        }
+      }
+    }
+    return rec;
+  }
+
+  function computeVirtualPos(v) {
+    if (!v || !v.anchorIds?.length) return [0, 0.92];
+    let sx = 0;
+    let sy = 0;
+    let n = 0;
+    for (let k = 0; k < Math.min(3, v.anchorIds.length); k++) {
+      const id = v.anchorIds[k];
+      if (id >= 0 && id < nodeCount) {
+        sx += curPos[id * 2];
+        sy += curPos[id * 2 + 1];
+        n++;
+      }
+    }
+    if (!n) return [0, 0.92];
+    const cx = sx / n;
+    const cy = sy / n;
+    const mag = Math.hypot(cx, cy);
+    const spread = ((v.slotIdx || 0) - 0.5) * 0.22;
+    const baseAng = mag > 0.05 ? Math.atan2(cy, cx) + spread : -Math.PI * 0.5 + spread;
+    const push = layoutMode === LAYOUT_LAYERS || layoutMode === LAYOUT_SCALE ? 0.08 : 0.095;
+    return [
+      Math.max(-1.32, Math.min(1.32, cx + Math.cos(baseAng) * push)),
+      Math.max(-1.12, Math.min(1.12, cy + Math.sin(baseAng) * push)),
+    ];
+  }
+
+  function resolveEndpointWorld(id, virtualMod) {
+    if (id >= 0 && id < nodeCount) return [curPos[id * 2], curPos[id * 2 + 1]];
+    if (virtualMod) {
+      const v = frontierVirtualByMod.get(virtualMod);
+      if (v) return computeVirtualPos(v);
+    }
+    return null;
+  }
+
+  function recordFocusTarget(id, virtualMod, ts, opKind = '') {
+    if (id < 0 && !virtualMod) return;
+    lastFocusTarget = { id, virtualMod: virtualMod || '' };
+    const idx = recentFocusRing.findIndex((x) => (id >= 0 ? x.id === id : x.virtualMod === virtualMod));
+    if (idx >= 0) recentFocusRing.splice(idx, 1);
+    recentFocusRing.unshift({ id, virtualMod: virtualMod || '', ts: ts || Date.now(), opKind });
+    if (recentFocusRing.length > 8) recentFocusRing.length = 8;
+  }
+
+  function recordOpTelemetry(ev, op, primaryMod, isLivePulse = false) {
+    const now = performance.now();
+    const bump = (k, n = 1) => {
+      if (!(k in liveOpCounts)) return;
+      liveOpCounts[k] += n;
+      if (isLivePulse) liveOpPulseAt[k] = now;
+    };
+    if (op.kind === 'audit') bump('audit', 1);
+    else if (op.kind === 'think') bump('think', 1);
+    else if (op.kind === 'lean' || op.kind === 'built' || op.kind === 'working' || op.kind === 'fail' || op.kind === 'sorry') bump('lean', 1);
+    else if (op.allCounts) {
+      if (op.allCounts.read > 0) bump('read', op.allCounts.read);
+      if (op.allCounts.exec > 0) bump('exec', op.allCounts.exec);
+      if (op.allCounts.edit > 0) bump('edit', op.allCounts.edit);
+      if (op.allCounts.agent > 0) bump('agent', op.allCounts.agent);
+      if (!op.allCounts.read && !op.allCounts.exec && !op.allCounts.edit && !op.allCounts.agent) bump('read', op.count || 1);
+    } else if (op.kind === 'read' || op.kind === 'exec' || op.kind === 'edit' || op.kind === 'agent') {
+      bump(op.kind, op.count || 1);
+    } else if (op.kind === 'dispatch') {
+      bump('audit', 1);
+    }
+    if (op.tactics?.length) {
+      for (const tc of op.tactics) {
+        liveTacticCounts.set(tc.id, (liveTacticCounts.get(tc.id) || 0) + tc.count);
+      }
+    }
+    if (op.kind === 'dispatch' || op.kind === 'audit' || op.kind === 'think') {
+      const cleanTxt = String(ev.text || '')
+        .replace(/^\[DISPATCH(?:\|[a-z0-9_-]+)?\]\s*/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (cleanTxt) {
+        latestExpeditionHeadline = {
+          code: op.code,
+          kind: op.kind,
+          mod: primaryMod || '',
+          text: cleanTxt.slice(0, 120),
+          ts: ev.ts || Date.now(),
+        };
+      }
+    }
+  }
+
+  function resolveEventTargets(ev) {
+    const op = classifyLiveActivityOp(ev);
+    const cands = extractEventModuleCandidates(ev, leafToPath, virtualLeafToPath);
+    const allIds = [];
+    const allVirts = [];
+    const seenIds = new Set();
+    const seenVirts = new Set();
+
+    for (const modPath of cands) {
+      const id = resolveModuleId(modPath);
+      if (id >= 0 && !isHiddenBarrel(id)) {
+        if (!seenIds.has(id)) {
+          seenIds.add(id);
+          allIds.push(id);
+        }
+      } else {
+        const v = upsertFrontierVirtual(modPath, { ts: ev.ts || Date.now(), lastOp: op.code });
+        if (v && !seenVirts.has(v.module)) {
+          seenVirts.add(v.module);
+          allVirts.push(v.module);
+        }
+      }
+    }
+    for (const vm of allVirts) {
+      if (allIds.length) upsertFrontierVirtual(vm, { coAnchorIds: allIds });
+    }
+
+    let primaryId = allIds.length ? allIds[0] : -1;
+    let primaryVirt = primaryId < 0 && allVirts.length ? allVirts[0] : '';
+    let carriedOver = false;
+
+    if (primaryId < 0 && !primaryVirt) {
+      if (lastFocusTarget.id >= 0 || lastFocusTarget.virtualMod) {
+        primaryId = lastFocusTarget.id;
+        primaryVirt = lastFocusTarget.virtualMod;
+        carriedOver = true;
+      } else if (frontierVirtualByMod.size > 0) {
+        const newestV = [...frontierVirtualByMod.values()].sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+        if (newestV) {
+          primaryVirt = newestV.module;
+          carriedOver = true;
+        }
+      } else if (sessionLiveById.size > 0) {
+        let bestId = -1;
+        let bestTs = -1;
+        for (const [sid, info] of sessionLiveById.entries()) {
+          if (!isHiddenBarrel(sid) && (info.ts || 0) > bestTs) {
+            bestTs = info.ts || 0;
+            bestId = sid;
+          }
+        }
+        if (bestId >= 0) {
+          primaryId = bestId;
+          carriedOver = true;
+        }
+      }
+    }
+    return { primaryId, primaryVirt, allIds, allVirts, op, carriedOver };
+  }
 
   let layoutMode = LAYOUT_RADIAL;
   let lensMode = LENS_STATUS;
@@ -2463,6 +2986,42 @@ function isNoiseTraceEvent(ev) {
     return ms >= 1000 ? `${(ms / 1000).toFixed(ms >= 10000 ? 0 : 1)}s` : `${Math.round(ms)}ms`;
   }
 
+  let liveRailOpsEl = null;
+  let liveRailTacticsEl = null;
+  let liveRailTickerEl = null;
+  let liveRailFeedBtn = null;
+  if (liveRailEl) {
+    const hdr = liveRailEl.querySelector('.glr-hdr');
+    if (hdr && onOpenLiveFeed) {
+      liveRailFeedBtn = document.createElement('button');
+      liveRailFeedBtn.type = 'button';
+      liveRailFeedBtn.className = 'glr-focus-btn glr-feed-btn';
+      liveRailFeedBtn.textContent = 'FEED ↗';
+      liveRailFeedBtn.title = 'Open Live Verification Feed drawer alongside Graph (L)';
+      liveRailFeedBtn.addEventListener('click', () => onOpenLiveFeed());
+      hdr.appendChild(liveRailFeedBtn);
+    }
+    liveRailOpsEl = document.createElement('div');
+    liveRailOpsEl.className = 'glr-ops';
+    liveRailOpsEl.hidden = true;
+    liveRailTacticsEl = document.createElement('div');
+    liveRailTacticsEl.className = 'glr-tactics';
+    liveRailTacticsEl.hidden = true;
+    liveRailTickerEl = document.createElement('button');
+    liveRailTickerEl.type = 'button';
+    liveRailTickerEl.className = 'glr-ticker';
+    liveRailTickerEl.hidden = true;
+    liveRailTickerEl.title = 'Click to open Live Feed drawer';
+    liveRailTickerEl.addEventListener('click', () => onOpenLiveFeed?.());
+    if (liveRailChipsEl) {
+      liveRailEl.insertBefore(liveRailOpsEl, liveRailChipsEl);
+      liveRailEl.insertBefore(liveRailTacticsEl, liveRailChipsEl);
+      liveRailEl.insertBefore(liveRailTickerEl, liveRailChipsEl);
+    } else {
+      liveRailEl.append(liveRailOpsEl, liveRailTacticsEl, liveRailTickerEl);
+    }
+  }
+
   function renderLiveSignalRail() {
     workingLiveCount = 0;
     failedLiveCount = 0;
@@ -2476,21 +3035,33 @@ function isNoiseTraceEvent(ev) {
       else if (entry.status === LIVE_SORRY) sorryCnt++;
       else if (entry.status === LIVE_ACTIVE) activeCnt++;
     }
+    const frontierCnt = frontierVirtualByMod.size;
+    const totalOps =
+      liveOpCounts.think +
+      liveOpCounts.audit +
+      liveOpCounts.read +
+      liveOpCounts.exec +
+      liveOpCounts.edit +
+      liveOpCounts.agent +
+      liveOpCounts.lean;
     if (!liveRailEl) return;
-    if (sessionLiveById.size === 0) {
+    if (sessionLiveById.size === 0 && frontierCnt === 0 && totalOps === 0) {
       liveRailEl.hidden = true;
       return;
     }
+    const hot = isLiveExpeditionHot();
     liveRailEl.hidden = false;
     liveRailEl.classList.toggle('has-fail', failedLiveCount > 0);
-    liveRailEl.classList.toggle('is-live', liveStreamActive || workingLiveCount > 0);
+    liveRailEl.classList.toggle('is-live', hot);
     if (liveRailTitleEl) {
       liveRailTitleEl.textContent =
         failedLiveCount > 0
           ? 'FAULT DETECTED'
-          : workingLiveCount > 0 || liveStreamActive
-            ? 'LIVE SIGNAL'
-            : 'SESSION MAP';
+          : hot && (frontierCnt > 0 || totalOps > 0)
+            ? 'LIVE EXPEDITION'
+            : hot
+              ? 'LIVE SIGNAL'
+              : 'SESSION MAP';
     }
     if (liveRailCountsEl) {
       const frag = document.createDocumentFragment();
@@ -2500,11 +3071,12 @@ function isNoiseTraceEvent(ev) {
         sp.textContent = txt;
         frag.appendChild(sp);
       };
-      if (builtCnt > 0) pushStat('glr-stat-built', `✓ ${builtCnt} BUILT`);
+      if (frontierCnt > 0) pushStat('glr-stat-frontier', `✦ ${frontierCnt} IN-FLIGHT`);
       if (workingLiveCount > 0) pushStat('glr-stat-work', `◉ ${workingLiveCount} WORKING`);
+      if (builtCnt > 0) pushStat('glr-stat-built', `✓ ${builtCnt} BUILT`);
       if (failedLiveCount > 0) pushStat('glr-stat-fail', `✕ ${failedLiveCount} FAIL`);
       if (sorryCnt > 0) pushStat('glr-stat-sorry', `▲ ${sorryCnt} SORRY`);
-      if (!builtCnt && !workingLiveCount && !failedLiveCount && !sorryCnt && activeCnt > 0) {
+      if (!frontierCnt && !builtCnt && !workingLiveCount && !failedLiveCount && !sorryCnt && activeCnt > 0) {
         pushStat('glr-stat-work', `· ${activeCnt} TOUCHED`);
       }
       liveRailCountsEl.replaceChildren(frag);
@@ -2512,13 +3084,135 @@ function isNoiseTraceEvent(ev) {
     if (liveRailFocusBtn) {
       liveRailFocusBtn.setAttribute('aria-pressed', liveFocusEnabled ? 'true' : 'false');
     }
+    if (liveRailOpsEl) {
+      if (totalOps > 0) {
+        const now = performance.now();
+        const opSpecs = [
+          ['think', 'THINK', 'op-think', 'AI reasoning & synthesis traces'],
+          ['audit', 'AUDIT', 'op-audit', 'Axiom / kernel / purity audit events'],
+          ['read', 'READ', 'op-read', 'File & repository read / search tool calls'],
+          ['exec', 'EXEC', 'op-exec', 'Command & verification execution runs'],
+          ['edit', 'EDIT', 'op-edit', 'Source file edits & module creation'],
+          ['agent', 'AGNT', 'op-agent', 'Parallel subagent / expedition orchestration'],
+          ['lean', 'LEAN', 'op-lean', 'Lean 4 compiler & Lake toolchain events'],
+        ];
+        const oFrag = document.createDocumentFragment();
+        for (const [key, lbl, cls, tip] of opSpecs) {
+          const val = liveOpCounts[key] || 0;
+          if (!val) continue;
+          const chip = document.createElement('span');
+          const pulsing = liveOpPulseAt[key] > 0 && now - liveOpPulseAt[key] < 1600;
+          chip.className = `glr-op ${cls}${pulsing ? ' is-pulsing' : ''}`;
+          chip.title = `${tip} (${val})`;
+          if (key === 'lean') {
+            chip.appendChild(createGraphLeanSvg('glr-lean-svg'));
+          } else {
+            const kEl = document.createElement('span');
+            kEl.className = 'glr-op-k';
+            kEl.textContent = lbl;
+            chip.appendChild(kEl);
+          }
+          const vEl = document.createElement('span');
+          vEl.className = 'glr-op-v';
+          vEl.textContent = String(val);
+          chip.appendChild(vEl);
+          oFrag.appendChild(chip);
+        }
+        liveRailOpsEl.replaceChildren(oFrag);
+        liveRailOpsEl.hidden = false;
+      } else {
+        liveRailOpsEl.hidden = true;
+      }
+    }
+    if (liveRailTacticsEl) {
+      let tacTotal = 0;
+      const tacBuckets = [];
+      for (const sp of GRAPH_TACTIC_SPECS) {
+        const c = liveTacticCounts.get(sp.id) || 0;
+        if (c > 0) {
+          tacTotal += c;
+          tacBuckets.push({ ...sp, count: c });
+        }
+      }
+      if (tacTotal > 0) {
+        tacBuckets.sort((a, b) => b.count - a.count);
+        const tFrag = document.createDocumentFragment();
+        const lbl = document.createElement('span');
+        lbl.className = 'glr-tac-k';
+        lbl.textContent = 'TACTIC PATHS';
+        const svg = document.createElementNS(GRAPH_SVG_NS, 'svg');
+        svg.setAttribute('class', 'glr-tac-svg');
+        svg.setAttribute('viewBox', '0 0 54 6');
+        svg.setAttribute('width', '54');
+        svg.setAttribute('height', '6');
+        svg.setAttribute('aria-hidden', 'true');
+        let curX = 0;
+        for (const b of tacBuckets) {
+          const bw = Math.max(2, (54 * b.count) / tacTotal);
+          const rect = document.createElementNS(GRAPH_SVG_NS, 'rect');
+          rect.setAttribute('x', curX.toFixed(1));
+          rect.setAttribute('y', '0');
+          rect.setAttribute('width', Math.min(54 - curX, bw).toFixed(1));
+          rect.setAttribute('height', '6');
+          rect.setAttribute('class', b.cls);
+          svg.appendChild(rect);
+          curX += bw;
+          if (curX >= 54) break;
+        }
+        const txt = document.createElement('span');
+        txt.className = 'glr-tac-txt';
+        txt.textContent = tacBuckets.slice(0, 3).map((b) => `${b.label} ${b.count}`).join(' · ');
+        tFrag.append(lbl, svg, txt);
+        liveRailTacticsEl.replaceChildren(tFrag);
+        liveRailTacticsEl.hidden = false;
+      } else {
+        liveRailTacticsEl.hidden = true;
+      }
+    }
+    if (liveRailTickerEl) {
+      if (latestExpeditionHeadline && latestExpeditionHeadline.text) {
+        const tFrag = document.createDocumentFragment();
+        const tag = document.createElement('span');
+        tag.className = `glr-tick-tag tk-${latestExpeditionHeadline.kind || 'think'}`;
+        tag.textContent = latestExpeditionHeadline.code || 'LIVE';
+        const txt = document.createElement('span');
+        txt.className = 'glr-tick-txt';
+        txt.textContent = latestExpeditionHeadline.text;
+        tFrag.append(tag, txt);
+        liveRailTickerEl.replaceChildren(tFrag);
+        liveRailTickerEl.hidden = false;
+      } else {
+        liveRailTickerEl.hidden = true;
+      }
+    }
     if (liveRailChipsEl) {
+      const frag = document.createDocumentFragment();
+      const virtualList = [...frontierVirtualByMod.values()]
+        .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+        .slice(0, 3);
+      for (const v of virtualList) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'glr-chip st-frontier';
+        btn.title = `${v.module} (in-flight frontier module pending next graph snapshot) — click to fly & inspect`;
+        const dot = document.createElement('span');
+        dot.className = 'glr-chip-dot';
+        const nm = document.createElement('span');
+        nm.className = 'glr-chip-nm';
+        nm.textContent = `✦ ${v.leaf}`;
+        const tag = document.createElement('span');
+        tag.className = 'glr-chip-ms';
+        tag.textContent = 'LIVE';
+        btn.append(dot, nm, tag);
+        btn.addEventListener('click', () => flyToVirtual(v.module, 2.4, true));
+        frag.appendChild(btn);
+      }
       const prio = (st) => (st === LIVE_FAILED ? 5 : st === LIVE_WORKING ? 4 : st === LIVE_SORRY ? 3 : st === LIVE_BUILT ? 2 : 1);
+      const maxIndexed = Math.max(3, 7 - virtualList.length);
       const ranked = [...sessionLiveById.entries()]
         .filter(([id]) => !isHiddenBarrel(id) && rows[id])
         .sort((a, b) => prio(b[1].status) - prio(a[1].status) || (b[1].ts || 0) - (a[1].ts || 0))
-        .slice(0, 6);
-      const frag = document.createDocumentFragment();
+        .slice(0, maxIndexed);
       for (const [id, info] of ranked) {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -2618,17 +3312,44 @@ function isNoiseTraceEvent(ev) {
   function ingestActiveModules(list, { triggerImpulses = false } = {}) {
     if (!Array.isArray(list) || !list.length) return;
     let changed = false;
+    let newestTs = 0;
+    let newestTarget = null;
     for (const m of list) {
       if (!m?.module) continue;
-      const id = resolveModuleId(m.module);
-      if (id < 0) continue;
+      const cleanMod = normalizeGraphModPath(m.module);
+      if (!cleanMod) continue;
       const code = statusStringToLiveCode(m.status || 'active');
       if (code === LIVE_NONE) continue;
+      const mTs = +m.ts || Date.now();
+      const id = resolveModuleId(cleanMod);
+      if (id < 0) {
+        // Brand-new in-flight module not yet extracted into graph.bin (e.g. PhysProof.Util.ZeroAxiomKit)
+        const prevV = frontierVirtualByMod.get(cleanMod);
+        const vRec = upsertFrontierVirtual(cleanMod, {
+          status: code === LIVE_ACTIVE ? LIVE_WORKING : code,
+          ts: mTs,
+          elapsed_ms: +m.elapsed_ms || 0,
+          traces: +m.traces || 0,
+          lastOp: code === LIVE_BUILT ? 'BUILT' : code === LIVE_FAILED ? 'FAIL' : 'IN-FLIGHT',
+        });
+        if (vRec) {
+          if (!prevV || prevV.status !== vRec.status) changed = true;
+          if (triggerImpulses) {
+            burstRings.push({ nodeId: -1, virtualMod: cleanMod, ts: performance.now(), pulseKind: code === LIVE_FAILED ? 3 : code === LIVE_BUILT ? 2 : 0, maxR: 26, doubleRing: true, inward: false });
+            if (burstRings.length > 48) burstRings.shift();
+          }
+          if (mTs >= newestTs) {
+            newestTs = mTs;
+            newestTarget = { id: -1, virtualMod: cleanMod };
+          }
+        }
+        continue;
+      }
       const prev = sessionLiveById.get(id);
       const isFreshTransition = triggerImpulses && (!prev || prev.status !== code);
       if (
         setNodeLiveStatus(id, code, {
-          ts: +m.ts || Date.now(),
+          ts: mTs,
           elapsed_ms: +m.elapsed_ms || 0,
           traces: +m.traces || 0,
           flash: isFreshTransition ? 1.0 : 0,
@@ -2637,6 +3358,13 @@ function isNoiseTraceEvent(ev) {
       ) {
         changed = true;
       }
+      if (mTs >= newestTs && !isHiddenBarrel(id)) {
+        newestTs = mTs;
+        newestTarget = { id, virtualMod: '' };
+      }
+    }
+    if (newestTarget && lastFocusTarget.id < 0 && !lastFocusTarget.virtualMod) {
+      recordFocusTarget(newestTarget.id, newestTarget.virtualMod, newestTs, 'active');
     }
     renderLiveSignalRail();
     if (changed) {
@@ -2645,36 +3373,36 @@ function isNoiseTraceEvent(ev) {
     }
   }
 
-  function showCallout(ev, nodeId) {
-    activeCalloutEvent = { ev, nodeId };
+  function showCallout(ev, nodeId, virtualMod = '') {
+    activeCalloutEvent = { ev, nodeId, virtualMod: virtualMod || '' };
     if (!calloutEl || calloutDismissed) return;
-    if (selectedId >= 0 && window.matchMedia('(max-width: 767px)').matches) {
+    if ((selectedId >= 0 || selectedVirtualMod) && window.matchMedia('(max-width: 767px)').matches) {
       calloutEl.hidden = true;
       return;
     }
     calloutEl.hidden = false;
     calloutEl.className = `graph-callout ${kindClassName(ev)}`;
-    const ls = classifyLiveStatusForEvent(ev);
-    const tagTxt =
-      ls === LIVE_BUILT
-        ? 'BUILT ✓'
-        : ls === LIVE_FAILED
-          ? 'FAILED ✕'
-          : ls === LIVE_WORKING
-            ? 'BUILDING'
-            : ls === LIVE_SORRY
-              ? 'SORRY'
-              : (ev.kind || 'status').toUpperCase();
-    if (callTagEl) callTagEl.textContent = tagTxt;
+    const op = classifyLiveActivityOp(ev);
+    if (callTagEl) {
+      if (op.kind === 'lean') {
+        callTagEl.replaceChildren(createGraphLeanSvg('glr-lean-svg'));
+      } else {
+        callTagEl.textContent = op.label || op.code || (ev.kind || 'status').toUpperCase();
+      }
+    }
     const clock = ev.ts ? fmtLocalClock(ev.ts) : '';
     const bits = [ev.seq ? `#${ev.seq}` : '', clock, ev.model || ''].filter(Boolean);
     if (callMetaEl) callMetaEl.textContent = bits.join(' · ');
-    if (callModEl) callModEl.textContent = ev.module || rows[nodeId]?.path || '';
+    const shownMod = virtualMod
+      ? `✦ ${virtualMod} (IN-FLIGHT)`
+      : (normalizeGraphModPath(ev.module) || rows[nodeId]?.path || '');
+    if (callModEl) callModEl.textContent = shownMod;
     if (callTxtEl) callTxtEl.textContent = (ev.text || '').replace(/\s+/g, ' ').trim().slice(0, 180);
   }
 
   function flyToNode(id, targetZoom = 2.6, select = false) {
     if (id < 0 || id >= nodeCount) return;
+    selectedVirtualMod = '';
     const wx = curPos[id * 2];
     const wy = curPos[id * 2 + 1];
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
@@ -2688,55 +3416,291 @@ function isNoiseTraceEvent(ev) {
     }
   }
 
+  function updateVirtualInspector(modPath) {
+    if (!inspectorEl) return;
+    const v = frontierVirtualByMod.get(modPath);
+    if (!v) {
+      selectedVirtualMod = '';
+      updateInspector(-1, null);
+      return;
+    }
+    selectedId = -1;
+    selectedVirtualMod = modPath;
+    computeCone(-1);
+    inspectorEl.classList.add('is-open');
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    if (isMobile && calloutEl) calloutEl.hidden = true;
+    if (hudLegendWrapEl && !hudLegendWrapEl.hidden && hudLegendToggleBtn) {
+      hudLegendWrapEl.hidden = true;
+      hudLegendToggleBtn.setAttribute('aria-expanded', 'false');
+      hudLegendToggleBtn.textContent = 'KEY ▾';
+    }
+    const frag = document.createDocumentFragment();
+    const hdrRow = document.createElement('div');
+    hdrRow.className = 'g-mod-hdr';
+    const title = document.createElement('div');
+    title.className = 'g-mod-title';
+    title.textContent = `✦ ${v.module.replace(/\./g, '.\u200b')}`;
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'gcall-x';
+    closeBtn.setAttribute('aria-label', 'Close in-flight frontier dossier');
+    closeBtn.textContent = '✕';
+    closeBtn.addEventListener('click', () => {
+      selectedVirtualMod = '';
+      updateInspector(-1, null);
+    });
+    hdrRow.append(title, closeBtn);
+
+    const sub = document.createElement('div');
+    sub.className = 'g-mod-desc';
+    sub.textContent = 'In-flight frontier Lean 4 module forged in the active live expedition (pending next PPLG graph snapshot). Anchored structurally to its namespace siblings.';
+
+    const badgeRow = document.createElement('div');
+    badgeRow.className = 'g-mod-blast';
+    const pill = document.createElement('span');
+    pill.className = 'badge badge-live';
+    pill.textContent = `✦ IN-FLIGHT FRONTIER · ${v.lastOp || 'LIVE'}`;
+    badgeRow.appendChild(pill);
+    if (v.traces > 0) {
+      const trPill = document.createElement('span');
+      trPill.className = 'badge';
+      trPill.textContent = `${v.traces} LIVE TRACES`;
+      badgeRow.appendChild(trPill);
+    }
+    frag.append(hdrRow, sub, badgeRow);
+
+    if (v.anchorIds?.length) {
+      const sec = document.createElement('div');
+      sec.className = 'g-why-sec';
+      const lbl = document.createElement('div');
+      lbl.className = 'g-why-lbl';
+      lbl.textContent = `STRUCTURAL ANCHOR SIBLINGS (${v.anchorIds.length})`;
+      const list = document.createElement('div');
+      list.className = 'g-why-list';
+      for (const aid of v.anchorIds) {
+        const r = rows[aid];
+        if (!r) continue;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'g-why-chip';
+        const nm = document.createElement('span');
+        nm.className = 'g-why-nm';
+        nm.textContent = shortModName(r.path);
+        const tg = document.createElement('span');
+        tg.className = 'g-why-tag c-live';
+        tg.textContent = 'ANCHOR';
+        b.append(nm, tg);
+        b.addEventListener('click', () => flyToNode(aid, 2.5, true));
+        list.appendChild(b);
+      }
+      sec.append(lbl, list);
+      frag.appendChild(sec);
+    }
+
+    const vTraces = tracesByVirtualMod.get(v.module);
+    if (vTraces?.length) {
+      const trBox = document.createElement('div');
+      trBox.className = 'g-mod-traces';
+      for (const ev of vTraces.slice(-4).reverse()) {
+        const row = document.createElement('div');
+        row.className = `g-trace-mini ${kindClassName(ev)}`;
+        const st = document.createElement('strong');
+        st.textContent = `${classifyLiveActivityOp(ev).code} #${ev.seq || 0} `;
+        row.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
+        trBox.appendChild(row);
+      }
+      frag.appendChild(trBox);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'g-mod-actions';
+    if (onOpenSource) {
+      const sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'btn btn-verify';
+      sb.textContent = 'SOURCE';
+      sb.title = `Open ${v.module} in Lean 4 source viewer`;
+      sb.addEventListener('click', () => onOpenSource(v.module));
+      actions.appendChild(sb);
+    }
+    if (onOpenLiveFeed) {
+      const lb = document.createElement('button');
+      lb.type = 'button';
+      lb.className = 'btn btn-live';
+      lb.textContent = 'LIVE FEED';
+      lb.addEventListener('click', () => onOpenLiveFeed());
+      actions.appendChild(lb);
+    }
+    if (onOpenInIndex) {
+      const ib = document.createElement('button');
+      ib.type = 'button';
+      ib.className = 'btn';
+      ib.textContent = 'INDEX';
+      ib.addEventListener('click', () => onOpenInIndex(v.module));
+      actions.appendChild(ib);
+    }
+    frag.appendChild(actions);
+    inspectorEl.replaceChildren(frag);
+  }
+
+  function flyToVirtual(modPath, targetZoom = 2.4, select = false) {
+    const v = frontierVirtualByMod.get(modPath);
+    if (!v) return false;
+    const [wx, wy] = computeVirtualPos(v);
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const finalZoom = Math.max(zoom, targetZoom);
+    const yShift = isMobile && select ? 0.44 / finalZoom : 0;
+    camTarget = { panX: -wx, panY: -wy + yShift, zoom: finalZoom };
+    if (select) updateVirtualInspector(modPath);
+    lastOverlayTs = 0;
+    return true;
+  }
+
+  function pushOpToast(id, virtualMod, label, pulseKind, now) {
+    if (!label) return;
+    const key = id >= 0 ? `n:${id}` : `v:${virtualMod}`;
+    const lastAt = lastToastAtByKey.get(key) || 0;
+    const isMajor = pulseKind === 2 || pulseKind === 3 || label.startsWith('✓') || label === 'DISPATCH';
+    if (!isMajor && now - lastAt < 720) return;
+    lastToastAtByKey.set(key, now);
+    builtToasts.push({ nodeId: id, virtualMod: virtualMod || '', ts: now, label, pulseKind });
+    if (builtToasts.length > 16) builtToasts.shift();
+  }
+
+  function pushTraceArc(srcId, srcVirt, dstId, dstVirt, pulseKind, now) {
+    if (srcId === dstId && (srcVirt || '') === (dstVirt || '')) return;
+    if (srcId < 0 && !srcVirt) return;
+    if (dstId < 0 && !dstVirt) return;
+    traceArcs.push({ srcId, srcVirt: srcVirt || '', dstId, dstVirt: dstVirt || '', ts: now, pulseKind });
+    if (traceArcs.length > 10) traceArcs.shift();
+  }
+
   let lastTraceNode = -1;
+  let lastTraceVirt = '';
   const BUILT_MS_RE = /\(([\d.]+)(ms|s)\)/;
-  function animateEventOnGraph(ev, { followCamera = false, paintCallout = true } = {}) {
-    const id = resolveModuleId(ev?.module);
-    if (id < 0) return -1;
+  function animateEventOnGraph(ev, { followCamera = false, paintCallout = true, resolved = null } = {}) {
+    const res = resolved || resolveEventTargets(ev);
+    const { primaryId: id, primaryVirt: vMod, allIds, allVirts, op, carriedOver } = res;
+    if (id < 0 && !vMod) return -1;
     const now = performance.now();
-    const pk = pulseKindForEvent(ev);
-    const ls = classifyLiveStatusForEvent(ev);
+    const pk = op.pulseKind;
+    const ls = classifyLiveStatusForEvent(ev, op);
     const noise = isNoiseTraceEvent(ev);
     const dm = typeof ev?.text === 'string' ? BUILT_MS_RE.exec(ev.text) : null;
     const durMs = dm ? Math.round(parseFloat(dm[1]) * (dm[2] === 's' ? 1000 : 1)) : 0;
 
     if (!noise) {
-      stateF32[id * 4 + 1] = 1.0;
-      nodeHeat[id] = Math.min(1.0, Math.max(nodeHeat[id], 0.35) + 0.30);
-      stateF32[id * 4 + 3] = nodeHeat[id];
-      epistF32[id * 4 + 3] = pk;
-      stateDirty = true;
-      epistDirty = true;
-
-      const statusChanged = setNodeLiveStatus(id, ls, {
-        ts: ev.ts || Date.now(),
-        elapsed_ms: ls === LIVE_BUILT ? durMs : 0,
-        flash: 1.0,
-        triggerImpulse: ls === LIVE_BUILT || ls === LIVE_FAILED || ls === LIVE_WORKING || ls === LIVE_SORRY,
-        text: ev.text || '',
-      });
-      renderLiveSignalRail();
-      if (statusChanged) rebuildParticles();
-
-      // Keep at most 3 short-lived (2.2s) subtle focus comets instead of 60s crisscrossing noodles
-      if (lastTraceNode >= 0 && lastTraceNode !== id && (ls === LIVE_BUILT || ls === LIVE_FAILED || ls === LIVE_WORKING)) {
-        traceArcs.push({ srcId: lastTraceNode, dstId: id, ts: now, pulseKind: pk });
-        if (traceArcs.length > 3) traceArcs.shift();
+      let focusChanged = false;
+      if (!carriedOver || (lastFocusTarget.id < 0 && !lastFocusTarget.virtualMod)) {
+        const prevFocusId = lastFocusTarget.id;
+        const prevFocusVirt = lastFocusTarget.virtualMod;
+        recordFocusTarget(id, vMod, ev.ts || Date.now(), op.kind);
+        focusChanged = prevFocusId !== id || prevFocusVirt !== vMod;
       }
+
+      const effLiveStatus = carriedOver ? LIVE_ACTIVE : ls;
+      if (id >= 0) {
+        stateF32[id * 4 + 1] = Math.max(stateF32[id * 4 + 1], op.kind === 'read' || op.kind === 'lean' ? 0.65 : 1.0);
+        nodeHeat[id] = Math.min(1.0, Math.max(nodeHeat[id], 0.35) + (carriedOver ? 0.12 : 0.25));
+        stateF32[id * 4 + 3] = nodeHeat[id];
+        epistF32[id * 4 + 3] = Math.min(3, pk);
+        stateDirty = true;
+        epistDirty = true;
+
+        const statusChanged = setNodeLiveStatus(id, effLiveStatus, {
+          ts: ev.ts || Date.now(),
+          elapsed_ms: effLiveStatus === LIVE_BUILT ? durMs : 0,
+          flash: carriedOver ? 0.65 : 1.0,
+          triggerImpulse: !carriedOver && (effLiveStatus === LIVE_BUILT || effLiveStatus === LIVE_FAILED || effLiveStatus === LIVE_WORKING || effLiveStatus === LIVE_SORRY),
+          text: carriedOver ? '' : (ev.text || ''),
+        });
+        if (statusChanged || focusChanged) rebuildParticles();
+      } else if (vMod) {
+        upsertFrontierVirtual(vMod, {
+          status: effLiveStatus === LIVE_ACTIVE ? LIVE_WORKING : effLiveStatus,
+          ts: ev.ts || Date.now(),
+          elapsed_ms: effLiveStatus === LIVE_BUILT ? durMs : 0,
+          lastOp: op.code,
+          text: carriedOver ? '' : (ev.text || ''),
+        });
+        if (focusChanged) rebuildParticles();
+      }
+
+      // Connect tactical focus comets whenever focus moves across nodes/frontier or multiple modules co-appear
+      if (lastTraceNode >= 0 || lastTraceVirt) {
+        if (lastTraceNode !== id || lastTraceVirt !== vMod) {
+          pushTraceArc(lastTraceNode, lastTraceVirt, id, vMod, pk, now);
+        }
+      }
+      // Co-mentioned modules in thinking / audit / dispatch form tactical bridge arcs
+      for (const coId of allIds.slice(1, 5)) {
+        pushTraceArc(id, vMod, coId, '', pk, now);
+        stateF32[coId * 4 + 1] = Math.max(stateF32[coId * 4 + 1], 0.75);
+        stateDirty = true;
+      }
+      for (const coV of allVirts) {
+        if (coV !== vMod) pushTraceArc(id, vMod, -1, coV, pk, now);
+      }
+
+      // Multi-track expedition fan-out (invoke_subagent / swarm / [DISPATCH] / parallel tracks)
+      if (op.isExpeditionFanout) {
+        let fanned = 0;
+        for (const ft of recentFocusRing) {
+          if (ft.id === id && ft.virtualMod === vMod) continue;
+          pushTraceArc(id, vMod, ft.id, ft.virtualMod, 4, now);
+          if (++fanned >= 4) break;
+        }
+        for (const v of frontierVirtualByMod.values()) {
+          if (v.module !== vMod && fanned < 4) {
+            pushTraceArc(id, vMod, -1, v.module, 4, now);
+            fanned++;
+          }
+        }
+      }
+
       lastTraceNode = id;
+      lastTraceVirt = vMod;
 
-      if (ls === LIVE_ACTIVE) {
-        burstRings.push({ nodeId: id, ts: now, pulseKind: pk, maxR: 20, doubleRing: false });
-        if (burstRings.length > 40) burstRings.shift();
+      // Operation-specific precision optical pulse signatures (READ inward scan, EXEC ripple, EDIT forge, AUDIT violet sonar, THINK wave)
+      if (effLiveStatus === LIVE_ACTIVE || vMod) {
+        const isAuditOrDispatch = op.kind === 'audit' || op.kind === 'dispatch' || op.kind === 'agent';
+        const maxR = isAuditOrDispatch ? 32 : op.kind === 'exec' ? 28 : op.kind === 'read' ? 24 : 22;
+        burstRings.push({
+          nodeId: id,
+          virtualMod: vMod,
+          ts: now,
+          pulseKind: pk,
+          maxR,
+          doubleRing: isAuditOrDispatch || op.kind === 'exec',
+          inward: Boolean(op.inward),
+        });
+        if (burstRings.length > 48) burstRings.shift();
+
+        if (id >= 0) {
+          if (op.kind === 'exec' || op.kind === 'lean') {
+            spawnSparkBurst(id, 1, op.kind === 'lean' ? 6 : 10, 0.56);
+            if (op.kind === 'exec') triggerTopologicalRipple(id, 2, now, true);
+          } else if (op.kind === 'edit') {
+            spawnSparkBurst(id, 4, 14, 0.62);
+          } else if (isAuditOrDispatch) {
+            spawnSparkBurst(id, 0, 12, 0.64);
+            triggerTopologicalRipple(id, 0, now, false);
+          }
+        }
+        pushOpToast(id, vMod, op.label, pk, now);
       }
+
+      renderLiveSignalRail();
     }
 
     if (paintCallout && !noise) {
       calloutDismissed = false;
-      showCallout(ev, id);
+      showCallout(ev, id, vMod);
     }
     if (followCamera && !noise) {
-      camTarget = { panX: -curPos[id * 2], panY: -curPos[id * 2 + 1], zoom: Math.max(zoom, 1.9) };
+      const pt = resolveEndpointWorld(id, vMod);
+      if (pt) camTarget = { panX: -pt[0], panY: -pt[1], zoom: Math.max(zoom, 1.9) };
     }
     lastOverlayTs = 0;
     return id;
@@ -2748,12 +3712,18 @@ function isNoiseTraceEvent(ev) {
     scrubRangeEl.max = String(Math.max(0, n - 1));
     scrubRangeEl.value = String(Math.max(0, Math.min(replayCursor, Math.max(0, n - 1))));
     if (n === 0) {
-      scrubInfoEl.textContent = liveStreamActive ? 'LIVE · awaiting module trace…' : 'STANDBY · no module trace yet';
+      scrubInfoEl.textContent = liveStreamActive ? 'LIVE · awaiting expedition trace…' : 'STANDBY · no module trace yet';
     } else {
       const idx = Math.max(0, Math.min(replayCursor, n - 1));
-      const ev = traceTimeline[idx];
-      const tag = (ev.kind || 'status').toUpperCase();
-      scrubInfoEl.textContent = `${idx + 1}/${n} · #${ev.seq || 0} ${tag} · ${shortModName(ev.module)}`;
+      const item = traceTimeline[idx];
+      const ev = item?.ev || item;
+      const op = classifyLiveActivityOp(ev);
+      const shownMod = item?.virtualMod
+        ? `✦ ${item.virtualMod.split('.').slice(-1)[0]}`
+        : item?.id >= 0 && rows[item.id]
+          ? shortModName(rows[item.id].path)
+          : shortModName(ev.module || 'PhysProof');
+      scrubInfoEl.textContent = `${idx + 1}/${n} · #${ev.seq || 0} ${op.label} · ${shownMod}`;
     }
     if (scrubPlayBtn) {
       scrubPlayBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
@@ -3219,6 +4189,26 @@ function isNoiseTraceEvent(ev) {
     return id >= 0 && isHiddenBarrel(id) ? -1 : id;
   }
 
+  function pickFrontierVirtual(clientX, clientY, radiusScale = 1) {
+    if (!frontierVirtualByMod.size || deltaMilestone) return '';
+    const { wx, wy } = screenToWorld(clientX, clientY);
+    const hitR = (0.042 * radiusScale) / Math.max(0.35, zoom);
+    const hitR2 = hitR * hitR;
+    let bestMod = '';
+    let bestD2 = hitR2;
+    for (const [mod, v] of frontierVirtualByMod.entries()) {
+      const [vx, vy] = computeVirtualPos(v);
+      const dx = wx - vx;
+      const dy = wy - vy;
+      const d2 = dx * dx + dy * dy;
+      if (d2 <= bestD2) {
+        bestD2 = d2;
+        bestMod = mod;
+      }
+    }
+    return bestMod;
+  }
+
   function disableFollowOnUserInput() {
     camTarget = null;
     if (followEnabled) setFollow(false);
@@ -3294,17 +4284,22 @@ function isNoiseTraceEvent(ev) {
       panX += ((dx / Math.max(1, rect.width)) * 2 * aspect) / zoom;
       panY -= ((dy / Math.max(1, rect.height)) * 2) / zoom;
     } else if (e.pointerType !== 'touch') {
-      const hit = pickNode(e.clientX, e.clientY);
+      const vHit = pickFrontierVirtual(e.clientX, e.clientY);
+      if (vHit !== hoveredVirtualMod) {
+        hoveredVirtualMod = vHit;
+        lastOverlayTs = 0;
+      }
+      const hit = vHit ? -1 : pickNode(e.clientX, e.clientY);
+      canvas.style.cursor = (vHit || hit >= 0) ? 'pointer' : 'grab';
       if (hit !== hoveredId) {
         hoveredId = hit;
-        canvas.style.cursor = hit >= 0 ? 'pointer' : 'grab';
         // O(deg) zero-drift hover 1-hop spotlight in graph.wasm (nodes stay rock-steady for clicking!)
         if (graphWasm.compute_hover_hood) {
           graphWasm.compute_hover_hood(selectedId < 0 ? hit : -1);
           for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = hoverTagU8[i];
           liveDirty = true;
         }
-        if (selectedId < 0) {
+        if (selectedId < 0 && !selectedVirtualMod) {
           rebuildParticles();
           updateInspector(hit, null);
         }
@@ -3312,6 +4307,10 @@ function isNoiseTraceEvent(ev) {
     }
   });
   canvas.addEventListener('pointerleave', () => {
+    if (hoveredVirtualMod) {
+      hoveredVirtualMod = '';
+      lastOverlayTs = 0;
+    }
     if (hoveredId >= 0) {
       hoveredId = -1;
       if (graphWasm.compute_hover_hood) {
@@ -3319,7 +4318,7 @@ function isNoiseTraceEvent(ev) {
         for (let i = 0; i < nodeCount; i++) liveF32[i * 4 + 2] = 0;
         liveDirty = true;
       }
-      if (selectedId < 0) {
+      if (selectedId < 0 && !selectedVirtualMod) {
         rebuildParticles();
         updateInspector(-1, null);
       }
@@ -3328,18 +4327,26 @@ function isNoiseTraceEvent(ev) {
   function releasePointer(e, allowClick) {
     if (allowClick && activePointers.size === 1 && dragging && !moved) {
       disableFollowOnUserInput();
-      const hit = pickNode(e.clientX, e.clientY, e.pointerType === 'touch' ? 1.75 : 1);
-      selectedId = hit;
-      const stats = computeCone(selectedId);
-      updateInspector(selectedId, selectedId >= 0 ? stats : null);
-      if (selectedId >= 0 && window.matchMedia('(max-width: 767px)').matches) {
-        const rect = canvas.getBoundingClientRect();
-        if (e.clientY - rect.top > rect.height * 0.50) {
-          camTarget = {
-            panX: -curPos[selectedId * 2],
-            panY: -curPos[selectedId * 2 + 1] + 0.44 / zoom,
-            zoom,
-          };
+      const rScale = e.pointerType === 'touch' ? 1.75 : 1;
+      const vHit = pickFrontierVirtual(e.clientX, e.clientY, rScale);
+      if (vHit) {
+        updateVirtualInspector(vHit);
+        lastOverlayTs = 0;
+      } else {
+        selectedVirtualMod = '';
+        const hit = pickNode(e.clientX, e.clientY, rScale);
+        selectedId = hit;
+        const stats = computeCone(selectedId);
+        updateInspector(selectedId, selectedId >= 0 ? stats : null);
+        if (selectedId >= 0 && window.matchMedia('(max-width: 767px)').matches) {
+          const rect = canvas.getBoundingClientRect();
+          if (e.clientY - rect.top > rect.height * 0.50) {
+            camTarget = {
+              panX: -curPos[selectedId * 2],
+              panY: -curPos[selectedId * 2 + 1] + 0.44 / zoom,
+              zoom,
+            };
+          }
         }
       }
     }
@@ -3637,6 +4644,8 @@ function isNoiseTraceEvent(ev) {
     if (followBtn) followBtn.setAttribute('aria-pressed', followEnabled ? 'true' : 'false');
     if (followEnabled && activeCalloutEvent?.nodeId >= 0) {
       flyToNode(activeCalloutEvent.nodeId, 1.9, false);
+    } else if (followEnabled && activeCalloutEvent?.virtualMod) {
+      flyToVirtual(activeCalloutEvent.virtualMod, 1.9, false);
     }
   }
 
@@ -3822,6 +4831,8 @@ function isNoiseTraceEvent(ev) {
     calloutEl.addEventListener('click', () => {
       if (activeCalloutEvent?.nodeId >= 0) {
         flyToNode(activeCalloutEvent.nodeId, 2.4, true);
+      } else if (activeCalloutEvent?.virtualMod) {
+        flyToVirtual(activeCalloutEvent.virtualMod, 2.4, true);
       }
     });
   }
@@ -3833,6 +4844,7 @@ function isNoiseTraceEvent(ev) {
         replayCursor = -1;
         traceArcs.length = 0;
         lastTraceNode = -1;
+        lastTraceVirt = '';
       }
       lastReplayStepTs = performance.now();
       syncScrubberUi();
@@ -3853,9 +4865,12 @@ function isNoiseTraceEvent(ev) {
       // Rebuild trailing window of up to 16 arcs leading up to cursor
       traceArcs.length = 0;
       lastTraceNode = -1;
+      lastTraceVirt = '';
       const start = Math.max(0, idx - 16);
       for (let k = start; k <= idx; k++) {
-        animateEventOnGraph(traceTimeline[k], { followCamera: k === idx && followEnabled, paintCallout: k === idx });
+        const item = traceTimeline[k];
+        const ev = item?.ev || item;
+        animateEventOnGraph(ev, { followCamera: k === idx && followEnabled, paintCallout: k === idx, resolved: item?.resolved || null });
       }
       syncScrubberUi();
     });
@@ -3865,7 +4880,8 @@ function isNoiseTraceEvent(ev) {
       isPlaying = false;
       if (traceTimeline.length) {
         replayCursor = traceTimeline.length - 1;
-        animateEventOnGraph(traceTimeline[replayCursor], { followCamera: followEnabled, paintCallout: true });
+        const item = traceTimeline[replayCursor];
+        animateEventOnGraph(item?.ev || item, { followCamera: followEnabled, paintCallout: true, resolved: item?.resolved || null });
       }
       syncScrubberUi();
     });
@@ -4897,63 +5913,82 @@ function isNoiseTraceEvent(ev) {
     }
     o2d.restore();
 
-    // 3. Short-Lived Optical Focus Comets (max 3, dissolve cleanly in 2.2s — zero 60s noodle clutter!)
+    // 3. Short-Lived Optical Focus & Expedition Comets (max 10, dissolve cleanly in 3.0s — zero 60s noodle clutter!)
     const now = performance.now();
     for (let i = traceArcs.length - 1; i >= 0; i--) {
       const a = traceArcs[i];
       const age = (now - a.ts) / 1000;
-      if (age > 2.2) {
+      if (age > 3.0) {
         traceArcs.splice(i, 1);
         continue;
       }
-      const p = age / 2.2;
-      const alpha = (1 - p) * (1 - p) * 0.55;
-      const [x1, y1] = toPx(curPos[a.srcId * 2], curPos[a.srcId * 2 + 1]);
-      const [x2, y2] = toPx(curPos[a.dstId * 2], curPos[a.dstId * 2 + 1]);
-      const mx = (x1 + x2) * 0.5 + (y1 - y2) * 0.10;
-      const my = (y1 + y2) * 0.5 + (x2 - x1) * 0.10;
+      const sp = resolveEndpointWorld(a.srcId, a.srcVirt);
+      const dp = resolveEndpointWorld(a.dstId, a.dstVirt);
+      if (!sp || !dp) {
+        traceArcs.splice(i, 1);
+        continue;
+      }
+      const p = age / 3.0;
+      const alpha = (1 - p) * (1 - p) * 0.68;
+      const [x1, y1] = toPx(sp[0], sp[1]);
+      const [x2, y2] = toPx(dp[0], dp[1]);
+      const mx = (x1 + x2) * 0.5 + (y1 - y2) * 0.12;
+      const my = (y1 + y2) * 0.5 + (x2 - x1) * 0.12;
       o2d.strokeStyle = colorForPulseKind(a.pulseKind, +alpha.toFixed(3));
-      o2d.lineWidth = 1.2 * dpr;
+      o2d.lineWidth = (a.pulseKind === 4 ? 1.55 : 1.3) * dpr;
       o2d.beginPath();
       o2d.moveTo(x1, y1);
       o2d.quadraticCurveTo(mx, my, x2, y2);
       o2d.stroke();
 
-      if (age < 0.55) {
-        const t = age / 0.55;
+      if (age < 0.72) {
+        const t = age / 0.72;
         const u = 1 - t;
         const bx = u * u * x1 + 2 * u * t * mx + t * t * x2;
         const by = u * u * y1 + 2 * u * t * my + t * t * y2;
+        o2d.fillStyle = colorForPulseKind(a.pulseKind, 0.38);
+        o2d.beginPath();
+        o2d.arc(bx, by, 5.2 * dpr, 0, Math.PI * 2);
+        o2d.fill();
         o2d.fillStyle = '#ffffff';
         o2d.beginPath();
-        o2d.arc(bx, by, 2.8 * dpr, 0, Math.PI * 2);
+        o2d.arc(bx, by, 2.7 * dpr, 0, Math.PI * 2);
         o2d.fill();
       }
     }
 
-    // 3b. Tight Optical Burst Shockwave Rings (precision single or concentric double rings)
+    // 3b. Tight Optical Burst & Inward-READ Scan Rings (precision single or concentric double rings)
     for (let i = burstRings.length - 1; i >= 0; i--) {
       const br = burstRings[i];
       const age = (now - br.ts) / 1000;
-      if (age > 1.05) {
+      if (age > 1.15) {
         burstRings.splice(i, 1);
         continue;
       }
-      const p = age / 1.05;
+      const pt = resolveEndpointWorld(br.nodeId, br.virtualMod);
+      if (!pt) {
+        burstRings.splice(i, 1);
+        continue;
+      }
+      const p = age / 1.15;
       const ease = 1 - Math.pow(1 - p, 3);
-      const [bx, by] = toPx(curPos[br.nodeId * 2], curPos[br.nodeId * 2 + 1]);
+      const [bx, by] = toPx(pt[0], pt[1]);
       if (bx < -48 || bx > w + 48 || by < -48 || by > h + 48) continue;
-      const ringR = (5 + ease * br.maxR) * dpr;
-      const ringAlpha = Math.max(0, (1 - p) * (1 - p) * 0.90);
+      const ringR = br.inward
+        ? (4 + (1 - ease) * br.maxR) * dpr
+        : (5 + ease * br.maxR) * dpr;
+      const ringAlpha = Math.max(0, (1 - p) * (1 - p) * (br.inward ? 0.78 : 0.92));
       o2d.strokeStyle = colorForPulseKind(br.pulseKind, +ringAlpha.toFixed(3));
-      o2d.lineWidth = Math.max(1, (1.8 - p * 1.1) * dpr);
+      o2d.lineWidth = Math.max(1, (1.8 - p * 1.0) * dpr);
+      if (br.inward) o2d.setLineDash([3 * dpr, 3 * dpr]);
       o2d.beginPath();
       o2d.arc(bx, by, ringR, 0, Math.PI * 2);
       o2d.stroke();
+      if (br.inward) o2d.setLineDash([]);
       if (br.doubleRing && p > 0.08) {
         const p2 = (p - 0.08) / 0.92;
-        const r2 = (4 + (1 - Math.pow(1 - p2, 2.5)) * (br.maxR * 0.62)) * dpr;
-        const a2 = Math.max(0, (1 - p2) * (1 - p2) * 0.62);
+        const r2 = (4 + (1 - Math.pow(1 - p2, 2.5)) * (br.maxR * 0.64)) * dpr;
+        const a2 = Math.max(0, (1 - p2) * (1 - p2) * 0.65);
         o2d.strokeStyle = br.pulseKind === 2 ? `rgba(250, 204, 21, ${a2.toFixed(3)})` : colorForPulseKind(br.pulseKind, +a2.toFixed(3));
         o2d.lineWidth = Math.max(0.8, 1.1 * dpr);
         o2d.beginPath();
@@ -4962,24 +5997,33 @@ function isNoiseTraceEvent(ev) {
       }
     }
 
-    // 3c. Persistent Session Accomplishment & Live Fault Optical Reticles (WORKING / BUILT / FAILED / SORRY)
-    if (sessionLiveById.size > 0 && !deltaMilestone) {
-      const spin = (now * 0.0022) % (Math.PI * 2);
+    // 3c. Persistent Session Accomplishment, Live Focus Scanner & Fault Optical Reticles
+    const spin = (now * 0.0022) % (Math.PI * 2);
+    const liveHotNow = isLiveExpeditionHot();
+    if ((sessionLiveById.size > 0 || frontierVirtualByMod.size > 0 || builtToasts.length > 0) && !deltaMilestone) {
       o2d.save();
       for (const [id, info] of sessionLiveById.entries()) {
         if (isHiddenBarrel(id)) continue;
         const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
         if (px < -32 || px > w + 32 || py < -32 || py > h + 32) continue;
         const baseR = Math.max(4.6, nodeRadii[id] * Math.min(2.0, Math.max(0.74, Math.sqrt(zoom))) * dpr * 0.66);
-        if (info.status === LIVE_WORKING) {
-          // Precision 3-segment rotating optical compilation reticle
-          const r = baseR + 5.2 * dpr;
-          o2d.strokeStyle = 'rgba(56, 212, 255, 0.92)';
+        const isCurrentFocus = liveHotNow && id === lastFocusTarget.id;
+        if (info.status === LIVE_WORKING || isCurrentFocus) {
+          // Precision 3-segment rotating optical compilation / live-expedition scanner reticle
+          const r = baseR + 5.6 * dpr;
+          o2d.strokeStyle = info.status === LIVE_WORKING ? 'rgba(56, 212, 255, 0.94)' : 'rgba(125, 211, 252, 0.88)';
           o2d.lineWidth = 1.6 * dpr;
           for (let seg = 0; seg < 3; seg++) {
             const a0 = spin + seg * ((Math.PI * 2) / 3);
             o2d.beginPath();
             o2d.arc(px, py, r, a0, a0 + 1.25);
+            o2d.stroke();
+          }
+          if (info.status === LIVE_BUILT) {
+            o2d.strokeStyle = 'rgba(24, 232, 152, 0.86)';
+            o2d.lineWidth = 1.4 * dpr;
+            o2d.beginPath();
+            o2d.arc(px, py, baseR + 2.8 * dpr, 0, Math.PI * 2);
             o2d.stroke();
           }
         } else if (info.status === LIVE_FAILED) {
@@ -5013,31 +6057,101 @@ function isNoiseTraceEvent(ev) {
           o2d.stroke();
         }
       }
-      // Ephemeral rising "✓ BUILT 1.4s" optical confirmation chips (3.2s lifetime)
-      o2d.font = `700 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+
+      // 3d. In-Flight Frontier Satellite Beacons (brand-new modules like PhysProof.Util.ZeroAxiomKit pending next PPLG extract)
+      if (frontierVirtualByMod.size > 0) {
+        const breath = 0.5 + 0.5 * Math.sin(now * 0.0042);
+        for (const [mod, v] of frontierVirtualByMod.entries()) {
+          const [vwx, vwy] = computeVirtualPos(v);
+          const [vpx, vpy] = toPx(vwx, vwy);
+          if (vpx < -60 || vpx > w + 60 || vpy < -60 || vpy > h + 60) continue;
+
+          // Dashed luminous aurora tether filaments to structural namespace anchor siblings
+          o2d.strokeStyle = 'rgba(56, 232, 255, 0.52)';
+          o2d.lineWidth = 1.2 * dpr;
+          o2d.setLineDash([4 * dpr, 3.5 * dpr]);
+          for (const aid of v.anchorIds || []) {
+            if (aid < 0 || aid >= nodeCount) continue;
+            const [ax, ay] = toPx(curPos[aid * 2], curPos[aid * 2 + 1]);
+            const mx = (vpx + ax) * 0.5 + (vpy - ay) * 0.08;
+            const my = (vpy + ay) * 0.5 + (ax - vpx) * 0.08;
+            o2d.beginPath();
+            o2d.moveTo(ax, ay);
+            o2d.quadraticCurveTo(mx, my, vpx, vpy);
+            o2d.stroke();
+          }
+          o2d.setLineDash([]);
+
+          // Restrained OLED aurora bloom halo
+          const isHovV = hoveredVirtualMod === mod || selectedVirtualMod === mod;
+          const coreR = (isHovV ? 7.6 : 6.2 + breath * 1.0) * dpr;
+          const haloGrad = o2d.createRadialGradient(vpx, vpy, coreR * 0.3, vpx, vpy, coreR * 3.4);
+          haloGrad.addColorStop(0, 'rgba(56, 232, 255, 0.44)');
+          haloGrad.addColorStop(0.55, 'rgba(192, 132, 252, 0.16)');
+          haloGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          o2d.fillStyle = haloGrad;
+          o2d.beginPath();
+          o2d.arc(vpx, vpy, coreR * 3.4, 0, Math.PI * 2);
+          o2d.fill();
+
+          // Rotating 3-arc orbital scanner reticle (spins continuously while live!)
+          const retR = coreR + 5.8 * dpr;
+          o2d.strokeStyle = isHovV ? '#ffffff' : 'rgba(56, 232, 255, 0.92)';
+          o2d.lineWidth = (isHovV ? 1.9 : 1.55) * dpr;
+          const vSpin = liveHotNow ? spin : 0.4;
+          for (let seg = 0; seg < 3; seg++) {
+            const a0 = vSpin + seg * ((Math.PI * 2) / 3);
+            o2d.beginPath();
+            o2d.arc(vpx, vpy, retR, a0, a0 + 1.18);
+            o2d.stroke();
+          }
+
+          // Diamond-star frontier core
+          o2d.fillStyle = v.status === LIVE_FAILED ? '#ff5761' : v.status === LIVE_BUILT ? '#1ee89c' : '#38e8ff';
+          traceNodeShape2d(o2d, vpx, vpy, coreR, SHAPE_DIAMOND);
+          o2d.fill();
+          o2d.strokeStyle = '#e0f2fe';
+          o2d.lineWidth = 1.1 * dpr;
+          o2d.stroke();
+          o2d.fillStyle = '#ffffff';
+          o2d.beginPath();
+          o2d.arc(vpx, vpy, coreR * 0.34, 0, Math.PI * 2);
+          o2d.fill();
+        }
+      }
+
+      // Ephemeral rising optical activity & confirmation tags ("✓ BUILT 1.4s", "READ ×5", "EXEC", "AUDIT", "THINK", "DISPATCH")
+      o2d.font = `700 ${Math.round(9.2 * dpr)}px ui-monospace, monospace`;
       o2d.textAlign = 'center';
       o2d.textBaseline = 'bottom';
       for (let i = builtToasts.length - 1; i >= 0; i--) {
         const bt = builtToasts[i];
         const age = (now - bt.ts) / 1000;
-        if (age > 3.2) {
+        const maxAge = bt.label.startsWith('✓') || bt.label === 'DISPATCH' ? 3.2 : 2.1;
+        if (age > maxAge) {
           builtToasts.splice(i, 1);
           continue;
         }
-        const [px, py] = toPx(curPos[bt.nodeId * 2], curPos[bt.nodeId * 2 + 1]);
-        const lift = Math.min(1, age / 0.5) * 12 * dpr;
-        const alpha = age < 2.2 ? 0.96 : Math.max(0, 1 - (age - 2.2));
+        const pt = resolveEndpointWorld(bt.nodeId, bt.virtualMod);
+        if (!pt) continue;
+        const [px, py] = toPx(pt[0], pt[1]);
+        const lift = Math.min(1, age / 0.5) * 13 * dpr;
+        const fadeStart = maxAge - 0.85;
+        const alpha = age < fadeStart ? 0.94 : Math.max(0, 1 - (age - fadeStart) / 0.85);
+        const pk = bt.pulseKind ?? 2;
+        const bgCol = pk === 3 ? 'rgba(24, 4, 8, 0.90)' : pk === 4 ? 'rgba(16, 6, 26, 0.90)' : pk === 1 ? 'rgba(22, 14, 2, 0.90)' : pk === 2 ? 'rgba(2, 14, 10, 0.90)' : 'rgba(2, 12, 22, 0.90)';
+        const fgCol = pk === 3 ? '#fecaca' : pk === 4 ? '#e9d5ff' : pk === 1 ? '#fde68a' : pk === 2 ? '#a7f3d0' : '#bae6fd';
         const tw = o2d.measureText(bt.label).width;
         const bw = tw + 10 * dpr;
-        const bh = 15 * dpr;
+        const bh = 14.5 * dpr;
         const ty = py - 14 * dpr - lift;
         o2d.globalAlpha = alpha;
-        o2d.fillStyle = 'rgba(2, 14, 10, 0.90)';
+        o2d.fillStyle = bgCol;
         o2d.fillRect(px - bw * 0.5, ty - bh, bw, bh);
-        o2d.strokeStyle = 'rgba(24, 232, 152, 0.82)';
+        o2d.strokeStyle = colorForPulseKind(pk, 0.82);
         o2d.lineWidth = 1;
         o2d.strokeRect(px - bw * 0.5, ty - bh, bw, bh);
-        o2d.fillStyle = '#a7f3d0';
+        o2d.fillStyle = fgCol;
         o2d.fillText(bt.label, px, ty - 2 * dpr);
       }
       o2d.globalAlpha = 1;
@@ -5276,7 +6390,32 @@ function isNoiseTraceEvent(ev) {
       const tagPrefix = mTags?.length ? `[${mTags[0].id}] ` : '';
       tryLabel(focusId, `${tagPrefix}${rows[focusId].path}`, '#38bdf8', '#ffffff', true);
     }
-    // Priority 1.1: Always pin crisp optical labels for FAILED and actively WORKING builds (and recent BUILT in liveFocus)
+    // Priority 1.1: Always pin crisp optical labels for In-Flight Frontier Satellites, FAILED, WORKING, & Live Focus nodes
+    if (!deltaMilestone && frontierVirtualByMod.size > 0) {
+      o2d.font = `700 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      for (const [, v] of frontierVirtualByMod.entries()) {
+        const [vwx, vwy] = computeVirtualPos(v);
+        const [px, py] = toPx(vwx, vwy);
+        if (px < 4 * dpr || px > w - 4 * dpr || py < 18 * dpr || py > h - 44 * dpr) continue;
+        const labelTxt = `✦ ${v.leaf} · IN-FLIGHT`;
+        const tw = o2d.measureText(labelTxt).width;
+        const boxW = tw + padX * 2;
+        let x1 = px + 11 * dpr;
+        if (x1 + boxW > w - 6 * dpr) x1 = px - 11 * dpr - boxW;
+        x1 = Math.max(6 * dpr, Math.min(w - boxW - 6 * dpr, x1));
+        const y1 = Math.max(6 * dpr, Math.min(h - boxH - 42 * dpr, py - 11 * dpr));
+        placed.push([x1 - 3 * dpr, y1 - 2 * dpr, x1 + boxW + 3 * dpr, y1 + boxH + 2 * dpr]);
+        o2d.fillStyle = 'rgba(4, 12, 22, 0.92)';
+        o2d.fillRect(x1, y1, boxW, boxH);
+        o2d.strokeStyle = 'rgba(56, 232, 255, 0.88)';
+        o2d.lineWidth = 1.1;
+        o2d.strokeRect(x1, y1, boxW, boxH);
+        o2d.fillStyle = '#e0f2fe';
+        o2d.textAlign = 'left';
+        o2d.textBaseline = 'middle';
+        o2d.fillText(labelTxt, x1 + padX, y1 + boxH * 0.5);
+      }
+    }
     if (!deltaMilestone && sessionLiveById.size > 0) {
       o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
       for (const [id, info] of sessionLiveById.entries()) {
@@ -5286,6 +6425,8 @@ function isNoiseTraceEvent(ev) {
           tryLabel(id, `[FAIL] ${leaf}`, 'rgba(255, 82, 92, 0.92)', '#fecaca', true);
         } else if (info.status === LIVE_WORKING) {
           tryLabel(id, `[BUILD] ${leaf}`, 'rgba(56, 212, 255, 0.88)', '#e0f2fe', false);
+        } else if (liveHotNow && id === lastFocusTarget.id) {
+          tryLabel(id, `[LIVE] ${leaf}`, 'rgba(56, 212, 255, 0.82)', '#bae6fd', false);
         } else if (info.status === LIVE_BUILT && liveFocusEnabled) {
           const dur = fmtDurShort(info.elapsed_ms);
           tryLabel(id, dur ? `✓ ${leaf} ${dur}` : `✓ ${leaf}`, 'rgba(24, 232, 152, 0.72)', '#a7f3d0', false);
@@ -5429,20 +6570,22 @@ function isNoiseTraceEvent(ev) {
       }
     }
 
-    // 6. Position Floating Anchored Live Callout on Desktop (uses ResizeObserver-cached dims: ZERO layout reflow!)
-    if (calloutEl && !calloutEl.hidden && activeCalloutEvent?.nodeId >= 0 && cssW > 767) {
-      const id = activeCalloutEvent.nodeId;
-      const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
-      const cssX = px / dpr;
-      const cssY = py / dpr;
-      const cw = cachedCalloutW || 300;
-      const ch = cachedCalloutH || 68;
-      let tx = cssX + 18;
-      let ty = cssY - ch * 0.5;
-      if (tx + cw > cssW - 12) tx = cssX - cw - 18;
-      tx = Math.max(10, Math.min(cssW - cw - 10, tx));
-      ty = Math.max(10, Math.min(cssH - ch - 52, ty));
-      calloutEl.style.transform = `translate3d(${Math.round(tx)}px,${Math.round(ty)}px,0)`;
+    // 6. Position Floating Anchored Live Callout on Desktop (supports both indexed nodes and in-flight frontier beacons!)
+    if (calloutEl && !calloutEl.hidden && activeCalloutEvent && cssW > 767) {
+      const pt = resolveEndpointWorld(activeCalloutEvent.nodeId, activeCalloutEvent.virtualMod);
+      if (pt) {
+        const [px, py] = toPx(pt[0], pt[1]);
+        const cssX = px / dpr;
+        const cssY = py / dpr;
+        const cw = cachedCalloutW || 300;
+        const ch = cachedCalloutH || 68;
+        let tx = cssX + 18;
+        let ty = cssY - ch * 0.5;
+        if (tx + cw > cssW - 12) tx = cssX - cw - 18;
+        tx = Math.max(10, Math.min(cssW - cw - 10, tx));
+        ty = Math.max(10, Math.min(cssH - ch - 52, ty));
+        calloutEl.style.transform = `translate3d(${Math.round(tx)}px,${Math.round(ty)}px,0)`;
+      }
     }
   }
 
@@ -5513,7 +6656,8 @@ function isNoiseTraceEvent(ev) {
           isPlaying = false;
           replayCursor = traceTimeline.length - 1;
         } else {
-          animateEventOnGraph(traceTimeline[replayCursor], { followCamera: followEnabled, paintCallout: true });
+          const item = traceTimeline[replayCursor];
+          animateEventOnGraph(item?.ev || item, { followCamera: followEnabled, paintCallout: true, resolved: item?.resolved || null });
         }
         syncScrubberUi();
       }
@@ -5702,12 +6846,13 @@ function isNoiseTraceEvent(ev) {
     }
 
     // Only redraw Canvas2D overlay when WebGPU is absent or visual state/reticles actually animate (0Hz idle Standby!)
-    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${layoutMode}|${lensMode}|${sizeMode}|${wireMode}|${liveFocusEnabled ? 1 : 0}|${showCandidates ? 1 : 0}|${activeShapeFilter}|${deltaMilestone?.id || ''}|${customIsolateSet?.label || ''}|${sessionLiveById.size}|${w}x${h}`;
+    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${hoveredVirtualMod}|${selectedVirtualMod}|${layoutMode}|${lensMode}|${sizeMode}|${wireMode}|${liveFocusEnabled ? 1 : 0}|${showCandidates ? 1 : 0}|${activeShapeFilter}|${deltaMilestone?.id || ''}|${customIsolateSet?.label || ''}|${sessionLiveById.size}|${frontierVirtualByMod.size}|${w}x${h}`;
     const hasAnimOverlay =
       traceArcs.length > 0 ||
       burstRings.length > 0 ||
       builtToasts.length > 0 ||
       workingLiveCount > 0 ||
+      (isLiveExpeditionHot() && (frontierVirtualByMod.size > 0 || lastFocusTarget.id >= 0 || Boolean(lastFocusTarget.virtualMod))) ||
       (!gpuCtx && ts < sparksActiveUntil);
     const overlayDirty = !gpuCtx || layoutMoving || wasMoving || dragging || camTarget !== null || camKey !== lastCamKey;
     if (overlayDirty || (hasAnimOverlay && ts - lastOverlayTs >= 33)) {
@@ -5733,31 +6878,55 @@ function isNoiseTraceEvent(ev) {
   function updateStreamSession(session) {
     if (!session) return;
     lastSessionObj = session;
+    const prevLive = liveStreamActive;
     liveStreamActive = Boolean(session.active);
+    if (session.active_module) {
+      const clean = normalizeGraphModPath(session.active_module);
+      if (clean) {
+        const sid = resolveModuleId(clean);
+        if (sid >= 0) recordFocusTarget(sid, '', session.updated_at || Date.now(), 'working');
+        else if (upsertFrontierVirtual(clean, { status: LIVE_WORKING, ts: session.updated_at || Date.now(), lastOp: 'ACTIVE' })) {
+          recordFocusTarget(-1, clean, session.updated_at || Date.now(), 'working');
+        }
+      }
+    }
     if (hudDotEl) hudDotEl.className = liveStreamActive ? 'dot streaming' : 'dot online';
     if (hudStreamEl) {
       const v = session.viewers || 0;
       const mdl = session.model ? ` · ${session.model}` : '';
       hudStreamEl.textContent = liveStreamActive ? `LIVE (${v}v${mdl})` : `STANDBY (${v}v · ${traceTimeline.length} ev)`;
     }
+    if (prevLive !== liveStreamActive) rebuildParticles();
     renderLiveSignalRail();
     syncScrubberUi();
   }
 
   function ingestTraceEvents(events, kind = 'batch', session = null) {
-    if (session) lastSessionObj = session;
+    if (session) {
+      lastSessionObj = session;
+      liveStreamActive = Boolean(session.active);
+    }
     if (kind === 'reset') {
       traceTimeline.length = 0;
       seenSeqs.clear();
       traceArcs.length = 0;
       builtToasts.length = 0;
       tracesByModId.clear();
+      tracesByVirtualMod.clear();
       sessionLiveById.clear();
+      frontierVirtualByMod.clear();
+      virtualLeafToPath.clear();
+      recentFocusRing.length = 0;
+      lastFocusTarget = { id: -1, virtualMod: '' };
+      liveTacticCounts.clear();
+      for (const k of Object.keys(liveOpCounts)) liveOpCounts[k] = 0;
+      latestExpeditionHeadline = null;
       nodeHeat.fill(0);
       liveF32.fill(0);
       for (let i = 0; i < nodeCount; i++) stateF32[i * 4 + 3] = 0;
       replayCursor = -1;
       lastTraceNode = -1;
+      lastTraceVirt = '';
       stateDirty = true;
       liveDirty = true;
       renderLiveSignalRail();
@@ -5768,92 +6937,132 @@ function isNoiseTraceEvent(ev) {
       return;
     }
 
+    const isLiveBatch = kind === 'batch';
+    if (isLiveBatch) lastLiveBatchAt = performance.now();
+
     const newlyResolved = [];
     let needsSort = false;
-    let maxExistingSeq = traceTimeline.length ? (traceTimeline[traceTimeline.length - 1].seq || 0) : 0;
+    let maxExistingSeq = traceTimeline.length ? (traceTimeline[traceTimeline.length - 1].ev?.seq || 0) : 0;
     for (const ev of events) {
-      if (!ev || !ev.module) continue;
+      if (!ev) continue;
       if (ev.seq && seenSeqs.has(ev.seq)) continue;
-      const id = resolveModuleId(ev.module);
-      if (id < 0) continue;
+      const resolved = resolveEventTargets(ev);
+      const { primaryId: id, primaryVirt: vMod, op } = resolved;
+      const primaryMod = id >= 0 && rows[id] ? rows[id].path : vMod || normalizeGraphModPath(ev.module);
+      const noise = isNoiseTraceEvent(ev);
+      if (!noise) {
+        recordOpTelemetry(ev, op, primaryMod, isLiveBatch);
+      }
+      if (id < 0 && !vMod) {
+        if (ev.seq) seenSeqs.add(ev.seq);
+        continue;
+      }
       if (ev.seq) seenSeqs.add(ev.seq);
-      const pk = pulseKindForEvent(ev);
-      if (kind === 'batch' && ev.seq && !isNoiseTraceEvent(ev)) freshTraceAt.set(ev.seq, performance.now());
+      if (!resolved.carriedOver) {
+        recordFocusTarget(id, vMod, ev.ts || Date.now(), op.kind);
+      }
+      if (isLiveBatch && ev.seq && !noise) freshTraceAt.set(ev.seq, performance.now());
       const seqNum = ev.seq || 0;
       if (seqNum < maxExistingSeq) needsSort = true;
       else maxExistingSeq = seqNum;
-      traceTimeline.push(ev);
-      if (!tracesByModId.has(id)) tracesByModId.set(id, []);
-      tracesByModId.get(id).push(ev);
-      newlyResolved.push({ ev, id, pk });
+      const item = { ev, id, virtualMod: vMod, pk: op.pulseKind, resolved };
+      traceTimeline.push(item);
+      if (id >= 0) {
+        if (!tracesByModId.has(id)) tracesByModId.set(id, []);
+        tracesByModId.get(id).push(ev);
+      } else if (vMod) {
+        if (!tracesByVirtualMod.has(vMod)) tracesByVirtualMod.set(vMod, []);
+        tracesByVirtualMod.get(vMod).push(ev);
+      }
+      newlyResolved.push(item);
     }
     if (needsSort && traceTimeline.length > 1) {
-      traceTimeline.sort((a, b) => (a.seq || 0) - (b.seq || 0));
+      traceTimeline.sort((a, b) => (a.ev?.seq || 0) - (b.ev?.seq || 0));
     }
 
     if (!newlyResolved.length) {
+      renderLiveSignalRail();
       syncScrubberUi();
       return;
     }
 
     if (kind === 'hello' || kind === 'reset') {
-      // Populate calm Standby Session Accomplishment Map from history (zero bouncing jump-arcs!)
+      // Populate Session Accomplishment Map + Live Expedition state from recent history
       const total = traceTimeline.length;
       const batchLen = newlyResolved.length;
       let statusChanged = false;
       for (let k = 0; k < batchLen; k++) {
-        const { ev, id, pk } = newlyResolved[k];
+        const { ev, id, virtualMod, pk, resolved } = newlyResolved[k];
         const recency = 0.25 + 0.75 * ((k + 1) / batchLen);
-        if (recency * 0.85 > nodeHeat[id]) {
-          nodeHeat[id] = Math.min(1.0, recency * 0.85);
-          stateF32[id * 4 + 3] = nodeHeat[id];
-        }
-        epistF32[id * 4 + 3] = pk;
-        if (!isNoiseTraceEvent(ev)) {
-          const ls = classifyLiveStatusForEvent(ev);
-          const dm = typeof ev?.text === 'string' ? BUILT_MS_RE.exec(ev.text) : null;
-          const durMs = dm ? Math.round(parseFloat(dm[1]) * (dm[2] === 's' ? 1000 : 1)) : 0;
-          if (
-            setNodeLiveStatus(id, ls, {
-              ts: ev.ts || 0,
-              elapsed_ms: ls === LIVE_BUILT ? durMs : 0,
-              flash: 0,
-              triggerImpulse: false,
-              text: ev.text || '',
-            })
-          ) {
-            statusChanged = true;
+        const noise = isNoiseTraceEvent(ev);
+        if (id >= 0) {
+          if (recency * 0.85 > nodeHeat[id]) {
+            nodeHeat[id] = Math.min(1.0, recency * 0.85);
+            stateF32[id * 4 + 3] = nodeHeat[id];
           }
+          epistF32[id * 4 + 3] = Math.min(3, pk);
+          if (!noise && !resolved?.carriedOver) {
+            const ls = classifyLiveStatusForEvent(ev, resolved?.op);
+            const dm = typeof ev?.text === 'string' ? BUILT_MS_RE.exec(ev.text) : null;
+            const durMs = dm ? Math.round(parseFloat(dm[1]) * (dm[2] === 's' ? 1000 : 1)) : 0;
+            if (
+              setNodeLiveStatus(id, ls, {
+                ts: ev.ts || 0,
+                elapsed_ms: ls === LIVE_BUILT ? durMs : 0,
+                flash: 0,
+                triggerImpulse: false,
+                text: ev.text || '',
+              })
+            ) {
+              statusChanged = true;
+            }
+          }
+        } else if (virtualMod && !noise && !resolved?.carriedOver) {
+          const vls = classifyLiveStatusForEvent(ev, resolved?.op);
+          upsertFrontierVirtual(virtualMod, {
+            status: vls === LIVE_ACTIVE ? LIVE_WORKING : vls,
+            ts: ev.ts || 0,
+            lastOp: resolved?.op?.code || 'LIVE',
+            text: ev.text || '',
+          });
+          statusChanged = true;
         }
       }
       stateDirty = true;
       epistDirty = true;
       traceArcs.length = 0;
       lastTraceNode = -1;
+      lastTraceVirt = '';
       replayCursor = total - 1;
       renderLiveSignalRail();
-      if (statusChanged) rebuildParticles();
-      // Only show callout on initial load if live feed is actively streaming right now
+      if (statusChanged || isLiveExpeditionHot()) rebuildParticles();
+
+      // When entering #graph during an actively running live expedition, animate the last few live ticks so action is visible on frame 1!
       if (liveStreamActive) {
-        let chosenEv = traceTimeline[replayCursor];
-        for (let k = total - 1; k >= 0; k--) {
-          if (!isNoiseTraceEvent(traceTimeline[k])) {
-            chosenEv = traceTimeline[k];
-            break;
+        const tailStart = Math.max(0, total - 6);
+        let chosenItem = traceTimeline[replayCursor];
+        for (let k = tailStart; k < total; k++) {
+          const it = traceTimeline[k];
+          if (!isNoiseTraceEvent(it.ev)) {
+            chosenItem = it;
+            animateEventOnGraph(it.ev, { followCamera: false, paintCallout: false, resolved: it.resolved });
           }
         }
-        const latestId = resolveModuleId(chosenEv.module);
-        if (latestId >= 0) {
-          showCallout(chosenEv, latestId);
+        if (chosenItem) {
+          showCallout(chosenItem.ev, chosenItem.id, chosenItem.virtualMod);
         }
       }
       lastOverlayTs = 0;
     } else {
       // Live incoming batch
       const pinnedAtHead = !isPlaying && replayCursor >= traceTimeline.length - newlyResolved.length - 1;
-      for (const { ev } of newlyResolved) {
+      for (const item of newlyResolved) {
         if (pinnedAtHead) {
-          animateEventOnGraph(ev, { followCamera: followEnabled, paintCallout: !isNoiseTraceEvent(ev) });
+          animateEventOnGraph(item.ev, {
+            followCamera: followEnabled,
+            paintCallout: !isNoiseTraceEvent(item.ev),
+            resolved: item.resolved,
+          });
         }
       }
       if (pinnedAtHead) replayCursor = traceTimeline.length - 1;
@@ -5861,6 +7070,8 @@ function isNoiseTraceEvent(ev) {
 
     if (selectedId >= 0) {
       updateInspector(selectedId, computeCone(selectedId));
+    } else if (selectedVirtualMod) {
+      updateVirtualInspector(selectedVirtualMod);
     }
     if (lastSessionObj) updateStreamSession(lastSessionObj);
     else syncScrubberUi();
@@ -5962,6 +7173,10 @@ function isNoiseTraceEvent(ev) {
         flyToNode(id, targetZoom, select);
         return true;
       }
+      const clean = normalizeGraphModPath(modPath);
+      if (clean && frontierVirtualByMod.has(clean)) {
+        return flyToVirtual(clean, targetZoom, select);
+      }
       return false;
     },
     setLayout,
@@ -6014,6 +7229,8 @@ function isNoiseTraceEvent(ev) {
       camTarget = null;
       selectedId = -1;
       hoveredId = -1;
+      selectedVirtualMod = '';
+      hoveredVirtualMod = '';
       activeShapeFilter = -1;
       activeGroupFilter = '';
       frontierOnly = false;

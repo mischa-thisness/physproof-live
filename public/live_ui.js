@@ -368,6 +368,61 @@ function createUpArrowSvg() {
   return svg;
 }
 
+// Bespoke geometric L∃∀N logotype + turnstile (⊢) symbology SVG for Lean 4 live entries (strict-CSP DOM SVG)
+export function createLeanLogoSvg(cls = 'ev-lean-logo-svg') {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', cls);
+  svg.setAttribute('viewBox', '0 0 44.5 11');
+  svg.setAttribute('width', '42');
+  svg.setAttribute('height', '10.5');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const turnstile = document.createElementNS(SVG_NS, 'path');
+  turnstile.setAttribute('class', 'ev-lean-turnstile');
+  turnstile.setAttribute('d', 'M1.6 1.7V9.3M1.6 5.5H5.2');
+  svg.appendChild(turnstile);
+
+  const word = document.createElementNS(SVG_NS, 'path');
+  word.setAttribute('class', 'ev-lean-word');
+  // Iconic Lean logotype geometry: L · ∃ (backwards E) · ∀ (inverted A) · N
+  word.setAttribute('d', 'M9.5 1.8V9.2H14.8M17.4 1.8H22.8V9.2H17.4M18.3 5.5H22.8M25.4 1.8L29.0 9.2L32.6 1.8M26.9 4.9H31.1M35.5 9.2V1.8L41.8 9.2V1.8');
+  svg.appendChild(word);
+
+  return svg;
+}
+
+function createLeanTagPill(cls = 'ev-tag ev-lean-pill') {
+  const pill = document.createElement('span');
+  pill.className = cls;
+  pill.dataset.liveTag = 'LEAN';
+  pill.setAttribute('aria-label', 'Lean 4');
+  pill.title = 'Lean 4 compiler / Lake toolchain stream';
+  pill.appendChild(createLeanLogoSvg());
+  return pill;
+}
+
+function buildLeanStripFragment(bodyTxt) {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(createLeanTagPill('ev-lean-pill'));
+  const raw = String(bodyTxt || '').trim();
+  const mInfo = /^(info|warning|trace):\s*([A-Za-z0-9_.-]+):\s*(.+)$/i.exec(raw);
+  if (mInfo) {
+    const pkg = document.createElement('span');
+    pkg.className = 'ev-lean-pkg';
+    pkg.textContent = mInfo[2];
+    const det = document.createElement('span');
+    det.className = 'ev-lean-msg';
+    det.textContent = mInfo[3];
+    frag.append(pkg, det);
+  } else {
+    const det = document.createElement('span');
+    det.className = 'ev-lean-msg';
+    det.textContent = raw;
+    frag.appendChild(det);
+  }
+  return frag;
+}
+
 function buildToolChipsFragment(chips) {
   const frag = document.createDocumentFragment();
   for (const c of chips) {
@@ -2024,6 +2079,7 @@ export function createLiveUi(ctx) {
   const liveFeedEl = el('live-feed');
   const liveFeedLeanOsEl = el('live-feed-lean-os');
   const liveFeedSocEl = el('live-feed-soc');
+  const liveFeedLabEl = el('live-feed-lab');
   const liveSearchEl = el('live-search');
   const liveSearchBarEl = el('live-search-bar');
   const liveSearchToggleEl = el('live-search-toggle');
@@ -2036,6 +2092,7 @@ export function createLiveUi(ctx) {
   const liveHistoryMainEl = el('live-history-main');
   const liveHistoryLeanOsEl = el('live-history-lean-os');
   const liveHistorySocEl = el('live-history-soc');
+  const liveHistoryLabEl = el('live-history-lab');
   const liveDotEl = el('live-dot');
   const paneDotEl = el('pane-dot');
   const paneDotMainEl = el('pane-dot-main');
@@ -2051,16 +2108,19 @@ export function createLiveUi(ctx) {
   const liveColMainEl = el('live-col-main');
   const liveColLeanOsEl = el('live-col-lean-os');
   const liveColSocEl = el('live-col-soc');
+  const liveColLabEl = el('live-col-lab');
   const liveNdjsonTopEl = el('live-ndjson-top');
   const liveIntelBarEl = el('live-intel-bar');
   const liveStatusEl = el('live-status-text');
   const liveStatusMainEl = el('live-status-main');
   const liveStatusLeanOsEl = el('live-status-lean-os');
   const liveStatusSocEl = el('live-status-soc');
+  const liveStatusLabEl = el('live-status-lab');
   const liveRateEl = el('live-rate');
   const liveRateMainEl = el('live-rate-main');
   const liveRateLeanOsEl = el('live-rate-lean-os');
   const liveRateSocEl = el('live-rate-soc');
+  const liveRateLabEl = el('live-rate-lab');
   const liveRigStripEl = el('live-rig-strip');
   const rigBadgeEl = el('rig-badge');
   const rigHostEl = el('rig-host');
@@ -2261,6 +2321,12 @@ export function createLiveUi(ctx) {
       tag.dataset.liveTag = sm.tag;
       tag.setAttribute('aria-label', sm.tag);
       tag.appendChild(createToolGlyphSvg('think', 'ev-tag-ico'));
+    } else if (!rawMode && effSub === SUB_LEAN) {
+      tag.classList.add('ev-lean-pill');
+      tag.dataset.liveTag = sm.tag;
+      tag.setAttribute('aria-label', 'Lean 4');
+      tag.title = 'Lean 4 compiler / Lake toolchain stream';
+      tag.appendChild(createLeanLogoSvg());
     } else {
       tag.textContent = sm.tag;
     }
@@ -2280,7 +2346,19 @@ export function createLiveUi(ctx) {
     const faultSpec = !rawMode && !dispatchSpec && !proofReceipt ? parseFaultEvent(bodyTxt, effSub, ev.module || '') : null;
     const statusStrip = !rawMode && !dispatchSpec && !proofReceipt && !faultSpec && (effSub === SUB_STATUS || effSub === SUB_LEAN) ? parseStatusStrip(bodyTxt) : null;
     const toolChips = !rawMode && effSub === SUB_TOOL ? parseToolInvocations(bodyTxt) : null;
-    const isInline = Boolean(toolChips || proofReceipt || faultSpec || statusStrip);
+    const intel = !rawMode ? detectSemanticIntel(ev, effSub) : null;
+    const leanInlineStrip = Boolean(
+      !rawMode &&
+      effSub === SUB_LEAN &&
+      !dispatchSpec &&
+      !proofReceipt &&
+      !faultSpec &&
+      !statusStrip &&
+      !intel &&
+      bodyTxt.length <= 180 &&
+      !bodyTxt.includes('\n')
+    );
+    const isInline = Boolean(toolChips || proofReceipt || faultSpec || statusStrip || leanInlineStrip);
     const resolvedMod = dispatchSpec?.module || proofReceipt?.mod || ev.module || '';
     const impact = !rawMode && resolvedMod ? lookupModuleImpact(resolvedMod) : null;
 
@@ -2324,7 +2402,6 @@ export function createLiveUi(ctx) {
       wrap.classList.add(faultSpec.tone === 'fc-sorry' ? 'ev-sorry' : 'ev-error');
     }
 
-    const intel = !rawMode ? detectSemanticIntel(ev, effSub) : null;
     if (intel) {
       const it = document.createElement('span');
       it.className = `ev-intel ${intel.cls}`;
@@ -2347,7 +2424,7 @@ export function createLiveUi(ctx) {
     };
 
     const makeModNode = () => {
-      if (!ev.module || (isInline && modAlreadyShown)) return null;
+      if (!ev.module || ev.module === 'PhysProof.git' || (isInline && modAlreadyShown)) return null;
       const mod = document.createElement('span');
       mod.className = 'ev-mod';
       mod.dataset.leanMod = ev.module;
@@ -2402,6 +2479,9 @@ export function createLiveUi(ctx) {
     } else if (statusStrip) {
       body.className = 'ev-body ev-body-status';
       body.appendChild(buildStatusStripFragment(statusStrip));
+    } else if (leanInlineStrip) {
+      body.className = 'ev-body ev-body-lean';
+      body.appendChild(buildLeanStripFragment(bodyTxt));
     } else if (!rawMode && effSub === SUB_THINK) {
       body.className = `ev-body ev-body-think${isLong && !isExpanded ? ' is-clamped' : ''}`;
       body.appendChild(buildThinkFragment(bodyTxt));
@@ -3057,7 +3137,7 @@ export function createLiveUi(ctx) {
       if (liveViewMode !== 'raw' && item.sub === SUB_STATUS && typeof ev?.text === 'string' && ev.text.startsWith('[DISPATCH')) {
         return 88;
       }
-      if (liveViewMode !== 'raw' && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || item.sub === SUB_STATUS)) {
+      if (liveViewMode !== 'raw' && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || item.sub === SUB_STATUS || (item.sub === SUB_LEAN && (ev?.text || '').length <= 180 && !(ev?.text || '').includes('\n')))) {
         return 27;
       }
       const text = ev?.text || '';
@@ -3988,7 +4068,7 @@ export function createLiveUi(ctx) {
           if (!e) continue;
           if (recordBuiltDurationFromEvent(e)) touchedIndex = true;
           const mods = extractEventModules(e);
-          if (!mods.length) continue;
+          if (kind === 'backfill' && !mods.length) continue;
           if (e.seq > 0 && recentMainSeqSet.has(e.seq)) continue;
           if (e.seq > 0) recentMainSeqSet.add(e.seq);
           const sub = classifyEventLight(e);
@@ -3999,6 +4079,7 @@ export function createLiveUi(ctx) {
           if (sVal < maxSeq) needsSort = true;
           else maxSeq = sVal;
           recentMainTraceEvents.push(e);
+          if (!mods.length) continue;
           const bm = typeof e.text === 'string' ? BUILT_DUR_MOD_RE.exec(e.text) : null;
           const builtMs = bm ? Math.round((bm[3] === 's' ? parseFloat(bm[2]) * 1000 : parseFloat(bm[2])) || 0) : 0;
           const low = String(e.text || '').toLowerCase();
@@ -4094,6 +4175,15 @@ export function createLiveUi(ctx) {
     },
   });
 
+  const labLiveRoom = createLiveRoomChannel('lab', {
+    feedEl: liveFeedLabEl,
+    dotEl: null,
+    statusEl: liveStatusLabEl,
+    rateEl: liveRateLabEl,
+    historyEl: liveHistoryLabEl,
+    emptyMsg: 'Connected to Empirical & Math Labs room (wss://physproof.thisness.us/?ch=live&room=lab).',
+  });
+
   function isSessionLive(s) {
     if (!s?.active) return false;
     const last = Number(s.updated_at || s.started_at || 0);
@@ -4108,6 +4198,7 @@ export function createLiveUi(ctx) {
       isSessionLive(mainLiveRoom.ch.session) ||
       isSessionLive(leanOsLiveRoom.ch.session) ||
       isSessionLive(socLiveRoom.ch.session) ||
+      isSessionLive(labLiveRoom.ch.session) ||
       buildHot
     );
   }
@@ -4115,7 +4206,7 @@ export function createLiveUi(ctx) {
   function updateLiveIntelDigest() {
     if (!liveIntelBarEl) return;
     const sampleEvs = [];
-    if (activeRooms.has('main')) sampleEvs.push(...recentMainTraceEvents.slice(-30));
+    if (activeRooms.has('main')) sampleEvs.push(...recentMainTraceEvents.slice(-80));
     if (activeRooms.has('soc')) sampleEvs.push(...recentSocTraceEvents.slice(-20));
     if (!sampleEvs.length) {
       liveIntelBarEl.hidden = true;
@@ -4211,6 +4302,7 @@ export function createLiveUi(ctx) {
     if (activeRooms.has('main')) unseen += mainLiveRoom.ch.unseenLive || 0;
     if (activeRooms.has('lean-os')) unseen += leanOsLiveRoom.ch.unseenLive || 0;
     if (activeRooms.has('soc')) unseen += socLiveRoom.ch.unseenLive || 0;
+    if (activeRooms.has('lab')) unseen += labLiveRoom.ch.unseenLive || 0;
     liveJumpEndBtn.textContent = unseen > 0 ? `↑ LIVE (+${unseen})` : '↑ LIVE';
     liveJumpEndBtn.classList.toggle('is-unread', unseen > 0);
   }
@@ -4221,14 +4313,22 @@ export function createLiveUi(ctx) {
     if (activeRooms.has('main')) activeRate += mainLiveRoom.ch.lastRate;
     if (activeRooms.has('lean-os')) activeRate += leanOsLiveRoom.ch.lastRate;
     if (activeRooms.has('soc')) activeRate += socLiveRoom.ch.lastRate;
+    if (activeRooms.has('lab')) activeRate += labLiveRoom.ch.lastRate;
     liveRateEl.textContent = `${activeRate} ev/s`;
-    liveRateEl.title = `Active event rate · #${mainLiveRoom.ch.seq}/${leanOsLiveRoom.ch.seq}/${socLiveRoom.ch.seq}`;
+    liveRateEl.title = `Active event rate · #${mainLiveRoom.ch.seq}/${leanOsLiveRoom.ch.seq}/${socLiveRoom.ch.seq}/${labLiveRoom.ch.seq}`;
   }
 
   function syncUnifiedFooter() {
     if (!liveFtrSummaryEl || activeRooms.size !== 1) return;
     const only = [...activeRooms][0];
-    const target = only === 'lean-os' ? leanOsLiveRoom : only === 'soc' ? socLiveRoom : mainLiveRoom;
+    const target =
+      only === 'lean-os'
+        ? leanOsLiveRoom
+        : only === 'soc'
+          ? socLiveRoom
+          : only === 'lab'
+            ? labLiveRoom
+            : mainLiveRoom;
     if (target.ch.footerSummary) liveFtrSummaryEl.textContent = target.ch.footerSummary;
   }
 
@@ -4236,12 +4336,14 @@ export function createLiveUi(ctx) {
     const mainOn = isSessionLive(mainLiveRoom.ch.session);
     const loOn = isSessionLive(leanOsLiveRoom.ch.session);
     const socOn = isSessionLive(socLiveRoom.ch.session);
-    const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0) + (socOn ? 1 : 0);
+    const labOn = isSessionLive(labLiveRoom.ch.session);
+    const activeCnt = (mainOn ? 1 : 0) + (loOn ? 1 : 0) + (socOn ? 1 : 0) + (labOn ? 1 : 0);
     const anyOn = activeCnt > 0;
     const totalViewers =
       (activeRooms.has('main') ? mainLiveRoom.ch.session?.viewers || 0 : 0) +
       (activeRooms.has('lean-os') ? leanOsLiveRoom.ch.session?.viewers || 0 : 0) +
-      (activeRooms.has('soc') ? socLiveRoom.ch.session?.viewers || 0 : 0);
+      (activeRooms.has('soc') ? socLiveRoom.ch.session?.viewers || 0 : 0) +
+      (activeRooms.has('lab') ? labLiveRoom.ch.session?.viewers || 0 : 0);
 
     const buildHot =
       effectiveRunStatus(ctx.getLatestBuild?.()) === 'running' ||
@@ -4259,6 +4361,7 @@ export function createLiveUi(ctx) {
       else if (mainOn) liveStatusEl.textContent = `PHYSPROOF LIVE${vSuf}`;
       else if (loOn) liveStatusEl.textContent = `LEAN OS LIVE${vSuf}`;
       else if (socOn) liveStatusEl.textContent = `SILICON LIVE${vSuf}`;
+      else if (labOn) liveStatusEl.textContent = `LAB LIVE${vSuf}`;
       else liveStatusEl.textContent = `STANDBY${vSuf}`;
     }
 
@@ -4276,10 +4379,11 @@ export function createLiveUi(ctx) {
     }
   }
 
-  function updateLiveHeader(mainSession, leanOsSession, socSession) {
+  function updateLiveHeader(mainSession, leanOsSession, socSession, labSession) {
     if (mainSession) mainLiveRoom.updateColumnHeader(mainSession);
     if (leanOsSession) leanOsLiveRoom.updateColumnHeader(leanOsSession);
     if (socSession) socLiveRoom.updateColumnHeader(socSession);
+    if (labSession) labLiveRoom.updateColumnHeader(labSession);
     syncCombinedLiveChrome();
   }
 
@@ -4292,6 +4396,7 @@ export function createLiveUi(ctx) {
     const wantMain = currentMode === 'graph' || indexNeedsLive || (drawerOpen && activeRooms.has('main'));
     const wantLeanOs = currentMode === 'riscv' || (drawerOpen && activeRooms.has('lean-os'));
     const wantSoc = currentMode === 'soc' || (drawerOpen && activeRooms.has('soc'));
+    const wantLab = drawerOpen && activeRooms.has('lab');
 
     if (wantMain) mainLiveRoom.connect();
     else mainLiveRoom.disconnect('paused');
@@ -4301,6 +4406,9 @@ export function createLiveUi(ctx) {
 
     if (wantSoc) socLiveRoom.connect();
     else socLiveRoom.disconnect('paused');
+
+    if (wantLab) labLiveRoom.connect();
+    else labLiveRoom.disconnect('paused');
   }
 
   function applyActiveRoomsUi() {
@@ -4314,6 +4422,7 @@ export function createLiveUi(ctx) {
     if (liveColMainEl) liveColMainEl.hidden = !activeRooms.has('main');
     if (liveColLeanOsEl) liveColLeanOsEl.hidden = !activeRooms.has('lean-os');
     if (liveColSocEl) liveColSocEl.hidden = !activeRooms.has('soc');
+    if (liveColLabEl) liveColLabEl.hidden = !activeRooms.has('lab');
     if (liveNdjsonTopEl) {
       const firstRoom = [...activeRooms][0] || 'main';
       liveNdjsonTopEl.href = `/?log=live&room=${encodeURIComponent(firstRoom)}&format=ndjson`;
@@ -4346,7 +4455,7 @@ export function createLiveUi(ctx) {
       activeRooms.add('main');
       activeRooms.add('lean-os');
       activeRooms.add('soc');
-    } else if (['main', 'lean-os', 'soc'].includes(mode)) {
+    } else if (['main', 'lean-os', 'soc', 'lab'].includes(mode)) {
       activeRooms.clear();
       activeRooms.add(mode);
     } else {
@@ -5381,6 +5490,7 @@ export function createLiveUi(ctx) {
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();
     socLiveRoom.refreshView();
+    labLiveRoom.refreshView();
   }
 
   // Wire #live and Colab build selector listeners ONCE upon lazy module creation
@@ -5393,6 +5503,7 @@ export function createLiveUi(ctx) {
     mainLiveRoom.refilter();
     leanOsLiveRoom.refilter();
     socLiveRoom.refilter();
+    labLiveRoom.refilter();
   };
   if (liveViewModeEl) {
     liveViewModeEl.addEventListener('click', (e) => {
@@ -5477,6 +5588,7 @@ export function createLiveUi(ctx) {
       mainLiveRoom.setSearchQuery(q);
       leanOsLiveRoom.setSearchQuery(q);
       socLiveRoom.setSearchQuery(q);
+      labLiveRoom.setSearchQuery(q);
     });
     liveSearchEl.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -5495,6 +5607,7 @@ export function createLiveUi(ctx) {
       mainLiveRoom.jumpToStart();
       leanOsLiveRoom.jumpToStart();
       socLiveRoom.jumpToStart();
+      labLiveRoom.jumpToStart();
     });
   }
   if (liveJumpEndBtn) {
@@ -5502,6 +5615,7 @@ export function createLiveUi(ctx) {
       mainLiveRoom.jumpToEnd();
       leanOsLiveRoom.jumpToEnd();
       socLiveRoom.jumpToEnd();
+      labLiveRoom.jumpToEnd();
     });
   }
   if (buildRunSelectEl) {
@@ -5524,6 +5638,7 @@ export function createLiveUi(ctx) {
         mainLiveRoom.refreshView();
         leanOsLiveRoom.refreshView();
         socLiveRoom.refreshView();
+        labLiveRoom.refreshView();
       }
     });
   });
@@ -5533,6 +5648,7 @@ export function createLiveUi(ctx) {
     mainLiveRoom.flushOnVisible();
     leanOsLiveRoom.flushOnVisible();
     socLiveRoom.flushOnVisible();
+    labLiveRoom.flushOnVisible();
     if (buildRenderDirty) requestAnimationFrame(flushBuildTelemetryRender);
     if (leanOsRigDirty) requestAnimationFrame(flushLeanOsRigRender);
   });
@@ -5555,6 +5671,7 @@ export function createLiveUi(ctx) {
     ensureTelemetryBuildLoaded,
     getMainSession: () => mainLiveRoom.ch.session,
     getSocSession: () => socLiveRoom.ch.session,
+    getLabSession: () => labLiveRoom.ch.session,
     onSparkWasmReady: () => {
       const b = currentRenderedBuild || ctx.getLatestBuild();
       if (b) renderBuildTelemetry(b, Boolean(selectedBuildRunId && b !== ctx.getLatestBuild()));

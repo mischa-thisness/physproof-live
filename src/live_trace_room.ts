@@ -263,6 +263,15 @@ export interface LiveEventsPage {
   has_more_before: boolean;
   has_more_after: boolean;
   events: StoredTraceEvent[];
+  filtered?: boolean;
+  scanned_window?: number;
+}
+
+export interface LiveFeedSnapshot {
+  status: LiveSessionState;
+  events_page: LiveEventsPage;
+  recent_builds: BuildRunSummary[];
+  active_modules: LiveActiveModule[];
 }
 
 export interface ArchiveChunkMeta {
@@ -368,200 +377,218 @@ export class LiveTraceRoom extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
-      this.ctx.storage.sql.exec(`
-        CREATE TABLE IF NOT EXISTS events (
-          seq INTEGER PRIMARY KEY AUTOINCREMENT,
-          ts INTEGER NOT NULL,
-          kind TEXT NOT NULL,
-          module TEXT NOT NULL,
-          model TEXT NOT NULL,
-          text TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS session_meta (
-          id INTEGER PRIMARY KEY CHECK (id = 1),
-          session_id TEXT NOT NULL,
-          active INTEGER NOT NULL,
-          active_module TEXT NOT NULL,
-          model TEXT NOT NULL,
-          started_at INTEGER NOT NULL,
-          updated_at INTEGER NOT NULL,
-          first_seq INTEGER NOT NULL DEFAULT 0,
-          latest_seq INTEGER NOT NULL DEFAULT 0,
-          total_events INTEGER NOT NULL DEFAULT -1,
-          archived_up_to_seq INTEGER NOT NULL DEFAULT 0,
-          total_build_runs INTEGER NOT NULL DEFAULT -1
-        );
-        CREATE TABLE IF NOT EXISTS build_runs (
-          run_id TEXT PRIMARY KEY,
-          status TEXT NOT NULL,
-          target TEXT NOT NULL,
-          started_at INTEGER NOT NULL,
-          updated_at INTEGER NOT NULL,
-          finished_at INTEGER NOT NULL,
-          host_json TEXT NOT NULL,
-          summary_json TEXT NOT NULL,
-          sample_count INTEGER NOT NULL DEFAULT -1,
-          module_count INTEGER NOT NULL DEFAULT -1,
-          last_cpu_pct REAL,
-          last_ram_used_gb REAL
-        );
-        CREATE TABLE IF NOT EXISTS build_samples (
-          seq INTEGER PRIMARY KEY AUTOINCREMENT,
-          run_id TEXT NOT NULL,
-          ts INTEGER NOT NULL,
-          cpu_pct REAL NOT NULL,
-          ram_used_gb REAL NOT NULL,
-          ram_total_gb REAL NOT NULL,
-          disk_r_mbs REAL NOT NULL,
-          disk_w_mbs REAL NOT NULL,
-          net_rx_mbs REAL NOT NULL,
-          net_tx_mbs REAL NOT NULL,
-          load1 REAL NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS build_modules (
-          id INTEGER PRIMARY KEY AUTOINCREMENT,
-          run_id TEXT NOT NULL,
-          ts INTEGER NOT NULL,
-          module TEXT NOT NULL,
-          phase TEXT NOT NULL,
-          elapsed_ms REAL NOT NULL,
-          elab_ms REAL NOT NULL,
-          kernel_ms REAL NOT NULL,
-          heartbeats INTEGER NOT NULL,
-          axioms_json TEXT NOT NULL,
-          status TEXT NOT NULL
-        );
-        CREATE TABLE IF NOT EXISTS archive_state (
-          k TEXT PRIMARY KEY,
-          v TEXT NOT NULL
-        );
-        CREATE INDEX IF NOT EXISTS idx_events_ts ON events(ts);
-        CREATE INDEX IF NOT EXISTS idx_build_samples_run_seq ON build_samples(run_id, seq);
-        CREATE INDEX IF NOT EXISTS idx_build_modules_run_id ON build_modules(run_id, id);
-        CREATE INDEX IF NOT EXISTS idx_build_runs_updated ON build_runs(updated_at DESC);
-        CREATE INDEX IF NOT EXISTS idx_build_runs_status_updated ON build_runs(status, updated_at DESC);
-      `);
-      // Safe non-destructive O(1) counter migrations for existing production DOs
-      const smCols = this.ctx.storage.sql
-        .exec<{ name: string }>('PRAGMA table_info(session_meta)')
-        .toArray()
-        .map((c) => c.name);
-      if (!smCols.includes('first_seq')) {
-        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN first_seq INTEGER NOT NULL DEFAULT 0');
-      }
-      if (!smCols.includes('latest_seq')) {
-        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN latest_seq INTEGER NOT NULL DEFAULT 0');
-      }
-      if (!smCols.includes('total_events')) {
-        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN total_events INTEGER NOT NULL DEFAULT -1');
-      }
-      if (!smCols.includes('archived_up_to_seq')) {
-        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN archived_up_to_seq INTEGER NOT NULL DEFAULT 0');
-      }
-      if (!smCols.includes('total_build_runs')) {
-        this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN total_build_runs INTEGER NOT NULL DEFAULT -1');
-      }
-      const brCols = this.ctx.storage.sql
-        .exec<{ name: string }>('PRAGMA table_info(build_runs)')
-        .toArray()
-        .map((c) => c.name);
-      if (!brCols.includes('sample_count')) {
-        this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN sample_count INTEGER NOT NULL DEFAULT -1');
-      }
-      if (!brCols.includes('module_count')) {
-        this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN module_count INTEGER NOT NULL DEFAULT -1');
-      }
-      if (!brCols.includes('last_cpu_pct')) {
-        this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN last_cpu_pct REAL');
-      }
-      if (!brCols.includes('last_ram_used_gb')) {
-        this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN last_ram_used_gb REAL');
+      // Fast-path cold wake-up: if schema_ver='1' is already stamped in archive_state,
+      // skip all DDL, PRAGMA table_info, and legacy backfill scans (saves ~300-450ms on cold DOs).
+      let schemaReady = false;
+      try {
+        const verRow = this.ctx.storage.sql
+          .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'schema_ver'")
+          .toArray()[0];
+        schemaReady = verRow?.v === '1';
+      } catch (_) {
+        schemaReady = false;
       }
 
-      // One-time bootstrap of O(1) event counters so hot paths NEVER run SELECT COUNT(*) FROM events
-      const metaInit = this.ctx.storage.sql
-        .exec<{ total_events: number }>('SELECT total_events FROM session_meta WHERE id = 1')
-        .toArray()[0];
-      if (!metaInit || metaInit.total_events < 0) {
-        const b = this.ctx.storage.sql
-          .exec<{ first_seq: number; latest_seq: number; total_events: number }>(
-            'SELECT COALESCE(MIN(seq), 0) AS first_seq, COALESCE(MAX(seq), 0) AS latest_seq, COUNT(*) AS total_events FROM events'
-          )
-          .one();
-        if (metaInit) {
-          this.ctx.storage.sql.exec(
-            'UPDATE session_meta SET first_seq = ?, latest_seq = ?, total_events = ? WHERE id = 1',
-            b.first_seq || 0,
-            b.latest_seq || 0,
-            b.total_events || 0
+      if (!schemaReady) {
+        this.ctx.storage.sql.exec(`
+          CREATE TABLE IF NOT EXISTS events (
+            seq INTEGER PRIMARY KEY AUTOINCREMENT,
+            ts INTEGER NOT NULL,
+            kind TEXT NOT NULL,
+            module TEXT NOT NULL,
+            model TEXT NOT NULL,
+            text TEXT NOT NULL
           );
-        } else {
-          this.ctx.storage.sql.exec(
-            `INSERT INTO session_meta (id, session_id, active, active_module, model, started_at, updated_at, first_seq, latest_seq, total_events)
-             VALUES (1, 'standby', 0, '', '', 0, 0, ?, ?, ?)`,
-            b.first_seq || 0,
-            b.latest_seq || 0,
-            b.total_events || 0
+          CREATE TABLE IF NOT EXISTS session_meta (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            session_id TEXT NOT NULL,
+            active INTEGER NOT NULL,
+            active_module TEXT NOT NULL,
+            model TEXT NOT NULL,
+            started_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL,
+            first_seq INTEGER NOT NULL DEFAULT 0,
+            latest_seq INTEGER NOT NULL DEFAULT 0,
+            total_events INTEGER NOT NULL DEFAULT -1,
+            archived_up_to_seq INTEGER NOT NULL DEFAULT 0,
+            total_build_runs INTEGER NOT NULL DEFAULT -1
           );
+          CREATE TABLE IF NOT EXISTS build_runs (
+            run_id TEXT PRIMARY KEY,
+            status TEXT NOT NULL,
+            target TEXT NOT NULL,
+            started_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL,
+            finished_at INTEGER NOT NULL,
+            host_json TEXT NOT NULL,
+            summary_json TEXT NOT NULL,
+            sample_count INTEGER NOT NULL DEFAULT -1,
+            module_count INTEGER NOT NULL DEFAULT -1,
+            last_cpu_pct REAL,
+            last_ram_used_gb REAL
+          );
+          CREATE TABLE IF NOT EXISTS build_samples (
+            seq INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id TEXT NOT NULL,
+            ts INTEGER NOT NULL,
+            cpu_pct REAL NOT NULL,
+            ram_used_gb REAL NOT NULL,
+            ram_total_gb REAL NOT NULL,
+            disk_r_mbs REAL NOT NULL,
+            disk_w_mbs REAL NOT NULL,
+            net_rx_mbs REAL NOT NULL,
+            net_tx_mbs REAL NOT NULL,
+            load1 REAL NOT NULL
+          );
+          CREATE TABLE IF NOT EXISTS build_modules (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id TEXT NOT NULL,
+            ts INTEGER NOT NULL,
+            module TEXT NOT NULL,
+            phase TEXT NOT NULL,
+            elapsed_ms REAL NOT NULL,
+            elab_ms REAL NOT NULL,
+            kernel_ms REAL NOT NULL,
+            heartbeats INTEGER NOT NULL,
+            axioms_json TEXT NOT NULL,
+            status TEXT NOT NULL
+          );
+          CREATE TABLE IF NOT EXISTS archive_state (
+            k TEXT PRIMARY KEY,
+            v TEXT NOT NULL
+          );
+          CREATE INDEX IF NOT EXISTS idx_events_ts ON events(ts);
+          CREATE INDEX IF NOT EXISTS idx_build_samples_run_seq ON build_samples(run_id, seq);
+          CREATE INDEX IF NOT EXISTS idx_build_modules_run_id ON build_modules(run_id, id);
+          CREATE INDEX IF NOT EXISTS idx_build_runs_updated ON build_runs(updated_at DESC);
+          CREATE INDEX IF NOT EXISTS idx_build_runs_status_updated ON build_runs(status, updated_at DESC);
+        `);
+        // Safe non-destructive O(1) counter migrations for existing production DOs
+        const smCols = this.ctx.storage.sql
+          .exec<{ name: string }>('PRAGMA table_info(session_meta)')
+          .toArray()
+          .map((c) => c.name);
+        if (!smCols.includes('first_seq')) {
+          this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN first_seq INTEGER NOT NULL DEFAULT 0');
         }
-      }
+        if (!smCols.includes('latest_seq')) {
+          this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN latest_seq INTEGER NOT NULL DEFAULT 0');
+        }
+        if (!smCols.includes('total_events')) {
+          this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN total_events INTEGER NOT NULL DEFAULT -1');
+        }
+        if (!smCols.includes('archived_up_to_seq')) {
+          this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN archived_up_to_seq INTEGER NOT NULL DEFAULT 0');
+        }
+        if (!smCols.includes('total_build_runs')) {
+          this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN total_build_runs INTEGER NOT NULL DEFAULT -1');
+        }
+        const brCols = this.ctx.storage.sql
+          .exec<{ name: string }>('PRAGMA table_info(build_runs)')
+          .toArray()
+          .map((c) => c.name);
+        if (!brCols.includes('sample_count')) {
+          this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN sample_count INTEGER NOT NULL DEFAULT -1');
+        }
+        if (!brCols.includes('module_count')) {
+          this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN module_count INTEGER NOT NULL DEFAULT -1');
+        }
+        if (!brCols.includes('last_cpu_pct')) {
+          this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN last_cpu_pct REAL');
+        }
+        if (!brCols.includes('last_ram_used_gb')) {
+          this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN last_ram_used_gb REAL');
+        }
 
-      // One-time backfill of O(1) build_runs counters for legacy rows
-      const uninitRuns = this.ctx.storage.sql
-        .exec<{ run_id: string }>('SELECT run_id FROM build_runs WHERE sample_count < 0 OR module_count < 0')
-        .toArray();
-      for (const ur of uninitRuns) {
-        const sc = this.ctx.storage.sql
-          .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_samples WHERE run_id = ?', ur.run_id)
-          .one().c;
-        const mc = this.ctx.storage.sql
-          .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_modules WHERE run_id = ?', ur.run_id)
-          .one().c;
-        const lastSmp = this.ctx.storage.sql
-          .exec<{ cpu_pct: number; ram_used_gb: number }>(
-            'SELECT cpu_pct, ram_used_gb FROM build_samples WHERE run_id = ? ORDER BY seq DESC LIMIT 1',
+        // One-time bootstrap of O(1) event counters so hot paths NEVER run SELECT COUNT(*) FROM events
+        const metaInit = this.ctx.storage.sql
+          .exec<{ total_events: number }>('SELECT total_events FROM session_meta WHERE id = 1')
+          .toArray()[0];
+        if (!metaInit || metaInit.total_events < 0) {
+          const b = this.ctx.storage.sql
+            .exec<{ first_seq: number; latest_seq: number; total_events: number }>(
+              'SELECT COALESCE(MIN(seq), 0) AS first_seq, COALESCE(MAX(seq), 0) AS latest_seq, COUNT(*) AS total_events FROM events'
+            )
+            .one();
+          if (metaInit) {
+            this.ctx.storage.sql.exec(
+              'UPDATE session_meta SET first_seq = ?, latest_seq = ?, total_events = ? WHERE id = 1',
+              b.first_seq || 0,
+              b.latest_seq || 0,
+              b.total_events || 0
+            );
+          } else {
+            this.ctx.storage.sql.exec(
+              `INSERT INTO session_meta (id, session_id, active, active_module, model, started_at, updated_at, first_seq, latest_seq, total_events)
+               VALUES (1, 'standby', 0, '', '', 0, 0, ?, ?, ?)`,
+              b.first_seq || 0,
+              b.latest_seq || 0,
+              b.total_events || 0
+            );
+          }
+        }
+
+        // One-time backfill of O(1) build_runs counters for legacy rows
+        const uninitRuns = this.ctx.storage.sql
+          .exec<{ run_id: string }>('SELECT run_id FROM build_runs WHERE sample_count < 0 OR module_count < 0')
+          .toArray();
+        for (const ur of uninitRuns) {
+          const sc = this.ctx.storage.sql
+            .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_samples WHERE run_id = ?', ur.run_id)
+            .one().c;
+          const mc = this.ctx.storage.sql
+            .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_modules WHERE run_id = ?', ur.run_id)
+            .one().c;
+          const lastSmp = this.ctx.storage.sql
+            .exec<{ cpu_pct: number; ram_used_gb: number }>(
+              'SELECT cpu_pct, ram_used_gb FROM build_samples WHERE run_id = ? ORDER BY seq DESC LIMIT 1',
+              ur.run_id
+            )
+            .toArray()[0];
+          this.ctx.storage.sql.exec(
+            'UPDATE build_runs SET sample_count = ?, module_count = ?, last_cpu_pct = ?, last_ram_used_gb = ? WHERE run_id = ?',
+            sc || 0,
+            mc || 0,
+            lastSmp ? lastSmp.cpu_pct : null,
+            lastSmp ? lastSmp.ram_used_gb : null,
             ur.run_id
+          );
+        }
+
+        // One-time bootstrap of cached archived_up_to_seq & total_build_runs scalars in session_meta
+        const extraMeta = this.ctx.storage.sql
+          .exec<{ archived_up_to_seq: number; total_build_runs: number }>(
+            'SELECT archived_up_to_seq, total_build_runs FROM session_meta WHERE id = 1'
           )
           .toArray()[0];
-        this.ctx.storage.sql.exec(
-          'UPDATE build_runs SET sample_count = ?, module_count = ?, last_cpu_pct = ?, last_ram_used_gb = ? WHERE run_id = ?',
-          sc || 0,
-          mc || 0,
-          lastSmp ? lastSmp.cpu_pct : null,
-          lastSmp ? lastSmp.ram_used_gb : null,
-          ur.run_id
-        );
-      }
-
-      // One-time bootstrap of cached archived_up_to_seq & total_build_runs scalars in session_meta
-      const extraMeta = this.ctx.storage.sql
-        .exec<{ archived_up_to_seq: number; total_build_runs: number }>(
-          'SELECT archived_up_to_seq, total_build_runs FROM session_meta WHERE id = 1'
-        )
-        .toArray()[0];
-      if (extraMeta && extraMeta.archived_up_to_seq === 0) {
-        const mRow = this.ctx.storage.sql
-          .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
-          .toArray()[0];
-        if (mRow) {
-          try {
-            const parsedManifest = JSON.parse(mRow.v) as ArchiveManifest;
-            if (parsedManifest.archived_up_to_seq > 0) {
-              this.ctx.storage.sql.exec(
-                'UPDATE session_meta SET archived_up_to_seq = ? WHERE id = 1',
-                parsedManifest.archived_up_to_seq
-              );
-            }
-          } catch (_) {}
+        if (extraMeta && extraMeta.archived_up_to_seq === 0) {
+          const mRow = this.ctx.storage.sql
+            .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
+            .toArray()[0];
+          if (mRow) {
+            try {
+              const parsedManifest = JSON.parse(mRow.v) as ArchiveManifest;
+              if (parsedManifest.archived_up_to_seq > 0) {
+                this.ctx.storage.sql.exec(
+                  'UPDATE session_meta SET archived_up_to_seq = ? WHERE id = 1',
+                  parsedManifest.archived_up_to_seq
+                );
+              }
+            } catch (_) {}
+          }
         }
-      }
-      if (extraMeta && extraMeta.total_build_runs < 0) {
-        const runCnt = this.ctx.storage.sql
-          .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_runs')
-          .one().c;
+        if (extraMeta && extraMeta.total_build_runs < 0) {
+          const runCnt = this.ctx.storage.sql
+            .exec<{ c: number }>('SELECT COUNT(*) AS c FROM build_runs')
+            .one().c;
+          this.ctx.storage.sql.exec(
+            'UPDATE session_meta SET total_build_runs = ? WHERE id = 1',
+            runCnt || 0
+          );
+        }
+
         this.ctx.storage.sql.exec(
-          'UPDATE session_meta SET total_build_runs = ? WHERE id = 1',
-          runCnt || 0
+          "INSERT OR REPLACE INTO archive_state (k, v) VALUES ('schema_ver', '1')"
         );
       }
 
@@ -822,47 +849,174 @@ export class LiveTraceRoom extends DurableObject<Env> {
     before_seq?: number;
     after_seq?: number;
     limit?: number;
+    kind?: string;
+    module_prefix?: string;
+    query?: string;
+    since_ts?: number;
   } = {}): Promise<LiveEventsPage> {
     const bounds = this.readEventBounds();
 
     const lim = Math.max(1, Math.min(2000, Math.floor(opts.limit || 500)));
-    let events: StoredTraceEvent[];
+    const kindFilter = typeof opts.kind === 'string' ? opts.kind.trim().toLowerCase() : '';
+    const modPrefix = typeof opts.module_prefix === 'string' ? opts.module_prefix.trim().toLowerCase() : '';
+    const qFilter = typeof opts.query === 'string' ? opts.query.trim().toLowerCase() : '';
+    const sinceTs = typeof opts.since_ts === 'number' && Number.isFinite(opts.since_ts) && opts.since_ts > 0
+      ? Math.floor(opts.since_ts)
+      : 0;
+    const hasFilter = Boolean(kindFilter || modPrefix || qFilter || sinceTs > 0);
 
+    if (!hasFilter) {
+      let events: StoredTraceEvent[];
+      if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
+        events = this.ctx.storage.sql
+          .exec<StoredTraceEvent>(
+            'SELECT seq, ts, kind, module, model, text FROM (SELECT seq, ts, kind, module, model, text FROM events WHERE seq < ? ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
+            Math.floor(opts.before_seq),
+            lim
+          )
+          .toArray();
+      } else if (typeof opts.after_seq === 'number' && opts.after_seq >= 0) {
+        events = this.ctx.storage.sql
+          .exec<StoredTraceEvent>(
+            'SELECT seq, ts, kind, module, model, text FROM events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
+            Math.floor(opts.after_seq),
+            lim
+          )
+          .toArray();
+      } else {
+        events = this.ctx.storage.sql
+          .exec<StoredTraceEvent>(
+            'SELECT seq, ts, kind, module, model, text FROM (SELECT seq, ts, kind, module, model, text FROM events ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
+            lim
+          )
+          .toArray();
+      }
+
+      const firstInPage = events.length ? events[0].seq : 0;
+      const lastInPage = events.length ? events[events.length - 1].seq : 0;
+      return {
+        first_seq: bounds.first_seq || 0,
+        latest_seq: bounds.latest_seq || 0,
+        total_events: bounds.total_events || 0,
+        has_more_before: events.length > 0 && bounds.first_seq > 0 && firstInPage > bounds.first_seq,
+        has_more_after: events.length > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq,
+        events,
+      };
+    }
+
+    // Bounded window scan (max 5000 rows per call) keeps DO CPU O(1) even on 465k+ event rooms
+    // while preserving zero deletion / zero truncation of stored history.
+    const SCAN_WINDOW = 5000;
+    const isForward = !(typeof opts.before_seq === 'number' && opts.before_seq > 0) &&
+      typeof opts.after_seq === 'number' && opts.after_seq >= 0;
+    let rawWindow: StoredTraceEvent[];
     if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
-      events = this.ctx.storage.sql
+      rawWindow = this.ctx.storage.sql
         .exec<StoredTraceEvent>(
           'SELECT seq, ts, kind, module, model, text FROM (SELECT seq, ts, kind, module, model, text FROM events WHERE seq < ? ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
           Math.floor(opts.before_seq),
-          lim
+          SCAN_WINDOW
         )
         .toArray();
-    } else if (typeof opts.after_seq === 'number' && opts.after_seq >= 0) {
-      events = this.ctx.storage.sql
+    } else if (isForward) {
+      rawWindow = this.ctx.storage.sql
         .exec<StoredTraceEvent>(
           'SELECT seq, ts, kind, module, model, text FROM events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
-          Math.floor(opts.after_seq),
-          lim
+          Math.floor(opts.after_seq!),
+          SCAN_WINDOW
         )
         .toArray();
     } else {
-      events = this.ctx.storage.sql
+      rawWindow = this.ctx.storage.sql
         .exec<StoredTraceEvent>(
           'SELECT seq, ts, kind, module, model, text FROM (SELECT seq, ts, kind, module, model, text FROM events ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
-          lim
+          SCAN_WINDOW
         )
         .toArray();
     }
 
-    const firstInPage = events.length ? events[0].seq : 0;
-    const lastInPage = events.length ? events[events.length - 1].seq : 0;
+    const matched = rawWindow.filter((ev) => {
+      if (kindFilter && (ev.kind || '').toLowerCase() !== kindFilter) return false;
+      if (sinceTs > 0 && (ev.ts || 0) < sinceTs) return false;
+      if (modPrefix && !(ev.module || '').toLowerCase().startsWith(modPrefix)) return false;
+      if (qFilter) {
+        const hay = `${ev.module || ''}\n${ev.model || ''}\n${ev.text || ''}`.toLowerCase();
+        if (!hay.includes(qFilter)) return false;
+      }
+      return true;
+    });
+
+    const events = isForward ? matched.slice(0, lim) : matched.slice(-lim);
+    const windowFirstSeq = rawWindow.length ? rawWindow[0].seq : 0;
+    const windowLastSeq = rawWindow.length ? rawWindow[rawWindow.length - 1].seq : 0;
+    const firstInPage = events.length ? events[0].seq : windowFirstSeq;
+    const lastInPage = events.length ? events[events.length - 1].seq : windowLastSeq;
     return {
       first_seq: bounds.first_seq || 0,
       latest_seq: bounds.latest_seq || 0,
       total_events: bounds.total_events || 0,
-      has_more_before: events.length > 0 && bounds.first_seq > 0 && firstInPage > bounds.first_seq,
-      has_more_after: events.length > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq,
+      has_more_before:
+        (matched.length > lim && !isForward) ||
+        (windowFirstSeq > 0 && bounds.first_seq > 0 && firstInPage > bounds.first_seq),
+      has_more_after:
+        (matched.length > lim && isForward) ||
+        (windowLastSeq > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq),
       events,
+      filtered: true,
+      scanned_window: rawWindow.length,
     };
+  }
+
+  /**
+   * Single-RPC atomic live feed snapshot: returns status, paginated/filtered events,
+   * recent build summaries, and optional active modules in one Durable Object round-trip
+   * so status and events_page are always mutually consistent (eliminates cold half-nulls).
+   */
+  async getFeedSnapshot(opts: {
+    before_seq?: number;
+    after_seq?: number;
+    limit?: number;
+    kind?: string;
+    module_prefix?: string;
+    query?: string;
+    since_ts?: number;
+    include_builds?: boolean;
+    include_active_modules?: boolean;
+    builds_limit?: number;
+  } = {}): Promise<LiveFeedSnapshot> {
+    const status = this.readSessionState();
+    const events_page = await this.getEventsPage({
+      before_seq: opts.before_seq,
+      after_seq: opts.after_seq,
+      limit: opts.limit,
+      kind: opts.kind,
+      module_prefix: opts.module_prefix,
+      query: opts.query,
+      since_ts: opts.since_ts,
+    });
+    const recent_builds =
+      opts.include_builds !== false
+        ? this.readAllRunSummaries(Math.max(1, Math.min(MAX_RUN_SUMMARIES, opts.builds_limit || 15)))
+        : [];
+    const active_modules = opts.include_active_modules ? this.readActiveModules(32) : [];
+    return { status, events_page, recent_builds, active_modules };
+  }
+
+  /**
+   * Single-RPC compact room status + latest build header (+ optional active modules)
+   * for /?log=status and physproof_overview across all 6 rooms without multi-RPC fan-out.
+   */
+  async getStatusAndBuildHeader(includeActiveModules = false): Promise<{
+    status: LiveSessionState;
+    build: Awaited<ReturnType<LiveTraceRoom['getBuildHeader']>>;
+    active_modules?: LiveActiveModule[];
+  }> {
+    const status = this.readSessionState();
+    const build = await this.getBuildHeader();
+    if (includeActiveModules) {
+      return { status, build, active_modules: this.readActiveModules(64) };
+    }
+    return { status, build };
   }
 
   private mapBuildRunSummary(r: {

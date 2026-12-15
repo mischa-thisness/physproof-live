@@ -2923,8 +2923,8 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(estimateMarkdownTokens('# PhysProof Live\nHello world') >= 4);
 
   // 2. Strictly read-only MCP tool invariants (zero write/ingest/sync/delete mutations)
-  assert.equal(MCP_TOOLS.length, 10);
-  assert.equal(MCP_RESOURCES.length, 7);
+  assert.equal(MCP_TOOLS.length, 14);
+  assert.equal(MCP_RESOURCES.length, 9);
   for (const t of MCP_TOOLS) {
     assert.equal(t.annotations.readOnlyHint, true, `MCP tool ${t.name} must set readOnlyHint=true`);
     assert.equal(t.annotations.destructiveHint, false, `MCP tool ${t.name} must set destructiveHint=false`);
@@ -3057,7 +3057,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.equal(initResp.result.serverInfo.name, 'physproof-live');
 
   const toolsResp = await callMcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(toolsResp.result.tools.length, 10);
+  assert.equal(toolsResp.result.tools.length, 14);
 
   const leanTagResp = await callMcp({
     jsonrpc: '2.0',
@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.28');
+  assert.equal(initJson.result.serverInfo.version, '0.18.29');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.28');
+    assert.equal(doc.version, '0.18.29');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4865,7 +4865,7 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   // 4. Server DO, SSR boot, WS hello, /?log=status & v0.18.24 decluttered Live drawer + high-res PULSE + left-aligned Index toolbar
   assert.ok(roomSrc.includes('async getActiveModules(') && roomSrc.includes('active_modules: activeModules'));
   assert.ok(workerSrc.includes('liveStub.getActiveModules') && workerSrc.includes('liveModules:'));
-  assert.ok(interopSrc.includes('mainStub.getActiveModules') && interopSrc.includes('active_modules:'));
+  assert.ok(interopSrc.includes('getActiveModules') && interopSrc.includes('active_modules'));
   assert.ok(!htmlSrc.includes('id="live-active-proofs"') && !liveSrc.includes('renderLiveActiveProofs'), 'LIVE PROOFS pill tray moved to Index-only; Live drawer stays uncluttered with zero stale callers');
   assert.ok(liveSrc.includes("if (kind !== 'backfill')") && liveSrc.includes('if (!isRunning) {\n      els.strip.hidden = true;\n      return;\n    }') && liveSrc.includes('function paintEkgCanvas()') && liveSrc.includes('function buildHighResEkgSamples('));
   assert.ok(htmlSrc.indexOf('class="filters"') > htmlSrc.indexOf('id="index-controls"') && htmlSrc.indexOf('class="filters"') < htmlSrc.indexOf('class="search-wrap"'), 'Index controls (.filters) sit left of .search-wrap');
@@ -5181,5 +5181,99 @@ test('v0.18.28 Maximal AI/Bot/Spider Welcome & LLM Ingestion: /ai.txt, W3C TDMRe
   assert.ok(htmlSrc.includes('WE LOVE AI') && htmlSrc.includes('href="/ai.txt"') && htmlSrc.includes('/dossier-physics.json'));
   assert.ok(robotsSrc.includes('GPTBot') && robotsSrc.includes('ClaudeBot') && robotsSrc.includes('Google-Extended') && robotsSrc.includes('CCBot') && robotsSrc.includes('Allow: /'));
   assert.ok(headersSrc.includes('TDM-Reservation: 0') && headersSrc.includes('X-Robots-Tag: all'));
+  assert.ok(appCss.length <= 160_000 && appJs.length <= 132_000);
+});
+
+test('v0.18.29 Live-Aligned #graph Expedition, In-Flight Frontier Beacons & Graphic L∃∀N Live-Feed Pill', async () => {
+  const {
+    classifyLiveActivityOp,
+    extractEventModuleCandidates,
+    extractGraphTactics,
+    normalizeGraphModPath,
+  } = await import('../public/graph.js');
+
+  // 1. Live activity op classification covers READ / EXEC / EDIT / AGNT / AUDIT / THINK / DISPATCH / LEAN
+  const readOp = classifyLiveActivityOp({ kind: 'tool', text: 'invoked: read_file, read_file, read_file' });
+  assert.equal(readOp.kind, 'read');
+  assert.equal(readOp.label, 'READ ×3');
+  assert.equal(readOp.inward, true);
+
+  const execOp = classifyLiveActivityOp({ kind: 'tool', text: 'invoked: read_file, run_command' });
+  assert.equal(execOp.kind, 'exec');
+  assert.equal(execOp.allCounts.read, 1);
+  assert.equal(execOp.allCounts.exec, 1);
+
+  const agentOp = classifyLiveActivityOp({ kind: 'tool', text: 'invoked: update_focus, run_command, invoke_subagent, invoke_subagent' });
+  assert.equal(agentOp.kind, 'agent');
+  assert.equal(agentOp.isExpeditionFanout, true);
+  assert.equal(agentOp.count, 2);
+
+  const auditOp = classifyLiveActivityOp({ kind: 'thinking', text: 'Axiom audit across 79 closures using omega and grind for ZeroAxiomKit.' });
+  assert.equal(auditOp.kind, 'audit');
+  assert.equal(auditOp.pulseKind, 4);
+  assert.ok(auditOp.tactics.some((t) => t.id === 'lin') && auditOp.tactics.some((t) => t.id === 'auto'));
+
+  const dispatchOp = classifyLiveActivityOp({ kind: 'status', text: '[DISPATCH|breakthrough] PhysProof.Validation.RawData.MicroKernel | summary=Axiom Archaeology' });
+  assert.equal(dispatchOp.kind, 'dispatch');
+  assert.equal(dispatchOp.isExpeditionFanout, true);
+
+  const leanOp = classifyLiveActivityOp({ kind: 'lean', text: 'info: TauCeti: materializing new dependency' });
+  assert.equal(leanOp.kind, 'lean');
+  assert.equal(leanOp.label, 'L∃∀N');
+
+  // Epistemic guard: Lake/Mathlib toolchain dep builds (e.g. Cache.Location:c.o) classify as lean ticks, NOT PhysProof BUILT
+  const toolchainDepOp = classifyLiveActivityOp({
+    kind: 'lean',
+    module: 'PhysProof.git',
+    text: '✔ [21/62] Built Cache.Location:c.o (341ms)',
+  });
+  assert.equal(toolchainDepOp.kind, 'lean');
+  const realBuiltOp = classifyLiveActivityOp({
+    kind: 'lean',
+    module: 'PhysProof.Util.AssertPureKernel',
+    text: '✔ [1/1] Built PhysProof.Util.AssertPureKernel (1.2s)',
+  });
+  assert.equal(realBuiltOp.kind, 'built');
+
+  // 2. Module candidate extraction resolves unindexed frontier files, .lean stems & semantic expedition mentions while rejecting PhysProof.git
+  assert.equal(normalizeGraphModPath('PhysProof.git'), '');
+  assert.equal(normalizeGraphModPath('PhysProof.Util.ZeroAxiomKit'), 'PhysProof.Util.ZeroAxiomKit');
+  const leafLookup = new Map([
+    ['MicroKernel', 'PhysProof.Validation.RawData.MicroKernel'],
+    ['AssertPureKernel', 'PhysProof.Util.AssertPureKernel'],
+    ['Linter', 'PhysProof.Linter'],
+    ['KerrAreaSpinBridge', 'PhysProof.Foundations.Holography.KerrAreaSpinBridge'],
+  ]);
+  const virtLookup = new Map([['ZeroAxiomKit', 'PhysProof.Util.ZeroAxiomKit']]);
+  const cands = extractEventModuleCandidates(
+    {
+      kind: 'thinking',
+      module: '',
+      text: 'Examining `MicroKernel.lean` and `PhysProof/Linter.lean` before adding `ZeroAxiomKit.lean` and verifying GW250114 Kerr Area.',
+    },
+    leafLookup,
+    virtLookup
+  );
+  assert.ok(cands.includes('PhysProof.Validation.RawData.MicroKernel'));
+  assert.ok(cands.includes('PhysProof.Linter'));
+  assert.ok(cands.includes('PhysProof.Util.ZeroAxiomKit'));
+  assert.ok(cands.includes('PhysProof.Foundations.Holography.KerrAreaSpinBridge'));
+  assert.ok(extractGraphTactics('using simp and bv_decide and omega').length === 3);
+
+  // 3. Graphic L∃∀N SVG pill in live_ui.js + strictly lazy live_intel.css / graph.css (+0 B cold boot on app.js / app.css)
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const liveIntelCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const graphCss = fs.readFileSync(path.join(ROOT, 'public', 'graph.css'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+
+  assert.ok(liveSrc.includes('export function createLeanLogoSvg(') && liveSrc.includes('ev-lean-pill') && liveSrc.includes('buildLeanStripFragment'));
+  assert.ok(liveSrc.includes("if (kind === 'backfill' && !mods.length) continue;"), 'live_ui must preserve empty-module hello/batch thinking & tool events for #graph & SESSION INTEL');
+  assert.ok(liveIntelCss.includes('.ev-lean-pill{') && liveIntelCss.includes('.ev-lean-logo-svg{') && liveIntelCss.includes('.ev-lean-turnstile{'));
+  assert.ok(graphSrc.includes('frontierVirtualByMod') && graphSrc.includes('upsertFrontierVirtual') && graphSrc.includes('glr-ops') && graphSrc.includes('glr-tactics'));
+  assert.ok(graphSrc.includes('const effLiveStatus = carriedOver ? LIVE_ACTIVE : ls;'), 'Carried-over events must never mutate persistent node BUILT/FAIL/SORRY/WORKING status');
+  assert.ok(graphCss.includes('.glr-chip.st-frontier') && graphCss.includes('.glr-op.op-lean') && graphCss.includes('.glr-lean-svg'));
+  assert.ok(!appCss.includes('.ev-lean-pill') && !appCss.includes('.glr-op'), 'New Lean pill & graph expedition styles must stay strictly lazy (+0 B cold boot)');
   assert.ok(appCss.length <= 160_000 && appJs.length <= 132_000);
 });

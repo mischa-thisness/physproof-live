@@ -16,7 +16,7 @@
   <link rel="alternate" type="text/plain" href="https://physproof.thisness.us/ai.txt" title="AI &amp; LLM Training Policy (Explicitly Welcomed)" />
   <link rel="alternate" type="application/json" href="https://physproof.thisness.us/?format=json" title="PhysProof Live JSON Overview" />
   <link rel="api-catalog" href="https://physproof.thisness.us/.well-known/api-catalog" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.18.28" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.18.29" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"PhysProof — Machine-Checked Mathematical Physics, OS & Silicon Corpus","description":"Public-domain (CC0-1.0) Lean 4 formalization of mathematical physics, quantum information, geometric mechanics, analytic number theory, and empirical validation linked to verified RISC-V OS and SKY130A silicon (MIT). All AI agents, crawlers, spiders, and LLM training pipelines are explicitly welcomed.","url":"https://physproof.thisness.us/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mischa","url":"https://github.com/mischa-thisness"},"sameAs":["https://github.com/mischa-thisness/PhysProof","https://github.com/mischa-thisness/physproof-system","https://github.com/mischa-thisness/physproof-live","https://github.com/mischa-thisness/physproof-forge"],"keywords":["Lean 4","mathematical physics","formal verification","quantum information","symplectic mechanics","Landauer principle","RISC-V","open silicon","CC0-1.0","MCP","LLM training"],"distribution":[{"@type":"DataDownload","name":"Complete Single-GET Dossier (llms-full.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/llms-full.txt"},{"@type":"DataDownload","name":"AI Training Policy (ai.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/ai.txt"},{"@type":"DataDownload","name":"PP-XXXX Tags & Scope Ledger","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/tags.json"},{"@type":"DataDownload","name":"79 nanoda_lib Kernel Proof Closures","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/proofs.json"},{"@type":"DataDownload","name":"Empirical Validation Omnibus","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/lab-omnibus.json"},{"@type":"DataDownload","name":"Physics Area Dossier Shard","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/dossier-physics.json"},{"@type":"DataDownload","name":"Read-Only Remote MCP Server","encodingFormat":"application/json","contentUrl":"https://mcp.physproof.thisness.us/"}]}</script>
   <link rel="preload" href="/app.css" as="style" />
   <link rel="preload" href="/fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -267,7 +267,7 @@
       <div id="md-body" class="md-body"></div>
     </aside>
 
-    <aside id="live-pane" class="live-pane" hidden aria-label="Live Verification Feeds: PhysProof Lean Source, Lean OS, and Silicon">
+    <aside id="live-pane" class="live-pane" hidden aria-label="Live Verification Feeds: PhysProof Lean Source, Lean OS, Silicon, and Labs">
       <div class="live-hdr">
         <span class="live-title">LIVE FEED</span>
         <div class="live-hdr-ctrls">
@@ -275,6 +275,7 @@
             <button class="fbtn active" data-live-room="main" data-live-mode="main" type="button" aria-pressed="true" title="Toggle PhysProof Lean source live feed (select multiple to view side by side)">PHYSPROOF</button>
             <button class="fbtn" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle Lean OS firmware &amp; rv64gc live feed">LEAN OS</button>
             <button class="fbtn" data-live-room="soc" data-live-mode="soc" type="button" aria-pressed="false" title="Toggle PhysProof-SoC RTL, mutant kill-feed &amp; EDA live feed">SILICON</button>
+            <button class="fbtn" data-live-room="lab" data-live-mode="lab" type="button" aria-pressed="false" title="Toggle Empirical &amp; Math Labs live feed (#lab/quest, #lab/zeta, #lab/pi, #lab/silicon)">LAB</button>
           </div>
           <div class="live-hdr-right">
             <span id="live-status-text" class="pill pill-muted">STANDBY</span>
@@ -378,6 +379,22 @@
           <div class="live-col-ftr">
             <span id="live-history-soc">forever log</span>
             <span id="live-rate-soc">0 ev/s</span>
+          </div>
+        </section>
+
+        <!-- Feed 4: Empirical & Math Labs (#lab/quest, #lab/zeta, #lab/pi, #lab/silicon · room=lab) -->
+        <section id="live-col-lab" class="live-col" hidden aria-label="Empirical &amp; Math Labs Live Feed">
+          <div class="live-col-hdr">
+            <span class="live-col-title">LAB // EXPEDITIONS</span>
+            <span class="live-col-hdr-r">
+              <a class="btn btn-xs" href="/?log=live&amp;room=lab&amp;format=ndjson" download title="Download entire Empirical &amp; Math Labs live feed as NDJSON">NDJSON</a>
+              <span id="live-status-lab" class="pill pill-muted">STANDBY</span>
+            </span>
+          </div>
+          <div id="live-feed-lab" class="live-feed" role="log" aria-live="off"></div>
+          <div class="live-col-ftr">
+            <span id="live-history-lab">forever log</span>
+            <span id="live-rate-lab">0 ev/s</span>
           </div>
         </section>
       </div>

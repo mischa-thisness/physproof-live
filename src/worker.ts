@@ -44,6 +44,7 @@ import {
 import { isScannerProbePath } from './actor_classify';
 import { processLabPiManifestPut } from './lab_pi_guard';
 import { processLabQuestManifestPut } from './lab_quest_guard';
+import { processLabSiliconManifestPut } from './lab_silicon_guard';
 import { processLabZetaManifestPut } from './lab_zeta_guard';
 import {
   crc32HexWasm,
@@ -70,8 +71,8 @@ import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.28';
-const ROOT_CACHE_PATH = '/__edge_root_v62';
+const ASSET_REV = '0.18.29';
+const ROOT_CACHE_PATH = '/__edge_root_v63';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v47';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v47';
 
@@ -385,6 +386,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/lab.json',
   '/lab-pi.json',
   '/lab-quest.json',
+  '/lab-silicon.json',
   '/lab-zeta.json',
   '/lab-v2.json',
   '/lab-omnibus.json',
@@ -451,7 +453,7 @@ function maybeRecordEdgeAgent(
   const accessMode: EdgeContext['accessMode'] = isMcpPath ? 'mcp' : 'edge-http';
   const edge = extractEdgeContext(request, accessMode);
   const firstMcpToken = (mcpAction || '').split(',')[0].trim();
-  const safeMcpToken = /^(?:tool|res|method):[a-zA-Z0-9_/:.-]{1,64}$/.test(firstMcpToken)
+  const safeMcpToken = /^(?:tool|res|method|prompt):[a-zA-Z0-9_/:.-]{1,64}$/.test(firstMcpToken)
     ? firstMcpToken
     : '';
   const targetPath = isMcpPath && safeMcpToken ? `/mcp/${safeMcpToken}` : buildSafeTelemetryTarget(url);
@@ -904,7 +906,7 @@ async function handleLogQuery(
       request,
       ctx,
       async () => {
-        const snap = await buildLiveStatusSnapshot(env);
+        const snap = await buildLiveStatusSnapshot(env, url.origin);
         const roomsObj = (snap as { rooms?: Record<string, { status?: unknown } | null> })?.rooms || {};
         const degraded =
           !roomsObj.main ||
@@ -912,7 +914,9 @@ async function handleLogQuery(
           !roomsObj['lean-os'] ||
           roomsObj['lean-os'].status === null ||
           !roomsObj.soc ||
-          roomsObj.soc.status === null;
+          roomsObj.soc.status === null ||
+          !roomsObj.lab ||
+          roomsObj.lab.status === null;
         return readonlyJsonResponse(snap, 200, {
           'Cache-Control': degraded ? 'no-store' : 'public, max-age=5, s-maxage=10, stale-while-revalidate=60',
         });
@@ -1077,7 +1081,45 @@ async function handleLogQuery(
         },
       });
     }
+    const filterKind = url.searchParams.get('kind') || undefined;
+    const filterModule = url.searchParams.get('module') || undefined;
+    const filterQuery = url.searchParams.get('q') || url.searchParams.get('query') || undefined;
+    const filterSinceTs = parseOptionalInt(url.searchParams.get('since_ts'));
+
     if (format === 'ndjson') {
+      // Optional bounded NDJSON sample when caller explicitly specifies &limit=N (or filters);
+      // omitting &limit= preserves the exact full-history zero-copy R2 forever export from #1.
+      if (
+        (typeof limit === 'number' && limit > 0) ||
+        filterKind ||
+        filterModule ||
+        filterQuery ||
+        filterSinceTs
+      ) {
+        const boundedLim = Math.max(1, Math.min(2000, limit ?? 200));
+        const page = await stub.getEventsPage({
+          before_seq: beforeSeq,
+          after_seq: afterSeq,
+          limit: boundedLim,
+          kind: filterKind,
+          module_prefix: filterModule,
+          query: filterQuery,
+          since_ts: filterSinceTs,
+        });
+        const body = page.events.length
+          ? page.events.map((e) => JSON.stringify(e)).join('\n') + '\n'
+          : '';
+        return new Response(body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/x-ndjson; charset=utf-8',
+            'Content-Disposition': `inline; filename="physproof-live-${room}-sample.ndjson"`,
+            'Cache-Control': 'no-store',
+            ...SECURITY_HEADERS,
+            ...READONLY_AGENT_HEADERS,
+          },
+        });
+      }
       const enc = new TextEncoder();
       const stream = new ReadableStream<Uint8Array>({
         async start(controller) {
@@ -1174,7 +1216,15 @@ async function handleLogQuery(
         },
       });
     }
-    const page = await stub.getEventsPage({ before_seq: beforeSeq, after_seq: afterSeq, limit });
+    const page = await stub.getEventsPage({
+      before_seq: beforeSeq,
+      after_seq: afterSeq,
+      limit,
+      kind: filterKind,
+      module_prefix: filterModule,
+      query: filterQuery,
+      since_ts: filterSinceTs,
+    });
     return readonlyJsonResponse({ room, ...page }, 200, { 'Cache-Control': 'no-store' });
   }
 
@@ -2769,6 +2819,15 @@ async function handleSyncUpload(
     return jsonResponse(res.body, res.status);
   }
 
+  if (target === 'lab/silicon-manifest.json' || target === 'lab-silicon.json') {
+    const text = await request.text();
+    const res = await processLabSiliconManifestPut(text, env.CORPUS_R2, crc32HexWasm);
+    if (res.status === 200) {
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-silicon.json']));
+    }
+    return jsonResponse(res.body, res.status);
+  }
+
   if (target === 'head/lab-quest.json' || target === 'lab-quest.json' || target === 'lab/quest.json') {
     const text = await request.text();
     const res = await processLabQuestManifestPut(text, env.CORPUS_R2, crc32HexWasm);
@@ -3229,6 +3288,10 @@ async function dispatchFetch(
 
   if (pathname === '/lab-zeta.json') {
     return handleLabShardJson(request, env, ctx, '/lab-zeta.json', 'lab/zeta-manifest.json', '/data/lab-zeta.json');
+  }
+
+  if (pathname === '/lab-silicon.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-silicon.json', 'lab/silicon-manifest.json', '/data/lab-silicon.json');
   }
 
   if (pathname === '/lab-quest.json') {
