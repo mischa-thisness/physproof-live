@@ -661,10 +661,24 @@ for sample in [
     '@[aesop safe [apply], extern "system"] opaque badExt : Nat',
     'def q : Char := \\'\"\\' -- \" /-\\nunsafe def hiddenAfterChar : Nat := 0\\n-- -/',
     'def rs := r#\"\\\\\"#\\nunsafe def hiddenAfterRaw : Nat := 0',
+    'def e := mkEmptyEnvironment',
+    'def k := Kernel.Environment.addDecl e {} d',
+    'def k2 := env.toKernelEnv',
+    'def initHook := Lean.enableInitializersExecution',
 ]:
     v2 = collections.defaultdict(list)
     h.check_file('PhysProof/Target/Test.lean', '/-! T. -/\\n' + sample + '\\n', set(), v2)
     assert v2['escape_hatch'], f'Missed escape hatch: {sample}'
+
+# 2b. Empty-environment \`prelude\` header directives (lean4#17202) MUST fail closed
+for prelude_src in [
+    'prelude\\n/-! T. -/\\ninductive Bool.true.{u} : Type (u + 1)\\n',
+    '/-! T. -/\\nprelude\\ninductive Bool.true.{u} : Type (u + 1)\\n',
+    'module prelude\\n/-! T. -/\\ninductive Bool.true.{u} : Type (u + 1)\\n',
+]:
+    v2b = collections.defaultdict(list)
+    h.check_file('PhysProof/Target/Test.lean', prelude_src, set(), v2b)
+    assert v2b['escape_hatch'], f'Missed prelude escape hatch: {prelude_src!r}'
 
 # 3. Non-TCB run_elab / initialize / elab / #eval / IO. (incl. _root_.IO., guillemets, s! interp) MUST fail closed
 for sample in [

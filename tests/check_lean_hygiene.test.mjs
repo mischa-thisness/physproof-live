@@ -17,19 +17,24 @@ def run(rel, src):
     h.check_file(rel, src, set(), v)
     return dict(v)
 
-# Clean file with string literals, comments, backtick Name literal, and @[aesop unsafe] must pass with 0 violations
+# Clean file with string literals, comments, backtick Name literals, benign identifier prelude, and @[aesop unsafe] must pass with 0 violations
 clean_src = '''import Lean
 
 /-! Clean Module — Negative control for escape-hatch ratchet. -/
 
--- unsafe implemented_by csimp @[extern "x"] debug.skipKernelTC trustedArith native_decide
-/- nested /- unsafe implemented_by -/ csimp -/
-def nameLit := \`native_decide
-def strLit := "unsafeHelper implemented_by csimp debug.skipKernelTC trustedArith"
+-- unsafe implemented_by csimp @[extern "x"] debug.skipKernelTC trustedArith native_decide prelude mkEmptyEnvironment Kernel.Environment toKernelEnv enableInitializersExecution
+/- nested /- unsafe implemented_by prelude -/ csimp -/
+def prelude := 42
+def prelude' := prelude
+def nameLit := (\`native_decide, \`mkEmptyEnvironment, \`Kernel.Environment.addDecl, \`Lean.toKernelEnv)
+def strLit := "unsafeHelper implemented_by csimp debug.skipKernelTC trustedArith prelude mkEmptyEnvironment Kernel.Environment"
 @[aesop norm unsafe apply] theorem ok : True := trivial
 '''
 v_clean = run("PhysProof/Clean.lean", clean_src)
 assert not v_clean, f"Expected 0 violations on clean file, got: {v_clean}"
+
+# Built-in --self-test suite must pass cleanly
+h.run_self_test()
 
 # Each forbidden zero-tolerance escape hatch must trigger escape_hatch
 for label, snippet in [
@@ -39,9 +44,48 @@ for label, snippet in [
     ("debug.skipKernelTC", "set_option debug.skipKernelTC true"),
     ("trustedArith", "theorem a : True := by exact trustedArith"),
     ("unsafe", "unsafe def bad : Nat := 0"),
+    ("mkEmptyEnvironment", "def badEnv := Lean.mkEmptyEnvironment"),
+    ("Kernel.Environment/toKernelEnv", "def badKern := Kernel.Environment.addDecl e {} d"),
+    ("Kernel.Environment/toKernelEnv", "def badKern2 := env.toKernelEnv"),
+    ("enableInitializersExecution", "def badInit := Lean.enableInitializersExecution"),
 ]:
     v = run("PhysProof/Bad.lean", f"/-! Bad — {label}. -/\\n{snippet}\\n")
     assert "escape_hatch" in v and len(v["escape_hatch"]) == 1, f"Expected 1 escape_hatch for {label}, got {v}"
+
+# lean4#17202 empty-environment prelude header variants (bare, post-docstring, module prelude, UTF-8 BOM) MUST fail closed
+for variant, full_src in [
+    ("bare_prelude", "prelude\\n/-! Empty-env exploit. -/\\ninductive Bool.true.{u} : Type (u + 1)\\n"),
+    ("doc_then_prelude", "/-! Docstring before prelude. -/\\nprelude\\ninductive Bool.true.{u} : Type (u + 1)\\n"),
+    ("module_prelude", "module prelude\\n/-! Lean 4.36 module prelude. -/\\ninductive Bool.true.{u} : Type (u + 1)\\n"),
+    ("module_comment_prelude", "module\\n-- hide prelude\\nprelude\\n/-! Split module prelude. -/\\n"),
+    ("bom_prelude", "\\ufeffprelude\\n/-! UTF-8 BOM prelude. -/\\ninductive Bool.true.{u} : Type (u + 1)\\n"),
+]:
+    v_pre = run("PhysProof/PreludeBad.lean", full_src)
+    assert "escape_hatch" in v_pre and any("\`prelude\`" in msg for msg in v_pre["escape_hatch"]), (
+        f"Expected prelude escape_hatch for {variant}, got {v_pre}"
+    )
+
+# Vendor tree and lakefile.lean MUST also reject lean4#17202 empty-environment vectors
+import tempfile
+from pathlib import Path
+with tempfile.TemporaryDirectory() as td:
+    tmp_repo = Path(td)
+    (tmp_repo / "vendor" / "fake").mkdir(parents=True)
+    (tmp_repo / "vendor" / "fake" / "Exploit.lean").write_text(
+        "prelude\\ninductive Bool.true.{u} : Type (u + 1)\\n",
+        encoding="utf-8",
+    )
+    (tmp_repo / "lakefile.lean").write_text(
+        "prelude\\ndef e := mkEmptyEnvironment\\n",
+        encoding="utf-8",
+    )
+    v_v = defaultdict(list)
+    h.check_vendor_tree(tmp_repo, [{"path": "vendor/fake", "license": "MIT"}], v_v)
+    assert any("\`prelude\`" in msg for msg in v_v["vendor_escape_hatch"]), f"Vendor tree missed prelude: {dict(v_v)}"
+    v_lf = defaultdict(list)
+    h.check_lakefiles(tmp_repo, v_lf)
+    assert any("\`prelude\`" in msg for msg in v_lf["lakefile_escape_hatch"]), f"Lakefile missed prelude: {dict(v_lf)}"
+    assert any("\`mkEmptyEnvironment\`" in msg for msg in v_lf["lakefile_escape_hatch"]), f"Lakefile missed mkEmptyEnvironment: {dict(v_lf)}"
 
 # Unpinned native_decide in a new file must fail
 v_nd_new = run("PhysProof/NewFile.lean", "/-! New — Unpinned native_decide. -/\\ntheorem t : true = true := by native_decide\\n")

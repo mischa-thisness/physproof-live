@@ -17,7 +17,9 @@ and `PhysProof/**/*.lean` (leaving `vendor/lean-quantuminfo/` untouched):
   8. Zero PII, local home paths, personal emails, tokens, or private keys.
   9. Zero unpinned compiler/kernel escape hatches (`implemented_by`, `csimp`,
      `@[extern]`, Lean `unsafe` declarations/modifiers, `debug.skipKernelTC`,
-     `trustedArith`, and per-file pinned `native_decide` ratchet).
+     `trustedArith`, `prelude` header directives, `mkEmptyEnvironment`,
+     `Kernel.Environment`/`toKernelEnv`, `enableInitializersExecution`, and
+     per-file pinned `native_decide` ratchet).
  10. Automated `TRUST.md` vs `HeadlineScopeLedger.lean` headline count & grade parity.
  11. Bidirectional `LICENSES/third-party-manifest.json` integrity (`protected_files`
      and `vendored_trees` file counts, disk existence, and license files).
@@ -153,6 +155,9 @@ AESOP_ATTR_RE = re.compile(
 NATIVE_DECIDE_RE = re.compile(r"(?<!`)\bnative_decide\b")
 SORRY_TOKEN_RE = re.compile(r"(?<!`)\bsorry\b")
 EVAL_CMD_RE = re.compile(r"(?<!`)#eval\b")
+PRELUDE_HEADER_RE = re.compile(
+    r"\A\ufeff?\s*(?:module\s+)?(?P<kw>prelude)(?![A-Za-z0-9_'₀-₉ₐ-ₓ])"
+)
 ZERO_ESCAPE_HATCH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("implemented_by", re.compile(r"(?<!`)\bimplemented_by\b")),
     ("csimp", re.compile(r"(?<!`)\bcsimp\b")),
@@ -170,6 +175,13 @@ ZERO_ESCAPE_HATCH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("setEnv", re.compile(r"(?<!`)\bsetEnv\b")),
     ("modifyEnv", re.compile(r"(?<!`)\bmodifyEnv\b")),
     ("sorryAx", re.compile(r"(?<!`)\bsorryAx\b")),
+    ("prelude", PRELUDE_HEADER_RE),
+    ("mkEmptyEnvironment", re.compile(r"(?<!`)\bmkEmptyEnvironment\b")),
+    (
+        "Kernel.Environment/toKernelEnv",
+        re.compile(r"(?<!`)\b(?:Kernel\.Environment|toKernelEnv)\b"),
+    ),
+    ("enableInitializersExecution", re.compile(r"(?<!`)\benableInitializersExecution\b")),
 ]
 NON_TCB_META_IO_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("run_elab", re.compile(r"(?<!`)\brun_elab\b")),
@@ -194,6 +206,9 @@ LAKEFILE_FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("ofReduceBool/trustCompiler", re.compile(r"\b(?:Lean\.)?(?:ofReduceBool|ofReduceNat|trustCompiler)\b")),
     ("addDeclCore", re.compile(r"\baddDeclCore\b")),
     ("doCheck := false", re.compile(r"\bdoCheck\s*:=\s*false\b")),
+    ("mkEmptyEnvironment", re.compile(r"\bmkEmptyEnvironment\b")),
+    ("Kernel.Environment/toKernelEnv", re.compile(r"\b(?:Kernel\.Environment|toKernelEnv)\b")),
+    ("enableInitializersExecution", re.compile(r"\benableInitializersExecution\b")),
     ("--trust flag", re.compile(r"(?:--trust|-t)(?:=|\s+)[1-9]|\b-t[1-9]\b")),
 ]
 
@@ -636,9 +651,11 @@ def check_file(
             continue
         target = code_no_aesop if label == "unsafe" else code_scan
         for m in rx.finditer(target):
-            ln = target.count("\n", 0, m.start()) + 1
+            pos = m.start("kw") if "kw" in rx.groupindex else m.start()
+            tok = (m.group("kw") if "kw" in rx.groupindex else m.group(0)).strip()
+            ln = target.count("\n", 0, pos) + 1
             violations["escape_hatch"].append(
-                f"{rel}:{ln}: forbidden escape hatch `{label}` (`{m.group(0).strip()}`)"
+                f"{rel}:{ln}: forbidden escape hatch `{label}` (`{tok}`)"
             )
 
     # 9b. Ban elaborator-time IO / metaprogramming hooks outside the TCB allowlist
@@ -678,6 +695,12 @@ def check_lakefiles(repo: Path, violations: dict[str, list[str]]) -> int:
         # Strip comments (# for TOML, -- / /- -/ for Lean)
         if lf.suffix == ".lean":
             _, scan_code = lex_lean(src)
+            m_pre = PRELUDE_HEADER_RE.search(scan_code.replace("«", "").replace("»", ""))
+            if m_pre:
+                ln = scan_code.count("\n", 0, m_pre.start("kw")) + 1
+                violations["lakefile_escape_hatch"].append(
+                    f"{rel}:{ln}: forbidden lakefile token `prelude` (`{m_pre.group('kw')}`)"
+                )
         else:
             scan_code = re.sub(r"#[^\n]*", lambda m: " " * len(m.group(0)), src)
         for label, rx in LAKEFILE_FORBIDDEN_PATTERNS:
@@ -868,9 +891,11 @@ def check_vendor_tree(
         for label, rx in ZERO_ESCAPE_HATCH_PATTERNS:
             target = code_no_aesop if label == "unsafe" else code_scan
             for m in rx.finditer(target):
-                ln = target.count("\n", 0, m.start()) + 1
+                pos = m.start("kw") if "kw" in rx.groupindex else m.start()
+                tok = (m.group("kw") if "kw" in rx.groupindex else m.group(0)).strip()
+                ln = target.count("\n", 0, pos) + 1
                 violations["vendor_escape_hatch"].append(
-                    f"{rel}:{ln}: forbidden escape hatch `{label}` in vendor/ (`{m.group(0).strip()}`)"
+                    f"{rel}:{ln}: forbidden escape hatch `{label}` in vendor/ (`{tok}`)"
                 )
         for label, rx in NON_TCB_META_IO_PATTERNS:
             for m in rx.finditer(code_scan):
@@ -969,6 +994,53 @@ def check_all_lean_barrel(repo: Path, violations: dict[str, list[str]]) -> None:
         )
 
 
+def run_self_test() -> None:
+    """Built-in positive & adversarial negative-control lexer tests (incl. lean4#17202)."""
+    clean_src = (
+        "import Lean\n\n"
+        "/-! Clean Module — Negative control for escape-hatch ratchet. -/\n\n"
+        "-- prelude mkEmptyEnvironment Kernel.Environment toKernelEnv enableInitializersExecution\n"
+        "/- nested /- prelude unsafe implemented_by -/ csimp -/\n"
+        "def prelude := 42\n"
+        "def prelude' := prelude\n"
+        "def nameLits := (`native_decide, `Lean.ofReduceBool, `mkEmptyEnvironment, `Kernel.Environment.addDecl)\n"
+        'def strLit := "prelude mkEmptyEnvironment Kernel.Environment toKernelEnv unsafeHelper"\n'
+        "@[aesop norm unsafe apply] theorem ok : True := trivial\n"
+    )
+    v_clean: dict[str, list[str]] = defaultdict(list)
+    check_file("PhysProof/Clean.lean", clean_src, set(), v_clean)
+    assert not v_clean, f"False positive on clean sample: {dict(v_clean)}"
+
+    # Adversarial zero-ceiling escape hatches MUST fail closed
+    for label, full_src in [
+        ("implemented_by", "/-! Bad. -/\n@[implemented_by fastImpl] def f : Nat := 0\n"),
+        ("csimp", "/-! Bad. -/\n@[csimp] theorem t : 0 = 0 := rfl\n"),
+        ("@[extern]", '/-! Bad. -/\n@[extern "c_fn"] opaque g : Nat -> Nat\n'),
+        ("debug.skipKernelTC", "/-! Bad. -/\nset_option debug.skipKernelTC true\n"),
+        ("trustedArith", "/-! Bad. -/\ntheorem a : True := by exact trustedArith\n"),
+        ("unsafe", "/-! Bad. -/\nunsafe def bad : Nat := 0\n"),
+        ("bv_decide", "/-! Bad. -/\ntheorem b : True := by bv_decide\n"),
+        ("ofReduceBool/ofReduceNat/trustCompiler", "/-! Bad. -/\ndef x := Lean.ofReduceBool\n"),
+        ("addDeclCore", "/-! Bad. -/\ndef z := env.addDeclCore 0 d none false\n"),
+        ("doCheck := false", "/-! Bad. -/\ndef z := f (doCheck := false)\n"),
+        ("setEnv", "/-! Bad. -/\ndef s := MonadEnv.setEnv env\n"),
+        ("modifyEnv", "/-! Bad. -/\ndef m := MonadEnv.modifyEnv f\n"),
+        ("sorryAx", "/-! Bad. -/\ndef a := sorryAx Prop false\n"),
+        ("prelude", "prelude\n/-! lean4#17202 empty-env header. -/\ninductive Bool.true.{u} : Type (u + 1)\n"),
+        ("prelude", "/-! Doc before prelude. -/\nprelude\ninductive Bool.true.{u} : Type (u + 1)\n"),
+        ("prelude", "module prelude\n/-! Lean 4.36 module prelude header. -/\ninductive Bool.true.{u} : Type (u + 1)\n"),
+        ("prelude", "\ufeffprelude\n/-! BOM prelude header. -/\ninductive Bool.true.{u} : Type (u + 1)\n"),
+        ("mkEmptyEnvironment", "/-! lean4#17202 side env. -/\ndef e := Lean.mkEmptyEnvironment\n"),
+        ("Kernel.Environment/toKernelEnv", "/-! lean4#17202 kernel addDecl. -/\ndef k := Kernel.Environment.addDecl e {} d\n"),
+        ("Kernel.Environment/toKernelEnv", "/-! lean4#17202 toKernelEnv. -/\ndef k := env.toKernelEnv\n"),
+        ("enableInitializersExecution", "/-! Init hook. -/\ndef e := Lean.enableInitializersExecution\n"),
+    ]:
+        v_bad: dict[str, list[str]] = defaultdict(list)
+        check_file("PhysProof/Bad.lean", full_src, set(), v_bad)
+        hits = v_bad.get("escape_hatch", [])
+        assert any(f"`{label}`" in h for h in hits), f"Self-test missed `{label}`: {dict(v_bad)}"
+
+
 def resolve_physproof_dir(cli_dir: str | None) -> Path:
     if cli_dir:
         return Path(cli_dir).resolve()
@@ -1004,7 +1076,23 @@ def main() -> int:
         action="store_true",
         help="Read NUL-delimited repo-relative changed paths from stdin and check IMMUTABLE_PATHS quarantine",
     )
+    parser.add_argument(
+        "--self-test",
+        action="store_true",
+        help="Run built-in positive/negative lexer escape-hatch self-tests before scanning",
+    )
+    parser.add_argument(
+        "--self-test-only",
+        action="store_true",
+        help="Run built-in positive/negative lexer escape-hatch self-tests and exit without scanning a repo",
+    )
     args = parser.parse_args()
+
+    if args.self_test or args.self_test_only:
+        run_self_test()
+        if args.self_test_only:
+            print("Lean hygiene gate self-test PASSED cleanly.")
+            return 0
 
     repo = resolve_physproof_dir(args.physproof_dir)
     if not (repo / "PhysProof").is_dir():
