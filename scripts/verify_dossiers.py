@@ -59,6 +59,10 @@ MANUAL_PRIMARY_SOURCE_EXEMPTIONS: dict[str, str] = {
     "Muller1993": "Primary historical Brainfuck v2 language specification (Aminet 1993, pre-DOI)",
     "Kraft1949": "MIT M.S. thesis (1949, pre-DOI primary source for Kraft's inequality)",
     "Ville1939": "Classic 1939 monograph (Gauthier-Villars, pre-DOI primary source for Ville's inequality)",
+    "ErdosTuran1948": "Indagationes Mathematicae 10, 370-378 (1948, pre-DOI primary source for Erdos-Turan discrepancy inequality)",
+    "Wall1949": "UC Berkeley Ph.D. thesis (1949, pre-DOI primary source for Wall's equivalence of Borel normality and equidistribution)",
+    "PyateckiiShapiro1951": "Izvestiya Akademii Nauk SSSR Ser. Mat. 15, 47-52 (1951, pre-DOI primary source for Hot-Spot normality criterion)",
+    "KuipersNiederreiter1974": "Wiley-Interscience monograph (1974, pre-DOI standard treatise on uniform distribution of sequences)",
     "Chalmers1995": "Journal of Consciousness Studies 2(3):200-219 (1995, publisher has no DOI)",
     "Tao2026ICM": "ICM 2026 public lecture slides (primary web release)",
     "Tegmark2026IPAM": "IPAM 2026 public lecture recording (primary web release)",
@@ -1182,6 +1186,88 @@ def verify_all_gates(
             if emp["modality"] != "none" or emp["observable"] is not None or emp["benchmarks"] or emp["e3_kernel_witnesses"]:
                 errors.append(f"[Gate 10] {rel_lbl}: E0 must have modality='none', observable=null, benchmarks=[], e3_kernel_witnesses=[]")
 
+    # Standalone Pillar Shard 14-Gate Verification (e.g. public/data/dossier-numbertheory.json)
+    shard_dossiers_checked = 0
+    for shard_p in sorted(data_dir.glob("dossier-*.json")):
+        try:
+            sdoc = json.loads(shard_p.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"[Gate 1] {shard_p.name}: invalid shard JSON ({exc})")
+            continue
+        if sdoc.get("schema") != "ppl-dossier-shard-v2" or not isinstance(sdoc.get("modules"), dict):
+            errors.append(f"[Gate 1] {shard_p.name}: invalid ppl-dossier-shard-v2 envelope")
+            continue
+        has_standalone_rd = False
+        for mod, ment in sorted(sdoc["modules"].items()):
+            rd = ment.get("research_dossier")
+            if not isinstance(rd, dict) or mod in dossiers_by_mod:
+                continue
+            has_standalone_rd = True
+            shard_dossiers_checked += 1
+            rel_lbl = f"{shard_p.name}:{mod}"
+            s_errs = validate_dossier_schema(rd, rel_lbl)
+            if s_errs:
+                errors.extend(f"[Gate 1] {e}" for e in s_errs)
+                continue
+            if rd["module"] != mod:
+                errors.append(f"[Gate 1] {rel_lbl}: research_dossier.module {rd['module']!r} != key {mod!r}")
+            kt = ment.get("kernel_truth") or {}
+            kt_fp = kt.get("fingerprints") or {}
+            for fpk in ("decl_sig_sha256", "axiom_closure_sha256", "empirical_links_sha256"):
+                if rd["fingerprints"].get(fpk) != kt_fp.get(fpk):
+                    errors.append(f"[Gate 2] {rel_lbl}: {fpk} mismatch vs kernel_truth")
+            m_decls = set(kt.get("decl_names") or [])
+            for g in rd["epistemic_audit"]["adversarial_guards"]:
+                if not _decl_exists(g, all_decls, m_decls):
+                    errors.append(f"[Gate 3] {rel_lbl}: adversarial_guard {g!r} absent from shard decl_names")
+            ref_bibs: set[str] = set(rd["literature"]["bib_keys"])
+            lin = rd["literature"]["lineage"]
+            ref_bibs.add(lin["origin"]["bib_key"])
+            ref_bibs.add(lin["direct_formalized_source"]["bib_key"])
+            for mr in lin["modern_refinements"]:
+                ref_bibs.add(mr["bib_key"])
+            ref_ckeys: set[str] = set()
+            for b in rd["empirical"]["benchmarks"]:
+                ref_bibs.add(b["bib_key"])
+                ref_ckeys.add(b["citation_key"])
+            for bk in sorted(ref_bibs):
+                ck = bib_to_canon.get(bk)
+                if not ck:
+                    errors.append(f"[Gate 4] {rel_lbl}: bib_key {bk!r} not in citation-lock.json")
+                else:
+                    ref_ckeys.add(ck)
+            for ck in sorted(ref_ckeys):
+                if ck.startswith("doi:") and SYNTHETIC_DOI_RE.match(ck[4:]):
+                    errors.append(f"[Gate 4] {rel_lbl}: synthetic demo DOI banned: {ck}")
+                    continue
+                lent = lock_entries.get(ck)
+                if not isinstance(lent, dict):
+                    errors.append(f"[Gate 4] {rel_lbl}: citation_key {ck!r} absent from citation-lock.json")
+                elif lent.get("status") not in ("verified", "manual_primary_source"):
+                    errors.append(f"[Gate 4] {rel_lbl}: citation_key {ck!r} status={lent.get('status')!r}")
+                elif lent.get("retracted") is True:
+                    errors.append(f"[Gate 4] {rel_lbl}: citation_key {ck!r} is RETRACTED")
+            summ = rd["summary"]
+            tw = len(f"{summ['plain_thesis']} {summ['formal_envelope']} {summ['proof_engine']}".split())
+            if tw > 120:
+                errors.append(f"[Gate 5] {rel_lbl}: summary has {tw} words (limit <= 120)")
+            br = rd["bridge"]
+            if br["tier"] == "B0":
+                if br["status"] != "none" or br["target_layer"] != "none" or br["target_symbol"] is not None or br["rationale"] is not None or br["lean_sketch"] is not None:
+                    errors.append(f"[Gate 9] {rel_lbl}: B0 bridge must have status='none', target_layer='none', and null fields")
+            emp = rd["empirical"]
+            if emp["tier"] == "E0":
+                if emp["modality"] != "none" or emp["observable"] is not None or emp["benchmarks"] or emp["e3_kernel_witnesses"]:
+                    errors.append(f"[Gate 10] {rel_lbl}: E0 must have modality='none', observable=null, benchmarks=[], e3_kernel_witnesses=[]")
+            elif emp["tier"] == "E1":
+                if not emp["benchmarks"]:
+                    errors.append(f"[Gate 10] {rel_lbl}: E1 requires verified benchmarks")
+        if has_standalone_rd:
+            stxt = shard_p.read_text(encoding="utf-8", errors="replace")
+            for label, rx in pscan.PATTERNS:
+                for m in rx.finditer(stxt):
+                    errors.append(f"[Gate 12] PII/Secret in {shard_p.name}: [{label}] {m.group(0)[:40]}")
+
     # Gate 11: Automated 4-Pair E3 Calibration Suite + Adversarial Negative Control Checks
     calibration: list[dict[str, Any]] = []
 
@@ -1318,6 +1404,7 @@ def verify_all_gates(
         "ok": len(errors) == 0,
         "elapsed_ms": elapsed_ms,
         "dossiers_checked": len(dossiers_by_mod),
+        "shard_dossiers_checked": shard_dossiers_checked,
         "citation_lock_entries": len(lock_entries),
         "validation_doi_audit": val_audit,
         "calibration_suite": calibration,
@@ -1390,7 +1477,7 @@ def main() -> int:
     status_lbl = "PASSED" if ok else "FAILED"
     print(
         f"Dossier 14-Gate Offline Verifier {status_lbl} in {report['elapsed_ms']:.1f}ms "
-        f"({report['dossiers_checked']} dossiers, {report['citation_lock_entries']} locked citations, "
+        f"({report['dossiers_checked']} dossiers + {report.get('shard_dossiers_checked', 0)} shard dossiers, {report['citation_lock_entries']} locked citations, "
         f"chronicle={'OK' if report.get('chronicle_checked') and ok else ('CHECKED' if report.get('chronicle_checked') else 'SKIP')}, "
         f"E3 Calibration {cal_pass}/{len(cal)}, FP bridges={report['negative_controls']['false_positive_bridges']}, "
         f"fabricated_exps={report['negative_controls']['fabricated_experiments']})"

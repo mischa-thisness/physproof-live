@@ -732,6 +732,66 @@
       "url": "/proof-c2_lvk_kerr_area_e35.ndjson.gz",
       "gz_bytes": 28147,
       "raw_bytes": 176829
+    },
+    {
+      "key": "pi_stoneham_irrational",
+      "tier": "The π Lab · Phase 2 Stoneham Irrationality (~3.3s)",
+      "module": "PhysProof.NumberTheory.Pi.NormalWitness",
+      "decl": "PhysProof.NumberTheory.Pi.irrational_stoneham",
+      "summary": "Unconditional irrationality of the full 2-parameter Stoneham constant family alpha_{b,c} = sum 1/(c^k b^{c^k}) for all integers b >= 2, c >= 2 (15,701 decls, 10,024 thms, standard axioms only, 3.30s in kernel.wasm).",
+      "url": "/proof-pi_stoneham_irrational.ndjson.gz",
+      "gz_bytes": 9797546,
+      "raw_bytes": 63016941
+    },
+    {
+      "key": "pi_stoneham_computable",
+      "tier": "The π Lab · Phase 2 Computable Normal Stream (~3.6s)",
+      "module": "PhysProof.NumberTheory.Pi.NormalWitness",
+      "decl": "PhysProof.NumberTheory.Pi.stoneham_two_three_binarySeq_computable",
+      "summary": "Proves the binary digit stream of the base-2 Borel normal Stoneham constant alpha_{2,3} is Mathlib Computable via Partrec.rfindOpt rational brackets—powering the unconditional IsBorelNormal 2 ∧ ¬ComputableMLRandom separation (16,416 decls, 3.62s).",
+      "url": "/proof-pi_stoneham_computable.ndjson.gz",
+      "gz_bytes": 10580614,
+      "raw_bytes": 68055051
+    },
+    {
+      "key": "pi_hotspot_cyl_iff_int",
+      "tier": "The π Lab · Phase 2 Hot-Spot Cylinder⇔Interval (~2.9s)",
+      "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
+      "decl": "PhysProof.NumberTheory.Pi.hasBoundedCylinderDensity_iff_hasBoundedIntervalDensity",
+      "summary": "Pyateckii-Shapiro / Bailey-Crandall Hot-Spot equivalence equating bounded base-b cylinder upper density with bounded half-open interval density for all b >= 2 and C >= 0, with non-degenerate bounded Filter.limsup (13,064 decls, 2.94s).",
+      "url": "/proof-pi_hotspot_cyl_iff_int.ndjson.gz",
+      "gz_bytes": 8090554,
+      "raw_bytes": 52065304
+    },
+    {
+      "key": "pi_log2_tail_bound",
+      "tier": "The π Lab · Phase 2 BBP log 2 Tail Bound (~3.4s)",
+      "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
+      "decl": "PhysProof.NumberTheory.Pi.logTwoTail_lt",
+      "summary": "Sharp < 1/(n+1) tail bound coupling the base-2 BBP recurrence logTwoOrbit to {2^n log 2} mod 1 for the unconditional log 2 Borel normality reduction and finite-attractor exclusion (15,611 decls, 3.41s).",
+      "url": "/proof-pi_log2_tail_bound.ndjson.gz",
+      "gz_bytes": 9630199,
+      "raw_bytes": 61965444
+    },
+    {
+      "key": "pi_pisq_tail_bound",
+      "tier": "The π Lab · Phase 2 BBP π² Tail Bound (~3.3s)",
+      "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
+      "decl": "PhysProof.NumberTheory.Pi.abs_piSqTail_le",
+      "summary": "Sharp <= 11/(40(n+1)^2) tail bound coupling the degree-2 base-16 BBP polylogarithm recurrence piSqOrbit to {16^n pi^2} mod 1 for base-16 and base-2 normality reduction of pi^2 (15,709 decls, 3.34s).",
+      "url": "/proof-pi_pisq_tail_bound.ndjson.gz",
+      "gz_bytes": 9808193,
+      "raw_bytes": 63133843
+    },
+    {
+      "key": "pi_barrier_cyl_blowup",
+      "tier": "The π Lab · Phase 2 Barrier Hot-Spot Blowup (~3.7s)",
+      "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
+      "decl": "PhysProof.NumberTheory.Pi.barrierAlpha_cylinderDensity_blowup",
+      "summary": "Strengthened Rung 3 Obstruction: proves the explicit irrational counter-barrier barrierAlpha suffers unbounded k-cylinder Hot-Spot density blowup for every M > 0 despite faster kick decay and zero finite attractors (17,302 decls, 3.71s).",
+      "url": "/proof-pi_barrier_cyl_blowup.ndjson.gz",
+      "gz_bytes": 10993929,
+      "raw_bytes": 70825696
     }
   ]
 }

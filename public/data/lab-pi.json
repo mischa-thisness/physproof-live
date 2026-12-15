@@ -1,12 +1,12 @@
 {
   "schema": "ppl-lab-pi-v1",
-  "version": "1.3.0",
-  "wave": 3,
+  "version": "1.4.0",
+  "wave": 4,
   "append_only": true,
-  "updated_at_utc": "2026-12-14T09:05:00Z",
-  "physproof_main_sha": "49d0c739b57c2064f49aec4fba21cdcf244a3313",
+  "updated_at_utc": "2026-12-14T16:35:00Z",
+  "physproof_main_sha": "85fc931720f002be599f4306acab3fbffef22363",
   "title": "The π Lab: Equidistribution, Irrationality & the Borel Normality Barrier",
-  "subtitle": "Bare-Metal Rust Wasm BBP Spigot · Bailey–Crandall Chaotic Attractor · 3-Rung Lean 4 + Colab Attack Campaign",
+  "subtitle": "Bare-Metal Rust Wasm BBP Spigot · Bailey–Crandall Attractor · Counter-Barrier Visualizer · 8-Module First-Class Number Theory Pillar",
   "epistemic_notice": "Strict separation between EMPIRICAL MEASUREMENTS (verified 10,000,000-digit corpus & Colab sweeps) and KERNEL-VERIFIED LEAN 4 THEOREMS (standard axioms only + nanoda_lib 0.4.33 Wasm replay). No theorem is marked PROVED until independent blind 3-mode /lean-audit and kernel verification pass.",
   "status_enum": [
     "PROVED & KERNEL-VERIFIED",
@@ -17,23 +17,58 @@
     "EMPIRICAL BASELINE"
   ],
   "bbp_checkpoints": [
-    { "d": 0, "hex8": "243F6A88", "dec_depth": 1, "source": "Chudnovsky 10M + AGM 250k + BBP exact match" },
-    { "d": 8, "hex8": "85A308D3", "dec_depth": 10, "source": "Chudnovsky 10M + AGM 250k + BBP exact match" },
-    { "d": 1000, "hex8": "49F1C09B", "dec_depth": 1204, "source": "Independent BBP modular verification" },
-    { "d": 10000, "hex8": "8AC8FCFB", "dec_depth": 12041, "source": "Independent BBP modular verification" },
-    { "d": 100000, "hex8": "35EA16C4", "dec_depth": 120412, "source": "Chudnovsky 10M base-16 cross-check (32/32 bits)" },
-    { "d": 1000000, "hex8": "6C65E52C", "dec_depth": 1204120, "source": "Chudnovsky 10M base-16 cross-check (32/32 bits)" },
-    { "d": 8300000, "hex8": "10146C56", "dec_depth": 9994196, "source": "Chudnovsky 10M base-16 cross-check (32/32 bits)" }
+    {
+      "d": 0,
+      "hex8": "243F6A88",
+      "dec_depth": 1,
+      "source": "Chudnovsky 10M + AGM 250k + BBP exact match"
+    },
+    {
+      "d": 8,
+      "hex8": "85A308D3",
+      "dec_depth": 10,
+      "source": "Chudnovsky 10M + AGM 250k + BBP exact match"
+    },
+    {
+      "d": 1000,
+      "hex8": "49F1C09B",
+      "dec_depth": 1204,
+      "source": "Independent BBP modular verification"
+    },
+    {
+      "d": 10000,
+      "hex8": "8AC8FCFB",
+      "dec_depth": 12041,
+      "source": "Independent BBP modular verification"
+    },
+    {
+      "d": 100000,
+      "hex8": "35EA16C4",
+      "dec_depth": 120412,
+      "source": "Chudnovsky 10M base-16 cross-check (32/32 bits)"
+    },
+    {
+      "d": 1000000,
+      "hex8": "6C65E52C",
+      "dec_depth": 1204120,
+      "source": "Chudnovsky 10M base-16 cross-check (32/32 bits)"
+    },
+    {
+      "d": 8300000,
+      "hex8": "10146C56",
+      "dec_depth": 9994196,
+      "source": "Chudnovsky 10M base-16 cross-check (32/32 bits)"
+    }
   ],
   "rungs": [
     {
       "id": "rung-1",
       "num": 1,
       "title": "Rung 1 · Equidistribution, BBP & Digit Decidability",
-      "subtitle": "All 4 Rung 1 Lean 4 modules (89/89 theorems) unanimously 3/3 blind-audited + 6 browser-verifiable nanoda_lib Wasm closures",
+      "subtitle": "All 5 Rung 1 Lean 4 modules (100/100 theorems) unanimously 3/3 blind-audited + 8 browser-verifiable nanoda_lib Wasm closures",
       "owner_lane": "Lane 2A + 2B (Lean 4 + Colab High-RAM)",
       "status": "PROVED & KERNEL-VERIFIED",
-      "summary": "Formalized and 3/3 blind-audited all 89 public theorems across BorelNormality (23), BaileyCrandall (17), SahaSinhaSeries (16), and DigitDecidability (33): Wall's theorem, {P(n)·π} well-distribution, explicit Erdős–Turán discrepancy decay, exact BBP base-16 identity + Hypothesis A reduction, Saha–Sinha (PRL 2024) string-amplitude series + Madhava–Leibniz limit, Table-Maker's Dilemma defeat, and genuine binary-program Kolmogorov complexity duality.",
+      "summary": "Formalized and 3/3 blind-audited all 100 public theorems across BorelNormality (23), BaileyCrandall (17), SahaSinhaSeries (16), DigitDecidability (33), and Phase 2 NormalWitness (11): Wall's theorem, {P(n)·π} well-distribution, explicit Erdős–Turán discrepancy decay, exact BBP base-16 identity + Hypothesis A reduction, Saha–Sinha (PRL 2024) string-amplitude series + Madhava–Leibniz limit, Table-Maker's Dilemma defeat, genuine binary-program Kolmogorov complexity duality, and the full 2-parameter Stoneham normal family + computable non-Martin-Löf separation witness.",
       "targets": [
         {
           "id": "r1-borel-normality",
@@ -41,9 +76,16 @@
           "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.BorelNormality",
           "decl": "isBorelNormal_iff_isEquidistributedModOne_pow",
-          "pp_tags": ["PP-0162", "PP-0163", "PP-0164"],
+          "pp_tags": [
+            "PP-0162",
+            "PP-0163"
+          ],
           "plain_english": "Proves Wall's theorem (a real number's digits are evenly distributed in base b iff {b^n·α} fills [0,1) uniformly), proves {P(n)·π} is well-distributed for every non-constant integer polynomial P, and proves an explicit Fourier-trapezoid Erdős–Turán & O((C·N)^(-1/(2M-1))) discrepancy decay rate from any irrationality bound μ(π) ≤ M.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "proof_key": "pi_wall_normality",
           "proof_closures": [
             {
@@ -65,9 +107,16 @@
           "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
           "decl": "baileyCrandall_equidistributed_implies_borelNormal_2",
-          "pp_tags": ["PP-0165"],
+          "pp_tags": [
+            "PP-0164",
+            "PP-0165"
+          ],
           "plain_english": "Proves the exact 1995 Bailey–Borwein–Plouffe hex spigot formula for π and shows unconditionally that if the chaotic map x_n = (16 x_{n-1} + R(n)) mod 1 is equidistributed on [0,1), then π is Borel normal in both base 16 and base 2.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "proof_key": "pi_bc_r_eq_bbp",
           "proof_closures": [
             {
@@ -97,9 +146,15 @@
           "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.SahaSinhaSeries",
           "decl": "sahaSinha_tsum_eq_pi",
-          "pp_tags": ["PP-0166"],
+          "pp_tags": [
+            "PP-0166"
+          ],
           "plain_english": "Proves the full one-parameter analytic series for π discovered from string-theory four-point scattering amplitudes (PRL 132, 221601) for every λ > 0 via Rosengren partial fractions + Wallis + dominated tails, and proves sending λ → ∞ recovers the classical Madhava–Leibniz alternating series.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "proof_key": "pi_saha_ml_term_limit",
           "proof_closures": [
             {
@@ -121,9 +176,16 @@
           "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
           "decl": "pi_algorithmic_randomness_duality",
-          "pp_tags": ["PP-0167", "PP-0168"],
+          "pp_tags": [
+            "PP-0167",
+            "PP-0168"
+          ],
           "plain_english": "Proves finite irrationality exponent μ(π) ≤ M caps consecutive 0-runs or (b−1)-runs after digit n to O(M·n) for total polynomial-lookahead digit decidability, AND proves π's computable binary digits fail ComputableMLRandom with O(log n) plain Kolmogorov complexity K_plain alongside incompressible n-bit strings on every universal bit-machine.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "proof_key": "pi_tmd_defeat",
           "proof_closures": [
             {
@@ -146,6 +208,45 @@
           "kernel_verified": true,
           "in_corpus": true,
           "evidence_note": "Merged in PhysProof main@49d0c739 (PP-0167–PP-0168, 33/33 theorems, 1,701 LOC, 3/3 blind audit + RootGates PASS); 2 Wasm closures live-verifiable in browser; pi_algorithmic_randomness_duality (45,090 decls) Colab + RootGates verified."
+        },
+        {
+          "id": "r1-normal-witness",
+          "title": "Stoneham 2-Parameter Normal Family & Computable Non-Martin-Löf Separation",
+          "status": "PROVED & KERNEL-VERIFIED",
+          "module": "PhysProof.NumberTheory.Pi.NormalWitness",
+          "decl": "isBorelNormal_stoneham & borelNormal_and_not_computableMLRandom_witness",
+          "pp_tags": [
+            "PP-0173",
+            "PP-0174"
+          ],
+          "plain_english": "Proves the full 2-parameter Stoneham family α_{b,c} = Σ 1/(c^k b^{c^k}) is Borel normal in base b for ALL coprime b, c ≥ 2 (including c = 2 and composite c), AND proves α_{2,3} has a Mathlib Computable binary digit stream that is Borel normal in base 2 yet fails ComputableMLRandom.",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "proof_key": "pi_stoneham_irrational",
+          "proof_closures": [
+            {
+              "key": "pi_stoneham_irrational",
+              "label": "Stoneham Irrat (9.3 MiB · 3.3s)",
+              "decl": "PhysProof.NumberTheory.Pi.irrational_stoneham",
+              "gz_mib": 9.34,
+              "decls_checked": 15701,
+              "verify_ms": 3300
+            },
+            {
+              "key": "pi_stoneham_computable",
+              "label": "α_{2,3} Computable (10.1 MiB · 3.6s)",
+              "decl": "PhysProof.NumberTheory.Pi.stoneham_two_three_binarySeq_computable",
+              "gz_mib": 10.09,
+              "decls_checked": 16416,
+              "verify_ms": 3617
+            }
+          ],
+          "kernel_verified": true,
+          "in_corpus": true,
+          "evidence_note": "Merged in PhysProof main@85fc9317 (PP-0173–PP-0174, 2 whole-grade headlines, 11/11 theorems, 2,014 LOC, 3/3 blind audit + RootGates PASS); 2 Wasm closures live-verifiable in browser."
         }
       ]
     },
@@ -153,7 +254,7 @@
       "id": "rung-2",
       "num": 2,
       "title": "Rung 2 · Irrationality Exponent μ(π) & Flint Hills Vendor Bridge",
-      "subtitle": "869-file vendor/openai-pi-exponent/ Lean v4.36.0 port + CC0-1.0 PiExponentBridge.lean (15 unconditional theorems, PP-0170–PP-0171) merged in PhysProof main@49d0c739",
+      "subtitle": "869-file vendor/openai-pi-exponent/ Lean v4.36.0 port + CC0-1.0 PiExponentBridge.lean (15 unconditional theorems, PP-0170–PP-0172, 3 whole-grade headlines) merged in PhysProof main@85fc9317",
       "owner_lane": "Lane 3 (Forensic Audit + Option A2 Vendor Bridge)",
       "status": "PROVED & KERNEL-VERIFIED",
       "summary": "Forensically audited all 869 Apache-2.0 files of openai/math (118,315/118,315 decls independently typechecked in Rust nanoda_lib 0.4.33, 3/3 blind audit PASS), ported to Lean v4.36.0 under vendor/openai-pi-exponent/ (0 sorries, 0 axioms, 101 bare Mathlib imports shaken to fit ~55,896 < 65,530 VMAs), and merged CC0-1.0 PiExponentBridge.lean (15 theorems) deriving unconditional μ(π) = 2, Flint–Hills convergence, O(N^(-1+ε)) linear discrepancy decay, and linear O(n) carry-lookahead for π!",
@@ -164,9 +265,17 @@
           "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.PiExponentBridge",
           "decl": "pi_irrationality_measure_exact & flint_hills_summable",
-          "pp_tags": ["PP-0170", "PP-0171"],
+          "pp_tags": [
+            "PP-0170",
+            "PP-0171",
+            "PP-0172"
+          ],
           "plain_english": "Merged CC0-1.0 bridge over vendored Apache-2.0 vendor/openai-pi-exponent/ (869 files, 0 sorries, 0 axioms) delivering unconditional μ(π) = 2 (PP-0170), Flint–Hills convergence Σ 1/(n³ sin² n) < ∞ (PP-0171), optimal O(N^(-1+ε)) discrepancy decay for {n·π}, linear O(n) Table-Maker's Dilemma carry-lookahead, and unconditional totalBaseDigit for π.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "proof_key": null,
           "kernel_verified": true,
           "in_corpus": true,
@@ -181,7 +290,7 @@
             "oai_constants_in_type_cone": 0,
             "note": "193.05 MiB gz closure exceeds 20 MiB browser Wasm cap; verified via native Rust nanoda_lib 0.4.33 (118,315/118,315 decls, 104.07s) + Lean v4.36.0 RootGates full build (22,427 jobs, 0 errors, assert_vendored_openai_pi_exponent_zero_sorry PASS) in PhysProof main@49d0c739."
           },
-          "evidence_note": "Merged in PhysProof main@49d0c739 (PP-0170–PP-0171, 15 bridge theorems, 630 LOC + 869 vendored Apache-2.0 OAI files, 0 sorries, 0 axioms, 0 hygiene violations, 0 OAI.* constants in kernel statement cones)."
+          "evidence_note": "Merged in PhysProof main@85fc9317 (PP-0170–PP-0172, 3 whole-grade headlines, 15 bridge theorems, 630 LOC + 869 vendored Apache-2.0 OAI files, 0 sorries, 0 axioms, 0 hygiene violations, 0 OAI.* constants in kernel statement cones)."
         }
       ]
     },
@@ -189,7 +298,7 @@
       "id": "rung-3",
       "num": 3,
       "title": "Rung 3 · Autonomous Colab Attack & Hypothesis A Obstruction Cartography",
-      "subtitle": "Closed-loop 10^8-step Colab numerical falsifier ↔ Lean 4 structural theorems mapping the exact Π₃⁰ Borel normality wall",
+      "subtitle": "Closed-loop 10^8-step Colab falsifier ↔ 62 Lean 4 structural/Hot-Spot/BBP theorems mapping the exact Π₃⁰ Borel normality wall",
       "owner_lane": "Lane 4 (Colab Compute + /theorem-solve)",
       "status": "PINNED FRONTIER OBSTRUCTION",
       "summary": "Runs 10^8-step Colab stress tests on Bailey–Crandall orbits, Weyl exponential sums, and candidate sub-lemmas—logging every falsified heuristic live—while formalizing surviving unconditional theorems (sharp BBP tail bounds, aperiodic orbit non-periodicity, Weyl-sum transfer) and pinning the exact open Hypothesis A barrier.",
@@ -200,9 +309,15 @@
           "status": "PROVED & KERNEL-VERIFIED",
           "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
           "decl": "decay_and_irrationality_insufficient_for_hypothesisA",
-          "pp_tags": ["PP-0169"],
+          "pp_tags": [
+            "PP-0169"
+          ],
           "plain_english": "Proved all 29 structural theorems that survived our 10^8-step Colab falsifier: exact 1/(64n²) BBP tail + limit 1, reduced odd denominator of R(n), unconditional finite-attractor exclusion (from irrational_pi), unconditional non-well-distribution of {b^n·α} & Bailey–Crandall orbits, exact O(h/N) Weyl transfer, and an explicit irrational counterexample proving fast decay + irrationality + no finite attractor still fail equidistribution.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "proof_key": "pi_bc_decay_barrier",
           "proof_closures": [
             {
@@ -235,6 +350,66 @@
           "evidence_note": "Merged in PhysProof main@49d0c739 (PP-0169, 29/29 theorems, 1,852 LOC, 3/3 blind audit + RootGates PASS); 3 Wasm closures live-verifiable in browser; heavyweight baileyCrandallOrbit_not_tendsto_finite_set & not_isWellDistributedModOne_baileyCrandall Colab + RootGates verified."
         },
         {
+          "id": "r3-hotspot-polylog",
+          "title": "Pyateckii-Shapiro Hot-Spot Lemma, BBP log 2 / π² Orbits & Strengthened Barrier Blowup",
+          "status": "PROVED & KERNEL-VERIFIED",
+          "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
+          "decl": "isBorelNormal_iff_exists_boundedCylinderDensity & bbp_pi_sq_identity",
+          "pp_tags": [
+            "PP-0175",
+            "PP-0176",
+            "PP-0177",
+            "PP-0178",
+            "PP-0179",
+            "PP-0180",
+            "PP-0181"
+          ],
+          "plain_english": "Proves Pyateckii-Shapiro's Hot-Spot equivalence (base-b normality ⇔ uniformly bounded cylinder/interval upper density), proves exact BBP series + normality reductions for log 2 (with unconditional irrational_log_two) and π², proves barrierAlpha suffers unbounded Hot-Spot blowup, and rules out integer polynomial-shift finite attractors.",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "proof_key": "pi_hotspot_cyl_iff_int",
+          "proof_closures": [
+            {
+              "key": "pi_hotspot_cyl_iff_int",
+              "label": "Hot-Spot Cyl⇔Int (7.7 MiB · 2.9s)",
+              "decl": "PhysProof.NumberTheory.Pi.hasBoundedCylinderDensity_iff_hasBoundedIntervalDensity",
+              "gz_mib": 7.72,
+              "decls_checked": 13064,
+              "verify_ms": 2936
+            },
+            {
+              "key": "pi_log2_tail_bound",
+              "label": "log 2 Tail (9.2 MiB · 3.4s)",
+              "decl": "PhysProof.NumberTheory.Pi.logTwoTail_lt",
+              "gz_mib": 9.18,
+              "decls_checked": 15611,
+              "verify_ms": 3412
+            },
+            {
+              "key": "pi_pisq_tail_bound",
+              "label": "π² Tail (9.4 MiB · 3.3s)",
+              "decl": "PhysProof.NumberTheory.Pi.abs_piSqTail_le",
+              "gz_mib": 9.35,
+              "decls_checked": 15709,
+              "verify_ms": 3344
+            },
+            {
+              "key": "pi_barrier_cyl_blowup",
+              "label": "Barrier Blowup (10.5 MiB · 3.7s)",
+              "decl": "PhysProof.NumberTheory.Pi.barrierAlpha_cylinderDensity_blowup",
+              "gz_mib": 10.48,
+              "decls_checked": 17302,
+              "verify_ms": 3713
+            }
+          ],
+          "kernel_verified": true,
+          "in_corpus": true,
+          "evidence_note": "Merged in PhysProof main@85fc9317 (PP-0175–PP-0181, 2 whole-grade headlines, 33/33 theorems, 2,956 LOC, 3/3 blind audit + RootGates PASS); 4 Wasm closures live-verifiable in browser."
+        },
+        {
           "id": "r3-borel-normality-wall",
           "title": "Borel Normality of π in Any Base b ≥ 2 (Bailey–Crandall Hypothesis A)",
           "status": "PINNED FRONTIER OBSTRUCTION",
@@ -264,24 +439,129 @@
       "df": 9,
       "p_value": 0.9722,
       "per_digit": [
-        { "d": 0, "count": 999440, "dev": -560, "z": -0.590, "max_lil": 0.613 },
-        { "d": 1, "count": 999333, "dev": -667, "z": -0.703, "max_lil": 0.985 },
-        { "d": 2, "count": 1000306, "dev": 306, "z": 0.323, "max_lil": 1.168 },
-        { "d": 3, "count": 999964, "dev": -36, "z": -0.038, "max_lil": 0.589 },
-        { "d": 4, "count": 1001093, "dev": 1093, "z": 1.152, "max_lil": 1.060 },
-        { "d": 5, "count": 1000466, "dev": 466, "z": 0.491, "max_lil": 1.010 },
-        { "d": 6, "count": 999337, "dev": -663, "z": -0.699, "max_lil": 0.969 },
-        { "d": 7, "count": 1000207, "dev": 207, "z": 0.218, "max_lil": 0.933 },
-        { "d": 8, "count": 999814, "dev": -186, "z": -0.196, "max_lil": 1.038 },
-        { "d": 9, "count": 1000040, "dev": 40, "z": 0.042, "max_lil": 0.969 }
+        {
+          "d": 0,
+          "count": 999440,
+          "dev": -560,
+          "z": -0.59,
+          "max_lil": 0.613
+        },
+        {
+          "d": 1,
+          "count": 999333,
+          "dev": -667,
+          "z": -0.703,
+          "max_lil": 0.985
+        },
+        {
+          "d": 2,
+          "count": 1000306,
+          "dev": 306,
+          "z": 0.323,
+          "max_lil": 1.168
+        },
+        {
+          "d": 3,
+          "count": 999964,
+          "dev": -36,
+          "z": -0.038,
+          "max_lil": 0.589
+        },
+        {
+          "d": 4,
+          "count": 1001093,
+          "dev": 1093,
+          "z": 1.152,
+          "max_lil": 1.06
+        },
+        {
+          "d": 5,
+          "count": 1000466,
+          "dev": 466,
+          "z": 0.491,
+          "max_lil": 1.01
+        },
+        {
+          "d": 6,
+          "count": 999337,
+          "dev": -663,
+          "z": -0.699,
+          "max_lil": 0.969
+        },
+        {
+          "d": 7,
+          "count": 1000207,
+          "dev": 207,
+          "z": 0.218,
+          "max_lil": 0.933
+        },
+        {
+          "d": 8,
+          "count": 999814,
+          "dev": -186,
+          "z": -0.196,
+          "max_lil": 1.038
+        },
+        {
+          "d": 9,
+          "count": 1000040,
+          "dev": 40,
+          "z": 0.042,
+          "max_lil": 0.969
+        }
       ]
     },
     "kgrams": [
-      { "k": 1, "seen": 10, "total": 10, "delta_psi2": 2.784, "df": 9, "z": -1.46, "rarest": "1 (999,333)", "most_freq": "4 (1,001,093)" },
-      { "k": 2, "seen": 100, "total": 100, "delta_psi2": 88.918, "df": 90, "z": -0.08, "rarest": "32 (99,314)", "most_freq": "08 (100,816)" },
-      { "k": 3, "seen": 1000, "total": 1000, "delta_psi2": 978.997, "df": 900, "z": 1.86, "rarest": "067 (9,632)", "most_freq": "242 (10,296)" },
-      { "k": 4, "seen": 10000, "total": 10000, "delta_psi2": 8981.755, "df": 9000, "z": -0.14, "rarest": "1589 (866)", "most_freq": "8639 (1,129)" },
-      { "k": 5, "seen": 100000, "total": 100000, "delta_psi2": 89861.646, "df": 90000, "z": -0.33, "rarest": "66739 (58)", "most_freq": "03033 (147)" }
+      {
+        "k": 1,
+        "seen": 10,
+        "total": 10,
+        "delta_psi2": 2.784,
+        "df": 9,
+        "z": -1.46,
+        "rarest": "1 (999,333)",
+        "most_freq": "4 (1,001,093)"
+      },
+      {
+        "k": 2,
+        "seen": 100,
+        "total": 100,
+        "delta_psi2": 88.918,
+        "df": 90,
+        "z": -0.08,
+        "rarest": "32 (99,314)",
+        "most_freq": "08 (100,816)"
+      },
+      {
+        "k": 3,
+        "seen": 1000,
+        "total": 1000,
+        "delta_psi2": 978.997,
+        "df": 900,
+        "z": 1.86,
+        "rarest": "067 (9,632)",
+        "most_freq": "242 (10,296)"
+      },
+      {
+        "k": 4,
+        "seen": 10000,
+        "total": 10000,
+        "delta_psi2": 8981.755,
+        "df": 9000,
+        "z": -0.14,
+        "rarest": "1589 (866)",
+        "most_freq": "8639 (1,129)"
+      },
+      {
+        "k": 5,
+        "seen": 100000,
+        "total": 100000,
+        "delta_psi2": 89861.646,
+        "df": 90000,
+        "z": -0.33,
+        "rarest": "66739 (58)",
+        "most_freq": "03033 (147)"
+      }
     ],
     "fft_8m": {
       "fft_length": 8388608,
@@ -315,7 +595,7 @@
       "levy_exact": 1.186569,
       "max_partial_quotient": "a_431 = 20,776 (μ_eff = 2.0195)",
       "a1_freq_obs": 0.4192,
-      "a1_freq_gauss_kuzmin": 0.4150
+      "a1_freq_gauss_kuzmin": 0.415
     },
     "coupon_collector": {
       "k1_stop": 32,
@@ -369,19 +649,110 @@
       "k4_collisions": 64
     },
     "checkpoints": [
-      { "N": 100, "S1_bc": 0.0962216, "S1_lin": 0.0111487, "disc_bc": 0.109131, "transfer_diff": 0.036556, "hotspot_k1": 1.76 },
-      { "N": 300, "S1_bc": 0.0453218, "S1_lin": 0.0077277, "disc_bc": 0.057217, "transfer_diff": 0.012195, "hotspot_k1": 1.3867 },
-      { "N": 1000, "S1_bc": 0.042667, "S1_lin": 0.0022262, "disc_bc": 0.036121, "transfer_diff": 0.0036584, "hotspot_k1": 1.296 },
-      { "N": 3000, "S1_bc": 0.0093945, "S1_lin": 0.0004976, "disc_bc": 0.014329, "transfer_diff": 0.0012195, "hotspot_k1": 1.0827 },
-      { "N": 10000, "S1_bc": 0.0090079, "S1_lin": 5.316e-5, "disc_bc": 0.006903, "transfer_diff": 0.00036585, "hotspot_k1": 1.0784 },
-      { "N": 30000, "S1_bc": 0.0065184, "S1_lin": 4.945e-5, "disc_bc": 0.003675, "transfer_diff": 0.00012195, "hotspot_k1": 1.0347 },
-      { "N": 100000, "S1_bc": 0.0029477, "S1_lin": 1.721e-5, "disc_bc": 0.003205, "transfer_diff": 3.658e-5, "hotspot_k1": 1.0168 },
-      { "N": 300000, "S1_bc": 0.0008372, "S1_lin": 4.63e-6, "disc_bc": 0.0013, "transfer_diff": 1.219e-5, "hotspot_k1": 1.0093 },
-      { "N": 1000000, "S1_bc": 0.0002851, "S1_lin": 2.059e-6, "disc_bc": 0.00066, "transfer_diff": 3.658e-6, "hotspot_k1": 1.0053 },
-      { "N": 3000000, "S1_bc": 0.0003915, "S1_lin": 9.523e-8, "disc_bc": 0.000623, "transfer_diff": 1.219e-6, "hotspot_k1": 1.0029 },
-      { "N": 10000000, "S1_bc": 0.0002517, "S1_lin": 2.309e-7, "disc_bc": 0.000297, "transfer_diff": 3.658e-7, "hotspot_k1": 1.0016 },
-      { "N": 30000000, "S1_bc": 0.00013, "S1_lin": 7.307e-8, "disc_bc": 0.000198, "transfer_diff": 1.219e-7, "hotspot_k1": 1.0013 },
-      { "N": 100000000, "S1_bc": 5.932e-5, "S1_lin": 2.1e-8, "disc_bc": 8.16e-5, "transfer_diff": 3.658e-8, "hotspot_k1": 1.0009 }
+      {
+        "N": 100,
+        "S1_bc": 0.0962216,
+        "S1_lin": 0.0111487,
+        "disc_bc": 0.109131,
+        "transfer_diff": 0.036556,
+        "hotspot_k1": 1.76
+      },
+      {
+        "N": 300,
+        "S1_bc": 0.0453218,
+        "S1_lin": 0.0077277,
+        "disc_bc": 0.057217,
+        "transfer_diff": 0.012195,
+        "hotspot_k1": 1.3867
+      },
+      {
+        "N": 1000,
+        "S1_bc": 0.042667,
+        "S1_lin": 0.0022262,
+        "disc_bc": 0.036121,
+        "transfer_diff": 0.0036584,
+        "hotspot_k1": 1.296
+      },
+      {
+        "N": 3000,
+        "S1_bc": 0.0093945,
+        "S1_lin": 0.0004976,
+        "disc_bc": 0.014329,
+        "transfer_diff": 0.0012195,
+        "hotspot_k1": 1.0827
+      },
+      {
+        "N": 10000,
+        "S1_bc": 0.0090079,
+        "S1_lin": 5.316e-05,
+        "disc_bc": 0.006903,
+        "transfer_diff": 0.00036585,
+        "hotspot_k1": 1.0784
+      },
+      {
+        "N": 30000,
+        "S1_bc": 0.0065184,
+        "S1_lin": 4.945e-05,
+        "disc_bc": 0.003675,
+        "transfer_diff": 0.00012195,
+        "hotspot_k1": 1.0347
+      },
+      {
+        "N": 100000,
+        "S1_bc": 0.0029477,
+        "S1_lin": 1.721e-05,
+        "disc_bc": 0.003205,
+        "transfer_diff": 3.658e-05,
+        "hotspot_k1": 1.0168
+      },
+      {
+        "N": 300000,
+        "S1_bc": 0.0008372,
+        "S1_lin": 4.63e-06,
+        "disc_bc": 0.0013,
+        "transfer_diff": 1.219e-05,
+        "hotspot_k1": 1.0093
+      },
+      {
+        "N": 1000000,
+        "S1_bc": 0.0002851,
+        "S1_lin": 2.059e-06,
+        "disc_bc": 0.00066,
+        "transfer_diff": 3.658e-06,
+        "hotspot_k1": 1.0053
+      },
+      {
+        "N": 3000000,
+        "S1_bc": 0.0003915,
+        "S1_lin": 9.523e-08,
+        "disc_bc": 0.000623,
+        "transfer_diff": 1.219e-06,
+        "hotspot_k1": 1.0029
+      },
+      {
+        "N": 10000000,
+        "S1_bc": 0.0002517,
+        "S1_lin": 2.309e-07,
+        "disc_bc": 0.000297,
+        "transfer_diff": 3.658e-07,
+        "hotspot_k1": 1.0016
+      },
+      {
+        "N": 30000000,
+        "S1_bc": 0.00013,
+        "S1_lin": 7.307e-08,
+        "disc_bc": 0.000198,
+        "transfer_diff": 1.219e-07,
+        "hotspot_k1": 1.0013
+      },
+      {
+        "N": 100000000,
+        "S1_bc": 5.932e-05,
+        "S1_lin": 2.1e-08,
+        "disc_bc": 8.16e-05,
+        "transfer_diff": 3.658e-08,
+        "hotspot_k1": 1.0009
+      }
     ]
   },
   "dispatches": [
@@ -585,7 +956,11 @@
         "summary": "Lean v4.34.1 + vanilla Mathlib (d13f23b7): 9,792/9,792 jobs PASS (21m 50s on Colab); standalone leanchecker PASS (7.1s); independent Rust nanoda_lib 0.4.33 (rev 7aa17cf6) typechecked 118,315/118,315 decls (skipped=0) in 104.07s from 1.22 GiB (193.05 MiB gz) lean4export 3.1.0 closure; ndjson_pin confirmed 0 OAI.* constants in kernel type cones of OAI.PiExponent.main (1,588 decls, sha256=6be03ca1...) and flint_hills_summable (1,785 decls, sha256=c9870dba...), 0 unsafe/partial/OAI opaques; 3/3 unanimous blind /lean-audit + @verifier spot-check PASS.",
         "module": "OAI.NumberTheory.PiExponent.Main",
         "decl": "main & flint_hills_summable",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "proof_key": null,
         "kernel_status": "NATIVE NANODA_LIB 0.4.33 VERIFIED (118,315 DECLS · 193 MiB GZ)"
       },
@@ -608,10 +983,17 @@
         "summary": "Colab High-RAM Lean v4.36.0 build PASS (7,619 jobs, 19s, 0 sorries); 16/16 public theorems depend strictly on [propext, Classical.choice, Quot.sound]; 0/53 root linter errors; 0 epistemic scanner findings; 3/3 unanimous blind /lean-audit PASS. Browser Wasm closure pi_saha_ml_term_limit (10,817 decls, 6.51 MiB gz) verified in kernel.wasm (2.32s) + ndjson_pin (0 unsafe/partial).",
         "module": "PhysProof.NumberTheory.Pi.SahaSinhaSeries",
         "decl": "sahaSinha_tsum_eq_pi & origTerm_tendsto_madhavaLeibniz",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "proof_key": "pi_saha_ml_term_limit",
         "proof_closures": [
-          { "key": "pi_saha_ml_term_limit", "label": "λ→∞ Madhava–Leibniz (6.5 MiB)" }
+          {
+            "key": "pi_saha_ml_term_limit",
+            "label": "λ→∞ Madhava–Leibniz (6.5 MiB)"
+          }
         ],
         "kernel_status": "3/3 Blind Audit PASS · 1-Click Browser Wasm Verified (2.32s)"
       },
@@ -634,12 +1016,25 @@
         "summary": "40/40 theorems depend strictly on [propext, Classical.choice, Quot.sound] (0 sorries, 0/229 linter errors, 4/4 cone pins, 3/3 blind audit PASS). 3 browser Wasm closures verified in kernel.wasm + ndjson_pin: pi_wall_normality (15,336 decls, 9.70 MiB, 3.33s), pi_bc_r_eq_bbp (12,099 decls, 7.26 MiB, 2.51s), pi_bc_orbit_partial (8,368 decls, 4.99 MiB, 1.85s). Heavyweight bbp_pi_identity (43,104 decls) & baileyCrandall_equidistributed_implies_borelNormal_2 (47,310 decls) exceed 20 MiB browser cap (Colab Lean v4.36.0 + 3/3 blind verified).",
         "module": "PhysProof.NumberTheory.Pi.{BorelNormality,BaileyCrandall}",
         "decl": "isBorelNormal_iff_isEquidistributedModOne_pow & bbp_pi_identity",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "proof_key": "pi_wall_normality",
         "proof_closures": [
-          { "key": "pi_wall_normality", "label": "Wall's Theorem (9.7 MiB)" },
-          { "key": "pi_bc_r_eq_bbp", "label": "R(k+1)=BBP (7.3 MiB)" },
-          { "key": "pi_bc_orbit_partial", "label": "Orbit Split (5.0 MiB)" }
+          {
+            "key": "pi_wall_normality",
+            "label": "Wall's Theorem (9.7 MiB)"
+          },
+          {
+            "key": "pi_bc_r_eq_bbp",
+            "label": "R(k+1)=BBP (7.3 MiB)"
+          },
+          {
+            "key": "pi_bc_orbit_partial",
+            "label": "Orbit Split (5.0 MiB)"
+          }
         ],
         "kernel_status": "3/3 Blind Audit PASS · 3 Browser Wasm Closures Verified"
       },
@@ -662,7 +1057,11 @@
         "summary": "Catch 1 (HypothesisABarrier.lean v1): proof-blind warrant auditor caught that baileyCrandallR_den_odd proved Odd of a factored Nat product without linking it to baileyCrandallR n -> fixed in v2 as ∃ q : ℚ, Odd q.den ∧ baileyCrandallR n = q + upgraded BaileyCrandallHypothesisA to true π-instance dichotomy -> 3/3 PASS. Catch 2 (DigitDecidability.lean v1): all 3 auditors caught that legacy KolmogorovComplexity.CanSimulate uses additive Gödel-index shift q ≤ p + c, making U.IsUniversal ∧ CanSimulate U piPrefixInterpreter c unsatisfiable by pigeonhole -> completely replaced in v2 with genuine Partrec binary-program K_plain + explicit universalBitMachine from Nat.Partrec.Code + counting incompressibility -> 3/3 PASS!",
         "module": "PhysProof.NumberTheory.Pi.{HypothesisABarrier,DigitDecidability}",
         "decl": "baileyCrandallR_den_odd & pi_algorithmic_randomness_duality",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "proof_key": null,
         "kernel_status": "2 Pre-Merge Rejections → Both Upgraded & Re-Audited 3/3 PASS"
       },
@@ -685,11 +1084,21 @@
         "summary": "33/33 theorems depend strictly on [propext, Classical.choice, Quot.sound] (or [propext, Quot.sound]); 0/104 linter errors; 0 scanner findings; 3/3 blind audit PASS. 2 browser Wasm closures verified in kernel.wasm + ndjson_pin: pi_tmd_defeat (17,775 decls, 11.77 MiB, 5.01s) and pi_exists_incompressible (5,881 decls, 3.55 MiB, 1.08s). Heavyweight pi_algorithmic_randomness_duality (45,090 decls) Colab Lean v4.36.0 + 3/3 blind verified.",
         "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
         "decl": "tableMakersDilemma_defeat & exists_incompressible_string",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "proof_key": "pi_tmd_defeat",
         "proof_closures": [
-          { "key": "pi_tmd_defeat", "label": "TMD Defeat (11.8 MiB)" },
-          { "key": "pi_exists_incompressible", "label": "K_plain≥n (3.6 MiB)" }
+          {
+            "key": "pi_tmd_defeat",
+            "label": "TMD Defeat (11.8 MiB)"
+          },
+          {
+            "key": "pi_exists_incompressible",
+            "label": "K_plain≥n (3.6 MiB)"
+          }
         ],
         "kernel_status": "3/3 Blind Audit PASS · 2 Browser Wasm Closures Verified"
       },
@@ -712,12 +1121,25 @@
         "summary": "29/29 theorems depend strictly on [propext, Classical.choice, Quot.sound] (0 sorries, 0/88 linter errors, 13/13 cone pins, 3/3 blind audit PASS). 3 browser Wasm closures verified in kernel.wasm + ndjson_pin: pi_bc_decay_barrier (17,287 decls, 11.52 MiB, 4.09s), pi_not_well_dist_pow_mul (13,425 decls, 8.16 MiB, 3.32s), pi_bc_den_odd (8,711 decls, 5.28 MiB, 1.93s). Heavyweight baileyCrandallOrbit_not_tendsto_finite_set & not_isWellDistributedModOne_baileyCrandall Colab Lean v4.36.0 + 3/3 blind verified.",
         "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
         "decl": "decay_and_irrationality_insufficient_for_hypothesisA",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "proof_key": "pi_bc_decay_barrier",
         "proof_closures": [
-          { "key": "pi_bc_decay_barrier", "label": "Decay Barrier (11.5 MiB)" },
-          { "key": "pi_not_well_dist_pow_mul", "label": "¬WellDist (8.2 MiB)" },
-          { "key": "pi_bc_den_odd", "label": "Odd R(n) Den (5.3 MiB)" }
+          {
+            "key": "pi_bc_decay_barrier",
+            "label": "Decay Barrier (11.5 MiB)"
+          },
+          {
+            "key": "pi_not_well_dist_pow_mul",
+            "label": "¬WellDist (8.2 MiB)"
+          },
+          {
+            "key": "pi_bc_den_odd",
+            "label": "Odd R(n) Den (5.3 MiB)"
+          }
         ],
         "kernel_status": "3/3 Blind Audit PASS · 3 Browser Wasm Closures Verified"
       },
@@ -740,7 +1162,11 @@
         "summary": "vendor/openai-pi-exponent/ (869 .lean + Apache-2.0 LICENSE, 123/869 minimal patches: 29 v4.36.0 compat + 101 bare Mathlib import-shaken [7 overlap], 746 byte-identical, 0 statement/proof changes): lake build OAI.NumberTheory.PiExponent.Main PASS (11,295 jobs) + standalone leanchecker PASS (6.5s). Actual /proc/self/maps probe of PhysProof.All + all 869 OAI .oleans: 55,896 VMAs < 65,530 limit (9,634 headroom!). PiExponentBridge.lean (15/15 theorems, [propext, Classical.choice, Quot.sound] only): pi_irrationality_measure_exact (PP-0170), flint_hills_summable (PP-0171), pi_hasEffectiveIrrationalityBound, pi_intervalDiscrepancy_optimal_decay, pi_tableMakersDilemma_defeat_linear, pi_totalBaseDigit_unconditional, pi_rung2_unconditional_package.",
         "module": "PhysProof.NumberTheory.Pi.PiExponentBridge",
         "decl": "pi_rung2_unconditional_package & pi_irrationality_measure_exact & flint_hills_summable",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "proof_key": null,
         "kernel_status": "Native nanoda_lib 0.4.33 (118,315 decls) + Lean v4.36.0 RootGates Verified"
       },
@@ -763,17 +1189,154 @@
         "summary": "PhysProof main@49d0c739b57c2064f49aec4fba21cdcf244a3313: Colab High-RAM `lake build PhysProof` PASS (22,427 jobs, 0 errors); 7 zero-error PhysProof.Linter root linters = 0 errors in 65,249 decls (+51,480 auto-generated); unusedPhysicsHyp unchanged at 28; #probe_unconditional = 13 of 80 (0 new flags on pi_totalBaseDigit_unconditional); 29/29 assert_pure_kernel pins + assert_vendored_openai_pi_exponent_zero_sorry + assert_vendored_axiom_inventory_matches_env + assert_permanent_sorry_registry_valid ALL PASS; check_lean_hygiene.py --vendor-audit = 0 violations across 1,693 project + 910 vendored + 337 Apache files.",
         "module": "PhysProof.NumberTheory.Pi.{BorelNormality,BaileyCrandall,SahaSinhaSeries,DigitDecidability,HypothesisABarrier,PiExponentBridge}",
         "decl": "PP-0162..PP-0171 (133 public theorems + 869 vendored OAI)",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "proof_key": "pi_wall_normality",
         "proof_closures": [
-          { "key": "pi_wall_normality", "label": "Wall's Theorem (9.7 MiB)" },
-          { "key": "pi_tmd_defeat", "label": "TMD Defeat (11.8 MiB)" },
-          { "key": "pi_bc_decay_barrier", "label": "Decay Barrier (11.5 MiB)" }
+          {
+            "key": "pi_wall_normality",
+            "label": "Wall's Theorem (9.7 MiB)"
+          },
+          {
+            "key": "pi_tmd_defeat",
+            "label": "TMD Defeat (11.8 MiB)"
+          },
+          {
+            "key": "pi_bc_decay_barrier",
+            "label": "Decay Barrier (11.5 MiB)"
+          }
         ],
         "kernel_status": "PhysProof main@49d0c739 · Full RootGates PASS (22,427 jobs) · 9 Wasm + 1 Native nanoda_lib"
       },
       "what_broke": "Zero build, linter, axiom, or hygiene failures; Bailey–Crandall Hypothesis A (base-16/2 Borel normality of π) remains honestly pinned as an open Π₃⁰ frontier problem with zero smuggled axioms.",
       "next_attack": "Campaign complete! Monitor automatic `sync-corpus` R2 corpus extraction for PhysProof@49d0c739 so every new Pi Lab module also lights up in #index, #graph, and module dossiers."
+    },
+    {
+      "seq": 17,
+      "id": "pi-disp-017",
+      "timestamp_utc": "2026-12-14T15:09:35Z",
+      "wave": 4,
+      "rung": "Phase 2 · Frontier A (Normal Witness)",
+      "author": "pi-normal-witness",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "title": "Stoneham 2-Parameter Constructive Borel Normality & Computable Non-Martin-Löf Separation Proved (11/11 Theorems · 3/3 Blind Audit PASS)",
+      "what_tested": "Formalized and independently 3/3 blind-audited PhysProof/NumberTheory/Pi/NormalWitness.lean (2,014 LOC, 1 public def + 11 public theorems) proving base-b Borel normality of the full 2-parameter Stoneham constant family α_{b,c} = Σ_{k≥1} 1/(c^k b^{c^k}) for ALL coprime b, c ≥ 2 (including c = 2 and composite c), concrete witnesses in bases 2, 10, 16, and computable non-Martin-Löf separation.",
+      "why_it_matters": "Completes the exact epistemic separation triangle: while π's normality remains open, α_{2,3} proves constructively in pure Lean 4 that an irrational number can be simultaneously Borel normal in base 2 AND computable (with O(log n) Kolmogorov complexity), hence strictly NOT Martin-Löf random!",
+      "evidence": {
+        "kind": "lean_proof",
+        "summary": "Colab High-RAM Lean v4.36.0 build PASS (7,611 jobs, 36s, 0 sorries, 0 warnings); all 11 public theorems depend strictly on [propext, Classical.choice, Quot.sound]; 0/63 linter errors; 11/11 rsi_guard pins; unanimous 3/3 blind /lean-audit PASS. Promoted to PP-0173–PP-0174 & 2 whole-grade HeadlineScopeLedger entries. 2 browser Wasm closures verified in kernel.wasm + ndjson_pin: pi_stoneham_irrational (15,701 decls, 9.34 MiB, 3.30s) and pi_stoneham_computable (16,416 decls, 10.09 MiB, 3.62s).",
+        "module": "PhysProof.NumberTheory.Pi.NormalWitness",
+        "decl": "isBorelNormal_stoneham & borelNormal_and_not_computableMLRandom_witness",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_key": "pi_stoneham_irrational",
+        "proof_closures": [
+          {
+            "key": "pi_stoneham_irrational",
+            "label": "Stoneham Irrat (9.3 MiB)"
+          },
+          {
+            "key": "pi_stoneham_computable",
+            "label": "α_{2,3} Computable (10.1 MiB)"
+          }
+        ],
+        "kernel_status": "3/3 Blind Audit PASS · 2 Browser Wasm Closures Verified"
+      },
+      "what_broke": "The p = 2 Lifting-the-Exponent regime requires lifting 2 ∣ b^D − 1 up to 4 ∣ b^D − 1 before geometric growth takes hold; handled cleanly across all coprime pairs including c = 2 and composite c via c₀ = 2c.",
+      "next_attack": "Pair NormalWitness.lean with HotSpotPolylog.lean and promote all 8 PhysProof.NumberTheory.Pi modules into HeadlineScopeLedger.lean and Omnibus.lean!"
+    },
+    {
+      "seq": 18,
+      "id": "pi-disp-018",
+      "timestamp_utc": "2026-12-14T15:24:21Z",
+      "wave": 4,
+      "rung": "Phase 2 · Frontier B (Hot-Spot & Polylog)",
+      "author": "pi-hotspot-polylog",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "title": "Pyateckii-Shapiro Hot-Spot Lemma, BBP log 2 / π² Orbits & Strengthened Barrier Blowup Proved (33/33 Theorems · 3/3 Blind Audit PASS)",
+      "what_tested": "Formalized and independently 3/3 blind-audited PhysProof/NumberTheory/Pi/HotSpotPolylog.lean (2,956 LOC, 8 defs + 33 public theorems) proving the Pyateckii-Shapiro Hot-Spot equivalence, exact BBP identities + normality reductions for log 2 (with unconditional irrational_log_two) and π², unbounded Hot-Spot blowup of barrierAlpha, and honest non-transcendence polynomial-shift attractor exclusion.",
+      "why_it_matters": "Proves that proving Borel normality is equivalent to bounding worst-case k-cylinder Hot-Spot spikes (no need to prove exact 1/b^k convergence directly!), extends the BBP dynamical program to both log 2 and degree-2 π² (via 32 Re(Li₂((1+i)/2)) − 8 Li₂(1/2) = π²), and upgrades our Rung 3 counter-barrier to prove barrierAlpha blows up every Hot-Spot bound C > 0.",
+      "evidence": {
+        "kind": "lean_proof",
+        "summary": "Colab High-RAM Lean v4.36.0 build PASS (7,223 jobs, 44s, 0 sorries, 0 warnings); all 33 public theorems depend strictly on [propext, Classical.choice, Quot.sound]; 0/101 linter errors; 14/14 rsi_guard pins; numerical spot-check err 2.80e-58 (π²) & 0.00e-57 (log 2); unanimous 3/3 blind /lean-audit PASS. Promoted to PP-0175–PP-0181 & 2 whole-grade HeadlineScopeLedger entries. 4 browser Wasm closures verified in kernel.wasm + ndjson_pin: pi_hotspot_cyl_iff_int (7.72 MiB, 2.94s), pi_log2_tail_bound (9.18 MiB, 3.41s), pi_pisq_tail_bound (9.35 MiB, 3.34s), and pi_barrier_cyl_blowup (10.48 MiB, 3.71s).",
+        "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
+        "decl": "isBorelNormal_iff_exists_boundedCylinderDensity & bbp_pi_sq_identity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_key": "pi_hotspot_cyl_iff_int",
+        "proof_closures": [
+          {
+            "key": "pi_hotspot_cyl_iff_int",
+            "label": "Hot-Spot Cyl⇔Int (7.7 MiB)"
+          },
+          {
+            "key": "pi_log2_tail_bound",
+            "label": "log 2 Tail (9.2 MiB)"
+          },
+          {
+            "key": "pi_pisq_tail_bound",
+            "label": "π² Tail (9.4 MiB)"
+          },
+          {
+            "key": "pi_barrier_cyl_blowup",
+            "label": "Barrier Blowup (10.5 MiB)"
+          }
+        ],
+        "kernel_status": "3/3 Blind Audit PASS · 4 Browser Wasm Closures Verified"
+      },
+      "what_broke": "Mathlib v4.36.0 lacks Transcendental ℤ Real.pi; rather than smuggling an axiom, polynomial-shift exclusion was proved honestly and unconditionally for integer polynomial shifts P(16) ≠ 0 + rational perturbations.",
+      "next_attack": "Integrate all 8 modules into HeadlineScopeLedger, Omnibus, RootGates, 14-Gate dossier-numbertheory.json, live Counter-Barrier Visualizer, and the 7-part Campaign Monograph!"
+    },
+    {
+      "seq": 19,
+      "id": "pi-disp-019",
+      "timestamp_utc": "2026-12-14T16:35:00Z",
+      "wave": 4,
+      "rung": "Wave 4 · First-Class Pillar Ship",
+      "author": "verifier-2",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "title": "Wave 4 Shipped on PhysProof main@85fc9317: First-Class Number Theory Pillar (177 Thms · 12 Whole Headlines · 15 Wasm Closures · Counter-Barrier Visualizer · 7-Part Monograph)",
+      "what_tested": "Promoted all 8 CC0-1.0 PhysProof/NumberTheory/Pi/*.lean modules (13,052 LOC, 177 public theorems, PP-0162..PP-0181) + 869 vendored OAI files into PhysProof/Validation/{HeadlineScopeLedger,Omnibus,TagRegistry,RootGates}.lean on PhysProof main@85fc9317, exported 6 new compact Wasm closures (73 → 79 total, 9 → 15 The π Lab), published the 7-part Campaign Monograph in DOCS ▾, built the live #![no_std] Rust Wasm Counter-Barrier Visualizer (π vs barrierAlpha), and authored the 14-Gate 8-module dossier-numbertheory.json shard.",
+      "why_it_matters": "Elevates The π Lab from a standalone campaign into a permanent First-Class Pillar of PhysProof and physproof-live: visitors can now watch barrierAlpha's histogram collapse and Hot-Spot blowup live in Rust Wasm right beside real π, verify 15 π Lab theorems in their own browser via nanoda_lib 0.4.33, inspect all 8 14-Gate Number Theory dossiers, and read the full 7-part technical monograph in-app.",
+      "evidence": {
+        "kind": "lean_proof",
+        "summary": "PhysProof main@85fc931720f002be599f4306acab3fbffef22363: Colab High-RAM lake build PhysProof PASS (22,455/22,455 jobs, 0 errors); 50 HeadlineScopeLedger headlines (whole=27 incl. 12 new number-theory headlines across all 8 modules, 0 refutable, 0 bumped-universe, 32/33 witnessed); pi_lab_pillar_omnibus + 543 root assert_pure_kernel guards PASS; 66,224 audited decls (0 linter errors); 402 Crossref/arXiv-locked citations; check_lean_hygiene.py --vendor-audit = 0 violations across 1,705 project + 910 vendored files; physproof-live v0.18.23 ships ui.wasm (11,660 B < 12 KB), 8-module 14-Gate dossier-numbertheory.json, 79 total / 15 π Lab nanoda_lib Wasm closures, and docs/research/2026-12-14_pi_lab_campaign_monograph.md.",
+        "module": "PhysProof.NumberTheory.Pi.{BorelNormality,BaileyCrandall,SahaSinhaSeries,DigitDecidability,HypothesisABarrier,PiExponentBridge,NormalWitness,HotSpotPolylog}",
+        "decl": "PP-0162..PP-0181 · pi_lab_pillar_omnibus (177 theorems + 869 vendored OAI)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "proof_key": "pi_barrier_cyl_blowup",
+        "proof_closures": [
+          {
+            "key": "pi_stoneham_irrational",
+            "label": "Stoneham Irrat (9.3 MiB)"
+          },
+          {
+            "key": "pi_hotspot_cyl_iff_int",
+            "label": "Hot-Spot Cyl⇔Int (7.7 MiB)"
+          },
+          {
+            "key": "pi_barrier_cyl_blowup",
+            "label": "Barrier Blowup (10.5 MiB)"
+          }
+        ],
+        "kernel_status": "PhysProof main@85fc9317 · Full RootGates PASS (22,455 jobs) · 15 Wasm + 1 Native nanoda_lib"
+      },
+      "what_broke": "Zero build, audit, linter, citation, or privacy failures; Borel normality of π, log 2, and π² itself remains honestly pinned as an open Π₃⁰ frontier problem with zero smuggled axioms.",
+      "next_attack": "Phase 2 campaign complete! Future frontier work can explore Stoneham absolute-normality bridges, Mathlib transcendence of π for unrestricted polynomial-shift exclusion, and deeper carry-mixing models."
     }
-  ]
+  ],
+  "campaign_summary_sub": "177 theorems · 8 modules (12 whole headlines) + 869 OAI"
 }

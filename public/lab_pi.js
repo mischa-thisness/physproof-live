@@ -130,6 +130,71 @@ export function runBaileyCrandallExplorer(uiWasm, opts = {}) {
   };
 }
 
+/**
+ * Execute bare-metal #![no_std] Rust Wasm side-by-side Counter-Barrier Visualizer (`ui.wasm::pi_counter_barrier_run`)
+ * comparing real pi's `baileyCrandallOrbit` against Lean-proved `HypothesisABarrier.barrierOrbit`.
+ */
+export function runCounterBarrierVisualizer(uiWasm, opts = {}) {
+  const exactPi = opts.exactPi !== false;
+  const steps = Math.max(16, Math.min(exactPi ? 2048 : 16384, Math.floor(Number(opts.steps) || (exactPi ? 512 : 4096))));
+  const harmonic = Math.max(1, Math.min(32, Math.floor(Number(opts.harmonic) || 1)));
+  const t0 = performance.now();
+  const sampleCount = uiWasm.pi_counter_barrier_run(steps, harmonic, exactPi ? 1 : 0);
+  const elapsedMs = performance.now() - t0;
+
+  const outPtr = uiWasm.out_ptr();
+  const piHist = [...new Uint32Array(uiWasm.memory.buffer, outPtr, 16)];
+  const barHist = [...new Uint32Array(uiWasm.memory.buffer, outPtr + 64, 16)];
+  const meta = new Float64Array(uiWasm.memory.buffer, outPtr + 128, 18);
+  const bulkPtr = uiWasm.bulk_ptr(sampleCount * 64);
+  const rawPts = new Float64Array(uiWasm.memory.buffer, bulkPtr, sampleCount * 8);
+  const checkpoints = [];
+  for (let i = 0; i < sampleCount; i++) {
+    const p = i * 8;
+    checkpoints.push({
+      k: rawPts[p],
+      piRe: rawPts[p + 1],
+      piIm: rawPts[p + 2],
+      barRe: rawPts[p + 3],
+      barIm: rawPts[p + 4],
+      piHs1: rawPts[p + 5],
+      barHs1: rawPts[p + 6],
+      barX: rawPts[p + 7],
+    });
+  }
+  return {
+    steps,
+    harmonic,
+    exactPi,
+    elapsedMs,
+    pi: {
+      hist: piHist,
+      finalX: meta[0],
+      weylRe: meta[1],
+      weylIm: meta[2],
+      weylMag: meta[3],
+      chi2: meta[4],
+      hotspotK1: meta[5],
+      hotspotK2: meta[6],
+      lastKick: meta[7],
+    },
+    barrier: {
+      hist: barHist,
+      finalX: meta[8],
+      weylRe: meta[9],
+      weylIm: meta[10],
+      weylMag: meta[11],
+      chi2: meta[12],
+      hotspotK1: meta[13],
+      hotspotK2: meta[14],
+      maxX: meta[15],
+      bin1Spikes: Math.round(meta[16]),
+      emptyBins: Math.round(meta[17]),
+    },
+    checkpoints,
+  };
+}
+
 function buildHistSvg(hist, steps) {
   const W = 280;
   const H = 148;
@@ -415,6 +480,232 @@ function buildDigit10MSvg(perDigit) {
   return svg;
 }
 
+function buildBarrierHistSvg(hist, steps, isBarrier) {
+  const W = 280;
+  const H = 148;
+  const padL = 32;
+  const padR = 8;
+  const padT = 16;
+  const padB = 24;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const exp = steps / 16;
+  const maxC = isBarrier ? Math.max(steps, ...hist, 1) : Math.max(exp * 1.6, ...hist, 1);
+
+  const svg = svgEl('svg', {
+    class: 'pi-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': isBarrier
+      ? 'Counter-barrier orbit 16-bin hex histogram collapsing into bin 0 with 14 empty bins'
+      : 'Real pi Bailey-Crandall orbit 16-bin hex histogram staying flat near uniform N/16',
+  });
+
+  const yExp = padT + plotH - (exp / maxC) * plotH;
+  svg.appendChild(svgEl('line', { x1: padL, y1: yExp.toFixed(1), x2: W - padR, y2: yExp.toFixed(1), class: 'pi-svg-ref' }));
+  const tExp = svgEl('text', { x: padL - 4, y: (yExp + 3).toFixed(1), class: 'pi-svg-axis', 'text-anchor': 'end' });
+  tExp.textContent = exp >= 1000 ? `${(exp / 1000).toFixed(1)}k` : String(Math.round(exp));
+  svg.appendChild(tExp);
+
+  const bw = plotW / 16;
+  if (isBarrier) {
+    // Lean-proved upper bound barrierOrbit(n) <= 1/15 = 1.0667 hex bins
+    const xCeil = padL + (16 / 15) * bw;
+    svg.appendChild(svgEl('line', { x1: xCeil.toFixed(1), y1: padT, x2: xCeil.toFixed(1), y2: padT + plotH, class: 'pi-svg-bound' }));
+    const tCeil = svgEl('text', { x: (xCeil + 4).toFixed(1), y: padT + 10, class: 'pi-svg-leg-obs' });
+    tCeil.textContent = 'x_n ≤ 1/15 (bins 2..F = 0 forever)';
+    svg.appendChild(tCeil);
+  }
+
+  for (let i = 0; i < 16; i++) {
+    const h = hist[i] > 0 ? Math.max(2, (hist[i] / maxC) * plotH) : 0;
+    const x = padL + i * bw + 1;
+    const y = padT + plotH - h;
+    if (h > 0) {
+      const cls = isBarrier
+        ? (i === 0 ? 'pi-svg-bar-spike' : 'pi-svg-bar-obs')
+        : (hist[i] >= exp ? 'pi-svg-bar' : 'pi-svg-bar-lo');
+      svg.appendChild(svgEl('rect', {
+        x: x.toFixed(1),
+        y: y.toFixed(1),
+        width: Math.max(2, bw - 2).toFixed(1),
+        height: h.toFixed(1),
+        rx: '1',
+        class: cls,
+      }));
+    }
+    if (i % 2 === 0 || i === 15) {
+      const lbl = svgEl('text', { x: (padL + (i + 0.5) * bw).toFixed(1), y: (H - 7).toFixed(1), class: 'pi-svg-axis', 'text-anchor': 'middle' });
+      lbl.textContent = i.toString(16).toUpperCase();
+      svg.appendChild(lbl);
+    }
+  }
+  return svg;
+}
+
+function buildFixedWeylSpiralSvg(checkpoints, isBarrier) {
+  const W = 280;
+  const H = 148;
+  const cx = W * 0.5;
+  const cy = H * 0.5;
+  const R = 56;
+  const scale = R / 1.05;
+
+  const svg = svgEl('svg', {
+    class: 'pi-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': isBarrier
+      ? 'Counter-barrier Weyl exponential-sum trajectory pinned near (1, 0) on the unit circle'
+      : 'Real pi Weyl exponential-sum spiral converging to the origin (0, 0)',
+  });
+
+  svg.appendChild(svgEl('circle', { cx, cy, r: R, class: 'pi-svg-circle' }));
+  svg.appendChild(svgEl('circle', { cx, cy, r: (R * 0.5).toFixed(1), class: 'pi-svg-ref' }));
+  svg.appendChild(svgEl('line', { x1: cx - R - 6, y1: cy, x2: cx + R + 6, y2: cy, class: 'pi-svg-grid' }));
+  svg.appendChild(svgEl('line', { x1: cx, y1: cy - R - 6, x2: cx, y2: cy + R + 6, class: 'pi-svg-grid' }));
+
+  const ptsStr = checkpoints
+    .map((pt) => {
+      const re = isBarrier ? pt.barRe : pt.piRe;
+      const im = isBarrier ? pt.barIm : pt.piIm;
+      return `${(cx + re * scale).toFixed(1)},${(cy - im * scale).toFixed(1)}`;
+    })
+    .join(' ');
+  if (ptsStr) {
+    svg.appendChild(svgEl('polyline', { points: ptsStr, class: isBarrier ? 'pi-svg-spiral-obs' : 'pi-svg-spiral' }));
+    const p0 = checkpoints[0];
+    const pN = checkpoints[checkpoints.length - 1];
+    svg.appendChild(svgEl('circle', {
+      cx: (cx + (isBarrier ? p0.barRe : p0.piRe) * scale).toFixed(1),
+      cy: (cy - (isBarrier ? p0.barIm : p0.piIm) * scale).toFixed(1),
+      r: '2.5',
+      class: 'pi-svg-dot-start',
+    }));
+    svg.appendChild(svgEl('circle', {
+      cx: (cx + (isBarrier ? pN.barRe : pN.piRe) * scale).toFixed(1),
+      cy: (cy - (isBarrier ? pN.barIm : pN.piIm) * scale).toFixed(1),
+      r: '3.6',
+      class: isBarrier ? 'pi-svg-dot-obs' : 'pi-svg-dot-end',
+    }));
+  }
+
+  const tOrg = svgEl('text', { x: cx + R + 9, y: cy + 3, class: 'pi-svg-axis' });
+  tOrg.textContent = '+1';
+  const tIm = svgEl('text', { x: cx + 4, y: 12, class: 'pi-svg-axis' });
+  tIm.textContent = '+i';
+  const tCap = svgEl('text', { x: 8, y: H - 6, class: 'pi-svg-axis' });
+  tCap.textContent = isBarrier ? 'Unit circle (pinned → 1)' : 'Unit circle (decays → 0)';
+  svg.append(tOrg, tIm, tCap);
+  return svg;
+}
+
+function buildHotSpotBlowupSvg(checkpoints, maxSteps) {
+  const W = 440;
+  const H = 148;
+  const padL = 36;
+  const padR = 12;
+  const padT = 18;
+  const padB = 22;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const logXMax = Math.max(1.5, Math.log10(Math.max(10, maxSteps)));
+
+  const mapX = (k) => padL + (Math.log10(Math.max(1, k)) / logXMax) * plotW;
+  const mapY = (v) => padT + ((16.5 - Math.max(0, Math.min(16.5, v))) / 16.5) * plotH;
+
+  const svg = svgEl('svg', {
+    class: 'pi-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': 'Pyateckii-Shapiro Hot-Spot k=1 density ratio comparing real pi relaxing to 1x versus barrierOrbit blowing up toward 16x',
+  });
+
+  for (const v of [1, 4, 8, 12, 16]) {
+    const y = mapY(v);
+    svg.appendChild(svgEl('line', {
+      x1: padL,
+      y1: y.toFixed(1),
+      x2: W - padR,
+      y2: y.toFixed(1),
+      class: v === 1 ? 'pi-svg-ref' : 'pi-svg-grid',
+    }));
+    const t = svgEl('text', { x: padL - 4, y: (y + 3).toFixed(1), class: 'pi-svg-axis', 'text-anchor': 'end' });
+    t.textContent = `${v}×`;
+    svg.appendChild(t);
+  }
+
+  const piPts = checkpoints.map((pt) => `${mapX(pt.k).toFixed(1)},${mapY(pt.piHs1).toFixed(1)}`).join(' ');
+  const barPts = checkpoints.map((pt) => `${mapX(pt.k).toFixed(1)},${mapY(pt.barHs1).toFixed(1)}`).join(' ');
+  if (piPts) svg.appendChild(svgEl('polyline', { points: piPts, class: 'pi-svg-curve-bc' }));
+  if (barPts) svg.appendChild(svgEl('polyline', { points: barPts, class: 'pi-svg-curve-obs' }));
+
+  const l1 = svgEl('text', { x: padL + 4, y: 12, class: 'pi-svg-leg-bc' });
+  l1.textContent = '― π Hot-Spot (→ 1.0× uniform)';
+  const l2 = svgEl('text', { x: padL + 168, y: 12, class: 'pi-svg-leg-obs' });
+  l2.textContent = '― barrierOrbit Hot-Spot (→ 16× collapse)';
+  const xEnd = svgEl('text', { x: W - padR, y: H - 5, class: 'pi-svg-axis', 'text-anchor': 'end' });
+  xEnd.textContent = `N=${maxSteps.toLocaleString('en-US')}`;
+  const xBeg = svgEl('text', { x: padL, y: H - 5, class: 'pi-svg-axis' });
+  xBeg.textContent = 'N=1 (log k)';
+  svg.append(l1, l2, xBeg, xEnd);
+  return svg;
+}
+
+function buildBarrierSpikesSvg(checkpoints, maxSteps) {
+  const W = 440;
+  const H = 148;
+  const padL = 42;
+  const padR = 12;
+  const padT = 18;
+  const padB = 22;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const yMax = 0.072; // slightly above 1/15 = 0.06667
+
+  const mapX = (k) => padL + ((Math.max(1, k) - 1) / Math.max(1, maxSteps - 1)) * plotW;
+  const mapY = (v) => padT + ((yMax - Math.max(0, Math.min(yMax, v))) / yMax) * plotH;
+
+  const svg = svgEl('svg', {
+    class: 'pi-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': 'barrierOrbit iterates trapped below 1/15 with sparse spikes up to 1/16 at quadratic steps k^2+3k+3',
+  });
+
+  for (const [val, lbl, cls] of [
+    [1 / 15, '1/15', 'pi-svg-bound'],
+    [1 / 16, '1/16', 'pi-svg-ref'],
+    [0, '0', 'pi-svg-grid'],
+  ]) {
+    const y = mapY(val);
+    svg.appendChild(svgEl('line', { x1: padL, y1: y.toFixed(1), x2: W - padR, y2: y.toFixed(1), class: cls }));
+    const t = svgEl('text', { x: padL - 4, y: (y + 3).toFixed(1), class: 'pi-svg-axis', 'text-anchor': 'end' });
+    t.textContent = lbl;
+    svg.appendChild(t);
+  }
+
+  // Also plot exact quadratic spike markers at m = k^2 + 3k + 3 <= maxSteps (where barrierOrbit(m) ≈ 1/16)
+  for (let idx = 0; ; idx++) {
+    const m = idx * idx + 3 * idx + 3;
+    if (m > maxSteps) break;
+    const x = mapX(m);
+    const yTop = mapY(1 / 16);
+    const yBot = mapY(0);
+    svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: yBot.toFixed(1), x2: x.toFixed(1), y2: yTop.toFixed(1), class: 'pi-svg-spiral-obs' }));
+    svg.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: yTop.toFixed(1), r: '2.1', class: 'pi-svg-dot-obs' }));
+  }
+
+  const l1 = svgEl('text', { x: padL + 4, y: 12, class: 'pi-svg-leg-bar' });
+  l1.textContent = '● Quadratic spikes m = k²+3k+3 hitting 1/16 (∞ cluster points {16⁻ʳ}, ≤ 1/15)';
+  const xBeg = svgEl('text', { x: padL, y: H - 5, class: 'pi-svg-axis' });
+  xBeg.textContent = 'n=1';
+  const xEnd = svgEl('text', { x: W - padR, y: H - 5, class: 'pi-svg-axis', 'text-anchor': 'end' });
+  xEnd.textContent = `n=${maxSteps.toLocaleString('en-US')}`;
+  svg.append(l1, xBeg, xEnd);
+  return svg;
+}
+
 export function resolveTargetProofClosures(tgt, proofMap = null) {
   const tm = statusPillMeta(tgt?.status);
   if (tm.key !== 'proved') return [];
@@ -507,9 +798,11 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     [
       'LEAN 4 CAMPAIGN TARGETS',
       `${provedCount} / ${allTargets.length} PROVED`,
-      doc.physproof_main_sha
-        ? `133 theorems · 6 modules + 869 OAI · main@${String(doc.physproof_main_sha).slice(0, 8)}`
-        : (provedCount > 0 ? 'Audited standard axioms only' : 'In active formalization & blind /lean-audit (0 premature claims)'),
+      doc.campaign_summary_sub
+        ? `${doc.campaign_summary_sub}${doc.physproof_main_sha ? ` · main@${String(doc.physproof_main_sha).slice(0, 8)}` : ''}`
+        : (doc.physproof_main_sha
+          ? `133 theorems · 6 modules + 869 OAI · main@${String(doc.physproof_main_sha).slice(0, 8)}`
+          : (provedCount > 0 ? 'Audited standard axioms only' : 'In active formalization & blind /lean-audit (0 premature claims)')),
       provedCount > 0 ? 'c-pure' : 'c-sorry',
       'lab.pi.kpi_targets',
     ],
@@ -863,6 +1156,193 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
 
   benchGrid.append(bbpCard, bcCard);
 
+  // === Interactive Counter-Barrier Visualizer (π vs barrierAlpha · HypothesisABarrier.lean) ===
+  const cbCard = domEl('section', 'lab-card pi-cb-card');
+  cbCard.id = 'pi-counter-barrier';
+  cbCard.setAttribute('aria-label', 'Counter-Barrier Visualizer comparing real pi against Lean-proved barrierAlpha');
+
+  const cbHdr = tip(domEl('div', 'lab-card-hdr'), 'lab.pi.cb_bench');
+  const cbHdrRight = domEl('div', 'pi-ctrl-row');
+  cbHdrRight.appendChild(tip(domEl('span', 'pi-pill pi-st-obstruction', 'PROVED OBSTRUCTION · PP-0169'), 'lab.pi.cb_bench'));
+  if (onVerifyProof) {
+    const btnVerCb = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY BARRIER IN WASM KERNEL'), 'lab.pi.kpi_kernel');
+    btnVerCb.type = 'button';
+    btnVerCb.addEventListener('click', () => onVerifyProof('pi_bc_decay_barrier'));
+    cbHdrRight.appendChild(btnVerCb);
+  }
+  cbHdr.append(
+    domEl('span', 'lab-card-title', 'COUNTER-BARRIER VISUALIZER (π vs barrierAlpha) · ui.wasm (#![no_std] RUST)'),
+    cbHdrRight
+  );
+
+  const cbHyps = tip(domEl('div', 'pi-cb-hyps'), 'lab.pi.cb_hypotheses');
+  for (const hTxt of [
+    'SHARED MAP: x_n = {16 x_{n−1} + ρ(n)}',
+    'BOTH IRRATIONAL: irrational_pi & irrational_barrierAlpha',
+    'FASTER DECAY: 0 < 16^{-(n²+2)} < R_π(n) = O(1/n²)',
+    'ZERO FINITE ATTRACTORS: barrierOrbit_not_tendsto_finite_set',
+  ]) {
+    cbHyps.appendChild(domEl('span', 'pi-code-chip', hTxt));
+  }
+
+  let cbExactPi = true;
+  let cbHarmonic = 1;
+  const cbControls = domEl('div', 'pi-bc-controls');
+  const cbModeRow = domEl('div', 'pi-ctrl-row');
+  const cbModeGrp = domEl('div', 'pi-mode-group');
+  const btnCbExact = tip(domEl('button', 'fbtn active', 'EXACT BBP π vs EXACT barrierOrbit'), 'lab.pi.bc_mode_exact');
+  btnCbExact.type = 'button';
+  const btnCbFast = tip(domEl('button', 'fbtn', 'FAST SHADOW π vs EXACT barrierOrbit (N ≤ 16k)'), 'lab.pi.bc_mode_shadow');
+  btnCbFast.type = 'button';
+  cbModeGrp.append(btnCbExact, btnCbFast);
+
+  const cbStepsLbl = tip(domEl('span', 'pill', 'N = 512 steps'), 'lab.pi.bc_steps');
+  const cbStepsSl = tip(document.createElement('input'), 'lab.pi.bc_steps');
+  cbStepsSl.type = 'range';
+  cbStepsSl.id = 'pi-cb-steps';
+  cbStepsSl.min = '64';
+  cbStepsSl.max = '1024';
+  cbStepsSl.step = '64';
+  cbStepsSl.value = '512';
+  cbStepsSl.setAttribute('aria-label', 'Counter-Barrier comparison step count N');
+  cbModeRow.append(cbModeGrp, cbStepsLbl, cbStepsSl);
+
+  const cbHarmRow = tip(domEl('div', 'pi-harm-row'), 'lab.pi.bc_harmonic');
+  cbHarmRow.appendChild(domEl('span', 'lab-kv-k', 'WEYL HARMONIC h:'));
+  const cbHarmBtns = new Map();
+  for (const hVal of [1, 2, 3, 5, 7, 10, 16]) {
+    const hb = tip(domEl('button', `fbtn${hVal === 1 ? ' active' : ''}`, `h=${hVal}`), 'lab.pi.bc_harmonic');
+    hb.type = 'button';
+    hb.addEventListener('click', () => {
+      cbHarmonic = hVal;
+      for (const [k, b] of cbHarmBtns.entries()) b.classList.toggle('active', k === hVal);
+      updateCounterBarrier();
+    });
+    cbHarmBtns.set(hVal, hb);
+    cbHarmRow.appendChild(hb);
+  }
+  cbControls.append(cbModeRow, cbHarmRow);
+
+  const cbSplit = domEl('div', 'pi-cb-split');
+  const cbPiPane = tip(domEl('div', 'pi-cb-pane is-pi'), 'lab.pi.cb_pi_side');
+  const cbBarPane = tip(domEl('div', 'pi-cb-pane is-bar'), 'lab.pi.cb_bar_side');
+  cbSplit.append(cbPiPane, cbBarPane);
+
+  const cbBottom = domEl('div', 'pi-cb-bottom');
+  const cbHsBox = tip(domEl('div', 'pi-chart-box'), 'lab.pi.cb_hotspot');
+  const cbSpikesBox = tip(domEl('div', 'pi-chart-box'), 'lab.pi.cb_spikes');
+  cbBottom.append(cbHsBox, cbSpikesBox);
+
+  function updateCounterBarrier() {
+    const N = Number(cbStepsSl.value);
+    cbStepsLbl.textContent = `N = ${N.toLocaleString('en-US')} steps`;
+    const res = runCounterBarrierVisualizer(uiWasm, { steps: N, harmonic: cbHarmonic, exactPi: cbExactPi });
+
+    // Left Pane: Real pi
+    cbPiPane.textContent = '';
+    const pHdr = domEl('div', 'pi-cb-pane-hdr');
+    pHdr.append(
+      domEl('span', 'pi-cb-pane-title', 'REAL π · baileyCrandallOrbit (R_π(n) ~ 15/(64n²))'),
+      domEl('span', 'pi-pill pi-st-proved', 'EMPIRICALLY UNIFORM')
+    );
+    const pKv = domEl('div', 'lab-kv-grid');
+    for (const [k, v, cls, tk] of [
+      [`WEYL SUM |W_${res.harmonic}(N)|`, `${res.pi.weylMag.toFixed(4)} (decays ~1/√N)`, 'c-pure', 'lab.pi.bc_weyl'],
+      ['16-BIN χ²(15)', `${res.pi.chi2.toFixed(2)} (0 / 16 empty bins)`, 'c-live', 'lab.pi.bc_chi2'],
+      ['HOT-SPOT k=1 (16 BINS)', `${res.pi.hotspotK1.toFixed(2)}× (ideal 1.00×)`, 'c-pure', 'lab.pi.cb_hotspot'],
+      ['HOT-SPOT k=2 ([0,1/256))', `${res.pi.hotspotK2.toFixed(2)}× (Wasm ${res.elapsedMs.toFixed(2)} ms)`, 'c-live', 'lab.pi.cb_hotspot'],
+    ]) {
+      const cell = tip(domEl('div', 'lab-kv-cell'), tk);
+      cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
+      pKv.appendChild(cell);
+    }
+    const pCharts = domEl('div', 'pi-cb-charts-2');
+    const pHistBox = domEl('div', 'pi-chart-box');
+    const pHT = domEl('div', 'pi-chart-title');
+    pHT.append(domEl('span', '', 'π 16-BIN HEX HISTOGRAM'), domEl('span', 'c-pure', `max ${res.pi.hotspotK1.toFixed(2)}×`));
+    pHistBox.append(pHT, buildBarrierHistSvg(res.pi.hist, res.steps, false));
+    const pSpBox = domEl('div', 'pi-chart-box');
+    const pST = domEl('div', 'pi-chart-title');
+    pST.append(domEl('span', '', `π WEYL SPIRAL (h=${res.harmonic})`), domEl('span', 'c-pure', `|W|=${res.pi.weylMag.toFixed(3)}`));
+    pSpBox.append(pST, buildFixedWeylSpiralSvg(res.checkpoints, false));
+    pCharts.append(pHistBox, pSpBox);
+    cbPiPane.append(pHdr, pKv, pCharts);
+
+    // Right Pane: Lean-proved Counter-Barrier barrierAlpha
+    cbBarPane.textContent = '';
+    const bHdr = domEl('div', 'pi-cb-pane-hdr');
+    bHdr.append(
+      domEl('span', 'pi-cb-pane-title', 'COUNTER-BARRIER · barrierOrbit (ρ(n) = 16^{-(n²+2)})'),
+      domEl('span', 'pi-pill pi-st-falsified', 'PROVED ¬EQUIDISTRIBUTED')
+    );
+    const bKv = domEl('div', 'lab-kv-grid');
+    for (const [k, v, cls, tk] of [
+      [`WEYL SUM |W_${res.harmonic}(N)|`, `${res.barrier.weylMag.toFixed(4)} (STALLED → 1.0!)`, 'c-ax', 'lab.pi.bc_weyl'],
+      ['EMPTY HEX BINS / MAX x_n', `${res.barrier.emptyBins} / 16 empty · max ${res.barrier.maxX.toFixed(5)} ≤ 1/15`, 'c-pillar', 'lab.pi.cb_bar_side'],
+      ['HOT-SPOT k=1 (16 BINS)', `${res.barrier.hotspotK1.toFixed(2)}× → 16.0× BLOWUP`, 'c-ax', 'lab.pi.cb_hotspot'],
+      ['HOT-SPOT k=2 ([0,1/256))', `${res.barrier.hotspotK2.toFixed(1)}× → 256× · ${res.barrier.bin1Spikes} spikes ≥1/16`, 'c-ax', 'lab.pi.cb_hotspot'],
+    ]) {
+      const cell = tip(domEl('div', 'lab-kv-cell'), tk);
+      cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
+      bKv.appendChild(cell);
+    }
+    const bCharts = domEl('div', 'pi-cb-charts-2');
+    const bHistBox = domEl('div', 'pi-chart-box');
+    const bHT = domEl('div', 'pi-chart-title');
+    bHT.append(domEl('span', '', 'barrierOrbit 16-BIN HISTOGRAM'), domEl('span', 'c-ax', `bin0=${res.barrier.hist[0]}/${res.steps}`));
+    bHistBox.append(bHT, buildBarrierHistSvg(res.barrier.hist, res.steps, true));
+    const bSpBox = domEl('div', 'pi-chart-box');
+    const bST = domEl('div', 'pi-chart-title');
+    bST.append(domEl('span', '', `barrierOrbit WEYL SPIRAL (h=${res.harmonic})`), domEl('span', 'c-ax', `|W|=${res.barrier.weylMag.toFixed(3)}`));
+    bSpBox.append(bST, buildFixedWeylSpiralSvg(res.checkpoints, true));
+    bCharts.append(bHistBox, bSpBox);
+    cbBarPane.append(bHdr, bKv, bCharts);
+
+    // Bottom Comparative Diagnostics
+    cbHsBox.textContent = '';
+    const hsT = domEl('div', 'pi-chart-title');
+    hsT.append(domEl('span', '', 'HOT-SPOT k=1 RATIO: π vs barrierOrbit (PYATECKII-SHAPIRO CRITERION)'), domEl('span', 'c-ax', `${res.barrier.hotspotK1.toFixed(2)}× vs ${res.pi.hotspotK1.toFixed(2)}×`));
+    cbHsBox.append(hsT, buildHotSpotBlowupSvg(res.checkpoints, res.steps));
+
+    cbSpikesBox.textContent = '';
+    const spT = domEl('div', 'pi-chart-title');
+    spT.append(domEl('span', '', 'WHY NO FINITE ATTRACTOR: QUADRATIC SPIKES m = k²+3k+3 INSIDE [0, 1/15]'), domEl('span', 'c-pillar', `${res.barrier.bin1Spikes} jumps to 1/16`));
+    cbSpikesBox.append(spT, buildBarrierSpikesSvg(res.checkpoints, res.steps));
+  }
+
+  btnCbExact.addEventListener('click', () => {
+    cbExactPi = true;
+    btnCbExact.classList.add('active');
+    btnCbFast.classList.remove('active');
+    cbStepsSl.min = '64';
+    cbStepsSl.max = '1024';
+    cbStepsSl.step = '64';
+    cbStepsSl.value = '512';
+    updateCounterBarrier();
+  });
+  btnCbFast.addEventListener('click', () => {
+    cbExactPi = false;
+    btnCbFast.classList.add('active');
+    btnCbExact.classList.remove('active');
+    cbStepsSl.min = '256';
+    cbStepsSl.max = '16384';
+    cbStepsSl.step = '256';
+    cbStepsSl.value = '4096';
+    updateCounterBarrier();
+  });
+  cbStepsSl.addEventListener('input', updateCounterBarrier);
+  updateCounterBarrier();
+
+  const cbFormula = tip(
+    domEl(
+      'div',
+      'pi-bbp-formula',
+      'Lean 4 Exact Witness (HypothesisABarrier.lean · PP-0169): barrierKick(n) = 16^{-(n²+2)}, barrierAlpha = Σ_{k≥0} 16^{-(k²+3k+3)}, barrierOrbit(n+1) = {16·barrierOrbit(n) + barrierKick(n+1)} = Σ_{k≤n, k²+3k+3>n} 16^{n−(k²+3k+3)} ≤ 1/15. Proves decay_and_irrationality_insufficient_for_hypothesisA: irrationality + faster O(1/n²) decay + zero finite attractors still allow total collapse into bin 0 and Hot-Spot blowup!'
+    ),
+    'lab.pi.cb_bench'
+  );
+  cbCard.append(cbHdr, cbHyps, cbControls, cbSplit, cbBottom, cbFormula);
+
   // === Colab 10^8-Step Scaling Telemetry Card (when present in lab-pi.json) ===
   let sweepCard = null;
   if (doc.colab_1e8_sweep && Array.isArray(doc.colab_1e8_sweep.checkpoints) && doc.colab_1e8_sweep.checkpoints.length) {
@@ -1027,7 +1507,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       const piEvs = evs.filter((e) => {
         const m = String(e.module || '');
         const t = String(e.text || '');
-        return m.includes('NumberTheory.Pi') || /BorelNormality|BaileyCrandall|SahaSinha|DigitDecidability|HypothesisABarrier|PiExponent|\[PI-LAB\]/i.test(t);
+        return m.includes('NumberTheory.Pi') || /BorelNormality|BaileyCrandall|SahaSinha|DigitDecidability|HypothesisABarrier|PiExponent|NormalWitness|HotSpotPolylog|\[PI-LAB\]/i.test(t);
       });
       if (destroyed) return;
       liveList.textContent = '';
@@ -1104,7 +1584,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
   }
   empSec.append(empHdr, empGrid, tip(domEl('div', 'lab-sub-hdr', 'THE 4-TIER LOGIC & DECIDABILITY LADDER OF π'), 'lab.pi.decidability'), tiersGrid);
 
-  root.append(notice, kpiStrip, benchGrid, sbSec);
+  root.append(notice, kpiStrip, benchGrid, cbCard, sbSec);
   if (sweepCard) root.appendChild(sweepCard);
   root.append(feedSec, empSec);
   hostEl.appendChild(root);

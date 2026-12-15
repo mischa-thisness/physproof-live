@@ -92,6 +92,29 @@
 .pi-svg-leg-bc{fill:var(--neon);font-size:8.5px;font-weight:700}
 .pi-svg-leg-lin{fill:var(--pure);font-size:8.5px;font-weight:700}
 
+/* Counter-Barrier Side-by-Side Visualizer (pi vs barrierAlpha) */
+.pi-cb-card{border-color:rgba(192,132,252,.38);background:linear-gradient(180deg,rgba(168,85,247,.06),#010306 28%)}
+.pi-cb-hyps{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 8px;border:1px solid var(--rule);background:#020408}
+.pi-cb-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+@media (max-width:1100px){.pi-cb-split{grid-template-columns:1fr}}
+.pi-cb-pane{border:1px solid var(--rule-hi);background:#02050a;padding:9px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pi-cb-pane.is-pi{border-top:2px solid var(--neon)}
+.pi-cb-pane.is-bar{border-top:2px solid var(--pillar);background:linear-gradient(180deg,rgba(192,132,252,.06),#02050a 45%)}
+.pi-cb-pane-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:5px;border-bottom:1px solid var(--rule)}
+.pi-cb-pane-title{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink-0)}
+.pi-cb-charts-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:680px){.pi-cb-charts-2{grid-template-columns:1fr}}
+.pi-cb-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:920px){.pi-cb-bottom{grid-template-columns:1fr}}
+.pi-svg-bar-obs{fill:#c084fc;opacity:.92}
+.pi-svg-bar-spike{fill:#f87171;opacity:.95}
+.pi-svg-spiral-obs{fill:none;stroke:#c084fc;stroke-width:1.6;stroke-linejoin:round}
+.pi-svg-curve-obs{fill:none;stroke:#f87171;stroke-width:1.8}
+.pi-svg-bound{stroke:#f87171;stroke-width:1;stroke-dasharray:3 2;opacity:.85}
+.pi-svg-leg-obs{fill:#f87171;font-size:8.5px;font-weight:700}
+.pi-svg-leg-bar{fill:#c084fc;font-size:8.5px;font-weight:700}
+.pi-svg-dot-obs{fill:#f87171}
+
 /* Live Lab Notebook & Discovery Feed (Append-Only) */
 .pi-feed-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .pi-filter-chips{display:flex;align-items:center;flex-wrap:wrap;gap:4px}

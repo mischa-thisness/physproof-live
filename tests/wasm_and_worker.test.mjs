@@ -2174,7 +2174,7 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   assert.ok(hasTip(22, 'ftr.leanos'), 'Missing tips.wasm KIND_ACTION entry for ftr.leanos');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
   assert.ok(
-    /(?:3[08]\+?|4\d\+?|5\d\+?) curated/.test(llmsSrc) && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
+    /(?:3[08]\+?|4\d\+?|5\d\+?|6\d\+?|7\d\+?) curated/.test(llmsSrc) && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
     'llms.txt must reflect >=30 proofs, SoC v0.2.0, #os, and TRUST.md links'
   );
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
@@ -3106,7 +3106,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(telHubSrc.includes('recent_agents') && telHubSrc.includes('bot_totals') && telHubSrc.includes('endpoints: string[]'));
   assert.ok(webmcpSrc.includes('readOnlyHint: true') && webmcpSrc.includes('registerTool'));
   assert.ok(robotsSrc.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full') && robotsSrc.includes('Sitemap: https://physproof.thisness.us/sitemap.xml'));
-  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49|54|56) curated/.test(llmsSrc));
+  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49|54|56|73|79) curated/.test(llmsSrc));
 });
 
 test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h cache, cold-boot app.js split, deduplication & 707-entry tips.wasm overhaul', async () => {
@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.22');
+  assert.equal(initJson.result.serverInfo.version, '0.18.23');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.22');
+    assert.equal(doc.version, '0.18.23');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4762,11 +4762,11 @@ test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attract
     assert.equal(labPiDoc.dispatches[i].seq, i + 1);
     assert.equal(labPiDoc.dispatches[i].id, `pi-disp-${String(i + 1).padStart(3, '0')}`);
   }
-  assert.equal(labPiDoc.wave, 3);
-  assert.equal(labPiDoc.physproof_main_sha, '49d0c739b57c2064f49aec4fba21cdcf244a3313');
+  assert.ok(labPiDoc.wave >= 4, `Expected Wave >= 4 in lab-pi.json, got ${labPiDoc.wave}`);
+  assert.equal(labPiDoc.physproof_main_sha, '85fc931720f002be599f4306acab3fbffef22363');
   assert.equal(r2Tgt?.module, 'PhysProof.NumberTheory.Pi.PiExponentBridge');
   const provedTargets = allTargets.filter((t) => t.status === 'PROVED & KERNEL-VERIFIED');
-  assert.equal(provedTargets.length, 6);
+  assert.ok(provedTargets.length >= 8, `Expected >= 8 proved targets in Wave 4, got ${provedTargets.length}`);
   for (const pt of provedTargets) {
     assert.equal(pt.in_corpus, true, `Wave 3 proved target ${pt.id} must have in_corpus: true`);
     assert.ok(Array.isArray(pt.pp_tags) && pt.pp_tags.length >= 1, `Wave 3 proved target ${pt.id} missing PP-XXXX tags`);

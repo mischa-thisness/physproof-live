@@ -719,14 +719,18 @@ def build_metadata_v2_and_pplg(
     # decl_names and semantic_edges from existing compiled dossier-*.json shards so CI `--out-dir _fresh`
     # runs remain 100% lossless!
     prev_shard_kt: dict[str, dict[str, Any]] = {}
+    prev_shard_rd: dict[str, dict[str, Any]] = {}
     for sdir in (out_dir, default_data_dir):
         if sdir.is_dir():
             for sp in sorted(sdir.glob("dossier-*.json")):
                 try:
                     sdoc = json.loads(sp.read_text(encoding="utf-8"))
                     for mp, ment in (sdoc.get("modules") or {}).items():
-                        if mp not in prev_shard_kt and isinstance(ment, dict) and isinstance(ment.get("kernel_truth"), dict):
-                            prev_shard_kt[mp] = ment["kernel_truth"]
+                        if isinstance(ment, dict):
+                            if mp not in prev_shard_kt and isinstance(ment.get("kernel_truth"), dict):
+                                prev_shard_kt[mp] = ment["kernel_truth"]
+                            if mp not in prev_shard_rd and isinstance(ment.get("research_dossier"), dict):
+                                prev_shard_rd[mp] = ment["research_dossier"]
                 except Exception:
                     pass
 
@@ -785,6 +789,9 @@ def build_metadata_v2_and_pplg(
                     layer3_by_mod[str(ddoc["module"])] = ddoc
             except Exception:
                 pass
+    for mp, rd in prev_shard_rd.items():
+        if mp not in layer3_by_mod:
+            layer3_by_mod[mp] = rd
 
     # 8. Compute Graph Topology across all modules
     topo = compute_graph_topology(n_mods, out_adj, in_adj, modules, mod_imports)

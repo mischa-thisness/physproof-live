@@ -431,11 +431,41 @@ def verify_chronicle_against_corpus(
         meta_doc=meta_doc,
         dossiers_dir=dossiers_dir,
     )
+    # Cross-check latest milestone metrics against live compiled HEAD corpus truth:
+    # positive progress metrics may advance monotonically beyond the latest curated milestone
+    # (triggering auto-journal dispatches in sync-corpus), while any regression or trust-debt
+    # increase hard-fails Gate 13.
     head_ms = src["milestones"][0]
+    pos_progress_keys = {
+        "dual_b3_e3",
+        "b3_edges",
+        "e3_modules",
+        "e3_witnesses",
+        "whole_headlines",
+        "deep_dossiers",
+        "wasm_proofs",
+    }
+    debt_keys = {
+        "live_axioms",
+        "vendored_axioms",
+        "native_decide",
+        "unused_physics_hyp",
+        "val_404_dois",
+    }
     for k in METRIC_KEYS:
         exp_val = live_metrics[k]
         got_val = head_ms["metrics"][k]
-        if got_val != exp_val:
+        if k in pos_progress_keys:
+            if exp_val < got_val:
+                errors.append(
+                    f"[Gate 13] HEAD milestone ({head_ms['id']}) metric {k}={got_val} regressed in live corpus ({exp_val})"
+                )
+        elif k in debt_keys:
+            if exp_val > got_val:
+                errors.append(
+                    f"[Gate 13] HEAD milestone ({head_ms['id']}) debt metric {k}={got_val} increased in live corpus ({exp_val})"
+                )
+        elif got_val != exp_val:
             errors.append(
                 f"[Gate 13] HEAD milestone ({head_ms['id']}) metric {k}={got_val} contradicts live corpus truth ({exp_val})"
             )

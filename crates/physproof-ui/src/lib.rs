@@ -889,6 +889,66 @@ fn diaphony8(re: &[f64; 8], im: &[f64; 8], inv_k2: f64) -> f64 {
     sqrt_f64(SIX_OVER_PI2 * inv_k2 * acc)
 }
 
+#[inline(never)]
+fn bc_step_pi(k: u32, x: f64, exact: bool) -> f64 {
+    let k64 = k as u64;
+    if exact && (k == 1 || (k & 7) == 0) {
+        fract01(bbp_pi_fract(k64 - 1) - bc_tail(k64))
+    } else {
+        fract01(16.0 * x + bc_r(k64))
+    }
+}
+
+#[inline(never)]
+fn chi2_and_empty(hist: *const u32, b: usize, n_steps: u32) -> (f64, u32) {
+    let exp_bin = (n_steps as f64) / (b as f64);
+    let mut chi2 = 0.0f64;
+    let mut empty = 0u32;
+    let mut bi = 0usize;
+    while bi < b {
+        let c = unsafe { *hist.add(bi) };
+        if c == 0 {
+            empty += 1;
+        }
+        let diff = (c as f64) - exp_bin;
+        chi2 += (diff * diff) / exp_bin;
+        bi += 1;
+    }
+    (chi2, empty)
+}
+
+#[inline(never)]
+fn pow16_neg(shift: u64) -> f64 {
+    let bits_neg = shift << 2;
+    if bits_neg <= 1022 {
+        f64::from_bits((1023 - bits_neg) << 52)
+    } else if bits_neg <= 1074 {
+        f64::from_bits(1u64 << (1074 - bits_neg))
+    } else {
+        0.0
+    }
+}
+
+#[inline(never)]
+fn barrier_orbit_at(m: u64, k0: &mut u64) -> f64 {
+    let n = m - 1;
+    while (*k0) * (*k0) + 3 * (*k0) + 3 <= n {
+        *k0 += 1;
+    }
+    let mut acc = 0.0f64;
+    let mut j = 0u64;
+    while j < 4 {
+        let k = *k0 + j;
+        if k > n {
+            break;
+        }
+        let ek = k * k + 3 * k + 3;
+        acc += pow16_neg(ek - n);
+        j += 1;
+    }
+    acc
+}
+
 /// Step the Bailey-Crandall (2001) chaotic recurrence `x_n = (16 * x_{n-1} + R(n)) mod 1`
 /// alongside the Weyl exponential-sum spiral `(1/k) sum e^{2 pi i h x_n}` and multi-harmonic
 /// Weyl diaphony discrepancy comparing `{16^n * pi}` (via `x_n`) against linear `{n * pi}`.
@@ -938,11 +998,7 @@ pub unsafe extern "C" fn pi_bailey_crandall_run(
     let mut k = 1u32;
     while k <= n_steps {
         let k64 = k as u64;
-        x = if exact_mode && (k == 1 || (k & 7) == 0) {
-            fract01(bbp_pi_fract(k64 - 1) - bc_tail(k64))
-        } else {
-            fract01(16.0 * x + bc_r(k64))
-        };
+        x = bc_step_pi(k, x, exact_mode);
 
         let bin = ((x * (b as f64)) as usize).min(b - 1);
         unsafe { *out_hist.add(bin) += 1; }
@@ -980,14 +1036,7 @@ pub unsafe extern "C" fn pi_bailey_crandall_run(
     let inv_n2 = inv_n * inv_n;
     let wre = wh_re * inv_n;
     let wim = wh_im * inv_n;
-    let exp_bin = (n_steps as f64) / (b as f64);
-    let mut chi2 = 0.0f64;
-    let mut bi = 0usize;
-    while bi < b {
-        let diff = (unsafe { *out_hist.add(bi) } as f64) - exp_bin;
-        chi2 += (diff * diff) / exp_bin;
-        bi += 1;
-    }
+    let (chi2, _) = chi2_and_empty(out_hist, b, n_steps);
 
     unsafe {
         *out_meta.add(0) = x;
@@ -998,6 +1047,137 @@ pub unsafe extern "C" fn pi_bailey_crandall_run(
         *out_meta.add(5) = diaphony8(&lin_re, &lin_im, inv_n2);
         *out_meta.add(6) = bc_tail(n_steps as u64);
         *out_meta.add(7) = chi2;
+    }
+    sample_cnt as u32
+}
+
+/// Side-by-side bare-metal simulator comparing real pi's `baileyCrandallOrbit` against the
+/// exact Lean-proved `HypothesisABarrier.barrierOrbit` (`barrierKick(n) = 1/16^(n^2+2)`,
+/// `barrierAlpha = sum 1/16^(k^2+3k+3)`), illustrating `decay_and_irrationality_insufficient_for_hypothesisA`
+/// and Pyateckii-Shapiro Hot-Spot cylinder blowup.
+/// Writes `u32[16]` pi_hist at `out_ptr() + 0`, `u32[16]` barrier_hist at `out_ptr() + 64`,
+/// `f64[18]` summary at `out_ptr() + 128`, and `M <= 256` tuples
+/// `[k, pi_re, pi_im, bar_re, bar_im, pi_hs_k1, bar_hs_k1, bar_x]` at `bulk_ptr()`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn pi_counter_barrier_run(
+    steps: u32,
+    harmonic: u32,
+    exact_pi: u32,
+) -> u32 {
+    let base = heap_base();
+    if !unsafe { ensure_bytes(base + OFF_BULK + 256 * 64) } {
+        return 0;
+    }
+    let exact = exact_pi != 0;
+    let n_steps = steps.clamp(1, if exact { 2048 } else { 16_384 });
+    let h = harmonic.clamp(1, 32) as f64;
+
+    let pi_hist = (base + OFF_OUT) as *mut u32;
+    let bar_hist = (base + OFF_OUT + 64) as *mut u32;
+    let out_meta = (base + OFF_OUT + 128) as *mut f64;
+    let out_pts = (base + OFF_BULK) as *mut f64;
+
+    unsafe {
+        core::ptr::write_bytes(pi_hist, 0, 32);
+        core::ptr::write_bytes(out_meta, 0, 18);
+    }
+
+    let mut x_pi = 0.0f64;
+    let mut x_bar = 0.0f64;
+    let mut k0 = 0u64;
+    let mut pi_re = 0.0f64;
+    let mut pi_im = 0.0f64;
+    let mut bar_re = 0.0f64;
+    let mut bar_im = 0.0f64;
+    let mut pi_max_bin = 0u32;
+    let mut bar_max_bin = 0u32;
+    let mut pi_z2 = 0u32;
+    let mut bar_z2 = 0u32;
+    let mut bar_max_x = 0.0f64;
+    let mut bar_bin1 = 0u32;
+
+    let stride = ((n_steps + 139) / 140).max(if n_steps > 256 { 2 } else { 1 });
+    let mut next_sample = 1u32;
+    let mut sample_cnt = 0usize;
+
+    let mut k = 1u32;
+    while k <= n_steps {
+        let k64 = k as u64;
+        x_pi = bc_step_pi(k, x_pi, exact);
+        x_bar = barrier_orbit_at(k64, &mut k0);
+
+        let b_pi = ((x_pi * 16.0) as usize).min(15);
+        let b_bar = ((x_bar * 16.0) as usize).min(15);
+        unsafe {
+            let np = *pi_hist.add(b_pi) + 1;
+            *pi_hist.add(b_pi) = np;
+            if np > pi_max_bin { pi_max_bin = np; }
+            let nb = *bar_hist.add(b_bar) + 1;
+            *bar_hist.add(b_bar) = nb;
+            if nb > bar_max_bin { bar_max_bin = nb; }
+        }
+        if x_pi < (1.0 / 256.0) { pi_z2 += 1; }
+        if x_bar < (1.0 / 256.0) { bar_z2 += 1; }
+        if x_bar > bar_max_x { bar_max_x = x_bar; }
+        if b_bar >= 1 { bar_bin1 += 1; }
+
+        let (sp, cp) = sin_cos_turns(h * x_pi);
+        pi_re += cp;
+        pi_im += sp;
+        let (sb, cb) = sin_cos_turns(h * x_bar);
+        bar_re += cb;
+        bar_im += sb;
+
+        if k == n_steps || ((k <= 24 || k >= next_sample) && sample_cnt < 255) {
+            let kf = k as f64;
+            let inv_k = 1.0 / kf;
+            let slot = sample_cnt.min(255);
+            let p = slot * 8;
+            unsafe {
+                *out_pts.add(p) = kf;
+                *out_pts.add(p + 1) = pi_re * inv_k;
+                *out_pts.add(p + 2) = pi_im * inv_k;
+                *out_pts.add(p + 3) = bar_re * inv_k;
+                *out_pts.add(p + 4) = bar_im * inv_k;
+                *out_pts.add(p + 5) = 16.0 * (pi_max_bin as f64) * inv_k;
+                *out_pts.add(p + 6) = 16.0 * (bar_max_bin as f64) * inv_k;
+                *out_pts.add(p + 7) = x_bar;
+            }
+            if sample_cnt < 256 {
+                sample_cnt += 1;
+            }
+            next_sample = k.saturating_add((k / 10).max(1).min(stride));
+        }
+        k += 1;
+    }
+
+    let inv_n = 1.0 / (n_steps as f64);
+    let pi_wre = pi_re * inv_n;
+    let pi_wim = pi_im * inv_n;
+    let bar_wre = bar_re * inv_n;
+    let bar_wim = bar_im * inv_n;
+    let (pi_chi2, _) = chi2_and_empty(pi_hist, 16, n_steps);
+    let (bar_chi2, bar_empty) = chi2_and_empty(bar_hist, 16, n_steps);
+
+    unsafe {
+        *out_meta.add(0) = x_pi;
+        *out_meta.add(1) = pi_wre;
+        *out_meta.add(2) = pi_wim;
+        *out_meta.add(3) = sqrt_f64(pi_wre * pi_wre + pi_wim * pi_wim);
+        *out_meta.add(4) = pi_chi2;
+        *out_meta.add(5) = 16.0 * (pi_max_bin as f64) * inv_n;
+        *out_meta.add(6) = 256.0 * (pi_z2 as f64) * inv_n;
+        *out_meta.add(7) = bc_r(n_steps as u64);
+        *out_meta.add(8) = x_bar;
+        *out_meta.add(9) = bar_wre;
+        *out_meta.add(10) = bar_wim;
+        *out_meta.add(11) = sqrt_f64(bar_wre * bar_wre + bar_wim * bar_wim);
+        *out_meta.add(12) = bar_chi2;
+        *out_meta.add(13) = 16.0 * (bar_max_bin as f64) * inv_n;
+        *out_meta.add(14) = 256.0 * (bar_z2 as f64) * inv_n;
+        *out_meta.add(15) = bar_max_x;
+        *out_meta.add(16) = bar_bin1 as f64;
+        *out_meta.add(17) = bar_empty as f64;
     }
     sample_cnt as u32
 }
