@@ -10,6 +10,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 | ID / Date | Verdict | Consensus | Document |
 | :--- | :--- | :---: | :--- |
+| `CNL-20261215-64E6` (2026-12-15) | `APPROVE_WITH_GATES` (96%) | 7/7 | [Binding 5-Repo `TRUST-SCHEMA-v1`, Sanctuary Docs & Single-Source Glossary Charter](council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md) *(paired with [DR-20261215-8109](research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md))* |
 | `CNL-20261208-E8E3` (2026-12-07) | `APPROVE_WITH_GATES` (90%) | 5/5 | [Contract-First OLED Refit & Phased Architecture for PhysProof Live](council/CNL-20261208-E8E3_physproof_live_ui_redesign.md) |
 | `CNL-20261208-E8E3` (2026-12-07) | `LOCKED SPEC` | 9-Branch | [Locked Deep Obsidian OLED UI/UX, Cyan Left-Notch Modular Frames & 6-Tier Unpacking Spec](council/CNL-20261208-E8E3_physproof_locked_ux_spec.md) |
 
@@ -19,12 +20,19 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 | Date | Scope | Document |
 | :--- | :--- | :--- |
+| `DR-20261215-8109` (2026-12-15) | Grade `A` · 96% · 5-Repo `TRUST.md`, Docs Catalog, `md_viewer.js` & `tips.wasm` Glossary | [PhysProof 5-Repo `TRUST.md`, Docs Ecosystem & Wasm SIMD128 Glossary Architecture Audit](research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md) |
 | 2026-12-04 | Rust Wasm SIMD128 · 240Hz GPU · Cloudflare Edge | [Bare-Metal Wasm, 240Hz Chrome GPU & Cloudflare Full-Stack Benchmark Dossier](research/2026-12-04_bare_metal_benchmark_dossier.md) |
 | 2026-12-04 | Product Scope & Telemetry Instrument Spec | [`physproof-live` Design Spec & Bare-Metal Research Plan](research/2026-12-04_physproof_live_spec.md) |
 
 ---
 
-## 3. Production Performance, Reliability & UX Audits (`docs/audits/`)
+## 3. Execution Blueprints & Launch Prompts (`docs/blueprints/`)
+
+- [Autonomous `/goal` Launch Prompt — Waves 1–4 (`CNL-20261215-64E6` · `DR-20261215-8109`, 2026-12-15)](blueprints/2026-12-15_trust_docs_glossary_waves_1_to_4_launch_prompt.md)
+
+---
+
+## 4. Production Performance, Reliability & UX Audits (`docs/audits/`)
 
 | Date | Release Scope | Document |
 | :--- | :--- | :--- |
@@ -34,7 +42,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 ---
 
-## 4. Cross-Stack Research & Council Archives
+## 5. Cross-Stack Research & Council Archives
 
 - **[`PhysProof/docs/`](https://github.com/mischa-thisness/PhysProof/blob/main/docs/README.md)** — Exhaustive `openai/math` Forensic Audit & 3-Wave Unification Roadmap (`DR-20261215-E0D7`, 380 families / 211,584 Lean files), 10M-Digit $\pi$ Decidability Monograph & `#lab/pi` 3-Rung Normality/Irrationality Campaign (`2026-12-14_pi_deep_analysis_dossier.md` + `2026-12-14_pi_campaign_launch_prompt.md`), Colab-GPU Empirical Grounding, 4 Measure Bridges & `#lab` v2 / `#lab/quest` (`DR-20261214-CE6C` / `CNL-20261214-15F6` + Master Plan & Launch Prompt), Tier-0 Pure-CIC Zero-Axiom Stack (`CNL-20261214-7FEF` + 5-Stage Blueprint), Clean-Room `PhysProof.QuantumInfo` Blueprint, Track 3 E4 `#lab` (`DR-20261206-T3E4` / `CNL-20261207-D2AB`), Track 5 `#control` (`DR-20261206-T5NC` / `CNL-20261207-F8B5`), LeanPDE Two-Plane Wasm (`DR-20261207-LPDE` / `CNL-20261207-D1C5`), alphaXiv / Six 2026 Upgrades (`DR-20261208-DDFC` / `CNL-20261208-CE02`), RSI 8-Layer Stack (`DR-20261208-35C9` / `CNL-20261208-15A8`), and Monorepo / Ergodis Council audits.
 - **[`physproof-system/docs/`](https://github.com/mischa-thisness/physproof-system/blob/main/docs/README.md)** — AlphaProof Code (`DR-20261209-0407` / `CNL-20261209-2612`), Agentic Verified RSI (`DR-20261209-9BB2` / `CNL-20261212-8DD8`), NoCompiler Rejection & Epistemic Gates (`DR-20261209-7728` / `CNL-20261209-F1FD`), Tacit Research Superoptimization (`DR-20261206-TACIT` / `CNL-20261207-3370`), and PhysProof-SoC Blueprint.
