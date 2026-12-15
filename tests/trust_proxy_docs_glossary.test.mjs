@@ -1,0 +1,563 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { performance } from 'node:perf_hooks';
+import {
+  ALLOWLISTED_REPO_IDS,
+  SENSITIVE_SRC_DENY_RE,
+  buildSourceJsonResponse,
+  buildSourceRefCandidates,
+  fetchAllowlistedSource,
+  isAllowedSourceSha,
+  isValidSourcePath,
+  resolveSourceRepo,
+} from '../src/source_registry.ts';
+import {
+  ALL_DOCS,
+  PANEL_DOCS,
+  REPO_SLUG,
+  TRUST_CONTRACTS,
+  lookupDocByToken,
+  searchDocsCatalog,
+} from '../public/docs_data.js';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+
+test('Wave 2: ?src= SENSITIVE_SRC_DENY_RE, first-party .ts/.mjs scoping, 40-hex SHA cap & application/json+nosniff lock', async () => {
+  const liveSpec = resolveSourceRepo('live');
+  const ppSpec = resolveSourceRepo('physproof');
+  const mathlibSpec = resolveSourceRepo('mathlib4');
+  const qiSpec = resolveSourceRepo('quantuminfo');
+  assert.ok(liveSpec && ppSpec && mathlibSpec && qiSpec);
+
+  // Archival lean-quantum-info pinned to immutable commit SHA
+  assert.equal(qiSpec.pinnedRef, '98e165e0348c67854470d2e568d4b39310da3a5f');
+
+  // 1. SENSITIVE_SRC_DENY_RE unconditionally rejects dot-paths, build/Worker configs & secret/key filenames across ALL repos
+  const deniedPaths = [
+    '.agents/cortex.json',
+    '.github/workflows/ci.yml',
+    '.env',
+    '.env.local',
+    '.dev.vars',
+    '.npmrc',
+    '.git/config',
+    'sub/.hidden.json',
+    'wrangler.toml',
+    'wrangler.json',
+    'wrangler.jsonc',
+    'worker-configuration.d.ts',
+    'package.json',
+    'package-lock.json',
+    'tsconfig.json',
+    'tsconfig.worker.json',
+    'credits.json',
+    'config/my_secret.json',
+    'api_token.txt',
+    'credentials.yaml',
+    'private_key.txt',
+    'id_rsa',
+    'id_ed25519',
+    'tls.pem',
+    'server.key',
+    'cert.p12',
+    'cert.pfx',
+  ];
+  for (const p of deniedPaths) {
+    assert.ok(SENSITIVE_SRC_DENY_RE.test(p), `SENSITIVE_SRC_DENY_RE must match ${p}`);
+    assert.equal(isValidSourcePath(p, liveSpec), false, `live must reject ${p}`);
+    assert.equal(isValidSourcePath(p, ppSpec), false, `physproof must reject ${p}`);
+    assert.equal(isValidSourcePath(p, mathlibSpec), false, `mathlib4 must reject ${p}`);
+  }
+
+  // 2. First-party repos permit .ts/.mjs/.js/.css/.wgsl; third-party repos reject them
+  for (const fp of ['src/worker.ts', 'src/live_trace_room.ts', 'src/agent_interop.ts', 'scripts/engine_attest.mjs', 'public/lean_viewer.css', 'public/graph.wgsl']) {
+    assert.equal(isValidSourcePath(fp, liveSpec), true, `first-party live must permit ${fp}`);
+    assert.equal(isValidSourcePath(fp, mathlibSpec), false, `third-party mathlib4 must reject ${fp}`);
+  }
+
+  // 3. Non-pinned shaParam must be exact lowercase 40-hex commit SHA and cap upstream probes <= 2
+  assert.equal(isAllowedSourceSha(liveSpec, ''), true);
+  assert.equal(isAllowedSourceSha(liveSpec, 'main'), true);
+  assert.equal(isAllowedSourceSha(liveSpec, '98e165e0348c67854470d2e568d4b39310da3a5f'), true);
+  assert.equal(isAllowedSourceSha(liveSpec, '98e165e'), false, '7-hex short SHA must be rejected');
+  assert.equal(isAllowedSourceSha(liveSpec, '98E165E0348C67854470D2E568D4B39310DA3A5F'), false, 'uppercase 40-hex SHA must be rejected');
+  assert.equal(isAllowedSourceSha(liveSpec, 'feature-branch'), false, 'arbitrary non-pinned branch must be rejected');
+  const refs = buildSourceRefCandidates(ppSpec, '255e15edf7ead63e5606e5cb751b103e1b2396d8');
+  assert.ok(refs.length <= 2, `Non-pinned 40-hex SHA probes must be capped <= 2, got ${refs.length}`);
+
+  // 4. Negative controls on fetchAllowlistedSource + buildSourceJsonResponse + worker.ts handleSourceQuery
+  const denyOut1 = await fetchAllowlistedSource({ rawPath: '.agents/cortex.json', repoParam: 'live', userAgent: 'test' });
+  assert.equal(denyOut1.ok, false);
+  assert.equal(denyOut1.status, 400);
+  const denyOut2 = await fetchAllowlistedSource({ rawPath: 'wrangler.jsonc', repoParam: 'live', userAgent: 'test' });
+  assert.equal(denyOut2.ok, false);
+  assert.equal(denyOut2.status, 400);
+  const denyOut3 = await fetchAllowlistedSource({ rawPath: 'src/worker.ts', repoParam: 'live', shaParam: 'deadbee', userAgent: 'test' });
+  assert.equal(denyOut3.ok, false);
+  assert.equal(denyOut3.status, 400);
+  assert.equal(denyOut3.error, 'invalid_sha');
+
+  // Verify buildSourceJsonResponse CANNOT be coerced to text/javascript or text/html via extra headers
+  for (const spoofCt of ['text/javascript', 'application/javascript', 'text/html', 'text/css']) {
+    const res = buildSourceJsonResponse({ ok: true, content: 'export const x = 1;' }, 200, { 'Content-Type': spoofCt });
+    assert.equal(res.headers.get('Content-Type'), 'application/json; charset=utf-8');
+    assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff');
+  }
+
+  // Verify probe cap <= 2 on non-pinned 40-hex commit SHA override
+  let probeCount = 0;
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () => {
+    probeCount += 1;
+    return new Response('not found', { status: 404 });
+  };
+  try {
+    const miss = await fetchAllowlistedSource({
+      rawPath: 'PhysProof.lean',
+      repoParam: 'physproof',
+      shaParam: '0123456789abcdef0123456789abcdef01234567',
+      userAgent: 'test',
+    });
+    assert.equal(miss.ok, false);
+    assert.equal(miss.status, 404);
+    assert.ok(probeCount <= 2, `Expected <= 2 upstream probes for non-pinned 40-hex SHA, got ${probeCount}`);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  // Verify src/worker.ts handleSourceQuery wires buildSourceJsonResponse + isAllowedSourceSha + repo-scoped isValidSourcePath
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  assert.ok(workerSrc.includes('buildSourceJsonResponse('), 'worker.ts handleSourceQuery must use buildSourceJsonResponse');
+  assert.ok(workerSrc.includes('isAllowedSourceSha(repoSpec, shaParam)'), 'worker.ts must enforce 40-hex SHA cap');
+  assert.ok(workerSrc.includes('isValidSourcePath(rawPath, repoSpec)'), 'worker.ts must validate source path against repoSpec');
+});
+
+test('Wave 2: Unified 5-repo docs_data.js covers 100% docs/**/*.md, all 5 TRUST.md contracts & contextual DOC_LOOKUP', () => {
+  assert.deepEqual(Object.keys(REPO_SLUG).sort(), ['forge', 'live', 'physproof', 'quantuminfo', 'system']);
+  assert.equal(TRUST_CONTRACTS.length, 5, 'All 5 repos must expose TRUST.md contracts');
+  assert.ok(ALL_DOCS.length >= 75, `Expected >=75 unique docs across 5 repos, got ${ALL_DOCS.length}`);
+
+  // All 11 panels defined
+  for (const p of ['index', 'graph', 'journal', 'os', 'soc', 'control', 'lab', 'engine', 'verify', 'live', 'telemetry']) {
+    assert.ok(PANEL_DOCS[p], `Missing PANEL_DOCS.${p}`);
+  }
+
+  // Contextual lookupDocByToken must NOT shadow TRUST.md or docs/README.md across repos
+  assert.equal(lookupDocByToken('TRUST.md', 'physproof')?.repo, 'physproof');
+  assert.equal(lookupDocByToken('TRUST.md', 'system')?.repo, 'system');
+  assert.equal(lookupDocByToken('TRUST.md', 'live')?.repo, 'live');
+  assert.equal(lookupDocByToken('TRUST.md', 'forge')?.repo, 'forge');
+  assert.equal(lookupDocByToken('TRUST.md', 'quantuminfo')?.repo, 'quantuminfo');
+  assert.equal(lookupDocByToken('system:TRUST.md')?.repo, 'system');
+  assert.equal(lookupDocByToken('CNL-20261215-64E6')?.repo, 'live');
+  assert.equal(lookupDocByToken('DR-20261213-D264')?.repo, 'system');
+  assert.equal(lookupDocByToken('CNL-20261208-2E61')?.repo, 'forge');
+
+  // Verify 100% of on-disk docs/**/*.md across sibling repos (when checked out locally) are indexed
+  const indexedSet = new Set(ALL_DOCS.map((d) => `${d.repo}:${d.path}`));
+  const repoDirs = [
+    ['physproof', path.resolve(ROOT, '..', 'PhysProof')],
+    ['system', path.resolve(ROOT, '..', 'physproof-system')],
+    ['live', ROOT],
+    ['forge', path.resolve(ROOT, '..', 'physproof-forge')],
+    ['quantuminfo', path.resolve(ROOT, '..', 'lean-quantum-info')],
+  ];
+  for (const [rid, dir] of repoDirs) {
+    if (!fs.existsSync(dir)) continue;
+    assert.ok(fs.existsSync(path.join(dir, 'TRUST.md')), `Missing TRUST.md in ${rid}`);
+    assert.ok(indexedSet.has(`${rid}:TRUST.md`), `docs_data.js missing ${rid}:TRUST.md`);
+    const docsDir = path.join(dir, 'docs');
+    if (!fs.existsSync(docsDir)) continue;
+    const walk = (d) => {
+      for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
+        const full = path.join(d, ent.name);
+        if (ent.isDirectory()) walk(full);
+        else if (ent.isFile() && ent.name.endsWith('.md')) {
+          const rel = path.relative(dir, full).replace(/\\/g, '/');
+          assert.ok(indexedSet.has(`${rid}:${rel}`), `Unindexed doc in docs_data.js: ${rid}:${rel}`);
+        }
+      }
+    };
+    walk(docsDir);
+  }
+
+  assert.ok(searchDocsCatalog({ repo: 'forge' }).length >= 12, 'Expected >=12 forge docs (11 docs/ + TRUST.md)');
+  assert.ok(searchDocsCatalog({ q: 'CNL-20261215-64E6' }).length >= 1);
+  assert.equal(ALLOWLISTED_REPO_IDS.length, 17);
+});
+
+test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, acyclic DAG, 3 trails & <0.15ms p95 search', async () => {
+  const {
+    GLOSSARY_ENTRIES,
+    GLOSSARY_TRAILS,
+    formatGlossaryProse,
+    searchGlossary,
+  } = await import('../public/glossary_data.js');
+  const {
+    GLOSSARY_MATCH_INDEX,
+    lookupGlossaryTerm,
+    matchGlossaryTermsInText,
+  } = await import('../public/glossary_match.js');
+
+  assert.equal(GLOSSARY_ENTRIES.length, 119);
+  assert.equal(GLOSSARY_MATCH_INDEX.length, 119);
+  assert.equal(GLOSSARY_TRAILS.length, 3);
+  for (const tr of GLOSSARY_TRAILS) {
+    assert.ok(tr.stops.length >= 7 && tr.stops.length <= 8, `Trail ${tr.id} must have 7-8 stops`);
+  }
+
+  // Hard Brotli-11 cap <= 4,000 B on glossary_match.js
+  const matchRaw = fs.readFileSync(path.join(ROOT, 'public', 'glossary_match.js'));
+  const matchBr11 = zlib.brotliCompressSync(matchRaw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
+  assert.ok(matchBr11 <= 4000, `glossary_match.js Brotli-11 ${matchBr11} B exceeds 4,000 B cap`);
+
+  // Verify 0 .md in sources[], sources ∩ docs == empty, and 119/119 match index parity
+  const idSet = new Set(GLOSSARY_ENTRIES.map((e) => e.id));
+  for (const e of GLOSSARY_ENTRIES) {
+    assert.ok(lookupGlossaryTerm(e.id), `glossary_match missing ${e.id}`);
+    const sSet = new Set();
+    for (const s of e.sources || []) {
+      assert.ok(!s.target.toLowerCase().endsWith('.md'), `${e.id} has misplaced .md in sources[]: ${s.target}`);
+      sSet.add(`${s.repo || ''}:${s.target.toLowerCase()}`);
+    }
+    for (const d of e.docs || []) {
+      assert.ok(!sSet.has(`${d.repo || ''}:${d.path.toLowerCase()}`), `${e.id} duplicates doc in sources[]: ${d.path}`);
+    }
+    for (const p of [...(e.prereqs || []), ...(e.next || [])]) {
+      assert.ok(idSet.has(p), `${e.id} references unknown DAG id ${p}`);
+    }
+  }
+
+  // Verify live_ui.js imports glossary_match.js + docs_data.js (never heavy glossary_ui.js)
+  const liveUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  assert.ok(liveUiSrc.includes('./glossary_match.js') && !liveUiSrc.includes('./glossary_ui.js'));
+
+  // Multi-word ranked + 1-edit fuzzy search benchmark (< 0.15 ms p95)
+  assert.ok(searchGlossary('sv39 pmp').some((e) => e.id === 'sv39'));
+  assert.ok(searchGlossary('symplectik').some((e) => e.id === 'symplectic-integrators'), '1-edit fuzzy fallback must match');
+  assert.equal(formatGlossaryProse('{{proofs_total}} closures, {{mutants_killed}}'), '85 closures, 17/17');
+  const queries = ['sv39 pmp', 'nanoda', 'landauer silicon', 'bv_decide', 'cmos0', 'epistemic ratchet', 'symplectik', 'mac61'];
+  for (const q of queries) searchGlossary(q); // warmup
+  const times = [];
+  for (let i = 0; i < 200; i++) {
+    const q = queries[i % queries.length];
+    const t0 = performance.now();
+    searchGlossary(q);
+    times.push(performance.now() - t0);
+  }
+  times.sort((a, b) => a - b);
+  const p95 = times[Math.floor(times.length * 0.95)];
+  assert.ok(p95 < 0.15, `Glossary search p95 ${p95.toFixed(4)} ms exceeds 0.15 ms budget`);
+
+  // Verify O(|text|) matcher hits expected terms
+  const mHits = matchGlossaryTermsInText('Verified bv_decide with SKY130A, nanoda_lib, and Sv39 PMP.');
+  assert.ok(mHits.length >= 4);
+});
+
+test('Wave 3B: KIND_OFFSETS tips.wasm <=367,600 B, 0 raw backticks, 972 records & 16 TOOLS pill parity', async () => {
+  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
+  assert.ok(tipsBytes.length <= 367_600, `tips.wasm ${tipsBytes.length} B exceeds 367,600 B target`);
+  const catSrc = fs.readFileSync(path.join(ROOT, 'crates', 'physproof-tips', 'src', 'catalog.rs'), 'utf8');
+  assert.equal(catSrc.includes('`'), false, 'catalog.rs must contain 0 raw backticks');
+  assert.ok(catSrc.includes('KIND_OFFSETS: [u32; 25]'), 'catalog.rs must emit compile-time KIND_OFFSETS');
+
+  const { instance } = await WebAssembly.instantiate(tipsBytes);
+  const e = instance.exports;
+  const mem = new Uint8Array(e.memory.buffer);
+  const dec = new TextDecoder();
+  const enc = new TextEncoder();
+  const count = e.entry_count();
+  assert.ok(count >= 969, `Expected >=969 entries, got ${count}`);
+
+  // Verify 0 raw backticks across every single entry body in tips.wasm
+  for (let i = 0; i < count; i++) {
+    assert.equal(e.select_entry(i), 1);
+    const body = dec.decode(mem.subarray(e.res_body_ptr(), e.res_body_ptr() + e.res_body_len()));
+    assert.ok(!body.includes('`'), `tips.wasm record #${i} still contains raw backtick`);
+  }
+
+  // Verify KIND_ACTION PILL_RULES resolves "16 TOOLS" -> pill.mcp_tools with "16 strictly read-only"
+  const inBuf = new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap());
+  const { written } = enc.encodeInto('16 TOOLS · 11 RESOURCES', inBuf);
+  assert.equal(e.resolve(22, written, 2), 1, 'tips.wasm must resolve 16 TOOLS pill');
+  const mcpBody = dec.decode(mem.subarray(e.res_body_ptr(), e.res_body_ptr() + e.res_body_len()));
+  assert.ok(mcpBody.includes('16 strictly read-only'), `Expected 16 tools in pill.mcp_tools, got: ${mcpBody}`);
+});
+
+test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance states, ambient caps, <15ms 2500-line render & 0Hz/CSP caps', async () => {
+  const {
+    AMBIENT_CONCEPT_LIMITS,
+    analyzeMarkdown,
+    classifyBacktickIdentifier,
+    evaluateTrustContractHud,
+    renderMarkdownDocument,
+  } = await import('../public/md_viewer.js');
+
+  // 1. Backticked formal identifier linking + sensitive path rejection
+  assert.equal(classifyBacktickIdentifier('PP-0027')?.href, 'ppl-pp:PP-0027');
+  assert.equal(classifyBacktickIdentifier('SOC-014')?.href, 'ppl-src:system:PhysProofSoC.SiliconScopeLedger');
+  assert.equal(classifyBacktickIdentifier('CNL-20261215-64E6')?.href, 'ppl-doc:live:docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md');
+  assert.equal(classifyBacktickIdentifier('PhysProofSoC.Cmos0')?.href, 'ppl-src::PhysProofSoC.Cmos0');
+  assert.equal(classifyBacktickIdentifier('physproof-live/scripts/check_lean_hygiene.py')?.href, 'physproof-live/scripts/check_lean_hygiene.py');
+  assert.equal(classifyBacktickIdentifier('src/worker.ts')?.href, 'src/worker.ts');
+  assert.equal(classifyBacktickIdentifier('.agents/cortex.json'), null, 'must never link dot-paths');
+  assert.equal(classifyBacktickIdentifier('wrangler.jsonc'), null, 'must never link wrangler.jsonc');
+
+  // 2. TRUST.md Contract vs Reality HUD across all 4 states (R2_MATCH, R2_AHEAD, FALLBACK, RAT_FAIL)
+  const sampleTrust = [
+    '# TRUST',
+    '<!-- BEGIN TRUST-RATCHETS -->',
+    'escape_hatches_total: == 0',
+    'exported_closures_min: >= 85',
+    '<!-- END TRUST-RATCHETS -->',
+    '<!-- BEGIN TRUST-PINS -->',
+    'pinned_sha: 255e15edf7ead63e5606e5cb751b103e1b2396d8',
+    '<!-- END TRUST-PINS -->',
+  ].join('\n');
+  const proofs85 = new Map(Array.from({ length: 85 }, (_, i) => [`p_${i}`, { zero_axioms: false }]));
+  const hMatch = evaluateTrustContractHud(sampleTrust, { head_sha: '255e15edf7ead63e5606e5cb751b103e1b2396d8', trust_surface: { escape_hatches: 0 } }, proofs85, { repo: 'physproof' });
+  assert.equal(hMatch.state, 'R2_MATCH');
+  assert.equal(hMatch.verdict, 'CONTRACT VERIFIED');
+  assert.ok(hMatch.provenanceLabel.startsWith('SOURCE: LIVE R2 @ 255e15e'));
+
+  const hAhead = evaluateTrustContractHud(sampleTrust, { head_sha: 'abcdef1234567890abcdef1234567890abcdef12', trust_surface: { escape_hatches: 0 } }, proofs85, { repo: 'physproof' });
+  assert.equal(hAhead.state, 'R2_AHEAD');
+  assert.equal(hAhead.verdict, 'CONTRACT VERIFIED');
+  assert.ok(hAhead.provenanceLabel.startsWith('SOURCE: LIVE R2 @ abcdef1'));
+
+  const hFallback = evaluateTrustContractHud(sampleTrust, null, null, { repo: 'physproof', ref: 'main' });
+  assert.equal(hFallback.state, 'FALLBACK');
+  assert.equal(hFallback.verdict, 'CONTRACT VERIFIED');
+  assert.ok(hFallback.provenanceLabel.startsWith('SOURCE: STATIC FALLBACK @ 255e15e'));
+
+  const hBreach = evaluateTrustContractHud(sampleTrust, { head_sha: '255e15ed', trust_surface: { escape_hatches: 1 } }, proofs85, { repo: 'physproof' });
+  assert.equal(hBreach.state, 'RAT_FAIL');
+  assert.equal(hBreach.verdict, 'RATCHET BREACH');
+  assert.equal(hBreach.breached.length, 1);
+
+  // 3. Minimal headless DOM stub to verify ambient linking caps & < 15 ms 2,500-line Markdown render
+  const NOOP = () => {};
+  const protoEl = {
+    appendChild(c) {
+      if (c && c.tagName === '#FRAG') { for (let i = 0; i < c.children.length; i++) this.children.push(c.children[i]); }
+      else if (c) this.children.push(c);
+      return c;
+    },
+    append(...xs) { for (let i = 0; i < xs.length; i++) this.appendChild(xs[i]); },
+    setAttribute: NOOP,
+    addEventListener: NOOP,
+    get lastElementChild() { return this.children[this.children.length - 1] || null; },
+  };
+  const makeNode = (tag) => {
+    const el = Object.create(protoEl);
+    el.tagName = tag;
+    el.className = '';
+    el.classList = { add(c) { el.className = el.className ? `${el.className} ${c}` : c; }, contains(c) { return el.className.includes(c); } };
+    el.dataset = {};
+    el.children = [];
+    el.textContent = '';
+    return el;
+  };
+  const origDoc = globalThis.document;
+  globalThis.document = {
+    createElement: (t) => makeNode(String(t).toUpperCase()),
+    createDocumentFragment: () => makeNode('#FRAG'),
+    createTextNode: (t) => ({ tagName: '#TEXT', textContent: String(t), children: [] }),
+  };
+  try {
+    const walk = (n, fn, anc = []) => {
+      fn(n, anc);
+      const nextAnc = [...anc, n.tagName];
+      for (const ch of n.children || []) walk(ch, fn, nextAnc);
+    };
+
+    const mdSample = [
+      '# Heading with nanoda_lib and Sv39 and Landauer',
+      '',
+      '## Section One with SKY130A',
+      '',
+      'This paragraph discusses nanoda_lib verification alongside extensive mathematical explanation padding to surpass one hundred twenty characters cleanly before discussing Landauer thermodynamics and also mentioning Sv39 virtual memory and Mathlib4.',
+      '',
+      '| Col with nanoda_lib | Col with Sv39 |',
+      '| --- | --- |',
+      '| Cell with Landauer | Cell with SKY130A |',
+      '',
+      '```lean',
+      'theorem foo : nanoda_lib = Sv39 := rfl',
+      '```',
+      '',
+      'A [link with Landauer](https://example.com) and inline `Sv39` and math $Landauer$.',
+      '',
+      '## Section Two',
+      '## Section Three',
+      '## Section Four',
+      '## Section Five',
+      '',
+      ...Array.from({ length: 24 }, (_, k) =>
+        `Paragraph ${k} discusses nanoda_lib and extensive spacing characters padding over one hundred thirty characters cleanly before discussing Landauer thermodynamics and Sv39 virtual memory.`
+      ),
+    ].join('\n');
+
+    const analysis = analyzeMarkdown(mdSample);
+    const tree = renderMarkdownDocument(analysis, {
+      renderLatexNodes: (x) => globalThis.document.createTextNode(x),
+      onNavigateLink: () => true,
+      conceptsMode: 'subtle',
+      relPath: 'docs/test.md',
+    });
+
+    let totalAmbient = 0;
+    const perBlock = new Map();
+    walk(tree, (n, anc) => {
+      if (n.className === 'lv-md-concept') {
+        totalAmbient++;
+        // Strictly 0 ambient links in headings, tables, pre, code, a, math
+        for (const bad of ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'TABLE', 'PRE', 'CODE', 'A']) {
+          assert.ok(!anc.includes(bad), `Ambient concept link forbidden inside <${bad}>`);
+        }
+      }
+      if (n.tagName === 'P' || n.tagName === 'LI') {
+        let c = 0;
+        walk(n, (k) => { if (k.className === 'lv-md-concept') c++; });
+        perBlock.set(n, c);
+        assert.ok(c <= AMBIENT_CONCEPT_LIMITS.maxPerBlock, `Block exceeded ${AMBIENT_CONCEPT_LIMITS.maxPerBlock} ambient links (got ${c})`);
+      }
+    });
+    assert.ok(totalAmbient > 0 && totalAmbient <= AMBIENT_CONCEPT_LIMITS.maxPerDoc, `Doc ambient links ${totalAmbient} out of bounds (1..${AMBIENT_CONCEPT_LIMITS.maxPerDoc})`);
+
+    // conceptsMode: 'off' must emit 0 ambient concept buttons
+    const treeOff = renderMarkdownDocument(analysis, {
+      renderLatexNodes: (x) => globalThis.document.createTextNode(x),
+      onNavigateLink: () => true,
+      conceptsMode: 'off',
+      relPath: 'docs/test.md',
+    });
+    let offAmbient = 0;
+    walk(treeOff, (n) => { if (n.className === 'lv-md-concept') offAmbient++; });
+    assert.equal(offAmbient, 0, 'CONCEPTS: OFF must emit 0 ambient links');
+
+    // 2,500-line Markdown render benchmark (< 15 ms)
+    const bigLines = [];
+    for (let i = 0; i < 500; i++) {
+      bigLines.push(`## Section ${i}`, '', `Paragraph ${i} discusses \`PhysProofSoC.Cmos0\` and \`PP-0027\` with formal invariants and steady state bounds.`, '', '- Bullet item verifying `SOC-014` and `src/worker.ts`.');
+    }
+    const bigMd = bigLines.join('\n');
+    const bigA = analyzeMarkdown(bigMd);
+    assert.ok(bigA.lines.length >= 2500);
+    // Warmup + median of 3 runs (< 15 ms)
+    renderMarkdownDocument(bigA, { renderLatexNodes: (x) => globalThis.document.createTextNode(x), onNavigateLink: () => true });
+    const runs = [];
+    for (let r = 0; r < 3; r++) {
+      const t0 = performance.now();
+      renderMarkdownDocument(bigA, { renderLatexNodes: (x) => globalThis.document.createTextNode(x), onNavigateLink: () => true });
+      runs.push(performance.now() - t0);
+    }
+    runs.sort((a, b) => a - b);
+    const dt = runs[1];
+    assert.ok(dt < 15, `2,500-line Markdown render median took ${dt.toFixed(2)} ms (cap < 15 ms)`);
+  } finally {
+    globalThis.document = origDoc;
+  }
+
+  // 4. Hard CSP, 0 Hz animation ban, and byte-budget ceilings
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'));
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'));
+  const lvCss = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.css'), 'utf8');
+  assert.ok(appJs.length <= 131_650, `public/app.js ${appJs.length} B exceeds 131,650 B hard gate`);
+  assert.ok(appCss.length <= 160_000, `public/app.css ${appCss.length} B exceeds 160,000 B hard cap`);
+  assert.ok(!/@keyframes/i.test(lvCss), 'public/lean_viewer.css must contain 0 @keyframes pulse animations (0 Hz Sanctuary)');
+  for (const f of ['rich_span.js', 'glossary_ui.js', 'md_viewer.js', 'docs_catalog.js']) {
+    const s = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
+    assert.ok(!/\.style\.|innerHTML\s*=/.test(s), `public/${f} must have 0 .style. and 0 innerHTML`);
+  }
+});
+
+test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 17-repo enum parity + physproof_glossary, physproof_docs_catalog & resources', async () => {
+  const { MCP_TOOLS, MCP_RESOURCES, handleMcpRequest } = await import('../src/agent_interop.ts');
+  const { READONLY_TOOLS: WEBMCP_TOOLS } = await import('../public/webmcp.js');
+
+  assert.equal(MCP_TOOLS.length, 16, 'Remote MCP must expose exactly 16 tools');
+  assert.equal(MCP_RESOURCES.length, 11, 'Remote MCP must expose exactly 11 static resources');
+  assert.equal(WEBMCP_TOOLS.length, 16, 'WebMCP must expose exactly 16 tools');
+
+  // Exact 16/16 1:1 tool-name parity
+  const remoteNames = MCP_TOOLS.map((t) => t.name).sort();
+  const webmcpNames = WEBMCP_TOOLS.map((t) => t.name).sort();
+  assert.deepEqual(webmcpNames, remoteNames, 'WebMCP and Remote MCP tool names must match 16/16');
+
+  // Exact 17-repo enum parity on physproof_read_source
+  const remoteReadSrc = MCP_TOOLS.find((t) => t.name === 'physproof_read_source');
+  const webmcpReadSrc = WEBMCP_TOOLS.find((t) => t.name === 'physproof_read_source');
+  assert.deepEqual(
+    [...webmcpReadSrc.inputSchema.properties.repo.enum].sort(),
+    [...remoteReadSrc.inputSchema.properties.repo.enum].sort(),
+    'WebMCP physproof_read_source repo enum must match all 17 allowlisted repos'
+  );
+  assert.equal(webmcpReadSrc.inputSchema.properties.repo.enum.length, 17);
+
+  // Execute physproof_glossary & physproof_docs_catalog + physproof://glossary & physproof://trust via Remote MCP JSON-RPC
+  const mockEnv = {
+    CORPUS_R2: {
+      async get(key) {
+        if (key === 'head/meta.json') {
+          return { async json() { return JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'meta.json'), 'utf8')); } };
+        }
+        if (key === 'proofs/manifest.json') {
+          return { async json() { return JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8')); } };
+        }
+        return null;
+      },
+    },
+    ASSETS: { async fetch() { return new Response('', { status: 404 }); } },
+  };
+  const callRpc = async (method, params = {}) => {
+    const req = new Request('https://physproof.thisness.us/mcp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+    });
+    const res = await handleMcpRequest(req, mockEnv);
+    assert.equal(res.status, 200);
+    return res.json();
+  };
+
+  const listTools = await callRpc('tools/list');
+  assert.equal(listTools.result.tools.length, 16);
+  const listRes = await callRpc('resources/list');
+  assert.equal(listRes.result.resources.length, 11);
+
+  const gRes = await callRpc('tools/call', { name: 'physproof_glossary', arguments: { query: 'sv39 pmp' } });
+  const gPayload = JSON.parse(gRes.result.content[0].text);
+  assert.equal(gPayload.total_entries, 119);
+  assert.ok(gPayload.entries.some((e) => e.id === 'sv39'), 'physproof_glossary must match sv39 for "sv39 pmp"');
+
+  const trRes = await callRpc('tools/call', { name: 'physproof_glossary', arguments: { trail: 'cic0-to-silicon' } });
+  const trPayload = JSON.parse(trRes.result.content[0].text);
+  assert.equal(trPayload.entries.length, 8);
+
+  const dRes = await callRpc('tools/call', { name: 'physproof_docs_catalog', arguments: { repo: 'forge' } });
+  const dPayload = JSON.parse(dRes.result.content[0].text);
+  assert.ok(dPayload.matched_count >= 12);
+  assert.equal(dPayload.trust_contracts.length, 5);
+
+  const rGloss = await callRpc('resources/read', { uri: 'physproof://glossary' });
+  const rGlossJson = JSON.parse(rGloss.result.contents[0].text);
+  assert.equal(rGlossJson.total_entries, 119);
+  assert.equal(rGlossJson.trails.length, 3);
+
+  const rTrust = await callRpc('resources/read', { uri: 'physproof://trust' });
+  const rTrustJson = JSON.parse(rTrust.result.contents[0].text);
+  assert.equal(rTrustJson.schema, 'TRUST-SCHEMA-v1');
+  assert.equal(rTrustJson.exported_closures, 85);
+  assert.equal(rTrustJson.contracts.length, 5);
+
+  // Execute WebMCP local tools directly
+  const wmGloss = await WEBMCP_TOOLS.find((t) => t.name === 'physproof_glossary').execute({ query: 'sv39 pmp' });
+  assert.equal(wmGloss.total_entries, 119);
+  assert.ok(wmGloss.entries.some((e) => e.id === 'sv39'));
+  const wmDocs = await WEBMCP_TOOLS.find((t) => t.name === 'physproof_docs_catalog').execute({ token: 'system:TRUST.md' });
+  assert.equal(wmDocs.doc?.repo, 'system');
+});

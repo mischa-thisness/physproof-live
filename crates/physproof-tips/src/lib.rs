@@ -127,25 +127,29 @@ fn set_pool_record(pos: usize) -> u32 {
 
 #[inline(never)]
 fn scan_pool(kind: u8, query: &[u8], prefix_mode: bool) -> u32 {
-    let len = POOL.len();
-    let mut pos = 0;
-    while pos + 2 < len {
-        if POOL[pos] == kind {
-            let k_start = pos + 2;
-            let k_end = find_byte_simd(POOL, k_start, 0x1F);
-            let k_slice = &POOL[k_start..k_end];
-            let hit = if prefix_mode {
-                starts_with(query, k_slice)
-            } else {
-                bytes_eq(k_slice, query)
-            };
-            if hit {
-                return set_pool_record(pos);
-            }
-            pos = find_byte_simd(POOL, k_end + 1, 0x00) + 1;
+    let ki = kind as usize;
+    if ki == 0 || ki >= KIND_OFFSETS.len() {
+        return 0;
+    }
+    let mut pos = KIND_OFFSETS[ki] as usize;
+    let end = if ki + 1 < KIND_OFFSETS.len() {
+        KIND_OFFSETS[ki + 1] as usize
+    } else {
+        POOL.len()
+    };
+    while pos + 2 < end {
+        let k_start = pos + 2;
+        let k_end = find_byte_simd(POOL, k_start, 0x1F);
+        let k_slice = &POOL[k_start..k_end];
+        let hit = if prefix_mode {
+            starts_with(query, k_slice)
         } else {
-            pos = find_byte_simd(POOL, pos + 2, 0x00) + 1;
+            bytes_eq(k_slice, query)
+        };
+        if hit {
+            return set_pool_record(pos);
         }
+        pos = find_byte_simd(POOL, k_end + 1, 0x00) + 1;
     }
     0
 }
@@ -191,9 +195,14 @@ fn contains(hay: &[u8], needle: &[u8]) -> bool {
     if hay.len() < needle.len() {
         return false;
     }
+    let first = needle[0];
     let end = hay.len() - needle.len();
     let mut i = 0;
     while i <= end {
+        i = find_byte_simd(hay, i, first);
+        if i > end {
+            return false;
+        }
         if bytes_eq(&hay[i..i + needle.len()], needle) {
             return true;
         }
@@ -322,18 +331,31 @@ fn resolve_rv_gpr(norm: &[u8], flags: u32) -> u32 {
     if digits == 0 || idx >= 32 || i >= norm.len() || norm[i] != b'/' {
         return 0;
     }
-    let (abi_name, abi_tech, abi_plain) = RV_ABI[idx];
+    let mut pos = 0usize;
+    let mut cur = 0usize;
+    while cur < idx && pos < RV_ABI_POOL.len() {
+        pos = find_byte_simd(RV_ABI_POOL, pos, 0x00) + 1;
+        cur += 1;
+    }
+    if pos >= RV_ABI_POOL.len() {
+        return 0;
+    }
+    let name_end = find_byte_simd(RV_ABI_POOL, pos, 0x1F);
+    let tech_start = name_end + 1;
+    let tech_end = find_byte_simd(RV_ABI_POOL, tech_start, 0x1E);
+    let plain_start = tech_end + 1;
+    let plain_end = find_byte_simd(RV_ABI_POOL, plain_start, 0x00);
     let tone = if (flags & 1) != 0 { TONE_LIVE } else { TONE_NEUTRAL };
     unsafe {
         let title_ptr = core::ptr::addr_of_mut!(DYN_TITLE).cast::<u8>();
         let body_ptr = core::ptr::addr_of_mut!(DYN_BODY).cast::<u8>();
         let mut tw = FixedBuf::new(core::slice::from_raw_parts_mut(title_ptr, DYN_TITLE_CAP));
         tw.push_str("RISC-V Register ");
-        tw.push_str(abi_name);
+        tw.push_bytes(&RV_ABI_POOL[pos..name_end]);
         let mut bw = FixedBuf::new(core::slice::from_raw_parts_mut(body_ptr, DYN_BODY_CAP));
-        bw.push_str(abi_tech);
+        bw.push_bytes(&RV_ABI_POOL[tech_start..tech_end]);
         bw.push_str(" Cyan highlight marks a 64-bit register whose value changed on the most recently retired instruction.\x1e");
-        bw.push_str(abi_plain);
+        bw.push_bytes(&RV_ABI_POOL[plain_start..plain_end]);
         let tag = "RV64GC GPR";
         set_result_ptrs(title_ptr, tw.len, tag.as_ptr(), tag.len(), body_ptr, bw.len, tone);
     }
@@ -369,27 +391,27 @@ fn resolve_rv_pmp(raw: &[u8], flags: u32) -> u32 {
 
         let mut bw = FixedBuf::new(core::slice::from_raw_parts_mut(body_ptr, DYN_BODY_CAP));
         if is_off {
-            bw.push_str("This Physical Memory Protection slot is disabled (A=OFF) and matches no physical address range. RISC-V hardware evaluates active entries in lowest-index-first priority order (pmp0 before pmp7).\x1eThink of this entry as an unlatched padlock sitting idle on the chip\u{2019}s memory firewall: right now it imposes no rule of its own, so access decisions fall through to whichever lower-numbered active wall covers that address.");
+            bw.push_str("Disabled Physical Memory Protection slot (A=OFF); matches no physical address range. Hardware evaluates entries lowest-index first (pmp0 before pmp7).\x1eAn unlatched padlock sitting idle on the memory firewall: right now it imposes no rule, so access falls through to active lower-numbered walls.");
         } else {
-            bw.push_str("Enforces hardware-level R/W/X permissions on this physical address window inside the CPU bus before any instruction fetch, load, or store completes. ");
+            bw.push_str("Enforces hardware R/W/X permissions on this physical address window on the CPU bus before any fetch, load, or store completes. ");
             bw.push_str(if locked {
-                "Its hardware L=1 lock bit seals this rule permanently\u{2014}even against M-mode firmware\u{2014}until a full physical chip reset."
+                "Hardware lock bit L=1 seals this rule permanently—even against M-mode—until physical reset."
             } else {
-                "Configured by trusted M-mode boot firmware before dropping execution down into untrusted U-mode."
+                "Configured by trusted M-mode boot firmware before dropping to untrusted U-mode."
             });
             if m_only {
-                bw.push_str(" M-ONLY clears every U-mode permission bit so untrusted code cannot read, write, or execute secrets in this range.");
+                bw.push_str(" M-ONLY clears all U-mode permissions so untrusted code cannot touch secrets here.");
             }
             bw.push_str("\x1e");
-            if locked && m_only {
-                bw.push_str("This is a welded-shut steel vault wall built straight into the silicon wires: once boot firmware throws the lock bit, not even the kernel itself can loosen it, and user programs are completely sealed out until power-off.");
+            bw.push_str(if locked && m_only {
+                "A welded steel vault wall in silicon: once boot firmware throws the lock bit, not even the kernel can loosen it, sealing user code out until power-off."
             } else if locked {
-                bw.push_str("Once locked at boot, this memory boundary is frozen in hardware until the chip restarts, so no later software bug or hijack can quietly rewrite who is allowed to read, modify, or execute code here.");
+                "Once locked at boot, this boundary is frozen in hardware until restart so no later bug can rewrite read, write, or execute rules."
             } else if m_only {
-                bw.push_str("This region works like a kernel-only safe enforced directly by processor circuitry on every bus cycle, immediately trapping any user program that tries to peek at or alter protected state.");
+                "A kernel-only safe enforced by processor circuitry on every bus cycle, immediately trapping any user program trying to inspect or alter protected state."
             } else {
-                bw.push_str("Before a single byte moves across the memory bus, silicon hardware checks this rule like a security gate inspecting passes, stopping forbidden reads, writes, or code jumps at the circuit level.");
-            }
+                "Silicon hardware inspects this rule on every bus cycle, stopping forbidden reads, writes, or code jumps at the circuit level."
+            });
         }
         set_result_ptrs(title_ptr, tw.len, tag.as_ptr(), tag.len(), body_ptr, bw.len, tone);
     }
@@ -397,93 +419,47 @@ fn resolve_rv_pmp(raw: &[u8], flags: u32) -> u32 {
 }
 
 const E_TIER_META: [(&str, &str, &str, &str, u8); 5] = [
-    (
-        "E0",
-        "Pure Math",
-        "Pure mathematical or metatheoretic module with no physical observable claimed (honored default for foundational theories).",
-        "Pure math foundations need no lab experiment\u{2014}they build the logical machinery that physical theorems rest on.",
-        TONE_NEUTRAL,
-    ),
-    (
-        "E1",
-        "Indirect / Sim",
-        "Connected indirectly to physical reality via numerical simulation, dimensional consistency checks, or downstream benchmark calculations.",
-        "The equations check out dimensionally and match computer simulations, though they are not yet tied straight to raw lab measurements.",
-        TONE_LIVE,
-    ),
-    (
-        "E2",
-        "Validation Linked",
-        "Matched to published laboratory GUM error-budget data in Validation/, queued for full kernel-discharged E3 promotion.",
-        "Real experimental measurements and uncertainty budgets are paired with this theory, awaiting the final step of checking the numbers inside Lean\u{2019}s kernel.",
-        TONE_PILLAR,
-    ),
-    (
-        "E3",
-        "Kernel-Discharged",
-        "Laboratory measurement coupled directly to formal theory inside the Lean 4 kernel with zero external script gap.",
-        "Real-world lab measurements are verified right inside the mathematical proof checker itself, leaving no untrusted Python script bridging theory and data.",
-        TONE_PURE,
-    ),
-    (
-        "E4",
-        "Raw-Data Verified",
-        "Published trial-level experimental counts and anytime-valid martingale / likelihood bounds verified inside the Lean 4 kernel with client-RAM SHA-256 raw archive replay.",
-        "Goes beyond summary error bars all the way to raw laboratory event records\u{2014}reproducing exact trial counts privately in browser RAM and checking the statistical proof in Lean.",
-        TONE_LIVE,
-    ),
+    ("E0", "Pure Math",
+      "Pure mathematical or metatheoretic module with no physical observable claimed (honored default for foundational theories).",
+      "Pure math foundations need no lab experiment\u{2014}they build the logical machinery that physical theorems rest on.", TONE_NEUTRAL),
+    ("E1", "Indirect / Sim",
+      "Connected indirectly to physical reality via numerical simulation, dimensional consistency checks, or downstream benchmark calculations.",
+      "The equations check out dimensionally and match computer simulations, though they are not yet tied straight to raw lab measurements.", TONE_LIVE),
+    ("E2", "Validation Linked",
+      "Matched to published laboratory GUM error-budget data in Validation/, queued for full kernel-discharged E3 promotion.",
+      "Real experimental measurements and uncertainty budgets are paired with this theory, awaiting the final step of checking the numbers inside Lean\u{2019}s kernel.", TONE_PILLAR),
+    ("E3", "Kernel-Discharged",
+      "Laboratory measurement coupled directly to formal theory inside the Lean 4 kernel with zero external script gap.",
+      "Real-world lab measurements are verified right inside the mathematical proof checker itself, leaving no untrusted Python script bridging theory and data.", TONE_PURE),
+    ("E4", "Raw-Data Verified",
+      "Published trial-level experimental counts and anytime-valid martingale / likelihood bounds verified inside the Lean 4 kernel with client-RAM SHA-256 raw archive replay.",
+      "Goes beyond summary error bars all the way to raw laboratory event records\u{2014}reproducing exact trial counts privately in browser RAM and checking the statistical proof in Lean.", TONE_LIVE),
 ];
 
 const B_TIER_META: [(&str, &str, &str, &str, u8); 5] = [
-    (
-        "B0",
-        "Pure Theory",
-        "Pure continuum or abstract mathematical theory with no hardware RTL or RISC-V ISA bridge claimed (honored default).",
-        "Stays cleanly in continuous or abstract physics without claiming a direct wire into microchip logic.",
-        TONE_NEUTRAL,
-    ),
-    (
-        "B1",
-        "Candidate Bridge",
-        "Identified theoretical candidate with a clear semantic target inside the verified OS, RISC-V ISA, or Silicon RTL stack.",
-        "Researchers have mapped out how this abstract physics principle could one day enforce a real guarantee in computer hardware or firmware.",
-        TONE_SORRY,
-    ),
-    (
-        "B2a",
-        "Bridge Sketch",
-        "Carries a falsifiable Lean 4 bridge sketch specifying how the theorem couples down into ISA instructions or RTL circuit logic.",
-        "A concrete blueprint already exists in Lean showing how the physics equation translates into digital hardware behavior, though the final cross-repo proof is still open.",
-        TONE_PILLAR,
-    ),
-    (
-        "B2b",
-        "Bridge Ready",
-        "Formally aligned interface ready for final cross-repo wiring into physproof-system OS firmware or PhysProof-SoC RTL proofs.",
-        "Both sides of the plug fit together cleanly; only the final cross-repository proof lock remains before this theorem drives live verified hardware.",
-        TONE_PILLAR,
-    ),
-    (
-        "B3",
-        "Verified Silicon",
-        "Machine-checked end-to-end into physproof-system RV64GC ISA contracts, cycle-accurate Verilog RTL, and placed SKY130A silicon.",
-        "This abstract theorem is formally proven all the way down to physical microchip circuits and real transistor layouts with zero hand-waving.",
-        TONE_LIVE,
-    ),
+    ("B0", "Pure Theory",
+      "Pure continuum or abstract mathematical theory with no hardware RTL or RISC-V ISA bridge claimed (honored default).",
+      "Stays cleanly in continuous or abstract physics without claiming a direct wire into microchip logic.", TONE_NEUTRAL),
+    ("B1", "Candidate Bridge",
+      "Identified theoretical candidate with a clear semantic target inside the verified OS, RISC-V ISA, or Silicon RTL stack.",
+      "Researchers have mapped out how this abstract physics principle could one day enforce a real guarantee in computer hardware or firmware.", TONE_SORRY),
+    ("B2a", "Bridge Sketch",
+      "Carries a falsifiable Lean 4 bridge sketch specifying how the theorem couples down into ISA instructions or RTL circuit logic.",
+      "A concrete blueprint already exists in Lean showing how the physics equation translates into digital hardware behavior, though the final cross-repo proof is still open.", TONE_PILLAR),
+    ("B2b", "Bridge Ready",
+      "Formally aligned interface ready for final cross-repo wiring into physproof-system OS firmware or PhysProof-SoC RTL proofs.",
+      "Both sides of the plug fit together cleanly; only the final cross-repository proof lock remains before this theorem drives live verified hardware.", TONE_PILLAR),
+    ("B3", "Verified Silicon",
+      "Machine-checked end-to-end into physproof-system RV64GC ISA contracts, cycle-accurate Verilog RTL, and placed SKY130A silicon.",
+      "This abstract theorem is formally proven all the way down to physical microchip circuits and real transistor layouts with zero hand-waving.", TONE_LIVE),
 ];
 
 fn parse_e_idx(s: &[u8]) -> Option<usize> {
-    if s.len() >= 2 && s[0] == b'E' && s[1] >= b'0' && s[1] <= b'4' {
-        Some((s[1] - b'0') as usize)
-    } else {
-        None
-    }
+    if s.len() >= 2 && s[0] == b'E' && s[1] >= b'0' && s[1] <= b'4' { Some((s[1] - b'0') as usize) } else { None }
 }
 
 fn parse_b_idx(s: &[u8]) -> Option<usize> {
-    if s.len() < 2 || s[0] != b'B' {
-        return None;
-    }
+    if s.len() < 2 || s[0] != b'B' { return None; }
     match s[1] {
         b'0' => Some(0),
         b'1' => Some(1),
@@ -510,9 +486,7 @@ fn set_dyn_str(title: &str, tag: &str, body: &str, tone: u8) -> u32 {
 fn resolve_eb_cell(norm: &[u8], flags: u32) -> u32 {
     if flags == 0 {
         let sep = find_byte_simd(norm, 0, b':');
-        if sep >= norm.len() {
-            return 0;
-        }
+        if sep >= norm.len() { return 0; }
         let Some(ei) = parse_e_idx(&norm[..sep]) else { return 0 };
         let Some(bi) = parse_b_idx(&norm[sep + 1..]) else { return 0 };
         if ei == 3 && bi == 4 {
@@ -564,9 +538,7 @@ fn resolve_eb_cell(norm: &[u8], flags: u32) -> u32 {
             let mut tw = FixedBuf::new(core::slice::from_raw_parts_mut(tp, DYN_TITLE_CAP));
             tw.push_str(pre); tw.push_str(c); tw.push_str(" \u{00B7} "); tw.push_str(l);
             let mut bw = FixedBuf::new(core::slice::from_raw_parts_mut(bp, DYN_BODY_CAP));
-            bw.push_str(d);
-            bw.push_str("\x1e");
-            bw.push_str(p);
+            bw.push_str(d); bw.push_str("\x1e"); bw.push_str(p);
             set_result_ptrs(tp, tw.len, tag.as_ptr(), tag.len(), bp, bw.len, tone);
         }
         return 1;
@@ -701,6 +673,9 @@ const PILL_RULES: &[u8] = pack_rules![
     ("C", "ULX3S-85F", "pill.ecp5"),
     ("C", "LEAN4EXPORT", "pill.export"),
     ("E", "LEAN 4 KERNEL", "pill.leankernel"),
+    ("C", "16 TOOLS", "pill.mcp_tools"),
+    ("C", "14 TOOLS", "pill.mcp_tools"),
+    ("C", "10 TOOLS", "pill.mcp_tools"),
     ("C", "9 TOOLS", "pill.mcp_tools"),
     ("E", "DELTA OVERLAY", "pill.delta_overlay"),
     ("C", "3 VERIFIED PILLARS", "pill.pillars3"),

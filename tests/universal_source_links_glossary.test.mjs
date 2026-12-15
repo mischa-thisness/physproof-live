@@ -46,10 +46,10 @@ test('Universal 17-repo Lean/Mathlib/leanprover-community/system module, facet &
     ['Init.Prelude', 'lean4', 'src/Init/Prelude.lean'],
     ['Std.Data.HashMap', 'lean4', 'src/Std/Data/HashMap.lean'],
     ['Lean.Expr', 'lean4', 'src/Lean/Expr.lean'],
-    ['Lake.Build.Facet', 'lean4', 'src/lake/Lake/Build/Facet.lean'],
+    ['Lake.Build.Facets', 'lean4', 'src/lake/Lake/Build/Facets.lean'],
     ['TauCeti', 'tauceti', 'TauCeti.lean'],
     ['TauCeti.Core', 'tauceti', 'TauCeti/Core.lean'],
-    ['OAI.ZeroKey.Explicit', 'physproof', 'vendor/openai-pi-exponent/OAI/ZeroKey/Explicit.lean'],
+    ['OAI.NumberTheory.PiExponent.Main', 'physproof', 'vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean'],
     ['EllipticPdes.Basic', 'physproof', 'vendor/elliptic-pde/EllipticPdes/Basic.lean'],
     ['PhysProofOS.Firmware', 'system', 'os-aeneas/PhysProofOS/Firmware.lean'],
     ['PhysProofOS.FirmwareRefinement', 'system', 'os-aeneas/PhysProofOS/FirmwareRefinement.lean'],
@@ -88,7 +88,14 @@ test('Universal 17-repo Lean/Mathlib/leanprover-community/system module, facet &
   assert.equal(parseGitHubSourceUrl('https://github.com/evil-org/random-repo/blob/main/foo.lean'), null);
 
   assert.equal(normalizeLeanModuleName('Cache.Main:c.o'), 'Cache.Main');
-  assert.equal(normalizeLeanModuleName('vendor/openai-pi-exponent/OAI/ZeroKey/Explicit.lean'), 'OAI.ZeroKey.Explicit');
+  assert.equal(
+    normalizeLeanModuleName('vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean'),
+    'OAI.NumberTheory.PiExponent.Main'
+  );
+  // Real lockfile verification (never false-green string-only assertions)
+  const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'external_source_targets_lock.json'), 'utf8'));
+  assert.ok(lock.targets['lean4:src/lake/Lake/Build/Facets.lean'], 'Lockfile must verify lean4:src/lake/Lake/Build/Facets.lean');
+  assert.ok(!lock.targets['lean4:src/lake/Lake/Build/Facet.lean'], 'Deleted Lake.Build.Facet must not appear in lockfile');
 });
 
 test('Live Feed: every production entry resolves a source link, Lake facets parse, and THINK links source/docs/glossary', async () => {
@@ -125,7 +132,7 @@ test('Live Feed: every production entry resolves a source link, Lake facets pars
     { kind: 'tool', module: '', text: 'invoked: read_file, edit_file, run_command' },
     { kind: 'status', module: 'PhysProofSoC.RefinementProof', text: '[1/5 LEAN] Building PhysProofSoC v0.2 kernel proofs' },
     { kind: 'tool', module: 'rtl/physproof_soc.v', text: '[5/5 EDA] Running Verilator / Icarus TB / Yosys ECP5 + equiv...' },
-    { kind: 'thinking', module: '', text: 'Inspecting `OAI.ZeroKey.Explicit.main` and `LiveAxiomInventory.lean` for zero custom axioms and native_decide.' },
+    { kind: 'thinking', module: '', text: 'Inspecting `OAI.NumberTheory.PiExponent.Main.main` and `LiveAxiomInventory.lean` for zero custom axioms and native_decide.' },
   ];
   for (const ev of sampleEvents) {
     const t = resolveLiveEventSourceTarget(ev, 'main', 'PhysProof.Validation.Omnibus');
@@ -147,7 +154,7 @@ test('Live Feed: every production entry resolves a source link, Lake facets pars
     resolvePpTag: (id) => (id === 'PP-0027' ? 'PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge' : ''),
   };
   const thinkText =
-    'Inspecting `OAI.ZeroKey.Explicit.main`, `LiveAxiomInventory.lean`, `PhysProof/QuantumInfo/`, TRUST.md, CNL-20261214-7FEF, PP-0027, and https://github.com/leanprover-community/import-graph for native_decide, Sv39, and blast radius.';
+    'Inspecting `OAI.NumberTheory.PiExponent.Main.main`, `LiveAxiomInventory.lean`, `PhysProof/QuantumInfo/`, TRUST.md, CNL-20261214-7FEF, PP-0027, and https://github.com/leanprover-community/import-graph for native_decide, Sv39, and blast radius.';
   const toks = parseLiveRichTokens(thinkText, helpers, { maxGlossary: 6 });
 
   const srcs = toks.filter((t) => t.kind === 'src');
@@ -155,7 +162,7 @@ test('Live Feed: every production entry resolves a source link, Lake facets pars
   const urls = toks.filter((t) => t.kind === 'url');
   const terms = toks.filter((t) => t.kind === 'term');
 
-  assert.ok(srcs.some((s) => s.target === 'OAI.ZeroKey.Explicit' && s.decl === 'main'), 'must link OAI.ZeroKey.Explicit.main with decl');
+  assert.ok(srcs.some((s) => s.target === 'OAI.NumberTheory.PiExponent.Main' && s.decl === 'main'), 'must link OAI.NumberTheory.PiExponent.Main.main with decl');
   assert.ok(srcs.some((s) => s.target === 'PhysProof.Foundations.Metatheory.LiveAxiomInventory'), 'must resolve leaf .lean file');
   assert.ok(srcs.some((s) => s.target === 'PhysProof.QuantumInfo.DiamondSDP'), 'must resolve directory path');
   assert.ok(srcs.some((s) => s.target === 'PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge'), 'must resolve PP-0027');

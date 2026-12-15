@@ -767,7 +767,14 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     verifyBtn.type = 'button';
     verifyBtn.addEventListener('click', () => opts.onVerifyProof?.());
 
-    tbR.append(fileIn, inspectBtn, refreshBtn, verifyBtn);
+    const docsBtn = el('button', 'btn btn-xs', 'DOCS ▾');
+    docsBtn.id = 'engine-docs-toggle';
+    docsBtn.type = 'button';
+    docsBtn.dataset.docsPanel = 'engine';
+    docsBtn.setAttribute('aria-expanded', 'false');
+    docsBtn.title = 'Open physproof-forge Wave 2/3 receipts, CNL-20261208-2E61, DR-20261208-D203 & PPLE v1 spec';
+
+    tbR.append(fileIn, inspectBtn, refreshBtn, verifyBtn, docsBtn);
     bar.append(tbL, tbR);
     rootEl.append(bar);
 

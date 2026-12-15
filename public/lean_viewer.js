@@ -521,7 +521,7 @@ export const REPO_META = {
   system: { owner: 'mischa-thisness', slug: 'physproof-system', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
   live: { owner: 'mischa-thisness', slug: 'physproof-live', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
   forge: { owner: 'mischa-thisness', slug: 'physproof-forge', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
-  quantuminfo: { owner: 'mischa-thisness', slug: 'lean-quantum-info', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
+  quantuminfo: { owner: 'mischa-thisness', slug: 'lean-quantum-info', pinnedRef: '98e165e0348c67854470d2e568d4b39310da3a5f', defaultEntry: 'README.md', license: 'MIT' },
   mathlib4: { owner: 'leanprover-community', slug: 'mathlib4', pinnedRef: 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842', defaultEntry: 'Mathlib.lean', license: 'Apache-2.0' },
   batteries: { owner: 'leanprover-community', slug: 'batteries', pinnedRef: 'b4b25a3886a16daacaf6615c2eea7170a6e8f458', defaultEntry: 'Batteries.lean', license: 'Apache-2.0' },
   aesop: { owner: 'leanprover-community', slug: 'aesop', pinnedRef: '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a', defaultEntry: 'Aesop.lean', license: 'Apache-2.0' },
@@ -533,7 +533,7 @@ export const REPO_META = {
   'lean4-cli': { owner: 'leanprover', slug: 'lean4-cli', pinnedRef: '50810f72af7618bee62fe9800dc26e806c188703', defaultEntry: 'Cli.lean', license: 'Apache-2.0' },
   lean4: { owner: 'leanprover', slug: 'lean4', pinnedRef: 'v4.36.0', defaultEntry: 'src/Init/Prelude.lean', license: 'Apache-2.0' },
   tauceti: { owner: 'TauCetiProject', slug: 'TauCeti', pinnedRef: 'd91980bdc255e6e50506be147ad9bcb88eb9fcc0', defaultEntry: 'TauCeti.lean', license: 'Apache-2.0' },
-  nanoda: { owner: 'ammkrn', slug: 'nanoda_lib', pinnedRef: 'v0.4.33', defaultEntry: 'README.md', license: 'Apache-2.0' },
+  nanoda: { owner: 'ammkrn', slug: 'nanoda_lib', pinnedRef: 'master', defaultEntry: 'README.md', license: 'Apache-2.0' },
 };
 
 const REPO_BY_OWNER_SLUG = new Map();
@@ -732,8 +732,9 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   if (p === 'crates/soc-wasm' || p === 'silicon/crates/soc-wasm') return mk('system', 'silicon/crates/soc-wasm/src/lib.rs');
   if (p === 'firmware' || p === 'os/firmware') return mk('system', 'os/firmware/src/lib.rs');
 
-  // Direct non-Lean files (.md, .v, .sv, .rs, .py, .toml, .json, .yaml, .bib, .cff, .txt, lean-toolchain)
-  if (/^(?:lean-toolchain|LICENSE)$/i.test(p) || /\.(?:md|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt)$/i.test(p)) {
+  // Direct non-Lean files (.md, .v, .sv, .rs, .py, .toml, .json, .yaml, .bib, .cff, .txt, lean-toolchain;
+  // plus first-party .ts, .mjs, .js, .css, .wgsl behind SENSITIVE_SRC_DENY_RE)
+  if (/^(?:lean-toolchain|LICENSE)$/i.test(p) || /\.(?:md|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl)$/i.test(p)) {
     const cleanRel = p.replace(/^\/+/, '');
     if (/^rtl\//i.test(cleanRel)) return mk('system', `silicon/${cleanRel}`);
     if (/^(?:silicon|os|os-aeneas|isa|integration)\//i.test(cleanRel)) return mk('system', cleanRel);
@@ -799,8 +800,8 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   if (p.startsWith('OAI.')) return mk('physproof', `vendor/openai-pi-exponent/${slashPath}`);
   if (p.startsWith('EllipticPdes.')) return mk('physproof', `vendor/elliptic-pde/${slashPath}`);
   if (p.startsWith('QuantumInfo.')) return mk('physproof', `PhysProof/${slashPath}`);
-  if (p.startsWith('ClassicalInfo.') || opts.vendored) {
-    return mk('physproof', `vendor/lean-quantuminfo/${slashPath}`);
+  if (p.startsWith('ClassicalInfo.')) {
+    return mk('quantuminfo', slashPath, '98e165e0348c67854470d2e568d4b39310da3a5f');
   }
   if (opts.repo) return mk(opts.repo, slashPath);
   return mk('physproof', slashPath);
@@ -848,6 +849,10 @@ export function createLeanViewer(ctx = {}) {
 
   let curSource = null; // { kind: 'lean'|'md'|'glossary', modPath, repo, relPath, ref, githubUrl, content, analysis, mdAnalysis, mdMod }
   let glossaryCtl = null;
+  let tocObserver = null;
+  let mdConceptsMode = (() => {
+    try { return localStorage.getItem('ppl_md_concepts') === 'off' ? 'off' : 'subtle'; } catch (_) { return 'subtle'; }
+  })();
   let beautified = true;
   let foldProofs = false;
   let searchQuery = '';
@@ -999,7 +1004,15 @@ export function createLeanViewer(ctx = {}) {
     syncPairedDock();
   }
 
+  function disconnectTocObserver() {
+    if (tocObserver) {
+      try { tocObserver.disconnect(); } catch (_) {}
+      tocObserver = null;
+    }
+  }
+
   function close() {
+    disconnectTocObserver();
     drawerEl.hidden = true;
     drawerEl.classList.remove('is-maximized');
     maxBtn.textContent = 'EXPAND';
@@ -1114,7 +1127,7 @@ export function createLeanViewer(ctx = {}) {
       return true;
     }
     const gh = parseGitHubSourceUrl(href);
-    if (gh && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt)$/i.test(gh.relPath)) {
+    if (gh && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl)$/i.test(gh.relPath)) {
       open(gh.relPath, {
         kind: /\.md$/i.test(gh.relPath) ? 'md' : 'lean',
         repo: gh.repo,
@@ -1127,11 +1140,55 @@ export function createLeanViewer(ctx = {}) {
       });
       return true;
     }
+    if (href.startsWith('#glossary/')) {
+      open('glossary', { kind: 'glossary', term: decodeURIComponent(href.slice(10)), pushHistory: true });
+      return true;
+    }
+    if (href.startsWith('ppl-pp:')) {
+      const tag = href.slice(7);
+      const rows = ctx.getRows?.() || [];
+      const rowHit = rows.find((r) => r?.pp_tag === tag || (Array.isArray(r?.tags) && r.tags.includes(tag)));
+      if (rowHit?.path) open(rowHit.path, { pushHistory: true });
+      else open('glossary', { kind: 'glossary', term: 'pp-pillars', pushHistory: true });
+      return true;
+    }
+    if (href.startsWith('ppl-doc:')) {
+      const rest = href.slice(8);
+      const cIdx = rest.indexOf(':');
+      if (cIdx > 0) {
+        const dRepo = rest.slice(0, cIdx);
+        const dPath = rest.slice(cIdx + 1);
+        open(dPath, { kind: 'md', repo: dRepo, relPath: dPath, sha: 'main', pushHistory: true });
+        return true;
+      }
+    }
+    if (href.startsWith('ppl-src:')) {
+      const spec = href.slice(8);
+      const colonIdx = spec.indexOf(':');
+      const [repoHint, target] = colonIdx >= 0 ? [spec.slice(0, colonIdx), spec.slice(colonIdx + 1)] : ['', spec];
+      open(target, { kind: /\.md$/i.test(target) ? 'md' : 'lean', repo: repoHint || undefined, pushHistory: true });
+      return true;
+    }
+    // Cross-repo prefixed file path (e.g. physproof-live/scripts/check_lean_hygiene.py, PhysProof/TRUST.md)
+    const crossM = /^(PhysProof|physproof-system|physproof-live|physproof-forge|lean-quantum-info)\/([^#?]+?)(?:#L?(\d+))?$/i.exec(href);
+    if (crossM && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl)$/i.test(crossM[2])) {
+      const repoId = REPO_BY_OWNER_SLUG.get(crossM[1].toLowerCase()) || 'physproof';
+      const relPath = crossM[2].replace(/^\/+/, '');
+      open(relPath, {
+        kind: /\.md$/i.test(relPath) ? 'md' : 'lean',
+        repo: repoId,
+        relPath,
+        sha: repoId === 'quantuminfo' && !/\.md$/i.test(relPath) ? '98e165e0348c67854470d2e568d4b39310da3a5f' : 'main',
+        line: crossM[3] ? Number(crossM[3]) : 0,
+        pushHistory: true,
+      });
+      return true;
+    }
     if (/^\/[^/].*\.md(?:$|[?#])/i.test(href)) {
       open(href, { kind: 'md', directUrl: href, pushHistory: true });
       return true;
     }
-    if (!/^https?:\/\//i.test(href) && !/^mailto:/i.test(href) && /\.(?:md|lean|v|rs|toml|yaml)(?:$|[?#])/i.test(href) && curSource) {
+    if (!/^https?:\/\//i.test(href) && !/^mailto:/i.test(href) && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|ts|mjs|js|css|wgsl)(?:$|[?#])/i.test(href) && curSource) {
       const { relPath, anchor } = resolveRelativePath(curSource.relPath, href);
       if (relPath) {
         open(relPath, {
@@ -1161,15 +1218,53 @@ export function createLeanViewer(ctx = {}) {
     matchCntEl.textContent = qLow ? `${matchLines.length ? `${Math.min(matchCursor + 1, matchLines.length)}/${matchLines.length}` : '0'}` : '';
 
     if (beautified) {
+      disconnectTocObserver();
+      const rm = getRepoMeta(curSource.repo);
+      const repoLabel = rm.owner === 'mischa-thisness' ? rm.slug : `${rm.owner}/${rm.slug}`;
       const docEl = curSource.mdMod.renderMarkdownDocument(curSource.mdAnalysis, {
         renderLatexNodes,
         highlightLeanLine,
         qLow,
+        repo: curSource.repo,
+        repoLabel,
+        relPath: curSource.relPath,
+        ref: curSource.ref,
+        liveMeta: ctx.getMeta?.() || null,
+        liveProofMap: ctx.getProofMap?.() || null,
+        conceptsMode: mdConceptsMode,
+        onToggleConcepts: (nextMode) => {
+          mdConceptsMode = nextMode === 'off' ? 'off' : 'subtle';
+          try { localStorage.setItem('ppl_md_concepts', mdConceptsMode); } catch (_) {}
+          renderMarkdownBody();
+        },
+        onJumpHeading: jumpToLine,
         onNavigateLink: handleMarkdownLinkClick,
       });
       bodyEl.replaceChildren(docEl);
+      // Passive IntersectionObserver scrollspy for sticky TOC (0 scroll listeners, CLS == 0)
+      const tocItems = [...docEl.querySelectorAll('.lv-md-toc-item[data-toc-line]')];
+      if (tocItems.length && typeof IntersectionObserver !== 'undefined') {
+        const byLine = new Map(tocItems.map((b) => [b.dataset.tocLine, b]));
+        const headingNodes = [...docEl.querySelectorAll('.lv-md-h2[data-line], .lv-md-h3[data-line]')];
+        tocObserver = new IntersectionObserver(
+          (entries) => {
+            for (const ent of entries) {
+              if (!ent.isIntersecting) continue;
+              const btn = byLine.get(ent.target.dataset.line);
+              if (btn) {
+                for (const b of tocItems) b.classList.remove('is-active');
+                btn.classList.add('is-active');
+                break;
+              }
+            }
+          },
+          { root: bodyEl, rootMargin: '0px 0px -70% 0px', threshold: 0 }
+        );
+        for (const hn of headingNodes) tocObserver.observe(hn);
+      }
       return;
     }
+    disconnectTocObserver();
 
     const matchSet = new Set(matchLines);
     const codeWrap = document.createElement('div');
@@ -1482,6 +1577,9 @@ export function createLeanViewer(ctx = {}) {
     renderActiveBody();
     if (matchLines.length) jumpToLine(matchLines[0]);
   });
+  searchIn.addEventListener('keydown', (ev) => {
+    if (curSource?.kind === 'glossary') glossaryCtl?.handleKeyDown?.(ev);
+  });
   prevBtn.addEventListener('click', () => {
     if (!matchLines.length) return;
     matchCursor = (matchCursor - 1 + matchLines.length) % matchLines.length;
@@ -1595,17 +1693,56 @@ export function createLeanViewer(ctx = {}) {
           oFrag.appendChild(opt);
         }
         outlineSel.replaceChildren(oFrag);
+        // Compute 0 Hz snapshot-on-open LIVE (N) concept counts from already-buffered in-RAM live events (0 extra WebSockets)
+        const liveConceptCounts = new Map();
+        const scanText = (txt) => {
+          if (!txt) return;
+          for (const h of gMod.matchGlossaryTermsInText(String(txt), 8)) {
+            liveConceptCounts.set(h.entry.id, (liveConceptCounts.get(h.entry.id) || 0) + 1);
+          }
+        };
+        if (ctx.liveTracesByMod instanceof Map) {
+          let scanned = 0;
+          for (const [mod, evs] of ctx.liveTracesByMod.entries()) {
+            scanText(mod);
+            for (const ev of (evs || []).slice(-10)) {
+              scanText(ev?.text);
+              if (++scanned >= 240) break;
+            }
+            if (scanned >= 240) break;
+          }
+        }
+        if (ctx.colabByMod instanceof Map) {
+          let cScanned = 0;
+          for (const mod of ctx.colabByMod.keys()) {
+            scanText(mod);
+            if (++cScanned >= 120) break;
+          }
+        }
+        const liveMeta = ctx.getMeta?.() || null;
+        const liveProofMap = ctx.getProofMap?.() || null;
+        const liveMetrics = {
+          proofs_total: String(liveProofMap?.size || 85),
+          audited_decls: liveMeta?.trust_surface?.audited_decls ? Number(liveMeta.trust_surface.audited_decls).toLocaleString() : '66,320',
+        };
         glossaryCtl = gMod.renderGlossaryDrawer(bodyEl, {
           initialTerm: termKey,
+          metrics: liveMetrics,
+          liveConceptCounts,
+          renderLatexNodes,
           onCountChange: (shown, total) => {
             matchCntEl.textContent = shown === total ? `${total}` : `${shown}/${total}`;
           },
           onOpenSource: (target, sOpts = {}) => open(target, { ...sOpts, pushHistory: true }),
           onOpenDoc: (docPath, dOpts = {}) => open(docPath, { ...dOpts, kind: 'md', pushHistory: true }),
+          onVerifyProof: (proofKey) => {
+            close();
+            ctx.ensureKernelDrawer?.(true, proofKey);
+          },
           onJumpView: (view, subTab = null) => {
             if (view === 'verify') {
               close();
-              ctx.ensureKernelDrawer?.(true);
+              ctx.ensureKernelDrawer?.(true, subTab || null);
               return;
             }
             if (view && ctx.switchView) {

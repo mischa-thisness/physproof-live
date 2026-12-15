@@ -1,20 +1,15 @@
-// PhysProof Live — Irreducible DOM Shim for public/tips.wasm (#![no_std] Rust SIMD128)
-
+// PhysProof Live — DOM Shim for tips.wasm (#![no_std] Rust SIMD128)
+import { appendRichSpan } from './rich_span.js';
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
-
-const SHOW_DELAY_MS = 240;
-const WARM_DELAY_MS = 45;
-const WARM_WINDOW_MS = 380;
+const SHOW_DELAY_MS = 240, WARM_DELAY_MS = 45, WARM_WINDOW_MS = 380;
 const TONES = ['neutral', 'live', 'pure', 'sorry', 'ax', 'pillar'];
-
 const [
   KIND_ID, KIND_ATTR, KIND_KEY, KIND_INDEX_COL, KIND_TH, KIND_TEL_HUD, KIND_SOC_HUD,
   KIND_BUILD_KPI, KIND_BUILD_SPEC, KIND_SPARK, KIND_BUILD_PILL, KIND_SOC_STAGE,
   KIND_GRAPH_HUD, KIND_GRAPH_SHAPE, KIND_GRAPH_LEGEND, KIND_BREAKDOWN, KIND_KV,
   KIND_LIVE_TAG, KIND_RV_GPR, KIND_RV_PMP, KIND_BADGE, KIND_ACTION, KIND_SEC_HDR, KIND_EB_CELL,
 ] = Array.from({ length: 24 }, (_, i) => i + 1);
-
 const LIVE_FOOTNOTE_IDS = new Set([
   'head-sha', 'stat-pure', 'stat-decls', 'stat-perf', 't-sessions',
   't-ttfb', 't-boot', 'ghud-blast', 'live-tz-pill', 'tel-bot-badge',
@@ -248,24 +243,13 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
   }
   const hasPopover = typeof tipEl.showPopover === 'function' && tipEl.hasAttribute('popover');
 
-  const mk = (tag, cls) => { const n = document.createElement(tag); n.className = cls; return n; };
-  const headEl = mk('div', 'ppl-tip-head');
-  const titleEl = mk('span', 'ppl-tip-title');
-  const tagEl = mk('span', 'ppl-tip-tag');
+  const mk = (tag, cls) => Object.assign(document.createElement(tag), { className: cls });
+  const headEl = mk('div', 'ppl-tip-head'), titleEl = mk('span', 'ppl-tip-title'), tagEl = mk('span', 'ppl-tip-tag');
   headEl.append(titleEl, tagEl);
-  const bodyEl = mk('div', 'ppl-tip-body');
-  const intWrapEl = mk('div', 'ppl-tip-int');
+  const bodyEl = mk('div', 'ppl-tip-body'), intWrapEl = mk('div', 'ppl-tip-int'), liveEl = mk('div', 'ppl-tip-live');
   intWrapEl.hidden = true;
-  const liveEl = mk('div', 'ppl-tip-live');
   tipEl.replaceChildren(headEl, bodyEl, intWrapEl, liveEl);
-
-  let activeTarget = null;
-  let pendingTarget = null;
-  let suppressedTarget = null;
-  let showTimer = null;
-  let lastHiddenAt = 0;
-  let focusedTrigger = null;
-  let lastClientX = -1;
+  let activeTarget = null, pendingTarget = null, suppressedTarget = null, showTimer = null, lastHiddenAt = 0, focusedTrigger = null, lastClientX = -1;
   const stashedTitles = new Map();
 
   function stashNodeTitle(node) {
@@ -321,9 +305,11 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
     const si = rawBody.indexOf('\x1e');
     const techTxt = si >= 0 ? rawBody.slice(0, si).trim() : rawBody;
     const intTxt = si >= 0 ? rawBody.slice(si + 1).trim() : '';
-    bodyEl.textContent = techTxt;
+    bodyEl.replaceChildren();
+    appendRichSpan(bodyEl, techTxt);
     intWrapEl.hidden = !intTxt;
-    intWrapEl.textContent = intTxt;
+    intWrapEl.replaceChildren();
+    if (intTxt) appendRichSpan(intWrapEl, intTxt);
     liveEl.hidden = !(liveNote && liveNote !== techTxt && liveNote !== rawBody);
     liveEl.textContent = liveNote || '';
 
@@ -436,8 +422,5 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
   on(window, 'ppl:view-change', () => hide());
   on(window, 'blur', () => { suppressedTarget = null; hide(); });
   on(window, 'resize', () => hide());
-
-  if (initialHoverEl && initialHoverEl.isConnected && initialHoverEl.matches?.(':hover')) {
-    schedule(initialHoverEl, false);
-  }
+  if (initialHoverEl?.isConnected && initialHoverEl.matches?.(':hover')) schedule(initialHoverEl, false);
 }

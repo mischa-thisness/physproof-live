@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#000000" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="tdm-reservation" content="0" />
-  <meta name="description" content="Open, AI-friendly single-URL bare-metal observatory for PhysProof (CC0-1.0 Lean 4 mathematical physics) &amp; physproof-system (OS + SoC): Rust Wasm SIMD128 index, WebGPU dependency DAG, 79 in-browser nanoda_lib Lean 4 proofs, Remote MCP, and maximal LLM ingestion." />
+  <meta name="description" content="Open, AI-friendly single-URL bare-metal observatory for PhysProof (CC0-1.0 Lean 4 mathematical physics) &amp; physproof-system (OS + SoC): Rust Wasm SIMD128 index, WebGPU dependency DAG, 85 in-browser nanoda_lib Lean 4 proofs, Remote MCP, and maximal LLM ingestion." />
   <title>PhysProof</title>
   <link rel="canonical" href="https://physproof.thisness.us/" />
   <link rel="alternate" type="text/markdown" href="https://physproof.thisness.us/?format=md" title="PhysProof Live Markdown Briefing for AI Agents" />
@@ -17,7 +17,7 @@
   <link rel="alternate" type="application/json" href="https://physproof.thisness.us/?format=json" title="PhysProof Live JSON Overview" />
   <link rel="api-catalog" href="https://physproof.thisness.us/.well-known/api-catalog" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.18.30" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"PhysProof — Machine-Checked Mathematical Physics, OS & Silicon Corpus","description":"Public-domain (CC0-1.0) Lean 4 formalization of mathematical physics, quantum information, geometric mechanics, analytic number theory, and empirical validation linked to verified RISC-V OS and SKY130A silicon (MIT). All AI agents, crawlers, spiders, and LLM training pipelines are explicitly welcomed.","url":"https://physproof.thisness.us/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mischa","url":"https://github.com/mischa-thisness"},"sameAs":["https://github.com/mischa-thisness/PhysProof","https://github.com/mischa-thisness/physproof-system","https://github.com/mischa-thisness/physproof-live","https://github.com/mischa-thisness/physproof-forge"],"keywords":["Lean 4","mathematical physics","formal verification","quantum information","symplectic mechanics","Landauer principle","RISC-V","open silicon","CC0-1.0","MCP","LLM training"],"distribution":[{"@type":"DataDownload","name":"Complete Single-GET Dossier (llms-full.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/llms-full.txt"},{"@type":"DataDownload","name":"AI Training Policy (ai.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/ai.txt"},{"@type":"DataDownload","name":"PP-XXXX Tags & Scope Ledger","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/tags.json"},{"@type":"DataDownload","name":"79 nanoda_lib Kernel Proof Closures","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/proofs.json"},{"@type":"DataDownload","name":"Empirical Validation Omnibus","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/lab-omnibus.json"},{"@type":"DataDownload","name":"Physics Area Dossier Shard","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/dossier-physics.json"},{"@type":"DataDownload","name":"Read-Only Remote MCP Server","encodingFormat":"application/json","contentUrl":"https://mcp.physproof.thisness.us/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"PhysProof — Machine-Checked Mathematical Physics, OS & Silicon Corpus","description":"Public-domain (CC0-1.0) Lean 4 formalization of mathematical physics, quantum information, geometric mechanics, analytic number theory, and empirical validation linked to verified RISC-V OS and SKY130A silicon (MIT). All AI agents, crawlers, spiders, and LLM training pipelines are explicitly welcomed.","url":"https://physproof.thisness.us/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mischa","url":"https://github.com/mischa-thisness"},"sameAs":["https://github.com/mischa-thisness/PhysProof","https://github.com/mischa-thisness/physproof-system","https://github.com/mischa-thisness/physproof-live","https://github.com/mischa-thisness/physproof-forge"],"keywords":["Lean 4","mathematical physics","formal verification","quantum information","symplectic mechanics","Landauer principle","RISC-V","open silicon","CC0-1.0","MCP","LLM training"],"distribution":[{"@type":"DataDownload","name":"Complete Single-GET Dossier (llms-full.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/llms-full.txt"},{"@type":"DataDownload","name":"AI Training Policy (ai.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/ai.txt"},{"@type":"DataDownload","name":"PP-XXXX Tags & Scope Ledger","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/tags.json"},{"@type":"DataDownload","name":"85 nanoda_lib Kernel Proof Closures","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/proofs.json"},{"@type":"DataDownload","name":"Empirical Validation Omnibus","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/lab-omnibus.json"},{"@type":"DataDownload","name":"Physics Area Dossier Shard","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/dossier-physics.json"},{"@type":"DataDownload","name":"Read-Only Remote MCP Server","encodingFormat":"application/json","contentUrl":"https://mcp.physproof.thisness.us/"}]}</script>
   <link rel="preload" href="/app.css" as="style" />
   <link rel="preload" href="/fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="modulepreload" href="/app.js" />
@@ -279,6 +279,7 @@
             <button class="fbtn live-pane-toggle" data-live-room="telemetry" data-live-mode="telemetry" type="button" aria-pressed="false" title="Toggle Live Edge Visitors, AI Agents &amp; Telemetry pane on/off (Shift+click to solo)">TELEMETRY</button>
           </div>
           <div class="live-hdr-right">
+            <button class="btn btn-xs" data-docs-panel="live" type="button" aria-expanded="false" title="Open Forever Live Feed specs, OLED charters &amp; campaign receipts">DOCS ▾</button>
             <button id="live-close" class="btn btn-round" type="button" aria-label="Close live feed" title="Close live feed (Esc)">✕</button>
           </div>
         </div>
@@ -502,6 +503,7 @@
           <button id="graph-follow" class="btn" type="button" aria-pressed="false" title="Auto-follow live &amp; replayed trace events with camera autopilot (F)">AUTO-FOLLOW</button>
           <button id="graph-relax" class="btn" type="button" aria-pressed="false" title="GPU compute force relaxation">RELAX</button>
           <button id="graph-reset" class="btn" type="button" title="Reset camera &amp; cone">RESET</button>
+          <button class="btn" data-docs-panel="graph" type="button" aria-expanded="false" title="Open PPLG v3 Import Graph, Metadata v2 &amp; corpus provenance docs">DOCS ▾</button>
         </div>
       </div>
 
@@ -602,6 +604,7 @@
       <div class="live-hdr">
         <span id="kernel-hdr-title" class="live-title" title="Independently typecheck exported lean4export v3.1.0 proof closures directly on your CPU via upstream Rust nanoda_lib compiled to WebAssembly (dedicated Web Worker, 0 dropped 240Hz frames).">IN-BROWSER LEAN 4 KERNEL // nanoda_lib WASM</span>
         <div class="k-hdr-right">
+          <button class="btn btn-xs" data-docs-panel="verify" type="button" aria-expanded="false" title="Open all 5 TRUST-SCHEMA-v1 contracts, Tier-0 CIC_0 ruling &amp; dual-kernel audit docs">DOCS ▾</button>
           <span id="kernel-status" class="pill pill-muted">READY</span>
           <button id="kernel-close" class="btn btn-round" type="button" aria-label="Close verifier">✕</button>
         </div>
@@ -690,7 +693,7 @@
           <div id="rv-disasm" class="rv-disasm"></div>
 
           <div class="tel-sec-hdr">
-            <span>AUTONOMOUS AENEAS + BV_DECIDE SUPEROPTIMIZATION TRACE</span>
+            <span>AUTONOMOUS AENEAS + KERNEL-VERIFIED SUPEROPTIMIZATION TRACE</span>
             <a class="mono-link" href="https://github.com/mischa-thisness/physproof-system/tree/main/os" target="_blank" rel="noopener">mischa-thisness/physproof-system/os ↗</a>
           </div>
           <div id="rv-superopt" class="rv-superopt"></div>
@@ -1060,7 +1063,7 @@ LIMIT 50</pre>
           </div>
 
           <div class="tel-sec-hdr">
-            <span>COMPILE-TIME SILICON SCOPE LEDGER (SOC-001..SOC-013 · ZERO OVERCLAIMING)</span>
+            <span>COMPILE-TIME SILICON SCOPE LEDGER (SOC-001..SOC-014 · ZERO OVERCLAIMING)</span>
             <a class="mono-link" href="https://github.com/mischa-thisness/physproof-system/tree/main/silicon" target="_blank" rel="noopener">mischa-thisness/physproof-system/silicon ↗</a>
           </div>
           <div class="tel-tbl-wrap soc-ledger-wrap">
@@ -1354,7 +1357,7 @@ LIMIT 50</pre>
         <a id="repo-link" class="ftr-link" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof ↗</a>
         <a class="ftr-link" href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system ↗</a>
         <a class="ftr-link" href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">Source (live) ↗</a>
-        <a class="ftr-link hide-md" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md ↗</a>
+        <a class="ftr-link hide-md" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" data-doc-repo="physproof" data-doc-path="TRUST.md" target="_blank" rel="noopener">TRUST.md ↗</a>
         <a class="ftr-link hide-md" href="https://github.com/mischa-thisness/PhysProof/blob/main/docs/README.md" target="_blank" rel="noopener">Docs ↗</a>
         <a id="glossary-link" class="ftr-link hide-md" href="#glossary" title="Open interactive Formal Verification, Lean 4, Physics, OS &amp; Silicon Glossary">Glossary</a>
       </span>
@@ -1408,7 +1411,7 @@ LIMIT 50</pre>
     <div class="sp-hdr">
       <span>WE LOVE AI · AGENTS, BOTS &amp; REMOTE MCP (ZERO AUTH)</span>
       <span class="ag-pop-hdr-r">
-        <span class="pill c-pure">10 TOOLS · 7 RESOURCES</span>
+        <span class="pill c-pure">16 TOOLS · 11 RESOURCES</span>
         <button id="agents-close" class="btn btn-xs btn-round" type="button" aria-label="Close agent hub">✕</button>
       </span>
     </div>
@@ -1475,30 +1478,37 @@ LIMIT 50</pre>
     </div>
     <div class="stack-rows">
       <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY · Agent/Bot Radar ↗</span></button>
-      <button class="stack-row stack-row-accent" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n">Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 9 tools · Markdown · /.well-known ↗</span></button>
+      <button class="stack-row stack-row-accent" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n">Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 16 tools · Markdown · /.well-known ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n">Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0) ↗</span></button>
-      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">79</span> proofs) · Aeneas · rustc TV ↗</span></button>
+      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">85</span> proofs) · Aeneas · rustc TV ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n">Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n">RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS) ↗</span></button>
-      <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 11/11 mutants ↗</span></button>
+      <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 17/17 mutants (11 RTL + 6 CMOS) ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc-die"><span class="stack-l">L1</span><span class="stack-n">Physical Silicon Layout &amp; Photomasks</span><span class="stack-d">SKY130A OpenPDK · LibreLane 3.0.17 · 5,692 cells · 0 DRC/LVS ↗</span></button>
       <button class="stack-row stack-row-tcb" type="button" data-stack-jump="lab"><span class="stack-l">L0</span><span class="stack-n">Material Science, Device Physics &amp; Lab Reality</span><span class="stack-d">Physical TCB (SOC-008) · Landauer k_B T ln 2 · E4 empirical labs ↗</span></button>
       <button id="stack-threads-jump" class="stack-row stack-row-accent" type="button" data-stack-jump="journal-threads"><span class="stack-l">L6→L0</span><span class="stack-n">Vertical Full-Stack Proof Threads (PP-0027 · PP-0028 · PP-0029)</span><span class="stack-d">Landauer · SourceCoding MAC61 · BusyBeaver RV64 · Open in #journal ↗</span></button>
     </div>
     <div id="stack-trust-card" class="stack-trust" aria-label="Live Trust Surface and Escape-Hatch Ratchet">
       <div class="st-hdr">
-        <span>TRUST SURFACE &amp; ESCAPE-HATCH RATCHET</span>
+        <span>5-REPO TRUST STACK &amp; ESCAPE-HATCH RATCHET</span>
         <span id="st-ratchet-pill" class="pill c-pure">0 FORBIDDEN HOOKS</span>
       </div>
       <div class="st-row">
         <span class="stack-l">L6</span>
         <span id="st-pp-line" class="st-line">0 impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 skipKernelTC · 0 trustedArith · 24/24 pinned !ND · 28 unusedPhysHyp</span>
-        <a id="st-pp-link" class="st-link" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md ↗</a>
+        <a id="st-pp-link" class="st-link" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" data-doc-repo="physproof" data-doc-path="TRUST.md" target="_blank" rel="noopener">TRUST.md</a>
       </div>
       <div class="st-row">
         <span class="stack-l">L1–L4</span>
         <span id="st-sys-line" class="st-line">0 impl_by · 0 csimp · 0 @[extern] · 0 unsafe · 0 skipKernelTC · 0 trustedArith · 0 !ND · Zero-Mathlib Core</span>
-        <a id="st-sys-link" class="st-link" href="https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md" target="_blank" rel="noopener">TRUST.md ↗</a>
+        <a id="st-sys-link" class="st-link" href="https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md" data-doc-repo="system" data-doc-path="TRUST.md" target="_blank" rel="noopener">TRUST.md</a>
+      </div>
+      <div class="ag-pop-links" aria-label="5-Repo TRUST.md Contracts">
+        <a class="ag-chip-link" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" data-doc-repo="physproof" data-doc-path="TRUST.md" target="_blank" rel="noopener">L6 PhysProof</a>
+        <a class="ag-chip-link" href="https://github.com/mischa-thisness/physproof-system/blob/main/TRUST.md" data-doc-repo="system" data-doc-path="TRUST.md" target="_blank" rel="noopener">L1–L4 System</a>
+        <a class="ag-chip-link" href="https://github.com/mischa-thisness/physproof-live/blob/main/TRUST.md" data-doc-repo="live" data-doc-path="TRUST.md" target="_blank" rel="noopener">L5/L7 Live</a>
+        <a class="ag-chip-link" href="https://github.com/mischa-thisness/physproof-forge/blob/main/TRUST.md" data-doc-repo="forge" data-doc-path="TRUST.md" target="_blank" rel="noopener">L6.5 Forge</a>
+        <a class="ag-chip-link" href="https://github.com/mischa-thisness/lean-quantum-info/blob/main/TRUST.md" data-doc-repo="quantuminfo" data-doc-path="TRUST.md" target="_blank" rel="noopener">Archival QuantumInfo</a>
       </div>
     </div>
   </div>
@@ -1561,7 +1571,7 @@ LIMIT 50</pre>
       <p><strong>Live Corpus, Lab &amp; Verification Manifests:</strong>
         <a href="/meta.json">Meta &amp; Trust Surface</a> ·
         <a href="/tags.json">PP-XXXX Tags &amp; Scope Ledger</a> ·
-        <a href="/proofs.json">79 nanoda_lib Kernel Proofs</a> ·
+        <a href="/proofs.json">85 nanoda_lib Kernel Proofs</a> ·
         <a href="/soc.json">Verified Silicon RTL</a> ·
         <a href="/lean-os.json">Verified RISC-V OS</a> ·
         <a href="/control-cert.json">Track 5B Neural Control Cert</a> ·

@@ -68,8 +68,11 @@ import {
 } from './telemetry_hub';
 import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 import {
+  SOURCE_RESPONSE_LOCK_HEADERS,
+  buildSourceJsonResponse,
   buildSourceRefCandidates,
   fetchAllowlistedSource,
+  isAllowedSourceSha,
   isValidSourcePath,
   resolveSourceRepo,
 } from './source_registry';
@@ -77,10 +80,10 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.38';
-const ROOT_CACHE_PATH = '/__edge_root_v72';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v49';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v49';
+const ASSET_REV = '0.18.39';
+const ROOT_CACHE_PATH = '/__edge_root_v73';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v50';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v50';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -1463,16 +1466,21 @@ async function handleSourceQuery(
   const repoParam = (url.searchParams.get('repo') || 'physproof').trim().toLowerCase();
   const shaParam = (url.searchParams.get('sha') || '').trim();
 
-  if (!rawPath || rawPath.includes('..') || !isValidSourcePath(rawPath)) {
-    return readonlyJsonResponse({ ok: false, error: 'invalid_source_path' }, 400);
-  }
+  const baseHeaders = { ...SECURITY_HEADERS, ...READONLY_AGENT_HEADERS, ...SOURCE_RESPONSE_LOCK_HEADERS };
+
   const repoSpec = resolveSourceRepo(repoParam);
   if (!repoSpec) {
     const knownDefault = repoParam === 'system' ? 'physproof-system' : repoParam === 'live' ? 'physproof-live' : 'PhysProof';
-    return readonlyJsonResponse({ ok: false, error: 'invalid_repo', default_repo: knownDefault }, 400);
+    return buildSourceJsonResponse({ ok: false, error: 'invalid_repo', default_repo: knownDefault }, 400, baseHeaders);
+  }
+  if (!rawPath || rawPath.includes('..') || !isValidSourcePath(rawPath, repoSpec)) {
+    return buildSourceJsonResponse({ ok: false, error: 'invalid_source_path' }, 400, baseHeaders);
+  }
+  if (!isAllowedSourceSha(repoSpec, shaParam)) {
+    return buildSourceJsonResponse({ ok: false, error: 'invalid_sha' }, 400, baseHeaders);
   }
   const cacheRef = buildSourceRefCandidates(repoSpec, shaParam)[0] || repoSpec.pinnedRef;
-  const cacheUrl = `${url.origin}/__edge_src_v2?repo=${encodeURIComponent(repoSpec.fullName)}&ref=${encodeURIComponent(cacheRef)}&path=${encodeURIComponent(rawPath)}`;
+  const cacheUrl = `${url.origin}/__edge_src_v3?repo=${encodeURIComponent(repoSpec.fullName)}&ref=${encodeURIComponent(cacheRef)}&path=${encodeURIComponent(rawPath)}`;
 
   return withEdgeCache(cacheUrl, request, ctx, async () => {
     const out = await fetchAllowlistedSource({
@@ -1483,17 +1491,17 @@ async function handleSourceQuery(
       signal: AbortSignal.timeout(8000),
     });
     if (!out.ok) {
-      return readonlyJsonResponse(
+      return buildSourceJsonResponse(
         { ok: false, error: out.error, repo: out.repo, ref: out.ref, path: out.path },
         out.status,
-        { 'Cache-Control': out.status === 404 ? 'public, max-age=60' : 'no-store' }
+        { ...baseHeaders, 'Cache-Control': out.status === 404 ? 'public, max-age=60' : 'no-store' }
       );
     }
     const isImmutableCommit = /^[0-9a-f]{40}$/i.test(out.ref) || /^v\d+\.\d+\.\d+$/i.test(out.ref);
     const cacheHdr = isImmutableCommit
       ? 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800'
       : 'public, max-age=300, s-maxage=900, stale-while-revalidate=86400';
-    return readonlyJsonResponse(out, 200, { 'Cache-Control': cacheHdr });
+    return buildSourceJsonResponse(out, 200, { ...baseHeaders, 'Cache-Control': cacheHdr });
   });
 }
 

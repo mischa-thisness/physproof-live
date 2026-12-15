@@ -386,8 +386,8 @@ test('MCP 2025-11-25 resource templates, guided prompts, protocol headers, SSE 4
   const infoGet = await handleMcpRequest(new Request('https://physproof.thisness.us/mcp', { method: 'GET' }), env);
   assert.equal(infoGet.status, 200);
   const infoJson = await infoGet.json();
-  assert.equal(infoJson.tools_count, 14);
-  assert.equal(infoJson.resources_count, 9);
+  assert.equal(infoJson.tools_count, 16);
+  assert.equal(infoJson.resources_count, 11);
   assert.equal(infoJson.resource_templates_count, 5);
   assert.equal(infoJson.prompts_count, 4);
   assert.equal(infoJson.rooms.length, 6);
@@ -470,7 +470,7 @@ test('MCP 2025-11-25 resource templates, guided prompts, protocol headers, SSE 4
   const webmcpSrc = fs.readFileSync(path.join(ROOT, 'public', 'webmcp.js'), 'utf8');
   const remoteNames = new Set(MCP_TOOLS.map((t) => t.name));
   const webmcpNames = [...webmcpSrc.matchAll(/name:\s*'(physproof_[a-z_]+)'/g)].map((m) => m[1]);
-  assert.ok(webmcpNames.length >= 12);
+  assert.equal(webmcpNames.length, 16);
   for (const n of webmcpNames) {
     assert.ok(remoteNames.has(n), `WebMCP tool ${n} must match a Remote MCP tool name 1:1`);
   }

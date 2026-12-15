@@ -2174,7 +2174,7 @@ test('UI/UX audit upgrades: wide unified Index + HUD micro-charts, rounded kerne
   assert.ok(hasTip(22, 'ftr.leanos'), 'Missing tips.wasm KIND_ACTION entry for ftr.leanos');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
   assert.ok(
-    /(?:3[08]\+?|4\d\+?|5\d\+?|6\d\+?|7\d\+?) curated/.test(llmsSrc) && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
+    /(?:3[08]\+?|4\d\+?|5\d\+?|6\d\+?|7\d\+?|8\d\+?|9\d\+?) curated/.test(llmsSrc) && llmsSrc.includes('v0.2.0') && llmsSrc.includes('#os') && llmsSrc.includes('TRUST.md'),
     'llms.txt must reflect >=30 proofs, SoC v0.2.0, #os, and TRUST.md links'
   );
   const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
@@ -2923,8 +2923,8 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(estimateMarkdownTokens('# PhysProof Live\nHello world') >= 4);
 
   // 2. Strictly read-only MCP tool invariants (zero write/ingest/sync/delete mutations)
-  assert.equal(MCP_TOOLS.length, 14);
-  assert.equal(MCP_RESOURCES.length, 9);
+  assert.equal(MCP_TOOLS.length, 16);
+  assert.equal(MCP_RESOURCES.length, 11);
   for (const t of MCP_TOOLS) {
     assert.equal(t.annotations.readOnlyHint, true, `MCP tool ${t.name} must set readOnlyHint=true`);
     assert.equal(t.annotations.destructiveHint, false, `MCP tool ${t.name} must set destructiveHint=false`);
@@ -3057,7 +3057,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.equal(initResp.result.serverInfo.name, 'physproof-live');
 
   const toolsResp = await callMcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(toolsResp.result.tools.length, 14);
+  assert.equal(toolsResp.result.tools.length, 16);
 
   const leanTagResp = await callMcp({
     jsonrpc: '2.0',
@@ -3106,7 +3106,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(telHubSrc.includes('recent_agents') && telHubSrc.includes('bot_totals') && telHubSrc.includes('endpoints: string[]'));
   assert.ok(webmcpSrc.includes('readOnlyHint: true') && webmcpSrc.includes('registerTool'));
   assert.ok(robotsSrc.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full') && robotsSrc.includes('Sitemap: https://physproof.thisness.us/sitemap.xml'));
-  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49|54|56|73|79) curated/.test(llmsSrc));
+  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49|54|56|73|79|85) curated/.test(llmsSrc));
 });
 
 test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h cache, cold-boot app.js split, deduplication & 707-entry tips.wasm overhaul', async () => {
@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.38');
+  assert.equal(initJson.result.serverInfo.version, '0.18.39');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.38');
+    assert.equal(doc.version, '0.18.39');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3364,7 +3364,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(appCoreSrc.includes('agTestMcpBtn') && appCoreSrc.length < 135_000);
   assert.ok(telUiSrc.includes("effectiveCohort === 'bots'") && telUiSrc.includes("'TOP MCP TOOLS'"));
   assert.ok(cssSrc.includes('.ag-mcp-test-out') && cssSrc.includes('#tel-agent-radar .tel-tbl th'));
-  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && /\b(?:56|79)\b/.test(readmeSrc) && readmeSrc.includes('/lab.json'));
+  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && /\b(?:56|79|85)\b/.test(readmeSrc) && readmeSrc.includes('/lab.json'));
   assert.ok(llmsSrc.includes('/llms-full.txt') && llmsSrc.includes('/.well-known/mcp/server.json') && llmsSrc.includes('format=sse') && llmsSrc.includes('/lab.json'));
   assert.ok(fullText.includes('Track 3 v1 E4 Raw-Data Experimental Verification Lab') && fullText.includes('RetrospectiveCanonical'));
 });
@@ -3956,7 +3956,7 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
     for (const g of PANEL_DOCS[k].groups) {
       for (const it of g.items) {
         assert.ok(/^[A-Za-z0-9_./-]{1,220}\.md$/.test(it.path) && !it.path.includes('..'), `Invalid doc path: ${it.path}`);
-        assert.ok(['physproof', 'system', 'live'].includes(it.repo), `Invalid doc repo: ${it.repo}`);
+        assert.ok(['physproof', 'system', 'live', 'forge', 'quantuminfo'].includes(it.repo), `Invalid doc repo: ${it.repo}`);
       }
     }
   }

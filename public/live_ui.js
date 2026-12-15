@@ -61,10 +61,32 @@ const LIVE_ASSET_V = (() => {
 })();
 const liveAssetUrl = (p) => (LIVE_ASSET_V ? `${p}?v=${encodeURIComponent(LIVE_ASSET_V)}` : p);
 
-const [{ matchGlossaryTermsInText, getGlossaryEntry }, { lookupDocByToken }] = await Promise.all([
-  import(`./glossary_ui.js${LIVE_ASSET_SEARCH}`),
-  import(`./docs_catalog.js${LIVE_ASSET_SEARCH}`),
+const [{ matchGlossaryTermsInText, lookupGlossaryTerm }, { lookupDocByToken }] = await Promise.all([
+  import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
+  import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
 ]);
+let _liveGlossDataP = null;
+let _liveGlossDataMod = null;
+function hydrateGlossaryTipOnHover(btn, id) {
+  if (_liveGlossDataMod) {
+    const full = _liveGlossDataMod.getGlossaryEntry(id);
+    if (full) {
+      btn.dataset.tipTitle = _liveGlossDataMod.formatGlossaryProse(full.term);
+      btn.dataset.tip = `${_liveGlossDataMod.formatGlossaryProse(full.tech)}\x1e${_liveGlossDataMod.formatGlossaryProse(full.intuition)}`;
+    }
+    return;
+  }
+  btn.addEventListener('pointerenter', () => {
+    _liveGlossDataP ||= import(`./glossary_data.js${LIVE_ASSET_SEARCH}`).then((m) => (_liveGlossDataMod = m));
+    _liveGlossDataP.then((m) => {
+      const full = m?.getGlossaryEntry?.(id);
+      if (full) {
+        btn.dataset.tipTitle = m.formatGlossaryProse(full.term);
+        btn.dataset.tip = `${m.formatGlossaryProse(full.tech)}\x1e${m.formatGlossaryProse(full.intuition)}`;
+      }
+    }).catch(() => {});
+  }, { once: true });
+}
 
 function ensureLiveIntelCss() {
   if (typeof document === 'undefined' || document.getElementById('live-intel-css-link')) return;
@@ -720,7 +742,7 @@ function classifyCodeToken(rawCode, helpers = {}) {
   }
 
   // 7. Exact Glossary term match inside backticks (e.g. `native_decide`, `sorry`, `assert_pure_kernel`, `bv_decide`)
-  const gHit = getGlossaryEntry(s);
+  const gHit = lookupGlossaryTerm(s);
   if (gHit) {
     return { kind: 'term', value: s, entry: gHit, isCode: true };
   }
@@ -867,7 +889,10 @@ function appendRichTokensToNode(parent, tokens, { onOpenSource, onOpenDoc, onOpe
       btn.dataset.tipTitle = tk.entry.term;
       btn.dataset.tipTag = `GLOSSARY · ${String(tk.entry.cat || '').toUpperCase()}`;
       btn.dataset.tipTone = tk.entry.cat === 'epistemic' ? 'pure' : tk.entry.cat === 'silicon' ? 'sorry' : 'live';
-      btn.dataset.tip = `${tk.entry.tech}\x1e${tk.entry.intuition}`;
+      btn.dataset.tip = tk.entry.tech
+        ? `${tk.entry.tech}\x1e${tk.entry.intuition || ''}`
+        : `Click to open ${tk.entry.term} in the PhysProof Full-Stack Glossary.\x1ePairs technical definitions, plain-English intuition, Lean source links, and live verification chips.`;
+      hydrateGlossaryTipOnHover(btn, tk.entry.id);
       btn.textContent = tk.value;
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();

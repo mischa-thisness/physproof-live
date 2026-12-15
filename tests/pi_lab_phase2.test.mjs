@@ -181,9 +181,9 @@ test('Phase 2 #lab/pi: Counter-Barrier CSP, +0 B cold boot, tips.wasm parity & 1
   assert.ok(targetIds.has('r1-normal-witness') && targetIds.has('r3-hotspot-polylog'));
   assert.equal(allPiTargets.find((t) => t.id === 'r3-borel-normality-wall')?.status, 'PINNED FRONTIER OBSTRUCTION');
 
-  const docsCat = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
+  const docsCat = fs.readFileSync(path.join(ROOT, 'public', 'docs_data.js'), 'utf8');
   const llmsTxt = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
   const monographPath = 'docs/research/2026-12-14_pi_lab_campaign_monograph.md';
   assert.ok(docsCat.split(monographPath).length - 1 >= 3, 'Campaign Monograph must appear in index, journal & lab DOCS menus');
-  assert.ok(llmsTxt.includes(monographPath) && llmsTxt.includes('79 curated') && llmsTxt.includes('/dossier-numbertheory.json'));
+  assert.ok(llmsTxt.includes(monographPath) && llmsTxt.includes('85 curated') && llmsTxt.includes('/dossier-numbertheory.json'));
 });

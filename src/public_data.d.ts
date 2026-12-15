@@ -1,0 +1,86 @@
+declare module '*glossary_data.js' {
+  export interface GlossarySource {
+    label: string;
+    target: string;
+    repo?: string;
+    relPath?: string;
+  }
+  export interface GlossaryDoc {
+    label: string;
+    repo?: string;
+    path: string;
+  }
+  export interface GlossaryReceipt {
+    label: string;
+    repo?: string;
+    target?: string;
+    path?: string;
+  }
+  export interface GlossaryView {
+    label: string;
+    view: string;
+    subTab?: string;
+  }
+  export interface GlossaryEntry {
+    id: string;
+    term: string;
+    cat: string;
+    aliases: string[];
+    match: string[];
+    tech: string;
+    intuition: string;
+    sources: GlossarySource[];
+    docs: GlossaryDoc[];
+    view: GlossaryView | null;
+    prereqs: string[];
+    next: string[];
+    verifyProof: string;
+    receipts: GlossaryReceipt[];
+  }
+  export interface GlossaryTrail {
+    id: string;
+    title: string;
+    subtitle: string;
+    stops: string[];
+  }
+  export const GLOSSARY_CATEGORIES: ReadonlyArray<{ id: string; label: string }>;
+  export const DEFAULT_GLOSSARY_METRICS: Readonly<Record<string, string>>;
+  export const GLOSSARY_TRAILS: ReadonlyArray<GlossaryTrail>;
+  export const GLOSSARY_ENTRIES: ReadonlyArray<GlossaryEntry>;
+  export function formatGlossaryProse(text: string, metrics?: Record<string, string | number> | null): string;
+  export function getGlossaryEntry(key: string): GlossaryEntry | null;
+  export function searchGlossary(query?: string, cat?: string, opts?: { liveIds?: Set<string> | null }): GlossaryEntry[];
+  export function tokenizeGlossaryQuery(query: string): string[];
+}
+
+declare module '*docs_data.js' {
+  export interface DocItem {
+    badge: string;
+    kind: string;
+    title: string;
+    repo: string;
+    path: string;
+    panels?: string[];
+  }
+  export interface PanelDocsGroup {
+    label: string;
+    items: DocItem[];
+  }
+  export interface PanelDocsEntry {
+    title: string;
+    subtitle: string;
+    groups: PanelDocsGroup[];
+  }
+  export const REPO_SLUG: Readonly<Record<string, string>>;
+  export const TRUST_CONTRACTS: ReadonlyArray<DocItem>;
+  export const PANEL_DOCS: Readonly<Record<string, PanelDocsEntry>>;
+  export const ALL_DOCS: ReadonlyArray<DocItem>;
+  export function lookupDocByToken(rawToken: string, ctxRepo?: string): DocItem | null;
+  export function searchDocsCatalog(opts?: {
+    q?: string;
+    repo?: string;
+    kind?: string;
+    panel?: string;
+    limit?: number;
+  }): DocItem[];
+}

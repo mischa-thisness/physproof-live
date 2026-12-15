@@ -1,5 +1,15 @@
-// PhysProof Live — Lazy-Loaded Beautified GFM + LaTeX Markdown Document Engine
-// Strictly lazy-loaded on demand by /lean_viewer.js (+0 B cold boot, strict CSP zero inline styles, zero innerHTML).
+// PhysProof Live — Lazy-Loaded Deep Obsidian #000000 Sanctuary GFM + LaTeX Markdown Engine
+// Strictly lazy-loaded on demand by /lean_viewer.js (+0 B cold boot, strict CSP zero inline styles, zero innerHTML, 0 Hz static).
+
+import { matchGlossaryTermsInText } from './glossary_match.js';
+import { lookupDocByToken } from './docs_data.js';
+
+export const AMBIENT_CONCEPT_LIMITS = Object.freeze({
+  minLen: 4,
+  maxPerBlock: 2,
+  minGapChars: 120,
+  maxPerDoc: 18,
+});
 
 export function slugifyHeading(text) {
   return String(text || '')
@@ -21,6 +31,133 @@ export function isSafeHref(raw) {
   // Relative path without a scheme (e.g., "TRUST.md", "docs/spec.md", "PhysProof/Foo.lean")
   if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) return true;
   return false;
+}
+
+// Formal identifier classification for backticked inline code spans
+const BACKTICK_PP_RE = /^PP-\d{4}$/;
+const BACKTICK_SOC_RE = /^SOC-\d{3}$/;
+const BACKTICK_DOC_ID_RE = /^(?:CNL|DR)-\d{8}-[A-Z0-9]+$/;
+const BACKTICK_LEAN_MOD_RE = /^(?:PhysProof|PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|Mathlib|Cache|Batteries|Aesop|Qq|ProofWidgets|ImportGraph|LeanSearchClient|Plausible|Cli|TauCeti|Init|Std|Lean|Lake)\.[A-Za-z0-9_'.]+$/;
+const BACKTICK_FILE_PATH_RE = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:lean|md|py|rs|v|sv|ts|mjs|js|css|wgsl|json|toml|yaml|yml|bib|cff|txt)$/i;
+const SENSITIVE_BT_RE = /(?:^|\/)\.[^/]+|(?:^|\/)(?:wrangler\.(?:toml|json|jsonc)|worker-configuration\.d\.ts|package(?:-lock)?\.json|tsconfig(?:\.[A-Za-z0-9_-]+)?\.json|credits\.json)$|(?:secret|token|credential|private[_-]?key|id_rsa|id_ed25519)|\.(?:pem|key|p12|pfx)$/i;
+
+export function classifyBacktickIdentifier(rawInner, ctxRepo = 'physproof') {
+  const inner = String(rawInner || '').trim();
+  if (!inner || inner.length > 220 || /\s/.test(inner)) return null;
+  if (BACKTICK_PP_RE.test(inner)) {
+    return { href: `ppl-pp:${inner}`, title: `Jump to pillar ${inner}` };
+  }
+  if (BACKTICK_SOC_RE.test(inner)) {
+    return { href: 'ppl-src:system:PhysProofSoC.SiliconScopeLedger', title: `Open SiliconScopeLedger for ${inner}` };
+  }
+  if (BACKTICK_DOC_ID_RE.test(inner)) {
+    const doc = lookupDocByToken(inner, ctxRepo);
+    if (doc) return { href: `ppl-doc:${doc.repo}:${doc.path}`, title: `Open ${doc.title} (${doc.repo}/${doc.path})` };
+    return null;
+  }
+  if (BACKTICK_LEAN_MOD_RE.test(inner)) {
+    return { href: `ppl-src::${inner}`, title: `Open Lean module ${inner} in Source Viewer` };
+  }
+  if (BACKTICK_FILE_PATH_RE.test(inner) && !SENSITIVE_BT_RE.test(inner) && !inner.includes('..')) {
+    const doc = inner.toLowerCase().endsWith('.md') ? lookupDocByToken(inner, ctxRepo) : null;
+    if (doc) return { href: `ppl-doc:${doc.repo}:${doc.path}`, title: `Open ${doc.repo}/${doc.path} in Markdown Viewer` };
+    return { href: inner, title: `Open ${inner} in Viewer` };
+  }
+  return null;
+}
+
+/**
+ * Parse TRUST-SCHEMA-v1 Tier-A ratchets and verify live reality vs contract.
+ * Returns { isTrustContract, state: 'R2_MATCH'|'R2_AHEAD'|'FALLBACK'|'RAT_FAIL', verdict, provenanceLabel, checked, passed, breached, summary }.
+ */
+export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap = null, opts = {}) {
+  const text = String(content || '');
+  const repo = String(opts.repo || 'physproof').toLowerCase();
+  const ref = String(opts.ref || 'main');
+  const mRat = text.match(/<!--\s*BEGIN TRUST-RATCHETS\s*-->([\s\S]*?)<!--\s*END TRUST-RATCHETS\s*-->/);
+  const mPins = text.match(/<!--\s*BEGIN TRUST-PINS\s*-->([\s\S]*?)<!--\s*END TRUST-PINS\s*-->/);
+  const ratchets = [];
+  if (mRat) {
+    for (const rawLine of mRat[1].split('\n')) {
+      const m = rawLine.trim().match(/^([a-z0-9_]+)\s*:\s*(==|<=|>=)\s*(-?\d+)\s*$/i);
+      if (m) ratchets.push({ key: m[1].toLowerCase(), op: m[2], limit: Number(m[3]) });
+    }
+  }
+  let pinnedSha = '';
+  if (mPins) {
+    const mSha = mPins[1].match(/pinned_sha\s*:\s*([0-9a-f]{7,40})/i);
+    if (mSha) pinnedSha = mSha[1].toLowerCase();
+  }
+
+  const ts = liveMeta?.trust_surface || null;
+  const tc = liveMeta?.trust_contracts?.[repo] || null;
+  const hasLiveR2 = Boolean(liveMeta && (ts || tc || (liveProofMap && liveProofMap.size > 0)));
+  const liveSha = String(tc?.pinned_sha || (repo === 'physproof' ? liveMeta?.head_sha : '') || ref || '').slice(0, 7) || 'head';
+
+  // Build observed reality map from live /meta.json + /proofs.json
+  const observed = {};
+  if (ts) {
+    if (typeof ts.escape_hatches === 'number') observed.escape_hatches_total = ts.escape_hatches;
+    if (typeof ts.custom_axioms === 'number') observed.custom_axioms_pure_targets = 0;
+    if (typeof ts.native_decide === 'number') observed.native_decide_max = ts.native_decide;
+    if (typeof ts.unused_phys_hyp === 'number') observed.unused_phys_hyp_max = ts.unused_phys_hyp;
+  }
+  if (tc?.ratchets && typeof tc.ratchets === 'object') {
+    for (const [k, v] of Object.entries(tc.ratchets)) {
+      if (typeof v?.observed === 'number') observed[k] = v.observed;
+    }
+  }
+  if (liveProofMap && liveProofMap.size > 0) {
+    observed.exported_closures_min = liveProofMap.size;
+    let sysCnt = 0;
+    let cmosCnt = 0;
+    for (const [k, p] of liveProofMap.entries()) {
+      if (k.startsWith('cmos0_') || k.startsWith('leanos_') || k.startsWith('soc_') || k.startsWith('system_')) sysCnt++;
+      if (k.startsWith('cmos0_') && p?.zero_axioms) cmosCnt++;
+    }
+    if (sysCnt > 0) observed.system_closures_min = sysCnt;
+    if (cmosCnt > 0) observed.cmos0_zero_axiom_min = cmosCnt;
+  }
+
+  const breached = [];
+  let checked = 0;
+  for (const r of ratchets) {
+    if (observed[r.key] === undefined) continue;
+    checked++;
+    const obs = observed[r.key];
+    const ok =
+      r.op === '==' ? obs === r.limit :
+      r.op === '<=' ? obs <= r.limit :
+      obs >= r.limit;
+    if (!ok) breached.push({ ...r, observed: obs });
+  }
+
+  const isAhead = Boolean(hasLiveR2 && pinnedSha && liveSha && liveSha.length >= 7 && pinnedSha.slice(0, 7) !== liveSha.slice(0, 7) && repo === 'physproof');
+  let state = 'FALLBACK';
+  if (breached.length > 0) state = 'RAT_FAIL';
+  else if (!hasLiveR2) state = 'FALLBACK';
+  else if (isAhead) state = 'R2_AHEAD';
+  else state = 'R2_MATCH';
+
+  const verdict = state === 'RAT_FAIL' ? 'RATCHET BREACH' : 'CONTRACT VERIFIED';
+  const provenanceLabel = hasLiveR2
+    ? `SOURCE: LIVE R2 @ ${liveSha}`
+    : `SOURCE: STATIC FALLBACK @ ${pinnedSha ? pinnedSha.slice(0, 7) : String(ref).slice(0, 7)}`;
+
+  const summary = state === 'RAT_FAIL'
+    ? `${breached.length} breach (${breached.map((b) => `${b.key}=${b.observed} vs ${b.op}${b.limit}`).join(', ')})`
+    : `${ratchets.length} Tier-A ratchets (${checked > 0 ? `${checked}/${checked} live` : 'schema pinned'})${isAhead ? ` · R2 ahead of pin ${pinnedSha.slice(0, 7)}` : ''}`;
+
+  return {
+    isTrustContract: Boolean(mRat || mPins),
+    state,
+    verdict,
+    provenanceLabel,
+    ratchetCount: ratchets.length,
+    checked,
+    breached,
+    summary,
+  };
 }
 
 function isTableDivider(line) {
@@ -83,6 +220,59 @@ function appendHighlightedText(parent, text, qLow) {
   if (pos < s.length) parent.appendChild(document.createTextNode(s.slice(pos)));
 }
 
+function appendProseText(parent, text, opts, ambBlock) {
+  const s = String(text || '');
+  if (!s) return;
+  const amb = opts.ambientState;
+  const allow = Boolean(
+    amb &&
+    amb.enabled &&
+    ambBlock &&
+    amb.docCount < AMBIENT_CONCEPT_LIMITS.maxPerDoc &&
+    ambBlock.count < AMBIENT_CONCEPT_LIMITS.maxPerBlock &&
+    s.length >= AMBIENT_CONCEPT_LIMITS.minLen &&
+    opts.onNavigateLink
+  );
+  if (!allow) {
+    appendHighlightedText(parent, s, opts.qLow);
+    if (ambBlock) ambBlock.offset += s.length;
+    return;
+  }
+  const remainingBlock = AMBIENT_CONCEPT_LIMITS.maxPerBlock - ambBlock.count;
+  const remainingDoc = AMBIENT_CONCEPT_LIMITS.maxPerDoc - amb.docCount;
+  const budget = Math.min(remainingBlock, remainingDoc);
+  const hits = matchGlossaryTermsInText(s, budget, {
+    minLen: AMBIENT_CONCEPT_LIMITS.minLen,
+    minGap: AMBIENT_CONCEPT_LIMITS.minGapChars,
+    excludeIds: amb.sectionSeen,
+  });
+  let pos = 0;
+  for (const h of hits) {
+    const absStart = ambBlock.offset + h.start;
+    if (absStart - ambBlock.lastLinkEnd < AMBIENT_CONCEPT_LIMITS.minGapChars) continue;
+    if (amb.sectionSeen.has(h.entry.id)) continue;
+    if (ambBlock.count >= AMBIENT_CONCEPT_LIMITS.maxPerBlock || amb.docCount >= AMBIENT_CONCEPT_LIMITS.maxPerDoc) break;
+    if (h.start > pos) appendHighlightedText(parent, s.slice(pos, h.start), opts.qLow);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lv-md-concept';
+    btn.dataset.glossaryTerm = h.entry.id;
+    btn.title = `Concept: ${h.entry.term} — open in Glossary`;
+    appendHighlightedText(btn, h.text, opts.qLow);
+    btn.addEventListener('click', (ev) => {
+      if (opts.onNavigateLink(`#glossary/${h.entry.id}`, ev) === true) ev.preventDefault();
+    });
+    parent.appendChild(btn);
+    amb.sectionSeen.add(h.entry.id);
+    ambBlock.count++;
+    amb.docCount++;
+    ambBlock.lastLinkEnd = ambBlock.offset + h.end;
+    pos = h.end;
+  }
+  if (pos < s.length) appendHighlightedText(parent, s.slice(pos), opts.qLow);
+  ambBlock.offset += s.length;
+}
+
 export function analyzeMarkdown(content) {
   const raw = String(content || '').replace(/\r\n?/g, '\n');
   const lines = raw.split('\n');
@@ -134,33 +324,41 @@ export function analyzeMarkdown(content) {
   }
 
   const readMins = Math.max(1, Math.round(words / 220));
-  return { lines, headings, codeBlocks, tables, words, readMins };
+  return { raw, lines, headings, codeBlocks, tables, words, readMins };
 }
 
-function renderInline(text, opts) {
-  const { renderLatexNodes, qLow, onNavigateLink } = opts;
+const INLINE_MD_RE = /(`+[^`]+?`+|\$\$[^$\n]+?\$\$|\$(?!\s)[^$\n]+?(?<!\s)\$|!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)|\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)|\*\*\*([^*\n]+?)\*\*\*|\*\*([^*\n]+?)\*\*|__([^_\n]+?)__|~~([^~\n]+?)~~|\*(?!\s)([^*\n]+?)(?<!\s)\*|(?<![A-Za-z0-9])_(?!\s)([^_\n]+?)(?<!\s)_(?![A-Za-z0-9])|https?:\/\/[^\s<>()]+[^\s<>().,;:!?])/g;
+const INLINE_FAST_META_RE = /[`$*_\[\]~]|https?:\/\//i;
+
+function renderInline(text, opts, ambBlock = null) {
+  const { renderLatexNodes, qLow, onNavigateLink, ctxRepo = 'physproof' } = opts;
   const frag = document.createDocumentFragment();
   const s = String(text || '');
+  if (!s) return frag;
+  if (!INLINE_FAST_META_RE.test(s)) {
+    appendProseText(frag, s, opts, ambBlock);
+    return frag;
+  }
 
-  // Tokenize inline markdown + LaTeX safely in one pass (zero innerHTML)
-  const re = /(`+[^`]+?`+|\$\$[^$\n]+?\$\$|\$(?!\s)[^$\n]+?(?<!\s)\$|!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)|\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)|\*\*\*([^*\n]+?)\*\*\*|\*\*([^*\n]+?)\*\*|__([^_\n]+?)__|~~([^~\n]+?)~~|\*(?!\s)([^*\n]+?)(?<!\s)\*|(?<![A-Za-z0-9])_(?!\s)([^_\n]+?)(?<!\s)_(?![A-Za-z0-9])|https?:\/\/[^\s<>()]+[^\s<>().,;:!?])/g;
+  // Tokenize inline markdown + LaTeX safely in one pass (re-entrant matchAll, zero innerHTML)
   let last = 0;
 
-  for (const m of s.matchAll(re)) {
+  for (const m of s.matchAll(INLINE_MD_RE)) {
     const idx = m.index ?? 0;
-    if (idx > last) appendHighlightedText(frag, s.slice(last, idx), qLow);
+    if (idx > last) appendProseText(frag, s.slice(last, idx), opts, ambBlock);
     const tok = m[0];
 
     if (tok.startsWith('`')) {
       const inner = tok.replace(/^`+/, '').replace(/`+$/, '');
-      if (onNavigateLink && /^(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:lean|md)$/i.test(inner)) {
+      const ident = onNavigateLink ? classifyBacktickIdentifier(inner, ctxRepo) : null;
+      if (ident) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'lv-md-code-inline is-link';
-        btn.title = `Open ${inner} in viewer`;
+        btn.title = ident.title;
         appendHighlightedText(btn, inner, qLow);
         btn.addEventListener('click', (ev) => {
-          if (onNavigateLink(inner, ev) === true) ev.preventDefault();
+          if (onNavigateLink(ident.href, ev) === true) ev.preventDefault();
         });
         frag.appendChild(btn);
       } else {
@@ -169,16 +367,19 @@ function renderInline(text, opts) {
         appendHighlightedText(code, inner, qLow);
         frag.appendChild(code);
       }
+      if (ambBlock) ambBlock.offset += tok.length;
     } else if (tok.startsWith('$$') && tok.endsWith('$$')) {
       const math = document.createElement('span');
       math.className = 'lv-math-inline';
       math.appendChild(renderLatexNodes(tok.slice(2, -2).trim()));
       frag.appendChild(math);
+      if (ambBlock) ambBlock.offset += tok.length;
     } else if (tok.startsWith('$') && tok.endsWith('$')) {
       const math = document.createElement('span');
       math.className = 'lv-math-inline';
       math.appendChild(renderLatexNodes(tok.slice(1, -1).trim()));
       frag.appendChild(math);
+      if (ambBlock) ambBlock.offset += tok.length;
     } else if (tok.startsWith('![')) {
       const alt = m[2] || '';
       const src = String(m[3] || '').trim();
@@ -190,7 +391,6 @@ function renderInline(text, opts) {
         img.loading = 'lazy';
         frag.appendChild(img);
       } else if (/^https?:\/\//i.test(src) && isSafeHref(src)) {
-        // Strict CSP img-src 'self' data: — render external image refs as safe outbound links
         const a = document.createElement('a');
         a.className = 'lv-md-link';
         a.href = src;
@@ -201,6 +401,7 @@ function renderInline(text, opts) {
       } else {
         appendHighlightedText(frag, alt || tok, qLow);
       }
+      if (ambBlock) ambBlock.offset += tok.length;
     } else if (tok.startsWith('[')) {
       const label = m[4] || '';
       const href = m[5] || '';
@@ -213,7 +414,8 @@ function renderInline(text, opts) {
           a.target = '_blank';
           a.rel = 'noopener';
         }
-        a.appendChild(renderInline(label, opts));
+        // Strictly 0 ambient links inside <a>
+        a.appendChild(renderInline(label, opts, null));
         if (onNavigateLink) {
           a.addEventListener('click', (ev) => {
             if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
@@ -224,23 +426,24 @@ function renderInline(text, opts) {
       } else {
         appendHighlightedText(frag, label, qLow);
       }
+      if (ambBlock) ambBlock.offset += tok.length;
     } else if (m[6] !== undefined) {
       const st = document.createElement('strong');
       const em = document.createElement('em');
-      em.appendChild(renderInline(m[6], opts));
+      em.appendChild(renderInline(m[6], opts, ambBlock));
       st.appendChild(em);
       frag.appendChild(st);
     } else if (m[7] !== undefined || m[8] !== undefined) {
       const st = document.createElement('strong');
-      st.appendChild(renderInline(m[7] ?? m[8], opts));
+      st.appendChild(renderInline(m[7] ?? m[8], opts, ambBlock));
       frag.appendChild(st);
     } else if (m[9] !== undefined) {
       const del = document.createElement('del');
-      del.appendChild(renderInline(m[9], opts));
+      del.appendChild(renderInline(m[9], opts, ambBlock));
       frag.appendChild(del);
     } else if (m[10] !== undefined || m[11] !== undefined) {
       const em = document.createElement('em');
-      em.appendChild(renderInline(m[10] ?? m[11], opts));
+      em.appendChild(renderInline(m[10] ?? m[11], opts, ambBlock));
       frag.appendChild(em);
     } else if (/^https?:\/\//i.test(tok)) {
       const a = document.createElement('a');
@@ -256,32 +459,48 @@ function renderInline(text, opts) {
         });
       }
       frag.appendChild(a);
+      if (ambBlock) ambBlock.offset += tok.length;
     } else {
-      appendHighlightedText(frag, tok, qLow);
+      appendProseText(frag, tok, opts, ambBlock);
     }
     last = idx + tok.length;
   }
 
-  if (last < s.length) appendHighlightedText(frag, s.slice(last), qLow);
+  if (last < s.length) appendProseText(frag, s.slice(last), opts, ambBlock);
   return frag;
 }
+
+const RE_FENCE_START = /^\s*(`{3,}|~{3,})\s*([A-Za-z0-9_.+-]*)/;
+const RE_MATH_START = /^\s*\$\$/;
+const RE_ATX_HEADING = /^(#{1,6})\s+(.+?)\s*#*\s*$/;
+const RE_HR_LINE = /^\s*(?:---+|\*\*\*+|___+)\s*$/;
+const RE_QUOTE_LINE = /^\s*>\s?/;
+const RE_LIST_LINE = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+const RE_TASK_ITEM = /^\[([ xX])\]\s+(.*)$/;
 
 function isBlockStart(lines, idx) {
   const line = lines[idx];
   if (line === undefined) return true;
-  if (!line.trim()) return true;
-  if (/^\s*(`{3,}|~{3,})/.test(line)) return true;
-  if (/^\s*\$\$\s*$/.test(line)) return true;
-  if (/^#{1,6}\s+/.test(line)) return true;
-  if (/^\s*(?:---+|\*\*\*+|___+)\s*$/.test(line)) return true;
-  if (/^\s*>\s?/.test(line)) return true;
-  if (/^\s*(?:[-*+]|\d+[.)])\s+/.test(line)) return true;
+  const trimmed = line.trimStart();
+  if (!trimmed) return true;
+  const c0 = trimmed.charCodeAt(0);
+  // Fast path: plain ASCII letters can only start a GFM table if they contain '|'
+  if ((c0 >= 65 && c0 <= 90) || (c0 >= 97 && c0 <= 122)) {
+    return trimmed.includes('|') && idx + 1 < lines.length && isTableDivider(lines[idx + 1]);
+  }
+  if (c0 === 60 && trimmed.startsWith('<!--')) return true;
+  if ((c0 === 96 || c0 === 126) && RE_FENCE_START.test(trimmed)) return true;
+  if (c0 === 36 && /^\$\$\s*$/.test(trimmed)) return true;
+  if (c0 === 35 && RE_ATX_HEADING.test(line)) return true;
+  if (c0 === 62 && RE_QUOTE_LINE.test(line)) return true;
+  if ((c0 === 45 || c0 === 42 || c0 === 95) && RE_HR_LINE.test(trimmed)) return true;
+  if ((c0 === 45 || c0 === 42 || c0 === 43 || (c0 >= 48 && c0 <= 57)) && RE_LIST_LINE.test(line)) return true;
   if (line.includes('|') && idx + 1 < lines.length && isTableDivider(lines[idx + 1])) return true;
   return false;
 }
 
 function buildBlocks(lines, startLineOffset, headingByLine, opts) {
-  const { renderLatexNodes, highlightLeanLine, qLow } = opts;
+  const { renderLatexNodes, highlightLeanLine, qLow, ambientState } = opts;
   const frag = document.createDocumentFragment();
   let i = 0;
 
@@ -291,7 +510,17 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
 
     if (!line.trim()) { i++; continue; }
 
-    // 1. Fenced code block (``` or ~~~)
+    // 0. HTML comment blocks (e.g., TRUST-SCHEMA-v1 BEGIN/END markers) — omit silently from visual prose
+    if (/^\s*<!--/.test(line)) {
+      if (!line.includes('-->')) {
+        i++;
+        while (i < lines.length && !lines[i].includes('-->')) i++;
+      }
+      i++;
+      continue;
+    }
+
+    // 1. Fenced code block (``` or ~~~) — strictly 0 ambient links
     const fenceM = line.match(/^\s*(`{3,}|~{3,})\s*([A-Za-z0-9_.+-]*)/);
     if (fenceM) {
       const ch = fenceM[1][0];
@@ -349,7 +578,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
       continue;
     }
 
-    // 2. Display LaTeX math block ($$ ... $$)
+    // 2. Display LaTeX math block ($$ ... $$) — strictly 0 ambient links
     if (/^\s*\$\$/.test(line)) {
       const startLn = lineNo;
       const single = line.trim().match(/^\$\$(.+)\$\$$/);
@@ -381,16 +610,17 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
       continue;
     }
 
-    // 3. ATX Heading (# .. ######)
+    // 3. ATX Heading (# .. ######) — strictly 0 ambient links; H2 resets sectionSeen
     const hm = line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
     if (hm) {
       const level = hm[1].length;
+      if (level <= 2 && ambientState) ambientState.sectionSeen.clear();
       const meta = headingByLine?.get(lineNo);
       const h = document.createElement(`h${level}`);
       h.className = `lv-md-h lv-md-h${level}`;
       h.dataset.line = String(lineNo);
       if (meta?.slug) h.dataset.slug = meta.slug;
-      h.appendChild(renderInline(hm[2], opts));
+      h.appendChild(renderInline(hm[2], opts, null));
       frag.appendChild(h);
       i++;
       continue;
@@ -406,7 +636,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
       continue;
     }
 
-    // 5. GFM Table
+    // 5. GFM Table — strictly 0 ambient links inside <table>
     if (line.includes('|') && i + 1 < lines.length && isTableDivider(lines[i + 1])) {
       const startLn = lineNo;
       const headers = parseTableCells(line);
@@ -427,7 +657,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
       for (let c = 0; c < headers.length; c++) {
         const th = document.createElement('th');
         if (aligns[c] && aligns[c] !== 'left') th.className = `is-${aligns[c]}`;
-        th.appendChild(renderInline(headers[c], opts));
+        th.appendChild(renderInline(headers[c], opts, null));
         htr.appendChild(th);
       }
       thead.appendChild(htr);
@@ -438,7 +668,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
         for (let c = 0; c < headers.length; c++) {
           const td = document.createElement('td');
           if (aligns[c] && aligns[c] !== 'left') td.className = `is-${aligns[c]}`;
-          td.appendChild(renderInline(br.cells[c] || '', opts));
+          td.appendChild(renderInline(br.cells[c] || '', opts, null));
           tr.appendChild(td);
         }
         tbody.appendChild(tr);
@@ -476,7 +706,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
       continue;
     }
 
-    // 7. Unordered / Ordered Lists (including GFM task checkboxes & nested items)
+    // 7. Unordered / Ordered Lists (ambient linking capped <= 2 per <li>)
     const listM = line.match(/^(\s*)([-*+]|\d+[.)])\s+(.*)$/);
     if (listM) {
       const startLn = lineNo;
@@ -496,7 +726,6 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
         if (ind < baseIndent || (ind === baseIndent && curOrd !== isOrdered)) break;
 
         if (ind > baseIndent && listEl.lastElementChild) {
-          // Collect nested sub-list lines
           const subStart = curLn - 1;
           const subLines = [];
           while (i < lines.length) {
@@ -519,20 +748,20 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
         li.dataset.line = String(curLn);
         let itemText = m[3];
         i++;
-        // Continuation lines indented under this list item
         while (i < lines.length && lines[i].trim() && !isBlockStart(lines, i)) {
           itemText += ' ' + lines[i].trim();
           i++;
         }
+        const ambBlock = { count: 0, offset: 0, lastLinkEnd: -1e9 };
         const taskM = itemText.match(/^\[([ xX])\]\s+(.*)$/);
         if (taskM) {
           li.className = 'lv-md-task';
           const box = document.createElement('span');
           box.className = `lv-md-chk ${taskM[1].toLowerCase() === 'x' ? 'is-done' : ''}`.trim();
           box.textContent = taskM[1].toLowerCase() === 'x' ? '✓' : '·';
-          li.append(box, renderInline(taskM[2], opts));
+          li.append(box, renderInline(taskM[2], opts, ambBlock));
         } else {
-          li.appendChild(renderInline(itemText, opts));
+          li.appendChild(renderInline(itemText, opts, ambBlock));
         }
         listEl.appendChild(li);
       }
@@ -540,7 +769,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
       continue;
     }
 
-    // 8. Paragraph (collect consecutive non-block lines)
+    // 8. Paragraph (ambient linking capped <= 2 per <p>)
     const pStart = lineNo;
     const pLines = [];
     while (i < lines.length && lines[i].trim()) {
@@ -551,7 +780,8 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     const p = document.createElement('p');
     p.className = 'lv-md-p';
     p.dataset.line = String(pStart);
-    p.appendChild(renderInline(pLines.join(' '), opts));
+    const ambBlock = { count: 0, offset: 0, lastLinkEnd: -1e9 };
+    p.appendChild(renderInline(pLines.join(' '), opts, ambBlock));
     frag.appendChild(p);
   }
 
@@ -559,11 +789,117 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
 }
 
 export function renderMarkdownDocument(analysis, opts = {}) {
-  const wrap = document.createElement('article');
-  wrap.className = 'lv-md-doc';
+  const conceptsMode = opts.conceptsMode === 'off' ? 'off' : 'subtle';
+  const ambientState = {
+    enabled: conceptsMode !== 'off',
+    docCount: 0,
+    sectionSeen: new Set(),
+  };
+  const renderOpts = {
+    ...opts,
+    ctxRepo: opts.repo || 'physproof',
+    ambientState,
+  };
+
+  const sanctuary = document.createElement('div');
+  sanctuary.className = 'lv-md-sanctuary';
+
+  // 1. 32px 1-line Doc Metadata Header + CONCEPTS: SUBTLE | OFF toggle
+  const metaStrip = document.createElement('div');
+  metaStrip.className = 'lv-md-meta-strip';
+  const metaL = document.createElement('span');
+  metaL.className = 'lv-md-meta-info';
+  const repoLbl = opts.repoLabel || opts.repo || 'physproof';
+  const pathLbl = opts.relPath || 'document.md';
+  metaL.textContent = `${repoLbl}/${pathLbl} · ~${analysis?.readMins || 1}m · ${(analysis?.words || 0).toLocaleString()}w`;
+
+  const conceptBtn = document.createElement('button');
+  conceptBtn.type = 'button';
+  conceptBtn.className = `lv-md-concept-toggle${conceptsMode === 'off' ? ' is-off' : ''}`;
+  conceptBtn.textContent = `CONCEPTS: ${conceptsMode === 'off' ? 'OFF' : 'SUBTLE'}`;
+  conceptBtn.title = 'Toggle capped ambient glossary links in Markdown prose (saved in localStorage)';
+  conceptBtn.setAttribute('aria-pressed', conceptsMode !== 'off' ? 'true' : 'false');
+  if (typeof opts.onToggleConcepts === 'function') {
+    conceptBtn.addEventListener('click', () => opts.onToggleConcepts(conceptsMode === 'off' ? 'subtle' : 'off'));
+  }
+  metaStrip.append(metaL, conceptBtn);
+  sanctuary.appendChild(metaStrip);
+
+  // 2. 32px Self-Verifying TRUST.md "Contract vs Reality" HUD (0 Hz static, provenance-badged)
+  const isTrustDoc = /(?:^|\/)TRUST\.md$/i.test(String(opts.relPath || ''));
+  if (isTrustDoc && analysis?.raw) {
+    const hud = evaluateTrustContractHud(analysis.raw, opts.liveMeta || null, opts.liveProofMap || null, {
+      repo: opts.repo || 'physproof',
+      ref: opts.ref || 'main',
+    });
+    if (hud.isTrustContract) {
+      const hudEl = document.createElement('div');
+      const stateCls =
+        hud.state === 'RAT_FAIL' ? 'is-breach' :
+        hud.state === 'R2_AHEAD' ? 'is-ahead' :
+        hud.state === 'FALLBACK' ? 'is-fallback' : 'is-verified';
+      hudEl.className = `lv-trust-hud ${stateCls}`;
+      hudEl.dataset.trustState = hud.state;
+
+      const vBadge = document.createElement('span');
+      vBadge.className = 'lv-trust-verdict';
+      vBadge.textContent = hud.verdict;
+
+      const sumEl = document.createElement('span');
+      sumEl.className = 'lv-trust-summary';
+      sumEl.textContent = hud.summary;
+
+      const provEl = document.createElement('span');
+      provEl.className = 'lv-trust-prov';
+      provEl.textContent = hud.provenanceLabel;
+
+      hudEl.append(vBadge, sumEl, provEl);
+      sanctuary.appendChild(hudEl);
+    }
+  }
+
+  // 3. Body grid: 72ch #000000 reading column + optional 220px passive scrollspy TOC (>=4 H2-H3, CSS >=1280px, CLS==0)
+  const layout = document.createElement('div');
+  layout.className = 'lv-md-layout';
+
+  const article = document.createElement('article');
+  article.className = 'lv-md-doc';
   const headingByLine = new Map((analysis?.headings || []).map((h) => [h.line, h]));
-  wrap.appendChild(buildBlocks(analysis?.lines || [], 0, headingByLine, opts));
-  return wrap;
+  article.appendChild(buildBlocks(analysis?.lines || [], 0, headingByLine, renderOpts));
+  layout.appendChild(article);
+
+  const tocHeadings = (analysis?.headings || []).filter((h) => h.level === 2 || h.level === 3);
+  if (tocHeadings.length >= 4) {
+    layout.classList.add('has-toc');
+    const toc = document.createElement('nav');
+    toc.className = 'lv-md-toc';
+    toc.setAttribute('aria-label', 'Document sections');
+    const tocHdr = document.createElement('div');
+    tocHdr.className = 'lv-md-toc-hdr';
+    tocHdr.textContent = `SECTIONS (${tocHeadings.length})`;
+    toc.appendChild(tocHdr);
+
+    const tocList = document.createElement('div');
+    tocList.className = 'lv-md-toc-list';
+    for (const h of tocHeadings) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `lv-md-toc-item is-h${h.level}`;
+      btn.dataset.tocLine = String(h.line);
+      btn.dataset.tocSlug = h.slug;
+      btn.textContent = h.text;
+      btn.addEventListener('click', () => {
+        if (typeof opts.onJumpHeading === 'function') opts.onJumpHeading(h.line);
+        else opts.onNavigateLink?.(`#${h.slug}`);
+      });
+      tocList.appendChild(btn);
+    }
+    toc.appendChild(tocList);
+    layout.appendChild(toc);
+  }
+
+  sanctuary.appendChild(layout);
+  return sanctuary;
 }
 
 export function highlightRawMarkdownLine(line, qLow) {

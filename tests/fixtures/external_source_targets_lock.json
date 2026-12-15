@@ -1,0 +1,286 @@
+{
+  "schema": "ppl-external-source-lock-v1",
+  "verified_as_of": "2026-12-15",
+  "count": 31,
+  "targets": {
+    "aesop:Aesop.lean": {
+      "repo": "aesop",
+      "owner": "leanprover-community",
+      "slug": "aesop",
+      "ref": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "path": "Aesop.lean",
+      "bytes": 95,
+      "sha256": "6806b32ad8ef01dd86cbf70d72a64ab731858956522a336409804ac303b14260"
+    },
+    "batteries:Batteries.lean": {
+      "repo": "batteries",
+      "owner": "leanprover-community",
+      "slug": "batteries",
+      "ref": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "path": "Batteries.lean",
+      "bytes": 4865,
+      "sha256": "5ffd12d373afc5e051504446af3a44a1d594b2d52b8f9a49697d17f99a6a6e9c"
+    },
+    "batteries:Batteries/Tactic/OpenPrivate.lean": {
+      "repo": "batteries",
+      "owner": "leanprover-community",
+      "slug": "batteries",
+      "ref": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "path": "Batteries/Tactic/OpenPrivate.lean",
+      "bytes": 6914,
+      "sha256": "567d88539b56dfea7b345829c50ee18d138d623770669565eafddd5fea8349e9"
+    },
+    "import-graph:ImportGraph.lean": {
+      "repo": "import-graph",
+      "owner": "leanprover-community",
+      "slug": "import-graph",
+      "ref": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "path": "ImportGraph.lean",
+      "bytes": 1345,
+      "sha256": "a02eff365a0ee4d2747e95578961d81c19f71db0f2cb95e6d4869007889f70ee"
+    },
+    "import-graph:executables/Graph.lean": {
+      "repo": "import-graph",
+      "owner": "leanprover-community",
+      "slug": "import-graph",
+      "ref": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "path": "executables/Graph.lean",
+      "bytes": 9891,
+      "sha256": "4cd7a82706b0813d50e27a75621f76f979ba60997d7944b0a92087db92bf271c"
+    },
+    "lean4-cli:Cli.lean": {
+      "repo": "lean4-cli",
+      "owner": "leanprover",
+      "slug": "lean4-cli",
+      "ref": "50810f72af7618bee62fe9800dc26e806c188703",
+      "path": "Cli.lean",
+      "bytes": 60,
+      "sha256": "552ac95bbae12a1d54a0c582f171860f07eb9bbc2a4380e9cd873ec818d571b9"
+    },
+    "lean4:src/Init/Classical.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Classical.lean",
+      "bytes": 9019,
+      "sha256": "9217cf075cac15875b6fb5073ce5d150037953623fbfacac8a181214d42edd0b"
+    },
+    "lean4:src/Init/Core.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Core.lean",
+      "bytes": 96268,
+      "sha256": "c59ce725905c3878be557a5569ccbda9fa7affedfb28b2b930429eb245c1263c"
+    },
+    "lean4:src/Init/Prelude.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Prelude.lean",
+      "bytes": 241706,
+      "sha256": "4e328f8f9ab8c511907489e361c418d0d0ea31759d33863f166536c4f827133e"
+    },
+    "lean4:src/Init/Tactics.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Init/Tactics.lean",
+      "bytes": 114891,
+      "sha256": "982d2602ee1aee72783522e02387e5301f612b71e80234892d45994c0a041e16"
+    },
+    "lean4:src/Lean/Elab.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Elab.lean",
+      "bytes": 2545,
+      "sha256": "2aafee97a3016d45bd748b1c5992c79798387dbba8e2a58e13d45dec00f42297"
+    },
+    "lean4:src/Lean/Elab/Tactic/Omega.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Elab/Tactic/Omega.lean",
+      "bytes": 9449,
+      "sha256": "7a81cef2ff724f9f690993d01aef906b200ca11c36f72fb57f9e6e5eaf4ec45e"
+    },
+    "lean4:src/Lean/Expr.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Expr.lean",
+      "bytes": 87913,
+      "sha256": "c2483cdc2c5d7444b27b2e4018444b271f1d32571d6740a05946b8d7fe07222b"
+    },
+    "lean4:src/Lean/Meta/SynthInstance.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Meta/SynthInstance.lean",
+      "bytes": 69135,
+      "sha256": "d09fa49878c8fa82d7b69fed0783f818cd29c8366ab57a7c39b6a3a25eb40d67"
+    },
+    "lean4:src/Lean/Meta/Tactic/Grind.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Meta/Tactic/Grind.lean",
+      "bytes": 5360,
+      "sha256": "ee5147b793ca683d21b33379c0045d885c6954cb462b409743ab9e3936419957"
+    },
+    "lean4:src/Lean/Meta/Tactic/Simp.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Lean/Meta/Tactic/Simp.lean",
+      "bytes": 1707,
+      "sha256": "d92c0884dfbe1bf623b933b8cffb084bb15c2d8fbe9a3c33bd758478a52b78fc"
+    },
+    "lean4:src/Std/Data/HashMap.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/Std/Data/HashMap.lean",
+      "bytes": 427,
+      "sha256": "2220ba445b21283323f0ffecd450792ba3560612ff63dc8cd0ac8c239061db4a"
+    },
+    "lean4:src/lake/Lake.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/lake/Lake.lean",
+      "bytes": 342,
+      "sha256": "9615802b722678137712fb676f660294b23d4823687fabca159ed39fa03946da"
+    },
+    "lean4:src/lake/Lake/Build/Facets.lean": {
+      "repo": "lean4",
+      "owner": "leanprover",
+      "slug": "lean4",
+      "ref": "v4.36.0",
+      "path": "src/lake/Lake/Build/Facets.lean",
+      "bytes": 11790,
+      "sha256": "0b839f2bc1e8fbffb1b9753198c5d35112ac614dcc3c2cfe20cc2e0f95079bf8"
+    },
+    "leansearchclient:LeanSearchClient.lean": {
+      "repo": "leansearchclient",
+      "owner": "leanprover-community",
+      "slug": "LeanSearchClient",
+      "ref": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "path": "LeanSearchClient.lean",
+      "bytes": 279,
+      "sha256": "6d81a1665e16266ab466bb65b43d60b01de05e866ee7429f6fa0ae6b0dbc85e2"
+    },
+    "mathlib4:Cache/Main.lean": {
+      "repo": "mathlib4",
+      "owner": "leanprover-community",
+      "slug": "mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Cache/Main.lean",
+      "bytes": 14896,
+      "sha256": "3eb39cc4e623765e150ada6716c08d8755b57779ba6b1231e86968778ccc0b6b"
+    },
+    "mathlib4:Cache/Requests.lean": {
+      "repo": "mathlib4",
+      "owner": "leanprover-community",
+      "slug": "mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Cache/Requests.lean",
+      "bytes": 56184,
+      "sha256": "e72a071f9fffa85220fdfc511a118692513b7b4330b22c38e7614f0be1250ec7"
+    },
+    "mathlib4:Mathlib.lean": {
+      "repo": "mathlib4",
+      "owner": "leanprover-community",
+      "slug": "mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib.lean",
+      "bytes": 476421,
+      "sha256": "e71c7fdce49e039b0c2aeb651d8d52b6aa63c88f324a6030e205f71f7232e6a7"
+    },
+    "mathlib4:Mathlib/Tactic/Linarith.lean": {
+      "repo": "mathlib4",
+      "owner": "leanprover-community",
+      "slug": "mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Tactic/Linarith.lean",
+      "bytes": 457,
+      "sha256": "d7ac1d79b0241d8781c7d7424f72cc1fe1108ce1d69e1d0dec6295498f6e754c"
+    },
+    "mathlib4:Mathlib/Tactic/Ring.lean": {
+      "repo": "mathlib4",
+      "owner": "leanprover-community",
+      "slug": "mathlib4",
+      "ref": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "path": "Mathlib/Tactic/Ring.lean",
+      "bytes": 128,
+      "sha256": "1e849bf79141f242dd92d5a39c69b715b6db24737b88c1c8bf139d28c5c56457"
+    },
+    "nanoda:README.md": {
+      "repo": "nanoda",
+      "owner": "ammkrn",
+      "slug": "nanoda_lib",
+      "ref": "master",
+      "path": "README.md",
+      "bytes": 7140,
+      "sha256": "d4d3f3be41ba45d929481076b2635022bb72b368977116a3536795223d2c1212"
+    },
+    "nanoda:src/lib.rs": {
+      "repo": "nanoda",
+      "owner": "ammkrn",
+      "slug": "nanoda_lib",
+      "ref": "master",
+      "path": "src/lib.rs",
+      "bytes": 370,
+      "sha256": "2d4afba9c9bdedf69aa156dd83b1cef953fc33e8ecfef0b9ca8919f0c8ea7a77"
+    },
+    "plausible:Plausible.lean": {
+      "repo": "plausible",
+      "owner": "leanprover-community",
+      "slug": "plausible",
+      "ref": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "path": "Plausible.lean",
+      "bytes": 497,
+      "sha256": "b216e00a8bb4ea5445b2e3a62b8dfe94db2c558f92b07be40aac61b39330df1e"
+    },
+    "proofwidgets4:ProofWidgets.lean": {
+      "repo": "proofwidgets4",
+      "owner": "leanprover-community",
+      "slug": "ProofWidgets4",
+      "ref": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "path": "ProofWidgets.lean",
+      "bytes": 1025,
+      "sha256": "89d3d7a2ee03b48492838b6033341af6fdac4072fe4646a86f773f0293ff2452"
+    },
+    "quote4:Qq.lean": {
+      "repo": "quote4",
+      "owner": "leanprover-community",
+      "slug": "quote4",
+      "ref": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "path": "Qq.lean",
+      "bytes": 188,
+      "sha256": "dd373354d6fdf8d400b811ea10cb4148b2b86aef7267d217fdd8c846b579b15f"
+    },
+    "tauceti:TauCeti.lean": {
+      "repo": "tauceti",
+      "owner": "TauCetiProject",
+      "slug": "TauCeti",
+      "ref": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+      "path": "TauCeti.lean",
+      "bytes": 663,
+      "sha256": "1e2cafcbe370c2236831c1f2f8c383b24b246c185d2d69f28b458cde79f504eb"
+    }
+  }
+}

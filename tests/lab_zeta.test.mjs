@@ -221,7 +221,7 @@ test('v0.18.7 #lab/zeta: manifest schema, +0 B cold boot, strict CSP, routing & 
   const palSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
   const labZetaSrc = fs.readFileSync(path.join(ROOT, 'public', 'lab_zeta.js'), 'utf8');
   const labZetaCss = fs.readFileSync(path.join(ROOT, 'public', 'lab_zeta.css'), 'utf8');
-  const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
+  const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_data.js'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

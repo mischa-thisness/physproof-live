@@ -39,6 +39,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 import chronicle_build as cb  # noqa: E402
 import extract_physproof as ep  # noqa: E402
+import gate15_trust_parity as g15  # noqa: E402
 import privacy_scan as pscan  # noqa: E402
 
 USER_AGENT = "PhysProof-CitationLock/1.0 (https://physproof.thisness.us)"
@@ -1399,6 +1400,17 @@ def verify_all_gates(
                 hygiene_ok = False
                 errors.append(f"[Gate 12] check_lean_hygiene.py failed: {(res.stdout + res.stderr).strip()[:300]}")
 
+    # Gate 15: 5-Repo TRUST-SCHEMA-v1, Cross-File Parity, Docs Panel Coverage, Glossary DAG & Target Existence (<100 ms offline)
+    g15_ok, g15_report = g15.run_gate15(
+        REPO_ROOT,
+        meta_path=data_dir / "meta.json",
+        proofs_path=data_dir / "proofs.json",
+        physproof_dir=physproof_dir,
+        system_dir=physproof_system_dir,
+    )
+    if not g15_ok:
+        errors.extend(g15_report.get("errors") or [])
+
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     report = {
         "ok": len(errors) == 0,
@@ -1415,6 +1427,7 @@ def verify_all_gates(
         "hygiene_checked": run_hygiene and bool(physproof_dir and physproof_dir.is_dir()),
         "hygiene_ok": hygiene_ok,
         "chronicle_checked": chronicle_checked,
+        "gate15": g15_report,
         "errors": errors,
         "warnings": warnings,
     }
@@ -1432,8 +1445,21 @@ def main() -> int:
     parser.add_argument("--refresh-citations", action="store_true", help="Authoring-time ONLY: refresh citation_lock.json via Crossref + batched arXiv Atom API")
     parser.add_argument("--force-refresh", action="store_true", help="With --refresh-citations, re-query even unchanged entries")
     parser.add_argument("--skip-hygiene", action="store_true", help="Skip spawning check_lean_hygiene.py (e.g. when already run separately)")
+    parser.add_argument("--self-test", action="store_true", help="Run Gate 15 fail-closed mutation negative controls (< 100 ms, offline)")
     parser.add_argument("--json-report", help="Optional path to write verification report JSON")
     args = parser.parse_args()
+
+    if args.self_test:
+        st_ok, st_rep = g15.run_self_test(REPO_ROOT)
+        print(
+            f"Gate 15 --self-test {'PASSED' if st_ok else 'FAILED'} in {st_rep['elapsed_ms']:.2f}ms "
+            f"({st_rep['controls_passed']}/{st_rep['controls_total']} controls)"
+        )
+        if not st_ok:
+            for f in st_rep["failures"]:
+                print(f"  - {f}", file=sys.stderr)
+            return 1
+        return 0
 
     phys_cand = ep.resolve_physproof_dir(args.physproof_dir)
     phys_dir = phys_cand if (phys_cand / "PhysProof").is_dir() else None
@@ -1475,10 +1501,12 @@ def main() -> int:
     cal = report["calibration_suite"]
     cal_pass = sum(1 for c in cal if c["passed"])
     status_lbl = "PASSED" if ok else "FAILED"
+    g15_rep = report.get("gate15") or {}
     print(
-        f"Dossier 14-Gate Offline Verifier {status_lbl} in {report['elapsed_ms']:.1f}ms "
+        f"Dossier 15-Gate Offline Verifier {status_lbl} in {report['elapsed_ms']:.1f}ms "
         f"({report['dossiers_checked']} dossiers + {report.get('shard_dossiers_checked', 0)} shard dossiers, {report['citation_lock_entries']} locked citations, "
         f"chronicle={'OK' if report.get('chronicle_checked') and ok else ('CHECKED' if report.get('chronicle_checked') else 'SKIP')}, "
+        f"Gate15={'OK' if g15_rep.get('ok') else 'FAIL'}[{g15_rep.get('elapsed_ms', 0):.1f}ms], "
         f"E3 Calibration {cal_pass}/{len(cal)}, FP bridges={report['negative_controls']['false_positive_bridges']}, "
         f"fabricated_exps={report['negative_controls']['fabricated_experiments']})"
     )

@@ -69,8 +69,8 @@ export const SOURCE_REPO_SPECS: readonly SourceRepoSpec[] = [
     owner: 'mischa-thisness',
     repo: 'lean-quantum-info',
     fullName: 'mischa-thisness/lean-quantum-info',
-    pinnedRef: 'main',
-    fallbackRefs: ['main', 'master'],
+    pinnedRef: '98e165e0348c67854470d2e568d4b39310da3a5f',
+    fallbackRefs: ['main'],
     license: 'MIT',
     aliases: ['quantuminfo', 'lean-quantum-info', 'mischa-thisness/lean-quantum-info'],
     defaultEntry: 'README.md',
@@ -201,8 +201,8 @@ export const SOURCE_REPO_SPECS: readonly SourceRepoSpec[] = [
     owner: 'ammkrn',
     repo: 'nanoda_lib',
     fullName: 'ammkrn/nanoda_lib',
-    pinnedRef: 'v0.4.33',
-    fallbackRefs: ['main', 'master'],
+    pinnedRef: 'master',
+    fallbackRefs: ['main'],
     license: 'Apache-2.0',
     aliases: ['nanoda', 'nanoda_lib', 'ammkrn/nanoda_lib'],
     defaultEntry: 'README.md',
@@ -219,18 +219,43 @@ for (const spec of SOURCE_REPO_SPECS) {
   for (const a of spec.aliases) REPO_BY_ALIAS.set(a.toLowerCase(), spec);
 }
 
+// Defense-in-depth deny-list enforced across ALL repos, extensions, and SHAs (CNL-20261215-64E6).
+export const SENSITIVE_SRC_DENY_RE =
+  /(?:^|\/)\.[^/]+|(?:^|\/)(?:wrangler\.(?:toml|json|jsonc)|worker-configuration\.d\.ts|package(?:-lock)?\.json|tsconfig(?:\.[A-Za-z0-9_-]+)?\.json|credits\.json)$|(?:secret|token|credential|private[_-]?key|id_rsa|id_ed25519)|\.(?:pem|key|p12|pfx)$/i;
+
 export const SAFE_SRC_PATH_RE =
   /^(?:lean-toolchain|LICENSE|[A-Za-z0-9_.'/-]{1,220}\.(?:lean|v|sv|rs|py|toml|json|md|yaml|yml|bib|cff|txt))$/;
 
-export const SAFE_SHA_RE =
-  /^(?:main|master|[0-9a-f]{7,40}|v?[0-9]+(?:\.[0-9]+){1,3}(?:-[A-Za-z0-9._-]+)?)$/i;
+// First-party PhysProof repositories (`owner === 'mischa-thisness'`) additionally permit
+// `.ts`, `.mjs`, `.js`, `.css`, `.wgsl` source reads behind SENSITIVE_SRC_DENY_RE + application/json + nosniff.
+export const SAFE_SRC_PATH_FIRST_PARTY_RE =
+  /^(?:lean-toolchain|LICENSE|[A-Za-z0-9_.'/-]{1,220}\.(?:lean|v|sv|rs|py|toml|json|md|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl))$/;
 
-export function isValidSourcePath(rawPath: string): boolean {
+export const EXACT_COMMIT_SHA40_RE = /^[0-9a-f]{40}$/;
+
+export const SAFE_SHA_RE =
+  /^(?:main|master|[0-9a-f]{40}|v?[0-9]+(?:\.[0-9]+){1,3}(?:-[A-Za-z0-9._-]+)?)$/;
+
+export function isValidSourcePath(rawPath: string, spec?: SourceRepoSpec | null): boolean {
   if (!rawPath || rawPath.length > 230) return false;
   if (rawPath.startsWith('/') || rawPath.includes('..') || rawPath.includes('//') || rawPath.includes('\\')) {
     return false;
   }
+  if (SENSITIVE_SRC_DENY_RE.test(rawPath)) return false;
+  if (spec && spec.owner === 'mischa-thisness') {
+    return SAFE_SRC_PATH_FIRST_PARTY_RE.test(rawPath);
+  }
   return SAFE_SRC_PATH_RE.test(rawPath);
+}
+
+export function isAllowedSourceSha(spec: SourceRepoSpec, shaParam: string): boolean {
+  const req = String(shaParam || '').trim();
+  if (!req) return true;
+  if (req === spec.pinnedRef || spec.fallbackRefs.includes(req)) return true;
+  if (spec.owner === 'mischa-thisness' && (req === 'main' || req === 'master')) return true;
+  if (spec.owner !== 'mischa-thisness' && (req === 'main' || req === 'master')) return true;
+  // Non-pinned commit overrides MUST be exact lowercase 40-hex commit SHAs (prevents short-SHA amplification).
+  return EXACT_COMMIT_SHA40_RE.test(req);
 }
 
 export function resolveSourceRepo(repoParam: string): SourceRepoSpec | null {
@@ -242,20 +267,15 @@ export function buildSourcePathCandidates(spec: SourceRepoSpec, rawPath: string)
   const out: string[] = [];
   const push = (p: string) => {
     const clean = p.replace(/^\/+/, '');
-    if (clean && isValidSourcePath(clean) && !out.includes(clean)) out.push(clean);
+    if (clean && isValidSourcePath(clean, spec) && !out.includes(clean)) out.push(clean);
   };
 
   if (spec.id === 'physproof') {
     if (rawPath.startsWith('OAI/')) push(`vendor/openai-pi-exponent/${rawPath}`);
     if (rawPath.startsWith('EllipticPdes/')) push(`vendor/elliptic-pde/${rawPath}`);
     push(rawPath);
-    if (rawPath.startsWith('PhysProof/QuantumInfo/')) {
-      push(`vendor/lean-quantuminfo/${rawPath.slice('PhysProof/'.length)}`);
-    } else if (rawPath.startsWith('QuantumInfo/')) {
+    if (rawPath.startsWith('QuantumInfo/')) {
       push(`PhysProof/${rawPath}`);
-      push(`vendor/lean-quantuminfo/${rawPath}`);
-    } else if (rawPath.startsWith('ClassicalInfo/')) {
-      push(`vendor/lean-quantuminfo/${rawPath}`);
     }
     return out;
   }
@@ -294,6 +314,12 @@ export function buildSourceRefCandidates(spec: SourceRepoSpec, shaParam: string)
   const push = (r: string) => {
     if (r && SAFE_SHA_RE.test(r) && !out.includes(r)) out.push(r);
   };
+  // Non-pinned explicit 40-hex commit SHA override: cap probes strictly to <= 2 (requested SHA + pinnedRef).
+  if (req && EXACT_COMMIT_SHA40_RE.test(req) && req !== spec.pinnedRef) {
+    push(req);
+    push(spec.pinnedRef);
+    return out.slice(0, 2);
+  }
   // For pinned upstream repos, if caller passed generic 'main' when repo uses a pinned SHA/master/tag,
   // try pinnedRef first so line numbers match our exact lake-manifest.json closure.
   const isUpstreamPinned = spec.owner !== 'mischa-thisness' && spec.pinnedRef !== 'main';
@@ -332,6 +358,27 @@ export interface FetchedSourceErr {
 
 export type FetchedSourceResult = FetchedSourceOk | FetchedSourceErr;
 
+export const SOURCE_RESPONSE_LOCK_HEADERS: Readonly<Record<string, string>> = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'X-Content-Type-Options': 'nosniff',
+};
+
+export function buildSourceJsonResponse(
+  data: unknown,
+  status = 200,
+  extra: Record<string, string> = {}
+): Response {
+  // Unconditionally lock JSON + nosniff regardless of caller Accept header or extra headers (zero CSP gadget).
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      ...extra,
+      'Content-Type': 'application/json; charset=utf-8',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+}
+
 export async function fetchAllowlistedSource(args: {
   rawPath: string;
   repoParam: string;
@@ -340,16 +387,22 @@ export async function fetchAllowlistedSource(args: {
   signal?: AbortSignal;
 }): Promise<FetchedSourceResult> {
   const rawPath = String(args.rawPath || '').trim().replace(/^\/+/, '');
-  if (!isValidSourcePath(rawPath)) {
-    return { ok: false, status: 400, error: 'invalid_source_path', repo: args.repoParam || '', ref: '', path: rawPath };
-  }
   const spec = resolveSourceRepo(args.repoParam || 'physproof');
   if (!spec) {
     return { ok: false, status: 400, error: 'invalid_repo', repo: args.repoParam || '', ref: '', path: rawPath };
   }
+  if (!isValidSourcePath(rawPath, spec)) {
+    return { ok: false, status: 400, error: 'invalid_source_path', repo: spec.id, ref: '', path: rawPath };
+  }
+  const shaParam = String(args.shaParam || '').trim();
+  if (!isAllowedSourceSha(spec, shaParam)) {
+    return { ok: false, status: 400, error: 'invalid_sha', repo: spec.id, ref: shaParam, path: rawPath };
+  }
 
   const paths = buildSourcePathCandidates(spec, rawPath);
-  const refs = buildSourceRefCandidates(spec, args.shaParam || '');
+  const refs = buildSourceRefCandidates(spec, shaParam);
+  const isNonPinnedSha = Boolean(shaParam && shaParam !== spec.pinnedRef && !spec.fallbackRefs.includes(shaParam));
+  const maxProbes = isNonPinnedSha ? 2 : 6;
 
   const fetchRaw = (owner: string, repo: string, ref: string, p: string) =>
     fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${p}`, {
@@ -367,20 +420,20 @@ export async function fetchAllowlistedSource(args: {
       attempts.push({ owner: spec.owner, repo: spec.repo, id: spec.id, license: spec.license, ref: r, path: p });
     }
   }
-  // Cross-repo fallback: QuantumInfo / ClassicalInfo vendored slice also lives in mischa-thisness/lean-quantum-info
+  // Cross-repo fallback: archival ClassicalInfo / QuantumInfo slice lives in frozen mischa-thisness/lean-quantum-info @ 98e165e
   if (spec.id === 'physproof' && /^(?:QuantumInfo|ClassicalInfo)\//.test(rawPath)) {
     attempts.push({
       owner: 'mischa-thisness',
       repo: 'lean-quantum-info',
       id: 'quantuminfo',
       license: 'MIT',
-      ref: 'main',
+      ref: '98e165e0348c67854470d2e568d4b39310da3a5f',
       path: rawPath,
     });
   }
 
   let matched: { res: Response; attempt: (typeof attempts)[number] } | null = null;
-  for (const attempt of attempts.slice(0, 6)) {
+  for (const attempt of attempts.slice(0, maxProbes)) {
     lastRef = attempt.ref;
     lastPath = attempt.path;
     let res: Response;

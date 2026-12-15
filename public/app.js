@@ -376,11 +376,10 @@ function fmtAgo(ts) {
 }
 
 function githubUrlFor(row) {
-  const sha = meta?.head_sha || 'main';
-  const rel = row.vendored
-    ? `vendor/lean-quantuminfo/${row.path.replace(/\./g, '/')}.lean`
-    : `${row.path.replace(/\./g, '/')}.lean`;
-  return `https://github.com/mischa-thisness/PhysProof/blob/${sha}/${rel}`;
+  const p = `${row.path.replace(/\./g, '/')}.lean`;
+  if (row.path.startsWith('ClassicalInfo.')) return `https://github.com/mischa-thisness/lean-quantum-info/blob/98e165e0348c67854470d2e568d4b39310da3a5f/${p}`;
+  const pre = row.path.startsWith('OAI.') ? 'vendor/openai-pi-exponent/' : row.path.startsWith('EllipticPdes.') ? 'vendor/elliptic-pde/' : '';
+  return `https://github.com/mischa-thisness/PhysProof/blob/${meta?.head_sha || 'main'}/${pre}${p}`;
 }
 
 function fmtCompactNum(n) {
@@ -1481,23 +1480,13 @@ function populateHeader(edgeInfo) {
     const ppLine = el('st-pp-line');
     if (ppLine) {
       const uph = pp.unused_physics_hyp != null ? ` · ${pp.unused_physics_hyp} unusedPhysHyp` : '';
-      ppLine.textContent =
-        `${pp.implemented_by ?? 0} impl_by · ${pp.csimp ?? 0} csimp · ${pp.extern ?? 0} @[extern] · ` +
-        `${pp.unsafe ?? 0} unsafe · ${pp.skip_kernel_tc ?? 0} skipKernelTC · ${pp.trusted_arith ?? 0} trustedArith · ` +
-        `${pp.native_decide_hits ?? 24}/${pp.native_decide_ceiling ?? 24} pinned !ND${uph}`;
+      ppLine.textContent = `${pp.implemented_by ?? 0} impl_by · ${pp.csimp ?? 0} csimp · ${pp.extern ?? 0} @[extern] · ${pp.unsafe ?? 0} unsafe · ${pp.skip_kernel_tc ?? 0} skipKernelTC · ${pp.trusted_arith ?? 0} trustedArith · ${pp.native_decide_hits ?? 24}/${pp.native_decide_ceiling ?? 24} pinned !ND${uph}`;
     }
-    const ppLink = el('st-pp-link');
-    if (ppLink && pp.trust_url) ppLink.href = pp.trust_url;
     const sysLine = el('st-sys-line');
     if (sysLine) {
       const fTag = sy.scanned && sy.lean_files ? ` (${sy.lean_files} files)` : '';
-      sysLine.textContent =
-        `${sy.implemented_by ?? 0} impl_by · ${sy.csimp ?? 0} csimp · ${sy.extern ?? 0} @[extern] · ` +
-        `${sy.unsafe ?? 0} unsafe · ${sy.skip_kernel_tc ?? 0} skipKernelTC · ${sy.trusted_arith ?? 0} trustedArith · ` +
-        `${sy.native_decide_hits ?? 0} !ND · Zero-Mathlib Core${fTag}`;
+      sysLine.textContent = `${sy.implemented_by ?? 0} impl_by · ${sy.csimp ?? 0} csimp · ${sy.extern ?? 0} @[extern] · ${sy.unsafe ?? 0} unsafe · ${sy.skip_kernel_tc ?? 0} skipKernelTC · ${sy.trusted_arith ?? 0} trustedArith · ${sy.native_decide_hits ?? 0} !ND · Zero-Mathlib Core${fTag}`;
     }
-    const sysLink = el('st-sys-link');
-    if (sysLink && sy.trust_url) sysLink.href = sy.trust_url;
   }
   const engSub = el('stat-engine-sub');
   if (engSub && meta?.bin_bytes) {
@@ -2410,6 +2399,8 @@ function wireEvents() {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const dBtn = e.target?.closest?.('button[data-docs-panel]');
     if (dBtn) { import(assetUrl('/docs_catalog.js')).then((m) => m.toggleDocsPopover(dBtn.dataset.docsPanel, dBtn, openLeanViewer)); return; }
+    const dEl = e.target?.closest?.('[data-doc-repo]');
+    if (dEl) { e.preventDefault(); setStackOpen(false); openLeanViewer(dEl.dataset.docPath, { kind: 'md', repo: dEl.dataset.docRepo, relPath: dEl.dataset.docPath, sha: 'main' }); return; }
     const a = e.target?.closest?.('a[href]');
     const h = a && a.id !== 'lv-gh-link' ? a.getAttribute('href') || '' : '';
     if (h === '#glossary' || h.startsWith('#glossary/')) { e.preventDefault(); openLeanViewer('glossary', { kind: 'glossary', term: decodeURIComponent(h.slice(10)) }); return; }
@@ -2422,43 +2413,25 @@ function wireEvents() {
     e.currentTarget.setAttribute('aria-expanded', o ? 'true' : 'false');
   });
   if (shortcutsBtn && shortcutsPop) {
-    shortcutsBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setStackOpen(false);
-      setAgentsOpen(false);
-      setShortcutsOpen(shortcutsPop.hidden);
-    });
+    shortcutsBtn.addEventListener('click', (e) => { e.stopPropagation(); setStackOpen(false); setAgentsOpen(false); setShortcutsOpen(shortcutsPop.hidden); });
     shortcutsCloseBtn?.addEventListener('click', () => setShortcutsOpen(false));
-    document.addEventListener('click', (e) => {
-      if (!shortcutsPop.hidden && !e.target.closest('#shortcuts-pop') && !e.target.closest('#shortcuts-btn')) {
-        setShortcutsOpen(false);
-      }
-    });
+    document.addEventListener('click', (e) => { if (!shortcutsPop.hidden && !e.target.closest('#shortcuts-pop,#shortcuts-btn')) setShortcutsOpen(false); });
   }
   if (stackToggleBtn && stackPop) {
-    stackToggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setShortcutsOpen(false);
-      setAgentsOpen(false);
-      setStackOpen(stackPop.hidden);
-    });
+    stackToggleBtn.addEventListener('click', (e) => { e.stopPropagation(); setShortcutsOpen(false); setAgentsOpen(false); setStackOpen(stackPop.hidden); });
     stackCloseBtn?.addEventListener('click', () => setStackOpen(false));
     stackPop.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-stack-jump]');
       if (!btn) return;
-      const target = btn.getAttribute('data-stack-jump');
+      const t = btn.getAttribute('data-stack-jump');
       setStackOpen(false);
-      if (target === 'verify') ensureKernelDrawer(true);
-      else if (target === 'agents-pop') setAgentsOpen(true);
-      else if (target === 'soc-die') openSiliconView(null, 'die');
-      else if (target === 'journal-threads') openJournalFocus({ sectionId: 'journal-threads' });
-      else if (target) switchView(target);
+      if (t === 'verify') ensureKernelDrawer(true);
+      else if (t === 'agents-pop') setAgentsOpen(true);
+      else if (t === 'soc-die') openSiliconView(null, 'die');
+      else if (t === 'journal-threads') openJournalFocus({ sectionId: 'journal-threads' });
+      else if (t) switchView(t);
     });
-    document.addEventListener('click', (e) => {
-      if (!stackPop.hidden && !e.target.closest('#stack-pop') && !e.target.closest('#stack-toggle')) {
-        setStackOpen(false);
-      }
-    });
+    document.addEventListener('click', (e) => { if (!stackPop.hidden && !e.target.closest('#stack-pop,#stack-toggle')) setStackOpen(false); });
   }
   if (agentsPop) {
     const toggleAgentsHandler = (e) => {
@@ -2477,130 +2450,61 @@ function wireEvents() {
         switchView('telemetry');
       });
     });
-    const wireCopyBtn = (btn, text) => {
-      if (!btn) return;
-      btn.addEventListener('click', async () => {
-        const orig = btn.textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          btn.textContent = 'COPIED ✓';
-          setTimeout(() => (btn.textContent = orig), 1100);
-        } catch (_) {}
-      });
-    };
+    const wireCopyBtn = (btn, text) => btn?.addEventListener('click', async () => {
+      const orig = btn.textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'COPIED ✓'; setTimeout(() => (btn.textContent = orig), 1100); } catch (_) {}
+    });
     wireCopyBtn(agCopyMcpUrlBtn, 'https://mcp.physproof.thisness.us/');
-    wireCopyBtn(
-      agCopyMcpJsonBtn,
-      JSON.stringify({ mcpServers: { physproof: { url: 'https://mcp.physproof.thisness.us/' } } }, null, 2)
-    );
+    wireCopyBtn(agCopyMcpJsonBtn, JSON.stringify({ mcpServers: { physproof: { url: 'https://mcp.physproof.thisness.us/' } } }, null, 2));
     wireCopyBtn(agCopyMdCurlBtn, 'curl -H "Accept: text/markdown" https://physproof.thisness.us/');
-    if (agTestMcpBtn && agMcpTestOutEl) {
-      agTestMcpBtn.addEventListener('click', async () => {
-        const orig = agTestMcpBtn.textContent;
-        agTestMcpBtn.disabled = true;
-        agTestMcpBtn.textContent = 'RUNNING…';
-        agMcpTestOutEl.hidden = false;
-        agMcpTestOutEl.className = 'ag-mcp-test-out';
-        agMcpTestOutEl.textContent = 'POST /mcp · JSON-RPC 2.0 tools/call physproof_overview…';
-        const t0 = performance.now();
-        try {
-          const res = await fetch('/mcp', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-              'MCP-Protocol-Version': '2025-11-25',
-            },
-            body: JSON.stringify({
-              jsonrpc: '2.0',
-              id: 1,
-              method: 'tools/call',
-              params: { name: 'physproof_overview', arguments: {} },
-            }),
-          });
-          const ms = (performance.now() - t0).toFixed(1);
-          const actionHdr = res.headers.get('X-MCP-Action') || 'tool:physproof_overview';
-          const doc = await res.json();
-          const sc = doc?.result?.structuredContent;
-          if (!res.ok || doc?.error || doc?.result?.isError) {
-            throw new Error(doc?.error?.message || `HTTP ${res.status}`);
-          }
-          const leanStats = sc?.lean_corpus?.stats || {};
-          const soc = sc?.silicon_rtl || {};
-          const os = sc?.riscv_os || {};
-          const tel = sc?.telemetry || {};
-          const pureStr = typeof leanStats.pure_pct === 'number' ? `${leanStats.pure_pct.toFixed(1)}%` : '?';
-          const summaryLines = [
-            `✓ HTTP ${res.status} · ${ms} ms · X-MCP-Action: ${actionHdr} · read-only`,
-            `  Lean 4: ${fmtNum(leanStats.project_modules ?? leanStats.total_modules ?? 0)} modules · ${pureStr} pure · ${fmtNum(leanStats.total_sorrys ?? 0)} sorrys · ${sc?.kernel_proofs?.count ?? '?'} nanoda_lib proofs`,
-            `  Silicon: ${soc.kernel_theorems ?? '?'} thms · ${soc.mutants_killed ?? '?'}/${soc.mutants_total ?? '?'} mutants · OS: Stage ${os.stage || '?'} (${os.sorrys ?? 0} sorry)`,
-            `  Telemetry: ${fmtNum(tel.agent_totals?.total_sessions ?? 0)} AI agents · ${fmtNum(tel.human_totals?.total_sessions ?? 0)} humans · ${fmtNum(tel.totals?.total_sessions ?? 0)} total sessions`,
-            `  Endpoints: /llms-full.txt · /.well-known/mcp/server.json · /?log=live&room=main&format=sse`,
-          ];
-          agMcpTestOutEl.className = 'ag-mcp-test-out is-ok';
-          agMcpTestOutEl.textContent = summaryLines.join('\n');
-          ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop(true));
-        } catch (err) {
-          const ms = (performance.now() - t0).toFixed(1);
-          agMcpTestOutEl.className = 'ag-mcp-test-out is-err';
-          agMcpTestOutEl.textContent = `✗ MCP test failed (${ms} ms): ${String(err)}`;
-        } finally {
-          agTestMcpBtn.disabled = false;
-          agTestMcpBtn.textContent = orig;
-        }
-      });
-    }
+    agTestMcpBtn && agMcpTestOutEl && agTestMcpBtn.addEventListener('click', async () => {
+      const orig = agTestMcpBtn.textContent, t0 = performance.now();
+      agTestMcpBtn.disabled = true; agTestMcpBtn.textContent = 'RUNNING…';
+      agMcpTestOutEl.hidden = false; agMcpTestOutEl.className = 'ag-mcp-test-out';
+      agMcpTestOutEl.textContent = 'POST /mcp · JSON-RPC 2.0 tools/call physproof_overview…';
+      try {
+        const res = await fetch('/mcp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'MCP-Protocol-Version': '2025-11-25' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'physproof_overview', arguments: {} } }),
+        });
+        const ms = (performance.now() - t0).toFixed(1), actionHdr = res.headers.get('X-MCP-Action') || 'tool:physproof_overview', doc = await res.json(), sc = doc?.result?.structuredContent;
+        if (!res.ok || doc?.error || doc?.result?.isError) throw new Error(doc?.error?.message || `HTTP ${res.status}`);
+        const ls = sc?.lean_corpus?.stats || {}, soc = sc?.silicon_rtl || {}, os = sc?.riscv_os || {}, tel = sc?.telemetry || {};
+        const pureStr = typeof ls.pure_pct === 'number' ? `${ls.pure_pct.toFixed(1)}%` : '?';
+        agMcpTestOutEl.className = 'ag-mcp-test-out is-ok';
+        agMcpTestOutEl.textContent = [
+          `✓ HTTP ${res.status} · ${ms} ms · X-MCP-Action: ${actionHdr} · read-only`,
+          `  Lean 4: ${fmtNum(ls.project_modules ?? ls.total_modules ?? 0)} modules · ${pureStr} pure · ${fmtNum(ls.total_sorrys ?? 0)} sorrys · ${sc?.kernel_proofs?.count ?? '?'} nanoda_lib proofs`,
+          `  Silicon: ${soc.kernel_theorems ?? '?'} thms · ${soc.mutants_killed ?? '?'}/${soc.mutants_total ?? '?'} mutants · OS: Stage ${os.stage || '?'} (${os.sorrys ?? 0} sorry)`,
+          `  Telemetry: ${fmtNum(tel.agent_totals?.total_sessions ?? 0)} AI agents · ${fmtNum(tel.human_totals?.total_sessions ?? 0)} humans · ${fmtNum(tel.totals?.total_sessions ?? 0)} total sessions`,
+          `  Endpoints: /llms-full.txt · /.well-known/mcp/server.json · /?log=live&room=main&format=sse`,
+        ].join('\n');
+        ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop(true));
+      } catch (err) {
+        agMcpTestOutEl.className = 'ag-mcp-test-out is-err';
+        agMcpTestOutEl.textContent = `✗ MCP test failed (${(performance.now() - t0).toFixed(1)} ms): ${String(err)}`;
+      } finally { agTestMcpBtn.disabled = false; agTestMcpBtn.textContent = orig; }
+    });
     document.addEventListener('click', (e) => {
-      if (
-        !agentsPop.hidden &&
-        !e.target.closest('#agents-pop') &&
-        !e.target.closest('#agents-toggle') &&
-        !e.target.closest('#ftr-agents-btn') &&
-        !e.target.closest('#tel-open-agents')
-      ) {
-        setAgentsOpen(false);
-      }
+      if (!agentsPop.hidden && !e.target.closest('#agents-pop,#agents-toggle,#ftr-agents-btn,#tel-open-agents')) setAgentsOpen(false);
     });
   }
-  document.addEventListener('visibilitychange', () => {
-    if (!isPageVisible()) return;
-    if (indexLiveDirty) requestAnimationFrame(flushIndexLiveRefresh);
-  });
-  if (rvLiveToggleBtn) {
-    rvLiveToggleBtn.addEventListener('click', () => {
-      if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
-      toggleLive();
-    });
-  }
-  if (rvViewRtlBtn) {
-    rvViewRtlBtn.addEventListener('click', () => openSiliconView('physproof_rv64_fsm', 'block'));
-  }
-
+  document.addEventListener('visibilitychange', () => { if (isPageVisible() && indexLiveDirty) requestAnimationFrame(flushIndexLiveRefresh); });
+  rvLiveToggleBtn?.addEventListener('click', () => { if (!kernelDrawerEl.hidden) ensureKernelDrawer(false); toggleLive(); });
+  rvViewRtlBtn?.addEventListener('click', () => openSiliconView('physproof_rv64_fsm', 'block'));
   tblHdrEl.addEventListener('click', (e) => {
     const th = e.target.closest('.th-sort');
-    if (!th || !th.dataset.sort) return;
-    const nextSort = parseInt(th.dataset.sort, 10);
-    if (nextSort === sortMode) {
-      sortDir = sortDir === 0 ? 1 : 0;
-    } else {
-      sortMode = nextSort;
-      sortDir = 0;
-    }
+    if (!th?.dataset.sort) return;
+    const ns = parseInt(th.dataset.sort, 10);
+    if (ns === sortMode) sortDir = sortDir === 0 ? 1 : 0; else { sortMode = ns; sortDir = 0; }
     sortSelect.value = String(sortMode);
-    if (sortMode === 12 || sortMode === 13) autoLiveCols = true;
-    else if (!wantsLiveColumns()) autoLiveCols = false;
-    syncLiveConnections();
-    runSearch(true);
+    if (sortMode === 12 || sortMode === 13) autoLiveCols = true; else if (!wantsLiveColumns()) autoLiveCols = false;
+    syncLiveConnections(); runSearch(true);
   });
-
   el('copy-build').addEventListener('click', async () => {
-    const cmd = meta?.build_cmd || 'lake exe cache get && lake build';
-    try {
-      await navigator.clipboard.writeText(cmd);
-      const code = el('build-cmd');
-      code.textContent = 'COPIED ✓';
-      setTimeout(() => (code.textContent = cmd), 1100);
-    } catch (_) {}
+    const cmd = meta?.build_cmd || 'lake exe cache get && lake build', code = el('build-cmd');
+    try { await navigator.clipboard.writeText(cmd); code.textContent = 'COPIED ✓'; setTimeout(() => (code.textContent = cmd), 1100); } catch (_) {}
   });
   let apTxt = '';
   const loadAp = () => (apTxt ? Promise.resolve(apTxt) : fetch('/agent-prompt.txt').then((r) => (r.ok ? r.text() : '')).then((t) => (apTxt = t)).catch(() => ''));
