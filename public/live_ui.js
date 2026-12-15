@@ -1507,7 +1507,7 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
   return out;
 }
 
-export function buildEkgTapeSamples(displayItems, maxSlots = 96) {
+export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
   if (!Array.isArray(displayItems) || !displayItems.length) {
     return { samples: [], counts: { proved: 0, error: 0, sorry: 0 } };
   }
@@ -1517,20 +1517,24 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 96) {
     const it = displayItems[i];
     if (!it || it.inFold) continue;
     let color = '#334155';
-    let heightFrac = 0.28;
+    let peak = '';
+    let heightFrac = 0.22;
     let tip = '';
     if (it.type === 'fold') {
-      color = '#2c3647';
-      heightFrac = 0.24;
+      color = '#2b374a';
+      heightFrac = Math.min(0.34, 0.14 + Math.log2((it.count || 1) + 1) * 0.045);
       tip = `${it.count} folded notices${it.mod ? ` · ${it.mod}` : ''}`;
     } else if (it.type === 'tool_burst') {
-      color = '#d97706';
-      heightFrac = 0.56;
+      color = '#f59e0b';
+      heightFrac = Math.min(0.76, 0.42 + Math.log2((it.count || 1) + 1) * 0.11);
       tip = `TOOL ×${it.count} turns · ${it.chips.map((c) => (c.count > 1 ? `${c.code}×${c.count}` : c.code)).join(' ')}`;
     } else if (it.type === 'burst') {
       const isSorry = it.sub === SUB_SORRY;
       color = isSorry ? '#fbbf24' : '#f87171';
-      heightFrac = isSorry ? 0.8 : 1.0;
+      peak = isSorry ? '#fef08a' : '#fecaca';
+      heightFrac = isSorry
+        ? Math.min(0.88, 0.62 + Math.log2((it.count || 1) + 1) * 0.09)
+        : Math.min(1.0, 0.78 + Math.log2((it.count || 1) + 1) * 0.08);
       if (isSorry) counts.sorry += it.count;
       else counts.error += it.count;
       tip = `${it.fault.code} ×${it.count} · ${it.fileLeaf}`;
@@ -1538,36 +1542,46 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 96) {
       const ev = it.ev || {};
       const sub = it.sub;
       const sm = SUB_META[sub] || SUB_META[SUB_STATUS];
+      const txt = String(ev.text || '');
       if (sub === SUB_BUILT || sub === SUB_AXIOM) {
-        const pr = parseProofReceipt(ev.text || '', sub);
-        const isClean = pr ? pr.isCleanProof : !(ev.text || '').startsWith('⚠');
+        const pr = parseProofReceipt(txt, sub);
+        const isClean = pr ? pr.isCleanProof : !txt.startsWith('⚠');
         color = isClean ? '#34d399' : '#fbbf24';
-        heightFrac = isClean ? 1.0 : 0.78;
+        peak = isClean ? '#a7f3d0' : '#fef08a';
+        heightFrac = isClean ? 1.0 : 0.76;
         if (isClean) counts.proved += 1;
       } else if (sub === SUB_ERROR) {
         color = '#f87171';
-        heightFrac = 1.0;
+        peak = '#fecaca';
+        heightFrac = 0.96;
         counts.error += 1;
       } else if (sub === SUB_SORRY) {
         color = '#fbbf24';
-        heightFrac = 0.76;
+        peak = '#fef08a';
+        heightFrac = 0.74;
         counts.sorry += 1;
       } else if (sub === SUB_TOOL) {
         color = '#d97706';
-        heightFrac = 0.54;
+        heightFrac = Math.min(0.66, 0.44 + (txt.length / 320) * 0.18);
       } else if (sub === SUB_THINK) {
         color = '#38bdf8';
-        heightFrac = 0.68;
+        heightFrac = Math.min(0.78, 0.42 + Math.log2(Math.max(2, txt.length / 24)) * 0.085);
       } else if (sub === SUB_STATUS) {
-        color = '#64748b';
-        heightFrac = 0.4;
+        if (txt.startsWith('[DISPATCH')) {
+          color = '#c084fc';
+          peak = '#e9d5ff';
+          heightFrac = 0.88;
+        } else {
+          color = '#64748b';
+          heightFrac = 0.34;
+        }
       }
       const seqBit = ev.seq ? `#${ev.seq} · ` : '';
       const modBit = ev.module ? ` · ${ev.module.split('.').pop()}` : '';
-      const snip = String(ev.text || '').replace(/\s+/g, ' ').trim().slice(0, 64);
+      const snip = txt.replace(/\s+/g, ' ').trim().slice(0, 64);
       tip = `${seqBit}${sm.tag}${modBit}${snip ? ` — ${snip}` : ''}`;
     }
-    picked.push({ idx: i, color, heightFrac, tip });
+    picked.push({ idx: i, color, peak, heightFrac, tip });
   }
   picked.reverse(); // Oldest on left -> newest on right
   return { samples: picked, counts };
@@ -1941,10 +1955,6 @@ export function createLiveUi(ctx) {
   const liveColSocEl = el('live-col-soc');
   const liveNdjsonTopEl = el('live-ndjson-top');
   const liveIntelBarEl = el('live-intel-bar');
-  const liveActiveProofsEl = el('live-active-proofs');
-  let activeProofsSort = 'recent';
-  let activeProofsExpanded = false;
-  let activeProofsFilterMod = '';
   const liveStatusEl = el('live-status-text');
   const liveStatusMainEl = el('live-status-main');
   const liveStatusLeanOsEl = el('live-status-lean-os');
@@ -2638,9 +2648,14 @@ export function createLiveUi(ctx) {
     const effStatus = effectiveRunStatus(build);
     const isRunning = effStatus === 'running';
 
+    if (!isRunning) {
+      els.strip.hidden = true;
+      return;
+    }
+
     els.strip.hidden = false;
-    els.badge.textContent = isRunning ? `${defaultBadge} LIVE` : effStatus.toUpperCase();
-    els.badge.className = isRunning ? 'badge badge-live' : 'badge';
+    els.badge.textContent = `${defaultBadge} LIVE`;
+    els.badge.className = 'badge badge-live';
     const hostBits = [
       h.runtime_tier || h.machine_type || (defaultBadge === 'COLAB' ? 'Google Colab' : 'Lean OS'),
       h.cpu_cores ? `${h.cpu_cores}c` : '',
@@ -2761,11 +2776,13 @@ export function createLiveUi(ctx) {
     vSpacer.appendChild(vWin);
     opts.feedEl.replaceChildren(vSpacer);
 
-    // Wave 2: Interactive Live EKG Event-Tape Minimap mounted right above each room feed
+    // Wave 2: High-Resolution Live EKG Event-Tape Minimap mounted right above each room feed
     let ekgBarEl = null;
     let ekgCanvasEl = null;
     let ekgStatEl = null;
     let ekgSamples = [];
+    let ekgHoverIdx = -1;
+    let ekgLayout = { x0: 0, step: 2, n: 0 };
     if (opts.feedEl.parentElement) {
       ekgBarEl = document.createElement('div');
       ekgBarEl.className = 'live-ekg-bar';
@@ -2775,26 +2792,39 @@ export function createLiveUi(ctx) {
       ekgLbl.textContent = 'PULSE';
       ekgCanvasEl = document.createElement('canvas');
       ekgCanvasEl.className = 'live-ekg';
-      ekgCanvasEl.height = 14;
-      ekgCanvasEl.setAttribute('aria-label', 'Live event timeline pulse tape; click any tick to jump');
+      ekgCanvasEl.height = 22;
+      ekgCanvasEl.setAttribute('aria-label', 'Live event timeline pulse tape; hover to scrub, click any bar to jump');
       ekgStatEl = document.createElement('span');
       ekgStatEl.className = 'live-ekg-stat';
       ekgBarEl.append(ekgLbl, ekgCanvasEl, ekgStatEl);
       opts.feedEl.parentElement.insertBefore(ekgBarEl, opts.feedEl);
 
-      const sampleAtClientX = (clientX) => {
-        if (!ekgSamples.length || !ekgCanvasEl) return null;
+      const sampleIdxAtClientX = (clientX) => {
+        if (!ekgSamples.length || !ekgCanvasEl || ekgLayout.step <= 0) return -1;
         const rect = ekgCanvasEl.getBoundingClientRect();
-        if (rect.width <= 0) return null;
-        const frac = Math.max(0, Math.min(0.9999, (clientX - rect.left) / rect.width));
-        return ekgSamples[Math.floor(frac * ekgSamples.length)] || null;
+        if (rect.width <= 0) return -1;
+        const relX = clientX - rect.left - ekgLayout.x0;
+        if (relX < -ekgLayout.step || relX > ekgLayout.n * ekgLayout.step + ekgLayout.step) return -1;
+        return Math.max(0, Math.min(ekgSamples.length - 1, Math.floor(relX / ekgLayout.step)));
       };
       ekgCanvasEl.addEventListener('mousemove', (e) => {
-        const s = sampleAtClientX(e.clientX);
+        const idx = sampleIdxAtClientX(e.clientX);
+        if (idx !== ekgHoverIdx) {
+          ekgHoverIdx = idx;
+          paintEkgCanvas();
+        }
+        const s = idx >= 0 ? ekgSamples[idx] : null;
         if (s) ekgCanvasEl.title = `${s.tip} · click to jump`;
       });
+      ekgCanvasEl.addEventListener('mouseleave', () => {
+        if (ekgHoverIdx !== -1) {
+          ekgHoverIdx = -1;
+          paintEkgCanvas();
+        }
+      });
       ekgCanvasEl.addEventListener('click', (e) => {
-        const s = sampleAtClientX(e.clientX);
+        const idx = sampleIdxAtClientX(e.clientX);
+        const s = idx >= 0 ? ekgSamples[idx] : null;
         if (!s || !ch.offsets || s.idx >= ch.offsets.length) return;
         ch.pinnedTop = s.idx === 0;
         opts.feedEl.scrollTop = Math.max(0, ch.offsets[s.idx] - 6);
@@ -2843,18 +2873,11 @@ export function createLiveUi(ctx) {
       }
     }
 
-    function renderEkgTape() {
-      if (!ekgBarEl || !ekgCanvasEl || !ekgStatEl) return;
-      const { samples, counts } = buildEkgTapeSamples(ch.displayItems, 96);
-      ekgSamples = samples;
-      if (samples.length < 2) {
-        ekgBarEl.hidden = true;
-        return;
-      }
-      ekgBarEl.hidden = false;
+    function paintEkgCanvas() {
+      if (!ekgCanvasEl || ekgSamples.length < 2) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const cssW = Math.max(80, Math.floor(ekgCanvasEl.clientWidth || opts.feedEl.clientWidth - 110 || 180));
-      const cssH = 14;
+      const cssW = Math.max(80, Math.floor(ekgCanvasEl.clientWidth || opts.feedEl.clientWidth - 110 || 220));
+      const cssH = 22;
       const targetW = Math.round(cssW * dpr);
       const targetH = Math.round(cssH * dpr);
       if (ekgCanvasEl.width !== targetW || ekgCanvasEl.height !== targetH) {
@@ -2862,20 +2885,58 @@ export function createLiveUi(ctx) {
         ekgCanvasEl.height = targetH;
       }
       const c2d = ekgCanvasEl.getContext('2d');
-      if (c2d) {
-        c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-        c2d.clearRect(0, 0, cssW, cssH);
-        const n = samples.length;
-        const step = cssW / n;
-        const barW = Math.max(1.2, Math.min(3.2, step - 0.8));
-        for (let i = 0; i < n; i++) {
-          const s = samples[i];
-          const bh = Math.max(3, Math.round((cssH - 2) * s.heightFrac));
-          const x = i * step + (step - barW) * 0.5;
-          c2d.fillStyle = s.color;
-          c2d.fillRect(x, cssH - bh - 1, barW, bh);
+      if (!c2d) return;
+      c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c2d.clearRect(0, 0, cssW, cssH);
+
+      // Hair-thin oscilloscope baseline and 50% reference line
+      c2d.fillStyle = 'rgba(148, 163, 184, 0.14)';
+      c2d.fillRect(0, cssH - 1, cssW, 1);
+      c2d.fillStyle = 'rgba(148, 163, 184, 0.05)';
+      c2d.fillRect(0, Math.floor(cssH * 0.5), cssW, 1);
+
+      const n = ekgSamples.length;
+      const step = Math.min(2.5, cssW / n);
+      const x0 = Math.max(0, cssW - n * step);
+      const barW = Math.max(1, Math.min(1.5, step - 0.75));
+      ekgLayout = { x0, step, n };
+
+      const plotH = cssH - 3;
+      for (let i = 0; i < n; i++) {
+        const s = ekgSamples[i];
+        const isHov = i === ekgHoverIdx;
+        const bh = Math.max(2, Math.round(plotH * s.heightFrac));
+        const x = x0 + i * step + (step - barW) * 0.5;
+        const y = cssH - bh - 1;
+        if (isHov) {
+          c2d.fillStyle = 'rgba(56, 232, 255, 0.16)';
+          c2d.fillRect(x - 1, 0, barW + 2, cssH - 1);
+        }
+        c2d.globalAlpha = isHov ? 1 : 0.88;
+        c2d.fillStyle = s.color;
+        c2d.fillRect(x, y, barW, bh);
+        if (s.peak || isHov) {
+          c2d.globalAlpha = 1;
+          c2d.fillStyle = isHov ? '#ffffff' : s.peak;
+          c2d.fillRect(x, y, barW, Math.min(2, bh));
         }
       }
+      c2d.globalAlpha = 1;
+    }
+
+    function renderEkgTape() {
+      if (!ekgBarEl || !ekgCanvasEl || !ekgStatEl) return;
+      const cssW = Math.max(80, Math.floor(ekgCanvasEl.clientWidth || opts.feedEl.clientWidth - 110 || 220));
+      const maxSlots = Math.max(128, Math.min(260, Math.floor(cssW / 2)));
+      const { samples, counts } = buildEkgTapeSamples(ch.displayItems, maxSlots);
+      ekgSamples = samples;
+      if (ekgHoverIdx >= samples.length) ekgHoverIdx = -1;
+      if (samples.length < 2) {
+        ekgBarEl.hidden = true;
+        return;
+      }
+      ekgBarEl.hidden = false;
+      paintEkgCanvas();
       const bits = [];
       if (counts.proved) bits.push(`∎${counts.proved}`);
       if (counts.error) bits.push(`✕${counts.error}`);
@@ -3878,7 +3939,6 @@ export function createLiveUi(ctx) {
         gc.ingestTraceEvents(events, kind === 'backfill' ? 'hello' : kind, mainLiveRoom.ch.session);
       }
       if (touchedIndex) {
-        renderLiveActiveProofs();
         ctx.scheduleIndexLiveRefresh(ctx.getLiveOnlyFilter() || ctx.getSortMode() === 13, kind === 'batch');
       }
     },
@@ -3953,188 +4013,11 @@ export function createLiveUi(ctx) {
     );
   }
 
-  function renderLiveActiveProofs() {
-    if (!liveActiveProofsEl) return;
-    const items = collectActiveLiveProofs({
-      liveActiveByMod,
-      colabByMod,
-      builtWallByMod,
-      latestBuild: ctx.getLatestBuild?.(),
-      mainSession: mainLiveRoom.ch.session || ctx.getBakedLiveSessions?.()?.main || null,
-      sortBy: activeProofsSort,
-    });
-    if (!items.length) {
-      liveActiveProofsEl.hidden = true;
-      return;
-    }
-
-    const workingCnt = items.filter((x) => x.isWorking).length;
-    const errCnt = items.filter((x) => x.status === 'failed' || x.status === 'sorry').length;
-    const leafCounts = new Map();
-    for (const it of items) leafCounts.set(it.leaf, (leafCounts.get(it.leaf) || 0) + 1);
-    const pathMap = ctx.getPathToRowId?.();
-
-    const frag = document.createDocumentFragment();
-    const hdr = document.createElement('div');
-    hdr.className = 'lap-hdr';
-
-    const titleWrap = document.createElement('span');
-    titleWrap.className = 'lap-title';
-    const kEl = document.createElement('span');
-    kEl.className = 'lap-k';
-    kEl.textContent = 'LIVE PROOFS';
-    const cntEl = document.createElement('span');
-    cntEl.className = `lap-cnt${workingCnt ? ' is-working' : ''}`;
-    cntEl.textContent = workingCnt ? `${workingCnt} WORKING · ${items.length}` : String(items.length);
-    titleWrap.append(kEl, cntEl);
-
-    const sortGrp = document.createElement('span');
-    sortGrp.className = 'lap-sort-grp';
-    sortGrp.setAttribute('role', 'group');
-    sortGrp.setAttribute('aria-label', 'Sort active live proofs');
-    const sortDefs = [
-      ['recent', 'RECENT'],
-      ['active', 'ACTIVE'],
-      ['slow', 'SLOW'],
-      ...(errCnt ? [['err', `ERR (${errCnt})`]] : []),
-    ];
-    for (const [key, label] of sortDefs) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = `lap-sbtn${activeProofsSort === key ? ' active' : ''}`;
-      b.textContent = label;
-      b.setAttribute('aria-pressed', activeProofsSort === key ? 'true' : 'false');
-      b.addEventListener('click', () => {
-        activeProofsSort = key;
-        renderLiveActiveProofs();
-      });
-      sortGrp.appendChild(b);
-    }
-
-    const rightGrp = document.createElement('span');
-    rightGrp.className = 'lap-acts';
-    const isIdxLive = ctx.getSortMode?.() === 13;
-    const isOnlyLive = Boolean(ctx.getLiveOnlyFilter?.());
-    const idxBtn = document.createElement('button');
-    idxBtn.type = 'button';
-    idxBtn.className = `lap-act-btn${isIdxLive ? ' active' : ''}${isOnlyLive ? ' is-only' : ''}`;
-    idxBtn.textContent = isOnlyLive ? 'INDEX: LIVE ONLY' : isIdxLive ? 'INDEX: LIVE ✓' : 'SORT INDEX LIVE';
-    idxBtn.title = isOnlyLive
-      ? 'Index filtered to live proofs only (click to show full corpus sorted by Live Active)'
-      : isIdxLive
-        ? 'Index sorted by Live Active (click to isolate live proofs only)'
-        : 'Sort the Index by Live Active proofs';
-    idxBtn.addEventListener('click', () => {
-      ctx.setIndexLiveMode?.(true);
-      renderLiveActiveProofs();
-    });
-    rightGrp.appendChild(idxBtn);
-
-    const MAX_COLLAPSED = 8;
-    if (items.length > MAX_COLLAPSED) {
-      const expBtn = document.createElement('button');
-      expBtn.type = 'button';
-      expBtn.className = 'lap-act-btn';
-      expBtn.textContent = activeProofsExpanded ? 'LESS ▴' : `ALL (${items.length}) ▾`;
-      expBtn.setAttribute('aria-expanded', activeProofsExpanded ? 'true' : 'false');
-      expBtn.addEventListener('click', () => {
-        activeProofsExpanded = !activeProofsExpanded;
-        renderLiveActiveProofs();
-      });
-      rightGrp.appendChild(expBtn);
-    }
-
-    hdr.append(titleWrap, sortGrp, rightGrp);
-    frag.appendChild(hdr);
-
-    const listEl = document.createElement('div');
-    listEl.className = `lap-list${activeProofsExpanded ? ' is-expanded' : ''}`;
-    const shown = activeProofsExpanded ? items : items.slice(0, MAX_COLLAPSED);
-    for (const it of shown) {
-      const isSelected = activeProofsFilterMod === it.module;
-      const isUnindexed = Boolean(pathMap && pathMap.get(it.module) === undefined);
-      const wrap = document.createElement('span');
-      wrap.className = `lap-chip is-${it.status}${isSelected ? ' is-selected' : ''}`;
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'lap-chip-main';
-      btn.dataset.leanMod = it.module;
-      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      const wallTxt = it.wallMs >= 1000 ? `${(it.wallMs / 1000).toFixed(1)}s` : it.wallMs > 0 ? `${Math.round(it.wallMs)}ms` : '';
-      const metaBits = [
-        it.isWorking ? 'WORKING' : it.status === 'failed' ? 'FAIL' : it.status === 'sorry' ? 'SORRY' : it.status === 'built' ? 'BUILT ✓' : '',
-        wallTxt,
-        it.traces > 0 ? `${it.traces} traces` : '',
-        it.ts > 0 ? fmtClock(it.ts) : '',
-      ].filter(Boolean);
-      btn.title = `${it.module}${metaBits.length ? ` · ${metaBits.join(' · ')}` : ''} — click to filter live stream`;
-
-      const ico = document.createElement('span');
-      ico.className = `lap-dot is-${it.status}`;
-      ico.setAttribute('aria-hidden', 'true');
-      const nameEl = document.createElement('span');
-      nameEl.className = 'lap-name';
-      nameEl.textContent = (leafCounts.get(it.leaf) || 0) > 1 ? it.shortName : it.leaf;
-      btn.append(ico, nameEl);
-
-      if (isUnindexed) {
-        const nw = document.createElement('span');
-        nw.className = 'lap-new';
-        nw.textContent = 'NEW';
-        btn.appendChild(nw);
-      }
-      const statTxt = it.isWorking
-        ? 'LIVE'
-        : it.status === 'failed'
-          ? 'FAIL'
-          : wallTxt || (it.traces > 0 ? `●${it.traces}` : it.status === 'built' ? '✓' : '');
-      if (statTxt) {
-        const stEl = document.createElement('span');
-        stEl.className = 'lap-meta';
-        stEl.textContent = statTxt;
-        btn.appendChild(stEl);
-      }
-
-      btn.addEventListener('click', () => {
-        activeProofsFilterMod = activeProofsFilterMod === it.module ? '' : it.module;
-        if (liveSearchEl) {
-          liveSearchEl.value = activeProofsFilterMod;
-          if (liveSearchToggleEl) liveSearchToggleEl.classList.toggle('has-query', Boolean(activeProofsFilterMod));
-          mainLiveRoom.setSearchQuery(activeProofsFilterMod);
-          leanOsLiveRoom.setSearchQuery(activeProofsFilterMod);
-          socLiveRoom.setSearchQuery(activeProofsFilterMod);
-        }
-        renderLiveActiveProofs();
-      });
-
-      const srcBtn = document.createElement('button');
-      srcBtn.type = 'button';
-      srcBtn.className = 'lap-chip-src';
-      srcBtn.textContent = '‹›';
-      srcBtn.title = `Open ${it.module} in Lean 4 Source Viewer`;
-      srcBtn.setAttribute('aria-label', `Open ${it.module} source`);
-      srcBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        ctx.openLeanViewer?.(it.module);
-      });
-
-      wrap.append(btn, srcBtn);
-      listEl.appendChild(wrap);
-    }
-    frag.appendChild(listEl);
-
-    liveActiveProofsEl.replaceChildren(frag);
-    liveActiveProofsEl.classList.toggle('is-live-hot', workingCnt > 0 || isAnyLiveHot());
-    liveActiveProofsEl.hidden = false;
-  }
-
   function updateLiveIntelDigest() {
     if (!liveIntelBarEl) return;
     const sampleEvs = [];
     if (activeRooms.has('main')) sampleEvs.push(...recentMainTraceEvents.slice(-30));
     if (activeRooms.has('soc')) sampleEvs.push(...recentSocTraceEvents.slice(-20));
-    renderLiveActiveProofs();
     if (!sampleEvs.length) {
       liveIntelBarEl.hidden = true;
       return;
@@ -4445,7 +4328,6 @@ export function createLiveUi(ctx) {
         }
       }
       if (targetUpdates.length && ctx.mergeLiveActiveModules?.(targetUpdates)) {
-        renderLiveActiveProofs();
         ctx.scheduleIndexLiveRefresh(ctx.getLiveOnlyFilter() || ctx.getSortMode() === 13, false);
       }
     }
@@ -5386,7 +5268,6 @@ export function createLiveUi(ctx) {
     const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
     if (latestBuild) renderBuildTelemetry(latestBuild, false);
     if (latestLeanOsBuild) renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'LEAN-OS');
-    renderLiveActiveProofs();
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();
     socLiveRoom.refreshView();
@@ -5482,10 +5363,6 @@ export function createLiveUi(ctx) {
   if (liveSearchEl) {
     liveSearchEl.addEventListener('input', () => {
       const q = liveSearchEl.value;
-      if (activeProofsFilterMod && q !== activeProofsFilterMod) {
-        activeProofsFilterMod = '';
-        renderLiveActiveProofs();
-      }
       if (liveSearchToggleEl) liveSearchToggleEl.classList.toggle('has-query', Boolean(q.trim()));
       mainLiveRoom.setSearchQuery(q);
       leanOsLiveRoom.setSearchQuery(q);
@@ -5533,6 +5410,11 @@ export function createLiveUi(ctx) {
       }
       const lo = ctx.getLatestLeanOsBuild?.();
       if (lo && !livePaneEl.hidden) renderCompactRigStrip(lo, leanOsRigEls, 'LEAN-OS');
+      if (!livePaneEl.hidden) {
+        mainLiveRoom.refreshView();
+        leanOsLiveRoom.refreshView();
+        socLiveRoom.refreshView();
+      }
     });
   });
 
@@ -5550,13 +5432,11 @@ export function createLiveUi(ctx) {
   if (bakedSessions && (bakedSessions.main || bakedSessions.leanOs || bakedSessions.soc)) {
     updateLiveHeader(bakedSessions.main, bakedSessions.leanOs, bakedSessions.soc);
   }
-  renderLiveActiveProofs();
-
   return {
     setLiveMode,
     syncLiveConnections,
     refreshAllRooms,
-    refreshActiveProofs: renderLiveActiveProofs,
+    refreshActiveProofs: () => {},
     updateLiveHeader,
     scheduleBuildTelemetryRender,
     renderBuildTelemetry,

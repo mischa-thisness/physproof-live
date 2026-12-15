@@ -649,6 +649,7 @@ body.has-lv-dossier #md-gh-link {
   font-family: var(--font-mono, ui-monospace, monospace);
 }
 .docs-pop[hidden] { display: none; }
+.docs-pop.docs-pop-left { left: 12px; right: auto; top: 112px; }
 .docs-pop-hdr {
   display: flex;
   align-items: center;

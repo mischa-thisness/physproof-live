@@ -381,6 +381,7 @@ export function toggleDocsPopover(panelKey, triggerBtn, onOpenDoc) {
   }
   frag.appendChild(body);
 
+  popEl.classList.toggle('docs-pop-left', panelKey === 'index');
   popEl.replaceChildren(frag);
   popEl.hidden = false;
 }

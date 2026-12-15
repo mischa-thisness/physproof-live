@@ -124,16 +124,6 @@
     </div>
 
     <div class="controls" id="index-controls" role="search">
-      <div class="search-wrap">
-        <label class="sr-only" for="q">Filter modules</label>
-        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter modules… (PP-0001, is:nd, scope:clauses, depth:&gt;20)" />
-        <span id="match-count" class="match-count" aria-live="polite"></span>
-      </div>
-      <div class="index-filter-status">
-        <span id="index-active-filter" class="index-cell-pill" hidden><span id="index-active-filter-txt"></span><button id="index-active-clear" class="btn btn-xs" type="button" aria-label="Clear active filter">✕</button></span>
-        <span id="index-cell-pill" class="index-cell-pill" hidden><span id="index-cell-lbl"></span><button id="index-cell-clear" class="btn btn-xs" type="button" aria-label="Clear E×B cell filter">✕</button></span>
-      </div>
-      <button id="mobile-filters-toggle" class="btn mobile-filters-btn" data-ctrl="chip" type="button" aria-expanded="false">FILTERS ▾</button>
       <div class="filters">
         <label class="sr-only" for="area-select">Area</label>
         <select id="area-select" class="sel hide-watch" aria-label="Filter by area">
@@ -215,6 +205,16 @@
         </div>
         <button class="btn hide-watch" data-ctrl="chip" data-docs-panel="index" type="button" aria-expanded="false" title="Open PhysProof Executive Council decisions, Deep Research dossiers &amp; blueprints in Markdown Viewer">DOCS ▾</button>
       </div>
+      <div class="search-wrap">
+        <label class="sr-only" for="q">Filter modules</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter modules… (PP-0001, is:nd, scope:clauses, depth:&gt;20)" />
+        <span id="match-count" class="match-count" aria-live="polite"></span>
+      </div>
+      <div class="index-filter-status">
+        <span id="index-active-filter" class="index-cell-pill" hidden><span id="index-active-filter-txt"></span><button id="index-active-clear" class="btn btn-xs" type="button" aria-label="Clear active filter">✕</button></span>
+        <span id="index-cell-pill" class="index-cell-pill" hidden><span id="index-cell-lbl"></span><button id="index-cell-clear" class="btn btn-xs" type="button" aria-label="Clear E×B cell filter">✕</button></span>
+      </div>
+      <button id="mobile-filters-toggle" class="btn mobile-filters-btn" data-ctrl="chip" type="button" aria-expanded="false">FILTERS ▾</button>
     </div>
   </header>
 
@@ -310,7 +310,6 @@
       </div>
 
       <div id="live-intel-bar" class="live-intel-bar" hidden aria-label="Live Session Intelligence Digest"></div>
-      <div id="live-active-proofs" class="live-active-proofs" hidden aria-label="Active and recently worked-on live proofs"></div>
 
       <div id="live-streams" class="live-streams" data-mode="main" data-cols="1">
         <!-- Feed 1: PhysProof Lean 4 + Mathlib Source (room=main) -->
