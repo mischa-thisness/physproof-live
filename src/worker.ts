@@ -67,14 +67,20 @@ import {
   type HistoricalTelemetryBackfillRow,
 } from './telemetry_hub';
 import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
+import {
+  buildSourceRefCandidates,
+  fetchAllowlistedSource,
+  isValidSourcePath,
+  resolveSourceRepo,
+} from './source_registry';
 
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.33';
-const ROOT_CACHE_PATH = '/__edge_root_v67';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v48';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v48';
+const ASSET_REV = '0.18.34';
+const ROOT_CACHE_PATH = '/__edge_root_v68';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v49';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v49';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -1440,13 +1446,11 @@ async function handleLogQuery(
   return readonlyJsonResponse({ error: 'unknown_log_type' }, 400);
 }
 
-const SAFE_SRC_PATH_RE = /^[A-Za-z0-9_./-]{1,220}\.(?:lean|v|rs|md|yaml|bib|cff|txt)$/;
-const SAFE_SHA_RE = /^(?:main|[0-9a-f]{7,40})$/i;
-
 /**
- * Pure single-URL Lean/Verilog/Rust/Markdown/Metadata source proxy (`GET /?src=...&repo=physproof|system|live|forge&sha=...`).
- * Strictly allowlisted to public `mischa-thisness/{PhysProof,physproof-system,physproof-live,physproof-forge}` repos
- * with Cloudflare Edge Caching so our in-app Lean 4 & Markdown Viewers stay 100% CSP `connect-src 'self'`.
+ * Pure single-URL Lean/Verilog/Rust/Markdown/Metadata source proxy (`GET /?src=...&repo=...&sha=...`).
+ * Strictly allowlisted across all 17 public PhysProof + pinned Lean 4 / Mathlib / leanprover-community /
+ * TauCeti / nanoda_lib repositories with Cloudflare Edge Caching so our in-app Lean 4, Markdown & Glossary
+ * viewers stay 100% CSP `connect-src 'self'`.
  */
 async function handleSourceQuery(
   request: Request,
@@ -1455,89 +1459,40 @@ async function handleSourceQuery(
 ): Promise<Response> {
   const url = new URL(request.url);
   const rawPath = (url.searchParams.get('src') || '').replace(/^\/+/, '');
-  const repoParam = (url.searchParams.get('repo') || 'physproof').toLowerCase();
-  const shaParam = (url.searchParams.get('sha') || 'main').trim();
+  const repoParam = (url.searchParams.get('repo') || 'physproof').trim().toLowerCase();
+  const shaParam = (url.searchParams.get('sha') || '').trim();
 
-  if (!SAFE_SRC_PATH_RE.test(rawPath) || rawPath.includes('..') || rawPath.includes('//')) {
+  if (!rawPath || rawPath.includes('..') || !isValidSourcePath(rawPath)) {
     return readonlyJsonResponse({ ok: false, error: 'invalid_source_path' }, 400);
   }
-  const repoSlug = repoParam === 'system' || repoParam === 'physproof-system'
-    ? 'physproof-system'
-    : repoParam === 'live' || repoParam === 'physproof-live'
-      ? 'physproof-live'
-      : repoParam === 'forge' || repoParam === 'physproof-forge'
-        ? 'physproof-forge'
-        : repoParam === 'physproof'
-          ? 'PhysProof'
-          : '';
-  if (!repoSlug) {
-    return readonlyJsonResponse({ ok: false, error: 'invalid_repo' }, 400);
+  const repoSpec = resolveSourceRepo(repoParam);
+  if (!repoSpec) {
+    const knownDefault = repoParam === 'system' ? 'physproof-system' : repoParam === 'live' ? 'physproof-live' : 'PhysProof';
+    return readonlyJsonResponse({ ok: false, error: 'invalid_repo', default_repo: knownDefault }, 400);
   }
-  const ref = SAFE_SHA_RE.test(shaParam) ? shaParam : 'main';
-  const cacheUrl = `${url.origin}/__edge_src_v1?repo=${repoSlug}&ref=${encodeURIComponent(ref)}&path=${encodeURIComponent(rawPath)}`;
+  const cacheRef = buildSourceRefCandidates(repoSpec, shaParam)[0] || repoSpec.pinnedRef;
+  const cacheUrl = `${url.origin}/__edge_src_v2?repo=${encodeURIComponent(repoSpec.fullName)}&ref=${encodeURIComponent(cacheRef)}&path=${encodeURIComponent(rawPath)}`;
 
   return withEdgeCache(cacheUrl, request, ctx, async () => {
-    const fetchRaw = async (r: string) => {
-      const ghRaw = `https://raw.githubusercontent.com/mischa-thisness/${repoSlug}/${r}/${rawPath}`;
-      return fetch(ghRaw, {
-        headers: { 'User-Agent': `physproof-live/${ASSET_REV} (+https://physproof.thisness.us)` },
-        signal: AbortSignal.timeout(8000),
-      });
-    };
-
-    let usedRef = ref;
-    let res: Response;
-    try {
-      res = await fetchRaw(ref);
-      if (res.status === 404 && ref !== 'main') {
-        usedRef = 'main';
-        res = await fetchRaw('main');
-      }
-    } catch (_) {
+    const out = await fetchAllowlistedSource({
+      rawPath,
+      repoParam: repoSpec.id,
+      shaParam,
+      userAgent: `physproof-live/${ASSET_REV} (+https://physproof.thisness.us)`,
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!out.ok) {
       return readonlyJsonResponse(
-        { ok: false, error: 'upstream_timeout', repo: repoSlug, ref: usedRef, path: rawPath },
-        504,
-        { 'Cache-Control': 'no-store' }
+        { ok: false, error: out.error, repo: out.repo, ref: out.ref, path: out.path },
+        out.status,
+        { 'Cache-Control': out.status === 404 ? 'public, max-age=60' : 'no-store' }
       );
     }
-    if (!res.ok) {
-      return readonlyJsonResponse(
-        { ok: false, error: `upstream_${res.status}`, repo: repoSlug, ref: usedRef, path: rawPath },
-        res.status === 404 ? 404 : 502,
-        { 'Cache-Control': res.status === 404 ? 'public, max-age=60' : 'no-store' }
-      );
-    }
-    const contentLen = Number(res.headers.get('Content-Length') || '0');
-    if (Number.isFinite(contentLen) && contentLen > 600_000) {
-      return readonlyJsonResponse({ ok: false, error: 'source_too_large' }, 413, { 'Cache-Control': 'no-store' });
-    }
-    const content = await res.text();
-    if (content.length > 600_000) {
-      return readonlyJsonResponse({ ok: false, error: 'source_too_large' }, 413, { 'Cache-Control': 'no-store' });
-    }
-    const lines = content ? content.split('\n').length : 0;
-    return readonlyJsonResponse(
-      {
-        ok: true,
-        repo:
-          repoSlug === 'physproof-system'
-            ? 'system'
-            : repoSlug === 'physproof-live'
-              ? 'live'
-              : repoSlug === 'physproof-forge'
-                ? 'forge'
-                : 'physproof',
-        repo_slug: repoSlug,
-        ref: usedRef,
-        path: rawPath,
-        lines,
-        bytes: content.length,
-        github_url: `https://github.com/mischa-thisness/${repoSlug}/blob/${usedRef}/${rawPath}`,
-        content,
-      },
-      200,
-      { 'Cache-Control': 'public, max-age=300, s-maxage=900, stale-while-revalidate=86400' }
-    );
+    const isImmutableCommit = /^[0-9a-f]{40}$/i.test(out.ref) || /^v\d+\.\d+\.\d+$/i.test(out.ref);
+    const cacheHdr = isImmutableCommit
+      ? 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800'
+      : 'public, max-age=300, s-maxage=900, stale-while-revalidate=86400';
+    return readonlyJsonResponse(out, 200, { 'Cache-Control': cacheHdr });
   });
 }
 

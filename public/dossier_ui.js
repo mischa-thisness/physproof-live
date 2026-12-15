@@ -241,11 +241,17 @@ export function createDossierUi(ctx) {
           const cb = document.createElement('button');
           cb.type = 'button';
           cb.className = 'md-culp-btn';
+          cb.dataset.leanMod = cp;
           cb.textContent = cp.replace(/^PhysProof\./, '');
-          cb.title = cp;
-          cb.addEventListener('click', () => {
+          cb.title = `${cp} — click to inspect dossier (Shift+click for Lean source)`;
+          cb.addEventListener('click', (ev) => {
+            if (ev.shiftKey) {
+              ctx.openLeanViewer?.(cp);
+              return;
+            }
             const cid = pathToRowId.get(cp);
             if (cid != null) ctx.openModuleDossier(cid);
+            else ctx.openLeanViewer?.(cp);
           });
           list.appendChild(cb);
         }
@@ -585,13 +591,71 @@ export function createDossierUi(ctx) {
           axChips.appendChild(sp);
         }
         if (kt.spdx?.upstream_repo) {
-          const sp = document.createElement('span');
+          const sp = document.createElement('a');
           sp.className = 'md-chip is-warn';
           const shortUp = kt.spdx.upstream_repo.replace(/^https?:\/\/github\.com\//, '');
-          sp.textContent = `${kt.spdx.license} · ${shortUp}@${(kt.spdx.upstream_commit || '').slice(0, 8)}`;
+          sp.href = kt.spdx.upstream_commit
+            ? `https://github.com/${shortUp}/tree/${kt.spdx.upstream_commit}`
+            : kt.spdx.upstream_repo;
+          sp.target = '_blank';
+          sp.rel = 'noopener';
+          sp.textContent = `${kt.spdx.license} · ${shortUp}@${(kt.spdx.upstream_commit || '').slice(0, 8)} ↗`;
           axChips.appendChild(sp);
         }
         z1.appendChild(axChips);
+
+        // Clickable Declaration jump list (opens paired Lean Source Viewer at declaration)
+        const declNames = Array.isArray(kt.decl_names) ? kt.decl_names : [];
+        if (declNames.length) {
+          const dSec = document.createElement('div');
+          dSec.className = 'md-sec';
+          const dHdr = document.createElement('div');
+          dHdr.className = 'md-sec-hdr';
+          dHdr.textContent = `DECLARATIONS (${declNames.length} · CLICK TO JUMP IN SOURCE)`;
+          const dList = document.createElement('div');
+          dList.className = 'md-culp-list';
+          for (const dn of declNames.slice(0, 18)) {
+            const shortDn = String(dn).split('.').slice(-1)[0] || dn;
+            const db = document.createElement('button');
+            db.type = 'button';
+            db.className = 'md-culp-btn';
+            db.dataset.leanMod = m.path;
+            db.dataset.leanDecl = dn;
+            db.textContent = shortDn;
+            db.title = `Jump to ${dn} in ${m.path}`;
+            db.addEventListener('click', () => ctx.openLeanViewer?.(m.path, { decl: shortDn }));
+            dList.appendChild(db);
+          }
+          dSec.append(dHdr, dList);
+          z1.appendChild(dSec);
+        }
+
+        // Clickable candidate/zero-use import links
+        const impAuditMods = [...new Set([
+          ...(Array.isArray(topo.candidate_redundant_imports) ? topo.candidate_redundant_imports : []),
+          ...(Array.isArray(topo.candidate_zero_use_imports) ? topo.candidate_zero_use_imports : []),
+        ])];
+        if (impAuditMods.length) {
+          const iSec = document.createElement('div');
+          iSec.className = 'md-sec';
+          const iHdr = document.createElement('div');
+          iHdr.className = 'md-sec-hdr';
+          iHdr.textContent = `IMPORT AUDIT REFS (${impAuditMods.length} · CLICK FOR SOURCE)`;
+          const iList = document.createElement('div');
+          iList.className = 'md-culp-list';
+          for (const im of impAuditMods.slice(0, 12)) {
+            const ib = document.createElement('button');
+            ib.type = 'button';
+            ib.className = 'md-culp-btn';
+            ib.dataset.leanMod = im;
+            ib.textContent = `⊢ ${im.replace(/^PhysProof\./, '')}`;
+            ib.title = `Open ${im} in Lean 4 Source Viewer`;
+            ib.addEventListener('click', () => ctx.openLeanViewer?.(im));
+            iList.appendChild(ib);
+          }
+          iSec.append(iHdr, iList);
+          z1.appendChild(iSec);
+        }
 
         // Type-interface vs Proof-only semantic edges summary
         const semEdges = Array.isArray(kt.semantic_edges) ? kt.semantic_edges : [];
@@ -955,8 +1019,27 @@ export function createDossierUi(ctx) {
     const isSoc = /^silicon\//i.test(relPath) || modPath.startsWith('PhysProofSoC.');
     const isInt = /^integration\//i.test(relPath) || modPath.startsWith('PhysProofSystem.');
     const isOs = /^os(?:-aeneas)?\//i.test(relPath) || modPath.startsWith('PhysProofOS.');
-    const repoSlug = repo === 'system' ? 'physproof-system' : repo === 'live' ? 'physproof-live' : 'PhysProof';
-    const layerShort = isSoc ? 'L2 SILICON' : isInt ? 'L2↔L4 INT' : isIsa ? 'L3 RV64GC ISA' : isOs ? 'L4 LEAN OS' : 'L6 THEORY';
+    const EXT_REPOS = {
+      physproof: ['mischa-thisness/PhysProof', 'L6 THEORY', 'CC0-1.0', true],
+      system: ['mischa-thisness/physproof-system', isSoc ? 'L2 SILICON' : isInt ? 'L2↔L4 INT' : isIsa ? 'L3 RV64GC ISA' : 'L4 LEAN OS', 'MIT', true],
+      live: ['mischa-thisness/physproof-live', 'L7 OBSERVATORY', 'MIT', true],
+      forge: ['mischa-thisness/physproof-forge', 'L6 FORGE', 'MIT', true],
+      quantuminfo: ['mischa-thisness/lean-quantum-info', 'L6 QUANTUM', 'MIT', true],
+      mathlib4: ['leanprover-community/mathlib4', 'UPSTREAM MATHLIB', 'Apache-2.0', false],
+      batteries: ['leanprover-community/batteries', 'UPSTREAM BATTERIES', 'Apache-2.0', false],
+      aesop: ['leanprover-community/aesop', 'UPSTREAM AESOP', 'Apache-2.0', false],
+      quote4: ['leanprover-community/quote4', 'UPSTREAM QQ', 'Apache-2.0', false],
+      proofwidgets4: ['leanprover-community/ProofWidgets4', 'UPSTREAM WIDGETS', 'Apache-2.0', false],
+      'import-graph': ['leanprover-community/import-graph', 'IMPORT GRAPH TOOL', 'Apache-2.0', false],
+      leansearchclient: ['leanprover-community/LeanSearchClient', 'UPSTREAM SEARCH', 'Apache-2.0', false],
+      plausible: ['leanprover-community/plausible', 'UPSTREAM PLAUSIBLE', 'Apache-2.0', false],
+      'lean4-cli': ['leanprover/lean4-cli', 'UPSTREAM CLI', 'Apache-2.0', false],
+      lean4: ['leanprover/lean4', 'LEAN 4 CORE', 'Apache-2.0', false],
+      tauceti: ['TauCetiProject/TauCeti', 'UPSTREAM TAUCETI', 'Apache-2.0', false],
+      nanoda: ['ammkrn/nanoda_lib', 'L5 KERNEL', 'Apache-2.0', false],
+    };
+    const [repoFull, layerShort, repoLic, isFirstParty] = EXT_REPOS[repo] || ['mischa-thisness/PhysProof', 'L6 THEORY', 'CC0-1.0', true];
+    const repoSlug = repoFull.split('/').pop() || repoFull;
     const layerDesc = isSoc
       ? 'PhysProof-SoC verified RTL & hardware refinement module (zero-Mathlib Lean 4)'
       : isInt
@@ -965,7 +1048,9 @@ export function createDossierUi(ctx) {
           ? 'PhysProof-System RV64GC ISA formal specification & constant-time proof (zero-Mathlib Lean 4)'
           : isOs
             ? 'PhysProof-System verified firmware & Stage-3 Sv39 microkernel module (zero-Mathlib Lean 4)'
-            : 'Lean 4 formalization module';
+            : !isFirstParty
+              ? `Pinned upstream Lean 4 ecosystem source (${repoFull} · ${repoLic})`
+              : 'Lean 4 formalization module';
 
     const frag = document.createDocumentFragment();
     const pEl = document.createElement('div');
@@ -1048,10 +1133,12 @@ export function createDossierUi(ctx) {
     cTitle.textContent = 'ASSUMPTION & TRUST CONTRACT';
     const cTrustLink = document.createElement('a');
     cTrustLink.className = 'st-link';
-    cTrustLink.href = tsRepo?.trust_url || `https://github.com/mischa-thisness/${repoSlug}/blob/main/TRUST.md`;
+    cTrustLink.href = isFirstParty
+      ? (tsRepo?.trust_url || `https://github.com/${repoFull}/blob/main/TRUST.md`)
+      : `https://github.com/${repoFull}`;
     cTrustLink.target = '_blank';
     cTrustLink.rel = 'noopener';
-    cTrustLink.textContent = 'TRUST.md ↗';
+    cTrustLink.textContent = isFirstParty ? 'TRUST.md ↗' : `${repoFull} ↗`;
     cHdr.append(cTitle, cTrustLink);
     contractCard.appendChild(cHdr);
 
@@ -1128,6 +1215,30 @@ export function createDossierUi(ctx) {
       acts.appendChild(ob);
     }
     if (acts.childNodes.length) frag.appendChild(acts);
+
+    // Interactive imports jump list (traverses Lean import graph inside paired Source Viewer)
+    const imps = analysis?.imports || [];
+    if (imps.length > 0) {
+      const iSec = document.createElement('div');
+      iSec.className = 'md-sec';
+      const iHdr = document.createElement('div');
+      iHdr.className = 'md-sec-hdr';
+      iHdr.textContent = `IMPORTS (${imps.length} · CLICK TO OPEN SOURCE)`;
+      const iList = document.createElement('div');
+      iList.className = 'md-culp-list';
+      for (const im of imps.slice(0, 24)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'md-culp-btn';
+        btn.dataset.leanMod = im.mod;
+        btn.textContent = `↗ ${im.mod}`;
+        btn.title = `Open imported module ${im.mod} in Source Viewer`;
+        btn.addEventListener('click', () => ctx.openLeanViewer?.(im.mod, { pushHistory: true }));
+        iList.appendChild(btn);
+      }
+      iSec.append(iHdr, iList);
+      frag.appendChild(iSec);
+    }
 
     // Interactive theorem / declaration jump list (scrolls the paired Source Viewer)
     const decls = analysis?.outline || [];

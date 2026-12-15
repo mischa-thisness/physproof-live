@@ -582,7 +582,7 @@ async function openLeanViewer(modPath, opts = {}) {
       colabByMod, builtWallByMod, liveTracesByMod, getLatestBuild: () => latestBuild,
       openModuleDossier, closeModuleDossier, getCurrentMode: () => currentMode,
       getModDossierEl: () => modDossierEl, getOpenDossierId: () => openDossierId,
-      flyToGraphModule, ensureKernelDrawer, getProofMap: () => proofMap,
+      flyToGraphModule, ensureKernelDrawer, switchView, getProofMap: () => proofMap,
     })));
     await leanViewerP;
   }
@@ -1883,6 +1883,7 @@ function openCommandPalette() {
   paletteP ||= import(assetUrl('/palette.js')).then((m) => (paletteCtl = m.createCommandPalette({
     switchView, toggleLive, toggleVerify: () => ensureKernelDrawer(),
     toggleStack: () => el('stack-toggle')?.click(), toggleAgents: () => el('agents-toggle')?.click(), toggleProv: () => el('prov-toggle')?.click(),
+    openGlossary: () => openLeanViewer('glossary', { kind: 'glossary' }),
     focusFrame: () => ensureFramesLoaded(currentMode).then((f) => f?.focusActiveFrame()),
     toggleRightCol: () => ensureFramesLoaded(currentMode).then((f) => f?.toggleRightColumn(currentMode)),
     toggleHud: () => el(hudEl.classList.contains('is-collapsed') ? 'hud-expand' : 'hud-toggle')?.click(),
@@ -2112,6 +2113,24 @@ function parseLabHash(h) {
   if (h === '#lab' || h === '#lab/hensen2015_e4' || h === '#lab/bell') return 'bell';
   if (h === '#lab/pi' || h === '#lab/quest' || h === '#lab/zeta' || /^#lab\/[a-z0-9_-]+$/.test(h)) return h.slice(5);
   return null;
+}
+function routeHash(fb = false) {
+  const ls = parseLabHash(location.hash);
+  if (ls) switchView('lab', ls);
+  else if (location.hash === '#telemetry') switchView('telemetry');
+  else if (location.hash === '#graph') switchView('graph');
+  else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
+  else if (location.hash === '#soc') switchView('soc');
+  else if (location.hash === '#journal') switchView('journal');
+  else if (location.hash === '#control') switchView('control');
+  else if (location.hash === '#engine') switchView('engine');
+  else if (location.hash === '#verify') ensureKernelDrawer(true);
+  else if (location.hash === '#glossary' || location.hash.startsWith('#glossary/')) openLeanViewer('glossary', { kind: 'glossary', term: decodeURIComponent(location.hash.slice(10)) });
+  else if (location.hash === '#live') toggleLive(true, 'parallel');
+  else if (location.hash === '#live-physproof') toggleLive(true, 'main');
+  else if (location.hash === '#live-lean-os') toggleLive(true, 'lean-os');
+  else if (location.hash === '#live-soc') toggleLive(true, 'soc');
+  else if (fb) switchView('index');
 }
 
 async function ensureLabMounted(initialTab = null) {
@@ -2398,15 +2417,12 @@ function wireEvents() {
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const dBtn = e.target?.closest?.('button[data-docs-panel]');
-    if (dBtn) {
-      import(assetUrl('/docs_catalog.js')).then((m) => m.toggleDocsPopover(dBtn.dataset.docsPanel, dBtn, openLeanViewer));
-      return;
-    }
+    if (dBtn) { import(assetUrl('/docs_catalog.js')).then((m) => m.toggleDocsPopover(dBtn.dataset.docsPanel, dBtn, openLeanViewer)); return; }
     const a = e.target?.closest?.('a[href]');
     const h = a && a.id !== 'lv-gh-link' ? a.getAttribute('href') || '' : '';
-    if (/^(?:https:\/\/github\.com\/mischa-thisness\/(?:PhysProof|physproof-system|physproof-live)\/(?:blob|raw)\/|\/)[^#?]*\.md(?:$|[?#])/i.test(h)) {
-      e.preventDefault();
-      openLeanViewer(h, { kind: 'md', url: h });
+    if (h === '#glossary' || h.startsWith('#glossary/')) { e.preventDefault(); openLeanViewer('glossary', { kind: 'glossary', term: decodeURIComponent(h.slice(10)) }); return; }
+    if (/^(?:https:\/\/github\.com\/(?:mischa-thisness|leanprover-community|leanprover|TauCetiProject|ammkrn)\/[^/]+\/(?:blob|raw)\/|\/)[^#?]*\.md(?:$|[?#])/i.test(h)) {
+      e.preventDefault(); openLeanViewer(h, { kind: 'md', url: h });
     }
   });
   el('mobile-filters-toggle')?.addEventListener('click', (e) => {
@@ -2657,17 +2673,7 @@ function wireEvents() {
   });
   graphResetBtn.addEventListener('click', () => graphController?.resetView());
 
-  window.addEventListener('hashchange', () => {
-    const h = location.hash;
-    const hViews = { '#telemetry': 'telemetry', '#graph': 'graph', '#os': 'riscv', '#riscv': 'riscv', '#soc': 'soc', '#journal': 'journal', '#control': 'control', '#engine': 'engine' };
-    const hLive = { '#live': 'parallel', '#live-physproof': 'main', '#live-lean-os': 'lean-os', '#live-soc': 'soc' };
-    const labSub = parseLabHash(h);
-    if (labSub) switchView('lab', labSub);
-    else if (hViews[h]) switchView(hViews[h]);
-    else if (h === '#verify') ensureKernelDrawer(true);
-    else if (hLive[h]) toggleLive(true, hLive[h]);
-    else switchView('index');
-  });
+  window.addEventListener('hashchange', () => routeHash(true));
 
   window.addEventListener('keydown', (e) => {
     const activeTag = document.activeElement?.tagName;
@@ -3109,19 +3115,7 @@ async function boot() {
   el('stat-perf').title = `Single-URL boot: ${bootMs} ms | Inlined Wasm: ${wasmLen} B`;
   renderEngineHudViz();
 
-  if (location.hash === '#telemetry') switchView('telemetry');
-  else if (location.hash === '#graph') switchView('graph');
-  else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
-  else if (location.hash === '#soc') switchView('soc');
-  else if (location.hash === '#journal') switchView('journal');
-  else if (location.hash === '#control') switchView('control');
-  else if (parseLabHash(location.hash)) switchView('lab', parseLabHash(location.hash));
-  else if (location.hash === '#engine') switchView('engine');
-  else if (location.hash === '#verify') ensureKernelDrawer(true);
-  else if (location.hash === '#live') toggleLive(true, 'parallel');
-  else if (location.hash === '#live-physproof') toggleLive(true, 'main');
-  else if (location.hash === '#live-lean-os') toggleLive(true, 'lean-os');
-  else if (location.hash === '#live-soc') toggleLive(true, 'soc');
+  if (location.hash) routeHash();
 
   import(assetUrl('/telemetry.js'))
     .then(({ startTelemetry }) =>

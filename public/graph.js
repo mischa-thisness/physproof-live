@@ -3194,7 +3194,7 @@ function isNoiseTraceEvent(ev) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'glr-chip st-frontier';
-        btn.title = `${v.module} (in-flight frontier module pending next graph snapshot) — click to fly & inspect`;
+        btn.title = `${v.module} (in-flight frontier module pending next graph snapshot) — click to fly & inspect (Shift+click for Lean source)`;
         const dot = document.createElement('span');
         dot.className = 'glr-chip-dot';
         const nm = document.createElement('span');
@@ -3204,7 +3204,18 @@ function isNoiseTraceEvent(ev) {
         tag.className = 'glr-chip-ms';
         tag.textContent = 'LIVE';
         btn.append(dot, nm, tag);
-        btn.addEventListener('click', () => flyToVirtual(v.module, 2.4, true));
+        if (onOpenSource) {
+          const sBtn = document.createElement('span');
+          sBtn.className = 'glr-chip-src';
+          sBtn.textContent = '⊢';
+          sBtn.title = `Open ${v.module} in Lean 4 Source Viewer`;
+          sBtn.addEventListener('click', (ev) => { ev.stopPropagation(); onOpenSource(v.module); });
+          btn.appendChild(sBtn);
+        }
+        btn.addEventListener('click', (ev) => {
+          if (ev.shiftKey && onOpenSource) { onOpenSource(v.module); return; }
+          flyToVirtual(v.module, 2.4, true);
+        });
         frag.appendChild(btn);
       }
       const prio = (st) => (st === LIVE_FAILED ? 5 : st === LIVE_WORKING ? 4 : st === LIVE_SORRY ? 3 : st === LIVE_BUILT ? 2 : 1);
@@ -3227,7 +3238,7 @@ function isNoiseTraceEvent(ev) {
                   ? 'st-sorry'
                   : 'st-active';
         btn.className = `glr-chip ${stCls}`;
-        btn.title = `${rows[id].path} — click to fly & inspect dependency cone`;
+        btn.title = `${rows[id].path} — click to fly & inspect dependency cone (Shift+click for Lean source)`;
         const dot = document.createElement('span');
         dot.className = 'glr-chip-dot';
         const nm = document.createElement('span');
@@ -3241,7 +3252,18 @@ function isNoiseTraceEvent(ev) {
           msEl.textContent = dur;
           btn.appendChild(msEl);
         }
-        btn.addEventListener('click', () => flyToNode(id, 2.5, true));
+        if (onOpenSource) {
+          const sBtn = document.createElement('span');
+          sBtn.className = 'glr-chip-src';
+          sBtn.textContent = '⊢';
+          sBtn.title = `Open ${rows[id].path} in Lean 4 Source Viewer`;
+          sBtn.addEventListener('click', (ev) => { ev.stopPropagation(); onOpenSource(rows[id].path); });
+          btn.appendChild(sBtn);
+        }
+        btn.addEventListener('click', (ev) => {
+          if (ev.shiftKey && onOpenSource) { onOpenSource(rows[id].path); return; }
+          flyToNode(id, 2.5, true);
+        });
         frag.appendChild(btn);
       }
       liveRailChipsEl.replaceChildren(frag);
@@ -3950,28 +3972,54 @@ function isNoiseTraceEvent(ev) {
         const wrap = document.createElement('div');
         wrap.className = 'g-why-list';
         const sorted = list.slice().sort((a, b) => edgeWeight(b) - edgeWeight(a));
-        for (const e of sorted.slice(0, 8)) {
-          const targetRow = rows[e.target];
-          if (!targetRow) continue;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'g-why-chip';
-          btn.title = `${targetRow.path} — click to jump in #graph`;
-          const nm = document.createElement('span');
-          nm.className = 'g-why-nm';
-          nm.textContent = shortModName(targetRow.path);
-          const rt = edgeRationale(e);
-          const tag = document.createElement('span');
-          tag.className = `g-why-tag ${rt.cls}`.trim();
-          tag.textContent = rt.txt;
-          btn.append(nm, tag);
-          btn.addEventListener('click', () => flyToNode(e.target, 2.5, true));
-          wrap.appendChild(btn);
-        }
+        const renderChipRange = (slice) => {
+          for (const e of slice) {
+            const targetRow = rows[e.target];
+            if (!targetRow) continue;
+            const pair = document.createElement('span');
+            pair.className = 'g-why-item';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'g-why-chip';
+            btn.dataset.leanMod = targetRow.path;
+            btn.title = `${targetRow.path} — click to jump in #graph (Shift+click for Lean source)`;
+            const nm = document.createElement('span');
+            nm.className = 'g-why-nm';
+            nm.textContent = shortModName(targetRow.path);
+            const rt = edgeRationale(e);
+            const tag = document.createElement('span');
+            tag.className = `g-why-tag ${rt.cls}`.trim();
+            tag.textContent = rt.txt;
+            btn.append(nm, tag);
+            btn.addEventListener('click', (ev) => {
+              if (ev.shiftKey && onOpenSource) { onOpenSource(targetRow.path); return; }
+              flyToNode(e.target, 2.5, true);
+            });
+            pair.appendChild(btn);
+            if (onOpenSource) {
+              const sBtn = document.createElement('button');
+              sBtn.type = 'button';
+              sBtn.className = 'g-why-src';
+              sBtn.dataset.leanMod = targetRow.path;
+              sBtn.textContent = '⊢';
+              sBtn.title = `Open ${targetRow.path} in Lean 4 Source Viewer`;
+              sBtn.addEventListener('click', (ev) => { ev.stopPropagation(); onOpenSource(targetRow.path); });
+              pair.appendChild(sBtn);
+            }
+            wrap.appendChild(pair);
+          }
+        };
+        renderChipRange(sorted.slice(0, 8));
         if (sorted.length > 8) {
-          const more = document.createElement('span');
-          more.className = 'g-why-more';
+          const more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'g-why-more g-why-more-btn';
           more.textContent = `+${sorted.length - 8} more`;
+          more.title = `Show all ${sorted.length} ${label.toLowerCase()}`;
+          more.addEventListener('click', () => {
+            more.remove();
+            renderChipRange(sorted.slice(8));
+          });
           wrap.appendChild(more);
         }
         sec.append(hdr, wrap);
@@ -3979,6 +4027,24 @@ function isNoiseTraceEvent(ev) {
       };
       addDirGroup('UPSTREAM IMPORTS', outList);
       addDirGroup('DOWNSTREAM DEPENDENTS', inList);
+      if (onOpenSource) {
+        const igTools = document.createElement('div');
+        igTools.className = 'g-why-tools';
+        const igSrc = document.createElement('button');
+        igSrc.type = 'button';
+        igSrc.className = 'g-why-tool-btn';
+        igSrc.textContent = '⊢ ImportGraph.lean';
+        igSrc.title = 'Open leanprover-community/import-graph source in Viewer';
+        igSrc.addEventListener('click', () => onOpenSource('ImportGraph', { repo: 'import-graph' }));
+        const igGloss = document.createElement('button');
+        igGloss.type = 'button';
+        igGloss.className = 'g-why-tool-btn';
+        igGloss.textContent = '? Import Graph Glossary';
+        igGloss.title = 'Open ImportGraph & Blast Radius definition in Glossary';
+        igGloss.addEventListener('click', () => onOpenSource('glossary', { kind: 'glossary', term: 'import-graph' }));
+        igTools.append(igSrc, igGloss);
+        whyBody.appendChild(igTools);
+      }
       whyBox.appendChild(whyBody);
       frag.appendChild(whyBox);
     }

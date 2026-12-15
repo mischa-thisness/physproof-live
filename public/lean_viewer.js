@@ -388,6 +388,7 @@ function highlightLeanLine(line, queryLower) {
 function analyzeLeanSource(content) {
   const lines = String(content || '').replace(/\r\n?/g, '\n').split('\n');
   const outline = [];
+  const imports = []; // { mod, line }
   const docBlocks = []; // { startLine, endLine, isMod, text }
   const proofRanges = []; // { startLine, endLine }
   const lint = {
@@ -440,6 +441,10 @@ function analyzeLeanSource(content) {
 
     // Strip line comment for structural lint
     const codeOnly = raw.replace(/--.*$/, '');
+    const impM = /^\s*(?:public\s+|private\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_'.]*)/.exec(codeOnly);
+    if (impM && impM[1]) {
+      imports.push({ mod: impM[1], line: lineNo });
+    }
     const ppMatch = raw.match(/PP-\d{4}/g);
     if (ppMatch) {
       for (const tag of ppMatch) {
@@ -508,29 +513,114 @@ function analyzeLeanSource(content) {
     }
   }
 
-  return { lines, outline, docBlocks, proofRanges, lint };
+  return { lines, outline, imports, docBlocks, proofRanges, lint };
 }
 
-const REPO_SLUG_MAP = {
-  physproof: 'PhysProof',
-  system: 'physproof-system',
-  live: 'physproof-live',
+export const REPO_META = {
+  physproof: { owner: 'mischa-thisness', slug: 'PhysProof', pinnedRef: 'main', defaultEntry: 'PhysProof.lean', license: 'CC0-1.0' },
+  system: { owner: 'mischa-thisness', slug: 'physproof-system', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
+  live: { owner: 'mischa-thisness', slug: 'physproof-live', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
+  forge: { owner: 'mischa-thisness', slug: 'physproof-forge', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
+  quantuminfo: { owner: 'mischa-thisness', slug: 'lean-quantum-info', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
+  mathlib4: { owner: 'leanprover-community', slug: 'mathlib4', pinnedRef: 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842', defaultEntry: 'Mathlib.lean', license: 'Apache-2.0' },
+  batteries: { owner: 'leanprover-community', slug: 'batteries', pinnedRef: 'b4b25a3886a16daacaf6615c2eea7170a6e8f458', defaultEntry: 'Batteries.lean', license: 'Apache-2.0' },
+  aesop: { owner: 'leanprover-community', slug: 'aesop', pinnedRef: '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a', defaultEntry: 'Aesop.lean', license: 'Apache-2.0' },
+  quote4: { owner: 'leanprover-community', slug: 'quote4', pinnedRef: 'ff055a2fcc835935e0ae607339b455a5f5896b4b', defaultEntry: 'Qq.lean', license: 'Apache-2.0' },
+  proofwidgets4: { owner: 'leanprover-community', slug: 'ProofWidgets4', pinnedRef: '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203', defaultEntry: 'ProofWidgets.lean', license: 'Apache-2.0' },
+  'import-graph': { owner: 'leanprover-community', slug: 'import-graph', pinnedRef: '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0', defaultEntry: 'ImportGraph.lean', license: 'Apache-2.0' },
+  leansearchclient: { owner: 'leanprover-community', slug: 'LeanSearchClient', pinnedRef: '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9', defaultEntry: 'LeanSearchClient.lean', license: 'Apache-2.0' },
+  plausible: { owner: 'leanprover-community', slug: 'plausible', pinnedRef: '054b228ce0ac61d767c6e71ba73a24728f191b72', defaultEntry: 'Plausible.lean', license: 'Apache-2.0' },
+  'lean4-cli': { owner: 'leanprover', slug: 'lean4-cli', pinnedRef: '50810f72af7618bee62fe9800dc26e806c188703', defaultEntry: 'Cli.lean', license: 'Apache-2.0' },
+  lean4: { owner: 'leanprover', slug: 'lean4', pinnedRef: 'v4.36.0', defaultEntry: 'src/Init/Prelude.lean', license: 'Apache-2.0' },
+  tauceti: { owner: 'TauCetiProject', slug: 'TauCeti', pinnedRef: 'd91980bdc255e6e50506be147ad9bcb88eb9fcc0', defaultEntry: 'TauCeti.lean', license: 'Apache-2.0' },
+  nanoda: { owner: 'ammkrn', slug: 'nanoda_lib', pinnedRef: 'v0.4.33', defaultEntry: 'README.md', license: 'Apache-2.0' },
 };
 
-function parseGitHubDocUrl(rawUrl) {
-  const m = String(rawUrl || '').match(
-    /^https:\/\/github\.com\/mischa-thisness\/(PhysProof|physproof-system|physproof-live)\/(?:blob|raw)\/([^/#?]+)\/([^#?]+)(?:#(.+))?$/i
+const REPO_BY_OWNER_SLUG = new Map();
+for (const [id, m] of Object.entries(REPO_META)) {
+  REPO_BY_OWNER_SLUG.set(`${m.owner}/${m.slug}`.toLowerCase(), id);
+  REPO_BY_OWNER_SLUG.set(id.toLowerCase(), id);
+  REPO_BY_OWNER_SLUG.set(m.slug.toLowerCase(), id);
+}
+REPO_BY_OWNER_SLUG.set('mathlib', 'mathlib4');
+REPO_BY_OWNER_SLUG.set('qq', 'quote4');
+REPO_BY_OWNER_SLUG.set('proofwidgets', 'proofwidgets4');
+REPO_BY_OWNER_SLUG.set('importgraph', 'import-graph');
+REPO_BY_OWNER_SLUG.set('cli', 'lean4-cli');
+
+function getRepoMeta(repoId) {
+  const key = REPO_BY_OWNER_SLUG.get(String(repoId || 'physproof').toLowerCase()) || 'physproof';
+  return { id: key, ...REPO_META[key] };
+}
+
+function repoGithubBlobUrl(repoId, ref, relPath) {
+  const rm = getRepoMeta(repoId);
+  const effRef = ref || rm.pinnedRef || 'main';
+  return `https://github.com/${rm.owner}/${rm.slug}/blob/${effRef}/${relPath}`;
+}
+
+export function stripLakeFacet(raw) {
+  const s = String(raw || '').trim();
+  const m = /^([A-Za-z0-9_.'/-]+):([a-z0-9_.:-]+)$/i.exec(s);
+  if (!m) return { base: s, facet: '' };
+  return { base: m[1], facet: m[2] };
+}
+
+export function parseGitHubSourceUrl(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  const blobM = s.match(
+    /^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/(?:blob|raw|tree)\/([^/#?]+)\/([^#?]+)(?:#(.+))?$/i
   );
-  if (!m) return null;
-  const slugLow = m[1].toLowerCase();
-  const repo = slugLow === 'physproof-system' ? 'system' : slugLow === 'physproof-live' ? 'live' : 'physproof';
-  return {
-    repo,
-    sha: decodeURIComponent(m[2]),
-    relPath: decodeURIComponent(m[3]).replace(/^\/+/, ''),
-    anchor: m[4] ? decodeURIComponent(m[4]) : '',
-    githubUrl: rawUrl,
-  };
+  if (blobM) {
+    const repo = REPO_BY_OWNER_SLUG.get(`${blobM[1]}/${blobM[2]}`.toLowerCase());
+    if (!repo) return null;
+    let relPath = decodeURIComponent(blobM[4]).replace(/^\/+|\/+$/g, '');
+    if (!/\.[A-Za-z0-9]+$/.test(relPath) && relPath !== 'lean-toolchain' && relPath !== 'LICENSE') {
+      relPath = `${relPath}.lean`;
+    }
+    const anchor = blobM[5] ? decodeURIComponent(blobM[5]) : '';
+    const lineM = /^L(\d+)/i.exec(anchor);
+    return {
+      repo,
+      sha: decodeURIComponent(blobM[3]),
+      relPath,
+      anchor: lineM ? '' : anchor,
+      line: lineM ? Number(lineM[1]) : 0,
+      githubUrl: s,
+    };
+  }
+  const rawM = s.match(
+    /^https:\/\/raw\.githubusercontent\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/([^/#?]+)\/([^#?]+)(?:#(.+))?$/i
+  );
+  if (rawM) {
+    const repo = REPO_BY_OWNER_SLUG.get(`${rawM[1]}/${rawM[2]}`.toLowerCase());
+    if (!repo) return null;
+    const relPath = decodeURIComponent(rawM[4]).replace(/^\/+/, '');
+    const sha = decodeURIComponent(rawM[3]);
+    return {
+      repo,
+      sha,
+      relPath,
+      anchor: rawM[5] ? decodeURIComponent(rawM[5]) : '',
+      line: 0,
+      githubUrl: repoGithubBlobUrl(repo, sha, relPath),
+    };
+  }
+  const repoOnlyM = s.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/?(?:#(.+))?$/i);
+  if (repoOnlyM) {
+    const repo = REPO_BY_OWNER_SLUG.get(`${repoOnlyM[1]}/${repoOnlyM[2]}`.toLowerCase());
+    if (!repo) return null;
+    const rm = REPO_META[repo];
+    return {
+      repo,
+      sha: rm.pinnedRef,
+      relPath: rm.defaultEntry,
+      anchor: repoOnlyM[3] ? decodeURIComponent(repoOnlyM[3]) : '',
+      line: 0,
+      githubUrl: repoGithubBlobUrl(repo, rm.pinnedRef, rm.defaultEntry),
+    };
+  }
+  return null;
 }
 
 function resolveRelativePath(baseRelPath, href) {
@@ -549,16 +639,18 @@ function resolveRelativePath(baseRelPath, href) {
   return { relPath: segs.join('/'), anchor: hashPart ? decodeURIComponent(hashPart) : '' };
 }
 
-export function repoAndRelPathForModule(modPath, opts = {}) {
-  const urlParsed = parseGitHubDocUrl(opts.url || modPath);
+export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
+  const urlParsed = parseGitHubSourceUrl(opts.url || modPath);
   if (urlParsed) {
     return {
       repo: urlParsed.repo,
       relPath: urlParsed.relPath,
       sha: opts.sha || urlParsed.sha,
       anchor: opts.anchor || urlParsed.anchor,
+      line: opts.line || urlParsed.line || 0,
       githubUrl: opts.githubUrl || urlParsed.githubUrl,
       directUrl: '',
+      facet: '',
     };
   }
   if (opts.directUrl || (typeof modPath === 'string' && modPath.startsWith('/') && /\.md(?:$|[?#])/i.test(modPath))) {
@@ -569,56 +661,162 @@ export function repoAndRelPathForModule(modPath, opts = {}) {
       relPath: uPath.replace(/^\/+/, ''),
       sha: 'live',
       anchor: opts.anchor || (uHash ? decodeURIComponent(uHash) : ''),
+      line: opts.line || 0,
       githubUrl: opts.githubUrl || uPath,
       directUrl: uPath,
+      facet: '',
     };
   }
-  if (opts.repo && opts.relPath) return { repo: opts.repo, relPath: opts.relPath, sha: opts.sha || '', anchor: opts.anchor || '', githubUrl: opts.githubUrl || '', directUrl: '' };
-  const p = String(modPath || '').trim();
+  if (opts.repo && opts.relPath) {
+    const rm = getRepoMeta(opts.repo);
+    return {
+      repo: rm.id,
+      relPath: opts.relPath.replace(/^\/+/, ''),
+      sha: opts.sha || (rm.owner !== 'mischa-thisness' ? rm.pinnedRef : ''),
+      anchor: opts.anchor || '',
+      line: opts.line || 0,
+      githubUrl: opts.githubUrl || '',
+      directUrl: '',
+      facet: '',
+    };
+  }
+
+  const stripped = stripLakeFacet(modPath);
+  const p = stripped.base.replace(/^\.\//, '').replace(/\/+$/, '');
+  const facet = stripped.facet;
+  const mk = (repoId, relPath, extraSha = '') => {
+    const rm = getRepoMeta(repoId);
+    const sha = opts.sha || extraSha || (rm.owner !== 'mischa-thisness' ? rm.pinnedRef : '');
+    return {
+      repo: rm.id,
+      relPath: relPath.replace(/^\/+/, ''),
+      sha,
+      anchor: opts.anchor || '',
+      line: opts.line || 0,
+      githubUrl: opts.githubUrl || '',
+      directUrl: '',
+      facet,
+    };
+  };
+
   if (opts.relPath) {
-    const repo = opts.repo || (p.startsWith('PhysProofOS.') || p.startsWith('PhysProofISA.') || p.startsWith('PhysProofSoC.') || p.startsWith('PhysProofSystem.') ? 'system' : 'physproof');
-    return { repo, relPath: opts.relPath, sha: opts.sha || '', anchor: opts.anchor || '', githubUrl: opts.githubUrl || '', directUrl: '' };
+    const repo = opts.repo || (p.startsWith('PhysProofOS') || p.startsWith('PhysProofISA') || p.startsWith('PhysProofSoC') || p.startsWith('PhysProofSystem') ? 'system' : 'physproof');
+    return mk(repo, opts.relPath);
   }
-  if (/\.md$/i.test(p)) {
-    return { repo: opts.repo || 'physproof', relPath: p.replace(/^\/+/, ''), sha: opts.sha || 'main', anchor: opts.anchor || '', githubUrl: opts.githubUrl || '', directUrl: '' };
+
+  // Exact Lake executables, package names, and system source shortcuts
+  const pLow = p.toLowerCase();
+  if (pLow === 'cache' || pLow === 'cache.main') return mk('mathlib4', 'Cache/Main.lean');
+  if (pLow === 'mathlib' || pLow === 'mathlib4') return mk('mathlib4', 'Mathlib.lean');
+  if (pLow === 'batteries') return mk('batteries', 'Batteries.lean');
+  if (pLow === 'aesop') return mk('aesop', 'Aesop.lean');
+  if (pLow === 'qq' || pLow === 'quote4') return mk('quote4', 'Qq.lean');
+  if (pLow === 'proofwidgets' || pLow === 'proofwidgets4') return mk('proofwidgets4', 'ProofWidgets.lean');
+  if (pLow === 'importgraph' || pLow === 'import-graph') return mk('import-graph', 'ImportGraph.lean');
+  if (pLow === 'importgraphlake') return mk('import-graph', 'ImportGraphLake.lean');
+  if (pLow === 'leansearchclient') return mk('leansearchclient', 'LeanSearchClient.lean');
+  if (pLow === 'plausible') return mk('plausible', 'Plausible.lean');
+  if (pLow === 'cli' || pLow === 'lean4-cli') return mk('lean4-cli', 'Cli.lean');
+  if (pLow === 'tauceti') return mk('tauceti', 'TauCeti.lean');
+  if (pLow === 'init') return mk('lean4', 'src/Init.lean');
+  if (pLow === 'std') return mk('lean4', 'src/Std.lean');
+  if (pLow === 'lean') return mk('lean4', 'src/Lean.lean');
+  if (pLow === 'lake') return mk('lean4', 'src/lake/Lake.lean');
+  if (pLow === 'piso-audit') return mk('physproof', 'PhysProof/Foundations/Metatheory/PisoAuditCli.lean');
+  if (pLow === 'physproof' || pLow === 'physproof.git') return mk('physproof', 'PhysProof.lean');
+  if (pLow === 'physproofisa') return mk('system', 'isa/PhysProofISA.lean');
+  if (pLow === 'physproofos') return mk('system', 'os/PhysProofOS.lean');
+  if (pLow === 'physproofsoc') return mk('system', 'silicon/PhysProofSoC.lean');
+  if (pLow === 'physproofsystem') return mk('system', 'integration/PhysProofSystem.lean');
+  if (p === 'PhysProofSoC.Mutants') return mk('system', 'silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean');
+  if (p === 'crates/soc-wasm' || p === 'silicon/crates/soc-wasm') return mk('system', 'silicon/crates/soc-wasm/src/lib.rs');
+  if (p === 'firmware' || p === 'os/firmware') return mk('system', 'os/firmware/src/lib.rs');
+
+  // Direct non-Lean files (.md, .v, .sv, .rs, .py, .toml, .json, .yaml, .bib, .cff, .txt, lean-toolchain)
+  if (/^(?:lean-toolchain|LICENSE)$/i.test(p) || /\.(?:md|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt)$/i.test(p)) {
+    const cleanRel = p.replace(/^\/+/, '');
+    if (/^rtl\//i.test(cleanRel)) return mk('system', `silicon/${cleanRel}`);
+    if (/^(?:silicon|os|os-aeneas|isa|integration)\//i.test(cleanRel)) return mk('system', cleanRel);
+    if (/^firmware\//i.test(cleanRel)) return mk('system', `os/${cleanRel}`);
+    if (/^(?:crates|src|scripts|public|dossiers|chronicle)\//i.test(cleanRel) && !opts.repo) return mk('live', cleanRel);
+    const defRepo = opts.repo || 'physproof';
+    return mk(defRepo, cleanRel, defRepo === 'physproof' || defRepo === 'system' || defRepo === 'live' || defRepo === 'forge' ? 'main' : '');
   }
+
+  // Explicit .lean paths (including leaf filenames resolved against PPL3 corpus rows)
   if (/\.lean$/i.test(p)) {
     const cleanRel = p.replace(/^\/+/, '');
-    const repo = opts.repo || (/^(?:os|os-aeneas|isa|silicon|integration)\//i.test(cleanRel) ? 'system' : 'physproof');
-    return { repo, relPath: cleanRel, sha: opts.sha || '', anchor: opts.anchor || '', githubUrl: opts.githubUrl || '', directUrl: '' };
+    if (!cleanRel.includes('/') && Array.isArray(corpusRows) && corpusRows.length) {
+      const stem = cleanRel.slice(0, -5);
+      const hit = corpusRows.find((r) => r?.path && (r.path === stem || r.path.endsWith(`.${stem}`)));
+      if (hit) return repoAndRelPathForModule(hit.path, opts, null);
+    }
+    if (/^(?:os|os-aeneas|isa|silicon|integration)\//i.test(cleanRel)) return mk('system', cleanRel);
+    if (/^(?:Cache|Mathlib|Archive|Counterexamples|MathlibTest)\//i.test(cleanRel)) return mk('mathlib4', cleanRel);
+    if (/^Batteries\//i.test(cleanRel)) return mk('batteries', cleanRel);
+    if (/^Aesop\//i.test(cleanRel)) return mk('aesop', cleanRel);
+    if (/^Qq\//i.test(cleanRel)) return mk('quote4', cleanRel);
+    if (/^ProofWidgets\//i.test(cleanRel)) return mk('proofwidgets4', cleanRel);
+    if (/^(?:ImportGraph|ImportGraphLake|ImportGraphTest|executables)\//i.test(cleanRel)) return mk('import-graph', cleanRel);
+    if (/^LeanSearchClient\//i.test(cleanRel)) return mk('leansearchclient', cleanRel);
+    if (/^Plausible\//i.test(cleanRel)) return mk('plausible', cleanRel);
+    if (/^Cli\//i.test(cleanRel)) return mk('lean4-cli', cleanRel);
+    if (/^TauCeti\//i.test(cleanRel)) return mk('tauceti', cleanRel);
+    if (/^(?:Init|Std|Lean)\//i.test(cleanRel)) return mk('lean4', `src/${cleanRel}`);
+    if (/^Lake\//i.test(cleanRel)) return mk('lean4', `src/lake/${cleanRel}`);
+    if (/^OAI\//i.test(cleanRel)) return mk('physproof', `vendor/openai-pi-exponent/${cleanRel}`);
+    if (/^EllipticPdes\//i.test(cleanRel)) return mk('physproof', `vendor/elliptic-pde/${cleanRel}`);
+    const repo = opts.repo || 'physproof';
+    return mk(repo, cleanRel);
   }
-  if (p.startsWith('PhysProofISA.')) {
-    return { repo: 'system', relPath: `isa/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
+
+  // Dotted Lean module namespace resolution across the full 17-repo ecosystem
+  const slashPath = `${p.replace(/\./g, '/')}.lean`;
+  if (/^(?:Cache|Mathlib|Archive|Counterexamples|MathlibTest)\./.test(p)) return mk('mathlib4', slashPath);
+  if (p.startsWith('Batteries.')) return mk('batteries', slashPath);
+  if (p.startsWith('Aesop.')) return mk('aesop', slashPath);
+  if (p.startsWith('Qq.')) return mk('quote4', slashPath);
+  if (p.startsWith('ProofWidgets.')) return mk('proofwidgets4', slashPath);
+  if (/^(?:ImportGraph|ImportGraphLake|ImportGraphTest|executables)\./.test(p)) return mk('import-graph', slashPath);
+  if (p.startsWith('LeanSearchClient.')) return mk('leansearchclient', slashPath);
+  if (p.startsWith('Plausible.')) return mk('plausible', slashPath);
+  if (p.startsWith('Cli.')) return mk('lean4-cli', slashPath);
+  if (p.startsWith('TauCeti.')) return mk('tauceti', slashPath);
+  if (/^(?:Init|Std|Lean)\./.test(p)) return mk('lean4', `src/${slashPath}`);
+  if (p.startsWith('Lake.')) return mk('lean4', `src/lake/${slashPath}`);
+
+  if (p.startsWith('PhysProofISA.')) return mk('system', `isa/${slashPath}`);
+  if (p === 'PhysProofOS.Firmware' || p === 'PhysProofOS.FirmwareRefinement' || p.startsWith('PhysProofOS.Firmware.')) {
+    return mk('system', `os-aeneas/${slashPath}`);
   }
-  if (p.startsWith('PhysProofOS.Firmware.')) {
-    return { repo: 'system', relPath: `os-aeneas/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
+  if (p.startsWith('PhysProofOS.') || p.startsWith('LeanOS.')) {
+    const osPath = p.startsWith('LeanOS.') ? `PhysProofOS/${p.slice(7).replace(/\./g, '/')}.lean` : slashPath;
+    return mk('system', `os/${osPath}`);
   }
-  if (p.startsWith('PhysProofOS.')) {
-    return { repo: 'system', relPath: `os/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
+  if (p.startsWith('PhysProofSoC.')) return mk('system', `silicon/${slashPath}`);
+  if (p.startsWith('PhysProofSystem.')) return mk('system', `integration/${slashPath}`);
+
+  if (p.startsWith('OAI.')) return mk('physproof', `vendor/openai-pi-exponent/${slashPath}`);
+  if (p.startsWith('EllipticPdes.')) return mk('physproof', `vendor/elliptic-pde/${slashPath}`);
+  if (p.startsWith('QuantumInfo.')) return mk('physproof', `PhysProof/${slashPath}`);
+  if (p.startsWith('ClassicalInfo.') || opts.vendored) {
+    return mk('physproof', `vendor/lean-quantuminfo/${slashPath}`);
   }
-  if (p.startsWith('PhysProofSoC.')) {
-    return { repo: 'system', relPath: `silicon/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
-  }
-  if (p.startsWith('PhysProofSystem.')) {
-    return { repo: 'system', relPath: `integration/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
-  }
-  if (opts.vendored || p.startsWith('QuantumInfo.')) {
-    return { repo: 'physproof', relPath: `vendor/lean-quantuminfo/${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
-  }
-  return { repo: 'physproof', relPath: `${p.replace(/\./g, '/')}.lean`, sha: '', anchor: '', githubUrl: '', directUrl: '' };
+  if (opts.repo) return mk(opts.repo, slashPath);
+  return mk('physproof', slashPath);
 }
 
 export function normalizeLeanModuleName(modPath, relPath = '', title = '') {
   const candidates = [title, modPath, relPath];
   for (const raw of candidates) {
-    const s = String(raw || '').trim();
+    const s = stripLakeFacet(raw).base;
     if (!s || /^https?:\/\//i.test(s)) continue;
     if (!s.includes('/') && !/\.lean$/i.test(s)) return s;
   }
   const clean = String(relPath || modPath || '')
     .replace(/^\/+/, '')
-    .replace(/^vendor\/lean-quantuminfo\//i, '')
-    .replace(/^(?:os-aeneas|os|isa|silicon|integration)\//i, '')
+    .replace(/^vendor\/(?:lean-quantuminfo|openai-pi-exponent|elliptic-pde)\//i, '')
+    .replace(/^(?:os-aeneas|os|isa|silicon|integration|src\/lake|src)\//i, '')
     .replace(/\.lean$/i, '');
   return clean ? clean.replace(/\//g, '.') : String(modPath || relPath || '');
 }
@@ -627,6 +825,12 @@ let mdModP = null;
 function ensureMdModule() {
   mdModP ||= import(assetUrl('/md_viewer.js'));
   return mdModP;
+}
+
+let glossaryModP = null;
+function ensureGlossaryModule() {
+  glossaryModP ||= import(assetUrl('/glossary_ui.js'));
+  return glossaryModP;
 }
 
 export function createLeanViewer(ctx = {}) {
@@ -642,7 +846,8 @@ export function createLeanViewer(ctx = {}) {
     document.body.appendChild(drawerEl);
   }
 
-  let curSource = null; // { kind: 'lean'|'md', modPath, repo, relPath, ref, githubUrl, content, analysis, mdAnalysis, mdMod }
+  let curSource = null; // { kind: 'lean'|'md'|'glossary', modPath, repo, relPath, ref, githubUrl, content, analysis, mdAnalysis, mdMod }
+  let glossaryCtl = null;
   let beautified = true;
   let foldProofs = false;
   let searchQuery = '';
@@ -770,8 +975,8 @@ export function createLeanViewer(ctx = {}) {
     const isMax = drawerEl.classList.contains('is-maximized');
     const paired = !drawerEl.hidden && !isMax && dossierOpen;
     document.body.classList.toggle('has-lv-dossier', paired);
-    const isMd = drawerEl.dataset.viewerKind === 'md';
-    dossierBtn.hidden = isMd && !dossierOpen;
+    const kind = drawerEl.dataset.viewerKind || 'lean';
+    dossierBtn.hidden = (kind === 'md' || kind === 'glossary') && !dossierOpen;
     dossierBtn.classList.toggle('active', paired);
     dossierBtn.setAttribute('aria-pressed', paired ? 'true' : 'false');
   }
@@ -817,14 +1022,21 @@ export function createLeanViewer(ctx = {}) {
   }
 
   function syncToolbarForKind() {
-    const isMd = curSource?.kind === 'md';
-    foldBtn.hidden = isMd;
+    const kind = curSource?.kind || 'lean';
+    const isMd = kind === 'md';
+    const isGloss = kind === 'glossary';
+    modeBtn.hidden = isGloss;
+    foldBtn.hidden = isMd || isGloss;
+    copyBtn.hidden = isGloss;
+    ghLink.hidden = isGloss;
+    prevBtn.hidden = isGloss;
+    nextBtn.hidden = isGloss;
     modeBtn.classList.toggle('active', beautified);
     modeBtn.textContent = isMd
       ? (beautified ? 'RENDERED' : 'RAW MARKDOWN')
       : (beautified ? 'BEAUTIFIED + LATEX' : 'RAW LEAN');
-    outlineSel.setAttribute('aria-label', isMd ? 'Jump to document heading' : 'Jump to Lean declaration');
-    searchIn.placeholder = isMd ? 'Find in document…' : 'Find in file…';
+    outlineSel.setAttribute('aria-label', isGloss ? 'Jump to glossary term' : isMd ? 'Jump to document heading' : 'Jump to Lean declaration or import');
+    searchIn.placeholder = isGloss ? 'Filter glossary terms, definitions…' : isMd ? 'Find in document…' : 'Find in file…';
     backBtn.hidden = navHistory.length === 0;
   }
 
@@ -893,18 +1105,23 @@ export function createLeanViewer(ctx = {}) {
 
   function handleMarkdownLinkClick(href) {
     if (!href) return false;
+    if (href === '#glossary' || href.startsWith('#glossary/')) {
+      open('glossary', { kind: 'glossary', term: decodeURIComponent(href.slice(10)), pushHistory: true });
+      return true;
+    }
     if (href.startsWith('#')) {
       jumpToSlug(href.slice(1));
       return true;
     }
-    const gh = parseGitHubDocUrl(href);
-    if (gh && /\.(?:md|lean|v|rs)$/i.test(gh.relPath)) {
+    const gh = parseGitHubSourceUrl(href);
+    if (gh && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt)$/i.test(gh.relPath)) {
       open(gh.relPath, {
         kind: /\.md$/i.test(gh.relPath) ? 'md' : 'lean',
         repo: gh.repo,
         relPath: gh.relPath,
         sha: gh.sha,
         anchor: gh.anchor,
+        line: gh.line || 0,
         githubUrl: gh.githubUrl,
         pushHistory: true,
       });
@@ -914,7 +1131,7 @@ export function createLeanViewer(ctx = {}) {
       open(href, { kind: 'md', directUrl: href, pushHistory: true });
       return true;
     }
-    if (!/^https?:\/\//i.test(href) && !/^mailto:/i.test(href) && /\.(?:md|lean|v|rs)(?:$|[?#])/i.test(href) && curSource) {
+    if (!/^https?:\/\//i.test(href) && !/^mailto:/i.test(href) && /\.(?:md|lean|v|rs|toml|yaml)(?:$|[?#])/i.test(href) && curSource) {
       const { relPath, anchor } = resolveRelativePath(curSource.relPath, href);
       if (relPath) {
         open(relPath, {
@@ -966,18 +1183,6 @@ export function createLeanViewer(ctx = {}) {
       else if (matchSet.has(lineNo)) rowCls += ' is-match';
       row.className = rowCls;
       row.dataset.line = String(lineNo);
-      const declMeta = declByLine.get(lineNo);
-      if (declMeta) {
-        row.dataset.tipTitle = `${declMeta.kind} ${declMeta.name}`;
-        row.dataset.tipTag = `LEAN 4 · L${lineNo}`;
-        row.dataset.tipTone = declMeta.kind === 'axiom' ? 'ax' : (declMeta.kind === 'theorem' || declMeta.kind === 'lemma') ? 'pure' : 'live';
-        row.dataset.tip = declMeta.doc
-          ? `${declMeta.doc}\x1e${declMeta.sig || `${declMeta.kind} ${declMeta.name}`}`
-          : (declMeta.sig || `Lean 4 ${declMeta.kind} declaration at line ${lineNo}`);
-      } else {
-        const impMatch = /^\s*import\s+((?:PhysProof|ClassicalInfo|QuantumInfo|EllipticPdes|LeanOS)[A-Za-z0-9_.]*)/.exec(lines[i]);
-        if (impMatch) row.dataset.leanMod = impMatch[1];
-      }
 
       const lnEl = document.createElement('span');
       lnEl.className = 'lv-ln';
@@ -1065,6 +1270,9 @@ export function createLeanViewer(ctx = {}) {
     };
 
     addChip(`${lines.length} LOC · ${lint.theorems} thms / ${lint.decls} decls`, '');
+    if (analysis.imports?.length > 0) {
+      addChip(`IMPORTS ×${analysis.imports.length}`, 'is-info', analysis.imports[0].line);
+    }
     if (lint.sorrys.length === 0 && lint.axioms.length === 0 && lint.escapes.length === 0) {
       addChip('LINT PASS · 0 SORRY · 0 ESCAPES', 'is-pure');
     } else {
@@ -1156,6 +1364,7 @@ export function createLeanViewer(ctx = {}) {
       row.className = rowCls;
       row.dataset.line = String(lineNo);
       const declMeta = declByLine.get(lineNo);
+      const impMatch = /^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z_][A-Za-z0-9_'.]*)(.*)$/.exec(lines[i]);
       if (declMeta) {
         row.dataset.tipTitle = `${declMeta.kind} ${declMeta.name}`;
         row.dataset.tipTag = `LEAN 4 · L${lineNo}`;
@@ -1163,9 +1372,8 @@ export function createLeanViewer(ctx = {}) {
         row.dataset.tip = declMeta.doc
           ? `${declMeta.doc}\x1e${declMeta.sig || `${declMeta.kind} ${declMeta.name}`}`
           : (declMeta.sig || `Lean 4 ${declMeta.kind} declaration at line ${lineNo}`);
-      } else {
-        const impMatch = /^\s*import\s+((?:PhysProof|ClassicalInfo|QuantumInfo|EllipticPdes|LeanOS)[A-Za-z0-9_.]*)/.exec(lines[i]);
-        if (impMatch) row.dataset.leanMod = impMatch[1];
+      } else if (impMatch) {
+        row.dataset.leanMod = impMatch[1];
       }
 
       const lnEl = document.createElement('span');
@@ -1195,7 +1403,36 @@ export function createLeanViewer(ctx = {}) {
 
       const srcEl = document.createElement('span');
       srcEl.className = 'lv-src';
-      srcEl.appendChild(highlightLeanLine(lines[i], qLow));
+      if (impMatch) {
+        const modName = impMatch[1];
+        const modIdx = lines[i].indexOf(modName);
+        if (modIdx > 0) srcEl.appendChild(highlightLeanLine(lines[i].slice(0, modIdx), qLow));
+        const impBtn = document.createElement('button');
+        impBtn.type = 'button';
+        impBtn.className = 'lv-imp-link';
+        impBtn.dataset.leanMod = modName;
+        impBtn.textContent = modName;
+        impBtn.title = `Open imported module ${modName} in Source Viewer`;
+        impBtn.addEventListener('click', () => open(modName, { pushHistory: true }));
+        srcEl.appendChild(impBtn);
+        const corpusId = resolveCorpusModuleId(modName);
+        if (corpusId >= 0 && ctx.flyToGraphModule) {
+          const gBtn = document.createElement('button');
+          gBtn.type = 'button';
+          gBtn.className = 'lv-imp-graph';
+          gBtn.textContent = '⌖';
+          gBtn.title = `Locate ${modName} in #graph Import DAG`;
+          gBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            ctx.flyToGraphModule(modName);
+          });
+          srcEl.appendChild(gBtn);
+        }
+        const restStr = lines[i].slice(modIdx + modName.length);
+        if (restStr) srcEl.appendChild(highlightLeanLine(restStr, qLow));
+      } else {
+        srcEl.appendChild(highlightLeanLine(lines[i], qLow));
+      }
 
       row.append(lnEl, gEl, srcEl);
       frag.appendChild(row);
@@ -1223,11 +1460,24 @@ export function createLeanViewer(ctx = {}) {
     renderActiveBody();
   });
   outlineSel.addEventListener('change', () => {
-    const ln = parseInt(outlineSel.value, 10);
+    const rawVal = outlineSel.value || '';
+    if (curSource?.kind === 'glossary') {
+      if (rawVal) glossaryCtl?.jumpToTerm?.(rawVal);
+      return;
+    }
+    if (rawVal.startsWith('imp:')) {
+      open(rawVal.slice(4), { pushHistory: true });
+      return;
+    }
+    const ln = parseInt(rawVal, 10);
     if (ln > 0) jumpToLine(ln);
   });
   searchIn.addEventListener('input', () => {
     searchQuery = searchIn.value;
+    if (curSource?.kind === 'glossary') {
+      glossaryCtl?.setQuery?.(searchQuery);
+      return;
+    }
     matchCursor = 0;
     renderActiveBody();
     if (matchLines.length) jumpToLine(matchLines[0]);
@@ -1290,6 +1540,7 @@ export function createLeanViewer(ctx = {}) {
         modPath: curSource.modPath,
         opts: {
           kind: curSource.kind,
+          term: curSource.term || '',
           repo: curSource.repo,
           relPath: curSource.relPath,
           sha: curSource.ref,
@@ -1308,22 +1559,87 @@ export function createLeanViewer(ctx = {}) {
       if (pop && !pop.hidden) pop.hidden = true;
     }
 
-    const resolved = repoAndRelPathForModule(modPath, opts);
+    // Interactive Glossary Mode (`#glossary` / `#glossary/<term>`)
+    if (opts.kind === 'glossary' || modPath === 'glossary' || String(modPath || '').startsWith('#glossary')) {
+      const termKey = opts.term || (String(modPath || '').startsWith('#glossary/') ? decodeURIComponent(String(modPath).slice(10)) : '');
+      drawerEl.hidden = false;
+      drawerEl.dataset.viewerKind = 'glossary';
+      titleEl.textContent = 'PHYSPROOF FULL STACK GLOSSARY';
+      titleEl.title = 'Lean 4, Lake/Mathlib, Epistemic Trust, Empirical E×B, Physics, RV64GC OS & SKY130A Silicon Terminology';
+      refPill.textContent = '#glossary';
+      liveStrip.hidden = true;
+      liveStrip.replaceChildren();
+      lintBar.replaceChildren();
+      searchQuery = '';
+      searchIn.value = '';
+      matchCntEl.textContent = '';
+      curSource = { kind: 'glossary', modPath: 'glossary', term: termKey, repo: 'live', relPath: 'glossary', ref: 'live' };
+      syncToolbarForKind();
+      syncPairedDock();
+
+      bodyEl.replaceChildren(Object.assign(document.createElement('div'), {
+        className: 'lv-loading',
+        textContent: 'Loading PhysProof Glossary…',
+      }));
+      try {
+        const gMod = await ensureGlossaryModule();
+        const oFrag = document.createDocumentFragment();
+        const defOpt = document.createElement('option');
+        defOpt.value = '';
+        defOpt.textContent = `Jump to term (${gMod.GLOSSARY_ENTRIES.length} entries)`;
+        oFrag.appendChild(defOpt);
+        for (const e of gMod.GLOSSARY_ENTRIES) {
+          const opt = document.createElement('option');
+          opt.value = e.id;
+          opt.textContent = e.term;
+          oFrag.appendChild(opt);
+        }
+        outlineSel.replaceChildren(oFrag);
+        glossaryCtl = gMod.renderGlossaryDrawer(bodyEl, {
+          initialTerm: termKey,
+          onCountChange: (shown, total) => {
+            matchCntEl.textContent = shown === total ? `${total}` : `${shown}/${total}`;
+          },
+          onOpenSource: (target, sOpts = {}) => open(target, { ...sOpts, pushHistory: true }),
+          onOpenDoc: (docPath, dOpts = {}) => open(docPath, { ...dOpts, kind: 'md', pushHistory: true }),
+          onJumpView: (view, subTab = null) => {
+            if (view === 'verify') {
+              close();
+              ctx.ensureKernelDrawer?.(true);
+              return;
+            }
+            if (view && ctx.switchView) {
+              close();
+              ctx.switchView(view, subTab);
+            }
+          },
+        });
+      } catch (err) {
+        const errDiv = document.createElement('div');
+        errDiv.className = 'lv-error';
+        errDiv.textContent = `Could not load Glossary (${err?.message || err}).`;
+        bodyEl.replaceChildren(errDiv);
+      }
+      return;
+    }
+
+    const resolved = repoAndRelPathForModule(modPath, opts, ctx.getRows?.());
     const { repo, relPath, anchor, directUrl } = resolved;
     const isMd = opts.kind === 'md' || /\.md$/i.test(relPath);
-    const sha = resolved.sha || opts.sha || (isMd ? 'main' : ctx.getHeadSha?.(repo) || 'main');
-    const repoSlug = REPO_SLUG_MAP[repo] || 'PhysProof';
+    const rm = getRepoMeta(repo);
+    const sha = resolved.sha || opts.sha || (isMd ? 'main' : rm.owner !== 'mischa-thisness' ? rm.pinnedRef : (ctx.getHeadSha?.(repo) || 'main'));
+    const repoLabel = rm.owner === 'mischa-thisness' ? rm.slug : `${rm.owner}/${rm.slug}`;
     const cacheKey = directUrl ? `direct:${directUrl}` : `${repo}:${sha}:${relPath}`;
     const displayMod = isMd ? (relPath || modPath) : normalizeLeanModuleName(modPath, relPath, opts.title);
 
     drawerEl.hidden = false;
     drawerEl.dataset.viewerKind = isMd ? 'md' : 'lean';
-    titleEl.textContent = displayMod;
-    titleEl.title = directUrl || `${repoSlug}/${relPath}`;
-    refPill.textContent = directUrl ? 'physproof.thisness.us' : `${repoSlug} @ ${String(sha).slice(0, 7)}`;
-    ghLink.href = resolved.githubUrl || opts.githubUrl || `https://github.com/mischa-thisness/${repoSlug}/blob/${sha}/${relPath}`;
+    titleEl.textContent = resolved.facet ? `${displayMod} :${resolved.facet}` : displayMod;
+    titleEl.title = directUrl || `${repoLabel}/${relPath}`;
+    refPill.textContent = directUrl ? 'physproof.thisness.us' : `${repoLabel} @ ${String(sha).slice(0, 8)}`;
+    ghLink.href = resolved.githubUrl || opts.githubUrl || repoGithubBlobUrl(repo, sha, relPath);
     ghLink.textContent = directUrl ? 'RAW ↗' : 'GITHUB ↗';
-    targetLine = Number(opts.line) || 0;
+    targetLine = Number(opts.line || resolved.line) || 0;
     expandedFolds.clear();
     searchQuery = '';
     searchIn.value = '';
@@ -1354,7 +1670,7 @@ export function createLeanViewer(ctx = {}) {
       lintBar.replaceChildren();
       bodyEl.replaceChildren(Object.assign(document.createElement('div'), {
         className: 'lv-loading',
-        textContent: `Fetching ${relPath} via single-URL edge cache…`,
+        textContent: `Fetching ${repoLabel}/${relPath} via single-URL edge cache…`,
       }));
       try {
         let content = '';
@@ -1411,7 +1727,7 @@ export function createLeanViewer(ctx = {}) {
       } catch (err) {
         const errDiv = document.createElement('div');
         errDiv.className = 'lv-error';
-        errDiv.textContent = `Could not fetch ${relPath} (${err?.message || err}). Use ${directUrl ? 'RAW ↗' : 'GITHUB ↗'} above to view directly.`;
+        errDiv.textContent = `Could not fetch ${repoLabel}/${relPath} (${err?.message || err}). Use ${directUrl ? 'RAW ↗' : 'GITHUB ↗'} above to view directly.`;
         bodyEl.replaceChildren(errDiv);
         return;
       }
@@ -1419,7 +1735,9 @@ export function createLeanViewer(ctx = {}) {
 
     curSource = data;
     ghLink.href = data.githubUrl;
-    refPill.textContent = data.directUrl ? 'physproof.thisness.us' : `${REPO_SLUG_MAP[data.repo] || 'PhysProof'} @ ${String(data.ref).slice(0, 7)}`;
+    const resRm = getRepoMeta(data.repo);
+    const resRepoLabel = resRm.owner === 'mischa-thisness' ? resRm.slug : `${resRm.owner}/${resRm.slug}`;
+    refPill.textContent = data.directUrl ? 'physproof.thisness.us' : `${resRepoLabel} @ ${String(data.ref).slice(0, 8)}`;
     syncToolbarForKind();
 
     if (data.kind === 'md') {
@@ -1447,13 +1765,30 @@ export function createLeanViewer(ctx = {}) {
     const oFrag = document.createDocumentFragment();
     const defOpt = document.createElement('option');
     defOpt.value = '0';
-    defOpt.textContent = `Outline (${data.analysis.outline.length} declarations)`;
+    const impCnt = data.analysis.imports?.length || 0;
+    defOpt.textContent = `Outline (${data.analysis.outline.length} decls${impCnt ? ` · ${impCnt} imports` : ''})`;
     oFrag.appendChild(defOpt);
-    for (const d of data.analysis.outline) {
-      const opt = document.createElement('option');
-      opt.value = String(d.line);
-      opt.textContent = `L${d.line} · ${d.kind} ${d.name}`;
-      oFrag.appendChild(opt);
+    if (impCnt > 0) {
+      const impGrp = document.createElement('optgroup');
+      impGrp.label = `Imports (${impCnt} · open in viewer)`;
+      for (const im of data.analysis.imports) {
+        const opt = document.createElement('option');
+        opt.value = `imp:${im.mod}`;
+        opt.textContent = `↗ import ${im.mod}`;
+        impGrp.appendChild(opt);
+      }
+      oFrag.appendChild(impGrp);
+    }
+    if (data.analysis.outline.length > 0) {
+      const dGrp = document.createElement('optgroup');
+      dGrp.label = `Declarations (${data.analysis.outline.length})`;
+      for (const d of data.analysis.outline) {
+        const opt = document.createElement('option');
+        opt.value = String(d.line);
+        opt.textContent = `L${d.line} · ${d.kind} ${d.name}`;
+        dGrp.appendChild(opt);
+      }
+      oFrag.appendChild(dGrp);
     }
     outlineSel.replaceChildren(oFrag);
 

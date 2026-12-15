@@ -11,6 +11,8 @@
  * - Open read-only CORS + Content-Signal headers + zero PII / zero write mutations.
  */
 
+import { ALLOWLISTED_REPO_IDS, fetchAllowlistedSource } from './source_registry.ts';
+
 export const CONTENT_SIGNAL_HEADER = 'search=yes, ai-input=yes, ai-train=yes, use=full';
 export const TDM_RESERVATION_HEADER = '0';
 export const X_ROBOTS_TAG_HEADER = 'all';
@@ -1310,27 +1312,28 @@ export const MCP_TOOLS = [
   },
   {
     name: 'physproof_read_source',
-    title: 'Read Lean 4 Proofs, Verilog RTL, Rust OS & Research Monographs',
+    title: 'Read Lean 4 Proofs, Upstream Mathlib/Lean Ecosystem, Verilog RTL, Rust OS & Research Monographs',
     description:
-      'Fetch read-only raw source code or documentation directly from the public PhysProof repositories (PhysProof, physproof-system, physproof-live, physproof-forge) — e.g. Lean 4 mathematical physics theorems, TRUST.md, formalization.yaml, Verilog RTL, or Deep Research Markdown monographs.',
+      'Fetch read-only raw source code or documentation directly from the 17 allowlisted public repositories (PhysProof, physproof-system, physproof-live, physproof-forge, lean-quantum-info, leanprover-community/{mathlib4,batteries,aesop,quote4,ProofWidgets4,import-graph,LeanSearchClient,plausible}, leanprover/{lean4,lean4-cli}, TauCetiProject/TauCeti, and ammkrn/nanoda_lib).',
     inputSchema: {
       type: 'object',
       properties: {
         path: {
           type: 'string',
           description:
-            'Repo-relative path ending in .lean, .v, .rs, .md, .yaml, .bib, .cff, or .txt (e.g. "PhysProof/Foundations/InformationThermodynamics/LandauerSiliconBridge.lean" or "TRUST.md").',
+            'Repo-relative path ending in .lean, .v, .sv, .rs, .py, .toml, .json, .md, .yaml, .yml, .bib, .cff, or .txt (e.g. "PhysProof/Foundations/InformationThermodynamics/LandauerSiliconBridge.lean", "Cache/Main.lean", "ImportGraph.lean", or "TRUST.md").',
         },
         repo: {
           type: 'string',
-          enum: ['physproof', 'system', 'live', 'forge'],
+          enum: [...ALLOWLISTED_REPO_IDS],
           default: 'physproof',
-          description: 'Target repository: physproof (PhysProof CC0-1.0), system (physproof-system), live (physproof-live), or forge (physproof-forge).',
+          description:
+            'Target repository ID: physproof, system, live, forge, quantuminfo, mathlib4, batteries, aesop, quote4, proofwidgets4, import-graph, leansearchclient, plausible, lean4-cli, lean4, tauceti, or nanoda.',
         },
         ref: {
           type: 'string',
           default: 'main',
-          description: 'Git ref ("main" or 7–40 hex commit SHA).',
+          description: 'Git ref ("main", "master", release tag e.g. "v4.36.0", or 7–40 hex commit SHA).',
         },
         start_line: { type: 'integer', minimum: 1, description: 'Optional 1-based inclusive start line slice.' },
         end_line: { type: 'integer', minimum: 1, description: 'Optional 1-based inclusive end line slice.' },
@@ -1830,41 +1833,17 @@ async function readSourceFromRepo(
 ): Promise<Record<string, unknown>> {
   const rawPath = (typeof args.path === 'string' ? args.path : '').trim().replace(/^\/+/, '');
   const repoArg = (typeof args.repo === 'string' ? args.repo : 'physproof').trim().toLowerCase();
-  const refArg = (typeof args.ref === 'string' ? args.ref : 'main').trim();
-  const safePathRe = /^[A-Za-z0-9_./-]{1,220}\.(?:lean|v|rs|md|yaml|bib|cff|txt)$/;
-  const safeRefRe = /^(?:main|[0-9a-f]{7,40})$/i;
-  if (!safePathRe.test(rawPath) || rawPath.includes('..') || rawPath.includes('//')) {
-    throw new Error('invalid_source_path');
+  const refArg = (typeof args.ref === 'string' ? args.ref : '').trim();
+  const out = await fetchAllowlistedSource({
+    rawPath,
+    repoParam: repoArg,
+    shaParam: refArg,
+    userAgent: 'physproof-live/0.18.34 (+https://physproof.thisness.us)',
+  });
+  if (!out.ok) {
+    throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
   }
-  const repoSlug =
-    repoArg === 'system' || repoArg === 'physproof-system'
-      ? 'physproof-system'
-      : repoArg === 'live' || repoArg === 'physproof-live'
-        ? 'physproof-live'
-        : repoArg === 'forge' || repoArg === 'physproof-forge'
-          ? 'physproof-forge'
-          : repoArg === 'physproof'
-            ? 'PhysProof'
-            : '';
-  if (!repoSlug) throw new Error('invalid_repo');
-  const ref = safeRefRe.test(refArg) ? refArg : 'main';
-  const fetchRaw = (r: string) =>
-    fetch(`https://raw.githubusercontent.com/mischa-thisness/${repoSlug}/${r}/${rawPath}`, {
-      headers: { 'User-Agent': 'physproof-live/0.18.33 (+https://physproof.thisness.us)' },
-      signal: AbortSignal.timeout(8000),
-    });
-  let usedRef = ref;
-  let res = await fetchRaw(ref);
-  if (res.status === 404 && ref !== 'main') {
-    usedRef = 'main';
-    res = await fetchRaw('main');
-  }
-  if (!res.ok) throw new Error(`source_upstream_${res.status}`);
-  const contentLen = Number(res.headers.get('Content-Length') || '0');
-  if (Number.isFinite(contentLen) && contentLen > 600_000) throw new Error('source_too_large');
-  const fullText = await res.text();
-  if (fullText.length > 600_000) throw new Error('source_too_large');
-  const allLines = fullText ? fullText.split('\n') : [];
+  const allLines = out.content ? out.content.split('\n') : [];
   const totalLines = allLines.length;
   const startLine =
     typeof args.start_line === 'number' && Number.isFinite(args.start_line)
@@ -1877,26 +1856,21 @@ async function readSourceFromRepo(
   const sliced =
     args.start_line !== undefined || args.end_line !== undefined
       ? allLines.slice(startLine - 1, endLine).join('\n')
-      : fullText;
+      : out.content;
   return {
-    repo:
-      repoSlug === 'physproof-system'
-        ? 'system'
-        : repoSlug === 'physproof-live'
-          ? 'live'
-          : repoSlug === 'physproof-forge'
-            ? 'forge'
-            : 'physproof',
-    repo_slug: repoSlug,
-    license: repoSlug === 'PhysProof' ? 'CC0-1.0' : 'MIT',
-    ref: usedRef,
-    path: rawPath,
+    repo: out.repo,
+    repo_slug: out.repo_slug,
+    owner: out.owner,
+    full_name: out.full_name,
+    license: out.license,
+    ref: out.ref,
+    path: out.path,
     total_lines: totalLines,
     start_line: startLine,
     end_line: endLine,
     bytes: sliced.length,
-    github_url: `https://github.com/mischa-thisness/${repoSlug}/blob/${usedRef}/${rawPath}`,
-    proxy_url: `${origin}/?src=${encodeURIComponent(rawPath)}&repo=${encodeURIComponent(repoArg)}`,
+    github_url: out.github_url,
+    proxy_url: `${origin}/?src=${encodeURIComponent(out.path)}&repo=${encodeURIComponent(out.repo)}`,
     content: sliced,
   };
 }
@@ -2726,7 +2700,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.18.33',
+        version: '0.18.34',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -2839,7 +2813,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.18.33',
+            version: '0.18.34',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -3089,7 +3063,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.18.33',
+        version: '0.18.34',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -3109,7 +3083,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.18.33',
+          version: '0.18.34',
           description:
             'Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib proofs, Track 3/5/Pi/Zeta labs, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
           websiteUrl: `${origin}/`,
@@ -3232,7 +3206,7 @@ export async function handleDiscoveryRoute(
         description:
           'Read-only live formal verification observatory exposing Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib proofs, Track 3 E4 raw-data Bell lab, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
         url: `${origin}/`,
-        version: '0.18.33',
+        version: '0.18.34',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -3306,7 +3280,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.18.33',
+          version: '0.18.34',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },

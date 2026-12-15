@@ -265,7 +265,36 @@ const KIND_CLASS = {
   AUDIT: 'is-audit',
   TRUST: 'is-spec',
   INDEX: 'is-idx',
+  GLOSS: 'is-dr',
 };
+
+const DOC_LOOKUP = new Map();
+for (const panel of Object.values(PANEL_DOCS)) {
+  for (const grp of panel.groups || []) {
+    for (const item of grp.items || []) {
+      if (item.tag && /^(?:CNL|DR)-\d{8}-[A-Z0-9]+$/i.test(item.tag)) {
+        DOC_LOOKUP.set(item.tag.toUpperCase(), item);
+      }
+      const base = (item.path || '').split('/').pop();
+      if (base && !DOC_LOOKUP.has(base.toLowerCase())) DOC_LOOKUP.set(base.toLowerCase(), item);
+      if (item.path) DOC_LOOKUP.set(item.path.toLowerCase(), item);
+    }
+  }
+}
+
+export function lookupDocByToken(rawToken) {
+  const s = String(rawToken || '').trim().replace(/^\/+/, '');
+  if (!s) return null;
+  const up = s.toUpperCase();
+  if (DOC_LOOKUP.has(up)) return DOC_LOOKUP.get(up);
+  const low = s.toLowerCase();
+  if (DOC_LOOKUP.has(low)) return DOC_LOOKUP.get(low);
+  if (low === 'trust.md') return { kind: 'TRUST', tag: 'TRUST.md', title: 'Layer 6 Trust Surface & Escape-Hatch Contract', repo: 'physproof', path: 'TRUST.md' };
+  if (low === 'formalization.yaml') return { kind: 'SPEC', tag: 'YAML', title: 'Corpus Metadata Manifest', repo: 'physproof', path: 'formalization.yaml' };
+  if (low === 'readme.md') return { kind: 'INDEX', tag: 'README', title: 'PhysProof README', repo: 'physproof', path: 'README.md' };
+  if (low === 'changelog.md') return { kind: 'INDEX', tag: 'CHANGELOG', title: 'PhysProof Changelog', repo: 'physproof', path: 'CHANGELOG.md' };
+  return null;
+}
 
 let popEl = null;
 let activePanel = '';
@@ -343,6 +372,30 @@ export function toggleDocsPopover(panelKey, triggerBtn, onOpenDoc) {
 
   const body = document.createElement('div');
   body.className = 'docs-pop-body';
+
+  // Quick-access Interactive Glossary banner inside DOCS ▾
+  const gLink = document.createElement('a');
+  gLink.className = 'docs-pop-item';
+  gLink.href = '#glossary';
+  gLink.title = 'Open searchable Formal Verification, Lean 4, Physics, OS & Silicon Glossary';
+  const gBadge = document.createElement('span');
+  gBadge.className = 'docs-pop-badge is-dr';
+  gBadge.textContent = 'GLOSSARY';
+  const gTitle = document.createElement('span');
+  gTitle.className = 'docs-pop-title';
+  gTitle.textContent = 'Full Stack Glossary: Lean 4, Lake, Epistemic Trust, Physics, OS & Silicon';
+  const gTag = document.createElement('span');
+  gTag.className = 'docs-pop-repo';
+  gTag.textContent = '#glossary';
+  gLink.append(gBadge, gTitle, gTag);
+  gLink.addEventListener('click', (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
+    ev.preventDefault();
+    closeDocsPopover();
+    onOpenDoc?.('glossary', { kind: 'glossary' });
+  });
+  body.appendChild(gLink);
+
   for (const grp of spec.groups) {
     const sec = document.createElement('div');
     sec.className = 'docs-pop-sec';

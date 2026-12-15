@@ -45,6 +45,13 @@ const SUB_META = [
 const LIVE_KIND_NUM = { status: 0, thinking: 1, tool: 2, lean: 3 };
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
+const LIVE_ASSET_SEARCH = (() => {
+  try {
+    return new URL(import.meta.url).search || '';
+  } catch {
+    return '';
+  }
+})();
 const LIVE_ASSET_V = (() => {
   try {
     return new URL(import.meta.url).searchParams.get('v') || '';
@@ -53,6 +60,11 @@ const LIVE_ASSET_V = (() => {
   }
 })();
 const liveAssetUrl = (p) => (LIVE_ASSET_V ? `${p}?v=${encodeURIComponent(LIVE_ASSET_V)}` : p);
+
+const [{ matchGlossaryTermsInText, getGlossaryEntry }, { lookupDocByToken }] = await Promise.all([
+  import(`./glossary_ui.js${LIVE_ASSET_SEARCH}`),
+  import(`./docs_catalog.js${LIVE_ASSET_SEARCH}`),
+]);
 
 function ensureLiveIntelCss() {
   if (typeof document === 'undefined' || document.getElementById('live-intel-css-link')) return;
@@ -538,23 +550,378 @@ function createLeanTagPill(cls = 'ev-tag ev-lean-pill') {
   return pill;
 }
 
-function buildLeanStripFragment(bodyTxt) {
+export const LIVE_PKG_SOURCE_MAP = {
+  mathlib: { target: 'Mathlib', repo: 'mathlib4', label: 'Mathlib' },
+  mathlib4: { target: 'Mathlib', repo: 'mathlib4', label: 'Mathlib' },
+  cache: { target: 'Cache.Main', repo: 'mathlib4', label: 'Cache.Main' },
+  batteries: { target: 'Batteries', repo: 'batteries', label: 'Batteries' },
+  aesop: { target: 'Aesop', repo: 'aesop', label: 'Aesop' },
+  qq: { target: 'Qq', repo: 'quote4', label: 'Qq' },
+  quote4: { target: 'Qq', repo: 'quote4', label: 'Qq' },
+  proofwidgets: { target: 'ProofWidgets', repo: 'proofwidgets4', label: 'ProofWidgets' },
+  proofwidgets4: { target: 'ProofWidgets', repo: 'proofwidgets4', label: 'ProofWidgets' },
+  importgraph: { target: 'ImportGraph', repo: 'import-graph', label: 'ImportGraph' },
+  'import-graph': { target: 'ImportGraph', repo: 'import-graph', label: 'ImportGraph' },
+  leansearchclient: { target: 'LeanSearchClient', repo: 'leansearchclient', label: 'LeanSearchClient' },
+  plausible: { target: 'Plausible', repo: 'plausible', label: 'Plausible' },
+  cli: { target: 'Cli', repo: 'lean4-cli', label: 'Cli' },
+  'lean4-cli': { target: 'Cli', repo: 'lean4-cli', label: 'Cli' },
+  tauceti: { target: 'TauCeti', repo: 'tauceti', label: 'TauCeti' },
+  lean4: { target: 'Init.Prelude', repo: 'lean4', label: 'Init.Prelude' },
+  physproof: { target: 'PhysProof', repo: 'physproof', label: 'PhysProof.lean' },
+  physproofisa: { target: 'PhysProofISA', repo: 'system', label: 'PhysProofISA' },
+  physproofos: { target: 'PhysProofOS', repo: 'system', label: 'PhysProofOS' },
+  physproofsoc: { target: 'PhysProofSoC', repo: 'system', label: 'PhysProofSoC' },
+  physproofsystem: { target: 'PhysProofSystem', repo: 'system', label: 'PhysProofSystem' },
+};
+
+const ALLOWLISTED_GH_URL_RE =
+  /^https:\/\/github\.com\/(?:mischa-thisness\/(?:PhysProof|physproof-system|physproof-live|physproof-forge|lean-quantum-info)|leanprover-community\/(?:mathlib4|batteries|aesop|quote4|ProofWidgets4|import-graph|LeanSearchClient|plausible)|leanprover\/(?:lean4|lean4-cli)|TauCetiProject\/TauCeti|ammkrn\/nanoda_lib)(?:\/[^\s<>()'"`]*|$)/i;
+
+const INLINE_MOD_ROOTS =
+  '(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI|EllipticPdes|Mathlib|Cache|Batteries|Aesop|Qq|ProofWidgets|ImportGraph|ImportGraphLake|LeanSearchClient|Plausible|Cli|Init|Std|Lean|Lake|Archive|Counterexamples)';
+
+const INLINE_RICH_RE = new RegExp(
+  [
+    '`([^`\\n]{1,96})`',
+    '(https?:\\/\\/[^\\s<>()]+[^\\s<>().,;:!?\'"\\]])',
+    '\\b((?:CNL|DR)-\\d{8}-[A-Z0-9]{3,8})\\b',
+    '\\b(PP-\\d{4})\\b',
+    '\\b((?:PhysProof|physproof-system|physproof-live|physproof-forge)(?:\\/main)?@[0-9a-f]{7,40})\\b',
+    `\\b(${INLINE_MOD_ROOTS}(?:\\.[A-Z][A-Za-z0-9_'-]*)+(?:\\.[a-z_][A-Za-z0-9_'-]*)?(?::[a-z0-9_.:-]+)?)\\b`,
+    '\\b((?:[A-Za-z0-9_.-]+\\/)*[A-Za-z0-9_.-]+\\.(?:lean|md|v|rs|yaml|toml|bib))\\b',
+  ].join('|'),
+  'g'
+);
+
+const ROOM_ROOT_SOURCE = {
+  main: { target: 'PhysProof', repo: 'physproof', label: 'PhysProof.lean' },
+  'lean-os': { target: 'PhysProofOS.BootProof', repo: 'system', label: 'BootProof' },
+  soc: { target: 'PhysProofSoC.RefinementProof', repo: 'system', label: 'RefinementProof' },
+  lab: { target: 'PhysProof.Validation.Omnibus', repo: 'physproof', label: 'Omnibus' },
+};
+
+export function resolveLiveEventSourceTarget(ev, room = 'main', ctxMod = '') {
+  const txt = String(ev?.text || '');
+  const evMod = String(ev?.module || '').trim();
+  const shaHint = (txt.match(/revision\s+'?([0-9a-f]{7,40})'?/i) || [])[1] || '';
+
+  if (evMod && evMod !== 'PhysProof.git') {
+    const clean = evMod.replace(/:[a-z0-9_.:-]+$/i, '');
+    const leaf = clean.includes('/') ? (clean.split('/').pop() || clean) : (clean.split('.').pop() || clean);
+    return { target: clean, label: leaf, repo: '', sha: shaHint };
+  }
+
+  // 1. Explicit allowlisted GitHub URL in text (e.g. leanprover-community/import-graph)
+  const ghM = txt.match(/https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\/[^\s<>()'"`]*)?/i);
+  if (ghM && ALLOWLISTED_GH_URL_RE.test(ghM[0])) {
+    const cleanUrl = ghM[0].replace(/[.,;:!?'")\]]+$/, '');
+    const slug = cleanUrl.replace(/^https:\/\/github\.com\//i, '').split('/').slice(0, 2).join('/');
+    return { target: cleanUrl, label: slug.split('/').pop() || slug, repo: '', sha: shaHint, url: cleanUrl };
+  }
+
+  // 2. Lake info/warning/trace package line: `info: importGraph: ...`
+  const pkgM = /^(?:info|warning|trace):\s*([A-Za-z0-9_.-]+):/i.exec(txt.trim());
+  if (pkgM) {
+    const spec = LIVE_PKG_SOURCE_MAP[pkgM[1].toLowerCase()];
+    if (spec) return { ...spec, sha: shaHint };
+  }
+
+  // 3. Built / Building / Ran module (including :c.o / :exe facets)
+  const builtM = /(?:Built|Building|Ran|Replayed)\s+([A-Za-z0-9_.]+)(?::([A-Za-z0-9_.:-]+))?/i.exec(txt);
+  if (builtM) {
+    const base = builtM[1];
+    if (base.toLowerCase() === 'cache') return { target: 'Cache.Main', repo: 'mathlib4', label: 'Cache.Main', sha: shaHint };
+    if (base.includes('.')) return { target: base, label: base.split('.').pop() || base, repo: '', sha: shaHint };
+    const spec = LIVE_PKG_SOURCE_MAP[base.toLowerCase()];
+    if (spec) return { ...spec, sha: shaHint };
+  }
+
+  // 4. Mathlib / TauCeti cache download & decompression progress lines
+  if (/^Downloaded:\s*\d+\s+file\(s\)|Decompressed\s+\d+\s+file\(s\)|mathlib4\s+cache|cache\.mathlib\.org|Using cache from origin/i.test(txt)) {
+    return { target: 'Cache.Main', repo: 'mathlib4', label: 'Cache.Main', sha: '' };
+  }
+  if (/TauCeti|cache\.taucetiproject\.org/i.test(txt)) {
+    return { target: 'TauCeti', repo: 'tauceti', label: 'TauCeti', sha: shaHint };
+  }
+
+  // 5. Explicit dotted module or file path inside event text
+  const modRe = new RegExp(`\\b(${INLINE_MOD_ROOTS}(?:\\.[A-Z][A-Za-z0-9_'-]*)+)\\b`);
+  const mHit = modRe.exec(txt);
+  if (mHit) {
+    return { target: mHit[1], label: mHit[1].split('.').pop() || mHit[1], repo: '', sha: shaHint };
+  }
+  const fileM = /\b((?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:lean|v|rs|md|yaml|toml))\b/.exec(txt);
+  if (fileM) {
+    return { target: fileM[1], label: fileM[1].split('/').pop() || fileM[1], repo: '', sha: shaHint };
+  }
+  const docM = /\b((?:CNL|DR)-\d{8}-[A-Z0-9]{3,8})\b/.exec(txt);
+  if (docM) {
+    const doc = lookupDocByToken(docM[1]);
+    if (doc) return { target: doc.path, repo: doc.repo, label: doc.tag, kind: 'md', sha: 'main' };
+  }
+
+  // 6. Inherit nearest active contextual module or room canonical root (guaranteed non-null)
+  if (ctxMod && ctxMod !== 'PhysProof.git') {
+    const clean = ctxMod.replace(/:[a-z0-9_.:-]+$/i, '');
+    return { target: clean, label: clean.split('.').pop() || clean, repo: '', sha: '', isContext: true };
+  }
+  const fallback = ROOM_ROOT_SOURCE[room] || ROOM_ROOT_SOURCE.main;
+  return { ...fallback, sha: '', isContext: true };
+}
+
+function classifyCodeToken(rawCode, helpers = {}) {
+  const s = String(rawCode || '').trim();
+  if (!s) return { kind: 'code', value: rawCode };
+
+  // 1. Doc / Council / Research / Metadata token
+  const docHit = lookupDocByToken(s);
+  if (docHit) {
+    return { kind: 'doc', value: s, repo: docHit.repo, relPath: docHit.path, title: docHit.title };
+  }
+  if (/^(?:docs\/[A-Za-z0-9_./-]+\.md|[A-Za-z0-9_.-]+\.md)$/i.test(s)) {
+    return { kind: 'doc', value: s, repo: '', relPath: s, title: `Open ${s}` };
+  }
+
+  // 2. Directory reference (e.g. PhysProof/QuantumInfo/ or PhysProof/Analysis/ModularTheory/)
+  if (/^(?:PhysProof|OAI|EllipticPdes|Mathlib|Cache|Batteries|PhysProofOS|PhysProofSoC|PhysProofISA)\/[A-Za-z0-9_/-]+\/$/.test(s)) {
+    const modPrefix = s.replace(/\/+$/, '').replace(/\//g, '.');
+    const resolvedDirMod = helpers.resolveDirModule?.(modPrefix) || modPrefix;
+    return { kind: 'src', value: s, target: resolvedDirMod, label: s, isCode: true };
+  }
+
+  // 3. Explicit source file (.lean, .v, .rs, .toml, .yaml)
+  if (/^(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.(?:lean|v|rs|toml|yaml|bib)$/i.test(s)) {
+    const resolved = helpers.resolveLeafFile?.(s) || s;
+    return { kind: 'src', value: s, target: resolved, label: s, isCode: true };
+  }
+
+  // 4. Dotted Lean module or module.declaration (e.g. OAI.ZeroKey.Explicit.main or Cache.Main:c.o)
+  const modDeclRe = new RegExp(`^(${INLINE_MOD_ROOTS}(?:\\.[A-Z][A-Za-z0-9_'-]*)+)(?:\\.([a-z_][A-Za-z0-9_'-]*))?(?::[a-z0-9_.:-]+)?$`);
+  const mdm = modDeclRe.exec(s);
+  if (mdm) {
+    return { kind: 'src', value: s, target: mdm[1], decl: mdm[2] || '', label: s, isCode: true };
+  }
+
+  // 5. Known single-segment corpus module leaf (e.g. `ThresholdSampling`, `LiveAxiomInventory`)
+  if (/^[A-Z][A-Za-z0-9_]{3,60}$/.test(s)) {
+    const leafMod = helpers.resolveLeafModule?.(s);
+    if (leafMod) return { kind: 'src', value: s, target: leafMod, label: s, isCode: true };
+  }
+
+  // 6. PP-XXXX pillar tag
+  if (/^PP-\d{4}$/.test(s)) {
+    const ppMod = helpers.resolvePpTag?.(s);
+    if (ppMod) return { kind: 'src', value: s, target: ppMod, label: s, isCode: true };
+  }
+
+  // 7. Exact Glossary term match inside backticks (e.g. `native_decide`, `sorry`, `assert_pure_kernel`, `bv_decide`)
+  const gHit = getGlossaryEntry(s);
+  if (gHit) {
+    return { kind: 'term', value: s, entry: gHit, isCode: true };
+  }
+
+  return { kind: 'code', value: s };
+}
+
+export function parseLiveRichTokens(text, helpers = {}, { maxGlossary = 5 } = {}) {
+  const str = String(text || '');
+  if (!str) return [];
+  const rawTokens = [];
+  INLINE_RICH_RE.lastIndex = 0;
+  let last = 0;
+  let m;
+  while ((m = INLINE_RICH_RE.exec(str)) !== null) {
+    if (m.index > last) rawTokens.push({ kind: 'text', value: str.slice(last, m.index) });
+    if (m[1] !== undefined) {
+      rawTokens.push(classifyCodeToken(m[1], helpers));
+    } else if (m[2] !== undefined) {
+      const u = m[2];
+      rawTokens.push({ kind: 'url', value: u, allowlisted: ALLOWLISTED_GH_URL_RE.test(u) });
+    } else if (m[3] !== undefined) {
+      const doc = lookupDocByToken(m[3]);
+      if (doc) rawTokens.push({ kind: 'doc', value: m[3], repo: doc.repo, relPath: doc.path, title: doc.title });
+      else rawTokens.push({ kind: 'text', value: m[3] });
+    } else if (m[4] !== undefined) {
+      const ppMod = helpers.resolvePpTag?.(m[4]);
+      if (ppMod) rawTokens.push({ kind: 'src', value: m[4], target: ppMod, label: m[4], isCode: false });
+      else rawTokens.push({ kind: 'text', value: m[4] });
+    } else if (m[5] !== undefined) {
+      const [repoPart, shaPart] = m[5].split('@');
+      const repoKey = repoPart.replace(/\/main$/i, '').toLowerCase();
+      const repoId = repoKey === 'physproof-system' ? 'system' : repoKey === 'physproof-live' ? 'live' : repoKey === 'physproof-forge' ? 'forge' : 'physproof';
+      const entryFile = repoId === 'physproof' ? 'PhysProof.lean' : 'README.md';
+      rawTokens.push({ kind: 'src', value: m[5], target: entryFile, repo: repoId, sha: shaPart, label: m[5], isCode: false });
+    } else if (m[6] !== undefined) {
+      const full = m[6].replace(/:[a-z0-9_.:-]+$/i, '');
+      const segs = full.split('.');
+      const lastSeg = segs[segs.length - 1] || '';
+      const hasDecl = /^[a-z_]/.test(lastSeg) && segs.length >= 2;
+      rawTokens.push({
+        kind: 'src',
+        value: m[6],
+        target: hasDecl ? segs.slice(0, -1).join('.') : full,
+        decl: hasDecl ? lastSeg : '',
+        label: m[6],
+        isCode: false,
+      });
+    } else if (m[7] !== undefined) {
+      const f = m[7];
+      if (/\.md$/i.test(f)) {
+        const doc = lookupDocByToken(f);
+        rawTokens.push({ kind: 'doc', value: f, repo: doc?.repo || '', relPath: doc?.path || f, title: doc?.title || f });
+      } else {
+        const resolved = helpers.resolveLeafFile?.(f) || f;
+        rawTokens.push({ kind: 'src', value: f, target: resolved, label: f, isCode: false });
+      }
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < str.length) rawTokens.push({ kind: 'text', value: str.slice(last) });
+
+  // Second pass over plain text spans: attach high-signal Glossary terminology links
+  if (maxGlossary <= 0) return rawTokens;
+  const finalTokens = [];
+  const usedGlossIds = new Set();
+  for (const tk of rawTokens) {
+    if (tk.kind === 'term' && tk.entry?.id) usedGlossIds.add(tk.entry.id);
+  }
+  let glossBudget = maxGlossary;
+  for (const tk of rawTokens) {
+    if (tk.kind !== 'text' || glossBudget <= 0) {
+      finalTokens.push(tk);
+      continue;
+    }
+    const hits = matchGlossaryTermsInText(tk.value, glossBudget).filter((h) => !usedGlossIds.has(h.entry.id));
+    if (!hits.length) {
+      finalTokens.push(tk);
+      continue;
+    }
+    let pos = 0;
+    for (const h of hits) {
+      if (h.start > pos) finalTokens.push({ kind: 'text', value: tk.value.slice(pos, h.start) });
+      usedGlossIds.add(h.entry.id);
+      glossBudget--;
+      finalTokens.push({ kind: 'term', value: h.text, entry: h.entry, isCode: false });
+      pos = h.end;
+    }
+    if (pos < tk.value.length) finalTokens.push({ kind: 'text', value: tk.value.slice(pos) });
+  }
+  return finalTokens;
+}
+
+function appendRichTokensToNode(parent, tokens, { onOpenSource, onOpenDoc, onOpenGlossary, shaHint = '' } = {}) {
+  for (const tk of tokens) {
+    if (tk.kind === 'src') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = tk.isCode ? 'ev-code ev-inline-src' : 'ev-inline-src';
+      btn.dataset.leanMod = tk.target;
+      if (tk.decl) btn.dataset.leanDecl = `${tk.target}.${tk.decl}`;
+      btn.textContent = tk.value;
+      btn.title = `Open ${tk.target}${tk.decl ? ` · ${tk.decl}` : ''} in Source Viewer`;
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        onOpenSource?.(tk.target, { repo: tk.repo || '', sha: tk.sha || shaHint, decl: tk.decl || '' });
+      });
+      parent.appendChild(btn);
+    } else if (tk.kind === 'doc') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ev-doc-link';
+      btn.textContent = tk.value;
+      btn.title = `${tk.title || tk.relPath} — open in Markdown Viewer`;
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        onOpenDoc?.(tk.relPath, { kind: 'md', repo: tk.repo || 'physproof', relPath: tk.relPath, sha: 'main' });
+      });
+      parent.appendChild(btn);
+    } else if (tk.kind === 'url') {
+      const a = document.createElement('a');
+      a.className = tk.allowlisted ? 'ev-gh-link' : 'ev-ext-link';
+      a.href = tk.value;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = tk.allowlisted ? tk.value.replace(/^https:\/\/github\.com\//i, 'github:') : tk.value;
+      a.title = tk.allowlisted
+        ? `${tk.value} — click to open in Source Viewer (Ctrl+click for GitHub)`
+        : tk.value;
+      if (tk.allowlisted && onOpenSource) {
+        a.addEventListener('click', (ev) => {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          onOpenSource(tk.value, { url: tk.value, sha: shaHint });
+        });
+      }
+      parent.appendChild(a);
+    } else if (tk.kind === 'term' && tk.entry) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = tk.isCode ? 'ev-code ev-term' : 'ev-term';
+      btn.dataset.glossaryTerm = tk.entry.id;
+      btn.dataset.tipTitle = tk.entry.term;
+      btn.dataset.tipTag = `GLOSSARY · ${String(tk.entry.cat || '').toUpperCase()}`;
+      btn.dataset.tipTone = tk.entry.cat === 'epistemic' ? 'pure' : tk.entry.cat === 'silicon' ? 'sorry' : 'live';
+      btn.dataset.tip = `${tk.entry.tech}\x1e${tk.entry.intuition}`;
+      btn.textContent = tk.value;
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        onOpenGlossary?.(tk.entry.id);
+      });
+      parent.appendChild(btn);
+    } else if (tk.kind === 'code') {
+      const code = document.createElement('code');
+      code.className = 'ev-code';
+      code.textContent = tk.value;
+      parent.appendChild(code);
+    } else {
+      parent.appendChild(document.createTextNode(tk.value));
+    }
+  }
+}
+
+function appendRichLiveText(parent, text, opts = {}) {
+  const tokens = parseLiveRichTokens(text, opts.helpers || {}, { maxGlossary: opts.maxGlossary ?? 4 });
+  appendRichTokensToNode(parent, tokens, opts);
+  return tokens;
+}
+
+function buildLeanStripFragment(bodyTxt, richOpts = {}) {
   const frag = document.createDocumentFragment();
   frag.appendChild(createLeanTagPill('ev-lean-pill'));
   const raw = String(bodyTxt || '').trim();
+  const shaHint = (raw.match(/revision\s+'?([0-9a-f]{7,40})'?/i) || [])[1] || '';
   const mInfo = /^(info|warning|trace):\s*([A-Za-z0-9_.-]+):\s*(.+)$/i.exec(raw);
   if (mInfo) {
-    const pkg = document.createElement('span');
-    pkg.className = 'ev-lean-pkg';
-    pkg.textContent = mInfo[2];
+    const pkgName = mInfo[2];
+    const pkgSpec = LIVE_PKG_SOURCE_MAP[pkgName.toLowerCase()];
+    if (pkgSpec && richOpts.onOpenSource) {
+      const pkgBtn = document.createElement('button');
+      pkgBtn.type = 'button';
+      pkgBtn.className = 'ev-lean-pkg is-link';
+      pkgBtn.dataset.leanMod = pkgSpec.target;
+      pkgBtn.textContent = pkgName;
+      pkgBtn.title = `Open ${pkgSpec.target} (${pkgSpec.repo}${shaHint ? ` @ ${shaHint.slice(0, 8)}` : ''}) in Source Viewer`;
+      pkgBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        richOpts.onOpenSource(pkgSpec.target, { repo: pkgSpec.repo, sha: shaHint });
+      });
+      frag.appendChild(pkgBtn);
+    } else {
+      const pkg = document.createElement('span');
+      pkg.className = 'ev-lean-pkg';
+      pkg.textContent = pkgName;
+      frag.appendChild(pkg);
+    }
     const det = document.createElement('span');
     det.className = 'ev-lean-msg';
-    det.textContent = mInfo[3];
-    frag.append(pkg, det);
+    appendRichLiveText(det, mInfo[3], { ...richOpts, shaHint, maxGlossary: 3 });
+    frag.appendChild(det);
   } else {
     const det = document.createElement('span');
     det.className = 'ev-lean-msg';
-    det.textContent = raw;
+    appendRichLiveText(det, raw, { ...richOpts, shaHint, maxGlossary: 3 });
     frag.appendChild(det);
   }
   return frag;
@@ -675,22 +1042,25 @@ export function parseProofReceipt(text, effSub) {
   if (effSub === SUB_BUILT) {
     const hasWarn = raw.startsWith('⚠');
     const clean = raw.replace(/^[✔✓⚠]\s*/, '').trim();
-    const mMod = /^(?:\[(\d+)\/(\d+)\]\s*)?Built\s+([A-Za-z0-9_.]+)(?:\s*\(([^)]+)\))?/.exec(clean);
+    const mMod = /^(?:\[(\d+)\/(\d+)\]\s*)?Built\s+([A-Za-z0-9_.]+)(?::([A-Za-z0-9_.:-]+))?(?:\s*\(([^)]+)\))?/.exec(clean);
     if (mMod) {
       const done = mMod[1] ? Number(mMod[1]) : 0;
       const total = mMod[2] ? Number(mMod[2]) : 0;
-      const mod = mMod[3];
-      const dur = mMod[4] || '';
+      const rawTarget = mMod[3];
+      const facet = mMod[4] || '';
+      const mod = rawTarget.toLowerCase() === 'cache' ? 'Cache.Main' : rawTarget;
+      const dur = mMod[5] || '';
       const segs = mod.split('.');
-      const leaf = segs[segs.length - 1] || mod;
+      const leaf = rawTarget.toLowerCase() === 'cache' ? 'cache' : (segs[segs.length - 1] || mod);
       return {
         kind: 'built_mod',
-        code: hasWarn ? 'BUILT' : 'PROVED',
-        icon: hasWarn ? 'warn' : 'qed',
+        code: hasWarn ? 'BUILT' : facet ? 'BUILT' : 'PROVED',
+        icon: hasWarn ? 'warn' : facet ? 'built' : 'qed',
         tone: hasWarn ? 'pr-warn' : 'pr-qed',
         isCleanProof: !hasWarn,
         mod,
         leaf,
+        facet,
         dur,
         done,
         total,
@@ -1581,20 +1951,33 @@ function appendThinkTokens(parent, tokens) {
   }
 }
 
-function buildThinkFragment(text) {
+function buildThinkFragment(text, richOpts = {}) {
   const frag = document.createDocumentFragment();
-  const { lead, rest } = splitThinkSegments(text);
-  if (lead.length) {
+  const raw = String(text || '');
+  if (!raw) return frag;
+  let splitIdx = -1;
+  const maxLead = Math.min(raw.length, 170);
+  for (let i = 18; i < maxLead; i++) {
+    const ch = raw[i];
+    if (ch === '\n') { splitIdx = i; break; }
+    if ((ch === '.' || ch === '!' || ch === '?') && i + 1 < raw.length && /\s/.test(raw[i + 1])) {
+      splitIdx = i + 1;
+      break;
+    }
+  }
+  if (splitIdx > 0 && splitIdx < raw.length - 4) {
     const leadEl = document.createElement('span');
     leadEl.className = 'ev-lead';
-    appendThinkTokens(leadEl, lead);
+    appendRichLiveText(leadEl, raw.slice(0, splitIdx), { ...richOpts, maxGlossary: 3 });
     frag.appendChild(leadEl);
+    appendRichLiveText(frag, raw.slice(splitIdx), { ...richOpts, maxGlossary: 4 });
+  } else {
+    appendRichLiveText(frag, raw, { ...richOpts, maxGlossary: 5 });
   }
-  if (rest.length) appendThinkTokens(frag, rest);
   return frag;
 }
 
-function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, impact = null, onOpenBridge = null } = {}) {
+function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, impact = null, onOpenBridge = null, richOpts = {} } = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   const isBt = Boolean(breakthrough);
@@ -1619,6 +2002,14 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
       : `Open ${receipt.mod} in Lean 4 source viewer`;
     modBtn.addEventListener('click', () => onOpenMod?.(receipt.mod));
     frag.appendChild(modBtn);
+
+    if (receipt.facet) {
+      const fPill = document.createElement('span');
+      fPill.className = 'ev-pr-facet';
+      fPill.textContent = `:${receipt.facet}`;
+      fPill.title = `Lake build facet :${receipt.facet} for ${receipt.mod}`;
+      frag.appendChild(fPill);
+    }
 
     if (receipt.dur || receipt.pill) {
       const dur = document.createElement('span');
@@ -1693,17 +2084,17 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
     if (receipt.headline) {
       const hl = document.createElement('span');
       hl.className = 'ev-pr-txt';
-      hl.textContent = receipt.headline;
+      appendRichLiveText(hl, receipt.headline, { ...richOpts, maxGlossary: 2 });
       frag.appendChild(hl);
     }
     const ax = document.createElement('span');
     ax.className = 'ev-pr-pill';
-    ax.textContent = receipt.axioms.length ? receipt.axioms.join(' · ') : '0 axioms';
+    appendRichLiveText(ax, receipt.axioms.length ? receipt.axioms.join(' · ') : '0 axioms', { ...richOpts, maxGlossary: 3 });
     frag.appendChild(ax);
   } else if (receipt.headline) {
     const txt = document.createElement('span');
     txt.className = 'ev-pr-txt';
-    txt.textContent = receipt.headline;
+    appendRichLiveText(txt, receipt.headline, { ...richOpts, maxGlossary: 2 });
     frag.appendChild(txt);
     if (isBt) {
       const arc = document.createElement('span');
@@ -1715,14 +2106,14 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
     if (receipt.pill) {
       const p = document.createElement('span');
       p.className = 'ev-pr-pill';
-      p.textContent = receipt.pill;
+      appendRichLiveText(p, receipt.pill, { ...richOpts, maxGlossary: 2 });
       frag.appendChild(p);
     }
   }
   return frag;
 }
 
-function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpenBridge = null } = {}) {
+function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpenBridge = null, richOpts = {} } = {}) {
   const frag = document.createDocumentFragment();
   const head = document.createElement('div');
   head.className = 'ev-dp-head';
@@ -1783,7 +2174,7 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
   if (dp.summary) {
     const body = document.createElement('div');
     body.className = 'ev-dp-body';
-    body.textContent = dp.summary;
+    appendRichLiveText(body, dp.summary, { ...richOpts, maxGlossary: 4 });
     frag.appendChild(body);
   }
   if (dp.obstacle || dp.breakthrough) {
@@ -1794,7 +2185,8 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
       const k = document.createElement('span');
       k.className = 'ev-dp-k is-obs';
       k.textContent = 'OBSTACLE';
-      r.append(k, document.createTextNode(dp.obstacle));
+      r.appendChild(k);
+      appendRichLiveText(r, dp.obstacle, { ...richOpts, maxGlossary: 2 });
       kv.appendChild(r);
     }
     if (dp.breakthrough) {
@@ -1802,7 +2194,8 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
       const k = document.createElement('span');
       k.className = 'ev-dp-k is-win';
       k.textContent = 'BREAKTHROUGH';
-      r.append(k, document.createTextNode(dp.breakthrough));
+      r.appendChild(k);
+      appendRichLiveText(r, dp.breakthrough, { ...richOpts, maxGlossary: 2 });
       kv.appendChild(r);
     }
     frag.appendChild(kv);
@@ -1813,13 +2206,14 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
     pn.className = 'ev-physics-note';
     const pl = document.createElement('strong');
     pl.textContent = 'PHYSICS';
-    pn.append(pl, document.createTextNode(phys));
+    pn.appendChild(pl);
+    appendRichLiveText(pn, phys, { ...richOpts, maxGlossary: 3 });
     frag.appendChild(pn);
   }
   return frag;
 }
 
-function buildFaultFragment(fault, onOpenLoc) {
+function buildFaultFragment(fault, onOpenLoc, richOpts = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   badge.className = `ev-fc-badge ${fault.tone}`;
@@ -1844,7 +2238,7 @@ function buildFaultFragment(fault, onOpenLoc) {
   if (fault.msg) {
     const msg = document.createElement('span');
     msg.className = 'ev-fc-msg';
-    msg.textContent = fault.msg;
+    appendRichLiveText(msg, fault.msg, { ...richOpts, maxGlossary: 3 });
     frag.appendChild(msg);
   }
   return frag;
@@ -1863,18 +2257,19 @@ function createSubtypeTagPill(sm, cls = 'ev-tag ev-tag-pill') {
   return pill;
 }
 
-function buildSubtypeInlineFragment(sm, bodyTxt) {
+function buildSubtypeInlineFragment(sm, bodyTxt, richOpts = {}) {
   const frag = document.createDocumentFragment();
   frag.appendChild(createSubtypeTagPill(sm, 'ev-tag ev-tag-pill'));
   const det = document.createElement('span');
   det.className = 'ev-st-detail';
-  det.textContent = String(bodyTxt || '').trim();
-  det.title = det.textContent;
+  const clean = String(bodyTxt || '').trim();
+  appendRichLiveText(det, clean, { ...richOpts, maxGlossary: 3 });
+  det.title = clean;
   frag.appendChild(det);
   return frag;
 }
 
-function buildStatusStripFragment(st, onOpenMod) {
+function buildStatusStripFragment(st, onOpenMod, richOpts = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   badge.className = `ev-st-badge ${st.tone}`;
@@ -1897,14 +2292,14 @@ function buildStatusStripFragment(st, onOpenMod) {
   if (st.detail) {
     const det = document.createElement('span');
     det.className = 'ev-st-detail';
-    det.textContent = st.detail;
+    appendRichLiveText(det, st.detail, { ...richOpts, maxGlossary: 3 });
     det.title = st.raw;
     frag.appendChild(det);
   }
   return frag;
 }
 
-function buildNoticeStripFragment(nt, onOpenLoc) {
+function buildNoticeStripFragment(nt, onOpenLoc, richOpts = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   badge.className = `ev-nt-badge ${nt.tone}`;
@@ -1938,7 +2333,8 @@ function buildNoticeStripFragment(nt, onOpenLoc) {
   if (nt.msg) {
     const msgEl = document.createElement(nt.isCode ? 'code' : 'span');
     msgEl.className = nt.isCode ? 'ev-code ev-nt-code' : 'ev-nt-msg';
-    msgEl.textContent = nt.msg;
+    if (nt.isCode) msgEl.textContent = nt.msg;
+    else appendRichLiveText(msgEl, nt.msg, { ...richOpts, maxGlossary: 3 });
     msgEl.title = nt.raw;
     frag.appendChild(msgEl);
   }
@@ -2687,7 +3083,10 @@ export function createLiveUi(ctx) {
   // Lazy O(1) module catalog index (PPL3 rows + tags.json + siliconTheoryMap) for live DAG blast, PP-XXXX, bridge & physics marginalia
   let cachedRowArr = null;
   const rowByPath = new Map();
+  const rowByLeaf = new Map();
+  const rowByDirPrefix = new Map();
   const tagsByMod = new Map();
+  const modByPpTag = new Map();
   let tagsLoaded = false;
 
   function ensureModuleCatalogIndex() {
@@ -2695,8 +3094,19 @@ export function createLiveUi(ctx) {
     if (Array.isArray(r) && r !== cachedRowArr) {
       cachedRowArr = r;
       rowByPath.clear();
+      rowByLeaf.clear();
+      rowByDirPrefix.clear();
       for (let i = 0; i < r.length; i++) {
-        if (r[i]?.path) rowByPath.set(r[i].path, r[i]);
+        const p = r[i]?.path;
+        if (!p) continue;
+        rowByPath.set(p, r[i]);
+        const segs = p.split('.');
+        const leaf = segs[segs.length - 1];
+        if (leaf && (!rowByLeaf.has(leaf) || !r[i].vendored)) rowByLeaf.set(leaf, p);
+        for (let k = 2; k < segs.length; k++) {
+          const pref = segs.slice(0, k).join('.');
+          if (!rowByDirPrefix.has(pref)) rowByDirPrefix.set(pref, p);
+        }
       }
     }
     if (!tagsLoaded && typeof ctx.ensureTagsManifestLoaded === 'function') {
@@ -2707,6 +3117,7 @@ export function createLiveUi(ctx) {
           const id = t?.id || t?.tag;
           const mod = t?.module || t?.path;
           if (!id || !mod) continue;
+          if (!modByPpTag.has(id)) modByPpTag.set(id, mod);
           const arr = tagsByMod.get(mod) || [];
           if (!arr.includes(id)) arr.push(id);
           tagsByMod.set(mod, arr);
@@ -2714,6 +3125,37 @@ export function createLiveUi(ctx) {
       }).catch(() => {});
       ctx.ensureSocManifestLoaded?.().catch?.(() => {});
     }
+  }
+
+  const richHelpers = {
+    resolveLeafFile(file) {
+      ensureModuleCatalogIndex();
+      if (!file || file.includes('/')) return file;
+      const stem = file.replace(/\.lean$/i, '');
+      return rowByLeaf.get(stem) || file;
+    },
+    resolveLeafModule(leaf) {
+      ensureModuleCatalogIndex();
+      return rowByLeaf.get(leaf) || '';
+    },
+    resolveDirModule(prefix) {
+      ensureModuleCatalogIndex();
+      if (rowByPath.has(prefix)) return prefix;
+      return rowByDirPrefix.get(prefix) || prefix;
+    },
+    resolvePpTag(ppId) {
+      ensureModuleCatalogIndex();
+      return modByPpTag.get(ppId) || '';
+    },
+  };
+
+  function makeRichOpts(room) {
+    return {
+      helpers: richHelpers,
+      onOpenSource: (target, extra = {}) => openSourceLocation(target, extra.line || 0, room, extra),
+      onOpenDoc: (docPath, extra = {}) => ctx.openLeanViewer?.(docPath, { kind: 'md', ...extra }),
+      onOpenGlossary: (termId) => ctx.openLeanViewer?.('glossary', { kind: 'glossary', term: termId || '' }),
+    };
   }
 
   function lookupModuleImpact(modPath) {
@@ -2822,24 +3264,51 @@ export function createLiveUi(ctx) {
     return null;
   }
 
-  function openSourceLocation(modPath, line = 0, room = 'main') {
+  function openSourceLocation(modPath, line = 0, room = 'main', extra = {}) {
     if (!modPath) return;
+    if (ctx.openLeanViewer) {
+      const opts = { ...extra };
+      if (line > 0) opts.line = line;
+      if (!opts.repo && (room === 'soc' || room === 'lean-os') && /^(?:rtl|silicon|os|os-aeneas|isa|integration|firmware|crates\/soc-wasm)/i.test(modPath)) {
+        opts.repo = 'system';
+      }
+      ctx.openLeanViewer(modPath, opts);
+      return;
+    }
     if (room === 'soc' || modPath.startsWith('PhysProofSoC.') || modPath.startsWith('PhysProofSystem.') || modPath.startsWith('rtl/')) {
       ctx.switchView('soc');
-      return;
-    }
-    if (room === 'lean-os' || modPath.startsWith('PhysProofOS.') || modPath.startsWith('PhysProofISA.') || modPath.startsWith('LeanOS.') || modPath.startsWith('firmware/')) {
+    } else if (room === 'lean-os' || modPath.startsWith('PhysProofOS.') || modPath.startsWith('PhysProofISA.') || modPath.startsWith('LeanOS.') || modPath.startsWith('firmware/')) {
       ctx.switchView('riscv');
-      return;
-    }
-    if (ctx.openLeanViewer) {
-      ctx.openLeanViewer(modPath, line > 0 ? { line } : {});
     }
   }
 
-  function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, breakthrough = null, onBodyToggle = null } = {}) {
+  function createCtxSourceBtn(srcSpec, room) {
+    if (!srcSpec?.target) return null;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ev-src-btn';
+    if (!srcSpec.url && srcSpec.kind !== 'md') btn.dataset.leanMod = srcSpec.target;
+    btn.textContent = `⊢ ${srcSpec.label || 'SRC'}`;
+    btn.title = srcSpec.url
+      ? `Open ${srcSpec.url} in Source Viewer`
+      : `Open ${srcSpec.target}${srcSpec.repo ? ` (${srcSpec.repo})` : ''} in Source Viewer`;
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      openSourceLocation(srcSpec.target, 0, room, {
+        repo: srcSpec.repo || '',
+        sha: srcSpec.sha || '',
+        url: srcSpec.url || '',
+        kind: srcSpec.kind || '',
+      });
+    });
+    return btn;
+  }
+
+  function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, breakthrough = null, onBodyToggle = null, ctxMod = '' } = {}) {
     const effSub = sub != null ? sub : classifyEventLight(ev);
     const sm = SUB_META[effSub] || SUB_META[SUB_STATUS];
+    const richOpts = makeRichOpts(room);
+    const fallbackSrc = resolveLiveEventSourceTarget(ev, room, ctxMod);
     const wrap = document.createElement('div');
     wrap.className = `ev ${sm.cls}${inFold ? ' ev-in-fold' : ''}`;
 
@@ -2945,9 +3414,16 @@ export function createLiveUi(ctx) {
         impact,
         onOpenMod: (m) => openSourceLocation(m, 0, room),
         onOpenBridge: openBridgeTarget,
+        richOpts,
       });
       const headRow = frag.querySelector('.ev-dp-head');
-      if (headRow) headRow.appendChild(tail);
+      if (headRow) {
+        if (!dispatchSpec.module) {
+          const ctxBtn = createCtxSourceBtn(fallbackSrc, room);
+          if (ctxBtn) tail.insertBefore(ctxBtn, tail.firstChild);
+        }
+        headRow.appendChild(tail);
+      }
       wrap.appendChild(frag);
       return wrap;
     }
@@ -2997,37 +3473,35 @@ export function createLiveUi(ctx) {
 
     const makeModNode = () => {
       if (!ev.module || ev.module === 'PhysProof.git' || (isInline && modAlreadyShown)) return null;
-      const mod = document.createElement('span');
+      const mod = document.createElement('button');
+      mod.type = 'button';
       mod.className = 'ev-mod';
       mod.dataset.leanMod = ev.module;
       const compactMod = isInline || activeRooms.size >= 2;
-      mod.textContent = compactMod ? (ev.module.split('.').pop() || ev.module) : ev.module;
-      if (room === 'soc' || ev.module.startsWith('PhysProofSoC.') || ev.module.startsWith('PhysProofSystem.') || ev.module.startsWith('rtl/') || ev.module.startsWith('crates/soc-wasm')) {
-        mod.title = `${ev.module} · Open PhysProof-SoC Silicon Observatory (#soc)`;
-        mod.addEventListener('click', () => {
+      mod.textContent = compactMod ? (ev.module.split(/[./]/).pop() || ev.module) : ev.module;
+      mod.title = `${ev.module} · Open in Source Viewer (Shift+click for Graph/Cockpit)`;
+      mod.addEventListener('click', (clickEv) => {
+        clickEv.stopPropagation();
+        if (!clickEv.shiftKey && ctx.openLeanViewer) {
+          openSourceLocation(ev.module, 0, room);
+          return;
+        }
+        if (room === 'soc' || ev.module.startsWith('PhysProofSoC.') || ev.module.startsWith('PhysProofSystem.') || ev.module.startsWith('rtl/') || ev.module.startsWith('crates/soc-wasm')) {
           ctx.switchView('soc');
-        });
-      } else if (room === 'lean-os' || ev.module.startsWith('PhysProofOS.') || ev.module.startsWith('PhysProofISA.') || ev.module.startsWith('LeanOS.') || ev.module.startsWith('firmware/')) {
-        mod.title = `${ev.module} · Open Lean OS Firmware & Stage-3 Microkernel (#os)`;
-        mod.addEventListener('click', () => {
+          return;
+        }
+        if (room === 'lean-os' || ev.module.startsWith('PhysProofOS.') || ev.module.startsWith('PhysProofISA.') || ev.module.startsWith('LeanOS.') || ev.module.startsWith('firmware/')) {
           ctx.switchView('riscv');
-        });
-      } else {
-        mod.title = `${ev.module} · Open beautified Lean 4 source viewer (Shift+click for Graph/Index)`;
-        mod.addEventListener('click', (clickEv) => {
-          if (!clickEv.shiftKey && ctx.openLeanViewer) {
-            ctx.openLeanViewer(ev.module);
-            return;
-          }
-          const gc = ctx.getGraphController();
-          if (ctx.getCurrentMode() === 'graph' && gc) {
-            if (isCompactViewport() && !livePaneEl.hidden) ctx.toggleLive(false);
-            gc.flyToModule(ev.module, { select: true, targetZoom: 2.5 });
-            return;
-          }
-          ctx.focusIndexQuery(ev.module);
-        });
-      }
+          return;
+        }
+        const gc = ctx.getGraphController();
+        if (ctx.getCurrentMode() === 'graph' && gc) {
+          if (isCompactViewport() && !livePaneEl.hidden) ctx.toggleLive(false);
+          gc.flyToModule(ev.module, { select: true, targetZoom: 2.5 });
+          return;
+        }
+        ctx.focusIndexQuery(ev.module);
+      });
       return mod;
     };
 
@@ -3046,42 +3520,47 @@ export function createLiveUi(ctx) {
         breakthrough,
         impact,
         onOpenBridge: openBridgeTarget,
+        richOpts,
       }));
     } else if (faultSpec) {
       body.className = 'ev-body ev-body-fault';
-      body.appendChild(buildFaultFragment(faultSpec, (m, ln) => openSourceLocation(m, ln, room)));
+      body.appendChild(buildFaultFragment(faultSpec, (m, ln) => openSourceLocation(m, ln, room), richOpts));
     } else if (statusStrip && !isLongStatusCard) {
       body.className = 'ev-body ev-body-status';
-      body.appendChild(buildStatusStripFragment(statusStrip, (m) => openSourceLocation(m, 0, room)));
+      body.appendChild(buildStatusStripFragment(statusStrip, (m) => openSourceLocation(m, 0, room), richOpts));
     } else if (noticeStrip) {
       body.className = 'ev-body ev-body-notice';
-      body.appendChild(buildNoticeStripFragment(noticeStrip, (m, ln) => openSourceLocation(m, ln, room)));
+      body.appendChild(buildNoticeStripFragment(noticeStrip, (m, ln) => openSourceLocation(m, ln, room), richOpts));
     } else if (leanInlineStrip) {
       body.className = 'ev-body ev-body-lean';
-      body.appendChild(buildLeanStripFragment(bodyTxt));
+      body.appendChild(buildLeanStripFragment(bodyTxt, richOpts));
     } else if (subtypeInlineStrip) {
       body.className = 'ev-body ev-body-status';
-      body.appendChild(buildSubtypeInlineFragment(sm, bodyTxt));
+      body.appendChild(buildSubtypeInlineFragment(sm, bodyTxt, richOpts));
     } else if (!rawMode && effSub === SUB_THINK) {
       body.className = `ev-body ev-body-think${isLong && !isExpanded ? ' is-clamped' : ''}`;
-      body.appendChild(buildThinkFragment(bodyTxt));
+      body.appendChild(buildThinkFragment(bodyTxt, richOpts));
     } else if (isLongStatusCard) {
       body.className = `ev-body ev-body-st-card${isLong && !isExpanded ? ' is-clamped' : ''}`;
-      body.textContent = statusStrip.detail;
+      appendRichLiveText(body, statusStrip.detail, { ...richOpts, maxGlossary: 4 });
     } else {
       body.className = `ev-body${isLong && !isExpanded ? ' is-clamped' : ''}`;
-      body.textContent = bodyTxt;
+      appendRichLiveText(body, bodyTxt, { ...richOpts, maxGlossary: rawMode ? 2 : 4 });
     }
 
+    const bodyHasSrcLink = Boolean(body.querySelector('.ev-pr-mod, .ev-loc-btn, .ev-inline-src, .ev-gh-link, .ev-lean-pkg.is-link, .ev-doc-link'));
+
     if (isInline) {
-      // Single-line compact layout: [PILLS/RECEIPT/FAULT...] [MOD MODEL TIME]
+      // Single-line compact layout: [PILLS/RECEIPT/FAULT...] [MOD/SRC MODEL TIME]
       wrap.classList.add('ev-inline');
       if (toolChips && toolChips.every((c) => c.tone === 'tc-hud')) wrap.classList.add('ev-hud-quiet');
       const tailMod = makeModNode();
+      const tailSrc = !tailMod && !bodyHasSrcLink ? createCtxSourceBtn(fallbackSrc, room) : null;
       const tailMdl = makeModelNode();
       const inlineTail = document.createElement('span');
       inlineTail.className = 'ev-inline-tail';
       if (tailMod) inlineTail.appendChild(tailMod);
+      else if (tailSrc) inlineTail.appendChild(tailSrc);
       if (tailMdl) inlineTail.appendChild(tailMdl);
       inlineTail.appendChild(ts);
       wrap.append(body, inlineTail);
@@ -3090,13 +3569,16 @@ export function createLiveUi(ctx) {
         pn.className = 'ev-physics-note';
         const pl = document.createElement('strong');
         pl.textContent = 'PHYSICS';
-        pn.append(pl, document.createTextNode(impact.physicsNote));
+        pn.appendChild(pl);
+        appendRichLiveText(pn, impact.physicsNote, { ...richOpts, maxGlossary: 2 });
         wrap.appendChild(pn);
       }
     } else {
       const modNode = makeModNode();
+      const ctxSrcBtn = !modNode ? createCtxSourceBtn(fallbackSrc, room) : null;
       const mdlNode = makeModelNode();
       if (modNode) hdr.appendChild(modNode);
+      else if (ctxSrcBtn) hdr.appendChild(ctxSrcBtn);
       if (!rawMode && impact?.bridge && (effSub === SUB_THINK || effSub === SUB_LEAN)) {
         const br = document.createElement('button');
         br.type = 'button';
@@ -3139,7 +3621,7 @@ export function createLiveUi(ctx) {
     return wrap;
   }
 
-  function renderFoldRowNode(item, onToggle) {
+  function renderFoldRowNode(item, room, onToggle, ctxMod = '') {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `ev-fold${item.expanded ? ' is-open' : ''}`;
@@ -3172,14 +3654,19 @@ export function createLiveUi(ctx) {
     }
 
     btn.append(caret, cnt, detail);
-    if (item.mod) {
+    const foldTarget = (item.mod && item.mod !== 'PhysProof.git')
+      ? { target: item.mod, label: (() => { const s = item.mod.split('.'); return s.length > 2 ? s.slice(-2).join('.') : item.mod.replace(/^PhysProof\./, ''); })() }
+      : resolveLiveEventSourceTarget({ text: '', module: '' }, room, ctxMod);
+    if (foldTarget?.target) {
       const modEl = document.createElement('span');
-      modEl.className = 'ev-fold-mod';
-      modEl.dataset.leanMod = item.mod;
-      const segs = item.mod.split('.');
-      const leaf = segs.length > 2 ? segs.slice(-2).join('.') : item.mod.replace(/^PhysProof\./, '');
-      modEl.textContent = item.multiMod ? `${leaf}…` : leaf;
-      modEl.title = item.mod;
+      modEl.className = 'ev-fold-mod is-link';
+      modEl.dataset.leanMod = foldTarget.target;
+      modEl.textContent = item.multiMod ? `⊢ ${foldTarget.label}…` : `⊢ ${foldTarget.label}`;
+      modEl.title = `Open ${foldTarget.target} in Source Viewer`;
+      modEl.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openSourceLocation(foldTarget.target, 0, room, { repo: foldTarget.repo || '' });
+      });
       btn.append(modEl);
     }
     if (item.latestTs) {
@@ -3223,10 +3710,14 @@ export function createLiveUi(ctx) {
     badge.append(createToolGlyphSvg(item.fault.icon), code, cnt);
 
     const fileEl = document.createElement('span');
-    fileEl.className = 'ev-burst-file';
+    fileEl.className = 'ev-burst-file is-link';
     if (item.modPath) fileEl.dataset.leanMod = item.modPath;
     fileEl.textContent = item.fileLeaf;
-    fileEl.title = item.modPath || item.fileLeaf;
+    fileEl.title = `Open ${item.modPath || item.fileLeaf} in Source Viewer`;
+    fileEl.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      openSourceLocation(item.modPath || item.fileLeaf, item.lines?.[0]?.line || 0, room);
+    });
 
     toggle.append(caret, badge, fileEl);
     toggle.addEventListener('click', () => onToggle(item.key));
@@ -3263,7 +3754,7 @@ export function createLiveUi(ctx) {
     return row;
   }
 
-  function renderToolBurstRowNode(item, onToggle) {
+  function renderToolBurstRowNode(item, room, onToggle, ctxMod = '') {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `ev ev-tool ev-inline ev-tool-burst${item.expanded ? ' is-open' : ''}`;
@@ -3291,6 +3782,19 @@ export function createLiveUi(ctx) {
 
     const inlineTail = document.createElement('span');
     inlineTail.className = 'ev-inline-tail';
+    const tbSrc = resolveLiveEventSourceTarget({ text: '', module: '' }, room, ctxMod);
+    if (tbSrc?.target) {
+      const sSpan = document.createElement('span');
+      sSpan.className = 'ev-src-btn';
+      sSpan.dataset.leanMod = tbSrc.target;
+      sSpan.textContent = `⊢ ${tbSrc.label}`;
+      sSpan.title = `Open ${tbSrc.target} in Source Viewer`;
+      sSpan.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openSourceLocation(tbSrc.target, 0, room, { repo: tbSrc.repo || '' });
+      });
+      inlineTail.appendChild(sSpan);
+    }
     inlineTail.appendChild(turns);
     if (item.model) {
       const mdl = document.createElement('span');
@@ -4015,21 +4519,31 @@ export function createLiveUi(ctx) {
       const isRaw = liveViewMode === 'raw';
       const slideSeq = ch.pendingSlideSeq;
       ch.pendingSlideSeq = 0;
+      // Resolve nearest contextual module around visible window so generic TOOL/THINK turns link directly to active module
+      let nearestCtxMod = '';
+      for (let k = Math.max(0, first - 16); k < Math.min(n, last + 20); k++) {
+        const probe = ch.displayItems[k];
+        const pm = probe?.type === 'ev' ? probe.ev?.module : probe?.mod || probe?.modPath || '';
+        if (pm && pm !== 'PhysProof.git') { nearestCtxMod = pm; break; }
+      }
       for (let i = first; i < last; i++) {
         const item = ch.displayItems[i];
         if (!item) continue;
+        const rowMod = item.type === 'ev' ? item.ev?.module : item.mod || item.modPath || '';
+        if (rowMod && rowMod !== 'PhysProof.git') nearestCtxMod = rowMod;
         let node;
         if (item.type === 'fold') {
-          node = renderFoldRowNode(item, toggleFoldKey);
+          node = renderFoldRowNode(item, room, toggleFoldKey, nearestCtxMod);
         } else if (item.type === 'burst') {
           node = renderBurstRowNode(item, room, toggleFoldKey);
         } else if (item.type === 'tool_burst') {
-          node = renderToolBurstRowNode(item, toggleFoldKey);
+          node = renderToolBurstRowNode(item, room, toggleFoldKey, nearestCtxMod);
         } else {
           node = renderTraceEventNode(item.ev, room, item.sub, {
             inFold: item.inFold,
             rawMode: isRaw,
             breakthrough: ch.breakthroughMap?.get(Number(item.ev?.seq) || 0) || null,
+            ctxMod: nearestCtxMod,
             onBodyToggle: (seq) => {
               if (seq > 0) heightBySeq.delete(seq);
               rebuildIndexAndOffsets('toggle', 0);
