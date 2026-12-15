@@ -51,7 +51,7 @@ export function createCommandPalette(actions) {
 
     const hdr = document.createElement('div'); hdr.className = 'sp-hdr';
     const title = document.createElement('span'); title.textContent = 'COMMAND PALETTE (⌘K)';
-    const xBtn = document.createElement('button'); xBtn.type = 'button'; xBtn.className = 'btn btn-xs'; xBtn.textContent = '✕';
+    const xBtn = document.createElement('button'); xBtn.type = 'button'; xBtn.className = 'btn btn-xs btn-round'; xBtn.textContent = '✕';
     xBtn.addEventListener('click', close);
     hdr.append(title, xBtn);
 

@@ -221,8 +221,8 @@
         <span id="match-count" class="match-count" aria-live="polite"></span>
       </div>
       <div class="index-filter-status">
-        <span id="index-active-filter" class="index-cell-pill" hidden><span id="index-active-filter-txt"></span><button id="index-active-clear" class="btn btn-xs" type="button" aria-label="Clear active filter">✕</button></span>
-        <span id="index-cell-pill" class="index-cell-pill" hidden><span id="index-cell-lbl"></span><button id="index-cell-clear" class="btn btn-xs" type="button" aria-label="Clear E×B cell filter">✕</button></span>
+        <span id="index-active-filter" class="index-cell-pill" hidden><span id="index-active-filter-txt"></span><button id="index-active-clear" class="btn btn-xs btn-round btn-round-sm" type="button" aria-label="Clear active filter">✕</button></span>
+        <span id="index-cell-pill" class="index-cell-pill" hidden><span id="index-cell-lbl"></span><button id="index-cell-clear" class="btn btn-xs btn-round btn-round-sm" type="button" aria-label="Clear E×B cell filter">✕</button></span>
       </div>
       <button id="mobile-filters-toggle" class="btn mobile-filters-btn" data-ctrl="chip" type="button" aria-expanded="false">FILTERS ▾</button>
     </div>
@@ -261,7 +261,7 @@
         <div class="live-hdr-right">
           <button id="md-graph-btn" class="btn" type="button" title="Fly to module in #graph Observatory (G)">⌖ GRAPH</button>
           <a id="md-gh-link" class="btn btn-verify" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener" title="Open Lean 4 Math &amp; Linter Source Viewer (middle-click for GitHub)">SOURCE</a>
-          <button id="md-close" class="btn" type="button" aria-label="Close module dossier" title="Close dossier (Esc)">✕</button>
+          <button id="md-close" class="btn btn-round" type="button" aria-label="Close module dossier" title="Close dossier (Esc)">✕</button>
         </div>
       </div>
       <div id="md-body" class="md-body"></div>
@@ -271,16 +271,16 @@
       <div class="live-hdr">
         <span class="live-title">LIVE FEED</span>
         <div class="live-hdr-ctrls">
-          <div id="live-mode-group" class="flag-group live-mode-group" role="group" aria-label="Toggle active live feed streams">
-            <button class="fbtn active" data-live-room="main" data-live-mode="main" type="button" aria-pressed="true" title="Toggle PhysProof Lean source live feed (select multiple to view side by side)">PHYSPROOF</button>
-            <button class="fbtn" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle Lean OS firmware &amp; rv64gc live feed">LEAN OS</button>
-            <button class="fbtn" data-live-room="soc" data-live-mode="soc" type="button" aria-pressed="false" title="Toggle PhysProof-SoC RTL, mutant kill-feed &amp; EDA live feed">SILICON</button>
-            <button class="fbtn" data-live-room="lab" data-live-mode="lab" type="button" aria-pressed="false" title="Toggle Empirical &amp; Math Labs live feed (#lab/quest, #lab/zeta, #lab/pi, #lab/silicon)">LAB</button>
+          <div id="live-mode-group" class="live-mode-group live-pane-toggles" role="group" aria-label="Toggle live feed frame panes">
+            <button class="fbtn live-pane-toggle active" data-live-room="main" data-live-mode="main" type="button" aria-pressed="true" title="Toggle PhysProof Lean source pane on/off (Shift+click to solo)">PHYSPROOF</button>
+            <button class="fbtn live-pane-toggle" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle Lean OS RV64GC pane on/off (Shift+click to solo)">LEAN OS</button>
+            <button class="fbtn live-pane-toggle" data-live-room="soc" data-live-mode="soc" type="button" aria-pressed="false" title="Toggle PhysProof-SoC RTL &amp; EDA pane on/off (Shift+click to solo)">SILICON</button>
+            <button class="fbtn live-pane-toggle" data-live-room="lab" data-live-mode="lab" type="button" aria-pressed="false" title="Toggle Empirical &amp; Math Labs pane on/off (Shift+click to solo)">LAB</button>
           </div>
           <div class="live-hdr-right">
-            <span id="live-status-text" class="pill pill-muted">STANDBY</span>
-            <a id="live-ndjson-top" class="btn btn-xs" href="/?log=live&amp;room=main&amp;format=ndjson" download title="Download active live feed as NDJSON">NDJSON</a>
-            <button id="live-close" class="btn" type="button" aria-label="Close live feed" title="Close live feed (Esc)">✕</button>
+            <span id="live-status-text" class="pill live-state-pill is-standby">STANDBY</span>
+            <span id="live-viewers-top" class="live-viewers" hidden aria-label="Total live viewers"></span>
+            <button id="live-close" class="btn btn-round" type="button" aria-label="Close live feed" title="Close live feed (Esc)">✕</button>
           </div>
         </div>
       </div>
@@ -304,6 +304,7 @@
           <button class="fbtn" data-lf-mode="clean" type="button" title="Milestones only: hide warnings, notes, hints &amp; build steps">CLEAN</button>
           <button class="fbtn" data-lf-mode="raw" type="button" title="Raw unfiltered stream: show every stored line expanded">RAW</button>
         </div>
+        <div id="live-intel-bar" class="live-intel-bar" hidden aria-label="Live Session Intelligence Digest"></div>
         <div id="live-cat-chips" class="live-cat-chips" role="group" aria-label="Filter by event category">
           <button class="btn btn-xs lf-chip lf-chip-think" data-lf-cat="think" type="button" aria-pressed="false" title="Filter to AI thinking traces">THINK</button>
           <button class="btn btn-xs lf-chip lf-chip-tool" data-lf-cat="tool" type="button" aria-pressed="false" title="Filter to tool &amp; pipeline invocations">TOOL</button>
@@ -317,11 +318,9 @@
       <div id="live-search-bar" class="live-search-bar" role="search" hidden>
         <label class="sr-only" for="live-search">Search entire live feed history (Wasm SIMD128)</label>
         <input id="live-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Search full forever history (log.wasm · is:error is:built is:sorry is:warn -is:noise)…" />
-        <button id="live-jump-end" class="btn btn-xs" type="button" title="Jump to newest live events at top">↑ LIVE</button>
-        <button id="live-jump-start" class="btn btn-xs" type="button" title="Scroll to earliest event (#1 at bottom)">↓ #1</button>
+        <button id="live-jump-end" class="btn btn-xs btn-nav-round" type="button" title="Jump to newest live events at top">↑ LIVE</button>
+        <button id="live-jump-start" class="btn btn-xs btn-nav-round" type="button" title="Scroll to earliest event (#1 at bottom)">↓ #1</button>
       </div>
-
-      <div id="live-intel-bar" class="live-intel-bar" hidden aria-label="Live Session Intelligence Digest"></div>
 
       <div id="live-streams" class="live-streams" data-mode="main" data-cols="1">
         <!-- Feed 1: PhysProof Lean 4 + Mathlib Source (room=main) -->
@@ -329,14 +328,15 @@
           <div class="live-col-hdr">
             <span class="live-col-title">PHYSPROOF LEAN</span>
             <span class="live-col-hdr-r">
-              <a class="btn btn-xs" href="/?log=live&amp;room=main&amp;format=ndjson" download title="Download entire PhysProof live feed as NDJSON">NDJSON</a>
-              <span id="live-status-main" class="pill pill-muted">STANDBY</span>
+              <span id="live-status-main" class="pill live-state-pill is-standby">STANDBY</span>
+              <span id="live-viewers-main" class="live-viewers" hidden aria-label="PhysProof live viewers"></span>
             </span>
           </div>
           <div id="live-feed" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
-            <span id="live-history-main">forever log</span>
-            <span id="live-rate-main">0 ev/s</span>
+            <span id="live-history-main" class="live-ftr-hist">forever log</span>
+            <a class="live-ftr-ndjson" href="/?log=live&amp;room=main&amp;format=ndjson" download title="Download entire PhysProof live feed as NDJSON">NDJSON</a>
+            <span id="live-rate-main" class="live-ftr-rate">0 ev/s</span>
           </div>
         </section>
 
@@ -345,8 +345,8 @@
           <div class="live-col-hdr">
             <span class="live-col-title">LEAN OS // RV64GC</span>
             <span class="live-col-hdr-r">
-              <a class="btn btn-xs" href="/?log=live&amp;room=lean-os&amp;format=ndjson" download title="Download entire Lean OS live feed as NDJSON">NDJSON</a>
-              <span id="live-status-lean-os" class="pill pill-muted">STANDBY</span>
+              <span id="live-status-lean-os" class="pill live-state-pill is-standby">STANDBY</span>
+              <span id="live-viewers-lean-os" class="live-viewers" hidden aria-label="Lean OS live viewers"></span>
             </span>
           </div>
           <div id="lean-os-rig-strip" class="live-rig-strip" hidden aria-label="Live Lean OS Build Telemetry">
@@ -362,8 +362,9 @@
           </div>
           <div id="live-feed-lean-os" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
-            <span id="live-history-lean-os">forever log</span>
-            <span id="live-rate-lean-os">0 ev/s</span>
+            <span id="live-history-lean-os" class="live-ftr-hist">forever log</span>
+            <a class="live-ftr-ndjson" href="/?log=live&amp;room=lean-os&amp;format=ndjson" download title="Download entire Lean OS live feed as NDJSON">NDJSON</a>
+            <span id="live-rate-lean-os" class="live-ftr-rate">0 ev/s</span>
           </div>
         </section>
 
@@ -372,14 +373,15 @@
           <div class="live-col-hdr">
             <span class="live-col-title">SILICON // SOC</span>
             <span class="live-col-hdr-r">
-              <a class="btn btn-xs" href="/?log=live&amp;room=soc&amp;format=ndjson" download title="Download entire PhysProof-SoC live feed as NDJSON">NDJSON</a>
-              <span id="live-status-soc" class="pill pill-muted">STANDBY</span>
+              <span id="live-status-soc" class="pill live-state-pill is-standby">STANDBY</span>
+              <span id="live-viewers-soc" class="live-viewers" hidden aria-label="Silicon live viewers"></span>
             </span>
           </div>
           <div id="live-feed-soc" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
-            <span id="live-history-soc">forever log</span>
-            <span id="live-rate-soc">0 ev/s</span>
+            <span id="live-history-soc" class="live-ftr-hist">forever log</span>
+            <a class="live-ftr-ndjson" href="/?log=live&amp;room=soc&amp;format=ndjson" download title="Download entire PhysProof-SoC live feed as NDJSON">NDJSON</a>
+            <span id="live-rate-soc" class="live-ftr-rate">0 ev/s</span>
           </div>
         </section>
 
@@ -388,14 +390,15 @@
           <div class="live-col-hdr">
             <span class="live-col-title">LAB // EXPEDITIONS</span>
             <span class="live-col-hdr-r">
-              <a class="btn btn-xs" href="/?log=live&amp;room=lab&amp;format=ndjson" download title="Download entire Empirical &amp; Math Labs live feed as NDJSON">NDJSON</a>
-              <span id="live-status-lab" class="pill pill-muted">STANDBY</span>
+              <span id="live-status-lab" class="pill live-state-pill is-standby">STANDBY</span>
+              <span id="live-viewers-lab" class="live-viewers" hidden aria-label="Lab live viewers"></span>
             </span>
           </div>
           <div id="live-feed-lab" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
-            <span id="live-history-lab">forever log</span>
-            <span id="live-rate-lab">0 ev/s</span>
+            <span id="live-history-lab" class="live-ftr-hist">forever log</span>
+            <a class="live-ftr-ndjson" href="/?log=live&amp;room=lab&amp;format=ndjson" download title="Download entire Empirical &amp; Math Labs live feed as NDJSON">NDJSON</a>
+            <span id="live-rate-lab" class="live-ftr-rate">0 ev/s</span>
           </div>
         </section>
       </div>
@@ -582,7 +585,7 @@
         <span id="kernel-hdr-title" class="live-title" title="Independently typecheck exported lean4export v3.1.0 proof closures directly on your CPU via upstream Rust nanoda_lib compiled to WebAssembly (dedicated Web Worker, 0 dropped 240Hz frames).">IN-BROWSER LEAN 4 KERNEL // nanoda_lib WASM</span>
         <div class="k-hdr-right">
           <span id="kernel-status" class="pill pill-muted">READY</span>
-          <button id="kernel-close" class="btn" type="button" aria-label="Close verifier">✕</button>
+          <button id="kernel-close" class="btn btn-round" type="button" aria-label="Close verifier">✕</button>
         </div>
       </div>
       <div id="kernel-result" class="k-result k-result-pinned" aria-live="polite"></div>
@@ -940,8 +943,8 @@ LIMIT 50</pre>
           <div class="tel-search-bar" role="search">
             <label class="sr-only" for="tel-search">Search full telemetry history (log.wasm SIMD128)</label>
             <input id="tel-search" class="log-search-in" type="search" autocomplete="off" spellcheck="false" placeholder="Filter all telemetry events since day 1 (log.wasm)…" />
-            <button id="tel-jump-live" class="btn btn-xs" type="button" title="Jump to newest telemetry events at top">↑ LIVE</button>
-            <button id="tel-jump-oldest" class="btn btn-xs" type="button" title="Load full telemetry history back to event #1 and scroll to bottom">↓ #1</button>
+            <button id="tel-jump-live" class="btn btn-xs btn-nav-round" type="button" title="Jump to newest telemetry events at top">↑ LIVE</button>
+            <button id="tel-jump-oldest" class="btn btn-xs btn-nav-round" type="button" title="Load full telemetry history back to event #1 and scroll to bottom">↓ #1</button>
           </div>
           <div id="ev-stream" class="tel-ev-stream"></div>
 
@@ -1354,7 +1357,7 @@ LIMIT 50</pre>
   <div id="prov-pop" class="prov-pop" hidden role="dialog" aria-label="Mission, Build Provenance and Edge">
     <div class="sp-hdr">
       <span>PHYSPROOF · MISSION &amp; PROVENANCE</span>
-      <button id="prov-close" class="btn btn-xs" data-ctrl="ghost" type="button" aria-label="Close provenance">✕</button>
+      <button id="prov-close" class="btn btn-xs btn-round" data-ctrl="ghost" type="button" aria-label="Close provenance">✕</button>
     </div>
     <p id="prov-about" class="prov-about">
       <strong>Physics · Computation · Information</strong>
@@ -1385,7 +1388,7 @@ LIMIT 50</pre>
       <span>WE LOVE AI · AGENTS, BOTS &amp; REMOTE MCP (ZERO AUTH)</span>
       <span class="ag-pop-hdr-r">
         <span class="pill c-pure">10 TOOLS · 7 RESOURCES</span>
-        <button id="agents-close" class="btn btn-xs" type="button" aria-label="Close agent hub">✕</button>
+        <button id="agents-close" class="btn btn-xs btn-round" type="button" aria-label="Close agent hub">✕</button>
       </span>
     </div>
     <p class="prov-about">
@@ -1447,7 +1450,7 @@ LIMIT 50</pre>
   <div id="stack-pop" class="shortcuts-pop stack-pop stack-pop-left" hidden role="dialog" aria-label="8-Layer Full-Stack Architecture Map">
     <div class="sp-hdr">
       <span>PHYSPROOF 8-LAYER CLOSED-LOOP STACK (L7 ↔ L0)</span>
-      <button id="stack-close" class="btn btn-xs" type="button" aria-label="Close stack map">✕</button>
+      <button id="stack-close" class="btn btn-xs btn-round" type="button" aria-label="Close stack map">✕</button>
     </div>
     <div class="stack-rows">
       <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY · Agent/Bot Radar ↗</span></button>
@@ -1482,7 +1485,7 @@ LIMIT 50</pre>
   <div id="shortcuts-pop" class="shortcuts-pop" hidden role="dialog" aria-label="Keyboard shortcuts">
     <div class="sp-hdr">
       <span>KEYBOARD SHORTCUTS</span>
-      <button id="shortcuts-close" class="btn btn-xs" type="button" aria-label="Close shortcuts">✕</button>
+      <button id="shortcuts-close" class="btn btn-xs btn-round" type="button" aria-label="Close shortcuts">✕</button>
     </div>
     <div class="sp-grid">
       <div class="sp-sec">

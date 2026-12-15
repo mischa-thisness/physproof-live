@@ -336,6 +336,10 @@ const TOOL_GLYPH_SHAPES = {
     ['path', { d: 'M4.8 2h4.4L12 4.8v4.4L9.2 12H4.8L2 9.2V4.8z' }],
     ['path', { d: 'M4.6 7h4.8' }],
   ],
+  eye: [
+    ['path', { d: 'M1.4 7s2.2-3.6 5.6-3.6S12.6 7 12.6 7s-2.2 3.6-5.6 3.6S1.4 7 1.4 7z' }],
+    ['circle', { cx: '7', cy: '7', r: '1.65' }],
+  ],
 };
 
 export function getLiveGlyphNames() {
@@ -971,6 +975,11 @@ const SHORT_MODEL_RULES = [
   [/^physproof-soc gatekeeper$/i, 'SoC'],
   [/^physproof-soc ci$/i, 'SoC-CI'],
   [/^librelane sky130/i, 'SKY130'],
+  [/^colab\s+cpu[- ]highram\s+fp64/i, 'Colab FP64'],
+  [/^colab\s+cpu\s+high-ram/i, 'Colab HiRAM'],
+  [/^colab\s+lane-a\b/i, 'Colab L-A'],
+  [/^colab\s+lane-b\b/i, 'Colab L-B'],
+  [/^colab\s+gpu/i, 'Colab GPU'],
 ];
 
 export function shortModelTag(model) {
@@ -980,6 +989,59 @@ export function shortModelTag(model) {
     if (re.test(s)) return short;
   }
   return s.length > 12 ? `${s.slice(0, 11)}…` : s;
+}
+
+function isRedundantRoomModel(shortMdl, room) {
+  if (!shortMdl) return true;
+  if (room === 'lean-os' && shortMdl === 'kernel') return true;
+  if (room === 'soc' && shortMdl === 'SoC') return true;
+  return false;
+}
+
+export function fmtCompactDurMs(rawDur) {
+  const s = String(rawDur || '').trim();
+  if (!s) return '';
+  const mMs = /^(\d+(?:\.\d+)?)\s*ms$/i.exec(s);
+  if (mMs) {
+    const ms = Number(mMs[1]);
+    if (!Number.isFinite(ms)) return s;
+    if (ms >= 60_000) {
+      const mins = Math.floor(ms / 60_000);
+      const rem = Math.round((ms % 60_000) / 1000);
+      return rem > 0 ? `${mins}m${String(rem).padStart(2, '0')}s` : `${mins}m`;
+    }
+    if (ms >= 1000) return `${(ms / 1000).toFixed(1)}s`;
+    return `${Math.round(ms)}ms`;
+  }
+  return s;
+}
+
+export function fmtLiveClockOnly(tsMs) {
+  const d = new Date(tsMs || Date.now());
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const ss = String(d.getSeconds()).padStart(2, '0');
+  return `${hh}:${mm}:${ss}`;
+}
+
+const DAY_SEP_MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+function localDayKey(tsMs) {
+  if (!tsMs) return '';
+  const d = new Date(tsMs);
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}
+
+export function fmtDaySepLabel(tsMs, nowMs = Date.now()) {
+  const d = new Date(tsMs || nowMs);
+  const now = new Date(nowMs);
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const itemStart = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const diffDays = Math.round((todayStart - itemStart) / 86_400_000);
+  const datePart = `${DAY_SEP_MONTHS[d.getMonth()] || ''} ${d.getDate()}`.trim();
+  if (diffDays === 0) return `TODAY · ${datePart}`;
+  if (diffDays === 1) return `YESTERDAY · ${datePart}`;
+  return d.getFullYear() === now.getFullYear() ? datePart : `${datePart}, ${d.getFullYear()}`;
 }
 
 export function fmtCompactLiveTs(tsMs, nowMs = Date.now()) {
@@ -1128,21 +1190,29 @@ export function parseProofReceipt(text, effSub) {
   }
 
   if (effSub === SUB_BUILT || effSub === SUB_LEAN) {
-    // Lean OS: [PROVED] superopt_csrrwi_warl (12 insns, 48 B): ... (-29.4% size, ...)
+    // Lean OS: [PROVED] superopt_csrrwi_warl (12 insns, 48 B): ... (-29.4% size, ...) [32586.6ms]
     const mOsProved = /^\[PROVED\]\s+([^\s(]+)\s*\(([^)]+)\):\s*(.+)$/i.exec(raw);
     if (mOsProved) {
       const cand = mOsProved[1];
-      const stats = mOsProved[2].replace(/\s*insns?/i, 'i').replace(/\s+B\b/, 'B');
-      const pct = (mOsProved[3].match(/-\d+(?:\.\d+)?%\s*(?:size|cyc)/i) || [])[0] || '';
-      const ms = (mOsProved[3].match(/\[(\d+(?:\.\d+)?\s*ms)\]/) || [])[1] || '';
+      const stats = mOsProved[2].replace(/\s*insns?/i, 'i').replace(/\s+B\b/, 'B').replace(/,\s*/, ' · ');
+      const rest = mOsProved[3];
+      const pct = (rest.match(/-\d+(?:\.\d+)?%\s*(?:size|cyc(?:les)?)/i) || [])[0] || '';
+      const rawMs = (rest.match(/\[(\d+(?:\.\d+)?\s*ms)\]/) || [])[1] || '';
+      const dur = fmtCompactDurMs(rawMs);
+      const summary = rest.replace(/\s*\[\d+(?:\.\d+)?\s*ms\]\s*$/, '').trim();
       return {
         kind: 'lean_os_proved',
         code: 'PROVED',
         icon: 'qed',
         tone: 'pr-qed',
         isCleanProof: true,
+        isSuperoptWin: /superopt/i.test(cand),
         headline: cand,
-        pill: [stats, pct, ms].filter(Boolean).join(' · '),
+        stats,
+        dur,
+        summary,
+        compactPill: [stats, pct].filter(Boolean).join(' · '),
+        pill: [stats, pct, dur].filter(Boolean).join(' · '),
         raw,
       };
     }
@@ -1176,6 +1246,8 @@ export function parseProofReceipt(text, effSub) {
         tone: 'pr-qed',
         isCleanProof: true,
         headline: 'manifest',
+        targetLeaf,
+        summary: concise,
         pill: targetLeaf && !concise.includes(targetLeaf) ? `${targetLeaf} · ${concise}` : concise,
         raw,
       };
@@ -1205,13 +1277,18 @@ export function parseProofReceipt(text, effSub) {
   const mSupDone = /^(?:Stage-(\d+)\s+)?Superopt(?:\s+loop)?\s+complete:\s*(.+)$/i.exec(raw);
   if (mSupDone) {
     const concise = mSupDone[2].replace(/\s*insns?/gi, 'i').replace(/superopt\s+/i, '').replace(/baseline\s+/i, 'base ');
+    const pcts = concise.match(/-\d+(?:\.\d+)?%\s*(?:size|cyc)/gi) || [];
+    const zeroS = /\b0\s+sorry\b/i.test(concise) ? '0 sorry' : '';
     return {
       kind: 'superopt_done',
       code: 'PROVED',
       icon: 'qed',
       tone: 'pr-qed',
       isCleanProof: true,
+      isSuperoptWin: true,
       headline: mSupDone[1] ? `Stage-${mSupDone[1]} Superopt` : 'Superopt',
+      compactPill: [...pcts.slice(0, 2), zeroS].filter(Boolean).join(' · '),
+      summary: concise,
       pill: concise,
       raw,
     };
@@ -1272,14 +1349,25 @@ export function parseFaultEvent(text, effSub, fallbackMod = '') {
     const mRej = /^\[REJECTED\]\s+([^\s(]+)\s*\(([^)]+)\):\s*(.+)$/i.exec(raw);
     if (mRej) {
       fileLeaf = mRej[1];
-      const stats = mRej[2].replace(/\s*insns?/i, 'i').replace(/\s+B\b/, 'B');
-      const hasCx = /counterexample/i.test(mRej[3]);
+      const stats = mRej[2].replace(/\s*insns?/i, 'i').replace(/\s+B\b/, 'B').replace(/,\s*/, ' · ');
+      const rest = mRej[3];
+      const hasCx = /counterexample/i.test(rest);
+      const rawMs = (rest.match(/\[(\d+(?:\.\d+)?\s*ms)\]/) || [])[1] || '';
+      const dur = fmtCompactDurMs(rawMs);
+      const beforeCx = rest.split(/\s*->\s*Lean\s+kernel\s+counterexample/i)[0] || rest;
+      const summary = beforeCx.replace(/\s*\[\d+(?:\.\d+)?\s*ms\]\s*$/, '').trim();
       msg = `${fileLeaf} · ${stats}${hasCx ? ' · counterexample' : ''}`;
       return {
         code: 'REJ',
-        icon: 'tact',
+        icon: 'guard',
         tone: 'fc-sorry',
-        label: 'Candidate rejected by Lean kernel counterexample',
+        label: 'Adversarial ROM mutant rejected by Lean kernel counterexample',
+        isMutant: true,
+        candidate: fileLeaf,
+        stats,
+        dur,
+        summary,
+        hasCx,
         filePath: '',
         fileLeaf,
         modPath,
@@ -1433,7 +1521,19 @@ export function parseStatusStrip(text) {
   if (mPhase) {
     const key = mPhase[2].toUpperCase();
     const spec = PHASE_STAGE_MAP[key] || { code: key.slice(0, 4), icon: 'play', tone: 'st-build' };
-    return { code: spec.code, icon: spec.icon, tone: spec.tone, detail: `${mPhase[1]} · ${mPhase[3].replace(/\.{3}$/, '')}`, raw };
+    const [sIdx, sTot] = mPhase[1].split('/').map(Number);
+    const stageDesc = mPhase[3].replace(/\.{3}$/, '').trim();
+    return {
+      code: spec.code,
+      icon: spec.icon,
+      tone: spec.tone,
+      stageIdx: sIdx || 0,
+      stageTot: sTot || 0,
+      stageFrac: mPhase[1],
+      stageDesc,
+      detail: `${mPhase[1]} · ${stageDesc}`,
+      raw,
+    };
   }
 
   const mEda = /^\[(SKY130|ECP5|YOSYS|VERILATOR|EDA)\]\s*(.+)$/i.exec(raw);
@@ -1694,12 +1794,12 @@ export function parseDispatchEvent(text, fallbackMod = '') {
 }
 
 const TACTIC_FAMILY_SPECS = [
-  { id: 'bv', label: 'bv_decide', cls: 'lib-tac-bv', re: /\b(?:bv_decide|native_decide|decide)\b/g },
-  { id: 'simp', label: 'simp', cls: 'lib-tac-simp', re: /\b(?:simp_all|dsimp|simp)\b/g },
-  { id: 'alg', label: 'ring/alg', cls: 'lib-tac-alg', re: /\b(?:field_simp|norm_num|ring|abel|module)\b/g },
-  { id: 'lin', label: 'omega/lin', cls: 'lib-tac-lin', re: /\b(?:nlinarith|linarith|positivity|gcongr|omega)\b/g },
-  { id: 'auto', label: 'aesop/grind', cls: 'lib-tac-auto', re: /\b(?:aesop|grind|tauto)\b/g },
-  { id: 'term', label: 'rw/exact', cls: 'lib-tac-term', re: /\b(?:refine|induction|cases|exact|apply|rw)\b/g },
+  { id: 'bv', label: 'bv_decide', cls: 'lib-tac-bv', re: /\b(?:bv_decide|native_decide|decide)\b/g, thinkRe: /\b(?:bv_decide|native_decide)\b|`decide`/g },
+  { id: 'simp', label: 'simp', cls: 'lib-tac-simp', re: /\b(?:simp_all|dsimp|simp)\b/g, thinkRe: /\b(?:simp_all|dsimp|simp)\b/g },
+  { id: 'alg', label: 'ring/alg', cls: 'lib-tac-alg', re: /\b(?:field_simp|norm_num|ring|abel|module)\b/g, thinkRe: /\b(?:field_simp|norm_num|ring|abel)\b|`module`/g },
+  { id: 'lin', label: 'omega/lin', cls: 'lib-tac-lin', re: /\b(?:nlinarith|linarith|positivity|gcongr|omega)\b/g, thinkRe: /\b(?:nlinarith|linarith|positivity|gcongr|omega)\b/g },
+  { id: 'auto', label: 'aesop/grind', cls: 'lib-tac-auto', re: /\b(?:aesop|grind|tauto)\b/g, thinkRe: /\b(?:aesop|tauto)\b|`grind`/g },
+  { id: 'term', label: 'rw/exact', cls: 'lib-tac-term', re: /\b(?:refine|induction|cases|exact|apply|rw)\b/g, thinkRe: /\b(?:refine|rw)\b|`(?:induction|cases|exact|apply)`/g },
 ];
 
 export function extractTacticFingerprints(events) {
@@ -1709,10 +1809,12 @@ export function extractTacticFingerprints(events) {
     if (!ev?.text) continue;
     if (ev.kind !== 'thinking' && ev.kind !== 'lean') continue;
     const txt = String(ev.text);
+    const isThink = ev.kind === 'thinking';
     for (const sp of TACTIC_FAMILY_SPECS) {
-      sp.re.lastIndex = 0;
+      const re = isThink ? (sp.thinkRe || sp.re) : sp.re;
+      re.lastIndex = 0;
       let m;
-      while ((m = sp.re.exec(txt)) !== null) {
+      while ((m = re.exec(txt)) !== null) {
         counts.set(sp.id, (counts.get(sp.id) || 0) + 1);
         total++;
       }
@@ -1791,17 +1893,18 @@ export function detectBreakthroughArcs(displayItems) {
   const open = new Map();
   const MAX_GAP_MS = 60 * 60 * 1000;
 
-  const touchStruggle = (modKey, ts, count, faultCode, text = '') => {
+  const touchStruggle = (modKey, ts, count, faultCode, text = '', isMutant = false) => {
     if (!modKey) return;
     let st = open.get(modKey);
     if (st && ts > 0 && st.lastTs > 0 && ts - st.lastTs > MAX_GAP_MS) {
       st = null;
     }
     if (!st) {
-      st = { attempts: 0, faultCodes: new Set(), firstTs: ts || 0, lastTs: ts || 0, tactics: new Map() };
+      st = { attempts: 0, mutantsKilled: 0, faultCodes: new Set(), firstTs: ts || 0, lastTs: ts || 0, tactics: new Map() };
       open.set(modKey, st);
     }
     st.attempts += count;
+    if (isMutant) st.mutantsKilled += count;
     if (faultCode) st.faultCodes.add(faultCode);
     if (ts > 0) {
       if (!st.firstTs || ts < st.firstTs) st.firstTs = ts;
@@ -1817,7 +1920,12 @@ export function detectBreakthroughArcs(displayItems) {
 
   for (let i = displayItems.length - 1; i >= 0; i--) {
     const it = displayItems[i];
-    if (!it) continue;
+    if (!it || it.type === 'day_sep') continue;
+    if (it.type === 'mutant_sweep') {
+      const k = it.modPath || it.modLeaf || '';
+      touchStruggle(k, Number(it.latestTs) || 0, it.count || 1, 'REJ', '', true);
+      continue;
+    }
     if (it.type === 'burst') {
       const k = it.modPath || it.fileLeaf || '';
       touchStruggle(k, Number(it.latestTs) || 0, it.count || 1, it.fault?.code || 'ERR');
@@ -1832,7 +1940,7 @@ export function detectBreakthroughArcs(displayItems) {
     if (sub === SUB_ERROR || sub === SUB_SORRY || (sub === SUB_STATUS && /^\[REJECTED\]/i.test(txt))) {
       const f = parseFaultEvent(txt, sub, ev.module || '');
       const k = f?.modPath || ev.module || f?.fileLeaf || '';
-      touchStruggle(k, ts, 1, f?.code || (sub === SUB_SORRY ? 'SORRY' : 'ERR'), txt);
+      touchStruggle(k, ts, 1, f?.code || (sub === SUB_SORRY ? 'SORRY' : 'ERR'), txt, Boolean(f?.isMutant));
       continue;
     }
     if (sub === SUB_THINK && ev.module) {
@@ -1857,8 +1965,11 @@ export function detectBreakthroughArcs(displayItems) {
           const seq = Number(ev.seq) || 0;
           if (seq > 0) {
             const topTac = [...st.tactics.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t]) => t);
+            const isMutantSweep = st.mutantsKilled > 0 && st.mutantsKilled === st.attempts;
             arcs.set(seq, {
               attempts: st.attempts,
+              mutantsKilled: st.mutantsKilled,
+              isMutantSweep,
               faultCodes: [...st.faultCodes].slice(0, 3),
               durationMs: ts > st.firstTs && st.firstTs > 0 ? ts - st.firstTs : 0,
               tactics: topTac,
@@ -2349,6 +2460,47 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
   let runFault = null;
   let runSub = -1;
   let toolRun = [];
+  let mutantRun = [];
+  let mutantKey = '';
+
+  const flushMutantRun = () => {
+    if (!mutantRun.length) return;
+    if (mutantRun.length === 1) {
+      out.push(mutantRun[0].item);
+    } else {
+      let minSeq = Infinity;
+      let maxSeq = 0;
+      let latestTs = 0;
+      const candidates = [];
+      for (const mr of mutantRun) {
+        const s = Number(mr.item.ev?.seq) || 0;
+        if (s > 0 && s < minSeq) minSeq = s;
+        if (s > maxSeq) maxSeq = s;
+        if (!latestTs && mr.item.ev?.ts) latestTs = mr.item.ev.ts;
+        if (mr.fault?.candidate) candidates.push(mr.fault.candidate);
+      }
+      const modPath = mutantRun[0].fault?.modPath || mutantRun[0].item.ev?.module || '';
+      const modLeaf = modPath ? modPath.split('.').pop() || modPath : 'ROM';
+      const key = Number.isFinite(minSeq) && minSeq > 0 ? `ms-${minSeq}` : `ms-${out.length}`;
+      const expanded = Boolean(expandedSet && expandedSet.has(key));
+      out.push({
+        type: 'mutant_sweep',
+        key,
+        count: mutantRun.length,
+        modPath,
+        modLeaf,
+        candidates,
+        latestTs,
+        maxSeq,
+        expanded,
+      });
+      if (expanded) {
+        for (const mr of mutantRun) out.push({ ...mr.item, inFold: true });
+      }
+    }
+    mutantRun = [];
+    mutantKey = '';
+  };
 
   const flushToolRun = () => {
     if (!toolRun.length) return;
@@ -2459,11 +2611,28 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
       const chips = parseToolInvocations(item.ev?.text || '');
       if (chips) {
         flushBurst();
+        flushMutantRun();
         toolRun.push({ item, chips });
         continue;
       }
     }
     flushToolRun();
+    if (item.type === 'ev' && !item.inFold && item.sub === SUB_STATUS && /^\[REJECTED\]\s+/i.test(String(item.ev?.text || '').trim())) {
+      const fault = parseFaultEvent(item.ev?.text || '', item.sub, item.ev?.module || '');
+      if (fault?.isMutant) {
+        flushBurst();
+        const mk = fault.modPath || item.ev?.module || 'lean-os';
+        if (mk === mutantKey) {
+          mutantRun.push({ item, fault });
+          continue;
+        }
+        flushMutantRun();
+        mutantRun = [{ item, fault }];
+        mutantKey = mk;
+        continue;
+      }
+    }
+    flushMutantRun();
     if (item.type === 'ev' && !item.inFold && (item.sub === SUB_SORRY || item.sub === SUB_ERROR)) {
       const fault = parseFaultEvent(item.ev?.text || '', item.sub, item.ev?.module || '');
       const target = fault ? (fault.modPath || item.ev?.module || fault.fileLeaf) : '';
@@ -2485,6 +2654,7 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
     out.push(item);
   }
   flushToolRun();
+  flushMutantRun();
   flushBurst();
   return out;
 }
@@ -2497,7 +2667,7 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
   const counts = { proved: 0, error: 0, sorry: 0 };
   for (let i = 0; i < displayItems.length && picked.length < maxSlots; i++) {
     const it = displayItems[i];
-    if (!it || it.inFold) continue;
+    if (!it || it.inFold || it.type === 'day_sep') continue;
     let color = '#334155';
     let peak = '';
     let heightFrac = 0.22;
@@ -2506,6 +2676,12 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
       color = '#2b374a';
       heightFrac = Math.min(0.34, 0.14 + Math.log2((it.count || 1) + 1) * 0.045);
       tip = `${it.count} folded notices${it.mod ? ` · ${it.mod}` : ''}`;
+    } else if (it.type === 'mutant_sweep') {
+      color = '#fbbf24';
+      peak = '#fef08a';
+      heightFrac = Math.min(0.86, 0.62 + Math.log2((it.count || 1) + 1) * 0.09);
+      counts.sorry += it.count;
+      tip = `${it.count}/${it.count} mutants rejected · ${it.modLeaf}`;
     } else if (it.type === 'tool_burst') {
       color = '#f59e0b';
       heightFrac = Math.min(0.76, 0.42 + Math.log2((it.count || 1) + 1) * 0.11);
@@ -2606,8 +2782,8 @@ function mapSeqToDisplayIdx(displayItems, seq) {
   if (!seq) return 0;
   for (let i = 0; i < displayItems.length; i++) {
     const it = displayItems[i];
-    if (!it || it.inFold) continue;
-    const s = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst')
+    if (!it || it.inFold || it.type === 'day_sep') continue;
+    const s = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep')
       ? Number(it.maxSeq || 0)
       : Number(it.ev?.seq || 0);
     if (s > 0 && s <= seq) return i;
@@ -3039,10 +3215,51 @@ export function createLiveUi(ctx) {
   const liveNdjsonTopEl = el('live-ndjson-top');
   const liveIntelBarEl = el('live-intel-bar');
   const liveStatusEl = el('live-status-text');
+  const liveViewersTopEl = el('live-viewers-top');
   const liveStatusMainEl = el('live-status-main');
   const liveStatusLeanOsEl = el('live-status-lean-os');
   const liveStatusSocEl = el('live-status-soc');
   const liveStatusLabEl = el('live-status-lab');
+  const liveViewersMainEl = el('live-viewers-main');
+  const liveViewersLeanOsEl = el('live-viewers-lean-os');
+  const liveViewersSocEl = el('live-viewers-soc');
+  const liveViewersLabEl = el('live-viewers-lab');
+  const recentLeanOsTraceEvents = [];
+  const recentLabTraceEvents = [];
+
+  function renderLiveStatePill(node, state, label = '') {
+    if (!node) return;
+    const isLive = state === 'live';
+    const isReconn = state === 'reconn';
+    node.classList.remove('pill-muted', 'is-live', 'is-standby', 'is-reconn');
+    node.classList.add('live-state-pill', isLive ? 'is-live' : isReconn ? 'is-reconn' : 'is-standby');
+    const txt = label || (isLive ? 'LIVE' : isReconn ? 'RECONNECTING' : 'STANDBY');
+    const dot = document.createElement('span');
+    dot.className = 'ls-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const sp = document.createElement('span');
+    sp.className = 'ls-txt';
+    sp.textContent = txt;
+    node.replaceChildren(dot, sp);
+  }
+
+  function renderViewerPill(node, count, roomLabel = '') {
+    if (!node) return;
+    const n = Number(count) || 0;
+    if (n <= 0) {
+      node.hidden = true;
+      node.replaceChildren();
+      return;
+    }
+    const cnt = document.createElement('span');
+    cnt.className = 'live-viewers-cnt';
+    cnt.textContent = fmtNum(n);
+    node.replaceChildren(createToolGlyphSvg('eye', 'live-eye-ico'), cnt);
+    const tip = `${fmtNum(n)} live viewer${n === 1 ? '' : 's'} connected${roomLabel ? ` to ${roomLabel}` : ''}`;
+    node.title = tip;
+    node.setAttribute('aria-label', tip);
+    node.hidden = false;
+  }
   const liveRateEl = el('live-rate');
   const liveRateMainEl = el('live-rate-main');
   const liveRateLeanOsEl = el('live-rate-lean-os');
@@ -3304,7 +3521,7 @@ export function createLiveUi(ctx) {
     return btn;
   }
 
-  function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, breakthrough = null, onBodyToggle = null, ctxMod = '' } = {}) {
+  function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, breakthrough = null, onBodyToggle = null, ctxMod = '', useClockOnly = false } = {}) {
     const effSub = sub != null ? sub : classifyEventLight(ev);
     const sm = SUB_META[effSub] || SUB_META[SUB_STATUS];
     const richOpts = makeRichOpts(room);
@@ -3344,9 +3561,11 @@ export function createLiveUi(ctx) {
     const ts = document.createElement('span');
     ts.className = 'ev-ts';
     if (rawMode) ts.textContent = fmtDateClock(ev.ts || Date.now(), true);
+    else if (useClockOnly) ts.textContent = fmtLiveClockOnly(ev.ts || Date.now());
     else ts.textContent = fmtCompactLiveTs(ev.ts || Date.now());
-    if (ev.seq) ts.title = `Event #${ev.seq} · ${fmtFullLocalUtc(ev.ts || Date.now())}`;
-    else ts.title = fmtFullLocalUtc(ev.ts || Date.now());
+    const modelTip = ev.model ? ` · ${ev.model}` : '';
+    if (ev.seq) ts.title = `Event #${ev.seq}${modelTip} · ${fmtFullLocalUtc(ev.ts || Date.now())}`;
+    else ts.title = `${fmtFullLocalUtc(ev.ts || Date.now())}${modelTip}`;
 
     hdr.append(tag);
 
@@ -3359,6 +3578,13 @@ export function createLiveUi(ctx) {
     const isLongStatusCard = Boolean(statusStrip && statusStrip.detail && statusStrip.detail.length > 135);
     const noticeStrip = !rawMode && !dispatchSpec && !toolChips && !proofReceipt && !faultSpec && !statusStrip ? parseNoticeStrip(bodyTxt, effSub, ev.module || '') : null;
     const intel = !rawMode ? detectSemanticIntel(ev, effSub) : null;
+    const isStructured2Zone = Boolean(
+      !rawMode && (
+        (proofReceipt && (proofReceipt.kind === 'lean_os_proved' || proofReceipt.kind === 'superopt_done' || proofReceipt.kind === 'manifest' || proofReceipt.kind === 'soc_pass' || proofReceipt.kind === 'gdsii_pass')) ||
+        (faultSpec && faultSpec.isMutant) ||
+        (statusStrip && !isLongStatusCard && statusStrip.stageTot >= 2)
+      )
+    );
     const leanInlineStrip = Boolean(
       !rawMode &&
       effSub === SUB_LEAN &&
@@ -3382,9 +3608,193 @@ export function createLiveUi(ctx) {
       bodyTxt.length <= 135 &&
       !bodyTxt.includes('\n')
     );
-    const isInline = Boolean(toolChips || proofReceipt || faultSpec || (statusStrip && !isLongStatusCard) || noticeStrip || leanInlineStrip || subtypeInlineStrip);
+    const isInline = Boolean(!isStructured2Zone && (toolChips || proofReceipt || faultSpec || (statusStrip && !isLongStatusCard) || noticeStrip || leanInlineStrip || subtypeInlineStrip));
     const resolvedMod = dispatchSpec?.module || proofReceipt?.mod || statusStrip?.mod || noticeStrip?.modPath || ev.module || '';
     const impact = !rawMode && resolvedMod ? lookupModuleImpact(resolvedMod) : null;
+
+    const makeModelNode = () => {
+      if (!ev.model) return null;
+      const shortMdl = rawMode ? ev.model : shortModelTag(ev.model);
+      if (!rawMode && isRedundantRoomModel(shortMdl, room)) return null;
+      const mdl = document.createElement('span');
+      mdl.className = 'ev-mdl';
+      mdl.textContent = shortMdl;
+      mdl.title = ev.model;
+      return mdl;
+    };
+
+    if (isStructured2Zone) {
+      wrap.classList.add('ev-card-2z');
+      if (breakthrough && proofReceipt) wrap.classList.add('ev-breakthrough');
+      if (proofReceipt?.isCleanProof) wrap.classList.add('ev-proved');
+      else if (faultSpec?.isMutant) wrap.classList.add('ev-sorry');
+
+      const cardHdr = document.createElement('div');
+      cardHdr.className = 'ev-card-hdr';
+      const main = document.createElement('div');
+      main.className = 'ev-card-main';
+      const tail = document.createElement('span');
+      tail.className = 'ev-meta-r';
+
+      let subTxt = '';
+      let durTxt = '';
+      const metricPills = [];
+
+      if (proofReceipt) {
+        const isBt = Boolean(breakthrough);
+        const isMutWin = Boolean(breakthrough?.isMutantSweep);
+        const badge = document.createElement('span');
+        badge.className = `ev-pr-badge ${isBt ? 'pr-bt' : proofReceipt.tone}`;
+        badge.title = isMutWin
+          ? `Superopt proved with ${breakthrough.mutantsKilled}/${breakthrough.mutantsKilled} adversarial ROM mutants rejected · ${proofReceipt.raw}`
+          : isBt
+            ? `Breakthrough after ${breakthrough.attempts} faults · ${proofReceipt.raw}`
+            : proofReceipt.raw;
+        const bCode = document.createElement('span');
+        bCode.className = 'ev-tchip-code';
+        bCode.textContent = isMutWin ? 'SUPEROPT' : isBt ? 'BREAKTHROUGH' : proofReceipt.code;
+        badge.append(createToolGlyphSvg(isBt ? 'spark' : proofReceipt.icon), bCode);
+        main.appendChild(badge);
+
+        const titleTxt = proofReceipt.kind === 'manifest'
+          ? (proofReceipt.targetLeaf || proofReceipt.headline)
+          : proofReceipt.headline;
+        const linkMod = proofReceipt.mod || ev.module || fallbackSrc?.target || '';
+        const titleEl = document.createElement(linkMod ? 'button' : 'span');
+        if (linkMod) {
+          titleEl.type = 'button';
+          titleEl.dataset.leanMod = linkMod;
+          titleEl.title = `Open ${linkMod} in Lean 4 source viewer`;
+          titleEl.addEventListener('click', () => openSourceLocation(linkMod, 0, room));
+        }
+        titleEl.className = 'ev-card-title';
+        titleEl.textContent = titleTxt;
+        main.appendChild(titleEl);
+
+        if (proofReceipt.isSuperoptWin && room === 'lean-os') {
+          metricPills.push({ isOsBtn: true });
+        }
+
+        if (isMutWin) {
+          metricPills.push({ cls: 'ev-bt-arc', text: `${breakthrough.mutantsKilled}/${breakthrough.mutantsKilled} mutants killed` });
+        } else if (isBt) {
+          const dStr = breakthrough.durationMs > 0 ? ` → ${fmtShortElapsed(breakthrough.durationMs)}` : '';
+          metricPills.push({ cls: 'ev-bt-arc', text: `${breakthrough.attempts} faults${dStr}` });
+        }
+        if (proofReceipt.compactPill) metricPills.push({ cls: 'ev-pr-pill', text: proofReceipt.compactPill });
+        else if (proofReceipt.kind === 'soc_pass' || proofReceipt.kind === 'gdsii_pass') {
+          if (proofReceipt.pill) metricPills.push({ cls: 'ev-pr-pill', text: proofReceipt.pill });
+        }
+        durTxt = proofReceipt.dur || '';
+        subTxt = proofReceipt.summary || '';
+      } else if (faultSpec?.isMutant) {
+        const badge = document.createElement('span');
+        badge.className = `ev-fc-badge ${faultSpec.tone}`;
+        badge.title = `${faultSpec.label} · ${faultSpec.raw}`;
+        const bCode = document.createElement('span');
+        bCode.className = 'ev-tchip-code';
+        bCode.textContent = 'REJ';
+        badge.append(createToolGlyphSvg('guard'), bCode);
+        main.appendChild(badge);
+
+        const linkMod = faultSpec.modPath || ev.module || fallbackSrc?.target || '';
+        const titleEl = document.createElement(linkMod ? 'button' : 'span');
+        if (linkMod) {
+          titleEl.type = 'button';
+          titleEl.dataset.leanMod = linkMod;
+          titleEl.title = `Open ${linkMod} in Lean 4 source viewer`;
+          titleEl.addEventListener('click', () => openSourceLocation(linkMod, 0, room));
+        }
+        titleEl.className = 'ev-card-title';
+        titleEl.textContent = faultSpec.candidate || faultSpec.fileLeaf;
+        main.appendChild(titleEl);
+
+        if (faultSpec.stats) metricPills.push({ cls: 'ev-bt-arc', text: faultSpec.stats });
+        if (faultSpec.hasCx) metricPills.push({ cls: 'ev-impact-chip', text: 'decide ✕' });
+        durTxt = faultSpec.dur || '';
+        subTxt = faultSpec.summary || faultSpec.msg;
+      } else if (statusStrip) {
+        const badge = document.createElement('span');
+        badge.className = `ev-st-badge ${statusStrip.tone}`;
+        badge.title = statusStrip.raw;
+        const bCode = document.createElement('span');
+        bCode.className = 'ev-tchip-code';
+        bCode.textContent = statusStrip.code;
+        badge.append(createToolGlyphSvg(statusStrip.icon), bCode);
+        main.appendChild(badge);
+
+        if (statusStrip.stageTot >= 2 && statusStrip.stageTot <= 8) {
+          const pips = document.createElement('span');
+          pips.className = 'ev-soc-pips';
+          pips.title = `Pipeline stage ${statusStrip.stageFrac}`;
+          for (let k = 1; k <= statusStrip.stageTot; k++) {
+            const p = document.createElement('span');
+            p.className = `ev-soc-pip${k < statusStrip.stageIdx ? ' is-done' : k === statusStrip.stageIdx ? ' is-cur' : ''}`;
+            pips.appendChild(p);
+          }
+          main.appendChild(pips);
+        }
+
+        const modTarget = statusStrip.mod || ev.module || fallbackSrc?.target || '';
+        const modLabel = modTarget
+          ? (modTarget.includes('/') ? (modTarget.split('/').pop() || modTarget) : (modTarget.split('.').pop() || modTarget))
+          : statusStrip.stageFrac;
+        const titleEl = document.createElement(modTarget ? 'button' : 'span');
+        if (modTarget) {
+          titleEl.type = 'button';
+          titleEl.dataset.leanMod = modTarget;
+          titleEl.title = `Open ${modTarget} in Source Viewer`;
+          titleEl.addEventListener('click', () => openSourceLocation(modTarget, 0, room));
+        }
+        titleEl.className = 'ev-card-title';
+        titleEl.textContent = modLabel;
+        main.appendChild(titleEl);
+        subTxt = statusStrip.stageDesc || statusStrip.detail;
+      }
+
+      const mdlNode = makeModelNode();
+      if (mdlNode) tail.appendChild(mdlNode);
+      if (durTxt) {
+        const dEl = document.createElement('span');
+        dEl.className = 'ev-card-dur';
+        dEl.textContent = durTxt;
+        dEl.title = `Kernel verification time: ${durTxt}`;
+        tail.appendChild(dEl);
+      }
+      tail.appendChild(ts);
+      cardHdr.append(main, tail);
+      wrap.appendChild(cardHdr);
+
+      if (metricPills.length) {
+        const mRow = document.createElement('div');
+        mRow.className = 'ev-card-metrics';
+        for (const mp of metricPills) {
+          if (mp.isOsBtn) {
+            const osBtn = document.createElement('button');
+            osBtn.type = 'button';
+            osBtn.className = 'ev-os-sim-btn';
+            osBtn.textContent = '▶ BOOT IN #OS';
+            osBtn.title = 'Boot verified ROM inside #os RV64GC cockpit';
+            osBtn.addEventListener('click', (e) => { e.stopPropagation(); ctx.switchView('riscv'); });
+            mRow.appendChild(osBtn);
+          } else {
+            const sp = document.createElement('span');
+            sp.className = mp.cls;
+            sp.textContent = mp.text;
+            mRow.appendChild(sp);
+          }
+        }
+        wrap.appendChild(mRow);
+      }
+
+      if (subTxt) {
+        const subEl = document.createElement('div');
+        subEl.className = 'ev-card-sub';
+        appendRichLiveText(subEl, subTxt, { ...richOpts, maxGlossary: 3 });
+        wrap.appendChild(subEl);
+      }
+      return wrap;
+    }
 
     if (isLongStatusCard) {
       const stBadge = document.createElement('span');
@@ -3402,13 +3812,8 @@ export function createLiveUi(ctx) {
       wrap.classList.add('ev-dispatch');
       const tail = document.createElement('span');
       tail.className = 'ev-meta-r';
-      if (ev.model) {
-        const mdl = document.createElement('span');
-        mdl.className = 'ev-mdl';
-        mdl.textContent = shortModelTag(ev.model);
-        mdl.title = ev.model;
-        tail.appendChild(mdl);
-      }
+      const dMdl = makeModelNode();
+      if (dMdl) tail.appendChild(dMdl);
       tail.appendChild(ts);
       const frag = buildDispatchCardFragment(dispatchSpec, {
         impact,
@@ -3461,15 +3866,6 @@ export function createLiveUi(ctx) {
       (statusStrip && statusStrip.mod) ||
       (noticeStrip && noticeStrip.fileLeaf)
     );
-
-    const makeModelNode = () => {
-      if (!ev.model) return null;
-      const mdl = document.createElement('span');
-      mdl.className = 'ev-mdl';
-      mdl.textContent = rawMode ? ev.model : shortModelTag(ev.model);
-      mdl.title = ev.model;
-      return mdl;
-    };
 
     const makeModNode = () => {
       if (!ev.module || ev.module === 'PhysProof.git' || (isInline && modAlreadyShown)) return null;
@@ -3621,7 +4017,7 @@ export function createLiveUi(ctx) {
     return wrap;
   }
 
-  function renderFoldRowNode(item, room, onToggle, ctxMod = '') {
+  function renderFoldRowNode(item, room, onToggle, ctxMod = '', useClockOnly = false) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `ev-fold${item.expanded ? ' is-open' : ''}`;
@@ -3672,7 +4068,7 @@ export function createLiveUi(ctx) {
     if (item.latestTs) {
       const tsEl = document.createElement('span');
       tsEl.className = 'ev-fold-ts';
-      tsEl.textContent = fmtCompactLiveTs(item.latestTs);
+      tsEl.textContent = useClockOnly ? fmtLiveClockOnly(item.latestTs) : fmtCompactLiveTs(item.latestTs);
       tsEl.title = fmtFullLocalUtc(item.latestTs);
       btn.append(tsEl);
     }
@@ -3683,7 +4079,7 @@ export function createLiveUi(ctx) {
     return btn;
   }
 
-  function renderBurstRowNode(item, room, onToggle) {
+  function renderBurstRowNode(item, room, onToggle, useClockOnly = false) {
     const row = document.createElement('div');
     row.className = `ev-burst ${item.fault.tone}${item.expanded ? ' is-open' : ''}`;
 
@@ -3747,14 +4143,68 @@ export function createLiveUi(ctx) {
     if (item.latestTs) {
       const tsEl = document.createElement('span');
       tsEl.className = 'ev-fold-ts';
-      tsEl.textContent = fmtCompactLiveTs(item.latestTs);
+      tsEl.textContent = useClockOnly ? fmtLiveClockOnly(item.latestTs) : fmtCompactLiveTs(item.latestTs);
       tsEl.title = fmtFullLocalUtc(item.latestTs);
       row.appendChild(tsEl);
     }
     return row;
   }
 
-  function renderToolBurstRowNode(item, room, onToggle, ctxMod = '') {
+  function renderMutantSweepRowNode(item, room, onToggle, useClockOnly = false) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `ev-mut-sweep${item.expanded ? ' is-open' : ''}`;
+    btn.setAttribute('aria-expanded', item.expanded ? 'true' : 'false');
+    btn.title = item.expanded
+      ? `Collapse ${item.count} rejected adversarial ROM mutants`
+      : `Expand ${item.count} rejected adversarial ROM mutants to inspect each injected bug & counterexample`;
+
+    const caret = document.createElement('span');
+    caret.className = 'ev-fold-caret';
+    caret.textContent = item.expanded ? '▾' : '▸';
+
+    const badge = document.createElement('span');
+    badge.className = 'ev-mut-badge';
+    const bTxt = document.createElement('span');
+    bTxt.textContent = `${item.count}/${item.count} MUTANTS`;
+    badge.append(createToolGlyphSvg('guard', 'ev-fp-ico'), bTxt);
+
+    const modEl = document.createElement('span');
+    modEl.className = 'ev-mut-mod is-link';
+    if (item.modPath) modEl.dataset.leanMod = item.modPath;
+    modEl.textContent = item.modLeaf;
+    modEl.title = `Open ${item.modPath || item.modLeaf} in Source Viewer`;
+    modEl.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      if (item.modPath) openSourceLocation(item.modPath, 0, room);
+    });
+
+    const cands = document.createElement('span');
+    cands.className = 'ev-mut-cands';
+    const shortCands = (item.candidates || []).map((c) => c.replace(/^cand\d+_/, '')).join(' · ');
+    cands.textContent = shortCands;
+
+    btn.append(caret, badge, modEl, cands);
+    if (item.latestTs) {
+      const tsEl = document.createElement('span');
+      tsEl.className = 'ev-fold-ts';
+      tsEl.textContent = useClockOnly ? fmtLiveClockOnly(item.latestTs) : fmtCompactLiveTs(item.latestTs);
+      tsEl.title = fmtFullLocalUtc(item.latestTs);
+      btn.appendChild(tsEl);
+    }
+    btn.addEventListener('click', () => onToggle(item.key));
+    return btn;
+  }
+
+  function renderDaySepRowNode(item) {
+    const elSep = document.createElement('div');
+    elSep.className = 'ev-day-sep';
+    elSep.setAttribute('role', 'separator');
+    elSep.textContent = item.label;
+    return elSep;
+  }
+
+  function renderToolBurstRowNode(item, room, onToggle, ctxMod = '', useClockOnly = false) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `ev ev-tool ev-inline ev-tool-burst${item.expanded ? ' is-open' : ''}`;
@@ -3769,7 +4219,7 @@ export function createLiveUi(ctx) {
 
     const ts = document.createElement('span');
     ts.className = 'ev-ts';
-    ts.textContent = item.latestTs ? fmtCompactLiveTs(item.latestTs) : '';
+    ts.textContent = item.latestTs ? (useClockOnly ? fmtLiveClockOnly(item.latestTs) : fmtCompactLiveTs(item.latestTs)) : '';
     if (item.latestTs) ts.title = fmtFullLocalUtc(item.latestTs);
 
     const strip = document.createElement('span');
@@ -4054,7 +4504,7 @@ export function createLiveUi(ctx) {
     vSpacer.appendChild(vWin);
     opts.feedEl.replaceChildren(vSpacer);
 
-    // Wave 2: High-Resolution Live EKG Event-Tape Minimap mounted right above each room feed
+    // Wave 2: Maximized Full-Bleed Live EKG Event-Tape Minimap mounted right above each room feed
     let ekgBarEl = null;
     let ekgCanvasEl = null;
     let ekgStatEl = null;
@@ -4065,16 +4515,13 @@ export function createLiveUi(ctx) {
       ekgBarEl = document.createElement('div');
       ekgBarEl.className = 'live-ekg-bar';
       ekgBarEl.hidden = true;
-      const ekgLbl = document.createElement('span');
-      ekgLbl.className = 'live-ekg-lbl';
-      ekgLbl.textContent = 'PULSE';
       ekgCanvasEl = document.createElement('canvas');
       ekgCanvasEl.className = 'live-ekg';
-      ekgCanvasEl.height = 22;
-      ekgCanvasEl.setAttribute('aria-label', 'Live event timeline pulse tape; hover to scrub, click any bar to jump');
+      ekgCanvasEl.height = 36;
+      ekgCanvasEl.setAttribute('aria-label', 'Live event timeline pulse waveform; hover to scrub, click any bar to jump');
       ekgStatEl = document.createElement('span');
       ekgStatEl.className = 'live-ekg-stat';
-      ekgBarEl.append(ekgLbl, ekgCanvasEl, ekgStatEl);
+      ekgBarEl.append(ekgCanvasEl, ekgStatEl);
       opts.feedEl.parentElement.insertBefore(ekgBarEl, opts.feedEl);
 
       const sampleIdxAtClientX = (clientX) => {
@@ -4154,8 +4601,8 @@ export function createLiveUi(ctx) {
     function paintEkgCanvas() {
       if (!ekgCanvasEl || ekgSamples.length < 2) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const cssW = Math.max(80, Math.floor(ekgCanvasEl.clientWidth || opts.feedEl.clientWidth - 110 || 220));
-      const cssH = 22;
+      const cssW = Math.max(80, Math.floor(ekgCanvasEl.clientWidth || opts.feedEl.clientWidth || 260));
+      const cssH = 36;
       const targetW = Math.round(cssW * dpr);
       const targetH = Math.round(cssH * dpr);
       if (ekgCanvasEl.width !== targetW || ekgCanvasEl.height !== targetH) {
@@ -4167,19 +4614,45 @@ export function createLiveUi(ctx) {
       c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
       c2d.clearRect(0, 0, cssW, cssH);
 
-      // Hair-thin oscilloscope baseline and 50% reference line
+      // Subtle oscilloscope baseline & 50% grid line
       c2d.fillStyle = 'rgba(148, 163, 184, 0.14)';
       c2d.fillRect(0, cssH - 1, cssW, 1);
       c2d.fillStyle = 'rgba(148, 163, 184, 0.05)';
       c2d.fillRect(0, Math.floor(cssH * 0.5), cssW, 1);
 
       const n = ekgSamples.length;
-      const step = n >= 24 ? cssW / n : Math.min(3.0, cssW / n);
+      const step = n >= 24 ? cssW / n : Math.min(3.5, cssW / n);
       const x0 = n >= 24 ? 0 : Math.max(0, cssW - n * step);
-      const barW = Math.max(1, Math.min(1.5, step - 0.65));
+      const barW = Math.max(1, Math.min(2.0, step - 0.55));
       ekgLayout = { x0, step, n };
 
-      const plotH = cssH - 3;
+      // Highlight active scroll-viewport slice along top edge when scrolled down
+      const sTop = opts.feedEl.scrollTop || 0;
+      if (sTop > 40 && ch.displayItems.length > 0) {
+        const vFirst = findFirstVisible(sTop);
+        const vpH = opts.feedEl.clientHeight || 400;
+        let vLast = vFirst;
+        while (vLast < ch.displayItems.length && ch.offsets[vLast] < sTop + vpH) vLast++;
+        let minBar = n;
+        let maxBar = -1;
+        for (let i = 0; i < n; i++) {
+          const di = ekgSamples[i].idx;
+          if (di >= vFirst && di <= vLast) {
+            if (i < minBar) minBar = i;
+            if (i > maxBar) maxBar = i;
+          }
+        }
+        if (maxBar >= minBar) {
+          const vx = x0 + minBar * step;
+          const vw = Math.max(4, (maxBar - minBar + 1) * step);
+          c2d.fillStyle = 'rgba(56, 189, 248, 0.09)';
+          c2d.fillRect(vx, 0, vw, cssH - 1);
+          c2d.fillStyle = 'rgba(56, 232, 255, 0.72)';
+          c2d.fillRect(vx, 0, vw, 1.5);
+        }
+      }
+
+      const plotH = cssH - 4;
       for (let i = 0; i < n; i++) {
         const s = ekgSamples[i];
         const isHov = i === ekgHoverIdx;
@@ -4187,10 +4660,10 @@ export function createLiveUi(ctx) {
         const x = x0 + i * step + (step - barW) * 0.5;
         const y = cssH - bh - 1;
         if (isHov) {
-          c2d.fillStyle = 'rgba(56, 232, 255, 0.16)';
+          c2d.fillStyle = 'rgba(56, 232, 255, 0.18)';
           c2d.fillRect(x - 1, 0, barW + 2, cssH - 1);
         }
-        c2d.globalAlpha = isHov ? 1 : 0.88;
+        c2d.globalAlpha = isHov ? 1 : 0.9;
         c2d.fillStyle = s.color;
         c2d.fillRect(x, y, barW, bh);
         if (s.peak || isHov) {
@@ -4204,8 +4677,8 @@ export function createLiveUi(ctx) {
 
     function renderEkgTape() {
       if (!ekgBarEl || !ekgCanvasEl || !ekgStatEl) return;
-      const cssW = Math.max(80, Math.floor(ekgCanvasEl.clientWidth || opts.feedEl.clientWidth - 110 || 220));
-      const maxSlots = Math.max(140, Math.min(260, Math.floor(cssW / 2.1)));
+      const cssW = Math.max(80, Math.floor(ekgCanvasEl.clientWidth || opts.feedEl.clientWidth || 260));
+      const maxSlots = Math.max(180, Math.min(360, Math.floor(cssW / 1.8)));
       const { samples, counts, totalEvents } = buildHighResEkgSamples(ch, maxSlots);
       ekgSamples = samples;
       if (ekgHoverIdx >= samples.length) ekgHoverIdx = -1;
@@ -4227,15 +4700,20 @@ export function createLiveUi(ctx) {
     const heightBySeq = new Map();
     const FOLD_ROW_H = 24;
     const BURST_ROW_H = 28;
+    const DAY_SEP_H = 22;
 
     function estimateItemHeight(item) {
+      if (item.type === 'day_sep') return DAY_SEP_H;
       if (item.type === 'fold') return FOLD_ROW_H;
-      if (item.type === 'burst' || item.type === 'tool_burst') return BURST_ROW_H;
+      if (item.type === 'burst' || item.type === 'tool_burst' || item.type === 'mutant_sweep') return BURST_ROW_H;
       const ev = item.ev;
       const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
       if (cached) return cached;
       if (liveViewMode !== 'raw' && item.sub === SUB_STATUS && typeof ev?.text === 'string' && ev.text.startsWith('[DISPATCH')) {
         return 88;
+      }
+      if (liveViewMode !== 'raw' && (room === 'lean-os' || room === 'soc') && (item.sub === SUB_BUILT || item.sub === SUB_LEAN || item.sub === SUB_STATUS || item.sub === SUB_TOOL)) {
+        return 56;
       }
       if (liveViewMode !== 'raw' && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || (item.sub === SUB_STATUS && (ev?.text || '').length <= 150) || ((item.sub === SUB_LEAN || item.sub >= SUB_WARN) && (ev?.text || '').length <= 220 && !(ev?.text || '').includes('\n')))) {
         return 27;
@@ -4428,9 +4906,38 @@ export function createLiveUi(ctx) {
         }
       }
 
-      const finalItems = useFolding ? groupDiagnosticBursts(items, ch.expandedFolds) : items;
+      const groupedItems = (useFolding || (liveViewMode === 'clean' && !hasFilterOverride))
+        ? groupDiagnosticBursts(items, ch.expandedFolds)
+        : items;
+      const breakthroughs = liveViewMode !== 'raw' ? detectBreakthroughArcs(groupedItems) : new Map();
+
+      // Insert lightweight calendar day dividers so card timestamps stay crisp HH:MM:SS
+      let finalItems = groupedItems;
+      if (liveViewMode !== 'raw' && groupedItems.length) {
+        const withDays = [];
+        const nowMs = Date.now();
+        let prevDay = '';
+        for (let i = 0; i < groupedItems.length; i++) {
+          const it = groupedItems[i];
+          if (!it.inFold) {
+            const tsVal = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep')
+              ? Number(it.latestTs || 0)
+              : Number(it.ev?.ts || 0);
+            if (tsVal > 0) {
+              const dk = localDayKey(tsVal);
+              if (dk && dk !== prevDay) {
+                prevDay = dk;
+                withDays.push({ type: 'day_sep', key: `day-${dk}-${i}`, label: fmtDaySepLabel(tsVal, nowMs) });
+              }
+            }
+          }
+          withDays.push(it);
+        }
+        finalItems = withDays;
+      }
+
       ch.displayItems = finalItems;
-      ch.breakthroughMap = useFolding ? detectBreakthroughArcs(finalItems) : new Map();
+      ch.breakthroughMap = breakthroughs;
       ch.signalCount = signalCount;
       ch.foldedCount = foldedCount;
       ch.renderVer++;
@@ -4446,7 +4953,11 @@ export function createLiveUi(ctx) {
         ch.heights[i] = h;
         ch.offsets[i] = y;
         if (reason === 'live' && prevMaxSeq > 0) {
-          const seqVal = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst') ? it.maxSeq : Number(it.ev?.seq) || 0;
+          const seqVal = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep')
+            ? it.maxSeq
+            : it.type === 'day_sep'
+              ? 0
+              : Number(it.ev?.seq) || 0;
           if (seqVal > prevMaxSeq) addedAboveH += h;
         }
         y += h;
@@ -4531,17 +5042,23 @@ export function createLiveUi(ctx) {
         if (!item) continue;
         const rowMod = item.type === 'ev' ? item.ev?.module : item.mod || item.modPath || '';
         if (rowMod && rowMod !== 'PhysProof.git') nearestCtxMod = rowMod;
+        const useClock = !isRaw;
         let node;
-        if (item.type === 'fold') {
-          node = renderFoldRowNode(item, room, toggleFoldKey, nearestCtxMod);
+        if (item.type === 'day_sep') {
+          node = renderDaySepRowNode(item);
+        } else if (item.type === 'fold') {
+          node = renderFoldRowNode(item, room, toggleFoldKey, nearestCtxMod, useClock);
         } else if (item.type === 'burst') {
-          node = renderBurstRowNode(item, room, toggleFoldKey);
+          node = renderBurstRowNode(item, room, toggleFoldKey, useClock);
+        } else if (item.type === 'mutant_sweep') {
+          node = renderMutantSweepRowNode(item, room, toggleFoldKey, useClock);
         } else if (item.type === 'tool_burst') {
-          node = renderToolBurstRowNode(item, room, toggleFoldKey, nearestCtxMod);
+          node = renderToolBurstRowNode(item, room, toggleFoldKey, nearestCtxMod, useClock);
         } else {
           node = renderTraceEventNode(item.ev, room, item.sub, {
             inFold: item.inFold,
             rawMode: isRaw,
+            useClockOnly: useClock,
             breakthrough: ch.breakthroughMap?.get(Number(item.ev?.seq) || 0) || null,
             ctxMod: nearestCtxMod,
             onBodyToggle: (seq) => {
@@ -4555,9 +5072,11 @@ export function createLiveUi(ctx) {
             applyFreshGlow(node, ch.freshAt, glowKey, 'ev-fresh');
           }
         }
-        const itemSeq = (item.type === 'fold' || item.type === 'burst' || item.type === 'tool_burst')
+        const itemSeq = (item.type === 'fold' || item.type === 'burst' || item.type === 'tool_burst' || item.type === 'mutant_sweep')
           ? (item.maxSeq || 0)
-          : (Number(item.ev?.seq) || 0);
+          : item.type === 'day_sep'
+            ? 0
+            : (Number(item.ev?.seq) || 0);
         if (slideSeq > 0 && itemSeq > slideSeq) node.classList.add('ev-enter');
         frag.appendChild(node);
         renderedPairs.push([i, item, node, itemSeq]);
@@ -4633,6 +5152,7 @@ export function createLiveUi(ctx) {
           syncLiveJumpChrome();
         }
         syncTopFab();
+        paintEkgCanvas();
         if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected && ch.totalHeight > 0) {
           const rem = ch.totalHeight - (sTop + (opts.feedEl.clientHeight || 500));
           if (rem < 900) hydrateFullHistory(2);
@@ -4816,11 +5336,8 @@ export function createLiveUi(ctx) {
       const streaming = Boolean(session.active);
       if (opts.dotEl) opts.dotEl.className = streaming ? 'dot streaming' : 'dot online';
       const viewers = session.viewers || 0;
-      if (opts.statusEl) {
-        opts.statusEl.textContent = streaming
-          ? `LIVE · ${viewers}v`
-          : `STANDBY · ${viewers}v`;
-      }
+      renderLiveStatePill(opts.statusEl, streaming ? 'live' : 'standby', streaming ? 'LIVE' : 'STANDBY');
+      renderViewerPill(opts.viewersEl, viewers, opts.roomLabel || room);
       updateHistoryFooter();
       syncCombinedLiveChrome();
     }
@@ -5077,7 +5594,7 @@ export function createLiveUi(ctx) {
         if (ch.ws === ws) ch.ws = null;
         if (ch.wantConnected) {
           ch.reconnectAttempt = Math.min(ch.reconnectAttempt + 1, 6);
-          opts.statusEl.textContent = 'RECONNECTING';
+          renderLiveStatePill(opts.statusEl, 'reconn', 'RECONNECTING');
           ch.reconnectTimer = setTimeout(connect, Math.min(15000, 500 * 2 ** ch.reconnectAttempt));
         }
       });
@@ -5159,6 +5676,8 @@ export function createLiveUi(ctx) {
     feedEl: liveFeedEl,
     dotEl: paneDotMainEl,
     statusEl: liveStatusMainEl,
+    viewersEl: liveViewersMainEl,
+    roomLabel: 'PhysProof Lean',
     rateEl: liveRateMainEl,
     historyEl: liveHistoryMainEl,
     emptyMsg: 'Connected to PhysProof Lean Source room (wss://physproof.thisness.us/?ch=live&room=main).',
@@ -5238,6 +5757,8 @@ export function createLiveUi(ctx) {
     feedEl: liveFeedLeanOsEl,
     dotEl: paneDotLeanOsEl,
     statusEl: liveStatusLeanOsEl,
+    viewersEl: liveViewersLeanOsEl,
+    roomLabel: 'Lean OS // RV64GC',
     rateEl: liveRateLeanOsEl,
     historyEl: liveHistoryLeanOsEl,
     emptyMsg: 'Connected to Lean OS RV64GC room (wss://physproof.thisness.us/?ch=live&room=lean-os).',
@@ -5247,6 +5768,10 @@ export function createLiveUi(ctx) {
     },
     onBuildDelta: (delta) => applyBuildDelta(delta, true),
     onEvents: (events, kind) => {
+      if (Array.isArray(events)) {
+        for (const e of events) if (e) recentLeanOsTraceEvents.push(e);
+        if (recentLeanOsTraceEvents.length > 80) recentLeanOsTraceEvents.splice(0, recentLeanOsTraceEvents.length - 80);
+      }
       const rv = ctx.getRiscvController();
       if (kind !== 'batch' || !rv?.reloadManifest) return;
       for (const e of events) {
@@ -5262,6 +5787,8 @@ export function createLiveUi(ctx) {
     feedEl: liveFeedSocEl,
     dotEl: paneDotSocEl,
     statusEl: liveStatusSocEl,
+    viewersEl: liveViewersSocEl,
+    roomLabel: 'Silicon // SoC',
     rateEl: liveRateSocEl,
     historyEl: liveHistorySocEl,
     emptyMsg: 'Connected to PhysProof-SoC RTL & EDA room (wss://physproof.thisness.us/?ch=live&room=soc).',
@@ -5289,9 +5816,17 @@ export function createLiveUi(ctx) {
     feedEl: liveFeedLabEl,
     dotEl: null,
     statusEl: liveStatusLabEl,
+    viewersEl: liveViewersLabEl,
+    roomLabel: 'Lab // Expeditions',
     rateEl: liveRateLabEl,
     historyEl: liveHistoryLabEl,
     emptyMsg: 'Connected to Empirical & Math Labs room (wss://physproof.thisness.us/?ch=live&room=lab).',
+    onEvents: (events) => {
+      if (Array.isArray(events)) {
+        for (const e of events) if (e) recentLabTraceEvents.push(e);
+        if (recentLabTraceEvents.length > 60) recentLabTraceEvents.splice(0, recentLabTraceEvents.length - 60);
+      }
+    },
   });
 
   function isSessionLive(s) {
@@ -5317,7 +5852,10 @@ export function createLiveUi(ctx) {
     if (!liveIntelBarEl) return;
     const sampleEvs = [];
     if (activeRooms.has('main')) sampleEvs.push(...recentMainTraceEvents.slice(-80));
-    if (activeRooms.has('soc')) sampleEvs.push(...recentSocTraceEvents.slice(-20));
+    if (activeRooms.has('lean-os')) sampleEvs.push(...recentLeanOsTraceEvents.slice(-30));
+    if (activeRooms.has('soc')) sampleEvs.push(...recentSocTraceEvents.slice(-25));
+    if (activeRooms.has('lab')) sampleEvs.push(...recentLabTraceEvents.slice(-20));
+    sampleEvs.sort((a, b) => (Number(a?.ts) || 0) - (Number(b?.ts) || 0));
     if (!sampleEvs.length) {
       liveIntelBarEl.hidden = true;
       return;
@@ -5325,7 +5863,6 @@ export function createLiveUi(ctx) {
     let lastMod = '';
     let builtCnt = 0;
     let errCnt = 0;
-    let lastThink = '';
     for (let i = sampleEvs.length - 1; i >= 0; i--) {
       const ev = sampleEvs[i];
       if (!lastMod) {
@@ -5335,9 +5872,11 @@ export function createLiveUi(ctx) {
       const sub = classifyEventLight(ev);
       if (sub === SUB_BUILT) builtCnt++;
       if (sub === SUB_ERROR || sub === SUB_SORRY) errCnt++;
-      if (!lastThink && sub === SUB_THINK && ev.text) {
-        lastThink = String(ev.text).replace(/\s+/g, ' ').slice(0, 88);
-      }
+    }
+    const latestBuild = ctx.getLatestBuild?.();
+    if (!builtCnt && latestBuild && effectiveRunStatus(latestBuild) === 'running') {
+      const bm = Array.isArray(latestBuild.modules) ? latestBuild.modules.filter((m) => m && m.status !== 'failed').length : 0;
+      if (bm > 0) builtCnt = bm;
     }
     if (!lastMod) {
       const top = collectActiveLiveProofs({
@@ -5345,15 +5884,20 @@ export function createLiveUi(ctx) {
         liveTracesByMod,
         colabByMod,
         builtWallByMod,
-        latestBuild: ctx.getLatestBuild?.(),
+        latestBuild,
         mainSession: mainLiveRoom.ch.session,
       })[0];
       if (top) lastMod = top.module;
     }
+    const fp = extractTacticFingerprints(sampleEvs);
+    if (!lastMod && !builtCnt && !errCnt && fp.total < 2) {
+      liveIntelBarEl.hidden = true;
+      return;
+    }
     const frag = document.createDocumentFragment();
     const lbl = document.createElement('span');
     lbl.className = 'lib-k';
-    lbl.textContent = 'SESSION INTEL';
+    lbl.textContent = 'FOCUS';
     frag.appendChild(lbl);
     if (lastMod) {
       const mb = document.createElement('button');
@@ -5361,20 +5905,24 @@ export function createLiveUi(ctx) {
       mb.className = 'lib-mod';
       mb.dataset.leanMod = lastMod;
       mb.textContent = lastMod.split('.').slice(-2).join('.');
-      mb.title = `Latest focus: ${lastMod} (click to open Lean Viewer)`;
+      mb.title = `Latest active focus: ${lastMod} (click to open Lean Viewer)`;
       mb.addEventListener('click', () => ctx.openLeanViewer?.(lastMod));
       frag.appendChild(mb);
     }
-    const st = document.createElement('span');
-    st.className = 'lib-stats';
-    st.textContent = `${builtCnt} built · ${errCnt} err/sorry${lastThink ? ` · "${lastThink}…"` : ''}`;
-    frag.appendChild(st);
+    const statBits = [];
+    if (builtCnt > 0) statBits.push(`✓ ${fmtNum(builtCnt)} built`);
+    if (errCnt > 0) statBits.push(`✕ ${fmtNum(errCnt)} err/sorry`);
+    if (statBits.length) {
+      const st = document.createElement('span');
+      st.className = 'lib-stats';
+      st.textContent = statBits.join(' · ');
+      frag.appendChild(st);
+    }
 
-    const fp = extractTacticFingerprints(sampleEvs);
     if (fp.total >= 2 && fp.buckets.length) {
       const tacWrap = document.createElement('span');
       tacWrap.className = 'lib-tactics';
-      tacWrap.title = `Session Lean 4 tactic fingerprint (${fp.total} mentions): ${fp.buckets.map((b) => `${b.label} ${b.count} (${b.pct}%)`).join(' · ')}`;
+      tacWrap.title = `Active Lean 4 tactic mix (${fp.total} mentions): ${fp.buckets.map((b) => `${b.label} ${b.count} (${b.pct}%)`).join(' · ')}`;
       const svg = document.createElementNS(SVG_NS, 'svg');
       svg.setAttribute('class', 'lib-tac-svg');
       svg.setAttribute('viewBox', '0 0 46 6');
@@ -5396,7 +5944,7 @@ export function createLiveUi(ctx) {
       }
       const tacTxt = document.createElement('span');
       tacTxt.className = 'lib-tac-txt';
-      tacTxt.textContent = fp.buckets.slice(0, 3).map((b) => `${b.label} ${b.count}`).join(' · ');
+      tacTxt.textContent = fp.buckets.slice(0, 2).map((b) => `${b.label} ${b.count}`).join(' · ');
       tacWrap.append(svg, tacTxt);
       frag.appendChild(tacWrap);
     }
@@ -5466,13 +6014,16 @@ export function createLiveUi(ctx) {
     if (liveLblEl) liveLblEl.textContent = activeCnt >= 2 ? `LIVE (${activeCnt})` : 'LIVE';
 
     if (liveStatusEl) {
-      const vSuf = totalViewers > 0 ? ` · ${totalViewers}v` : '';
-      if (activeCnt >= 2) liveStatusEl.textContent = `${activeCnt} LIVE${vSuf}`;
-      else if (mainOn) liveStatusEl.textContent = `PHYSPROOF LIVE${vSuf}`;
-      else if (loOn) liveStatusEl.textContent = `LEAN OS LIVE${vSuf}`;
-      else if (socOn) liveStatusEl.textContent = `SILICON LIVE${vSuf}`;
-      else if (labOn) liveStatusEl.textContent = `LAB LIVE${vSuf}`;
-      else liveStatusEl.textContent = `STANDBY${vSuf}`;
+      const lbl = activeCnt >= 2 ? `${activeCnt} LIVE` : anyOn ? 'LIVE' : 'STANDBY';
+      renderLiveStatePill(liveStatusEl, anyOn ? 'live' : 'standby', lbl);
+    }
+    renderViewerPill(liveViewersTopEl, totalViewers, 'active live feeds');
+    if (liveModeGroupEl) {
+      const liveMap = { main: mainOn, 'lean-os': loOn, soc: socOn, lab: labOn };
+      for (const b of liveModeGroupEl.querySelectorAll('.fbtn')) {
+        const rm = b.dataset.liveRoom || b.dataset.liveMode;
+        b.classList.toggle('is-streaming', Boolean(liveMap[rm]));
+      }
     }
 
     if (riscvDotEl) riscvDotEl.className = loOn ? 'dot streaming' : 'dot online';
@@ -6646,17 +7197,39 @@ export function createLiveUi(ctx) {
     });
   }
   if (liveModeGroupEl) {
+    const paneGlyphs = { main: 'lean', 'lean-os': 'os', soc: 'chip', lab: 'lab' };
+    for (const btn of liveModeGroupEl.querySelectorAll('.fbtn')) {
+      const rm = btn.dataset.liveRoom || btn.dataset.liveMode;
+      const iconName = paneGlyphs[rm];
+      if (!btn.querySelector('.lpt-led')) {
+        const led = document.createElement('span');
+        led.className = 'lpt-led';
+        led.setAttribute('aria-hidden', 'true');
+        if (iconName) btn.prepend(led, createToolGlyphSvg(iconName, 'lpt-ico'));
+        else btn.prepend(led);
+      }
+    }
     liveModeGroupEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fbtn');
       const rm = btn?.dataset.liveRoom || btn?.dataset.liveMode;
       if (!rm) return;
-      if (activeRooms.has(rm)) {
+      if (e.shiftKey) {
+        activeRooms.clear();
+        activeRooms.add(rm);
+      } else if (activeRooms.has(rm)) {
         if (activeRooms.size > 1) activeRooms.delete(rm);
       } else {
         activeRooms.add(rm);
       }
       applyActiveRoomsUi();
     });
+  }
+  if (livePaneEl) {
+    for (const a of livePaneEl.querySelectorAll('.live-ftr-ndjson')) {
+      if (!a.querySelector('.live-ftr-ndjson-ico')) {
+        a.prepend(createToolGlyphSvg('download', 'live-ftr-ndjson-ico'));
+      }
+    }
   }
   if (buildCompareBtn) {
     buildCompareBtn.addEventListener('click', () => {

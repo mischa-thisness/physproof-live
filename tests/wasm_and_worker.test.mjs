@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.34');
+  assert.equal(initJson.result.serverInfo.version, '0.18.36');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.34');
+    assert.equal(doc.version, '0.18.36');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5408,4 +5408,101 @@ test('Live feed comprehensive pill symbology: all 12 subtypes, TOOL/BUILT/STATUS
   assert.ok(liveIntelCss.includes('.live-pane.is-quad{position:absolute;inset:0;flex:1 1 100%;width:100%;max-width:none;'));
   assert.ok(liveIntelCss.includes('.live-col-hdr{flex-wrap:nowrap;') && liveIntelCss.includes('.ev-lead{color:var(--ink-0);font-weight:400}'));
   assert.ok(!appCss.includes('.ev-tag-pill') && !appCss.includes('.is-quad') && appCss.length <= 160_000);
+});
+
+test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIVE/STANDBY pills, footer NDJSON, maximized Pulse, inline Session Intel, 2-zone Lean OS/SoC cards & global round controls', async () => {
+  const {
+    getLiveGlyphNames,
+    shortModelTag,
+    fmtCompactDurMs,
+    fmtLiveClockOnly,
+    fmtDaySepLabel,
+    parseProofReceipt,
+    parseFaultEvent,
+    parseStatusStrip,
+    extractTacticFingerprints,
+    groupDiagnosticBursts,
+    detectBreakthroughArcs,
+  } = await import('../public/live_ui.js');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const journalCss = fs.readFileSync(path.join(ROOT, 'public', 'journal.css'), 'utf8');
+  const liveIntelCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  // 1. Tactile pane toggles, eyeball viewer badges, LIVE/STANDBY pills & per-feed footer NDJSON
+  assert.ok(getLiveGlyphNames().includes('eye'), 'eye SVG glyph must be registered for viewer counts');
+  assert.ok(htmlSrc.includes('live-pane-toggles') && htmlSrc.includes('live-pane-toggle'));
+  assert.ok(!htmlSrc.includes('id="live-ndjson-top"'), 'Top header NDJSON button must move to per-feed footers');
+  for (const room of ['main', 'lean-os', 'soc', 'lab']) {
+    assert.ok(htmlSrc.includes(`id="live-viewers-${room}"`), `Room ${room} must have dedicated eyeball viewer badge`);
+    assert.ok(htmlSrc.includes(`class="live-ftr-ndjson" href="/?log=live&amp;room=${room}&amp;format=ndjson"`), `Room ${room} must have footer NDJSON download link`);
+  }
+  assert.ok(htmlSrc.includes('id="live-viewers-top"'));
+  assert.ok(liveIntelCss.includes('.live-state-pill.is-live{') && liveIntelCss.includes('.live-state-pill.is-standby{') && liveIntelCss.includes('.live-viewers{'));
+  assert.ok(liveIntelCss.includes('#live-pane .live-col-ftr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);'));
+
+  // 2. Global round close & scroll/navigation buttons across all views
+  assert.ok(appCss.includes('.btn-round,.k-banner-x,.gcall-x{') && appCss.includes('border-radius:999px') && appCss.includes('.btn-nav-round{border-radius:999px'));
+  assert.ok(journalCss.includes('.j-top-fab{') && journalCss.includes('border-radius:999px'));
+  assert.ok(htmlSrc.includes('id="live-close" class="btn btn-round"') && htmlSrc.includes('id="md-close" class="btn btn-round"') && htmlSrc.includes('id="kernel-close" class="btn btn-round"'));
+  assert.ok(htmlSrc.includes('id="live-jump-end" class="btn btn-xs btn-nav-round"') && htmlSrc.includes('id="tel-jump-live" class="btn btn-xs btn-nav-round"'));
+
+  // 3. Maximized edge-to-edge Pulse (36px, no PULSE title label) + consolidated inline Session Intel
+  assert.ok(!liveSrc.includes("ekgLbl.textContent = 'PULSE'"), 'PULSE title label must be removed to maximize waveform');
+  assert.ok(liveSrc.includes('ekgCanvasEl.height = 36') && liveIntelCss.includes('#live-pane .live-ekg{width:100%;height:36px;'));
+  const filterIdx = htmlSrc.indexOf('id="live-filter-bar"');
+  const intelIdx = htmlSrc.indexOf('id="live-intel-bar"');
+  const searchIdx = htmlSrc.indexOf('id="live-search-bar"');
+  assert.ok(filterIdx > 0 && intelIdx > filterIdx && intelIdx < searchIdx, 'SESSION INTEL must roll inside #live-filter-bar');
+
+  // 4. Tactic fingerprint ignores plain English words ("module", "exact", "cases") in THINK prose
+  const proseFp = extractTacticFingerprints([
+    { kind: 'thinking', text: 'Default Python environments lack PDF libraries; updating each module exact cases.' },
+  ]);
+  assert.equal(proseFp.total, 0, 'Plain English prose words in THINK must not false-trigger tactic fingerprint');
+
+  // 5. Lean OS & Silicon 2-zone parsing: restored descriptions, human durations, Colab tags, mutant sweeps & day labels
+  assert.equal(fmtCompactDurMs('32586.6ms'), '32.6s');
+  assert.equal(fmtCompactDurMs('694.3ms'), '694ms');
+  assert.equal(shortModelTag('Colab cpu-highram FP64'), 'Colab FP64');
+  assert.equal(shortModelTag('Colab CPU High-RAM (0.26 CU/hr)'), 'Colab HiRAM');
+  assert.match(fmtLiveClockOnly(Date.now()), /^\d{2}:\d{2}:\d{2}$/);
+  assert.ok(fmtDaySepLabel(Date.now()).startsWith('TODAY · '));
+
+  const s3Win = parseProofReceipt(
+    '[PROVED] stage3_superopt (193 insns, 772 B): Stage 3 winner: Shared wc_mac61 subroutine + fused PTE/PMP stepping (-29.8% size, -7.9% cycles, 302 vs 328 cyc) [32586.6ms]',
+    3
+  );
+  assert.equal(s3Win.dur, '32.6s');
+  assert.equal(s3Win.isSuperoptWin, true);
+  assert.ok(s3Win.summary.includes('Shared wc_mac61 subroutine'));
+
+  const mutFault = parseFaultEvent(
+    '[REJECTED] cand11_corrupt_p61_mulhu (193 insns, 772 B): Stage 3 mutant: Eliminates RV64M mulhu high-product fold -> Lean kernel counterexample (error: decide) [18859.4ms]',
+    0,
+    'PhysProofOS.Stage3Sv39Ipc'
+  );
+  assert.equal(mutFault.isMutant, true);
+  assert.equal(mutFault.dur, '18.9s');
+  assert.ok(mutFault.summary.includes('Eliminates RV64M mulhu high-product fold'));
+
+  const socStage = parseStatusStrip('[3/5 EMIT] Emitting Verilog-2005 rtl/physproof_soc.v...');
+  assert.equal(socStage.stageIdx, 3);
+  assert.equal(socStage.stageTot, 5);
+
+  const osItems = [
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 588, ts: 1797321317453, module: 'PhysProofOS.Stage3Sv39Ipc', text: '[PROVED] stage3_superopt (193 insns, 772 B): Stage 3 winner (-29.8% size) [32586.6ms]' } },
+    { type: 'ev', sub: 0, inFold: false, ev: { seq: 587, ts: 1797321284705, module: 'PhysProofOS.Stage3Sv39Ipc', text: '[REJECTED] cand11_corrupt_p61_mulhu (193 insns, 772 B): Stage 3 mutant: Corrupts mulhu -> Lean kernel counterexample [18859.4ms]' } },
+    { type: 'ev', sub: 0, inFold: false, ev: { seq: 586, ts: 1797321265711, module: 'PhysProofOS.Stage3Sv39Ipc', text: '[REJECTED] cand10_skip_stage3_scrub (193 insns, 772 B): Stage 3 mutant: Omits t3 scrub -> Lean kernel counterexample [18255.7ms]' } },
+    { type: 'ev', sub: 0, inFold: false, ev: { seq: 585, ts: 1797321247337, module: 'PhysProofOS.Stage3Sv39Ipc', text: '[REJECTED] cand9_drop_pmp6_lock (193 insns, 772 B): Stage 3 mutant: Drops PMP6 L=1 -> Lean kernel counterexample [18992.3ms]' } },
+  ];
+  const groupedOs = groupDiagnosticBursts(osItems, new Set());
+  assert.equal(groupedOs.length, 2);
+  assert.equal(groupedOs[1].type, 'mutant_sweep');
+  assert.equal(groupedOs[1].count, 3);
+  const arcsOs = detectBreakthroughArcs(groupedOs);
+  assert.equal(arcsOs.get(588)?.isMutantSweep, true);
+  assert.equal(arcsOs.get(588)?.mutantsKilled, 3);
+  assert.ok(appCss.length <= 160_000, `public/app.css (${appCss.length} B) must remain <= 160,000 B`);
 });

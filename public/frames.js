@@ -395,7 +395,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     const title = document.createElement('span');
     title.textContent = `FRAMES · ${sol.bucket.toUpperCase()} TIER`;
     const xBtn = document.createElement('button');
-    xBtn.type = 'button'; xBtn.className = 'btn btn-xs'; xBtn.textContent = '✕';
+    xBtn.type = 'button'; xBtn.className = 'btn btn-xs btn-round'; xBtn.textContent = '✕';
     xBtn.addEventListener('click', closeMenu);
     hdr.append(title, xBtn);
 

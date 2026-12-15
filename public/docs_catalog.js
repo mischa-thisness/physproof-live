@@ -356,7 +356,7 @@ export function toggleDocsPopover(panelKey, triggerBtn, onOpenDoc) {
   hTxt.textContent = spec.title;
   const xBtn = document.createElement('button');
   xBtn.type = 'button';
-  xBtn.className = 'btn btn-xs';
+  xBtn.className = 'btn btn-xs btn-round';
   xBtn.setAttribute('aria-label', 'Close documents menu');
   xBtn.textContent = '✕';
   xBtn.addEventListener('click', closeDocsPopover);

@@ -867,7 +867,7 @@ export function createLeanViewer(ctx = {}) {
   const backBtn = document.createElement('button');
   backBtn.id = 'lv-back';
   backBtn.type = 'button';
-  backBtn.className = 'btn btn-xs';
+  backBtn.className = 'btn btn-xs btn-nav-round';
   backBtn.textContent = '← BACK';
   backBtn.hidden = true;
   const titleEl = document.createElement('span');
@@ -903,7 +903,7 @@ export function createLeanViewer(ctx = {}) {
   maxBtn.textContent = 'EXPAND';
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
-  closeBtn.className = 'btn btn-xs';
+  closeBtn.className = 'btn btn-xs btn-round';
   closeBtn.setAttribute('aria-label', 'Close Lean source viewer');
   closeBtn.textContent = '✕';
   hdrR.append(dossierBtn, copyBtn, ghLink, maxBtn, closeBtn);
@@ -938,11 +938,11 @@ export function createLeanViewer(ctx = {}) {
   matchCntEl.className = 'lv-match-cnt';
   const prevBtn = document.createElement('button');
   prevBtn.type = 'button';
-  prevBtn.className = 'btn btn-xs';
+  prevBtn.className = 'btn btn-xs btn-round';
   prevBtn.textContent = '↑';
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
-  nextBtn.className = 'btn btn-xs';
+  nextBtn.className = 'btn btn-xs btn-round';
   nextBtn.textContent = '↓';
   searchWrap.append(searchIn, matchCntEl, prevBtn, nextBtn);
   toolbar.append(modeBtn, foldBtn, outlineSel, searchWrap);
