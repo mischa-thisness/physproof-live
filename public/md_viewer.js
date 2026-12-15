@@ -3,6 +3,7 @@
 
 import { matchGlossaryTermsInText } from './glossary_match.js';
 import { lookupDocByToken } from './docs_data.js';
+import { TRUST_HUD_TIPS, annotateTrustDocument, matchTrustProseIdeas } from './trust_explainers.js';
 
 export const AMBIENT_CONCEPT_LIMITS = Object.freeze({
   minLen: 4,
@@ -300,6 +301,46 @@ function appendProseText(parent, text, opts, ambBlock) {
   const s = String(text || '');
   if (!s) return;
   const amb = opts.ambientState;
+  const appendPlainSeg = (seg, baseOffset) => {
+    if (!seg) return;
+    if (
+      opts.trustGuideActive &&
+      ambBlock &&
+      ambBlock.count < AMBIENT_CONCEPT_LIMITS.maxPerBlock &&
+      seg.length >= 4
+    ) {
+      const budget = AMBIENT_CONCEPT_LIMITS.maxPerBlock - ambBlock.count;
+      const ideas = matchTrustProseIdeas(seg, budget, {
+        minGap: AMBIENT_CONCEPT_LIMITS.minGapChars,
+        excludeIds: opts.trustIdeaSeen,
+      });
+      let p0 = 0;
+      for (const h of ideas) {
+        const absStart = baseOffset + h.start;
+        if (absStart - ambBlock.lastLinkEnd < AMBIENT_CONCEPT_LIMITS.minGapChars) continue;
+        if (opts.trustIdeaSeen?.has(h.id)) continue;
+        if (ambBlock.count >= AMBIENT_CONCEPT_LIMITS.maxPerBlock) break;
+        if (h.start > p0) appendHighlightedText(parent, seg.slice(p0, h.start), opts.qLow);
+        const sp = document.createElement('span');
+        sp.className = 'lv-trust-idea';
+        sp.tabIndex = 0;
+        sp.dataset.tip = h.tip.body;
+        sp.dataset.tipTitle = h.tip.title;
+        sp.dataset.tipTag = h.tip.tag;
+        sp.dataset.tipTone = h.tip.tone;
+        appendHighlightedText(sp, h.text, opts.qLow);
+        parent.appendChild(sp);
+        opts.trustIdeaSeen?.add(h.id);
+        ambBlock.count++;
+        ambBlock.lastLinkEnd = baseOffset + h.end;
+        p0 = h.end;
+      }
+      if (p0 < seg.length) appendHighlightedText(parent, seg.slice(p0), opts.qLow);
+      return;
+    }
+    appendHighlightedText(parent, seg, opts.qLow);
+  };
+
   const allow = Boolean(
     amb &&
     amb.enabled &&
@@ -310,7 +351,7 @@ function appendProseText(parent, text, opts, ambBlock) {
     opts.onNavigateLink
   );
   if (!allow) {
-    appendHighlightedText(parent, s, opts.qLow);
+    appendPlainSeg(s, ambBlock ? ambBlock.offset : 0);
     if (ambBlock) ambBlock.offset += s.length;
     return;
   }
@@ -328,7 +369,7 @@ function appendProseText(parent, text, opts, ambBlock) {
     if (absStart - ambBlock.lastLinkEnd < AMBIENT_CONCEPT_LIMITS.minGapChars) continue;
     if (amb.sectionSeen.has(h.entry.id)) continue;
     if (ambBlock.count >= AMBIENT_CONCEPT_LIMITS.maxPerBlock || amb.docCount >= AMBIENT_CONCEPT_LIMITS.maxPerDoc) break;
-    if (h.start > pos) appendHighlightedText(parent, s.slice(pos, h.start), opts.qLow);
+    if (h.start > pos) appendPlainSeg(s.slice(pos, h.start), ambBlock.offset + pos);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'lv-md-concept';
@@ -345,7 +386,7 @@ function appendProseText(parent, text, opts, ambBlock) {
     ambBlock.lastLinkEnd = ambBlock.offset + h.end;
     pos = h.end;
   }
-  if (pos < s.length) appendHighlightedText(parent, s.slice(pos), opts.qLow);
+  if (pos < s.length) appendPlainSeg(s.slice(pos), ambBlock.offset + pos);
   ambBlock.offset += s.length;
 }
 
@@ -693,6 +734,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
     if (hm) {
       const level = hm[1].length;
       if (level <= 2 && ambientState) ambientState.sectionSeen.clear();
+      if (level <= 2 && opts.trustIdeaSeen) opts.trustIdeaSeen.clear();
       const meta = headingByLine?.get(lineNo);
       const h = document.createElement(`h${level}`);
       h.className = `lv-md-h lv-md-h${level}`;
@@ -868,6 +910,9 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
 
 export function renderMarkdownDocument(analysis, opts = {}) {
   const conceptsMode = opts.conceptsMode === 'off' ? 'off' : 'subtle';
+  const isTrustDoc = /(?:^|\/)TRUST\.md$/i.test(String(opts.relPath || ''));
+  const trustGuideMode = opts.trustGuideMode === 'off' ? 'off' : 'on';
+  const trustGuideActive = isTrustDoc && trustGuideMode !== 'off';
   const ambientState = {
     enabled: conceptsMode !== 'off',
     docCount: 0,
@@ -877,12 +922,15 @@ export function renderMarkdownDocument(analysis, opts = {}) {
     ...opts,
     ctxRepo: opts.repo || 'physproof',
     ambientState,
+    trustGuideActive,
+    trustIdeaSeen: trustGuideActive ? new Set() : null,
   };
 
   const sanctuary = document.createElement('div');
   sanctuary.className = 'lv-md-sanctuary';
+  if (isTrustDoc) sanctuary.dataset.trustGuide = trustGuideMode;
 
-  // 1. 32px 1-line Doc Metadata Header + CONCEPTS: SUBTLE | OFF toggle
+  // 1. 32px 1-line Doc Metadata Header + optional PLAIN GUIDE toggle (TRUST.md) + CONCEPTS: SUBTLE | OFF toggle
   const metaStrip = document.createElement('div');
   metaStrip.className = 'lv-md-meta-strip';
   const metaL = document.createElement('span');
@@ -890,6 +938,25 @@ export function renderMarkdownDocument(analysis, opts = {}) {
   const repoLbl = opts.repoLabel || opts.repo || 'physproof';
   const pathLbl = opts.relPath || 'document.md';
   metaL.textContent = `${repoLbl}/${pathLbl} · ~${analysis?.readMins || 1}m · ${(analysis?.words || 0).toLocaleString()}w`;
+
+  const metaActs = document.createElement('span');
+  metaActs.className = 'lv-md-meta-acts';
+
+  if (isTrustDoc) {
+    const guideBtn = document.createElement('button');
+    guideBtn.type = 'button';
+    guideBtn.className = `lv-md-concept-toggle lv-trust-guide-toggle${trustGuideMode === 'off' ? ' is-off' : ''}`;
+    guideBtn.textContent = `PLAIN GUIDE: ${trustGuideMode === 'off' ? 'OFF' : 'ON'}`;
+    guideBtn.dataset.tip = TRUST_HUD_TIPS.guide_toggle.body;
+    guideBtn.dataset.tipTitle = TRUST_HUD_TIPS.guide_toggle.title;
+    guideBtn.dataset.tipTag = TRUST_HUD_TIPS.guide_toggle.tag;
+    guideBtn.dataset.tipTone = TRUST_HUD_TIPS.guide_toggle.tone;
+    guideBtn.setAttribute('aria-pressed', trustGuideMode !== 'off' ? 'true' : 'false');
+    if (typeof opts.onToggleTrustGuide === 'function') {
+      guideBtn.addEventListener('click', () => opts.onToggleTrustGuide(trustGuideMode === 'off' ? 'on' : 'off'));
+    }
+    metaActs.appendChild(guideBtn);
+  }
 
   const conceptBtn = document.createElement('button');
   conceptBtn.type = 'button';
@@ -900,18 +967,19 @@ export function renderMarkdownDocument(analysis, opts = {}) {
   if (typeof opts.onToggleConcepts === 'function') {
     conceptBtn.addEventListener('click', () => opts.onToggleConcepts(conceptsMode === 'off' ? 'subtle' : 'off'));
   }
-  metaStrip.append(metaL, conceptBtn);
+  metaActs.appendChild(conceptBtn);
+  metaStrip.append(metaL, metaActs);
   sanctuary.appendChild(metaStrip);
 
   // 2. 32px Self-Verifying TRUST.md "Contract vs Reality" HUD (0 Hz static, provenance-badged)
-  const isTrustDoc = /(?:^|\/)TRUST\.md$/i.test(String(opts.relPath || ''));
+  let hudEl = null;
   if (isTrustDoc && analysis?.raw) {
     const hud = evaluateTrustContractHud(analysis.raw, opts.liveMeta || null, opts.liveProofMap || null, {
       repo: opts.repo || 'physproof',
       ref: opts.ref || 'main',
     });
     if (hud.isTrustContract) {
-      const hudEl = document.createElement('div');
+      hudEl = document.createElement('div');
       const stateCls =
         hud.state === 'RAT_FAIL' ? 'is-breach' :
         hud.state === 'R2_AHEAD' ? 'is-ahead' :
@@ -944,6 +1012,9 @@ export function renderMarkdownDocument(analysis, opts = {}) {
   article.className = 'lv-md-doc';
   const headingByLine = new Map((analysis?.headings || []).map((h) => [h.line, h]));
   article.appendChild(buildBlocks(analysis?.lines || [], 0, headingByLine, renderOpts));
+  if (trustGuideActive) {
+    annotateTrustDocument(article, hudEl, { lookupGlossaryTip: opts.lookupGlossaryTip || null });
+  }
   layout.appendChild(article);
 
   const tocHeadings = (analysis?.headings || []).filter((h) => h.level === 2 || h.level === 3);

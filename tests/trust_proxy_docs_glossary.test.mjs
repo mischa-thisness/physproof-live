@@ -476,6 +476,67 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
     const dt = runs[1];
     const renderBudget = process.env.CI ? 60 : 15;
     assert.ok(dt < renderBudget, `2,500-line Markdown render median took ${dt.toFixed(2)} ms (cap < ${renderBudget} ms)`);
+    // 3b. TRUST.md Plain-Language Rollover Helper: 0 characters added to body, dual-layer (\x1e) rollovers across headings/rows/HUD/terms, clean OFF toggle
+    const collectText = (n) => {
+      if (!n) return '';
+      if (typeof n.textContent === 'string' && (!n.children || !n.children.length)) return n.textContent;
+      let out = '';
+      for (const c of n.children || []) out += collectText(c);
+      return out || String(n.textContent || '');
+    };
+    const collectEls = (n, out = []) => {
+      if (!n) return out;
+      out.push(n);
+      for (const c of n.children || []) collectEls(c, out);
+      return out;
+    };
+    const trustTargets = [
+      ['live', path.join(ROOT, 'TRUST.md')],
+      ['physproof', path.join(ROOT, '..', 'PhysProof', 'TRUST.md')],
+      ['system', path.join(ROOT, '..', 'physproof-system', 'TRUST.md')],
+      ['forge', path.join(ROOT, '..', 'physproof-forge', 'TRUST.md')],
+      ['quantuminfo', path.join(ROOT, '..', 'lean-quantum-info', 'TRUST.md')],
+    ];
+    for (const [repoId, trustPath] of trustTargets) {
+      if (!fs.existsSync(trustPath)) continue;
+      const tRaw = fs.readFileSync(trustPath, 'utf8');
+      const tA = analyzeMarkdown(tRaw);
+      const tOn = renderMarkdownDocument(tA, {
+        repo: repoId,
+        relPath: 'TRUST.md',
+        liveMeta: realMeta,
+        liveProofMap: modProofMap,
+        trustGuideMode: 'on',
+        renderLatexNodes: (x) => globalThis.document.createTextNode(x),
+        onNavigateLink: () => true,
+      });
+      const tOff = renderMarkdownDocument(tA, {
+        repo: repoId,
+        relPath: 'TRUST.md',
+        liveMeta: realMeta,
+        liveProofMap: modProofMap,
+        trustGuideMode: 'off',
+        renderLatexNodes: (x) => globalThis.document.createTextNode(x),
+        onNavigateLink: () => true,
+      });
+      const artOn = collectEls(tOn).find((e) => e.tagName === 'ARTICLE');
+      const artOff = collectEls(tOff).find((e) => e.tagName === 'ARTICLE');
+      assert.ok(artOn && artOff, `${repoId}/TRUST.md must render <article>`);
+      assert.equal(collectText(artOn), collectText(artOff), `${repoId}/TRUST.md plain-language rollovers must add 0 characters to body text`);
+      const onEls = collectEls(artOn);
+      const offEls = collectEls(artOff);
+      const onTipped = onEls.filter((e) => Boolean(e.dataset?.tip));
+      const offTipped = offEls.filter((e) => Boolean(e.dataset?.tip));
+      assert.equal(offTipped.length, 0, `${repoId}/TRUST.md trustGuideMode=off must attach 0 body rollovers`);
+      assert.ok(onTipped.length >= 12, `${repoId}/TRUST.md expected >=12 plain-language rollovers, got ${onTipped.length}`);
+      const h2Els = onEls.filter((e) => e.tagName === 'H2');
+      assert.ok(h2Els.length >= 3 && h2Els.every((h) => Boolean(h.dataset?.tip)), `${repoId}/TRUST.md every H2 section heading must carry a plain-language rollover`);
+      assert.ok(onTipped.every((e) => e.dataset.tip.includes('\x1e')), `${repoId}/TRUST.md rollovers must use dual-layer (\\x1e) format`);
+      const hudEls = collectEls(tOn).filter((e) => String(e.className || '').includes('lv-trust-tip-hud'));
+      assert.equal(hudEls.length, 3, `${repoId}/TRUST.md HUD must attach plain-language rollovers to all 3 strip elements`);
+      const guideToggle = collectEls(tOn).find((e) => String(e.className || '').includes('lv-trust-guide-toggle'));
+      assert.ok(guideToggle && guideToggle.textContent === 'PLAIN GUIDE: ON', `${repoId}/TRUST.md must render PLAIN GUIDE toggle in metadata bar`);
+    }
   } finally {
     globalThis.document = origDoc;
   }
@@ -487,7 +548,7 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   assert.ok(appJs.length <= 131_650, `public/app.js ${appJs.length} B exceeds 131,650 B hard gate`);
   assert.ok(appCss.length <= 160_000, `public/app.css ${appCss.length} B exceeds 160,000 B hard cap`);
   assert.ok(!/@keyframes/i.test(lvCss), 'public/lean_viewer.css must contain 0 @keyframes pulse animations (0 Hz Sanctuary)');
-  for (const f of ['rich_span.js', 'glossary_ui.js', 'md_viewer.js', 'docs_catalog.js']) {
+  for (const f of ['rich_span.js', 'glossary_ui.js', 'md_viewer.js', 'docs_catalog.js', 'trust_explainers.js']) {
     const s = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
     assert.ok(!/\.style\.|innerHTML\s*=/.test(s), `public/${f} must have 0 .style. and 0 innerHTML`);
   }

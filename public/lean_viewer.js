@@ -833,6 +833,13 @@ function ensureGlossaryModule() {
   glossaryModP ||= import(assetUrl('/glossary_ui.js'));
   return glossaryModP;
 }
+let glossaryDataModP = null;
+let glossaryDataMod = null;
+function ensureGlossaryData() {
+  if (glossaryDataMod) return Promise.resolve(glossaryDataMod);
+  glossaryDataModP ||= import(assetUrl('/glossary_data.js')).then((m) => (glossaryDataMod = m)).catch(() => { glossaryDataModP = null; return null; });
+  return glossaryDataModP;
+}
 
 export function createLeanViewer(ctx = {}) {
   ensureViewerCss();
@@ -853,6 +860,22 @@ export function createLeanViewer(ctx = {}) {
   let mdConceptsMode = (() => {
     try { return localStorage.getItem('ppl_md_concepts') === 'off' ? 'off' : 'subtle'; } catch (_) { return 'subtle'; }
   })();
+  let trustGuideMode = (() => {
+    try { return localStorage.getItem('ppl_trust_guide') === 'off' ? 'off' : 'on'; } catch (_) { return 'on'; }
+  })();
+  function lookupGlossaryTip(termId) {
+    if (!glossaryDataMod || !termId) return null;
+    const e = glossaryDataMod.getGlossaryEntry?.(termId);
+    if (!e) return null;
+    const tech = glossaryDataMod.formatGlossaryProse?.(e.tech) || e.tech || '';
+    const intTxt = glossaryDataMod.formatGlossaryProse?.(e.intuition) || e.intuition || '';
+    return {
+      title: glossaryDataMod.formatGlossaryProse?.(e.term) || e.term || termId,
+      tag: 'PLAIN GLOSSARY',
+      tone: 'live',
+      body: intTxt ? `${tech}\x1ePlain English: ${intTxt}` : tech,
+    };
+  }
   let beautified = true;
   let foldProofs = false;
   let searchQuery = '';
@@ -1232,15 +1255,38 @@ export function createLeanViewer(ctx = {}) {
         liveMeta: ctx.getMeta?.() || null,
         liveProofMap: ctx.getProofMap?.() || null,
         conceptsMode: mdConceptsMode,
+        trustGuideMode,
+        lookupGlossaryTip,
         onToggleConcepts: (nextMode) => {
           mdConceptsMode = nextMode === 'off' ? 'off' : 'subtle';
           try { localStorage.setItem('ppl_md_concepts', mdConceptsMode); } catch (_) {}
+          renderMarkdownBody();
+        },
+        onToggleTrustGuide: (nextMode) => {
+          trustGuideMode = nextMode === 'off' ? 'off' : 'on';
+          try { localStorage.setItem('ppl_trust_guide', trustGuideMode); } catch (_) {}
           renderMarkdownBody();
         },
         onJumpHeading: jumpToLine,
         onNavigateLink: handleMarkdownLinkClick,
       });
       bodyEl.replaceChildren(docEl);
+      // Lazily hydrate dual-layer glossary rollovers onto any .lv-md-concept terms inside TRUST.md (+0 B cold boot)
+      if (/(?:^|\/)TRUST\.md$/i.test(String(curSource.relPath || '')) && trustGuideMode !== 'off' && !glossaryDataMod) {
+        const targetDoc = docEl;
+        ensureGlossaryData().then((gMod) => {
+          if (!gMod || !targetDoc.isConnected) return;
+          for (const btn of targetDoc.querySelectorAll('.lv-md-concept[data-glossary-term]')) {
+            if (btn.dataset.tip) continue;
+            const info = lookupGlossaryTip(btn.dataset.glossaryTerm);
+            if (!info) continue;
+            btn.dataset.tip = info.body;
+            btn.dataset.tipTitle = info.title;
+            btn.dataset.tipTag = info.tag;
+            btn.dataset.tipTone = info.tone;
+          }
+        });
+      }
       // Passive IntersectionObserver scrollspy for sticky TOC (0 scroll listeners, CLS == 0)
       const tocItems = [...docEl.querySelectorAll('.lv-md-toc-item[data-toc-line]')];
       if (tocItems.length && typeof IntersectionObserver !== 'undefined') {

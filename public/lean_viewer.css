@@ -1212,3 +1212,53 @@ body.has-lv-dossier #md-gh-link {
   border-bottom-color: rgba(56, 189, 248, 0.8);
   color: #e0f2fe;
 }
+.lv-md-meta-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.lv-trust-guide-toggle:not(.is-off) {
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #93c5fd;
+}
+.lv-trust-tip-h {
+  cursor: help;
+}
+.lv-trust-tip-h:hover {
+  color: #e0f2fe;
+  border-bottom-color: rgba(56, 189, 248, 0.36);
+}
+.lv-trust-tip-th,
+.lv-trust-tip-hud {
+  cursor: help;
+}
+.lv-trust-tip-th:hover {
+  color: #e0f2fe;
+}
+.lv-trust-tip-row {
+  cursor: help;
+}
+.lv-trust-tip-row:hover td {
+  background: #070b12;
+}
+.lv-trust-tip {
+  border-bottom: 1px dotted rgba(56, 189, 248, 0.32);
+  cursor: help;
+}
+.lv-md-code-inline.is-link.lv-trust-tip {
+  cursor: pointer;
+}
+.lv-trust-tip:hover {
+  border-bottom-color: rgba(56, 189, 248, 0.85);
+}
+.lv-trust-idea {
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.26);
+  cursor: help;
+}
+.lv-trust-idea:hover,
+.lv-trust-idea:focus-visible {
+  border-bottom-color: rgba(56, 189, 248, 0.82);
+  color: #e0f2fe;
+  outline: none;
+}
