@@ -6,10 +6,39 @@ const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 let worker = null;
 let reqSeq = 0;
 const pendingReqs = new Map();
-const verifiedStats = new Map(); // shared key -> { ms, decls, axioms }
+const verifiedStats = new Map(); // shared key -> { ms, decls, axioms, zero_axioms, target_cone_decls, target_cone_axioms, target_cone_quots, target_cone_opaques }
 const verifiedListeners = new Set();
 
 export { verifiedStats as sharedVerifiedStats };
+
+export function isHeavyAuditProfile(item) {
+  return item?.wasm_profile === 'desktop_heavy_audit';
+}
+
+export function heavyAuditRamLabel(item) {
+  if (item?.peak_ram_label) return String(item.peak_ram_label);
+  if (Number.isFinite(Number(item?.peak_ram_gib))) {
+    return `~${Number(item.peak_ram_gib).toFixed(2)} GiB`;
+  }
+  return '~1.13 GiB';
+}
+
+function extractReportStats(report, ms) {
+  const axioms = Array.isArray(report?.axioms) ? report.axioms : [];
+  const targetConeAxioms = Array.isArray(report?.target_cone_axioms)
+    ? report.target_cone_axioms
+    : [];
+  return {
+    ms,
+    decls: report?.decls_checked ?? report?.num_decls ?? 0,
+    axioms,
+    zero_axioms: report?.zero_axioms === true,
+    target_cone_decls: Number(report?.target_cone_decls ?? 0),
+    target_cone_axioms: targetConeAxioms,
+    target_cone_quots: Number(report?.target_cone_quots ?? 0),
+    target_cone_opaques: Number(report?.target_cone_opaques ?? 0),
+  };
+}
 
 export function onVerifiedProofChange(fn) {
   if (typeof fn !== 'function') return () => {};
@@ -67,16 +96,25 @@ export function verifyProofInSharedWorker(item, onProgress = null) {
         pendingReqs.delete(myId);
         if (msg.type === 'done' && msg.report?.ok) {
           const ms = msg.timings?.verifyMs ?? 0;
-          const decls = msg.report.decls_checked ?? msg.report.num_decls ?? 0;
-          const axioms = Array.isArray(msg.report.axioms) ? msg.report.axioms : [];
-          recordVerifiedProof(key, { ms, decls, axioms });
-          resolve({ ok: true, ms, decls, axioms, report: msg.report, timings: msg.timings });
+          const stats = extractReportStats(msg.report, ms);
+          recordVerifiedProof(key, stats);
+          resolve({
+            ok: true,
+            ...stats,
+            report: msg.report,
+            timings: msg.timings,
+          });
         } else {
           resolve({
             ok: false,
             ms: 0,
             decls: 0,
             axioms: [],
+            zero_axioms: false,
+            target_cone_decls: 0,
+            target_cone_axioms: [],
+            target_cone_quots: 0,
+            target_cone_opaques: 0,
             error: msg.error || msg.report?.error || 'Verification failed',
             report: msg.report || null,
           });
@@ -132,6 +170,9 @@ export function createKernelVerifier({
   let batchCancel = false;
   const cardByKey = new Map();
   const btnByKey = new Map();
+  const rightByKey = new Map();
+  const cic0PillByKey = new Map();
+  const itemByKey = new Map();
 
   onVerifiedProofChange(() => {
     syncCardHighlights(null);
@@ -143,7 +184,9 @@ export function createKernelVerifier({
     const q = searchQuery.trim().toLowerCase();
     if (q) {
       list = list.filter((p) =>
-        `${p.decl || ''} ${p.module || ''} ${p.summary || ''} ${p.tier || ''} ${p.key || ''}`.toLowerCase().includes(q)
+        `${p.decl || ''} ${p.module || ''} ${p.summary || ''} ${p.tier || ''} ${p.key || ''} ${p.zero_axioms ? 'cic_0 zero_axioms tier-0' : ''} ${p.wasm_profile || ''}`
+          .toLowerCase()
+          .includes(q)
       );
     }
     if (sortBy === 'name') {
@@ -216,8 +259,32 @@ export function createKernelVerifier({
         return;
       }
       if (!manifest) await loadManifest();
-      const targets = visibleProofs();
-      if (!targets.length) return;
+      const allVisible = visibleProofs();
+      const heavySkipped = allVisible.filter((it) => isHeavyAuditProfile(it));
+      const targets = allVisible.filter((it) => !isHeavyAuditProfile(it));
+      if (!targets.length) {
+        if (heavySkipped.length) {
+          const cert = document.createElement('div');
+          cert.className = 'k-cert';
+          const banner = document.createElement('div');
+          banner.className = 'k-banner k-err';
+          const sp = document.createElement('span');
+          sp.textContent = `${heavySkipped.length} Desktop Heavy Audit closure(s) skipped by Verify All — click an item to confirm (${heavyAuditRamLabel(heavySkipped[0])} RAM).`;
+          const xBtn = document.createElement('button');
+          xBtn.type = 'button';
+          xBtn.className = 'k-banner-x';
+          xBtn.textContent = '✕';
+          xBtn.addEventListener('click', () => {
+            renderResult([]);
+            statusEl.textContent = 'READY';
+          });
+          banner.append(sp, xBtn);
+          cert.appendChild(banner);
+          renderResult([cert]);
+          statusEl.textContent = 'HEAVY AUDIT SKIPPED';
+        }
+        return;
+      }
       batchRunning = true;
       batchCancel = false;
       let okCount = 0;
@@ -246,9 +313,12 @@ export function createKernelVerifier({
         banner.className = okCount === targets.length && !stopped ? 'k-banner k-ok' : 'k-banner k-err';
         const sp = document.createElement('span');
         const totStr = fmtMs(totalMs);
+        const heavyNote = heavySkipped.length
+          ? ` · ${heavySkipped.length} heavy audit skipped (click to confirm)`
+          : '';
         sp.textContent = stopped
-          ? `BATCH STOPPED · ${okCount}/${targets.length} verified (${totalDecls.toLocaleString()} decls · ${totStr} CPU)`
-          : `✓ BATCH VERIFIED ${okCount}/${targets.length} CLOSURES ON YOUR CPU (${totalDecls.toLocaleString()} decls · ${totStr})`;
+          ? `BATCH STOPPED · ${okCount}/${targets.length} verified (${totalDecls.toLocaleString()} decls · ${totStr} CPU)${heavyNote}`
+          : `✓ BATCH VERIFIED ${okCount}/${targets.length} CLOSURES ON YOUR CPU (${totalDecls.toLocaleString()} decls · ${totStr})${heavyNote}`;
         const xBtn = document.createElement('button');
         xBtn.type = 'button';
         xBtn.className = 'k-banner-x';
@@ -287,8 +357,23 @@ export function createKernelVerifier({
     for (const [k, card] of cardByKey.entries()) {
       const isAct = k === activeKey;
       const done = verifiedStats.get(k);
+      const item = itemByKey.get(k);
+      const isZeroAxioms = done?.zero_axioms === true || item?.zero_axioms === true;
       card.classList.toggle('is-active', isAct);
       card.classList.toggle('is-verified', Boolean(done));
+      card.classList.toggle('is-tier0', Boolean(done?.zero_axioms === true));
+      if (isZeroAxioms && !cic0PillByKey.has(k)) {
+        const rightEl = rightByKey.get(k);
+        const btnEl = btnByKey.get(k);
+        if (rightEl && btnEl) {
+          const cic0Pill = document.createElement('span');
+          cic0Pill.className = 'pill k-pill-cic0';
+          cic0Pill.textContent = 'CIC_0';
+          cic0Pill.title = 'Pure CIC_0 target cone: 0 axioms, 0 quots, 0 opaques';
+          rightEl.insertBefore(cic0Pill, btnEl);
+          cic0PillByKey.set(k, cic0Pill);
+        }
+      }
       const btn = btnByKey.get(k);
       if (!btn) continue;
       if (isAct && busyPct !== null) {
@@ -310,6 +395,9 @@ export function createKernelVerifier({
     if (!listEl || !manifest) return;
     cardByKey.clear();
     btnByKey.clear();
+    rightByKey.clear();
+    cic0PillByKey.clear();
+    itemByKey.clear();
     const frag = document.createDocumentFragment();
     const items = visibleProofs();
     if (!items.length) {
@@ -323,8 +411,9 @@ export function createKernelVerifier({
     for (const item of items) {
       const key = item.key || item.decl;
       const isExpanded = expandedKeys.has(key);
+      const isHeavy = isHeavyAuditProfile(item);
       const card = document.createElement('div');
-      card.className = `k-card${isExpanded ? ' is-expanded' : ''}`;
+      card.className = `k-card${isExpanded ? ' is-expanded' : ''}${isHeavy ? ' is-heavy-audit' : ''}`;
       card.dataset.proofKey = key;
 
       const top = document.createElement('div');
@@ -340,16 +429,37 @@ export function createKernelVerifier({
       const tier = document.createElement('span');
       tier.className = 'pill';
       tier.textContent = item.tier || proofDomain(item).toUpperCase();
+      right.appendChild(tier);
+
+      if (item.zero_axioms === true || verifiedStats.get(key)?.zero_axioms === true) {
+        const cic0Pill = document.createElement('span');
+        cic0Pill.className = 'pill k-pill-cic0';
+        cic0Pill.textContent = 'CIC_0';
+        cic0Pill.title = 'Pure CIC_0 target cone: 0 axioms, 0 quots, 0 opaques';
+        right.appendChild(cic0Pill);
+        cic0PillByKey.set(key, cic0Pill);
+      }
+
+      if (isHeavy) {
+        const heavyPill = document.createElement('span');
+        heavyPill.className = 'pill k-pill-heavy';
+        heavyPill.textContent = 'HEAVY AUDIT';
+        heavyPill.title = `${heavyAuditRamLabel(item)} RAM · Desktop Heavy Audit (requires click confirmation; skipped by Verify All)`;
+        right.appendChild(heavyPill);
+      }
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-xs btn-verify k-verify-btn';
       btn.textContent = 'VERIFY';
-      btn.title = 'Independently typecheck this exported proof closure on your browser CPU via nanoda_lib Wasm';
+      btn.title = isHeavy
+        ? `${heavyAuditRamLabel(item)} RAM · Desktop Heavy Audit — click to confirm before running on desktop CPU`
+        : 'Independently typecheck this exported proof closure on your browser CPU via nanoda_lib Wasm';
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         verifyProof(item);
       });
-      right.append(tier, btn);
+      right.appendChild(btn);
       top.append(chev, title, right);
 
       const details = document.createElement('div');
@@ -364,9 +474,12 @@ export function createKernelVerifier({
       act.className = 'k-card-act';
       const sizeMeta = document.createElement('span');
       sizeMeta.className = 'k-card-meta';
-      sizeMeta.textContent = item.raw_bytes
+      const baseSize = item.raw_bytes
         ? `${fmtBytes(item.gz_bytes)} gz → ${fmtBytes(item.raw_bytes)} raw`
         : `${fmtBytes(item.gz_bytes)} gz`;
+      sizeMeta.textContent = isHeavy
+        ? `${baseSize} · ${heavyAuditRamLabel(item)} RAM · Desktop Heavy Audit`
+        : baseSize;
       act.appendChild(sizeMeta);
 
       if (item.module && onOpenSource) {
@@ -399,6 +512,8 @@ export function createKernelVerifier({
       card.append(top, details);
       cardByKey.set(key, card);
       btnByKey.set(key, btn);
+      rightByKey.set(key, right);
+      itemByKey.set(key, item);
       frag.appendChild(card);
     }
     listEl.replaceChildren(frag);
@@ -425,7 +540,67 @@ export function createKernelVerifier({
     return row;
   }
 
-  async function verifyProof(item) {
+  async function verifyProof(item, opts = {}) {
+    if (isHeavyAuditProfile(item) && !opts.confirmedHeavy) {
+      const ram = heavyAuditRamLabel(item);
+      activeKey = item.key || item.decl;
+      syncCardHighlights(null);
+      statusEl.textContent = 'CONFIRM HEAVY AUDIT';
+
+      const guard = document.createElement('div');
+      guard.className = 'k-heavy-guard';
+
+      const head = document.createElement('div');
+      head.className = 'k-heavy-guard-head';
+      const title = document.createElement('span');
+      title.className = 'k-heavy-guard-title';
+      title.textContent = `${ram} RAM · Desktop Heavy Audit`;
+      const dismissBtn = document.createElement('button');
+      dismissBtn.type = 'button';
+      dismissBtn.className = 'k-banner-x';
+      dismissBtn.title = 'Cancel heavy audit confirmation';
+      dismissBtn.setAttribute('aria-label', 'Cancel heavy audit');
+      dismissBtn.textContent = '✕';
+      dismissBtn.addEventListener('click', () => {
+        activeKey = null;
+        syncCardHighlights(null);
+        renderResult([]);
+        statusEl.textContent = 'READY';
+      });
+      head.append(title, dismissBtn);
+
+      const body = document.createElement('div');
+      body.className = 'k-heavy-guard-body';
+      body.textContent =
+        `${item.decl} requires deep WHNF kernel reduction (${ram} peak Wasm linear memory) ` +
+        `and is skipped by Verify All to prevent mobile browser OOM. Click below to run on a desktop CPU.`;
+
+      const actions = document.createElement('div');
+      actions.className = 'k-heavy-guard-act';
+      const confirmBtn = document.createElement('button');
+      confirmBtn.type = 'button';
+      confirmBtn.className = 'btn btn-xs k-heavy-confirm-btn';
+      confirmBtn.textContent = `CONFIRM & VERIFY (${ram} RAM)`;
+      confirmBtn.addEventListener('click', () => {
+        verifyProof(item, { confirmedHeavy: true });
+      });
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'btn btn-xs';
+      cancelBtn.textContent = 'CANCEL';
+      cancelBtn.addEventListener('click', () => {
+        activeKey = null;
+        syncCardHighlights(null);
+        renderResult([]);
+        statusEl.textContent = 'READY';
+      });
+      actions.append(confirmBtn, cancelBtn);
+
+      guard.append(head, body, actions);
+      renderResult([guard]);
+      return { ok: false, needsConfirm: true, skippedHeavy: true };
+    }
+
     const w = ensureWorker();
     const myId = ++reqSeq;
     activeReq = myId;
@@ -478,20 +653,17 @@ export function createKernelVerifier({
             pendingReqs.delete(myId);
             const r = msg.report;
             const t = msg.timings;
+            const stats = extractReportStats(r, t.verifyMs);
             statusEl.textContent = r.ok ? `VERIFIED · ${fmtMs(t.verifyMs)}` : 'FAILED';
             if (r.ok && activeKey) {
-              recordVerifiedProof(activeKey, {
-                ms: t.verifyMs,
-                decls: r.decls_checked,
-                axioms: Array.isArray(r.axioms) ? r.axioms : [],
-              });
+              recordVerifiedProof(activeKey, stats);
             } else if (!r.ok) {
               activeKey = null;
             }
             syncCardHighlights(null);
 
             const cert = document.createElement('div');
-            cert.className = 'k-cert';
+            cert.className = r.zero_axioms === true ? 'k-cert is-tier0' : 'k-cert';
 
             const banner = document.createElement('div');
             banner.className = r.ok ? 'k-banner k-ok' : 'k-banner k-err';
@@ -512,6 +684,37 @@ export function createKernelVerifier({
             banner.append(bannerTxt, clearBtn);
             cert.appendChild(banner);
 
+            if (r.zero_axioms === true) {
+              const tier0Badge = document.createElement('div');
+              tier0Badge.className = 'k-tier0-badge';
+              const tier0Dot = document.createElement('span');
+              tier0Dot.className = 'k-tier0-dot';
+              tier0Dot.setAttribute('aria-hidden', 'true');
+              const tier0Txt = document.createElement('span');
+              tier0Txt.textContent = 'TIER-0 · ZERO AXIOMS (PURE CIC)';
+              tier0Badge.append(tier0Dot, tier0Txt);
+              cert.appendChild(tier0Badge);
+            }
+
+            const coneAxiomsTxt = stats.target_cone_axioms.length
+              ? stats.target_cone_axioms.join(', ')
+              : '0 axioms';
+            const coneCls = r.zero_axioms === true
+              ? 'c-tier0'
+              : stats.target_cone_axioms.length || stats.target_cone_quots || stats.target_cone_opaques
+                ? 'c-ax'
+                : 'c-pure';
+            const axiomClosureTxt = r.axioms.length
+              ? r.axioms.join(', ')
+              : r.zero_axioms === true
+                ? '0 axioms · 0 quots · 0 opaques (pure CIC₀)'
+                : '0 axioms (file)';
+            const axiomClosureCls = r.zero_axioms === true
+              ? 'c-tier0'
+              : r.standard_axioms_only
+                ? 'c-pure'
+                : 'c-ax';
+
             cert.append(
               kvRow('Target Theorem', r.target_name || item.decl, r.target_found ? 'c-pure' : 'c-sorry'),
               kvRow('Independent Kernel', r.engine),
@@ -524,7 +727,7 @@ export function createKernelVerifier({
               kvRow('Wire / NDJSON Size', `${fmtBytes(t.gzBytes)} gzip -> ${fmtBytes(t.rawBytes)} raw`),
               kvRow(
                 'Declarations Verified',
-                `${r.decls_checked.toLocaleString()} total (${r.theorems} thm · ${r.definitions} def · ${r.inductives} ind · ${r.constructors} ctor · ${r.recursors} rec · ${r.quots} quot)`
+                `${r.decls_checked.toLocaleString()} total (${r.theorems} thm · ${r.definitions} def · ${r.inductives} ind · ${r.constructors} ctor · ${r.recursors} rec · ${r.quots} quot · ${r.opaques ?? 0} opq)`
               ),
               kvRow(
                 'Kernel DAG Nodes',
@@ -535,10 +738,11 @@ export function createKernelVerifier({
                 `is_proof=${r.target_is_proof} · AST DAG=${r.target_ast_nodes.toLocaleString()} nodes · WHNF checks=${r.target_whnf_steps}`
               ),
               kvRow(
-                'Axiom Closure',
-                r.axioms.length ? r.axioms.join(', ') : '0 axioms (pure intuitionistic)',
-                r.standard_axioms_only ? 'c-pure' : 'c-ax'
-              )
+                'Target Cone Audit',
+                `${stats.target_cone_decls.toLocaleString()} decls · ${coneAxiomsTxt} · ${stats.target_cone_quots} quots · ${stats.target_cone_opaques} opaques`,
+                coneCls
+              ),
+              kvRow('Axiom Closure', axiomClosureTxt, axiomClosureCls)
             );
 
             if (r.target_type) {
@@ -552,7 +756,15 @@ export function createKernelVerifier({
             }
 
             renderResult([cert]);
-            resolve({ ok: r.ok, decls: r.decls_checked, verifyMs: t.verifyMs });
+            resolve({
+              ok: r.ok,
+              decls: r.decls_checked,
+              verifyMs: t.verifyMs,
+              zero_axioms: stats.zero_axioms,
+              target_cone_decls: stats.target_cone_decls,
+              target_cone_quots: stats.target_cone_quots,
+              target_cone_opaques: stats.target_cone_opaques,
+            });
           } else if (msg.type === 'error') {
             pendingReqs.delete(myId);
             statusEl.textContent = 'ERROR';

@@ -1384,3 +1384,69 @@ pub unsafe extern "C" fn zeta_slocc_prime_bench(
     }
     CURVE_N as u32
 }
+
+// ============================================================================
+// 7. Bare-Metal #lab/silicon Engines: SKY130 CMOS VTC & Dual-Phase DFF Scope
+// ============================================================================
+
+/// SKY130 CMOS inverter VTC & 4-valued switch lattice (`f32` normalized `vout/vdd`).
+/// Writes `samples + 1` normalized `vout/vdd` (`f32`) at `bulk_ptr()` (slot `samples` = operating point).
+/// Returns `(lattice << 16) | samples` (`lattice` in `0..=3`: Low0, High1, MetaX, ShortConflict).
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn silicon_cmos_vtc(
+    vdd: f32, vtn: f32, vtp: f32, vin: f32, _fo: u32, mut_id: u32, samples: u32,
+) -> u32 {
+    let m = if samples > 128 { 128 } else { samples };
+    let pts = (heap_base() + OFF_BULK) as *mut f32;
+    let col = mut_id.wrapping_sub(3) < 2;
+    let h = 0.5 / vdd;
+    let mid = (if mut_id == 2 { 0.25 } else { 0.5 }) - (if mut_id == 1 { vtn * h } else { 0.0 });
+    let hdv = if col { 0.0625 } else { mid };
+    let u_m = mid + (vtn - vtp) * h;
+    let k = if col { 8.0 } else { 48.0 };
+    let op_u = if mut_id == 5 { u_m } else { vin * (h + h) };
+    let du = 1.0 / (m - 1) as f32;
+    let mut uo = 0.0f32;
+    let mut i = 0u32;
+    while i <= m {
+        let u = if i == m { op_u } else { i as f32 * du };
+        let z = k * (u_m - u);
+        uo = mid + hdv * z / (1.0 + z.abs());
+        unsafe { *pts.add(i as usize) = uo; }
+        i += 1;
+    }
+    let mut lat: u32 = 2;
+    if uo <= 0.35 { lat = 0; }
+    if (mut_id.wrapping_sub(1) > 3) & (uo >= 0.65) { lat = 1; }
+    if mut_id == 3 { lat = 3; }
+    m | (lat << 16)
+}
+
+/// Dual-phase master-slave DFF timing oscilloscope (`Q_master` in quarter-steps `0..=4` -> `0.0..=1.0`).
+/// Writes `steps` quarter-step `u8` samples at `bulk_ptr()`.
+/// Returns `(p1_end_ps << 16) | (final_lattice << 8) | steps`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn silicon_dff_waveform(
+    ts: u32, th: u32, de: u32, ov_in: u32, mut_id: u32, steps: u32,
+) -> u32 {
+    let n = if steps > 160 { 160 } else { steps };
+    let pts = (heap_base() + OFF_BULK) as *mut u8;
+    let ov = if (mut_id == 6) & (ov_in < 60) { 60 } else { ov_in };
+    let p1 = if ov > 0 { 500 + (ov >> 1) } else { 480 };
+    let p2 = 1000 - p1;
+    let flat = mut_id.wrapping_sub(2) < 3;
+    let mut fl: u32 = ((de + ts < p1) as u32) << ((mut_id == 1) as u32);
+    if ((de + ts >= p1) & (de <= p1 + th)) | flat | (mut_id == 5) { fl = 2; }
+    if (mut_id == 3) | (ov > 0) { fl = 3; }
+    let dt = 1000.0 / (n - 1) as f32;
+    let mut i = 0u32;
+    while i < n {
+        let t = (i as f32 * dt) as u32;
+        let mut q: u8 = if fl < 2 { (fl as u8) << 2 } else { ((i & 2) | 1) as u8 };
+        if t <= p1 { q = ((t >= de) as u8) << 2; }
+        if flat | ((fl == 3) & (t >= p2)) { q = 2; }
+        unsafe { *pts.add(i as usize) = q; }
+        i += 1;
+    }
+    (p1 << 16) | (fl << 8) | n
+}

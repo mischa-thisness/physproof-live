@@ -536,6 +536,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-quest', key: 'quest', label: '6. EMPIRICAL QUEST · 4-WAVE EXPEDITION' },
     { id: 'lab-tab-zeta', key: 'zeta', label: '7. ZETA & CHAOS · DPP & SLOCC' },
     { id: 'lab-tab-v2', key: 'v2', label: '8. EMPIRICAL LAB v2 · 5-LENS ATLAS' },
+    { id: 'lab-tab-silicon', key: 'silicon', label: '9. SILICON · CIC₀' },
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -569,6 +570,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const v2Panel = domEl('div', 'lab-v2-panel');
   v2Panel.id = 'lab-v2-panel';
   v2Panel.hidden = true;
+  let siliconLabController = null;
+  let siliconLabLoading = false;
+  const siliconPanel = domEl('div', 'lab-silicon-panel');
+  siliconPanel.id = 'lab-silicon-panel';
+  siliconPanel.hidden = true;
 
   async function ensurePiLabMounted() {
     if (piLabController || piLabLoading) return;
@@ -593,6 +599,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   function syncChildLabPause() {
     questLabController?.setPaused?.(labViewPaused || activeLabKey !== 'quest');
     zetaLabController?.setPaused?.(labViewPaused || activeLabKey !== 'zeta');
+    siliconLabController?.setPaused?.(labViewPaused || activeLabKey !== 'silicon');
   }
 
   async function ensureQuestLabMounted() {
@@ -635,6 +642,26 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureSiliconLabMounted() {
+    if (siliconLabController || siliconLabLoading) return;
+    siliconLabLoading = true;
+    try {
+      const { mountSiliconLabPanel } = await import(`./lab_silicon.js${new URL(import.meta.url).search}`);
+      siliconLabController = await mountSiliconLabPanel(siliconPanel, {
+        onVerifyProof,
+        onOpenSource,
+        onOpenInIndex,
+        onOpenLive,
+        getProofMap,
+      });
+      syncChildLabPause();
+    } catch (err) {
+      siliconPanel.textContent = `SILICON CIC₀ LAB ERR: ${err.message || err}`;
+    } finally {
+      siliconLabLoading = false;
+    }
+  }
+
   async function ensureV2LabMounted(initialLens = 'campaigns') {
     activeV2Lens = initialLens || 'campaigns';
     if (v2LabController) {
@@ -671,41 +698,46 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const isPi = key === 'pi';
     const isQuest = key === 'quest';
     const isZeta = key === 'zeta';
+    const isSilicon = key === 'silicon';
     const isV2 = key === 'v2';
     const isLandauer = key === 'landauer';
     const isCrypto = key === 'crypto';
     const isSpectral = key === 'spectral';
-    const hideBellCtrls = isPi || isQuest || isZeta || isV2 || isLandauer || isCrypto || isSpectral;
+    const hideBellCtrls = isPi || isQuest || isZeta || isSilicon || isV2 || isLandauer || isCrypto || isSpectral;
     tbBadge.textContent = isPi
       ? 'THE π LAB · 3-RUNG'
       : isQuest
         ? 'EMPIRICAL QUEST · 4-WAVE'
         : isZeta
           ? 'ZETA & CHAOS · CC0-1.0'
-          : isV2
-            ? 'EMPIRICAL LAB v2 · 5-LENS'
-            : isLandauer
-              ? 'THERMODYNAMICS · LANDAUER'
-              : isCrypto
-                ? 'ITS CRYPTO · VERIFIED'
-                : isSpectral
-                  ? 'SPECTRAL · LIEB-ROBINSON'
-                  : 'E4 RAW-DATA LAB';
+          : isSilicon
+            ? 'SILICON · CIC₀ (axioms = ∅)'
+            : isV2
+              ? 'EMPIRICAL LAB v2 · 5-LENS'
+              : isLandauer
+                ? 'THERMODYNAMICS · LANDAUER'
+                : isCrypto
+                  ? 'ITS CRYPTO · VERIFIED'
+                  : isSpectral
+                    ? 'SPECTRAL · LIEB-ROBINSON'
+                    : 'E4 RAW-DATA LAB';
     tbTitle.textContent = isPi
       ? 'Equidistribution, Irrationality & the Borel Normality Barrier'
       : isQuest
         ? 'Four-Wave Split-Kernel Expedition (C1–C5 · B1–B4 · room=lab)'
         : isZeta
           ? '1D Fermion Slater DPP, Procrustean SLOCC & Strogatz 7-Perspective Atlas'
-          : isV2
-            ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
-            : isLandauer
-              ? 'Landauer Erasure Calorimeter & PhysProof-SoC CSR merasure Ledger'
-              : isCrypto
-                ? 'Information-Theoretic Cryptography: One-Time Pad, Shamir & LHL'
-                : isSpectral
-                  ? 'Symplectic Verlet Shadow Bound & Hastings Exponential Clustering'
-                  : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
+          : isSilicon
+            ? 'Bit from Electron → It from Bit · SKY130 CMOS & 79-Closure Axiom Archaeology'
+            : isV2
+              ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
+              : isLandauer
+                ? 'Landauer Erasure Calorimeter & PhysProof-SoC CSR merasure Ledger'
+                : isCrypto
+                  ? 'Information-Theoretic Cryptography: One-Time Pad, Shamir & LHL'
+                  : isSpectral
+                    ? 'Symplectic Verlet Shadow Bound & Hastings Exponential Clustering'
+                    : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
     causalPill.hidden = hideBellCtrls;
     btnSource.hidden = hideBellCtrls;
     btnIndex.hidden = hideBellCtrls;
@@ -721,8 +753,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       jsonLink.href = shardHref;
       jsonLink.textContent = `${shardHref.slice(1).toUpperCase()} ↗`;
     } else {
-      jsonLink.href = isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : isZeta ? '/lab-zeta.json' : '/lab.json';
-      jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : isZeta ? 'LAB-ZETA.JSON ↗' : 'LAB.JSON ↗';
+      jsonLink.href = isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : isZeta ? '/lab-zeta.json' : isSilicon ? '/lab-silicon.json' : '/lab.json';
+      jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : isZeta ? 'LAB-ZETA.JSON ↗' : isSilicon ? 'LAB-SILICON.JSON ↗' : 'LAB.JSON ↗';
     }
   }
 
@@ -743,6 +775,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (target === 'pi') ensurePiLabMounted();
     if (target === 'quest') ensureQuestLabMounted();
     if (target === 'zeta') ensureZetaLabMounted();
+    if (target === 'silicon') ensureSiliconLabMounted();
     if (target === 'v2') ensureV2LabMounted(activeV2Lens);
     syncChildLabPause();
     if (notify && typeof onTabChange === 'function') {
@@ -1533,8 +1566,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('quest', questPanel);
   labPanels.set('zeta', zetaPanel);
   labPanels.set('v2', v2Panel);
+  labPanels.set('silicon', siliconPanel);
 
-  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel);
+  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel);
   setActiveLab(initialTab || 'bell', false);
 
   return {
@@ -1564,6 +1598,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       if (v2LabController) {
         v2LabController.destroy?.();
         v2LabController = null;
+      }
+      if (siliconLabController) {
+        siliconLabController.destroy?.();
+        siliconLabController = null;
       }
       if (kWorker) {
         kWorker.terminate();

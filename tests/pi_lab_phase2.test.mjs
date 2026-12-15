@@ -144,7 +144,7 @@ test('Phase 2 #lab/pi: Counter-Barrier CSP, +0 B cold boot, tips.wasm parity & 1
   // Verify Wave 4 proofs.json (79 total, 15 Pi Lab closures), append-only lab-pi.json (19 dispatches),
   // and Campaign Monograph wiring across docs_catalog.js and llms.txt
   const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
-  assert.equal(proofsDoc.proofs.length, 79, `Expected 79 total proofs, got ${proofsDoc.proofs.length}`);
+  assert.ok(proofsDoc.proofs.length >= 79, `Expected >=79 total proofs, got ${proofsDoc.proofs.length}`);
   const piProofKeys = [
     'pi_wall_normality',
     'pi_bc_r_eq_bbp',

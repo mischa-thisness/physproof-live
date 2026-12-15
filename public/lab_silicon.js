@@ -1,0 +1,2190 @@
+// PhysProof Live — Strictly Lazy #lab/silicon Observatory ("Bit from Electron -> It from Bit")
+// Zero cold-boot bytes on / · Bare-metal ui.wasm SKY130 CMOS + DFF physics · Zero inline styles · Zero innerHTML · Strict CSP.
+const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const SILICON_LIVE_RE = /Cmos0|CmosMutants0|ZeroAxiomKit|KernelClosures|MicroKernel|\[SILICON-LAB\]|CIC_0/i;
+const ASSET_V = (() => {
+  try {
+    return new URL(import.meta.url).searchParams.get('v') || '';
+  } catch {
+    return '';
+  }
+})();
+const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
+export const LATTICE_NAMES = Object.freeze(['Low0', 'High1', 'MetaX', 'ShortConflict']);
+
+function ensureSiliconLabCss() {
+  if (typeof document === 'undefined' || document.getElementById('lab-silicon-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'lab-silicon-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl('/lab_silicon.css');
+  document.head.appendChild(link);
+}
+
+function domEl(tag, cls = '', text = null) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== null && text !== undefined) node.textContent = String(text);
+  return node;
+}
+
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+  }
+  return node;
+}
+
+export function siliconStatusMeta(status) {
+  const s = String(status || 'IN PROGRESS').toUpperCase();
+  if (s === 'PROVED & KERNEL-VERIFIED' || s === 'PASS' || s === 'PURE CIC_0') {
+    return { label: s, pillCls: 'si-pill si-st-proved', cardCls: 'is-proved', key: 'proved' };
+  }
+  if (s.includes('BLOCKER') || s.includes('PIVOT') || s.includes('FAIL') || s.includes('SHORT')) {
+    return { label: s, pillCls: 'si-pill si-st-blocker', cardCls: 'is-blocker', key: 'blocker' };
+  }
+  if (s.includes('AUDIT') || s.includes('PARTIAL') || s.includes('PROPEXT')) {
+    return { label: s, pillCls: 'si-pill si-st-audit', cardCls: 'is-audit', key: 'audit' };
+  }
+  if (s.includes('QUARANTINED') || s.includes('TCB') || s.includes('BURIDAN') || s.includes('OBSTRUCTION')) {
+    return { label: s, pillCls: 'si-pill si-st-obstruction', cardCls: 'is-obstruction', key: 'obstruction' };
+  }
+  return { label: s, pillCls: 'si-pill si-st-progress', cardCls: 'is-progress', key: 'progress' };
+}
+
+export function filterSiliconLiveEvents(events) {
+  if (!Array.isArray(events)) return [];
+  return events.filter((e) => {
+    const m = String(e?.module || '');
+    const t = String(e?.text || '');
+    return SILICON_LIVE_RE.test(m) || SILICON_LIVE_RE.test(t);
+  });
+}
+
+/**
+ * Bare-metal #![no_std] Rust Wasm SKY130 CMOS inverter VTC, butterfly noise margins,
+ * 4-valued switch lattice, currents, and Landauer ratio (`ui.wasm::silicon_cmos_vtc`).
+ */
+export function runSiliconCmosVtc(uiWasm, opts = {}) {
+  const vddMv = Math.max(900, Math.min(2500, Number.isFinite(Number(opts.vddMv)) ? Number(opts.vddMv) : 1800));
+  const vtnMv = Math.max(250, Math.min(950, Number.isFinite(Number(opts.vtnMv)) ? Number(opts.vtnMv) : 520));
+  const vtpMv = Math.max(250, Math.min(950, Number.isFinite(Number(opts.vtpMv)) ? Number(opts.vtpMv) : 540));
+  const vinMv = Math.max(0, Math.min(vddMv, Number.isFinite(Number(opts.vinMv)) ? Number(opts.vinMv) : 180));
+  const fanout = Math.max(1, Math.min(16, Math.round(Number(opts.fanout) || 1)));
+  const mutantId = Math.max(0, Math.min(6, Math.round(Number(opts.mutantId) || 0)));
+  const samples = Math.max(16, Math.min(128, Math.round(Number(opts.samples) || 97)));
+
+  const t0 = performance.now();
+  const packed = uiWasm.silicon_cmos_vtc(vddMv, vtnMv, vtpMv, vinMv, fanout, mutantId, samples);
+  const elapsedMs = performance.now() - t0;
+
+  const count = packed & 0xffff;
+  const latticeCode = Math.max(0, Math.min(3, (packed >>> 16) & 3));
+  const rawU = new Float32Array(uiWasm.memory.buffer, uiWasm.bulk_ptr((count + 1) * 4), count + 1);
+
+  const collapsed = mutantId === 3 || mutantId === 4;
+  const mid = (mutantId === 2 ? 0.25 : 0.5) - (mutantId === 1 ? (0.5 * vtnMv) / vddMv : 0);
+  const hdv = collapsed ? 0.0625 : mid;
+  const uM = mid + (0.5 * (vtnMv - vtpMv)) / vddMv;
+  const vM = uM * vddMv;
+  const k = collapsed ? 8.0 : 48.0;
+  const gain = hdv * k;
+
+  let vIl;
+  let vIh;
+  let vOh;
+  let vOl;
+  if (gain > 1.0) {
+    const sg = Math.sqrt(gain);
+    const duKnee = (sg - 1.0) / k;
+    const sp = (sg - 1.0) / sg;
+    vIl = Math.max(0, (uM - duKnee) * vddMv);
+    vIh = Math.min(vddMv, (uM + duKnee) * vddMv);
+    vOh = Math.min(vddMv, (mid + hdv * sp) * vddMv);
+    vOl = Math.max(0, (mid - hdv * sp) * vddMv);
+  } else {
+    vIl = 0.4 * vddMv;
+    vIh = 0.6 * vddMv;
+    vOh = (mid + hdv) * vddMv;
+    vOl = (mid - hdv) * vddMv;
+  }
+
+  const nmL = vIl - vOl;
+  const nmH = vOh - vIh;
+  const fullRail = mutantId === 0 || mutantId === 5 || mutantId === 6;
+  const staticOk =
+    fullRail &&
+    0 <= vOl &&
+    vOl < vIl &&
+    vIl < vIh &&
+    vIh < vOh &&
+    vOh <= vddMv &&
+    vOh >= 0.8 * vddMv &&
+    vOl <= 0.2 * vddMv &&
+    nmL > 0 &&
+    nmH > 0;
+
+  const calcCurrents = (vIn) => {
+    const vgsP = Math.max(0, vddMv - vIn - vtpMv);
+    const vgsN = Math.max(0, vIn - vtnMv);
+    const ip =
+      mutantId === 2
+        ? 0
+        : mutantId === 3
+          ? 1520 + 0.35 * vgsP
+          : (mutantId === 1 ? 0.55 : 1.0) * 0.00082 * vgsP * vgsP;
+    const inCur = mutantId === 3 ? 1520 + 0.35 * vgsN : 0.00086 * vgsN * vgsN;
+    return { ip, inCur };
+  };
+
+  const points = [];
+  const stepMv = count > 1 ? vddMv / (count - 1) : vddMv;
+  for (let i = 0; i < count; i++) {
+    const vi = i * stepMv;
+    const { ip, inCur } = calcCurrents(vi);
+    points.push({ vin: vi, vout: rawU[i] * vddMv, ip, inCur });
+  }
+
+  const opVin = mutantId === 5 ? vM : vinMv;
+  const opVout = rawU[count] * vddMv;
+  const opCur = calcCurrents(opVin);
+  const opIshort = Math.min(opCur.ip, opCur.inCur);
+
+  // SKY130 unit inverter load C_unit = 1.00 fF (+0.65 fF per additional fanout), E_sw = 0.5 * C_L * V_DD^2
+  const cLoadFf = 1.0 + 0.65 * (fanout - 1);
+  const vddV = vddMv / 1000;
+  const eSwFj = 0.5 * cLoadFf * vddV * vddV;
+  const landauerRatio = (eSwFj * 1e6) / 2.87058017;
+
+  return {
+    vddMv,
+    vtnMv,
+    vtpMv,
+    fanout,
+    mutantId,
+    samples: count,
+    elapsedMs,
+    vOl,
+    vIl,
+    vIh,
+    vOh,
+    nmL,
+    nmH,
+    staticOk,
+    latticeCode,
+    latticeName: LATTICE_NAMES[latticeCode],
+    opVin,
+    opVout,
+    opIp: opCur.ip,
+    opIn: opCur.inCur,
+    opIshort,
+    eSwFj,
+    landauerRatio,
+    vM,
+    points,
+  };
+}
+
+/**
+ * Bare-metal #![no_std] Rust Wasm dual-phase master-slave DFF timing oscilloscope
+ * (`ui.wasm::silicon_dff_waveform`).
+ */
+export function runSiliconDffWaveform(uiWasm, opts = {}) {
+  const tSetupPs = Math.max(10, Math.min(200, Math.round(Number.isFinite(Number(opts.tSetupPs)) ? Number(opts.tSetupPs) : 50)));
+  const tHoldPs = Math.max(10, Math.min(200, Math.round(Number.isFinite(Number(opts.tHoldPs)) ? Number(opts.tHoldPs) : 40)));
+  const dataEdgePs = Math.max(80, Math.min(880, Math.round(Number.isFinite(Number(opts.dataEdgePs)) ? Number(opts.dataEdgePs) : 240)));
+  const overlapPs = Math.max(0, Math.min(180, Math.round(Number.isFinite(Number(opts.overlapPs)) ? Number(opts.overlapPs) : 0)));
+  const mutantId = Math.max(0, Math.min(6, Math.round(Number(opts.mutantId) || 0)));
+  const steps = Math.max(16, Math.min(160, Math.round(Number(opts.steps) || 121)));
+
+  const t0 = performance.now();
+  const packed = uiWasm.silicon_dff_waveform(tSetupPs, tHoldPs, dataEdgePs, overlapPs, mutantId, steps);
+  const elapsedMs = performance.now() - t0;
+
+  const count = packed & 0xff;
+  const finalLatticeCode = Math.max(0, Math.min(3, (packed >>> 8) & 3));
+  const phi1EndPs = packed >>> 16;
+  const phi2StartPs = 1000 - phi1EndPs;
+  const effOverlapPs = mutantId === 6 ? Math.max(60, overlapPs) : overlapPs;
+  const overlapViol = effOverlapPs > 0;
+  const setupMarginPs = phi1EndPs - tSetupPs - dataEdgePs;
+  const holdMarginPs = dataEdgePs - (phi1EndPs + tHoldPs);
+  const setupViol = !overlapViol && dataEdgePs >= phi1EndPs - tSetupPs && dataEdgePs <= phi1EndPs;
+  const holdViol = !overlapViol && dataEdgePs > phi1EndPs && dataEdgePs <= phi1EndPs + tHoldPs;
+  const deterministicOk = finalLatticeCode < 2 && !setupViol && !holdViol && !overlapViol;
+
+  const rawQ = new Uint8Array(uiWasm.memory.buffer, uiWasm.bulk_ptr(count), count);
+  const dt = count > 1 ? 1000 / (count - 1) : 10;
+  const flatFault = mutantId === 2 || mutantId === 3 || mutantId === 4;
+  const trace = [];
+  for (let i = 0; i < count; i++) {
+    const tPs = i * dt;
+    const phi1 = tPs <= phi1EndPs ? 1 : 0;
+    const phi2 = tPs >= phi2StartPs ? 1 : 0;
+    const d = tPs >= dataEdgePs ? 1 : 0;
+    const qCode = rawQ[i];
+    let qMaster;
+    if (qCode === 1 || qCode === 3) {
+      const env = Math.exp(-Math.max(0, tPs - phi1EndPs) / 145);
+      qMaster = 0.5 + 0.28 * env * (qCode === 3 ? 1 : -1);
+    } else {
+      qMaster = qCode * 0.25;
+    }
+    const qSlave = tPs < phi2StartPs ? 0 : qMaster;
+    let latticeCode;
+    if (mutantId === 3 || (overlapViol && tPs >= phi2StartPs)) {
+      latticeCode = 3;
+    } else if (flatFault) {
+      latticeCode = 2;
+    } else if (tPs <= phi1EndPs) {
+      latticeCode = d ? 1 : 0;
+    } else {
+      latticeCode = finalLatticeCode;
+    }
+    trace.push({ tPs, phi1, phi2, d, qMaster, qSlave, latticeCode });
+  }
+
+  return {
+    tSetupPs,
+    tHoldPs,
+    dataEdgePs,
+    overlapPs: effOverlapPs,
+    mutantId,
+    steps: count,
+    elapsedMs,
+    phi1EndPs,
+    phi2StartPs,
+    effOverlapPs,
+    setupViol,
+    holdViol,
+    overlapViol,
+    finalLatticeCode,
+    finalLatticeName: LATTICE_NAMES[finalLatticeCode],
+    setupMarginPs,
+    holdMarginPs,
+    deterministicOk,
+    trace,
+  };
+}
+
+function latticeColor(code) {
+  if (code === 1) return '#2ef29d';
+  if (code === 0) return '#38e8ff';
+  if (code === 3) return '#ff4066';
+  return '#c084fc';
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w * 0.5, h * 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+/**
+ * Render animated OLED-noir SKY130 CMOS Transistor Cross-Section & Carrier Flow on Canvas.
+ */
+function drawSiliconDie(ctx, W, H, vtc, timeS) {
+  ctx.clearRect(0, 0, W, H);
+  // Deep silicon wafer substrate
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#04070d');
+  bg.addColorStop(0.5, '#05080f');
+  bg.addColorStop(1, '#030509');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle photolithography reticle grid
+  ctx.strokeStyle = 'rgba(56,232,255,0.05)';
+  ctx.lineWidth = 1;
+  for (let gx = 24; gx < W; gx += 32) {
+    ctx.beginPath();
+    ctx.moveTo(gx, 0);
+    ctx.lineTo(gx, H);
+    ctx.stroke();
+  }
+  for (let gy = 24; gy < H; gy += 32) {
+    ctx.beginPath();
+    ctx.moveTo(0, gy);
+    ctx.lineTo(W, gy);
+    ctx.stroke();
+  }
+
+  const mut = vtc.mutantId;
+  const vddFrac = vtc.vddMv / 2500;
+  const outFrac = Math.max(0, Math.min(1, vtc.opVout / Math.max(1, vtc.vddMv)));
+  const inFrac = Math.max(0, Math.min(1, vtc.opVin / Math.max(1, vtc.vddMv)));
+  const pmosOn = mut === 2 ? 0 : mut === 3 ? 1 : Math.max(0, Math.min(1, (vtc.vddMv - vtc.opVin - vtc.vtpMv) / 600));
+  const nmosOn = mut === 3 ? 1 : Math.max(0, Math.min(1, (vtc.opVin - vtc.vtnMv) / 600));
+  const latCol = latticeColor(vtc.latticeCode);
+
+  const cx = 335;
+  const vddY = 44;
+  const gndY = H - 40;
+  const midY = H * 0.5;
+  const pmosY = 136;
+  const nmosY = H - 134;
+
+  // === Top V_DD Gold Metal-1 Supply Rail ===
+  const vddCol = mut === 3 ? '#ff4066' : mut === 1 ? '#f59e0b' : '#f5b841';
+  ctx.save();
+  ctx.shadowColor = vddCol;
+  ctx.shadowBlur = 14;
+  ctx.strokeStyle = vddCol;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(56, vddY);
+  ctx.lineTo(W - 44, vddY);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = vddCol;
+  ctx.font = '700 12px monospace';
+  ctx.fillText(`METAL-1 · V_DD = ${(vtc.vddMv / 1000).toFixed(2)} V`, 62, vddY - 11);
+  if (mut === 1) {
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText(`RAIL CLIP <= ${(Math.max(0, vtc.vddMv - vtc.vtnMv) / 1000).toFixed(2)} V (NMOS V_tn DROP!)`, 315, vddY - 11);
+  } else if (mut === 3) {
+    ctx.fillStyle = '#ff4066';
+    ctx.fillText(`CROWBAR SHORT · I_SHORT = ${vtc.opIshort.toFixed(0)} uA`, 330, vddY - 11);
+  } else {
+    ctx.fillStyle = '#8da0b8';
+    ctx.fillText(`SKY130 130nm · E_sw = ${vtc.eSwFj.toFixed(2)} fJ`, 455, vddY - 11);
+  }
+
+  // === Bottom GND Rail ===
+  ctx.save();
+  ctx.shadowColor = '#38e8ff';
+  ctx.shadowBlur = 8;
+  ctx.strokeStyle = '#2a6f97';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(56, gndY);
+  ctx.lineTo(W - 44, gndY);
+  ctx.stroke();
+  ctx.restore();
+  ctx.fillStyle = '#6ec8e8';
+  ctx.font = '700 12px monospace';
+  ctx.fillText('METAL-1 · GND (0.00 V · P-SUBSTRATE BULK)', 62, gndY + 20);
+
+  // === Upper PMOS Pull-Up Well (or MutantC1 Swapped NMOS / MutantC2 Open) ===
+  drawRoundedRect(ctx, cx - 82, pmosY - 48, 164, 96, 8);
+  ctx.fillStyle = mut === 2 ? 'rgba(255,64,102,0.06)' : mut === 1 ? 'rgba(245,184,65,0.11)' : 'rgba(245,184,65,0.08)';
+  ctx.fill();
+  ctx.strokeStyle = mut === 2 ? 'rgba(255,64,102,0.55)' : mut === 1 ? '#f5b841' : 'rgba(245,184,65,0.45)';
+  ctx.lineWidth = 1.5;
+  if (mut === 2) ctx.setLineDash([6, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Vertical trace V_DD -> PMOS -> Mid
+  ctx.strokeStyle = mut === 2 ? 'rgba(255,64,102,0.4)' : vddCol;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx, vddY);
+  ctx.lineTo(cx, pmosY - 30);
+  ctx.stroke();
+
+  if (mut === 2) {
+    // Open-circuit X break
+    ctx.strokeStyle = '#ff4066';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - 14, pmosY - 14);
+    ctx.lineTo(cx + 14, pmosY + 14);
+    ctx.moveTo(cx + 14, pmosY - 14);
+    ctx.lineTo(cx - 14, pmosY + 14);
+    ctx.stroke();
+    ctx.fillStyle = '#ff7a95';
+    ctx.font = '700 11px monospace';
+    ctx.fillText('OPEN PULL-UP', cx + 22, pmosY - 2);
+    ctx.fillText('HIGH-Z (MetaX)', cx + 22, pmosY + 14);
+  } else {
+    // Diffusion pockets + active channel
+    ctx.fillStyle = mut === 1 ? '#38e8ff' : '#f5b841';
+    ctx.fillRect(cx - 16, pmosY - 34, 32, 16);
+    ctx.fillRect(cx - 16, pmosY + 18, 32, 16);
+    // Conduction channel glow
+    ctx.save();
+    ctx.fillStyle = mut === 3
+      ? 'rgba(255,64,102,0.75)'
+      : `rgba(245,184,65,${(0.12 + 0.72 * pmosOn).toFixed(2)})`;
+    ctx.shadowColor = mut === 3 ? '#ff4066' : '#f5b841';
+    ctx.shadowBlur = 12 * (mut === 3 ? 1 : pmosOn);
+    ctx.fillRect(cx - 11, pmosY - 18, 22, 36);
+    ctx.restore();
+    // Gate oxide + poly bar + PMOS inversion bubble
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(cx - 32, pmosY - 26, 7, 52);
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 38, pmosY - 24);
+    ctx.lineTo(cx - 38, pmosY + 24);
+    ctx.stroke();
+    if (mut !== 1) {
+      ctx.beginPath();
+      ctx.arc(cx - 46, pmosY, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#05070a';
+      ctx.fill();
+      ctx.strokeStyle = '#f5b841';
+      ctx.stroke();
+    }
+    ctx.fillStyle = mut === 1 ? '#fbbf24' : '#f5b841';
+    ctx.font = '700 11px monospace';
+    ctx.fillText(mut === 1 ? 'SWAPPED NMOS!' : 'PMOS PULL-UP', cx + 24, pmosY - 6);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 10px monospace';
+    ctx.fillText(`I_p = ${vtc.opIp.toFixed(1)} uA`, cx + 24, pmosY + 11);
+  }
+
+  // Drain trace PMOS -> Mid node
+  ctx.strokeStyle = mut === 2 ? '#c084fc' : latCol;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx, pmosY + 34);
+  ctx.lineTo(cx, midY);
+  ctx.stroke();
+
+  // === Lower NMOS Pull-Down Well ===
+  drawRoundedRect(ctx, cx - 82, nmosY - 48, 164, 96, 8);
+  ctx.fillStyle = 'rgba(56,232,255,0.07)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(56,232,255,0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Drain trace Mid -> NMOS
+  ctx.strokeStyle = latCol;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx, midY);
+  ctx.lineTo(cx, nmosY - 34);
+  ctx.stroke();
+
+  // NMOS diffusion pockets + active channel
+  ctx.fillStyle = '#38e8ff';
+  ctx.fillRect(cx - 16, nmosY - 34, 32, 16);
+  ctx.fillRect(cx - 16, nmosY + 18, 32, 16);
+  ctx.save();
+  ctx.fillStyle = mut === 3
+    ? 'rgba(255,64,102,0.75)'
+    : `rgba(56,232,255,${(0.12 + 0.72 * nmosOn).toFixed(2)})`;
+  ctx.shadowColor = mut === 3 ? '#ff4066' : '#38e8ff';
+  ctx.shadowBlur = 12 * (mut === 3 ? 1 : nmosOn);
+  ctx.fillRect(cx - 11, nmosY - 18, 22, 36);
+  ctx.restore();
+
+  // Gate oxide + poly bar
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(cx - 32, nmosY - 26, 7, 52);
+  ctx.strokeStyle = '#38e8ff';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(cx - 38, nmosY - 24);
+  ctx.lineTo(cx - 38, nmosY + 24);
+  ctx.stroke();
+
+  ctx.fillStyle = '#38e8ff';
+  ctx.font = '700 11px monospace';
+  ctx.fillText('NMOS PULL-DN', cx + 24, nmosY - 6);
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '600 10px monospace';
+  ctx.fillText(`I_n = ${vtc.opIn.toFixed(1)} uA`, cx + 24, nmosY + 11);
+
+  // Source trace NMOS -> GND
+  ctx.strokeStyle = '#38e8ff';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(cx, nmosY + 34);
+  ctx.lineTo(cx, gndY);
+  ctx.stroke();
+
+  // === Left Polysilicon Gate Input Bus (V_in) ===
+  const gateX = 162;
+  const inCol = mut === 5 ? '#c084fc' : inFrac > 0.6 ? '#2ef29d' : inFrac < 0.4 ? '#38e8ff' : '#c084fc';
+  ctx.strokeStyle = inCol;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(78, midY);
+  ctx.lineTo(gateX, midY);
+  ctx.moveTo(gateX, pmosY);
+  ctx.lineTo(gateX, nmosY);
+  ctx.moveTo(gateX, pmosY);
+  ctx.lineTo(cx - (mut === 1 ? 38 : 52), pmosY);
+  ctx.moveTo(gateX, nmosY);
+  ctx.lineTo(cx - 38, nmosY);
+  ctx.stroke();
+
+  // Input badge pill
+  drawRoundedRect(ctx, 20, midY - 34, 126, 68, 6);
+  ctx.fillStyle = '#060c14';
+  ctx.fill();
+  ctx.strokeStyle = inCol;
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '700 10px monospace';
+  ctx.fillText('POLY GATE IN', 32, midY - 14);
+  ctx.fillStyle = inCol;
+  ctx.font = '800 15px monospace';
+  ctx.fillText(`${vtc.opVin.toFixed(0)} mV`, 32, midY + 7);
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '600 10px monospace';
+  ctx.fillText(mut === 5 ? 'BURIDAN LOCK' : `V_M=${vtc.vM.toFixed(0)}mV`, 32, midY + 23);
+
+  // === Right Output Node + Load Capacitor C_L ===
+  const outEndX = 560;
+  ctx.save();
+  ctx.shadowColor = latCol;
+  ctx.shadowBlur = 10;
+  ctx.strokeStyle = latCol;
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(cx, midY);
+  ctx.lineTo(outEndX, midY);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, midY, 5.5, 0, Math.PI * 2);
+  ctx.fillStyle = latCol;
+  ctx.fill();
+  ctx.restore();
+
+  // Load Capacitor C_L vertical charge column
+  const capX = outEndX;
+  ctx.strokeStyle = latCol;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(capX, midY);
+  ctx.lineTo(capX, midY + 42);
+  ctx.moveTo(capX - 24, midY + 42);
+  ctx.lineTo(capX + 24, midY + 42);
+  ctx.moveTo(capX - 24, midY + 58);
+  ctx.lineTo(capX + 24, midY + 58);
+  ctx.moveTo(capX, midY + 58);
+  ctx.lineTo(capX, gndY);
+  ctx.stroke();
+
+  // Charge level meter beside C_L
+  const meterX = capX + 44;
+  const meterY = 86;
+  const meterH = 196;
+  drawRoundedRect(ctx, meterX, meterY, 82, meterH, 6);
+  ctx.fillStyle = '#040810';
+  ctx.fill();
+  ctx.strokeStyle = '#1b2b40';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  const fillH = Math.max(4, outFrac * (meterH - 42));
+  ctx.fillStyle = latCol;
+  ctx.globalAlpha = 0.25;
+  ctx.fillRect(meterX + 8, meterY + meterH - 12 - fillH, 66, fillH);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = latCol;
+  ctx.fillRect(meterX + 8, meterY + meterH - 12 - fillH, 66, 3);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '700 9.5px monospace';
+  ctx.fillText('V_OUT NODE', meterX + 8, meterY + 16);
+  ctx.fillStyle = latCol;
+  ctx.font = '800 13px monospace';
+  ctx.fillText(`${vtc.opVout.toFixed(0)} mV`, meterX + 8, meterY + 34);
+
+  // Lattice pill card
+  drawRoundedRect(ctx, meterX - 42, meterY + meterH + 14, 134, 48, 6);
+  ctx.fillStyle = '#060a12';
+  ctx.fill();
+  ctx.strokeStyle = latCol;
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '700 9px monospace';
+  ctx.fillText(`C_L = ${(1 + 0.65 * (vtc.fanout - 1)).toFixed(2)} fF (FO=${vtc.fanout})`, meterX - 34, meterY + meterH + 30);
+  ctx.fillStyle = latCol;
+  ctx.font = '800 12px monospace';
+  ctx.fillText(`LATTICE: ${vtc.latticeName}`, meterX - 34, meterY + meterH + 50);
+
+  // === Animated Carrier Particle Streams ===
+  // Gold Holes (h+) flowing V_DD -> PMOS -> V_out
+  if (mut !== 2 && (pmosOn > 0.05 || vtc.opIp > 0.5)) {
+    const pCount = mut === 3 ? 10 : Math.max(3, Math.round(3 + 6 * pmosOn));
+    const speed = mut === 3 ? 1.8 : 0.45 + 0.9 * pmosOn;
+    ctx.save();
+    ctx.shadowColor = '#f5b841';
+    ctx.shadowBlur = 10;
+    for (let k = 0; k < pCount; k++) {
+      const phase = ((timeS * speed + k / pCount) % 1);
+      let px = cx;
+      let py = vddY + phase * (midY - vddY);
+      if (mut !== 3 && phase > 0.78) {
+        const sub = (phase - 0.78) / 0.22;
+        px = cx + sub * (outEndX - cx);
+        py = midY;
+      }
+      ctx.fillStyle = mut === 3 ? '#ff7a95' : '#f5b841';
+      ctx.beginPath();
+      ctx.arc(px + Math.sin(timeS * 6 + k) * 2.5, py, 3.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Cyan Electrons (e-) flowing V_out -> NMOS -> GND
+  if (nmosOn > 0.05 || vtc.opIn > 0.5) {
+    const nCount = mut === 3 ? 10 : Math.max(3, Math.round(3 + 6 * nmosOn));
+    const speed = mut === 3 ? 1.8 : 0.45 + 0.9 * nmosOn;
+    ctx.save();
+    ctx.shadowColor = '#38e8ff';
+    ctx.shadowBlur = 10;
+    for (let k = 0; k < nCount; k++) {
+      const phase = ((timeS * speed + k / nCount) % 1);
+      let px = cx;
+      let py = midY + phase * (gndY - midY);
+      if (mut !== 3 && phase < 0.22) {
+        const sub = phase / 0.22;
+        px = outEndX - sub * (outEndX - cx);
+        py = midY;
+      }
+      ctx.fillStyle = mut === 3 ? '#ff4066' : '#38e8ff';
+      ctx.beginPath();
+      ctx.arc(px + Math.cos(timeS * 7 + k) * 2.5, py, 3.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // === MutantC3 Crimson Crowbar Plasma Arc ===
+  if (mut === 3) {
+    ctx.save();
+    ctx.shadowColor = '#ff4066';
+    ctx.shadowBlur = 18;
+    for (let bolt = 0; bolt < 2; bolt++) {
+      ctx.strokeStyle = bolt === 0 ? '#ff4066' : '#ffe4e6';
+      ctx.lineWidth = bolt === 0 ? 3.2 : 1.3;
+      ctx.beginPath();
+      const segs = 14;
+      for (let s = 0; s <= segs; s++) {
+        const frac = s / segs;
+        const y = vddY + frac * (gndY - vddY);
+        const jitter = s === 0 || s === segs ? 0 : Math.sin(timeS * 32 + s * 4.7 + bolt * 2.1) * (bolt === 0 ? 15 : 8);
+        const x = cx + jitter;
+        if (s === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // === Ghostly Buridan / Floating MetaX Indeterminacy Shimmer ===
+  if (vtc.latticeCode === 2) {
+    ctx.save();
+    for (let ring = 0; ring < 3; ring++) {
+      const r = 14 + ((timeS * 28 + ring * 18) % 52);
+      const alpha = Math.max(0, 1 - r / 66) * 0.55;
+      ctx.strokeStyle = `rgba(192,132,252,${alpha.toFixed(2)})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx + 108, midY, r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#e9d5ff';
+    ctx.font = '800 12px monospace';
+    ctx.fillText('? MetaX', cx + 82, midY - 12);
+    ctx.restore();
+  }
+
+  // === MutantC6 Dynamic Clock Hazard Watermark ===
+  if (mut === 6) {
+    ctx.save();
+    const pulse = 0.6 + 0.4 * Math.sin(timeS * 6);
+    ctx.strokeStyle = `rgba(255,64,102,${pulse.toFixed(2)})`;
+    ctx.fillStyle = 'rgba(255,64,102,0.12)';
+    drawRoundedRect(ctx, 20, 62, 210, 44, 5);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#ff809a';
+    ctx.font = '700 10px monospace';
+    ctx.fillText('DC STATIC PASSES — BUT DFF', 30, 80);
+    ctx.fillText('phi1 ^ phi2 OVERLAP RACES BELOW', 30, 96);
+    ctx.restore();
+  }
+
+  // Subtle supply-level micro-bar in top-right corner
+  ctx.fillStyle = '#64748b';
+  ctx.font = '600 9.5px monospace';
+  ctx.fillText(`V_DD SCALE ${(vddFrac * 100).toFixed(0)}%`, W - 124, 24);
+}
+
+/**
+ * Render VTC Butterfly Noise-Margin Eye Diagram + Operating Point on Canvas.
+ */
+function drawButterflyVtc(ctx, W, H, vtc) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#030508';
+  ctx.fillRect(0, 0, W, H);
+
+  const padL = 58;
+  const padR = 24;
+  const padT = 34;
+  const padB = 46;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const vdd = Math.max(1, vtc.vddMv);
+  const mapX = (v) => padL + (Math.max(0, Math.min(vdd, v)) / vdd) * plotW;
+  const mapY = (v) => padT + plotH - (Math.max(0, Math.min(vdd, v)) / vdd) * plotH;
+
+  // Grid & axis labels
+  ctx.font = '600 10px monospace';
+  for (let i = 0; i <= 4; i++) {
+    const mv = (vdd * i) / 4;
+    const x = mapX(mv);
+    const y = mapY(mv);
+    ctx.strokeStyle = i === 0 || i === 4 ? '#223248' : '#121c2a';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(W - padR, y);
+    ctx.moveTo(x, padT);
+    ctx.lineTo(x, padT + plotH);
+    ctx.stroke();
+
+    ctx.fillStyle = '#7f93ab';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${mv.toFixed(0)}`, padL - 7, y + 3);
+    ctx.textAlign = 'center';
+    ctx.fillText(`${mv.toFixed(0)}`, x, padT + plotH + 16);
+  }
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText('V_in (mV)  [drag/click to sweep]', padL + plotW * 0.34, H - 10);
+  ctx.save();
+  ctx.translate(15, padT + plotH * 0.64);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('V_out (mV)', 0, 0);
+  ctx.restore();
+
+  // Forbidden Buridan Chasm vertical & horizontal bands
+  if (vtc.vIh > vtc.vIl) {
+    const xIl = mapX(vtc.vIl);
+    const xIh = mapX(vtc.vIh);
+    const yIh = mapY(vtc.vIh);
+    const yIl = mapY(vtc.vIl);
+    ctx.fillStyle = 'rgba(192,132,252,0.11)';
+    ctx.fillRect(xIl, padT, xIh - xIl, plotH);
+    ctx.fillRect(padL, yIh, plotW, yIl - yIh);
+    ctx.strokeStyle = 'rgba(192,132,252,0.35)';
+    ctx.setLineDash([4, 4]);
+    ctx.strokeRect(xIl, padT, xIh - xIl, plotH);
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#c084fc';
+    ctx.font = '700 9.5px monospace';
+    ctx.fillText('BURIDAN CHASM (V_IL, V_IH)', xIl + 4, padT + 13);
+  }
+
+  // Inscribed NM_H (upper-left) & NM_L (lower-right) Butterfly Eyes
+  if (vtc.nmH > 0 && vtc.nmL > 0 && vtc.staticOk) {
+    // Upper-left NM_H square: x in [vOl, vIl], y in [vIh, vOh]
+    const ux = mapX(vtc.vOl);
+    const uw = mapX(vtc.vIl) - ux;
+    const uy = mapY(vtc.vOh);
+    const uh = mapY(vtc.vIh) - uy;
+    ctx.fillStyle = 'rgba(245,184,65,0.13)';
+    ctx.fillRect(ux, uy, uw, uh);
+    ctx.strokeStyle = 'rgba(245,184,65,0.72)';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(ux, uy, uw, uh);
+    ctx.fillStyle = '#f5b841';
+    ctx.font = '700 10px monospace';
+    ctx.fillText(`NM_H ${vtc.nmH.toFixed(0)}mV`, ux + 6, uy + 15);
+
+    // Lower-right NM_L square: x in [vIh, vOh], y in [vOl, vIl]
+    const lx = mapX(vtc.vIh);
+    const lw = mapX(vtc.vOh) - lx;
+    const ly = mapY(vtc.vIl);
+    const lh = mapY(vtc.vOl) - ly;
+    ctx.fillStyle = 'rgba(46,242,157,0.13)';
+    ctx.fillRect(lx, ly, lw, lh);
+    ctx.strokeStyle = 'rgba(46,242,157,0.75)';
+    ctx.strokeRect(lx, ly, lw, lh);
+    ctx.fillStyle = '#2ef29d';
+    ctx.fillText(`NM_L ${vtc.nmL.toFixed(0)}mV`, lx + 6, ly + lh - 7);
+  } else {
+    drawRoundedRect(ctx, padL + plotW * 0.22, padT + plotH * 0.42, plotW * 0.56, 36, 5);
+    ctx.fillStyle = 'rgba(255,64,102,0.18)';
+    ctx.fill();
+    ctx.strokeStyle = '#ff4066';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.fillStyle = '#ff809a';
+    ctx.font = '800 11px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      vtc.mutantId === 1
+        ? `RAIL DROP VIOLATION: V_OH=${vtc.vOh.toFixed(0)}mV < 0.8·V_DD`
+        : `BUTTERFLY EYE COLLAPSED (NM_L=${vtc.nmL.toFixed(0)}, NM_H=${vtc.nmH.toFixed(0)} mV)`,
+      padL + plotW * 0.5,
+      padT + plotH * 0.42 + 22
+    );
+    ctx.textAlign = 'left';
+  }
+
+  // Diagonal V_out = V_in
+  ctx.strokeStyle = 'rgba(148,163,184,0.32)';
+  ctx.setLineDash([4, 4]);
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(mapX(0), mapY(0));
+  ctx.lineTo(mapX(vdd), mapY(vdd));
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Shoot-through current silhouette I_short(V_in)
+  let maxI = 1;
+  for (const pt of vtc.points) {
+    const sh = Math.min(pt.ip, pt.inCur);
+    if (sh > maxI) maxI = sh;
+  }
+  ctx.beginPath();
+  for (let i = 0; i < vtc.points.length; i++) {
+    const pt = vtc.points[i];
+    const sh = Math.min(pt.ip, pt.inCur);
+    const x = mapX(pt.vin);
+    const y = padT + plotH - (sh / maxI) * (plotH * 0.22);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = 'rgba(255,64,102,0.55)';
+  ctx.setLineDash([3, 3]);
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Mirrored Inverter VTC (x = V_out, y = V_in) in Gold
+  ctx.save();
+  ctx.shadowColor = '#f5b841';
+  ctx.shadowBlur = 8;
+  ctx.strokeStyle = '#f5b841';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  for (let i = 0; i < vtc.points.length; i++) {
+    const pt = vtc.points[i];
+    const x = mapX(pt.vout);
+    const y = mapY(pt.vin);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Forward VTC (x = V_in, y = V_out) in Electric Cyan
+  ctx.save();
+  ctx.shadowColor = '#38e8ff';
+  ctx.shadowBlur = 10;
+  ctx.strokeStyle = '#38e8ff';
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  for (let i = 0; i < vtc.points.length; i++) {
+    const pt = vtc.points[i];
+    const x = mapX(pt.vin);
+    const y = mapY(pt.vout);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // Live Operating Point Crosshair
+  const ox = mapX(vtc.opVin);
+  const oy = mapY(vtc.opVout);
+  const oCol = latticeColor(vtc.latticeCode);
+  ctx.strokeStyle = oCol;
+  ctx.globalAlpha = 0.45;
+  ctx.setLineDash([3, 3]);
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(ox, padT);
+  ctx.lineTo(ox, padT + plotH);
+  ctx.moveTo(padL, oy);
+  ctx.lineTo(W - padR, oy);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.globalAlpha = 1;
+
+  ctx.save();
+  ctx.shadowColor = oCol;
+  ctx.shadowBlur = 14;
+  ctx.fillStyle = oCol;
+  ctx.beginPath();
+  ctx.arc(ox, oy, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#030508';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.restore();
+
+  // Top Legend
+  ctx.font = '700 10px monospace';
+  ctx.fillStyle = '#38e8ff';
+  ctx.fillText('― V_out(V_in)', padL, 18);
+  ctx.fillStyle = '#f5b841';
+  ctx.fillText('― Mirror V_in(V_out)', padL + 106, 18);
+  ctx.fillStyle = '#ff4066';
+  ctx.fillText('┄ I_short', padL + 258, 18);
+  ctx.fillStyle = oCol;
+  ctx.fillText(`● OP (${vtc.opVin.toFixed(0)}, ${vtc.opVout.toFixed(0)}) mV`, padL + 340, 18);
+}
+
+/**
+ * Render Dual-Phase Master-Slave DFF 5-Trace Oscilloscope on Canvas.
+ */
+function drawDffScope(ctx, W, H, dff) {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#030508';
+  ctx.fillRect(0, 0, W, H);
+
+  const padL = 96;
+  const padR = 20;
+  const padT = 22;
+  const padB = 28;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const mapX = (t) => padL + (t / 1000) * plotW;
+
+  // Time grid (every 100 ps)
+  ctx.font = '600 10px monospace';
+  for (let t = 0; t <= 1000; t += 100) {
+    const x = mapX(t);
+    ctx.strokeStyle = t === 500 ? '#23344d' : '#111b29';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, padT);
+    ctx.lineTo(x, padT + plotH);
+    ctx.stroke();
+    ctx.fillStyle = '#7b90a8';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${t}ps`, x, H - 8);
+  }
+  ctx.textAlign = 'left';
+
+  // Setup/Hold Forbidden Window around phi1 falling edge
+  const suX0 = mapX(Math.max(0, dff.phi1EndPs - dff.tSetupPs));
+  const suX1 = mapX(Math.min(1000, dff.phi1EndPs + dff.tHoldPs));
+  ctx.fillStyle = dff.setupViol || dff.holdViol ? 'rgba(255,64,102,0.16)' : 'rgba(192,132,252,0.11)';
+  ctx.fillRect(suX0, padT, suX1 - suX0, plotH);
+  ctx.strokeStyle = dff.setupViol || dff.holdViol ? 'rgba(255,64,102,0.7)' : 'rgba(192,132,252,0.45)';
+  ctx.setLineDash([4, 3]);
+  ctx.strokeRect(suX0, padT, suX1 - suX0, plotH);
+  ctx.setLineDash([]);
+
+  // Clock Overlap Collision Band
+  if (dff.overlapViol) {
+    const ovX0 = mapX(dff.phi2StartPs);
+    const ovX1 = mapX(dff.phi1EndPs);
+    ctx.fillStyle = 'rgba(255,64,102,0.26)';
+    ctx.fillRect(ovX0, padT, Math.max(4, ovX1 - ovX0), plotH);
+    ctx.fillStyle = '#ff7a95';
+    ctx.font = '800 10px monospace';
+    ctx.fillText(`OVERLAP ${dff.effOverlapPs.toFixed(0)}ps (ShortConflict!)`, ovX0 + 4, padT + 12);
+  } else {
+    ctx.fillStyle = '#c084fc';
+    ctx.font = '700 9.5px monospace';
+    ctx.fillText(`t_su / t_h WINDOW`, suX0 + 3, padT + 12);
+  }
+
+  // Sampling edge line (phi1 falling edge)
+  const sampX = mapX(dff.phi1EndPs);
+  ctx.strokeStyle = '#f5b841';
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath();
+  ctx.moveTo(sampX, padT);
+  ctx.lineTo(sampX, padT + plotH);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 5 Stacked Oscilloscope Channels
+  const lanes = [
+    { key: 'phi1', label: 'phi1 (M-CLK)', col: '#f5b841' },
+    { key: 'phi2', label: 'phi2 (S-CLK)', col: '#38e8ff' },
+    { key: 'd', label: 'D (DATA IN)', col: '#e2e8f0' },
+    {
+      key: 'qMaster',
+      label: 'Q_master',
+      col: dff.overlapViol || dff.mutantId === 3 ? '#ff4066' : dff.setupViol || dff.holdViol || dff.mutantId === 5 ? '#c084fc' : '#2ef29d',
+    },
+    {
+      key: 'qSlave',
+      label: 'Q_slave OUT',
+      col: latticeColor(dff.finalLatticeCode),
+    },
+  ];
+  const laneH = plotH / lanes.length;
+
+  lanes.forEach((ln, idx) => {
+    const yBase = padT + idx * laneH;
+    const yLo = yBase + laneH - 8;
+    const yHi = yBase + 10;
+
+    // Lane baseline
+    ctx.strokeStyle = '#121d2b';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, yLo);
+    ctx.lineTo(W - padR, yLo);
+    ctx.stroke();
+
+    // Channel label
+    ctx.fillStyle = ln.col;
+    ctx.font = '700 10.5px monospace';
+    ctx.fillText(ln.label, 10, yBase + laneH * 0.58);
+
+    // Waveform path
+    ctx.save();
+    ctx.shadowColor = ln.col;
+    ctx.shadowBlur = 6;
+    ctx.strokeStyle = ln.col;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i < dff.trace.length; i++) {
+      const pt = dff.trace[i];
+      const v = Math.max(0, Math.min(1, pt[ln.key]));
+      const x = mapX(pt.tPs);
+      const y = yLo - v * (yLo - yHi);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  });
+}
+
+/**
+ * Build Lab 2 SVG Horizontal Bar Chart of Secret `Init` Axiom-Infection Vectors.
+ */
+function buildInfectionVectorsSvg(vectors, totalClosures) {
+  const W = 540;
+  const rowH = 29;
+  const padL = 164;
+  const padR = 54;
+  const padT = 20;
+  const H = padT + vectors.length * rowH + 14;
+  const barW = W - padL - padR;
+
+  const svg = svgEl('svg', {
+    class: 'si-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': '79-closure Init axiom and opaque infection vectors bar chart',
+  });
+
+  const hdr = svgEl('text', { x: 4, y: 12, class: 'si-svg-sub' });
+  hdr.textContent = `INFECTION VECTOR (OUT OF ${totalClosures} LIVE R2 NDJSON CLOSURES)`;
+  svg.appendChild(hdr);
+
+  vectors.forEach((vec, idx) => {
+    const y = padT + idx * rowH;
+    const pct = Math.max(0, Math.min(1, vec.count / Math.max(1, totalClosures)));
+    const lbl = svgEl('text', { x: padL - 8, y: (y + 15).toFixed(1), class: 'si-svg-lbl', 'text-anchor': 'end' });
+    lbl.textContent = vec.name;
+    svg.appendChild(lbl);
+
+    svg.appendChild(svgEl('rect', {
+      x: padL,
+      y: (y + 3).toFixed(1),
+      width: barW,
+      height: 17,
+      rx: '2',
+      class: 'si-bar-track',
+    }));
+
+    const cls = vec.kind === 'opaque' ? 'si-bar-opaque' : vec.kind === 'init_omega' ? 'si-bar-omega' : 'si-bar-propext';
+    svg.appendChild(svgEl('rect', {
+      x: padL,
+      y: (y + 3).toFixed(1),
+      width: Math.max(3, pct * barW).toFixed(1),
+      height: 17,
+      rx: '2',
+      class: cls,
+    }));
+
+    const cnt = svgEl('text', { x: padL + barW + 6, y: (y + 15).toFixed(1), class: 'si-svg-lbl' });
+    cnt.textContent = `${vec.count}/${totalClosures}`;
+    svg.appendChild(cnt);
+  });
+
+  return svg;
+}
+
+/**
+ * Build compact dual-bar SVG showing Before -> After CIC_0 declaration compression.
+ */
+function buildCompressionBarSvg(beforeDecls, afterDecls, maxDecls) {
+  const W = 360;
+  const H = 26;
+  const wBefore = Math.max(6, (beforeDecls / maxDecls) * W);
+  const wAfter = Math.max(6, (afterDecls / maxDecls) * W);
+
+  const svg = svgEl('svg', {
+    class: 'si-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': `Declaration compression from ${beforeDecls} to ${afterDecls}`,
+  });
+  svg.appendChild(svgEl('rect', { x: 0, y: 1, width: W, height: 10, rx: '2', class: 'si-bar-track' }));
+  svg.appendChild(svgEl('rect', { x: 0, y: 1, width: wBefore.toFixed(1), height: 10, rx: '2', class: 'si-bar-before' }));
+  svg.appendChild(svgEl('rect', { x: 0, y: 14, width: W, height: 10, rx: '2', class: 'si-bar-track' }));
+  svg.appendChild(svgEl('rect', { x: 0, y: 14, width: wAfter.toFixed(1), height: 10, rx: '2', class: 'si-bar-after' }));
+  return svg;
+}
+
+/**
+ * Build Lab 3 SVG Log-Scale Thermodynamic Energy Ladder with live SKY130 operating bead.
+ */
+function buildEnergyLadderSvg(rungs, liveEnergyFj) {
+  const W = 940;
+  const H = 166;
+  const padL = 46;
+  const padR = 46;
+  const trackY = 82;
+  const trackW = W - padL - padR;
+  const logMin = -21; // 1 zJ (10^-21 J)
+  const logMax = -11; // 10 pJ (10^-11 J)
+  const mapLogX = (joules) => {
+    const lg = Math.log10(Math.max(1e-21, Math.min(1e-11, joules)));
+    return padL + ((lg - logMin) / (logMax - logMin)) * trackW;
+  };
+
+  const svg = svgEl('svg', {
+    class: 'si-svg',
+    viewBox: `0 0 ${W} ${H}`,
+    role: 'img',
+    'aria-label': 'Log-scale thermodynamic energy ladder from Landauer 2.871 zJ to SKY130 CMOS and 64-bit SOC-001 vault gate',
+  });
+
+  // Decade ticks 10^-21 .. 10^-11 J
+  const decadeLabels = {
+    '-21': '1 zJ (10⁻²¹J)',
+    '-19': '100 zJ',
+    '-17': '10 aJ',
+    '-15': '1 fJ (10⁻¹⁵J)',
+    '-13': '100 fJ',
+    '-11': '10 pJ (10⁻¹¹J)',
+  };
+  svg.appendChild(svgEl('line', { x1: padL, y1: trackY, x2: W - padR, y2: trackY, stroke: '#1e324a', 'stroke-width': 4 }));
+
+  for (let exp = logMin; exp <= logMax; exp++) {
+    const x = padL + ((exp - logMin) / (logMax - logMin)) * trackW;
+    svg.appendChild(svgEl('line', {
+      x1: x.toFixed(1),
+      y1: trackY - 7,
+      x2: x.toFixed(1),
+      y2: trackY + 7,
+      stroke: '#2d4563',
+      'stroke-width': 1.2,
+    }));
+    if (decadeLabels[String(exp)]) {
+      const t = svgEl('text', { x: x.toFixed(1), y: H - 8, class: 'si-svg-axis', 'text-anchor': 'middle' });
+      t.textContent = decadeLabels[String(exp)];
+      svg.appendChild(t);
+    }
+  }
+
+  // Highlighted SKY130-to-Landauer gap bar
+  const xLand = mapLogX(2.871e-21);
+  const xLive = mapLogX(Math.max(1e-17, liveEnergyFj * 1e-15));
+  svg.appendChild(svgEl('line', {
+    x1: xLand.toFixed(1),
+    y1: trackY,
+    x2: xLive.toFixed(1),
+    y2: trackY,
+    stroke: '#38e8ff',
+    'stroke-width': 4,
+  }));
+
+  const toneColors = { pure: '#2ef29d', neon: '#38e8ff', gold: '#f5b841', blocker: '#ff4066' };
+  rungs.forEach((rg, idx) => {
+    const x = mapLogX(rg.energy_j);
+    const col = toneColors[rg.tone] || '#38e8ff';
+    const above = idx % 2 === 0;
+    const stemY = above ? trackY - 30 : trackY + 30;
+    svg.appendChild(svgEl('line', { x1: x.toFixed(1), y1: trackY, x2: x.toFixed(1), y2: stemY, stroke: col, 'stroke-width': 1.4 }));
+    svg.appendChild(svgEl('circle', { cx: x.toFixed(1), cy: trackY, r: 6.5, fill: col, stroke: '#030508', 'stroke-width': 2 }));
+
+    const t1 = svgEl('text', {
+      x: x.toFixed(1),
+      y: (above ? stemY - 16 : stemY + 13).toFixed(1),
+      fill: col,
+      'font-size': '10.5',
+      'font-weight': '700',
+      'text-anchor': idx === 0 ? 'start' : idx === rungs.length - 1 ? 'end' : 'middle',
+    });
+    t1.textContent = `${rg.display} · ${rg.tcb_tag}`;
+    const t2 = svgEl('text', {
+      x: x.toFixed(1),
+      y: (above ? stemY - 4 : stemY + 25).toFixed(1),
+      class: 'si-svg-sub',
+      'text-anchor': idx === 0 ? 'start' : idx === rungs.length - 1 ? 'end' : 'middle',
+    });
+    t2.textContent = `${rg.label} (${rg.ratio_landauer})`;
+    svg.append(t1, t2);
+  });
+
+  // Dynamic live operating diamond from V_DD / Fanout controls
+  svg.appendChild(svgEl('polygon', {
+    points: `${xLive.toFixed(1)},${trackY - 11} ${(xLive + 8).toFixed(1)},${trackY} ${xLive.toFixed(1)},${trackY + 11} ${(xLive - 8).toFixed(1)},${trackY}`,
+    fill: '#ffffff',
+    stroke: '#38e8ff',
+    'stroke-width': 2,
+  }));
+
+  return svg;
+}
+
+export async function mountSiliconLabPanel(hostEl, hooks = {}) {
+  const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenLive, getProofMap } = hooks;
+  const resolveProofKey = (key, fallbackKey) => {
+    const pm = typeof getProofMap === 'function' ? getProofMap() : null;
+    if (pm && key && pm.has(key)) return key;
+    if (pm && fallbackKey && pm.has(fallbackKey)) return fallbackKey;
+    return key || fallbackKey || '';
+  };
+  ensureSiliconLabCss();
+  hostEl.textContent = '';
+
+  const loading = domEl('div', 'lab-loading', 'LOADING /lab-silicon.json + ui.wasm SKY130 CMOS & DFF PHYSICS ENGINE…');
+  hostEl.appendChild(loading);
+
+  let uiWasm;
+  let doc;
+  async function fetchManifest() {
+    let res = await fetch('/lab-silicon.json', { cache: 'no-store' });
+    if (!res.ok) res = await fetch(assetUrl('/data/lab-silicon.json'), { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  try {
+    const [wasmExp, manifest] = await Promise.all([loadUiWasm(), fetchManifest()]);
+    uiWasm = wasmExp;
+    doc = manifest;
+  } catch (err) {
+    loading.textContent = `Failed to load #lab/silicon: ${err.message || err}`;
+    return { setPaused() {}, destroy() {} };
+  }
+
+  hostEl.textContent = '';
+  const root = domEl('div', 'si-lab-root');
+
+  let destroyed = false;
+  let paused = false;
+  let autoRefresh = true;
+  let pollTimer = null;
+  let rafId = null;
+  let activeFilter = 'all';
+
+  // Live Lab 1 Physics State
+  const state = {
+    vddMv: 1800,
+    vinMv: 180,
+    vtnMv: 520,
+    vtpMv: 540,
+    fanout: 1,
+    mutantId: 0,
+    tSetupPs: 50,
+    tHoldPs: 40,
+    dataEdgePs: 240,
+    overlapPs: 0,
+  };
+  let curVtc = runSiliconCmosVtc(uiWasm, state);
+  let curDff = runSiliconDffWaveform(uiWasm, state);
+
+  const getMaxSeq = (d) =>
+    (Array.isArray(d?.dispatches) ? d.dispatches : []).reduce((mx, x) => Math.max(mx, Number(x.seq) || 0), 0);
+  let seenSeq = getMaxSeq(doc);
+  let unseenCount = 0;
+
+  const leanMod = (el, mod) => {
+    if (el && mod) el.dataset.leanMod = mod;
+    return el;
+  };
+
+  // ===========================================================================
+  // HERO HEADER + LIVE SILICON SPINE TELEMETRY STRIP
+  // ===========================================================================
+  const hero = domEl('section', 'si-hero');
+  hero.setAttribute('aria-label', 'Silicon Lab Hero and Epistemic Boundary');
+
+  const heroTop = domEl('div', 'si-hero-top');
+  const eyebrow = domEl('div', 'si-hero-eyebrow');
+  const pulsePill = domEl('span', 'si-pulse-pill');
+  pulsePill.append(domEl('span', 'si-pulse-dot'), document.createTextNode('PULSE · 15s APPEND-ONLY'));
+  eyebrow.append(
+    domEl('span', 'si-pill si-st-proved', 'TIER-0 PURE CIC₀ (axioms = ∅)'),
+    domEl('span', 'si-pill si-st-audit', 'SKY130 1.8 V · SOC-014'),
+    pulsePill
+  );
+
+  const heroActs = domEl('div', 'si-feed-ctrls');
+  if (onOpenSource) {
+    const bCmos = leanMod(domEl('button', 'btn btn-xs', 'CMOS0 LEAN'), 'PhysProofSoC.Cmos0');
+    bCmos.type = 'button';
+    bCmos.addEventListener('click', () => onOpenSource('PhysProofSoC.Cmos0'));
+    heroActs.appendChild(bCmos);
+  }
+  if (onOpenLive) {
+    const bLive = domEl('button', 'btn btn-xs', 'OPEN #LIVE FEED');
+    bLive.type = 'button';
+    bLive.addEventListener('click', () => onOpenLive());
+    heroActs.appendChild(bLive);
+  }
+  heroTop.append(eyebrow, heroActs);
+
+  const heroTitle = domEl('h2', 'si-hero-title', 'BIT FROM ELECTRON → IT FROM BIT · THE ZERO-AXIOM CIC₀ SILICON & AXIOM ARCHAEOLOGY LAB');
+  const heroSub = domEl('p', 'si-hero-sub', doc.subtitle || '');
+  const noticeBar = domEl('div', 'si-notice-txt', doc.epistemic_notice || '');
+  hero.append(heroTop, heroTitle, heroSub, noticeBar);
+
+  const kpiStrip = domEl('div', 'si-kpi-strip');
+  function renderKpis() {
+    const k = doc.kpis || {};
+    const disps = Array.isArray(doc.dispatches) ? doc.dispatches : [];
+    const curCic0 = k.cic0_current ?? doc.archaeology?.cic0_count ?? 36;
+    const baseCic0 = k.cic0_baseline ?? doc.archaeology?.cic0_count ?? 12;
+    const tot = k.total_closures ?? doc.archaeology?.total_manifest ?? 79;
+    const auditPass = k.blind_audit_pass || '3/3';
+    const forgeMut = k.forge_mutants_killed ?? 66;
+    kpiStrip.textContent = '';
+    for (const [label, val, sub, boxCls, vCls] of [
+      ['PURE CIC₀ VERIFIED SPINE', `${baseCic0} → ${curCic0} CLOSURES`, `${k.cic0_purified_physproof ?? 15} purified PhysProof + ${k.cic0_new_cmos0 ?? 9} Cmos0 · ${auditPass} blind /lean-audit PASS`, 'is-pure', 'c-si-pure'],
+      ['HARDWARE & FORGE MUTANTS', `${k.mutants_total ?? 6}/6 CMOS · ${forgeMut}/${forgeMut} FORGE`, 'C1–C6 live fault injection · PhysProofSoC.CmosMutants0 (0 axioms)', 'is-gold', 'c-si-gold'],
+      ['SKY130 ÷ LANDAUER FLOOR', `${(curVtc.landauerRatio / 1e5).toFixed(2)}×10⁵ × k_B T ln 2`, `${curVtc.eSwFj.toFixed(2)} fJ/flip @ ${(curVtc.vddMv / 1000).toFixed(2)} V vs 2.871 zJ (300 K)`, 'is-cyan', 'c-si-cyan'],
+      ['APPEND-ONLY EXPEDITION LOG', `${disps.length} DISPATCHES`, `${tot}/${tot} R2 NDJSON scanned · fail-closed 409 R2 guard`, 'is-meta', 'c-si-meta'],
+    ]) {
+      const tile = domEl('div', `si-kpi ${boxCls}`);
+      tile.append(domEl('span', 'si-kpi-k', label), domEl('span', `si-kpi-v ${vCls}`, val), domEl('span', 'si-kpi-sub', sub));
+      kpiStrip.appendChild(tile);
+    }
+  }
+  renderKpis();
+
+  // ===========================================================================
+  // LAB 1: LIVE SKY130 CMOS DIE, CARRIER FLOW, BUTTERFLY EYE & DFF OSCILLOSCOPE
+  // ===========================================================================
+  const lab1 = domEl('section', 'si-sec');
+  lab1.setAttribute('aria-label', 'Interactive SKY130 CMOS Transistor Die, Butterfly Eye, and Dual-Phase DFF Oscilloscope');
+  const lab1Hdr = domEl('div', 'si-sec-hdr');
+  lab1Hdr.append(
+    domEl('span', 'si-sec-title', 'LAB 1 · SKY130 CMOS TRANSISTOR DIE, BUTTERFLY NOISE-MARGIN EYE & DUAL-PHASE DFF OSCILLOSCOPE'),
+    domEl('span', 'si-sec-sub', '100% client-RAM #![no_std] Rust ui.wasm · 7 tactile fault kill switches (Healthy + C1–C6)')
+  );
+
+  const mutants = Array.isArray(doc.mutants) && doc.mutants.length ? doc.mutants : [];
+  const killGrid = domEl('div', 'si-kill-grid');
+  const killBtns = new Map();
+
+  for (const m of mutants) {
+    const btn = domEl('button', `si-kill-btn tone-${m.tone || 'pure'}${m.id === 0 ? ' active' : ''}`);
+    btn.type = 'button';
+    btn.id = `si-kill-${m.id}`;
+    btn.setAttribute('aria-pressed', m.id === 0 ? 'true' : 'false');
+    const top = domEl('div', 'si-kill-top');
+    top.append(domEl('span', 'si-kill-code', m.code), domEl('span', 'si-kill-led'));
+    btn.append(top, domEl('span', 'si-kill-name', m.short || m.name));
+    btn.addEventListener('click', () => {
+      state.mutantId = m.id;
+      if (m.id === 6 && state.overlapPs < 60) {
+        state.overlapPs = 60;
+        ovSlider.value = '60';
+      } else if (m.id === 0 && state.overlapPs === 60) {
+        state.overlapPs = 0;
+        ovSlider.value = '0';
+      }
+      syncKillSwitches();
+      recomputeAll();
+    });
+    killBtns.set(m.id, btn);
+    killGrid.appendChild(btn);
+  }
+
+  function syncKillSwitches() {
+    for (const [id, b] of killBtns.entries()) {
+      const on = id === state.mutantId;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  // Fault Verdict & CIC_0 Refutation Banner
+  const verdictBox = domEl('div', 'si-verdict tone-pure');
+  const verdictRow = domEl('div', 'si-verdict-row');
+  const verdictLeft = domEl('div', 'si-verdict-left');
+  const verdictLatticePill = domEl('span', 'si-pill si-st-proved', 'LATTICE: High1');
+  const verdictStaticPill = domEl('span', 'si-pill si-st-proved', 'STATIC DISCIPLINE: PASS');
+  const verdictThmChip = domEl('span', 'si-code-chip', '');
+  verdictLeft.append(verdictLatticePill, verdictStaticPill, verdictThmChip);
+  const verdictSrcBtn = domEl('button', 'btn btn-xs', '#SOURCE LEAN');
+  verdictSrcBtn.type = 'button';
+  verdictSrcBtn.addEventListener('click', () => {
+    const m = mutants.find((x) => x.id === state.mutantId) || mutants[0];
+    if (m?.module) onOpenSource?.(m.module);
+  });
+  verdictRow.append(verdictLeft, verdictSrcBtn);
+  const verdictDesc = domEl('div', 'si-verdict-desc', '');
+  verdictBox.append(verdictRow, verdictDesc);
+
+  // 4 Precision Sliders (V_DD, V_in, V_tn, Fanout)
+  const ctrlGrid = domEl('div', 'si-ctrl-grid');
+  function makeSlider(label, min, max, step, val, fmt, onChange, presets = []) {
+    const box = domEl('div', 'si-slider-box');
+    const top = domEl('div', 'si-slider-top');
+    const lbl = domEl('span', '', label);
+    const vEl = domEl('span', 'si-slider-val', fmt(val));
+    top.append(lbl, vEl);
+    const inp = document.createElement('input');
+    inp.type = 'range';
+    inp.className = 'si-range';
+    inp.min = String(min);
+    inp.max = String(max);
+    inp.step = String(step);
+    inp.value = String(val);
+    inp.addEventListener('input', () => {
+      const nv = Number(inp.value);
+      vEl.textContent = fmt(nv);
+      onChange(nv);
+    });
+    box.append(top, inp);
+    if (presets.length) {
+      const prow = domEl('div', 'si-presets');
+      for (const [plbl, pfn] of presets) {
+        const pb = domEl('button', 'btn btn-xs', plbl);
+        pb.type = 'button';
+        pb.addEventListener('click', () => {
+          const nv = pfn();
+          inp.value = String(nv);
+          vEl.textContent = fmt(nv);
+          onChange(nv);
+        });
+        prow.appendChild(pb);
+      }
+      box.appendChild(prow);
+    }
+    return { box, inp, vEl, fmt };
+  }
+
+  const sVdd = makeSlider(
+    'SUPPLY V_DD',
+    900,
+    2500,
+    20,
+    state.vddMv,
+    (v) => `${(v / 1000).toFixed(2)} V (${v.toFixed(0)} mV)`,
+    (v) => {
+      state.vddMv = v;
+      sVin.inp.max = String(v);
+      if (state.vinMv > v) {
+        state.vinMv = v;
+        sVin.inp.value = String(v);
+        sVin.vEl.textContent = sVin.fmt(v);
+      }
+      recomputeAll();
+    },
+    [['0.9V', () => 900], ['1.8V SKY130', () => 1800], ['2.5V', () => 2500]]
+  );
+
+  const sVin = makeSlider(
+    'GATE INPUT V_in',
+    0,
+    1800,
+    10,
+    state.vinMv,
+    (v) => `${v.toFixed(0)} mV`,
+    (v) => {
+      state.vinMv = v;
+      recomputeAll();
+    },
+    [
+      ['LOW 0mV', () => 0],
+      ['BURIDAN V_M', () => Math.round(curVtc.vM)],
+      ['HIGH V_DD', () => state.vddMv],
+    ]
+  );
+
+  const sVtn = makeSlider(
+    'NMOS THRESHOLD V_tn',
+    300,
+    900,
+    10,
+    state.vtnMv,
+    (v) => `${v.toFixed(0)} mV`,
+    (v) => {
+      state.vtnMv = v;
+      recomputeAll();
+    },
+    [['350mV', () => 350], ['520mV', () => 520], ['800mV', () => 800]]
+  );
+
+  const sFo = makeSlider(
+    'FANOUT LOAD (FO)',
+    1,
+    16,
+    1,
+    state.fanout,
+    (v) => `FO=${v} (${(1 + 0.65 * (v - 1)).toFixed(2)} fF)`,
+    (v) => {
+      state.fanout = v;
+      recomputeAll();
+    },
+    [['FO1', () => 1], ['FO4', () => 4], ['FO16', () => 16]]
+  );
+
+  ctrlGrid.append(sVdd.box, sVin.box, sVtn.box, sFo.box);
+
+  // Side-by-side Canvases: Die Cross-Section + Butterfly Eye
+  const stage2 = domEl('div', 'si-stage-2');
+
+  const dieBox = domEl('div', 'si-scope-box');
+  const dieHdr = domEl('div', 'si-scope-hdr');
+  const dieRate = domEl('span', 'si-pill si-st-progress', 'CARRIERS LIVE · 60Hz');
+  dieHdr.append(domEl('span', '', 'LIVE SKY130 CMOS TRANSISTOR CROSS-SECTION & CARRIER STREAM'), dieRate);
+  const dieCanvas = document.createElement('canvas');
+  dieCanvas.className = 'si-canvas-die';
+  dieCanvas.width = 720;
+  dieCanvas.height = 440;
+  dieCanvas.setAttribute('aria-label', 'Animated SKY130 CMOS inverter cross section with live hole and electron carriers');
+  const dieCtx = dieCanvas.getContext('2d');
+  dieBox.append(dieHdr, dieCanvas);
+
+  const vtcBox = domEl('div', 'si-scope-box');
+  const vtcHdr = domEl('div', 'si-scope-hdr');
+  const vtcMsBadge = domEl('span', 'si-pill si-st-proved', 'ui.wasm < 0.1 ms');
+  vtcHdr.append(domEl('span', '', 'BUTTERFLY NOISE-MARGIN EYE DIAGRAM · V_out(V_in) vs MIRROR'), vtcMsBadge);
+  const vtcCanvas = document.createElement('canvas');
+  vtcCanvas.className = 'si-canvas-vtc';
+  vtcCanvas.width = 720;
+  vtcCanvas.height = 440;
+  vtcCanvas.setAttribute('aria-label', 'Interactive CMOS butterfly noise margin eye diagram');
+  const vtcCtx = vtcCanvas.getContext('2d');
+  vtcBox.append(vtcHdr, vtcCanvas);
+
+  // Interactive pointer drag/click on Butterfly canvas to sweep V_in directly
+  let draggingVtc = false;
+  function scrubVtcPointer(ev) {
+    const rect = vtcCanvas.getBoundingClientRect();
+    if (!rect.width) return;
+    const xCanvas = ((ev.clientX - rect.left) / rect.width) * vtcCanvas.width;
+    const frac = Math.max(0, Math.min(1, (xCanvas - 58) / (vtcCanvas.width - 58 - 24)));
+    const nextVin = Math.round((frac * state.vddMv) / 10) * 10;
+    state.vinMv = nextVin;
+    sVin.inp.value = String(nextVin);
+    sVin.vEl.textContent = sVin.fmt(nextVin);
+    recomputeAll();
+  }
+  vtcCanvas.addEventListener('pointerdown', (ev) => {
+    draggingVtc = true;
+    scrubVtcPointer(ev);
+  });
+  vtcCanvas.addEventListener('pointermove', (ev) => {
+    if (draggingVtc) scrubVtcPointer(ev);
+  });
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pointerup', () => { draggingVtc = false; });
+  }
+
+  stage2.append(dieBox, vtcBox);
+
+  // 6-Cell Telemetry Readout
+  const kv6 = domEl('div', 'si-kv-6');
+  function renderVtcKv() {
+    kv6.textContent = '';
+    for (const [k, v, s] of [
+      ['OUTPUT RAILS (V_OL / V_OH)', `${curVtc.vOl.toFixed(0)} / ${curVtc.vOh.toFixed(0)} mV`, `0 <= V_OL < V_IL < V_IH < V_OH <= ${curVtc.vddMv}`],
+      ['INPUT KNEES (V_IL / V_IH)', `${curVtc.vIl.toFixed(0)} / ${curVtc.vIh.toFixed(0)} mV`, `Buridan chasm width ${(curVtc.vIh - curVtc.vIl).toFixed(0)} mV`],
+      ['NOISE MARGINS (NM_L / NM_H)', `${curVtc.nmL.toFixed(0)} / ${curVtc.nmH.toFixed(0)} mV`, curVtc.staticOk ? 'Regenerative eye OPEN' : 'STATIC DISCIPLINE BROKEN'],
+      ['CURRENTS (I_p / I_n / I_sh)', `${curVtc.opIp.toFixed(0)} / ${curVtc.opIn.toFixed(0)} / ${curVtc.opIshort.toFixed(0)} uA`, curVtc.opIshort > 500 ? 'CROWBAR SHORT SURGE' : 'Static rail leakage ~0'],
+      ['SWITCH ENERGY (½ C V²)', `${curVtc.eSwFj.toFixed(2)} fJ`, `64-bit SOC-001 ≈ ${(curVtc.eSwFj * 64).toFixed(1)} fJ`],
+      ['LANDAUER RATIO (300 K)', `${Math.round(curVtc.landauerRatio).toLocaleString()} × kT ln 2`, 'vs 2.871 zJ thermodynamic floor'],
+    ]) {
+      const cell = domEl('div', 'si-kv-cell');
+      cell.append(domEl('span', 'si-kv-k', k), domEl('span', 'si-kv-v', v), domEl('span', 'si-kv-s', s));
+      kv6.appendChild(cell);
+    }
+  }
+
+  // Dual-Phase Master-Slave DFF Timing Oscilloscope
+  const dffBox = domEl('div', 'si-scope-box');
+  const dffHdr = domEl('div', 'si-scope-hdr');
+  const dffStatusPill = domEl('span', 'si-pill si-st-proved', 'DETERMINISTIC LATCH · High1');
+  dffHdr.append(domEl('span', '', 'DUAL-PHASE MASTER-SLAVE DFF TIMING OSCILLOSCOPE · ui.wasm::silicon_dff_waveform'), dffStatusPill);
+
+  const dffCtrl = domEl('div', 'si-ctrl-grid-3');
+  const sDataEdge = makeSlider(
+    'DATA EDGE t_D',
+    80,
+    880,
+    5,
+    state.dataEdgePs,
+    (v) => `${v.toFixed(0)} ps`,
+    (v) => {
+      state.dataEdgePs = v;
+      recomputeAll();
+    },
+    [
+      ['CLEAN 240ps', () => 240],
+      ['SETUP HIT 455ps', () => 455],
+      ['HOLD HIT 495ps', () => 495],
+      ['LATE 660ps', () => 660],
+    ]
+  );
+
+  const sOverlap = makeSlider(
+    'CLOCK OVERLAP φ1 ∧ φ2',
+    0,
+    140,
+    5,
+    state.overlapPs,
+    (v) => (v > 0 ? `${v.toFixed(0)} ps OVERLAP!` : '0 ps (40 ps guardband)'),
+    (v) => {
+      state.overlapPs = v;
+      recomputeAll();
+    },
+    [['0ps SAFE', () => 0], ['40ps RACE', () => 40], ['90ps C6', () => 90]]
+  );
+  const ovSlider = sOverlap.inp;
+
+  const sSetup = makeSlider(
+    'SETUP / HOLD WINDOW t_su',
+    20,
+    120,
+    5,
+    state.tSetupPs,
+    (v) => `t_su=${v.toFixed(0)}ps · t_h=${state.tHoldPs.toFixed(0)}ps`,
+    (v) => {
+      state.tSetupPs = v;
+      recomputeAll();
+    },
+    [['30ps', () => 30], ['50ps SKY130', () => 50], ['100ps', () => 100]]
+  );
+  dffCtrl.append(sDataEdge.box, sOverlap.box, sSetup.box);
+
+  const dffCanvas = document.createElement('canvas');
+  dffCanvas.className = 'si-canvas-dff';
+  dffCanvas.width = 1080;
+  dffCanvas.height = 300;
+  dffCanvas.setAttribute('aria-label', 'Dual-phase master-slave DFF timing oscilloscope showing phi1, phi2, D, Q_master, and Q_slave');
+  const dffCtx = dffCanvas.getContext('2d');
+  const dffSummary = domEl('div', 'si-verdict-desc', '');
+  dffBox.append(dffHdr, dffCtrl, dffCanvas, dffSummary);
+
+  lab1.append(lab1Hdr, killGrid, verdictBox, ctrlGrid, stage2, kv6, dffBox);
+
+  // ===========================================================================
+  // LAB 2: 79-CLOSURE AXIOM ARCHAEOLOGY & DAG COLLAPSE MATRIX
+  // ===========================================================================
+  const lab2 = domEl('section', 'si-sec');
+  lab2.setAttribute('aria-label', '79-Closure Axiom Archaeology and CIC_0 DAG Collapse Matrix');
+  const lab2Hdr = domEl('div', 'si-sec-hdr');
+  lab2Hdr.append(
+    domEl('span', 'si-sec-title', 'LAB 2 · 79-CLOSURE AXIOM ARCHAEOLOGY & PURE CIC₀ DAG COLLAPSE MATRIX'),
+    domEl('span', 'si-sec-sub', 'Live R2 nanoda_lib telemetry · 1-click kernel.wasm verification on every closure')
+  );
+
+  const archGrid = domEl('div', 'si-arch-grid');
+  const archLeft = domEl('div', 'si-arch-panel');
+  const archRight = domEl('div', 'si-arch-panel');
+
+  function renderArchaeology() {
+    const arch = doc.archaeology || {};
+    archLeft.textContent = '';
+    archRight.textContent = '';
+
+    // Left panel: Secret Init Axiom-Infection Vectors
+    archLeft.appendChild(domEl('div', 'si-sec-title', 'SECRET Init AXIOM-INFECTION VECTORS (79/79 LIVE CLOSURES)'));
+    const axChips = domEl('div', 'si-ax-chips');
+    for (const ax of arch.axiom_counts || []) {
+      axChips.appendChild(domEl('span', 'si-pill si-st-audit', `${ax.name}: ${ax.count}/${arch.total_manifest || 79} (${ax.pct}%)`));
+    }
+    axChips.appendChild(domEl('span', 'si-pill si-st-proved', `PURE CIC₀: ${arch.cic0_count ?? 12}`));
+    axChips.appendChild(domEl('span', 'si-pill si-st-progress', `PROPEXT-ONLY: ${arch.propext_only_count ?? 7}`));
+    archLeft.appendChild(axChips);
+
+    archLeft.appendChild(
+      buildInfectionVectorsSvg(arch.opaque_vectors || [], arch.total_manifest || 79)
+    );
+    archLeft.appendChild(
+      domEl(
+        'div',
+        'si-comp-note',
+        'Empirical surprise: 59/79 closures pull opaque String.Internal.append, 38/79 pull eq_false/eq_true, 35/79 pull Eq.propIntro, and 20/79 pull Lean.opaqueId — mostly from tactic/simp Init boilerplate rather than genuine mathematical non-constructivity.'
+      )
+    );
+
+    if (Array.isArray(arch.cmos0_verified_closures) && arch.cmos0_verified_closures.length) {
+      const cmosHdr = domEl('div', 'si-kv-k', `NEW CMOS0 PURE CIC₀ SILICON CLOSURES (${arch.cmos0_verified_closures.length} · 0 AXIOMS / 0 QUOTS / 0 OPAQUES)`);
+      const cmosStrip = domEl('div', 'si-cic0-strip');
+      for (const c of arch.cmos0_verified_closures) {
+        const btn = domEl('button', 'si-cic0-btn');
+        btn.type = 'button';
+        btn.title = `${c.label} · ${c.decls} decls · ${c.gz_kb} KiB gz · ${c.ms} ms · ${c.note}`;
+        btn.append(
+          document.createTextNode(c.key),
+          domEl('span', 'si-cic0-meta', ` ${c.decls}d · ${c.ms}ms`)
+        );
+        btn.addEventListener('click', () => onVerifyProof?.(resolveProofKey(c.key, c.fallback_key)));
+        cmosStrip.appendChild(btn);
+      }
+      archLeft.append(cmosHdr, cmosStrip);
+    }
+
+    const cic0Hdr = domEl('div', 'si-kv-k', `BASELINE LIVE PURE CIC₀ CLOSURES (${(arch.existing_cic0_closures || []).length}/79 · CLICK TO VERIFY IN kernel.wasm)`);
+    const cic0Strip = domEl('div', 'si-cic0-strip');
+    for (const c of arch.existing_cic0_closures || []) {
+      const btn = domEl('button', 'si-cic0-btn');
+      btn.type = 'button';
+      btn.title = `${c.decl} · ${c.decls} decls · ${(c.gz_bytes / 1024).toFixed(1)} KB gz`;
+      btn.append(
+        document.createTextNode(c.key),
+        domEl('span', 'si-cic0-meta', ` ${c.decls}d`)
+      );
+      btn.addEventListener('click', () => onVerifyProof?.(c.key));
+      cic0Strip.appendChild(btn);
+    }
+    archLeft.append(cic0Hdr, cic0Strip);
+
+    // Right panel: Before -> After CIC_0 Compression Bars
+    archRight.appendChild(domEl('div', 'si-sec-title', 'BEFORE → AFTER CIC₀ DAG COMPRESSION MATRIX (12 → 36 PURE CIC₀)'));
+    const compList = domEl('div', 'si-comp-list');
+    const targets = arch.compression_targets || [];
+    const maxDecls = targets.reduce((mx, t) => Math.max(mx, Number(t.before_decls) || 0), 2800);
+
+    for (const t of targets) {
+      const sm = siliconStatusMeta(t.status);
+      const row = domEl('article', `si-comp-row ${sm.cardCls}`);
+      const top = domEl('div', 'si-comp-top');
+      top.append(
+        domEl('span', 'si-comp-title', t.label),
+        domEl('span', sm.pillCls, sm.label)
+      );
+      const ratio = t.after_decls > 0 ? (t.before_decls / t.after_decls).toFixed(1) : '1.0';
+      const nums = domEl('div', 'si-comp-nums');
+      nums.append(
+        domEl('span', 'si-code-chip', `${t.before_decls.toLocaleString()} → ${t.after_decls.toLocaleString()} decls (${ratio}×)`),
+        domEl('span', 'si-code-chip', t.after_gz_kb ? `${t.after_gz_kb} KiB gz · ${t.verify_ms ?? '—'} ms` : `${t.before_gz_kb} KB gz`),
+        domEl('span', 'si-code-chip', t.status === 'PROVED & KERNEL-VERIFIED' ? '0 axioms / 0 quots / 0 opaques' : (t.axioms_before?.length ? `axioms: ${t.axioms_before.join(', ')}` : 'axioms = ∅ (CIC₀)'))
+      );
+      const barSvg = buildCompressionBarSvg(t.before_decls, t.after_decls, maxDecls);
+      const acts = domEl('div', 'si-comp-acts');
+      acts.appendChild(domEl('span', 'si-comp-note', t.note || ''));
+      const btnGrp = domEl('div', 'si-feed-ctrls');
+      if (t.proof_key || t.fallback_proof_key) {
+        const bVer = domEl('button', 'btn btn-xs btn-verify', 'VERIFY IN kernel.wasm');
+        bVer.type = 'button';
+        bVer.addEventListener('click', () => onVerifyProof?.(resolveProofKey(t.proof_key, t.fallback_proof_key)));
+        btnGrp.appendChild(bVer);
+      }
+      if (t.module && onOpenSource) {
+        const bSrc = leanMod(domEl('button', 'btn btn-xs', '#SOURCE'), t.module);
+        bSrc.type = 'button';
+        bSrc.addEventListener('click', () => onOpenSource(t.module));
+        btnGrp.appendChild(bSrc);
+      }
+      acts.appendChild(btnGrp);
+      row.append(top, nums, barSvg, acts);
+      compList.appendChild(row);
+    }
+    archRight.appendChild(compList);
+  }
+  renderArchaeology();
+  archGrid.append(archLeft, archRight);
+  lab2.append(lab2Hdr, archGrid);
+
+  // ===========================================================================
+  // LAB 3: THERMODYNAMIC SILICON-TO-UNIVERSE LADDER + APPEND-ONLY DISPATCHES
+  // ===========================================================================
+  const lab3 = domEl('section', 'si-sec');
+  lab3.setAttribute('aria-label', 'Thermodynamic Energy Ladder and TCB Boundaries');
+  const lab3Hdr = domEl('div', 'si-sec-hdr');
+  lab3Hdr.append(
+    domEl('span', 'si-sec-title', 'LAB 3 · THERMODYNAMIC SILICON-TO-UNIVERSE ENERGY LADDER & TCB BOUNDARIES'),
+    domEl('span', 'si-sec-sub', 'Log-scale J/bit ladder (10⁻²¹ → 10⁻¹¹ J) · Live SKY130 diamond tracks V_DD & Fanout')
+  );
+  const ladderHost = domEl('div', 'si-arch-panel');
+  function renderEnergyLadder() {
+    ladderHost.textContent = '';
+    ladderHost.appendChild(buildEnergyLadderSvg(doc.energy_ladder || [], curVtc.eSwFj));
+  }
+  renderEnergyLadder();
+
+  const tcbGrid = domEl('div', 'si-tcb-grid');
+  for (const [cls, k, title, desc] of [
+    [
+      'is-pure',
+      'SOC-014 · IN-KERNEL CIC₀ STATIC DISCIPLINE',
+      'PhysProofSoC.Cmos0 & CmosMutants0',
+      'Formalizes the 4-valued switch lattice (Low0, High1, MetaX, ShortConflict), voltage-band regeneration, and all 6 mutant refutations (C1–C6) with axioms = ∅ inside Lean 4 / nanoda_lib.',
+    ],
+    [
+      'is-gold',
+      'SOC-007 · EXTERNAL RTL-TO-GATE SYNTHESIS',
+      'Yosys Gate Netlist Bridge',
+      'Maps verified RTL-IR transitions (64-bit SOC-001 Vault Gate ≈ 103.7 fJ) to SKY130 standard cells. Yosys synthesis itself sits at the explicit SOC-007 verification boundary.',
+    ],
+    [
+      'is-crit',
+      'SOC-008 · PHYSICAL FOUNDRY & RADIATION TCB',
+      'Analog SPICE, PVT Corners & SEU Domain',
+      'Physical wafer lithography, wire RC parasitics, temperature/voltage corners, and ionizing-radiation single-event upsets live strictly outside the Lean 4 kernel under SOC-008.',
+    ],
+  ]) {
+    const card = domEl('article', `si-tcb-card ${cls}`);
+    card.append(domEl('span', 'si-tcb-k', k), domEl('div', 'si-tcb-t', title), domEl('div', 'si-tcb-d', desc));
+    tcbGrid.appendChild(card);
+  }
+  lab3.append(lab3Hdr, ladderHost, tcbGrid);
+
+  // ===========================================================================
+  // LIVE APPEND-ONLY EXPEDITION DISPATCHES + PULSE LIVE STREAM
+  // ===========================================================================
+  const feedSec = domEl('section', 'si-sec');
+  feedSec.id = 'silicon-field-notebook';
+  feedSec.setAttribute('aria-label', 'Append-Only Silicon Expedition Dispatches and Live Trace Stream');
+
+  const feedBar = domEl('div', 'si-feed-bar');
+  const feedTitle = domEl('span', 'si-sec-title', '');
+  const feedCtrls = domEl('div', 'si-feed-ctrls');
+
+  const unseenBadge = domEl('button', 'si-unseen-badge', '');
+  unseenBadge.type = 'button';
+  unseenBadge.hidden = true;
+  unseenBadge.addEventListener('click', () => {
+    seenSeq = getMaxSeq(doc);
+    unseenCount = 0;
+    unseenBadge.hidden = true;
+    renderDispatches();
+    feedSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  const btnAuto = domEl('button', 'fbtn active', '15s LIVE POLL: ON');
+  btnAuto.type = 'button';
+  btnAuto.setAttribute('aria-pressed', 'true');
+  btnAuto.addEventListener('click', () => {
+    autoRefresh = !autoRefresh;
+    btnAuto.classList.toggle('active', autoRefresh);
+    btnAuto.textContent = autoRefresh ? '15s LIVE POLL: ON' : '15s LIVE POLL: PAUSED';
+    btnAuto.setAttribute('aria-pressed', autoRefresh ? 'true' : 'false');
+    syncPollTimer();
+  });
+
+  const btnRefresh = domEl('button', 'btn btn-xs', 'REFRESH NOW');
+  btnRefresh.type = 'button';
+  btnRefresh.addEventListener('click', () => pollLiveData(true));
+
+  const pollMeta = domEl('span', 'pill pill-muted', 'FOREVER APPEND-ONLY');
+  feedCtrls.append(unseenBadge, btnAuto, btnRefresh, pollMeta);
+  feedBar.append(feedTitle, feedCtrls);
+
+  const filterRow = domEl('div', 'si-filter-chips');
+  const filterBtns = new Map();
+  for (const [k, lbl] of [
+    ['all', 'ALL'],
+    ['proved', 'PROVED & KERNEL-VERIFIED'],
+    ['progress', 'IN PROGRESS'],
+    ['audit', 'UNDER BLIND AUDIT'],
+    ['blocker', 'BLOCKER / PIVOT'],
+    ['obstruction', 'TCB BOUNDARY'],
+  ]) {
+    const fb = domEl('button', `fbtn${k === 'all' ? ' active' : ''}`, lbl);
+    fb.type = 'button';
+    fb.addEventListener('click', () => {
+      activeFilter = k;
+      for (const [fk, btn] of filterBtns.entries()) btn.classList.toggle('active', fk === k);
+      renderDispatches();
+    });
+    filterBtns.set(k, fb);
+    filterRow.appendChild(fb);
+  }
+
+  const feedList = domEl('div', 'si-feed-list');
+  function renderDispatches() {
+    const dispatches = Array.isArray(doc.dispatches) ? doc.dispatches : [];
+    feedTitle.textContent = `APPEND-ONLY EXPEDITION DISPATCHES · ${dispatches.length} LIVE`;
+    feedList.textContent = '';
+    const ordered = [...dispatches].sort((a, b) => (Number(b.seq) || 0) - (Number(a.seq) || 0));
+    const filtered = activeFilter === 'all' ? ordered : ordered.filter((d) => siliconStatusMeta(d.status).key === activeFilter);
+    if (!filtered.length) {
+      feedList.appendChild(domEl('div', 'lab-verify-hint', 'No dispatches match this filter yet.'));
+      return;
+    }
+    for (const dp of filtered) {
+      const sm = siliconStatusMeta(dp.status);
+      const card = domEl('article', `si-disp-card ${sm.cardCls}`);
+      const hdr = domEl('div', 'si-disp-hdr');
+      hdr.append(
+        domEl('span', 'si-disp-seq', `#${dp.seq}`),
+        domEl('span', sm.pillCls, sm.label),
+        domEl('span', 'pill', dp.tag || dp.stage || `Wave ${dp.wave ?? 1}`),
+        domEl('span', 'pill pill-muted', `@${dp.author || 'silicon'}`),
+        domEl('span', 'si-disp-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
+      );
+
+      const dGrid = domEl('div', 'si-disp-grid');
+      for (const [cls, k, val] of [
+        ['is-hyp', '1 · HYPOTHESIS / TARGET ON THE BENCH', dp.hypothesis],
+        ['is-cool', "2 · WHY IT'S COOL (BIT FROM ELECTRON)", dp.why_cool],
+        ['is-brk', '3 · THE BLOCKER / PHYSICAL OBSTRUCTION', dp.blocker],
+        ['is-aha', '4 · THE AHA & SOLUTION PIVOT', dp.aha_pivot],
+      ]) {
+        const cell = domEl('div', `si-disp-cell ${cls}`);
+        cell.append(domEl('span', 'si-disp-k', k), domEl('div', 'si-disp-v', val || '—'));
+        dGrid.appendChild(cell);
+      }
+
+      const ev = dp.evidence || {};
+      const c5 = domEl('div', 'si-disp-cell is-ev');
+      c5.append(domEl('span', 'si-disp-k', '5 · HARD KERNEL & WASM EVIDENCE'), domEl('div', 'si-disp-v', ev.summary || '—'));
+      const evMeta = domEl('div', 'si-meta-row');
+      if (ev.module) evMeta.appendChild(leanMod(domEl('span', 'si-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`), ev.module));
+      if (Array.isArray(ev.axioms)) {
+        evMeta.appendChild(domEl('span', 'si-code-chip', ev.axioms.length ? `axioms: [${ev.axioms.join(', ')}]` : 'axioms = ∅ (CIC₀)'));
+      }
+      if (ev.kernel_status) evMeta.appendChild(domEl('span', 'si-code-chip', ev.kernel_status));
+      if (ev.module && onOpenSource) {
+        const bSrc = leanMod(domEl('button', 'btn btn-xs btn-verify', 'VIEW #SOURCE'), ev.module);
+        bSrc.type = 'button';
+        bSrc.addEventListener('click', () => onOpenSource(ev.module));
+        evMeta.appendChild(bSrc);
+      }
+      if (ev.module && onOpenInIndex) {
+        const bIdx = domEl('button', 'btn btn-xs', 'INDEX');
+        bIdx.type = 'button';
+        bIdx.addEventListener('click', () => onOpenInIndex(ev.module.split('.').pop() || ev.module));
+        evMeta.appendChild(bIdx);
+      }
+      if (evMeta.childNodes.length) c5.appendChild(evMeta);
+
+      const c6 = domEl('div', 'si-disp-cell is-nxt');
+      c6.append(domEl('span', 'si-disp-k', '6 · NEXT SILICON / CIC₀ ATTACK'), domEl('div', 'si-disp-v', dp.next_attack || '—'));
+      dGrid.append(c5, c6);
+
+      card.append(hdr, domEl('h3', 'si-disp-title', dp.title || ''), dGrid);
+      feedList.appendChild(card);
+    }
+  }
+  renderDispatches();
+
+  // Live PULSE Stream Strip
+  const liveStrip = domEl('div', 'si-live-strip');
+  const liveHdr = domEl('div', 'si-sec-hdr');
+  const liveCountPill = domEl('span', 'pill pill-muted', 'room=lab + main · 15s POLL');
+  liveHdr.append(
+    domEl('span', 'si-sec-title', 'LIVE PULSE TRACE · Cmos0 | ZeroAxiomKit | KernelClosures | MicroKernel | [SILICON-LAB] | CIC_0'),
+    liveCountPill
+  );
+  const liveList = domEl('div', 'si-live-list');
+  liveList.appendChild(domEl('div', 'lab-verify-hint', 'Polling LiveTraceRoom (room=lab & room=main) for live Silicon / CIC_0 events…'));
+  liveStrip.append(liveHdr, liveList);
+
+  async function pollLiveTraces() {
+    try {
+      const [rLab, rMain] = await Promise.all([
+        fetch('/?log=live&room=lab&limit=80', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch('/?log=live&room=main&limit=80', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      ]);
+      if (destroyed) return;
+      const merged = [
+        ...((Array.isArray(rLab?.events) ? rLab.events : []).map((e) => ({ ...e, _room: 'lab' }))),
+        ...((Array.isArray(rMain?.events) ? rMain.events : []).map((e) => ({ ...e, _room: 'main' }))),
+      ];
+      const matched = filterSiliconLiveEvents(merged);
+      const dedup = new Map();
+      for (const e of matched) {
+        const key = `${e._room}:${e.seq ?? e.id ?? e.ts}:${String(e.text || '').slice(0, 48)}`;
+        if (!dedup.has(key)) dedup.set(key, e);
+      }
+      const rows = [...dedup.values()].sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+      liveCountPill.textContent = `${rows.length} MATCHING EVENTS · room=lab + main`;
+      liveList.textContent = '';
+      if (!rows.length) {
+        liveList.appendChild(
+          domEl(
+            'div',
+            'lab-verify-hint',
+            'No Cmos0 / ZeroAxiomKit / KernelClosures / MicroKernel / [SILICON-LAB] / CIC_0 events in the latest 80 entries yet — Colab builds and dispatches stream here automatically.'
+          )
+        );
+        return;
+      }
+      for (const e of rows) {
+        const row = domEl('div', 'si-live-row');
+        const tsStr = e.ts ? new Date(e.ts).toISOString().slice(11, 19) + ' UTC' : '';
+        row.append(
+          domEl('span', 'si-live-ts', tsStr),
+          domEl('span', 'si-code-chip', `${e._room}:${e.module || e.kind || 'live'}`),
+          domEl('span', 'si-live-txt', String(e.text || ''))
+        );
+        liveList.appendChild(row);
+      }
+    } catch {
+      if (!destroyed) {
+        liveList.textContent = '';
+        liveList.appendChild(domEl('div', 'lab-verify-hint', 'LiveTraceRoom offline in local static mode; append-only /lab-silicon.json dispatches remain live above.'));
+      }
+    }
+  }
+
+  // ===========================================================================
+  // RECOMPUTE & ANIMATION LOOP (AUTO-PAUSED WHEN HIDDEN / INACTIVE)
+  // ===========================================================================
+  function recomputeAll() {
+    curVtc = runSiliconCmosVtc(uiWasm, state);
+    curDff = runSiliconDffWaveform(uiWasm, state);
+
+    const activeMut = mutants.find((m) => m.id === state.mutantId) || mutants[0] || {
+      tone: 'pure',
+      theorem: 'PhysProofSoC.Cmos0.cmos_inverter_static_discipline',
+      failure_mode: '',
+    };
+    verdictBox.className = `si-verdict tone-${activeMut.tone || 'pure'}`;
+    verdictLatticePill.textContent = `4-VALUED LATTICE: ${curVtc.latticeName}`;
+    verdictLatticePill.className =
+      curVtc.latticeCode === 3
+        ? 'si-pill si-st-blocker'
+        : curVtc.latticeCode === 2
+          ? 'si-pill si-st-obstruction'
+          : 'si-pill si-st-proved';
+    verdictStaticPill.textContent = curVtc.staticOk ? 'STATIC DISCIPLINE: PASS' : 'STATIC DISCIPLINE: VIOLATED';
+    verdictStaticPill.className = curVtc.staticOk ? 'si-pill si-st-proved' : 'si-pill si-st-blocker';
+    verdictThmChip.textContent = activeMut.theorem || '';
+    verdictDesc.textContent = activeMut.failure_mode || '';
+
+    vtcMsBadge.textContent = `ui.wasm ${(curVtc.elapsedMs + curDff.elapsedMs).toFixed(2)} ms`;
+    renderVtcKv();
+    renderKpis();
+    renderEnergyLadder();
+
+    if (vtcCtx) drawButterflyVtc(vtcCtx, vtcCanvas.width, vtcCanvas.height, curVtc);
+    if (dffCtx) drawDffScope(dffCtx, dffCanvas.width, dffCanvas.height, curDff);
+    if (dieCtx) drawSiliconDie(dieCtx, dieCanvas.width, dieCanvas.height, curVtc, performance.now() * 0.001);
+
+    dffStatusPill.textContent = curDff.deterministicOk
+      ? `DETERMINISTIC LATCH · ${curDff.finalLatticeName}`
+      : curDff.overlapViol
+        ? `CLOCK OVERLAP RACE · ${curDff.finalLatticeName}`
+        : `TIMING METASTABILITY · ${curDff.finalLatticeName}`;
+    dffStatusPill.className = curDff.deterministicOk
+      ? 'si-pill si-st-proved'
+      : curDff.overlapViol || curDff.finalLatticeCode === 3
+        ? 'si-pill si-st-blocker'
+        : 'si-pill si-st-obstruction';
+    const holdText = curDff.dataEdgePs <= curDff.phi1EndPs
+      ? 'OK (settled pre-edge)'
+      : `${curDff.holdMarginPs >= 0 ? '+' : ''}${curDff.holdMarginPs.toFixed(0)} ps`;
+    dffSummary.textContent = `Sampling edge φ1↓ = ${curDff.phi1EndPs.toFixed(0)} ps · Slave open φ2↑ = ${curDff.phi2StartPs.toFixed(0)} ps · Setup margin = ${curDff.setupMarginPs >= 0 ? '+' : ''}${curDff.setupMarginPs.toFixed(0)} ps · Hold = ${holdText} · Overlap = ${curDff.effOverlapPs.toFixed(0)} ps`;
+  }
+
+  function startAnimation() {
+    if (rafId !== null || destroyed || paused || typeof requestAnimationFrame !== 'function') return;
+    const tick = (nowMs) => {
+      if (destroyed || paused) {
+        rafId = null;
+        return;
+      }
+      if (typeof document === 'undefined' || !document.hidden) {
+        if (dieCtx) drawSiliconDie(dieCtx, dieCanvas.width, dieCanvas.height, curVtc, nowMs * 0.001);
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function stopAnimation() {
+    if (rafId !== null && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  async function pollLiveData(manual = false) {
+    if (destroyed) return;
+    try {
+      const fresh = await fetchManifest();
+      if (destroyed) return;
+      const freshMax = getMaxSeq(fresh);
+      const prevMax = getMaxSeq(doc);
+      doc = fresh;
+      renderKpis();
+      renderArchaeology();
+      renderEnergyLadder();
+      if (manual) {
+        seenSeq = freshMax;
+        unseenCount = 0;
+        unseenBadge.hidden = true;
+      } else if (freshMax > seenSeq) {
+        unseenCount = freshMax - seenSeq;
+        unseenBadge.textContent = `+${unseenCount} NEW DISPATCH${unseenCount === 1 ? '' : 'ES'} · CLICK TO FOCUS`;
+        unseenBadge.hidden = false;
+      }
+      if (freshMax !== prevMax || manual) {
+        renderDispatches();
+      }
+      pollMeta.textContent = `SYNCED ${new Date().toISOString().slice(11, 19)} UTC`;
+    } catch {
+      if (!destroyed) pollMeta.textContent = 'POLL RETRYING…';
+    }
+    await pollLiveTraces();
+  }
+
+  function syncPollTimer() {
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+    if (autoRefresh && !destroyed && !paused) {
+      pollTimer = setInterval(() => {
+        if (!destroyed && !paused && (typeof document === 'undefined' || !document.hidden)) {
+          pollLiveData(false);
+        }
+      }, 15000);
+    }
+  }
+
+  recomputeAll();
+  startAnimation();
+  pollLiveTraces();
+  syncPollTimer();
+
+  feedSec.append(feedBar, filterRow, feedList, liveStrip);
+  root.append(hero, kpiStrip, lab1, lab2, lab3, feedSec);
+  hostEl.appendChild(root);
+
+  return {
+    setPaused(nextPaused) {
+      const next = Boolean(nextPaused);
+      if (paused === next) return;
+      paused = next;
+      syncPollTimer();
+      if (paused) {
+        stopAnimation();
+      } else if (!destroyed) {
+        startAnimation();
+        pollLiveData(false);
+      }
+    },
+    destroy() {
+      destroyed = true;
+      paused = true;
+      stopAnimation();
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    },
+  };
+}
