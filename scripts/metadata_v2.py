@@ -982,11 +982,19 @@ def build_metadata_v2_and_pplg(
             decl_sig_sha = sha256_canonical(decl_sigs)
         else:
             decl_names = [str(x) for x in (rm.get("declNames") or prev_kt.get("decl_names") or [])]
-            decl_sig_sha = (rm.get("fingerprints") or {}).get("decl_sig_sha256") or sha256_canonical(decl_names)
+            decl_sig_sha = (
+                (rm.get("fingerprints") or {}).get("decl_sig_sha256")
+                or (prev_kt.get("fingerprints") or {}).get("decl_sig_sha256")
+                or sha256_canonical(decl_names)
+            )
 
-        axioms_list = sorted({str(a) for a in (rm.get("axioms") or [])})
-        axiom_sha = (rm.get("fingerprints") or {}).get("axiom_closure_sha256") or sha256_canonical(axioms_list)
-        axiom_mask = int(rm.get("axiomMask") or 0)
+        axioms_list = sorted({str(a) for a in (rm.get("axioms") or prev_kt.get("axioms") or [])})
+        axiom_sha = (
+            (rm.get("fingerprints") or {}).get("axiom_closure_sha256")
+            or (prev_kt.get("fingerprints") or {}).get("axiom_closure_sha256")
+            or sha256_canonical(axioms_list)
+        )
+        axiom_mask = int(rm.get("axiomMask") if rm.get("axiomMask") is not None else (prev_kt.get("axiom_mask") or 0))
 
         # Linked measurements (for empirical_links_sha256 — strictly deterministic from Layer 2 + lockfile!)
         mod_e3 = verified_e3_by_mod.get(mpath, [])
