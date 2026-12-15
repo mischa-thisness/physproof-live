@@ -429,14 +429,12 @@ function hydrateTagsManifest(doc) {
 const fetchJsonFb = (p, fb) =>
   fetch(p).then((r) => (r.ok ? r : fetch(fb))).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
+const setProofMap = (arr) => { proofMap = new Map((arr || []).map((p) => [p.module, p])); proofMap.all = arr || []; };
 let proofsManifestPromise = null;
 function ensureProofsManifestLoaded() {
   return (proofsManifestPromise ||= fetchJsonFb('/proofs.json', '/data/proofs.json').then((mf) => {
     if (!mf) { proofsManifestPromise = null; return null; }
-    if (Array.isArray(mf.proofs)) {
-      proofMap = new Map(mf.proofs.map((p) => [p.module, p]));
-      proofMap.all = mf.proofs;
-    }
+    if (Array.isArray(mf.proofs)) setProofMap(mf.proofs);
     return mf;
   }));
 }
@@ -1929,7 +1927,7 @@ async function ensureKernelDrawer(openState, autoProof = null) {
     });
   }
   const mf = await kernelVerifier.loadManifest();
-  proofMap = new Map((mf.proofs || []).map((p) => [p.module, p]));
+  setProofMap(mf.proofs);
   if (autoProof) {
     const target = typeof autoProof === 'string'
       ? (mf.proofs || []).find((p) => p.key === autoProof || p.decl === autoProof)
