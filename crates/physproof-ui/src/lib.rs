@@ -1208,6 +1208,7 @@ fn ln_f64(x: f64) -> f64 {
 fn exp_neg_f64(x: f64) -> f64 {
     const LN2: f64 = 0.6931471805599453;
     if x <= 0.0 { return 1.0; }
+    if x >= 709.0 { return 0.0; }
     let k = (x / LN2 + 0.5) as i32;
     let r = (k as f64) * LN2 - x;
     let p = 1.0 + r * (1.0 + r * (0.5 + r * (1.0 / 6.0 + r * (1.0 / 24.0 + r / 120.0))));

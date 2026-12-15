@@ -11,7 +11,7 @@ const READONLY_TOOLS = [
   {
     name: 'physproof_overview',
     description:
-      'Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, 56 nanoda_lib proofs, Epistemic Chronicle, Control Lab, Live Feeds, and Telemetry).',
+      'Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, 79 nanoda_lib proofs, Epistemic Chronicle, Control Lab, Live Feeds, and Telemetry).',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true },
     async execute() {
@@ -38,11 +38,11 @@ const READONLY_TOOLS = [
   },
   {
     name: 'physproof_read_live_feed',
-    description: 'Read recent forever append-only live feed events from LiveTraceRoom (rooms: main, lean-os, soc, control, engine).',
+    description: 'Read recent forever append-only live feed events from LiveTraceRoom (rooms: main, lean-os, soc, control, engine, lab).',
     inputSchema: {
       type: 'object',
       properties: {
-        room: { type: 'string', enum: ['main', 'lean-os', 'soc', 'control', 'engine'], default: 'main' },
+        room: { type: 'string', enum: ['main', 'lean-os', 'soc', 'control', 'engine', 'lab'], default: 'main' },
         limit: { type: 'integer', minimum: 1, maximum: 100, default: 30 },
       },
       additionalProperties: false,
@@ -50,7 +50,7 @@ const READONLY_TOOLS = [
     annotations: { readOnlyHint: true },
     async execute(args = {}) {
       const room =
-        args.room === 'lean-os' || args.room === 'soc' || args.room === 'control' || args.room === 'engine'
+        args.room === 'lean-os' || args.room === 'soc' || args.room === 'control' || args.room === 'engine' || args.room === 'lab'
           ? args.room
           : 'main';
       const limit = Math.max(1, Math.min(100, Number(args.limit) || 30));
@@ -77,7 +77,7 @@ const READONLY_TOOLS = [
   },
   {
     name: 'physproof_list_proofs',
-    description: 'List all 56 kernel-verified lean4export v3.1.0 proof closures (/proofs.json) verified by Rust nanoda_lib.',
+    description: 'List all 79 kernel-verified lean4export v3.1.0 proof closures (/proofs.json) verified by Rust nanoda_lib.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true },
     async execute() {

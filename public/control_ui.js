@@ -1367,7 +1367,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
 
   function frame(now) {
     rafId = 0;
-    if (paused) return;
+    if (paused || !running || (typeof document !== 'undefined' && document.hidden)) return;
     if (!lastFrameMs) lastFrameMs = now;
     const dtMs = Math.min(50, Math.max(0, now - lastFrameMs));
     lastFrameMs = now;
@@ -1380,23 +1380,35 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       fpsTimer = 0;
     }
 
-    if (running) {
-      const targetHz = sysId === 2 ? 32 : 240;
-      stepAccum += (dtMs / 1000) * targetHz;
-      const nSteps = Math.min(12, Math.floor(stepAccum));
-      if (nSteps > 0) {
-        stepAccum -= nSteps;
-        wasm.step_n(nSteps);
-      }
+    const targetHz = sysId === 2 ? 32 : 240;
+    stepAccum += (dtMs / 1000) * targetHz;
+    const nSteps = Math.min(12, Math.floor(stepAccum));
+    if (nSteps > 0) {
+      stepAccum -= nSteps;
+      wasm.step_n(nSteps);
     }
     drawAll(false, now);
     rafId = requestAnimationFrame(frame);
   }
 
   function startLoop() {
-    if (paused || rafId) return;
+    if (paused || !running || rafId || (typeof document !== 'undefined' && document.hidden)) return;
     lastFrameMs = 0;
     rafId = requestAnimationFrame(frame);
+  }
+
+  const onVisChange = () => {
+    if (document.hidden) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    } else if (!paused && running) {
+      startLoop();
+    }
+  };
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisChange);
   }
 
   phaseCanvas.addEventListener('pointerdown', (e) => {
@@ -1440,6 +1452,12 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       running = !running;
       playBtn.textContent = running ? 'PAUSE' : 'PLAY';
       playBtn.setAttribute('aria-pressed', running ? 'true' : 'false');
+      if (running) startLoop();
+      else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        drawAll(true);
+      }
     });
   }
 
@@ -1484,13 +1502,28 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   return {
     setPaused(nextPaused) {
       paused = Boolean(nextPaused);
-      if (paused && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      } else if (!paused) {
+      if (paused) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        if (liveWs) {
+          try { liveWs.close(); } catch (_) {}
+          liveWs = null;
+        }
+      } else {
+        drawAll(true);
         startLoop();
+        if (liveOn && !liveWs) setLiveStream(true);
       }
     },
     reset: resetSim,
+    destroy() {
+      paused = true;
+      running = false;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisChange);
+      setLiveStream(false);
+    },
   };
 }

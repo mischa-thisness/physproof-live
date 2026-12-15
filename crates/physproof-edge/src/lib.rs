@@ -1051,7 +1051,18 @@ fn is_live_data_path(path: &[u8]) -> bool {
         }
     }
     if starts_with(path, b"/engine-nodes-") && ends_with(path, b".bin") && path.len() > 18 {
-        if is_valid_slug_segment(unsafe { path.get_unchecked(14..path.len() - 4) }) {
+        let seg = unsafe { path.get_unchecked(14..path.len() - 4) };
+        let mut ok_digits = !seg.is_empty();
+        let mut di = 0usize;
+        while di < seg.len() {
+            let ch = unsafe { *seg.get_unchecked(di) };
+            if !(ch >= b'0' && ch <= b'9') {
+                ok_digits = false;
+                break;
+            }
+            di += 1;
+        }
+        if ok_digits {
             return true;
         }
     }
@@ -1491,14 +1502,23 @@ pub unsafe extern "C" fn check_scanner_path(len: u32) -> u32 {
 pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
     let hlen = html_len as usize;
     let mlen = meta_len as usize;
-    if mlen < 7 {
+    const MAX_SSR_IN: usize = 4 * 1024 * 1024;
+    const MAX_SSR_OUT: usize = 8 * 1024 * 1024;
+    if mlen < 7 || hlen > MAX_SSR_IN || mlen > MAX_SSR_IN || hlen.saturating_add(mlen) > MAX_SSR_IN {
         return 0;
     }
     let base = scratch_base();
-    let out_start = (base + hlen + mlen + 15) & !15;
+    let in_end = match base.checked_add(hlen).and_then(|x| x.checked_add(mlen)) {
+        Some(x) => x,
+        None => return 0,
+    };
+    if !unsafe { ensure_bytes(in_end) } {
+        return 0;
+    }
+    let out_start = (in_end + 15) & !15;
     let meta_ptr = (base + hlen) as *const u8;
     let boot_len = unsafe { rd_u32_le(meta_ptr, 2) as usize };
-    let out_cap = hlen.saturating_add(mlen).saturating_add(1024);
+    let mut out_cap = hlen.saturating_add(mlen).saturating_add(1024);
     if !unsafe { ensure_bytes(out_start.saturating_add(out_cap)) } {
         return 0;
     }
@@ -1548,14 +1568,47 @@ pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
 
         let mut i = 0usize;
         let mut o = 0usize;
+        let mut boot_emitted = false;
+
+        macro_rules! reserve_out {
+            ($extra:expr) => {{
+                let need = match o.checked_add($extra) {
+                    Some(v) => v,
+                    None => return 0,
+                };
+                if need > out_cap {
+                    if need > MAX_SSR_OUT {
+                        return 0;
+                    }
+                    let next_cap = need.saturating_add(4096).min(MAX_SSR_OUT);
+                    let next_end = match out_start.checked_add(next_cap) {
+                        Some(v) => v,
+                        None => return 0,
+                    };
+                    if !ensure_bytes(next_end) {
+                        return 0;
+                    }
+                    out_cap = next_cap;
+                }
+            }};
+        }
 
         macro_rules! emit {
             ($src:expr, $n:expr) => {{
                 let cnt = $n;
                 if cnt > 0 {
+                    reserve_out!(cnt);
                     core::ptr::copy_nonoverlapping($src, out.add(o), cnt);
                     o += cnt;
                 }
+            }};
+        }
+
+        macro_rules! emit_byte {
+            ($val:expr) => {{
+                reserve_out!(1);
+                *out.add(o) = $val;
+                o += 1;
             }};
         }
 
@@ -1566,16 +1619,14 @@ pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
                 if s.len() >= 15 && eq_bytes(&s[..15], b"href=\"/app.css\"") {
                     emit!(b"href=\"/app.css?v=".as_ptr(), 17);
                     emit!(rev_ptr, rev_len);
-                    *out.add(o) = b'"';
-                    o += 1;
+                    emit_byte!(b'"');
                     i += 15;
                     continue;
                 }
                 if s.len() >= 14 && eq_bytes(&s[..14], b"href=\"/app.js\"") {
                     emit!(b"href=\"/app.js?v=".as_ptr(), 16);
                     emit!(rev_ptr, rev_len);
-                    *out.add(o) = b'"';
-                    o += 1;
+                    emit_byte!(b'"');
                     i += 14;
                     continue;
                 }
@@ -1584,15 +1635,15 @@ pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
                 if eq_bytes(s, b"src=\"/app.js\"") {
                     emit!(b"src=\"/app.js?v=".as_ptr(), 15);
                     emit!(rev_ptr, rev_len);
-                    *out.add(o) = b'"';
-                    o += 1;
+                    emit_byte!(b'"');
                     i += 13;
                     continue;
                 }
-            } else if b == b'<' && i + 15 <= hlen {
+            } else if b == b'<' && i + 15 <= hlen && !boot_emitted {
                 let s = core::slice::from_raw_parts(html.add(i), 15);
                 if eq_bytes(s, b"<!--PPL_BOOT-->") && boot_len > 0 {
                     emit!(boot_ptr, boot_len);
+                    boot_emitted = true;
                     i += 15;
                     continue;
                 }
@@ -1623,8 +1674,7 @@ pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
                             if lt < hlen {
                                 emit!(html.add(i), gt + 1 - i);
                                 emit!(val_ptrs[matched], val_lens[matched]);
-                                *out.add(o) = b'<';
-                                o += 1;
+                                emit_byte!(b'<');
                                 i = lt + 1;
                                 continue;
                             }
@@ -1632,8 +1682,7 @@ pub unsafe extern "C" fn ssr_hydrate_html(html_len: u32, meta_len: u32) -> u32 {
                     }
                 }
             }
-            *out.add(o) = b;
-            o += 1;
+            emit_byte!(b);
             i += 1;
         }
         o as u32

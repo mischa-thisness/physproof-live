@@ -1638,7 +1638,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       'REALITY ANCHORS',
       `${fmtNum(headM.e3_modules ?? ebData.e3Total)} lab · ${fmtNum(headM.b3_edges ?? ebData.b3Total)} chip`,
       'j-d-crown',
-      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns · ${fmtNum(headM.wasm_proofs ?? 56)} nanoda_lib Wasm proofs`
+      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns · ${fmtNum(headM.wasm_proofs ?? 79)} nanoda_lib Wasm proofs`
     );
     addKpi(
       'OPEN PROOF DEBT',

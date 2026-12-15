@@ -4380,10 +4380,22 @@ export function createLiveUi(ctx) {
     renderBuildTelemetry(snap, false);
   }
 
+  const MAX_BUILD_SNAPS = 12;
+  function putBuildSnapshot(runId, snap) {
+    if (!runId || !snap) return;
+    if (buildSnapshotsByRunId.has(runId)) buildSnapshotsByRunId.delete(runId);
+    buildSnapshotsByRunId.set(runId, snap);
+    while (buildSnapshotsByRunId.size > MAX_BUILD_SNAPS) {
+      const oldest = buildSnapshotsByRunId.keys().next().value;
+      if (oldest !== undefined) buildSnapshotsByRunId.delete(oldest);
+      else break;
+    }
+  }
+
   function scheduleBuildTelemetryRender(build, fromHistorySelect = false) {
     if (!build) return;
     if (build.run_id && Array.isArray(build.samples)) {
-      buildSnapshotsByRunId.set(build.run_id, build);
+      putBuildSnapshot(build.run_id, build);
     }
     if (!fromHistorySelect) {
       ctx.setLatestBuild(build);
@@ -4469,7 +4481,7 @@ export function createLiveUi(ctx) {
     if (!snap && latestBuild && latestBuild.run_id === delta.run_id && Array.isArray(latestBuild.samples)) {
       snap = latestBuild;
       if (!Array.isArray(snap.modules)) snap.modules = [];
-      buildSnapshotsByRunId.set(delta.run_id, snap);
+      putBuildSnapshot(delta.run_id, snap);
     }
     if (!snap) {
       if ((ctx.getCurrentMode() === 'telemetry' || !livePaneEl.hidden) && !bgBuildFetching.has(delta.run_id)) {
@@ -4491,7 +4503,7 @@ export function createLiveUi(ctx) {
             if (!fetched.total_runs && curLatest?.total_runs) {
               fetched.total_runs = curLatest.total_runs;
             }
-            buildSnapshotsByRunId.set(fetched.run_id, fetched);
+            putBuildSnapshot(fetched.run_id, fetched);
             if (!selectedBuildRunId || selectedBuildRunId === fetched.run_id) {
               scheduleBuildTelemetryRender(fetched, false);
             } else if (currentRenderedBuild || curLatest) {
@@ -4564,7 +4576,7 @@ export function createLiveUi(ctx) {
         if (!doc.build.total_runs && curLatest?.total_runs) {
           doc.build.total_runs = curLatest.total_runs;
         }
-        buildSnapshotsByRunId.set(doc.build.run_id, doc.build);
+        putBuildSnapshot(doc.build.run_id, doc.build);
         renderBuildTelemetry(doc.build, true);
       }
     } catch (_) {}
@@ -4949,7 +4961,7 @@ export function createLiveUi(ctx) {
       build.total_runs = latestBuild.total_runs;
     }
     if (build.run_id && Array.isArray(build.samples)) {
-      buildSnapshotsByRunId.set(build.run_id, build);
+      putBuildSnapshot(build.run_id, build);
     }
     if (!fromHistorySelect) {
       ctx.setLatestBuild(build);

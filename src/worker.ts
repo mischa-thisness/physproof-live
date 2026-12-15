@@ -68,8 +68,8 @@ import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.26';
-const ROOT_CACHE_PATH = '/__edge_root_v60';
+const ASSET_REV = '0.18.27';
+const ROOT_CACHE_PATH = '/__edge_root_v61';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v46';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v46';
 
@@ -147,12 +147,24 @@ async function withEdgeCache(
   const cache = !bypass && (request.method === 'GET' || request.method === 'HEAD') ? getEdgeCache() : null;
   const revSep = cacheUrl.includes('?') ? '&' : '?';
   const cacheKey = new Request(`${cacheUrl}${revSep}_rev=${ASSET_REV}`, { method: 'GET' });
+  const inm = request.headers.get('If-None-Match');
+  const etagMatches = (respHeaders: Headers): boolean => {
+    if (!inm) return false;
+    const etag = respHeaders.get('ETag');
+    if (!etag) return false;
+    const norm = (s: string) => s.trim().replace(/^W\//, '');
+    const target = norm(etag);
+    return inm === '*' || inm.split(',').some((t) => norm(t) === target);
+  };
   if (cache) {
     try {
       const hit = await cache.match(cacheKey);
       if (hit) {
         const h = new Headers(hit.headers);
         h.set('X-Edge-Cache', 'HIT');
+        if (etagMatches(h)) {
+          return new Response(null, { status: 304, headers: h });
+        }
         return new Response(request.method === 'HEAD' ? null : hit.body, {
           status: hit.status,
           headers: h,
@@ -162,16 +174,21 @@ async function withEdgeCache(
   }
 
   const res = await producer();
-  if (cache && res.status === 200) {
+  const resCc = (res.headers.get('Cache-Control') || '').toLowerCase();
+  const cacheable = cache && res.status === 200 && !resCc.includes('no-store') && !resCc.includes('private');
+  if (cacheable) {
     const h = new Headers(res.headers);
     h.set('X-Edge-Cache', 'MISS');
     if (request.method === 'HEAD') {
       const toStore = new Response(res.body, { status: 200, headers: h });
       ctx.waitUntil(cache.put(cacheKey, toStore).catch(() => {}));
-      return new Response(null, { status: 200, headers: h });
+      return new Response(null, { status: etagMatches(h) ? 304 : 200, headers: h });
     }
     const toStore = new Response(res.clone().body, { status: 200, headers: h });
     ctx.waitUntil(cache.put(cacheKey, toStore).catch(() => {}));
+    if (etagMatches(h)) {
+      return new Response(null, { status: 304, headers: h });
+    }
     return new Response(res.body, {
       status: 200,
       headers: h,
@@ -800,6 +817,13 @@ async function handleRootHtml(
           : liveBuild;
       const buildLeanOsSnap = leanOsBuild === DO_TIMEOUT ? null : leanOsBuild;
 
+      if (!htmlRes.ok || !wasmRes.ok) {
+        return new Response('upstream_asset_unavailable', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY_HEADERS },
+        });
+      }
+      const doDegraded = liveState === null || liveBuild === DO_TIMEOUT || leanOsState === null || socState === null;
       const [htmlText, wasmBuf] = await Promise.all([htmlRes.text(), wasmRes.arrayBuffer()]);
       const wasmB64 = bytesToBase64(new Uint8Array(wasmBuf));
       const cf = (request.cf as Record<string, unknown> | undefined) || {};
@@ -835,7 +859,10 @@ async function handleRootHtml(
 
       const headers = new Headers(htmlRes.headers);
       headers.set('Content-Type', 'text/html; charset=utf-8');
-      headers.set('Cache-Control', 'public, max-age=15, s-maxage=120, stale-while-revalidate=600');
+      headers.set(
+        'Cache-Control',
+        doDegraded ? 'no-store' : 'public, max-age=15, s-maxage=120, stale-while-revalidate=600'
+      );
       headers.set('Accept-CH', ACCEPT_CH);
       headers.set('Vary', 'Accept, Accept-Encoding');
       headers.set('Link', EARLY_HINTS_LINK);
@@ -873,8 +900,16 @@ async function handleLogQuery(
       ctx,
       async () => {
         const snap = await buildLiveStatusSnapshot(env);
+        const roomsObj = (snap as { rooms?: Record<string, { status?: unknown } | null> })?.rooms || {};
+        const degraded =
+          !roomsObj.main ||
+          roomsObj.main.status === null ||
+          !roomsObj['lean-os'] ||
+          roomsObj['lean-os'].status === null ||
+          !roomsObj.soc ||
+          roomsObj.soc.status === null;
         return readonlyJsonResponse(snap, 200, {
-          'Cache-Control': 'public, max-age=5, s-maxage=10, stale-while-revalidate=60',
+          'Cache-Control': degraded ? 'no-store' : 'public, max-age=5, s-maxage=10, stale-while-revalidate=60',
         });
       },
       bypass
@@ -897,8 +932,9 @@ async function handleLogQuery(
           includeEvents,
           limit: lim,
         });
-        return readonlyJsonResponse(snap, 200, {
-          'Cache-Control': 'public, max-age=5, s-maxage=10, stale-while-revalidate=60',
+        const isErr = Boolean(snap && typeof snap === 'object' && 'error' in (snap as Record<string, unknown>));
+        return readonlyJsonResponse(snap, isErr ? 503 : 200, {
+          'Cache-Control': isErr ? 'no-store' : 'public, max-age=5, s-maxage=10, stale-while-revalidate=60',
         });
       },
       bypass
@@ -1388,25 +1424,39 @@ async function handleSourceQuery(
       const ghRaw = `https://raw.githubusercontent.com/mischa-thisness/${repoSlug}/${r}/${rawPath}`;
       return fetch(ghRaw, {
         headers: { 'User-Agent': `physproof-live/${ASSET_REV} (+https://physproof.thisness.us)` },
+        signal: AbortSignal.timeout(8000),
       });
     };
 
     let usedRef = ref;
-    let res = await fetchRaw(ref);
-    if (res.status === 404 && ref !== 'main') {
-      usedRef = 'main';
-      res = await fetchRaw('main');
+    let res: Response;
+    try {
+      res = await fetchRaw(ref);
+      if (res.status === 404 && ref !== 'main') {
+        usedRef = 'main';
+        res = await fetchRaw('main');
+      }
+    } catch (_) {
+      return readonlyJsonResponse(
+        { ok: false, error: 'upstream_timeout', repo: repoSlug, ref: usedRef, path: rawPath },
+        504,
+        { 'Cache-Control': 'no-store' }
+      );
     }
     if (!res.ok) {
       return readonlyJsonResponse(
         { ok: false, error: `upstream_${res.status}`, repo: repoSlug, ref: usedRef, path: rawPath },
         res.status === 404 ? 404 : 502,
-        { 'Cache-Control': 'public, max-age=60' }
+        { 'Cache-Control': res.status === 404 ? 'public, max-age=60' : 'no-store' }
       );
+    }
+    const contentLen = Number(res.headers.get('Content-Length') || '0');
+    if (Number.isFinite(contentLen) && contentLen > 600_000) {
+      return readonlyJsonResponse({ ok: false, error: 'source_too_large' }, 413, { 'Cache-Control': 'no-store' });
     }
     const content = await res.text();
     if (content.length > 600_000) {
-      return readonlyJsonResponse({ ok: false, error: 'source_too_large' }, 413);
+      return readonlyJsonResponse({ ok: false, error: 'source_too_large' }, 413, { 'Cache-Control': 'no-store' });
     }
     const lines = content ? content.split('\n').length : 0;
     return readonlyJsonResponse(
@@ -2129,12 +2179,16 @@ async function handleLiveIngest(
     return jsonResponse({ error: 'ingest_payload_too_large', max_bytes: MAX_INGEST_BYTES }, 413);
   }
 
-  let batch: IngestBatch;
+  let batchRaw: unknown;
   try {
-    batch = JSON.parse(rawText) as IngestBatch;
+    batchRaw = JSON.parse(rawText);
   } catch (_) {
     return jsonResponse({ error: 'invalid_json' }, 400);
   }
+  if (!batchRaw || typeof batchRaw !== 'object' || Array.isArray(batchRaw)) {
+    return jsonResponse({ error: 'invalid_ingest_payload' }, 400);
+  }
+  const batch = batchRaw as IngestBatch;
 
   const rowCount =
     (Array.isArray(batch.events) ? batch.events.length : 0) +
@@ -2266,13 +2320,13 @@ async function handleTelemetryBackfill(request: Request, env: Env): Promise<Resp
   const authErr = await requireIngestBearer(request, env);
   if (authErr) return authErr;
 
-  let body: { rows?: HistoricalTelemetryBackfillRow[] };
+  let body: { rows?: HistoricalTelemetryBackfillRow[] } | null;
   try {
-    body = (await request.json()) as { rows?: HistoricalTelemetryBackfillRow[] };
+    body = (await request.json()) as { rows?: HistoricalTelemetryBackfillRow[] } | null;
   } catch (_) {
     return jsonResponse({ error: 'invalid_json' }, 400);
   }
-  if (!Array.isArray(body.rows)) {
+  if (!body || typeof body !== 'object' || !Array.isArray(body.rows)) {
     return jsonResponse({ error: 'missing_rows_array' }, 400);
   }
   const res = await env.TELEMETRY_HUB.getByName('global').backfillHistorical(body.rows);
@@ -2329,16 +2383,25 @@ async function handleTelemetryIngest(
     return jsonResponse({ error: 'payload_too_large' }, 413);
   }
 
-  let payload: ClientTelemetryPayload;
+  let parsedRaw: unknown;
   try {
-    payload = JSON.parse(rawText) as ClientTelemetryPayload;
+    parsedRaw = JSON.parse(rawText);
   } catch (_) {
     return jsonResponse({ error: 'invalid_json' }, 400);
   }
+  if (!parsedRaw || typeof parsedRaw !== 'object' || Array.isArray(parsedRaw)) {
+    return jsonResponse({ error: 'invalid_payload' }, 400);
+  }
+  const payload = parsedRaw as ClientTelemetryPayload;
 
   const edge = extractEdgeContext(request, 'browser-js');
-  const sid = (payload.sid || crypto.randomUUID()).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
-  const kind = (payload.kind || 'boot').slice(0, 16);
+  const rawSid = typeof payload.sid === 'string' ? payload.sid : '';
+  const cleanSid = rawSid.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+  if (rawSid && !cleanSid) {
+    return jsonResponse({ error: 'invalid_sid' }, 400);
+  }
+  const sid = cleanSid || crypto.randomUUID();
+  const kind = (typeof payload.kind === 'string' && payload.kind ? payload.kind : 'boot').slice(0, 16);
 
   // Per-session & per-isolate burst guard prevents unauthenticated POST floods from hammering DO SQLite
   const now = Date.now();
@@ -2453,12 +2516,21 @@ async function handleGitHubWebhook(
   if (ghEvent === 'ping') return jsonResponse({ ok: true, event: 'ping' }, 200);
   if (ghEvent !== 'push') return jsonResponse({ ok: true, ignored: ghEvent }, 200);
 
-  const payload = JSON.parse(new TextDecoder().decode(body)) as {
+  let payload: {
     ref?: string;
     after?: string;
     repository?: { full_name?: string };
     head_commit?: { id?: string; timestamp?: string; message?: string };
   };
+  try {
+    const parsed = JSON.parse(new TextDecoder().decode(body));
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return jsonResponse({ error: 'invalid_webhook_payload' }, 400);
+    }
+    payload = parsed as typeof payload;
+  } catch (_) {
+    return jsonResponse({ error: 'invalid_webhook_json' }, 400);
+  }
   if (payload.ref !== 'refs/heads/main') {
     return jsonResponse({ ok: true, ignored_ref: payload.ref }, 200);
   }
@@ -2524,6 +2596,9 @@ async function handleSyncUpload(
 
   if (target === 'physproof.bin') {
     const buf = await request.arrayBuffer();
+    if (buf.byteLength === 0 || buf.byteLength > 896 * 1024) {
+      return jsonResponse({ error: 'physproof_bin_size_out_of_bounds', max_bytes: 896 * 1024 }, 413);
+    }
     const errCode = validatePpl2Wasm(buf);
     if (errCode !== 0) {
       return jsonResponse({ error: 'invalid_ppl2_wasm_check', code: errCode }, 400);
@@ -2547,6 +2622,9 @@ async function handleSyncUpload(
 
   if (target === 'graph.bin') {
     const buf = await request.arrayBuffer();
+    if (buf.byteLength === 0 || buf.byteLength > 4 * 1024 * 1024) {
+      return jsonResponse({ error: 'graph_bin_size_out_of_bounds', max_bytes: 4 * 1024 * 1024 }, 413);
+    }
     const errCode = validatePplgWasm(buf);
     if (errCode !== 0) {
       return jsonResponse({ error: 'invalid_pplg_wasm_check', code: errCode }, 400);
@@ -2562,7 +2640,11 @@ async function handleSyncUpload(
 
   if (target === 'proofs/manifest.json') {
     const text = await request.text();
-    JSON.parse(text);
+    try {
+      JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_proofs_manifest_json' }, 400);
+    }
     await env.CORPUS_R2.put('proofs/manifest.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
@@ -2585,7 +2667,7 @@ async function handleSyncUpload(
 
   if (target === 'riscv/lean-os.json') {
     const text = await request.text();
-    const parsed = JSON.parse(text) as {
+    let parsed: {
       lean_version?: string;
       sorrys?: number;
       qemu_uart?: string;
@@ -2595,6 +2677,11 @@ async function handleSyncUpload(
       };
       superopt_trace?: unknown[];
     };
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_lean_os_json' }, 400);
+    }
     await env.CORPUS_R2.put('riscv/lean-os.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
     });
@@ -2612,7 +2699,7 @@ async function handleSyncUpload(
       .join(' · ');
     ctx.waitUntil(
       Promise.all([
-        purgeEdgeCache(url.origin, ['/lean-os.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
+        purgeEdgeCache(url.origin, ['/lean-os.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
         env.LIVE_TRACE.getByName('lean-os')
           .ingest({
             session_id: 'lean-os-sync',
@@ -2753,7 +2840,7 @@ async function handleSyncUpload(
 
   if (target === 'soc/manifest.json') {
     const text = await request.text();
-    const parsed = JSON.parse(text) as {
+    let parsed: {
       schema?: string;
       version?: string;
       axiom_audit?: { theorem_count?: number; passed?: boolean };
@@ -2765,7 +2852,12 @@ async function handleSyncUpload(
         yosys_ecp5?: { status?: string };
       };
     };
-    if (parsed.schema !== 'physproof-soc-manifest/v1') {
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_soc_manifest_json' }, 400);
+    }
+    if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'physproof-soc-manifest/v1') {
       return jsonResponse({ error: 'invalid_soc_manifest_schema' }, 400);
     }
     const crc = crc32HexWasm(text);
@@ -2836,8 +2928,13 @@ async function handleSyncUpload(
 
   if (target === 'tags.json') {
     const text = await request.text();
-    const parsed = JSON.parse(text) as { schema?: string; count?: number };
-    if (parsed.schema !== 'ppl-tags-v1') {
+    let parsed: { schema?: string; count?: number };
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_tags_json' }, 400);
+    }
+    if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'ppl-tags-v1') {
       return jsonResponse({ error: 'invalid_tags_schema' }, 400);
     }
     await env.CORPUS_R2.put('head/tags.json', text, {
@@ -2849,11 +2946,18 @@ async function handleSyncUpload(
 
   if (target === 'env-manifest.json') {
     const text = await request.text();
-    const parsed = JSON.parse(text) as { schema?: string; leanVersion?: string };
+    let parsed: { schema?: string; leanVersion?: string };
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_env_manifest_json' }, 400);
+    }
     if (
-      parsed.schema !== 'ppl-env-manifest-v1' &&
-      parsed.schema !== 'ppl-env-manifest-v2' &&
-      !parsed.leanVersion
+      !parsed ||
+      typeof parsed !== 'object' ||
+      (parsed.schema !== 'ppl-env-manifest-v1' &&
+        parsed.schema !== 'ppl-env-manifest-v2' &&
+        !parsed.leanVersion)
     ) {
       return jsonResponse({ error: 'invalid_env_manifest_schema' }, 400);
     }
@@ -2868,8 +2972,13 @@ async function handleSyncUpload(
 
   if (target === 'chronicle.json') {
     const text = await request.text();
-    const parsed = JSON.parse(text) as { schema?: string; milestones?: unknown[] };
-    if (parsed.schema !== 'ppl-chronicle-v1' || !Array.isArray(parsed.milestones)) {
+    let parsed: { schema?: string; milestones?: unknown[] };
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_chronicle_json' }, 400);
+    }
+    if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'ppl-chronicle-v1' || !Array.isArray(parsed.milestones)) {
       return jsonResponse({ error: 'invalid_chronicle_schema' }, 400);
     }
     const crc = crc32HexWasm(text);
@@ -2889,8 +2998,13 @@ async function handleSyncUpload(
 
   if (target === 'history.json') {
     const text = await request.text();
-    const parsed = JSON.parse(text) as { schema?: string; points?: unknown[] };
-    if (parsed.schema !== 'ppl-history-v1' || !Array.isArray(parsed.points)) {
+    let parsed: { schema?: string; points?: unknown[] };
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_history_json' }, 400);
+    }
+    if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'ppl-history-v1' || !Array.isArray(parsed.points)) {
       return jsonResponse({ error: 'invalid_history_schema' }, 400);
     }
     const crc = crc32HexWasm(text);
@@ -2910,8 +3024,13 @@ async function handleSyncUpload(
 
   if (target && /^dossiers\/[a-zA-Z0-9_-]{1,64}\.json$/.test(target)) {
     const text = await request.text();
-    const parsed = JSON.parse(text) as { schema?: string; area_slug?: string; modules?: Record<string, unknown> };
-    if (parsed.schema !== 'ppl-dossier-shard-v2' || typeof parsed.modules !== 'object' || !parsed.modules) {
+    let parsed: { schema?: string; area_slug?: string; modules?: Record<string, unknown> };
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_dossier_shard_json' }, 400);
+    }
+    if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'ppl-dossier-shard-v2' || typeof parsed.modules !== 'object' || !parsed.modules) {
       return jsonResponse({ error: 'invalid_dossier_shard_schema' }, 400);
     }
     const slug = target.slice('dossiers/'.length, -'.json'.length);
@@ -2968,7 +3087,7 @@ async function handleSyncUpload(
       customMetadata: {
         crc32: crc,
         ed25519_verified: 'true',
-        ed25519_sig: sigRaw.slice(0, 128),
+        ed25519_sig: sigRaw.trim().slice(0, 128),
         ...(sha ? { head_sha: sha } : {}),
       },
     });
@@ -2989,7 +3108,12 @@ async function handleSyncUpload(
 
   if (target === 'meta.json') {
     const text = await request.text();
-    const parsed = JSON.parse(text) as { schema?: string; head_sha?: string };
+    let parsed: { schema?: string; head_sha?: string };
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_meta_json' }, 400);
+    }
     if ((parsed.schema !== 'ppl3' && parsed.schema !== 'ppl2') || !parsed.head_sha) {
       return jsonResponse({ error: 'invalid_meta_schema' }, 400);
     }
@@ -3123,31 +3247,38 @@ async function dispatchFetch(
 
   if (pathname === '/engine.bin' || /^\/engine-nodes-[0-9]{1,8}\.bin$/.test(pathname)) {
     const r2Key = pathname === '/engine.bin' ? 'engine/engine.bin' : `engine${pathname}`;
-    return withEdgeCache(`${url.origin}${pathname}`, request, ctx, async () => {
-      const obj = await env.CORPUS_R2.get(r2Key);
-      if (!obj) {
-        return readonlyJsonResponse(
-          { available: false, reason: 'awaiting_attested_pple_v1' },
-          404,
-          { 'Cache-Control': 'public, max-age=60' }
-        );
-      }
-      const ed25519Sig = obj.customMetadata?.ed25519_sig || '';
-      const crc32Meta = obj.customMetadata?.crc32 || '';
-      return new Response(obj.body, {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/octet-stream',
-          'Cache-Control': 'public, max-age=120, stale-while-revalidate=3600',
-          ETag: obj.httpEtag,
-          'X-Corpus-Source': 'r2',
-          ...(ed25519Sig ? { 'X-PhysProof-Ed25519-Sig': ed25519Sig } : {}),
-          ...(crc32Meta ? { 'X-PhysProof-CRC32': crc32Meta } : {}),
-          ...SECURITY_HEADERS,
-          ...READONLY_AGENT_HEADERS,
-        },
-      });
-    });
+    const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+    return withEdgeCache(
+      `${url.origin}${pathname}`,
+      request,
+      ctx,
+      async () => {
+        const obj = await env.CORPUS_R2.get(r2Key);
+        if (!obj) {
+          return readonlyJsonResponse(
+            { available: false, reason: 'awaiting_attested_pple_v1' },
+            404,
+            { 'Cache-Control': 'public, max-age=60' }
+          );
+        }
+        const ed25519Sig = obj.customMetadata?.ed25519_sig || '';
+        const crc32Meta = obj.customMetadata?.crc32 || '';
+        return new Response(obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/octet-stream',
+            'Cache-Control': bypass ? 'no-store' : 'public, max-age=120, stale-while-revalidate=3600',
+            ETag: obj.httpEtag,
+            'X-Corpus-Source': 'r2',
+            ...(ed25519Sig ? { 'X-PhysProof-Ed25519-Sig': ed25519Sig } : {}),
+            ...(crc32Meta ? { 'X-PhysProof-CRC32': crc32Meta } : {}),
+            ...SECURITY_HEADERS,
+            ...READONLY_AGENT_HEADERS,
+          },
+        });
+      },
+      bypass
+    );
   }
 
   const proofMatch = pathname.match(/^\/proof-([a-zA-Z0-9_-]{1,64})\.ndjson\.gz$/);
@@ -3187,6 +3318,11 @@ async function dispatchFetch(
     }
     if (request.method === 'PUT') {
       return handleSyncUpload(request, env, ctx);
+    }
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return jsonResponse({ error: 'method_not_allowed' }, 405, {
+        Allow: 'GET, HEAD, POST, PUT, OPTIONS',
+      });
     }
     if (url.searchParams.has('log')) {
       return handleLogQuery(request, env, ctx);

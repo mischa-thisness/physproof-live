@@ -2144,16 +2144,38 @@ export function createTelemetryUi(ctx) {
       const r = await fetch('/?log=archive');
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const doc = await r.json();
-      const chunks = Array.isArray(doc?.chunks) ? doc.chunks : Array.isArray(doc?.archives) ? doc.archives : [];
+      let chunks = [];
+      let rollupCount = 0;
+      let sessionChunkCount = 0;
+      let activeStreams = 0;
+      if (doc?.manifests && typeof doc.manifests === 'object') {
+        for (const m of Object.values(doc.manifests)) {
+          if (!m || typeof m !== 'object') continue;
+          const mChunks = Array.isArray(m.chunks) ? m.chunks : [];
+          if (mChunks.length) {
+            activeStreams += 1;
+            chunks.push(...mChunks);
+          }
+          if (Array.isArray(m.rollups)) rollupCount += m.rollups.length;
+          if (Array.isArray(m.session_chunks)) sessionChunkCount += m.session_chunks.length;
+        }
+      } else {
+        chunks = Array.isArray(doc?.chunks) ? doc.chunks : Array.isArray(doc?.archives) ? doc.archives : [];
+      }
       const totalEvs = chunks.reduce((a, c) => a + (Number(c.event_count || c.count || 0)), 0);
       const totalBytes = chunks.reduce((a, c) => a + (Number(c.bytes || c.size || 0)), 0);
+      const chunkSuffix = rollupCount || sessionChunkCount
+        ? ` (+${rollupCount} rollups, ${sessionChunkCount} sess)`
+        : activeStreams > 0
+          ? ` across ${activeStreams} streams`
+          : '';
       const frag = document.createDocumentFragment();
       const grid = document.createElement('div');
       grid.className = 'tel-arch-grid';
       for (const [k, v, cls] of [
-        ['IMMUTABLE R2 CHUNKS', `${fmtNum(chunks.length)} CRC32-verified NDJSON chunks`, 'c-pure'],
+        ['IMMUTABLE R2 CHUNKS', `${fmtNum(chunks.length)} CRC32 NDJSON${chunkSuffix}`, 'c-pure'],
         ['ARCHIVED EVENTS', totalEvs > 0 ? fmtNum(totalEvs) : `${fmtNum(Math.max(totalTelEvents, telLogStore ? telLogStore.count() : 0))} in DO SQLite`, 'c-live'],
-        ['ARCHIVE PAYLOAD', totalBytes > 0 ? `${(totalBytes / 1024).toFixed(1)} KB` : 'Live hot DO SQLite', ''],
+        ['ARCHIVE PAYLOAD', totalBytes > 0 ? (totalBytes >= 1048576 ? `${(totalBytes / 1048576).toFixed(2)} MB` : `${(totalBytes / 1024).toFixed(1)} KB`) : 'Live hot DO SQLite', ''],
         ['RETENTION POLICY', 'Forever append-only · 0 ring caps · 0 deletes', 'c-pure'],
       ]) {
         const box = document.createElement('div');
@@ -2186,7 +2208,7 @@ export function createTelemetryUi(ctx) {
       ['riscv.wasm', 'Lazy (#os)', 'Cycle-accurate RV64GC + 8-PMP + Sv39 MMU emulator'],
       ['soc.wasm', 'Lazy (#soc)', '4-phase RTL simulator, Vault CE firewall & Landauer CSRs'],
       ['control.wasm', 'Lazy (#control)', 'Q4.11 ReLU MLP ZOH & symplectic integrators'],
-      ['tips.wasm', 'Lazy (Hover)', '753-entry two-part technical + plain-English rollover catalog'],
+      ['tips.wasm', 'Lazy (Hover)', globalThis.__pplTipsCount ? `${fmtNum(globalThis.__pplTipsCount)}-entry two-part technical + plain-English rollover catalog` : 'Dual-layer technical + plain-English rollover catalog'],
       ['kernel.wasm', 'Lazy (Worker)', 'Upstream Rust nanoda_lib 0.4.33 independent Lean 4 kernel'],
     ];
     const frag = document.createDocumentFragment();

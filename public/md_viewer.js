@@ -11,9 +11,11 @@ export function slugifyHeading(text) {
     .replace(/-+/g, '-');
 }
 
-function isSafeHref(raw) {
+export function isSafeHref(raw) {
   const s = String(raw || '').trim();
   if (!s) return false;
+  if (/[\u0000-\u001f\u007f]/.test(s)) return false;
+  if (s.startsWith('//')) return false;
   if (s.startsWith('#') || s.startsWith('/') || s.startsWith('./') || s.startsWith('../')) return true;
   if (/^https?:\/\//i.test(s) || /^mailto:/i.test(s)) return true;
   // Relative path without a scheme (e.g., "TRUST.md", "docs/spec.md", "PhysProof/Foo.lean")
@@ -179,14 +181,23 @@ function renderInline(text, opts) {
       frag.appendChild(math);
     } else if (tok.startsWith('![')) {
       const alt = m[2] || '';
-      const src = m[3] || '';
-      if (/^https?:\/\//i.test(src) || src.startsWith('/')) {
+      const src = String(m[3] || '').trim();
+      if (src.startsWith('/') && !src.startsWith('//') && isSafeHref(src)) {
         const img = document.createElement('img');
         img.className = 'lv-md-img';
         img.src = src;
         img.alt = alt;
         img.loading = 'lazy';
         frag.appendChild(img);
+      } else if (/^https?:\/\//i.test(src) && isSafeHref(src)) {
+        // Strict CSP img-src 'self' data: — render external image refs as safe outbound links
+        const a = document.createElement('a');
+        a.className = 'lv-md-link';
+        a.href = src;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = alt ? `[img: ${alt}] ↗` : '[external image] ↗';
+        frag.appendChild(a);
       } else {
         appendHighlightedText(frag, alt || tok, qLow);
       }

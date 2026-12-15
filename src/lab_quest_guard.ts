@@ -2,13 +2,14 @@
 // Imported directly by src/worker.ts and verified in Node 22+ unit tests.
 
 export interface LabQuestR2Like {
-  get(key: string): Promise<{ text(): Promise<string> } | null>;
+  get(key: string): Promise<{ text(): Promise<string>; etag?: string } | null>;
   put(
     key: string,
     value: string,
     opts: {
       httpMetadata: { contentType: string };
       customMetadata: { crc32: string };
+      onlyIf?: { etagMatches?: string; etagDoesNotMatch?: string };
     }
   ): Promise<unknown>;
 }
@@ -85,7 +86,7 @@ export async function processLabQuestManifestPut(
     }
   }
 
-  let prevObj: { text(): Promise<string> } | null;
+  let prevObj: { text(): Promise<string>; etag?: string } | null;
   try {
     prevObj = await r2.get('head/lab-quest.json');
   } catch {
@@ -111,10 +112,20 @@ export async function processLabQuestManifestPut(
   }
 
   const crc = crc32Hex(text);
-  await r2.put('head/lab-quest.json', text, {
+  const onlyIf =
+    prevObj === null
+      ? { etagDoesNotMatch: '*' }
+      : typeof prevObj.etag === 'string' && prevObj.etag
+        ? { etagMatches: prevObj.etag }
+        : undefined;
+  const putRes = await r2.put('head/lab-quest.json', text, {
     httpMetadata: { contentType: 'application/json; charset=utf-8' },
     customMetadata: { crc32: crc },
+    ...(onlyIf ? { onlyIf } : {}),
   });
+  if (putRes === null) {
+    return { status: 409, body: { error: 'lab_quest_concurrent_write_conflict' } };
+  }
   return {
     status: 200,
     body: { ok: true, file: 'head/lab-quest.json', bytes: text.length, crc32: crc },

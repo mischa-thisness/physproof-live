@@ -1157,14 +1157,16 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     await pollLiveTraces();
   }
 
+  let paused = false;
+
   function syncPollTimer() {
     if (pollTimer) {
       clearInterval(pollTimer);
       pollTimer = null;
     }
-    if (autoRefresh && !destroyed) {
+    if (autoRefresh && !destroyed && !paused) {
       pollTimer = setInterval(() => {
-        if (!destroyed && (typeof document === 'undefined' || !document.hidden)) {
+        if (!destroyed && !paused && (typeof document === 'undefined' || !document.hidden)) {
           pollLiveData(false);
         }
       }, 15000);
@@ -1179,8 +1181,16 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   hostEl.appendChild(root);
 
   return {
+    setPaused(nextPaused) {
+      const next = Boolean(nextPaused);
+      if (paused === next) return;
+      paused = next;
+      syncPollTimer();
+      if (!paused && !destroyed) pollLiveData(false);
+    },
     destroy() {
       destroyed = true;
+      paused = true;
       if (pollTimer) {
         clearInterval(pollTimer);
         pollTimer = null;

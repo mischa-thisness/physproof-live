@@ -255,15 +255,10 @@ fn fast_sin_cos(mut x: f32) -> (f32, f32) {
 
 #[inline(always)]
 fn fast_sqrt(x: f32) -> f32 {
-    // Compiles directly to WebAssembly `f32.sqrt` instruction
     if x <= 0.0 {
         return 0.0;
     }
-    let mut y = f32::from_bits((x.to_bits() >> 1) + 0x1fc0_0000);
-    y = 0.5 * (y + x / y);
-    y = 0.5 * (y + x / y);
-    y = 0.5 * (y + x / y);
-    y
+    f32x4_extract_lane::<0>(f32x4_sqrt(f32x4_splat(x)))
 }
 
 #[inline(always)]
@@ -352,45 +347,56 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
         G.area_count = a;
         G.edges_off = edges_off;
 
-        G.out_off_ptr = bump((v + 1) * 4, 4);
-        G.out_adj_ptr = bump(e.max(1) * 4, 4);
-        G.in_off_ptr = bump((v + 1) * 4, 4);
-        G.in_adj_ptr = bump(e.max(1) * 4, 4);
+        macro_rules! try_bump {
+            ($n:expr, $a:expr) => {{
+                let p = bump($n, $a);
+                if p == 0 {
+                    G.node_count = 0;
+                    return 0;
+                }
+                p
+            }};
+        }
 
-        G.area_ids_ptr = bump(v * 2, 4);
-        G.flags_ptr = bump(v * 2, 4);
-        G.radii_ptr = bump(v * 4, 16);
-        G.age_days_ptr = bump(v * 2, 4);
-        G.loc_ptr = bump(v * 4, 4);
-        G.decls_ptr = bump(v * 2, 4);
-        G.pillar_mask_ptr = bump(v, 4);
-        G.sub_sector_ptr = bump(v * 2, 4);
-        G.sub_bounds_ptr = bump(64 * 2 * 4, 4);
-        G.area_lane_ptr = bump(a.max(64) * 2, 4);
-        G.lane_bounds_ptr = bump(32 * 4, 4);
+        G.out_off_ptr = try_bump!((v + 1) * 4, 4);
+        G.out_adj_ptr = try_bump!(e.max(1) * 4, 4);
+        G.in_off_ptr = try_bump!((v + 1) * 4, 4);
+        G.in_adj_ptr = try_bump!(e.max(1) * 4, 4);
 
-        G.layer_depth_ptr = bump(v * 4, 4);
-        G.trans_sorry_ptr = bump(v, 4);
-        G.trans_axiom_ptr = bump(v, 4);
-        G.debt_hop_ptr = bump(v * 2, 4);
-        G.blast_size_ptr = bump(v * 2, 4);
-        G.epist_f32_ptr = bump(v * 16, 16);
-        G.radial_xy_ptr = bump(v * 8, 16);
-        G.layers_xy_ptr = bump(v * 8, 16);
-        G.debt_xy_ptr = bump(v * 8, 16);
-        G.pillars_xy_ptr = bump(v * 8, 16);
-        G.scale_xy_ptr = bump(v * 8, 16);
-        G.cur_pos_ptr = bump(v * 8, 16);
-        G.vel_xy_ptr = bump(v * 8, 16);
-        G.edge_ctrl_ptr = bump(e.max(1) * 8, 16);
-        G.sub_cent_ptr = bump(64 * 8, 16);
-        G.hover_tag_ptr = bump(v, 4);
-        G.cone_tag_ptr = bump(v, 4);
-        G.silicon_tag_ptr = bump(v, 4);
-        G.delta_roles_ptr = bump(v, 4);
-        G.delta_edges_ptr = bump(MAX_DELTA_EDGES * 8, 4);
-        G.delta_prev_ptr = bump(v * 4, 4);
-        G.scratch_u32_ptr = bump(v.max(256) * 8, 16);
+        G.area_ids_ptr = try_bump!(v * 2, 4);
+        G.flags_ptr = try_bump!(v * 2, 4);
+        G.radii_ptr = try_bump!(v * 4, 16);
+        G.age_days_ptr = try_bump!(v * 2, 4);
+        G.loc_ptr = try_bump!(v * 4, 4);
+        G.decls_ptr = try_bump!(v * 2, 4);
+        G.pillar_mask_ptr = try_bump!(v, 4);
+        G.sub_sector_ptr = try_bump!(v * 2, 4);
+        G.sub_bounds_ptr = try_bump!(64 * 2 * 4, 4);
+        G.area_lane_ptr = try_bump!(a.max(64) * 2, 4);
+        G.lane_bounds_ptr = try_bump!(32 * 4, 4);
+
+        G.layer_depth_ptr = try_bump!(v * 4, 4);
+        G.trans_sorry_ptr = try_bump!(v, 4);
+        G.trans_axiom_ptr = try_bump!(v, 4);
+        G.debt_hop_ptr = try_bump!(v * 2, 4);
+        G.blast_size_ptr = try_bump!(v * 2, 4);
+        G.epist_f32_ptr = try_bump!(v * 16, 16);
+        G.radial_xy_ptr = try_bump!(v * 8, 16);
+        G.layers_xy_ptr = try_bump!(v * 8, 16);
+        G.debt_xy_ptr = try_bump!(v * 8, 16);
+        G.pillars_xy_ptr = try_bump!(v * 8, 16);
+        G.scale_xy_ptr = try_bump!(v * 8, 16);
+        G.cur_pos_ptr = try_bump!(v * 8, 16);
+        G.vel_xy_ptr = try_bump!(v * 8, 16);
+        G.edge_ctrl_ptr = try_bump!(e.max(1) * 8, 16);
+        G.sub_cent_ptr = try_bump!(64 * 8, 16);
+        G.hover_tag_ptr = try_bump!(v, 4);
+        G.cone_tag_ptr = try_bump!(v, 4);
+        G.silicon_tag_ptr = try_bump!(v, 4);
+        G.delta_roles_ptr = try_bump!(v, 4);
+        G.delta_edges_ptr = try_bump!(MAX_DELTA_EDGES * 8, 4);
+        G.delta_prev_ptr = try_bump!(v * 4, 4);
+        G.scratch_u32_ptr = try_bump!(v.max(256) * 8, 16);
         G.active_layout = 0;
         G.max_elab = 1;
         G.max_dag = 1;
@@ -409,10 +415,10 @@ pub unsafe extern "C" fn load_pplg(len: u32) -> u32 {
             G.max_dag = md;
         }
 
-        G.queue_ptr = bump(v * 4, 4);
-        G.seen_ptr = bump(v, 4);
-        G.stack_ptr = bump(v * 8, 4);
-        G.idx_tmp_ptr = bump(v * 4, 4);
+        G.queue_ptr = try_bump!(v * 4, 4);
+        G.seen_ptr = try_bump!(v, 4);
+        G.stack_ptr = try_bump!(v * 8, 4);
+        G.idx_tmp_ptr = try_bump!(v * 4, 4);
 
         // Zero default metadata
         let ages = G.age_days_ptr as *mut u16;

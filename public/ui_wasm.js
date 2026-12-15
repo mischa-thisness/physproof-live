@@ -20,7 +20,10 @@ export function loadUiWasm() {
     }
     const { instance } = await WebAssembly.instantiate(bytes);
     return instance.exports;
-  })();
+  })().catch((err) => {
+    cachedPromise = null;
+    throw err;
+  });
   return cachedPromise;
 }
 

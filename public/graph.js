@@ -3887,6 +3887,12 @@ function isNoiseTraceEvent(ev) {
           gpuCtx = null;
           backendName = '2D Canvas Fallback';
         });
+        device.lost?.then((info) => {
+          if (info?.reason === 'destroyed') return;
+          console.warn('WebGPU device lost:', info?.message || info?.reason || 'unknown');
+          gpuCtx = null;
+          backendName = '2D Canvas Fallback';
+        }).catch(() => {});
 
         const nodeInitBuf = bin.slice(nodesOff, nodesOff + nodeCount * 16);
         const nodeInitF32 = new Float32Array(nodeInitBuf);
@@ -4172,6 +4178,11 @@ function isNoiseTraceEvent(ev) {
         gpuCtx = {
           device, ctx, homeBuf, stateBuf, liveBuf, edgeCtrlBuf, epistBuf, metricsBuf, radiiBuf, particleBuf,
           computeParamBuf, particleParamBuf, viewBuf,
+          buffers: [
+            nodeBuf, homeBuf, edgeBuf, stateBuf, liveBuf, edgeCtrlBuf, epistBuf, metricsBuf,
+            radiiBuf, extMetaBuf, edgeExtBuf, particleBuf, computeParamBuf, particleParamBuf,
+            viewBuf, blurDirHBuf, blurDirVBuf,
+          ],
           computePipe, computeBG, pCompPipe, pCompBG,
           edgePipe, edgeBG, pRendPipe, pRendBG, nodePipe, nodeBG, bloom,
         };
@@ -6046,6 +6057,11 @@ function isNoiseTraceEvent(ev) {
       try {
         gpuCtx?.bloom?.texA?.destroy?.();
         gpuCtx?.bloom?.texB?.destroy?.();
+        if (Array.isArray(gpuCtx?.buffers)) {
+          for (const b of gpuCtx.buffers) b?.destroy?.();
+        }
+        gpuCtx?.device?.destroy?.();
+        gpuCtx = null;
       } catch (_) {}
     },
   };

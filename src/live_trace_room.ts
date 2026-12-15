@@ -286,6 +286,7 @@ export interface ArchiveManifest {
   chunks: ArchiveChunkMeta[];
   rollups?: ArchiveChunkMeta[];
   sessions_synced_at?: number;
+  sessions_synced_sid?: string;
   session_chunks?: ArchiveChunkMeta[];
 }
 
@@ -294,6 +295,7 @@ export interface ArchiveManifest {
 const HELLO_TAIL_EVENTS = 300;
 const HELLO_MAX_TEXT_CHARS = 256 * 1024;
 const ARCHIVE_CHUNK_SIZE = 500;
+const MAX_CHUNKS_PER_SYNC = 25;
 const ROLLUP_BATCH_CHUNKS = 20;
 const MAX_ROLLUPS_PER_SYNC = 2;
 const MAX_ROLLUP_BYTES = 8 * 1024 * 1024;
@@ -360,6 +362,8 @@ function padSeq(n: number): string {
 
 export class LiveTraceRoom extends DurableObject<Env> {
   private archiveInFlight: Promise<LiveArchiveSyncResult> | null = null;
+  private activeModulesCache: { at: number; modules: LiveActiveModule[] } | null = null;
+  private pendingArchiveRoom: string | null = null;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -626,6 +630,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
   private readActiveModules(limit = 64): LiveActiveModule[] {
     const safeLimit = Math.max(1, Math.min(128, Math.floor(limit || 64)));
     const now = Date.now();
+    if (this.activeModulesCache && now - this.activeModulesCache.at < 15_000) {
+      return this.activeModulesCache.modules.slice(0, safeLimit);
+    }
     const freshCutoff = now - 5 * 60 * 1000;
     const byMod = new Map<string, LiveActiveModule>();
 
@@ -793,7 +800,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       }
     }
 
-    return [...byMod.values()]
+    const sorted = [...byMod.values()]
       .sort((a, b) => {
         const wa = a.status === 'working' ? 1 : 0;
         const wb = b.status === 'working' ? 1 : 0;
@@ -802,7 +809,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
         if (a.traces !== b.traces) return b.traces - a.traces;
         return a.module.localeCompare(b.module);
       })
-      .slice(0, safeLimit);
+      .slice(0, 128);
+    this.activeModulesCache = { at: now, modules: sorted };
+    return sorted.slice(0, safeLimit);
   }
 
   async getActiveModules(limit = 64): Promise<LiveActiveModule[]> {
@@ -1402,7 +1411,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     let cursor = manifest.archived_up_to_seq || 0;
     let written = 0;
 
-    while (cursor < latestSeq) {
+    while (cursor < latestSeq && written < MAX_CHUNKS_PER_SYNC) {
       const batch = this.ctx.storage.sql
         .exec<StoredTraceEvent>(
           'SELECT seq, ts, kind, module, model, text FROM events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
@@ -1487,7 +1496,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         batchLen += 1;
       }
       const shouldEmitBatch =
-        batchLen >= ROLLUP_BATCH_CHUNKS || (hitByteCap && batchLen >= 2);
+        batchLen >= ROLLUP_BATCH_CHUNKS || (hitByteCap && batchLen >= 1);
       if (!shouldEmitBatch) break;
 
       const batchChunks = unrolledChunks.slice(chunkOff, chunkOff + batchLen);
@@ -1619,6 +1628,14 @@ export class LiveTraceRoom extends DurableObject<Env> {
       });
     }
 
+    // If capped at MAX_CHUNKS_PER_SYNC with full chunks still pending, schedule continuation alarm
+    if (latestSeq - (manifest.archived_up_to_seq || 0) >= ARCHIVE_CHUNK_SIZE) {
+      this.pendingArchiveRoom = safeRoom;
+      try {
+        await this.ctx.storage.setAlarm(Date.now() + 2000);
+      } catch (_) {}
+    }
+
     return {
       room: safeRoom,
       chunks_written: written,
@@ -1626,6 +1643,27 @@ export class LiveTraceRoom extends DurableObject<Env> {
       archived_up_to_seq: manifest.archived_up_to_seq,
       latest_seq: latestSeq,
     };
+  }
+
+  async alarm(): Promise<void> {
+    let room = this.pendingArchiveRoom;
+    if (!room) {
+      const row = this.ctx.storage.sql
+        .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'manifest'")
+        .toArray()[0];
+      if (row) {
+        try {
+          const parsed = JSON.parse(row.v) as { stream?: string };
+          if (parsed.stream && parsed.stream.startsWith('live:')) {
+            room = parsed.stream.slice(5);
+          }
+        } catch (_) {}
+      }
+    }
+    this.pendingArchiveRoom = null;
+    if (room) {
+      await this.syncArchiveToR2(room, false);
+    }
   }
 
   async ingest(batch: IngestBatch): Promise<{
@@ -1790,6 +1828,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       viewers: this.ctx.getWebSockets().length,
       archived_up_to_seq: prev.archived_up_to_seq || 0,
     };
+    this.activeModulesCache = null;
 
     // O(1) check from cached session_meta scalar whether a 500-event R2 archive chunk is ready to seal
     const shouldArchive = state.latest_seq - (prev.archived_up_to_seq || 0) >= ARCHIVE_CHUNK_SIZE;

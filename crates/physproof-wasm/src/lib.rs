@@ -392,7 +392,7 @@ pub unsafe extern "C" fn search_v3(
             if qlen_u > 0 {
                 let off = rd_u32(r) as usize;
                 let len = rd_u16(r + 22) as usize;
-                if !matches_all_terms(low.add(off), len, q, qlen_u) {
+                if off.saturating_add(len) > LOWER_CAP || !matches_all_terms(low.add(off), len, q, qlen_u) {
                     i += 1;
                     continue;
                 }

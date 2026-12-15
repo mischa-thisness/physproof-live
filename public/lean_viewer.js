@@ -17,6 +17,16 @@ function ensureViewerCss() {
 }
 
 const sourceCache = new Map();
+const MAX_SOURCE_CACHE = 24;
+function putSourceCache(key, val) {
+  if (sourceCache.has(key)) sourceCache.delete(key);
+  sourceCache.set(key, val);
+  while (sourceCache.size > MAX_SOURCE_CACHE) {
+    const oldest = sourceCache.keys().next().value;
+    if (oldest !== undefined) sourceCache.delete(oldest);
+    else break;
+  }
+}
 
 const DECL_KWS = new Set([
   'theorem', 'lemma', 'def', 'noncomputable', 'structure', 'class', 'inductive',
@@ -1397,7 +1407,7 @@ export function createLeanViewer(ctx = {}) {
             analysis: analyzeLeanSource(content),
           };
         }
-        sourceCache.set(cacheKey, data);
+        putSourceCache(cacheKey, data);
       } catch (err) {
         const errDiv = document.createElement('div');
         errDiv.className = 'lv-error';

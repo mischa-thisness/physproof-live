@@ -270,8 +270,10 @@ export interface FormattedSession {
 
 const ACTIVE_TTL_MS = 90_000;
 const ARCHIVE_CHUNK_SIZE = 500;
+const MAX_CHUNKS_PER_SYNC = 25;
 const SNAPSHOT_INITIAL_EVENTS = 300;
 const SNAPSHOT_INITIAL_SESSIONS = 500;
+const AGG_CACHE_TTL_MS = 15_000;
 
 export function isBotTelemetrySession(info: ActorTelemetryInput): boolean {
   return classifyTelemetryActor(info).is_bot;
@@ -316,6 +318,14 @@ export class TelemetryHub extends DurableObject<Env> {
   private latestBuildLoaded = false;
   private latestBuildFlushedAt = 0;
   private archiveInFlight: Promise<TelemetryArchiveSyncResult> | null = null;
+  private aggCache: {
+    at: number;
+    scalarCount: number;
+    allAgg: Record<string, unknown>;
+    humanAgg: Record<string, unknown>;
+    agentAgg: Record<string, unknown>;
+    botAgg: Record<string, unknown>;
+  } | null = null;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -415,6 +425,8 @@ export class TelemetryHub extends DurableObject<Env> {
         CREATE INDEX IF NOT EXISTS idx_tel_events_ts ON telemetry_events(ts);
         CREATE INDEX IF NOT EXISTS idx_tel_events_sid ON telemetry_events(sid);
         CREATE INDEX IF NOT EXISTS idx_sessions_last_seen ON sessions(last_seen DESC);
+        CREATE INDEX IF NOT EXISTS idx_sessions_sync_cursor ON sessions(last_seen ASC, sid ASC);
+        CREATE INDEX IF NOT EXISTS idx_sessions_nonhuman ON sessions(last_seen DESC) WHERE actor_class IN ('agent', 'bot') OR is_bot = 1;
       `);
       // One-time backfill of as_org, is_bot & structured actor/agent identity for existing sessions
       const agentBackfillDone = this.ctx.storage.sql
@@ -875,6 +887,7 @@ export class TelemetryHub extends DurableObject<Env> {
       this.counters.total_sessions += 1;
     }
     this.persistCounters();
+    this.aggCache = null;
 
     const archivedUpTo = this.counters.archived_up_to_seq || 0;
     const shouldArchive = evRow.seq - archivedUpTo >= ARCHIVE_CHUNK_SIZE;
@@ -939,14 +952,27 @@ export class TelemetryHub extends DurableObject<Env> {
     }
 
     const bounds = this.readBounds();
-    // Deduplicate against already-stored rows using (sid, kind) within +-3s clock-skew window
-    // (Analytics Engine timestamps truncate to whole seconds and can skew +-1s vs DO Date.now()).
+    // Deduplicate against already-stored rows using (sid, kind) within +-3s clock-skew window,
+    // scoped to the incoming [minTs - 3000, maxTs + 3000] range via idx_tel_events_ts (zero full-table scan).
+    let minInTs = Infinity;
+    let maxInTs = -Infinity;
+    for (const r of rows) {
+      if (r && typeof r.ts === 'number' && Number.isFinite(r.ts) && r.ts > 0) {
+        if (r.ts < minInTs) minInTs = r.ts;
+        if (r.ts > maxInTs) maxInTs = r.ts;
+      }
+    }
     const existingBySidKind = new Map<string, number[]>();
-    const existingRows = this.ctx.storage.sql
-      .exec<{ ts: number; sid: string; kind: string }>(
-        'SELECT ts, sid, kind FROM telemetry_events'
-      )
-      .toArray();
+    const existingRows =
+      Number.isFinite(minInTs) && Number.isFinite(maxInTs)
+        ? this.ctx.storage.sql
+            .exec<{ ts: number; sid: string; kind: string }>(
+              'SELECT ts, sid, kind FROM telemetry_events WHERE ts >= ? AND ts <= ?',
+              Math.floor(minInTs) - 3000,
+              Math.ceil(maxInTs) + 3000
+            )
+            .toArray()
+        : [];
     for (const r of existingRows) {
       const k = `${r.sid}|${r.kind}`;
       let arr = existingBySidKind.get(k);
@@ -1130,6 +1156,7 @@ export class TelemetryHub extends DurableObject<Env> {
         }
       }
       this.recomputeAndPersistCounters();
+      this.aggCache = null;
     }
 
     const updated = this.readBounds();
@@ -1301,7 +1328,7 @@ export class TelemetryHub extends DurableObject<Env> {
     let cursor = manifest.archived_up_to_seq || 0;
     let written = 0;
 
-    while (cursor < bounds.latest_seq) {
+    while (cursor < bounds.latest_seq && written < MAX_CHUNKS_PER_SYNC) {
       const batch = this.ctx.storage.sql
         .exec<StoredTelemetryEvent>(
           'SELECT seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source, payload_json FROM telemetry_events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
@@ -1354,24 +1381,27 @@ export class TelemetryHub extends DurableObject<Env> {
     let sessionShardsWritten = 0;
 
     if (written > 0 || forcePartial) {
-      // Bounded O(1)-memory incremental session archiving (500 rows/page max in V8 RAM, zero OOM at 100k+ sessions)
-      const sinceTs = forcePartial && !Array.isArray(manifest.session_chunks) ? 0 : (manifest.sessions_synced_at || 0);
-      let sOff = 0;
-      let maxSeenTs = sinceTs;
+      // Bounded O(1)-memory incremental session archiving with composite keyset cursor (last_seen, sid)
+      // (zero OFFSET scans, never skips same-timestamp sessions across page boundaries)
+      const resetSessions = forcePartial && !Array.isArray(manifest.session_chunks);
+      let cursorTs = resetSessions ? 0 : (manifest.sessions_synced_at || 0);
+      let cursorSid = resetSessions ? '' : (manifest.sessions_synced_sid || '');
+      let cursorAdvanced = false;
       if (!Array.isArray(manifest.session_chunks)) manifest.session_chunks = [];
       while (sessionShardsWritten < 4) {
         const pageRows = this.ctx.storage.sql
           .exec<StoredSessionRow>(
-            'SELECT * FROM sessions WHERE last_seen > ? ORDER BY last_seen ASC, sid ASC LIMIT ? OFFSET ?',
-            sinceTs,
-            ARCHIVE_CHUNK_SIZE,
-            sOff
+            'SELECT * FROM sessions WHERE last_seen > ? OR (last_seen = ? AND sid > ?) ORDER BY last_seen ASC, sid ASC LIMIT ?',
+            cursorTs,
+            cursorTs,
+            cursorSid,
+            ARCHIVE_CHUNK_SIZE
           )
           .toArray();
         if (!pageRows.length) break;
         const minTs = pageRows[0].last_seen;
-        const maxTs = pageRows[pageRows.length - 1].last_seen;
-        if (maxTs > maxSeenTs) maxSeenTs = maxTs;
+        const lastRow = pageRows[pageRows.length - 1];
+        const maxTs = lastRow.last_seen;
         const shardIdx = manifest.session_chunks.length + 1;
         const sNdjson = pageRows.map((r) => JSON.stringify(r)).join('\n') + '\n';
         const sBytes = new TextEncoder().encode(sNdjson);
@@ -1391,11 +1421,14 @@ export class TelemetryHub extends DurableObject<Env> {
           sealed_at: Date.now(),
         });
         sessionShardsWritten += 1;
-        sOff += pageRows.length;
+        cursorTs = maxTs;
+        cursorSid = lastRow.sid;
+        cursorAdvanced = true;
         if (pageRows.length < ARCHIVE_CHUNK_SIZE) break;
       }
-      if (maxSeenTs > sinceTs) {
-        manifest.sessions_synced_at = maxSeenTs;
+      if (cursorAdvanced) {
+        manifest.sessions_synced_at = cursorTs;
+        manifest.sessions_synced_sid = cursorSid;
       }
       // Keep single-file convenience snapshot only while totalSessions <= 2000 (strictly bounded <8 MiB RAM)
       if (totalSessions <= 2000 && (sessionShardsWritten > 0 || forcePartial)) {
@@ -1425,12 +1458,23 @@ export class TelemetryHub extends DurableObject<Env> {
       });
     }
 
+    // If capped at MAX_CHUNKS_PER_SYNC with full chunks still pending, schedule continuation alarm
+    if (bounds.latest_seq - (manifest.archived_up_to_seq || 0) >= ARCHIVE_CHUNK_SIZE) {
+      try {
+        await this.ctx.storage.setAlarm(Date.now() + 2000);
+      } catch (_) {}
+    }
+
     return {
       chunks_written: written,
       archived_up_to_seq: manifest.archived_up_to_seq,
       total_events: bounds.total_events,
       total_sessions: totalSessions,
     };
+  }
+
+  async alarm(): Promise<void> {
+    await this.syncArchiveToR2(false);
   }
 
   private formatSession(r: StoredSessionRow, now: number): FormattedSession {
@@ -1508,46 +1552,200 @@ export class TelemetryHub extends DurableObject<Env> {
     };
   }
 
-  async getSnapshot() {
+  async getSnapshot(opts?: {
+    includeSessions?: boolean;
+    includeEvents?: boolean;
+    sessionsLimit?: number;
+    eventsLimit?: number;
+  }) {
     const now = Date.now();
-    // Aggregate exact all-time totals, human-only totals, agent totals, bot totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY
-    // (never reads or JSON.parse()s historical payload_json blobs across thousands of forever sessions!)
-    const scalarRows = this.ctx.storage.sql
-      .exec<{
-        last_seen: number;
-        active: number;
-        event_count: number;
-        hz: number;
-        form_factor: string;
-        browser: string;
-        os: string;
-        cpu_arch: string;
-        gpu_summary: string;
-        webgpu: number;
-        colo: string;
-        country: string;
-        http_proto: string;
-        ttfb_ms: number;
-        cold_boot_ms: number;
-        wasm_us: number;
-        as_org: string;
-        is_bot: number;
-        actor_class: string;
-        agent_name: string;
-        agent_vendor: string;
-        agent_kind: string;
-        path: string;
-      }>(
-        'SELECT last_seen, active, event_count, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us, as_org, is_bot, actor_class, agent_name, agent_vendor, agent_kind, path FROM sessions'
-      )
-      .toArray();
+    const includeSessions = opts?.includeSessions !== false;
+    const includeEvents = opts?.includeEvents !== false;
+    const sessLim = Math.max(1, Math.min(SNAPSHOT_INITIAL_SESSIONS, Math.floor(opts?.sessionsLimit || SNAPSHOT_INITIAL_SESSIONS)));
+    const evLim = Math.max(1, Math.min(SNAPSHOT_INITIAL_EVENTS, Math.floor(opts?.eventsLimit || SNAPSHOT_INITIAL_EVENTS)));
 
-    const initialRows = this.ctx.storage.sql
-      .exec<StoredSessionRow>(
-        'SELECT * FROM sessions ORDER BY last_seen DESC LIMIT ?',
-        SNAPSHOT_INITIAL_SESSIONS
-      )
-      .toArray();
+    let aggEntry = this.aggCache && now - this.aggCache.at < AGG_CACHE_TTL_MS ? this.aggCache : null;
+    if (!aggEntry) {
+      // Aggregate exact all-time totals, human-only totals, agent totals, bot totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY
+      // (never reads or JSON.parse()s historical payload_json blobs across thousands of forever sessions!)
+      const scalarRows = this.ctx.storage.sql
+        .exec<{
+          last_seen: number;
+          active: number;
+          event_count: number;
+          hz: number;
+          form_factor: string;
+          browser: string;
+          os: string;
+          cpu_arch: string;
+          gpu_summary: string;
+          webgpu: number;
+          colo: string;
+          country: string;
+          http_proto: string;
+          ttfb_ms: number;
+          cold_boot_ms: number;
+          wasm_us: number;
+          as_org: string;
+          is_bot: number;
+          actor_class: string;
+          agent_name: string;
+          agent_vendor: string;
+          agent_kind: string;
+          path: string;
+        }>(
+          'SELECT last_seen, active, event_count, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us, as_org, is_bot, actor_class, agent_name, agent_vendor, agent_kind, path FROM sessions'
+        )
+        .toArray();
+
+      const humanRows: typeof scalarRows = [];
+      const agentRows: typeof scalarRows = [];
+      const botRows: typeof scalarRows = [];
+      let botSessions = 0;
+      let genericBotSessions = 0;
+      for (let i = 0; i < scalarRows.length; i++) {
+        const r = scalarRows[i];
+        let cls: ActorClass;
+        if (r.actor_class === 'agent' || r.actor_class === 'bot') {
+          cls = r.actor_class;
+        } else if (r.actor_class === 'human' && r.is_bot === 0) {
+          cls = 'human';
+        } else if (r.is_bot === 1) {
+          cls = classifyTelemetryActor({
+            browser: r.browser,
+            gpu_summary: r.gpu_summary,
+            webgpu: r.webgpu,
+            as_org: r.as_org,
+            path: r.path,
+          }).actor_class;
+          if (cls === 'human') cls = 'bot';
+        } else {
+          cls = classifyTelemetryActor({
+            browser: r.browser,
+            gpu_summary: r.gpu_summary,
+            webgpu: r.webgpu,
+            as_org: r.as_org,
+            path: r.path,
+          }).actor_class;
+        }
+        if (cls === 'agent') {
+          agentRows.push(r);
+          botSessions += 1;
+        } else if (cls === 'bot') {
+          botRows.push(r);
+          genericBotSessions += 1;
+          botSessions += 1;
+        } else {
+          humanRows.push(r);
+        }
+      }
+      const agentSessions = agentRows.length;
+
+      const aggregateRows = (rows: typeof scalarRows) => {
+        const count = rows.length;
+        const denom = count || 1;
+        let activeCount = 0;
+        let h3Count = 0;
+        let webgpuCount = 0;
+        let highHzCount = 0;
+        let eventSum = 0;
+        const ttfbVals = new Array<number>(count);
+        const bootVals = new Array<number>(count);
+        const wasmVals = new Array<number>(count);
+
+        for (let i = 0; i < count; i++) {
+          const r = rows[i];
+          eventSum += r.event_count || 0;
+          if (r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS) activeCount += 1;
+          if (r.http_proto === 'HTTP/3') h3Count += 1;
+          if (r.webgpu === 1) webgpuCount += 1;
+          if (r.hz >= 100) highHzCount += 1;
+          ttfbVals[i] = r.ttfb_ms;
+          bootVals[i] = r.cold_boot_ms;
+          wasmVals[i] = r.wasm_us;
+        }
+
+        // Bare-metal Rust Wasm O(n) Quickselect quantile calculation across sessions
+        const ttfbQ = quantilesWasm(ttfbVals);
+        const bootQ = quantilesWasm(bootVals);
+        const wasmQ = quantilesWasm(wasmVals);
+
+        const tally = (fn: (x: (typeof scalarRows)[number]) => string) => {
+          const m = new Map<string, number>();
+          for (const sItem of rows) {
+            const key = fn(sItem) || 'unknown';
+            m.set(key, (m.get(key) || 0) + 1);
+          }
+          return [...m.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .map(([label, c]) => ({ label, count: c }));
+        };
+
+        return {
+          metrics: {
+            active_sessions: activeCount,
+            total_sessions: count,
+            total_events: eventSum,
+            bot_sessions: botSessions,
+            agent_sessions: agentSessions,
+            generic_bot_sessions: genericBotSessions,
+            median_ttfb_ms: ttfbQ.p50,
+            p95_ttfb_ms: ttfbQ.p95,
+            median_boot_ms: bootQ.p50,
+            p95_boot_ms: bootQ.p95,
+            median_wasm_us: wasmQ.p50,
+            http3_pct: count ? Math.round((100 * h3Count) / denom) : 0,
+            webgpu_pct: count ? Math.round((100 * webgpuCount) / denom) : 0,
+            high_hz_pct: count ? Math.round((100 * highHzCount) / denom) : 0,
+          },
+          breakdowns: {
+            browsers: tally((x) => x.browser),
+            os: tally((x) => x.os),
+            form_factors: tally((x) => x.form_factor),
+            gpus: tally((x) => x.gpu_summary),
+            colos: tally((x) => `${x.colo} (${x.country})`),
+            protocols: tally((x) => x.http_proto),
+            refresh_rates: tally((x) =>
+              x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured'
+            ),
+            actor_classes: tally((x) => x.actor_class || (x.is_bot === 1 ? 'bot' : 'human')),
+            agents: tally((x) =>
+              x.agent_name
+                ? x.agent_vendor
+                  ? `${x.agent_name} (${x.agent_vendor})`
+                  : x.agent_name
+                : x.actor_class === 'agent'
+                  ? x.browser
+                  : 'none'
+            ).filter((x) => x.label !== 'none'),
+            agent_kinds: tally((x) => x.agent_kind || 'none').filter((x) => x.label !== 'none'),
+            mcp_tools: tally((x) => {
+              const m = typeof x.path === 'string' ? x.path.match(/^\/mcp\/((?:tool|res|method):[a-zA-Z0-9_/:.-]+)$/) : null;
+              return m ? m[1] : 'none';
+            }).filter((x) => x.label !== 'none'),
+          },
+        };
+      };
+
+      aggEntry = {
+        at: now,
+        scalarCount: scalarRows.length,
+        allAgg: aggregateRows(scalarRows),
+        humanAgg: aggregateRows(humanRows),
+        agentAgg: aggregateRows(agentRows),
+        botAgg: aggregateRows(botRows),
+      };
+      this.aggCache = aggEntry;
+    }
+
+    const initialRows = includeSessions
+      ? this.ctx.storage.sql
+          .exec<StoredSessionRow>(
+            'SELECT * FROM sessions ORDER BY last_seen DESC LIMIT ?',
+            sessLim
+          )
+          .toArray()
+      : [];
     const recentNonHumanRows = this.ctx.storage.sql
       .exec<StoredSessionRow>(
         "SELECT * FROM sessions WHERE actor_class IN ('agent', 'bot') OR is_bot = 1 ORDER BY last_seen DESC LIMIT 16"
@@ -1555,144 +1753,19 @@ export class TelemetryHub extends DurableObject<Env> {
       .toArray();
     const bounds = this.readBounds();
 
-    const events = this.ctx.storage.sql
-      .exec<StoredTelemetryEvent>(
-        'SELECT seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source FROM telemetry_events ORDER BY seq DESC LIMIT ?',
-        SNAPSHOT_INITIAL_EVENTS
-      )
-      .toArray();
+    const events = includeEvents
+      ? this.ctx.storage.sql
+          .exec<StoredTelemetryEvent>(
+            'SELECT seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source FROM telemetry_events ORDER BY seq DESC LIMIT ?',
+            evLim
+          )
+          .toArray()
+      : [];
 
-    const humanRows: typeof scalarRows = [];
-    const agentRows: typeof scalarRows = [];
-    const botRows: typeof scalarRows = [];
-    let botSessions = 0;
-    let genericBotSessions = 0;
-    for (let i = 0; i < scalarRows.length; i++) {
-      const r = scalarRows[i];
-      let cls: ActorClass;
-      if (r.actor_class === 'agent' || r.actor_class === 'bot') {
-        cls = r.actor_class;
-      } else if (r.is_bot === 1) {
-        cls = classifyTelemetryActor({
-          browser: r.browser,
-          gpu_summary: r.gpu_summary,
-          webgpu: r.webgpu,
-          as_org: r.as_org,
-          path: r.path,
-        }).actor_class;
-        if (cls === 'human') cls = 'bot';
-      } else {
-        cls = classifyTelemetryActor({
-          browser: r.browser,
-          gpu_summary: r.gpu_summary,
-          webgpu: r.webgpu,
-          as_org: r.as_org,
-          path: r.path,
-        }).actor_class;
-      }
-      if (cls === 'agent') {
-        agentRows.push(r);
-        botSessions += 1;
-      } else if (cls === 'bot') {
-        botRows.push(r);
-        genericBotSessions += 1;
-        botSessions += 1;
-      } else {
-        humanRows.push(r);
-      }
-    }
-    const agentSessions = agentRows.length;
-
-    const aggregateRows = (rows: typeof scalarRows) => {
-      const count = rows.length;
-      const denom = count || 1;
-      let activeCount = 0;
-      let h3Count = 0;
-      let webgpuCount = 0;
-      let highHzCount = 0;
-      let eventSum = 0;
-      const ttfbVals = new Array<number>(count);
-      const bootVals = new Array<number>(count);
-      const wasmVals = new Array<number>(count);
-
-      for (let i = 0; i < count; i++) {
-        const r = rows[i];
-        eventSum += r.event_count || 0;
-        if (r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS) activeCount += 1;
-        if (r.http_proto === 'HTTP/3') h3Count += 1;
-        if (r.webgpu === 1) webgpuCount += 1;
-        if (r.hz >= 100) highHzCount += 1;
-        ttfbVals[i] = r.ttfb_ms;
-        bootVals[i] = r.cold_boot_ms;
-        wasmVals[i] = r.wasm_us;
-      }
-
-      // Bare-metal Rust Wasm O(n) Quickselect quantile calculation across sessions
-      const ttfbQ = quantilesWasm(ttfbVals);
-      const bootQ = quantilesWasm(bootVals);
-      const wasmQ = quantilesWasm(wasmVals);
-
-      const tally = (fn: (x: (typeof scalarRows)[number]) => string) => {
-        const m = new Map<string, number>();
-        for (const sItem of rows) {
-          const key = fn(sItem) || 'unknown';
-          m.set(key, (m.get(key) || 0) + 1);
-        }
-        return [...m.entries()]
-          .sort((a, b) => b[1] - a[1])
-          .map(([label, c]) => ({ label, count: c }));
-      };
-
-      return {
-        metrics: {
-          active_sessions: activeCount,
-          total_sessions: count,
-          total_events: eventSum,
-          bot_sessions: botSessions,
-          agent_sessions: agentSessions,
-          generic_bot_sessions: genericBotSessions,
-          median_ttfb_ms: ttfbQ.p50,
-          p95_ttfb_ms: ttfbQ.p95,
-          median_boot_ms: bootQ.p50,
-          p95_boot_ms: bootQ.p95,
-          median_wasm_us: wasmQ.p50,
-          http3_pct: count ? Math.round((100 * h3Count) / denom) : 0,
-          webgpu_pct: count ? Math.round((100 * webgpuCount) / denom) : 0,
-          high_hz_pct: count ? Math.round((100 * highHzCount) / denom) : 0,
-        },
-        breakdowns: {
-          browsers: tally((x) => x.browser),
-          os: tally((x) => x.os),
-          form_factors: tally((x) => x.form_factor),
-          gpus: tally((x) => x.gpu_summary),
-          colos: tally((x) => `${x.colo} (${x.country})`),
-          protocols: tally((x) => x.http_proto),
-          refresh_rates: tally((x) =>
-            x.hz >= 200 ? '240Hz+' : x.hz >= 100 ? '120-165Hz' : x.hz > 0 ? '60Hz' : 'unmeasured'
-          ),
-          actor_classes: tally((x) => x.actor_class || (x.is_bot === 1 ? 'bot' : 'human')),
-          agents: tally((x) =>
-            x.agent_name
-              ? x.agent_vendor
-                ? `${x.agent_name} (${x.agent_vendor})`
-                : x.agent_name
-              : x.actor_class === 'agent'
-                ? x.browser
-                : 'none'
-          ).filter((x) => x.label !== 'none'),
-          agent_kinds: tally((x) => x.agent_kind || 'none').filter((x) => x.label !== 'none'),
-          mcp_tools: tally((x) => {
-            const m = typeof x.path === 'string' ? x.path.match(/^\/mcp\/((?:tool|res|method):[a-zA-Z0-9_/:.-]+)$/) : null;
-            return m ? m[1] : 'none';
-          }).filter((x) => x.label !== 'none'),
-        },
-      };
-    };
-
-    const allAgg = aggregateRows(scalarRows);
-    const humanAgg = aggregateRows(humanRows);
-    const agentAgg = aggregateRows(agentRows);
-    const botAgg = aggregateRows(botRows);
+    const allAgg = aggEntry.allAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
+    const humanAgg = aggEntry.humanAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
+    const agentAgg = aggEntry.agentAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
+    const botAgg = aggEntry.botAgg as { metrics: Record<string, unknown>; breakdowns: Record<string, unknown> };
 
     const initialSessions = initialRows.map((r) => this.formatSession(r, now));
     const recentAgents = recentNonHumanRows.map((r) => this.formatSession(r, now));
@@ -1721,7 +1794,7 @@ export class TelemetryHub extends DurableObject<Env> {
       human_breakdowns: humanAgg.breakdowns,
       agent_breakdowns: agentAgg.breakdowns,
       bot_breakdowns: botAgg.breakdowns,
-      has_more_sessions: scalarRows.length > initialSessions.length,
+      has_more_sessions: aggEntry.scalarCount > initialSessions.length,
       has_more_events: events.length > 0 && bounds.first_seq > 0 && minEvSeq > bounds.first_seq,
       sessions: initialSessions,
       recent_agents: recentAgents,

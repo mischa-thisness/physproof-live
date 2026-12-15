@@ -35,7 +35,10 @@ async function gunzipBytes(gzBuf) {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
-self.onmessage = async (ev) => {
+// Serialize verification jobs so concurrent clicks never allocate two ~1 GiB nanoda_lib memories at once
+let verifyQueue = Promise.resolve();
+
+async function runVerifyJob(ev) {
   const { id, url, targetDecl } = ev.data || {};
   const tStart = performance.now();
   try {
@@ -53,7 +56,8 @@ self.onmessage = async (ev) => {
       fetchMs: +(tFetch - tStart).toFixed(1),
     });
 
-    const rawBytes = url.endsWith('.gz') ? await gunzipBytes(gzBuf) : new Uint8Array(gzBuf);
+    const isGzip = new URL(url, self.location.origin).pathname.endsWith('.gz');
+    const rawBytes = isGzip ? await gunzipBytes(gzBuf) : new Uint8Array(gzBuf);
     const tDecomp = performance.now();
 
     self.postMessage({
@@ -81,7 +85,12 @@ self.onmessage = async (ev) => {
     const targetBytes = new TextEncoder().encode(targetDecl || '');
 
     const dataPtr = alloc(rawBytes.byteLength);
+    if (!dataPtr) throw new Error('Wasm OOM: failed to allocate proof buffer');
     const tgtPtr = alloc(Math.max(1, targetBytes.byteLength));
+    if (!tgtPtr) {
+      dealloc(dataPtr, rawBytes.byteLength);
+      throw new Error('Wasm OOM: failed to allocate target buffer');
+    }
     new Uint8Array(memory.buffer, dataPtr, rawBytes.byteLength).set(rawBytes);
     if (targetBytes.byteLength > 0) {
       new Uint8Array(memory.buffer, tgtPtr, targetBytes.byteLength).set(targetBytes);
@@ -119,4 +128,8 @@ self.onmessage = async (ev) => {
       error: String(err && err.message ? err.message : err),
     });
   }
+}
+
+self.onmessage = (ev) => {
+  verifyQueue = verifyQueue.then(() => runVerifyJob(ev));
 };

@@ -589,6 +589,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  let labViewPaused = false;
+  function syncChildLabPause() {
+    questLabController?.setPaused?.(labViewPaused || activeLabKey !== 'quest');
+    zetaLabController?.setPaused?.(labViewPaused || activeLabKey !== 'zeta');
+  }
+
   async function ensureQuestLabMounted() {
     if (questLabController || questLabLoading) return;
     questLabLoading = true;
@@ -601,6 +607,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         onOpenLive,
         getProofMap,
       });
+      syncChildLabPause();
     } catch (err) {
       questPanel.textContent = `EMPIRICAL QUEST ERR: ${err.message || err}`;
     } finally {
@@ -620,6 +627,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         onOpenLive,
         getProofMap,
       });
+      syncChildLabPause();
     } catch (err) {
       zetaPanel.textContent = `ZETA & CHAOS LAB ERR: ${err.message || err}`;
     } finally {
@@ -664,7 +672,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const isQuest = key === 'quest';
     const isZeta = key === 'zeta';
     const isV2 = key === 'v2';
-    const hideBellCtrls = isPi || isQuest || isZeta || isV2;
+    const isLandauer = key === 'landauer';
+    const isCrypto = key === 'crypto';
+    const isSpectral = key === 'spectral';
+    const hideBellCtrls = isPi || isQuest || isZeta || isV2 || isLandauer || isCrypto || isSpectral;
     tbBadge.textContent = isPi
       ? 'THE π LAB · 3-RUNG'
       : isQuest
@@ -673,7 +684,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
           ? 'ZETA & CHAOS · CC0-1.0'
           : isV2
             ? 'EMPIRICAL LAB v2 · 5-LENS'
-            : 'E4 RAW-DATA LAB';
+            : isLandauer
+              ? 'THERMODYNAMICS · LANDAUER'
+              : isCrypto
+                ? 'ITS CRYPTO · VERIFIED'
+                : isSpectral
+                  ? 'SPECTRAL · LIEB-ROBINSON'
+                  : 'E4 RAW-DATA LAB';
     tbTitle.textContent = isPi
       ? 'Equidistribution, Irrationality & the Borel Normality Barrier'
       : isQuest
@@ -682,7 +699,13 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
           ? '1D Fermion Slater DPP, Procrustean SLOCC & Strogatz 7-Perspective Atlas'
           : isV2
             ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
-            : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
+            : isLandauer
+              ? 'Landauer Erasure Calorimeter & PhysProof-SoC CSR merasure Ledger'
+              : isCrypto
+                ? 'Information-Theoretic Cryptography: One-Time Pad, Shamir & LHL'
+                : isSpectral
+                  ? 'Symplectic Verlet Shadow Bound & Hastings Exponential Clustering'
+                  : (manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
     causalPill.hidden = hideBellCtrls;
     btnSource.hidden = hideBellCtrls;
     btnIndex.hidden = hideBellCtrls;
@@ -721,6 +744,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (target === 'quest') ensureQuestLabMounted();
     if (target === 'zeta') ensureZetaLabMounted();
     if (target === 'v2') ensureV2LabMounted(activeV2Lens);
+    syncChildLabPause();
     if (notify && typeof onTabChange === 'function') {
       onTabChange(v2LensTarget && key !== 'v2' ? key : target);
     }
@@ -1519,6 +1543,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     },
     getActiveLab() {
       return activeLabKey;
+    },
+    setPaused(nextPaused) {
+      labViewPaused = Boolean(nextPaused);
+      syncChildLabPause();
     },
     destroy() {
       if (piLabController) {

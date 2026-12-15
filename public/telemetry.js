@@ -311,12 +311,34 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null) {
   let clsLastEntryTs = 0;
   let inpMs = 0;
   let bootSent = false;
-  const interactionDurations = new Map(); // interactionId -> max duration
+  let interactionCount = 0;
+  const topInteractions = new Map(); // bounded to top-50 slowest interactionIds -> max duration
 
-  function recomputeInp() {
-    if (!interactionDurations.size) return;
-    const vals = Array.from(interactionDurations.values()).sort((a, b) => b - a);
-    const idx = Math.min(vals.length - 1, Math.floor(interactionDurations.size / 50));
+  function recordInteraction(id, dur) {
+    const prev = topInteractions.get(id);
+    if (prev !== undefined) {
+      if (dur <= prev) return;
+      topInteractions.set(id, dur);
+    } else {
+      interactionCount += 1;
+      if (topInteractions.size < 50) {
+        topInteractions.set(id, dur);
+      } else {
+        let minKey = null;
+        let minVal = Infinity;
+        for (const [k, v] of topInteractions) {
+          if (v < minVal) { minVal = v; minKey = k; }
+        }
+        if (dur > minVal && minKey !== null) {
+          topInteractions.delete(minKey);
+          topInteractions.set(id, dur);
+        } else {
+          return;
+        }
+      }
+    }
+    const vals = Array.from(topInteractions.values()).sort((a, b) => b - a);
+    const idx = Math.min(vals.length - 1, Math.floor(interactionCount / 50));
     inpMs = +vals[idx].toFixed(1);
   }
 
@@ -357,16 +379,12 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null) {
       clsLastEntryTs = t;
       if (clsSessionVal > cls) cls = +clsSessionVal.toFixed(4);
     });
-    // True W3C 98th-percentile INP with 16ms threshold (default 104ms misses 240Hz regressions!)
+    // True W3C 98th-percentile INP with 16ms threshold (bounded O(1) top-50 tracker)
     observe(
       'event',
       (e) => {
         if (!e.interactionId) return;
-        const prev = interactionDurations.get(e.interactionId) || 0;
-        if (e.duration > prev) {
-          interactionDurations.set(e.interactionId, e.duration);
-          recomputeInp();
-        }
+        recordInteraction(e.interactionId, e.duration);
       },
       { durationThreshold: 16 }
     );
@@ -496,11 +514,14 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null) {
       .catch(() => {});
   };
 
-  // 36s cadence guarantees 2nd idle tick crosses >=70s (72s) while staying comfortably inside 90s ACTIVE_TTL_MS
+  // 36s cadence guarantees 2nd idle tick crosses >=70s (72s) while staying inside 90s ACTIVE_TTL_MS;
+  // poll /?log=status every 2nd tick (72s) to halve idle edge/DO polling traffic.
+  let hbTick = 0;
   const hbTimer = setInterval(() => {
     if (document.visibilityState === 'visible') {
+      hbTick += 1;
       flushVitalsOrKeepalive(false);
-      pollLiveStatus();
+      if (hbTick % 2 === 0) pollLiveStatus();
     }
   }, 36000);
 

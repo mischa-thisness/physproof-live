@@ -176,9 +176,12 @@ unsafe fn grow_buf(ptr: &mut usize, cap: &mut usize, min_bytes: usize, used_byte
     if min_bytes <= *cap {
         return true;
     }
-    let mut next_cap = if *cap == 0 { 4096 } else { *cap * 2 };
+    let mut next_cap = if *cap == 0 { 4096 } else { match (*cap).checked_mul(2) { Some(v) => v, None => return false } };
     while next_cap < min_bytes {
-        next_cap = next_cap.saturating_mul(2);
+        match next_cap.checked_mul(2) {
+            Some(v) => next_cap = v,
+            None => return false,
+        }
     }
     unsafe {
         let new_ptr = bump_alloc(next_cap, align);
@@ -876,11 +879,11 @@ pub unsafe extern "C" fn push_record(
     ext_idx: u32,
 ) -> u32 {
     unsafe {
-        if seq > 0 && !seq_insert(seq) {
+        if seq > 0 && has_seq(seq) != 0 {
             return STATE.recs_len as u32;
         }
         let tlen = text_len as usize;
-        // 1. Ensure haystack capacity (+16 B guard pad for trailing SIMD loads)
+        // 1. Reserve all 3 arenas BEFORE mutating seq_ht or text_len (OOM-atomic)
         let need_text = STATE.text_len.saturating_add(tlen).saturating_add(16);
         let mut tp = STATE.text_ptr;
         let mut tc = STATE.text_cap;
@@ -890,17 +893,6 @@ pub unsafe extern "C" fn push_record(
         STATE.text_ptr = tp;
         STATE.text_cap = tc;
 
-        let text_off = STATE.text_len;
-        if tlen > 0 && STATE.scratch_ptr != 0 {
-            simd_lowercase_copy(
-                STATE.scratch_ptr as *const u8,
-                (STATE.text_ptr + text_off) as *mut u8,
-                tlen,
-            );
-            STATE.text_len = text_off + tlen;
-        }
-
-        // 2. Ensure record table capacity
         let next_recs = STATE.recs_len + 1;
         let need_recs = next_recs * REC_SIZE;
         let mut rp = STATE.recs_ptr;
@@ -911,7 +903,6 @@ pub unsafe extern "C" fn push_record(
         STATE.recs_ptr = rp;
         STATE.recs_cap = rc;
 
-        // 3. Ensure match output buffer capacity
         let need_match = next_recs * 4;
         let mut mp = STATE.match_ptr;
         let mut mc = STATE.match_cap;
@@ -920,6 +911,20 @@ pub unsafe extern "C" fn push_record(
         }
         STATE.match_ptr = mp;
         STATE.match_cap = mc;
+
+        if seq > 0 && !seq_insert(seq) {
+            return STATE.recs_len as u32;
+        }
+
+        let text_off = STATE.text_len;
+        if tlen > 0 && STATE.scratch_ptr != 0 {
+            simd_lowercase_copy(
+                STATE.scratch_ptr as *const u8,
+                (STATE.text_ptr + text_off) as *mut u8,
+                tlen,
+            );
+            STATE.text_len = text_off + tlen;
+        }
 
         let rec = LogRec {
             seq,
@@ -969,8 +974,8 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
 
         // Pre-grow seq dedup hash table ONCE for the batch
         let need_ht = ((STATE.seq_ht_len + cnt) * 4) / 3 + 16;
-        if STATE.seq_ht_cap < need_ht {
-            seq_rehash(need_ht);
+        if STATE.seq_ht_cap < need_ht && !seq_rehash(need_ht) {
+            return 0;
         }
 
         // Pre-grow all 3 arenas ONCE for the entire batch
@@ -1025,6 +1030,9 @@ pub unsafe extern "C" fn push_batch(count: u32, total_text_bytes: u32) -> u32 {
 
             let text_off = text_pos;
             if tlen > 0 {
+                if text_pos.saturating_add(tlen).saturating_add(16) > STATE.text_cap {
+                    break;
+                }
                 simd_lowercase_copy(base.add(off), (STATE.text_ptr + text_off) as *mut u8, tlen);
                 text_pos = text_off + tlen;
                 off += tlen;
@@ -1400,8 +1408,8 @@ pub unsafe extern "C" fn project_sparkline(
         let mut written = 0usize;
         let mut b = 0usize;
         while b < bins {
-            let start = (b * n) / bins;
-            let end = (((b + 1) * n) / bins).max(start + 1).min(n);
+            let start = ((b as u64) * (n as u64) / (bins as u64)) as usize;
+            let end = ((((b + 1) as u64) * (n as u64) / (bins as u64)) as usize).max(start + 1).min(n);
             let mut lo = *vals.add(start);
             let mut hi = lo;
             let mut lo_i = start;

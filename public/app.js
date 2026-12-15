@@ -428,35 +428,24 @@ function hydrateTagsManifest(doc) {
   return true;
 }
 
+const fetchJsonFb = (p, fb) =>
+  fetch(p).then((r) => (r.ok ? r : fetch(fb))).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+
 let proofsManifestPromise = null;
 function ensureProofsManifestLoaded() {
-  if (!proofsManifestPromise) {
-    proofsManifestPromise = fetch('/proofs.json')
-      .then((r) => (r.ok ? r : fetch('/data/proofs.json')))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((mf) => {
-        if (Array.isArray(mf?.proofs)) {
-          proofMap = new Map(mf.proofs.map((p) => [p.module, p]));
-        }
-        return mf;
-      })
-      .catch(() => null);
-  }
-  return proofsManifestPromise;
+  return (proofsManifestPromise ||= fetchJsonFb('/proofs.json', '/data/proofs.json').then((mf) => {
+    if (!mf) { proofsManifestPromise = null; return null; }
+    if (Array.isArray(mf.proofs)) proofMap = new Map(mf.proofs.map((p) => [p.module, p]));
+    return mf;
+  }));
 }
 
 function ensureTagsManifestLoaded() {
-  if (!tagsManifestPromise) {
-    tagsManifestPromise = fetch('/tags.json')
-      .then((r) => (r.ok ? r : fetch('/data/tags.json')))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((doc) => {
-        if (doc) hydrateTagsManifest(doc);
-        return doc;
-      })
-      .catch(() => null);
-  }
-  return tagsManifestPromise;
+  return (tagsManifestPromise ||= fetchJsonFb('/tags.json', '/data/tags.json').then((doc) => {
+    if (!doc) { tagsManifestPromise = null; return null; }
+    hydrateTagsManifest(doc);
+    return doc;
+  }));
 }
 
 function populateSiliconTheoryMap(socDoc) {
@@ -482,44 +471,29 @@ function populateSiliconTheoryMap(socDoc) {
 }
 
 function ensureSocManifestLoaded() {
-  if (!socManifestPromise) {
-    socManifestPromise = fetch('/soc.json')
-      .then((r) => (r.ok ? r : fetch('/data/soc.json')))
-      .then((r) => (r.ok ? r.json() : null))
-      .then((doc) => {
-        if (doc && populateSiliconTheoryMap(doc)) {
-          if (currentMode === 'index') {
-            renderPool(true);
-            if (openDossierId >= 0) openModuleDossier(openDossierId);
-          }
-          graphController?.refreshSiliconMap?.(siliconTheoryMap);
-          journalController?.refreshSoc?.(doc, rows);
-        }
-        return doc;
-      })
-      .catch(() => null);
-  }
-  return socManifestPromise;
+  return (socManifestPromise ||= fetchJsonFb('/soc.json', '/data/soc.json').then((doc) => {
+    if (!doc) { socManifestPromise = null; return null; }
+    if (populateSiliconTheoryMap(doc)) {
+      if (currentMode === 'index') { renderPool(true); if (openDossierId >= 0) openModuleDossier(openDossierId); }
+      graphController?.refreshSiliconMap?.(siliconTheoryMap);
+      journalController?.refreshSoc?.(doc, rows);
+    }
+    return doc;
+  }));
 }
 
 function ensureChronicleLoaded() {
-  if (!chronicleManifestPromise) {
-    chronicleManifestPromise = fetch('/chronicle.json')
-      .then((r) => (r.ok ? r : fetch('/data/chronicle.json')))
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
-  }
-  return chronicleManifestPromise;
+  return (chronicleManifestPromise ||= fetchJsonFb('/chronicle.json', '/data/chronicle.json').then((d) => {
+    if (!d) chronicleManifestPromise = null;
+    return d;
+  }));
 }
 
 function ensureHistoryLoaded() {
-  if (!historyManifestPromise) {
-    historyManifestPromise = fetch('/history.json')
-      .then((r) => (r.ok ? r : fetch('/data/history.json')))
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null);
-  }
-  return historyManifestPromise;
+  return (historyManifestPromise ||= fetchJsonFb('/history.json', '/data/history.json').then((d) => {
+    if (!d) historyManifestPromise = null;
+    return d;
+  }));
 }
 
 function setCustomModuleFilter(paths, label) {
@@ -1078,7 +1052,7 @@ function runSearch(resetScroll = true) {
   } else if (activeCursor >= activeCount) {
     activeCursor = Math.max(0, activeCount - 1);
   }
-  matchCountEl.textContent = virtualRows.length ? `${activeCount}/${rows.length}+` : `${activeCount}/${rows.length}`;
+  matchCountEl.textContent = `${activeCount}/${rows.length + virtualRows.length}`;
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
   recordEngineLatencySample(dtUs);
   updateColumnHeaders();
@@ -1898,10 +1872,10 @@ function ensureFramesLoaded(vk = null) {
   frameP ||= import(assetUrl('/frames.js')).then((m) => (frameManager = m.createFrameManager({
     getCurrentMode: () => currentMode,
     onFrameStateChange: (v, st) => {
-      if (v === 'soc') socController?.setPaused(Boolean(st['soc-wave'] && currentMode !== 'soc'));
-      if (v === 'control') controlController?.setPaused(Boolean(st['ctrl-phase'] && st['ctrl-osc']));
+      if (v === 'soc') socController?.setPaused(currentMode !== 'soc' || Boolean(st['soc-wave']));
+      if (v === 'control') controlController?.setPaused(currentMode !== 'control' || Boolean(st['ctrl-phase'] && st['ctrl-osc']));
     },
-  }))).catch(() => null);
+  }))).catch(() => { frameP = null; return null; });
   return frameP.then((f) => { if (f && vk) f.enhanceView(vk); return f; });
 }
 function openCommandPalette() {
@@ -1914,7 +1888,7 @@ function openCommandPalette() {
     toggleHud: () => el(hudEl.classList.contains('is-collapsed') ? 'hud-expand' : 'hud-toggle')?.click(),
     resetFrames: () => ensureFramesLoaded(currentMode).then((f) => f?.resetActiveView()),
     applyAudit: (v) => { switchView('index'); applyAuditPreset(v); },
-  }))).catch(() => null);
+  }))).catch(() => { paletteP = null; return null; });
   paletteP.then((p) => p?.toggle());
 }
 
@@ -2028,6 +2002,7 @@ function ensureRiscvMounted() {
         onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
         onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
       });
+      riscvController?.setPaused?.(currentMode !== 'riscv');
       return riscvController;
     } catch (err) {
       const st = el('rv-status');
@@ -2177,6 +2152,7 @@ async function ensureLabMounted(initialTab = null) {
     if (pendingLabTab && pendingLabTab !== tabAtMount) {
       labController.setLabTab?.(pendingLabTab);
     }
+    labController?.setPaused?.(currentMode !== 'lab');
     ensureFramesLoaded('lab');
   } catch (err) {
     labViewEl.textContent = `LAB ERR: ${err.message || err}`;
@@ -2215,8 +2191,10 @@ function switchView(mode, subTab = null) {
     [socViewEl, 'soc'], [journalViewEl, 'journal'], [controlViewEl, 'control'], [labViewEl, 'lab'], [engineViewEl, 'engine'],
   ]) if (elRef) elRef.hidden = mode !== key;
   graphController?.setPaused(!isGraph);
+  riscvController?.setPaused?.(!isRiscv);
   socController?.setPaused(!isSoc);
   controlController?.setPaused(!isControl);
+  labController?.setPaused?.(mode !== 'lab');
   if (!isTel) telemetryUi?.deactivate();
   const setHash = (h) => { if (location.hash !== h) history.replaceState(null, '', h); };
   if (isTel) {
@@ -2821,13 +2799,13 @@ async function boot() {
   const mem = new WebAssembly.Memory({ initial: 32, maximum: 32 });
   const binPromise = fetch('/physproof.bin', { mode: 'cors', credentials: 'same-origin' })
     .then((r) => (r.ok ? r : fetch('/data/physproof.bin')))
-    .then((r) => r.arrayBuffer());
+    .then((r) => { if (!r.ok) throw new Error(`bin HTTP ${r.status}`); return r.arrayBuffer(); });
   const wasmPromise = baked?.wasmB64
     ? Promise.resolve(base64ToBytes(baked.wasmB64))
-    : fetch('/physproof.wasm').then((r) => r.arrayBuffer());
+    : fetch('/physproof.wasm').then((r) => { if (!r.ok) throw new Error(`wasm HTTP ${r.status}`); return r.arrayBuffer(); });
   const metaPromise = baked?.meta
     ? Promise.resolve(baked.meta)
-    : fetch('/data/meta.json').then((r) => r.json());
+    : fetch('/data/meta.json').then((r) => { if (!r.ok) throw new Error(`meta HTTP ${r.status}`); return r.json(); });
 
   const [wasmBytes, binBuf, metaJson] = await Promise.all([wasmPromise, binPromise, metaPromise]);
   meta = metaJson;
@@ -3087,6 +3065,7 @@ async function boot() {
             mod.initTooltips(initialHoverTarget, {
               getRows: () => rows,
               ensureTagsManifestLoaded,
+              ensureProofsManifestLoaded,
               ensureSocManifestLoaded,
               getProofMap: () => proofMap,
             });

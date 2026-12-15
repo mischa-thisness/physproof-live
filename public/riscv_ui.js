@@ -1311,5 +1311,23 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
   e.step(activeMaxSteps);
   render(true);
 
-  return { destroy: stopAuto, loadRom, reloadManifest, runAttack };
+  const onVisChange = () => {
+    if (document.hidden) stopAuto();
+  };
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisChange);
+  }
+
+  return {
+    setPaused(nextPaused) {
+      if (nextPaused) stopAuto();
+    },
+    destroy() {
+      stopAuto();
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisChange);
+    },
+    loadRom,
+    reloadManifest,
+    runAttack,
+  };
 }

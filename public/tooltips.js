@@ -64,7 +64,7 @@ function ensureLeanTips() {
   if (leanTipsMod) return Promise.resolve(leanTipsMod);
   return (leanTipsPromise ||= import(assetUrl('/lean_tips.js')).then((m) => {
     leanTipsMod = m; if (leanCtx) m.setLeanTipContext?.(leanCtx); return m;
-  }).catch(() => null));
+  }).catch(() => { leanTipsPromise = null; return null; }));
 }
 
 async function loadTipsWasm() {
@@ -72,10 +72,18 @@ async function loadTipsWasm() {
     const url = assetUrl('/tips.wasm');
     let inst;
     try { inst = await WebAssembly.instantiate(await WebAssembly.compileStreaming(fetch(url))); }
-    catch (_) { inst = (await WebAssembly.instantiate(await (await fetch(url)).arrayBuffer())).instance; }
+    catch (_) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`tips.wasm HTTP ${res.status}`);
+      inst = (await WebAssembly.instantiate(await res.arrayBuffer())).instance;
+    }
     const e = inst.exports;
+    if (typeof e.entry_count === 'function') globalThis.__pplTipsCount = e.entry_count();
     return { e, mem: new Uint8Array(e.memory.buffer), inBuf: new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap()) };
-  })());
+  })().catch((err) => {
+    wasmPromise = null;
+    throw err;
+  }));
 }
 
 const writeKey = (inBuf, s) => (s ? enc.encodeInto(String(s), inBuf).written : 0);

@@ -2,13 +2,14 @@
 // Imported directly by src/worker.ts and verified in Node 22 unit tests.
 
 export interface LabPiR2Like {
-  get(key: string): Promise<{ text(): Promise<string> } | null>;
+  get(key: string): Promise<{ text(): Promise<string>; etag?: string } | null>;
   put(
     key: string,
     value: string,
     opts: {
       httpMetadata: { contentType: string };
       customMetadata: { crc32: string };
+      onlyIf?: { etagMatches?: string; etagDoesNotMatch?: string };
     }
   ): Promise<unknown>;
 }
@@ -53,7 +54,7 @@ export async function processLabPiManifestPut(
     prevSeq = seq;
   }
 
-  let prevObj: { text(): Promise<string> } | null;
+  let prevObj: { text(): Promise<string>; etag?: string } | null;
   try {
     prevObj = await r2.get('lab/pi-manifest.json');
   } catch {
@@ -83,10 +84,20 @@ export async function processLabPiManifestPut(
   }
 
   const crc = crc32Hex(text);
-  await r2.put('lab/pi-manifest.json', text, {
+  const onlyIf =
+    prevObj === null
+      ? { etagDoesNotMatch: '*' }
+      : typeof prevObj.etag === 'string' && prevObj.etag
+        ? { etagMatches: prevObj.etag }
+        : undefined;
+  const putRes = await r2.put('lab/pi-manifest.json', text, {
     httpMetadata: { contentType: 'application/json; charset=utf-8' },
     customMetadata: { crc32: crc },
+    ...(onlyIf ? { onlyIf } : {}),
   });
+  if (putRes === null) {
+    return { status: 409, body: { error: 'lab_pi_concurrent_write_conflict' } };
+  }
   return {
     status: 200,
     body: { ok: true, file: 'lab/pi-manifest.json', bytes: text.length, crc32: crc },

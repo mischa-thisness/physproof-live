@@ -18,7 +18,10 @@ function getLogWasmModule() {
       const r = await fetch(LOG_WASM_URL);
       if (!r.ok) throw new Error(`log.wasm HTTP ${r.status}`);
       return WebAssembly.compile(await r.arrayBuffer());
-    })();
+    })().catch((err) => {
+      compiledModulePromise = null;
+      throw err;
+    });
   }
   return compiledModulePromise;
 }
@@ -53,7 +56,11 @@ export async function createWasmLogStore() {
     const tsHi = Math.floor(tsNum / 0x100000000) >>> 0;
     const before = e.record_count();
     const after = e.push_record(s, tsLo, tsHi, kindNum >>> 0, flags >>> 0, tlen, extIdx);
-    return after > before;
+    if (after <= before) {
+      records.length = extIdx;
+      return false;
+    }
+    return true;
   }
 
   /**
@@ -66,6 +73,7 @@ export async function createWasmLogStore() {
     let maxBytes = 0;
     let candCount = 0;
     const seenBatch = new Set();
+    const recStart = records.length;
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       const seq = Number(it.seq) >>> 0;
@@ -117,6 +125,10 @@ export async function createWasmLogStore() {
     }
     const before = e.record_count();
     const after = e.push_batch(packedCount, totalTextBytes);
+    if (after <= before) {
+      records.length = recStart;
+      return 0;
+    }
     return after - before;
   }
 

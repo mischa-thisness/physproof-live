@@ -478,17 +478,37 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     } catch (_) {}
   }
 
+  let paused = false;
+  let wsRetryMs = 2000;
+
+  function disconnectRoomLabWs() {
+    if (wsRetryTimer) {
+      clearTimeout(wsRetryTimer);
+      wsRetryTimer = null;
+    }
+    if (ws) {
+      const old = ws;
+      ws = null;
+      try { old.close(); } catch (_) {}
+    }
+  }
+
   function connectRoomLabWs() {
-    if (destroyed || typeof WebSocket === 'undefined' || typeof location === 'undefined') return;
+    if (destroyed || paused || ws || typeof WebSocket === 'undefined' || typeof location === 'undefined') return;
+    if (typeof document !== 'undefined' && document.hidden) return;
     const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const wsUrl = `${proto}//${location.host}/?ch=live&room=lab`;
     try {
-      ws = new WebSocket(wsUrl);
-      ws.addEventListener('open', () => {
+      const sock = new WebSocket(wsUrl);
+      ws = sock;
+      sock.addEventListener('open', () => {
+        if (ws !== sock) return;
+        wsRetryMs = 2000;
         wsDot.className = 'lq-ws-dot is-live';
         wsStatusTxt.textContent = 'LIVE room=lab ACTIVITY TICKER (CONNECTED · FOREVER APPEND-ONLY)';
       });
-      ws.addEventListener('message', (ev) => {
+      sock.addEventListener('message', (ev) => {
+        if (ws !== sock) return;
         try {
           const msg = JSON.parse(String(ev.data || '{}'));
           const batch = Array.isArray(msg.events) ? msg.events : msg.event ? [msg.event] : [];
@@ -503,20 +523,34 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
           }
         } catch (_) {}
       });
-      ws.addEventListener('close', () => {
+      sock.addEventListener('close', () => {
+        if (ws === sock) ws = null;
+        if (destroyed || paused) return;
         wsDot.className = 'lq-ws-dot is-conn';
         wsStatusTxt.textContent = 'LIVE room=lab ACTIVITY TICKER (RECONNECTING…)';
-        if (!destroyed) {
-          wsRetryTimer = setTimeout(connectRoomLabWs, 5000);
-        }
+        const jitter = Math.floor(Math.random() * 600);
+        wsRetryTimer = setTimeout(() => {
+          wsRetryTimer = null;
+          connectRoomLabWs();
+        }, wsRetryMs + jitter);
+        wsRetryMs = Math.min(30000, wsRetryMs * 2);
       });
-      ws.addEventListener('error', () => {
-        wsDot.className = 'lq-ws-dot is-conn';
+      sock.addEventListener('error', () => {
+        if (ws === sock) wsDot.className = 'lq-ws-dot is-conn';
       });
     } catch (_) {
+      ws = null;
       wsDot.className = 'lq-ws-dot';
       wsStatusTxt.textContent = 'LIVE room=lab ACTIVITY TICKER (OFFLINE SNAPSHOT)';
     }
+  }
+
+  const onVisChange = () => {
+    if (document.hidden) disconnectRoomLabWs();
+    else if (!paused && !destroyed) connectRoomLabWs();
+  };
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisChange);
   }
 
   hydrateRoomLabHistory();
@@ -735,16 +769,22 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   rootEl.appendChild(wrap);
 
   return {
+    setPaused(nextPaused) {
+      const next = Boolean(nextPaused);
+      if (paused === next) return;
+      paused = next;
+      if (paused) {
+        disconnectRoomLabWs();
+      } else if (!destroyed) {
+        wsRetryMs = 2000;
+        connectRoomLabWs();
+      }
+    },
     destroy() {
       destroyed = true;
-      if (wsRetryTimer) {
-        clearTimeout(wsRetryTimer);
-        wsRetryTimer = null;
-      }
-      if (ws) {
-        try { ws.close(); } catch (_) {}
-        ws = null;
-      }
+      paused = true;
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisChange);
+      disconnectRoomLabWs();
       if (kWorker) {
         kWorker.terminate();
         kWorker = null;
