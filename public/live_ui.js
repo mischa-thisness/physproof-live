@@ -1587,6 +1587,104 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
   return { samples: picked, counts };
 }
 
+function ekgStyleForRawEvent(ev, sub) {
+  const txt = String(ev?.text || '');
+  if (sub === SUB_BUILT || sub === SUB_AXIOM) {
+    const pr = parseProofReceipt(txt, sub);
+    const isClean = pr ? pr.isCleanProof : !txt.startsWith('⚠');
+    return isClean
+      ? { prio: 9, color: '#34d399', peak: '#a7f3d0', heightFrac: 1.0, kind: 'proved' }
+      : { prio: 6, color: '#fbbf24', peak: '#fef08a', heightFrac: 0.78, kind: '' };
+  }
+  if (sub === SUB_ERROR) return { prio: 10, color: '#f87171', peak: '#fecaca', heightFrac: 0.98, kind: 'error' };
+  if (sub === SUB_SORRY) return { prio: 7, color: '#fbbf24', peak: '#fef08a', heightFrac: 0.76, kind: 'sorry' };
+  if (sub === SUB_THINK) {
+    return { prio: 5, color: '#38bdf8', peak: '', heightFrac: Math.min(0.82, 0.46 + Math.log2(Math.max(2, txt.length / 22)) * 0.085), kind: '' };
+  }
+  if (sub === SUB_TOOL) {
+    return { prio: 4, color: '#f59e0b', peak: '', heightFrac: Math.min(0.72, 0.44 + (txt.length / 280) * 0.22), kind: '' };
+  }
+  if (sub === SUB_LEAN) {
+    return { prio: 3.5, color: '#5b8fb9', peak: '', heightFrac: Math.min(0.62, 0.38 + (txt.length / 260) * 0.2), kind: '' };
+  }
+  if (sub === SUB_WARN) {
+    return { prio: 3, color: '#a16207', peak: '', heightFrac: Math.min(0.54, 0.32 + (txt.length / 240) * 0.18), kind: '' };
+  }
+  if (sub === SUB_STATUS) {
+    if (txt.startsWith('[DISPATCH')) return { prio: 8, color: '#c084fc', peak: '#e9d5ff', heightFrac: 0.88, kind: '' };
+    return { prio: 2.2, color: '#64748b', peak: '', heightFrac: 0.38, kind: '' };
+  }
+  if (sub === SUB_NOTE) return { prio: 1.8, color: '#3b5575', peak: '', heightFrac: Math.min(0.40, 0.24 + (txt.length / 300) * 0.14), kind: '' };
+  if (sub === SUB_HINT) return { prio: 1.4, color: '#2b425c', peak: '', heightFrac: Math.min(0.32, 0.19 + (txt.length / 300) * 0.12), kind: '' };
+  return { prio: 1, color: '#233347', peak: '', heightFrac: Math.min(0.28, 0.15 + (txt.length / 260) * 0.11), kind: '' };
+}
+
+function mapSeqToDisplayIdx(displayItems, seq) {
+  if (!displayItems.length) return 0;
+  if (!seq) return 0;
+  for (let i = 0; i < displayItems.length; i++) {
+    const it = displayItems[i];
+    if (!it || it.inFold) continue;
+    const s = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst')
+      ? Number(it.maxSeq || 0)
+      : Number(it.ev?.seq || 0);
+    if (s > 0 && s <= seq) return i;
+  }
+  return Math.max(0, displayItems.length - 1);
+}
+
+function buildHighResEkgSamples(ch, maxSlots = 220) {
+  const mLen = ch.matchedIndices?.length || 0;
+  if (mLen < 2) return buildEkgTapeSamples(ch.displayItems, maxSlots);
+  const subtypesArr = ch.store ? ch.store.subtypesView() : null;
+  const winLen = Math.min(mLen, Math.max(maxSlots, 600));
+  const bucketCount = Math.min(winLen, maxSlots);
+  const counts = { proved: 0, error: 0, sorry: 0 };
+  const samples = [];
+  // matchedIndices[0] is newest; emit oldest -> newest across [0, bucketCount)
+  for (let b = 0; b < bucketCount; b++) {
+    const revStart = Math.floor((b * winLen) / bucketCount);
+    const revEnd = Math.max(revStart + 1, Math.floor(((b + 1) * winLen) / bucketCount));
+    let best = null;
+    let bestEv = null;
+    let bestSub = SUB_STATUS;
+    let bSize = 0;
+    for (let r = revStart; r < revEnd; r++) {
+      const mPos = winLen - 1 - r;
+      const storeIdx = ch.matchedIndices[mPos];
+      const ev = ch.store ? ch.store.get(storeIdx) : ch.fallbackEvents[storeIdx];
+      if (!ev) continue;
+      bSize++;
+      const sub = subtypesArr ? subtypesArr[storeIdx] : classifyEventLight(ev);
+      const st = ekgStyleForRawEvent(ev, sub);
+      if (st.kind === 'proved') counts.proved += 1;
+      else if (st.kind === 'error') counts.error += 1;
+      else if (st.kind === 'sorry') counts.sorry += 1;
+      if (!best || st.prio > best.prio || (st.prio === best.prio && st.heightFrac > best.heightFrac)) {
+        best = st;
+        bestEv = ev;
+        bestSub = sub;
+      }
+    }
+    if (!best || !bestEv) continue;
+    const sm = SUB_META[bestSub] || SUB_META[SUB_STATUS];
+    const seq = Number(bestEv.seq || 0);
+    const seqBit = seq ? `#${seq} · ` : '';
+    const modBit = bestEv.module ? ` · ${bestEv.module.split('.').pop()}` : '';
+    const snip = String(bestEv.text || '').replace(/\s+/g, ' ').trim().slice(0, 64);
+    const densBoost = bSize > 1 ? Math.min(0.10, Math.log2(bSize) * 0.04) : 0;
+    const idx = mapSeqToDisplayIdx(ch.displayItems, seq);
+    samples.push({
+      idx,
+      color: best.color,
+      peak: best.peak,
+      heightFrac: Math.min(1.0, best.heightFrac + densBoost),
+      tip: `${seqBit}${sm.tag}${modBit}${bSize > 1 ? ` (+${bSize - 1})` : ''}${snip ? ` — ${snip}` : ''}`,
+    });
+  }
+  return { samples, counts, totalEvents: winLen };
+}
+
 // Minimal 12-line guard used only before log.wasm finishes instantiating (log.wasm owns full classification)
 function classifyEventLight(ev) {
   if (!ev) return SUB_STATUS;
@@ -2896,9 +2994,9 @@ export function createLiveUi(ctx) {
       c2d.fillRect(0, Math.floor(cssH * 0.5), cssW, 1);
 
       const n = ekgSamples.length;
-      const step = Math.min(2.5, cssW / n);
-      const x0 = Math.max(0, cssW - n * step);
-      const barW = Math.max(1, Math.min(1.5, step - 0.75));
+      const step = n >= 24 ? cssW / n : Math.min(3.0, cssW / n);
+      const x0 = n >= 24 ? 0 : Math.max(0, cssW - n * step);
+      const barW = Math.max(1, Math.min(1.5, step - 0.65));
       ekgLayout = { x0, step, n };
 
       const plotH = cssH - 3;
@@ -2927,8 +3025,8 @@ export function createLiveUi(ctx) {
     function renderEkgTape() {
       if (!ekgBarEl || !ekgCanvasEl || !ekgStatEl) return;
       const cssW = Math.max(80, Math.floor(ekgCanvasEl.clientWidth || opts.feedEl.clientWidth - 110 || 220));
-      const maxSlots = Math.max(128, Math.min(260, Math.floor(cssW / 2)));
-      const { samples, counts } = buildEkgTapeSamples(ch.displayItems, maxSlots);
+      const maxSlots = Math.max(140, Math.min(260, Math.floor(cssW / 2.1)));
+      const { samples, counts, totalEvents } = buildHighResEkgSamples(ch, maxSlots);
       ekgSamples = samples;
       if (ekgHoverIdx >= samples.length) ekgHoverIdx = -1;
       if (samples.length < 2) {
@@ -2942,7 +3040,8 @@ export function createLiveUi(ctx) {
       if (counts.error) bits.push(`✕${counts.error}`);
       if (counts.sorry) bits.push(`◇${counts.sorry}`);
       ekgStatEl.textContent = bits.join(' ');
-      ekgStatEl.title = `Window pulse (${samples.length} items): ${counts.proved} proved · ${counts.error} error · ${counts.sorry} sorry`;
+      const evLabel = totalEvents || samples.length;
+      ekgStatEl.title = `Window pulse (${samples.length} bars · ${evLabel} events): ${counts.proved} proved · ${counts.error} error · ${counts.sorry} sorry`;
     }
 
     const heightBySeq = new Map();

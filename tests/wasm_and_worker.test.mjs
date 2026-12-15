@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.25');
+  assert.equal(initJson.result.serverInfo.version, '0.18.26');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.25');
+    assert.equal(doc.version, '0.18.26');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4867,7 +4867,7 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   assert.ok(workerSrc.includes('liveStub.getActiveModules') && workerSrc.includes('liveModules:'));
   assert.ok(interopSrc.includes('mainStub.getActiveModules') && interopSrc.includes('active_modules:'));
   assert.ok(!htmlSrc.includes('id="live-active-proofs"') && !liveSrc.includes('renderLiveActiveProofs'), 'LIVE PROOFS pill tray moved to Index-only; Live drawer stays uncluttered with zero stale callers');
-  assert.ok(liveSrc.includes("if (kind !== 'backfill')") && liveSrc.includes('if (!isRunning) {\n      els.strip.hidden = true;\n      return;\n    }') && liveSrc.includes('function paintEkgCanvas()'));
+  assert.ok(liveSrc.includes("if (kind !== 'backfill')") && liveSrc.includes('if (!isRunning) {\n      els.strip.hidden = true;\n      return;\n    }') && liveSrc.includes('function paintEkgCanvas()') && liveSrc.includes('function buildHighResEkgSamples('));
   assert.ok(htmlSrc.indexOf('class="filters"') > htmlSrc.indexOf('id="index-controls"') && htmlSrc.indexOf('class="filters"') < htmlSrc.indexOf('class="search-wrap"'), 'Index controls (.filters) sit left of .search-wrap');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   assert.ok(appCss.includes('.live-ekg{flex:1 1 auto;min-width:60px;height:22px;') && appCss.includes('.hdr{position:relative;z-index:35;') && !appCss.includes('.controls .filters { margin-left: auto; }'));

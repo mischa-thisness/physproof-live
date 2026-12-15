@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Fixed
+- **v0.18.26 Full-Width Priority-Binned Raw-Event `PULSE` Waveform (`public/live_ui.js`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Sampled `PULSE` directly from the underlying matched live events (`buildHighResEkgSamples`, up to `600` recent events priority-binned across `140–260` full-width `1–1.5px` bars) so large folded blocks (e.g. `290` warnings/notes/hints/steps) render as rich edge-to-edge oscilloscope texture rather than collapsing into a single sliver while preserving click-to-jump mapping onto the folded/unfolded feed rows. Bumped `ASSET_REV` to `0.18.26` (`/__edge_root_v60`).
 - **v0.18.25 Fix Live Drawer Stray `renderLiveActiveProofs` Call & `+FILTERS` Popover Stacking (`public/{live_ui.js,app.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - Removed the remaining `renderLiveActiveProofs()` call inside `applyBuildSnapshot` (`public/live_ui.js`) that threw a `ReferenceError` on build snapshot hydration, and elevated `.hdr` (`z-index: 35`) / `.controls` (`z-index: 3`) in `public/app.css` so `.more-filters-pop` always paints cleanly over `<main class="workspace">` with zero occlusion. Bumped `ASSET_REV` to `0.18.25` (`/__edge_root_v59`).
 - **v0.18.24 Live Drawer Declutter, Live-Only Colab Stats, High-Res Thin-Bar `PULSE` & Left-Aligned Index Toolbar (`public/{index.html,app.css,live_ui.js,live_intel.css,docs_catalog.js,lean_viewer.css}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
