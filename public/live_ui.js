@@ -4310,7 +4310,6 @@ export function createLiveUi(ctx) {
         }
       }
       if (updates.length) ctx.mergeLiveActiveModules?.(updates);
-      renderLiveActiveProofs();
       if (modAdded || ctx.getCurrentMode() === 'index') {
         ctx.scheduleIndexLiveRefresh(ctx.getLiveOnlyFilter() || ctx.getSortMode() === 12 || ctx.getSortMode() === 13, false);
       }
