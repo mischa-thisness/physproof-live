@@ -49,16 +49,16 @@
           <div class="nav-grp" aria-label="Systems">
             <button id="tab-riscv" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Verified Firmware &amp; Stage-3 Microkernel (physproof-system/os) — RV64GC Wasm Emulator (4 / O / R)"><span>OS</span></button>
             <button id="tab-soc" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Verified PhysProof-SoC RTL Silicon Observatory, WebGPU Lenses &amp; soc.wasm Logic Analyzer (5 / S)"><span>SILICON</span></button>
-            <button id="tab-control" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Offline-First 240Hz Symplectic Mechanics &amp; Control Lab (control.wasm Canvas2D + nanoda_lib) (6 / C)"><span>CONTROL</span></button>
             <button id="tab-lab" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Experimental Verification Labs (Hensen 2015 E4 Raw-Data, Landauer Calorimeter, ITS Crypto, Spectral) (7 / E)"><span>LAB</span></button>
           </div>
-          <div class="nav-grp" aria-label="Observatory">
+          <div class="nav-grp" aria-label="Observatory &amp; Control">
             <button id="tab-telemetry" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Colab Build Rig, Wasm Engine, Edge &amp; Browser Telemetry (9 / T)">
               <span>TELEMETRY</span>
             </button>
             <button id="tab-engine" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Autonomous Engine Observatory: Split PPLE v1, MAP-Elites &amp; Epistemic Trust Tiers (N)">
               <span>ENGINE</span>
             </button>
+            <button id="tab-control" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Offline-First 240Hz Symplectic Mechanics &amp; Control Lab (control.wasm Canvas2D + nanoda_lib) (6 / C)"><span>CONTROL</span></button>
           </div>
         </nav>
         <button id="agents-toggle" class="btn btn-agents hide-md" data-ctrl="ghost" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">
@@ -267,19 +267,17 @@
       <div id="md-body" class="md-body"></div>
     </aside>
 
-    <aside id="live-pane" class="live-pane" hidden aria-label="Live Verification Feeds: PhysProof Lean Source, Lean OS, Silicon, and Labs">
+    <aside id="live-pane" class="live-pane" hidden aria-label="Live Verification Feeds: PhysProof Lean Source, OS, Silicon, and Labs">
       <div class="live-hdr">
         <span class="live-title">LIVE FEED</span>
         <div class="live-hdr-ctrls">
           <div id="live-mode-group" class="live-mode-group live-pane-toggles" role="group" aria-label="Toggle live feed frame panes">
             <button class="fbtn live-pane-toggle active" data-live-room="main" data-live-mode="main" type="button" aria-pressed="true" title="Toggle PhysProof Lean source pane on/off (Shift+click to solo)">PHYSPROOF</button>
-            <button class="fbtn live-pane-toggle" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle Lean OS RV64GC pane on/off (Shift+click to solo)">LEAN OS</button>
+            <button class="fbtn live-pane-toggle" data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle OS RV64GC pane on/off (Shift+click to solo)">OS</button>
             <button class="fbtn live-pane-toggle" data-live-room="soc" data-live-mode="soc" type="button" aria-pressed="false" title="Toggle PhysProof-SoC RTL &amp; EDA pane on/off (Shift+click to solo)">SILICON</button>
             <button class="fbtn live-pane-toggle" data-live-room="lab" data-live-mode="lab" type="button" aria-pressed="false" title="Toggle Empirical &amp; Math Labs pane on/off (Shift+click to solo)">LAB</button>
           </div>
           <div class="live-hdr-right">
-            <span id="live-status-text" class="pill live-state-pill is-standby">STANDBY</span>
-            <span id="live-viewers-top" class="live-viewers" hidden aria-label="Total live viewers"></span>
             <button id="live-close" class="btn btn-round" type="button" aria-label="Close live feed" title="Close live feed (Esc)">✕</button>
           </div>
         </div>
@@ -304,7 +302,6 @@
           <button class="fbtn" data-lf-mode="clean" type="button" title="Milestones only: hide warnings, notes, hints &amp; build steps">CLEAN</button>
           <button class="fbtn" data-lf-mode="raw" type="button" title="Raw unfiltered stream: show every stored line expanded">RAW</button>
         </div>
-        <div id="live-intel-bar" class="live-intel-bar" hidden aria-label="Live Session Intelligence Digest"></div>
         <div id="live-cat-chips" class="live-cat-chips" role="group" aria-label="Filter by event category">
           <button class="btn btn-xs lf-chip lf-chip-think" data-lf-cat="think" type="button" aria-pressed="false" title="Filter to AI thinking traces">THINK</button>
           <button class="btn btn-xs lf-chip lf-chip-tool" data-lf-cat="tool" type="button" aria-pressed="false" title="Filter to tool &amp; pipeline invocations">TOOL</button>
@@ -327,6 +324,7 @@
         <section id="live-col-main" class="live-col" aria-label="PhysProof Lean Source Live Feed">
           <div class="live-col-hdr">
             <span class="live-col-title">PHYSPROOF LEAN</span>
+            <div id="live-intel-bar" class="live-intel-bar" hidden aria-label="PhysProof Lean Live Focus Module"></div>
             <span class="live-col-hdr-r">
               <span id="live-status-main" class="pill live-state-pill is-standby">STANDBY</span>
               <span id="live-viewers-main" class="live-viewers" hidden aria-label="PhysProof live viewers"></span>
@@ -340,18 +338,18 @@
           </div>
         </section>
 
-        <!-- Feed 2: Lean OS RV64GC Firmware + Aeneas + bv_decide + QEMU (room=lean-os) -->
-        <section id="live-col-lean-os" class="live-col" hidden aria-label="Lean OS Live Feed">
+        <!-- Feed 2: OS RV64GC Firmware + Aeneas + bv_decide + QEMU (room=lean-os) -->
+        <section id="live-col-lean-os" class="live-col" hidden aria-label="OS Live Feed">
           <div class="live-col-hdr">
-            <span class="live-col-title">LEAN OS // RV64GC</span>
+            <span class="live-col-title">OS // RV64GC</span>
             <span class="live-col-hdr-r">
               <span id="live-status-lean-os" class="pill live-state-pill is-standby">STANDBY</span>
-              <span id="live-viewers-lean-os" class="live-viewers" hidden aria-label="Lean OS live viewers"></span>
+              <span id="live-viewers-lean-os" class="live-viewers" hidden aria-label="OS live viewers"></span>
             </span>
           </div>
-          <div id="lean-os-rig-strip" class="live-rig-strip" hidden aria-label="Live Lean OS Build Telemetry">
+          <div id="lean-os-rig-strip" class="live-rig-strip" hidden aria-label="Live OS Build Telemetry">
             <div class="rig-row">
-              <span id="lo-rig-badge" class="badge badge-live">LEAN-OS</span>
+              <span id="lo-rig-badge" class="badge badge-live">OS</span>
               <span id="lo-rig-host" class="rig-txt">—</span>
               <span id="lo-rig-cu" class="rig-cu">—</span>
             </div>
@@ -363,7 +361,7 @@
           <div id="live-feed-lean-os" class="live-feed" role="log" aria-live="off"></div>
           <div class="live-col-ftr">
             <span id="live-history-lean-os" class="live-ftr-hist">forever log</span>
-            <a class="live-ftr-ndjson" href="/?log=live&amp;room=lean-os&amp;format=ndjson" download title="Download entire Lean OS live feed as NDJSON">NDJSON</a>
+            <a class="live-ftr-ndjson" href="/?log=live&amp;room=lean-os&amp;format=ndjson" download title="Download entire OS live feed as NDJSON">NDJSON</a>
             <span id="live-rate-lean-os" class="live-ftr-rate">0 ev/s</span>
           </div>
         </section>
@@ -607,7 +605,7 @@
           <div id="kernel-domain-group" class="flag-group live-mode-group" role="group" aria-label="Filter proof closures by project">
             <button class="fbtn active" data-k-dom="all" type="button">ALL</button>
             <button class="fbtn" data-k-dom="physproof" type="button">PHYSPROOF</button>
-            <button class="fbtn" data-k-dom="leanos" type="button">LEAN OS</button>
+            <button class="fbtn" data-k-dom="leanos" type="button">OS</button>
             <button class="fbtn" data-k-dom="soc" type="button">SILICON</button>
           </div>
           <button id="kernel-verify-all" class="btn btn-xs btn-verify" type="button" title="Sequentially typecheck all visible proof closures on your CPU">VERIFY ALL</button>
@@ -1495,11 +1493,11 @@ LIMIT 50</pre>
         <div class="sp-row"><kbd>3</kbd> / <kbd>J</kbd><span>Corpus · Epistemic Chronicle</span></div>
         <div class="sp-row"><kbd>4</kbd> / <kbd>O</kbd> / <kbd>R</kbd><span>Systems · Firmware &amp; OS (RV64GC)</span></div>
         <div class="sp-row"><kbd>5</kbd> / <kbd>S</kbd><span>Systems · Silicon Observatory (SoC)</span></div>
-        <div class="sp-row"><kbd>6</kbd> / <kbd>C</kbd><span>Systems · Symplectic &amp; Control Lab</span></div>
         <div class="sp-row"><kbd>7</kbd> / <kbd>E</kbd><span>Systems · Track 3 E4 Raw-Data Lab</span></div>
-        <div class="sp-row"><kbd>8</kbd> / <kbd>L</kbd><span>Observatory · Parallel Live Feeds</span></div>
         <div class="sp-row"><kbd>9</kbd> / <kbd>T</kbd><span>Observatory · Edge &amp; Colab Telemetry</span></div>
         <div class="sp-row"><kbd>N</kbd><span>Observatory · Autonomous Engine (PPLE v1)</span></div>
+        <div class="sp-row"><kbd>6</kbd> / <kbd>C</kbd><span>Control · Symplectic &amp; Neural Control Lab</span></div>
+        <div class="sp-row"><kbd>8</kbd> / <kbd>L</kbd><span>Observatory · Parallel Live Feeds</span></div>
         <div class="sp-row"><kbd>V</kbd><span>In-Browser Kernel Verifier</span></div>
         <div class="sp-row"><kbd>A</kbd> / <kbd>0</kbd><span>Remote MCP Hub / 8-Layer Stack</span></div>
       </div>

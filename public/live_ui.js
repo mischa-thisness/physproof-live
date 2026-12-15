@@ -2742,7 +2742,7 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
     picked.push({ idx: i, color, peak, heightFrac, tip });
   }
   picked.reverse(); // Oldest on left -> newest on right
-  return { samples: picked, counts };
+  return { samples: picked, counts, totalEvents: displayItems.length };
 }
 
 function ekgStyleForRawEvent(ev, sub) {
@@ -4385,7 +4385,7 @@ export function createLiveUi(ctx) {
     els.badge.textContent = `${defaultBadge} LIVE`;
     els.badge.className = 'badge badge-live';
     const hostBits = [
-      h.runtime_tier || h.machine_type || (defaultBadge === 'COLAB' ? 'Google Colab' : 'Lean OS'),
+      h.runtime_tier || h.machine_type || (defaultBadge === 'COLAB' ? 'Google Colab' : 'OS'),
       h.cpu_cores ? `${h.cpu_cores}c` : '',
       h.ram_total_gb ? `${h.ram_total_gb}GB` : '',
       h.gcp_zone || h.gcp_region || '',
@@ -4688,13 +4688,20 @@ export function createLiveUi(ctx) {
       }
       ekgBarEl.hidden = false;
       paintEkgCanvas();
-      const bits = [];
-      if (counts.proved) bits.push(`∎${counts.proved}`);
-      if (counts.error) bits.push(`✕${counts.error}`);
-      if (counts.sorry) bits.push(`◇${counts.sorry}`);
-      ekgStatEl.textContent = bits.join(' ');
       const evLabel = totalEvents || samples.length;
-      ekgStatEl.title = `Window pulse (${samples.length} bars · ${evLabel} events): ${counts.proved} proved · ${counts.error} error · ${counts.sorry} sorry`;
+      const frag = document.createDocumentFragment();
+      const mkStat = (cls, txt) => {
+        const sp = document.createElement('span');
+        sp.className = `ekg-st ${cls}`;
+        sp.textContent = txt;
+        return sp;
+      };
+      frag.appendChild(mkStat(`is-built${counts.proved ? ' is-nz' : ''}`, `✓ ${fmtNum(counts.proved)} built`));
+      frag.appendChild(mkStat(`is-err${counts.error ? ' is-nz' : ''}`, `✕ ${fmtNum(counts.error)} err`));
+      if (counts.sorry) frag.appendChild(mkStat('is-sorry is-nz', `◇ ${fmtNum(counts.sorry)} sorry`));
+      else frag.appendChild(mkStat('is-ev', `${fmtNum(evLabel)} ev`));
+      ekgStatEl.replaceChildren(frag);
+      ekgStatEl.title = `Pulse window (${fmtNum(evLabel)} events · ${samples.length} bars): ${fmtNum(counts.proved)} built/proved · ${fmtNum(counts.error)} errors · ${fmtNum(counts.sorry)} sorry`;
     }
 
     const heightBySeq = new Map();
@@ -5758,10 +5765,10 @@ export function createLiveUi(ctx) {
     dotEl: paneDotLeanOsEl,
     statusEl: liveStatusLeanOsEl,
     viewersEl: liveViewersLeanOsEl,
-    roomLabel: 'Lean OS // RV64GC',
+    roomLabel: 'OS // RV64GC',
     rateEl: liveRateLeanOsEl,
     historyEl: liveHistoryLeanOsEl,
-    emptyMsg: 'Connected to Lean OS RV64GC room (wss://physproof.thisness.us/?ch=live&room=lean-os).',
+    emptyMsg: 'Connected to OS RV64GC room (wss://physproof.thisness.us/?ch=live&room=lean-os).',
     onBuild: (b) => {
       ctx.setLatestLeanOsBuild(b);
       scheduleLeanOsRigRender();
@@ -5850,16 +5857,8 @@ export function createLiveUi(ctx) {
 
   function updateLiveIntelDigest() {
     if (!liveIntelBarEl) return;
-    const sampleEvs = [];
-    if (activeRooms.has('main')) sampleEvs.push(...recentMainTraceEvents.slice(-80));
-    if (activeRooms.has('lean-os')) sampleEvs.push(...recentLeanOsTraceEvents.slice(-30));
-    if (activeRooms.has('soc')) sampleEvs.push(...recentSocTraceEvents.slice(-25));
-    if (activeRooms.has('lab')) sampleEvs.push(...recentLabTraceEvents.slice(-20));
+    const sampleEvs = recentMainTraceEvents.slice(-80);
     sampleEvs.sort((a, b) => (Number(a?.ts) || 0) - (Number(b?.ts) || 0));
-    if (!sampleEvs.length) {
-      liveIntelBarEl.hidden = true;
-      return;
-    }
     let lastMod = '';
     let builtCnt = 0;
     let errCnt = 0;
@@ -5894,6 +5893,9 @@ export function createLiveUi(ctx) {
       liveIntelBarEl.hidden = true;
       return;
     }
+    const statBits = [];
+    if (builtCnt > 0) statBits.push(`✓ ${fmtNum(builtCnt)} built`);
+    if (errCnt > 0) statBits.push(`✕ ${fmtNum(errCnt)} err/sorry`);
     const frag = document.createDocumentFragment();
     const lbl = document.createElement('span');
     lbl.className = 'lib-k';
@@ -5904,14 +5906,18 @@ export function createLiveUi(ctx) {
       mb.type = 'button';
       mb.className = 'lib-mod';
       mb.dataset.leanMod = lastMod;
-      mb.textContent = lastMod.split('.').slice(-2).join('.');
-      mb.title = `Latest active focus: ${lastMod} (click to open Lean Viewer)`;
+      const mTxt = document.createElement('span');
+      mTxt.className = 'lib-mod-txt';
+      mTxt.textContent = lastMod.split('.').slice(-2).join('.');
+      mb.appendChild(mTxt);
+      const extraTip = [
+        statBits.join(' · '),
+        fp.total >= 2 && fp.buckets.length ? `tactics: ${fp.buckets.slice(0, 3).map((b) => `${b.label} ${b.count}`).join(', ')}` : '',
+      ].filter(Boolean).join(' · ');
+      mb.title = `PhysProof Lean focus: ${lastMod}${extraTip ? ` (${extraTip})` : ''} — click to open Lean Viewer`;
       mb.addEventListener('click', () => ctx.openLeanViewer?.(lastMod));
       frag.appendChild(mb);
     }
-    const statBits = [];
-    if (builtCnt > 0) statBits.push(`✓ ${fmtNum(builtCnt)} built`);
-    if (errCnt > 0) statBits.push(`✕ ${fmtNum(errCnt)} err/sorry`);
     if (statBits.length) {
       const st = document.createElement('span');
       st.className = 'lib-stats';
@@ -5950,7 +5956,8 @@ export function createLiveUi(ctx) {
     }
 
     liveIntelBarEl.replaceChildren(frag);
-    liveIntelBarEl.classList.toggle('is-live-hot', isAnyLiveHot());
+    const mainHot = isSessionLive(mainLiveRoom.ch.session) || effectiveRunStatus(latestBuild) === 'running';
+    liveIntelBarEl.classList.toggle('is-live-hot', mainHot);
     liveIntelBarEl.hidden = false;
   }
 
@@ -6007,7 +6014,8 @@ export function createLiveUi(ctx) {
       effectiveRunStatus(ctx.getLatestBuild?.()) === 'running' ||
       effectiveRunStatus(ctx.getLatestLeanOsBuild?.()) === 'running';
     const anyHot = anyOn || buildHot;
-    if (liveIntelBarEl) liveIntelBarEl.classList.toggle('is-live-hot', anyHot);
+    const mainHot = mainOn || effectiveRunStatus(ctx.getLatestBuild?.()) === 'running';
+    if (liveIntelBarEl) liveIntelBarEl.classList.toggle('is-live-hot', mainHot);
     if (liveDotEl) liveDotEl.className = anyHot ? 'dot streaming' : 'dot';
     if (paneDotEl) paneDotEl.className = anyHot ? 'dot streaming' : 'dot online';
     const liveLblEl = el('live-label');
@@ -6030,7 +6038,7 @@ export function createLiveUi(ctx) {
     if (socDotEl) socDotEl.className = socOn ? 'dot streaming' : 'dot online';
     if (socLiveDotEl) socLiveDotEl.className = socOn ? 'dot streaming' : 'dot online';
     if (rvLiveDotEl) rvLiveDotEl.className = loOn ? 'dot streaming' : anyOn ? 'dot online' : 'dot';
-    if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE' : 'LIVE FEED';
+    if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'OS LIVE' : 'LIVE FEED';
     ctx.setLiveRoomsActive?.(activeCnt);
     ctx.setMainSessionActive(mainOn);
     ctx.syncIndexLivePresetChrome();
@@ -6081,10 +6089,42 @@ export function createLiveUi(ctx) {
     }
     livePaneEl.classList.toggle('is-parallel', activeRooms.size >= 2);
     livePaneEl.classList.toggle('is-quad', activeRooms.size >= 4);
+    const prevColHidden = {
+      main: liveColMainEl ? liveColMainEl.hidden : true,
+      'lean-os': liveColLeanOsEl ? liveColLeanOsEl.hidden : true,
+      soc: liveColSocEl ? liveColSocEl.hidden : true,
+      lab: liveColLabEl ? liveColLabEl.hidden : true,
+    };
     if (liveColMainEl) liveColMainEl.hidden = !activeRooms.has('main');
     if (liveColLeanOsEl) liveColLeanOsEl.hidden = !activeRooms.has('lean-os');
     if (liveColSocEl) liveColSocEl.hidden = !activeRooms.has('soc');
     if (liveColLabEl) liveColLabEl.hidden = !activeRooms.has('lab');
+    const reducedMotion = Boolean(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+    if (!reducedMotion && !livePaneEl.hidden) {
+      let revealedIdx = 0;
+      for (const [rm, colEl] of [
+        ['main', liveColMainEl],
+        ['lean-os', liveColLeanOsEl],
+        ['soc', liveColSocEl],
+        ['lab', liveColLabEl],
+      ]) {
+        if (colEl && prevColHidden[rm] && !colEl.hidden && typeof colEl.animate === 'function') {
+          colEl.animate(
+            [
+              { transform: 'translate3d(-28px, 0, 0)', opacity: 0 },
+              { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+            ],
+            {
+              duration: 165,
+              delay: revealedIdx * 14,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'backwards',
+            }
+          );
+          revealedIdx++;
+        }
+      }
+    }
     if (liveNdjsonTopEl) {
       const firstRoom = [...activeRooms][0] || 'main';
       liveNdjsonTopEl.href = `/?log=live&room=${encodeURIComponent(firstRoom)}&format=ndjson`;
@@ -6130,7 +6170,7 @@ export function createLiveUi(ctx) {
     const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
     if (!leanOsRigDirty || !isPageVisible() || livePaneEl.hidden || !latestLeanOsBuild) return;
     leanOsRigDirty = false;
-    renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'LEAN-OS');
+    renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'OS');
   }
 
   function scheduleLeanOsRigRender() {

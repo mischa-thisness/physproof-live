@@ -1681,11 +1681,11 @@ function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
   if (liveStatusEl) {
     if (activeCnt >= 2) liveStatusEl.textContent = `${activeCnt} FEEDS LIVE`;
     else if (mainOn) liveStatusEl.textContent = 'PHYSPROOF LIVE';
-    else if (loOn) liveStatusEl.textContent = 'LEAN OS LIVE';
+    else if (loOn) liveStatusEl.textContent = 'OS LIVE';
     else if (socOn) liveStatusEl.textContent = 'SILICON LIVE';
     else liveStatusEl.textContent = 'STANDBY';
   }
-  if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'LEAN OS LIVE' : 'LIVE FEED';
+  if (rvLiveLabelEl) rvLiveLabelEl.textContent = loOn ? 'OS LIVE' : 'LIVE FEED';
   syncIndexLivePresetChrome();
 }
 

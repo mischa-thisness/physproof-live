@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.36');
+  assert.equal(initJson.result.serverInfo.version, '0.18.37');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.36');
+    assert.equal(doc.version, '0.18.37');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5438,23 +5438,30 @@ test('v0.18.35 Live Feed UX overhaul: tactile pane toggles, eyeball viewers, LIV
     assert.ok(htmlSrc.includes(`id="live-viewers-${room}"`), `Room ${room} must have dedicated eyeball viewer badge`);
     assert.ok(htmlSrc.includes(`class="live-ftr-ndjson" href="/?log=live&amp;room=${room}&amp;format=ndjson"`), `Room ${room} must have footer NDJSON download link`);
   }
-  assert.ok(htmlSrc.includes('id="live-viewers-top"'));
+  assert.ok(!htmlSrc.includes('id="live-status-text"') && !htmlSrc.includes('id="live-viewers-top"'), 'Redundant top-row live indicator & viewer count must be removed');
+  assert.ok(htmlSrc.includes('data-live-room="lean-os" data-live-mode="lean-os" type="button" aria-pressed="false" title="Toggle OS RV64GC pane on/off (Shift+click to solo)">OS</button>'));
+  assert.ok(htmlSrc.includes('<span class="live-col-title">OS // RV64GC</span>'));
+  assert.ok(htmlSrc.indexOf('id="tab-engine"') < htmlSrc.indexOf('id="tab-control"'), 'CONTROL tab must sit to the right of ENGINE in main navigation');
   assert.ok(liveIntelCss.includes('.live-state-pill.is-live{') && liveIntelCss.includes('.live-state-pill.is-standby{') && liveIntelCss.includes('.live-viewers{'));
   assert.ok(liveIntelCss.includes('#live-pane .live-col-ftr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);'));
 
-  // 2. Global round close & scroll/navigation buttons across all views
+  // 2. Global round close & scroll/navigation buttons + 240Hz GPU-composited left swoop-in
   assert.ok(appCss.includes('.btn-round,.k-banner-x,.gcall-x{') && appCss.includes('border-radius:999px') && appCss.includes('.btn-nav-round{border-radius:999px'));
+  assert.ok(appCss.includes('@keyframes live-swoop-l{') && appCss.includes('#live-pane:not([hidden]){animation:live-swoop-l '));
+  assert.ok(liveSrc.includes('translate3d(-28px, 0, 0)') && liveSrc.includes('cubic-bezier(0.16, 1, 0.3, 1)'));
   assert.ok(journalCss.includes('.j-top-fab{') && journalCss.includes('border-radius:999px'));
   assert.ok(htmlSrc.includes('id="live-close" class="btn btn-round"') && htmlSrc.includes('id="md-close" class="btn btn-round"') && htmlSrc.includes('id="kernel-close" class="btn btn-round"'));
   assert.ok(htmlSrc.includes('id="live-jump-end" class="btn btn-xs btn-nav-round"') && htmlSrc.includes('id="tel-jump-live" class="btn btn-xs btn-nav-round"'));
 
-  // 3. Maximized edge-to-edge Pulse (36px, no PULSE title label) + consolidated inline Session Intel
+  // 3. Maximized edge-to-edge Pulse (36px, color-coded built/err/sorry pill) + inline FOCUS on PHYSPROOF LEAN header
   assert.ok(!liveSrc.includes("ekgLbl.textContent = 'PULSE'"), 'PULSE title label must be removed to maximize waveform');
   assert.ok(liveSrc.includes('ekgCanvasEl.height = 36') && liveIntelCss.includes('#live-pane .live-ekg{width:100%;height:36px;'));
-  const filterIdx = htmlSrc.indexOf('id="live-filter-bar"');
+  assert.ok(liveIntelCss.includes('.ekg-st.is-built.is-nz{color:#34d399}') && liveIntelCss.includes('.ekg-st.is-err.is-nz{color:#f87171}'));
+  assert.ok(liveSrc.includes('✓ ${fmtNum(counts.proved)} built') && liveSrc.includes('✕ ${fmtNum(counts.error)} err'));
+  const colMainIdx = htmlSrc.indexOf('id="live-col-main"');
   const intelIdx = htmlSrc.indexOf('id="live-intel-bar"');
-  const searchIdx = htmlSrc.indexOf('id="live-search-bar"');
-  assert.ok(filterIdx > 0 && intelIdx > filterIdx && intelIdx < searchIdx, 'SESSION INTEL must roll inside #live-filter-bar');
+  const mainFeedIdx = htmlSrc.indexOf('id="live-feed"');
+  assert.ok(colMainIdx > 0 && intelIdx > colMainIdx && intelIdx < mainFeedIdx, 'FOCUS (#live-intel-bar) must sit inline inside #live-col-main .live-col-hdr');
 
   // 4. Tactic fingerprint ignores plain English words ("module", "exact", "cases") in THINK prose
   const proseFp = extractTacticFingerprints([
