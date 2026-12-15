@@ -48,6 +48,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261215-E0D7', title: 'Exhaustive Mathematical & Kernel Audit of openai/math (380 Families / 211k Lean Files) for PhysProof Unification & Omnibus', repo: 'physproof', path: 'docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md' },
           { kind: 'DR', tag: 'DR-20261214-6434', title: 'Strogatz 7 RH Perspectives, Arithmetic Tensor Geometry & PhysProof Blueprint', repo: 'physproof', path: 'docs/research/DR-20261214-6434_rh_quantum_chaos_atg_physproof.md' },
           { kind: 'DR', tag: '2026-12-14', title: 'The π Lab: Independent Rust Kernel Audit of μ(π) = 2, String Series & the Borel Normality Barrier', repo: 'physproof', path: 'docs/research/2026-12-14_pi_lab_campaign_monograph.md' },
           { kind: 'DR', tag: '2026-12-14', title: 'Going Deep on π: 255k Live Digits, 10M Scan & 4-Tier Decidability', repo: 'physproof', path: 'docs/research/2026-12-14_pi_deep_analysis_dossier.md' },
@@ -89,6 +90,7 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: 'DR-20261215-E0D7', title: 'Exhaustive Mathematical & Kernel Audit of openai/math (380 Families / 211k Lean Files) for PhysProof Unification & Omnibus', repo: 'physproof', path: 'docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md' },
           { kind: 'CNL', tag: 'CNL-20261214-1A9F', title: 'Pivot Strogatz RH Synthesis to Clean-Room Quantum Leaves & A-0 Confinement', repo: 'physproof', path: 'docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md' },
           { kind: 'DR', tag: 'DR-20261214-6434', title: 'Strogatz 7 RH Perspectives, Arithmetic Tensor Geometry & PhysProof Blueprint', repo: 'physproof', path: 'docs/research/DR-20261214-6434_rh_quantum_chaos_atg_physproof.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Zeta, Quantum Chaos & Entanglement Lab (#lab/zeta) Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_master_plan.md' },
@@ -194,6 +196,7 @@ export const PANEL_DOCS = {
       {
         label: 'ZETA, QUANTUM CHAOS & ENTANGLEMENT LAB (#LAB/ZETA)',
         items: [
+          { kind: 'DR', tag: 'DR-20261215-E0D7', title: 'Exhaustive openai/math Audit (380 Families / 211k Lean Files) & 3-Wave Unification Roadmap', repo: 'physproof', path: 'docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md' },
           { kind: 'CNL', tag: 'CNL-20261214-1A9F', title: 'Pivot Strogatz RH Synthesis to Post-G1 Quantum Leaves & A-0 Confinement', repo: 'physproof', path: 'docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md' },
           { kind: 'DR', tag: 'DR-20261214-6434', title: 'Strogatz 7 RH Perspectives, Arithmetic Tensor Geometry & PhysProof Blueprint', repo: 'physproof', path: 'docs/research/DR-20261214-6434_rh_quantum_chaos_atg_physproof.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Zeta, Quantum Chaos & Entanglement Lab (#lab/zeta) Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_master_plan.md' },

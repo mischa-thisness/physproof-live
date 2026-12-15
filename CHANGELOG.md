@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Hardened
+- **v0.18.33 Live DOCS Menu Sync for `DR-20261215-E0D7` (`public/docs_catalog.js`, `docs/README.md`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Added the exhaustive primary-source `openai/math` audit (`DR-20261215-E0D7`, 380 families / 752 manuscripts / 211,584 Lean files / 3-Wave PhysProof Unification & Omnibus roadmap) to the live `INDEX`, `JOURNAL`, and `LAB` `DOCS ▾` menus (`docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md`) and bumped `ASSET_REV` to `0.18.33` (`/__edge_root_v67`).
 - **v0.18.32 Immutable Edge Cache-Bust for Full-Width Quad Live Feeds & Model Tag Polish (`public/live_ui.js`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - Bumped `ASSET_REV` to `0.18.32` (`/__edge_root_v66`) so Cloudflare immutable caches and browsers pick up the full-width 4-column `.live-pane.is-quad` (`4 × 25%` viewport width), aligned single-line `.live-col-hdr` / `PULSE` bars, unified `11.5px / 1.48 / weight 400` body typography across `THINK` and all feeds, clamped Lab/Status cards, and added concise `carb-hi`/`carb-xhi`/`neon` short model tags.
 - **v0.18.31 Universal Live-Feed Pill Symbology & All-9-Labs Dual-Layer Floating Tooltips (`public/{live_ui.js,live_intel.css,index.html,tooltips.js,lean_tips.js,lab.js,lab_pi.js,lab_quest.js,lab_silicon.js,lab_v2.js,lab_zeta.js,log.wasm,tips.wasm}`, `crates/physproof-{log,tips}/src/{lib,catalog}.rs`, `package.json`, `server.json`, `src/{agent_interop,worker}.ts`, `tests/{lab_silicon,wasm_and_worker}.test.mjs`):**
