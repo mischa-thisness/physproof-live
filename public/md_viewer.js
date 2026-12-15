@@ -168,12 +168,16 @@ export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap 
       observed.unused_phys_hyp_max = uph;
     }
   }
-  if (liveProofMap && liveProofMap.size > 0) {
-    observed.exported_closures_min = liveProofMap.size;
-    observed.verified_closures = liveProofMap.size;
+  const proofEntries = Array.isArray(liveProofMap?.all)
+    ? liveProofMap.all
+    : (liveProofMap instanceof Map ? [...liveProofMap.entries()].map(([k, p]) => ({ ...(p || {}), key: p?.key || k })) : []);
+  if (proofEntries.length > 0) {
+    observed.exported_closures_min = proofEntries.length;
+    observed.verified_closures = proofEntries.length;
     let sysCnt = 0;
     let cmosCnt = 0;
-    for (const [k, p] of liveProofMap.entries()) {
+    for (const p of proofEntries) {
+      const k = String(p?.key || '');
       if (k.startsWith('cmos0_') || k.startsWith('leanos_') || k.startsWith('soc_') || k.startsWith('system_')) sysCnt++;
       if (k.startsWith('cmos0_') && p?.zero_axioms) cmosCnt++;
     }

@@ -339,16 +339,19 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   assert.equal(hBreach.verdict, 'RATCHET BREACH');
   assert.equal(hBreach.breached.length, 1);
 
-  // Verify real TRUST.md Markdown table parsing against real public/data/meta.json & proofs.json
+  // Verify real TRUST.md Markdown table parsing against real public/data/meta.json & module-keyed proofMap.all (exact app.js shape)
   const realMeta = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'meta.json'), 'utf8'));
   const realProofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
-  const realProofMap = new Map(realProofsDoc.proofs.map((p) => [p.key, p]));
+  const modProofMap = new Map(realProofsDoc.proofs.map((p) => [p.module, p]));
+  modProofMap.all = realProofsDoc.proofs;
+  assert.ok(modProofMap.size < 85 && modProofMap.all.length === 85, 'Module-keyed proofMap has fewer unique modules than 85 closures');
   const realLiveTrust = fs.readFileSync(path.join(ROOT, 'TRUST.md'), 'utf8');
-  const hRealLive = evaluateTrustContractHud(realLiveTrust, realMeta, realProofMap, { repo: 'live' });
+  const hRealLive = evaluateTrustContractHud(realLiveTrust, realMeta, modProofMap, { repo: 'live' });
   assert.equal(hRealLive.isTrustContract, true);
   assert.equal(hRealLive.verdict, 'CONTRACT VERIFIED');
   assert.equal(hRealLive.ratchetCount, 8, `Expected 8 parsed Markdown table ratchets in live TRUST.md, got ${hRealLive.ratchetCount}`);
   assert.equal(hRealLive.checked, 8, `Expected 8/8 live-checked ratchets in live TRUST.md, got ${hRealLive.checked}`);
+  assert.equal(hRealLive.breached.length, 0);
   assert.equal(hRealLive.state, 'R2_MATCH');
   assert.ok(hRealLive.provenanceLabel.startsWith('SOURCE: LIVE R2 @'));
 

@@ -1722,7 +1722,7 @@ export function createLeanViewer(ctx = {}) {
         const liveMeta = ctx.getMeta?.() || null;
         const liveProofMap = ctx.getProofMap?.() || null;
         const liveMetrics = {
-          proofs_total: String(liveProofMap?.size || 85),
+          proofs_total: String(liveProofMap?.all?.length || liveMeta?.trust_contracts?.repos?.live?.live_actuals?.verified_closures || 85),
           audited_decls: liveMeta?.trust_surface?.physproof?.audited_decls
             ? Number(liveMeta.trust_surface.physproof.audited_decls).toLocaleString()
             : '66,320',

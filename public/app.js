@@ -433,7 +433,10 @@ let proofsManifestPromise = null;
 function ensureProofsManifestLoaded() {
   return (proofsManifestPromise ||= fetchJsonFb('/proofs.json', '/data/proofs.json').then((mf) => {
     if (!mf) { proofsManifestPromise = null; return null; }
-    if (Array.isArray(mf.proofs)) proofMap = new Map(mf.proofs.map((p) => [p.module, p]));
+    if (Array.isArray(mf.proofs)) {
+      proofMap = new Map(mf.proofs.map((p) => [p.module, p]));
+      proofMap.all = mf.proofs;
+    }
     return mf;
   }));
 }
