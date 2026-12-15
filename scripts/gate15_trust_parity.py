@@ -449,7 +449,7 @@ def verify_target_existence(
                             mod_dot = mod_dot[len("vendor.openai-pi-exponent."):]
                         elif mod_dot.startswith("vendor.elliptic-pde."):
                             mod_dot = mod_dot[len("vendor.elliptic-pde."):]
-                        if mod_dot not in corpus_modules and rel != "PhysProof.lean":
+                        if mod_dot not in corpus_modules and rel != "PhysProof.lean" and f"{rid}:{rel}" not in lock_targets:
                             errs.append(f"[Gate 15] Glossary {eid}.{field_name} module `{mod_dot}` not in PPL3 corpus")
     return errs
 

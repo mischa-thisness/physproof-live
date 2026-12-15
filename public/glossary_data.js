@@ -951,14 +951,17 @@ export const GLOSSARY_ENTRIES = [
 const ENTRY_BY_ID = new Map();
 const ENTRY_BY_ALIAS = new Map();
 const SEARCH_INDEX = [];
+const KW_BY_LEN = new Map();
 
 export function formatGlossaryProse(text, metrics = null) {
   const m = metrics ? { ...DEFAULT_GLOSSARY_METRICS, ...metrics } : DEFAULT_GLOSSARY_METRICS;
   return String(text || '').replace(/\{\{([a-z0-9_]+)\}\}/gi, (full, key) => (m[key] !== undefined ? String(m[key]) : full));
 }
 
-for (const e of GLOSSARY_ENTRIES) {
-  ENTRY_BY_ID.set(e.id.toLowerCase(), e);
+for (let ord = 0; ord < GLOSSARY_ENTRIES.length; ord++) {
+  const e = GLOSSARY_ENTRIES[ord];
+  const idLow = e.id.toLowerCase();
+  ENTRY_BY_ID.set(idLow, e);
   const termLow = formatGlossaryProse(e.term).toLowerCase();
   ENTRY_BY_ALIAS.set(termLow, e);
   for (const a of e.aliases || []) ENTRY_BY_ALIAS.set(String(a).toLowerCase(), e);
@@ -973,15 +976,23 @@ for (const e of GLOSSARY_ENTRIES) {
     ...(e.sources || []).map((s) => `${s.label} ${s.target}`),
     ...(e.receipts || []).map((r) => `${r.label} ${r.target || r.path || ''}`),
   ].join(' ').toLowerCase();
-  const keyWords = [...new Set(`${e.id.toLowerCase()} ${termLow} ${aliasLow} ${matchLow}`.split(/[^a-z0-9_]+/).filter((w) => w.length >= 4))];
+  const allLow = `${idLow}\0${termLow}\0${aliasLow}\0${matchLow}\0${bodyLow}\0${relLow}`;
+  const keyWords = [...new Set(`${idLow} ${termLow} ${aliasLow} ${matchLow}`.split(/[^a-z0-9_]+/).filter((w) => w.length >= 4))];
+  for (let w = 0; w < keyWords.length; w++) {
+    const kw = keyWords[w];
+    let arr = KW_BY_LEN.get(kw.length);
+    if (!arr) { arr = []; KW_BY_LEN.set(kw.length, arr); }
+    arr.push({ kw, c0: kw.charCodeAt(0), c1: kw.charCodeAt(1), ord });
+  }
   SEARCH_INDEX.push({
     entry: e,
-    idLow: e.id.toLowerCase(),
+    idLow,
     termLow,
     aliasLow,
     matchLow,
     bodyLow,
     relLow,
+    allLow,
     keyWords,
   });
 }
@@ -1049,31 +1060,65 @@ export function searchGlossary(query = '', cat = 'all', opts = {}) {
     let matchedAll = true;
     for (let t = 0; t < tokens.length; t++) {
       const tok = tokens[t];
+      if (!idx.allLow.includes(tok)) {
+        matchedAll = false;
+        break;
+      }
       let ts = 0;
       if (idx.idLow === tok || idx.termLow === tok) ts = 120;
       else if (idx.idLow.startsWith(tok) || idx.termLow.startsWith(tok)) ts = 90;
       else if (idx.termLow.includes(tok)) ts = 70;
       else if (idx.aliasLow.includes(tok) || idx.matchLow.includes(tok)) ts = 55;
       else if (idx.bodyLow.includes(tok)) ts = 25;
-      else if (idx.relLow.includes(tok)) ts = 18;
-      else if (tok.length >= 4) {
-        // 1-edit typo fallback against compact keyWords (id/term/aliases/match)
-        for (let w = 0; w < idx.keyWords.length; w++) {
-          const kw = idx.keyWords[w];
-          if (Math.abs(kw.length - tok.length) <= 1 && editDistLe1(tok, kw)) {
-            ts = 12;
-            break;
-          }
-        }
-      }
-      if (ts === 0) {
-        matchedAll = false;
-        break;
-      }
+      else ts = 18;
       totalScore += ts;
     }
     if (matchedAll) scored.push({ entry: e, score: totalScore, ord: i });
   }
+
+  // O(bucket) 1-edit typo fallback ONLY when exact/prefix/substring search yields 0 matches
+  if (!scored.length && tokens.some((tok) => tok.length >= 4)) {
+    const candMap = new Map();
+    for (let t = 0; t < tokens.length; t++) {
+      const tok = tokens[t];
+      const tLen = tok.length;
+      const t0 = tok.charCodeAt(0);
+      const t1 = tLen > 1 ? tok.charCodeAt(1) : -1;
+      const hitOrds = new Set();
+      // Exact matches for this token
+      for (let i = 0; i < SEARCH_INDEX.length; i++) {
+        if (SEARCH_INDEX[i].allLow.includes(tok)) hitOrds.add(i);
+      }
+      // 1-edit fuzzy matches via length buckets
+      if (tLen >= 4) {
+        for (let len = tLen - 1; len <= tLen + 1; len++) {
+          const b = KW_BY_LEN.get(len);
+          if (!b) continue;
+          for (let j = 0; j < b.length; j++) {
+            const it = b[j];
+            if (it.c0 !== t0 && it.c1 !== t0 && it.c0 !== t1) continue;
+            if (!hitOrds.has(it.ord) && editDistLe1(tok, it.kw)) hitOrds.add(it.ord);
+          }
+        }
+      }
+      if (t === 0) {
+        for (const ord of hitOrds) candMap.set(ord, 12);
+      } else {
+        for (const ord of [...candMap.keys()]) {
+          if (!hitOrds.has(ord)) candMap.delete(ord);
+          else candMap.set(ord, candMap.get(ord) + 12);
+        }
+      }
+      if (!candMap.size) break;
+    }
+    for (const [ord, score] of candMap.entries()) {
+      const e = SEARCH_INDEX[ord].entry;
+      if (c && c !== 'all' && c !== 'live' && e.cat !== c) continue;
+      if (c === 'live' && liveIds && !liveIds.has(e.id)) continue;
+      scored.push({ entry: e, score, ord });
+    }
+  }
+
   scored.sort((a, b) => (b.score - a.score) || (a.ord - b.ord));
   return scored.map((s) => s.entry);
 }

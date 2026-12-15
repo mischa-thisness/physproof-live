@@ -67,9 +67,18 @@ export function classifyBacktickIdentifier(rawInner, ctxRepo = 'physproof') {
 }
 
 /**
- * Parse TRUST-SCHEMA-v1 Tier-A ratchets and verify live reality vs contract.
- * Returns { isTrustContract, state: 'R2_MATCH'|'R2_AHEAD'|'FALLBACK'|'RAT_FAIL', verdict, provenanceLabel, checked, passed, breached, summary }.
+ * Parse TRUST-SCHEMA-v1 Tier-A ratchets (both Markdown table rows and key: op value lines)
+ * and verify live reality from /meta.json + /proofs.json vs contract.
+ * Returns { isTrustContract, state: 'R2_MATCH'|'R2_AHEAD'|'FALLBACK'|'RAT_FAIL', verdict, provenanceLabel, ratchetCount, checked, breached, summary }.
  */
+function parseRatchetVal(raw) {
+  const s = String(raw || '').trim();
+  if (/^-?\d+$/.test(s)) return Number(s);
+  if (s.toLowerCase() === 'true') return true;
+  if (s.toLowerCase() === 'false') return false;
+  return s;
+}
+
 export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap = null, opts = {}) {
   const text = String(content || '');
   const repo = String(opts.repo || 'physproof').toLowerCase();
@@ -79,43 +88,99 @@ export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap 
   const ratchets = [];
   if (mRat) {
     for (const rawLine of mRat[1].split('\n')) {
-      const m = rawLine.trim().match(/^([a-z0-9_]+)\s*:\s*(==|<=|>=)\s*(-?\d+)\s*$/i);
-      if (m) ratchets.push({ key: m[1].toLowerCase(), op: m[2], limit: Number(m[3]) });
+      const ln = rawLine.trim();
+      if (!ln || /^\|[\s:|-]+\|$/.test(ln)) continue;
+      // 3-column TRUST-SCHEMA-v1 Markdown table: | `key` | `==` | `0` | ... |
+      const mTbl3 = ln.match(/^\|\s*`?([a-z0-9_]+)`?\s*\|\s*`?(==|<=|>=)`?\s*\|\s*`?([^`|]+?)`?\s*\|/i);
+      if (mTbl3) {
+        ratchets.push({ key: mTbl3[1].toLowerCase(), op: mTbl3[2], limit: parseRatchetVal(mTbl3[3]) });
+        continue;
+      }
+      // 2-column Markdown table: | `key` | `== 0` | ... |
+      const mTbl2 = ln.match(/^\|\s*`?([a-z0-9_]+)`?\s*\|\s*`?(==|<=|>=)\s*([^`|]+?)`?\s*\|/i);
+      if (mTbl2) {
+        ratchets.push({ key: mTbl2[1].toLowerCase(), op: mTbl2[2], limit: parseRatchetVal(mTbl2[3]) });
+        continue;
+      }
+      // Key-value line: key: == 0
+      const mKv = ln.match(/^([a-z0-9_]+)\s*:\s*(==|<=|>=)\s*([^\s#]+)\s*$/i);
+      if (mKv) ratchets.push({ key: mKv[1].toLowerCase(), op: mKv[2], limit: parseRatchetVal(mKv[3]) });
     }
   }
   let pinnedSha = '';
   if (mPins) {
-    const mSha = mPins[1].match(/pinned_sha\s*:\s*([0-9a-f]{7,40})/i);
-    if (mSha) pinnedSha = mSha[1].toLowerCase();
+    const mShaTbl = mPins[1].match(/\|\s*`?(?:pinned_sha|archival_commit_sha)`?\s*\|\s*`?([0-9a-f]{7,40})`?\s*\|/i);
+    const mShaKv = mPins[1].match(/(?:pinned_sha|archival_commit_sha)\s*:\s*([0-9a-f]{7,40})/i);
+    pinnedSha = String(mShaTbl?.[1] || mShaKv?.[1] || '').toLowerCase();
   }
 
-  const ts = liveMeta?.trust_surface || null;
-  const tc = liveMeta?.trust_contracts?.[repo] || null;
-  const hasLiveR2 = Boolean(liveMeta && (ts || tc || (liveProofMap && liveProofMap.size > 0)));
-  const liveSha = String(tc?.pinned_sha || (repo === 'physproof' ? liveMeta?.head_sha : '') || ref || '').slice(0, 7) || 'head';
+  const tsRoot = liveMeta?.trust_surface || null;
+  const tsRepo = tsRoot?.[repo] && typeof tsRoot[repo] === 'object' ? tsRoot[repo] : tsRoot;
+  const tcRepo = liveMeta?.trust_contracts?.repos?.[repo] || liveMeta?.trust_contracts?.[repo] || null;
+  const hasLiveR2 = Boolean(liveMeta && (tsRoot || tcRepo || (liveProofMap && liveProofMap.size > 0)));
+  const liveSha =
+    String(
+      (repo === 'physproof' ? liveMeta?.head_sha : '') ||
+      tcRepo?.live_actuals?.archival_commit_sha ||
+      tcRepo?.contract_pins?.pinned_sha ||
+      tcRepo?.contract_pins?.archival_commit_sha ||
+      tcRepo?.pins?.pinned_sha ||
+      tcRepo?.pinned_sha ||
+      liveMeta?.head_sha ||
+      ref ||
+      ''
+    ).slice(0, 7) || 'head';
 
-  // Build observed reality map from live /meta.json + /proofs.json
+  // Build observed reality map from live /meta.json (trust_contracts.repos[repo].live_actuals + trust_surface) + /proofs.json
   const observed = {};
-  if (ts) {
-    if (typeof ts.escape_hatches === 'number') observed.escape_hatches_total = ts.escape_hatches;
-    if (typeof ts.custom_axioms === 'number') observed.custom_axioms_pure_targets = 0;
-    if (typeof ts.native_decide === 'number') observed.native_decide_max = ts.native_decide;
-    if (typeof ts.unused_phys_hyp === 'number') observed.unused_phys_hyp_max = ts.unused_phys_hyp;
+  if (tcRepo?.live_actuals && typeof tcRepo.live_actuals === 'object') {
+    for (const [k, rawVal] of Object.entries(tcRepo.live_actuals)) {
+      observed[k.toLowerCase()] = typeof rawVal === 'string' ? parseRatchetVal(rawVal) : rawVal;
+    }
   }
-  if (tc?.ratchets && typeof tc.ratchets === 'object') {
-    for (const [k, v] of Object.entries(tc.ratchets)) {
-      if (typeof v?.observed === 'number') observed[k] = v.observed;
+  const pinMap = tcRepo?.contract_pins || tcRepo?.pins || null;
+  if (pinMap && typeof pinMap === 'object') {
+    for (const [k, rawVal] of Object.entries(pinMap)) {
+      const kl = k.toLowerCase();
+      if (observed[kl] !== undefined) continue;
+      observed[kl] = typeof rawVal === 'string' ? parseRatchetVal(rawVal) : rawVal;
+    }
+  }
+  if (tsRepo && typeof tsRepo === 'object') {
+    const esc = typeof tsRepo.forbidden_total === 'number' ? tsRepo.forbidden_total : tsRepo.escape_hatches;
+    if (typeof esc === 'number') {
+      observed.forbidden_escape_hatches = esc;
+      observed.escape_hatches_total = esc;
+    }
+    if (typeof tsRepo.bv_decide === 'number') {
+      observed.bv_decide_total = tsRepo.bv_decide;
+      observed.bv_decide_ceiling = tsRepo.bv_decide;
+    }
+    const nd = typeof tsRepo.native_decide_hits === 'number' ? tsRepo.native_decide_hits : tsRepo.native_decide;
+    if (typeof nd === 'number') {
+      observed.native_decide_ceiling = nd;
+      observed.native_decide_max = nd;
+    }
+    const uph = typeof tsRepo.unused_physics_hyp === 'number' ? tsRepo.unused_physics_hyp : tsRepo.unused_phys_hyp;
+    if (typeof uph === 'number') {
+      observed.unused_physics_hyp = uph;
+      observed.unused_physics_hyp_ceiling = uph;
+      observed.unused_phys_hyp_max = uph;
     }
   }
   if (liveProofMap && liveProofMap.size > 0) {
     observed.exported_closures_min = liveProofMap.size;
+    observed.verified_closures = liveProofMap.size;
     let sysCnt = 0;
     let cmosCnt = 0;
     for (const [k, p] of liveProofMap.entries()) {
       if (k.startsWith('cmos0_') || k.startsWith('leanos_') || k.startsWith('soc_') || k.startsWith('system_')) sysCnt++;
       if (k.startsWith('cmos0_') && p?.zero_axioms) cmosCnt++;
     }
-    if (sysCnt > 0) observed.system_closures_min = sysCnt;
+    if (sysCnt > 0) {
+      observed.system_closures = sysCnt;
+      observed.system_closures_min = sysCnt;
+    }
     if (cmosCnt > 0) observed.cmos0_zero_axiom_min = cmosCnt;
   }
 
@@ -126,13 +191,20 @@ export function evaluateTrustContractHud(content, liveMeta = null, liveProofMap 
     checked++;
     const obs = observed[r.key];
     const ok =
-      r.op === '==' ? obs === r.limit :
-      r.op === '<=' ? obs <= r.limit :
-      obs >= r.limit;
+      r.op === '==' ? String(obs) === String(r.limit) :
+      r.op === '<=' ? Number(obs) <= Number(r.limit) :
+      Number(obs) >= Number(r.limit);
     if (!ok) breached.push({ ...r, observed: obs });
   }
 
-  const isAhead = Boolean(hasLiveR2 && pinnedSha && liveSha && liveSha.length >= 7 && pinnedSha.slice(0, 7) !== liveSha.slice(0, 7) && repo === 'physproof');
+  const isAhead = Boolean(
+    hasLiveR2 &&
+    pinnedSha &&
+    liveSha &&
+    liveSha.length >= 7 &&
+    pinnedSha.slice(0, 7) !== liveSha.slice(0, 7) &&
+    repo === 'physproof'
+  );
   let state = 'FALLBACK';
   if (breached.length > 0) state = 'RAT_FAIL';
   else if (!hasLiveR2) state = 'FALLBACK';

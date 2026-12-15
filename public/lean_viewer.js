@@ -1723,7 +1723,9 @@ export function createLeanViewer(ctx = {}) {
         const liveProofMap = ctx.getProofMap?.() || null;
         const liveMetrics = {
           proofs_total: String(liveProofMap?.size || 85),
-          audited_decls: liveMeta?.trust_surface?.audited_decls ? Number(liveMeta.trust_surface.audited_decls).toLocaleString() : '66,320',
+          audited_decls: liveMeta?.trust_surface?.physproof?.audited_decls
+            ? Number(liveMeta.trust_surface.physproof.audited_decls).toLocaleString()
+            : '66,320',
         };
         glossaryCtl = gMod.renderGlossaryDrawer(bodyEl, {
           initialTerm: termKey,

@@ -1,8 +1,17 @@
 {
   "schema": "ppl-external-source-lock-v1",
   "verified_as_of": "2026-12-15",
-  "count": 31,
+  "count": 32,
   "targets": {
+    "physproof:vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean": {
+      "repo": "physproof",
+      "owner": "mischa-thisness",
+      "slug": "PhysProof",
+      "ref": "13820c08f5ef0530ae612241291e941e29f7713a",
+      "path": "vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean",
+      "bytes": 1361,
+      "sha256": "51a034738b1a61a17b076f19b0e12e4297e3974299bbca186b65f6e0826f0933"
+    },
     "aesop:Aesop.lean": {
       "repo": "aesop",
       "owner": "leanprover-community",
