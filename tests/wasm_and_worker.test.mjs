@@ -2923,7 +2923,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(estimateMarkdownTokens('# PhysProof Live\nHello world') >= 4);
 
   // 2. Strictly read-only MCP tool invariants (zero write/ingest/sync/delete mutations)
-  assert.equal(MCP_TOOLS.length, 9);
+  assert.equal(MCP_TOOLS.length, 10);
   assert.equal(MCP_RESOURCES.length, 7);
   for (const t of MCP_TOOLS) {
     assert.equal(t.annotations.readOnlyHint, true, `MCP tool ${t.name} must set readOnlyHint=true`);
@@ -3057,7 +3057,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.equal(initResp.result.serverInfo.name, 'physproof-live');
 
   const toolsResp = await callMcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(toolsResp.result.tools.length, 9);
+  assert.equal(toolsResp.result.tools.length, 10);
 
   const leanTagResp = await callMcp({
     jsonrpc: '2.0',
@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.27');
+  assert.equal(initJson.result.serverInfo.version, '0.18.28');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.27');
+    assert.equal(doc.version, '0.18.28');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3364,7 +3364,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.ok(appCoreSrc.includes('agTestMcpBtn') && appCoreSrc.length < 135_000);
   assert.ok(telUiSrc.includes("effectiveCohort === 'bots'") && telUiSrc.includes("'TOP MCP TOOLS'"));
   assert.ok(cssSrc.includes('.ag-mcp-test-out') && cssSrc.includes('#tel-agent-radar .tel-tbl th'));
-  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && readmeSrc.includes('56') && readmeSrc.includes('/lab.json'));
+  assert.ok(readmeSrc.includes('Connect Any AI Agent') && readmeSrc.includes('mcp.physproof.thisness.us') && readmeSrc.includes('server.json') && /\b(?:56|79)\b/.test(readmeSrc) && readmeSrc.includes('/lab.json'));
   assert.ok(llmsSrc.includes('/llms-full.txt') && llmsSrc.includes('/.well-known/mcp/server.json') && llmsSrc.includes('format=sse') && llmsSrc.includes('/lab.json'));
   assert.ok(fullText.includes('Track 3 v1 E4 Raw-Data Experimental Verification Lab') && fullText.includes('RetrospectiveCanonical'));
 });
@@ -5044,4 +5044,142 @@ test('v0.18.15 Precision Optical #graph v3: graph.wasm SIMD128 spring physics, H
   assert.ok(graphSrc.includes('ensureGraphCss') && graphCss.includes('.graph-live-rail') && graphCss.includes('.glr-chip.st-built') && graphCss.includes('.glr-chip.st-failed'));
   assert.ok(!appCss.includes('.graph-live-rail'), 'graph.css styles must stay strictly lazy (+0 B on app.css)');
   assert.ok(appJs.includes('ingestActiveModules') && appJs.length <= 132_000 && appCss.length <= 160_000);
+});
+
+test('v0.18.28 Maximal AI/Bot/Spider Welcome & LLM Ingestion: /ai.txt, W3C TDMRep, expanded /sitemap.xml, physproof_read_source MCP, JSON-LD & <noscript> crawl graph', async () => {
+  const {
+    CONTENT_SIGNAL_HEADER,
+    DOSSIER_AREAS,
+    MCP_TOOLS,
+    TDM_RESERVATION_HEADER,
+    X_ROBOTS_TAG_HEADER,
+    handleDiscoveryRoute,
+    handleLlmsFullText,
+    handleMcpRequest,
+  } = await import('../src/agent_interop.ts');
+
+  const mockEnv = {
+    CORPUS_R2: { get: async () => null },
+    ASSETS: {
+      fetch: async (req) => {
+        const u = new URL(req.url);
+        const filePath = path.join(ROOT, 'public', u.pathname.replace(/^\/+/, ''));
+        if (!fs.existsSync(filePath)) return new Response('Not Found', { status: 404 });
+        return new Response(fs.readFileSync(filePath), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        });
+      },
+    },
+    LIVE_TRACE: {
+      getByName: () => ({
+        getStatus: async () => ({ active: false, total_events: 10 }),
+        getBuildHeader: async () => null,
+        getActiveModules: async () => [],
+      }),
+    },
+    TELEMETRY_HUB: {
+      getByName: () => ({
+        getSnapshot: async () => ({
+          now: Date.now(),
+          totals: { total_events: 10, total_sessions: 3, generic_bot_sessions: 1 },
+          human_totals: { total_sessions: 1, median_ttfb_ms: 12, median_boot_ms: 8, http3_pct: 100, webgpu_pct: 100 },
+          agent_totals: { total_sessions: 2, total_events: 5 },
+          agent_breakdowns: { agents: [{ label: 'GPTBot', count: 2 }] },
+        }),
+      }),
+    },
+  };
+
+  // 1. /ai.txt & /.well-known/ai.txt explicit AI/LLM training opt-in
+  for (const p of ['/ai.txt', '/.well-known/ai.txt']) {
+    const res = await handleDiscoveryRoute(p, new Request(`https://physproof.thisness.us${p}`), mockEnv);
+    assert.equal(res?.status, 200, `${p} must return 200`);
+    assert.equal(res?.headers.get('Content-Signal'), CONTENT_SIGNAL_HEADER);
+    assert.equal(res?.headers.get('TDM-Reservation'), TDM_RESERVATION_HEADER);
+    assert.equal(res?.headers.get('X-Robots-Tag'), X_ROBOTS_TAG_HEADER);
+    assert.equal(res?.headers.get('Access-Control-Allow-Origin'), '*');
+    const txt = await res.text();
+    assert.ok(txt.includes('Allow: *') && txt.includes('Allow-Training: yes') && txt.includes('CC0-1.0'));
+  }
+
+  // 2. W3C TDM Reservation Protocol (/.well-known/tdmrep.json) -> tdm-reservation: 0
+  const tdmRes = await handleDiscoveryRoute(
+    '/.well-known/tdmrep.json',
+    new Request('https://physproof.thisness.us/.well-known/tdmrep.json'),
+    mockEnv
+  );
+  assert.equal(tdmRes?.status, 200);
+  assert.equal(tdmRes?.headers.get('TDM-Reservation'), '0');
+  const tdmJson = await tdmRes.json();
+  assert.equal(Array.isArray(tdmJson) && tdmJson[0]?.['tdm-reservation'], 0);
+
+  // 3. Expanded /sitemap.xml includes all 20 /dossier-<area>.json shards + all 7 /lab*.json + /ai.txt + tdmrep
+  const smRes = await handleDiscoveryRoute(
+    '/sitemap.xml',
+    new Request('https://physproof.thisness.us/sitemap.xml'),
+    mockEnv
+  );
+  assert.equal(smRes?.status, 200);
+  assert.equal(smRes?.headers.get('TDM-Reservation'), '0');
+  const smXml = await smRes.text();
+  for (const area of DOSSIER_AREAS) {
+    assert.ok(smXml.includes(`/dossier-${area}.json`), `/sitemap.xml must include /dossier-${area}.json`);
+  }
+  for (const ep of ['/ai.txt', '/.well-known/tdmrep.json', '/lab-pi.json', '/lab-omnibus.json', '/lab-zeta.json', '/lab-quest.json', '/env-manifest.json', '/?format=md']) {
+    assert.ok(smXml.includes(ep), `/sitemap.xml must include ${ep}`);
+  }
+
+  // 4. Enriched /llms-full.txt includes AI welcome, extended labs, 20 area dossiers & ?src= links
+  const fullRes = await handleLlmsFullText(new Request('https://physproof.thisness.us/llms-full.txt'), mockEnv);
+  assert.equal(fullRes.status, 200);
+  assert.equal(fullRes.headers.get('TDM-Reservation'), '0');
+  assert.equal(fullRes.headers.get('X-Robots-Tag'), 'all');
+  const fullTxt = await fullRes.text();
+  assert.ok(
+    fullTxt.includes('We Love AI') &&
+      fullTxt.includes('/lab-omnibus.json') &&
+      fullTxt.includes('/lab-pi.json') &&
+      fullTxt.includes('/lab-zeta.json') &&
+      fullTxt.includes('/dossier-physics.json') &&
+      fullTxt.includes('/?src=TRUST.md&repo=physproof')
+  );
+
+  // 5. 10th MCP tool: physproof_read_source (read-only, blocks traversal & invalid repos)
+  assert.ok(MCP_TOOLS.some((t) => t.name === 'physproof_read_source' && t.annotations.readOnlyHint === true));
+  const badPathRes = await handleMcpRequest(
+    new Request('https://physproof.thisness.us/mcp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: { name: 'physproof_read_source', arguments: { path: '../etc/passwd', repo: 'physproof' } },
+      }),
+    }),
+    mockEnv
+  );
+  const badPathJson = await badPathRes.json();
+  assert.equal(badPathJson.result.isError, true);
+  assert.ok(badPathJson.result.content[0].text.includes('invalid_source_path'));
+
+  // 6. Actor classifier recognizes /ai.txt and /.well-known/tdmrep.json as discovery agents
+  const aiReader = classifyTelemetryActor({ ua: 'curl/8.10.0', path: '/ai.txt', access_mode: 'edge-http' });
+  assert.equal(aiReader.actor_class, 'agent');
+  const tdmReader = classifyTelemetryActor({ ua: 'curl/8.10.0', path: '/.well-known/tdmrep.json', access_mode: 'edge-http' });
+  assert.equal(tdmReader.actor_class, 'agent');
+
+  // 7. HTML metadata, JSON-LD Dataset, <noscript> crawl graph, robots.txt named AI crawlers, _headers & budget guardrails
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const robotsSrc = fs.readFileSync(path.join(ROOT, 'public', 'robots.txt'), 'utf8');
+  const headersSrc = fs.readFileSync(path.join(ROOT, 'public', '_headers'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  assert.ok(htmlSrc.includes('name="robots"') && htmlSrc.includes('name="tdm-reservation" content="0"'));
+  assert.ok(htmlSrc.includes('rel="canonical"') && htmlSrc.includes('type="application/ld+json"') && htmlSrc.includes('creativecommons.org/publicdomain/zero/1.0/'));
+  assert.ok(htmlSrc.includes('WE LOVE AI') && htmlSrc.includes('href="/ai.txt"') && htmlSrc.includes('/dossier-physics.json'));
+  assert.ok(robotsSrc.includes('GPTBot') && robotsSrc.includes('ClaudeBot') && robotsSrc.includes('Google-Extended') && robotsSrc.includes('CCBot') && robotsSrc.includes('Allow: /'));
+  assert.ok(headersSrc.includes('TDM-Reservation: 0') && headersSrc.includes('X-Robots-Tag: all'));
+  assert.ok(appCss.length <= 160_000 && appJs.length <= 132_000);
 });

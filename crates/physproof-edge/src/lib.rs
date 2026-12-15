@@ -799,9 +799,10 @@ const DEDICATED_DC_BLOB: &[u8] = concat!(
 .as_bytes();
 
 const DISCOVERY_PREFIX_BLOB: &[u8] = concat!(
-    "/llms.txt\0/llms-full.txt\0/openapi.json\0/sitemap.xml\0",
+    "/llms.txt\0/llms-full.txt\0/ai.txt\0/openapi.json\0/sitemap.xml\0",
     "/.well-known/mcp\0/.well-known/agent-skills\0/.well-known/api-catalog\0",
-    "/.well-known/agent.json\0/.well-known/agent-card.json\0/.well-known/search\0"
+    "/.well-known/agent.json\0/.well-known/agent-card.json\0/.well-known/search\0",
+    "/.well-known/ai.txt\0/.well-known/tdmrep.json\0"
 )
 .as_bytes();
 

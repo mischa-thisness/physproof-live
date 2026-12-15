@@ -5,9 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
-  <meta name="description" content="Pure single-URL bare-metal observatory for PhysProof &amp; physproof-system (OS + SoC): Rust Wasm SIMD128 index, WebGPU dependency DAG, in-browser nanoda_lib Lean 4 kernel, live Colab profiler telemetry, RISC-V rv64gc OS emulator, and verified RTL Silicon Observatory." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="tdm-reservation" content="0" />
+  <meta name="description" content="Open, AI-friendly single-URL bare-metal observatory for PhysProof (CC0-1.0 Lean 4 mathematical physics) &amp; physproof-system (OS + SoC): Rust Wasm SIMD128 index, WebGPU dependency DAG, 79 in-browser nanoda_lib Lean 4 proofs, Remote MCP, and maximal LLM ingestion." />
   <title>PhysProof</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.18.27" />
+  <link rel="canonical" href="https://physproof.thisness.us/" />
+  <link rel="alternate" type="text/markdown" href="https://physproof.thisness.us/?format=md" title="PhysProof Live Markdown Briefing for AI Agents" />
+  <link rel="alternate" type="text/plain" href="https://physproof.thisness.us/llms.txt" title="PhysProof LLMs Index" />
+  <link rel="alternate" type="text/plain" href="https://physproof.thisness.us/llms-full.txt" title="PhysProof Complete Single-GET Technical Dossier" />
+  <link rel="alternate" type="text/plain" href="https://physproof.thisness.us/ai.txt" title="AI &amp; LLM Training Policy (Explicitly Welcomed)" />
+  <link rel="alternate" type="application/json" href="https://physproof.thisness.us/?format=json" title="PhysProof Live JSON Overview" />
+  <link rel="api-catalog" href="https://physproof.thisness.us/.well-known/api-catalog" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.18.28" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"PhysProof — Machine-Checked Mathematical Physics, OS & Silicon Corpus","description":"Public-domain (CC0-1.0) Lean 4 formalization of mathematical physics, quantum information, geometric mechanics, analytic number theory, and empirical validation linked to verified RISC-V OS and SKY130A silicon (MIT). All AI agents, crawlers, spiders, and LLM training pipelines are explicitly welcomed.","url":"https://physproof.thisness.us/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mischa","url":"https://github.com/mischa-thisness"},"sameAs":["https://github.com/mischa-thisness/PhysProof","https://github.com/mischa-thisness/physproof-system","https://github.com/mischa-thisness/physproof-live","https://github.com/mischa-thisness/physproof-forge"],"keywords":["Lean 4","mathematical physics","formal verification","quantum information","symplectic mechanics","Landauer principle","RISC-V","open silicon","CC0-1.0","MCP","LLM training"],"distribution":[{"@type":"DataDownload","name":"Complete Single-GET Dossier (llms-full.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/llms-full.txt"},{"@type":"DataDownload","name":"AI Training Policy (ai.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/ai.txt"},{"@type":"DataDownload","name":"PP-XXXX Tags & Scope Ledger","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/tags.json"},{"@type":"DataDownload","name":"79 nanoda_lib Kernel Proof Closures","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/proofs.json"},{"@type":"DataDownload","name":"Empirical Validation Omnibus","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/lab-omnibus.json"},{"@type":"DataDownload","name":"Physics Area Dossier Shard","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/dossier-physics.json"},{"@type":"DataDownload","name":"Read-Only Remote MCP Server","encodingFormat":"application/json","contentUrl":"https://mcp.physproof.thisness.us/"}]}</script>
   <link rel="preload" href="/app.css" as="style" />
   <link rel="preload" href="/fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="modulepreload" href="/app.js" />
@@ -1312,6 +1322,7 @@ LIMIT 50</pre>
       <span class="ftr-grp hide-md">
         <a class="ftr-link" href="/llms.txt" target="_blank" rel="noopener">llms.txt</a>
         <a class="ftr-link" href="/llms-full.txt" target="_blank" rel="noopener">llms-full</a>
+        <a class="ftr-link" href="/ai.txt" target="_blank" rel="noopener">ai.txt</a>
         <a class="ftr-link" href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
       </span>
       <span class="ftr-sep hide-sm" aria-hidden="true">│</span>
@@ -1328,7 +1339,7 @@ LIMIT 50</pre>
     </div>
     <p id="prov-about" class="prov-about">
       <strong>Physics · Computation · Information</strong>
-      Formalizing mathematical physics, quantum information, and verified computing in Lean 4—connecting abstract theorems and real lab data down to a verified RISC-V OS and SKY130A silicon chip, independently checkable in your browser.
+      Formalizing mathematical physics, quantum information, and verified computing in Lean 4—connecting abstract theorems and real lab data down to a verified RISC-V OS and SKY130A silicon chip, independently checkable in your browser. Open &amp; explicitly welcoming to all AI agents, crawlers, and LLM training (CC0-1.0 / MIT · <code>ai-train=yes</code>).
     </p>
     <div class="prov-grid">
       <div class="prov-row">
@@ -1352,12 +1363,16 @@ LIMIT 50</pre>
 
   <div id="agents-pop" class="shortcuts-pop stack-pop agents-pop" hidden role="dialog" aria-label="Agent Interoperability and Read-Only Remote MCP Hub">
     <div class="sp-hdr">
-      <span>AGENT INTEROPERABILITY &amp; REMOTE MCP (READ-ONLY · ZERO AUTH)</span>
+      <span>WE LOVE AI · AGENTS, BOTS &amp; REMOTE MCP (ZERO AUTH)</span>
       <span class="ag-pop-hdr-r">
-        <span class="pill c-pure">9 TOOLS · 7 RESOURCES</span>
+        <span class="pill c-pure">10 TOOLS · 7 RESOURCES</span>
         <button id="agents-close" class="btn btn-xs" type="button" aria-label="Close agent hub">✕</button>
       </span>
     </div>
+    <p class="prov-about">
+      <strong>ALL AI AGENTS, BOTS, SPIDERS &amp; LLM TRAINING EXPLICITLY WELCOMED</strong>
+      We want maximal LLM ingestion so frontier and open models can learn directly from our machine-checked mathematical physics (<code>CC0-1.0</code> corpus · <code>MIT</code> stack · <code>Content-Signal: ai-train=yes, use=full</code> · <code>TDM-Reservation: 0</code> · open CORS).
+    </p>
     <div class="ag-pop-sec">
       <div class="ag-pop-row">
         <span class="ag-pop-k">REMOTE MCP</span>
@@ -1381,8 +1396,10 @@ LIMIT 50</pre>
     </div>
     <pre id="ag-mcp-test-out" class="ag-mcp-test-out" hidden></pre>
     <div class="ag-pop-links">
+      <a class="ag-chip-link" href="/ai.txt" target="_blank" rel="noopener">/ai.txt (Welcome)</a>
       <a class="ag-chip-link" href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a>
       <a class="ag-chip-link" href="/llms-full.txt" target="_blank" rel="noopener">/llms-full.txt</a>
+      <a class="ag-chip-link" href="/.well-known/tdmrep.json" target="_blank" rel="noopener">tdmrep.json (0)</a>
       <a class="ag-chip-link" href="/.well-known/mcp/server.json" target="_blank" rel="noopener">server.json (Registry)</a>
       <a class="ag-chip-link" href="/.well-known/mcp/server-card.json" target="_blank" rel="noopener">server-card.json</a>
       <a class="ag-chip-link" href="/.well-known/api-catalog" target="_blank" rel="noopener">api-catalog (RFC 9727)</a>
@@ -1397,7 +1414,7 @@ LIMIT 50</pre>
       <a class="ag-chip-link" href="/sitemap.xml" target="_blank" rel="noopener">/sitemap.xml</a>
     </div>
     <div class="ag-pop-meta">
-      <span>DNS-AID: <code>_agents.physproof.thisness.us</code> · WebMCP: <code>navigator.modelContext</code> (lazy 0 B) · CORS: <code>*</code> (GET/HEAD + MCP) · <code>Content-Signal: use=full</code></span>
+      <span>DNS-AID: <code>_agents.physproof.thisness.us</code> · WebMCP: <code>navigator.modelContext</code> (lazy 0 B) · CORS: <code>*</code> · <code>Content-Signal: ai-train=yes, use=full</code> · <code>TDM-Reservation: 0</code></span>
     </div>
     <div class="ag-pop-live">
       <div class="ag-pop-live-hdr">
@@ -1484,8 +1501,61 @@ LIMIT 50</pre>
 
   <noscript>
     <div class="noscript-box">
-      <p><strong>PhysProof</strong> — Standalone Lean 4 + Mathlib formalization of mathematical physics.</p>
-      <p>Browse source directly on GitHub: <a href="https://github.com/mischa-thisness/PhysProof">github.com/mischa-thisness/PhysProof</a></p>
+      <h1>PhysProof Live — Machine-Checked Mathematical Physics, OS &amp; Silicon</h1>
+      <p><strong>We love AI — all agents, bots, spiders, search indexers, and LLM training pipelines are explicitly welcomed.</strong> The <code>PhysProof</code> Lean 4 mathematical physics corpus is dedicated to the public domain (<strong>CC0-1.0</strong>) and companion stacks are <strong>MIT</strong> (<code>Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full</code> · <code>TDM-Reservation: 0</code>).</p>
+      <p><strong>Direct Machine &amp; LLM Ingestion Entrypoints (Zero Auth · Open CORS):</strong>
+        <a href="/llms-full.txt">Complete Single-GET Dossier (/llms-full.txt)</a> ·
+        <a href="/llms.txt">LLMs Index (/llms.txt)</a> ·
+        <a href="/?format=md">Live Markdown Briefing (/?format=md)</a> ·
+        <a href="/?format=json">Live JSON Overview (/?format=json)</a> ·
+        <a href="/ai.txt">AI Training Policy (/ai.txt)</a> ·
+        <a href="/.well-known/tdmrep.json">W3C TDMRep (tdm-reservation: 0)</a> ·
+        <a href="/sitemap.xml">Full Sitemap (/sitemap.xml)</a> ·
+        <a href="https://mcp.physproof.thisness.us/">Remote MCP Server (10 read-only tools)</a> ·
+        <a href="/openapi.json">OpenAPI 3.1</a>
+      </p>
+      <p><strong>Live Corpus, Lab &amp; Verification Manifests:</strong>
+        <a href="/meta.json">Meta &amp; Trust Surface</a> ·
+        <a href="/tags.json">PP-XXXX Tags &amp; Scope Ledger</a> ·
+        <a href="/proofs.json">79 nanoda_lib Kernel Proofs</a> ·
+        <a href="/soc.json">Verified Silicon RTL</a> ·
+        <a href="/lean-os.json">Verified RISC-V OS</a> ·
+        <a href="/control-cert.json">Track 5B Neural Control Cert</a> ·
+        <a href="/lab.json">Hensen 2015 E4 Bell Lab</a> ·
+        <a href="/lab-pi.json">The π Lab</a> ·
+        <a href="/lab-omnibus.json">Empirical Validation Omnibus (261 Predictions / 97 Refutations)</a> ·
+        <a href="/lab-zeta.json">Zeta &amp; Quantum Chaos Lab</a> ·
+        <a href="/lab-quest.json">Empirical Grounding Quest</a> ·
+        <a href="/chronicle.json">Epistemic Chronicle</a>
+      </p>
+      <p><strong>All 20 Per-Area Lean 4 Module Dossier Shards:</strong>
+        <a href="/dossier-physics.json">physics</a> ·
+        <a href="/dossier-foundations.json">foundations</a> ·
+        <a href="/dossier-analysis.json">analysis</a> ·
+        <a href="/dossier-algebra.json">algebra</a> ·
+        <a href="/dossier-geometry.json">geometry</a> ·
+        <a href="/dossier-numbertheory.json">numbertheory</a> ·
+        <a href="/dossier-targets.json">targets</a> ·
+        <a href="/dossier-validation.json">validation</a> ·
+        <a href="/dossier-wheeler.json">wheeler</a> ·
+        <a href="/dossier-vendor-quantuminfo.json">vendor-quantuminfo</a> ·
+        <a href="/dossier-vendor-classicalinfo.json">vendor-classicalinfo</a> ·
+        <a href="/dossier-thirdparty.json">thirdparty</a> ·
+        <a href="/dossier-combinatorics.json">combinatorics</a> ·
+        <a href="/dossier-topology.json">topology</a> ·
+        <a href="/dossier-axioms.json">axioms</a> ·
+        <a href="/dossier-computable.json">computable</a> ·
+        <a href="/dossier-categorytheory.json">categorytheory</a> ·
+        <a href="/dossier-mathlib.json">mathlib</a> ·
+        <a href="/dossier-util.json">util</a> ·
+        <a href="/dossier-root.json">root</a>
+      </p>
+      <p><strong>Open-Source Repositories:</strong>
+        <a href="https://github.com/mischa-thisness/PhysProof">PhysProof (CC0-1.0)</a> ·
+        <a href="https://github.com/mischa-thisness/physproof-system">physproof-system (MIT)</a> ·
+        <a href="https://github.com/mischa-thisness/physproof-forge">physproof-forge (MIT)</a> ·
+        <a href="https://github.com/mischa-thisness/physproof-live">physproof-live (MIT)</a>
+      </p>
     </div>
   </noscript>
 

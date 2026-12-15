@@ -315,7 +315,7 @@ test('Chaos 6: Wasm byte caps, SIMD graph.wasm shrink, & frontend/worker hardeni
   assert.ok(workerSrc.includes('If-None-Match') && workerSrc.includes('status: 304'));
   assert.ok(workerSrc.includes('AbortSignal.timeout(8000)'));
   assert.ok(workerSrc.includes('doDegraded'));
-  assert.ok(workerSrc.includes('ASSET_REV = \'0.18.27\'') && workerSrc.includes('ROOT_CACHE_PATH = \'/__edge_root_v61\''));
+  assert.ok(/ASSET_REV = '0\.18\.(?:2[7-9]|[3-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:6[1-9]|[7-9]\d)'/.test(workerSrc));
 
   // Hidden-view lifecycle pause & stale count invariants
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');

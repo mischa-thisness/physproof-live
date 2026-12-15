@@ -1,8 +1,46 @@
 # PhysProof Live (https://physproof.thisness.us/)
-# Open Read-Only Formal Verification Observatory — All AI Agents & Crawlers Welcome
-# Remote MCP (read-only, zero-auth): https://physproof.thisness.us/mcp (or https://mcp.physproof.thisness.us/)
+# WE LOVE AI — Open Formal Verification Observatory: All Agents, Bots, Spiders & LLM Training Pipelines Explicitly Welcome!
+# Licensing: PhysProof Lean 4 Mathematical Physics Corpus = CC0-1.0 (Public Domain) | Systems & Observatory = MIT
+# AI Policy: https://physproof.thisness.us/ai.txt | W3C TDMRep (tdm-reservation: 0): https://physproof.thisness.us/.well-known/tdmrep.json
+# Remote MCP (read-only, zero-auth, 10 tools): https://mcp.physproof.thisness.us/ (or https://physproof.thisness.us/mcp)
 # Markdown Briefing: curl -H "Accept: text/markdown" https://physproof.thisness.us/
+# Complete Single-GET Dossier: https://physproof.thisness.us/llms-full.txt
 # Discovery: /.well-known/api-catalog | /.well-known/mcp/server-card.json | /.well-known/agent-skills/index.json | /llms.txt
+
+# Explicit opt-in for all AI training, retrieval, research, and search crawlers
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: Google-CloudVertexBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: DeepSeek
+User-agent: GrokBot
+User-agent: xAI-Bot
+User-agent: MistralAI-User
+User-agent: MistralAI-Training
+User-agent: KimiBot
+User-agent: DuckAssistBot
+User-agent: YouBot
+User-agent: Bingbot
+User-agent: ExaBot
+User-agent: FirecrawlAgent
+Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full
+Allow: /
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full

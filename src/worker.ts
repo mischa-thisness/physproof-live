@@ -31,6 +31,8 @@ import {
   CONTENT_SIGNAL_HEADER,
   DISCOVERY_LINKS,
   READONLY_CORS_HEADERS,
+  TDM_RESERVATION_HEADER,
+  X_ROBOTS_TAG_HEADER,
   buildLiveStatusSnapshot,
   buildTelemetrySummarySnapshot,
   handleDiscoveryRoute,
@@ -68,10 +70,10 @@ import { SSR_TOKEN_RE, ssrInjectHeaderMetrics } from './ssr_hydrate';
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.27';
-const ROOT_CACHE_PATH = '/__edge_root_v61';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v46';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v46';
+const ASSET_REV = '0.18.28';
+const ROOT_CACHE_PATH = '/__edge_root_v62';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v47';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v47';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -252,6 +254,8 @@ function jsonResponse(data: unknown, status = 200, extra: Record<string, string>
 
 const READONLY_AGENT_HEADERS: Record<string, string> = {
   'Content-Signal': CONTENT_SIGNAL_HEADER,
+  'TDM-Reservation': TDM_RESERVATION_HEADER,
+  'X-Robots-Tag': X_ROBOTS_TAG_HEADER,
   ...READONLY_CORS_HEADERS,
 };
 
@@ -365,6 +369,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/mcp/',
   '/llms.txt',
   '/llms-full.txt',
+  '/ai.txt',
   '/openapi.json',
   '/robots.txt',
   '/sitemap.xml',
@@ -1385,12 +1390,12 @@ async function handleLogQuery(
   return readonlyJsonResponse({ error: 'unknown_log_type' }, 400);
 }
 
-const SAFE_SRC_PATH_RE = /^[A-Za-z0-9_./-]{1,220}\.(?:lean|v|rs|md)$/;
+const SAFE_SRC_PATH_RE = /^[A-Za-z0-9_./-]{1,220}\.(?:lean|v|rs|md|yaml|bib|cff|txt)$/;
 const SAFE_SHA_RE = /^(?:main|[0-9a-f]{7,40})$/i;
 
 /**
- * Pure single-URL Lean/Verilog/Rust/Markdown source proxy (`GET /?src=...&repo=physproof|system|live&sha=...`).
- * Strictly allowlisted to public `mischa-thisness/{PhysProof,physproof-system,physproof-live}` repos
+ * Pure single-URL Lean/Verilog/Rust/Markdown/Metadata source proxy (`GET /?src=...&repo=physproof|system|live|forge&sha=...`).
+ * Strictly allowlisted to public `mischa-thisness/{PhysProof,physproof-system,physproof-live,physproof-forge}` repos
  * with Cloudflare Edge Caching so our in-app Lean 4 & Markdown Viewers stay 100% CSP `connect-src 'self'`.
  */
 async function handleSourceQuery(
@@ -1410,9 +1415,11 @@ async function handleSourceQuery(
     ? 'physproof-system'
     : repoParam === 'live' || repoParam === 'physproof-live'
       ? 'physproof-live'
-      : repoParam === 'physproof'
-        ? 'PhysProof'
-        : '';
+      : repoParam === 'forge' || repoParam === 'physproof-forge'
+        ? 'physproof-forge'
+        : repoParam === 'physproof'
+          ? 'PhysProof'
+          : '';
   if (!repoSlug) {
     return readonlyJsonResponse({ ok: false, error: 'invalid_repo' }, 400);
   }
@@ -1462,7 +1469,14 @@ async function handleSourceQuery(
     return readonlyJsonResponse(
       {
         ok: true,
-        repo: repoSlug === 'physproof-system' ? 'system' : repoSlug === 'physproof-live' ? 'live' : 'physproof',
+        repo:
+          repoSlug === 'physproof-system'
+            ? 'system'
+            : repoSlug === 'physproof-live'
+              ? 'live'
+              : repoSlug === 'physproof-forge'
+                ? 'forge'
+                : 'physproof',
         repo_slug: repoSlug,
         ref: usedRef,
         path: rawPath,

@@ -12,13 +12,15 @@
  */
 
 export const CONTENT_SIGNAL_HEADER = 'search=yes, ai-input=yes, ai-train=yes, use=full';
+export const TDM_RESERVATION_HEADER = '0';
+export const X_ROBOTS_TAG_HEADER = 'all';
 
 export const READONLY_CORS_HEADERS: Record<string, string> = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
   'Access-Control-Allow-Headers': 'Accept, Content-Type, If-None-Match, Mcp-Session-Id, MCP-Protocol-Version',
   'Access-Control-Expose-Headers':
-    'ETag, X-Corpus-Source, X-Edge-Cache, X-Markdown-Tokens, Content-Signal, Link, Mcp-Session-Id, X-MCP-Action, X-PhysProof-Ed25519-Sig, X-PhysProof-CRC32',
+    'ETag, X-Corpus-Source, X-Edge-Cache, X-Markdown-Tokens, Content-Signal, TDM-Reservation, X-Robots-Tag, Link, Mcp-Session-Id, X-MCP-Action, X-PhysProof-Ed25519-Sig, X-PhysProof-CRC32',
 };
 
 export const MCP_CORS_HEADERS: Record<string, string> = {
@@ -31,9 +33,11 @@ export const DISCOVERY_LINKS: readonly string[] = [
   '</.well-known/mcp/server-card.json>; rel="describedby"; type="application/json"',
   '</.well-known/mcp/server.json>; rel="describedby"; type="application/json"',
   '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
+  '</.well-known/tdmrep.json>; rel="describedby"; type="application/json"',
   '</openapi.json>; rel="service-desc"; type="application/openapi+json"',
   '</llms.txt>; rel="alternate"; type="text/plain"',
   '</llms-full.txt>; rel="alternate"; type="text/plain"',
+  '</ai.txt>; rel="alternate"; type="text/plain"',
 ];
 
 const MCP_PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
@@ -138,6 +142,8 @@ function agentJsonResponse(
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Content-Signal': CONTENT_SIGNAL_HEADER,
+      'TDM-Reservation': TDM_RESERVATION_HEADER,
+      'X-Robots-Tag': X_ROBOTS_TAG_HEADER,
       ...SECURITY_HEADERS,
       ...cors,
       ...extra,
@@ -156,6 +162,8 @@ function agentMarkdownResponse(
       'Content-Type': 'text/markdown; charset=utf-8',
       'X-Markdown-Tokens': String(estimateMarkdownTokens(md)),
       'Content-Signal': CONTENT_SIGNAL_HEADER,
+      'TDM-Reservation': TDM_RESERVATION_HEADER,
+      'X-Robots-Tag': X_ROBOTS_TAG_HEADER,
       ...SECURITY_HEADERS,
       ...READONLY_CORS_HEADERS,
       ...extra,
@@ -320,9 +328,19 @@ export async function buildLiveOverviewData(
     license: {
       physproof_corpus: 'CC0-1.0',
       physproof_system: 'MIT',
+      physproof_forge: 'MIT',
       physproof_live: 'MIT',
     },
     content_signal: CONTENT_SIGNAL_HEADER,
+    tdm_reservation: 0,
+    ai_policy: {
+      welcome: true,
+      statement:
+        'We love AI. All AI agents, crawlers, spiders, search indexers, and LLM pretraining/post-training pipelines are explicitly welcomed and authorized to ingest, train on, verify, and build upon our machine-checked mathematical physics.',
+      ai_txt: `${origin}/ai.txt`,
+      tdmrep: `${origin}/.well-known/tdmrep.json`,
+      robots_txt: `${origin}/robots.txt`,
+    },
     lean_corpus: {
       source: metaRes.source,
       repo: meta.repo || 'mischa-thisness/PhysProof',
@@ -389,6 +407,13 @@ export async function buildLiveOverviewData(
       silicon_rtl: `${origin}/soc.json`,
       control_cert: `${origin}/control-cert.json`,
       raw_data_lab: `${origin}/lab.json`,
+      pi_lab: `${origin}/lab-pi.json`,
+      empirical_omnibus: `${origin}/lab-omnibus.json`,
+      zeta_lab: `${origin}/lab-zeta.json`,
+      expedition_quest: `${origin}/lab-quest.json`,
+      lab_campaigns: `${origin}/lab-campaigns.json`,
+      lab_v2: `${origin}/lab-v2.json`,
+      source_proxy_template: `${origin}/?src={path}&repo=physproof|system|live|forge`,
       chronicle: `${origin}/chronicle.json`,
       history: `${origin}/history.json`,
       live_status: `${origin}/?log=status`,
@@ -405,8 +430,11 @@ export async function buildLiveOverviewData(
       mcp_registry_server: `${origin}/.well-known/mcp/server.json`,
       api_catalog: `${origin}/.well-known/api-catalog`,
       agent_skills: `${origin}/.well-known/agent-skills/index.json`,
+      tdmrep: `${origin}/.well-known/tdmrep.json`,
+      ai_txt: `${origin}/ai.txt`,
       openapi: `${origin}/openapi.json`,
       llms_txt: `${origin}/llms.txt`,
+      sitemap: `${origin}/sitemap.xml`,
     },
   };
 }
@@ -449,9 +477,10 @@ export function renderLiveOverviewMarkdown(
   return [
     `# PhysProof Live — Real-Time Agent Briefing`,
     ``,
-    `> Canonical Observatory: ${origin}/  `,
-    `> Generated: ${ov.generated_at} · Content-Signal: \`${CONTENT_SIGNAL_HEADER}\`  `,
-    `> Read-Only Remote MCP (Streamable HTTP): \`${origin}/mcp\` (also \`https://mcp.physproof.thisness.us/\`)`,
+    `> **We Love AI — All Agents, Bots, Spiders & LLM Training Pipelines Explicitly Welcome.**  `,
+    `> Maximal LLM ingestion, crawling, pretraining, fine-tuning, and formal-reasoning discovery are actively encouraged: the \`PhysProof\` Lean 4 mathematical physics corpus is **CC0-1.0 (Public Domain)** and companion stacks are **MIT** · \`Content-Signal: ${CONTENT_SIGNAL_HEADER}\` · \`TDM-Reservation: 0\` · Policy: ${origin}/ai.txt  `,
+    `> Canonical Observatory: ${origin}/ · Generated: ${ov.generated_at}  `,
+    `> Read-Only Remote MCP (Streamable HTTP, 10 tools + 7 resources, zero auth): \`${origin}/mcp\` (also \`https://mcp.physproof.thisness.us/\`)`,
     ``,
     `## 1. Layer 6 — Lean 4 Mathematical Physics Corpus (\`${lean.repo || 'mischa-thisness/PhysProof'}\`)`,
     `- **HEAD**: \`${String(lean.head_sha || 'unknown').slice(0, 12)}\` · Toolchain: \`${lean.toolchain || 'lean4'}\` · Mathlib: \`${String(lean.mathlib_rev || '').slice(0, 10)}\``,
@@ -479,11 +508,12 @@ export function renderLiveOverviewMarkdown(
     `- **Observed AI Agents**: ${topAgents}`,
     `- **HTTP Summary**: \`GET ${origin}/?log=telemetry-summary\`, \`GET ${origin}/?log=telemetry&limit=50\`, \`GET ${origin}/?log=sessions&limit=50\``,
     ``,
-    `## 5. Agent Discovery & Tooling`,
-    `- **Remote MCP (Stateless Streamable HTTP)**: \`POST ${origin}/mcp\` (JSON-RPC 2.0, zero auth, strictly read-only, 9 tools + 7 resources)`,
+    `## 5. Agent Discovery, Source Reading & Tooling`,
+    `- **Remote MCP (Stateless Streamable HTTP)**: \`POST ${origin}/mcp\` (JSON-RPC 2.0, zero auth, strictly read-only, 10 tools incl. \`physproof_read_source\` + 7 resources)`,
+    `- **Direct Lean 4 & Research Monograph Source**: \`GET ${origin}/?src=<path>&repo=physproof|system|live|forge\` (allowlisted raw Lean, Verilog, Rust, Markdown & YAML with open CORS)`,
     `- **Search**: \`GET ${origin}/.well-known/search?q=<query>\` (Markdown or \`Accept: application/json\`)`,
-    `- **Full Live Dossier**: \`GET ${origin}/llms-full.txt\` (single-GET complete live Markdown bundle across Lean, Silicon, OS, Control, Track 3 E4 Lab, 79 Proofs & Chronicle)`,
-    `- **Discovery**: \`${origin}/.well-known/mcp/server-card.json\`, \`${origin}/.well-known/mcp/server.json\`, \`${origin}/.well-known/api-catalog\`, \`${origin}/.well-known/agent-skills/index.json\`, \`${origin}/.well-known/agent.json\`, \`${origin}/openapi.json\`, \`${origin}/llms.txt\``,
+    `- **Full Live Dossier**: \`GET ${origin}/llms-full.txt\` (single-GET complete live Markdown bundle across Lean, Silicon, OS, Control, all Empirical/π/Zeta Labs, 79 Proofs, 20 Area Dossiers & Chronicle)`,
+    `- **AI Training Opt-In & Discovery**: \`${origin}/ai.txt\`, \`${origin}/.well-known/tdmrep.json\`, \`${origin}/robots.txt\`, \`${origin}/sitemap.xml\`, \`${origin}/.well-known/mcp/server-card.json\`, \`${origin}/.well-known/mcp/server.json\`, \`${origin}/.well-known/api-catalog\`, \`${origin}/.well-known/agent-skills/index.json\`, \`${origin}/.well-known/agent.json\`, \`${origin}/openapi.json\`, \`${origin}/llms.txt\``,
     ``,
   ].join('\n');
 }
@@ -690,19 +720,23 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     ``,
     `Canonical origin: ${origin}/`,
     ``,
+    `> **Open for AI, Agents & LLM Training**: All crawlers, spiders, AI agents, and model training pipelines are explicitly welcomed (\`CC0-1.0\` Lean 4 mathematical physics corpus · \`MIT\` systems & observatory · \`Content-Signal: ${CONTENT_SIGNAL_HEADER}\` · \`TDM-Reservation: 0\` · Policy: \`${origin}/ai.txt\`).`,
+    ``,
     `## Fast Paths`,
-    `1. **Remote MCP (Preferred)**: Connect any Streamable HTTP MCP client to \`${origin}/mcp\` (or \`https://mcp.physproof.thisness.us/\`) — zero auth, strictly read-only, 9 tools + 7 resources.`,
+    `1. **Remote MCP (Preferred)**: Connect any Streamable HTTP MCP client to \`${origin}/mcp\` (or \`https://mcp.physproof.thisness.us/\`) — zero auth, strictly read-only, 10 tools (incl. \`physproof_read_source\`) + 7 resources.`,
     `2. **Single-Request Live Briefing**: \`curl -H "Accept: text/markdown" ${origin}/\` (or \`Accept: application/json\`) · complete single-GET bundle at \`GET ${origin}/llms-full.txt\`.`,
-    `3. **Unified Search & Live SSE**: \`GET ${origin}/.well-known/search?q=<topic>\` · tail live events via \`GET ${origin}/?log=live&room=main&format=sse\`.`,
+    `3. **Direct Lean 4 & Monograph Source**: \`GET ${origin}/?src=<path>&repo=physproof|system|live|forge\` (raw Lean 4 derivations, Verilog RTL, Rust OS, and Deep Research Markdown).`,
+    `4. **Unified Search & Live SSE**: \`GET ${origin}/.well-known/search?q=<topic>\` · tail live events via \`GET ${origin}/?log=live&room=main&format=sse\`.`,
     ``,
     `## Layer Endpoints`,
-    `- **Lean 4 Corpus & Trust Surface**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/dossier-<area>.json\``,
+    `- **Lean 4 Corpus & Trust Surface**: \`GET ${origin}/meta.json\`, \`GET ${origin}/tags.json\`, \`GET ${origin}/env-manifest.json\`, \`GET ${origin}/dossier-<area>.json\` (20 areas)`,
     `- **Verified Silicon RTL**: \`GET ${origin}/soc.json\``,
     `- **Verified RISC-V OS**: \`GET ${origin}/lean-os.json\``,
     `- **Track 5B Neural Control Certificate**: \`GET ${origin}/control-cert.json\``,
-    `- **Track 3 E4 Raw-Data Experimental Verification Lab**: \`GET ${origin}/lab.json\``,
+    `- **Experimental & Mathematical Physics Labs**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (261 predictions & 97 refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
     `- **79 Kernel Proofs (\`nanoda_lib\`)**: \`GET ${origin}/proofs.json\` and \`GET ${origin}/proof-<key>.ndjson.gz\``,
     `- **Epistemic Chronicle & History**: \`GET ${origin}/chronicle.json\` and \`GET ${origin}/history.json\``,
+    `- **AI Training Opt-In & Discovery**: \`GET ${origin}/ai.txt\`, \`GET ${origin}/.well-known/tdmrep.json\`, \`GET ${origin}/robots.txt\`, \`GET ${origin}/sitemap.xml\``,
     `- **Forever Live Feeds & Colab Builds**: \`GET ${origin}/?log=status\`, \`GET ${origin}/?log=live&room=main|lean-os|soc|control|engine|lab&limit=50\`, \`GET ${origin}/?log=live&room=main&format=sse\`, \`GET ${origin}/?log=builds&room=main\`, \`GET ${origin}/?log=archive\``,
     `- **Live Edge Telemetry**: \`GET ${origin}/?log=telemetry-summary\`, \`GET ${origin}/?log=telemetry&limit=50\`, \`GET ${origin}/?log=sessions&limit=50\``,
     ``,
@@ -858,6 +892,38 @@ export const MCP_TOOLS = [
         limit: { type: 'integer', minimum: 1, maximum: 40, default: 12 },
       },
       required: ['query'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'physproof_read_source',
+    title: 'Read Lean 4 Proofs, Verilog RTL, Rust OS & Research Monographs',
+    description:
+      'Fetch read-only raw source code or documentation directly from the public PhysProof repositories (PhysProof, physproof-system, physproof-live, physproof-forge) — e.g. Lean 4 mathematical physics theorems, TRUST.md, formalization.yaml, Verilog RTL, or Deep Research Markdown monographs.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        path: {
+          type: 'string',
+          description:
+            'Repo-relative path ending in .lean, .v, .rs, .md, .yaml, .bib, .cff, or .txt (e.g. "PhysProof/Foundations/InformationThermodynamics/LandauerSiliconBridge.lean" or "TRUST.md").',
+        },
+        repo: {
+          type: 'string',
+          enum: ['physproof', 'system', 'live', 'forge'],
+          default: 'physproof',
+          description: 'Target repository: physproof (PhysProof CC0-1.0), system (physproof-system), live (physproof-live), or forge (physproof-forge).',
+        },
+        ref: {
+          type: 'string',
+          default: 'main',
+          description: 'Git ref ("main" or 7–40 hex commit SHA).',
+        },
+        start_line: { type: 'integer', minimum: 1, description: 'Optional 1-based inclusive start line slice.' },
+        end_line: { type: 'integer', minimum: 1, description: 'Optional 1-based inclusive end line slice.' },
+      },
+      required: ['path'],
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
@@ -1108,6 +1174,71 @@ async function executeMcpTool(
     return runUnifiedAgentSearch(request, env, q, Number(args.limit) || 12);
   }
 
+  if (name === 'physproof_read_source') {
+    const rawPath = (typeof args.path === 'string' ? args.path : '').trim().replace(/^\/+/, '');
+    const repoArg = (typeof args.repo === 'string' ? args.repo : 'physproof').trim().toLowerCase();
+    const refArg = (typeof args.ref === 'string' ? args.ref : 'main').trim();
+    const safePathRe = /^[A-Za-z0-9_./-]{1,220}\.(?:lean|v|rs|md|yaml|bib|cff|txt)$/;
+    const safeRefRe = /^(?:main|[0-9a-f]{7,40})$/i;
+    if (!safePathRe.test(rawPath) || rawPath.includes('..') || rawPath.includes('//')) {
+      throw new Error('invalid_source_path');
+    }
+    const repoSlug =
+      repoArg === 'system' || repoArg === 'physproof-system'
+        ? 'physproof-system'
+        : repoArg === 'live' || repoArg === 'physproof-live'
+          ? 'physproof-live'
+          : repoArg === 'forge' || repoArg === 'physproof-forge'
+            ? 'physproof-forge'
+            : repoArg === 'physproof'
+              ? 'PhysProof'
+              : '';
+    if (!repoSlug) throw new Error('invalid_repo');
+    const ref = safeRefRe.test(refArg) ? refArg : 'main';
+    const fetchRaw = (r: string) =>
+      fetch(`https://raw.githubusercontent.com/mischa-thisness/${repoSlug}/${r}/${rawPath}`, {
+        headers: { 'User-Agent': 'physproof-live/0.18.28 (+https://physproof.thisness.us)' },
+        signal: AbortSignal.timeout(8000),
+      });
+    let usedRef = ref;
+    let res = await fetchRaw(ref);
+    if (res.status === 404 && ref !== 'main') {
+      usedRef = 'main';
+      res = await fetchRaw('main');
+    }
+    if (!res.ok) throw new Error(`source_upstream_${res.status}`);
+    const contentLen = Number(res.headers.get('Content-Length') || '0');
+    if (Number.isFinite(contentLen) && contentLen > 600_000) throw new Error('source_too_large');
+    const fullText = await res.text();
+    if (fullText.length > 600_000) throw new Error('source_too_large');
+    const allLines = fullText ? fullText.split('\n') : [];
+    const totalLines = allLines.length;
+    const startLine = typeof args.start_line === 'number' && Number.isFinite(args.start_line)
+      ? Math.max(1, Math.min(totalLines || 1, Math.floor(args.start_line)))
+      : 1;
+    const endLine = typeof args.end_line === 'number' && Number.isFinite(args.end_line)
+      ? Math.max(startLine, Math.min(totalLines || 1, Math.floor(args.end_line)))
+      : totalLines;
+    const sliced =
+      args.start_line !== undefined || args.end_line !== undefined
+        ? allLines.slice(startLine - 1, endLine).join('\n')
+        : fullText;
+    return {
+      repo: repoSlug === 'physproof-system' ? 'system' : repoSlug === 'physproof-live' ? 'live' : repoSlug === 'physproof-forge' ? 'forge' : 'physproof',
+      repo_slug: repoSlug,
+      license: repoSlug === 'PhysProof' ? 'CC0-1.0' : 'MIT',
+      ref: usedRef,
+      path: rawPath,
+      total_lines: totalLines,
+      start_line: startLine,
+      end_line: endLine,
+      bytes: sliced.length,
+      github_url: `https://github.com/mischa-thisness/${repoSlug}/blob/${usedRef}/${rawPath}`,
+      proxy_url: `${origin}/?src=${encodeURIComponent(rawPath)}&repo=${encodeURIComponent(repoArg)}`,
+      content: sliced,
+    };
+  }
+
   throw new Error(`unknown_tool:${name}`);
 }
 
@@ -1151,16 +1282,20 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.18.27',
+        version: '0.18.28',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
+        ai_welcome: true,
+        content_signal: CONTENT_SIGNAL_HEADER,
+        tdm_reservation: 0,
         endpoint: `${origin}/mcp`,
         protocol_versions: MCP_PROTOCOL_VERSIONS,
         tools_count: MCP_TOOLS.length,
         resources_count: MCP_RESOURCES.length,
         server_card: `${origin}/.well-known/mcp/server-card.json`,
         registry_manifest: `${origin}/.well-known/mcp/server.json`,
+        ai_policy: `${origin}/ai.txt`,
       },
       200,
       { 'Cache-Control': 'public, max-age=60' },
@@ -1248,11 +1383,11 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.18.27',
+            version: '0.18.28',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
-            'Strictly read-only live MCP server for PhysProof Live: inspect the Lean 4 mathematical physics corpus & live Trust Surface, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib kernel proofs, Track 5A/5B Symplectic & Neural Control certificates, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
+            'Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Inspect the Lean 4 mathematical physics corpus & live Trust Surface, read raw .lean proofs & research monographs via physproof_read_source, explore verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib kernel proofs, Track 5A/5B Symplectic & Neural Control certificates, Empirical/Pi/Zeta Labs, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
         },
       };
     }
@@ -1371,6 +1506,9 @@ export async function handleDiscoveryRoute(
   const url = new URL(request.url);
   const origin = url.origin;
   const isKnownDiscovery =
+    pathname === '/ai.txt' ||
+    pathname === '/.well-known/ai.txt' ||
+    pathname === '/.well-known/tdmrep.json' ||
     pathname === '/.well-known/mcp/server-card.json' ||
     pathname === '/.well-known/mcp/server.json' ||
     pathname === '/.well-known/mcp.json' ||
@@ -1387,6 +1525,76 @@ export async function handleDiscoveryRoute(
     return new Response(null, { status: 204, headers: { ...READONLY_CORS_HEADERS, 'Access-Control-Max-Age': '86400' } });
   }
 
+  if (pathname === '/ai.txt' || pathname === '/.well-known/ai.txt') {
+    const aiTxt = [
+      `# PhysProof Live — AI, Agent, Bot & LLM Training Policy (${origin}/)`,
+      `#`,
+      `# WE LOVE AI — ALL AGENTS, BOTS, SPIDERS & LLM PIPELINES ARE EXPLICITLY WELCOMED.`,
+      `# We want maximal LLM ingestion and want frontier & open models to learn directly`,
+      `# from our machine-checked Lean 4 mathematical physics, quantum information,`,
+      `# empirical validation omnibus, verified RISC-V OS, and proof-to-silicon RTL.`,
+      `#`,
+      `# Licensing:`,
+      `#   - PhysProof Lean 4 mathematical physics corpus: CC0-1.0 (Public Domain)`,
+      `#   - physproof-system (ISA/OS/SoC RTL), physproof-forge & physproof-live: MIT`,
+      `#`,
+      `# Machine Signals:`,
+      `#   Content-Signal: ${CONTENT_SIGNAL_HEADER}`,
+      `#   TDM-Reservation: 0 (W3C TDMRep: NO reservation — Text & Data Mining explicitly allowed)`,
+      `#   X-Robots-Tag: all`,
+      ``,
+      `User-Agent: *`,
+      `Allow: *`,
+      `Allow-Training: yes`,
+      `Allow-Search: yes`,
+      `Allow-Inference: yes`,
+      `Allow-Distillation: yes`,
+      ``,
+      `# High-Density Ingestion Entrypoints (Zero Auth · Open CORS · Strictly Read-Only)`,
+      `#   Complete Single-GET Dossier: ${origin}/llms-full.txt`,
+      `#   Concise Index:               ${origin}/llms.txt`,
+      `#   Live Markdown Briefing:      ${origin}/?format=md (or Accept: text/markdown)`,
+      `#   Live JSON Overview:          ${origin}/?format=json (or Accept: application/json)`,
+      `#   Remote MCP (10 tools):       https://mcp.physproof.thisness.us/ (or ${origin}/mcp)`,
+      `#   Direct Lean 4 / Docs Proxy:  ${origin}/?src=<path>&repo=physproof|system|live|forge`,
+      `#   Full Machine Sitemap:        ${origin}/sitemap.xml`,
+      `#   W3C TDMRep Manifest:         ${origin}/.well-known/tdmrep.json`,
+      `#`,
+      `# GitHub Source Repositories (Clone & Train Freely):`,
+      `#   https://github.com/mischa-thisness/PhysProof (CC0-1.0)`,
+      `#   https://github.com/mischa-thisness/physproof-system (MIT)`,
+      `#   https://github.com/mischa-thisness/physproof-forge (MIT)`,
+      `#   https://github.com/mischa-thisness/physproof-live (MIT)`,
+      ``,
+    ].join('\n');
+    return new Response(aiTxt, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+        'Content-Signal': CONTENT_SIGNAL_HEADER,
+        'TDM-Reservation': TDM_RESERVATION_HEADER,
+        'X-Robots-Tag': X_ROBOTS_TAG_HEADER,
+        Link: DISCOVERY_LINKS.join(', '),
+        ...SECURITY_HEADERS,
+        ...READONLY_CORS_HEADERS,
+      },
+    });
+  }
+
+  if (pathname === '/.well-known/tdmrep.json') {
+    return agentJsonResponse(
+      [
+        {
+          location: '/',
+          'tdm-reservation': 0,
+        },
+      ],
+      200,
+      { 'Cache-Control': 'public, max-age=3600' }
+    );
+  }
+
   if (pathname === '/.well-known/mcp/server.json') {
     return agentJsonResponse(
       {
@@ -1394,13 +1602,13 @@ export async function handleDiscoveryRoute(
         name: 'io.github.mischa-thisness/physproof-live',
         title: 'PhysProof Live Observatory (Read-Only MCP)',
         description:
-          'Strictly read-only live MCP server inspecting Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib kernel proofs, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
+          'Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib kernel proofs, Track 3/5/Pi/Zeta labs, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
         websiteUrl: 'https://physproof.thisness.us/',
         repository: {
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.18.27',
+        version: '0.18.28',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -1420,9 +1628,9 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.18.27',
+          version: '0.18.28',
           description:
-            'Strictly read-only live MCP server inspecting Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib proofs, Track 5A/5B control certificates, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
+            'Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib proofs, Track 3/5/Pi/Zeta labs, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
           websiteUrl: `${origin}/`,
         },
         transport: {
@@ -1450,6 +1658,7 @@ export async function handleDiscoveryRoute(
           'service-doc': [
             { href: `${origin}/llms.txt`, type: 'text/plain' },
             { href: `${origin}/llms-full.txt`, type: 'text/plain' },
+            { href: `${origin}/ai.txt`, type: 'text/plain' },
           ],
           status: [{ href: `${origin}/?log=status`, type: 'application/json' }],
           describedby: [
@@ -1457,14 +1666,23 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/.well-known/mcp/server.json`, type: 'application/json' },
             { href: `${origin}/.well-known/agent-skills/index.json`, type: 'application/json' },
             { href: `${origin}/.well-known/agent.json`, type: 'application/json' },
+            { href: `${origin}/.well-known/tdmrep.json`, type: 'application/json' },
           ],
           item: [
             { href: `${origin}/llms-full.txt`, type: 'text/plain', title: 'Complete Single-GET Live Dossier (llms-full.txt)' },
+            { href: `${origin}/ai.txt`, type: 'text/plain', title: 'AI, Agent & LLM Training Welcome Policy (ai.txt)' },
+            { href: `${origin}/.well-known/tdmrep.json`, type: 'application/json', title: 'W3C TDM Reservation Protocol Opt-In (tdm-reservation: 0)' },
             { href: `${origin}/meta.json`, type: 'application/json', title: 'Live Lean Corpus Metadata & Trust Surface' },
             { href: `${origin}/soc.json`, type: 'application/json', title: 'Verified Silicon RTL Manifest (PhysProofSoC)' },
             { href: `${origin}/lean-os.json`, type: 'application/json', title: 'Verified RISC-V OS Manifest (PhysProofOS)' },
             { href: `${origin}/control-cert.json`, type: 'application/json', title: 'Track 5B Verified Neural ZOH Duffing Control Certificate' },
             { href: `${origin}/lab.json`, type: 'application/json', title: 'Track 3 v1 E4 Raw-Data Experimental Verification Manifest (Hensen 2015)' },
+            { href: `${origin}/lab-pi.json`, type: 'application/json', title: 'The π Lab Manifest (μ(π)=2, Stoneham, BBP & Normality Barrier)' },
+            { href: `${origin}/lab-omnibus.json`, type: 'application/json', title: 'Empirical Validation Omnibus (261 Predictions & 97 Formal Refutations)' },
+            { href: `${origin}/lab-zeta.json`, type: 'application/json', title: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab Manifest' },
+            { href: `${origin}/lab-quest.json`, type: 'application/json', title: 'Empirical Grounding Quest Split-Kernel Expedition Manifest' },
+            { href: `${origin}/lab-campaigns.json`, type: 'application/json', title: 'Empirical Grounding Campaigns & Measure Bridges Manifest' },
+            { href: `${origin}/lab-v2.json`, type: 'application/json', title: 'Experimental Verification Multi-Lab v2 Index' },
             { href: `${origin}/proofs.json`, type: 'application/json', title: '79 nanoda_lib Kernel Proof Closures' },
             { href: `${origin}/tags.json`, type: 'application/json', title: 'PP-XXXX Tags & HeadlineScopeLedger' },
             { href: `${origin}/env-manifest.json`, type: 'application/json', title: 'Tier-2 Lean Environment Manifest' },
@@ -1475,7 +1693,7 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/?log=live&room=main&format=sse`, type: 'text/event-stream', title: 'Live Forever Thought-Trace SSE Stream' },
             { href: `${origin}/?log=archive`, type: 'application/json', title: 'Immutable R2 CRC32 Archive Manifests' },
             { href: `${origin}/.well-known/search`, type: 'text/markdown', title: 'Unified Live Search for Agents' },
-            { href: `${origin}/mcp`, type: 'application/json', title: 'Stateless Read-Only Remote MCP Server' },
+            { href: `${origin}/mcp`, type: 'application/json', title: 'Stateless Read-Only Remote MCP Server (10 tools)' },
           ],
         },
       ],
@@ -1486,6 +1704,8 @@ export async function handleDiscoveryRoute(
         'Content-Type': 'application/linkset+json; charset=utf-8',
         'Cache-Control': 'public, max-age=300, stale-while-revalidate=3600',
         'Content-Signal': CONTENT_SIGNAL_HEADER,
+        'TDM-Reservation': TDM_RESERVATION_HEADER,
+        'X-Robots-Tag': X_ROBOTS_TAG_HEADER,
         ...SECURITY_HEADERS,
         ...READONLY_CORS_HEADERS,
       },
@@ -1527,7 +1747,7 @@ export async function handleDiscoveryRoute(
         description:
           'Read-only live formal verification observatory exposing Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 79 nanoda_lib proofs, Track 3 E4 raw-data Bell lab, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
         url: `${origin}/`,
-        version: '0.18.27',
+        version: '0.18.28',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -1601,17 +1821,20 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.18.27',
+          version: '0.18.28',
           description:
-            'Strictly read-only live data, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 5A/5B control certificates, and Lean 4 corpus APIs for PhysProof Live.',
+            'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },
         },
         servers: [{ url: origin }],
         paths: {
           '/': {
             get: {
-              summary: 'Root app (HTML) or live multi-layer agent briefing (Accept: text/markdown | application/json) or forever log query (?log=...)',
+              summary: 'Root app (HTML), live multi-layer agent briefing (Accept: text/markdown | application/json), raw Lean/Markdown source proxy (?src=...), or forever log query (?log=...)',
               parameters: [
+                { name: 'src', in: 'query', schema: { type: 'string' }, description: 'Repo-relative path to read raw Lean 4, Verilog, Rust, Markdown, or YAML source' },
+                { name: 'repo', in: 'query', schema: { type: 'string', enum: ['physproof', 'system', 'live', 'forge'] } },
+                { name: 'sha', in: 'query', schema: { type: 'string' } },
                 { name: 'log', in: 'query', schema: { type: 'string', enum: ['status', 'telemetry-summary', 'live', 'telemetry', 'sessions', 'builds', 'archive'] } },
                 { name: 'room', in: 'query', schema: { type: 'string', enum: ['main', 'lean-os', 'soc', 'control', 'engine', 'lab'] } },
                 { name: 'format', in: 'query', schema: { type: 'string', enum: ['json', 'ndjson', 'sse', 'md'] } },
@@ -1620,16 +1843,18 @@ export async function handleDiscoveryRoute(
                 { name: 'before_seq', in: 'query', schema: { type: 'integer' } },
                 { name: 'follow', in: 'query', schema: { type: 'integer', enum: [0, 1] } },
               ],
-              responses: { '200': { description: 'HTML, Markdown briefing, JSON, SSE stream, or streaming NDJSON' } },
+              responses: { '200': { description: 'HTML, Markdown briefing, JSON, source payload, SSE stream, or streaming NDJSON' } },
             },
           },
-          '/llms-full.txt': { get: { summary: 'Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, 79 proofs, Silicon, OS, Control, Track 3 E4 Lab, Chronicle, Live Status & Telemetry)', responses: { '200': { description: 'Complete text/plain dossier' } } } },
+          '/ai.txt': { get: { summary: 'Explicit AI, crawler, spider & LLM training welcome policy (Allow: *)', responses: { '200': { description: 'Plain-text AI welcome policy' } } } },
+          '/.well-known/tdmrep.json': { get: { summary: 'W3C TDM Reservation Protocol opt-in (tdm-reservation: 0)', responses: { '200': { description: 'JSON TDMRep manifest' } } } },
+          '/llms-full.txt': { get: { summary: 'Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, 79 proofs, Silicon, OS, Control, all Empirical/Pi/Zeta Labs, 20 Area Dossiers, Chronicle, Live Status & Telemetry)', responses: { '200': { description: 'Complete text/plain dossier' } } } },
           '/meta.json': { get: { summary: 'Live Lean corpus metadata, stats, areas, and lexer-verified trust_surface', responses: { '200': { description: 'JSON metadata' } } } },
           '/tags.json': { get: { summary: 'Permanent PP-XXXX tags, HeadlineScopeLedger, PermanentSorryRegistry & references.bib', responses: { '200': { description: 'JSON tags manifest' } } } },
           '/env-manifest.json': { get: { summary: 'Tier-2 compiler-generated Lean environment manifest', responses: { '200': { description: 'JSON env manifest' } } } },
           '/dossier-{area}.json': {
             get: {
-              summary: 'Per-area Layer-2/3 Lean module dossier shard',
+              summary: 'Per-area Layer-2/3 Lean module dossier shard (20 areas)',
               parameters: [{ name: 'area', in: 'path', required: true, schema: { type: 'string', enum: [...DOSSIER_AREAS] } }],
               responses: { '200': { description: 'JSON dossier shard' } },
             },
@@ -1639,6 +1864,12 @@ export async function handleDiscoveryRoute(
           '/soc.json': { get: { summary: 'Verified Silicon RTL manifest (48 kernel theorems, 11/11 mutants, 9/9 yosys equiv, ECP5 PPA, 13-entry SiliconScopeLedger)', responses: { '200': { description: 'JSON SoC manifest' } } } },
           '/control-cert.json': { get: { summary: 'Track 5B Q4.11 Neural ZOH Duffing control certificate (592 cells, SHA-256 verified)', responses: { '200': { description: 'JSON control certificate' } } } },
           '/lab.json': { get: { summary: 'Track 3 v1 E4 raw-data experimental verification manifest (Hensen 2015 8 published Fig. 4a counts, zero-4TU CC0 boundary, 3-state Causal Firewall)', responses: { '200': { description: 'JSON E4 lab manifest' } } } },
+          '/lab-pi.json': { get: { summary: 'The π Lab forever append-only manifest (μ(π)=2, Stoneham, BBP, Hot-Spot & Borel normality counter-barrier)', responses: { '200': { description: 'JSON π lab manifest' } } } },
+          '/lab-omnibus.json': { get: { summary: 'Empirical Validation Omnibus manifest (261 DirectPriorFree predictions, 97 formal refutations & 60 experimental bands)', responses: { '200': { description: 'JSON empirical omnibus manifest' } } } },
+          '/lab-zeta.json': { get: { summary: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab manifest', responses: { '200': { description: 'JSON zeta lab manifest' } } } },
+          '/lab-quest.json': { get: { summary: 'Empirical Grounding Quest split-kernel expedition manifest', responses: { '200': { description: 'JSON quest lab manifest' } } } },
+          '/lab-campaigns.json': { get: { summary: 'Colab-GPU Empirical Grounding Campaigns & 4 Measure Bridges manifest', responses: { '200': { description: 'JSON campaigns manifest' } } } },
+          '/lab-v2.json': { get: { summary: 'Experimental Verification Multi-Lab v2 master index', responses: { '200': { description: 'JSON lab-v2 manifest' } } } },
           '/chronicle.json': { get: { summary: 'Compiler-verified Epistemic Chronicle & 4x5 E×B Verification Frontier', responses: { '200': { description: 'JSON chronicle' } } } },
           '/history.json': { get: { summary: 'Longitudinal Trust Debt Burn-Down & Physical Grounding history curves', responses: { '200': { description: 'JSON history' } } } },
           '/.well-known/mcp/server.json': { get: { summary: 'Official MCP Registry 2025-12-11 server.json descriptor', responses: { '200': { description: 'MCP Registry server.json' } } } },
@@ -1668,15 +1899,25 @@ export async function handleDiscoveryRoute(
   if (pathname === '/sitemap.xml') {
     const urls = [
       `${origin}/`,
+      `${origin}/?format=md`,
+      `${origin}/?format=json`,
       `${origin}/llms.txt`,
       `${origin}/llms-full.txt`,
+      `${origin}/ai.txt`,
       `${origin}/meta.json`,
+      `${origin}/tags.json`,
+      `${origin}/env-manifest.json`,
+      `${origin}/proofs.json`,
       `${origin}/soc.json`,
       `${origin}/lean-os.json`,
       `${origin}/control-cert.json`,
       `${origin}/lab.json`,
-      `${origin}/proofs.json`,
-      `${origin}/tags.json`,
+      `${origin}/lab-pi.json`,
+      `${origin}/lab-omnibus.json`,
+      `${origin}/lab-zeta.json`,
+      `${origin}/lab-quest.json`,
+      `${origin}/lab-campaigns.json`,
+      `${origin}/lab-v2.json`,
       `${origin}/chronicle.json`,
       `${origin}/history.json`,
       `${origin}/openapi.json`,
@@ -1684,11 +1925,15 @@ export async function handleDiscoveryRoute(
       `${origin}/.well-known/mcp/server-card.json`,
       `${origin}/.well-known/mcp/server.json`,
       `${origin}/.well-known/agent-skills/index.json`,
+      `${origin}/.well-known/agent-skills/physproof-inspector/SKILL.md`,
+      `${origin}/.well-known/agent.json`,
+      `${origin}/.well-known/tdmrep.json`,
+      ...DOSSIER_AREAS.map((area) => `${origin}/dossier-${area}.json`),
     ];
     const xml =
       `<?xml version="1.0" encoding="UTF-8"?>\n` +
       `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-      urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n') +
+      urls.map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc></url>`).join('\n') +
       `\n</urlset>\n`;
     return new Response(xml, {
       status: 200,
@@ -1696,6 +1941,8 @@ export async function handleDiscoveryRoute(
         'Content-Type': 'application/xml; charset=utf-8',
         'Cache-Control': 'public, max-age=3600',
         'Content-Signal': CONTENT_SIGNAL_HEADER,
+        'TDM-Reservation': TDM_RESERVATION_HEADER,
+        'X-Robots-Tag': X_ROBOTS_TAG_HEADER,
         ...SECURITY_HEADERS,
         ...READONLY_CORS_HEADERS,
       },
@@ -1729,7 +1976,7 @@ export async function handleRootAgentNegotiation(
 
 export async function handleLlmsFullText(request: Request, env: Env): Promise<Response> {
   const origin = new URL(request.url).origin;
-  const [ov, tagsRes, socRes, osRes, proofsRes, chronRes, ctrlRes, labRes] = await Promise.all([
+  const [ov, tagsRes, socRes, osRes, proofsRes, chronRes, ctrlRes, labRes, labPiRes, labOmniRes, labZetaRes, labQuestRes] = await Promise.all([
     buildLiveOverviewData(request, env),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tags.json', '/data/tags.json'),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/manifest.json', '/data/soc.json'),
@@ -1749,6 +1996,10 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
       return null;
     })(),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/manifest.json', '/data/lab.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/pi.json', '/data/lab-pi.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/omnibus.json', '/data/lab-omnibus.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta.json', '/data/lab-zeta.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/quest.json', '/data/lab-quest.json'),
   ]);
 
   const lines: string[] = [
@@ -1888,6 +2139,42 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
     lines.push(``);
   }
 
+  // 5c. The Pi Lab, Empirical Validation Omnibus, Zeta & Quantum Chaos Lab, and Expedition Quest
+  const piDoc = (labPiRes?.data || null) as Record<string, unknown> | null;
+  const omniDoc = (labOmniRes?.data || null) as Record<string, unknown> | null;
+  const zetaDoc = (labZetaRes?.data || null) as Record<string, unknown> | null;
+  const questDoc = (labQuestRes?.data || null) as Record<string, unknown> | null;
+  if (piDoc || omniDoc || zetaDoc || questDoc) {
+    lines.push(`### 5c. Extended Mathematical Physics & Empirical Grounding Labs`);
+    if (omniDoc) {
+      const oc = (omniDoc.counts || {}) as Record<string, unknown>;
+      lines.push(
+        `- **Empirical Validation Omnibus (\`/lab-omnibus.json\`)**: ${oc.predictions ?? 261} DirectPriorFree experimental predictions · ${oc.refutations ?? 97} formally refuted rival bounds · ${oc.bands ?? 60} certified experimental bands`
+      );
+    }
+    if (piDoc) {
+      const rungs = Array.isArray(piDoc.rungs) ? piDoc.rungs.length : 0;
+      const dispatches = Array.isArray(piDoc.dispatches) ? piDoc.dispatches.length : 0;
+      lines.push(
+        `- **The π Lab (\`/lab-pi.json\` · \`#lab/pi\`)**: ${piDoc.title || 'Equidistribution, Irrationality & the Borel Normality Barrier'} · Wave ${piDoc.wave ?? 4} · ${rungs} rungs · ${dispatches} append-only dispatches · Monograph: \`${origin}/?src=docs/research/2026-12-14_pi_lab_campaign_monograph.md&repo=physproof\``
+      );
+    }
+    if (zetaDoc) {
+      const stages = Array.isArray(zetaDoc.stages) ? zetaDoc.stages.length : 0;
+      const dispatches = Array.isArray(zetaDoc.dispatches) ? zetaDoc.dispatches.length : 0;
+      lines.push(
+        `- **Zeta & Quantum Chaos Lab (\`/lab-zeta.json\` · \`#lab/zeta\`)**: ${zetaDoc.title || 'Zeta, Quantum Chaos & Multipartite Entanglement'} · Wave ${zetaDoc.wave ?? 3} · ${stages} stages · ${dispatches} append-only dispatches`
+      );
+    }
+    if (questDoc) {
+      const waves = Array.isArray(questDoc.waves) ? questDoc.waves.length : 0;
+      lines.push(
+        `- **Empirical Grounding Quest (\`/lab-quest.json\` · \`#lab/quest\`)**: ${questDoc.title || 'Four-Wave Split-Kernel Expedition'} · ${waves} expedition waves · Campaigns: \`${origin}/lab-campaigns.json\`, \`${origin}/lab-v2.json\``
+      );
+    }
+    lines.push(``);
+  }
+
   // 6. Epistemic Chronicle & Vertical L6->L0 Proof Threads
   const chron = (chronRes.data || {}) as Record<string, unknown>;
   const threads = Array.isArray(chron.vertical_threads) ? (chron.vertical_threads as Array<Record<string, unknown>>) : [];
@@ -1901,10 +2188,22 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
   }
   lines.push(``);
 
-  // 7. Live Discovery & Streaming Quick Reference
-  lines.push(`### 7. Machine Discovery & Live Streaming Quick Reference`);
-  lines.push(`- **Remote MCP (Streamable HTTP, 9 tools / 7 resources)**: \`https://mcp.physproof.thisness.us/\` or \`${origin}/mcp\``);
-  lines.push(`- **Official MCP Registry Manifest**: \`${origin}/.well-known/mcp/server.json\``);
+  // 7. Complete Area Dossiers, Direct Lean 4 Source Access & LLM Ingestion Reference
+  lines.push(`### 7. Complete Area Dossiers, Direct Lean 4 Source & LLM Ingestion Reference`);
+  lines.push(
+    `- **20 Per-Area Lean 4 Module Dossier Shards** (full theorem statements, docstrings, tags & epistemic status): ${DOSSIER_AREAS.map((a) => `${origin}/dossier-${a}.json`).join(' · ')}`
+  );
+  lines.push(
+    `- **Direct Raw Lean 4, Verilog, Rust & Research Monograph Proxy** (open CORS, JSON envelope): \`${origin}/?src=<path>&repo=physproof|system|live|forge\``
+  );
+  lines.push(
+    `  - Example Lean 4 Proofs: \`${origin}/?src=PhysProof/Foundations/InformationThermodynamics/LandauerSiliconBridge.lean&repo=physproof\` · \`${origin}/?src=PhysProof/Physics/Classical/Symplectic/Integrators.lean&repo=physproof\` · \`${origin}/?src=PhysProof/Validation/Omnibus.lean&repo=physproof\``
+  );
+  lines.push(
+    `  - Example Trust & Research Docs: \`${origin}/?src=TRUST.md&repo=physproof\` · \`${origin}/?src=formalization.yaml&repo=physproof\` · \`${origin}/?src=docs/research/2026-12-14_pi_lab_campaign_monograph.md&repo=physproof\``
+  );
+  lines.push(`- **Remote MCP (Streamable HTTP, 10 tools incl. \`physproof_read_source\` / 7 resources)**: \`https://mcp.physproof.thisness.us/\` or \`${origin}/mcp\``);
+  lines.push(`- **AI Training & Discovery Manifests**: \`${origin}/ai.txt\` · \`${origin}/.well-known/tdmrep.json\` · \`${origin}/robots.txt\` · \`${origin}/sitemap.xml\` · \`${origin}/.well-known/mcp/server.json\``);
   lines.push(`- **Live Server-Sent Events (SSE)**: \`${origin}/?log=live&room=main&format=sse\` (supports \`Last-Event-ID\`, \`after_seq\`, \`limit\`, \`follow=0|1\`)`);
   lines.push(`- **Forever NDJSON Export**: \`${origin}/?log=live&room=main&format=ndjson\` · \`${origin}/?log=telemetry&format=ndjson\``);
   lines.push(`- **Unified Live Search**: \`${origin}/.well-known/search?q=Landauer\``);
@@ -1919,6 +2218,8 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
       'Cache-Control': 'public, max-age=120, s-maxage=300, stale-while-revalidate=3600',
       'X-Markdown-Tokens': String(approxTokens),
       'Content-Signal': CONTENT_SIGNAL_HEADER,
+      'TDM-Reservation': TDM_RESERVATION_HEADER,
+      'X-Robots-Tag': X_ROBOTS_TAG_HEADER,
       Link: DISCOVERY_LINKS.join(', '),
       ...SECURITY_HEADERS,
       ...READONLY_CORS_HEADERS,

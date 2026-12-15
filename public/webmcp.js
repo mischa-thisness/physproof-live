@@ -103,6 +103,26 @@ const READONLY_TOOLS = [
       return fetchJson(`/.well-known/search?q=${encodeURIComponent(q)}&limit=${limit}&format=json`);
     },
   },
+  {
+    name: 'physproof_read_source',
+    description:
+      'Read raw Lean 4 mathematical physics theorems, Verilog RTL, Rust OS source, TRUST.md, or Deep Research Markdown monographs via the read-only source proxy.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        path: { type: 'string', description: 'Repo-relative path ending in .lean, .v, .rs, .md, .yaml, .bib, .cff, or .txt.' },
+        repo: { type: 'string', enum: ['physproof', 'system', 'live', 'forge'], default: 'physproof' },
+      },
+      required: ['path'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+    async execute(args = {}) {
+      const p = String(args.path || '').trim();
+      const repo = String(args.repo || 'physproof').trim();
+      return fetchJson(`/?src=${encodeURIComponent(p)}&repo=${encodeURIComponent(repo)}`);
+    },
+  },
 ];
 
 let registered = false;
