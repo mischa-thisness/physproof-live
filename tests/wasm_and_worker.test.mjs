@@ -3299,7 +3299,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.60');
+  assert.equal(initJson.result.serverInfo.version, '0.18.61');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3332,7 +3332,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.60');
+    assert.equal(doc.version, '0.18.61');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -4959,8 +4959,17 @@ test('v0.18.13 Comprehensive Lab 1-7 Dual-Layer Rollover Explainers in tips.wasm
       htmlSrc.includes('Machine-checked physics, OS &amp; silicon in Lean 4') &&
       htmlSrc.includes('id="prov-about"')
   );
-  assert.ok(appCss.includes('.brand-tagline{') && appCss.includes('.prov-about{') && appCss.includes('@media (max-width:1580px){.bt-desc{display:none}}'));
-  assert.ok(favSvg.includes('linearGradient id="rb"') && favSvg.includes('#ff3b6b') && favSvg.includes('#38bdf8') && favSvg.includes('#c084fc'));
+  assert.ok(appCss.includes('.brand-tagline{') && appCss.includes('.brand-mark{') && appCss.includes('.prov-about{') && appCss.includes('@media (max-width:1580px){.bt-desc{display:none}}'));
+  assert.ok(
+    favSvg.includes('M16 13V36A16 16 0 0 0 48 36V13') &&
+      favSvg.includes('#38bdf8') &&
+      favSvg.includes('#eef2f8') &&
+      favSvg.includes('#34d399') &&
+      htmlSrc.includes('class="brand-mark"') &&
+      appCss.includes('.c-vend{') &&
+      appCss.includes('.c-area{') &&
+      appJs.includes('splitModPath')
+  );
   assert.ok(appCss.includes('.vrow.is-working{') && appCss.includes('.c-ldot{') && appCss.includes('@keyframes ldot-glow') && appJs.includes("slot.el.classList.toggle('is-working', isW)"));
 });
 

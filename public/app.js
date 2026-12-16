@@ -41,67 +41,56 @@ let socManifestPromise = null;
 let chronicleManifestPromise = null;
 let historyManifestPromise = null;
 
+const H_MOD = { label: 'MODULE', sort: 0, tip: 'Lean 4 module path (click row for full dossier)' };
+const H_LOC = { label: 'LOC', sort: 1, num: true, tip: 'Non-empty lines of Lean code' };
+const H_THMD = { label: 'THM/D', sort: 8, num: true, tip: 'Theorems+lemmas / total declarations' };
+const H_THMP = { label: 'THM%', sort: 9, num: true, tip: 'Share of declarations that are theorems or lemmas' };
+const H_DEP = { label: 'DEPTH', sort: 7, num: true, tip: 'Topological proof depth from leaf modules' };
+const H_IO = { label: 'IN/OUT', sort: 3, num: true, tip: 'Imported-by count / direct import count' };
+const H_BLAST = { label: 'BLAST', sort: 6, num: true, tip: '100% pure, ~Nh hops from upstream debt, or ↓N downstream blast radius' };
+const H_STAT = { label: 'STATUS', sort: 5, tip: 'Local purity, sorry/axiom count, guard (·G), native_decide (!ND), or Wasm kernel verifier (·K)' };
+const H_AGER = { label: 'AGE·R', sort: 4, num: true, cls: 'hide-md', tip: 'Days since last commit · total git revisions' };
+const H_TR = { label: 'TRACES', sort: 13, num: true, tip: 'Live trace events referencing this module' };
+const H_DESC = { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm', tip: '1-line /-! module docstring' };
+const TIP_TRUST = 'Trust surface: WASM, GUARD (assert_pure_kernel), STD, !ND, !UNSAFE';
+const TIP_SCOPE = 'Honest HeadlineScopeLedger grade (CLAUSES, COND, TOY, etc.)';
+const TIP_CHURN = 'Git commit count touching this module';
+const TIP_FLAGS = 'Permanent PP-XXXX pillar, Scoped ledger entry, or Formalization GAP';
+
 const PRESET_HEADERS = {
   wide: [
-    { label: 'MODULE', sort: 0, tip: 'Lean 4 module path (click row for full dossier)' },
-    { label: 'LOC', sort: 1, num: true, tip: 'Non-empty lines of Lean code' },
-    { label: 'THM/D', sort: 8, num: true, tip: 'Theorems+lemmas / total declarations' },
-    { label: 'THM%', sort: 9, num: true, tip: 'Share of declarations that are theorems or lemmas' },
-    { label: 'DEPTH', sort: 7, num: true, tip: 'Topological proof depth from leaf modules' },
-    { label: 'IN/OUT', sort: 3, num: true, tip: 'Imported-by count / direct import count' },
-    { label: 'BLAST', sort: 6, num: true, tip: '100% pure, ~Nh hops from upstream debt, or ↓N downstream blast radius' },
-    { label: 'STATUS', sort: 5, tip: 'Local purity, sorry/axiom count, guard (·G), native_decide (!ND), or Wasm kernel verifier (·K)' },
-    { label: 'TRUST', sort: 5, cls: 'c-w', tip: 'Trust surface: WASM, GUARD (assert_pure_kernel), STD, !ND, !UNSAFE' },
-    { label: 'SCOPE', sort: 11, cls: 'c-w', tip: 'Honest HeadlineScopeLedger grade (CLAUSES, COND, TOY, etc.)' },
-    { label: 'CHURN', sort: 10, num: true, cls: 'c-w', tip: 'Git commit count touching this module' },
-    { label: 'FLAGS', sort: 11, cls: 'c-w', tip: 'Permanent PP-XXXX pillar, Scoped ledger entry, or Formalization GAP' },
+    H_MOD, H_LOC, H_THMD, H_THMP, H_DEP, H_IO, H_BLAST, H_STAT,
+    { label: 'TRUST', sort: 5, cls: 'c-w', tip: TIP_TRUST },
+    { label: 'SCOPE', sort: 11, cls: 'c-w', tip: TIP_SCOPE },
+    { label: 'CHURN', sort: 10, num: true, cls: 'c-w', tip: TIP_CHURN },
+    { label: 'FLAGS', sort: 11, cls: 'c-w', tip: TIP_FLAGS },
     { label: 'AGE', sort: 4, num: true, cls: 'c-w', tip: 'Days since last Git commit touching this module' },
     { label: 'LIVE', sort: 13, num: true, cls: 'c-w', tip: 'Live trace touches or latest Google Colab build duration' },
-    { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm', tip: '1-line /-! module docstring' },
+    H_DESC,
   ],
-  core: [
-    { label: 'MODULE', sort: 0, tip: 'Lean 4 module path (click row for full dossier)' },
-    { label: 'LOC', sort: 1, num: true, tip: 'Non-empty lines of Lean code' },
-    { label: 'THM/D', sort: 8, num: true, tip: 'Theorems+lemmas / total declarations' },
-    { label: 'DEPTH', sort: 7, num: true, tip: 'Topological proof depth from leaf modules' },
-    { label: 'IN/OUT', sort: 3, num: true, tip: 'Imported-by count / direct import count' },
-    { label: 'BLAST', sort: 6, num: true, tip: '100% pure, ~Nh hops from upstream debt, or ↓N downstream blast radius' },
-    { label: 'STATUS', sort: 5, tip: 'Local purity, sorry/axiom count, guard (·G), native_decide (!ND), or Wasm kernel verifier (·K)' },
-    { label: 'AGE·R', sort: 4, num: true, cls: 'hide-md', tip: 'Days since last commit · total git revisions' },
-    { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm', tip: '1-line /-! module docstring' },
-  ],
+  core: [H_MOD, H_LOC, H_THMD, H_DEP, H_IO, H_BLAST, H_STAT, H_AGER, H_DESC],
   audit: [
-    { label: 'MODULE', sort: 0, tip: 'Lean 4 module path' },
-    { label: 'THM%', sort: 9, num: true, tip: 'Share of declarations that are theorems or lemmas' },
-    { label: 'DEPTH', sort: 7, num: true, tip: 'Topological proof depth' },
-    { label: 'BLAST', sort: 6, num: true, tip: 'Transitive purity or downstream debt blast radius' },
-    { label: 'TRUST', sort: 5, tip: 'Trust surface: WASM, GUARD (assert_pure_kernel), STD, !ND, !UNSAFE' },
-    { label: 'SCOPE', sort: 11, tip: 'Honest HeadlineScopeLedger grade (CLAUSES, COND, TOY, etc.)' },
-    { label: 'CHURN', sort: 10, num: true, tip: 'Git commit count touching this module' },
-    { label: 'FLAGS', sort: 11, cls: 'hide-md', tip: 'Permanent PP-XXXX pillar, Scoped ledger entry, or Formalization GAP' },
-    { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm', tip: '1-line /-! module docstring' },
+    H_MOD, H_THMP, H_DEP, H_BLAST,
+    { label: 'TRUST', sort: 5, tip: TIP_TRUST },
+    { label: 'SCOPE', sort: 11, tip: TIP_SCOPE },
+    { label: 'CHURN', sort: 10, num: true, tip: TIP_CHURN },
+    { label: 'FLAGS', sort: 11, cls: 'hide-md', tip: TIP_FLAGS },
+    H_DESC,
   ],
   live: [
-    { label: 'MODULE', sort: 0, tip: 'Lean 4 module path' },
-    { label: 'TRACES', sort: 13, num: true, tip: 'Live trace events referencing this module' },
+    H_MOD, H_TR,
     { label: 'BUILD', sort: 13, tip: 'Latest Google Colab build status (BUILT ✓ / FAIL)' },
     { label: 'WALL', sort: 12, num: true, tip: 'Module wall-clock compile duration (from Lake Built (Ns) or profiler)' },
     { label: 'LAST', sort: 13, num: true, tip: 'Local time of most recent build or live trace touch' },
-    { label: 'STATUS', sort: 5, tip: 'Local kernel purity or open proof debt' },
-    { label: 'BLAST', sort: 6, num: true, tip: 'Transitive purity or downstream blast radius' },
-    { label: 'AGE·R', sort: 4, num: true, cls: 'hide-md', tip: 'Days since last commit · git revisions' },
-    { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm', tip: '1-line /-! module docstring' },
+    H_STAT, H_BLAST, H_AGER, H_DESC,
   ],
   liveProfiled: [
-    { label: 'MODULE', sort: 0, tip: 'Lean 4 module path' },
-    { label: 'TRACES', sort: 13, num: true, tip: 'Live trace events referencing this module' },
+    H_MOD, H_TR,
     { label: 'WALL', sort: 12, num: true, tip: 'Total wall-clock compile time on Colab' },
     { label: 'ELAB', sort: 12, num: true, tip: 'Lean 4 elaborator / tactic time (-Dprofiler=true)' },
     { label: 'KERNEL', sort: 12, num: true, tip: 'Lean 4 kernel typechecker time (-Dprofiler=true)' },
     { label: 'HB', sort: 12, num: true, tip: 'Lean 4 heartbeats consumed (-Dprofiler=true)' },
-    { label: 'BLAST', sort: 6, num: true, tip: 'Transitive purity or downstream blast radius' },
-    { label: 'AGE·R', sort: 4, num: true, cls: 'hide-md', tip: 'Days since last commit · git revisions' },
-    { label: 'DESCRIPTION', sort: -1, cls: 'hide-sm', tip: '1-line /-! module docstring' },
+    H_BLAST, H_AGER, H_DESC,
   ],
 };
 
@@ -606,6 +595,11 @@ const mkEl = (tag, cls, txt, tip) => {
   return n;
 };
 const CELL_CLS = ['c-num c-s1', 'c-num c-s2', 'c-num c-s3', 'c-num c-s4', 'c-blast c-s5', 'c-stat c-s6', 'c-num c-s7 hide-md', 'c-stat c-w c-s8', 'c-stat c-w c-s9', 'c-num c-w c-s10', 'c-stat c-w c-s11', 'c-num c-w c-s12', 'c-num c-w c-s13'];
+const splitModPath = (p) => {
+  const s = p.startsWith('PhysProof.') ? p.slice(10) : p, d = s.indexOf('.');
+  return d > 0 ? [s.slice(0, d + 1), s.slice(d + 1)] : ['', s];
+};
+
 function initPool(minCount = 0) {
   const vh = viewportEl?.clientHeight || window.innerHeight || 1080;
   const target = Math.max(POOL_SIZE, minCount, Math.ceil(vh / Math.max(18, rowHeight)) + 16);
@@ -618,23 +612,24 @@ function initPool(minCount = 0) {
     rowEl.setAttribute('role', 'row');
     const sMod = mkEl('span', 'c-mod'), sLdot = mkEl('span', 'c-ldot'), sPp = mkEl('span', 'c-pp');
     sMod.setAttribute('role', 'gridcell');
-    const sSil = mkEl('button', 'c-sil', 'SILICON'), sPath = mkEl('span', 'c-path'), sActs = mkEl('span', 'c-acts');
+    const sSil = mkEl('button', 'c-sil', 'SILICON'), sVend = mkEl('span', 'c-vend', 'VENDOR', 'External vendored Lean 4 dependency audited in corpus closure'), sPath = mkEl('span', 'c-path'), sArea = mkEl('span', 'c-area'), sLeaf = mkEl('span', 'c-leaf'), sActs = mkEl('span', 'c-acts');
+    sPath.append(sArea, sLeaf);
     const btnGraph = mkEl('button', 'r-act', '⌖', 'Fly to module in #graph Observatory');
     const btnVer = mkEl('button', 'r-act r-act-v', 'K', 'Verify in browser Lean 4 kernel (nanoda_lib Wasm)');
     const btnSrc = mkEl('button', 'r-act r-act-src', '‹›', 'Open beautified Lean 4 source viewer');
-    sLdot.hidden = sPp.hidden = sSil.hidden = btnVer.hidden = true;
+    sLdot.hidden = sPp.hidden = sSil.hidden = sVend.hidden = btnVer.hidden = true;
     sActs.append(btnGraph, btnVer, btnSrc);
-    sMod.append(sLdot, sPp, sSil, sPath, sActs);
+    sMod.append(sLdot, sPp, sSil, sVend, sPath, sActs);
     const cs = CELL_CLS.map((c) => { const n = mkEl('span', c); n.setAttribute('role', 'gridcell'); return n; });
     const sDesc = mkEl('span', 'c-desc'), sMobMeta = mkEl('span', 'c-mob-meta');
     sDesc.setAttribute('role', 'gridcell');
     rowEl.append(sMod, ...cs, sDesc, sMobMeta);
     const [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13] = cs;
     const slot = {
-      el: rowEl, sLdot, sPp, sSil, sPath, btnGraph, btnVer, btnSrc,
+      el: rowEl, sLdot, sPp, sSil, sVend, sPath, sArea, sLeaf, btnGraph, btnVer, btnSrc,
       s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, sDesc, sMobMeta,
       boundIdx: -2, boundY: -9999, rowPos: -1, isActive: false,
-      t: new Array(15), c: new Array(15), hPp: true, hSil: true, hDot: true, hVer: true,
+      t: new Array(15), c: new Array(15), hPp: true, hSil: true, hVend: true, hDot: true, hVer: true, pA: '', pL: '',
     };
     rowEl.addEventListener('mouseenter', () => {
       if (slot.rowPos >= 0) setCursor(slot.rowPos, false);
@@ -681,7 +676,10 @@ const setCell = (node, slot, idx, txt, cls) => {
 function bindRowSlot(slot, modId) {
   const m = rowAt(modId);
   if (!m) return;
-  slot.sPath.textContent = m.path;
+  const [pA, pL] = (m.pSplit ||= splitModPath(m.path)), hV = !m.vendored;
+  if (slot.pA !== pA) { slot.pA = pA; slot.sArea.textContent = pA; }
+  if (slot.pL !== pL) { slot.pL = pL; slot.sLeaf.textContent = pL; }
+  if (slot.hVend !== hV) { slot.sVend.hidden = hV; slot.hVend = hV; }
   slot.sDesc.textContent = m.desc;
 
   const mTags = tagsByModPath.get(m.path);
@@ -2087,6 +2085,10 @@ function openTabView(targetMode, toggleToIndex = true) {
 function wireEvents() {
   let syncAutoHud;
   viewportEl.addEventListener('scroll', () => { lastKnownScrollTop = viewportEl.scrollTop; scheduleRender(); }, { passive: true });
+  viewportEl.addEventListener('copy', (e) => {
+    const s = getSelection(), t = String(s || '').trim(), p = s?.anchorNode?.parentElement?.closest?.('.c-path');
+    if (p && t && t === p.textContent && pathToRowId.get(`PhysProof.${t}`) != null) { e.clipboardData?.setData('text/plain', `PhysProof.${t}`); e.preventDefault(); }
+  });
   if (typeof ResizeObserver !== 'undefined' && indexPaneEl) {
     let lastPaneW = 0;
     const idxRo = new ResizeObserver((entries) => {
