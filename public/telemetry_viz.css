@@ -99,6 +99,13 @@
 .tel-bar-lbl.has-ico{display:inline-flex;align-items:center;gap:5px}
 .insp-v.has-ico{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
 .build-cmp-top .pill{display:inline-flex;align-items:center;gap:4px}
+#build-modules-body td:first-child{max-width:none;overflow:visible}
+#telemetry-view .tel-left .tel-tbl{font-size:11px}
+#telemetry-view .tel-left .tel-tbl th,#telemetry-view .tel-left .tel-tbl td{padding:4px 6px}
+#sessions-body td:nth-child(5){max-width:132px}
+#sessions-body td:nth-child(6){max-width:132px}
+#sessions-body td:nth-child(7){max-width:146px}
+#sessions-body td:nth-child(8){max-width:none}
 
 @media (max-width:1360px){.bib-hide-md{display:none}}
 @media (max-width:1020px){.build-inst-banner{display:none}}

@@ -182,6 +182,13 @@ const STATE_NAME_TO_CODE = {
   ohio: 'OH',
   illinois: 'IL',
   'new york': 'NY',
+  'new jersey': 'NJ',
+  pennsylvania: 'PA',
+  'north carolina': 'NC',
+  massachusetts: 'MA',
+  florida: 'FL',
+  colorado: 'CO',
+  arizona: 'AZ',
   georgia: 'GA',
   utah: 'UT',
   'council bluffs': 'IA',
@@ -197,6 +204,14 @@ const STATE_NAME_TO_CODE = {
   'las vegas': 'NV',
   columbus: 'OH',
   atlanta: 'GA',
+  pittsburgh: 'PA',
+  philadelphia: 'PA',
+  charlotte: 'NC',
+  boston: 'MA',
+  miami: 'FL',
+  denver: 'CO',
+  phoenix: 'AZ',
+  newark: 'NJ',
 };
 
 const STATE_CODE_NAMES = {
@@ -211,6 +226,13 @@ const STATE_CODE_NAMES = {
   OH: 'Ohio',
   IL: 'Illinois',
   NY: 'New York',
+  NJ: 'New Jersey',
+  PA: 'Pennsylvania',
+  NC: 'North Carolina',
+  MA: 'Massachusetts',
+  FL: 'Florida',
+  CO: 'Colorado',
+  AZ: 'Arizona',
   GA: 'Georgia',
   UT: 'Utah',
 };
@@ -226,8 +248,15 @@ const COLO_TO_STATE = {
   IAH: 'TX',
   IAD: 'VA',
   ATL: 'GA',
-  EWR: 'NY',
+  EWR: 'NJ',
   JFK: 'NY',
+  PIT: 'PA',
+  PHL: 'PA',
+  CLT: 'NC',
+  BOS: 'MA',
+  MIA: 'FL',
+  DEN: 'CO',
+  PHX: 'AZ',
   LAS: 'NV',
   CMH: 'OH',
   SLC: 'UT',
@@ -432,10 +461,42 @@ export function createStateFlagSvg(stateCodeRaw) {
     add('circle', { cx: 4, cy: 3.2, r: 1.6, fill: '#f8fafc' });
     add('circle', { cx: 4.8, cy: 2.8, r: 1.3, fill: '#1e3a8a' });
     add('path', { d: 'M10 10.2V5.4M10 5.4l-2.4-1.2M10 5.4l2.4-1.2M10 5.4l-2 1.2M10 5.4l2 1.2', stroke: '#f8fafc', 'stroke-width': 1 });
-  } else if (code === 'VA' || code === 'NV' || code === 'NY' || code === 'UT') {
+  } else if (code === 'VA' || code === 'NV' || code === 'NY' || code === 'UT' || code === 'PA') {
     add('rect', { width: 18, height: 12, fill: '#1e3a8a' });
     add('circle', { cx: code === 'NV' ? 4.4 : 9, cy: code === 'NV' ? 3.8 : 6, r: code === 'NV' ? 2.1 : 2.8, fill: 'none', stroke: '#facc15', 'stroke-width': 1.1 });
     add('circle', { cx: code === 'NV' ? 4.4 : 9, cy: code === 'NV' ? 3.8 : 6, r: 1.1, fill: '#f8fafc' });
+  } else if (code === 'NJ') {
+    // New Jersey: buff gold field + state coat of arms
+    add('rect', { width: 18, height: 12, fill: '#eab308' });
+    add('rect', { x: 6.8, y: 3.4, width: 4.4, height: 5.2, rx: 1.4, fill: '#1e3a8a', stroke: '#fef9c3', 'stroke-width': 0.7 });
+  } else if (code === 'NC') {
+    // North Carolina: blue union hoist + red/white horizontal bars + white star
+    add('rect', { width: 18, height: 6, fill: '#dc2626' });
+    add('rect', { y: 6, width: 18, height: 6, fill: '#f8fafc' });
+    add('rect', { width: 6, height: 12, fill: '#1e3a8a' });
+    add('circle', { cx: 3, cy: 6, r: 1.4, fill: '#f8fafc' });
+  } else if (code === 'FL') {
+    // Florida: white field, crimson saltire + gold state seal
+    add('rect', { width: 18, height: 12, fill: '#f8fafc' });
+    add('path', { d: 'M0 0l18 12M18 0L0 12', stroke: '#dc2626', 'stroke-width': 2.1 });
+    add('circle', { cx: 9, cy: 6, r: 2.2, fill: '#facc15', stroke: '#15803d', 'stroke-width': 0.7 });
+  } else if (code === 'CO') {
+    // Colorado: blue/white/blue stripes + red C + gold sun
+    add('rect', { width: 18, height: 12, fill: '#1d4ed8' });
+    add('rect', { y: 4, width: 18, height: 4, fill: '#f8fafc' });
+    add('circle', { cx: 6.5, cy: 6, r: 3.1, fill: '#dc2626' });
+    add('circle', { cx: 6.5, cy: 6, r: 1.6, fill: '#facc15' });
+  } else if (code === 'AZ') {
+    // Arizona: bottom navy, top red/gold rays, central copper star
+    add('rect', { width: 18, height: 6, fill: '#facc15' });
+    add('path', { d: 'M9 6L0 0h4L9 6L9 0h3L9 6l9-6v3L9 6z', fill: '#dc2626' });
+    add('rect', { y: 6, width: 18, height: 6, fill: '#1e3a8a' });
+    add('circle', { cx: 9, cy: 6, r: 2.1, fill: '#c2410c' });
+  } else if (code === 'MA') {
+    // Massachusetts: white field + navy shield & gold star
+    add('rect', { width: 18, height: 12, fill: '#f8fafc' });
+    add('rect', { x: 6.6, y: 3, width: 4.8, height: 6, rx: 1.5, fill: '#1e3a8a' });
+    add('circle', { cx: 9, cy: 5.6, r: 1.1, fill: '#facc15' });
   } else if (code === 'OH') {
     add('rect', { width: 18, height: 12, fill: '#dc2626' });
     add('rect', { y: 2.4, width: 18, height: 2.4, fill: '#f8fafc' });
