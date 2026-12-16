@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.49');
+  assert.equal(initJson.result.serverInfo.version, '0.18.50');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.49');
+    assert.equal(doc.version, '0.18.50');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5779,4 +5779,93 @@ test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace m
   assert.ok(appJs.includes('/^#telemetry(?:\\/|$)/'));
   assert.ok(appCss.length <= 160000 && appJs.length <= 131650);
   assert.ok(/ASSET_REV = '0\.18\.(?:4[8-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[2-9]|9\d)'/.test(workerSrc));
+});
+
+test('v0.18.50 stacked multi-machine compute deck, deep compute diagnostics, fleet ledger & redundant MCP button removal', async () => {
+  const { analyzeComputeBuild, analyzeFleetRuns } = await import('../public/live_ui.js');
+
+  // 1. Single-core serial tail detection on 8-core Xeon (~14% CPU = ~1.1/8c)
+  const serialAn = analyzeComputeBuild({
+    run_id: 'colab-serial',
+    target: 'PhysProof.All',
+    started_at: 1700000000000,
+    updated_at: 1700000120000,
+    host: { cpu_cores: 8, ram_total_gb: 51, runtime_tier: 'CPU High-RAM', cu_per_hr: 0.26 },
+    samples: Array.from({ length: 20 }, (_, i) => ({
+      ts: 1700000000000 + i * 6000,
+      cpu_pct: 14,
+      ram_used_gb: 4.0 + i * 0.1,
+      ram_total_gb: 51,
+      disk_r_mbs: 1,
+      disk_w_mbs: 1,
+      net_rx_mbs: 0.2,
+      net_tx_mbs: 0.1,
+      load1: 1.1,
+    })),
+    modules: [
+      { module: 'PhysProof.Validation.HeadlineScopeLedger', elapsed_ms: 38000, status: 'ok' },
+      { module: 'PhysProof.All', elapsed_ms: 7600, status: 'ok' },
+    ],
+  });
+  assert.equal(serialAn.diagnosis.code, 'SERIAL_TAIL');
+  assert.ok(serialAn.cpu.effCoresAvg > 1.0 && serialAn.cpu.effCoresAvg < 1.3);
+  assert.equal(serialAn.pareto[0].module, 'PhysProof.Validation.HeadlineScopeLedger');
+  assert.equal(serialAn.pareto[1].isRoot, true);
+  assert.ok(serialAn.ram.slopeMbPerMin > 100);
+  assert.ok(serialAn.economics.tierAdvice.includes('CPU High-RAM'));
+
+  // 2. Parallel CPU saturation detection & High-RAM justification
+  const satAn = analyzeComputeBuild({
+    run_id: 'colab-sat',
+    target: 'PhysProof',
+    started_at: 1700000000000,
+    updated_at: 1700000300000,
+    host: { cpu_cores: 8, ram_total_gb: 51, runtime_tier: 'CPU High-RAM', cu_per_hr: 0.26 },
+    samples: Array.from({ length: 10 }, (_, i) => ({
+      ts: 1700000000000 + i * 1000,
+      cpu_pct: 92,
+      ram_used_gb: 24.5,
+      ram_total_gb: 51,
+      disk_r_mbs: 2,
+      disk_w_mbs: 4,
+      net_rx_mbs: 0.1,
+      net_tx_mbs: 0.1,
+      load1: 7.6,
+    })),
+    modules: [],
+  });
+  assert.equal(satAn.diagnosis.code, 'CPU_SATURATED');
+  assert.equal(satAn.phases.saturated, 100);
+  assert.ok(satAn.economics.tierAdvice.includes('High-RAM essential'));
+
+  // 3. Fleet runs aggregation across regions and outcomes
+  const fleet = analyzeFleetRuns([
+    { run_id: 'r1', status: 'running', elapsed_s: 120, module_count: 10, gcp_region: 'Council Bluffs, Iowa', country: 'US', edge_colo: 'ORD', machine_type: 'gce-colab-8vcpu-51gb' },
+    { run_id: 'r2', status: 'completed', elapsed_s: 60, module_count: 5, gcp_region: 'Moncks Corner, South Carolina', country: 'US', edge_colo: 'ATL', machine_type: 'gce-colab-8vcpu-51gb' },
+    { run_id: 'r3', status: 'failed', elapsed_s: 15, module_count: 0, gcp_region: 'Council Bluffs, Iowa', country: 'US', edge_colo: 'ORD', machine_type: 'gce-colab-8vcpu-51gb' },
+  ]);
+  assert.equal(fleet.live, 1);
+  assert.equal(fleet.ok, 1);
+  assert.equal(fleet.fail, 1);
+  assert.equal(fleet.passRatePct, 50);
+  assert.equal(fleet.totalMods, 15);
+  assert.equal(fleet.regions.length, 2);
+  assert.equal(fleet.timeline[0].run_id, 'r3');
+  assert.equal(fleet.timeline[2].run_id, 'r1');
+
+  // 4. DOM/CSS/Worker invariants
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const vizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
+  const roomTs = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+
+  assert.ok(!htmlSrc.includes('id="tel-open-agents"'), 'Redundant MCP / AGENTS HUB button must be removed from #telemetry');
+  assert.ok(!appJs.includes('tel-open-agents'), 'Dead tel-open-agents ref must be pruned from app.js');
+  assert.ok(htmlSrc.includes('id="build-analysis-deck"') && htmlSrc.includes('class="build-fleet-stack"'));
+  assert.ok(vizCss.includes('.build-stack-card{') && vizCss.includes('.build-analysis-deck{') && vizCss.includes('.bad-timeline-svg{'));
+  assert.ok(roomTs.includes('machine_type: host.machine_type') && roomTs.includes('exit_code: typeof sm.exit_code'));
+  assert.ok(appCss.length <= 160000 && appJs.length <= 131650);
+  assert.ok(/ASSET_REV = '0\.18\.(?:5\d|[6-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[4-9]|9\d)'/.test(workerSrc));
 });

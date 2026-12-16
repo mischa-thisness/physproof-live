@@ -1239,6 +1239,408 @@ export function computeSparkTimeAxis(samples, fallbackStartMs = 0, fallbackEndMs
   };
 }
 
+function calcQuantile(sorted, q) {
+  const n = sorted.length;
+  if (!n) return 0;
+  if (n === 1) return sorted[0];
+  const idx = Math.max(0, Math.min(n - 1, q * (n - 1)));
+  const lo = Math.floor(idx);
+  const hi = Math.ceil(idx);
+  if (lo === hi) return sorted[lo];
+  return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+}
+
+export function analyzeComputeBuild(build) {
+  const b = build || {};
+  const h = b.host || {};
+  const sm = b.summary || {};
+  const samples = Array.isArray(b.samples) ? b.samples : [];
+  const mods = Array.isArray(b.modules) ? b.modules : [];
+  const cores = Math.max(1, Number(h.cpu_cores) || 8);
+  const last = samples.length ? samples[samples.length - 1] : null;
+  const first = samples.length ? samples[0] : null;
+  const ramCap = Number(last?.ram_total_gb || h.ram_total_gb || 51);
+  const startMs = Number(b.started_at || first?.ts || 0);
+  const endMs = Number(b.finished_at || b.updated_at || last?.ts || 0);
+  const elapsedS = Number(sm.elapsed_s) > 0
+    ? Number(sm.elapsed_s)
+    : startMs && endMs && endMs >= startMs
+      ? (endMs - startMs) / 1000
+      : samples.length * 0.5;
+  const cuPerHr = Number(sm.cu_per_hr || h.cu_per_hr || 0.26);
+  const estCu = sm.cu_consumed != null ? Number(sm.cu_consumed) : (elapsedS / 3600) * cuPerHr;
+  const estUsd = sm.usd_consumed != null ? Number(sm.usd_consumed) : estCu * 0.1;
+
+  const cpus = [];
+  const rams = [];
+  const loads = [];
+  const disks = [];
+  const nets = [];
+  let sumCpu = 0;
+  let sumRam = 0;
+  let sumLoad = 0;
+  let satCnt = 0;
+  let totalDiskMb = 0;
+  let totalNetMb = 0;
+  let peakDiskR = 0;
+  let peakDiskW = 0;
+  let phSat = 0;
+  let phPart = 0;
+  let phIo = 0;
+  let phIdle = 0;
+
+  for (let i = 0; i < samples.length; i++) {
+    const s = samples[i];
+    const dtS = i > 0 && s.ts && samples[i - 1].ts
+      ? Math.min(5, Math.max(0.1, (s.ts - samples[i - 1].ts) / 1000))
+      : 0.5;
+    const c = Number(s.cpu_pct || 0);
+    const r = Number(s.ram_used_gb || 0);
+    const l = Number(s.load1 || 0);
+    const dr = Number(s.disk_r_mbs || 0);
+    const dw = Number(s.disk_w_mbs || 0);
+    const nr = Number(s.net_rx_mbs || 0);
+    const nt = Number(s.net_tx_mbs || 0);
+    const dTot = dr + dw;
+    const nTot = nr + nt;
+    cpus.push(c);
+    rams.push(r);
+    loads.push(l);
+    disks.push(dTot);
+    nets.push(nTot);
+    sumCpu += c;
+    sumRam += r;
+    sumLoad += l;
+    if (c >= 80) satCnt++;
+    if (dr > peakDiskR) peakDiskR = dr;
+    if (dw > peakDiskW) peakDiskW = dw;
+    totalDiskMb += dTot * dtS;
+    totalNetMb += nTot * dtS;
+    if (c >= 70) phSat++;
+    else if (c >= 15) phPart++;
+    else if (dTot + nTot >= 5) phIo++;
+    else phIdle++;
+  }
+
+  const n = samples.length;
+  const sCpu = [...cpus].sort((a, z) => a - z);
+  const sRam = [...rams].sort((a, z) => a - z);
+  const sLoad = [...loads].sort((a, z) => a - z);
+  const sDisk = [...disks].sort((a, z) => a - z);
+  const sNet = [...nets].sort((a, z) => a - z);
+
+  const avgCpu = n ? sumCpu / n : 0;
+  const peakCpu = n ? sCpu[n - 1] : 0;
+  const avgRam = n ? sumRam / n : 0;
+  const peakRam = n ? sRam[n - 1] : 0;
+  const peakLoad = n ? sLoad[n - 1] : 0;
+  const satPct = n ? (100 * satCnt) / n : 0;
+  const peakRamPct = ramCap > 0 ? (100 * peakRam) / ramCap : 0;
+
+  // RAM growth slope (MB/min) across trailing window (up to last 60 samples)
+  let ramSlopeMbPerMin = 0;
+  if (n >= 4) {
+    const winStart = Math.max(0, n - 60);
+    const s0 = samples[winStart];
+    const s1 = samples[n - 1];
+    const dtMin = ((Number(s1.ts || 0) - Number(s0.ts || 0)) || (n - 1 - winStart) * 500) / 60000;
+    if (dtMin > 0.02) {
+      ramSlopeMbPerMin = ((Number(s1.ram_used_gb || 0) - Number(s0.ram_used_gb || 0)) * 1024) / dtMin;
+    }
+  }
+
+  const effCoresAvg = (avgCpu / 100) * cores;
+  const effCoresPeak = (peakCpu / 100) * cores;
+  const phases = n
+    ? {
+        saturated: Math.round((100 * phSat) / n),
+        partial: Math.round((100 * phPart) / n),
+        io: Math.round((100 * phIo) / n),
+        idle: Math.max(0, 100 - Math.round((100 * phSat) / n) - Math.round((100 * phPart) / n) - Math.round((100 * phIo) / n)),
+      }
+    : { saturated: 0, partial: 0, io: 0, idle: 100 };
+
+  let diagnosis;
+  if (!n) {
+    diagnosis = {
+      code: 'NO_SAMPLES',
+      label: 'AWAITING TELEMETRY',
+      tone: 'pill-muted',
+      detail: 'No 500ms utilization samples recorded for this run yet.',
+    };
+  } else if (peakRamPct >= 88) {
+    diagnosis = {
+      code: 'OOM_RISK',
+      label: 'MEMORY PRESSURE',
+      tone: 'c-ax',
+      detail: `Peak RAM ${peakRam.toFixed(1)}/${ramCap.toFixed(0)} GB (${Math.round(peakRamPct)}%) leaves only ${Math.max(0, ramCap - peakRam).toFixed(1)} GB headroom — watch for Lean elaboration OOM.`,
+    };
+  } else if (avgCpu >= 70 || satPct >= 40) {
+    diagnosis = {
+      code: 'CPU_SATURATED',
+      label: 'PARALLEL CPU-BOUND',
+      tone: 'c-live',
+      detail: `Sustaining ${effCoresAvg.toFixed(1)}/${cores} effective cores (${avgCpu.toFixed(0)}% avg, ${Math.round(satPct)}% ≥80% CPU) — Lake parallel workers are saturating the VM.`,
+    };
+  } else if (totalDiskMb + totalNetMb >= 250 && avgCpu < 45) {
+    diagnosis = {
+      code: 'IO_CACHE_BOUND',
+      label: 'CACHE / IO PHASE',
+      tone: 'c-sorry',
+      detail: `${totalDiskMb >= 1024 ? `${(totalDiskMb / 1024).toFixed(2)} GB` : `${totalDiskMb.toFixed(0)} MB`} disk + ${totalNetMb.toFixed(0)} MB net moved while CPU averaged ${avgCpu.toFixed(0)}% — Mathlib .olean cache sync or unpack dominates.`,
+    };
+  } else if (elapsedS > 0 && elapsedS <= 30 && avgCpu >= 18) {
+    diagnosis = {
+      code: 'RAPID_ITER',
+      label: 'RAPID EDIT-COMPILE',
+      tone: 'c-pure',
+      detail: `Short ${elapsedS.toFixed(1)}s incremental check (${effCoresAvg.toFixed(1)}/${cores} eff. cores, ${peakRam.toFixed(1)} GB peak RAM) — warm .olean cache hit.`,
+    };
+  } else if (cores >= 4 && avgCpu >= 8 && avgCpu <= 28 && peakCpu <= 58) {
+    diagnosis = {
+      code: 'SERIAL_TAIL',
+      label: 'SINGLE-CORE SERIAL TAIL',
+      tone: 'c-sorry',
+      detail: `Averaging ~${effCoresAvg.toFixed(1)}/${cores} effective cores (${avgCpu.toFixed(0)}% CPU) — single heavy Lean file or Lake dependency gate serializing the build DAG.`,
+    };
+  } else if (avgCpu > 28) {
+    diagnosis = {
+      code: 'MODERATE_PARALLEL',
+      label: 'PARTIAL PARALLELISM',
+      tone: 'c-pure',
+      detail: `Using ${effCoresAvg.toFixed(1)}/${cores} effective cores avg (burst ${effCoresPeak.toFixed(1)}/${cores}c · peak load ${peakLoad.toFixed(2)}).`,
+    };
+  } else {
+    diagnosis = {
+      code: 'LOW_UTIL',
+      label: 'LOW UTILIZATION',
+      tone: 'pill-muted',
+      detail: `Light compute load (${avgCpu.toFixed(0)}% CPU · ${peakRam.toFixed(1)} GB peak RAM) — setup, startup, or post-build idle window.`,
+    };
+  }
+
+  const rawTargets = String(b.target || '')
+    .split(/\s*\+\s*|\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const isRootMod = (mn) => rawTargets.some((tg) => mn === tg || mn.endsWith(`.${tg}`));
+
+  let modsOk = 0;
+  let modsFail = 0;
+  const modItems = [];
+  const nsMap = new Map();
+  let totalModMs = 0;
+  for (const m of mods) {
+    if (!m?.module) continue;
+    if (m.status === 'failed') modsFail++;
+    else modsOk++;
+    const wallMs = Number(m.elapsed_ms || 0) || (Number(m.elab_ms || 0) + Number(m.kernel_ms || 0));
+    totalModMs += wallMs;
+    const parts = String(m.module).split('.');
+    const shortName = parts.length > 2 ? `${parts[parts.length - 2]}.${parts[parts.length - 1]}` : m.module;
+    const ns = parts.length >= 2 ? `${parts[0]}.${parts[1]}` : parts[0];
+    modItems.push({
+      module: m.module,
+      shortName,
+      wallMs,
+      elabMs: Number(m.elab_ms || 0),
+      kernelMs: Number(m.kernel_ms || 0),
+      heartbeats: Number(m.heartbeats || 0),
+      status: m.status || 'ok',
+      isRoot: isRootMod(m.module),
+    });
+    const curNs = nsMap.get(ns) || { ns, count: 0, ok: 0, fail: 0, totalMs: 0 };
+    curNs.count++;
+    if (m.status === 'failed') curNs.fail++;
+    else curNs.ok++;
+    curNs.totalMs += wallMs;
+    nsMap.set(ns, curNs);
+  }
+  modItems.sort((a, z) => z.wallMs - a.wallMs || a.module.localeCompare(z.module));
+  const paretoDenom = totalModMs > 0 ? totalModMs : Math.max(1, modItems.length);
+  const pareto = modItems.slice(0, 8).map((x) => ({
+    ...x,
+    sharePct: totalModMs > 0 ? (100 * x.wallMs) / paretoDenom : (100 / paretoDenom),
+  }));
+  const namespaces = [...nsMap.values()]
+    .sort((a, z) => z.totalMs - a.totalMs || z.count - a.count)
+    .slice(0, 6)
+    .map((x) => ({
+      ...x,
+      sharePct: totalModMs > 0 ? (100 * x.totalMs) / totalModMs : (mods.length ? (100 * x.count) / mods.length : 0),
+    }));
+
+  const modsTotal = modsOk + modsFail;
+  const modsPerMin = elapsedS > 2 && modsTotal > 0 ? modsTotal / (elapsedS / 60) : 0;
+  const cpuSecTotal = (avgCpu / 100) * cores * elapsedS;
+  const cpuSecPerMod = modsTotal > 0 ? cpuSecTotal / modsTotal : 0;
+  const centsPerMod = modsTotal > 0 ? (estUsd * 100) / modsTotal : 0;
+  const cuPer100Mods = modsTotal > 0 ? (estCu * 100) / modsTotal : 0;
+
+  const mach = classifyMachineSpec(h);
+  let tierAdvice;
+  if (peakRam > 12.7) {
+    tierAdvice = `High-RAM essential — peak ${peakRam.toFixed(1)} GB exceeds standard 12.7 GB Colab VM; ${cuPerHr} CU/hr optimal for symbolic Lean 4.`;
+  } else if (mach.kind === 'cpu') {
+    tierAdvice = `CPU High-RAM (${cuPerHr} CU/hr · $${(cuPerHr * 0.1).toFixed(3)}/hr) optimal — Lean kernel is CPU+RAM bound (saves ~45× vs A100/H100).`;
+  } else {
+    tierAdvice = `${mach.shortKind} accelerator active (${cuPerHr} CU/hr) — confirm GPU/TPU kernels are utilized vs CPU High-RAM (0.26 CU/hr).`;
+  }
+
+  return {
+    cores,
+    sampleCount: n,
+    elapsedS,
+    cpu: {
+      avg: avgCpu,
+      p50: calcQuantile(sCpu, 0.5),
+      p90: calcQuantile(sCpu, 0.9),
+      p99: calcQuantile(sCpu, 0.99),
+      peak: peakCpu,
+      satPct,
+      effCoresAvg,
+      effCoresPeak,
+    },
+    ram: {
+      avg: avgRam,
+      p50: calcQuantile(sRam, 0.5),
+      p90: calcQuantile(sRam, 0.9),
+      p99: calcQuantile(sRam, 0.99),
+      peak: peakRam,
+      cap: ramCap,
+      peakPct: peakRamPct,
+      headroomGb: Math.max(0, ramCap - peakRam),
+      slopeMbPerMin: ramSlopeMbPerMin,
+    },
+    load: {
+      avg: n ? sumLoad / n : 0,
+      p50: calcQuantile(sLoad, 0.5),
+      p90: calcQuantile(sLoad, 0.9),
+      peak: peakLoad,
+      loadPerCorePeak: peakLoad / cores,
+    },
+    disk: {
+      totalMb: totalDiskMb,
+      p90Mbs: calcQuantile(sDisk, 0.9),
+      peakMbs: n ? sDisk[n - 1] : 0,
+      readPeak: peakDiskR,
+      writePeak: peakDiskW,
+    },
+    net: {
+      totalMb: totalNetMb,
+      p90Mbs: calcQuantile(sNet, 0.9),
+      peakMbs: n ? sNet[n - 1] : 0,
+    },
+    phases,
+    diagnosis,
+    economics: {
+      cuPerHr,
+      estCu,
+      estUsd,
+      modsTotal,
+      modsOk,
+      modsFail,
+      modsPerMin,
+      modsPerHr: modsPerMin * 60,
+      cpuSecPerMod,
+      centsPerMod,
+      cuPer100Mods,
+      tierAdvice,
+    },
+    pareto,
+    namespaces,
+  };
+}
+
+export function analyzeFleetRuns(runs, statusFn) {
+  const list = Array.isArray(runs) ? runs : [];
+  const getSt = typeof statusFn === 'function' ? statusFn : (r) => String(r?.status || 'completed');
+  let ok = 0;
+  let fail = 0;
+  let live = 0;
+  let stalled = 0;
+  let totalCu = 0;
+  let totalWallS = 0;
+  let totalMods = 0;
+  const regMap = new Map();
+  const tierMap = new Map();
+
+  for (const r of list) {
+    const st = getSt(r);
+    if (st === 'running') live++;
+    else if (st === 'stalled') stalled++;
+    else if (st === 'failed' || st === 'error') fail++;
+    else ok++;
+    const elap = Number(r.elapsed_s) > 0
+      ? Number(r.elapsed_s)
+      : r.started_at && (r.finished_at || r.updated_at)
+        ? Math.max(0, ((r.finished_at || r.updated_at) - r.started_at) / 1000)
+        : 0;
+    totalWallS += elap;
+    const cuRate = Number(r.cu_per_hr || 0.26);
+    const cu = Number(r.cu_consumed) > 0 ? Number(r.cu_consumed) : (elap / 3600) * cuRate;
+    totalCu += cu;
+    totalMods += Number(r.module_count || 0);
+
+    const regKey = r.gcp_region || r.gcp_zone || r.edge_colo || '';
+    if (regKey) {
+      const cur = regMap.get(regKey) || {
+        label: regKey,
+        gcp_region: r.gcp_region || '',
+        gcp_zone: r.gcp_zone || '',
+        edge_colo: r.edge_colo || '',
+        country: r.country || '',
+        count: 0,
+      };
+      cur.count++;
+      regMap.set(regKey, cur);
+    }
+    const tierKey = r.machine_type || r.runtime_tier || '';
+    if (tierKey) tierMap.set(tierKey, (tierMap.get(tierKey) || 0) + 1);
+  }
+
+  const finished = ok + fail;
+  const passRatePct = finished > 0 ? (100 * ok) / finished : 0;
+  const timeline = [...list]
+    .slice(0, 50)
+    .reverse()
+    .map((r) => {
+      const st = getSt(r);
+      const elap = Number(r.elapsed_s) > 0
+        ? Number(r.elapsed_s)
+        : r.started_at && (r.finished_at || r.updated_at)
+          ? Math.max(0, ((r.finished_at || r.updated_at) - r.started_at) / 1000)
+          : 0;
+      return {
+        run_id: r.run_id,
+        status: st,
+        elapsedS: elap,
+        mods: Number(r.module_count || 0),
+        cpu: r.last_cpu_pct,
+        ram: r.last_ram_used_gb,
+        target: r.target || '',
+        started_at: r.started_at || 0,
+      };
+    });
+
+  return {
+    total: list.length,
+    ok,
+    fail,
+    live,
+    stalled,
+    passRatePct,
+    totalCu,
+    totalUsd: totalCu * 0.1,
+    totalWallS,
+    avgWallS: list.length ? totalWallS / list.length : 0,
+    totalMods,
+    regions: [...regMap.values()].sort((a, z) => z.count - a.count),
+    tiers: [...tierMap.entries()].sort((a, z) => z[1] - a[1]),
+    timeline,
+  };
+}
+
 export function findSampleAtFrac(samples, frac) {
   const list = Array.isArray(samples) ? samples : [];
   const n = list.length;
@@ -3746,6 +4148,7 @@ export function createLiveUi(ctx) {
   const buildModBarEl = el('build-mod-bar');
   const buildModulesBodyEl = el('build-modules-body');
   const buildProfilerTopEl = el('build-profiler-top');
+  const buildAnalysisDeckEl = el('build-analysis-deck');
   const buildSparkCpuEl = el('build-spark-cpu');
   const buildSparkRamEl = el('build-spark-ram');
   const buildSparkIoEl = el('build-spark-io');
@@ -3881,7 +4284,13 @@ export function createLiveUi(ctx) {
   let liveViewMode = 'signal'; // 'signal' | 'clean' | 'diag' | 'raw'
   const liveCatFilters = new Set(); // 'think' | 'tool' | 'built' | 'err'
   const expandedBodyKeys = new Set();
-  let compareBuildsOpen = false;
+  let userStackPref = null; // null = auto (stack when >=2 live rigs), true = pinned open, false = collapsed
+  const pinnedStackRunIds = new Set();
+  let telTailEvents = [];
+  let telTailFetchedAt = 0;
+  let telTailFetching = false;
+  let lastBuildAnalysisRenderSig = '';
+  let lastBuildStackRenderSig = '';
 
   let buildModFilter = 'all'; // 'all' | 'failed' | 'custom_ax' | 'slowest'
   let currentRenderedBuild = null;
@@ -7908,6 +8317,7 @@ export function createLiveUi(ctx) {
       if (selectedBuildRunId && selectedBuildRunId !== build.run_id) {
         syncBuildInstanceTabs(build);
         syncBuildRunSelector(build);
+        syncBuildFleetStack(currentRenderedBuild || build);
         if (!currentRenderedBuild) {
           selectBuildRun(selectedBuildRunId);
         }
@@ -8327,72 +8737,751 @@ export function createLiveUi(ctx) {
         buildProfilerTopEl.replaceChildren(pFrag);
       }
     }
-    if (buildCompareGridEl) {
-      buildCompareGridEl.hidden = !compareBuildsOpen;
-      if (compareBuildsOpen) renderBuildCompareGrid(build);
+    syncBuildFleetStack(build, fromHistorySelect);
+    renderBuildAnalysisDeck(build, fromHistorySelect);
+  }
+
+  function ensureTelCompilerTail() {
+    if (recentMainTraceEvents.length > 0) return;
+    const now = Date.now();
+    if (telTailFetching || now - telTailFetchedAt < 15000) return;
+    telTailFetching = true;
+    fetch('/?log=live&room=main&limit=16')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((doc) => {
+        telTailFetchedAt = Date.now();
+        const evs = Array.isArray(doc?.events) ? doc.events : [];
+        if (evs.length) {
+          telTailEvents = evs;
+          if (currentRenderedBuild && ctx.getCurrentMode() === 'telemetry') {
+            lastBuildAnalysisRenderSig = '';
+            renderBuildAnalysisDeck(currentRenderedBuild, false);
+          }
+        }
+      })
+      .catch(() => {})
+      .finally(() => { telTailFetching = false; });
+  }
+
+  function hydrateStackedRunSnapshot(runId) {
+    if (!runId || buildSnapshotsByRunId.has(runId) || bgBuildFetching.has(runId)) return;
+    bgBuildFetching.add(runId);
+    fetch(`/?log=builds&room=main&run_id=${encodeURIComponent(runId)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((doc) => {
+        const snap = doc?.build || doc?.latest;
+        if (!snap?.run_id) return;
+        const curLatest = ctx.getLatestBuild();
+        if ((!Array.isArray(snap.recent_runs) || !snap.recent_runs.length) && Array.isArray(curLatest?.recent_runs)) {
+          snap.recent_runs = curLatest.recent_runs;
+        }
+        if (!snap.total_runs && curLatest?.total_runs) snap.total_runs = curLatest.total_runs;
+        putBuildSnapshot(snap.run_id, snap);
+        if (ctx.getCurrentMode() === 'telemetry' && (currentRenderedBuild || curLatest)) {
+          lastBuildStackRenderSig = '';
+          syncBuildFleetStack(currentRenderedBuild || curLatest, true);
+        }
+      })
+      .catch(() => {})
+      .finally(() => bgBuildFetching.delete(runId));
+  }
+
+  function resolveStackPlan(build) {
+    const runs = Array.isArray(build?.recent_runs) && build.recent_runs.length ? build.recent_runs : build ? [build] : [];
+    const liveRuns = runs
+      .filter((r) => effectiveRunStatus(r) === 'running')
+      .sort((a, b) => (a.started_at || 0) - (b.started_at || 0) || a.run_id.localeCompare(b.run_id));
+    const autoStack = liveRuns.length >= 2 || pinnedStackRunIds.size > 0;
+    const isOpen = userStackPref === null ? autoStack : userStackPref;
+
+    const picked = [];
+    const seen = new Set();
+    const pushRun = (r) => {
+      if (!r?.run_id || seen.has(r.run_id)) return;
+      seen.add(r.run_id);
+      picked.push(r);
+    };
+    for (const r of liveRuns.slice(0, 4)) pushRun(r);
+    for (const pid of pinnedStackRunIds) {
+      const hit = runs.find((r) => r.run_id === pid);
+      if (hit) pushRun(hit);
+    }
+    if (picked.length < 3) {
+      for (const r of runs) {
+        if (picked.length >= 3) break;
+        pushRun(r);
+      }
+    }
+    return { runs, liveRuns, isOpen, picked: picked.slice(0, 4) };
+  }
+
+  function syncBuildFleetStack(build, force = false) {
+    if (!buildCompareGridEl || !build) return;
+    const plan = resolveStackPlan(build);
+    if (buildCompareBtn) {
+      buildCompareBtn.setAttribute('aria-pressed', plan.isOpen ? 'true' : 'false');
+      buildCompareBtn.classList.toggle('active', plan.isOpen);
+      if (plan.liveRuns.length >= 2) {
+        buildCompareBtn.textContent = plan.isOpen ? `STACKING ${plan.liveRuns.length} LIVE` : `STACK ${plan.liveRuns.length} LIVE`;
+      } else {
+        buildCompareBtn.textContent = plan.isOpen ? `STACKED (${plan.picked.length})` : `STACK RUNS (${Math.min(3, plan.runs.length)})`;
+      }
+    }
+    buildCompareGridEl.hidden = !plan.isOpen;
+    if (!plan.isOpen) return;
+
+    const curId = selectedBuildRunId || build.run_id;
+    const sig = `${curId}|${plan.picked.map((r) => {
+      const c = buildSnapshotsByRunId.get(r.run_id);
+      return `${r.run_id}:${effectiveRunStatus(r)}:${c?.samples?.length ?? r.sample_count ?? 0}:${c?.modules?.length ?? r.module_count ?? 0}`;
+    }).join(',')}`;
+    if (!force && sig === lastBuildStackRenderSig) return;
+    lastBuildStackRenderSig = sig;
+
+    const frag = document.createDocumentFragment();
+    const hdr = document.createElement('div');
+    hdr.className = 'bfs-hdr';
+    const hLeft = document.createElement('span');
+    hLeft.className = 'bfs-title';
+    hLeft.append(
+      createTelIcon('split', 'tel-ico-sm is-cpu'),
+      document.createTextNode(
+        plan.liveRuns.length >= 2
+          ? `STACKED ACTIVE COMPUTE MACHINES (${plan.liveRuns.length} LIVE STREAMING IN PARALLEL)`
+          : `STACKED COMPUTE MACHINES (${plan.picked.length} FULL-WIDTH RIGS · AUTO-STACKS ALL LIVE MACHINES)`
+      )
+    );
+    const hRight = document.createElement('span');
+    hRight.className = 'bfs-sub';
+    hRight.textContent = 'Click any machine to inspect its full Lean modules & deep diagnostics below';
+    hdr.append(hLeft, hRight);
+    frag.appendChild(hdr);
+
+    const drawTasks = [];
+    for (const r of plan.picked) {
+      const cached = buildSnapshotsByRunId.get(r.run_id) || (r.run_id === build.run_id ? build : null);
+      if (!cached?.samples) hydrateStackedRunSnapshot(r.run_id);
+
+      const st = effectiveRunStatus(r);
+      const isLive = st === 'running';
+      const isSelected = r.run_id === curId;
+      const mergedSnap = cached || { ...r, host: r, samples: [], modules: [] };
+      const mergedHost = cached?.host ? { ...r, ...cached.host } : r;
+      const mach = classifyMachineSpec(mergedHost);
+      const diag = analyzeComputeBuild(mergedSnap);
+
+      const card = document.createElement('article');
+      card.className = `build-stack-card${isSelected ? ' is-selected' : ''}${isLive ? ' is-live' : ''}`;
+      card.dataset.runId = r.run_id;
+
+      // Top full-width machine ribbon
+      const top = document.createElement('div');
+      top.className = 'bsc-top';
+      const leftGrp = document.createElement('div');
+      leftGrp.className = 'bsc-left';
+      const dot = document.createElement('span');
+      dot.className = isLive ? 'dot streaming' : 'dot';
+      const idStrong = document.createElement('strong');
+      idStrong.className = 'bsc-id';
+      idStrong.textContent = r.run_id;
+      const stBadge = document.createElement('span');
+      stBadge.className = isLive ? 'badge badge-live' : st === 'failed' ? 'badge c-ax' : st === 'stalled' ? 'badge c-sorry' : 'badge c-pure';
+      stBadge.textContent = st.toUpperCase();
+      const machPill = document.createElement('span');
+      machPill.className = `bib-pill ${mach.tone}`;
+      machPill.append(
+        createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`),
+        document.createTextNode(mergedHost.machine_type ? `${mach.shortKind} · ${mergedHost.machine_type}` : `${mach.shortKind} · ${shortColabHw(mergedHost)}`)
+      );
+      const cpuShort = shortRigCpuModel(mergedHost.cpu_model);
+      const specTxt = document.createElement('span');
+      specTxt.className = 'bsc-specs';
+      specTxt.textContent = [
+        cpuShort ? `${cpuShort} (${mergedHost.cpu_cores || 8}c)` : (mergedHost.cpu_cores ? `${mergedHost.cpu_cores}c` : ''),
+        mergedHost.ram_total_gb ? `${Math.round(Number(mergedHost.ram_total_gb))}G RAM` : '',
+        mergedHost.disk_free_gb != null && mergedHost.disk_total_gb ? `${Math.round(mergedHost.disk_free_gb)}/${Math.round(mergedHost.disk_total_gb)}G disk` : '',
+      ].filter(Boolean).join(' · ');
+      const fl = createGeoFlagPair(mergedHost);
+      const geoSpan = document.createElement('span');
+      geoSpan.className = 'bsc-geo';
+      if (fl) geoSpan.appendChild(fl);
+      geoSpan.appendChild(document.createTextNode(mergedHost.gcp_region || mergedHost.gcp_zone || shortColabGeo(mergedHost) || 'Colab'));
+
+      leftGrp.append(dot, idStrong, stBadge, machPill);
+      if (specTxt.textContent) leftGrp.appendChild(specTxt);
+      leftGrp.appendChild(geoSpan);
+
+      const rightGrp = document.createElement('div');
+      rightGrp.className = 'bsc-right';
+      const diagPill = document.createElement('span');
+      diagPill.className = `pill ${diag.diagnosis.tone}`;
+      diagPill.textContent = diag.diagnosis.label;
+      diagPill.title = diag.diagnosis.detail;
+      const metaEl = document.createElement('span');
+      metaEl.className = 'bsc-meta';
+      const elapStr = diag.elapsedS > 0 ? fmtDurationS(diag.elapsedS) : '—';
+      const modCnt = cached?.modules?.length ?? r.module_count ?? 0;
+      metaEl.textContent = `${fmtNum(modCnt)} mods · ${elapStr} · ${diag.economics.estCu.toFixed(4)} CU ($${diag.economics.estUsd.toFixed(4)})`;
+      const focusBtn = document.createElement('button');
+      focusBtn.type = 'button';
+      focusBtn.className = `btn btn-xs${isSelected ? ' active' : ''}`;
+      focusBtn.textContent = isSelected ? 'INSPECTING ✓' : 'INSPECT ▸';
+      focusBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectBuildRun(r.run_id);
+      });
+      rightGrp.append(diagPill, metaEl, focusBtn);
+      top.append(leftGrp, rightGrp);
+      card.appendChild(top);
+
+      // Live 3-up mini-sparklines row for every stacked machine
+      const smps = Array.isArray(cached?.samples) ? cached.samples : [];
+      const sparksRow = document.createElement('div');
+      sparksRow.className = 'bsc-sparks';
+      const mkMiniSpark = (label, valTxt, valCls) => {
+        const box = document.createElement('div');
+        box.className = 'bsc-spark-box';
+        const sh = document.createElement('div');
+        sh.className = 'bsc-spark-hdr';
+        const k = document.createElement('span'); k.textContent = label;
+        const v = document.createElement('span'); v.className = valCls; v.textContent = valTxt;
+        sh.append(k, v);
+        const cv = document.createElement('canvas');
+        cv.className = 'bsc-canvas';
+        cv.width = 320;
+        cv.height = 36;
+        const ax = document.createElement('div');
+        ax.className = 'rig-spark-axis';
+        box.append(sh, cv, ax);
+        return { box, cv, ax };
+      };
+      const lastS = smps.length ? smps[smps.length - 1] : null;
+      const cpuValStr = lastS
+        ? `now ${lastS.cpu_pct.toFixed(0)}% · avg ${diag.cpu.avg.toFixed(0)}% · ${diag.cpu.effCoresAvg.toFixed(1)}/${diag.cores}c`
+        : r.last_cpu_pct != null
+          ? `last ${Math.round(r.last_cpu_pct)}%`
+          : 'hydrating samples…';
+      const ramValStr = lastS
+        ? `${lastS.ram_used_gb.toFixed(1)}/${diag.ram.cap.toFixed(0)} GB (peak ${diag.ram.peak.toFixed(1)}G)`
+        : r.last_ram_used_gb != null
+          ? `${Number(r.last_ram_used_gb).toFixed(1)}/${Math.round(mergedHost.ram_total_gb || 51)} GB`
+          : 'hydrating…';
+      const ioValStr = lastS
+        ? `disk ${(lastS.disk_r_mbs + lastS.disk_w_mbs).toFixed(1)} · net ${(lastS.net_rx_mbs + lastS.net_tx_mbs).toFixed(1)} MB/s`
+        : `${r.sample_count || 0} samples`;
+
+      const spCpu = mkMiniSpark('CPU % & CORES', cpuValStr, 'c-live');
+      const spRam = mkMiniSpark('MEMORY', ramValStr, 'c-pure');
+      const spIo = mkMiniSpark('DISK + NET IO', ioValStr, 'c-sorry');
+      sparksRow.append(spCpu.box, spRam.box, spIo.box);
+      card.appendChild(sparksRow);
+
+      // Footer strip: requested targets + bottleneck insight
+      const foot = document.createElement('div');
+      foot.className = 'bsc-foot';
+      const tgts = String(r.target || 'PhysProof').split(/\s*\+\s*|\s+/).map((x) => x.trim()).filter(Boolean);
+      const tgtWrap = document.createElement('span');
+      tgtWrap.className = 'bsc-targets';
+      tgtWrap.append(createTelIcon('target', 'tel-ico-sm is-cpu'), document.createTextNode(`TARGETS: ${tgts.slice(0, 4).join(' + ')}${tgts.length > 4 ? ` (+${tgts.length - 4})` : ''}`));
+      const diagTxt = document.createElement('span');
+      diagTxt.className = 'bsc-diag-txt';
+      diagTxt.textContent = diag.diagnosis.detail;
+      foot.append(tgtWrap, diagTxt);
+      card.appendChild(foot);
+
+      card.addEventListener('click', () => selectBuildRun(r.run_id));
+      frag.appendChild(card);
+
+      if (smps.length >= 2) {
+        drawTasks.push(() => {
+          const tsAll = smps.map((x) => Number(x.ts || 0));
+          const axis = computeSparkTimeAxis(smps, r.started_at, r.finished_at || r.updated_at);
+          drawSparkline(spCpu.cv, [{ vals: smps.map((x) => x.cpu_pct || 0), color: '#38bdf8' }], 100, isLive, { timestamps: tsAll, yTopLabel: '100%' });
+          drawSparkline(spRam.cv, [{ vals: smps.map((x) => x.ram_used_gb || 0), color: '#34d399' }], diag.ram.cap, isLive, { timestamps: tsAll, yTopLabel: `${Math.round(diag.ram.cap)}G` });
+          drawSparkline(
+            spIo.cv,
+            [
+              { vals: smps.map((x) => (x.disk_r_mbs || 0) + (x.disk_w_mbs || 0)), color: '#fbbf24' },
+              { vals: smps.map((x) => (x.net_rx_mbs || 0) + (x.net_tx_mbs || 0)), color: '#38bdf8' },
+            ],
+            0,
+            isLive,
+            { timestamps: tsAll, yTopLabel: `${Math.max(1, Math.ceil(Math.max(diag.disk.peakMbs, diag.net.peakMbs)))}M/s` }
+          );
+          renderSparkTimeAxis(spCpu.ax, axis, isLive);
+          renderSparkTimeAxis(spRam.ax, axis, isLive);
+          renderSparkTimeAxis(spIo.ax, axis, isLive);
+        });
+      }
+    }
+
+    buildCompareGridEl.replaceChildren(frag);
+    if (drawTasks.length) {
+      requestAnimationFrame(() => {
+        for (const fn of drawTasks) fn();
+      });
     }
   }
 
-  function renderBuildCompareGrid(build) {
-    if (!buildCompareGridEl || !build) return;
-    const runs = Array.isArray(build.recent_runs) && build.recent_runs.length ? build.recent_runs : [build];
-    const liveRuns = runs.filter((r) => effectiveRunStatus(r) === 'running');
-    const picked = (liveRuns.length >= 2 ? liveRuns : runs).slice(0, 3);
-    const frag = document.createDocumentFragment();
-    for (const r of picked) {
-      const cached = buildSnapshotsByRunId.get(r.run_id) || (r.run_id === build.run_id ? build : null);
-      const st = effectiveRunStatus(r);
-      const isLive = st === 'running';
-      const card = document.createElement('div');
-      card.className = `build-cmp-card${r.run_id === (selectedBuildRunId || build.run_id) ? ' is-active' : ''}`;
-      const top = document.createElement('div');
-      top.className = 'build-cmp-top';
-      const idSp = document.createElement('span');
-      idSp.className = isLive ? 'c-live' : 'c-pure';
-      idSp.textContent = `${shortRunId(r.run_id)} · ${st.toUpperCase()}`;
-      const mergedCmpHost = cached?.host ? { ...r, ...cached.host } : r;
-      const cmpMach = classifyMachineSpec(mergedCmpHost);
-      const hwSp = document.createElement('span');
-      hwSp.className = 'pill pill-muted';
-      hwSp.append(createTelIcon(cmpMach.icon, `tel-ico-sm ${cmpMach.tone}`), document.createTextNode(shortColabHw(mergedCmpHost)));
-      top.append(idSp, hwSp);
-
-      const kv = document.createElement('div');
-      kv.className = 'build-cmp-kv';
-      const smps = cached?.samples || [];
-      const last = smps.length ? smps[smps.length - 1] : null;
-      const cpuTxt = last ? `${last.cpu_pct.toFixed(0)}%` : r.last_cpu_pct != null ? `${Math.round(r.last_cpu_pct)}%` : '—';
-      const ramTxt = last
-        ? `${last.ram_used_gb.toFixed(1)}/${last.ram_total_gb.toFixed(0)} GB`
-        : r.last_ram_used_gb != null
-          ? `${r.last_ram_used_gb.toFixed(1)} GB`
-          : '—';
-      const modCnt = cached?.modules?.length ?? r.module_count ?? 0;
-      const geo = shortColabGeo(mergedCmpHost) || 'Colab';
-      const elap = r.elapsed_s ? fmtDurationS(r.elapsed_s) : r.started_at ? fmtDurationS(((r.finished_at || r.updated_at || Date.now()) - r.started_at) / 1000) : '—';
-      for (const [k, v] of [['ZONE', geo], ['CPU / RAM', `${cpuTxt} · ${ramTxt}`], ['MODULES', `${fmtNum(modCnt)} built`], ['DURATION', elap]]) {
-        const line = document.createElement('div');
-        line.className = 'insp-kv';
-        const ek = document.createElement('span'); ek.className = 'insp-k'; ek.textContent = k;
-        const ev = document.createElement('span');
-        ev.className = k === 'ZONE' ? 'insp-v has-ico' : 'insp-v';
-        if (k === 'ZONE') {
-          const fl = createGeoFlagPair(mergedCmpHost);
-          if (fl) ev.appendChild(fl);
-        }
-        ev.appendChild(document.createTextNode(v));
-        line.append(ek, ev);
-        kv.appendChild(line);
-      }
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn btn-xs';
-      btn.textContent = r.run_id === (selectedBuildRunId || build.run_id) ? 'VIEWING IN HERO' : 'INSPECT THIS RUN';
-      btn.addEventListener('click', () => selectBuildRun(r.run_id));
-      card.append(top, kv, btn);
-      frag.appendChild(card);
+  function makeSvgBar(segments, width = 100, height = 7) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'bad-bar-svg');
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    const bg = document.createElementNS(SVG_NS, 'rect');
+    bg.setAttribute('x', '0');
+    bg.setAttribute('y', '0');
+    bg.setAttribute('width', String(width));
+    bg.setAttribute('height', String(height));
+    bg.setAttribute('rx', '1.5');
+    bg.setAttribute('class', 'bad-bar-bg');
+    svg.appendChild(bg);
+    let x = 0;
+    for (const seg of segments) {
+      const w = Math.max(0, Math.min(width - x, (Number(seg.pct) || 0) * (width / 100)));
+      if (w <= 0.2) continue;
+      const r = document.createElementNS(SVG_NS, 'rect');
+      r.setAttribute('x', x.toFixed(2));
+      r.setAttribute('y', '0');
+      r.setAttribute('width', w.toFixed(2));
+      r.setAttribute('height', String(height));
+      r.setAttribute('rx', x === 0 ? '1.5' : '0');
+      r.setAttribute('class', seg.cls);
+      svg.appendChild(r);
+      x += w;
     }
-    buildCompareGridEl.replaceChildren(frag);
+    return svg;
+  }
+
+  function renderBuildAnalysisDeck(build, fromHistorySelect = false) {
+    if (!buildAnalysisDeckEl || !build) return;
+    ensureTelCompilerTail();
+
+    const runs = Array.isArray(build.recent_runs) ? build.recent_runs : [];
+    const totalAllTimeRuns = Math.max(runs.length, Number(build.total_runs) || 0);
+    const tailSrc = recentMainTraceEvents.length ? recentMainTraceEvents : telTailEvents;
+    const lastTailSeq = tailSrc.length ? (tailSrc[tailSrc.length - 1].seq || tailSrc.length) : 0;
+    const sig = `${build.run_id}|${effectiveRunStatus(build)}|${build.samples?.length || 0}|${build.modules?.length || 0}|${runs.length}|${totalAllTimeRuns}|${lastTailSeq}`;
+    if (!fromHistorySelect && sig === lastBuildAnalysisRenderSig) return;
+    lastBuildAnalysisRenderSig = sig;
+
+    const an = analyzeComputeBuild(build);
+    const fleet = analyzeFleetRuns(runs, effectiveRunStatus);
+    const frag = document.createDocumentFragment();
+
+    // === TOP 2-COLUMN ANALYTICS ROW: Bottleneck Diagnostics + Module Pareto / Live Compiler Tail ===
+    const topGrid = document.createElement('div');
+    topGrid.className = 'bad-grid';
+
+    // Panel 1: Bottleneck & Resource Percentile Diagnostics
+    const pDiag = document.createElement('section');
+    pDiag.className = 'bad-card';
+    const dHdr = document.createElement('div');
+    dHdr.className = 'bad-hdr';
+    const dTitle = document.createElement('span');
+    dTitle.className = 'bad-title';
+    dTitle.append(createTelIcon('gauge', 'tel-ico-sm is-cpu'), document.createTextNode('LIVE BOTTLENECK & RESOURCE DIAGNOSTICS'));
+    const dBadge = document.createElement('span');
+    dBadge.className = `pill ${an.diagnosis.tone}`;
+    dBadge.textContent = an.diagnosis.label;
+    dHdr.append(dTitle, dBadge);
+
+    const dDesc = document.createElement('p');
+    dDesc.className = 'bad-desc';
+    dDesc.textContent = an.diagnosis.detail;
+
+    // Phase split SVG stacked bar
+    const phBox = document.createElement('div');
+    phBox.className = 'bad-phase-box';
+    const phTop = document.createElement('div');
+    phTop.className = 'bad-sub-hdr';
+    phTop.textContent = 'EXECUTION PHASE SPLIT (500MS SAMPLE SIGNATURE)';
+    const phSvg = makeSvgBar([
+      { pct: an.phases.saturated, cls: 'bad-seg-sat' },
+      { pct: an.phases.partial, cls: 'bad-seg-part' },
+      { pct: an.phases.io, cls: 'bad-seg-io' },
+      { pct: an.phases.idle, cls: 'bad-seg-idle' },
+    ], 100, 8);
+    const phLeg = document.createElement('div');
+    phLeg.className = 'bad-phase-leg';
+    for (const [cls, lbl, pct] of [
+      ['is-sat', 'Parallel ≥70% CPU', an.phases.saturated],
+      ['is-part', 'Partial/Serial 15–69%', an.phases.partial],
+      ['is-io', 'Cache/IO Burst', an.phases.io],
+      ['is-idle', 'Idle/Startup', an.phases.idle],
+    ]) {
+      const it = document.createElement('span');
+      it.className = 'bad-leg-item';
+      const sw = document.createElement('i');
+      sw.className = `bad-sw ${cls}`;
+      it.append(sw, document.createTextNode(`${lbl} ${pct}%`));
+      phLeg.appendChild(it);
+    }
+    phBox.append(phTop, phSvg, phLeg);
+
+    // Percentiles matrix (p50 / p90 / p99 / peak)
+    const pTbl = document.createElement('table');
+    pTbl.className = 'bad-ptbl';
+    const pThead = document.createElement('thead');
+    const pHr = document.createElement('tr');
+    for (const hTxt of ['METRIC', 'P50', 'P90', 'P99', 'PEAK / NOTE']) {
+      const th = document.createElement('th');
+      th.textContent = hTxt;
+      pHr.appendChild(th);
+    }
+    pThead.appendChild(pHr);
+    const pTbody = document.createElement('tbody');
+    const slopeStr = an.ram.slopeMbPerMin > 15
+      ? `+${an.ram.slopeMbPerMin.toFixed(0)} MB/m`
+      : an.ram.slopeMbPerMin < -15
+        ? `${an.ram.slopeMbPerMin.toFixed(0)} MB/m`
+        : 'stable';
+    const pRows = [
+      ['CPU %', `${an.cpu.p50.toFixed(0)}%`, `${an.cpu.p90.toFixed(0)}%`, `${an.cpu.p99.toFixed(0)}%`, `${an.cpu.peak.toFixed(0)}% (${an.cpu.effCoresAvg.toFixed(1)}/${an.cores}c avg)`],
+      ['RAM GB', `${an.ram.p50.toFixed(2)}G`, `${an.ram.p90.toFixed(2)}G`, `${an.ram.p99.toFixed(2)}G`, `${an.ram.peak.toFixed(2)}G (${slopeStr})`],
+      ['LOAD 1M', an.load.p50.toFixed(2), an.load.p90.toFixed(2), '—', `${an.load.peak.toFixed(2)} (${an.load.loadPerCorePeak.toFixed(2)}×/c)`],
+      ['DISK MB/s', '—', `${an.disk.p90Mbs.toFixed(1)}`, '—', `${an.disk.peakMbs.toFixed(1)} (${an.disk.totalMb >= 1024 ? `${(an.disk.totalMb / 1024).toFixed(2)} GB` : `${an.disk.totalMb.toFixed(0)} MB`})`],
+      ['NET MB/s', '—', `${an.net.p90Mbs.toFixed(1)}`, '—', `${an.net.peakMbs.toFixed(1)} (${an.net.totalMb.toFixed(1)} MB)`],
+    ];
+    for (const cols of pRows) {
+      const tr = document.createElement('tr');
+      for (let i = 0; i < cols.length; i++) {
+        const td = document.createElement('td');
+        td.textContent = cols[i];
+        if (i > 0) td.className = 'num';
+        tr.appendChild(td);
+      }
+      pTbody.appendChild(tr);
+    }
+    pTbl.append(pThead, pTbody);
+
+    // Unit Economics & Tier Advisor
+    const econ = document.createElement('div');
+    econ.className = 'bad-econ';
+    const econGrid = document.createElement('div');
+    econGrid.className = 'bad-econ-row';
+    const eItems = [
+      ['YIELD', an.economics.modsPerMin > 0 ? `${an.economics.modsPerMin.toFixed(1)} mod/m (${Math.round(an.economics.modsPerHr)}/h)` : '—'],
+      ['CPU WORK / MOD', an.economics.cpuSecPerMod > 0 ? `${an.economics.cpuSecPerMod.toFixed(1)} core-s` : '—'],
+      ['COST / MOD', an.economics.centsPerMod > 0 ? `${an.economics.centsPerMod.toFixed(3)}¢ (${an.economics.cuPer100Mods.toFixed(3)} CU/100)` : '—'],
+    ];
+    for (const [k, v] of eItems) {
+      const box = document.createElement('div');
+      box.className = 'bad-econ-kv';
+      const ek = document.createElement('span'); ek.className = 'k'; ek.textContent = k;
+      const ev = document.createElement('span'); ev.className = 'v'; ev.textContent = v;
+      box.append(ek, ev);
+      econGrid.appendChild(box);
+    }
+    const adv = document.createElement('div');
+    adv.className = 'bad-advice';
+    adv.append(createTelIcon('shield', 'tel-ico-sm is-gpu'), document.createTextNode(an.economics.tierAdvice));
+    econ.append(econGrid, adv);
+
+    pDiag.append(dHdr, dDesc, phBox, pTbl, econ);
+
+    // Panel 2: Slowest Compiled Modules Pareto + Namespace Share + Live Compiler Tail
+    const pMod = document.createElement('section');
+    pMod.className = 'bad-card';
+    const mHdr = document.createElement('div');
+    mHdr.className = 'bad-hdr';
+    const mTitle = document.createElement('span');
+    mTitle.className = 'bad-title';
+    mTitle.append(createTelIcon('tree', 'tel-ico-sm is-gpu'), document.createTextNode('COMPILE COST PARETO & LIVE COMPILER ACTIVITY'));
+    const mBadge = document.createElement('span');
+    mBadge.className = 'pill pill-muted';
+    mBadge.textContent = an.pareto.length ? `${an.pareto.length} hotspots · ${an.namespaces.length} namespaces` : 'live compiler tail';
+    mHdr.append(mTitle, mBadge);
+    pMod.appendChild(mHdr);
+
+    if (an.pareto.length) {
+      const parList = document.createElement('div');
+      parList.className = 'bad-pareto-list';
+      const maxMs = Math.max(1, an.pareto[0].wallMs);
+      for (const item of an.pareto.slice(0, 6)) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'bad-pareto-row';
+        row.title = `${item.module} — ${item.wallMs >= 1000 ? `${(item.wallMs / 1000).toFixed(2)}s` : `${Math.round(item.wallMs)}ms`} (${item.sharePct.toFixed(0)}% of run compile wall) — click to open Lean 4 Viewer`;
+        row.addEventListener('click', () => ctx.openLeanViewer?.(item.module));
+
+        const lbl = document.createElement('span');
+        lbl.className = 'bad-par-lbl';
+        lbl.textContent = item.shortName;
+        if (item.isRoot) {
+          const rt = document.createElement('span');
+          rt.className = 'build-mod-role is-root';
+          rt.textContent = 'ROOT';
+          lbl.appendChild(rt);
+        }
+        const barWrap = document.createElement('span');
+        barWrap.className = 'bad-par-bar';
+        const pctOfMax = Math.max(4, (100 * item.wallMs) / maxMs);
+        if (item.elabMs > 0 && item.kernelMs > 0) {
+          const tot = item.elabMs + item.kernelMs;
+          barWrap.appendChild(makeSvgBar([
+            { pct: pctOfMax * (item.elabMs / tot), cls: 'bad-seg-sat' },
+            { pct: pctOfMax * (item.kernelMs / tot), cls: 'bad-seg-ok' },
+          ], 100, 6));
+        } else {
+          barWrap.appendChild(makeSvgBar([
+            { pct: pctOfMax, cls: item.status === 'failed' ? 'bad-seg-fail' : 'bad-seg-sat' },
+          ], 100, 6));
+        }
+        const val = document.createElement('span');
+        val.className = 'bad-par-val';
+        val.textContent = item.wallMs > 0
+          ? `${item.wallMs >= 1000 ? `${(item.wallMs / 1000).toFixed(1)}s` : `${Math.round(item.wallMs)}ms`} · ${item.sharePct.toFixed(0)}%`
+          : item.status.toUpperCase();
+        row.append(lbl, barWrap, val);
+        parList.appendChild(row);
+      }
+      pMod.appendChild(parList);
+
+      if (an.namespaces.length) {
+        const nsWrap = document.createElement('div');
+        nsWrap.className = 'bad-ns-chips';
+        for (const ns of an.namespaces) {
+          const ch = document.createElement('span');
+          ch.className = 'bad-ns-chip';
+          ch.textContent = `${ns.ns} (${ns.count}m · ${ns.totalMs >= 1000 ? `${(ns.totalMs / 1000).toFixed(1)}s` : `${Math.round(ns.totalMs)}ms`} · ${Math.round(ns.sharePct)}%)`;
+          nsWrap.appendChild(ch);
+        }
+        pMod.appendChild(nsWrap);
+      }
+    }
+
+    // Live Compiler Stream Tail (shows what the rig is building / why a run failed!)
+    const tailWrap = document.createElement('div');
+    tailWrap.className = 'bad-tail';
+    const tailHdr = document.createElement('div');
+    tailHdr.className = 'bad-sub-hdr';
+    tailHdr.textContent = 'LIVE LEAN 4 / LAKE COMPILER STREAM TAIL (MAIN ROOM)';
+    tailWrap.appendChild(tailHdr);
+    const leanEvs = tailSrc
+      .filter((e) => e && (e.kind === 'lean' || e.kind === 'status' || e.kind === 'tool'))
+      .slice(-6)
+      .reverse();
+    if (!leanEvs.length) {
+      const empty = document.createElement('div');
+      empty.className = 'bad-tail-empty';
+      empty.textContent = 'No recent Lean compiler trace events loaded yet.';
+      tailWrap.appendChild(empty);
+    } else {
+      for (const ev of leanEvs) {
+        const line = document.createElement('div');
+        line.className = 'bad-tail-row';
+        const tsEl = document.createElement('span');
+        tsEl.className = 'btr-ts';
+        tsEl.textContent = ev.ts ? fmtLiveClockOnly(ev.ts) : '—';
+        const tag = document.createElement('span');
+        const txt = String(ev.text || '').replace(/\s+/g, ' ').trim();
+        const isErr = /\berror\b|failed|timeout/i.test(txt);
+        const isBuilt = /\bBuilt\b|✓|verified/i.test(txt);
+        tag.className = isErr ? 'btr-tag c-ax' : isBuilt ? 'btr-tag c-pure' : 'btr-tag c-live';
+        tag.textContent = isErr ? 'ERR' : isBuilt ? 'BUILT' : (ev.kind || 'LEAN').toUpperCase().slice(0, 5);
+        const msg = document.createElement('span');
+        msg.className = 'btr-msg';
+        msg.textContent = txt.slice(0, 160);
+        msg.title = txt;
+        line.append(tsEl, tag, msg);
+        tailWrap.appendChild(line);
+      }
+    }
+    pMod.appendChild(tailWrap);
+
+    topGrid.append(pDiag, pMod);
+    frag.appendChild(topGrid);
+
+    // === BOTTOM FULL-WIDTH FLEET HISTORY & 50-RUN OUTCOME LEDGER ===
+    const pFleet = document.createElement('section');
+    pFleet.className = 'bad-card bad-fleet-card';
+    const fHdr = document.createElement('div');
+    fHdr.className = 'bad-hdr';
+    const fTitle = document.createElement('span');
+    fTitle.className = 'bad-title';
+    fTitle.append(
+      createTelIcon('cloud', 'tel-ico-sm is-cpu'),
+      document.createTextNode(`CLOUD COMPUTE FLEET LEDGER · LAST ${fleet.total} OF ${fmtNum(totalAllTimeRuns)} FOREVER RUNS`)
+    );
+    const fMeta = document.createElement('span');
+    fMeta.className = 'bad-fleet-kpis';
+    fMeta.textContent = `${fleet.ok} ok · ${fleet.fail} fail (${fleet.passRatePct.toFixed(0)}% pass) · ${fmtNum(fleet.totalMods)} mods · ${fmtDurationS(fleet.totalWallS)} compute · ${fleet.totalCu.toFixed(3)} CU ($${fleet.totalUsd.toFixed(3)})`;
+    fHdr.append(fTitle, fMeta);
+    pFleet.appendChild(fHdr);
+
+    // Fleet Regions strip with State+Country SVG flags
+    if (fleet.regions.length) {
+      const regBar = document.createElement('div');
+      regBar.className = 'bad-regions-bar';
+      for (const rg of fleet.regions.slice(0, 6)) {
+        const chip = document.createElement('span');
+        chip.className = 'bad-region-chip';
+        const fl = createGeoFlagPair(rg);
+        if (fl) chip.appendChild(fl);
+        chip.appendChild(document.createTextNode(`${rg.label}${rg.edge_colo ? ` · CF ${rg.edge_colo}` : ''} (${rg.count})`));
+        regBar.appendChild(chip);
+      }
+      for (const [tierLbl, cnt] of fleet.tiers.slice(0, 4)) {
+        const tc = document.createElement('span');
+        tc.className = 'bad-region-chip is-tier';
+        tc.append(createTelIcon('cpu', 'tel-ico-sm is-cpu'), document.createTextNode(`${tierLbl} (${cnt})`));
+        regBar.appendChild(tc);
+      }
+      pFleet.appendChild(regBar);
+    }
+
+    // Interactive 50-run Outcome & Duration SVG Timeline Bar Chart
+    if (fleet.timeline.length >= 2) {
+      const chartWrap = document.createElement('div');
+      chartWrap.className = 'bad-timeline-wrap';
+      const W = 1000;
+      const H = 48;
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'bad-timeline-svg');
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', `Outcome and duration timeline for last ${fleet.timeline.length} compute runs`);
+      const maxDur = Math.max(10, ...fleet.timeline.map((x) => x.elapsedS));
+      const slotW = W / fleet.timeline.length;
+      const barW = Math.max(4, slotW - 3);
+      const curId = selectedBuildRunId || build.run_id;
+      for (let i = 0; i < fleet.timeline.length; i++) {
+        const item = fleet.timeline[i];
+        // Log-compressed height so 4s incremental runs and 30m cold builds are both clearly clickable
+        const norm = Math.log1p(item.elapsedS) / Math.log1p(maxDur);
+        const bh = Math.max(6, Math.round(norm * (H - 8)));
+        const rect = document.createElementNS(SVG_NS, 'rect');
+        rect.setAttribute('x', (i * slotW + 1.5).toFixed(1));
+        rect.setAttribute('y', String(H - bh));
+        rect.setAttribute('width', barW.toFixed(1));
+        rect.setAttribute('height', String(bh));
+        rect.setAttribute('rx', '1.5');
+        const stCls = item.status === 'running'
+          ? 'btl-live'
+          : item.status === 'failed' || item.status === 'error'
+            ? 'btl-fail'
+            : item.status === 'stalled'
+              ? 'btl-stalled'
+              : 'btl-ok';
+        rect.setAttribute('class', `btl-bar ${stCls}${item.run_id === curId ? ' is-cur' : ''}`);
+        const tip = document.createElementNS(SVG_NS, 'title');
+        tip.textContent = `${item.run_id} (${item.status.toUpperCase()}) · ${fmtDurationS(item.elapsedS)} · ${item.mods} mods · target: ${item.target || 'PhysProof'} — click to inspect`;
+        rect.appendChild(tip);
+        rect.addEventListener('click', () => selectBuildRun(item.run_id));
+        svg.appendChild(rect);
+      }
+      const cap = document.createElement('div');
+      cap.className = 'bad-timeline-cap';
+      cap.textContent = `CHRONOLOGICAL RUN TIMELINE (OLDEST → NEWEST · LOG-SCALED DURATION · CLICK ANY BAR TO INSPECT)`;
+      chartWrap.append(cap, svg);
+      pFleet.appendChild(chartWrap);
+    }
+
+    // Clickable Recent Runs Ledger Table (top 12 runs)
+    if (runs.length) {
+      const tblWrap = document.createElement('div');
+      tblWrap.className = 'tel-tbl-wrap bad-fleet-tbl-wrap';
+      const tbl = document.createElement('table');
+      tbl.className = 'tel-tbl';
+      const thead = document.createElement('thead');
+      const hr = document.createElement('tr');
+      for (const col of ['RUN & STATUS', 'RIG & ZONE', 'REQUESTED TARGET(S)', 'MODS', 'WALL', 'CPU / RAM', 'CU', 'STACK']) {
+        const th = document.createElement('th');
+        th.textContent = col;
+        if (col === 'MODS' || col === 'WALL' || col === 'CU') th.className = 'num';
+        hr.appendChild(th);
+      }
+      thead.appendChild(hr);
+      const tbody = document.createElement('tbody');
+      const curId = selectedBuildRunId || build.run_id;
+      for (const r of runs.slice(0, 14)) {
+        const st = effectiveRunStatus(r);
+        const tr = document.createElement('tr');
+        if (r.run_id === curId) tr.className = 'selected';
+        tr.addEventListener('click', () => selectBuildRun(r.run_id));
+
+        const tdRun = document.createElement('td');
+        const stSpan = document.createElement('span');
+        stSpan.className = st === 'running' ? 'badge badge-live' : st === 'failed' ? 'badge c-ax' : st === 'stalled' ? 'badge c-sorry' : 'badge c-pure';
+        stSpan.textContent = st.toUpperCase();
+        const idTxt = document.createElement('span');
+        idTxt.className = 'bfr-id';
+        idTxt.textContent = ` ${shortRunId(r.run_id)}`;
+        const ageTxt = document.createElement('span');
+        ageTxt.className = 'bfr-age';
+        ageTxt.textContent = r.updated_at ? ` · ${fmtDateClock(r.updated_at, false)}` : '';
+        tdRun.append(stSpan, idTxt, ageTxt);
+
+        const tdRig = document.createElement('td');
+        const rigCell = document.createElement('span');
+        rigCell.className = 'tel-cell-ico';
+        const rmach = classifyMachineSpec(r);
+        rigCell.appendChild(createTelIcon(rmach.icon, `tel-ico-sm ${rmach.tone}`));
+        const rfl = createGeoFlagPair(r);
+        if (rfl) rigCell.appendChild(rfl);
+        rigCell.appendChild(document.createTextNode(`${shortColabHw(r)}${r.gcp_region ? ` · ${r.gcp_region}` : r.edge_colo ? ` · ${r.edge_colo}` : ''}`));
+        tdRig.appendChild(rigCell);
+
+        const tdTgt = document.createElement('td');
+        const tgts = String(r.target || 'PhysProof').split(/\s*\+\s*|\s+/).filter(Boolean);
+        tdTgt.textContent = tgts.map((t) => t.split('.').slice(-1)[0]).join(' + ');
+        tdTgt.title = r.target || 'PhysProof';
+
+        const tdMods = document.createElement('td');
+        tdMods.className = 'num';
+        tdMods.textContent = fmtNum(r.module_count || 0);
+
+        const tdWall = document.createElement('td');
+        tdWall.className = 'num';
+        const elap = Number(r.elapsed_s) > 0
+          ? Number(r.elapsed_s)
+          : r.started_at && (r.finished_at || r.updated_at)
+            ? Math.max(0, ((r.finished_at || r.updated_at) - r.started_at) / 1000)
+            : 0;
+        tdWall.textContent = elap > 0 ? fmtDurationS(elap) : '—';
+
+        const tdRes = document.createElement('td');
+        tdRes.textContent = `${r.last_cpu_pct != null ? `${Math.round(r.last_cpu_pct)}%` : '—'} · ${r.last_ram_used_gb != null ? `${Number(r.last_ram_used_gb).toFixed(1)}G` : '—'}`;
+
+        const tdCu = document.createElement('td');
+        tdCu.className = 'num';
+        const cuVal = Number(r.cu_consumed) > 0 ? Number(r.cu_consumed) : (elap / 3600) * Number(r.cu_per_hr || 0.26);
+        tdCu.textContent = cuVal > 0 ? cuVal.toFixed(4) : '—';
+
+        const tdPin = document.createElement('td');
+        const pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        const isPinned = pinnedStackRunIds.has(r.run_id);
+        pinBtn.className = `btn btn-xs${isPinned ? ' active' : ''}`;
+        pinBtn.textContent = isPinned ? 'PINNED' : '+STACK';
+        pinBtn.title = isPinned ? 'Unpin from stacked compute deck' : 'Pin this run into the stacked compute deck';
+        pinBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (pinnedStackRunIds.has(r.run_id)) pinnedStackRunIds.delete(r.run_id);
+          else {
+            pinnedStackRunIds.add(r.run_id);
+            userStackPref = true;
+          }
+          lastBuildStackRenderSig = '';
+          lastBuildAnalysisRenderSig = '';
+          syncBuildFleetStack(currentRenderedBuild || build, true);
+          renderBuildAnalysisDeck(currentRenderedBuild || build, true);
+        });
+        tdPin.appendChild(pinBtn);
+
+        tr.append(tdRun, tdRig, tdTgt, tdMods, tdWall, tdRes, tdCu, tdPin);
+        tbody.appendChild(tr);
+      }
+      tbl.append(thead, tbody);
+      tblWrap.appendChild(tbl);
+      pFleet.appendChild(tblWrap);
+    }
+
+    frag.appendChild(pFleet);
+    buildAnalysisDeckEl.replaceChildren(frag);
   }
 
   function ensureTelemetryBuildLoaded() {
@@ -8513,14 +9602,15 @@ export function createLiveUi(ctx) {
   }
   if (buildCompareBtn) {
     buildCompareBtn.addEventListener('click', () => {
-      compareBuildsOpen = !compareBuildsOpen;
-      buildCompareBtn.setAttribute('aria-pressed', compareBuildsOpen ? 'true' : 'false');
-      buildCompareBtn.classList.toggle('active', compareBuildsOpen);
-      if (buildCompareGridEl) {
-        buildCompareGridEl.hidden = !compareBuildsOpen;
-        if (compareBuildsOpen && (currentRenderedBuild || ctx.getLatestBuild())) {
-          renderBuildCompareGrid(currentRenderedBuild || ctx.getLatestBuild());
-        }
+      const refBuild = currentRenderedBuild || ctx.getLatestBuild();
+      const curOpen = refBuild ? resolveStackPlan(refBuild).isOpen : Boolean(userStackPref);
+      userStackPref = !curOpen;
+      if (!userStackPref) pinnedStackRunIds.clear();
+      lastBuildStackRenderSig = '';
+      if (refBuild) {
+        syncBuildFleetStack(refBuild, true);
+        lastBuildAnalysisRenderSig = '';
+        renderBuildAnalysisDeck(refBuild, true);
       }
     });
   }

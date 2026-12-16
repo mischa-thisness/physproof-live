@@ -749,7 +749,6 @@
           <span id="tel-scope-pill" class="pill pill-muted">Cloud Compute + Web &amp; Edge</span>
         </div>
         <div class="tel-cohort-right">
-          <button id="tel-open-agents" class="btn btn-xs btn-agents show-md-only" type="button" title="Open Read-Only Remote MCP &amp; Agent Discovery Hub (A)">MCP / AGENTS HUB ↗</button>
           <button class="btn btn-xs" data-docs-panel="telemetry" type="button" aria-expanded="false" title="Open Observatory OLED Council specs, bare-metal Wasm benchmark dossier &amp; production audits">DOCS ▾</button>
         </div>
       </div>
@@ -818,7 +817,7 @@
         <div class="tel-sec-hdr">
           <span>GOOGLE COLAB BUILD RIG &amp; LEAN 4 COMPILE TELEMETRY <small>(500ms CPU/RAM/IO · Lean profiler · #print axioms · click any target or module for Lean Viewer)</small></span>
           <span class="tel-hdr-actions">
-            <button id="build-compare-toggle" class="btn btn-xs" type="button" aria-pressed="false" title="Compare multiple Google Colab build machines side by side">COMPARE SIDE-BY-SIDE</button>
+            <button id="build-compare-toggle" class="btn btn-xs" type="button" aria-pressed="false" title="Stack active and recent Google Colab compute machines vertically with live sparklines and bottleneck diagnostics">STACK RUNS</button>
             <label class="sr-only" for="build-run-select">Historical build run</label>
             <select id="build-run-select" class="sel sel-xs" aria-label="Select historical build run"></select>
             <span id="build-run-badge" class="pill pill-muted">NO RUN YET</span>
@@ -828,7 +827,7 @@
           <div id="build-instance-tabs" class="build-inst-tabs" role="tablist" aria-label="Active Google Colab instances">
             <div class="build-inst-summary">COLAB INSTANCE FLEET · syncing…</div>
           </div>
-          <div id="build-compare-grid" class="build-compare-grid" hidden></div>
+          <div id="build-compare-grid" class="build-fleet-stack" hidden aria-label="Stacked Cloud Compute Machines"></div>
           <div class="build-sparks">
             <div class="spark-box">
               <div class="spark-hdr"><span>CPU % &amp; LOAD</span><span id="sp-cpu-val" class="c-live">—</span></div>
@@ -867,6 +866,7 @@
             </table>
           </div>
           <div id="build-profiler-top" class="build-prof-bar"></div>
+          <div id="build-analysis-deck" class="build-analysis-deck" aria-label="Live Cloud Compute Bottleneck, Module Pareto and Fleet Run Analysis"></div>
         </div>
       </section>
 

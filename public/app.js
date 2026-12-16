@@ -118,7 +118,7 @@ const [
   verifyToggleBtn, liveCloseBtn, kernelCloseBtn, kernelStatusEl, kernelListEl, kernelResultEl,
   graphCanvasEl, graphOverlayEl, graphStatusEl, graphInspectorEl, graphRelaxBtn, graphResetBtn,
   shortcutsBtn, shortcutsPop, shortcutsCloseBtn, stackToggleBtn, stackPop, stackCloseBtn,
-  agentsToggleBtn, agentsPop, agentsCloseBtn, telOpenAgentsBtn, agPopOpenTelBtn, agTestMcpBtn,
+  agentsToggleBtn, agentsPop, agentsCloseBtn, agPopOpenTelBtn, agTestMcpBtn,
   agMcpTestOutEl, agCopyMcpUrlBtn, agCopyMcpJsonBtn, agCopyMdCurlBtn, rvViewRtlBtn,
   rvLiveToggleBtn, rvLiveLabelEl,
 ] = [
@@ -133,7 +133,7 @@ const [
   'verify-toggle', 'live-close', 'kernel-close', 'kernel-status', 'kernel-list', 'kernel-result',
   'graph-canvas', 'graph-overlay', 'graph-status', 'graph-inspector', 'graph-relax', 'graph-reset',
   'shortcuts-btn', 'shortcuts-pop', 'shortcuts-close', 'stack-toggle', 'stack-pop', 'stack-close',
-  'agents-toggle', 'agents-pop', 'agents-close', 'tel-open-agents', 'ag-pop-open-tel', 'ag-test-mcp',
+  'agents-toggle', 'agents-pop', 'agents-close', 'ag-pop-open-tel', 'ag-test-mcp',
   'ag-mcp-test-out', 'ag-copy-mcp-url', 'ag-copy-mcp-json', 'ag-copy-md-curl', 'rv-view-rtl',
   'rv-live-toggle', 'rv-live-label',
 ].map(el);
@@ -2446,7 +2446,6 @@ function wireEvents() {
       setAgentsOpen(agentsPop.hidden);
     };
     agentsToggleBtn?.addEventListener('click', toggleAgentsHandler);
-    telOpenAgentsBtn?.addEventListener('click', toggleAgentsHandler);
     agentsCloseBtn?.addEventListener('click', () => setAgentsOpen(false));
     agPopOpenTelBtn?.addEventListener('click', () => {
       setAgentsOpen(false);
@@ -2492,7 +2491,7 @@ function wireEvents() {
       } finally { agTestMcpBtn.disabled = false; agTestMcpBtn.textContent = orig; }
     });
     document.addEventListener('click', (e) => {
-      if (!agentsPop.hidden && !e.target.closest('#agents-pop,#agents-toggle,#ftr-agents-btn,#tel-open-agents')) setAgentsOpen(false);
+      if (!agentsPop.hidden && !e.target.closest('#agents-pop,#agents-toggle,#ftr-agents-btn')) setAgentsOpen(false);
     });
   }
   document.addEventListener('visibilitychange', () => { if (isPageVisible() && indexLiveDirty) requestAnimationFrame(flushIndexLiveRefresh); });

@@ -119,10 +119,18 @@ export interface BuildRunSummary {
   cpu_model?: string;
   cpu_cores?: number;
   ram_total_gb?: number;
+  machine_type?: string;
+  disk_total_gb?: number;
+  disk_free_gb?: number;
+  distro?: string;
+  lean_version?: string;
+  asn?: string;
+  as_org?: string;
   edge_colo?: string;
   country?: string;
   gcp_zone?: string;
   gcp_region?: string;
+  exit_code?: number;
   last_cpu_pct?: number;
   last_ram_used_gb?: number;
 }
@@ -1054,10 +1062,18 @@ export class LiveTraceRoom extends DurableObject<Env> {
       cpu_model: host.cpu_model || '',
       cpu_cores: host.cpu_cores || 0,
       ram_total_gb: host.ram_total_gb || 0,
+      machine_type: host.machine_type || '',
+      disk_total_gb: host.disk_total_gb || 0,
+      disk_free_gb: typeof host.disk_free_gb === 'number' ? host.disk_free_gb : undefined,
+      distro: host.distro || '',
+      lean_version: host.lean_version || '',
+      asn: host.asn || '',
+      as_org: host.as_org || '',
       edge_colo: host.edge_colo || '',
       country: host.country || '',
       gcp_zone: host.gcp_zone || '',
       gcp_region: host.gcp_region || '',
+      exit_code: typeof sm.exit_code === 'number' ? sm.exit_code : undefined,
       last_cpu_pct: typeof r.last_cpu_pct === 'number' ? r.last_cpu_pct : undefined,
       last_ram_used_gb: typeof r.last_ram_used_gb === 'number' ? r.last_ram_used_gb : undefined,
     };
