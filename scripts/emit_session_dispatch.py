@@ -137,6 +137,7 @@ def main() -> None:
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json; charset=utf-8",
             "User-Agent": "physproof-session-dispatch/1.0",
+            "X-PhysProof-Op": f"ingest&room={args.room}",
         },
     )
     with urllib.request.urlopen(req, timeout=30) as resp:

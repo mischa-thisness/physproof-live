@@ -1782,7 +1782,20 @@ def main() -> None:
         for sc in m_scopes:
             toks.append(sc["grade"])
             if sc.get("pillar"):
-                toks.append(sc["pillar"])
+                pil = sc["pillar"]
+                toks.append(pil)
+                for alias in {
+                    "operator-spectral": ("analysis",),
+                    "qft-gauge-geometry": ("yang-mills", "gup", "qft"),
+                    "many-body-condensed": ("condensed-matter", "analysis"),
+                    "classical-pde": ("symplectic",),
+                    "gravity-holography": ("quantum-cyclic-universe", "qcu", "gravity"),
+                    "compute-info-silicon": ("bootstrap",),
+                    "number-theory-zeta": ("number-theory", "riemann"),
+                    "empirical-epistemic": ("awareness", "validation"),
+                }.get(pil, ()):
+                    if alias not in toks:
+                        toks.append(alias)
         tag_tokens = " ".join(toks)
 
         pb = m["path"].encode("utf-8")

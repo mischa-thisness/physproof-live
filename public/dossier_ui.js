@@ -8,8 +8,21 @@ const FLAG_PERM_GAP = 1024;
 const FLAG_UNSAFE = 2048;
 
 export function createDossierUi(ctx) {
-  const MAX_DOSSIER_SHARDS = 4;
-  const dossierShardCache = new Map(); // areaSlug -> Promise<shardDoc | null> (LRU <= 4, evicts null failures)
+  const MAX_DOSSIER_SHARDS = 2;
+  const MAX_CACHED_MODULES = 48;
+  const dossierShardCache = new Map(); // areaSlug -> Promise<shardDoc | null> (LRU <= 2, evicts null failures)
+  const moduleEntryCache = new Map(); // modPath -> { entry, head_sha } (LRU <= 48, prevents multi-MB heap pinning)
+
+  function cacheModuleEntry(modPath, entry, headSha = '') {
+    if (!modPath || !entry) return;
+    if (moduleEntryCache.has(modPath)) moduleEntryCache.delete(modPath);
+    moduleEntryCache.set(modPath, { entry, head_sha: headSha });
+    while (moduleEntryCache.size > MAX_CACHED_MODULES) {
+      const oldest = moduleEntryCache.keys().next().value;
+      if (oldest !== undefined) moduleEntryCache.delete(oldest);
+      else break;
+    }
+  }
 
   function areaToDossierSlug(areaName) {
     return (
@@ -489,7 +502,10 @@ export function createDossierUi(ctx) {
       // =========================================================================
       // 3-ZONE SPLIT-TRUST DOSSIER (Lazy-loaded from /dossier-<area>.json)
       // =========================================================================
-      const shardMod = shardDoc?.modules?.[m.path] || null;
+      const shardMod = shardDoc?.modules?.[m.path] || moduleEntryCache.get(m.path)?.entry || null;
+      if (shardDoc?.modules?.[m.path]) {
+        cacheModuleEntry(m.path, shardDoc.modules[m.path], shardDoc.head_sha || '');
+      }
       if (shardMod) {
         const kt = shardMod.kernel_truth || {};
         const ek = shardMod.empirical_kernel || {};
@@ -1005,10 +1021,11 @@ export function createDossierUi(ctx) {
       mdBodyEl.replaceChildren(frag);
     };
 
-    renderBody(ctx.getDossiersByModPath().get(m.path) || null, null);
+    const cachedHit = moduleEntryCache.get(m.path);
+    renderBody(ctx.getDossiersByModPath().get(m.path) || null, cachedHit ? { modules: { [m.path]: cachedHit.entry } } : null);
     const areaName = m.area || meta?.areas?.find((a) => a.id === m.areaId)?.name || 'root';
     const [loadedShard] = await Promise.all([
-      ensureDossierShardLoaded(areaName),
+      cachedHit ? Promise.resolve({ head_sha: cachedHit.head_sha, modules: { [m.path]: cachedHit.entry } }) : ensureDossierShardLoaded(areaName),
       !ctx.getTagsByModPath().size && !ctx.getDossiersByModPath().size
         ? ctx.ensureTagsManifestLoaded()
         : Promise.resolve(null),

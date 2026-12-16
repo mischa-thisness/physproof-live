@@ -50,6 +50,11 @@ REDUNDANT_OPT_RE = re.compile(
 )
 STRAY_CHECK_RE = re.compile(r"^\s*(?:#check\b|#print\s+axioms\b)", re.MULTILINE)
 APACHE_HEADER_RE = re.compile(r"Apache[- ]2\.0|Apache License", re.IGNORECASE)
+HEADER_DANGLING_WORD_RE = re.compile(
+    r"\b(?:and|or|nor|in|of|to|with|by|for|from|a|the|is|are|that|which|where|as|at|on)\.$",
+    re.IGNORECASE,
+)
+HEADER_PREMISE_SETUP_RE = re.compile(r"^(?:Let|Given|Suppose|Assume|Fix)\b|^For\s+(?:any|all|each|every)\b")
 
 DEAD_PATH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("META/", re.compile(r"(?<![A-Za-z0-9_/:.-])META/[A-Za-z0-9_.-]+")),
@@ -586,10 +591,37 @@ def check_file(
             )
         elif not first_md.body.strip():
             violations["module_docstring"].append(f"{rel}:{first_md.start_line}: empty `/-! -/` module docstring")
-        elif len(first_md.body.strip()) > 240:
-            violations["module_docstring"].append(
-                f"{rel}:{first_md.start_line}: 1-line `/-!` exceeds 240 chars ({len(first_md.body.strip())} chars)"
-            )
+        else:
+            full_md_len = first_md.end_idx - first_md.start_idx
+            body_clean = first_md.body.strip()
+            if full_md_len > 240:
+                violations["module_docstring"].append(
+                    f"{rel}:{first_md.start_line}: 1-line `/-! ... -/` exceeds 240 chars ({full_md_len} chars)"
+                )
+            if " — " not in body_clean:
+                violations["module_docstring"].append(
+                    f"{rel}:{first_md.start_line}: [Gate 12b] 1-line `/-!` must follow `Title — Summary.` with ` — ` em-dash separator"
+                )
+            else:
+                md_title, md_summ = body_clean.split(" — ", 1)
+                md_title = md_title.strip()
+                md_summ = md_summ.strip()
+                if not md_title or len(md_title.split()) > 12:
+                    violations["module_docstring"].append(
+                        f"{rel}:{first_md.start_line}: [Gate 12b] header title must be 1–12 words (`{md_title[:50]}`)"
+                    )
+                if not md_summ.endswith(".") or md_summ.endswith("?."):
+                    violations["module_docstring"].append(
+                        f"{rel}:{first_md.start_line}: [Gate 12b] header summary must end with `.` (not `?` or fragment)"
+                    )
+                if HEADER_DANGLING_WORD_RE.search(md_summ):
+                    violations["module_docstring"].append(
+                        f"{rel}:{first_md.start_line}: [Gate 12b] header summary ends on a dangling preposition/conjunction/article"
+                    )
+                if HEADER_PREMISE_SETUP_RE.match(md_summ):
+                    violations["module_docstring"].append(
+                        f"{rel}:{first_md.start_line}: [Gate 12b] header summary starts with variable-setup opener instead of theorem summary"
+                    )
 
     # 3. Zero non-#guard_msgs / non-@[env_linter] `/--` docstrings
     if rel not in DOCSTRING_TEST_FIXTURE_ALLOWLIST:
@@ -1082,6 +1114,17 @@ def run_self_test() -> None:
         check_file("PhysProof/Bad.lean", full_src, set(), v_bad)
         hits = v_bad.get("escape_hatch", [])
         assert any(f"`{label}`" in h for h in hits), f"Self-test missed `{label}`: {dict(v_bad)}"
+
+    # Gate 12b 1-line header crispness negative controls
+    for hdr_case, bad_hdr in [
+        ("missing_emdash", "/-! Missing em dash separator. -/\ndef x := 1\n"),
+        ("question_mark", "/-! Title — Does this end in a question? -/\ndef x := 1\n"),
+        ("dangling_word", "/-! Title — Proves positivity of the operator in. -/\ndef x := 1\n"),
+        ("premise_setup", "/-! Title — Let H be a separable complex Hilbert space. -/\ndef x := 1\n"),
+    ]:
+        v_hdr: dict[str, list[str]] = defaultdict(list)
+        check_file("PhysProof/BadHeader.lean", bad_hdr, set(), v_hdr)
+        assert v_hdr.get("module_docstring"), f"Gate 12b missed `{hdr_case}`: {dict(v_hdr)}"
 
 
 def resolve_physproof_dir(cli_dir: str | None) -> Path:

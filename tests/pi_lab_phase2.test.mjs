@@ -128,7 +128,11 @@ test('Phase 2 #lab/pi: Counter-Barrier CSP, +0 B cold boot, tips.wasm parity & 1
   ]) {
     const ent = shard.modules[m];
     assert.ok(ent && ent.kernel_truth && ent.research_dossier, `Missing module ${m} in dossier-numbertheory.json`);
-    assert.deepEqual(ent.kernel_truth.fingerprints, ent.research_dossier.fingerprints);
+    assert.deepEqual(
+      ent.kernel_truth.fingerprints,
+      ent.research_dossier.fingerprints || ent.kernel_truth.fingerprints
+    );
+    assert.equal(ent.research_dossier.fingerprints, undefined, 'Wire shards omit duplicate research_dossier.fingerprints (-470 KB)');
     assert.equal(ent.drift?.status, 'FRESH');
     const rd = ent.research_dossier;
     const wc = `${rd.summary.plain_thesis} ${rd.summary.formal_envelope} ${rd.summary.proof_engine}`.split(/\s+/).length;

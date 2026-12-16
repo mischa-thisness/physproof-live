@@ -35,6 +35,308 @@ EMPIRICAL_TIER_TO_NUM: dict[str, int] = {
     "E3.5": 5,  # Off-kernel GPU / split-kernel pipeline tier (class_c_empirical_unverified_by_kernel)
 }
 
+CANONICAL_PILLARS: tuple[str, ...] = (
+    "operator-spectral",     # P1 (0)
+    "quantum-info",          # P2 (1)
+    "qft-gauge-geometry",    # P3 (2)
+    "many-body-condensed",   # P4 (3)
+    "classical-pde",         # P5 (4)
+    "gravity-holography",    # P6 (5)
+    "compute-info-silicon",  # P7 (6)
+    "number-theory-zeta",    # P8 (7)
+    "empirical-epistemic",   # P9 (8)
+)
+PILLAR_TO_IDX: dict[str, int] = {p: i for i, p in enumerate(CANONICAL_PILLARS)}
+UNIFICATION_ROLES: tuple[str, ...] = (
+    "domain_theorem",    # 0
+    "pillar_spine",      # 1
+    "dyadic_bridge",     # 2
+    "triadic_nexus",     # 3
+    "plumbing_or_gate",  # 4
+)
+ROLE_TO_IDX: dict[str, int] = {r: i for i, r in enumerate(UNIFICATION_ROLES)}
+NOVELTY_POINTS: dict[str, float] = {
+    "first_known_formalization": 7.0,
+    "first_in_lean4": 5.0,
+    "stronger_or_cleaner": 4.0,
+    "independent_reformalization": 3.0,
+    "upstream_port": 2.0,
+    "scaffolding_or_toy": 0.0,
+}
+
+# Canonical (w_P, w_C, w_I) barycentric priors per pillar
+PILLAR_SIMPLEX_PRIORS: dict[str, tuple[float, float, float]] = {
+    "operator-spectral": (0.54, 0.14, 0.32),
+    "quantum-info": (0.34, 0.22, 0.44),
+    "qft-gauge-geometry": (0.76, 0.10, 0.14),
+    "many-body-condensed": (0.62, 0.14, 0.24),
+    "classical-pde": (0.58, 0.30, 0.12),
+    "gravity-holography": (0.56, 0.10, 0.34),
+    "compute-info-silicon": (0.30, 0.38, 0.32),
+    "number-theory-zeta": (0.22, 0.46, 0.32),
+    "empirical-epistemic": (0.42, 0.30, 0.28),
+}
+
+
+def infer_canonical_pillar(mpath: str, mod_scopes: list[dict[str, Any]] | None = None) -> str:
+    """Deterministically map any corpus module to its canonical <=20-char GUT-PCI Pillar (P1..P9)."""
+    if mod_scopes:
+        for sc in mod_scopes:
+            pil = str(sc.get("pillar") or "")
+            if pil in PILLAR_TO_IDX:
+                return pil
+    if mpath.startswith("EllipticPdes.") or mpath.startswith("PhysProof.Mathlib."):
+        return "operator-spectral"
+    if mpath in ("PhysProof", "PhysProof.All", "PhysProof.Linter") or mpath.startswith(
+        ("PhysProof.Validation.", "PhysProof.Util.", "PhysProof.Axioms.")
+    ):
+        return "empirical-epistemic"
+    if mpath.startswith(("PhysProof.Foundations.Metatheory.", "PhysProof.Foundations.ProofEconomy.", "PhysProof.Foundations.Interpretability.", "PhysProof.Foundations.Awareness.", "PhysProof.Foundations.Cognition.")):
+        return "empirical-epistemic"
+    if mpath.startswith(("PhysProof.ThirdParty.DeepMind.Lean4Lean", "PhysProof.ThirdParty.DeepMind.Chaitin")):
+        return "empirical-epistemic"
+    if mpath.startswith(("PhysProof.NumberTheory.", "PhysProof.Combinatorics.", "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation")) or mpath == "PhysProof.Targets.RiemannHypothesis":
+        return "number-theory-zeta"
+    if mpath.startswith("PhysProof.Analysis.ComplexAnalysis.") and any(
+        k in mpath for k in ("Hadamard", "Residue", "Zeta", "Rouche", "Argument", "Phragmen", "Jensen", "Cartan", "BorelCaratheodory", "Mertens")
+    ):
+        return "number-theory-zeta"
+    if mpath.startswith(("PhysProof.QuantumInfo.", "PhysProof.Foundations.QuantumDarwinism.", "PhysProof.Foundations.QuantumCrypto.", "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory")) or any(
+        k in mpath for k in (".QACParity", ".QMA")
+    ):
+        return "quantum-info"
+    if mpath.startswith(("PhysProof.Physics.CondensedMatter.", "PhysProof.Analysis.CoulombForm.", "PhysProof.Computable.", "PhysProof.Targets.Grid", "PhysProof.ThirdParty.DeepMind.DobrushinSokal", "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS")) or mpath.endswith((".FKCRTBridge", ".GridState", ".GridEntropy", ".FermionSineDPP")):
+        return "many-body-condensed"
+    if mpath.startswith(("PhysProof.Physics.Classical.", "PhysProof.Targets.NeuralControl.", "PhysProof.Foundations.ComputableAnalysis.")) or mpath == "PhysProof.Targets.NeuralVerification":
+        return "classical-pde"
+    if mpath.startswith(("PhysProof.Physics.Gravity.", "PhysProof.Physics.Cosmology.", "PhysProof.Foundations.Holography.", "PhysProof.Foundations.Pregeometry.", "PhysProof.Geometry.Riemannian.", "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor", "PhysProof.ThirdParty.DeepMind.QuantumRecurrence", "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian")) or mpath in (
+        "PhysProof.Targets.HolographicEntropy",
+        "PhysProof.Targets.HolographicEntropyCone",
+        "PhysProof.Targets.PregeometryTarget",
+        "PhysProof.Physics.Quantum.JacobsonDerivation",
+        "PhysProof.Physics.Quantum.WheelerDeWitt",
+        "PhysProof.Physics.Quantum.BekensteinBound",
+    ) or "PageWootters" in mpath:
+        return "gravity-holography"
+    if mpath.startswith(("PhysProof.Foundations.InformationThermodynamics.", "PhysProof.Foundations.InformationTheory.", "PhysProof.Foundations.AlgorithmicInfo.", "PhysProof.Foundations.ConstructorTheory.", "PhysProof.ThirdParty.DeepMind.ConstructorTheory", "PhysProof.Foundations.Complexity.", "PhysProof.Foundations.Computability.", "PhysProof.Foundations.ItFromBit.", "PhysProof.Wheeler.", "PhysProof.Foundations.Probability.")) or mpath in (
+        "PhysProof.Foundations.ReversibleComputation",
+        "PhysProof.Foundations.CellularAutomata",
+        "PhysProof.Foundations.Convention",
+        "PhysProof.Foundations.PhysicalConstants",
+        "PhysProof.Foundations.PhysicalConstantsSI",
+        "PhysProof.Foundations.TrianglePattern",
+        "PhysProof.Foundations.Units",
+        "PhysProof.Targets.DigitalPhysicsBootstrap",
+        "PhysProof.Targets.ItFromBitBridge",
+        "PhysProof.Targets.ItFromBitUAT",
+        "PhysProof.Targets.SpectralGapUndecidability",
+    ):
+        return "compute-info-silicon"
+    if mpath.startswith("PhysProof.Physics.Quantum."):
+        return "quantum-info"
+    if mpath.startswith(("PhysProof.Physics.QFT.", "PhysProof.Physics.GUT.", "PhysProof.Algebra.LieGroup.", "PhysProof.Geometry.FiberBundle.", "PhysProof.Topology.", "PhysProof.CategoryTheory.", "PhysProof.ThirdParty.DeepMind.AQFTDHR", "PhysProof.ThirdParty.DeepMind.GaugePiThree", "PhysProof.ThirdParty.DeepMind.GUTAnomaly", "PhysProof.ThirdParty.DeepMind.BCHZassenhaus")) or mpath.startswith("PhysProof.Targets."):
+        return "qft-gauge-geometry"
+    if mpath.startswith(("PhysProof.Analysis.", "PhysProof.ThirdParty.DeepMind.")):
+        return "operator-spectral"
+    return "operator-spectral"
+
+
+def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
+    """Strip duplicate fingerprints and null/empty optional fields for compact wire shard packing."""
+    tier = doc.get("coverage_tier", "standard")
+    if tier == "kernel_only":
+        out: dict[str, Any] = {
+            "coverage_tier": "kernel_only",
+            "provenance": {
+                "dossier_version": (doc.get("provenance") or {}).get("dossier_version", "research_v3"),
+                "code_license": (doc.get("provenance") or {}).get("code_license", "CC0-1.0"),
+            },
+            "summary": doc.get("summary") or {},
+            "literature": {"bib_keys": ((doc.get("literature") or {}).get("bib_keys") or ["PhysProof2026"])[:2]},
+            "open_next_step": doc.get("open_next_step", "Maintain RootGates parity."),
+        }
+        if (doc.get("provenance") or {}).get("upstream_code"):
+            out["provenance"]["upstream_code"] = doc["provenance"]["upstream_code"]
+        if doc.get("unification_pci"):
+            up = doc["unification_pci"]
+            out["unification_pci"] = {
+                "physics_weight": up["physics_weight"],
+                "computation_weight": up["computation_weight"],
+                "information_weight": up["information_weight"],
+                "unification_role": up["unification_role"],
+                "primary_pillar": up["primary_pillar"],
+            }
+        return out
+
+    out = {k: v for k, v in doc.items() if k != "fingerprints" and v is not None}
+    if isinstance(out.get("counterfactuals"), list) and len(out["counterfactuals"]) == 0:
+        out.pop("counterfactuals", None)
+    if isinstance(out.get("empirical"), dict):
+        emp = dict(out["empirical"])
+        for ek_opt in ("e3_kernel_witnesses", "corpus_validation_links", "benchmarks"):
+            if isinstance(emp.get(ek_opt), list) and len(emp[ek_opt]) == 0:
+                emp.pop(ek_opt, None)
+        if emp.get("observable") is None:
+            emp.pop("observable", None)
+        if isinstance(emp.get("regime_and_breakdown"), dict):
+            rb = dict(emp["regime_and_breakdown"])
+            if rb.get("missing_omnibus_upgrade") is None:
+                rb.pop("missing_omnibus_upgrade", None)
+            emp["regime_and_breakdown"] = rb
+        out["empirical"] = emp
+    if isinstance(out.get("bridge"), dict):
+        br = {k: v for k, v in out["bridge"].items() if v is not None}
+        out["bridge"] = br
+    if isinstance(out.get("literature"), dict):
+        lit = dict(out["literature"])
+        if isinstance(lit.get("lineage"), dict):
+            lin = dict(lit["lineage"])
+            if isinstance(lin.get("modern_refinements"), list) and len(lin["modern_refinements"]) == 0:
+                lin.pop("modern_refinements", None)
+            lit["lineage"] = lin
+        out["literature"] = lit
+    if isinstance(out.get("epistemic_audit"), dict):
+        ea = dict(out["epistemic_audit"])
+        if isinstance(ea.get("adversarial_guards"), list) and len(ea["adversarial_guards"]) == 0:
+            ea.pop("adversarial_guards", None)
+        out["epistemic_audit"] = ea
+    if isinstance(out.get("unification_pci"), dict):
+        up = dict(out["unification_pci"])
+        if isinstance(up.get("cross_pillar_bridges"), list) and len(up["cross_pillar_bridges"]) == 0:
+            up.pop("cross_pillar_bridges", None)
+        out["unification_pci"] = up
+    return out
+
+
+def hydrate_wire_dossier(
+    rd: dict[str, Any],
+    mod: str,
+    kt: dict[str, Any] | None = None,
+    ek: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Losslessly restore wire-omitted defaults when reading a research_dossier from a compiled shard."""
+    kt = kt or {}
+    ek = ek or {}
+    doc = dict(rd)
+    doc.setdefault("module", mod)
+    if "fingerprints" not in doc and isinstance(kt.get("fingerprints"), dict):
+        doc["fingerprints"] = dict(kt["fingerprints"])
+    doc.setdefault("coverage_tier", "standard")
+    prov = dict(doc.get("provenance") or {})
+    prov.setdefault("dossier_version", "research_v3")
+    prov.setdefault("code_license", (kt.get("spdx") or {}).get("license") or "CC0-1.0")
+    prov.setdefault("upstream_code", None)
+    doc["provenance"] = prov
+
+    scopes = kt.get("headline_scopes") or []
+    exp_grade = "none"
+    if scopes:
+        order = {"toy_model": 0, "statement_only": 1, "conditional_on": 2, "refutes": 3, "special_case": 4, "clauses": 5, "whole": 6, "more_general": 7}
+        exp_grade = min((str(s.get("grade") or "none") for s in scopes), key=lambda g: order.get(g, 99))
+    ea = dict(doc.get("epistemic_audit") or {})
+    ea.setdefault("headline_scope_grade", exp_grade)
+    ea.setdefault("permanent_sorry_protected", bool(kt.get("permanent_sorry", False)))
+    ea.setdefault("permanent_e3_ceiling", mod == "PhysProof.Targets.YangMillsMassGap")
+    ea.setdefault("adversarial_guards", list((kt.get("epistemic_audit") or {}).get("adversarial_guards") or [])[:4])
+    ea.setdefault("audit_notes", "Kernel-verified deterministic harness telemetry.")
+    doc["epistemic_audit"] = ea
+
+    lit = dict(doc.get("literature") or {})
+    bks = list(lit.get("bib_keys") or ["PhysProof2026"])
+    lit["bib_keys"] = bks
+    lin = dict(lit.get("lineage") or {})
+    lin.setdefault("origin", {"bib_key": bks[0], "ref": "Corpus verification suite", "role": "Foundational verification contract"})
+    lin.setdefault("direct_formalized_source", {"bib_key": bks[0], "ref": mod.split(".")[-1], "role": "Compile-time Lean 4 gate/harness"})
+    lin.setdefault("modern_refinements", [])
+    lit["lineage"] = lin
+    lit.setdefault("hypothesis_delta", "Exact compile-time kernel harness check.")
+    lit.setdefault(
+        "ecosystem_parity",
+        {
+            "novelty_class": "upstream_port" if prov.get("upstream_code") else "scaffolding_or_toy",
+            "mathlib4": "none (project-specific verification harness)",
+            "physlib_physlean": "none",
+            "coq_rocq": "none",
+            "isabelle_afp": "none",
+            "other_lean": "PhysProof compile-time verification harness",
+        },
+    )
+    doc["literature"] = lit
+
+    etier = str((doc.get("empirical") or {}).get("tier") or ek.get("tier") or "E0")
+    emp = dict(doc.get("empirical") or {})
+    emp["tier"] = etier
+    emp.setdefault("modality", "none" if etier == "E0" else "direct_experiment")
+    emp.setdefault("observable", None if etier == "E0" else "Kernel measurement interval enclosure")
+    emp.setdefault("e3_kernel_witnesses", [])
+    if "corpus_validation_links" not in emp:
+        links = []
+        for ms in (ek.get("own_measurements") or [])[:3]:
+            if ms.get("name"):
+                links.append(
+                    {
+                        "validation_module": mod,
+                        "measurement_decl": str(ms["name"]),
+                        "omnibus_test": None,
+                        "discharge_cert": None,
+                        "e3_predicate_satisfied": False,
+                    }
+                )
+        emp["corpus_validation_links"] = links
+    emp.setdefault("benchmarks", [])
+    rb = dict(emp.get("regime_and_breakdown") or {})
+    rb.setdefault("validity_envelope", "Compile-time Lean 4 kernel environment and rational metrology bounds.")
+    rb.setdefault("where_idealization_breaks", ["Out-of-scope external runtime assumptions outside the Lean kernel"])
+    rb.setdefault("missing_omnibus_upgrade", None)
+    emp["regime_and_breakdown"] = rb
+    doc["empirical"] = emp
+
+    br = dict(doc.get("bridge") or {})
+    br.setdefault("tier", "B0")
+    br.setdefault("status", "none")
+    br.setdefault("target_layer", "none")
+    br.setdefault("target_symbol", None)
+    br.setdefault("rationale", None)
+    br.setdefault("lean_sketch", None)
+    doc["bridge"] = br
+
+    if prov.get("dossier_version") == "research_v3":
+        doc.setdefault("pedagogy", None)
+        doc.setdefault("counterfactuals", [])
+        if isinstance(doc.get("unification_pci"), dict):
+            up = dict(doc["unification_pci"])
+            up.setdefault("cross_pillar_bridges", [])
+            doc["unification_pci"] = up
+        else:
+            pil = infer_canonical_pillar(mod, scopes)
+            wp, wc, wi = PILLAR_SIMPLEX_PRIORS[pil]
+            doc["unification_pci"] = {
+                "physics_weight": wp,
+                "computation_weight": wc,
+                "information_weight": wi,
+                "unification_role": "plumbing_or_gate" if doc["coverage_tier"] == "kernel_only" else "domain_theorem",
+                "primary_pillar": pil,
+                "cross_pillar_bridges": [],
+            }
+        if etier == "E0":
+            doc["metrology_si"] = None
+        elif doc.get("metrology_si") is None and doc["coverage_tier"] == "kernel_only":
+            doc["metrology_si"] = {
+                "si_dimensions": "Dimension-checked rational Measurement enclosure",
+                "codata_or_pdg_anchor": "Omnibus locked DOI measurement registry",
+                "characteristic_lab_scale": "Published experimental 1-sigma interval",
+                "breakdown_scale": "Outside certified experimental uncertainty band",
+                "falsification_protocol": {
+                    "observable_inequality": "|x_pred - x_meas| <= k * sigma",
+                    "apparatus_class": "Locked peer-reviewed Omnibus apparatus",
+                    "refuting_outcome": "Disjoint rational interval outside certified band",
+                    "executable_check_ref": mod,
+                },
+            }
+        doc.setdefault("ai_rlvr", None)
+        doc.setdefault("explorer_hooks", None)
+    return doc
+
 
 def resolve_empirical_tier(
     mpath: str,
@@ -720,17 +1022,22 @@ def build_metadata_v2_and_pplg(
     # runs remain 100% lossless!
     prev_shard_kt: dict[str, dict[str, Any]] = {}
     prev_shard_rd: dict[str, dict[str, Any]] = {}
+    active_mod_paths: set[str] = {str(m["path"]) for m in modules}
     for sdir in (out_dir, default_data_dir):
         if sdir.is_dir():
             for sp in sorted(sdir.glob("dossier-*.json")):
                 try:
                     sdoc = json.loads(sp.read_text(encoding="utf-8"))
                     for mp, ment in (sdoc.get("modules") or {}).items():
+                        if mp not in active_mod_paths:
+                            continue
                         if isinstance(ment, dict):
-                            if mp not in prev_shard_kt and isinstance(ment.get("kernel_truth"), dict):
-                                prev_shard_kt[mp] = ment["kernel_truth"]
+                            kt_prev = ment.get("kernel_truth") if isinstance(ment.get("kernel_truth"), dict) else {}
+                            ek_prev = ment.get("empirical_kernel") if isinstance(ment.get("empirical_kernel"), dict) else {}
+                            if mp not in prev_shard_kt and kt_prev:
+                                prev_shard_kt[mp] = kt_prev
                             if mp not in prev_shard_rd and isinstance(ment.get("research_dossier"), dict):
-                                prev_shard_rd[mp] = ment["research_dossier"]
+                                prev_shard_rd[mp] = hydrate_wire_dossier(ment["research_dossier"], mp, kt_prev, ek_prev)
                 except Exception:
                     pass
 
@@ -781,7 +1088,7 @@ def build_metadata_v2_and_pplg(
     ddir = dossiers_dir or (Path(__file__).resolve().parent.parent / "dossiers")
     if ddir.is_dir():
         for dp in sorted(ddir.rglob("*.json")):
-            if dp.name == "schema.v1.json":
+            if dp.name.startswith("schema."):
                 continue
             try:
                 ddoc = json.loads(dp.read_text(encoding="utf-8"))
@@ -1145,9 +1452,16 @@ def build_metadata_v2_and_pplg(
         soc_bridge = b3_soc_by_mod.get(mpath)
         l3_doc = layer3_by_mod.get(mpath)
 
-        # Determine Bridge tier & Empirical tier
+        # Determine Bridge tier & Empirical tier (auto-detecting PhysProofSoC B2b & PhysProofISA B2a kernel imports!)
+        mod_imp_set = set(mod_imports.get(mpath, ()))
+        has_soc_imp = any(imp.startswith("PhysProofSoC.") for imp in mod_imp_set)
+        has_isa_imp = any(imp.startswith(("PhysProofISA.", "PhysProofOS.")) for imp in mod_imp_set)
         if soc_bridge:
             bridge_tier = "B3"
+        elif has_soc_imp:
+            bridge_tier = "B2b"
+        elif has_isa_imp:
+            bridge_tier = "B2a"
         elif l3_doc and l3_doc.get("bridge", {}).get("tier"):
             bridge_tier = str(l3_doc["bridge"]["tier"])
         else:
@@ -1438,7 +1752,7 @@ def build_metadata_v2_and_pplg(
             },
         }
         if l3_doc is not None:
-            shard_entry["research_dossier"] = l3_doc
+            shard_entry["research_dossier"] = wire_compact_dossier(l3_doc)
             shard_entry["drift"] = {
                 "status": "FRESH" if drift_badges == ["FRESH"] else "STALE",
                 "badges": drift_badges,
@@ -1474,6 +1788,277 @@ def build_metadata_v2_and_pplg(
         if net_audit["has_semantic_edges"]:
             r = node_ext_rows[idx]
             node_ext_rows[idx] = (r[0], r[1], r[2], r[3], r[4], r[5], r[6], min(65535, max(0, net_audit["type_pagerank_q16"][idx])))
+
+    # 10c. 85%-Deterministic 100-Point GUT-PCI Module Scoring Engine (S_K 30 + S_T 20 + S_E 20 + S_B 15 + S_L 15) * eta
+    bib_to_canon_lock: dict[str, str] = lock_doc.get("bib_to_canonical") or {}
+    pcis_rows: list[tuple[int, int, int, int]] = []
+    rlvr_lines: list[str] = []
+    for idx, m in enumerate(modules):
+        mpath = m["path"]
+        area = m["area"]
+        slug = area_to_slug(area)
+        cmm = compact_module_metrics[mpath]
+        ment = shards_by_slug[slug]["modules"][mpath]
+        kt = ment["kernel_truth"]
+        l3_doc = layer3_by_mod.get(mpath)
+        mod_scopes = kt.get("headline_scopes") or []
+        pil = infer_canonical_pillar(mpath, mod_scopes)
+        if l3_doc and isinstance(l3_doc.get("unification_pci"), dict):
+            l3_pil = str(l3_doc["unification_pci"].get("primary_pillar") or "")
+            if l3_pil in PILLAR_TO_IDX:
+                pil = l3_pil
+
+        dag_nodes = int(cmm["proofMass"]["expr_dag_nodes"] or 0)
+        p_ratio = float(cmm["proofMass"]["proof_to_stmt_ratio"] or 0.0)
+        con = cmm["constructivity"]
+        data_comp = int(con["data_computable"] or 0)
+        data_tot = int(con["data_total"] or 0)
+        uses_nd = bool(con["uses_native_decide"])
+        extract_cls = str(con["extract_class"] or "")
+        primary_grade = str(cmm["scopeGrade"] or "none")
+        emp_tier = str(cmm["empiricalTier"] or "E0")
+        bridge_tier = str(cmm["bridgeTier"] or "B0")
+        axioms_list = cmm["axioms"] or []
+        std_axioms = {"propext", "Classical.choice", "Quot.sound"}
+        custom_axioms = [a for a in axioms_list if a not in std_axioms and not a.startswith("Lean.ofReduce")]
+        has_opaque_placeholder = any(a.endswith(".placeholder") or "Holds" in a for a in custom_axioms)
+        has_sorry = (m.get("sorrys", 0) > 0) or ("sorryAx" in axioms_list)
+        has_toy_or_stmt = primary_grade in ("toy_model", "statement_only") or any(
+            str(sc.get("grade")) in ("toy_model", "statement_only") for sc in mod_scopes
+        )
+        degen_cnt = len((cmm["epistemicAudit"] or {}).get("degenerate_signals") or [])
+        thm_cnt = max(0, int(m.get("theorems") or 0))
+        is_probe_degen_dom = (degen_cnt > 0) and (thm_cnt == 0 or degen_cnt >= max(1, (thm_cnt + 1) // 2))
+
+        # S_K (0..30): Purity (0..10) + Proof Mass (0..12) + Scope/Constructivity (0..8)
+        if not has_sorry and not custom_axioms and not uses_nd:
+            sk_pure = 10.0
+        elif not has_sorry and not custom_axioms and uses_nd:
+            sk_pure = 8.0
+        elif not has_sorry and custom_axioms and not has_opaque_placeholder:
+            sk_pure = 4.0
+        elif has_sorry and not has_opaque_placeholder and not is_probe_degen_dom:
+            sk_pure = 1.5
+        else:
+            sk_pure = 0.0
+
+        if is_probe_degen_dom or dag_nodes <= 0:
+            sk_mass = 0.0
+        else:
+            eff_ratio = min(1.0, max(0.25 if thm_cnt > 0 else 0.1, p_ratio / 4.0))
+            sk_mass = 12.0 * min(1.0, math.log1p(dag_nodes) / math.log1p(25000.0)) * eff_ratio
+
+        grade_pts = {
+            "more_general": 5.0,
+            "whole": 5.0,
+            "clauses": 3.5,
+            "special_case": 3.5,
+            "refutes": 3.5,
+            "conditional_on": 1.5,
+        }.get(primary_grade, 2.5 if mpath in tags_by_mod else (1.0 if m.get("guarded") else 0.0))
+        is_cic0 = (not has_sorry) and (len(axioms_list) == 0) and (thm_cnt > 0 or data_tot > 0)
+        has_wasm = mpath in proofs_by_mod
+        if is_cic0 or has_wasm:
+            constr_pts = 3.0
+        elif extract_cls in ("kernel_computable", "decidable_fin") and data_comp >= 2:
+            constr_pts = 2.5
+        elif data_comp >= 1 or len((cmm["epistemicAudit"] or {}).get("adversarial_guards") or []) >= 1:
+            constr_pts = 1.5
+        else:
+            constr_pts = 0.5 if thm_cnt > 0 else 0.0
+        s_k = min(30.0, sk_pure + sk_mass + min(8.0, grade_pts + constr_pts))
+
+        # S_T (0..20): Hard Anti-Barrel Zeroing on Validation/*, Util/*, Axioms/*, All, Linter & 0-theorem barrels
+        is_plumbing_or_val = (
+            area in ("Validation", "Util", "(Root)", "Axioms")
+            or mpath.endswith((".All", ".Linter", ".Smoke"))
+            or (thm_cnt == 0 and data_tot == 0)
+        )
+        if mpath.startswith("PhysProof.Validation.RawData.") and emp_tier in ("E4", "E3.5"):
+            # RawData E4/E3.5 mathematical supermartingale micro-kernels keep bounded synthesis topology credit
+            is_plumbing_or_val = False
+
+        alg = cmm["algebraicSig"]
+        fin_ops = sum(int(v) for v in (alg.get("finite_extractable") or {}).values())
+        ana_ops = sum(int(v) for v in (alg.get("analysis_physics") or {}).values())
+        cmp_ops = sum(int(v) for v in (alg.get("computability_logic") or {}).values())
+        emp_ops = sum(int(v) for v in (alg.get("empirical_metrology") or {}).values())
+
+        # Determine active {P, C, I} domains from deterministic algebraic signature & neighbor pillars
+        neighbor_pillars = {
+            infer_canonical_pillar(modules[nb]["path"])
+            for nb in out_adj[idx]
+            if not modules[nb]["path"].startswith(("PhysProof.Util.", "PhysProof.Validation.", "PhysProof.Axioms."))
+            and modules[nb]["path"] not in ("PhysProof.Linter", "PhysProof.All")
+        }
+        dom_p = (ana_ops + emp_ops >= 3) or pil in ("qft-gauge-geometry", "many-body-condensed", "classical-pde", "gravity-holography", "operator-spectral") or bool(neighbor_pillars & {"qft-gauge-geometry", "many-body-condensed", "classical-pde", "gravity-holography"})
+        dom_c = (cmp_ops >= 2) or (fin_ops >= 6 and data_comp >= 2) or bridge_tier in ("B1", "B2a", "B2b", "B3") or pil in ("compute-info-silicon",)
+        dom_i = pil in ("quantum-info", "compute-info-silicon") or bool(neighbor_pillars & {"quantum-info", "compute-info-silicon"}) or ("Entropy" in mpath or "Info" in mpath or "Bell" in mpath or "Channel" in mpath or "Kolmogorov" in mpath or "Darwinism" in mpath)
+        active_doms = int(dom_p) + int(dom_c) + int(dom_i)
+
+        if is_plumbing_or_val:
+            s_t = 0.0
+        else:
+            tpr = int(cmm["topology"].get("type_pagerank_q16") or 0)
+            f_blast = int(cmm["topology"].get("blast_size") or 0)
+            r_blast = int(cmm["topology"].get("reverse_blast_size") or 0)
+            t_spine = 6.0 * min(1.0, math.log1p(tpr) / math.log1p(16000.0)) + 4.0 * min(1.0, math.log1p(f_blast) / math.log1p(120.0))
+            t_synth = (10.0 * min(1.0, math.log1p(r_blast) / math.log1p(60.0))) if (dag_nodes >= 1200 and thm_cnt >= 2) else 0.0
+            t_role = min(10.0, max(t_spine, t_synth))
+            if active_doms == 3 and (dag_nodes >= 1500 or bridge_tier in ("B2a", "B2b", "B3") or emp_tier in ("E3", "E3.5", "E4")):
+                t_pci = 10.0
+            elif active_doms >= 2 and (len(neighbor_pillars) >= 1 or dag_nodes >= 1000):
+                t_pci = 6.0
+            elif len(neighbor_pillars) >= 2:
+                t_pci = 3.0
+            else:
+                t_pci = 1.0 if thm_cnt > 0 else 0.0
+            s_t = min(20.0, t_role + t_pci)
+
+        # S_E (0..20): Deterministic PriorRegime Metrology Ladder
+        mod_e3_cnt = len(verified_e3_by_mod.get(mpath, []))
+        if emp_tier == "E4":
+            s_e = 20.0
+        elif emp_tier == "E3.5":
+            s_e = 18.0
+        elif emp_tier == "E3":
+            s_e = 17.0 if mod_e3_cnt >= 3 else 15.0
+        elif emp_tier == "E2":
+            s_e = 9.0
+        elif emp_tier == "E1":
+            # 1-hop E3/E4 lab coupling boost for verified B3 hardware bridges
+            coupled_e3 = any(
+                compact_module_metrics[modules[nb]["path"]]["empiricalTier"] in ("E3", "E3.5", "E4")
+                for nb in out_adj[idx]
+            )
+            s_e = 12.0 if (bridge_tier == "B3" and coupled_e3) else 4.0
+        else:
+            coupled_e3_spine = any(
+                compact_module_metrics[modules[nb]["path"]]["empiricalTier"] in ("E3", "E3.5", "E4")
+                for nb in in_adj[idx]
+            )
+            s_e = 5.0 if (coupled_e3_spine and not is_plumbing_or_val and int(cmm["topology"].get("blast_size") or 0) >= 10) else 0.0
+        if area == "Validation" and emp_tier not in ("E4", "E3.5"):
+            s_e = min(9.0, s_e)
+
+        # S_B (0..15): Deterministic Computational / Silicon Lowering
+        if bridge_tier == "B3":
+            s_b = 15.0
+        elif bridge_tier == "B2b":
+            s_b = 10.0
+        elif bridge_tier == "B2a":
+            s_b = 7.0
+        elif has_wasm or is_cic0:
+            s_b = 9.0 if is_cic0 else 7.0
+        elif bridge_tier == "B1" or (extract_cls in ("kernel_computable", "decidable_fin") and data_comp >= 2):
+            s_b = 4.0
+        else:
+            s_b = 0.0
+
+        # S_L (0..15): Gate 17/19-Audited Literature & Novelty
+        lit_pts = 0.0
+        nov_pts = 0.0
+        if mpath in tags_by_mod:
+            lit_pts += 4.0
+        if l3_doc and isinstance(l3_doc.get("literature"), dict):
+            bks = (l3_doc["literature"].get("bib_keys") or [])
+            locked_cnt = sum(
+                1
+                for bk in bks
+                if bib_to_canon_lock.get(bk) in lock_entries
+                and (lock_entries[bib_to_canon_lock[bk]].get("status") in ("verified", "manual_primary_source"))
+            )
+            lit_pts = min(8.0, lit_pts + min(6.0, 2.5 * locked_cnt))
+            nov_cls = str(((l3_doc["literature"].get("ecosystem_parity") or {}).get("novelty_class")) or "")
+            nov_pts = NOVELTY_POINTS.get(nov_cls, 0.0)
+        else:
+            if mod_e3_cnt > 0:
+                lit_pts = min(8.0, lit_pts + 4.0)
+            if is_plumbing_or_val or has_toy_or_stmt or has_opaque_placeholder:
+                nov_pts = 0.0
+            elif cmm["spdxLicense"] != "CC0-1.0":
+                nov_pts = 2.0
+            elif not has_sorry and not custom_axioms:
+                nov_pts = 3.0
+        s_l = min(15.0, lit_pts + nov_pts)
+
+        # Multiplicative Epistemic Integrity Multiplier eta in [0.20, 1.00]
+        if has_toy_or_stmt or has_opaque_placeholder or is_probe_degen_dom:
+            eta = 0.20
+        elif custom_axioms:
+            eta = 0.45
+        elif has_sorry:
+            eta = 0.65
+        else:
+            eta = 1.00
+
+        raw_sum = s_k + s_t + s_e + s_b + s_l
+        gut_score = round(min(20.0 if eta <= 0.20 else 100.0, eta * raw_sum), 1)
+
+        # Barycentric (w_P, w_C, w_I) simplex weights & unification role
+        if l3_doc and isinstance(l3_doc.get("unification_pci"), dict):
+            up = l3_doc["unification_pci"]
+            wp = float(up.get("physics_weight", 0.34))
+            wc = float(up.get("computation_weight", 0.33))
+            wi = float(up.get("information_weight", 0.33))
+            role = str(up.get("unification_role") or "domain_theorem")
+        else:
+            bp_w, bc_w, bi_w = PILLAR_SIMPLEX_PRIORS[pil]
+            tot_ops = max(1, fin_ops + ana_ops + cmp_ops + emp_ops)
+            op_p = (ana_ops + emp_ops) / tot_ops
+            op_c = (cmp_ops + 0.5 * fin_ops) / tot_ops
+            op_i = max(0.05, 1.0 - op_p - op_c)
+            wp = 0.70 * bp_w + 0.30 * op_p
+            wc = 0.70 * bc_w + 0.30 * op_c
+            wi = 0.70 * bi_w + 0.30 * op_i
+            if is_plumbing_or_val:
+                role = "plumbing_or_gate"
+            elif active_doms == 3 and min(wp, wc, wi) >= 0.18 and s_t >= 12.0:
+                role = "triadic_nexus"
+            elif active_doms >= 2 and s_t >= 8.0:
+                role = "dyadic_bridge"
+            elif int(cmm["topology"].get("blast_size") or 0) >= 15:
+                role = "pillar_spine"
+            else:
+                role = "domain_theorem"
+
+        w_sum = max(1e-6, wp + wc + wi)
+        wp_n, wc_n, wi_n = wp / w_sum, wc / w_sum, wi / w_sum
+        wp_q8 = min(255, max(0, int(round(wp_n * 255.0))))
+        wc_q8 = min(255 - wp_q8, max(0, int(round(wc_n * 255.0))))
+        wi_q8 = max(0, 255 - wp_q8 - wc_q8)
+        pil_idx = PILLAR_TO_IDX.get(pil, 0)
+        role_idx = ROLE_TO_IDX.get(role, 0)
+        crown_bit = 1 if (role == "triadic_nexus" or gut_score >= 80.0) and eta >= 0.99 else 0
+        role_pil_byte = ((pil_idx & 0x0F) << 4) | ((crown_bit & 0x01) << 3) | (role_idx & 0x07)
+        pcis_rows.append((wp_q8, wc_q8, wi_q8, role_pil_byte))
+
+        gut_rec = {
+            "score": gut_score,
+            "eta": eta,
+            "s_k": round(s_k, 2),
+            "s_t": round(s_t, 2),
+            "s_e": round(s_e, 2),
+            "s_b": round(s_b, 2),
+            "s_l": round(s_l, 2),
+            "pillar": pil,
+            "role": role,
+            "weights": [round(wp_n, 3), round(wc_n, 3), round(wi_n, 3)],
+        }
+        cmm["gutPci"] = gut_rec
+        kt["gut_pci"] = gut_rec
+
+        if l3_doc and isinstance(l3_doc.get("ai_rlvr"), dict):
+            rlvr_obj = {
+                "module": mpath,
+                "pillar": pil,
+                "gut_pci_score": gut_score,
+                "empirical_tier": emp_tier,
+                "bridge_tier": bridge_tier,
+                "scope_grade": primary_grade,
+                **l3_doc["ai_rlvr"],
+            }
+            rlvr_lines.append(json.dumps(rlvr_obj, separators=(",", ":"), ensure_ascii=False))
 
     # 11. Build PPLG v3 binary (`graph.bin`, ABI frozen)
     g_edges: list[tuple[int, int]] = list(edges)
@@ -1554,6 +2139,20 @@ def build_metadata_v2_and_pplg(
     graph_blob = bytes(g_hdr) + bytes(g_nodes_buf) + bytes(g_edges_buf) + (b"\x00" * pad_len) + bytes(g_ext_buf)
     (out_dir / "graph.bin").write_bytes(graph_blob)
 
+    # 11b. Emit 8-byte-headered `/data/pci-simplex.bin` (`magic="PCIS"`, `v=1`, `sha8`, `u16 node_count` + `4 B * V`)
+    graph_sha8 = hashlib.sha256(graph_blob).digest()[0]
+    pcis_buf = bytearray(struct.pack("<4sBBH", b"PCIS", 1, graph_sha8, min(65535, n_mods)))
+    for r_pcis in pcis_rows:
+        pcis_buf.extend(struct.pack("<BBBB", *r_pcis))
+    (out_dir / "pci-simplex.bin").write_bytes(bytes(pcis_buf))
+
+    # 11c. Emit `/data/rlvr-dossiers.jsonl` open-science RLVR export
+    (out_dir / "rlvr-dossiers.jsonl").write_text(
+        ("\n".join(rlvr_lines) + ("\n" if rlvr_lines else "")),
+        encoding="utf-8",
+        newline="\n",
+    )
+
     # 12. Write compact env-manifest.json (`ppl-env-manifest-v2`) if we have Engine 2A data
     env_manifest_bytes = 0
     if env_raw:
@@ -1571,7 +2170,14 @@ def build_metadata_v2_and_pplg(
         (out_dir / "env-manifest.json").write_text(env_json, encoding="utf-8", newline="\n")
         env_manifest_bytes = len(env_json.encode("utf-8"))
 
-    # 13. Write flat lazy per-area shards `public/data/dossier-<slug>.json`
+    # 13. Write flat lazy per-area shards `public/data/dossier-<slug>.json` (and purge retired ghost shards!)
+    active_shard_names: set[str] = {f"dossier-{slug}.json" for slug in shards_by_slug}
+    for old_sp in sorted(out_dir.glob("dossier-*.json")):
+        if old_sp.name not in active_shard_names:
+            try:
+                old_sp.unlink()
+            except OSError:
+                pass
     shard_stats: dict[str, int] = {}
     for slug, sdoc in sorted(shards_by_slug.items()):
         s_json = json.dumps(sdoc, separators=(",", ":"), ensure_ascii=False) + "\n"

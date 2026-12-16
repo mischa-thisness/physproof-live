@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 E_TIERS = ("E0", "E1", "E2", "E3")
+E_MIG_TIERS = ("E0", "E1", "E2", "E3", "E3.5", "E4")
 B_TIERS = ("B0", "B1", "B2a", "B2b", "B3")
 METRIC_KEYS = (
     "dual_b3_e3",
@@ -70,7 +71,7 @@ def compute_eb_matrix(
     l3_by_mod: dict[str, dict[str, Any]] = {}
     if dossiers_dir and dossiers_dir.is_dir():
         for dp in sorted(dossiers_dir.rglob("*.json")):
-            if dp.name == "schema.v1.json":
+            if dp.name.startswith("schema."):
                 continue
             try:
                 doc = json.loads(dp.read_text(encoding="utf-8"))
@@ -167,7 +168,7 @@ def compute_live_head_metrics(
 
     # Deep dossiers count
     if dossiers_dir and dossiers_dir.is_dir():
-        deep_dossiers = sum(1 for p in dossiers_dir.rglob("*.json") if p.name != "schema.v1.json")
+        deep_dossiers = sum(1 for p in dossiers_dir.rglob("*.json") if not p.name.startswith("schema."))
     else:
         deep_dossiers = int(env_doc.get("deepDossierCount") or 0)
 
@@ -311,7 +312,7 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
                 else:
                     if not MOD_RE.match(str(mig["module"])):
                         errs.append(f"{ctx}.eb_migrations[{j}].module: invalid module")
-                    if mig["from_e"] not in E_TIERS or mig["to_e"] not in E_TIERS:
+                    if mig["from_e"] not in E_MIG_TIERS or mig["to_e"] not in E_MIG_TIERS:
                         errs.append(f"{ctx}.eb_migrations[{j}]: invalid E tier")
                     if mig["from_b"] not in B_TIERS or mig["to_b"] not in B_TIERS:
                         errs.append(f"{ctx}.eb_migrations[{j}]: invalid B tier")

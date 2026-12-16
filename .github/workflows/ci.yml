@@ -216,6 +216,12 @@ jobs:
               slug=$(basename "$shard" .json | sed 's/^dossier-//')
               curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: dossiers/${slug}.json" -H "X-PhysProof-Sha: $SHA" --data-binary @"$shard" "$SYNC_URL/"
             done
+            if [ -f "_fresh/pci-simplex.bin" ]; then
+              curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: pci-simplex.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/pci-simplex.bin "$SYNC_URL/"
+            fi
+            if [ -f "_fresh/rlvr-dossiers.jsonl" ]; then
+              curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: rlvr-dossiers.jsonl" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/rlvr-dossiers.jsonl "$SYNC_URL/"
+            fi
             LIVE_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/meta.json?nocache=1" | python -c "import json,sys; print(json.load(sys.stdin).get('head_sha',''))")
             echo "Verified live /meta.json head_sha=$LIVE_AFTER (expected $SHA)"
             test "$LIVE_AFTER" = "$SHA"

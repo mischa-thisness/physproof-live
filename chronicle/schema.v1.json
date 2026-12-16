@@ -106,9 +106,9 @@
               "required": ["module", "from_e", "from_b", "to_e", "to_b", "note"],
               "properties": {
                 "module": { "$ref": "#/$defs/moduleName" },
-                "from_e": { "enum": ["E0", "E1", "E2", "E3"] },
+                "from_e": { "enum": ["E0", "E1", "E2", "E3", "E3.5", "E4"] },
                 "from_b": { "enum": ["B0", "B1", "B2a", "B2b", "B3"] },
-                "to_e": { "enum": ["E0", "E1", "E2", "E3"] },
+                "to_e": { "enum": ["E0", "E1", "E2", "E3", "E3.5", "E4"] },
                 "to_b": { "enum": ["B0", "B1", "B2a", "B2b", "B3"] },
                 "note": { "type": "string", "minLength": 8, "maxLength": 240 }
               }

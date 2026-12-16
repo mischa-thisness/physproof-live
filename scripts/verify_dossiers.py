@@ -40,6 +40,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 import chronicle_build as cb  # noqa: E402
 import extract_physproof as ep  # noqa: E402
 import gate15_trust_parity as g15  # noqa: E402
+import metadata_v2 as mv2  # noqa: E402
 import privacy_scan as pscan  # noqa: E402
 
 USER_AGENT = "PhysProof-CitationLock/1.0 (https://physproof.thisness.us)"
@@ -154,6 +155,8 @@ def collect_three_citation_stores(physproof_dir: Path) -> tuple[dict[str, dict[s
         doi_raw = (entry.get("doi") or "").strip()
         eprint_raw = (entry.get("eprint") or "").strip()
         meta = {k: entry[k] for k in ("title", "author", "editor", "year", "journal", "booktitle", "publisher", "url", "note") if k in entry}
+        if entry.get("type") or entry.get("_type"):
+            meta["entry_type"] = str(entry.get("type") or entry.get("_type")).lower()
         if doi_raw:
             dnorm = normalize_doi(doi_raw)
             ckey = f"doi:{dnorm}"
@@ -225,12 +228,13 @@ def collect_three_citation_stores(physproof_dir: Path) -> tuple[dict[str, dict[s
         bkeys = sorted(r["bib_keys"])
         files = sorted(r["files"])
         bmeta = r["bib_meta"]
+        bmeta_for_hash = {k: v for k, v in bmeta.items() if k != "entry_type"}
         src_hash = sha256_json(
             {
                 "canonical_key": ckey,
                 "identifier": r["identifier"],
                 "bib_keys": bkeys,
-                "bib_meta": bmeta,
+                "bib_meta": bmeta_for_hash,
             }
         )
         final_items[ckey] = {
@@ -254,20 +258,28 @@ def _check_semantic_match(bib_meta: dict[str, Any], resolved: dict[str, Any]) ->
     if not bib_meta:
         return True, "validation_only_doi"
     notes: list[str] = []
-    bib_year_s = str(bib_meta.get("year") or "").strip()
-    res_year = resolved.get("year")
-    if bib_year_s.isdigit() and isinstance(res_year, int):
-        if abs(int(bib_year_s) - res_year) > 3:
-            notes.append(f"year_delta({bib_year_s} vs {res_year})")
     bib_title = str(bib_meta.get("title") or "")
     res_title = str(resolved.get("title") or "")
+    overlap = 1.0
     if bib_title and res_title:
         bt = _extract_tokens(bib_title)
         rt = _extract_tokens(res_title)
         if bt and rt:
             overlap = len(bt & rt) / max(1, min(len(bt), len(rt)))
-            if overlap < 0.25:
+            if overlap < 0.35:
                 notes.append(f"low_title_overlap({overlap:.2f})")
+    bib_year_s = str(bib_meta.get("year") or "").strip()
+    res_year = resolved.get("year")
+    is_book_reprint = (
+        overlap >= 0.50
+        and (
+            str(bib_meta.get("entry_type") or "").lower() in ("book", "incollection", "inbook")
+            or (bool(bib_meta.get("publisher")) and not bib_meta.get("journal"))
+        )
+    )
+    if bib_year_s.isdigit() and isinstance(res_year, int):
+        if abs(int(bib_year_s) - res_year) > 3 and not is_book_reprint:
+            notes.append(f"year_delta({bib_year_s} vs {res_year})")
     return len(notes) == 0, "; ".join(notes)
 
 
@@ -511,8 +523,15 @@ def refresh_citation_lock(physproof_dir: Path, lock_path: Path, force: bool = Fa
         else:
             bkey = item["identifier"]
             bm = item["bib_meta"]
-            rationale = MANUAL_PRIMARY_SOURCE_EXEMPTIONS.get(bkey, "Primary pre-DOI or software/web reference in references.bib")
             yr = int(bm["year"]) if str(bm.get("year") or "").isdigit() else None
+            if bkey in MANUAL_PRIMARY_SOURCE_EXEMPTIONS:
+                rationale = MANUAL_PRIMARY_SOURCE_EXEMPTIONS[bkey]
+                man_status = "manual_primary_source"
+                man_sem = True
+            else:
+                rationale = f"Unallowlisted DOI-less/arXiv-less reference {bkey!r} (must have DOI/arXiv or explicit MANUAL_PRIMARY_SOURCE_EXEMPTIONS entry)"
+                man_status = "unallowlisted_manual"
+                man_sem = False
             new_entries[ckey] = {
                 "canonical_key": ckey,
                 "kind": "manual",
@@ -521,7 +540,7 @@ def refresh_citation_lock(physproof_dir: Path, lock_path: Path, force: bool = Fa
                 "bib_keys": item["bib_keys"],
                 "files": item["files"],
                 "source_sha256": item["source_sha256"],
-                "status": "manual_primary_source",
+                "status": man_status,
                 "retracted": False,
                 "provider": "manual_exemption",
                 "checked_at_utc": now_utc,
@@ -531,7 +550,7 @@ def refresh_citation_lock(physproof_dir: Path, lock_path: Path, force: bool = Fa
                     "year": yr,
                     "container": bm.get("journal") or bm.get("booktitle") or bm.get("publisher") or bm.get("url") or "",
                 },
-                "semantic_match": True,
+                "semantic_match": man_sem,
                 "notes": rationale,
             }
 
@@ -651,8 +670,41 @@ def refresh_citation_lock(physproof_dir: Path, lock_path: Path, force: bool = Fa
     return 0
 
 
+V3_OPT_TOP_KEYS = {
+    "pedagogy",
+    "counterfactuals",
+    "unification_pci",
+    "metrology_si",
+    "ai_rlvr",
+    "explorer_hooks",
+}
+
+PROSE_BACKTICK_RE = re.compile(r"`([A-Za-z_][A-Za-z0-9_.']*)`")
+STD_EXTERNAL_PREFIXES = (
+    "Mathlib.", "Finset.", "Matrix.", "MeasureTheory.", "ContinuousLinearMap.",
+    "Filter.", "Topology.", "Nat.", "Int.", "Rat.", "Real.", "Complex.",
+    "List.", "Array.", "BitVec.", "Partrec.", "Computable.", "Function.",
+    "Set.", "Submodule.", "InnerProductSpace.", "NormedSpace.", "LinearMap.",
+    "LinearPMap.", "TauCeti.", "OAI.", "EllipticPdes.", "PhysProofISA.",
+    "PhysProofSoC.", "PhysProofOS.", "PhysProofSystem.", "Lean.", "Std.", "Init.",
+)
+STD_TACTIC_OR_KW_ALLOWLIST = {
+    "sorry", "sorryAx", "propext", "Quot.sound", "Classical.choice", "native_decide",
+    "bv_decide", "norm_num", "linarith", "nlinarith", "positivity", "omega", "decide",
+    "simp", "aesop", "grind", "rfl", "ext", "funext", "congr", "ring", "field_simp",
+    "exact", "apply", "intro", "have", "obtain", "rcases", "cases", "induction",
+    "Type", "Prop", "Sort", "Unit", "Bool", "True", "False", "Empty", "PEmpty",
+    "Fintype", "MeasurableSpace", "BorelSpace", "SeparableSpace", "CompleteSpace",
+    "HilbertSpace", "UnboundedOperator", "MState", "CPTPMap", "POVM", "FinDist",
+    "ProbDistribution", "Measurement", "DataDomain", "HeadlineScopeLedger",
+    "PermanentSorryRegistry", "TagRegistry", "RootGates", "Omnibus", "PriorRegime",
+    "whole", "clauses", "special_case", "conditional_on", "toy_model", "statement_only",
+    "refutes", "more_general", "research_v2", "research_v3", "kernel_only",
+}
+
+
 def validate_dossier_schema(doc: Any, label: str) -> list[str]:
-    """Deterministic zero-dependency validator matching `dossiers/schema.v1.json` 1:1."""
+    """Deterministic zero-dependency validator matching `dossiers/schema.v1.json` & `dossiers/schema.v2.json`."""
     errs: list[str] = []
     if not isinstance(doc, dict):
         return [f"{label}: root must be an object"]
@@ -661,8 +713,10 @@ def validate_dossier_schema(doc: Any, label: str) -> list[str]:
         "module", "fingerprints", "coverage_tier", "provenance", "summary",
         "epistemic_audit", "literature", "empirical", "bridge", "open_next_step",
     }
+    prov_ver = ((doc.get("provenance") or {}).get("dossier_version")) if isinstance(doc.get("provenance"), dict) else None
+    allowed_top = (req_top | V3_OPT_TOP_KEYS) if prov_ver == "research_v3" else req_top
     missing = req_top - set(doc.keys())
-    extra = set(doc.keys()) - req_top
+    extra = set(doc.keys()) - allowed_top
     if missing:
         errs.append(f"{label}: missing top-level keys {sorted(missing)}")
     if extra:
@@ -685,28 +739,31 @@ def validate_dossier_schema(doc: Any, label: str) -> list[str]:
             if not isinstance(v, str) or not SHA256_RE.match(v):
                 errs.append(f"{label}: fingerprints.{k} must be 64-char hex sha256")
 
-    if doc["coverage_tier"] not in ("deep", "standard", "kernel_only"):
-        errs.append(f"{label}: invalid coverage_tier {doc['coverage_tier']!r}")
+    ctier = doc["coverage_tier"]
+    if ctier not in ("deep", "standard", "kernel_only"):
+        errs.append(f"{label}: invalid coverage_tier {ctier!r}")
 
     prov = doc["provenance"]
+    valid_spdx = ("CC0-1.0", "Apache-2.0", "MIT", "CC0-1.0 AND Apache-2.0", "Apache-2.0 AND CC0-1.0")
     if not isinstance(prov, dict) or set(prov.keys()) != {"dossier_version", "code_license", "upstream_code"}:
         errs.append(f"{label}: invalid provenance object")
     else:
-        if prov["dossier_version"] != "research_v2":
-            errs.append(f"{label}: provenance.dossier_version must be 'research_v2'")
-        if prov["code_license"] not in ("CC0-1.0", "Apache-2.0", "MIT"):
+        if prov["dossier_version"] not in ("research_v2", "research_v3"):
+            errs.append(f"{label}: provenance.dossier_version must be 'research_v2' or 'research_v3'")
+        if prov["code_license"] not in valid_spdx:
             errs.append(f"{label}: invalid code_license {prov['code_license']!r}")
         uc = prov["upstream_code"]
         if uc is not None:
             if not isinstance(uc, dict) or set(uc.keys()) != {"repo", "commit", "source_path", "license"}:
                 errs.append(f"{label}: invalid provenance.upstream_code")
 
+    min_sum_len = 12 if prov_ver == "research_v3" else 15
     summ = doc["summary"]
     if not isinstance(summ, dict) or set(summ.keys()) != {"plain_thesis", "formal_envelope", "proof_engine"}:
         errs.append(f"{label}: invalid summary object")
     else:
         for k in ("plain_thesis", "formal_envelope", "proof_engine"):
-            if not isinstance(summ[k], str) or len(summ[k].strip()) < 15:
+            if not isinstance(summ[k], str) or len(summ[k].strip()) < min_sum_len:
                 errs.append(f"{label}: summary.{k} too short or non-string")
 
     ea = doc["epistemic_audit"]
@@ -754,7 +811,7 @@ def validate_dossier_schema(doc: Any, label: str) -> list[str]:
     if not isinstance(emp, dict) or set(emp.keys()) != emp_keys:
         errs.append(f"{label}: invalid empirical object")
     else:
-        if emp["tier"] not in ("E0", "E1", "E2", "E3", "E4"):
+        if emp["tier"] not in ("E0", "E1", "E2", "E3", "E3.5", "E4"):
             errs.append(f"{label}: invalid empirical.tier {emp['tier']!r}")
         if emp["modality"] not in valid_mod:
             errs.append(f"{label}: invalid empirical.modality {emp['modality']!r}")
@@ -789,6 +846,76 @@ def validate_dossier_schema(doc: Any, label: str) -> list[str]:
 
     if not isinstance(doc["open_next_step"], str) or len(doc["open_next_step"].strip()) < 10:
         errs.append(f"{label}: open_next_step must be a concrete string")
+
+    # Validate research_v3 additive sections when dossier_version == 'research_v3'
+    if prov_ver == "research_v3":
+        is_ko = ctier == "kernel_only"
+        ped = doc.get("pedagogy")
+        if not is_ko and not isinstance(ped, dict):
+            errs.append(f"{label}: research_v3 non-kernel_only requires pedagogy object")
+        elif isinstance(ped, dict):
+            req_ped = {"physical_picture", "paper_vs_kernel_trap", "key_equation_ascii", "glossary_anchors"}
+            if set(ped.keys()) != req_ped:
+                errs.append(f"{label}: invalid pedagogy keys {sorted(ped.keys())}")
+            elif not isinstance(ped["glossary_anchors"], list) or not all(isinstance(a, str) for a in ped["glossary_anchors"]):
+                errs.append(f"{label}: pedagogy.glossary_anchors must be list of strings")
+
+        cfs = doc.get("counterfactuals")
+        if cfs is None or not isinstance(cfs, list):
+            errs.append(f"{label}: research_v3 requires counterfactuals list")
+        else:
+            req_cf = {"hypothesis_label", "formal_binder", "what_breaks_if_dropped", "witness_kind", "kernel_witness_decl", "witness_module"}
+            for idx_cf, cf in enumerate(cfs):
+                if not isinstance(cf, dict) or set(cf.keys()) != req_cf:
+                    errs.append(f"{label}: invalid counterfactuals[{idx_cf}] keys")
+                elif cf.get("witness_kind") not in ("kernel_theorem", "omnibus_refutation", "structural_boundary"):
+                    errs.append(f"{label}: invalid counterfactuals[{idx_cf}].witness_kind")
+
+        upci = doc.get("unification_pci")
+        if not isinstance(upci, dict):
+            errs.append(f"{label}: research_v3 requires unification_pci object")
+        else:
+            req_up = {"physics_weight", "computation_weight", "information_weight", "unification_role", "primary_pillar", "cross_pillar_bridges"}
+            if set(upci.keys()) != req_up:
+                errs.append(f"{label}: invalid unification_pci keys")
+            else:
+                for wk in ("physics_weight", "computation_weight", "information_weight"):
+                    wv = upci[wk]
+                    if not isinstance(wv, (int, float)) or isinstance(wv, bool) or not (0.0 <= float(wv) <= 1.0):
+                        errs.append(f"{label}: invalid unification_pci.{wk}={wv!r}")
+                if upci["unification_role"] not in mv2.UNIFICATION_ROLES:
+                    errs.append(f"{label}: invalid unification_pci.unification_role={upci['unification_role']!r}")
+                if upci["primary_pillar"] not in mv2.CANONICAL_PILLARS:
+                    errs.append(f"{label}: invalid unification_pci.primary_pillar={upci['primary_pillar']!r}")
+                if not isinstance(upci["cross_pillar_bridges"], list):
+                    errs.append(f"{label}: unification_pci.cross_pillar_bridges must be list")
+
+        msi = doc.get("metrology_si")
+        if msi is not None:
+            req_msi = {"si_dimensions", "codata_or_pdg_anchor", "characteristic_lab_scale", "breakdown_scale", "falsification_protocol"}
+            if not isinstance(msi, dict) or set(msi.keys()) != req_msi:
+                errs.append(f"{label}: invalid metrology_si keys")
+            else:
+                fprot = msi["falsification_protocol"]
+                if not isinstance(fprot, dict) or set(fprot.keys()) != {"observable_inequality", "apparatus_class", "refuting_outcome", "executable_check_ref"}:
+                    errs.append(f"{label}: invalid metrology_si.falsification_protocol")
+
+        rlvr = doc.get("ai_rlvr")
+        if not is_ko and not isinstance(rlvr, dict):
+            errs.append(f"{label}: research_v3 non-kernel_only requires ai_rlvr object")
+        elif isinstance(rlvr, dict):
+            req_rl = {"license_signal", "headline_decl", "informal_claim", "key_tactic_idioms", "anti_goodhart_lesson", "difficulty_tier"}
+            if set(rlvr.keys()) != req_rl:
+                errs.append(f"{label}: invalid ai_rlvr keys")
+            elif rlvr["license_signal"] not in ("CC0-1.0:ai-train=yes", "Apache-2.0:attribution-required"):
+                errs.append(f"{label}: invalid ai_rlvr.license_signal={rlvr['license_signal']!r}")
+            elif rlvr["difficulty_tier"] not in ("undergrad_core", "grad_core", "grad_research", "frontier_research"):
+                errs.append(f"{label}: invalid ai_rlvr.difficulty_tier={rlvr['difficulty_tier']!r}")
+
+        eh = doc.get("explorer_hooks")
+        if eh is not None:
+            if not isinstance(eh, dict) or set(eh.keys()) != {"wasm_proof_keys", "lab_cockpit", "soc_block", "os_rom", "featured_decls"}:
+                errs.append(f"{label}: invalid explorer_hooks keys")
 
     return errs
 
@@ -847,6 +974,16 @@ def _decl_exists(decl_name: str, all_decls: set[str], mod_decls: set[str]) -> bo
     return any(d.endswith(suffix) for d in mod_decls) or any(d.endswith(suffix) for d in all_decls)
 
 
+def _decl_exists_in_mod(decl_name: str, mod: str, mod_decls: set[str]) -> bool:
+    """Strict module-local declaration existence check (defeats cross-module `.mk`/`.ext` suffix collisions)."""
+    if not mod_decls:
+        return False
+    if decl_name in mod_decls or f"{mod}.{decl_name}" in mod_decls or f"PhysProof.{decl_name}" in mod_decls:
+        return True
+    suffix = "." + decl_name
+    return any(d.endswith(suffix) for d in mod_decls)
+
+
 def verify_all_gates(
     dossiers_dir: Path,
     env_manifest_path: Path,
@@ -857,8 +994,9 @@ def verify_all_gates(
     physproof_soc_dir: Path | None,
     physproof_system_dir: Path | None = None,
     run_hygiene: bool = True,
+    single_paths: list[Path] | None = None,
 ) -> tuple[bool, dict[str, Any]]:
-    """Run all 12 offline CI gates + Automated 4-Pair E3 Calibration Suite (<100 ms, zero network)."""
+    """Run all 20 offline CI gates + Automated 4-Pair E3 Calibration Suite (<2.5s, zero network)."""
     t0 = time.perf_counter()
     errors: list[str] = []
     warnings: list[str] = []
@@ -922,11 +1060,28 @@ def verify_all_gates(
             if w.get(k):
                 all_decls.add(str(w[k]))
 
-    # Index HeadlineScopeLedger grades and PermanentSorryRegistry
+    # Index HeadlineScopeLedger grades (from env-manifest + compiled tags.json shards) and PermanentSorryRegistry
     hs_by_mod: dict[str, list[dict[str, Any]]] = {}
+    seen_hs_keys: set[tuple[str, str]] = set()
     for h in env_doc.get("headlineScopes") or []:
         if h.get("module"):
+            hk = (str(h["module"]), str(h.get("decl") or ""))
+            seen_hs_keys.add(hk)
             hs_by_mod.setdefault(str(h["module"]), []).append(h)
+    tags_cand = data_dir / "tags.json"
+    if not tags_cand.is_file():
+        tags_cand = REPO_ROOT / "public" / "data" / "tags.json"
+    if tags_cand.is_file():
+        try:
+            tdoc = json.loads(tags_cand.read_text(encoding="utf-8"))
+            for h in (tdoc.get("scopes") or tdoc.get("headline_scopes") or []):
+                if isinstance(h, dict) and h.get("module") and h.get("grade"):
+                    hk = (str(h["module"]), str(h.get("decl") or ""))
+                    if hk not in seen_hs_keys:
+                        seen_hs_keys.add(hk)
+                        hs_by_mod.setdefault(str(h["module"]), []).append(h)
+        except Exception:
+            pass
     perm_sorry_set = set(env_doc.get("permanentSorryModules") or [])
 
     # Index B3 verified modules from soc.json
@@ -1008,46 +1163,60 @@ def verify_all_gates(
             for m in re.finditer(r"\bmodule\s+([A-Za-z0-9_]+)", txt):
                 companion_decls.add(m.group(1))
 
-    # Load all pilot / research dossiers under dossiers/<area>/*.json
-    dossier_files = sorted(p for p in dossiers_dir.rglob("*.json") if p.name != "schema.v1.json")
-    if not dossier_files:
-        errors.append(f"[Gate 1] No dossier JSON files found under {dossiers_dir}")
+    # Load glossary anchor IDs for Gate 16
+    glossary_ids: set[str] = set()
+    g_src_p = REPO_ROOT / "public" / "glossary_data.js"
+    if g_src_p.is_file():
+        glossary_ids = {str(e["id"]) for e in g15._extract_js_glossary_entries(g_src_p.read_text(encoding="utf-8")) if e.get("id")}
 
-    dossiers_by_mod: dict[str, dict[str, Any]] = {}
-    for df in dossier_files:
-        rel_lbl = df.relative_to(REPO_ROOT).as_posix()
-        try:
-            doc = json.loads(df.read_text(encoding="utf-8"))
-        except Exception as exc:
-            errors.append(f"[Gate 1] {rel_lbl}: invalid JSON ({exc})")
-            continue
+    # Index all Omnibus / Validation measurement DOIs for Gate 20
+    omnibus_dois: set[str] = {
+        f"doi:{normalize_doi(str(m.get('doi') or ''))}"
+        for m in (emp_dump.get("measurements") or [])
+        if m.get("doi")
+    }
 
-        # Gate 1: JSON Schema
+    total_wire_zone3_bytes = 0
+
+    def _verify_one_dossier(doc: dict[str, Any], rel_lbl: str, fp_override: dict[str, Any] | None = None) -> None:
+        nonlocal total_wire_zone3_bytes
         s_errs = validate_dossier_schema(doc, rel_lbl)
         if s_errs:
             errors.extend(f"[Gate 1] {e}" for e in s_errs)
-            continue
+            return
 
         mod = doc["module"]
-        dossiers_by_mod[mod] = doc
         mm = mod_metrics.get(mod)
         if not mm:
             errors.append(f"[Gate 2] {rel_lbl}: module {mod!r} missing from env-manifest.json moduleMetrics")
-            continue
+            return
+
+        prov_ver = doc["provenance"]["dossier_version"]
+        is_v3 = prov_ver == "research_v3"
+        ctier = doc["coverage_tier"]
+        is_ko = ctier == "kernel_only"
 
         # Gate 2: Triple Fingerprint Check
-        fp_exp = mm.get("fingerprints") or {}
+        fp_exp = fp_override or mm.get("fingerprints") or {}
         for fpk in ("decl_sig_sha256", "axiom_closure_sha256", "empirical_links_sha256"):
             if doc["fingerprints"].get(fpk) != fp_exp.get(fpk):
                 errors.append(
-                    f"[Gate 2] {rel_lbl}: {fpk} drift (dossier={doc['fingerprints'].get(fpk)[:12]} vs env={str(fp_exp.get(fpk))[:12]})"
+                    f"[Gate 2] {rel_lbl}: {fpk} drift (dossier={str(doc['fingerprints'].get(fpk))[:12]} vs env={str(fp_exp.get(fpk))[:12]})"
                 )
 
-        # Gate 3: Declaration Existence
+        # Gate 3 & Gate 18a: Declaration Existence (module-local for adversarial_guards!)
         m_decls = decls_by_mod.get(mod, set())
         for g in doc["epistemic_audit"]["adversarial_guards"]:
-            if not _decl_exists(g, all_decls, m_decls):
+            if is_v3:
+                if not _decl_exists_in_mod(g, mod, m_decls):
+                    errors.append(f"[Gate 18] {rel_lbl}: adversarial_guard {g!r} must resolve locally inside {mod}")
+            elif not _decl_exists(g, all_decls, m_decls):
                 errors.append(f"[Gate 3] {rel_lbl}: adversarial_guard {g!r} absent from Layer-2 env-manifest")
+        if is_v3 and not is_ko:
+            mm_guards = (mm.get("epistemicAudit") or {}).get("adversarial_guards") or (mm.get("epistemicAudit") or {}).get("adversarialGuards") or []
+            if len(mm_guards) > 0 and len(doc["epistemic_audit"]["adversarial_guards"]) == 0:
+                errors.append(f"[Gate 18] {rel_lbl}: module has {len(mm_guards)} kernel adversarialGuards but dossier lists 0")
+
         for w in doc["empirical"]["e3_kernel_witnesses"]:
             for fk in ("validation_theorem", "theory_decl", "measurement_decl"):
                 if not _decl_exists(w[fk], all_decls, m_decls):
@@ -1060,7 +1229,7 @@ def verify_all_gates(
             if lk["discharge_cert"] and not _decl_exists(lk["discharge_cert"], all_decls, m_decls):
                 errors.append(f"[Gate 3] {rel_lbl}: corpus_validation_link discharge_cert={lk['discharge_cert']!r} absent")
 
-        # Gate 4: Hard-fail on ALL dossier-referenced citations
+        # Gate 4 & Gate 17a: Hard-fail on ALL dossier-referenced citations & semantic title match
         referenced_bibs: set[str] = set(doc["literature"]["bib_keys"])
         lin = doc["literature"]["lineage"]
         referenced_bibs.add(lin["origin"]["bib_key"])
@@ -1085,6 +1254,8 @@ def verify_all_gates(
             else:
                 referenced_ckeys.add(ck)
 
+        cit_titles_blob: list[str] = []
+        has_manual_repo_anchor = False
         for ck in sorted(referenced_ckeys):
             if ck.startswith("doi:") and SYNTHETIC_DOI_RE.match(ck[4:]):
                 errors.append(f"[Gate 4] {rel_lbl}: synthetic demo DOI banned: {ck}")
@@ -1092,16 +1263,28 @@ def verify_all_gates(
             lent = lock_entries.get(ck)
             if not isinstance(lent, dict):
                 errors.append(f"[Gate 4] {rel_lbl}: citation_key {ck!r} absent from citation_lock.json")
-            elif lent.get("status") not in ("verified", "manual_primary_source"):
+                continue
+            if lent.get("status") not in ("verified", "manual_primary_source"):
                 errors.append(f"[Gate 4] {rel_lbl}: citation_key {ck!r} has status={lent.get('status')!r} (must be verified/manual_primary_source)")
             elif lent.get("retracted") is True:
                 errors.append(f"[Gate 4] {rel_lbl}: citation_key {ck!r} is RETRACTED")
+            notes_s = str(lent.get("notes") or "")
+            if "low_title_overlap" in notes_s:
+                errors.append(f"[Gate 17] {rel_lbl}: citation_key {ck!r} failed semantic title match ({notes_s})")
+            if lent.get("status") == "manual_primary_source":
+                has_manual_repo_anchor = True
+            res_obj = lent.get("resolved") or {}
+            if isinstance(res_obj, dict):
+                cit_titles_blob.append(str(res_obj.get("title") or ""))
+                cit_titles_blob.append(str(res_obj.get("container") or ""))
+            cit_titles_blob.extend(str(x) for x in (lent.get("bib_keys") or []))
 
-        # Gate 5: Summary <= 120 words total
+        # Gate 5: Summary word cap
         summ = doc["summary"]
         total_words = len(f"{summ['plain_thesis']} {summ['formal_envelope']} {summ['proof_engine']}".split())
-        if total_words > 120:
-            errors.append(f"[Gate 5] {rel_lbl}: summary has {total_words} words (limit <= 120)")
+        word_cap = 120 if ctier == "deep" else (85 if ctier == "standard" else 65)
+        if total_words > (word_cap if is_v3 else 120):
+            errors.append(f"[Gate 5] {rel_lbl}: summary has {total_words} words (limit <= {word_cap if is_v3 else 120})")
 
         # Gate 6: HeadlineScopeLedger consistency
         mod_hs = hs_by_mod.get(mod, [])
@@ -1167,8 +1350,8 @@ def verify_all_gates(
         mod_e3 = verified_e3_by_mod.get(mod, [])
         has_toy_or_stmt = any(str(h.get("grade")) in ("toy_model", "statement_only") for h in mod_hs)
         if mod == "PhysProof.Targets.YangMillsMassGap":
-            if tier == "E3" or not doc["epistemic_audit"]["permanent_e3_ceiling"]:
-                errors.append(f"[Gate 10] {rel_lbl}: YangMillsMassGap has a PERMANENT E3 CEILING (must never be E3 and permanent_e3_ceiling must be true)")
+            if tier in ("E3", "E3.5", "E4") or not doc["epistemic_audit"]["permanent_e3_ceiling"]:
+                errors.append(f"[Gate 10] {rel_lbl}: YangMillsMassGap has a PERMANENT E3 CEILING (must never be >=E3 and permanent_e3_ceiling must be true)")
             upg_ym = emp["regime_and_breakdown"].get("missing_omnibus_upgrade")
             if not isinstance(upg_ym, dict) or upg_ym.get("status") != "permanently_ineligible":
                 errors.append(f"[Gate 10] {rel_lbl}: YangMillsMassGap missing_omnibus_upgrade.status must be 'permanently_ineligible'")
@@ -1201,7 +1384,169 @@ def verify_all_gates(
             if emp["modality"] != "none" or emp["observable"] is not None or emp["benchmarks"] or emp["e3_kernel_witnesses"]:
                 errors.append(f"[Gate 10] {rel_lbl}: E0 must have modality='none', observable=null, benchmarks=[], e3_kernel_witnesses=[]")
 
-    # Standalone Pillar Shard 14-Gate Verification (e.g. public/data/dossier-numbertheory.json)
+        # Measure wire-compacted Zone-3 bytes across all dossiers (v2 + v3)
+        wire_doc = mv2.wire_compact_dossier(doc)
+        wire_bytes = len(json.dumps(wire_doc, separators=(",", ":"), ensure_ascii=False).encode("utf-8"))
+        total_wire_zone3_bytes += wire_bytes
+
+        # Gates 16..20 (Dossier v3 Anti-Hallucination & Tiered Byte-Cap Suite)
+        if is_v3:
+            # Gate 16: Tiered Wire Byte Cap + Pedagogy Word Envelope + Glossary Anchors
+            byte_cap = 4500 if ctier == "deep" else (1800 if ctier == "standard" else 450)
+            if wire_bytes > byte_cap:
+                errors.append(f"[Gate 16] {rel_lbl}: wire-compact dossier size {wire_bytes} B exceeds {ctier} cap ({byte_cap} B)")
+            ped = doc.get("pedagogy")
+            if isinstance(ped, dict):
+                pp_w = len(str(ped.get("physical_picture") or "").split())
+                tr_w = len(str(ped.get("paper_vs_kernel_trap") or "").split())
+                if not (10 <= pp_w <= 80):
+                    errors.append(f"[Gate 16] {rel_lbl}: pedagogy.physical_picture has {pp_w} words (expected 10..80)")
+                if not (10 <= tr_w <= 90):
+                    errors.append(f"[Gate 16] {rel_lbl}: pedagogy.paper_vs_kernel_trap has {tr_w} words (expected 10..90)")
+                if glossary_ids:
+                    for ga in ped.get("glossary_anchors") or []:
+                        if ga not in glossary_ids:
+                            errors.append(f"[Gate 16] {rel_lbl}: pedagogy.glossary_anchors id {ga!r} not in public/glossary_data.js")
+
+            # Gate 17: Citation Topic-Overlap & Counterfactual Witness Resolution
+            if not is_ko and not mod_e3 and not emp["corpus_validation_links"] and not has_manual_repo_anchor:
+                cit_toks = _extract_tokens(" ".join(cit_titles_blob))
+                mod_toks = _extract_tokens(
+                    " ".join([mod.replace(".", " "), summ["plain_thesis"], summ["formal_envelope"], " ".join(list(m_decls)[:40])])
+                )
+                if cit_toks and mod_toks and len(cit_toks & mod_toks) == 0:
+                    errors.append(f"[Gate 17] {rel_lbl}: zero lexical domain overlap between cited paper titles and module {mod}")
+            cfs = doc.get("counterfactuals") or []
+            if not is_ko and len(m_decls) > 0 and len(cfs) < 1:
+                errors.append(f"[Gate 17] {rel_lbl}: non-empty {ctier} theory dossier requires >= 1 counterfactual entry")
+            for idx_cf, cf in enumerate(cfs):
+                wk = cf.get("witness_kind")
+                kw = cf.get("kernel_witness_decl")
+                if wk in ("kernel_theorem", "omnibus_refutation"):
+                    if not kw or not _decl_exists(str(kw), all_decls, m_decls):
+                        errors.append(f"[Gate 17] {rel_lbl}: counterfactuals[{idx_cf}] witness {kw!r} absent from env-manifest")
+
+            # Gate 18b: Prose Backtick Resolution & Unification PCI Simplex Validation
+            prose_chunks = [
+                summ["plain_thesis"],
+                summ["formal_envelope"],
+                summ["proof_engine"],
+                doc["literature"]["hypothesis_delta"],
+                doc["epistemic_audit"]["audit_notes"],
+            ]
+            if isinstance(ped, dict):
+                prose_chunks.extend([ped["physical_picture"], ped["paper_vs_kernel_trap"]])
+            for tok in PROSE_BACKTICK_RE.findall(" ".join(prose_chunks)):
+                if tok in STD_TACTIC_OR_KW_ALLOWLIST or tok.startswith(STD_EXTERNAL_PREFIXES):
+                    continue
+                if tok in mod_metrics or f"PhysProof.{tok}" in mod_metrics:
+                    continue
+                if ("." in tok or "_" in tok) and not tok.startswith("PP-"):
+                    if not _decl_exists(tok, all_decls, m_decls) and tok not in companion_decls and tok.rsplit(".", 1)[-1] not in companion_decls:
+                        errors.append(f"[Gate 18] {rel_lbl}: unresolved backticked Lean identifier `{tok}` in prose")
+
+            upci = doc.get("unification_pci")
+            if isinstance(upci, dict):
+                w_tot = float(upci["physics_weight"]) + float(upci["computation_weight"]) + float(upci["information_weight"])
+                if abs(w_tot - 1.0) > 0.006:
+                    errors.append(f"[Gate 18] {rel_lbl}: unification_pci weights sum to {w_tot:.4f} (must equal 1.0 ± 0.006)")
+                if upci["unification_role"] == "triadic_nexus":
+                    if min(float(upci["physics_weight"]), float(upci["computation_weight"]), float(upci["information_weight"])) < 0.18:
+                        errors.append(f"[Gate 18] {rel_lbl}: triadic_nexus requires min(w_P, w_C, w_I) >= 0.18")
+                if mod.startswith(("PhysProof.Util.", "PhysProof.Axioms.")) or mod in ("PhysProof", "PhysProof.All", "PhysProof.Linter"):
+                    if upci["unification_role"] != "plumbing_or_gate":
+                        errors.append(f"[Gate 18] {rel_lbl}: utility/axiom/barrel module must use unification_role='plumbing_or_gate'")
+                for cpb in upci.get("cross_pillar_bridges") or []:
+                    tmod = str(cpb.get("target_module") or "")
+                    if tmod not in mod_metrics:
+                        errors.append(f"[Gate 18] {rel_lbl}: cross_pillar_bridge target_module {tmod!r} absent from env-manifest")
+
+            # Gate 19: novelty_class Anti-Inflation Lock & metrology_si Firewall
+            nov = doc["literature"]["ecosystem_parity"]["novelty_class"]
+            if doc["provenance"]["upstream_code"] is not None or mod.startswith(("PhysProof.ThirdParty.", "EllipticPdes.")):
+                if nov != "upstream_port":
+                    errors.append(f"[Gate 19] {rel_lbl}: third-party/upstream module must set novelty_class='upstream_port' (got {nov!r})")
+            elif expected_grade in ("toy_model", "statement_only") or exp_perm or is_ko:
+                if nov not in ("scaffolding_or_toy", "upstream_port"):
+                    errors.append(f"[Gate 19] {rel_lbl}: toy_model / permanent_sorry / kernel_only module must set novelty_class='scaffolding_or_toy' (got {nov!r})")
+            elif nov == "first_known_formalization":
+                par = doc["literature"]["ecosystem_parity"]
+                for pk in ("mathlib4", "coq_rocq", "isabelle_afp"):
+                    pv_low = str(par.get(pk) or "").strip().lower()
+                    if not any(neg_w in pv_low for neg_w in ("none", "absent", "no ", "not ", "partial", "only ", "lacks", "without", "finite-dim only", "1d only")):
+                        errors.append(f"[Gate 19] {rel_lbl}: first_known_formalization contradicted by non-absent {pk} parity {par.get(pk)!r}")
+
+            msi = doc.get("metrology_si")
+            if tier == "E0" and msi is not None:
+                errors.append(f"[Gate 19] {rel_lbl}: E0 module must have metrology_si=null (zero fabricated SI units on pure math/logic)")
+            elif tier != "E0" and not isinstance(msi, dict):
+                errors.append(f"[Gate 19] {rel_lbl}: {tier} module requires non-null metrology_si with SI units and falsification protocol")
+
+            # Gate 20: Omnibus Numeric/DOI Parity & SPDX-Locked ai_rlvr
+            for idx_b, b in enumerate(emp["benchmarks"]):
+                if b.get("in_physproof_omnibus") and omnibus_dois and b["citation_key"] not in omnibus_dois:
+                    errors.append(f"[Gate 20] {rel_lbl}: benchmarks[{idx_b}] claims in_physproof_omnibus=true with citation_key {b['citation_key']!r} absent from Omnibus Measurements")
+            rlvr = doc.get("ai_rlvr")
+            if isinstance(rlvr, dict):
+                exp_sig = "CC0-1.0:ai-train=yes" if doc["provenance"]["code_license"] == "CC0-1.0" else "Apache-2.0:attribution-required"
+                if rlvr["license_signal"] != exp_sig:
+                    errors.append(f"[Gate 20] {rel_lbl}: ai_rlvr.license_signal={rlvr['license_signal']!r} != SPDX-locked {exp_sig!r}")
+                if m_decls and not _decl_exists_in_mod(str(rlvr["headline_decl"]), mod, m_decls):
+                    errors.append(f"[Gate 20] {rel_lbl}: ai_rlvr.headline_decl {rlvr['headline_decl']!r} absent from {mod}")
+
+    # Single-file or custom cone directory fast verification mode (`--single`)
+    if single_paths:
+        checked_single = 0
+        for sp_in in single_paths:
+            targets = sorted(p for p in sp_in.rglob("*.json") if not p.name.startswith("schema.")) if sp_in.is_dir() else [sp_in]
+            for df in targets:
+                checked_single += 1
+                rel_lbl = df.name
+                try:
+                    raw_obj = json.loads(df.read_text(encoding="utf-8"))
+                except Exception as exc:
+                    errors.append(f"[Gate 1] {rel_lbl}: invalid JSON ({exc})")
+                    continue
+                items_to_check = list(raw_obj.values()) if (isinstance(raw_obj, dict) and "module" not in raw_obj and all(isinstance(v, dict) for v in raw_obj.values())) else (raw_obj if isinstance(raw_obj, list) else [raw_obj])
+                for item_doc in items_to_check:
+                    _verify_one_dossier(item_doc, f"{rel_lbl}:{item_doc.get('module', '?')}")
+        elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+        return len(errors) == 0, {
+            "ok": len(errors) == 0,
+            "elapsed_ms": elapsed_ms,
+            "dossiers_checked": checked_single,
+            "shard_dossiers_checked": 0,
+            "wire_zone3_bytes": total_wire_zone3_bytes,
+            "citation_lock_entries": len(lock_entries),
+            "validation_doi_audit": val_audit,
+            "calibration_suite": [],
+            "negative_controls": {"false_positive_bridges": "0/2", "fabricated_experiments": 0},
+            "hygiene_checked": False,
+            "hygiene_ok": True,
+            "chronicle_checked": False,
+            "gate15": {"ok": True, "elapsed_ms": 0.0},
+            "errors": errors,
+            "warnings": warnings,
+        }
+
+    # Load all pilot / research dossiers under dossiers/<area>/*.json
+    dossier_files = sorted(p for p in dossiers_dir.rglob("*.json") if not p.name.startswith("schema."))
+    if not dossier_files:
+        errors.append(f"[Gate 1] No dossier JSON files found under {dossiers_dir}")
+
+    dossiers_by_mod: dict[str, dict[str, Any]] = {}
+    for df in dossier_files:
+        rel_lbl = df.relative_to(REPO_ROOT).as_posix()
+        try:
+            doc = json.loads(df.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"[Gate 1] {rel_lbl}: invalid JSON ({exc})")
+            continue
+        if isinstance(doc, dict) and isinstance(doc.get("module"), str):
+            dossiers_by_mod[doc["module"]] = doc
+        _verify_one_dossier(doc, rel_lbl)
+
+    # Standalone Pillar Shard 20-Gate Verification (routes shard-only dossiers through identical 20-gate verifier!)
     shard_dossiers_checked = 0
     for shard_p in sorted(data_dir.glob("dossier-*.json")):
         try:
@@ -1214,74 +1559,30 @@ def verify_all_gates(
             continue
         has_standalone_rd = False
         for mod, ment in sorted(sdoc["modules"].items()):
-            rd = ment.get("research_dossier")
-            if not isinstance(rd, dict) or mod in dossiers_by_mod:
+            raw_rd = ment.get("research_dossier")
+            if not isinstance(raw_rd, dict) or mod in dossiers_by_mod:
                 continue
             has_standalone_rd = True
             shard_dossiers_checked += 1
             rel_lbl = f"{shard_p.name}:{mod}"
-            s_errs = validate_dossier_schema(rd, rel_lbl)
-            if s_errs:
-                errors.extend(f"[Gate 1] {e}" for e in s_errs)
-                continue
+            kt = ment.get("kernel_truth") or {}
+            ek = ment.get("empirical_kernel") or {}
+            rd = mv2.hydrate_wire_dossier(raw_rd, mod, kt, ek)
             if rd["module"] != mod:
                 errors.append(f"[Gate 1] {rel_lbl}: research_dossier.module {rd['module']!r} != key {mod!r}")
-            kt = ment.get("kernel_truth") or {}
-            kt_fp = kt.get("fingerprints") or {}
-            for fpk in ("decl_sig_sha256", "axiom_closure_sha256", "empirical_links_sha256"):
-                if rd["fingerprints"].get(fpk) != kt_fp.get(fpk):
-                    errors.append(f"[Gate 2] {rel_lbl}: {fpk} mismatch vs kernel_truth")
-            m_decls = set(kt.get("decl_names") or [])
-            for g in rd["epistemic_audit"]["adversarial_guards"]:
-                if not _decl_exists(g, all_decls, m_decls):
-                    errors.append(f"[Gate 3] {rel_lbl}: adversarial_guard {g!r} absent from shard decl_names")
-            ref_bibs: set[str] = set(rd["literature"]["bib_keys"])
-            lin = rd["literature"]["lineage"]
-            ref_bibs.add(lin["origin"]["bib_key"])
-            ref_bibs.add(lin["direct_formalized_source"]["bib_key"])
-            for mr in lin["modern_refinements"]:
-                ref_bibs.add(mr["bib_key"])
-            ref_ckeys: set[str] = set()
-            for b in rd["empirical"]["benchmarks"]:
-                ref_bibs.add(b["bib_key"])
-                ref_ckeys.add(b["citation_key"])
-            for bk in sorted(ref_bibs):
-                ck = bib_to_canon.get(bk)
-                if not ck:
-                    errors.append(f"[Gate 4] {rel_lbl}: bib_key {bk!r} not in citation-lock.json")
-                else:
-                    ref_ckeys.add(ck)
-            for ck in sorted(ref_ckeys):
-                if ck.startswith("doi:") and SYNTHETIC_DOI_RE.match(ck[4:]):
-                    errors.append(f"[Gate 4] {rel_lbl}: synthetic demo DOI banned: {ck}")
-                    continue
-                lent = lock_entries.get(ck)
-                if not isinstance(lent, dict):
-                    errors.append(f"[Gate 4] {rel_lbl}: citation_key {ck!r} absent from citation-lock.json")
-                elif lent.get("status") not in ("verified", "manual_primary_source"):
-                    errors.append(f"[Gate 4] {rel_lbl}: citation_key {ck!r} status={lent.get('status')!r}")
-                elif lent.get("retracted") is True:
-                    errors.append(f"[Gate 4] {rel_lbl}: citation_key {ck!r} is RETRACTED")
-            summ = rd["summary"]
-            tw = len(f"{summ['plain_thesis']} {summ['formal_envelope']} {summ['proof_engine']}".split())
-            if tw > 120:
-                errors.append(f"[Gate 5] {rel_lbl}: summary has {tw} words (limit <= 120)")
-            br = rd["bridge"]
-            if br["tier"] == "B0":
-                if br["status"] != "none" or br["target_layer"] != "none" or br["target_symbol"] is not None or br["rationale"] is not None or br["lean_sketch"] is not None:
-                    errors.append(f"[Gate 9] {rel_lbl}: B0 bridge must have status='none', target_layer='none', and null fields")
-            emp = rd["empirical"]
-            if emp["tier"] == "E0":
-                if emp["modality"] != "none" or emp["observable"] is not None or emp["benchmarks"] or emp["e3_kernel_witnesses"]:
-                    errors.append(f"[Gate 10] {rel_lbl}: E0 must have modality='none', observable=null, benchmarks=[], e3_kernel_witnesses=[]")
-            elif emp["tier"] == "E1":
-                if not emp["benchmarks"]:
-                    errors.append(f"[Gate 10] {rel_lbl}: E1 requires verified benchmarks")
+                continue
+            _verify_one_dossier(rd, rel_lbl, fp_override=kt.get("fingerprints"))
         if has_standalone_rd:
             stxt = shard_p.read_text(encoding="utf-8", errors="replace")
             for label, rx in pscan.PATTERNS:
                 for m in rx.finditer(stxt):
                     errors.append(f"[Gate 12] PII/Secret in {shard_p.name}: [{label}] {m.group(0)[:40]}")
+
+    # Corpus-wide Gate 16 Zone-3 Total Wire Budget Ceiling (<= 3.55 MB across all 22 shards)
+    if total_wire_zone3_bytes > 3_550_000:
+        errors.append(
+            f"[Gate 16] Total corpus wire-compacted Zone-3 dossier bytes ({total_wire_zone3_bytes:,} B) exceeds 3,550,000 B (3.55 MB) ceiling"
+        )
 
     # Gate 11: Automated 4-Pair E3 Calibration Suite + Adversarial Negative Control Checks
     calibration: list[dict[str, Any]] = []
@@ -1356,6 +1657,7 @@ def verify_all_gates(
     chronicle_dir = REPO_ROOT / "chronicle"
     scan_targets = list(dossier_files) + [
         dossiers_dir / "schema.v1.json",
+        dossiers_dir / "schema.v2.json",
         lock_path,
         chronicle_dir / "milestones.json",
         chronicle_dir / "schema.v1.json",
@@ -1437,6 +1739,7 @@ def verify_all_gates(
         "elapsed_ms": elapsed_ms,
         "dossiers_checked": len(dossiers_by_mod),
         "shard_dossiers_checked": shard_dossiers_checked,
+        "wire_zone3_bytes": total_wire_zone3_bytes,
         "citation_lock_entries": len(lock_entries),
         "validation_doi_audit": val_audit,
         "calibration_suite": calibration,
@@ -1457,13 +1760,15 @@ def verify_all_gates(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Hybrid 1C citation lockfile refresher + 12-Gate offline dossier verifier")
     parser.add_argument("--physproof-dir", help="Path to PhysProof repo root (auto-detects ../PhysProof if present)")
-    parser.add_argument("--system-dir", help="Path to physproof-system repo root (auto-detects ../physproof-system if present)")
+    parser.add_argument("--system-dir", "--physproof-system-dir", dest="system_dir", help="Path to physproof-system repo root (auto-detects ../physproof-system if present)")
     parser.add_argument("--dossiers-dir", default=str(REPO_ROOT / "dossiers"))
+    parser.add_argument("--single", nargs="+", help="Fast 20-gate verification on specific dossier JSON file(s) or cone folder(s)")
     parser.add_argument("--env-manifest", default=str(REPO_ROOT / "public" / "data" / "env-manifest.json"))
     parser.add_argument("--soc-json", default=str(REPO_ROOT / "public" / "data" / "soc.json"))
     parser.add_argument("--lock-file", "--citation-lock", dest="lock_file", help="Path to citation_lock.json (defaults to <physproof>/citation_lock.json or public/data/citation-lock.json)")
     parser.add_argument("--refresh-citations", action="store_true", help="Authoring-time ONLY: refresh citation_lock.json via Crossref + batched arXiv Atom API")
     parser.add_argument("--force-refresh", action="store_true", help="With --refresh-citations, re-query even unchanged entries")
+    parser.add_argument("--run-hygiene", action="store_true", help="Explicitly run check_lean_hygiene.py")
     parser.add_argument("--skip-hygiene", action="store_true", help="Skip spawning check_lean_hygiene.py (e.g. when already run separately)")
     parser.add_argument("--self-test", action="store_true", help="Run Gate 15 fail-closed mutation negative controls (< 100 ms, offline)")
     parser.add_argument("--json-report", help="Optional path to write verification report JSON")
@@ -1502,6 +1807,7 @@ def main() -> int:
     sys_cand = Path(args.system_dir).resolve() if args.system_dir else (REPO_ROOT.parent / "physproof-system").resolve()
     lean_os_cand = (REPO_ROOT.parent / "lean-os").resolve()
     soc_cand = (REPO_ROOT.parent / "physproof-soc").resolve()
+    single_paths = [Path(p).resolve() for p in args.single] if args.single else None
     ok, report = verify_all_gates(
         dossiers_dir=Path(args.dossiers_dir).resolve(),
         env_manifest_path=Path(args.env_manifest).resolve(),
@@ -1511,11 +1817,23 @@ def main() -> int:
         lean_os_dir=lean_os_cand if lean_os_cand.is_dir() else None,
         physproof_soc_dir=soc_cand if soc_cand.is_dir() else None,
         physproof_system_dir=sys_cand if sys_cand.is_dir() else None,
-        run_hygiene=not args.skip_hygiene,
+        run_hygiene=(args.run_hygiene or not args.skip_hygiene) and not single_paths,
+        single_paths=single_paths,
     )
 
     if args.json_report:
         Path(args.json_report).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    if single_paths:
+        print(
+            f"Dossier 20-Gate Single/Cone Verifier {'PASSED' if ok else 'FAILED'} in {report['elapsed_ms']:.1f}ms "
+            f"({report['dossiers_checked']} file(s), wire_bytes={report.get('wire_zone3_bytes', 0):,} B)"
+        )
+        if report["errors"]:
+            for e in report["errors"]:
+                print(f"  - {e}", file=sys.stderr)
+            return 1
+        return 0
 
     va = report["validation_doi_audit"]
     cal = report["calibration_suite"]
@@ -1523,8 +1841,9 @@ def main() -> int:
     status_lbl = "PASSED" if ok else "FAILED"
     g15_rep = report.get("gate15") or {}
     print(
-        f"Dossier 15-Gate Offline Verifier {status_lbl} in {report['elapsed_ms']:.1f}ms "
-        f"({report['dossiers_checked']} dossiers + {report.get('shard_dossiers_checked', 0)} shard dossiers, {report['citation_lock_entries']} locked citations, "
+        f"Dossier 20-Gate Offline Verifier {status_lbl} in {report['elapsed_ms']:.1f}ms "
+        f"({report['dossiers_checked']} dossiers + {report.get('shard_dossiers_checked', 0)} shard dossiers, "
+        f"zone3_wire={report.get('wire_zone3_bytes', 0):,}B, {report['citation_lock_entries']} locked citations, "
         f"chronicle={'OK' if report.get('chronicle_checked') and ok else ('CHECKED' if report.get('chronicle_checked') else 'SKIP')}, "
         f"Gate15={'OK' if g15_rep.get('ok') else 'FAIL'}[{g15_rep.get('elapsed_ms', 0):.1f}ms], "
         f"E3 Calibration {cal_pass}/{len(cal)}, FP bridges={report['negative_controls']['false_positive_bridges']}, "

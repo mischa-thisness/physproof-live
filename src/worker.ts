@@ -3254,19 +3254,23 @@ async function handleSyncUpload(
   }
 
   if (target && /^dossiers\/[a-zA-Z0-9_-]{1,64}\.json$/.test(target)) {
-    const text = await request.text();
-    let parsed: { schema?: string; area_slug?: string; modules?: Record<string, unknown> };
-    try {
-      parsed = JSON.parse(text);
-    } catch (_) {
+    const buf = await request.arrayBuffer();
+    if (buf.byteLength < 32 || buf.byteLength > 20 * 1024 * 1024) {
+      return jsonResponse({ error: 'invalid_dossier_shard_size', bytes: buf.byteLength }, 400);
+    }
+    const u8 = new Uint8Array(buf);
+    // Zero-parse <12 MB isolate heap check: validate UTF-8 prefix envelope & closing brace without V8 JSON.parse()
+    const headStr = new TextDecoder().decode(u8.subarray(0, Math.min(256, u8.byteLength)));
+    const tailStr = new TextDecoder().decode(u8.subarray(Math.max(0, u8.byteLength - 32))).trim();
+    if (!headStr.trimStart().startsWith('{') || !tailStr.endsWith('}')) {
       return jsonResponse({ error: 'invalid_dossier_shard_json' }, 400);
     }
-    if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'ppl-dossier-shard-v2' || typeof parsed.modules !== 'object' || !parsed.modules) {
+    if (!/"schema"\s*:\s*"ppl-dossier-shard-v2"/.test(headStr)) {
       return jsonResponse({ error: 'invalid_dossier_shard_schema' }, 400);
     }
     const slug = target.slice('dossiers/'.length, -'.json'.length);
-    const crc = crc32HexWasm(text);
-    await env.CORPUS_R2.put(`head/dossiers/${slug}.json`, text, {
+    const crc = crc32HexWasm(u8);
+    await env.CORPUS_R2.put(`head/dossiers/${slug}.json`, buf, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
@@ -3275,10 +3279,48 @@ async function handleSyncUpload(
       ok: true,
       file: target,
       area: slug,
-      module_count: Object.keys(parsed.modules).length,
-      bytes: text.length,
+      streaming_put: true,
+      bytes: u8.byteLength,
       crc32: crc,
     });
+  }
+
+  if (target === 'pci-simplex.bin') {
+    const buf = await request.arrayBuffer();
+    if (buf.byteLength < 8 || buf.byteLength > 512 * 1024) {
+      return jsonResponse({ error: 'invalid_pcis_size', bytes: buf.byteLength }, 400);
+    }
+    const u8 = new Uint8Array(buf);
+    if (u8[0] !== 0x50 || u8[1] !== 0x43 || u8[2] !== 0x49 || u8[3] !== 0x53 || u8[4] !== 1) {
+      return jsonResponse({ error: 'invalid_pcis_magic' }, 400);
+    }
+    const dv = new DataView(u8.buffer, u8.byteOffset, 8);
+    const nodeCount = dv.getUint16(6, true);
+    if (u8.byteLength !== 8 + nodeCount * 4) {
+      return jsonResponse({ error: 'pcis_length_mismatch', expected: 8 + nodeCount * 4, actual: u8.byteLength }, 400);
+    }
+    const crc = crc32HexWasm(u8);
+    await env.CORPUS_R2.put('head/pci-simplex.bin', buf, {
+      httpMetadata: { contentType: 'application/octet-stream' },
+      customMetadata: { crc32: crc, nodes: String(nodeCount) },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/pci-simplex.bin']));
+    return jsonResponse({ ok: true, file: 'pci-simplex.bin', nodes: nodeCount, bytes: u8.byteLength, crc32: crc });
+  }
+
+  if (target === 'rlvr-dossiers.jsonl') {
+    const buf = await request.arrayBuffer();
+    if (buf.byteLength > 16 * 1024 * 1024) {
+      return jsonResponse({ error: 'invalid_rlvr_size', bytes: buf.byteLength }, 400);
+    }
+    const u8 = new Uint8Array(buf);
+    const crc = crc32HexWasm(u8);
+    await env.CORPUS_R2.put('head/rlvr-dossiers.jsonl', buf, {
+      httpMetadata: { contentType: 'application/x-ndjson; charset=utf-8' },
+      customMetadata: { crc32: crc },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/rlvr-dossiers.jsonl']));
+    return jsonResponse({ ok: true, file: 'rlvr-dossiers.jsonl', bytes: u8.byteLength, crc32: crc });
   }
 
   if (
@@ -3524,6 +3566,80 @@ async function dispatchFetch(
   const dossierMatch = pathname.match(/^\/dossier-([a-zA-Z0-9_-]{1,64})\.json$/);
   if (dossierMatch) {
     return handleDossierShard(dossierMatch[1], request, env, ctx);
+  }
+
+  if (pathname === '/pci-simplex.bin') {
+    const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+    return withEdgeCache(
+      `${url.origin}/pci-simplex.bin`,
+      request,
+      ctx,
+      async () => {
+        try {
+          const obj = await env.CORPUS_R2.get('head/pci-simplex.bin');
+          if (obj) {
+            return new Response(obj.body, {
+              status: 200,
+              headers: {
+                'Content-Type': 'application/octet-stream',
+                'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+                ETag: obj.httpEtag,
+                'X-Corpus-Source': 'r2',
+                ...SECURITY_HEADERS,
+                ...READONLY_AGENT_HEADERS,
+              },
+            });
+          }
+        } catch (_) {}
+        const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/pci-simplex.bin', request.url)));
+        if (assetRes.status !== 404) {
+          return withReadonlyAgentHeaders(assetRes, {
+            'Content-Type': 'application/octet-stream',
+            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            'X-Corpus-Source': 'assets',
+          });
+        }
+        return readonlyJsonResponse({ error: 'pci_simplex_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
+      },
+      bypass
+    );
+  }
+
+  if (pathname === '/rlvr-dossiers.jsonl') {
+    const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+    return withEdgeCache(
+      `${url.origin}/rlvr-dossiers.jsonl`,
+      request,
+      ctx,
+      async () => {
+        try {
+          const obj = await env.CORPUS_R2.get('head/rlvr-dossiers.jsonl');
+          if (obj) {
+            return new Response(obj.body, {
+              status: 200,
+              headers: {
+                'Content-Type': 'application/x-ndjson; charset=utf-8',
+                'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+                ETag: obj.httpEtag,
+                'X-Corpus-Source': 'r2',
+                ...SECURITY_HEADERS,
+                ...READONLY_AGENT_HEADERS,
+              },
+            });
+          }
+        } catch (_) {}
+        const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/rlvr-dossiers.jsonl', request.url)));
+        if (assetRes.status !== 404) {
+          return withReadonlyAgentHeaders(assetRes, {
+            'Content-Type': 'application/x-ndjson; charset=utf-8',
+            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            'X-Corpus-Source': 'assets',
+          });
+        }
+        return readonlyJsonResponse({ error: 'rlvr_dossiers_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
+      },
+      bypass
+    );
   }
 
   if (pathname === '/favicon.ico') {

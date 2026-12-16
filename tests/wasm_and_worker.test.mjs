@@ -1669,7 +1669,7 @@ test('v0.11.0 pure-Lean metadata invariants: retired PLAIN/phase, dynamic Silico
     );
     fs.writeFileSync(
       path.join(repoDir, 'PhysProof.lean'),
-      'import PhysProof.Physics.Demo\n\n/-! Root PhysProof barrel module. -/\n'
+      'import PhysProof.Physics.Demo\n\n/-! PhysProof Root — Top-level verification barrel module. -/\n'
     );
     fs.writeFileSync(
       path.join(repoDir, 'PhysProof', 'Physics', 'Demo.lean'),
@@ -1684,7 +1684,7 @@ test('v0.11.0 pure-Lean metadata invariants: retired PLAIN/phase, dynamic Silico
     fs.writeFileSync(
       path.join(repoDir, 'PhysProof', 'Validation', 'PermanentSorryRegistry.lean'),
       [
-        '/-! Permanent sorry module registry. -/',
+        '/-! Permanent Sorry Registry — Guards open frontier research gap modules. -/',
         'namespace PhysProof.Validation',
         'def permanentSorryModules : List Name := [',
         '  `PhysProof.Physics.Demo',
@@ -1695,7 +1695,7 @@ test('v0.11.0 pure-Lean metadata invariants: retired PLAIN/phase, dynamic Silico
     fs.writeFileSync(
       path.join(repoDir, 'PhysProof', 'Validation', 'HeadlineScopeLedger.lean'),
       [
-        '/-! Honest scope ledger for headline theorems. -/',
+        '/-! Headline Scope Ledger — Graded scope and axiom-closure ledger for headline theorems. -/',
         'headline_scope PhysProof.demo_stone',
         '  (pillar := "yang-mills")',
         '  (source := "Reed and Simon vol. I, VIII.7")',
@@ -1712,7 +1712,7 @@ test('v0.11.0 pure-Lean metadata invariants: retired PLAIN/phase, dynamic Silico
     fs.writeFileSync(
       path.join(repoDir, 'PhysProof', 'Validation', 'TagRegistry.lean'),
       [
-        '/-! Permanent PP-XXXX tags and LitWork citations. -/',
+        '/-! Tag Registry — Permanent PP-XXXX tags and LitWork citations. -/',
         'add_to_phys_tag "PP-0006" "Stone bijection" PhysProof.demo_stone',
         'add_to_phys_tier kernel_pure "yang-mills" PhysProof.demo_stone',
         'add_to_lit_ref RS "I VIII.7-8" "generator bijection" PhysProof.demo_stone',
@@ -6105,4 +6105,38 @@ test('v0.18.62 clamped 3-line error cards, rollover date+time pills, multi-day d
   assert.ok(liveCss.includes('#live-pane[data-tel-solo="1"]') && liveCss.includes('.live-streams[data-cols="2"][data-has-tel="1"]'));
   assert.ok(appCss.length <= 160000 && appJs.length <= 132000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
+});
+
+test('GUT-PCI Wave 0C: <12 MB Uint8Array streaming Worker PUT, PCIS 8-byte binary sidecar, 53-ghost purge & 20-Gate Dossier v3 verifier', async () => {
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+  const dossierUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
+  const schemaV2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'dossiers', 'schema.v2.json'), 'utf8'));
+  const chronSchema = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'schema.v1.json'), 'utf8'));
+
+  // 1. Streaming Uint8Array PUT dossiers/<slug>.json (zero V8 JSON.parse OOM) & LRU cap
+  assert.ok(
+    workerSrc.includes('streaming_put: true') &&
+      workerSrc.includes("env.CORPUS_R2.put(`head/dossiers/${slug}.json`, buf"),
+    'Worker dossier PUT must stream ArrayBuffer/Uint8Array without full JSON.parse'
+  );
+  assert.ok(wranglerSrc.includes('"/pci-simplex.bin"') && wranglerSrc.includes('"/rlvr-dossiers.jsonl"'));
+  assert.ok(dossierUiSrc.includes('const MAX_DOSSIER_SHARDS = 2;') && dossierUiSrc.includes('const MAX_CACHED_MODULES = 48;'));
+
+  // 2. Schema v2 & Chronicle E3.5/E4 migration enums
+  assert.deepEqual(schemaV2.properties.provenance.properties.dossier_version.enum, ['research_v2', 'research_v3']);
+  assert.ok(schemaV2.properties.pedagogy && schemaV2.properties.counterfactuals && schemaV2.properties.unification_pci && schemaV2.properties.metrology_si && schemaV2.properties.ai_rlvr);
+  const ebMigProps = chronSchema.properties.milestones.items.properties.eb_migrations.items.properties;
+  assert.deepEqual(ebMigProps.to_e.enum, ['E0', 'E1', 'E2', 'E3', 'E3.5', 'E4']);
+
+  // 3. Verify 53 retired vendor ghost modules are purged and 8-byte PCIS header matches graph.bin node count
+  assert.equal(fs.existsSync(path.join(ROOT, 'public', 'data', 'dossier-vendor-quantuminfo.json')), false);
+  assert.equal(fs.existsSync(path.join(ROOT, 'public', 'data', 'dossier-vendor-classicalinfo.json')), false);
+  const graphBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  const nMods = graphBuf.readUInt32LE(8);
+  const pcisBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'pci-simplex.bin'));
+  assert.equal(pcisBuf.subarray(0, 4).toString('ascii'), 'PCIS');
+  assert.equal(pcisBuf[4], 1, 'PCIS version must be 1');
+  assert.equal(pcisBuf.readUInt16LE(6), nMods, 'PCIS u16 node_count at offset 6 must match graph.bin');
+  assert.equal(pcisBuf.length, 8 + 4 * nMods, 'PCIS payload must equal 8 + 4*V bytes');
 });

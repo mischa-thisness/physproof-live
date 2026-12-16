@@ -255,26 +255,26 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
     },
     "fidelity": {
         "divergences": (
-            "Across the 38 pillar headline declarations in PhysProof/Validation/HeadlineScopeLedger.lean, "
-            "scope grades are whole=15, clauses=4, conditional_on=1, toy_model=18 (PP-0006, PP-0009, PP-0010, "
-            "PP-0022, PP-0023, PP-0027..PP-0030, PP-0032..PP-0036, and PP-0038 graded whole; PP-0024, PP-0025, "
-            "PP-0031, and PP-0037 graded clauses); honest grades and kernel axiom closures are recorded in "
-            "alignment.statements. Pure-kernel flagship mathematical landmarks (PP-0101..PP-0161) are promoted "
-            "in status.main_results and verified at compile time to depend only on propext, Classical.choice, "
-            "and Quot.sound. status.axioms includes live project axioms, vendored axioms (0 across both "
-            "vendor/lean-quantuminfo/ and vendor/elliptic-pde/), and native_decide compiler-trust auxiliaries. "
-            "Vendored vendor/lean-quantuminfo/ files also retain upstream sorrys outside the PhysProof project "
-            "sorry_count (vendor/elliptic-pde/ has 0 sorrys and 0 axioms); permanent-by-design research frontier "
-            "sorrys are tracked explicitly in PhysProof/Validation/PermanentSorryRegistry.lean."
+            "Across all graded pillar headline declarations in PhysProof/Validation/HeadlineScopeLedger.lean "
+            "(and sharded verification roots under PhysProof/Validation/Shards/), every headline is classified "
+            "into one of the 9 canonical GUT-PCI unification pillars (operator-spectral, quantum-info, "
+            "qft-gauge-geometry, many-body-condensed, classical-pde, gravity-holography, compute-info-silicon, "
+            "number-theory-zeta, empirical-epistemic) with honest scope grades (whole, clauses, special_case, "
+            "conditional_on, toy_model) and exact kernel axiom closures recorded in alignment.statements. "
+            "Pure-kernel flagship mathematical landmarks are promoted in status.main_results and verified at "
+            "compile time to depend only on propext, Classical.choice, and Quot.sound. status.axioms includes "
+            "live project axioms, vendored axioms (0 across all vendored trees), and native_decide compiler-trust "
+            "auxiliaries; permanent-by-design research frontier sorrys are tracked explicitly in "
+            "PhysProof/Validation/PermanentSorryRegistry.lean."
         ),
     },
     "review": {
         "status": "agent-reviewed",
         "notes": (
-            "Machine-checked on every build by 8 root linters (7 zero-error: vacuousDecl, sorryInDef, "
-            "barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness; plus 1 "
-            "pinned-baseline unusedPhysicsHyp), two-sided project and vendored axiom inventory gates, "
-            "sorry-def carrier confinement, PermanentSorryRegistry validation, Omnibus completeness, "
+            "Machine-checked on every build by 9 root linters (8 zero-error: vacuousDecl, sorryInDef, "
+            "barePropField, impossibleInstance, synTaut, checkUnivs, universeBumpWitness, tierZeroHygiene; "
+            "plus 1 pinned-baseline unusedPhysicsHyp), two-sided project and vendored axiom inventory gates, "
+            "sorry-def and sorry-thm carrier confinement, PermanentSorryRegistry validation, Omnibus completeness, "
             "0F5X premise-witness probes, and HeadlineScopeLedger negative controls. No human peer review claimed."
         ),
     },
