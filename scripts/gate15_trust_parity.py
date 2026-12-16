@@ -354,7 +354,8 @@ def _resolve_target_repo_path(target: str, explicit_repo: str = "") -> tuple[str
         if rel.startswith("Lake/"):
             return ("lean4", f"src/lake/{rel}")
         if rel.startswith("OAI/"):
-            return ("physproof", f"vendor/openai-pi-exponent/{rel}")
+            prefix = "vendor/openai-pi-exponent" if rel.startswith("OAI/NumberTheory/PiExponent/") or rel == "OAI/NumberTheory/PiExponent.lean" else "vendor/openai-math"
+            return ("physproof", f"{prefix}/{rel}")
         if rel.startswith("EllipticPdes/"):
             return ("physproof", f"vendor/elliptic-pde/{rel}")
         return (explicit_repo or "physproof", rel)
@@ -396,7 +397,8 @@ def _resolve_target_repo_path(target: str, explicit_repo: str = "") -> tuple[str
     if p.startswith("PhysProofSystem."):
         return ("system", f"integration/{slash}")
     if p.startswith("OAI."):
-        return ("physproof", f"vendor/openai-pi-exponent/{slash}")
+        prefix = "vendor/openai-pi-exponent" if p == "OAI.NumberTheory.PiExponent" or p.startswith("OAI.NumberTheory.PiExponent.") else "vendor/openai-math"
+        return ("physproof", f"{prefix}/{slash}")
     if p.startswith("EllipticPdes."):
         return ("physproof", f"vendor/elliptic-pde/{slash}")
     if p.startswith("QuantumInfo."):
@@ -445,7 +447,9 @@ def verify_target_existence(
                             errs.append(f"[Gate 15] Glossary {eid}.{field_name} missing {rid} file `{rel}` (from {raw_tgt!r})")
                     elif rid == "physproof" and rel.endswith(".lean") and corpus_modules:
                         mod_dot = rel[:-5].replace("/", ".")
-                        if mod_dot.startswith("vendor.openai-pi-exponent."):
+                        if mod_dot.startswith("vendor.openai-math."):
+                            mod_dot = mod_dot[len("vendor.openai-math."):]
+                        elif mod_dot.startswith("vendor.openai-pi-exponent."):
                             mod_dot = mod_dot[len("vendor.openai-pi-exponent."):]
                         elif mod_dot.startswith("vendor.elliptic-pde."):
                             mod_dot = mod_dot[len("vendor.elliptic-pde."):]

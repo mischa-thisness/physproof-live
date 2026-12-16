@@ -271,7 +271,31 @@ export function buildSourcePathCandidates(spec: SourceRepoSpec, rawPath: string)
   };
 
   if (spec.id === 'physproof') {
-    if (rawPath.startsWith('OAI/')) push(`vendor/openai-pi-exponent/${rawPath}`);
+    if (rawPath.startsWith('OAI/')) {
+      const isPiExp = /^OAI\/NumberTheory\/PiExponent(?:\/|\.lean$)/.test(rawPath);
+      push(`${isPiExp ? 'vendor/openai-pi-exponent' : 'vendor/openai-math'}/${rawPath}`);
+      push(`${isPiExp ? 'vendor/openai-math' : 'vendor/openai-pi-exponent'}/${rawPath}`);
+    } else if (rawPath.startsWith('vendor/openai-pi-exponent/OAI/')) {
+      const rest = rawPath.slice('vendor/openai-pi-exponent/'.length);
+      const isPiExp = /^OAI\/NumberTheory\/PiExponent(?:\/|\.lean$)/.test(rest);
+      if (isPiExp) {
+        push(rawPath);
+        push(`vendor/openai-math/${rest}`);
+      } else {
+        push(`vendor/openai-math/${rest}`);
+        push(rawPath);
+      }
+    } else if (rawPath.startsWith('vendor/openai-math/OAI/')) {
+      const rest = rawPath.slice('vendor/openai-math/'.length);
+      const isPiExp = /^OAI\/NumberTheory\/PiExponent(?:\/|\.lean$)/.test(rest);
+      if (isPiExp) {
+        push(`vendor/openai-pi-exponent/${rest}`);
+        push(rawPath);
+      } else {
+        push(rawPath);
+        push(`vendor/openai-pi-exponent/${rest}`);
+      }
+    }
     if (rawPath.startsWith('EllipticPdes/')) push(`vendor/elliptic-pde/${rawPath}`);
     push(rawPath);
     if (rawPath.startsWith('QuantumInfo/')) {

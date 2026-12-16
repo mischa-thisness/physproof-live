@@ -639,6 +639,13 @@ function resolveRelativePath(baseRelPath, href) {
   return { relPath: segs.join('/'), anchor: hashPart ? decodeURIComponent(hashPart) : '' };
 }
 
+function oaiVendorPrefix(pathOrMod) {
+  const s = String(pathOrMod || '').replace(/^\/+/, '');
+  return /^OAI[./]NumberTheory[./]PiExponent(?:[./]|\.lean$|$)/i.test(s)
+    ? 'vendor/openai-pi-exponent/'
+    : 'vendor/openai-math/';
+}
+
 export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   const urlParsed = parseGitHubSourceUrl(opts.url || modPath);
   if (urlParsed) {
@@ -765,7 +772,7 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
     if (/^TauCeti\//i.test(cleanRel)) return mk('tauceti', cleanRel);
     if (/^(?:Init|Std|Lean)\//i.test(cleanRel)) return mk('lean4', `src/${cleanRel}`);
     if (/^Lake\//i.test(cleanRel)) return mk('lean4', `src/lake/${cleanRel}`);
-    if (/^OAI\//i.test(cleanRel)) return mk('physproof', `vendor/openai-pi-exponent/${cleanRel}`);
+    if (/^OAI\//i.test(cleanRel)) return mk('physproof', `${oaiVendorPrefix(cleanRel)}${cleanRel}`);
     if (/^EllipticPdes\//i.test(cleanRel)) return mk('physproof', `vendor/elliptic-pde/${cleanRel}`);
     const repo = opts.repo || 'physproof';
     return mk(repo, cleanRel);
@@ -797,7 +804,7 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   if (p.startsWith('PhysProofSoC.')) return mk('system', `silicon/${slashPath}`);
   if (p.startsWith('PhysProofSystem.')) return mk('system', `integration/${slashPath}`);
 
-  if (p.startsWith('OAI.')) return mk('physproof', `vendor/openai-pi-exponent/${slashPath}`);
+  if (p.startsWith('OAI.')) return mk('physproof', `${oaiVendorPrefix(p)}${slashPath}`);
   if (p.startsWith('EllipticPdes.')) return mk('physproof', `vendor/elliptic-pde/${slashPath}`);
   if (p.startsWith('QuantumInfo.')) return mk('physproof', `PhysProof/${slashPath}`);
   if (p.startsWith('ClassicalInfo.')) {
@@ -816,7 +823,7 @@ export function normalizeLeanModuleName(modPath, relPath = '', title = '') {
   }
   const clean = String(relPath || modPath || '')
     .replace(/^\/+/, '')
-    .replace(/^vendor\/(?:lean-quantuminfo|openai-pi-exponent|elliptic-pde)\//i, '')
+    .replace(/^vendor\/(?:lean-quantuminfo|openai-math|openai-pi-exponent|elliptic-pde)\//i, '')
     .replace(/^(?:os-aeneas|os|isa|silicon|integration|src\/lake|src)\//i, '')
     .replace(/\.lean$/i, '');
   return clean ? clean.replace(/\//g, '.') : String(modPath || relPath || '');
@@ -2002,7 +2009,7 @@ export function createLeanViewer(ctx = {}) {
 
     renderLintBar(data.analysis);
     renderCode();
-    if (lastPairedTarget && lastPairedTarget.modId < 0 && lastPairedTarget.relPath === data.relPath) {
+    if (lastPairedTarget && lastPairedTarget.modId < 0 && (lastPairedTarget.relPath === data.relPath || lastPairedTarget.modPath === data.modPath)) {
       lastPairedTarget = {
         ...lastPairedTarget,
         modPath: data.modPath,

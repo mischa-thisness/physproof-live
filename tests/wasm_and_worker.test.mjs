@@ -3300,7 +3300,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.63');
+  assert.equal(initJson.result.serverInfo.version, '0.18.64');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3333,7 +3333,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.63');
+    assert.equal(doc.version, '0.18.64');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6139,4 +6139,29 @@ test('GUT-PCI Wave 0C: <12 MB Uint8Array streaming Worker PUT, PCIS 8-byte binar
   assert.equal(pcisBuf[4], 1, 'PCIS version must be 1');
   assert.equal(pcisBuf.readUInt16LE(6), nMods, 'PCIS u16 node_count at offset 6 must match graph.bin');
   assert.equal(pcisBuf.length, 8 + 4 * nMods, 'PCIS payload must equal 8 + 4*V bytes');
+});
+
+test('v0.18.64 OAI.* vendor/openai-math vs vendor/openai-pi-exponent source resolution & stale-path cross-fallback', async () => {
+  const { buildSourcePathCandidates, resolveSourceRepo } = await import('../src/source_registry.ts');
+  const ppSpec = resolveSourceRepo('physproof');
+  assert.ok(ppSpec);
+
+  // Bare OAI/* routes non-PiExponent -> openai-math first, PiExponent -> openai-pi-exponent first
+  const mathCands = buildSourcePathCandidates(ppSpec, 'OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean');
+  assert.equal(mathCands[0], 'vendor/openai-math/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean');
+  assert.equal(mathCands[1], 'vendor/openai-pi-exponent/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean');
+
+  const piCands = buildSourcePathCandidates(ppSpec, 'OAI/NumberTheory/PiExponent/Main.lean');
+  assert.equal(piCands[0], 'vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean');
+  assert.equal(piCands[1], 'vendor/openai-math/OAI/NumberTheory/PiExponent/Main.lean');
+
+  // Stale explicit vendor/openai-pi-exponent/OAI/<non-PiExponent> resolves openai-math on probe #1
+  const staleCands = buildSourcePathCandidates(ppSpec, 'vendor/openai-pi-exponent/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean');
+  assert.equal(staleCands[0], 'vendor/openai-math/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean');
+  assert.equal(staleCands[1], 'vendor/openai-pi-exponent/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean');
+
+  // Explicit vendor/openai-math/OAI/NumberTheory/PiExponent/* cross-falls back to openai-pi-exponent first
+  const wrongTreePi = buildSourcePathCandidates(ppSpec, 'vendor/openai-math/OAI/NumberTheory/PiExponent/Main.lean');
+  assert.equal(wrongTreePi[0], 'vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean');
+  assert.equal(wrongTreePi[1], 'vendor/openai-math/OAI/NumberTheory/PiExponent/Main.lean');
 });

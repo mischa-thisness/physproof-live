@@ -367,7 +367,13 @@ function fmtAgo(ts) {
 function githubUrlFor(row) {
   const p = `${row.path.replace(/\./g, '/')}.lean`;
   if (row.path.startsWith('ClassicalInfo.')) return `https://github.com/mischa-thisness/lean-quantum-info/blob/98e165e0348c67854470d2e568d4b39310da3a5f/${p}`;
-  const pre = row.path.startsWith('OAI.') ? 'vendor/openai-pi-exponent/' : row.path.startsWith('EllipticPdes.') ? 'vendor/elliptic-pde/' : '';
+  const pre = /^OAI\.NumberTheory\.PiExponent(?:\.|$)/.test(row.path)
+    ? 'vendor/openai-pi-exponent/'
+    : row.path.startsWith('OAI.')
+      ? 'vendor/openai-math/'
+      : row.path.startsWith('EllipticPdes.')
+        ? 'vendor/elliptic-pde/'
+        : '';
   return `https://github.com/mischa-thisness/PhysProof/blob/${meta?.head_sha || 'main'}/${pre}${p}`;
 }
 

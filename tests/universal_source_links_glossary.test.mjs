@@ -50,6 +50,9 @@ test('Universal 17-repo Lean/Mathlib/leanprover-community/system module, facet &
     ['TauCeti', 'tauceti', 'TauCeti.lean'],
     ['TauCeti.Core', 'tauceti', 'TauCeti/Core.lean'],
     ['OAI.NumberTheory.PiExponent.Main', 'physproof', 'vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean'],
+    ['OAI.MeasureTheory.SelfSimilar.SuffixLaw', 'physproof', 'vendor/openai-math/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean'],
+    ['OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean', 'physproof', 'vendor/openai-math/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean'],
+    ['OAI/NumberTheory/PiExponent/Main.lean', 'physproof', 'vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean'],
     ['EllipticPdes.Basic', 'physproof', 'vendor/elliptic-pde/EllipticPdes/Basic.lean'],
     ['PhysProofOS.Firmware', 'system', 'os-aeneas/PhysProofOS/Firmware.lean'],
     ['PhysProofOS.FirmwareRefinement', 'system', 'os-aeneas/PhysProofOS/FirmwareRefinement.lean'],
@@ -91,6 +94,10 @@ test('Universal 17-repo Lean/Mathlib/leanprover-community/system module, facet &
   assert.equal(
     normalizeLeanModuleName('vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean'),
     'OAI.NumberTheory.PiExponent.Main'
+  );
+  assert.equal(
+    normalizeLeanModuleName('vendor/openai-math/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean'),
+    'OAI.MeasureTheory.SelfSimilar.SuffixLaw'
   );
   // Real lockfile verification (never false-green string-only assertions)
   const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'external_source_targets_lock.json'), 'utf8'));
