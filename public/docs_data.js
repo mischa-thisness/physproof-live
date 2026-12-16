@@ -1,6 +1,6 @@
 // PhysProof Live — Canonical Zero-DOM Pure-ESM 5-Repo Docs & TRUST.md Catalog
 // Shared by docs_catalog.js, src/agent_interop.ts (Remote MCP #16), public/webmcp.js (WebMCP #16), and tests.
-// Indexes 100% (74/74) of docs/**/*.md across all 5 repos + all 5 root TRUST.md contracts + PhysProof/NOTICE.md.
+// Indexes 100% (75/75) of docs/**/*.md across all 5 repos + all 5 root TRUST.md contracts + PhysProof/NOTICE.md.
 
 export const REPO_SLUG = {
   physproof: 'PhysProof',
@@ -76,6 +76,7 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS, NOTICES & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Formalization Evaluation & Paper #166 (Dupuis Rényi PA) Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Clean-Room arXiv:2612.15100 Synthesis (Phases A, B & C) Launch Prompt', repo: 'physproof', path: 'docs/blueprints/2026-12-15_arxiv_2612_15100_phases_a_b_c_launch_prompt.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Waves 1–4 Trust, Sanctuary Docs & Glossary Launch Prompt', repo: 'live', path: 'docs/blueprints/2026-12-15_trust_docs_glossary_waves_1_to_4_launch_prompt.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Zeta, Quantum Chaos & Entanglement Lab (#lab/zeta) Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_master_plan.md' },
@@ -84,6 +85,7 @@ export const PANEL_DOCS = {
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /swarm /goal Expedition Prompt (#lab/quest)', repo: 'physproof', path: 'docs/blueprints/2026-12-14_empirical_grounding_swarm_launch_prompt.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Empirical Grounding, GPU Discovery & #lab v2 Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-14_empirical_grounding_and_lab_v2_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tier-0 Pure-CIC Zero-Axiom 5-Stage Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Paper #166 (Dupuis Rényi PA) Clean-Room CC0-1.0 Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Clean-Room PhysProof.QuantumInfo Replacement Blueprint', repo: 'physproof', path: 'docs/blueprints/2026-12-12_cleanroom_physproof_quantuminfo_scope.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Out-of-Band Metadata v2 Architectural Upgrade', repo: 'physproof', path: 'docs/blueprints/2026-12-05_metadata_architecture_deep_upgrade.md' },
           { kind: 'SPEC', tag: 'HISTORICAL', title: 'PhysProof Full-Stack Monorepo Consolidation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-05_physproof_monorepo_migration_plan.md' },
@@ -116,6 +118,7 @@ export const PANEL_DOCS = {
         items: [
           { kind: 'SPEC', tag: 'HISTORICAL', title: 'PhysProof Full-Stack Monorepo Consolidation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-05_physproof_monorepo_migration_plan.md' },
           { kind: 'SPEC', tag: 'HISTORICAL', title: 'PhysProof v2 Locked Rebuild Blueprint (PhysProof-early)', repo: 'physproof', path: 'docs/blueprints/2026-11-29_physproof_v2_rebuild_strategy.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Paper #166 (Dupuis Rényi PA) Clean-Room CC0-1.0 Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Clean-Room PhysProof.QuantumInfo Replacement Blueprint', repo: 'physproof', path: 'docs/blueprints/2026-12-12_cleanroom_physproof_quantuminfo_scope.md' },
           { kind: 'TRUST', tag: 'NOTICE.md', title: 'Third-Party Attributions & Apache-2.0 Boundary Notice', repo: 'physproof', path: 'NOTICE.md' },
           { kind: 'TRUST', tag: 'ARCHIVAL', title: 'lean-quantum-info Frozen v4.32.2 Archival Baseline Boundary', repo: 'quantuminfo', path: 'TRUST.md' },
@@ -316,6 +319,7 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Paper #166 Adversarial Pre-Audit & Clean-Room Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 CIC_0 Wasm Micro-Kernel & Parametric Witness Synthesis', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
           { kind: 'CNL', tag: 'CNL-20261215-64E6', title: 'Binding 5-Repo TRUST-SCHEMA-v1, Sanctuary Docs & Single-Source Glossary Charter', repo: 'live', path: 'docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md' },
           { kind: 'DR', tag: 'DR-20261215-8109', title: '5-Repo TRUST.md, Docs Ecosystem & Wasm SIMD128 Glossary Audit', repo: 'live', path: 'docs/research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md' },

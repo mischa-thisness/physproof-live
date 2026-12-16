@@ -238,7 +238,7 @@
       "live": {
         "schema": "TRUST-SCHEMA-v1",
         "status": "ACTIVE",
-        "trust_md_sha256": "19e109d09c27b065cde734a8fd7c42565f2c8761304e0d5b5de1e20f66b475c1",
+        "trust_md_sha256": "46acb55213018b7ce25a63a27c2048e50481a0cbfb021a411f10edc535c19582",
         "ratchets": [
           {
             "key": "forbidden_escape_hatches",
@@ -289,7 +289,7 @@
           "verified_closures": "85",
           "mcp_tools": "16",
           "mcp_resources": "11",
-          "docs_indexed": "74",
+          "docs_indexed": "75",
           "glossary_terms": "119",
           "app_js_cap_bytes": "132000",
           "app_css_cap_bytes": "160000",
@@ -303,7 +303,7 @@
           "allowlisted_source_repos": 17,
           "mcp_tools": 16,
           "mcp_resources": 11,
-          "docs_indexed": 74,
+          "docs_indexed": 75,
           "glossary_terms": 119,
           "privacy_scan_findings": 0,
           "cold_boot_inline_scripts": 0
