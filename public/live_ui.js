@@ -3230,6 +3230,7 @@ function buildFaultFragment(fault, onOpenLoc, richOpts = {}) {
   if (fault.msg) {
     const msg = document.createElement('span');
     msg.className = 'ev-fc-msg';
+    msg.title = fault.msg;
     appendRichLiveText(msg, fault.msg, { ...richOpts, maxGlossary: 3 });
     frag.appendChild(msg);
   }
@@ -7828,7 +7829,8 @@ export function createLiveUi(ctx) {
     if (liveColLabEl) liveColLabEl.hidden = !activeRooms.has('lab');
     if (liveColTelemetryEl) liveColTelemetryEl.hidden = !activeRooms.has('telemetry');
     const reducedMotion = Boolean(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
-    if (!reducedMotion && !livePaneEl.hidden) {
+    let newlyOpenedCol = null;
+    if (!livePaneEl.hidden) {
       let revealedIdx = 0;
       for (const [rm, colEl] of [
         ['main', liveColMainEl],
@@ -7837,19 +7839,22 @@ export function createLiveUi(ctx) {
         ['lab', liveColLabEl],
         ['telemetry', liveColTelemetryEl],
       ]) {
-        if (colEl && prevColHidden[rm] && !colEl.hidden && typeof colEl.animate === 'function') {
-          colEl.animate(
-            [
-              { transform: 'translate3d(-28px, 0, 0)', opacity: 0 },
-              { transform: 'translate3d(0, 0, 0)', opacity: 1 },
-            ],
-            {
-              duration: 165,
-              delay: revealedIdx * 14,
-              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-              fill: 'backwards',
-            }
-          );
+        if (colEl && prevColHidden[rm] && !colEl.hidden) {
+          newlyOpenedCol = colEl;
+          if (!reducedMotion && typeof colEl.animate === 'function') {
+            colEl.animate(
+              [
+                { transform: 'translate3d(-28px, 0, 0)', opacity: 0 },
+                { transform: 'translate3d(0, 0, 0)', opacity: 1 },
+              ],
+              {
+                duration: 165,
+                delay: revealedIdx * 14,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                fill: 'backwards',
+              }
+            );
+          }
           revealedIdx++;
         }
       }
@@ -7877,7 +7882,18 @@ export function createLiveUi(ctx) {
     syncLiveJumpChrome();
     syncLiveConnections();
     updateLiveIntelDigest();
-    if (!livePaneEl.hidden) refreshAllRooms();
+    if (!livePaneEl.hidden) {
+      refreshAllRooms();
+      requestAnimationFrame(() => {
+        if (newlyOpenedCol && liveStreamsEl && liveStreamsEl.scrollWidth > liveStreamsEl.clientWidth + 4) {
+          const visR = liveStreamsEl.scrollLeft + liveStreamsEl.clientWidth;
+          if (newlyOpenedCol.offsetLeft >= visR - 120) {
+            liveStreamsEl.scrollTo({ left: Math.max(0, newlyOpenedCol.offsetLeft), behavior: reducedMotion ? 'auto' : 'smooth' });
+          }
+        }
+        syncStreamsPanChrome();
+      });
+    }
   }
 
   function setLiveMode(mode) {
@@ -8484,15 +8500,12 @@ export function createLiveUi(ctx) {
       }
     });
   }
+  const allLiveRooms = [mainLiveRoom, leanOsLiveRoom, socLiveRoom, labLiveRoom, telemetryLiveRoom];
   if (liveSearchEl) {
     liveSearchEl.addEventListener('input', () => {
       const q = liveSearchEl.value;
       if (liveSearchToggleEl) liveSearchToggleEl.classList.toggle('has-query', Boolean(q.trim()));
-      mainLiveRoom.setSearchQuery(q);
-      leanOsLiveRoom.setSearchQuery(q);
-      socLiveRoom.setSearchQuery(q);
-      labLiveRoom.setSearchQuery(q);
-      telemetryLiveRoom.setSearchQuery(q);
+      for (const r of allLiveRooms) r.setSearchQuery(q);
     });
     liveSearchEl.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -8506,26 +8519,50 @@ export function createLiveUi(ctx) {
       }
     });
   }
-  if (liveJumpStartBtn) {
-    liveJumpStartBtn.addEventListener('click', () => {
-      mainLiveRoom.jumpToStart();
-      leanOsLiveRoom.jumpToStart();
-      socLiveRoom.jumpToStart();
-      labLiveRoom.jumpToStart();
-      telemetryLiveRoom.jumpToStart();
-    });
+  if (liveJumpStartBtn) liveJumpStartBtn.addEventListener('click', () => { for (const r of allLiveRooms) r.jumpToStart(); });
+  if (liveJumpEndBtn) liveJumpEndBtn.addEventListener('click', () => { for (const r of allLiveRooms) r.jumpToEnd(); });
+  let panGroupEl = null, panPrevBtn = null, panNextBtn = null;
+  const liveHdrRightEl = livePaneEl?.querySelector?.('.live-hdr-right');
+  if (liveHdrRightEl && liveStreamsEl && !liveHdrRightEl.querySelector('#live-pan-group')) {
+    panGroupEl = document.createElement('span');
+    panGroupEl.id = 'live-pan-group';
+    panGroupEl.className = 'live-pan-group';
+    panGroupEl.hidden = true;
+    const mkPan = (glyph, lbl, dir) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-xs btn-round live-pan-btn';
+      b.textContent = glyph;
+      b.title = lbl;
+      b.setAttribute('aria-label', lbl);
+      b.addEventListener('click', () => liveStreamsEl.scrollBy({
+        left: dir * Math.max(300, Math.round(liveStreamsEl.clientWidth * 0.82)),
+        behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth',
+      }));
+      return b;
+    };
+    panPrevBtn = mkPan('‹', 'Scroll live feeds left', -1);
+    panNextBtn = mkPan('›', 'Scroll live feeds right', 1);
+    panGroupEl.append(panPrevBtn, panNextBtn);
+    liveHdrRightEl.insertBefore(panGroupEl, liveHdrRightEl.firstChild);
   }
-  if (liveJumpEndBtn) {
-    liveJumpEndBtn.addEventListener('click', () => {
-      mainLiveRoom.jumpToEnd();
-      leanOsLiveRoom.jumpToEnd();
-      socLiveRoom.jumpToEnd();
-      labLiveRoom.jumpToEnd();
-      telemetryLiveRoom.jumpToEnd();
-    });
+
+  function syncStreamsPanChrome() {
+    if (!liveStreamsEl || !livePaneEl || livePaneEl.hidden) return;
+    const cw = liveStreamsEl.clientWidth || 0, maxL = Math.max(0, (liveStreamsEl.scrollWidth || 0) - cw), ov = maxL > 4, sl = liveStreamsEl.scrollLeft || 0;
+    liveStreamsEl.classList.toggle('is-scrollable-x', ov);
+    liveStreamsEl.classList.toggle('can-scroll-l', ov && sl > 2);
+    liveStreamsEl.classList.toggle('can-scroll-r', ov && sl < maxL - 2);
+    livePaneEl.classList.toggle('is-narrow', cw > 0 && cw < 520);
+    if (panGroupEl) {
+      panGroupEl.hidden = !ov;
+      panPrevBtn.disabled = !ov || sl <= 2;
+      panNextBtn.disabled = !ov || sl >= maxL - 2;
+    }
   }
+
   let rigResizeRaf = 0;
-  window.addEventListener('resize', () => {
+  function scheduleLiveRelayout() {
     if (rigResizeRaf) return;
     rigResizeRaf = requestAnimationFrame(() => {
       rigResizeRaf = 0;
@@ -8537,22 +8574,28 @@ export function createLiveUi(ctx) {
       const lo = ctx.getLatestLeanOsBuild?.();
       if (lo && !livePaneEl.hidden) renderCompactRigStrip(lo, leanOsRigEls, 'OS');
       if (!livePaneEl.hidden) {
-        mainLiveRoom.refreshView();
-        leanOsLiveRoom.refreshView();
-        socLiveRoom.refreshView();
-        labLiveRoom.refreshView();
-        telemetryLiveRoom.refreshView();
+        syncStreamsPanChrome();
+        for (const r of allLiveRooms) r.refreshView();
       }
     });
-  });
+  }
+  window.addEventListener('resize', scheduleLiveRelayout);
+  if (liveStreamsEl) {
+    liveStreamsEl.addEventListener('scroll', syncStreamsPanChrome, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      let lastLiveW = 0;
+      new ResizeObserver(() => {
+        if (livePaneEl.hidden) return;
+        const w = Math.round(liveStreamsEl.clientWidth || 0);
+        syncStreamsPanChrome();
+        if (w > 0 && Math.abs(w - lastLiveW) >= 4) { lastLiveW = w; scheduleLiveRelayout(); }
+      }).observe(liveStreamsEl);
+    }
+  }
 
   document.addEventListener('visibilitychange', () => {
     if (!isPageVisible()) return;
-    mainLiveRoom.flushOnVisible();
-    leanOsLiveRoom.flushOnVisible();
-    socLiveRoom.flushOnVisible();
-    labLiveRoom.flushOnVisible();
-    telemetryLiveRoom.flushOnVisible();
+    for (const r of allLiveRooms) r.flushOnVisible();
     if (buildRenderDirty) requestAnimationFrame(flushBuildTelemetryRender);
     if (leanOsRigDirty) requestAnimationFrame(flushLeanOsRigRender);
   });

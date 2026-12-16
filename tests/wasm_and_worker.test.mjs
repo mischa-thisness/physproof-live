@@ -3300,7 +3300,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.64');
+  assert.equal(initJson.result.serverInfo.version, '0.18.65');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3333,7 +3333,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.64');
+    assert.equal(doc.version, '0.18.65');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6164,4 +6164,38 @@ test('v0.18.64 OAI.* vendor/openai-math vs vendor/openai-pi-exponent source reso
   const wrongTreePi = buildSourcePathCandidates(ppSpec, 'vendor/openai-math/OAI/NumberTheory/PiExponent/Main.lean');
   assert.equal(wrongTreePi[0], 'vendor/openai-pi-exponent/OAI/NumberTheory/PiExponent/Main.lean');
   assert.equal(wrongTreePi[1], 'vendor/openai-math/OAI/NumberTheory/PiExponent/Main.lean');
+});
+
+test('v0.18.65 single-line live entries, push-left 3-pane Live+Dossier+Source dock & min-width horizontal multi-feed scroll', () => {
+  const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const lvCss = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.css'), 'utf8');
+  const lvJs = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  // 1. Single-line inline entries + ellipsis + sticky rollover pill fix
+  assert.ok(liveCss.includes('.live-feed .ev-inline:not(:has(> .ev-physics-note)){flex-wrap:nowrap;'));
+  assert.ok(liveCss.includes('.ev-body-proof,.ev-body-fault,.ev-body-status,.ev-body-notice,.ev-body-tools,.ev-body-lean'));
+  assert.ok(liveCss.includes('.ev-fc-msg,.ev-pr-txt,.ev-st-detail,.ev-nt-msg,.ev-nt-code,.ev-lean-msg'));
+  assert.ok(liveCss.includes('text-overflow:ellipsis;white-space:nowrap'));
+  assert.ok(liveCss.includes(':focus-visible') && !liveCss.includes(':is(:hover,:focus-within)'));
+  assert.ok(liveJs.includes('msg.title = fault.msg;'));
+
+  // 2. Minimum feed widths + horizontal scroll + pan buttons + ResizeObserver
+  assert.ok(liveCss.includes('#live-pane .live-streams{overflow-x:auto;overflow-y:hidden;'));
+  assert.ok(liveCss.includes('repeat(2,minmax(350px,1fr))') && liveCss.includes('repeat(4,minmax(340px,1fr))'));
+  assert.ok(liveCss.includes('.live-pan-group') && liveCss.includes('.live-streams.can-scroll-r'));
+  assert.ok(liveJs.includes("panGroupEl.id = 'live-pan-group'") && liveJs.includes('function syncStreamsPanChrome()'));
+  assert.ok(liveJs.includes('new ResizeObserver(') && liveJs.includes('scheduleLiveRelayout()'));
+
+  // 3. Push-left 3-pane dock: [LIVE FEED] | [MODULE DOSSIER] | [SOURCE VIEWER]
+  assert.ok(lvJs.includes("document.body.classList.toggle('has-lv-live', liveDocked)"));
+  assert.ok(lvJs.includes("document.body.classList.remove('has-lv-dossier', 'has-lv-live')"));
+  assert.ok(appJs.includes('leanViewer?.syncPairedDock?.();'));
+  assert.ok(lvCss.includes('--lv-live-src-w:') && lvCss.includes('--lv-live-dos-w:') && lvCss.includes('@starting-style'));
+  assert.ok(lvCss.includes('body.has-lv-live.has-lv-dossier #live-pane:not([hidden])') && lvCss.includes('right: calc(var(--lv-live-src-w) + var(--lv-live-dos-w));'));
+
+  // 4. Cold-boot byte budgets preserved
+  assert.ok(appCss.length <= 160000 && appJs.length <= 132000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });

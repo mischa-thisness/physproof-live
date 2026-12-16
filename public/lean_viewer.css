@@ -4,6 +4,9 @@
 :root {
   --lv-w: clamp(500px, 44vw, 880px);
   --lv-dossier-w: clamp(340px, 24vw, 460px);
+  --lv-live-src-w: clamp(440px, 38vw, 760px);
+  --lv-live-dos-w: clamp(290px, 21vw, 390px);
+  --lv-live-src-only-w: clamp(500px, 46vw, 880px);
 }
 
 .lv-drawer {
@@ -19,6 +22,17 @@
   border-left: 1px solid var(--rule-hi, #273244);
   box-shadow: -18px 0 48px rgba(0, 0, 0, 0.92);
   font-family: var(--font-mono, ui-monospace, monospace);
+}
+.lv-drawer:not([hidden]) {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 180ms cubic-bezier(.16, 1, .3, 1), opacity 180ms ease;
+}
+@starting-style {
+  .lv-drawer:not([hidden]) {
+    transform: translate3d(32px, 0, 0);
+    opacity: 0.72;
+  }
 }
 @media (min-width: 1440px) {
   .lv-drawer:not(.is-maximized) {
@@ -53,6 +67,15 @@ body.has-lv-dossier #mod-dossier:not([hidden]) {
   border-right: 1px solid var(--rule-hi, #273244);
   border-top: 0;
   box-shadow: -18px 0 46px rgba(0, 0, 0, 0.92);
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 180ms cubic-bezier(.16, 1, .3, 1), opacity 180ms ease;
+}
+@starting-style {
+  body.has-lv-dossier #mod-dossier:not([hidden]) {
+    transform: translate3d(32px, 0, 0);
+    opacity: 0.72;
+  }
 }
 body.has-lv-dossier #md-gh-link {
   background: rgba(52, 211, 153, 0.22);
@@ -64,6 +87,9 @@ body.has-lv-dossier #md-gh-link {
   :root {
     --lv-w: clamp(440px, 48vw, 660px);
     --lv-dossier-w: clamp(300px, 27vw, 390px);
+    --lv-live-src-w: clamp(390px, 39vw, 540px);
+    --lv-live-dos-w: clamp(260px, 23vw, 320px);
+    --lv-live-src-only-w: clamp(440px, 48vw, 660px);
   }
   body.has-lv-dossier #mod-dossier .md-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -73,6 +99,84 @@ body.has-lv-dossier #md-gh-link {
   }
   body.has-lv-dossier #mod-dossier .md-kpi:nth-child(2n) {
     border-right: 0;
+  }
+}
+
+/* Push-left 3-pane cockpit when clicking a module from Live Feed: [ LIVE FEED (scrolls if multi) ] | [ MODULE DOSSIER ] | [ SOURCE VIEWER ] */
+@media (min-width: 1040px) {
+  body.has-lv-live.has-lv-dossier .lv-drawer:not(.is-maximized) {
+    width: var(--lv-live-src-w);
+    box-shadow: -8px 0 22px rgba(0, 0, 0, 0.72);
+  }
+  body.has-lv-live.has-lv-dossier #mod-dossier:not([hidden]) {
+    right: var(--lv-live-src-w);
+    width: var(--lv-live-dos-w);
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.78);
+  }
+  body.has-lv-live.has-lv-dossier #mod-dossier .md-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.has-lv-live.has-lv-dossier #mod-dossier .md-kpi:nth-child(4n) {
+    border-right: 1px solid var(--rule);
+  }
+  body.has-lv-live.has-lv-dossier #mod-dossier .md-kpi:nth-child(2n) {
+    border-right: 0;
+  }
+  body.has-lv-live:not(.has-lv-dossier) .lv-drawer:not(.is-maximized) {
+    width: var(--lv-live-src-only-w);
+  }
+  body.has-lv-live #live-pane:not([hidden]),
+  body.has-lv-live #live-pane.is-parallel:not([hidden]),
+  body.has-lv-live #live-pane.is-quad:not([hidden]),
+  body.has-lv-live #live-pane[data-tel-solo="1"]:not([hidden]) {
+    position: fixed;
+    top: 35px;
+    bottom: 25px;
+    left: 0;
+    right: var(--lv-live-src-only-w);
+    width: auto;
+    max-width: none;
+    flex: none;
+    border-left: 0;
+    border-right: 1px solid var(--rule-hi, #273244);
+    box-shadow: none;
+    z-index: 54;
+    transition: right 180ms cubic-bezier(.16, 1, .3, 1);
+  }
+  body.has-lv-live.has-lv-dossier #live-pane:not([hidden]),
+  body.has-lv-live.has-lv-dossier #live-pane.is-parallel:not([hidden]),
+  body.has-lv-live.has-lv-dossier #live-pane.is-quad:not([hidden]),
+  body.has-lv-live.has-lv-dossier #live-pane[data-tel-solo="1"]:not([hidden]) {
+    right: calc(var(--lv-live-src-w) + var(--lv-live-dos-w));
+  }
+}
+@media (min-width: 768px) and (max-width: 1039px) {
+  body.has-lv-live:not(.has-lv-dossier) .lv-drawer:not(.is-maximized) {
+    width: clamp(380px, 56vw, 560px);
+  }
+  body.has-lv-live:not(.has-lv-dossier) #live-pane:not([hidden]),
+  body.has-lv-live:not(.has-lv-dossier) #live-pane.is-parallel:not([hidden]),
+  body.has-lv-live:not(.has-lv-dossier) #live-pane.is-quad:not([hidden]),
+  body.has-lv-live:not(.has-lv-dossier) #live-pane[data-tel-solo="1"]:not([hidden]) {
+    position: fixed;
+    top: 35px;
+    bottom: 25px;
+    left: 0;
+    right: clamp(380px, 56vw, 560px);
+    width: auto;
+    max-width: none;
+    flex: none;
+    border-left: 0;
+    border-right: 1px solid var(--rule-hi, #273244);
+    box-shadow: none;
+    z-index: 54;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lv-drawer:not([hidden]),
+  body.has-lv-dossier #mod-dossier:not([hidden]),
+  body.has-lv-live #live-pane:not([hidden]) {
+    transition: none;
   }
 }
 

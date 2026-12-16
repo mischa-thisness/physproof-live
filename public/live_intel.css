@@ -302,7 +302,9 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 .ev-inline-tail:has(> .ev-ts.is-rollover:only-child) > .ev-ts.is-rollover,
 .ev-meta-r:has(> .ev-ts.is-rollover:only-child) > .ev-ts.is-rollover,
 .ev-fold-tail:has(> .ev-fold-ts.is-rollover:only-child) > .ev-fold-ts.is-rollover{right:0}
-:is(.ev,.ev-fold,.ev-burst,.ev-mut-sweep):is(:hover,:focus-within) :is(.ev-ts.is-rollover,.ev-fold-ts.is-rollover){opacity:1;transform:translateY(-50%) translateX(0)}
+:is(.ev,.ev-fold,.ev-burst,.ev-mut-sweep):hover :is(.ev-ts.is-rollover,.ev-fold-ts.is-rollover),
+:is(.ev-fold,.ev-mut-sweep,.ev-tool-burst):focus-visible :is(.ev-ts.is-rollover,.ev-fold-ts.is-rollover),
+:is(.ev,.ev-burst):has(:focus-visible) :is(.ev-ts.is-rollover,.ev-fold-ts.is-rollover){opacity:1;transform:translateY(-50%) translateX(0)}
 
 .ev-mdl-logo{display:inline-flex;align-items:center;justify-content:center;width:18px;height:16px;padding:0;border-radius:4px;border:1px solid rgba(56,189,248,.18);background:rgba(56,189,248,.06);flex-shrink:0;transition:border-color 110ms ease,background-color 110ms ease,transform 110ms ease}
 .ev-mdl-logo:hover{border-color:rgba(56,232,255,.54);background:rgba(56,189,248,.15);transform:scale(1.06)}
@@ -339,3 +341,48 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 @media (max-width:960px) and (min-width:641px){.live-streams[data-cols="4"][data-has-tel="1"],.live-pane.is-quad .live-streams[data-cols="4"][data-has-tel="1"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}}
 @media (max-width:640px){#live-pane[data-tel-solo="1"],#live-pane.is-parallel[data-has-tel="1"][data-cols="2"]{flex:none;width:100%}.live-streams[data-cols="4"][data-has-tel="1"],.live-streams[data-cols="5"][data-has-tel="1"]{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.live-state-pill.is-live .ls-dot{animation:none}.ev-ts.is-rollover,.ev-fold-ts.is-rollover,.ev-mdl-logo{transition:none}}
+
+/* v0.18.65 Single-Line Live Entries (Zero Awkward Wrapping), Min-Width Multi-Feed Horizontal Scroll & Pan Controls (+0 B cold boot) */
+.live-feed .ev-inline:not(:has(> .ev-physics-note)){flex-wrap:nowrap;align-items:center;gap:6px;padding:3px 8px;min-width:0}
+.live-feed .ev-inline:has(> .ev-physics-note){flex-wrap:wrap}
+.live-feed .ev-inline:has(> .ev-physics-note) > .ev-physics-note{flex:1 0 100%}
+.live-feed .ev-inline .ev-body{flex:1 1 0%;min-width:0;overflow:hidden;flex-wrap:nowrap;align-items:center;padding-top:0}
+.live-feed .ev-inline :is(.ev-body-proof,.ev-body-fault,.ev-body-status,.ev-body-notice,.ev-body-tools,.ev-body-lean){flex-wrap:nowrap;align-items:center;min-width:0;overflow:hidden}
+.live-feed .ev-inline :is(.ev-fc-msg,.ev-pr-txt,.ev-st-detail,.ev-nt-msg,.ev-nt-code,.ev-lean-msg){flex:1 1 0%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-feed .ev-inline .ev-pr-mod{flex:0 1 auto;min-width:52px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-feed .ev-inline .ev-loc-btn{flex:0 1 auto;min-width:0;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-feed .ev-inline :is(.ev-pr-badge,.ev-fc-badge,.ev-st-badge,.ev-nt-badge,.ev-tag-pill,.ev-pr-pill,.ev-pr-facet,.ev-impact-chip,.ev-bt-arc,.ev-pr-meter,.ev-tchip,.ev-tb-cnt,.ev-mdl-logo){flex-shrink:0}
+.live-feed .ev-inline-tail{flex:0 0 auto;margin-left:auto}
+.live-feed .ev-inline-tail :is(.ev-src-btn,.ev-mod){max-width:136px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-feed .ev-burst{flex-wrap:nowrap;min-width:0}
+.live-feed .ev-burst-lines{flex-wrap:nowrap;min-width:0;overflow:hidden}
+.live-feed .ev-meta{flex-wrap:nowrap;min-width:0}
+.live-feed .ev-meta :is(.ev-loc-btn,.ev-mod,.ev-src-btn){flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-feed .ev-meta-r{flex-shrink:0}
+
+#live-pane .live-streams{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+#live-pane .live-col{scroll-snap-align:start}
+#live-pane .live-streams.can-scroll-l{box-shadow:inset 10px 0 12px -10px rgba(56,189,248,.42)}
+#live-pane .live-streams.can-scroll-r{box-shadow:inset -10px 0 12px -10px rgba(56,189,248,.42)}
+#live-pane .live-streams.can-scroll-l.can-scroll-r{box-shadow:inset 10px 0 12px -10px rgba(56,189,248,.42),inset -10px 0 12px -10px rgba(56,189,248,.42)}
+.live-pan-group{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
+.live-pan-group[hidden]{display:none}
+.live-pan-btn{width:19px;height:19px;min-width:19px;font-size:12px;line-height:1;padding:0;color:var(--live);border-color:rgba(56,189,248,.38);background:#040a14}
+.live-pan-btn:hover:not(:disabled){border-color:var(--neon);color:#fff;background:rgba(56,189,248,.18)}
+.live-pan-btn:disabled{opacity:.3;cursor:default;color:var(--ink-3);border-color:var(--rule)}
+#live-pane.is-narrow .live-title{display:none}
+#live-pane.is-narrow.is-parallel .live-hdr,#live-pane.is-narrow.is-parallel .live-hdr-ctrls{flex-wrap:wrap}
+#live-pane.is-narrow .rsa-q{display:none}
+#live-pane.is-narrow .rig-cu{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media (min-width:641px){
+  #live-pane .live-streams[data-cols="1"]{grid-template-columns:minmax(0,1fr)}
+  #live-pane .live-streams[data-cols="2"]{grid-template-columns:repeat(2,minmax(350px,1fr))}
+  #live-pane .live-streams[data-cols="2"][data-has-tel="1"]{grid-template-columns:minmax(350px,1fr) minmax(260px,310px)}
+  #live-pane .live-streams[data-cols="3"]{grid-template-columns:repeat(3,minmax(350px,1fr))}
+  #live-pane .live-streams[data-cols="3"][data-has-tel="1"]{grid-template-columns:repeat(2,minmax(350px,1fr)) minmax(260px,305px)}
+  #live-pane .live-streams[data-cols="4"],#live-pane.is-quad .live-streams[data-cols="4"]{grid-template-columns:repeat(4,minmax(340px,1fr))}
+  #live-pane .live-streams[data-cols="4"][data-has-tel="1"],#live-pane.is-quad .live-streams[data-cols="4"][data-has-tel="1"]{grid-template-columns:repeat(3,minmax(340px,1fr)) minmax(250px,295px)}
+  #live-pane .live-streams[data-cols="5"],#live-pane.is-quad .live-streams[data-cols="5"]{grid-template-columns:repeat(5,minmax(340px,1fr))}
+  #live-pane .live-streams[data-cols="5"][data-has-tel="1"],#live-pane.is-quad .live-streams[data-cols="5"][data-has-tel="1"]{grid-template-columns:repeat(4,minmax(340px,1fr)) minmax(240px,285px)}
+}

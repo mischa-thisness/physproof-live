@@ -1006,10 +1006,14 @@ export function createLeanViewer(ctx = {}) {
 
   function syncPairedDock() {
     const dEl = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
+    const liveEl = document.getElementById('live-pane');
     const dossierOpen = Boolean(dEl && !dEl.hidden);
+    const liveOpen = Boolean(liveEl && !liveEl.hidden);
     const isMax = drawerEl.classList.contains('is-maximized');
     const paired = !drawerEl.hidden && !isMax && dossierOpen;
+    const liveDocked = !drawerEl.hidden && !isMax && liveOpen;
     document.body.classList.toggle('has-lv-dossier', paired);
+    document.body.classList.toggle('has-lv-live', liveDocked);
     const kind = drawerEl.dataset.viewerKind || 'lean';
     dossierBtn.hidden = (kind === 'md' || kind === 'glossary') && !dossierOpen;
     dossierBtn.classList.toggle('active', paired);
@@ -1049,12 +1053,14 @@ export function createLeanViewer(ctx = {}) {
     maxBtn.textContent = 'EXPAND';
     navHistory.length = 0;
     backBtn.hidden = true;
-    document.body.classList.remove('has-lv-dossier');
+    document.body.classList.remove('has-lv-dossier', 'has-lv-live');
     const dElClose = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
+    const liveElClose = document.getElementById('live-pane');
     const isDossierOpen = Boolean(dElClose && !dElClose.hidden);
+    const liveOpenClose = Boolean(liveElClose && !liveElClose.hidden);
     const isExternalDossier = (ctx.getOpenDossierId?.() ?? -1) < 0;
     const shouldAutoCloseDossier =
-      isDossierOpen && (isExternalDossier || (dossierAutoOpened && ctx.getCurrentMode?.() !== 'index'));
+      isDossierOpen && (isExternalDossier || (dossierAutoOpened && (ctx.getCurrentMode?.() !== 'index' || liveOpenClose)));
     dossierAutoOpened = false;
     lastPairedTarget = null;
     if (shouldAutoCloseDossier) ctx.closeModuleDossier?.();

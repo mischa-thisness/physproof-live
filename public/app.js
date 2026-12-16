@@ -1750,6 +1750,7 @@ function toggleLive(forceState, forceMode = null) {
     }
   }
   syncNavState();
+  leanViewer?.syncPairedDock?.();
   window.dispatchEvent(new CustomEvent('ppl:view-change', { detail: { view: next ? 'live' : currentMode } }));
 }
 
