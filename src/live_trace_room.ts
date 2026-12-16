@@ -114,6 +114,7 @@ export interface BuildRunSummary {
   cu_per_hr?: number;
   sample_count: number;
   module_count: number;
+  provider?: string;
   runtime_tier?: string;
   accelerator?: string;
   cpu_model?: string;
@@ -1057,6 +1058,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       cu_per_hr: sm.cu_per_hr || host.cu_per_hr || 0,
       sample_count: r.sample_count || 0,
       module_count: r.module_count || 0,
+      provider: host.provider || '',
       runtime_tier: host.runtime_tier || '',
       accelerator: host.accelerator || '',
       cpu_model: host.cpu_model || '',

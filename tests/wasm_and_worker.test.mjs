@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.50');
+  assert.equal(initJson.result.serverInfo.version, '0.18.51');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.50');
+    assert.equal(doc.version, '0.18.51');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5868,4 +5868,78 @@ test('v0.18.50 stacked multi-machine compute deck, deep compute diagnostics, fle
   assert.ok(roomTs.includes('machine_type: host.machine_type') && roomTs.includes('exit_code: typeof sm.exit_code'));
   assert.ok(appCss.length <= 160000 && appJs.length <= 131650);
   assert.ok(/ASSET_REV = '0\.18\.(?:5\d|[6-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[4-9]|9\d)'/.test(workerSrc));
+});
+
+test('v0.18.51 unified colab_cli & local workstation telemetry emitter, 0-CU accounting & zero-PII workstation specs', async () => {
+  const { classifyMachineSpec } = await import('../public/tel_icons.js');
+  const { resolveCuPerHr, analyzeComputeBuild } = await import('../public/live_ui.js');
+
+  // Local RTX 5090 workstation classifies as LOCAL PC (not Cloud GPU) with 0 CU/hr
+  const winHost = {
+    provider: 'Local Workstation',
+    runtime_tier: 'Local Workstation (Windows)',
+    machine_type: 'local-win-24c-63gb-rtx5090',
+    cpu_model: 'Intel(R) Core(TM) Ultra 9 275HX',
+    cpu_cores: 24,
+    ram_total_gb: 63.43,
+    accelerator: 'NVIDIA GeForce RTX 5090 Laptop GPU (24 GB VRAM)',
+    distro: 'Windows 11',
+    cu_per_hr: 0,
+  };
+  const winMach = classifyMachineSpec(winHost);
+  assert.equal(winMach.kind, 'workstation');
+  assert.equal(winMach.icon, 'desktop');
+  assert.equal(winMach.shortKind, 'LOCAL PC');
+  assert.equal(resolveCuPerHr({}, winHost, 0.26), 0);
+  assert.equal(resolveCuPerHr({}, { run_id: 'local-1797390540-acba', cu_per_hr: 0 }, 0.26), 0);
+  assert.equal(resolveCuPerHr({}, { provider: 'Google Colab', cu_per_hr: 0 }, 0.26), 0.26);
+
+  const localAn = analyzeComputeBuild({
+    run_id: 'local-1797390540-acba',
+    target: 'PhysProof.All',
+    started_at: 1700000000000,
+    updated_at: 1700000060000,
+    host: winHost,
+    samples: [{ ts: 1700000000000, cpu_pct: 60, ram_used_gb: 28, ram_total_gb: 63.43, disk_r_mbs: 4, disk_w_mbs: 6, net_rx_mbs: 0.1, net_tx_mbs: 0.1, load1: 14 }],
+    modules: [{ module: 'PhysProof.All', elapsed_ms: 4200, status: 'ok' }],
+  });
+  assert.equal(localAn.economics.cuPerHr, 0);
+  assert.equal(localAn.economics.estCu, 0);
+  assert.equal(localAn.economics.estUsd, 0);
+  assert.ok(localAn.economics.tierAdvice.includes('Local Workstation (0 CU/hr'));
+
+  // Verify scripts/compute_telem.py helpers via Python subprocess (endpoint geo, CU rates, Built parser, zero-PII host)
+  const { execFileSync } = await import('node:child_process');
+  const pyBin = process.platform === 'win32' ? 'python' : 'python3';
+  const pyOut = execFileSync(
+    pyBin,
+    [
+      '-c',
+      [
+        'import json, os, socket, sys; sys.path.insert(0, "scripts"); import compute_telem as ct',
+        'geo_ia = ct.decode_colab_endpoint_geo("m-hm-usc1c0-3msnwj5e5pznw")',
+        'geo_sc = ct.decode_colab_endpoint_geo("m-hm-use1c0-1e2sqgvy9coqw")',
+        'assert geo_ia["gcp_zone"] == "us-central1" and geo_ia["country"] == "US"',
+        'assert geo_sc["gcp_zone"] == "us-east1" and "South Carolina" in geo_sc["gcp_region"]',
+        'assert ct.resolve_colab_cu_rate("NVIDIA A100", "", "")[0] == 11.77',
+        'assert ct.resolve_colab_cu_rate("", "", "HIGH_RAM")[0] == 0.26',
+        'm = ct.parse_built_module_line("[12/40] Built PhysProof.Validation.TagRegistry (2.4s)")',
+        'assert m and m["module"] == "PhysProof.Validation.TagRegistry" and m["elapsed_ms"] == 2400.0',
+        's = ct.LocalSystemSampler(); h = s.probe_host(include_edge=False); s.close()',
+        'blob = json.dumps(h)',
+        'hn = socket.gethostname()',
+        'assert not hn or hn.lower() not in blob.lower(), f"hostname leaked: {hn}"',
+        'assert h["cu_per_hr"] == 0.0 and h["provider"] == "Local Workstation"',
+        'assert h["machine_type"].startswith("local-")',
+        'print("COMPUTE_TELEM_OK")',
+      ].join('; '),
+    ],
+    { cwd: ROOT, encoding: 'utf8', timeout: 15000 }
+  );
+  assert.ok(pyOut.includes('COMPUTE_TELEM_OK'));
+
+  const roomTs = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  assert.ok(roomTs.includes('provider: host.provider'));
+  assert.ok(/ASSET_REV = '0\.18\.(?:5[1-9]|[6-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[5-9]|9\d)'/.test(workerSrc));
 });

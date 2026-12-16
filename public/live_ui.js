@@ -1250,6 +1250,15 @@ function calcQuantile(sorted, q) {
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
 }
 
+export function resolveCuPerHr(sm = {}, host = {}, fallback = 0.26) {
+  const prov = `${host?.provider || ''} ${host?.runtime_tier || ''} ${host?.machine_type || ''}`;
+  const rid = String(host?.run_id || sm?.run_id || '');
+  if (/\blocal\b|workstation/i.test(prov) || /^local-/i.test(rid)) return 0;
+  if (sm && typeof sm.cu_per_hr === 'number' && sm.cu_per_hr > 0) return sm.cu_per_hr;
+  if (host && typeof host.cu_per_hr === 'number' && host.cu_per_hr > 0) return host.cu_per_hr;
+  return fallback;
+}
+
 export function analyzeComputeBuild(build) {
   const b = build || {};
   const h = b.host || {};
@@ -1267,9 +1276,9 @@ export function analyzeComputeBuild(build) {
     : startMs && endMs && endMs >= startMs
       ? (endMs - startMs) / 1000
       : samples.length * 0.5;
-  const cuPerHr = Number(sm.cu_per_hr || h.cu_per_hr || 0.26);
-  const estCu = sm.cu_consumed != null ? Number(sm.cu_consumed) : (elapsedS / 3600) * cuPerHr;
-  const estUsd = sm.usd_consumed != null ? Number(sm.usd_consumed) : estCu * 0.1;
+  const cuPerHr = resolveCuPerHr(sm, { ...h, run_id: b.run_id }, 0.26);
+  const estCu = cuPerHr === 0 ? 0 : sm.cu_consumed != null ? Number(sm.cu_consumed) : (elapsedS / 3600) * cuPerHr;
+  const estUsd = cuPerHr === 0 ? 0 : sm.usd_consumed != null ? Number(sm.usd_consumed) : estCu * 0.1;
 
   const cpus = [];
   const rams = [];
@@ -1477,9 +1486,12 @@ export function analyzeComputeBuild(build) {
   const centsPerMod = modsTotal > 0 ? (estUsd * 100) / modsTotal : 0;
   const cuPer100Mods = modsTotal > 0 ? (estCu * 100) / modsTotal : 0;
 
-  const mach = classifyMachineSpec(h);
+  const mach = classifyMachineSpec({ ...h, run_id: b.run_id });
   let tierAdvice;
-  if (peakRam > 12.7) {
+  if (mach.kind === 'workstation' || cuPerHr === 0) {
+    const accelNote = h.accelerator && !/^none/i.test(String(h.accelerator)) ? ` + ${h.accelerator}` : '';
+    tierAdvice = `Local Workstation (0 CU/hr · $0.00 cloud cost) — native NVMe + ${cores} local cores${accelNote}; zero Colab CU burn.`;
+  } else if (peakRam > 12.7) {
     tierAdvice = `High-RAM essential — peak ${peakRam.toFixed(1)} GB exceeds standard 12.7 GB Colab VM; ${cuPerHr} CU/hr optimal for symbolic Lean 4.`;
   } else if (mach.kind === 'cpu') {
     tierAdvice = `CPU High-RAM (${cuPerHr} CU/hr · $${(cuPerHr * 0.1).toFixed(3)}/hr) optimal — Lean kernel is CPU+RAM bound (saves ~45× vs A100/H100).`;
@@ -1577,8 +1589,8 @@ export function analyzeFleetRuns(runs, statusFn) {
         ? Math.max(0, ((r.finished_at || r.updated_at) - r.started_at) / 1000)
         : 0;
     totalWallS += elap;
-    const cuRate = Number(r.cu_per_hr || 0.26);
-    const cu = Number(r.cu_consumed) > 0 ? Number(r.cu_consumed) : (elap / 3600) * cuRate;
+    const cuRate = resolveCuPerHr(r, r, 0.26);
+    const cu = cuRate === 0 ? 0 : Number(r.cu_consumed) > 0 ? Number(r.cu_consumed) : (elap / 3600) * cuRate;
     totalCu += cu;
     totalMods += Number(r.module_count || 0);
 
@@ -3756,14 +3768,20 @@ function shortRunId(runId) {
 }
 
 function shortColabHw(r) {
+  const isLocal = /\blocal\b|workstation/i.test(`${r?.provider || ''} ${r?.runtime_tier || ''} ${r?.machine_type || ''}`) || /^local-/i.test(String(r?.run_id || ''));
+  const cpu = String(r?.cpu_model || '');
+  const cores = r?.cpu_cores ? `${r.cpu_cores}c` : '';
+  if (isLocal) {
+    const mu = cpu.match(/\b(Ultra\s*\d+|Ryzen\s*\d+|Core\s*i\d|M[1-5](?:\s*(?:Max|Ultra|Pro))?)\b/i);
+    if (mu) return `${mu[1].replace(/\s+/g, ' ')}${cores ? ` ${cores}` : ''}`;
+    return `Local${cores ? ` ${cores}` : ''}`;
+  }
   const acc = String(r?.accelerator || '');
   if (acc && !/^none/i.test(acc)) {
-    const m = acc.match(/\b(H100|A100|L4|T4|G4|RTX PRO 6000|V6E1|V5E1|TPU)\b/i);
+    const m = acc.match(/\b(H100|A100|L4|T4|G4|RTX PRO 6000|RTX\s*\d{4}|V6E1|V5E1|TPU)\b/i);
     if (m) return m[1].toUpperCase();
     return acc.slice(0, 14);
   }
-  const cpu = String(r?.cpu_model || '');
-  const cores = r?.cpu_cores ? `${r.cpu_cores}c` : '';
   if (/epyc/i.test(cpu)) return `EPYC${cores ? ` ${cores}` : ''}`;
   if (/xeon/i.test(cpu)) return `Xeon${cores ? ` ${cores}` : ''}`;
   return `${r?.runtime_tier || 'CPU'}${cores ? ` ${cores}` : ''}`;
@@ -7820,7 +7838,7 @@ export function createLiveUi(ctx) {
           const geo = shortColabGeo(mergedHost);
           const mach = classifyMachineSpec(mergedHost);
           const st = effectiveRunStatus(r);
-          if (isLive) totalCuHr += Number(r.cu_per_hr || cached?.host?.cu_per_hr || 0.26);
+          if (isLive) totalCuHr += resolveCuPerHr(r, mergedHost, 0.26);
 
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -7887,7 +7905,7 @@ export function createLiveUi(ctx) {
 
         // Fill center space of Machine Header Bar with active machine hardware ribbon + State/Country SVG flags
         const activeSnap = buildSnapshotsByRunId.get(curId) || (build?.run_id === curId ? build : null) || build;
-        const activeHost = { ...(curRunSummary || {}), ...(activeSnap?.host || {}) };
+        const activeHost = { run_id: curId, ...(curRunSummary || {}), ...(activeSnap?.host || {}) };
         if (Object.keys(activeHost).length > 0) {
           const aMach = classifyMachineSpec(activeHost);
           const aGeo = resolveZoneGeoMeta(activeHost);
@@ -8375,9 +8393,9 @@ export function createLiveUi(ctx) {
         : samples.length
           ? samples.length * 0.5
           : 0;
-    const cuPerHr = Number(sm.cu_per_hr || h.cu_per_hr || 0.26);
-    const estCu = sm.cu_consumed != null ? Number(sm.cu_consumed) : (derivedElapsedS / 3600) * cuPerHr;
-    const estUsd = sm.usd_consumed != null ? Number(sm.usd_consumed) : estCu * 0.1;
+    const cuPerHr = resolveCuPerHr(sm, { ...h, run_id: build.run_id }, 0.26);
+    const estCu = cuPerHr === 0 ? 0 : sm.cu_consumed != null ? Number(sm.cu_consumed) : (derivedElapsedS / 3600) * cuPerHr;
+    const estUsd = cuPerHr === 0 ? 0 : sm.usd_consumed != null ? Number(sm.usd_consumed) : estCu * 0.1;
 
     let avgCpu = 0;
     let peakCpu = 0;
@@ -8446,7 +8464,7 @@ export function createLiveUi(ctx) {
         build.run_id,
         effBuildStatus.toUpperCase(),
         derivedElapsedS > 0 ? fmtDurationS(derivedElapsedS) : '',
-        estCu > 0 ? `${estCu.toFixed(4)} CU ($${estUsd.toFixed(4)})` : '',
+        cuPerHr === 0 ? 'LOCAL · 0 CU' : estCu > 0 ? `${estCu.toFixed(4)} CU ($${estUsd.toFixed(4)})` : '',
       ].filter(Boolean);
       buildRunBadgeEl.textContent = badgeParts.join(' · ');
     }
@@ -8549,9 +8567,9 @@ export function createLiveUi(ctx) {
         ],
         [
           'ESTIMATED CU BURN',
-          derivedElapsedS > 0 ? `${estCu.toFixed(4)} CU (~$${estUsd.toFixed(4)})` : `${cuPerHr} CU/hr`,
-          `${cuPerHr} CU/hr · ${samples.length} samples (${startMs ? fmtClock(startMs) : '—'})`,
-          '',
+          cuPerHr === 0 ? 'LOCAL · 0 CU ($0.00)' : derivedElapsedS > 0 ? `${estCu.toFixed(4)} CU (~$${estUsd.toFixed(4)})` : `${cuPerHr} CU/hr`,
+          `${cuPerHr === 0 ? '0 CU/hr (local rig)' : `${cuPerHr} CU/hr`} · ${samples.length} samples (${startMs ? fmtClock(startMs) : '—'})`,
+          cuPerHr === 0 ? 'c-pure' : '',
           'bolt',
         ],
         [
@@ -8921,7 +8939,9 @@ export function createLiveUi(ctx) {
       metaEl.className = 'bsc-meta';
       const elapStr = diag.elapsedS > 0 ? fmtDurationS(diag.elapsedS) : '—';
       const modCnt = cached?.modules?.length ?? r.module_count ?? 0;
-      metaEl.textContent = `${fmtNum(modCnt)} mods · ${elapStr} · ${diag.economics.estCu.toFixed(4)} CU ($${diag.economics.estUsd.toFixed(4)})`;
+      metaEl.textContent = diag.economics.cuPerHr === 0
+        ? `${fmtNum(modCnt)} mods · ${elapStr} · LOCAL (0 CU)`
+        : `${fmtNum(modCnt)} mods · ${elapStr} · ${diag.economics.estCu.toFixed(4)} CU ($${diag.economics.estUsd.toFixed(4)})`;
       const focusBtn = document.createElement('button');
       focusBtn.type = 'button';
       focusBtn.className = `btn btn-xs${isSelected ? ' active' : ''}`;
@@ -9448,8 +9468,9 @@ export function createLiveUi(ctx) {
 
         const tdCu = document.createElement('td');
         tdCu.className = 'num';
-        const cuVal = Number(r.cu_consumed) > 0 ? Number(r.cu_consumed) : (elap / 3600) * Number(r.cu_per_hr || 0.26);
-        tdCu.textContent = cuVal > 0 ? cuVal.toFixed(4) : '—';
+        const cuRateR = resolveCuPerHr(r, r, 0.26);
+        const cuVal = cuRateR === 0 ? 0 : Number(r.cu_consumed) > 0 ? Number(r.cu_consumed) : (elap / 3600) * cuRateR;
+        tdCu.textContent = cuRateR === 0 ? 'LOCAL' : cuVal > 0 ? cuVal.toFixed(4) : '—';
 
         const tdPin = document.createElement('td');
         const pinBtn = document.createElement('button');

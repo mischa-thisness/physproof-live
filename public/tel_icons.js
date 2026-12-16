@@ -130,8 +130,20 @@ export function classifyMachineSpec(host = {}) {
   const mach = String(host.machine_type || '').trim();
   const cpu = String(host.cpu_model || '').trim();
   const prov = String(host.provider || '').trim();
+  const distro = String(host.distro || '').trim();
+  const runId = String(host.run_id || '').trim();
   const lowAll = `${acc} ${tier} ${mach} ${prov}`.toLowerCase();
 
+  // Check local workstations BEFORE cloud GPU so a local RTX 5090 / Apple Silicon rig renders as LOCAL workstation
+  if (/\blocal\b|workstation/i.test(`${prov} ${tier} ${mach}`) || /^local-/i.test(runId)) {
+    if (/apple|mac|darwin/i.test(`${cpu} ${distro} ${tier} ${mach}`)) {
+      return { kind: 'workstation', icon: 'macos', tone: 'is-mac', label: tier || 'Local Mac', shortKind: 'LOCAL MAC' };
+    }
+    if (/linux|ubuntu|debian|arch/i.test(`${distro} ${tier} ${mach}`) && !/windows|win/i.test(`${distro} ${tier} ${mach}`)) {
+      return { kind: 'workstation', icon: 'linux', tone: 'is-gpu', label: tier || 'Local Linux', shortKind: 'LOCAL LINUX' };
+    }
+    return { kind: 'workstation', icon: 'desktop', tone: 'is-gpu', label: tier || 'Local Workstation', shortKind: 'LOCAL PC' };
+  }
   if (/\btpu\b/.test(lowAll)) {
     const label = acc && !/^none\b/i.test(acc) ? acc : tier || 'Cloud TPU';
     return { kind: 'tpu', icon: 'tpu', tone: 'is-tpu', label, shortKind: 'TPU' };
@@ -140,11 +152,11 @@ export function classifyMachineSpec(host = {}) {
     const label = acc && !/^none\b/i.test(acc) ? acc : tier || 'Cloud GPU';
     return { kind: 'gpu', icon: 'gpu', tone: 'is-gpu', label, shortKind: 'GPU' };
   }
-  if (/apple|mac|darwin/i.test(`${cpu} ${host.distro || ''} ${prov}`)) {
+  if (/apple|mac|darwin/i.test(`${cpu} ${distro} ${prov}`)) {
     return { kind: 'workstation', icon: 'macos', tone: 'is-mac', label: tier || 'Apple Silicon', shortKind: 'MAC' };
   }
-  if (/windows|legion/i.test(`${host.distro || ''} ${prov}`)) {
-    return { kind: 'workstation', icon: 'desktop', tone: 'is-cpu', label: tier || 'Workstation', shortKind: 'PC' };
+  if (/windows|legion/i.test(`${distro} ${prov}`)) {
+    return { kind: 'workstation', icon: 'desktop', tone: 'is-gpu', label: tier || 'Workstation', shortKind: 'PC' };
   }
   return {
     kind: 'cpu',
