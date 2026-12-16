@@ -25,6 +25,165 @@
   },
   "milestones": [
     {
+      "id": "all4-unification-wasm-hardening",
+      "short_label": "All-4 · 96 Wasm",
+      "date_utc": "2026-12-16T11:36:00Z",
+      "title": "All-4 Post-Unification Tracks: 10 New nanoda_lib Wasm Closures (86→96), 6 OAIMath↔Omnibus Couplings, Clean-Room CC0-1.0 BKT/GOE/Kerr/Scale4D + Rellich (PP-0225..PP-0229), & TCB Meta-Gate Hardening",
+      "summary": "Executed all 4 post-unification tracks in parallel on top of PhysProof@577bb074: (1) exported, dual-verified (nanoda_lib 0.4.33 + ndjson_pin), and published 10 compact browser Wasm closures (86→96: 57 PhysProof + 39 system, all <17 MiB gz); (2) wired 6 genuine cross-domain OAIMath↔Omnibus/Unified/Empirical couplings (Holevo GAD, arbitrary-t/r Bosonic EPNI/HOM, Random 3-SAT n=60 + supercritical threshold, universal IsMaterialFlow forced 3D Navier-Stokes ↔ KernelDecision, Laughlin V1 FQHE ↔ ν=1/3, computable α_3); (3) proved 4 clean-room CC0-1.0 NO_LEAN physics modules (BKT, GOE RMT, Kerr SCC blue-shift, 4D scale-to-conformal + 15D so(4,2)) plus PP-0229 whole-grade Euclidean Rellich-Kondrachov adapter; and (4) hardened LiveAxiomInventory (.olean.private native-axiom scan + transitive sorryAx/compiler-trust DAG + isModule guard across all 3 shards), ProbePremises, and TagRegistry 0F5X witnesses. Verified across 44,665/44,665 Lake jobs (0 errors across all 9 root linters), 0 hygiene violations, 15/15 offline dossier gates, and unanimous 3/3 blind /lean-audit PASS after fixing 5 real pre-merge catches.",
+      "commits": {
+        "physproof": "0cfbae360d1b2c2b2ea6a746f4b0d0e2bb79b9f0",
+        "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
+        "physproof_live": "1be2b5f"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.60",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Unanimous 3/3 blind /lean-audit PASS (vacuity_hunter + proof-blind warrant_fidelity_auditor + axiom_and_def_surface_auditor) after closing 5 real pre-merge defects; 15/15 offline dossier gates PASS; 0 hygiene violations across 1,759 project + 9,095 vendored files",
+        "escape_hatches": 0,
+        "print_axioms": "All 18/18 new/modified theorems strictly [propext, Classical.choice, Quot.sound]; all 10/10 new Wasm closures dual-verified nanoda_ok=True & ndjson_pin_ok=True"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 70,
+        "e3_witnesses": 2506,
+        "whole_headlines": 56,
+        "deep_dossiers": 22,
+        "live_axioms": 79,
+        "vendored_axioms": 0,
+        "native_decide": 24,
+        "unused_physics_hyp": 28,
+        "val_404_dois": 0,
+        "wasm_proofs": 96
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 1,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 10
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Analysis.Sobolev.EuclideanRellichAdapter",
+          "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
+          "PhysProof.Physics.Gravity.KerrCauchyHorizon",
+          "PhysProof.Physics.QFT.ScaleToConformal4D",
+          "PhysProof.Physics.Quantum.GOERMTUniversality",
+          "PhysProof.Validation.CondensedMatter.LaughlinFQHEBridge",
+          "PhysProof.Validation.SATComputabilityEmpiricalBridge"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Axioms.LiveAxiomInventory",
+          "PhysProof.Targets.DigitalPhysicsBootstrap",
+          "PhysProof.Util.ProbePremises",
+          "PhysProof.Validation.InformationTheoryBenchmarksTest",
+          "PhysProof.Validation.SATHardnessTest",
+          "PhysProof.Validation.Unified"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.Shards.Wave2AGates",
+          "PhysProof.Validation.Shards.Wave2BGates",
+          "PhysProof.Validation.Shards.Wave3Gates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0194", "PP-0200", "PP-0206", "PP-0209", "PP-0218", "PP-0222",
+        "PP-0225", "PP-0226", "PP-0227", "PP-0228", "PP-0229"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Verify 4D Scale→Conformal (PP-0228, 5.6s)",
+          "target": "scale_conformal_4d"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Kerr Cauchy SCC (PP-0227, 5.1s)",
+          "target": "kerr_cauchy_scc"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Random k-SAT Threshold (PP-0194)",
+          "target": "random_sat_threshold"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify BKT Essential Singularity (PP-0225, 3.5s)",
+          "target": "bkt_essential_singularity"
+        },
+        {
+          "kind": "article",
+          "label": "Read Unification Audit & All-4 Addendum (DR-E0D7 §8.4)",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md"
+        }
+      ],
+      "adversarial_audit_catches": [
+        {
+          "id": "ALL4-AUDIT-01",
+          "title": "Caught global-R KT RG ODE fixed-line collapse in BKTUniversalJump (PP-0225)",
+          "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Stating kt_rg_hyperbola_invariant on global R where finite-time blowup collapses nontrivial solutions onto the fixed line y = 0.",
+          "kernel_fix": "Scoped the first integral to arbitrary compact intervals [a, b] and half-lines [0, ∞), proved an explicit non-trivial y(0) > 0 superfluid trajectory (ktSuperfluidX, ktSuperfluidY), and exported bkt_superfluid_nontrivial to nanoda_lib Wasm."
+        },
+        {
+          "id": "ALL4-AUDIT-02",
+          "title": "Closed .olean.private dual-gate bypass, transitive sorryAx, and anonymous-example _native blindspots in LiveAxiomInventory",
+          "module": "PhysProof.Axioms.LiveAxiomInventory",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Scanning only exported env.constants (missing Lean 4 module .olean.private native axioms), checking only top-level sorryAx, and skipping anonymous example _native symbols and transitive compiler-trust walks.",
+          "kernel_fix": "Wired kernel-env lookup via findConst across private/public constants, added isGeneratedNativeAxiomShape, memoized transitive sorryAx and direct compiler-trust DAG walks, env.header.isModule rejection guard, and assert_shard_zero_native_axioms across all 3 shard roots."
+        },
+        {
+          "id": "ALL4-AUDIT-03",
+          "title": "Caught decoupled IsMaterialFlow and zero-fluid collapse in DigitalPhysicsBootstrap",
+          "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Weakening digital_physics_continuum_fluid_bootstrap to drop universal IsMaterialFlow Navier-Stokes linkage and allow a trivial zero-velocity witness.",
+          "kernel_fix": "Restored full universal forced 3D Navier-Stokes IsMaterialFlow simulation (∀ M w) coupled simultaneously to the KernelDecision specialization on the shared (U, f₀, f₁, X, repeated) fluid-machine datum."
+        },
+        {
+          "id": "ALL4-AUDIT-04",
+          "title": "Caught warrant-fidelity gaps in ScaleToConformal4D, KerrCauchyHorizon, GOERMTUniversality, and Wigner 1958 DOI",
+          "module": "PhysProof.Physics.QFT.ScaleToConformal4D",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Using algebraic product-rule proxies instead of real HasDerivAt/1-jet divergence identities, omitting Kerr extremal collapse & outer-area bridge, and citing an off-by-one Wigner 1958 Annals DOI (10.2307/1970079).",
+          "kernel_fix": "Proved full HasDerivAt & 1-jet divergence identities plus 15D so(4,2) brackets, added explicit EM & Λ witnesses (0F5X), proved Kerr extremal collapse and Ansorg-Hennig area product, and corrected Wigner (1958) to Crossref-verified DOI 10.2307/1970008."
+        },
+        {
+          "id": "ALL4-AUDIT-05",
+          "title": "Upgraded Track 2 OAIMath↔Omnibus couplings from weak arithmetic wrappers to full structural bridges",
+          "module": "PhysProof.Validation.Unified",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Fixing beam-splitter transmissivity to t=r=1/√2 or stating SAT/Laughlin bridges without binding the actual OAIMath threshold (limitingCenter 3 ≤ 26/5) and microscopic sectorHamiltonian (3*(N-1)) N.",
+          "kernel_fix": "Generalized hom_photon_number_unified_certificate to arbitrary t²+r²=1, coupled SATHardnessTest to limitingCenter 3 ≤ 26/5 + n=60 witness + supercritical 5.5/7, and bound LaughlinFQHEBridge directly to sectorHamiltonian (3*(N-1)) N ↔ ν(N)=1/3 pumpedCharge."
+        }
+      ]
+    },
+    {
       "id": "openai-math-41-unification",
       "short_label": "41/41 OAIMath",
       "date_utc": "2026-12-16T06:54:41Z",

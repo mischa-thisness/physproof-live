@@ -549,6 +549,116 @@
       "zero_axioms": true
     },
     {
+      "key": "scale_conformal_4d",
+      "tier": "PhysProof · QFT Conformal (~5.6s)",
+      "module": "PhysProof.Physics.QFT.ScaleToConformal4D",
+      "decl": "PhysProof.Physics.QFT.ScaleToConformal4D.scale_to_conformal_4d_and_so42_lie_algebra",
+      "summary": "Clean-room PP-0228 headline: 4D Minkowski dilatation/special-conformal HasDerivAt & 1-jet divergence identities, EM & Λ stress-tensor witnesses, and 15D so(4,2) brackets [18,295 cone decls, standard axioms only, 5.56s in nanoda_lib Wasm].",
+      "url": "/proof-scale_conformal_4d.ndjson.gz",
+      "gz_bytes": 12942746,
+      "raw_bytes": 84041221,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "kerr_cauchy_scc",
+      "tier": "PhysProof · Kerr SCC (~5.1s)",
+      "module": "PhysProof.Physics.Gravity.KerrCauchyHorizon",
+      "decl": "PhysProof.Physics.Gravity.KerrCauchyHorizon.kerr_cauchy_horizon_scc_blueshift_instability",
+      "summary": "Clean-room PP-0227 headline: Kerr inner/outer horizons r_- < r_+, surface-gravity hierarchy κ_- > κ_+, Ansorg-Hennig area product A_+A_- = (8πJ)², exponential blue-shift blowup exp(κ_-v)/v^p → ∞, and extremal collapse [17,343 cone decls, standard axioms only, 5.14s in nanoda_lib Wasm].",
+      "url": "/proof-kerr_cauchy_scc.ndjson.gz",
+      "gz_bytes": 11303664,
+      "raw_bytes": 72914798,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "bkt_rg_hyperbola",
+      "tier": "PhysProof · BKT RG (~5.3s)",
+      "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
+      "decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.kt_rg_hyperbola_invariant",
+      "summary": "Clean-room PP-0225 companion: exact Kosterlitz-Thouless RG flow hyperbola first integral x² - y² = const on compact intervals [a,b] [18,314 cone decls, standard axioms only, 5.25s in nanoda_lib Wasm].",
+      "url": "/proof-bkt_rg_hyperbola.ndjson.gz",
+      "gz_bytes": 12536363,
+      "raw_bytes": 81215882,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "bkt_essential_singularity",
+      "tier": "PhysProof · BKT Singularity (~3.5s)",
+      "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
+      "decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.bkt_essential_singularity_superalgebraic",
+      "summary": "Clean-room PP-0225 companion: BKT correlation-length essential singularity exp(b/√t) beats every power law t^{-p} as t → 0⁺ [15,008 cone decls, standard axioms only, 3.50s in nanoda_lib Wasm].",
+      "url": "/proof-bkt_essential_singularity.ndjson.gz",
+      "gz_bytes": 9254593,
+      "raw_bytes": 59468218,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "bkt_superfluid_nontrivial",
+      "tier": "PhysProof · BKT Superfluid (Desktop)",
+      "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
+      "decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.ktSuperfluid_solves_rg_nontrivial",
+      "summary": "Clean-room PP-0225 companion: explicit non-trivial y(0) > 0 superfluid-phase KT RG flow trajectory (ktSuperfluidX, ktSuperfluidY) on [0,∞) approaching fixed line y → 0 [20,406 cone decls, standard axioms only, 7.42s in nanoda_lib Wasm].",
+      "url": "/proof-bkt_superfluid_nontrivial.ndjson.gz",
+      "gz_bytes": 14776932,
+      "raw_bytes": 95953622,
+      "wasm_profile": "desktop_heavy_audit"
+    },
+    {
+      "key": "goe_avoided_crossing",
+      "tier": "PhysProof · GOE RMT (~2.2s)",
+      "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
+      "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe_avoided_crossing_lower_bound",
+      "summary": "Clean-room PP-0226 companion: 2×2 real-symmetric GOE avoided-crossing lower bound Δλ ≥ 2|b| and codimension-2 level repulsion [11,460 cone decls, standard axioms only, 2.24s in nanoda_lib Wasm].",
+      "url": "/proof-goe_avoided_crossing.ndjson.gz",
+      "gz_bytes": 6809866,
+      "raw_bytes": 43930052,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "goe_so2_preserves_gap",
+      "tier": "PhysProof · GOE RMT (~3.5s)",
+      "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
+      "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.so2_conj_preserves_goeGap",
+      "summary": "Clean-room PP-0226 companion: exact SO(2) orthogonal-conjugation invariance of the 2×2 GOE eigenvalue splitting [15,834 cone decls, standard axioms only, 3.52s in nanoda_lib Wasm].",
+      "url": "/proof-goe_so2_preserves_gap.ndjson.gz",
+      "gz_bytes": 10373889,
+      "raw_bytes": 66908161,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "goe_gue_vs_goe",
+      "tier": "PhysProof · GOE vs GUE (~3.5s)",
+      "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
+      "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.wignerGUE_div_wignerGOE_tendsto_zero",
+      "summary": "Clean-room PP-0226 companion: quadratic GUE (β=2) vs linear GOE (β=1) small-spacing Wigner surmise ratio tends to 0 as s → 0⁺ [16,616 cone decls, standard axioms only, 3.47s in nanoda_lib Wasm].",
+      "url": "/proof-goe_gue_vs_goe.ndjson.gz",
+      "gz_bytes": 10561490,
+      "raw_bytes": 67948235,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "random_sat_threshold",
+      "tier": "PhysProof · OAIMath k-SAT (Desktop)",
+      "module": "PhysProof.Foundations.Complexity.RandomSATBridge",
+      "decl": "PhysProof.RandomSAT.fixed_clause_limiting_threshold",
+      "summary": "Full PP-0194 OAIMath headline: existence of the sharp limiting threshold α_k for random k-SAT across all k ≥ 3 [21,956 cone decls, standard axioms only, 6.26s in nanoda_lib Wasm].",
+      "url": "/proof-random_sat_threshold.ndjson.gz",
+      "gz_bytes": 16358245,
+      "raw_bytes": 106060982,
+      "wasm_profile": "desktop_heavy_audit"
+    },
+    {
+      "key": "rellich_lp_extend_norm",
+      "tier": "PhysProof · Rellich PDE (Desktop)",
+      "module": "PhysProof.Analysis.Sobolev.EuclideanRellichAdapter",
+      "decl": "PhysProof.Analysis.Sobolev.lpExtendByZero_norm_eq",
+      "summary": "PP-0229 companion over vendor/elliptic-pde/: L^p zero-extension isometry ‖lpExtendByZero f‖ = ‖f‖ on bounded measurable Euclidean domains [24,711 cone decls, standard axioms only, 6.03s in nanoda_lib Wasm].",
+      "url": "/proof-rellich_lp_extend_norm.ndjson.gz",
+      "gz_bytes": 17070402,
+      "raw_bytes": 110572814,
+      "wasm_profile": "desktop_heavy_audit"
+    },
+    {
       "key": "cmos0_vault_gate",
       "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
       "module": "PhysProofSoC.Cmos0",

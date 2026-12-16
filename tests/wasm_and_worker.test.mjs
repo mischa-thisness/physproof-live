@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'openai-math-41-unification', 'Latest milestone must be openai-math-41-unification');
+  assert.equal(chronicleDoc.milestones[0].id, 'all4-unification-wasm-hardening', 'Latest milestone must be all4-unification-wasm-hardening');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'openai-math-41-unification'), 'openai-math-41-unification must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'dr-97b8-cell-probe-thermo'), 'dr-97b8-cell-probe-thermo must remain in chronicle milestones');
   assert.ok(
     Array.isArray(chronicleDoc.milestones[0].adversarial_audit_catches) &&
@@ -3112,7 +3113,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(telHubSrc.includes('recent_agents') && telHubSrc.includes('bot_totals') && telHubSrc.includes('endpoints: string[]'));
   assert.ok(webmcpSrc.includes('readOnlyHint: true') && webmcpSrc.includes('registerTool'));
   assert.ok(robotsSrc.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes, use=full') && robotsSrc.includes('Sitemap: https://physproof.thisness.us/sitemap.xml'));
-  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49|54|56|73|79|85|86) curated/.test(llmsSrc));
+  assert.ok(llmsSrc.includes('https://mcp.physproof.thisness.us/') && llmsSrc.includes('/.well-known/api-catalog') && /(?:38\+?|40|44|48|49|54|56|73|79|85|86|96) curated/.test(llmsSrc));
 });
 
 test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h cache, cold-boot app.js split, deduplication & 707-entry tips.wasm overhaul', async () => {
@@ -3298,7 +3299,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.59');
+  assert.equal(initJson.result.serverInfo.version, '0.18.60');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3331,7 +3332,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.59');
+    assert.equal(doc.version, '0.18.60');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6005,9 +6006,11 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'openai-math-41-unification');
-  assert.equal(topMs.adversarial_audit_catches.length, 4);
-  assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 4);
+  assert.equal(topMs.id, 'all4-unification-wasm-hardening');
+  assert.equal(topMs.adversarial_audit_catches.length, 5);
+  assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 5);
+  const oai41Ms = milestonesDoc.milestones.find((m) => m.id === 'openai-math-41-unification');
+  assert.ok(oai41Ms && oai41Ms.adversarial_audit_catches.length === 4 && Array.isArray(oai41Ms.links) && oai41Ms.links.length >= 4);
   const dr97Ms = milestonesDoc.milestones.find((m) => m.id === 'dr-97b8-cell-probe-thermo');
   assert.ok(dr97Ms && dr97Ms.adversarial_audit_catches.length === 4 && Array.isArray(dr97Ms.links) && dr97Ms.links.length >= 4);
   assert.ok(appJs.includes("startsWith('#journal/')") && appJs.includes("startsWith('#verify/')"));
