@@ -28,9 +28,9 @@ CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
     "physproof": {
         "forbidden_escape_hatches": ("==", 0),
         "bv_decide_total": ("==", 0),
-        "native_decide_ceiling": ("<=", 24),
+        "native_decide_ceiling": ("<=", 0),
         "root_linters": (">=", 9),
-        "unused_physics_hyp": ("<=", 28),
+        "unused_physics_hyp": ("<=", 7),
         "sorry_in_defs": ("==", 0),
         "vendored_axioms": ("==", 0),
     },

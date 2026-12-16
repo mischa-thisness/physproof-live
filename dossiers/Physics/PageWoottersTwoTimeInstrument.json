@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument",
   "fingerprints": {
-    "decl_sig_sha256": "c7e293833d8b433199e0a004260fff44ed6befdb9f17e6b596e4280e986c524f",
+    "decl_sig_sha256": "cab2811becea8382258b2196637624b1bd1ce8fab9504e864c35f793bbb99b59",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f7d904d2c3f6feb55d3709177eb97e070541da4823fd2c64041b0b20292883ca"
   },

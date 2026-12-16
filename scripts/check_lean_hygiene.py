@@ -135,15 +135,8 @@ VENDOR_SORRY_PINNED_CEILINGS: dict[str, int] = {
     "vendor/lean-quantuminfo": 13,
 }
 
-# Exact per-file ceiling for `native_decide` tactic invocations (ratchets down only).
-NATIVE_DECIDE_PINNED_COUNTS: dict[str, int] = {
-    "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean": 2,
-    "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean": 5,
-    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean": 7,
-    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructurePhase6.lean": 1,
-    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructurePhases14.lean": 1,
-    "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanBody.lean": 8,
-}
+# Exact per-file ceiling for `native_decide` tactic invocations (burned down permanently to 0).
+NATIVE_DECIDE_PINNED_COUNTS: dict[str, int] = {}
 
 # Narrowly scoped Aesop attribute matcher: ONLY masks the `unsafe` keyword inside
 # valid `@[aesop ...]`, `attribute [aesop ...]`, or `add_aesop_rules ...` clauses

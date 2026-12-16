@@ -25,6 +25,166 @@
   },
   "milestones": [
     {
+      "id": "zero-native-decide-102-wasm",
+      "short_label": "0 !ND · 102 Wasm",
+      "date_utc": "2026-12-16T20:35:00Z",
+      "title": "Zero native_decide (24→0), 5 Retired Frontier Axioms (79→74), unusedPhysicsHyp (28→7), PP-0230..PP-0232 Upgrades & 102 Browser Wasm Closures",
+      "summary": "Hit three landmark Trust Surface milestones in parallel on PhysProof@9fe6ad2c: (1) burned down ALL 24 remaining native_decide calls across GapCorrectness*.lean to 0 via pure-kernel symbolic BF execution (0 Lean.ofReduceBool, 0 Lean.trustCompiler, ratcheted permanently to <=0); (2) genuinely retired 5 frontier axioms (79→74 live: Elitzur, Pati-Salam Spin(6)/Spin(4)/Spin(10), Poisson sprinkling, Myrheim-Meyer dimension, Casini relative-entropy Bekenstein) with dual-polar witnesses while blind /lean-audit caught and blocked 5 vacuous parametric-predicate retirements; (3) honestly burned down unusedPhysicsHyp 28→7 across 67,034 audited decls (0 new _-silences); and (4) landed PP-0230..PP-0232 (2D GOE Gaussian pushforward + unit mean spacing, complete 15D so(4,2) brackets/Jacobi + 4D Polchinski virial improvement, Bishop-Reppy 1978 DirectPriorFree E3 BKT jump pushing Omnibus 261→262 & headlines 98→101 / 57 whole) plus 6 new mobile_instant nanoda_lib Wasm closures crossing 100+ proofs (96→102).",
+      "commits": {
+        "physproof": "9fe6ad2cc73f2d5747c3d35aa9ea631a73d70241",
+        "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
+        "physproof_live": "d48bd852"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.63",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Unanimous 3/3 blind /lean-audit PASS (vacuity_hunter + proof-blind warrant_fidelity_auditor + axiom_and_def_surface_auditor) after closing 4 real pre-merge catches (incl. rejecting 5 vacuous parametric-predicate axiom retirements); 44,667/44,667 Lake jobs EXIT 0; 0 hygiene violations with NATIVE_DECIDE_PINNED_COUNTS={}; 15/15 offline dossier gates PASS",
+        "escape_hatches": 0,
+        "print_axioms": "All modified/new theorems, 5 retired frontier axioms + witnesses, and 6 new mobile_instant Wasm closures (+ refreshed it_from_bit_gap) strictly [propext, Classical.choice, Quot.sound] (0 Lean.ofReduceBool, 0 sorryAx)"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 75,
+        "e3_witnesses": 2665,
+        "whole_headlines": 57,
+        "deep_dossiers": 22,
+        "live_axioms": 74,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 102
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 5,
+        "e3_witnesses": 159,
+        "whole_headlines": 1,
+        "deep_dossiers": 0,
+        "live_axioms": -5,
+        "vendored_axioms": 0,
+        "native_decide": -24,
+        "unused_physics_hyp": -21,
+        "val_404_dois": 0,
+        "wasm_proofs": 6
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Validation.CondensedMatter.BKTBishopReppyTest"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [
+          "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
+          "PhysProof.QuantumInfo.HermitianMat",
+          "PhysProof.QuantumInfo.MState",
+          "PhysProof.QuantumInfo.POVM",
+          "PhysProof.QuantumInfo.Prob"
+        ],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+          "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
+          "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
+          "PhysProof.Foundations.ItFromBit.GapCorrectnessStructurePhase6",
+          "PhysProof.Foundations.ItFromBit.GapCorrectnessStructurePhases14",
+          "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanBody",
+          "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF",
+          "PhysProof.Physics.GUT.SymmetryBreaking",
+          "PhysProof.Physics.GUT.PatiSalam",
+          "PhysProof.Foundations.Pregeometry.Sprinkling",
+          "PhysProof.Targets.HolographicEntropy",
+          "PhysProof.Physics.Quantum.GOERMTUniversality",
+          "PhysProof.Physics.QFT.ScaleToConformal4D",
+          "PhysProof.Physics.Classical.YangMillsClassical",
+          "PhysProof.Physics.QFT.Constructive.WickRotation",
+          "PhysProof.Physics.Quantum.BekensteinBound",
+          "PhysProof.Foundations.Probability.BornRuleFromBits"
+        ],
+        "root_gates": [
+          "PhysProof.Axioms.LiveAxiomInventory",
+          "PhysProof.Validation.Omnibus",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0016", "PP-0017", "PP-0225", "PP-0226", "PP-0228",
+        "PP-0230", "PP-0231", "PP-0232"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Verify Pure-Kernel Bitmap Gap (0 !ND, 3.3s)",
+          "target": "gap_detector_bitmap_pure"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Full 15D so(4,2) & Virial (PP-0231, 5.1s)",
+          "target": "so42_full_15d_virial"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Retired Elitzur Theorem (4.7s)",
+          "target": "elitzur_theorem_full"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Bishop-Reppy BKT E3 (PP-0232, 3.8s)",
+          "target": "bkt_bishop_reppy_consistent"
+        },
+        {
+          "kind": "article",
+          "label": "Read PhysProof Trust Contract (0 !ND Ratchet)",
+          "repo": "physproof",
+          "target": "TRUST.md"
+        }
+      ],
+      "adversarial_audit_catches": [
+        {
+          "id": "ZND102-AUDIT-01",
+          "title": "Blocked 5 vacuous parametric-predicate axiom retirements that collapsed P = fun _ => True under propext",
+          "module": "PhysProof.Geometry.FiberBundle.Connection",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Retiring LieAlgValued{1,2}FormIsSmooth, IsGloballyHyperbolicP, CausallyConvexM, and PreservesOrientationM by rewriting them as universal conditionals while preserving placeholder : ∀ x, P x over untyped carriers, making P hold vacuously on discontinuous Heaviside forms, compact S¹, punctured Minkowski, and t ↦ -t.",
+          "kernel_fix": "Honestly reverted all 5 parametric predicates back to explicit quarantined axioms (79→74 live axioms), retaining exclusively the 5 genuinely non-vacuous nullary retirements (Elitzur, Pati-Salam, Poisson Sprinkling, Myrheim-Meyer, Casini) backed by dual-polar positive and negative controls."
+        },
+        {
+          "id": "ZND102-AUDIT-02",
+          "title": "Caught headline-vs-sibling overclaiming on PP-0226/PP-0228 and missing [K,P] brackets in PP-0231",
+          "module": "PhysProof.Validation.HeadlineScopeLedger",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Crediting PP-0226 and PP-0228 ledger grades with proofs that lived in sibling theorems (and claiming complete 15D so(4,2) brackets on PP-0231 before [D,P/K],[P,P],[K,K],[K,P] were conjuncts of its Lean type), while exceeding HeadlineScope's hard 200/160-char bounds.",
+          "kernel_fix": "Restored PP-0225/PP-0226/PP-0228 ledger entries strictly to their exact Lean types, added all [D,P/K],[P,P],[K,K],[K,P] brackets directly into so42_full_15d_lie_algebra_and_polchinski_improvement, and registered dedicated headlines PP-0230..PP-0232 under strict <=200/<=160 char bounds."
+        },
+        {
+          "id": "ZND102-AUDIT-03",
+          "title": "Caught sign-contradictory hAdDeriv hypothesis in YangMillsClassical & trivial rfl/weak conclusions during unusedPhysicsHyp burn-down",
+          "module": "PhysProof.Physics.Classical.YangMillsClassical",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Silencing unused physical hypotheses with _ or leaving yangMillsAction_gauge_invariant carrying a dead sign-contradictory hAdDeriv premise alongside weak conclusions in BornRuleFromBits, WickRotation, and BekensteinBound.",
+          "kernel_fix": "Dropped the contradictory/redundant premises (strictly strengthening 13 theorems) and strengthened the 4 weak conclusions so hφ/hgap/hR/hE are genuinely exercised, burning unusedPhysicsHyp 28→7 with 0 bytes added to Linter.lean pin lists."
+        },
+        {
+          "id": "ZND102-AUDIT-04",
+          "title": "Caught 0.3 ppm ⁴He isotope-mass mismatch and stale literal in BKTBishopReppyTest proof body",
+          "module": "PhysProof.Validation.CondensedMatter.BKTBishopReppyTest",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Using natural-He atomic mass 6.646477e-27 kg instead of AME2020/CODATA ⁴He isotope mass 6.6464791e-27 kg matching BKTUniversalJump.mHe4, and initially leaving 5 hardcoded literals inside bkt_nelson_kosterlitz_jump_si_bounds.",
+          "kernel_fix": "Harmonized he4AtomMassSI and all 5 proof-body literals to 66464791 / 10^34 kg matching BKTUniversalJump.mHe4 verbatim, verified (3.490e-8, 3.492e-8) kg m^-2 K^-1 (<0.3% from Bishop-Reppy 1978), and confirmed both factor-of-2 negative controls formally falsified."
+        }
+      ]
+    },
+    {
       "id": "all4-unification-wasm-hardening",
       "short_label": "All-4 · 96 Wasm",
       "date_utc": "2026-12-16T11:36:00Z",

@@ -238,7 +238,7 @@ test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, ac
   // Multi-word ranked + 1-edit fuzzy search benchmark (< 0.15 ms p95)
   assert.ok(searchGlossary('sv39 pmp').some((e) => e.id === 'sv39'));
   assert.ok(searchGlossary('symplectik').some((e) => e.id === 'symplectic-integrators'), '1-edit fuzzy fallback must match');
-  assert.equal(formatGlossaryProse('{{proofs_total}} closures, {{mutants_killed}}'), '96 closures, 17/17');
+  assert.equal(formatGlossaryProse('{{proofs_total}} closures, {{mutants_killed}}'), '102 closures, 17/17');
   const queries = ['sv39 pmp', 'nanoda', 'landauer silicon', 'bv_decide', 'cmos0', 'epistemic ratchet', 'symplectik', 'mac61'];
   for (const q of queries) searchGlossary(q); // warmup
   const times = [];
@@ -344,7 +344,7 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   const realProofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
   const modProofMap = new Map(realProofsDoc.proofs.map((p) => [p.module, p]));
   modProofMap.all = realProofsDoc.proofs;
-  assert.ok(modProofMap.size < 96 && modProofMap.all.length === 96, 'Module-keyed proofMap has fewer unique modules than 96 closures');
+  assert.ok(modProofMap.size < 102 && modProofMap.all.length === 102, 'Module-keyed proofMap has fewer unique modules than 102 closures');
   const realLiveTrust = fs.readFileSync(path.join(ROOT, 'TRUST.md'), 'utf8');
   const hRealLive = evaluateTrustContractHud(realLiveTrust, realMeta, modProofMap, { repo: 'live' });
   assert.equal(hRealLive.isTrustContract, true);
@@ -632,7 +632,7 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
   const rTrust = await callRpc('resources/read', { uri: 'physproof://trust' });
   const rTrustJson = JSON.parse(rTrust.result.contents[0].text);
   assert.equal(rTrustJson.schema, 'TRUST-SCHEMA-v1');
-  assert.equal(rTrustJson.exported_closures, 96);
+  assert.equal(rTrustJson.exported_closures, 102);
   assert.equal(rTrustJson.contracts.length, 5);
 
   // Execute WebMCP local tools directly

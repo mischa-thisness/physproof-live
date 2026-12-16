@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing",
   "fingerprints": {
-    "decl_sig_sha256": "919c056405495c4b8c87516946fb9a5a5fffe40229ae496bca220852bd188405",
+    "decl_sig_sha256": "a0650a1456be4ddfa7849a36f455b19f4faae305ef7b26b70ee134fa2cf30872",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "d68ff5a652e839a98e5f6fc60dd8c833ff34228b30b60dcf9dde47df9ed590b6"
   },

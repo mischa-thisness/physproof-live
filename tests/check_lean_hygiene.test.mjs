@@ -87,17 +87,26 @@ with tempfile.TemporaryDirectory() as td:
     assert any("\`prelude\`" in msg for msg in v_lf["lakefile_escape_hatch"]), f"Lakefile missed prelude: {dict(v_lf)}"
     assert any("\`mkEmptyEnvironment\`" in msg for msg in v_lf["lakefile_escape_hatch"]), f"Lakefile missed mkEmptyEnvironment: {dict(v_lf)}"
 
-# Unpinned native_decide in a new file must fail
+# Unpinned native_decide in any file must fail (ceiling permanently ratcheted to 0)
+assert h.NATIVE_DECIDE_PINNED_COUNTS == {}, f"Expected zero-native_decide ratchet, got {h.NATIVE_DECIDE_PINNED_COUNTS}"
 v_nd_new = run("PhysProof/NewFile.lean", "/-! New — Unpinned native_decide. -/\\ntheorem t : true = true := by native_decide\\n")
 assert "unpinned_native_decide" in v_nd_new, f"Expected unpinned_native_decide, got {v_nd_new}"
 
-# Pinned file within ceiling passes; exceeding ceiling fails
-pinned_file = "PhysProof/Foundations/ItFromBit/GapCorrectnessStructurePhase6.lean"
-v_nd_ok = run(pinned_file, "/-! Pinned — 1 hit ok. -/\\ntheorem t : true = true := by native_decide\\n")
-assert "unpinned_native_decide" not in v_nd_ok, f"Expected pinned count 1 to pass, got {v_nd_ok}"
+# Former pinned GapCorrectness file must now reject even 1 native_decide (ceiling 0)
+former_pinned = "PhysProof/Foundations/ItFromBit/GapCorrectnessStructurePhase6.lean"
+v_nd_zero = run(former_pinned, "/-! Zero ceiling — 1 hit must fail. -/\\ntheorem t : true = true := by native_decide\\n")
+assert "unpinned_native_decide" in v_nd_zero, f"Expected ceiling 0 to reject 1 hit, got {v_nd_zero}"
 
-v_nd_over = run(pinned_file, "/-! Pinned — 2 hits over ceiling 1. -/\\ntheorem t1 : true = true := by native_decide\\ntheorem t2 : true = true := by native_decide\\n")
-assert "unpinned_native_decide" in v_nd_over, f"Expected pinned count 2 > 1 to fail, got {v_nd_over}"
+# Ratchet mechanism itself: synthetic ceiling 1 passes on 1 hit and fails on 2 hits
+h.NATIVE_DECIDE_PINNED_COUNTS["PhysProof/SyntheticPinned.lean"] = 1
+try:
+    v_nd_ok = run("PhysProof/SyntheticPinned.lean", "/-! Pinned — 1 hit ok. -/\\ntheorem t : true = true := by native_decide\\n")
+    assert "unpinned_native_decide" not in v_nd_ok, f"Expected synthetic ceiling 1 to pass, got {v_nd_ok}"
+
+    v_nd_over = run("PhysProof/SyntheticPinned.lean", "/-! Pinned — 2 hits over ceiling 1. -/\\ntheorem t1 : true = true := by native_decide\\ntheorem t2 : true = true := by native_decide\\n")
+    assert "unpinned_native_decide" in v_nd_over, f"Expected synthetic count 2 > 1 to fail, got {v_nd_over}"
+finally:
+    h.NATIVE_DECIDE_PINNED_COUNTS.pop("PhysProof/SyntheticPinned.lean", None)
 
 print("HYGIENE_RATCHET_OK")
 `;

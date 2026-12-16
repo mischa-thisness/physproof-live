@@ -19,10 +19,10 @@
       "tier": "PhysProof · Tier 2",
       "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
       "decl": "PhysProof.gapDetectorDirect_eq_hasGap",
-      "summary": "Wheeler It-from-Bit gap detector soundness & equivalence theorem.",
+      "summary": "Wheeler It-from-Bit gap detector soundness & equivalence theorem [100% pure-kernel, 0 native_decide, 1,875 cone decls, 273.7 ms in nanoda_lib Wasm].",
       "url": "/proof-it_from_bit_gap.ndjson.gz",
-      "gz_bytes": 864469,
-      "raw_bytes": 5391067,
+      "gz_bytes": 864461,
+      "raw_bytes": 5391063,
       "wasm_profile": "mobile_instant"
     },
     {
@@ -657,6 +657,72 @@
       "gz_bytes": 17070402,
       "raw_bytes": 110572814,
       "wasm_profile": "desktop_heavy_audit"
+    },
+    {
+      "key": "gap_detector_bitmap_pure",
+      "tier": "PhysProof · Zero-native_decide (~3.3s)",
+      "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
+      "decl": "PhysProof.gapDetectorBitmap_correct",
+      "summary": "Flagship zero-native_decide milestone: pure-kernel symbolic BF execution proof of the 256-case bitmap gap detector replacing all 24 legacy native_decide calls [4,930 cone decls, standard axioms only, 0 Lean.ofReduceBool, 3.26s in nanoda_lib Wasm].",
+      "url": "/proof-gap_detector_bitmap_pure.ndjson.gz",
+      "gz_bytes": 4235844,
+      "raw_bytes": 26770470,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "bkt_bishop_reppy_consistent",
+      "tier": "PhysProof · BKT E3 (~3.8s)",
+      "module": "PhysProof.Validation.CondensedMatter.BKTBishopReppyTest",
+      "decl": "PhysProof.bkt_bishop_reppy_universal_jump_consistent",
+      "summary": "PP-0232 E3 companion: DirectPriorFree consistency of the CODATA Nelson-Kosterlitz ⁴He universal jump with Bishop & Reppy (1978, 3.50×10⁻⁹ g cm⁻² K⁻¹ ± 13%) [7,783 cone decls, standard axioms only, 3.78s in nanoda_lib Wasm].",
+      "url": "/proof-bkt_bishop_reppy_consistent.ndjson.gz",
+      "gz_bytes": 4562913,
+      "raw_bytes": 29430014,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "so42_full_15d_virial",
+      "tier": "PhysProof · QFT so(4,2) (~5.1s)",
+      "module": "PhysProof.Physics.QFT.ScaleToConformal4D",
+      "decl": "PhysProof.Physics.QFT.ScaleToConformal4D.so42_full_15d_lie_algebra_and_polchinski_improvement",
+      "summary": "Full PP-0231 headline: complete 15D so(4,2) brackets ([D,P/K],[P,P],[K,K],[K,P],[M,*]), linear independence/span/Jacobi, and 4D Belinfante-Polchinski virial-current improvement with nontrivial free-scalar 3-jet witness [14,247 cone decls, standard axioms only, 5.13s in nanoda_lib Wasm].",
+      "url": "/proof-so42_full_15d_virial.ndjson.gz",
+      "gz_bytes": 10856654,
+      "raw_bytes": 70455053,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "elitzur_theorem_full",
+      "tier": "PhysProof · Retired Axiom (~4.7s)",
+      "module": "PhysProof.Physics.GUT.SymmetryBreaking",
+      "decl": "PhysProof.elitzur_theorem_statement",
+      "summary": "Full retired frontier axiom (ElitzurTheoremHolds): 3-part finite-group/ℤ₂ lattice gauge non-breaking theorem proving zero local gauge VEV without source [17,244 cone decls, standard axioms only, 4.66s in nanoda_lib Wasm].",
+      "url": "/proof-elitzur_theorem_full.ndjson.gz",
+      "gz_bytes": 10956405,
+      "raw_bytes": 70608601,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "goe_2d_gaussian_density",
+      "tier": "PhysProof · GOE RMT (~4.5s)",
+      "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
+      "decl": "PhysProof.Physics.Quantum.GOERMTUniversality.goe2DGaussianDensity_eq_prod",
+      "summary": "PP-0230 companion: exact 2D Gaussian GOE joint-density factorization on (a-c, 2b) with σ² = 2/π underlying the polar pushforward derivation of Wigner's surmise [16,618 cone decls, standard axioms only, 4.52s in nanoda_lib Wasm].",
+      "url": "/proof-goe_2d_gaussian_density.ndjson.gz",
+      "gz_bytes": 10577660,
+      "raw_bytes": 68116840,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "sat_hardness_first_moment",
+      "tier": "PhysProof · k-SAT E3 (~2.2s)",
+      "module": "PhysProof.Validation.SATHardnessTest",
+      "decl": "PhysProof.sat_hardness_first_moment_bound_matches_derived",
+      "summary": "Empirical Random 3-SAT n=60 first-moment bound matching the derived sharp threshold ceiling [10,040 cone decls, standard axioms only, 2.22s in nanoda_lib Wasm].",
+      "url": "/proof-sat_hardness_first_moment.ndjson.gz",
+      "gz_bytes": 6052963,
+      "raw_bytes": 39026327,
+      "wasm_profile": "mobile_instant"
     },
     {
       "key": "cmos0_vault_gate",
