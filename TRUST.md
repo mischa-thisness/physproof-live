@@ -30,7 +30,7 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 <!-- BEGIN TRUST-PINS -->
 | Pin Key | Value | Primary Source |
 | :--- | :--- | :--- |
-| `pinned_sha` | `6ee838e893542a1aae561c4b3d8cf67843ecb169` | `physproof-live` `HEAD` |
+| `pinned_sha` | `1ebe8e58a9b70806965a0b521ab96da9de7becb5` | `physproof-live` `HEAD` |
 | `nanoda_lib_version` | `0.4.33` | `public/kernel.wasm` (`ammkrn/nanoda_lib`) |
 | `wasm_cores` | `10` | `physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel` |
 | `allowlisted_source_repos` | `17` | `src/source_registry.ts` (`SOURCE_REPO_SPECS`) |

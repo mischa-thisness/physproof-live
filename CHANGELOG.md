@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **2026-12-16 Documentation, `llms.txt`, `AGENTS.md`, `TRUST.md` & Wheeler Turnstile Gaze Asset Refresh (`README.md`, `AGENTS.md`, `public/llms.txt`, `TRUST.md`, `CHANGELOG.md`):** Reconciled all cross-file observatory and companion-repo ground truth for `v0.18.61` (`96` `nanoda_lib 0.4.33` closures [`57` `PhysProof` + `39` `physproof-system`], `972`-record `tips.wasm` + `119`-term Glossary + `77` indexed docs + `PLAIN GUIDE: ON | OFF`, `9`-panel `#lab` suite, `6` canonical `#live` rooms, `16` MCP/WebMCP tools + `11` resources + `5` URI templates + `4` prompts + `17` allowlisted `?src=` repos, `17` test suites [`~233` tests] + `15`-gate dossier verifier + `sync:copy`, 3-way OS ROM disambiguation [`8` browser / `10` ledger / `11` QEMU], Wheeler Turnstile Gaze `U + ⊢` brand mark & bare two-tone `INDEX` paths + `VENDOR` pills, updated `PhysProof`/`physproof-system`/`physproof-forge` stats and archived `lean-quantum-info` baseline note, and pinned `TRUST.md` `pinned_sha` to `1ebe8e58a9b70806965a0b521ab96da9de7becb5`).
+
 ### Added & Hardened
 - **v0.18.61 Wheeler Turnstile Gaze Brand Symbology (`U + ⊢`) & Two-Tone Bare `INDEX` Module Paths (`public/{favicon.svg,index.html,app.css,app.js}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - **Wheeler Participatory-U + Turnstile Favicon & Header Mark (`public/favicon.svg`, `public/index.html`):** Distilled John Wheeler's Participatory **U** fused with formal logic's turnstile (**`⊢`**) on a `4`-unit-aligned `64×64` `#000000` OLED grid (`1,207 B` cyan `#38e8ff → #38bdf8` cradle, white `#eef2f8` entailment gaze bar, emerald `#34d399` verification pupil), and paired it with a `15×15` CSP-clean inline `.brand-mark` SVG inside `#prov-toggle` beside `PHYSPROOF ▾`.
