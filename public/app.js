@@ -775,7 +775,7 @@ function bindRowSlot(slot, modId) {
       setCell(slot.s5, slot, 5, cb?.heartbeats > 0 ? fmtCompactNum(cb.heartbeats) : '—', 'c-num c-s5');
     } else {
       const st = li?.status || '';
-      const [bIco, bTxt, bCls] = st === 'working' ? ['#ig-work', 'WORKING', 'st-pill st-work'] : st === 'failed' ? ['#ig-fail', 'FAIL', 'st-pill st-ax'] : st === 'sorry' ? ['#ig-sorry', 'SORRY', 'st-pill st-sorry'] : (st === 'built' || wallMs > 0) ? ['#ig-built', 'BUILT', 'st-built'] : li ? ['#ig-work', 'LIVE', 'c-live'] : ['', '—', 'c-dim'];
+      const [bIco, bTxt, bCls] = st === 'working' ? ['#ig-work', 'WORKING', 'st-pill st-work'] : st === 'failed' ? ['#ig-fail', 'FAIL', 'st-pill st-ax'] : st === 'sorry' ? ['#ig-sorry', 'SORRY', 'st-pill st-sorry'] : (st === 'built' || wallMs > 0) ? ['#ig-built', 'BUILT', 'st-built'] : li ? ['#ig-work', 'LIVE', 'st-pill st-work'] : ['', '—', 'c-dim'];
       setCell(slot.s2, slot, 2, bTxt, `c-stat c-s2 ${bCls}`, bIco);
       setCell(slot.s3, slot, 3, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s3 ${wallCls(wallMs)}`);
       setCell(slot.s4, slot, 4, li?.ts > 0 ? fmtClock(li.ts) : '—', `c-num c-s4 ${li?.ts > 0 ? 'c-live' : 'c-dim'}`);
@@ -930,7 +930,7 @@ function wantsLiveColumns() {
 }
 
 function computeEffectiveColPreset() {
-  if (autoLiveCols && (sortMode === 12 || liveOnlyFilter || liveQueryOnly)) return 'live';
+  if (autoLiveCols && (sortMode === 12 || (sortMode === 13 && !livePaneEl.hidden) || liveOnlyFilter || liveQueryOnly)) return 'live';
   if (wideAuto && !isCompactViewport()) return 'wide';
   if (autoLiveCols && wantsLiveColumns()) return 'live';
   return userColPreset;
@@ -1753,8 +1753,13 @@ function toggleLive(forceState, forceMode = null) {
   if (next && currentMode === 'telemetry') switchView('index');
   if (next && !kernelDrawerEl.hidden) ensureKernelDrawer(false);
   if (next && isCompactViewport()) closeModuleDossier();
+  if (next) {
+    sortMode = 13; sortDir = 0; autoLiveCols = true;
+    if (sortSelect) sortSelect.value = '13';
+  }
   livePaneEl.hidden = !next;
   syncResponsiveIndexPreset(false);
+  if (next && wasmInstance) { syncFilterUi(); runSearch(true); }
   if (next) {
     ensureLiveUiLoaded().then((ui) => {
       if (!ui || livePaneEl.hidden) return;

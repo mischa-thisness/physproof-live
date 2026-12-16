@@ -3308,7 +3308,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.67');
+  assert.equal(initJson.result.serverInfo.version, '0.18.68');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3341,7 +3341,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.67');
+    assert.equal(doc.version, '0.18.68');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6241,4 +6241,20 @@ test('v0.18.67 3-chip single-line live filter bar (AGENT/BUILD/ISSUES) & INDEX s
   // 4. All byte budgets preserved
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,
     `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}, live_ui.js=${liveJs.length}`);
+});
+
+test('v0.18.68 subtle aurora glow on INDEX BUILD WORKING/LIVE pills & auto-resort INDEX Live-on-top when opening LIVE', () => {
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  // 1. Subtle aurora conic border & breathing halo on .st-work with reduced-motion guard
+  assert.ok(appCss.includes('.st-work::before{') && appCss.includes('conic-gradient(from var(--aurora-angle),var(--aurora-stops))'));
+  assert.ok(appCss.includes('.st-work::after{') && appCss.includes('aurora-spin 4.8s linear infinite'));
+  assert.ok(appCss.includes(',.st-work){&::before,&::after{animation:none}}'));
+  assert.ok(appJs.includes("li ? ['#ig-work', 'LIVE', 'st-pill st-work']"));
+
+  // 2. Auto-resort INDEX to Live Active (sortMode=13) + live columns (even on 4K) when LIVE pane opens
+  assert.ok(appJs.includes("if (next) {\n    sortMode = 13; sortDir = 0; autoLiveCols = true;"));
+  assert.ok(appJs.includes("(sortMode === 13 && !livePaneEl.hidden)"));
+  assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });
