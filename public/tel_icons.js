@@ -562,3 +562,112 @@ export function iconForOs(osRaw, isAgent) {
   if (s.includes('linux') || s.includes('ubuntu') || s.includes('debian')) return 'linux';
   return 'os';
 }
+
+// Official Google Colab interlocking golden/amber <CO> twin-loop emblem (pure DOM SVG, zero external assets)
+export function createColabLogoSvg(cls = 'colab-logo-svg') {
+  const svg = svgNode('svg', {
+    class: cls,
+    viewBox: '0 0 24 14',
+    width: 18,
+    height: 10.5,
+    'aria-hidden': 'true',
+  });
+  const base = { fill: 'none', 'stroke-width': 2.55, 'stroke-linecap': 'round' };
+  // Left open C loop (gold top, amber-orange bottom)
+  svg.appendChild(svgNode('path', { ...base, d: 'M3.3 7 A4.4 4.4 0 0 1 10.81 3.89', stroke: '#f9ab00' }));
+  svg.appendChild(svgNode('path', { ...base, d: 'M3.3 7 A4.4 4.4 0 0 0 10.81 10.11', stroke: '#e8710a' }));
+  // Right interlocking O loop (gold lower-left, amber-orange upper-right)
+  svg.appendChild(svgNode('path', { ...base, d: 'M13.19 3.89 A4.4 4.4 0 0 0 19.41 10.11', stroke: '#f9ab00' }));
+  svg.appendChild(svgNode('path', { ...base, d: 'M13.19 3.89 A4.4 4.4 0 0 1 19.41 10.11', stroke: '#e8710a' }));
+  return svg;
+}
+
+const GEMINI_PALETTES = {
+  neon: ['#38e8ff', '#c084fc', '#f0f9ff'],
+  pro: ['#60a5fa', '#a78bfa', '#eff6ff'],
+  flash: ['#fbbf24', '#38bdf8', '#fef9c3'],
+  carbon: ['#a78bfa', '#38bdf8', '#f3e8ff'],
+  hydrogen: ['#34d399', '#38e8ff', '#ecfdf5'],
+};
+
+// Iconic cute Gemini 4-point sparkle + twin mini-sparkle logo (pure DOM SVG, zero <defs> ID collisions)
+export function createGeminiLogoSvg(variant = 'neon', cls = 'ev-mdl-svg') {
+  const [primary, accent, core] = GEMINI_PALETTES[variant] || GEMINI_PALETTES.neon;
+  const svg = svgNode('svg', {
+    class: `${cls} is-gemini is-gem-${variant}`,
+    viewBox: '0 0 16 16',
+    width: 13,
+    height: 13,
+    'aria-hidden': 'true',
+  });
+  svg.appendChild(svgNode('path', {
+    d: 'M7.1 1.4 C7.75 5.4 9.8 7.45 13.8 8.1 C9.8 8.75 7.75 10.8 7.1 14.8 C6.45 10.8 4.4 8.75 0.4 8.1 C4.4 7.45 6.45 5.4 7.1 1.4 Z',
+    fill: primary,
+  }));
+  svg.appendChild(svgNode('path', {
+    d: 'M7.1 5.3 C7.35 6.95 8.25 7.85 9.9 8.1 C8.25 8.35 7.35 9.25 7.1 10.9 C6.85 9.25 5.95 8.35 4.3 8.1 C5.95 7.85 6.85 6.95 7.1 5.3 Z',
+    fill: core,
+    opacity: 0.48,
+  }));
+  svg.appendChild(svgNode('path', {
+    d: 'M13.1 0.8 C13.34 2.18 13.92 2.76 15.3 3.0 C13.92 3.24 13.34 3.82 13.1 5.2 C12.86 3.82 12.28 3.24 10.9 3.0 C12.28 2.76 12.86 2.18 13.1 0.8 Z',
+    fill: accent,
+  }));
+  return svg;
+}
+
+// Cute Antigravity soaring floating-A delta arch cradling a hovering Gemini micro-star
+export function createAntigravityLogoSvg(cls = 'ev-mdl-svg') {
+  const svg = svgNode('svg', {
+    class: `${cls} is-agy`,
+    viewBox: '0 0 16 16',
+    width: 13,
+    height: 13,
+    'aria-hidden': 'true',
+  });
+  svg.appendChild(svgNode('path', {
+    d: 'M2.9 13.1 C4.6 8.2 6.3 3.8 8 2.3 C9.7 3.8 11.4 8.2 13.1 13.1',
+    fill: 'none',
+    stroke: '#38bdf8',
+    'stroke-width': 1.85,
+    'stroke-linecap': 'round',
+    'stroke-linejoin': 'round',
+  }));
+  svg.appendChild(svgNode('path', {
+    d: 'M4.9 10.4 Q8 8.3 11.1 10.4',
+    fill: 'none',
+    stroke: '#a78bfa',
+    'stroke-width': 1.45,
+    'stroke-linecap': 'round',
+  }));
+  svg.appendChild(svgNode('path', {
+    d: 'M8 4.4 C8.2 5.5 8.7 6.0 9.8 6.2 C8.7 6.4 8.2 6.9 8 8.0 C7.8 6.9 7.3 6.4 6.2 6.2 C7.3 6.0 7.8 5.5 8 4.4 Z',
+    fill: '#e0f2fe',
+  }));
+  return svg;
+}
+
+export function resolveActorLogoSpec(model) {
+  const s = String(model || '').trim();
+  if (!s) return null;
+  if (/^antigravity$/i.test(s)) {
+    return { kind: 'antigravity', variant: 'agy', label: 'Antigravity' };
+  }
+  if (/^gemini(?:[\s-]|$)/i.test(s)) {
+    const low = s.toLowerCase();
+    const variant = low.includes('neon')
+      ? 'neon'
+      : low.includes('flash')
+        ? 'flash'
+        : low.includes('carbon')
+          ? 'carbon'
+          : low.includes('hydrogen')
+            ? 'hydrogen'
+            : 'pro';
+    return { kind: 'gemini', variant, label: s };
+  }
+  if (/^colab\b/i.test(s)) {
+    return { kind: 'colab', variant: 'colab', label: s };
+  }
+  return null;
+}

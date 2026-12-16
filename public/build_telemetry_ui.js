@@ -8,6 +8,7 @@ export function createBuildTelemetryDeck(d) {
     el,
     SVG_NS,
     createTelIcon,
+    createColabLogoSvg,
     classifyMachineSpec,
     createGeoFlagPair,
     resolveZoneGeoMeta,
@@ -41,6 +42,11 @@ export function createBuildTelemetryDeck(d) {
   } = d;
 
   const buildRunSelectEl = el('build-run-select');
+  const colabHeroHdrSpan = document.querySelector('#tel-colab-hero .tel-sec-hdr > span:first-child');
+  if (colabHeroHdrSpan && createColabLogoSvg && !colabHeroHdrSpan.querySelector('.colab-logo-svg')) {
+    const logo = createColabLogoSvg('colab-logo-svg tel-colab-hero-logo');
+    colabHeroHdrSpan.insertBefore(logo, colabHeroHdrSpan.firstChild);
+  }
   const buildRunBadgeEl = el('build-run-badge');
   const buildCompareBtn = el('build-compare-toggle');
   const buildCompareGridEl = el('build-compare-grid');

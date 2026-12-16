@@ -226,7 +226,7 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 .ev-mut-mod:hover{color:#fff;text-decoration:underline;cursor:pointer}
 .ev-mut-badge{--tc:#fbbf24;display:inline-flex;align-items:center;gap:4px;padding:1px 6px 1px 5px;border-radius:var(--radius-ctrl);border:1px dashed rgba(251,191,36,.52);background:rgba(251,191,36,.11);color:#fde68a;font-size:9px;font-weight:700;letter-spacing:.06em;white-space:nowrap;flex-shrink:0}
 
-.ev-day-sep{display:flex;align-items:center;gap:8px;padding:4px 8px 3px;color:var(--ink-3);font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;user-select:none}
+.ev-day-sep{display:flex;align-items:center;gap:8px;padding:6px 8px 4px;color:#8fa3bc;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;user-select:none}
 .ev-day-sep::before,.ev-day-sep::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,transparent,var(--rule-hi),transparent)}
 
 /* Synthesized TELEMETRY // EDGE Live Feed Cards */
@@ -239,13 +239,21 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 .ev-tel-badge.tb-warn{--tc:#f59e0b}
 .ev-tel-badge.tb-leave{--tc:#64748b}
 
-/* Colab Live Rig Strip: Hardware Specs Drawer, Time-Scaled Sparkline & Interactive Scrub (+0 B cold boot) */
-.rig-row-chart{align-items:flex-start;gap:10px}
-.rig-row-chart .rig-metrics{padding-top:4px;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;white-space:nowrap}
-.rm-cpu{color:#38bdf8;font-weight:600}.rm-ram{color:#34d399;font-weight:600}.rm-load{color:#cbd5e1}.rm-io{color:#fbbf24}.rm-net{color:#94a3b8}.rm-ts{color:#e2e8f0;font-weight:600}
+/* Colab Live Rig Strip: Official Colab Logo, Float-Over CPU/RAM Pill on Full-Width Sparkline & Hardware Specs Drawer (+0 B cold boot) */
+.rig-row-top .badge{white-space:nowrap;flex-shrink:0}
+.rig-row-top .rig-txt{min-width:0;display:inline-flex;align-items:center;gap:5px}
+.badge-colab{display:inline-flex;align-items:center;gap:5px;padding:2px 7px 2px 6px;border-radius:999px;border:1px solid rgba(249,171,0,.48);background:linear-gradient(135deg,rgba(249,171,0,.14),rgba(232,113,10,.08)),#05070c;color:#fde68a;font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1.2;white-space:nowrap;flex-shrink:0;box-shadow:0 0 10px rgba(249,171,0,.12)}
+.rig-colab-logo{width:18px;height:10.5px;display:block;flex:0 0 auto}
+.rig-colab-txt{color:#fef08a;font-weight:700}
+.rig-row-chart{align-items:stretch;gap:0}
+.rig-spark-wrap{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rig-spark-stage{position:relative;width:100%;height:38px;border:1px solid var(--rule);background:#020305;overflow:hidden}
+.rig-spark-stage .rig-spark{flex:none;width:100%;height:38px;border:0;display:block;cursor:crosshair}
+.rig-row-chart .rig-metrics-pill{position:absolute;top:4px;left:6px;right:auto;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:999px;background:rgba(2,5,11,.88);border:1px solid rgba(56,189,248,.30);box-shadow:0 1px 8px rgba(0,0,0,.88),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(4px);font-size:9.5px;font-weight:700;line-height:1.45;letter-spacing:.03em;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums;transition:border-color 120ms ease,opacity 120ms ease}
+.rig-row-chart .rig-metrics-pill.is-right{left:auto;right:6px}
+.rig-spark-stage:hover .rig-metrics-pill{border-color:rgba(56,232,255,.48)}
+.rm-cpu{color:#38bdf8;font-weight:700}.rm-ram{color:#34d399;font-weight:700}.rm-load{color:#cbd5e1}.rm-io{color:#fbbf24}.rm-net{color:#94a3b8}.rm-ts{color:#e2e8f0;font-weight:700}
 .rm-sep{color:var(--ink-3)}
-.rig-spark-wrap{flex:1 1 240px;min-width:150px;display:flex;flex-direction:column;gap:2px}
-.rig-spark-wrap .rig-spark{flex:none;width:100%;height:34px;cursor:crosshair}
 .build-canvas{cursor:crosshair}
 .rig-spark-axis{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9px;line-height:1.25;letter-spacing:.03em;color:var(--ink-3);font-variant-numeric:tabular-nums;user-select:none;padding:0 1px}
 .rig-spark-axis:empty{display:none}
@@ -280,4 +288,54 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 .ev-tel-chip.is-warn{border-color:rgba(245,158,11,.4);color:#fcd34d;background:rgba(245,158,11,.09)}
 .ev-tel-chip.is-agent{border-color:rgba(192,132,252,.38);color:#e9d5ff;background:rgba(192,132,252,.09)}
 .ev-tel-route{color:#bae6fd;font-size:10.5px;font-weight:500;overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){.live-state-pill.is-live .ls-dot{animation:none}}
+
+/* v0.18.62 Clamped 3-Line Faults, Rollover Date+Time Pills, Actor Symbology Logos, Crisp Build Progress Meters & Half-Width Telemetry Frame (+0 B cold boot) */
+.ev-body-fault-card{color:#fca5a5;font-size:11.5px;line-height:1.48;word-break:break-word}
+.ev-sorry .ev-body-fault-card{color:#fde68a}
+
+.ev-inline-tail,.ev-meta-r,.ev-fold-tail{position:relative}
+.ev-fold,.ev-burst,.ev-mut-sweep,.ev-tool-burst{position:relative}
+.ev-fold-tail{margin-left:auto;display:inline-flex;align-items:center;gap:5px;flex-shrink:0;white-space:nowrap;min-width:0}
+.ev-fold-tail .ev-fold-mod{max-width:170px}
+.ev-ts.is-rollover,.ev-fold-ts.is-rollover{position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%) translateX(3px);z-index:4;padding:1px 6px;border-radius:999px;border:1px solid rgba(56,189,248,.34);background:rgba(2,5,11,.94);color:#bae6fd;font-size:9.5px;font-weight:600;line-height:1.4;letter-spacing:.03em;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 2px 10px rgba(0,0,0,.88);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity 110ms ease,transform 110ms ease}
+.ev-ts.is-rollover:empty,.ev-fold-ts.is-rollover:empty{display:none}
+.ev-inline-tail:has(> .ev-ts.is-rollover:only-child) > .ev-ts.is-rollover,
+.ev-meta-r:has(> .ev-ts.is-rollover:only-child) > .ev-ts.is-rollover,
+.ev-fold-tail:has(> .ev-fold-ts.is-rollover:only-child) > .ev-fold-ts.is-rollover{right:0}
+:is(.ev,.ev-fold,.ev-burst,.ev-mut-sweep):is(:hover,:focus-within) :is(.ev-ts.is-rollover,.ev-fold-ts.is-rollover){opacity:1;transform:translateY(-50%) translateX(0)}
+
+.ev-mdl-logo{display:inline-flex;align-items:center;justify-content:center;width:18px;height:16px;padding:0;border-radius:4px;border:1px solid rgba(56,189,248,.18);background:rgba(56,189,248,.06);flex-shrink:0;transition:border-color 110ms ease,background-color 110ms ease,transform 110ms ease}
+.ev-mdl-logo:hover{border-color:rgba(56,232,255,.54);background:rgba(56,189,248,.15);transform:scale(1.06)}
+.ev-mdl-logo.is-gemini{border-color:rgba(56,232,255,.28);background:rgba(56,232,255,.07)}
+.ev-mdl-logo.is-antigravity{border-color:rgba(129,140,248,.24);background:rgba(56,189,248,.06)}
+.ev-mdl-logo.is-colab{width:22px;border-color:rgba(249,171,0,.32);background:rgba(249,171,0,.08)}
+.ev-mdl-svg{width:12.5px;height:12.5px;display:block;flex:0 0 auto}
+.ev-mdl-svg.is-colab{width:17px;height:10px}
+
+.ev-pr-meter{display:inline-flex;align-items:center;gap:6px;padding:1px 6px 1px 5px;border-radius:3px;border:1px solid rgba(52,211,153,.28);background:#050b12;font-variant-numeric:tabular-nums;line-height:1.35;flex-shrink:0}
+.ev-pr-meter.is-done{border-color:rgba(52,211,153,.52);background:#03130c}
+.ev-pr-track{position:relative;display:inline-block;width:54px;height:6px;border-radius:999px;background:#162234;border:1px solid rgba(148,163,184,.32);overflow:hidden;flex-shrink:0}
+.ev-pr-fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981 0%,#34d399 72%,#6ee7b7 100%);box-shadow:0 0 6px rgba(52,211,153,.42)}
+.ev-pr-pct{font-size:10px;font-weight:700;color:#a7f3d0;letter-spacing:.02em}
+.ev-pr-meter .ev-pr-frac{display:inline-flex;align-items:baseline;font-size:9.5px;color:#7b93ab}
+.ev-pr-num{color:#cbd5e1;font-weight:600}
+.ev-pr-den{color:#64748b}
+.ev-lean-frac{display:inline-flex;align-items:center;gap:4px;padding:0 5px;border-radius:2px;border:1px solid rgba(52,211,153,.24);background:#050b12;font-size:9.5px;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
+.ev-lf-pct{color:#6ee7b7;font-weight:700}
+.ev-lf-cnt{color:#8fa3bc}
+
+#live-pane[data-tel-solo="1"]{flex:0 0 clamp(270px,24vw,320px)}
+#live-pane[data-tel-solo="1"] .rig-txt{display:none}
+#live-pane[data-tel-solo="1"] .rig-cu{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#live-pane[data-tel-solo="1"] .rsa-q,#live-pane[data-tel-solo="1"] .rsa-mid{display:none}
+#live-pane.is-parallel[data-has-tel="1"][data-cols="2"]{flex:0 0 min(54vw,880px)}
+.live-streams[data-cols="2"][data-has-tel="1"]{grid-template-columns:minmax(0,1fr) minmax(250px,310px)}
+.live-streams[data-cols="3"][data-has-tel="1"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(240px,305px)}
+.live-streams[data-cols="4"][data-has-tel="1"],.live-pane.is-quad .live-streams[data-cols="4"][data-has-tel="1"]{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(230px,295px)}
+.live-streams[data-cols="5"][data-has-tel="1"],.live-pane.is-quad .live-streams[data-cols="5"][data-has-tel="1"]{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(220px,285px)}
+@media (min-width:768px) and (max-width:1479px){#live-pane[data-tel-solo="1"]:not(.is-parallel){width:clamp(270px,28vw,320px)}}
+@media (max-width:1100px){.live-streams[data-cols="2"][data-has-tel="1"],.live-streams[data-cols="3"][data-has-tel="1"]{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}}
+@media (max-width:1200px) and (min-width:641px){.live-streams[data-cols="5"][data-has-tel="1"],.live-pane.is-quad .live-streams[data-cols="5"][data-has-tel="1"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}}
+@media (max-width:960px) and (min-width:641px){.live-streams[data-cols="4"][data-has-tel="1"],.live-pane.is-quad .live-streams[data-cols="4"][data-has-tel="1"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}}
+@media (max-width:640px){#live-pane[data-tel-solo="1"],#live-pane.is-parallel[data-has-tel="1"][data-cols="2"]{flex:none;width:100%}.live-streams[data-cols="4"][data-has-tel="1"],.live-streams[data-cols="5"][data-has-tel="1"]{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.live-state-pill.is-live .ls-dot{animation:none}.ev-ts.is-rollover,.ev-fold-ts.is-rollover,.ev-mdl-logo{transition:none}}

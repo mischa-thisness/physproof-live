@@ -141,6 +141,7 @@
 .bsc-spark-box .rig-spark-axis:empty{display:flex;visibility:hidden}
 #tel-colab-hero .tel-sec-hdr{flex-wrap:nowrap;gap:8px}
 #tel-colab-hero .tel-sec-hdr > span:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tel-colab-hero-logo{vertical-align:-1.5px;margin-right:6px;display:inline-block}
 #tel-colab-hero .tel-sec-hdr .tel-hdr-actions{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
 #build-run-badge{font-variant-numeric:tabular-nums;white-space:nowrap}
 #tel-colab-hero .spark-hdr{flex-wrap:nowrap;align-items:center;gap:6px;min-height:14px;line-height:1.35;overflow:hidden;font-variant-numeric:tabular-nums}

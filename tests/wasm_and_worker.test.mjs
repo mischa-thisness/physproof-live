@@ -1550,8 +1550,8 @@ test('v0.10.3 Observatory UX invariants: collapsible HUD, live preset pulse, 6-s
   assert.ok(htmlSrc.includes('id="hud-toggle"') && htmlSrc.includes('id="hud-compact"'));
   assert.ok(!htmlSrc.includes('id="col-preset-live"') && appSrc.includes('wantsLiveColumns') && appSrc.includes('autoLiveCols'));
 
-  // 2. Live feed event row omits visible #seq prefix while preserving 24h+date timestamp & seq tooltip
-  assert.ok(readAppBundle().includes('ts.textContent = fmtDateClock(ev.ts || Date.now(), true);'));
+  // 2. Live feed event row omits visible #seq prefix while preserving 24h+date timestamp (RAW + rollover) & seq tooltip
+  assert.ok(readAppBundle().includes('ts.textContent = numTs ? fmtDateClock(numTs, true) :') && readAppBundle().includes('fmtRolloverDateTime(numTs)'));
   assert.ok(cssSrc.includes('grid-template-columns: repeat(3, minmax(0, 1fr));'));
 
   // 3. Multi-dimensional graph shapes + interactive legend + burst rings
@@ -3299,7 +3299,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.61');
+  assert.equal(initJson.result.serverInfo.version, '0.18.62');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3332,7 +3332,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.61');
+    assert.equal(doc.version, '0.18.62');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6026,4 +6026,80 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
   assert.ok(journalJs.includes('j-ms-links') && workerSrc.includes('announced_milestone'));
   assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'emit_session_dispatch.py')));
+});
+
+test('v0.18.62 clamped 3-line error cards, rollover date+time pills, multi-day demarcations, Gemini/AGY/Colab SVG logos, high-legibility build meters & half-width Telemetry frame', async () => {
+  const {
+    fmtRolloverDateTime,
+    fmtCompactBuildCount,
+    fmtBuildProgress,
+    insertDayDividers,
+    groupDiagnosticBursts,
+    resolveActorLogoSpec,
+  } = await import('../public/live_ui.js');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const telIconsSrc = fs.readFileSync(path.join(ROOT, 'public', 'tel_icons.js'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+
+  // 1. Clamped 3-line fault cards with zero destructive truncation
+  assert.ok(liveSrc.includes('const isLongFaultCard = Boolean(') && liveSrc.includes('ev-body ev-body-fault-card'));
+  assert.ok(liveCss.includes('.ev-body-fault-card{') && appCss.includes('.ev-body.is-clamped{display:-webkit-box;-webkit-line-clamp:3;'));
+
+  // 2. Multi-date demarcations + rollover date+time pill hydration
+  const tDay1 = new Date(2026, 11, 16, 12, 5, 34).getTime();
+  const tDay0 = new Date(2026, 11, 15, 23, 58, 12).getTime();
+  const tOlder = new Date(2025, 10, 4, 9, 15, 0).getTime();
+  assert.equal(fmtRolloverDateTime(tDay1, tDay1), 'DEC 16 · 12:05:34');
+  assert.equal(fmtRolloverDateTime(tOlder, tDay1), 'NOV 4, 2025 · 09:15:00');
+  const divided = insertDayDividers([
+    { type: 'ev', ev: { seq: 2, ts: tDay1 }, sub: 4, inFold: false },
+    { type: 'ev', ev: { seq: 1, ts: tDay0 }, sub: 4, inFold: false },
+  ], tDay1);
+  assert.equal(divided.filter((x) => x.type === 'day_sep').length, 2);
+  assert.ok(divided[0].label.startsWith('TODAY · '));
+  assert.ok(divided[2].label.startsWith('YESTERDAY · '));
+
+  // Diagnostic bursts do not bridge across calendar days
+  const crossDayBursts = groupDiagnosticBursts([
+    { type: 'ev', sub: 5, inFold: false, ev: { seq: 12, ts: tDay1, module: 'PhysProof.A', text: 'error: PhysProof/A.lean:10:2: type mismatch' } },
+    { type: 'ev', sub: 5, inFold: false, ev: { seq: 11, ts: tDay1 - 1000, module: 'PhysProof.A', text: 'error: PhysProof/A.lean:12:2: type mismatch' } },
+    { type: 'ev', sub: 5, inFold: false, ev: { seq: 10, ts: tDay0, module: 'PhysProof.A', text: 'error: PhysProof/A.lean:14:2: type mismatch' } },
+  ], new Set());
+  assert.equal(crossDayBursts.length, 2, 'Error bursts on separate calendar dates must stay split for day demarcations');
+  assert.ok(liveSrc.includes('hydrateRolloverTimestamp') && liveCss.includes('.ev-ts.is-rollover'));
+
+  // 3. Cute Gemini, Antigravity & Google Colab SVG symbology logos
+  assert.deepEqual(resolveActorLogoSpec('Antigravity'), { kind: 'antigravity', variant: 'agy', label: 'Antigravity' });
+  assert.deepEqual(resolveActorLogoSpec('gemini-4-neon-xhigh'), { kind: 'gemini', variant: 'neon', label: 'gemini-4-neon-xhigh' });
+  assert.deepEqual(resolveActorLogoSpec('Gemini 4 Pro'), { kind: 'gemini', variant: 'pro', label: 'Gemini 4 Pro' });
+  assert.deepEqual(resolveActorLogoSpec('Colab CPU High-RAM (0.26 CU/hr)'), { kind: 'colab', variant: 'colab', label: 'Colab CPU High-RAM (0.26 CU/hr)' });
+  assert.equal(resolveActorLogoSpec('Lean 4 + QEMU'), null);
+  assert.ok(telIconsSrc.includes('createColabLogoSvg') && telIconsSrc.includes('createGeminiLogoSvg') && telIconsSrc.includes('createAntigravityLogoSvg'));
+  assert.ok(liveCss.includes('.ev-mdl-logo{') && liveCss.includes('.badge-colab{'));
+
+  // 4. High-legibility build progress meters
+  assert.equal(fmtCompactBuildCount(22009), '22.0k');
+  assert.equal(fmtCompactBuildCount(842), '842');
+  const bp = fmtBuildProgress(22009, 34817);
+  assert.equal(bp.pctLabel, '63%');
+  assert.equal(bp.compactFrac, '22.0k/34.8k');
+  assert.equal(bp.exactFrac, '22,009/34,817');
+  assert.equal(fmtBuildProgress(34817, 34817).pctLabel, '100%');
+  assert.equal(fmtBuildProgress(34700, 34817).pctLabel, '99.7%');
+  assert.ok(liveCss.includes('.ev-pr-meter{') && liveCss.includes('.ev-pr-track{') && liveCss.includes('.ev-pr-pct{'));
+
+  // 5. Colab Live float-over CPU/RAM pill on full-width sparkline
+  assert.ok(htmlSrc.includes('class="rig-spark-stage"') && htmlSrc.includes('class="rig-metrics rig-metrics-pill"'));
+  assert.ok(liveCss.includes('.rig-row-chart .rig-metrics-pill{position:absolute;') && liveCss.includes('.rig-row-chart .rig-metrics-pill.is-right{'));
+  assert.ok(!liveSrc.includes("addPart('rm-net'") && !liveSrc.includes("addPart('rm-io'"), 'Compact Colab float-over pill should omit noisy IO/NET readouts');
+
+  // 6. Half-width Telemetry live frame (+0 B cold boot)
+  assert.ok(liveSrc.includes("liveStreamsEl.dataset.hasTel = hasTel ? '1' : '0'") && liveSrc.includes("livePaneEl.dataset.telSolo = hasTel && activeRooms.size === 1 ? '1' : '0'"));
+  assert.ok(liveCss.includes('#live-pane[data-tel-solo="1"]') && liveCss.includes('.live-streams[data-cols="2"][data-has-tel="1"]'));
+  assert.ok(appCss.length <= 160000 && appJs.length <= 132000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });

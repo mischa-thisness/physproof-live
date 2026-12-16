@@ -297,9 +297,11 @@
         </div>
         <div id="rig-specs-panel" class="rig-specs-panel" hidden></div>
         <div class="rig-row rig-row-chart">
-          <span id="rig-metrics" class="rig-metrics">CPU — · RAM — · IO —</span>
           <div class="rig-spark-wrap">
-            <canvas id="live-rig-spark" class="rig-spark" width="240" height="32"></canvas>
+            <div class="rig-spark-stage">
+              <canvas id="live-rig-spark" class="rig-spark" width="240" height="38"></canvas>
+              <span id="rig-metrics" class="rig-metrics rig-metrics-pill">CPU — · RAM —</span>
+            </div>
             <div id="rig-spark-axis" class="rig-spark-axis" aria-label="Chart time scale"></div>
           </div>
         </div>
@@ -367,9 +369,11 @@
             </div>
             <div id="lo-rig-specs-panel" class="rig-specs-panel" hidden></div>
             <div class="rig-row rig-row-chart">
-              <span id="lo-rig-metrics" class="rig-metrics">CPU — · RAM — · IO —</span>
               <div class="rig-spark-wrap">
-                <canvas id="lo-rig-spark" class="rig-spark" width="240" height="32"></canvas>
+                <div class="rig-spark-stage">
+                  <canvas id="lo-rig-spark" class="rig-spark" width="240" height="38"></canvas>
+                  <span id="lo-rig-metrics" class="rig-metrics rig-metrics-pill">CPU — · RAM —</span>
+                </div>
                 <div id="lo-rig-spark-axis" class="rig-spark-axis" aria-label="Chart time scale"></div>
               </div>
             </div>

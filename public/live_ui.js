@@ -64,12 +64,22 @@ const liveAssetUrl = (p) => (LIVE_ASSET_V ? `${p}?v=${encodeURIComponent(LIVE_AS
 const [
   { matchGlossaryTermsInText, lookupGlossaryTerm },
   { lookupDocByToken },
-  { createTelIcon, classifyMachineSpec, createGeoFlagPair, resolveZoneGeoMeta },
+  {
+    createTelIcon,
+    classifyMachineSpec,
+    createGeoFlagPair,
+    resolveZoneGeoMeta,
+    createColabLogoSvg,
+    createGeminiLogoSvg,
+    createAntigravityLogoSvg,
+    resolveActorLogoSpec,
+  },
 ] = await Promise.all([
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
   import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
   import(`./tel_icons.js${LIVE_ASSET_SEARCH}`),
 ]);
+export { createColabLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, resolveActorLogoSpec };
 let _liveGlossDataP = null;
 let _liveGlossDataMod = null;
 function hydrateGlossaryTipOnHover(btn, id) {
@@ -995,11 +1005,27 @@ function buildLeanStripFragment(bodyTxt, richOpts = {}, parsedJob = null) {
       frag.appendChild(dPill);
     }
     if (job.frac) {
-      const fr = document.createElement('span');
-      fr.className = 'ev-lean-frac';
-      fr.textContent = job.frac;
-      fr.title = `Lake DAG job ${job.frac}`;
-      frag.appendChild(fr);
+      const mFrac = /^(\d+)\/(\d+)$/.exec(String(job.frac).trim());
+      if (mFrac) {
+        const bp = fmtBuildProgress(Number(mFrac[1]), Number(mFrac[2]));
+        const fr = document.createElement('span');
+        fr.className = 'ev-lean-frac';
+        const pctEl = document.createElement('span');
+        pctEl.className = 'ev-lf-pct';
+        pctEl.textContent = bp.pctLabel;
+        const cntEl = document.createElement('span');
+        cntEl.className = 'ev-lf-cnt';
+        cntEl.textContent = bp.compactFrac;
+        fr.append(pctEl, cntEl);
+        fr.title = `Lake DAG step ${bp.exactFrac} (${bp.pctExact}% · ${bp.remaining.toLocaleString()} remaining)`;
+        frag.appendChild(fr);
+      } else {
+        const fr = document.createElement('span');
+        fr.className = 'ev-lean-frac';
+        fr.textContent = job.frac;
+        fr.title = `Lake DAG job ${job.frac}`;
+        frag.appendChild(fr);
+      }
     }
     if (job.rest) {
       const restEl = document.createElement('span');
@@ -1737,6 +1763,76 @@ export function fmtCompactLiveTs(tsMs, nowMs = Date.now()) {
   const mo = String(d.getMonth() + 1).padStart(2, '0');
   const da = String(d.getDate()).padStart(2, '0');
   return `${mo}-${da} ${hh}:${mm}:${ss}`;
+}
+
+export function fmtRolloverDateTime(tsMs, nowMs = Date.now()) {
+  if (!tsMs) return '';
+  const d = new Date(tsMs);
+  const now = new Date(nowMs);
+  const mon = DAY_SEP_MONTHS[d.getMonth()] || '';
+  const day = d.getDate();
+  const datePart = d.getFullYear() === now.getFullYear()
+    ? `${mon} ${day}`.trim()
+    : `${mon} ${day}, ${d.getFullYear()}`.trim();
+  return `${datePart} · ${fmtLiveClockOnly(tsMs)}`;
+}
+
+export function fmtCompactBuildCount(n) {
+  const v = Math.max(0, Math.round(Number(n) || 0));
+  if (v >= 100_000) return `${(v / 1000).toFixed(0)}k`;
+  if (v >= 10_000) return `${(v / 1000).toFixed(1)}k`;
+  return v.toLocaleString('en-US');
+}
+
+export function fmtBuildProgress(doneRaw, totalRaw) {
+  const total = Math.max(1, Math.round(Number(totalRaw) || 0));
+  const done = Math.max(0, Math.min(total, Math.round(Number(doneRaw) || 0)));
+  const ratio = done / total;
+  const pctRaw = ratio * 100;
+  const pct = done >= total ? 100 : Math.min(99.9, pctRaw);
+  const pctLabel = done >= total
+    ? '100%'
+    : pct >= 99
+      ? `${pct.toFixed(1)}%`
+      : `${Math.floor(pct)}%`;
+  const useCompact = total >= 10_000;
+  const numStr = useCompact ? fmtCompactBuildCount(done) : done.toLocaleString('en-US');
+  const denStr = useCompact ? fmtCompactBuildCount(total) : total.toLocaleString('en-US');
+  return {
+    done,
+    total,
+    remaining: Math.max(0, total - done),
+    pct,
+    pctExact: pctRaw.toFixed(1),
+    pctLabel,
+    numStr,
+    denStr,
+    compactFrac: `${numStr}/${denStr}`,
+    exactFrac: `${done.toLocaleString('en-US')}/${total.toLocaleString('en-US')}`,
+  };
+}
+
+export function insertDayDividers(items, nowMs = Date.now()) {
+  if (!Array.isArray(items) || !items.length) return [];
+  const withDays = [];
+  let prevDay = '';
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    if (!it.inFold) {
+      const tsVal = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep')
+        ? Number(it.latestTs || 0)
+        : Number(it.ev?.ts || 0);
+      if (tsVal > 0) {
+        const dk = localDayKey(tsVal);
+        if (dk && dk !== prevDay) {
+          prevDay = dk;
+          withDays.push({ type: 'day_sep', key: `day-${dk}-${i}`, dayKey: dk, label: fmtDaySepLabel(tsVal, nowMs) });
+        }
+      }
+    }
+    withDays.push(it);
+  }
+  return withDays;
 }
 
 function leanFileToModule(relPath) {
@@ -2891,16 +2987,39 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
       frag.appendChild(br);
     }
     if (receipt.total > 0 && receipt.done > 0) {
-      const prog = document.createElement('progress');
-      prog.className = 'ev-pr-bar';
-      prog.value = Math.min(receipt.done, receipt.total);
-      prog.max = receipt.total;
-      prog.title = `Lake build DAG step ${receipt.done} of ${receipt.total} (cached Mathlib + PhysProof compile jobs)`;
+      const bp = fmtBuildProgress(receipt.done, receipt.total);
+      const meter = document.createElement('span');
+      meter.className = `ev-pr-meter${bp.done >= bp.total ? ' is-done' : ''}`;
+      meter.setAttribute('role', 'progressbar');
+      meter.setAttribute('aria-valuemin', '0');
+      meter.setAttribute('aria-valuemax', String(bp.total));
+      meter.setAttribute('aria-valuenow', String(bp.done));
+      meter.title = `Lake build DAG step ${bp.exactFrac} (${bp.pctExact}% · ${bp.remaining.toLocaleString()} remaining · cached Mathlib + PhysProof compile jobs)`;
+
+      const track = document.createElement('span');
+      track.className = 'ev-pr-track';
+      track.setAttribute('aria-hidden', 'true');
+      const fill = document.createElement('span');
+      fill.className = 'ev-pr-fill';
+      fill.style.width = `${Math.max(2, Math.min(100, bp.pct)).toFixed(1)}%`;
+      track.appendChild(fill);
+
+      const pct = document.createElement('span');
+      pct.className = 'ev-pr-pct';
+      pct.textContent = bp.pctLabel;
+
       const frac = document.createElement('span');
       frac.className = 'ev-pr-frac';
-      frac.textContent = `${receipt.done}/${receipt.total}`;
-      frac.title = prog.title;
-      frag.append(prog, frac);
+      const numEl = document.createElement('span');
+      numEl.className = 'ev-pr-num';
+      numEl.textContent = bp.numStr;
+      const denEl = document.createElement('span');
+      denEl.className = 'ev-pr-den';
+      denEl.textContent = `/${bp.denStr}`;
+      frac.append(numEl, denEl);
+
+      meter.append(track, pct, frac);
+      frag.appendChild(meter);
     }
   } else if (receipt.kind === 'build_complete') {
     const txt = document.createElement('span');
@@ -3368,22 +3487,29 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
     runSub = -1;
   };
 
+  let toolRunDay = '';
   for (const item of rawItems) {
+    const itemDay = item.type === 'ev' && item.ev?.ts ? localDayKey(item.ev.ts) : '';
     if (item.type === 'ev' && !item.inFold && item.sub === SUB_TOOL) {
       const chips = parseToolInvocations(item.ev?.text || '');
       if (chips) {
         flushBurst();
         flushMutantRun();
+        if (toolRun.length && itemDay && toolRunDay && itemDay !== toolRunDay) {
+          flushToolRun();
+        }
+        if (itemDay) toolRunDay = itemDay;
         toolRun.push({ item, chips });
         continue;
       }
     }
     flushToolRun();
+    toolRunDay = '';
     if (item.type === 'ev' && !item.inFold && item.sub === SUB_STATUS && /^\[REJECTED\]\s+/i.test(String(item.ev?.text || '').trim())) {
       const fault = parseFaultEvent(item.ev?.text || '', item.sub, item.ev?.module || '');
       if (fault?.isMutant) {
         flushBurst();
-        const mk = fault.modPath || item.ev?.module || 'lean-os';
+        const mk = `${itemDay}|${fault.modPath || item.ev?.module || 'lean-os'}`;
         if (mk === mutantKey) {
           mutantRun.push({ item, fault });
           continue;
@@ -3399,7 +3525,7 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
       const fault = parseFaultEvent(item.ev?.text || '', item.sub, item.ev?.module || '');
       const target = fault ? (fault.modPath || item.ev?.module || fault.fileLeaf) : '';
       if (fault && target) {
-        const sig = `${item.sub}|${fault.code}|${target}`;
+        const sig = `${itemDay}|${item.sub}|${fault.code}|${target}`;
         if (sig === runKey) {
           run.push({ item, fault });
           continue;
@@ -4501,6 +4627,71 @@ export function createLiveUi(ctx) {
     return btn;
   }
 
+  function makeEventTimestampNode(tsMs, { rawMode = false, cls = 'ev-ts', seq = 0, model = '', extraPrefix = '' } = {}) {
+    const ts = document.createElement('span');
+    const numTs = Number(tsMs) || 0;
+    const modelTip = model ? ` · ${model}` : '';
+    const prefix = extraPrefix ? `${extraPrefix} · ` : '';
+    if (rawMode) {
+      ts.className = cls;
+      ts.textContent = numTs ? fmtDateClock(numTs, true) : '';
+      if (numTs) {
+        ts.title = seq ? `${prefix}Event #${seq}${modelTip} · ${fmtFullLocalUtc(numTs)}` : `${prefix}${fmtFullLocalUtc(numTs)}${modelTip}`;
+      }
+      return ts;
+    }
+    ts.className = `${cls} is-rollover`;
+    if (numTs > 0) {
+      ts.dataset.evTs = String(numTs);
+      if (seq) ts.dataset.evSeq = String(seq);
+      if (model) ts.dataset.evModel = model;
+      if (extraPrefix) ts.dataset.evPrefix = extraPrefix;
+      ts.setAttribute('aria-label', fmtRolloverDateTime(numTs));
+    }
+    return ts;
+  }
+
+  function hydrateRolloverTimestamp(tsEl) {
+    if (!tsEl || !tsEl.dataset?.evTs) return;
+    const numTs = Number(tsEl.dataset.evTs) || 0;
+    if (!numTs) return;
+    const formatted = fmtRolloverDateTime(numTs);
+    if (tsEl.textContent !== formatted) tsEl.textContent = formatted;
+    if (!tsEl.title) {
+      const seq = Number(tsEl.dataset.evSeq) || 0;
+      const model = tsEl.dataset.evModel || '';
+      const prefix = tsEl.dataset.evPrefix ? `${tsEl.dataset.evPrefix} · ` : '';
+      const modelTip = model ? ` · ${model}` : '';
+      tsEl.title = seq
+        ? `${prefix}Event #${seq}${modelTip} · ${fmtFullLocalUtc(numTs)}`
+        : `${prefix}${fmtFullLocalUtc(numTs)}${modelTip}`;
+    }
+  }
+
+  function makeActorModelNode(model, { rawMode = false, room = '' } = {}) {
+    if (!model) return null;
+    const shortMdl = rawMode ? model : shortModelTag(model);
+    if (!rawMode && isRedundantRoomModel(shortMdl, room)) return null;
+    if (!rawMode) {
+      const logoSpec = resolveActorLogoSpec(model);
+      if (logoSpec) {
+        const mdl = document.createElement('span');
+        mdl.className = `ev-mdl ev-mdl-logo is-${logoSpec.kind}`;
+        mdl.title = logoSpec.label;
+        mdl.setAttribute('aria-label', logoSpec.label);
+        if (logoSpec.kind === 'gemini') mdl.appendChild(createGeminiLogoSvg(logoSpec.variant));
+        else if (logoSpec.kind === 'antigravity') mdl.appendChild(createAntigravityLogoSvg());
+        else if (logoSpec.kind === 'colab') mdl.appendChild(createColabLogoSvg('ev-mdl-svg is-colab'));
+        return mdl;
+      }
+    }
+    const mdl = document.createElement('span');
+    mdl.className = 'ev-mdl';
+    mdl.textContent = shortMdl;
+    mdl.title = model;
+    return mdl;
+  }
+
   function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, breakthrough = null, onBodyToggle = null, ctxMod = '', useClockOnly = false } = {}) {
     const effSub = sub != null ? sub : classifyEventLight(ev);
     const sm = SUB_META[effSub] || SUB_META[SUB_STATUS];
@@ -4538,14 +4729,12 @@ export function createLiveUi(ctx) {
       tag.textContent = sm.tag;
     }
 
-    const ts = document.createElement('span');
-    ts.className = 'ev-ts';
-    if (rawMode) ts.textContent = fmtDateClock(ev.ts || Date.now(), true);
-    else if (useClockOnly) ts.textContent = fmtLiveClockOnly(ev.ts || Date.now());
-    else ts.textContent = fmtCompactLiveTs(ev.ts || Date.now());
-    const modelTip = ev.model ? ` · ${ev.model}` : '';
-    if (ev.seq) ts.title = `Event #${ev.seq}${modelTip} · ${fmtFullLocalUtc(ev.ts || Date.now())}`;
-    else ts.title = `${fmtFullLocalUtc(ev.ts || Date.now())}${modelTip}`;
+    const ts = makeEventTimestampNode(ev.ts || Date.now(), {
+      rawMode,
+      cls: 'ev-ts',
+      seq: ev.seq || 0,
+      model: ev.model || '',
+    });
 
     hdr.append(tag);
 
@@ -4564,6 +4753,11 @@ export function createLiveUi(ctx) {
         (faultSpec && faultSpec.isMutant) ||
         (statusStrip && !isLongStatusCard && statusStrip.stageTot >= 2)
       )
+    );
+    const isLongFaultCard = Boolean(
+      faultSpec &&
+      !isStructured2Zone &&
+      (faultSpec.msg.length > 140 || (faultSpec.msg.match(/\n/g) || []).length >= 2)
     );
     const leanInlineStrip = Boolean(
       !rawMode &&
@@ -4588,20 +4782,11 @@ export function createLiveUi(ctx) {
       bodyTxt.length <= 135 &&
       !bodyTxt.includes('\n')
     );
-    const isInline = Boolean(!isStructured2Zone && (toolChips || proofReceipt || faultSpec || (statusStrip && !isLongStatusCard) || noticeStrip || leanInlineStrip || subtypeInlineStrip));
+    const isInline = Boolean(!isStructured2Zone && (toolChips || proofReceipt || (faultSpec && !isLongFaultCard) || (statusStrip && !isLongStatusCard) || noticeStrip || leanInlineStrip || subtypeInlineStrip));
     const resolvedMod = dispatchSpec?.module || proofReceipt?.mod || statusStrip?.mod || noticeStrip?.modPath || ev.module || '';
     const impact = !rawMode && resolvedMod ? lookupModuleImpact(resolvedMod) : null;
 
-    const makeModelNode = () => {
-      if (!ev.model) return null;
-      const shortMdl = rawMode ? ev.model : shortModelTag(ev.model);
-      if (!rawMode && isRedundantRoomModel(shortMdl, room)) return null;
-      const mdl = document.createElement('span');
-      mdl.className = 'ev-mdl';
-      mdl.textContent = shortMdl;
-      mdl.title = ev.model;
-      return mdl;
-    };
+    const makeModelNode = () => makeActorModelNode(ev.model, { rawMode, room });
 
     if (ev._tel && !rawMode) {
       const spec = ev._telSpec || parseTelemetryEventSpec(ev._tel);
@@ -4840,6 +5025,26 @@ export function createLiveUi(ctx) {
       stCode.textContent = statusStrip.code;
       stBadge.append(createToolGlyphSvg(statusStrip.icon), stCode);
       hdr.replaceChild(stBadge, tag);
+    } else if (isLongFaultCard) {
+      const fcBadge = document.createElement('span');
+      fcBadge.className = `ev-tag ev-fc-badge ${faultSpec.tone}`;
+      fcBadge.dataset.liveTag = sm.tag;
+      fcBadge.title = `${faultSpec.label} · ${faultSpec.raw}`;
+      const fcCode = document.createElement('span');
+      fcCode.className = 'ev-tchip-code';
+      fcCode.textContent = faultSpec.code;
+      fcBadge.append(createToolGlyphSvg(faultSpec.icon), fcCode);
+      hdr.replaceChild(fcBadge, tag);
+      if (faultSpec.fileLeaf && faultSpec.line > 0) {
+        const locBtn = document.createElement('button');
+        locBtn.type = 'button';
+        locBtn.className = 'ev-loc-btn';
+        if (faultSpec.modPath) locBtn.dataset.leanMod = faultSpec.modPath;
+        locBtn.textContent = faultSpec.col > 0 ? `${faultSpec.fileLeaf}:${faultSpec.line}:${faultSpec.col}` : `${faultSpec.fileLeaf}:${faultSpec.line}`;
+        locBtn.title = `Jump to ${faultSpec.filePath || faultSpec.modPath} line ${faultSpec.line} in Lean 4 viewer`;
+        locBtn.addEventListener('click', () => openSourceLocation(faultSpec.modPath || faultSpec.filePath, faultSpec.line, room));
+        hdr.appendChild(locBtn);
+      }
     }
 
     if (dispatchSpec) {
@@ -4937,8 +5142,8 @@ export function createLiveUi(ctx) {
     };
 
     const bodyKey = `${room}:${ev.seq || 0}:${ev.ts || 0}`;
-    const shownBodyTxt = isLongStatusCard ? statusStrip.detail : bodyTxt;
-    const isLong = !rawMode && !isInline && (shownBodyTxt.length > 180 || (shownBodyTxt.match(/\n/g) || []).length >= 3);
+    const shownBodyTxt = isLongFaultCard ? faultSpec.msg : isLongStatusCard ? statusStrip.detail : bodyTxt;
+    const isLong = !rawMode && !isInline && (isLongFaultCard || shownBodyTxt.length > 180 || (shownBodyTxt.match(/\n/g) || []).length >= 3);
     const isExpanded = expandedBodyKeys.has(bodyKey);
 
     const body = document.createElement('div');
@@ -4953,6 +5158,9 @@ export function createLiveUi(ctx) {
         onOpenBridge: openBridgeTarget,
         richOpts,
       }));
+    } else if (isLongFaultCard) {
+      body.className = `ev-body ev-body-fault-card${isLong && !isExpanded ? ' is-clamped' : ''}`;
+      appendRichLiveText(body, faultSpec.msg, { ...richOpts, maxGlossary: 3 });
     } else if (faultSpec) {
       body.className = 'ev-body ev-body-fault';
       body.appendChild(buildFaultFragment(faultSpec, (m, ln) => openSourceLocation(m, ln, room), richOpts));
@@ -4988,7 +5196,8 @@ export function createLiveUi(ctx) {
       if (toolChips && toolChips.every((c) => c.tone === 'tc-hud')) wrap.classList.add('ev-hud-quiet');
       const tailMod = leanInlineStrip && bodyHasSrcLink ? null : makeModNode();
       if (leanInlineStrip && bodyHasSrcLink && ev.module && ev.module !== 'PhysProof.git') {
-        ts.title = `Target: ${ev.module} · ${ts.title}`;
+        if (rawMode) ts.title = `Target: ${ev.module} · ${ts.title}`;
+        else ts.dataset.evPrefix = `Target: ${ev.module}`;
       }
       const tailSrc = !tailMod && !bodyHasSrcLink ? createCtxSourceBtn(fallbackSrc, room) : null;
       const tailMdl = makeModelNode();
@@ -5010,7 +5219,7 @@ export function createLiveUi(ctx) {
       }
     } else {
       const modNode = makeModNode();
-      const ctxSrcBtn = !modNode ? createCtxSourceBtn(fallbackSrc, room) : null;
+      const ctxSrcBtn = !modNode && !(isLongFaultCard && faultSpec.fileLeaf && faultSpec.line > 0) ? createCtxSourceBtn(fallbackSrc, room) : null;
       const mdlNode = makeModelNode();
       if (modNode) hdr.appendChild(modNode);
       else if (ctxSrcBtn) hdr.appendChild(ctxSrcBtn);
@@ -5089,6 +5298,8 @@ export function createLiveUi(ctx) {
     const foldTarget = (item.mod && item.mod !== 'PhysProof.git')
       ? { target: item.mod, label: (() => { const s = item.mod.split('.'); return s.length > 2 ? s.slice(-2).join('.') : item.mod.replace(/^PhysProof\./, ''); })() }
       : resolveLiveEventSourceTarget({ text: '', module: '' }, room, ctxMod);
+    const foldTail = document.createElement('span');
+    foldTail.className = 'ev-fold-tail';
     if (foldTarget?.target) {
       const modEl = document.createElement('span');
       modEl.className = 'ev-fold-mod is-link';
@@ -5099,15 +5310,12 @@ export function createLiveUi(ctx) {
         ev.stopPropagation();
         openSourceLocation(foldTarget.target, 0, room, { repo: foldTarget.repo || '' });
       });
-      btn.append(modEl);
+      foldTail.append(modEl);
     }
     if (item.latestTs) {
-      const tsEl = document.createElement('span');
-      tsEl.className = 'ev-fold-ts';
-      tsEl.textContent = useClockOnly ? fmtLiveClockOnly(item.latestTs) : fmtCompactLiveTs(item.latestTs);
-      tsEl.title = fmtFullLocalUtc(item.latestTs);
-      btn.append(tsEl);
+      foldTail.append(makeEventTimestampNode(item.latestTs, { rawMode: false, cls: 'ev-fold-ts' }));
     }
+    if (foldTail.childNodes.length) btn.append(foldTail);
     const foldTip = item.expanded
       ? `Collapse ${item.count} compiler chatter lines (${fullParts.join(' · ')})`
       : `Expand ${item.count} lines (${fullParts.join(' · ')}) inline`;
@@ -5179,11 +5387,10 @@ export function createLiveUi(ctx) {
     }
 
     if (item.latestTs) {
-      const tsEl = document.createElement('span');
-      tsEl.className = 'ev-fold-ts';
-      tsEl.textContent = useClockOnly ? fmtLiveClockOnly(item.latestTs) : fmtCompactLiveTs(item.latestTs);
-      tsEl.title = fmtFullLocalUtc(item.latestTs);
-      row.appendChild(tsEl);
+      const burstTail = document.createElement('span');
+      burstTail.className = 'ev-fold-tail';
+      burstTail.append(makeEventTimestampNode(item.latestTs, { rawMode: false, cls: 'ev-fold-ts' }));
+      row.appendChild(burstTail);
     }
     return row;
   }
@@ -5224,11 +5431,10 @@ export function createLiveUi(ctx) {
 
     btn.append(caret, badge, modEl, cands);
     if (item.latestTs) {
-      const tsEl = document.createElement('span');
-      tsEl.className = 'ev-fold-ts';
-      tsEl.textContent = useClockOnly ? fmtLiveClockOnly(item.latestTs) : fmtCompactLiveTs(item.latestTs);
-      tsEl.title = fmtFullLocalUtc(item.latestTs);
-      btn.appendChild(tsEl);
+      const mutTail = document.createElement('span');
+      mutTail.className = 'ev-fold-tail';
+      mutTail.append(makeEventTimestampNode(item.latestTs, { rawMode: false, cls: 'ev-fold-ts' }));
+      btn.appendChild(mutTail);
     }
     btn.addEventListener('click', () => onToggle(item.key));
     return btn;
@@ -5255,10 +5461,7 @@ export function createLiveUi(ctx) {
     caret.className = 'ev-fold-caret';
     caret.textContent = item.expanded ? '▾' : '▸';
 
-    const ts = document.createElement('span');
-    ts.className = 'ev-ts';
-    ts.textContent = item.latestTs ? (useClockOnly ? fmtLiveClockOnly(item.latestTs) : fmtCompactLiveTs(item.latestTs)) : '';
-    if (item.latestTs) ts.title = fmtFullLocalUtc(item.latestTs);
+    const ts = item.latestTs ? makeEventTimestampNode(item.latestTs, { rawMode: false, cls: 'ev-ts', model: item.model || '' }) : null;
 
     const strip = document.createElement('span');
     strip.className = 'ev-body ev-body-tools';
@@ -5285,13 +5488,10 @@ export function createLiveUi(ctx) {
     }
     inlineTail.appendChild(turns);
     if (item.model) {
-      const mdl = document.createElement('span');
-      mdl.className = 'ev-mdl';
-      mdl.textContent = shortModelTag(item.model);
-      mdl.title = item.model;
-      inlineTail.appendChild(mdl);
+      const mdl = makeActorModelNode(item.model, { rawMode: false, room });
+      if (mdl) inlineTail.appendChild(mdl);
     }
-    if (item.latestTs) inlineTail.appendChild(ts);
+    if (ts) inlineTail.appendChild(ts);
     btn.append(caret, strip, inlineTail);
     btn.addEventListener('click', () => onToggle(item.key));
     return btn;
@@ -5469,15 +5669,18 @@ export function createLiveUi(ctx) {
       }
     }
 
-    // Subtle Y-scale ceiling/floor micro labels on inner left edge
+    // Subtle Y-scale ceiling/floor micro labels on inner edge
     if (opts?.yTopLabel && h >= 28) {
       ctx2d.save();
       ctx2d.font = '600 8px "Google Sans Code", ui-monospace, monospace';
       ctx2d.fillStyle = 'rgba(148,163,184,0.42)';
+      const alignRight = opts?.yLabelAlign === 'right';
+      ctx2d.textAlign = alignRight ? 'right' : 'left';
+      const lx = alignRight ? w - 4 : 3;
       ctx2d.textBaseline = 'top';
-      ctx2d.fillText(opts.yTopLabel, 3, 2);
+      ctx2d.fillText(opts.yTopLabel, lx, 2);
       ctx2d.textBaseline = 'bottom';
-      ctx2d.fillText('0', 3, h - 1);
+      ctx2d.fillText('0', lx, h - 1);
       ctx2d.restore();
     }
 
@@ -5582,12 +5785,12 @@ export function createLiveUi(ctx) {
     }
     addPart('rm-cpu', `CPU ${Number(smp.cpu_pct || 0).toFixed(0)}%`, first);
     addPart('rm-ram', `RAM ${Number(smp.ram_used_gb || 0).toFixed(1)}/${Number(smp.ram_total_gb || 0).toFixed(0)}G`);
-    if (smp.load1 != null) addPart('rm-load', `L${Number(smp.load1).toFixed(1)}`);
-    addPart('rm-io', `IO ${diskIo.toFixed(1)}`);
-    addPart('rm-net', `NET ${netIo.toFixed(1)}`);
     metricsEl.replaceChildren(frag);
-    metricsEl.title =
+    metricsEl.classList.toggle('is-right', Boolean(scrubInfo && scrubInfo.xFrac < 0.44));
+    const fullTip =
       `CPU ${Number(smp.cpu_pct || 0).toFixed(1)}% (cyan) · RAM ${Number(smp.ram_used_gb || 0).toFixed(2)}/${Number(smp.ram_total_gb || 0).toFixed(0)} GB (green) · Load1 ${Number(smp.load1 || 0).toFixed(2)} · Disk IO ${diskIo.toFixed(1)} MB/s · Net ${netIo.toFixed(1)} MB/s`;
+    metricsEl.title = fullTip;
+    if (metricsEl.parentElement) metricsEl.parentElement.title = fullTip;
   }
 
   function renderRigSpecsPanel(panelEl, build, axisInfo) {
@@ -5707,6 +5910,7 @@ export function createLiveUi(ctx) {
         drawSparkline(els.spark, st.series, st.maxVal, st.isRunning, {
           timestamps: st.timestamps,
           yTopLabel: st.yTopLabel,
+          yLabelAlign: 'right',
           scrubIdx: hit.index,
           scrubFrac: hit.xFrac,
         });
@@ -5719,6 +5923,7 @@ export function createLiveUi(ctx) {
         drawSparkline(els.spark, st.series, st.maxVal, st.isRunning, {
           timestamps: st.timestamps,
           yTopLabel: st.yTopLabel,
+          yLabelAlign: 'right',
         });
         if (st.lastSample) renderRigMetricsReadout(els.metrics, st.lastSample, null);
       });
@@ -5745,8 +5950,18 @@ export function createLiveUi(ctx) {
     els._lastAxis = axisInfo;
 
     els.strip.hidden = false;
-    els.badge.textContent = `${defaultBadge} LIVE`;
-    els.badge.className = 'badge badge-live';
+    if (defaultBadge === 'COLAB') {
+      els.badge.className = 'badge badge-live badge-colab';
+      const lbl = document.createElement('span');
+      lbl.className = 'rig-colab-txt';
+      lbl.textContent = 'LIVE';
+      els.badge.replaceChildren(createColabLogoSvg('rig-colab-logo'), lbl);
+      els.badge.title = `${h.provider || 'Google Colab'} Live Compute Runtime`;
+      els.badge.setAttribute('aria-label', 'Google Colab Live');
+    } else {
+      els.badge.textContent = `${defaultBadge} LIVE`;
+      els.badge.className = 'badge badge-live';
+    }
     const hostSummary = formatRigHostSummary(h, defaultBadge);
     const rigMach = classifyMachineSpec(h);
     const rigFlags = createGeoFlagPair(h);
@@ -5831,6 +6046,7 @@ export function createLiveUi(ctx) {
         {
           timestamps,
           yTopLabel: '100%',
+          yLabelAlign: 'right',
           ...(prevScrub ? { scrubIdx: prevScrub.index, scrubFrac: prevScrub.xFrac } : {}),
         }
       );
@@ -5969,6 +6185,19 @@ export function createLiveUi(ctx) {
       topFabEl.append(createUpArrowSvg(), topFabCntEl);
       topFabEl.addEventListener('click', () => jumpToEnd({ smooth: true }));
       opts.feedEl.parentElement.insertBefore(topFabEl, opts.feedEl.nextSibling);
+    }
+
+    // Delegated rollover date+time hydration: loads formatted date & clock on row hover/focus (zero idle clutter)
+    if (!opts.feedEl._rolloverWired) {
+      opts.feedEl._rolloverWired = true;
+      const onRowReveal = (ev) => {
+        const row = ev.target?.closest?.('.ev, .ev-fold, .ev-burst, .ev-mut-sweep');
+        if (!row) return;
+        const tsEl = row.querySelector('.ev-ts.is-rollover, .ev-fold-ts.is-rollover');
+        if (tsEl) hydrateRolloverTimestamp(tsEl);
+      };
+      opts.feedEl.addEventListener('pointerover', onRowReveal, { passive: true });
+      opts.feedEl.addEventListener('focusin', onRowReveal, { passive: true });
     }
 
     function syncTopFab() {
@@ -6124,12 +6353,13 @@ export function createLiveUi(ctx) {
       if (liveViewMode !== 'raw' && (room === 'lean-os' || room === 'soc' || room === 'telemetry') && (item.sub === SUB_BUILT || item.sub === SUB_LEAN || item.sub === SUB_STATUS || item.sub === SUB_TOOL || item.sub === SUB_WARN)) {
         return 56;
       }
-      if (liveViewMode !== 'raw' && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || (item.sub === SUB_STATUS && (ev?.text || '').length <= 150) || ((item.sub === SUB_LEAN || item.sub >= SUB_WARN) && (ev?.text || '').length <= 220 && !(ev?.text || '').includes('\n')))) {
+      const text = ev?.text || '';
+      const isLongErr = liveViewMode !== 'raw' && (item.sub === SUB_ERROR || item.sub === SUB_SORRY) && (text.length > 140 || (text.match(/\n/g) || []).length >= 2);
+      if (liveViewMode !== 'raw' && !isLongErr && (item.sub === SUB_TOOL || item.sub === SUB_BUILT || item.sub === SUB_AXIOM || item.sub === SUB_ERROR || item.sub === SUB_SORRY || (item.sub === SUB_STATUS && text.length <= 150) || ((item.sub === SUB_LEAN || item.sub >= SUB_WARN) && text.length <= 220 && !text.includes('\n')))) {
         return 27;
       }
-      const text = ev?.text || '';
       const bodyKey = `${room}:${ev?.seq || 0}:${ev?.ts || 0}`;
-      const isLong = liveViewMode !== 'raw' && (text.length > 180 || (text.match(/\n/g) || []).length >= 3);
+      const isLong = liveViewMode !== 'raw' && (isLongErr || text.length > 180 || (text.match(/\n/g) || []).length >= 3);
       if (isLong && !expandedBodyKeys.has(bodyKey)) return 92;
       const w = Math.max(240, (opts.feedEl.clientWidth || 380) - 34);
       const cpl = Math.max(28, Math.floor(w / 7.2));
@@ -6251,6 +6481,7 @@ export function createLiveUi(ctx) {
         let runMultiMod = false;
         let runLatestTs = 0;
         let runMinSeq = Infinity;
+        let runDay = '';
 
         const flushRun = () => {
           if (!run.length) return;
@@ -6282,6 +6513,7 @@ export function createLiveUi(ctx) {
           runMultiMod = false;
           runLatestTs = 0;
           runMinSeq = Infinity;
+          runDay = '';
         };
 
         for (let i = 0; i < mLen; i++) {
@@ -6290,6 +6522,9 @@ export function createLiveUi(ctx) {
           if (!ev) continue;
           const sub = subtypesArr ? subtypesArr[idx] : classifyEventLight(ev);
           if (sub >= SUB_WARN) {
+            const evDay = ev.ts ? localDayKey(ev.ts) : '';
+            if (run.length && evDay && runDay && evDay !== runDay) flushRun();
+            if (evDay) runDay = evDay;
             run.push({ ev, sub });
             if (sub === SUB_WARN) runWarn++;
             else if (sub === SUB_NOTE) runNote++;
@@ -6325,30 +6560,8 @@ export function createLiveUi(ctx) {
         : items;
       const breakthroughs = liveViewMode !== 'raw' ? detectBreakthroughArcs(groupedItems) : new Map();
 
-      // Insert lightweight calendar day dividers so card timestamps stay crisp HH:MM:SS
-      let finalItems = groupedItems;
-      if (liveViewMode !== 'raw' && groupedItems.length) {
-        const withDays = [];
-        const nowMs = Date.now();
-        let prevDay = '';
-        for (let i = 0; i < groupedItems.length; i++) {
-          const it = groupedItems[i];
-          if (!it.inFold) {
-            const tsVal = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep')
-              ? Number(it.latestTs || 0)
-              : Number(it.ev?.ts || 0);
-            if (tsVal > 0) {
-              const dk = localDayKey(tsVal);
-              if (dk && dk !== prevDay) {
-                prevDay = dk;
-                withDays.push({ type: 'day_sep', key: `day-${dk}-${i}`, label: fmtDaySepLabel(tsVal, nowMs) });
-              }
-            }
-          }
-          withDays.push(it);
-        }
-        finalItems = withDays;
-      }
+      // Insert calendar day demarcations anytime the date changes across all view modes (SIGNAL, CLEAN & RAW)
+      const finalItems = groupedItems.length ? insertDayDividers(groupedItems, Date.now()) : groupedItems;
 
       ch.displayItems = finalItems;
       ch.breakthroughMap = breakthroughs;
@@ -7591,10 +7804,15 @@ export function createLiveUi(ctx) {
   function applyActiveRoomsUi() {
     if (activeRooms.size === 0) activeRooms.add('main');
     liveMode = activeRooms.size >= 2 ? 'parallel' : [...activeRooms][0];
+    const hasTel = activeRooms.has('telemetry');
     if (liveStreamsEl) {
       liveStreamsEl.dataset.mode = liveMode;
       liveStreamsEl.dataset.cols = String(activeRooms.size);
+      liveStreamsEl.dataset.hasTel = hasTel ? '1' : '0';
     }
+    livePaneEl.dataset.cols = String(activeRooms.size);
+    livePaneEl.dataset.hasTel = hasTel ? '1' : '0';
+    livePaneEl.dataset.telSolo = hasTel && activeRooms.size === 1 ? '1' : '0';
     livePaneEl.classList.toggle('is-parallel', activeRooms.size >= 2);
     livePaneEl.classList.toggle('is-quad', activeRooms.size >= 4);
     const prevColHidden = {
@@ -7932,6 +8150,7 @@ export function createLiveUi(ctx) {
             el,
             SVG_NS,
             createTelIcon,
+            createColabLogoSvg,
             classifyMachineSpec,
             createGeoFlagPair,
             resolveZoneGeoMeta,
