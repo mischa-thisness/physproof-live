@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.41');
+  assert.equal(initJson.result.serverInfo.version, '0.18.42');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.41');
+    assert.equal(doc.version, '0.18.42');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5576,4 +5576,29 @@ test('v0.18.38 Left-pinned Pulse pill, cross-feed LEAN/WARN filters, 5th TELEMET
     assert.ok(promptTxt.includes(toolName), `agent-prompt.txt must document MCP tool ${toolName}`);
   }
   assert.ok(promptTxt.includes('https://mcp.physproof.thisness.us/') && promptTxt.includes('/llms-full.txt') && promptTxt.includes('/?src='));
+});
+
+test('v0.18.42 live header-stat refresh, noise-free fold carets & standalone CI Gate 15 sync-corpus fallback', () => {
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const telSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry.js'), 'utf8');
+  const extractPy = fs.readFileSync(path.join(ROOT, 'scripts', 'extract_physproof.py'), 'utf8');
+  const verifyPy = fs.readFileSync(path.join(ROOT, 'scripts', 'verify_dossiers.py'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+
+  // 1. Fold rows render caret + existing count chips without repeated "N folded" noise
+  assert.ok(!liveSrc.includes('ev-fold-cnt') && !liveSrc.includes('} folded`'), 'Fold rows must omit redundant "N folded" count span');
+  assert.ok(!cssSrc.includes('.ev-fold-cnt'), 'Dead .ev-fold-cnt CSS rule must stay pruned');
+  assert.ok(liveSrc.includes('btn.append(caret, detail);') && liveSrc.includes("btn.setAttribute('aria-label', foldTip)"));
+
+  // 2. Conditional 304 /meta.json polling + idempotent populateHeader + hot /physproof.bin swap
+  assert.ok(telSrc.includes("fetch('/meta.json'") && telSrc.includes("'If-None-Match'") && telSrc.includes('r.status === 304'));
+  assert.ok(telSrc.includes('metaStatsChanged') && telSrc.includes('/physproof.bin?v='));
+  assert.ok(appSrc.includes('const mountCorpusBin =') && appSrc.includes('while (areaSelect.options.length > 1) areaSelect.remove(1)') && appSrc.includes('watchAreasEl.replaceChildren(wFrag)'));
+  assert.ok(appSrc.length <= 132000 && cssSrc.length <= 160000);
+
+  // 3. Standalone CI sync-corpus Gate 15 fallback (absent forge/quantuminfo & _fresh/proofs.json)
+  assert.ok(extractPy.includes('elif key in prev_repos:') && verifyPy.includes('g15_proofs_p = REPO_ROOT / "public" / "data" / "proofs.json"'));
+  assert.ok(workerSrc.includes("ASSET_REV = '0.18.42'") && workerSrc.includes("ROOT_CACHE_PATH = '/__edge_root_v76'"));
 });

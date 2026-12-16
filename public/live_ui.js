@@ -4307,11 +4307,8 @@ export function createLiveUi(ctx) {
 
     const caret = document.createElement('span');
     caret.className = 'ev-fold-caret';
+    caret.setAttribute('aria-hidden', 'true');
     caret.textContent = item.expanded ? '▾' : '▸';
-
-    const cnt = document.createElement('span');
-    cnt.className = 'ev-fold-cnt';
-    cnt.textContent = `${fmtNum(item.count)} folded`;
 
     const fullParts = [];
     const detail = document.createElement('span');
@@ -4331,7 +4328,7 @@ export function createLiveUi(ctx) {
       detail.appendChild(chip);
     }
 
-    btn.append(caret, cnt, detail);
+    btn.append(caret, detail);
     const foldTarget = (item.mod && item.mod !== 'PhysProof.git')
       ? { target: item.mod, label: (() => { const s = item.mod.split('.'); return s.length > 2 ? s.slice(-2).join('.') : item.mod.replace(/^PhysProof\./, ''); })() }
       : resolveLiveEventSourceTarget({ text: '', module: '' }, room, ctxMod);
@@ -4354,9 +4351,11 @@ export function createLiveUi(ctx) {
       tsEl.title = fmtFullLocalUtc(item.latestTs);
       btn.append(tsEl);
     }
-    btn.title = item.expanded
+    const foldTip = item.expanded
       ? `Collapse ${item.count} compiler chatter lines (${fullParts.join(' · ')})`
-      : `Expand ${item.count} folded lines (${fullParts.join(' · ')}) inline`;
+      : `Expand ${item.count} lines (${fullParts.join(' · ')}) inline`;
+    btn.title = foldTip;
+    btn.setAttribute('aria-label', foldTip);
     btn.addEventListener('click', () => onToggle(item.key));
     return btn;
   }

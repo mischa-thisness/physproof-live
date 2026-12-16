@@ -1508,7 +1508,7 @@ function populateHeader(edgeInfo) {
 
   const allBtn = document.createElement('button');
   allBtn.type = 'button';
-  allBtn.className = 'warea active';
+  allBtn.className = areaFilter === -1 ? 'warea active' : 'warea';
   allBtn.dataset.area = '-1';
   allBtn.textContent = `All (${s.total_modules})`;
   wFrag.appendChild(allBtn);
@@ -1521,13 +1521,17 @@ function populateHeader(edgeInfo) {
 
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'warea';
+    b.className = areaFilter === a.id ? 'warea active' : 'warea';
     b.dataset.area = String(a.id);
     b.textContent = `${a.name} ${a.count}`;
     wFrag.appendChild(b);
   }
+  const prevArea = areaSelect.value;
+  while (areaSelect.options.length > 1) areaSelect.remove(1);
   areaSelect.appendChild(optFrag);
-  watchAreasEl.appendChild(wFrag);
+  areaSelect.value = prevArea;
+  if (areaSelect.value !== prevArea) areaSelect.value = '-1';
+  watchAreasEl.replaceChildren(wFrag);
 }
 
 let logWasmModPromise = null;
@@ -2747,26 +2751,21 @@ async function boot() {
   globalThis.__pplWasm = { exports: instance.exports, memory: mem };
 
   const binCap = wasmInstance.exports.bin_cap ? wasmInstance.exports.bin_cap() : 0xe0000;
-  if (binBuf.byteLength > binCap) throw new Error(`PPL3 ${binBuf.byteLength}B > ${binCap}B`);
-  const u8 = new Uint8Array(mem.buffer);
-  u8.set(new Uint8Array(binBuf), BIN_PTR);
-  const modCount = wasmInstance.exports.init();
-  const outCap = Math.max(modCount, wasmInstance.exports.out_cap ? wasmInstance.exports.out_cap() : 8192);
-
-  queryView = new Uint8Array(mem.buffer, QUERY_PTR, 768);
-  outU32 = new Uint32Array(mem.buffer, OUT_PTR, outCap);
-  if (activeIds.length < outCap) activeIds = new Uint32Array(outCap);
-
-  const dv = new DataView(mem.buffer);
-  const binVer = dv.getUint32(BIN_PTR + 4, true);
-  const isV3 = binVer >= 3;
-  const stride = isV3 ? 32 : 24;
-  const recBase = BIN_PTR + dv.getUint32(BIN_PTR + 44, true);
-  const strBase = BIN_PTR + dv.getUint32(BIN_PTR + 48, true);
-
-  const areaNameById = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
-  const rawRows = new Array(modCount);
-  const decodePplRow = (i) => {
+  let modCount = 0, pathMapComplete = false, rawRows = [], decodePplRow = null;
+  const mountCorpusBin = (buf, eager) => {
+    if (buf.byteLength > binCap) throw new Error(`PPL3 ${buf.byteLength}B > ${binCap}B`);
+    const u8 = new Uint8Array(mem.buffer);
+    u8.set(new Uint8Array(buf), BIN_PTR);
+    modCount = wasmInstance.exports.init();
+    const outCap = Math.max(modCount, wasmInstance.exports.out_cap ? wasmInstance.exports.out_cap() : 8192);
+    queryView = new Uint8Array(mem.buffer, QUERY_PTR, 768);
+    outU32 = new Uint32Array(mem.buffer, OUT_PTR, outCap);
+    if (activeIds.length < outCap) activeIds = new Uint32Array(outCap);
+    const dv = new DataView(mem.buffer), isV3 = dv.getUint32(BIN_PTR + 4, true) >= 3, stride = isV3 ? 32 : 24;
+    const recBase = BIN_PTR + dv.getUint32(BIN_PTR + 44, true), strBase = BIN_PTR + dv.getUint32(BIN_PTR + 48, true);
+    const areaNameById = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
+    rawRows = new Array(modCount);
+    decodePplRow = (i) => {
     const r = recBase + i * stride;
     const off = dv.getUint32(r, true);
     const plen = dv.getUint16(r + 4, true);
@@ -2928,46 +2927,31 @@ async function boot() {
     return row;
   };
 
-  pathToRowId = new Map();
-  let pathMapComplete = false;
-  const ensureFullPathMap = () => {
-    if (pathMapComplete) return;
-    pathMapComplete = true;
-    for (let i = 0; i < modCount; i++) {
-      if (rawRows[i]) continue;
-      const r = recBase + i * stride;
-      const off = dv.getUint32(r, true);
-      const plen = dv.getUint16(r + 4, true);
-      const path = decoder.decode(u8.subarray(strBase + off, strBase + off + plen));
-      pathToRowId.set(path, i);
+    pathToRowId = new Map();
+    pathMapComplete = false;
+    const ensureFullPathMap = () => {
+      if (pathMapComplete) return;
+      pathMapComplete = true;
+      for (let i = 0; i < modCount; i++) {
+        if (rawRows[i]) continue;
+        const r = recBase + i * stride, off = dv.getUint32(r, true), plen = dv.getUint16(r + 4, true);
+        pathToRowId.set(decoder.decode(u8.subarray(strBase + off, strBase + off + plen)), i);
+      }
+    };
+    const origGet = pathToRowId.get.bind(pathToRowId);
+    pathToRowId.get = (k) => { const v = origGet(k); if (v !== undefined || pathMapComplete) return v; ensureFullPathMap(); return origGet(k); };
+    if (eager) {
+      for (let i = 0; i < modCount; i++) if (!rawRows[i]) decodePplRow(i);
+      pathMapComplete = true;
+      rows = rawRows;
+    } else {
+      rows = new Proxy(rawRows, {
+        has: (t, p) => (typeof p === 'string' && p && Number.isInteger(+p) && +p >= 0 && +p < modCount) || Reflect.has(t, p),
+        get: (t, p, r) => (typeof p === 'string' && p && Number.isInteger(+p) && +p >= 0 && +p < modCount ? (t[+p] || decodePplRow(+p)) : Reflect.get(t, p, r)),
+      });
     }
   };
-  const origGet = pathToRowId.get.bind(pathToRowId);
-  pathToRowId.get = (k) => {
-    const v = origGet(k);
-    if (v !== undefined || pathMapComplete) return v;
-    ensureFullPathMap();
-    return origGet(k);
-  };
-
-  rows = new Proxy(rawRows, {
-    has(target, prop) {
-      if (typeof prop === 'string') {
-        const idx = Number(prop);
-        if (Number.isInteger(idx) && idx >= 0 && idx < modCount) return true;
-      }
-      return Reflect.has(target, prop);
-    },
-    get(target, prop, receiver) {
-      if (typeof prop === 'string') {
-        const idx = Number(prop);
-        if (Number.isInteger(idx) && idx >= 0 && idx < modCount) {
-          return target[idx] || decodePplRow(idx);
-        }
-      }
-      return Reflect.get(target, prop, receiver);
-    },
-  });
+  mountCorpusBin(binBuf, false);
 
   let tooltipsPromise = null;
   let initialHoverTarget = null;
@@ -3027,16 +3011,23 @@ async function boot() {
 
   import(assetUrl('/telemetry.js'))
     .then(({ startTelemetry }) =>
-      startTelemetry({ coldBootMs: bootMs, wasmBytes: wasmLen, wasmSearchUs: firstSearchUs }, (rm) => {
-        if (!rm) return;
-        if (mergeLiveActiveModules(rm.main?.active_modules)) {
-          scheduleIndexLiveRefresh(sortMode === 13 || liveOnlyFilter, false);
-        }
-        if (!livePaneEl.hidden) return;
-        if (rm.main?.build) latestBuild = rm.main.build;
-        if (rm['lean-os']?.build) latestLeanOsBuild = rm['lean-os'].build;
-        applyBakedLiveHeader(rm.main?.status, rm['lean-os']?.status, rm.soc?.status);
-      })
+      startTelemetry(
+        { coldBootMs: bootMs, wasmBytes: wasmLen, wasmSearchUs: firstSearchUs },
+        (rm) => {
+          if (!rm) return;
+          if (mergeLiveActiveModules(rm.main?.active_modules)) scheduleIndexLiveRefresh(sortMode === 13 || liveOnlyFilter, false);
+          if (!livePaneEl.hidden) return;
+          if (rm.main?.build) latestBuild = rm.main.build;
+          if (rm['lean-os']?.build) latestLeanOsBuild = rm['lean-os'].build;
+          applyBakedLiveHeader(rm.main?.status, rm['lean-os']?.status, rm.soc?.status);
+        },
+        (fresh, freshBin) => {
+          meta = fresh;
+          populateHeader();
+          if (freshBin) { tagsManifestPromise = null; mountCorpusBin(freshBin, true); renderHudMicroViz(rows); runSearch(true); }
+        },
+        () => meta
+      )
     )
     .catch(() => {});
 
@@ -3068,7 +3059,7 @@ async function boot() {
         if (verifyToggleBtn) {
           verifyToggleBtn.title = `Verify ${pCount} Physics, Symplectic, OS & Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)`;
         }
-        if (pathMapComplete) renderHudMicroViz(rawRows);
+        if (pathMapComplete) renderHudMicroViz(rows);
       }
       if (socRes.status === 'fulfilled' && socRes.value) {
         dirty = true;

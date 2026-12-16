@@ -441,7 +441,7 @@ kbd { border: 1px solid var(--rule-hi); padding: 0 4px; color: var(--ink-2); fon
 .ev-mod{color:var(--live);cursor:pointer;white-space:normal !important;word-break:break-all}.ev-mod:hover{text-decoration:underline}
 .ev-fold{display:flex;align-items:center;gap:6px;width:100%;padding:4px 8px;border:0;border-bottom:1px solid #101319;border-left:2px solid #1b2230;background:#020407;color:var(--ink-3);font:inherit;font-size:10.5px;line-height:1.35;text-align:left;cursor:pointer;transition:background 110ms ease,color 110ms ease,border-color 110ms ease}
 .ev-fold:hover{background:#060a10;color:var(--ink-2);border-left-color:var(--rule-hi)}.ev-fold.is-open{background:#05080d;color:var(--ink-2);border-left-color:var(--live)}
-.ev-fold-caret{color:var(--ink-2);width:10px;flex-shrink:0;text-align:center}.ev-fold-cnt{color:var(--ink-2);font-weight:600;white-space:nowrap}
+.ev-fold-caret{color:var(--ink-2);width:10px;flex-shrink:0;text-align:center}
 .ev-fold-parts{color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
 .ev-fold-mod{color:#5b7c96;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%;flex-shrink:1}.ev-fold-ts{color:var(--ink-3);font-size:10px;flex-shrink:0}
 .live-filter-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-width:0;gap:4px 6px;padding:4px 8px;border-bottom:1px solid var(--rule);background:#020305}

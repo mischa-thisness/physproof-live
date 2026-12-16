@@ -299,7 +299,7 @@ function sendTelemetry(payload, useBeacon = false) {
   }).catch(() => {});
 }
 
-export function startTelemetry(appMetrics = {}, onLiveStatus = null) {
+export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMeta = null, getCurMeta = null) {
   const sid = getSid();
   let resizeCount = 0;
   let loafCount = 0;
@@ -514,26 +514,99 @@ export function startTelemetry(appMetrics = {}, onLiveStatus = null) {
       .catch(() => {});
   };
 
+  let lastMetaEtag = '';
+  let lastMetaCheckAt = 0;
+  let metaInFlight = false;
+  const metaStatsChanged = (cur, fresh) => {
+    const ps = cur?.stats || {};
+    const ns = fresh?.stats;
+    if (!ns) return false;
+    return (
+      fresh.head_sha !== cur?.head_sha ||
+      (Boolean(fresh.bin_sha256) && fresh.bin_sha256 !== cur?.bin_sha256) ||
+      ns.project_modules !== ps.project_modules ||
+      ns.vendored_modules !== ps.vendored_modules ||
+      ns.trans_pure_pct !== ps.trans_pure_pct ||
+      ns.pure_pct !== ps.pure_pct ||
+      ns.total_sorrys !== ps.total_sorrys ||
+      ns.total_custom_axioms !== ps.total_custom_axioms ||
+      ns.total_theorems !== ps.total_theorems ||
+      ns.total_decls !== ps.total_decls ||
+      ns.total_loc !== ps.total_loc ||
+      ns.pillar_modules !== ps.pillar_modules ||
+      ns.max_depth !== ps.max_depth ||
+      ns.max_blast !== ps.max_blast
+    );
+  };
+  const pollCorpusMeta = () => {
+    if (typeof onCorpusMeta !== 'function' || metaInFlight) return;
+    metaInFlight = true;
+    lastMetaCheckAt = Date.now();
+    const hdrs = lastMetaEtag ? { 'If-None-Match': lastMetaEtag } : undefined;
+    fetch('/meta.json', { cache: 'no-cache', headers: hdrs })
+      .then((r) => {
+        if (r.status === 304 || !r.ok) return null;
+        const et = r.headers.get('ETag');
+        if (et) lastMetaEtag = et;
+        return r.json();
+      })
+      .then((fresh) => {
+        if (!fresh || typeof fresh !== 'object' || !fresh.stats) return;
+        const cur = typeof getCurMeta === 'function' ? getCurMeta() : null;
+        if (cur && !metaStatsChanged(cur, fresh)) return;
+        const binChg = Boolean(fresh.bin_sha256 && cur?.bin_sha256 && fresh.bin_sha256 !== cur.bin_sha256);
+        onCorpusMeta(fresh, null);
+        if (binChg) {
+          fetch(`/physproof.bin?v=${encodeURIComponent(fresh.bin_sha256)}`, { mode: 'cors', credentials: 'same-origin' })
+            .then((br) => (br.ok ? br.arrayBuffer() : null))
+            .then((buf) => {
+              if (!buf) return;
+              const nowCur = typeof getCurMeta === 'function' ? getCurMeta() : fresh;
+              if (nowCur?.bin_sha256 === fresh.bin_sha256) onCorpusMeta(fresh, buf);
+            })
+            .catch(() => {});
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        metaInFlight = false;
+      });
+  };
+
+  // Prime ETag & reconcile any stale-while-revalidate SSR HTML ~10s after boot.
+  const initMetaTimer = typeof onCorpusMeta === 'function'
+    ? setTimeout(() => {
+        if (document.visibilityState === 'visible') pollCorpusMeta();
+      }, 10000)
+    : null;
+
   // 36s cadence guarantees 2nd idle tick crosses >=70s (72s) while staying inside 90s ACTIVE_TTL_MS;
-  // poll /?log=status every 2nd tick (72s) to halve idle edge/DO polling traffic.
+  // poll /?log=status & conditional /meta.json (0-byte 304 when unchanged) every 2nd tick (72s).
   let hbTick = 0;
   const hbTimer = setInterval(() => {
     if (document.visibilityState === 'visible') {
       hbTick += 1;
       flushVitalsOrKeepalive(false);
-      if (hbTick % 2 === 0) pollLiveStatus();
+      if (hbTick % 2 === 0) {
+        pollLiveStatus();
+        pollCorpusMeta();
+      }
     }
   }, 36000);
 
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') {
       flushVitalsOrKeepalive(true);
+    } else if (Date.now() - lastMetaCheckAt >= 45000) {
+      pollLiveStatus();
+      pollCorpusMeta();
     }
   });
 
   // 5. Clean pagehide departure beacon (include fallback identity + nav timing if user leaves before boot finishes)
   window.addEventListener('pagehide', () => {
     clearInterval(hbTimer);
+    if (initMetaTimer) clearTimeout(initMetaTimer);
     const fallbackBoot = bootSent
       ? {}
       : { ...parseFallbackUA(navigator.userAgent || ''), ...readNavTiming(), ...appMetrics };

@@ -1401,10 +1401,16 @@ def verify_all_gates(
                 errors.append(f"[Gate 12] check_lean_hygiene.py failed: {(res.stdout + res.stderr).strip()[:300]}")
 
     # Gate 15: 5-Repo TRUST-SCHEMA-v1, Cross-File Parity, Docs Panel Coverage, Glossary DAG & Target Existence (<100 ms offline)
+    g15_meta_p = data_dir / "meta.json"
+    if not g15_meta_p.is_file():
+        g15_meta_p = REPO_ROOT / "public" / "data" / "meta.json"
+    g15_proofs_p = data_dir / "proofs.json"
+    if not g15_proofs_p.is_file():
+        g15_proofs_p = REPO_ROOT / "public" / "data" / "proofs.json"
     g15_ok, g15_report = g15.run_gate15(
         REPO_ROOT,
-        meta_path=data_dir / "meta.json",
-        proofs_path=data_dir / "proofs.json",
+        meta_path=g15_meta_p,
+        proofs_path=g15_proofs_p,
         physproof_dir=physproof_dir,
         system_dir=physproof_system_dir,
     )

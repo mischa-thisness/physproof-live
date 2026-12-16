@@ -820,9 +820,10 @@ def extract_headline_scopes(
     raw = ledger_path.read_text(encoding="utf-8", errors="replace")
     code = strip_lean_comments_preserve_strings(raw)
 
-    # Strip `#guard_msgs ... in headline_scope ... (axioms := [...])` negative control blocks first!
+    # Strip `#guard_msgs ... in headline_scope ... (axioms := [...])` (+ optional not_verified) negative controls first!
     code = re.sub(
-        r"#guard_msgs(?:\s*\([^)]*\))?\s+in\s+headline_scope\b[\s\S]*?\(axioms\s*:=\s*\[[^\]]*\]\)",
+        r"#guard_msgs(?:\s*\([^)]*\))?\s+in\s+headline_scope\b[\s\S]*?\(axioms\s*:=\s*\[[^\]]*\]\)"
+        r'(?:\s*\(not_verified\s*:=\s*"(?:\\.|[^"\\])*"\))?',
         "",
         code,
     )
@@ -832,7 +833,8 @@ def extract_headline_scopes(
         r'\(pillar\s*:=\s*"((?:\\.|[^"\\])*)"\)\s+'
         r'\(source\s*:=\s*"((?:\\.|[^"\\])*)"\)\s+'
         r'\(grade\s*:=\s*([a-z_]+)(?:\s+"((?:\\.|[^"\\])*)")?\)\s+'
-        r"\(axioms\s*:=\s*\[([^\]]*)\]\)",
+        r"\(axioms\s*:=\s*\[([^\]]*)\]\)"
+        r'(?:\s+\(not_verified\s*:=\s*"((?:\\.|[^"\\])*)"\))?',
         re.DOTALL,
     )
 
@@ -847,6 +849,7 @@ def extract_headline_scopes(
         grade = m.group(4).strip()
         detail = _unescape_lean_string(m.group(5) or "")
         ax_raw = m.group(6)
+        not_verified = _unescape_lean_string(m.group(7) or "")
         axioms = [_unescape_lean_string(a) for a in re.findall(r'"((?:\\.|[^"\\])*)"', ax_raw)]
         mod = resolve_decl_module(decl)
         entry: dict[str, Any] = {
@@ -858,6 +861,8 @@ def extract_headline_scopes(
             "detail": detail,
             "axioms": axioms,
         }
+        if not_verified:
+            entry["not_verified"] = not_verified
         scopes.append(entry)
         by_decl[decl] = entry
         if mod:
@@ -927,12 +932,15 @@ def extract_tags(
         }
         sc = scope_by_decl.get(decl)
         if sc:
-            t_obj["scope"] = {
+            scope_obj: dict[str, Any] = {
                 "grade": sc["grade"],
                 "detail": sc["detail"],
                 "pillar": sc["pillar"],
                 "axioms": sc["axioms"],
             }
+            if sc.get("not_verified"):
+                scope_obj["not_verified"] = sc["not_verified"]
+            t_obj["scope"] = scope_obj
         tags.append(t_obj)
 
     return {
@@ -1288,11 +1296,22 @@ def compute_trust_contracts(
     if qi_dir and qi_dir.is_dir():
         qi_lean_total = len([f for f in qi_dir.rglob("*.lean") if ".lake" not in f.parts])
 
-    # Count docs/**/*.md across all 5 repos
+    # Preserve baseline contracts for sibling repos not checked out in standalone CI (`sync-corpus`).
+    prev_repos: dict[str, Any] = {}
+    prev_meta_p = live_dir / "public" / "data" / "meta.json"
+    if prev_meta_p.is_file():
+        try:
+            prev_repos = (json.loads(prev_meta_p.read_text(encoding="utf-8")).get("trust_contracts") or {}).get("repos") or {}
+        except Exception:
+            prev_repos = {}
+
+    # Count docs/**/*.md across all 5 repos (preserving committed baseline for absent CI siblings)
     total_docs = 0
     for d_root in (physproof_dir, system_dir, live_dir, forge_dir, qi_dir):
         if d_root and (d_root / "docs").is_dir():
             total_docs += len(list((d_root / "docs").rglob("*.md")))
+    if not forge_dir:
+        total_docs += int(((prev_repos.get("forge") or {}).get("live_actuals") or {}).get("docs_count") or forge_docs)
 
     if stamp_trust:
         if (physproof_dir / "TRUST.md").is_file():
@@ -1335,7 +1354,7 @@ def compute_trust_contracts(
                     ("cmos_mutants_killed", str(cmos_mutants), "`silicon/PhysProofSoC/CmosMutants0.lean`"),
                     ("hardware_mutants_killed", str(rtl_mutants + cmos_mutants), "`11` RTL + `6` CMOS (`17/17` fail-closed)"),
                     ("system_closures", str(sys_closures), "`scripts/export_proofs.py` (`6` `cmos0_*` + `14` `PhysProofOS` + `4` `PhysProofISA` + `14` `soc_*` + `1` `system_*`)"),
-                    ("verified_closures", str(verified_closures), "Merged `proofs.json` (`46` `PhysProof` + `39` `system`)"),
+                    ("verified_closures", str(verified_closures), f"Merged `proofs.json` (`{pp_closures}` `PhysProof` + `{sys_closures}` `system`)"),
                     ("wasm_roms", "8", "Interactive browser `riscv.wasm` ROMs in `physproof-live/public/data/lean-os.json`"),
                     ("ledger_roms", "10", "Boot ROM entries audited in `SiliconScopeLedger.lean` (`SOC-005`)"),
                     ("qemu_roms", "11", "Full QEMU `virt` CI ELF64 boot images (incl. `boot_superopt_rom_splice.bin`)"),
@@ -1349,7 +1368,7 @@ def compute_trust_contracts(
                     ("nanoda_lib_version", "0.4.33", "`public/kernel.wasm` (`ammkrn/nanoda_lib`)"),
                     ("wasm_cores", "10", "`physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`"),
                     ("allowlisted_source_repos", "17", "`src/source_registry.ts` (`SOURCE_REPO_SPECS`)"),
-                    ("verified_closures", str(verified_closures), "`public/data/proofs.json` (`46` `PhysProof` + `39` `system`)"),
+                    ("verified_closures", str(verified_closures), f"`public/data/proofs.json` (`{pp_closures}` `PhysProof` + `{sys_closures}` `system`)"),
                     ("mcp_tools", "16", "`src/agent_interop.ts` & `public/webmcp.js`"),
                     ("mcp_resources", "11", "`src/agent_interop.ts`"),
                     ("docs_indexed", str(total_docs), "`public/docs_data.js` (`100%` of 5-repo `docs/**/*.md` + `5` root `TRUST.md` + `NOTICE.md`)"),
@@ -1366,7 +1385,7 @@ def compute_trust_contracts(
                 [
                     ("pinned_sha", _git_head_sha(forge_dir), "`physproof-forge` `HEAD`"),
                     ("core_runtime", "Python >= 3.10 stdlib (0 third-party deps)", "`pyproject.toml`"),
-                    ("guard_mutants_killed", str(forge_mutants), "`guards/guard_mutation.py` (`66/66` killed, incl. `zero_axiom` + `prelude` guards)"),
+                    ("guard_mutants_killed", str(forge_mutants), f"`guards/guard_mutation.py` (`{forge_mutants}/{forge_mutants}` killed, incl. `zero_axiom`, `prelude` & `CC-BY-4.0` guards)"),
                     ("planted_z233_transpose_mutant_rejected", "true", "`docs/research/W3_campaign_receipts.md`"),
                     ("docs_count", str(forge_docs), "`physproof-forge/docs/**/*.md`"),
                     ("duffing_certified_cells", "592", "`PP-0034` (`16` zero-Mathlib Lean 4 shards)"),
@@ -1451,6 +1470,8 @@ def compute_trust_contracts(
             parsed = parse_trust_contract(rdir / "TRUST.md")
             parsed["live_actuals"] = actuals_map[key]
             repos_out[key] = parsed
+        elif key in prev_repos:
+            repos_out[key] = prev_repos[key]
     return {
         "schema": "TRUST-SCHEMA-v1",
         "repos": repos_out,
