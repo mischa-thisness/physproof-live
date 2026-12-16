@@ -20,7 +20,7 @@ const CHRONICLE_PATH = path.join(DATA_DIR, 'chronicle.json');
 const HISTORY_PATH = path.join(DATA_DIR, 'history.json');
 
 function readAppBundle() {
-  return ['app.js', 'dossier_ui.js', 'live_ui.js', 'telemetry_ui.js']
+  return ['app.js', 'dossier_ui.js', 'live_ui.js', 'build_telemetry_ui.js', 'telemetry_ui.js']
     .map((f) => fs.readFileSync(path.join(ROOT, 'public', f), 'utf8'))
     .join('\n');
 }
@@ -2474,7 +2474,12 @@ test('v0.13.12 live audit hardening: zombie build R2 dedupe, compact GET / boot,
   assert.ok(cssSrc.includes('container-type: inline-size;') && !/\sstyle\s*=\s*["']/i.test(htmlSrc));
 
   // P1-4: Deterministic bot tagging & HUMAN | ALL telemetry cohort toggle
-  assert.ok(telDoSrc.includes('export function isBotTelemetrySession') && telDoSrc.includes('human_totals') && telDoSrc.includes('bot_sessions'));
+  const sessionAggSrc = fs.readFileSync(path.join(ROOT, 'src', 'session_agg.ts'), 'utf8');
+  assert.ok(
+    telDoSrc.includes('export function isBotTelemetrySession') &&
+      telDoSrc.includes('human_totals') &&
+      (telDoSrc.includes('bot_sessions') || sessionAggSrc.includes('bot_sessions'))
+  );
   assert.ok(htmlSrc.includes('id="tel-cohort-human"') && htmlSrc.includes('id="tel-cohort-all"') && htmlSrc.includes('id="tel-bot-badge"'));
   assert.ok(appSrc.includes('telCohort') && appSrc.includes('human_totals'));
 
@@ -3293,7 +3298,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.58');
+  assert.equal(initJson.result.serverInfo.version, '0.18.59');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3326,7 +3331,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.58');
+    assert.equal(doc.version, '0.18.59');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3433,7 +3438,11 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
   assert.ok(!fs.existsSync(path.join(ROOT, 'public', 'lab.wasm')), 'Must NOT ship /lab.wasm (reuse kernel.wasm)');
   assert.ok(htmlSrc.includes('id="tab-lab"') && htmlSrc.includes('id="lab-view"'));
   assert.ok(appSrc.includes("import(assetUrl('/lab.js'))"), 'app.js must lazy-import /lab.js inside switchView(lab)');
-  assert.ok(labSrc.includes("{ type: 'module' }"), 'lab.js must instantiate kernel_worker.js as an ES module Worker');
+  const kernelUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'kernel_ui.js'), 'utf8');
+  assert.ok(
+    labSrc.includes('verifyProofInSharedWorker') && kernelUiSrc.includes("{ type: 'module' }"),
+    'lab.js must verify via shared kernel_ui.js ES module kernel_worker.js'
+  );
   assert.ok(!/innerHTML\s*=/.test(labSrc), 'lab.js must never use innerHTML');
   const labCodeOnly = labSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.ok(!/\.style\.|setAttribute\(\s*['"]style['"]|style\s*=/.test(labCodeOnly), 'lab.js must contain zero inline styles (strict CSP)');
@@ -5765,7 +5774,10 @@ test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace m
   assert.equal(iconForOs('Ubuntu Linux', false), 'linux');
 
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const liveSrc =
+    fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8') +
+    '\n' +
+    fs.readFileSync(path.join(ROOT, 'public', 'build_telemetry_ui.js'), 'utf8');
   const telSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_ui.js'), 'utf8');
   const vizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
@@ -5946,7 +5958,10 @@ test('v0.18.51 unified colab_cli & local workstation telemetry emitter, 0-CU acc
 });
 
 test('v0.18.54 zero-flicker live telemetry stacked compute deck, synchronous axis/canvas painting & multi-run delta sync', () => {
-  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const liveSrc =
+    fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8') +
+    '\n' +
+    fs.readFileSync(path.join(ROOT, 'public', 'build_telemetry_ui.js'), 'utf8');
   const vizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');

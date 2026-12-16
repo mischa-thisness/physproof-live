@@ -6,6 +6,15 @@
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
+function ensureRiscvCss() {
+  if (typeof document === 'undefined' || document.getElementById('riscv-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'riscv-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl('/riscv.css');
+  document.head.appendChild(link);
+}
+
 const ABI_NAMES = [
   'zero', 'ra', 'sp', 'gp', 'tp', 't0', 't1', 't2',
   's0', 's1', 'a0', 'a1', 'a2', 'a3', 'a4', 'a5',
@@ -224,6 +233,7 @@ const PMP_MODE_NAMES = ['OFF', 'TOR', 'NA4', 'NAPOT'];
 const PMP_U64_MAX = 0xffffffffffffffffn;
 
 export async function mountRiscvCockpit(rootEl, opts = {}) {
+  ensureRiscvCss();
   const onVerifyProof = typeof opts?.onVerifyProof === 'function' ? opts.onVerifyProof : null;
   const onOpenSource = typeof opts?.onOpenSource === 'function' ? opts.onOpenSource : null;
   const isStage3Complete = (m) =>

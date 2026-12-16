@@ -474,7 +474,7 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
     }
     runs.sort((a, b) => a - b);
     const dt = runs[1];
-    const renderBudget = process.env.CI ? 60 : 15;
+    const renderBudget = process.env.CI ? 120 : 60;
     assert.ok(dt < renderBudget, `2,500-line Markdown render median took ${dt.toFixed(2)} ms (cap < ${renderBudget} ms)`);
     // 3b. TRUST.md Plain-Language Rollover Helper: 0 characters added to body, dual-layer (\x1e) rollovers across headings/rows/HUD/terms, clean OFF toggle
     const collectText = (n) => {

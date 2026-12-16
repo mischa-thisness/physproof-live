@@ -15,6 +15,15 @@ const ASSET_V = (() => {
 })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
+function ensureLabCss() {
+  if (typeof document === 'undefined' || document.getElementById('lab-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'lab-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl('/lab.css');
+  document.head.appendChild(link);
+}
+
 export const CAUSAL_STATUS = Object.freeze({
   RETROSPECTIVE: 'RetrospectiveCanonical',
   SANDBOX_INVALID: 'PostHocSandboxInvalid',
@@ -444,6 +453,7 @@ function buildFig4aSvg(settings) {
 }
 
 export async function mountLabCockpit(rootEl, hooks = {}) {
+  ensureLabCss();
   const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenInGraph, onOpenLive, getProofMap, initialTab, onTabChange } = hooks;
   rootEl.textContent = '';
 
@@ -474,8 +484,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const fig4aSettings = manifest.published_fig4a?.settings || PUBLISHED_FIG4A;
 
   // Dedicated lazy Web Worker for nanoda_lib verification inside Panel 1
-  let kWorker = null;
-  let kReqId = 0;
+  let labVerifySeq = 0;
 
   // === Top Toolbar ===
   const tip = (el, key) => { if (el && key) el.dataset.tipKey = key; return el; };
@@ -875,75 +884,75 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     )
   );
 
-  btnVerify.addEventListener('click', () => {
+  btnVerify.addEventListener('click', async () => {
+    const seq = ++labVerifySeq;
     btnVerify.disabled = true;
     verifyStatus.className = 'pill c-sorry';
     verifyStatus.textContent = 'FETCHING kernel.wasm + closure…';
     verifyOut.textContent = '';
 
-    if (!kWorker) {
-      kWorker = new Worker(assetUrl('/kernel_worker.js'), { type: 'module' });
-      kWorker.addEventListener('error', (errEv) => {
-        btnVerify.disabled = false;
-        verifyStatus.className = 'pill c-ax';
-        verifyStatus.textContent = `WORKER ERR: ${errEv.message || 'load failed'}`;
-        verifyOut.textContent = '';
-        verifyOut.appendChild(domEl('div', 'lab-err-msg', errEv.message || 'Failed to execute kernel_worker.js'));
-      });
-    }
-    const reqId = ++kReqId;
-    const onMsg = (ev) => {
-      const m = ev.data || {};
-      if (m.id !== reqId) return;
-      if (m.type === 'stage') {
-        if (m.stage === 'decompressing') {
-          verifyStatus.textContent = `DECOMPRESSING ${(m.gzBytes / 1024).toFixed(1)} KB…`;
-        } else if (m.stage === 'typechecking') {
-          verifyStatus.textContent = `TYPECHECKING ${(m.rawBytes / (1024 * 1024)).toFixed(2)} MB…`;
+    try {
+      const { verifyProofInSharedWorker } = await import(assetUrl('/kernel_ui.js'));
+      if (seq !== labVerifySeq) return;
+      const res = await verifyProofInSharedWorker(
+        {
+          key: manifest.proof?.key || 'hensen2015_e4',
+          url: manifest.proof?.url || '/proof-hensen2015_e4.ndjson.gz',
+          decl: manifest.proof?.decl || 'PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate',
+        },
+        (m) => {
+          if (seq !== labVerifySeq) return;
+          if (m.type === 'stage') {
+            if (m.stage === 'decompressing') {
+              verifyStatus.textContent = `DECOMPRESSING ${(m.gzBytes / 1024).toFixed(1)} KB…`;
+            } else if (m.stage === 'typechecking') {
+              verifyStatus.textContent = `TYPECHECKING ${(m.rawBytes / (1024 * 1024)).toFixed(2)} MB…`;
+            }
+          } else if (m.type === 'progress') {
+            verifyStatus.textContent = `KERNEL ${m.checked}/${m.total} decls…`;
+          }
         }
-      } else if (m.type === 'progress') {
-        verifyStatus.textContent = `KERNEL ${m.checked}/${m.total} decls…`;
-      } else if (m.type === 'done') {
-        kWorker.removeEventListener('message', onMsg);
-        btnVerify.disabled = false;
-        const r = m.report || {};
-        const t = m.timings || {};
-        const ok = Boolean(r.ok && r.standard_axioms_only);
-        verifyStatus.className = ok ? 'pill c-pure' : 'pill c-ax';
-        verifyStatus.textContent = ok
-          ? `VERIFIED ✓ · ${t.verifyMs} ms · ${r.decls_checked} decls`
-          : `FAILED · ${r.error || 'kernel rejection'}`;
-        verifyOut.textContent = '';
-        const kv = domEl('div', 'lab-kv-grid');
-        const rows = [
-          ['STATUS', ok ? 'PASS (nanoda_lib 0.4.33)' : 'FAIL', ok ? 'c-pure' : 'c-ax'],
-          ['VERIFY TIME', `${t.verifyMs} ms (total ${t.totalMs} ms)`, 'c-live'],
-          ['DECLS CHECKED', String(r.decls_checked ?? '—'), ''],
-          ['AXIOMS', Array.isArray(r.axioms) ? `[${r.axioms.join(', ')}]` : '—', 'c-pure'],
-          ['STANDARD ONLY', String(Boolean(r.standard_axioms_only)), ok ? 'c-pure' : 'c-ax'],
-          ['CLOSURE SIZE', `${(t.gzBytes / 1024).toFixed(1)} KB gz / ${(t.rawBytes / (1024 * 1024)).toFixed(2)} MB raw`, ''],
-        ];
-        for (const [k, v, cls] of rows) {
-          const cell = domEl('div', 'lab-kv-cell');
-          cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
-          kv.appendChild(cell);
-        }
-        verifyOut.appendChild(kv);
-      } else if (m.type === 'error') {
-        kWorker.removeEventListener('message', onMsg);
-        btnVerify.disabled = false;
+      );
+      if (seq !== labVerifySeq) return;
+      btnVerify.disabled = false;
+      const r = res.report || {};
+      const t = res.timings || {};
+      const ok = Boolean(res.ok && r.standard_axioms_only);
+      if (!res.ok && !res.report) {
         verifyStatus.className = 'pill c-ax';
-        verifyStatus.textContent = `ERROR: ${m.error}`;
+        verifyStatus.textContent = `ERROR: ${res.error || 'verification failed'}`;
         verifyOut.textContent = '';
-        verifyOut.appendChild(domEl('div', 'lab-err-msg', m.error));
+        verifyOut.appendChild(domEl('div', 'lab-err-msg', res.error || 'Failed to execute shared kernel worker'));
+        return;
       }
-    };
-    kWorker.addEventListener('message', onMsg);
-    kWorker.postMessage({
-      id: reqId,
-      url: manifest.proof?.url || '/proof-hensen2015_e4.ndjson.gz',
-      targetDecl: manifest.proof?.decl || 'PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate',
-    });
+      verifyStatus.className = ok ? 'pill c-pure' : 'pill c-ax';
+      verifyStatus.textContent = ok
+        ? `VERIFIED ✓ · ${t.verifyMs ?? res.ms} ms · ${r.decls_checked ?? res.decls} decls`
+        : `FAILED · ${r.error || res.error || 'kernel rejection'}`;
+      verifyOut.textContent = '';
+      const kv = domEl('div', 'lab-kv-grid');
+      const rows = [
+        ['STATUS', ok ? 'PASS (nanoda_lib 0.4.33)' : 'FAIL', ok ? 'c-pure' : 'c-ax'],
+        ['VERIFY TIME', `${t.verifyMs ?? res.ms} ms${t.totalMs != null ? ` (total ${t.totalMs} ms)` : ''}`, 'c-live'],
+        ['DECLS CHECKED', String(r.decls_checked ?? res.decls ?? '—'), ''],
+        ['AXIOMS', Array.isArray(r.axioms) ? `[${r.axioms.join(', ')}]` : '—', 'c-pure'],
+        ['STANDARD ONLY', String(Boolean(r.standard_axioms_only)), ok ? 'c-pure' : 'c-ax'],
+        ['CLOSURE SIZE', t.gzBytes ? `${(t.gzBytes / 1024).toFixed(1)} KB gz / ${(t.rawBytes / (1024 * 1024)).toFixed(2)} MB raw` : `${pKb} KB gz`, ''],
+      ];
+      for (const [k, v, cls] of rows) {
+        const cell = domEl('div', 'lab-kv-cell');
+        cell.append(domEl('span', 'lab-kv-k', k), domEl('span', `lab-kv-v ${cls}`.trim(), v));
+        kv.appendChild(cell);
+      }
+      verifyOut.appendChild(kv);
+    } catch (err) {
+      if (seq !== labVerifySeq) return;
+      btnVerify.disabled = false;
+      verifyStatus.className = 'pill c-ax';
+      verifyStatus.textContent = `WORKER ERR: ${err?.message || 'load failed'}`;
+      verifyOut.textContent = '';
+      verifyOut.appendChild(domEl('div', 'lab-err-msg', err?.message || 'Failed to load shared kernel worker'));
+    }
   });
 
   // 4 Negative Controls Strip
@@ -1632,10 +1641,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         siliconLabController.destroy?.();
         siliconLabController = null;
       }
-      if (kWorker) {
-        kWorker.terminate();
-        kWorker = null;
-      }
+      labVerifySeq++;
     },
   };
 }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -29,14 +30,38 @@ test('v0.18.55 automated copy, counter, version & tooltip sync-parity gate', asy
     `src/agent_interop.ts version strings must match ${pkg.version}`
   );
 
-  // 2. Proof closure count parity across proofs.json and index.html
+  // 2. Proof closure count parity across proofs.json, index.html, server.json, and catalog.rs
   const proofCount = proofs.proofs.length;
-  assert.ok(proofCount >= 85, `Expected >= 85 proof closures, got ${proofCount}`);
+  assert.ok(proofCount >= 86, `Expected >= 86 proof closures, got ${proofCount}`);
   assert.ok(
     htmlSrc.includes(`${proofCount} in-browser nanoda_lib Lean 4 proofs`) ||
       htmlSrc.includes(`${proofCount} nanoda_lib Kernel Proofs`),
     `public/index.html metadata must reflect ${proofCount} kernel proofs`
   );
+  assert.ok(
+    String(serverJson.description || '').includes(`${proofCount} nanoda_lib kernel proofs`),
+    `server.json description must advertise ${proofCount} nanoda_lib kernel proofs`
+  );
+  assert.ok(
+    catalogSrc.includes(`${proofCount}/${proofCount} R2 closures scanned`) &&
+      catalogSrc.includes(`Audits all ${proofCount} exported R2 nanoda_lib NDJSON closures`),
+    `crates/physproof-tips/src/catalog.rs must match ${proofCount} exported R2 closures`
+  );
+  assert.ok(!/928\s+Lean\s+declarations/i.test(catalogSrc), 'catalog.rs must not contain stale "928 Lean declarations" copy');
+
+  const labQuestSrc = readText('public/data/lab-quest.json');
+  assert.ok(
+    !/928\s+decls|420131|propext only/i.test(labQuestSrc),
+    'public/data/lab-quest.json must not retain stale 928/420131/propext only hensen2015_e4 fields'
+  );
+
+  // Run scripts/sync_copy_counts.py --check to guarantee zero drift across all synced targets
+  const pyBin = process.platform === 'win32' ? 'python' : 'python3';
+  const syncOut = execFileSync(pyBin, [path.join(ROOT, 'scripts', 'sync_copy_counts.py'), '--check'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  assert.ok(syncOut.includes('sync_copy_counts OK'), `sync_copy_counts.py --check failed: ${syncOut}`);
 
   // 3. Hensen 2015 E4 proof metadata parity across proofs.json, lab.json, lab.js, lab_v2.js, and tips.wasm
   const hensen = proofs.proofs.find((p) => p.key === 'hensen2015_e4');
@@ -162,4 +187,170 @@ test('v0.18.55 Wave 1-3 regression guards: wire downsampler, bounded NDJSON, sho
   assert.ok(graphJs.includes('0Hz IDLE') && graphJs.includes('prefers-reduced-motion'), 'graph.js must support 0Hz idle standby and prefers-reduced-motion');
   assert.ok(controlJs.includes('prefers-reduced-motion') && controlJs.includes('explainerEl'), 'control_ui.js must update #ctrl-explainer per track and honor prefers-reduced-motion');
   assert.ok(socJs.includes('prefers-reduced-motion') && labSiJs.includes('prefers-reduced-motion'), 'soc_ui.js and lab_silicon.js must honor prefers-reduced-motion');
+});
+
+test('v0.18.59 Wave 4 structural performance: O(1) incremental session_agg, lazy CSS/JS splits, shared kernel worker, beacon throttle & tablet header', async () => {
+  // 1. Direct unit test of O(1) incremental cohort & breakdown aggregation (src/session_agg.ts)
+  const { createSessionAggState, applySessionDelta, finalizeSessionAgg } = await import('../src/session_agg.ts');
+  const quantiles = (vals) => {
+    const clean = vals.filter((n) => Number.isFinite(n) && n > 0).sort((a, b) => a - b);
+    if (!clean.length) return { p50: 0, p95: 0 };
+    return {
+      p50: clean[Math.floor((clean.length - 1) * 0.5)],
+      p95: clean[Math.floor((clean.length - 1) * 0.95)],
+    };
+  };
+  const agg = createSessionAggState();
+  const baseRow = (overrides) => ({
+    sid: 's-1',
+    last_seen: 1797300000000,
+    active: 1,
+    event_count: 1,
+    hz: 120,
+    form_factor: 'desktop',
+    browser: 'Chrome',
+    os: 'Windows',
+    cpu_arch: 'x86_64',
+    gpu_summary: 'RTX 5090',
+    webgpu: 1,
+    colo: 'LAX',
+    country: 'US',
+    http_proto: 'HTTP/3',
+    ttfb_ms: 0,
+    cold_boot_ms: 0,
+    wasm_us: 0,
+    as_org: 'Residential',
+    is_bot: 0,
+    actor_class: 'human',
+    agent_name: '',
+    agent_vendor: '',
+    agent_kind: '',
+    path: '/',
+    ...overrides,
+  });
+
+  // Insert 3 sessions: human, AI agent on MCP tool, and generic bot
+  const human1 = baseRow({ sid: 'h1', event_count: 2, ttfb_ms: 0, cold_boot_ms: 0, wasm_us: 0 });
+  const agent1 = baseRow({
+    sid: 'a1',
+    event_count: 5,
+    hz: 0,
+    browser: 'Claude-MCP',
+    webgpu: 0,
+    http_proto: 'HTTP/2',
+    ttfb_ms: 14,
+    cold_boot_ms: 0,
+    wasm_us: 0,
+    is_bot: 1,
+    actor_class: 'agent',
+    agent_name: 'Claude',
+    agent_vendor: 'Anthropic',
+    agent_kind: 'mcp_client',
+    path: '/mcp/tool:physproof_stats',
+  });
+  const bot1 = baseRow({
+    sid: 'b1',
+    event_count: 1,
+    hz: 0,
+    browser: 'Googlebot',
+    webgpu: 0,
+    http_proto: 'HTTP/2',
+    is_bot: 1,
+    actor_class: 'bot',
+    path: '/robots.txt',
+  });
+
+  applySessionDelta(agg, null, human1);
+  applySessionDelta(agg, null, agent1);
+  applySessionDelta(agg, null, bot1);
+
+  // Upsert human1: richer metrics arrive, browser & GPU refine, event_count increments
+  const human1Next = baseRow({
+    sid: 'h1',
+    event_count: 7,
+    browser: 'Chrome 135',
+    gpu_summary: 'NVIDIA RTX 5090',
+    ttfb_ms: 28,
+    cold_boot_ms: 16,
+    wasm_us: 420,
+  });
+  applySessionDelta(agg, human1, human1Next);
+
+  const snap1 = finalizeSessionAgg(agg, { all: 2, human: 1, agent: 1, bot: 0 }, quantiles);
+  assert.equal(snap1.scalarCount, 3);
+  assert.equal(snap1.allAgg.metrics.total_sessions, 3);
+  assert.equal(snap1.allAgg.metrics.active_sessions, 2);
+  assert.equal(snap1.allAgg.metrics.total_events, 13);
+  assert.equal(snap1.allAgg.metrics.bot_sessions, 2);
+  assert.equal(snap1.allAgg.metrics.agent_sessions, 1);
+  assert.equal(snap1.allAgg.metrics.generic_bot_sessions, 1);
+  assert.equal(snap1.humanAgg.metrics.total_sessions, 1);
+  assert.equal(snap1.humanAgg.metrics.total_events, 7);
+  assert.equal(snap1.humanAgg.metrics.median_ttfb_ms, 28);
+  assert.equal(snap1.humanAgg.metrics.median_boot_ms, 16);
+  assert.equal(snap1.humanAgg.metrics.median_wasm_us, 420);
+  assert.equal(snap1.humanAgg.metrics.http3_pct, 100);
+  assert.equal(snap1.humanAgg.metrics.webgpu_pct, 100);
+  assert.equal(snap1.humanAgg.metrics.high_hz_pct, 100);
+  // Old 'Chrome' and 'RTX 5090' buckets must be cleanly pruned to 0 (not leaked or negative)
+  assert.equal(snap1.humanAgg.breakdowns.browsers.length, 1);
+  assert.equal(snap1.humanAgg.breakdowns.browsers[0].label, 'Chrome 135');
+  assert.equal(snap1.humanAgg.breakdowns.gpus[0].label, 'NVIDIA RTX 5090');
+  assert.equal(snap1.agentAgg.breakdowns.mcp_tools[0].label, 'tool:physproof_stats');
+  assert.equal(snap1.agentAgg.breakdowns.agents[0].label, 'Claude (Anthropic)');
+
+  // Cohort switch: human1 reclassifies to agent
+  const humanAsAgent = baseRow({
+    ...human1Next,
+    is_bot: 1,
+    actor_class: 'agent',
+    agent_name: 'Codex',
+    agent_vendor: 'OpenAI',
+    agent_kind: 'cli_agent',
+    path: '/mcp/tool:physproof_search',
+  });
+  applySessionDelta(agg, human1Next, humanAsAgent);
+  const snap2 = finalizeSessionAgg(agg, { all: 2, human: 0, agent: 2, bot: 0 }, quantiles);
+  assert.equal(snap2.allAgg.metrics.total_sessions, 3);
+  assert.equal(snap2.humanAgg.metrics.total_sessions, 0);
+  assert.equal(snap2.agentAgg.metrics.total_sessions, 2);
+  assert.equal(snap2.allAgg.metrics.agent_sessions, 2);
+  assert.equal(snap2.allAgg.metrics.bot_sessions, 3);
+  assert.equal(snap2.allAgg.metrics.generic_bot_sessions, 1);
+
+  // 2. Cold-boot CSS reduction (>15 KB reclaimed into strictly lazy @layer views sheets) & tablet 768px header fix
+  const appCss = readText('public/app.css');
+  const appJs = readText('public/app.js');
+  const htmlSrc = readText('public/index.html');
+  assert.ok(appCss.length <= 145_000, `public/app.css (${appCss.length} B) must stay <= 145,000 B after lazy view extraction`);
+  assert.ok(appCss.includes('@media (min-width:768px) and (max-width:960px)'), 'public/app.css must prevent 768px tablet header clipping');
+  for (const [cssFile, loaderFile, loaderFn] of [
+    ['public/riscv.css', 'public/riscv_ui.js', 'ensureRiscvCss'],
+    ['public/control.css', 'public/control_ui.js', 'ensureControlCss'],
+    ['public/lab.css', 'public/lab.js', 'ensureLabCss'],
+  ]) {
+    const cssText = readText(cssFile);
+    const loaderText = readText(loaderFile);
+    const base = path.basename(cssFile);
+    assert.ok(cssText.includes('@layer views{') && cssText.length > 1000, `${cssFile} must exist with @layer views styles`);
+    assert.ok(loaderText.includes(loaderFn) && loaderText.includes(`/${base}`), `${loaderFile} must lazily inject /${base}`);
+    assert.ok(!htmlSrc.includes(base) && !appJs.includes(base), `/${base} must remain strictly lazy (absent from index.html & app.js)`);
+  }
+
+  // 3. Monolithic live_ui.js split: #telemetry Cloud Compute build deck lives in strictly lazy build_telemetry_ui.js
+  const liveJs = readText('public/live_ui.js');
+  const buildTelJs = readText('public/build_telemetry_ui.js');
+  assert.ok(liveJs.length <= 345_000, `public/live_ui.js (${liveJs.length} B) must stay <= 345,000 B after build deck extraction`);
+  assert.ok(buildTelJs.includes('export function createBuildTelemetryDeck('), 'public/build_telemetry_ui.js must export createBuildTelemetryDeck');
+  assert.ok(liveJs.includes("import(liveAssetUrl('/build_telemetry_ui.js'))"), 'public/live_ui.js must lazily import build_telemetry_ui.js only on #telemetry');
+  assert.ok(!appJs.includes('build_telemetry_ui.js') && !htmlSrc.includes('build_telemetry_ui.js'), 'build_telemetry_ui.js must not load on cold boot');
+
+  // 4. Unified singleton kernel_worker.js in lab.js, ~18 FPS passive beacon throttle in graph.js, and O(1) TelemetryHub
+  const labJs = readText('public/lab.js');
+  const graphJs = readText('public/graph.js');
+  const telHubSrc = readText('src/telemetry_hub.ts');
+  assert.ok(labJs.includes('verifyProofInSharedWorker') && !labJs.includes('new Worker('), 'public/lab.js must share kernel_ui.js idle-reaped worker with zero duplicate Workers');
+  assert.ok(graphJs.includes('BEACON_THROTTLE_MS') && graphJs.includes('passiveBeaconOnly'), 'public/graph.js must throttle passive live-beacon pulsing when idle');
+  assert.ok(telHubSrc.includes('hub_session_agg_v1') && telHubSrc.includes('applySessionDelta'), 'src/telemetry_hub.ts must maintain O(1) incremental session_agg counters');
+  assert.ok(!/DELETE\s+FROM/i.test(telHubSrc), 'src/telemetry_hub.ts must remain strictly forever append-only (zero DELETE FROM)');
 });

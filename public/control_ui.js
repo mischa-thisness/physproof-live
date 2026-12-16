@@ -4,6 +4,15 @@
 const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
+function ensureControlCss() {
+  if (typeof document === 'undefined' || document.getElementById('control-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'control-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl('/control.css');
+  document.head.appendChild(link);
+}
+
 const T5A_TRACES = [
   { id: 0, key: 'verlet', label: 'Störmer–Verlet', short: 'VERLET', kind: 'symplectic', color: '#34d399', width: 2.2, defaultOn: true, tag: 'PP-0030' },
   { id: 1, key: 'rk4', label: 'Classical RK4', short: 'RK4', kind: 'negative', color: '#fbbf24', width: 1.8, defaultOn: true, tag: 'PP-0143' },
@@ -213,6 +222,7 @@ async function loadCertBundle() {
 }
 
 export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSource = null, onOpenInIndex = null } = {}) {
+  ensureControlCss();
   const q = (id) => rootEl.querySelector(`#${id}`);
 
   const statusEl = q('ctrl-status');

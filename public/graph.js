@@ -6669,16 +6669,27 @@ function isNoiseTraceEvent(ev) {
   }
 
   const reducedMotion = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  const BEACON_THROTTLE_MS = 55; // ~18 FPS for passive live-beacon pulsing when user is idle
   let idleUntilTs = performance.now() + 900;
   let lastIdleStatus = false;
+  let beaconTimer = 0;
+
+  function clearBeaconTimer() {
+    if (beaconTimer) {
+      clearTimeout(beaconTimer);
+      beaconTimer = 0;
+    }
+  }
 
   function scheduleNextFrame() {
     if (!running || paused || document.hidden || rafId) return;
+    clearBeaconTimer();
     rafId = requestAnimationFrame(frame);
   }
 
   function wakeGraph(lingerMs = 500) {
     if (!running || paused) return;
+    clearBeaconTimer();
     idleUntilTs = Math.max(idleUntilTs, performance.now() + lingerMs);
     lastIdleStatus = false;
     lastFrameTs = performance.now();
@@ -6696,6 +6707,7 @@ function isNoiseTraceEvent(ev) {
 
   const onVisibilityChange = () => {
     if (document.hidden) {
+      clearBeaconTimer();
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
@@ -6977,23 +6989,35 @@ function isNoiseTraceEvent(ev) {
         statusEl.textContent = `${backendName} · ${nodeCount.toLocaleString()}n · ${edgeCount.toLocaleString()}e · ${fps} FPS`;
       }
     }
-    const keepAnimating = Boolean(
+    const needsFullRate = Boolean(
       layoutMoving ||
       wasMoving ||
       dragging ||
       camTarget !== null ||
       rippleQueue.length > 0 ||
       isPlaying ||
-      hasAnimOverlay ||
+      traceArcs.length > 0 ||
+      burstRings.length > 0 ||
       stateDirty ||
       liveDirty ||
       epistDirty ||
       homeDirty ||
       ts < idleUntilTs ||
-      (!reducedMotion && (ts < sparksActiveUntil || isLiveExpeditionHot()))
+      (!reducedMotion && ts < sparksActiveUntil)
     );
-    if (keepAnimating) {
+    const passiveBeaconOnly = Boolean(
+      !needsFullRate &&
+      !reducedMotion &&
+      (workingLiveCount > 0 || builtToasts.length > 0 || isLiveExpeditionHot())
+    );
+    if (needsFullRate) {
       scheduleNextFrame();
+    } else if (passiveBeaconOnly) {
+      clearBeaconTimer();
+      beaconTimer = setTimeout(() => {
+        beaconTimer = 0;
+        scheduleNextFrame();
+      }, BEACON_THROTTLE_MS);
     } else if (!lastIdleStatus) {
       lastIdleStatus = true;
       if (statusEl) {
@@ -7398,6 +7422,7 @@ function isNoiseTraceEvent(ev) {
     destroy() {
       running = false;
       paused = true;
+      clearBeaconTimer();
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;

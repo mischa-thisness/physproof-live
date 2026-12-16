@@ -7,6 +7,14 @@ import {
   type AgentKind,
 } from './actor_classify';
 import { crc32HexWasm, quantilesWasm } from './edge_wasm';
+import {
+  applySessionDelta,
+  createSessionAggState,
+  finalizeSessionAgg,
+  type ActiveCohortCounts,
+  type SessionAggState,
+  type SessionScalarRow,
+} from './session_agg';
 import { downsampleBuildSamplesForWire } from './build_wire';
 import type {
   ArchiveChunkMeta,
@@ -330,6 +338,7 @@ export class TelemetryHub extends DurableObject<Env> {
   private latestBuildLoaded = false;
   private latestBuildFlushedAt = 0;
   private archiveInFlight: Promise<TelemetryArchiveSyncResult> | null = null;
+  private sessionAgg: SessionAggState | null = null;
   private aggCache: {
     at: number;
     scalarCount: number;
@@ -539,6 +548,74 @@ export class TelemetryHub extends DurableObject<Env> {
     } catch (_) {
       return 0;
     }
+  }
+
+  private persistSessionAgg(): void {
+    if (!this.sessionAgg) return;
+    this.ctx.storage.sql.exec(
+      `INSERT INTO kv_state (k, v) VALUES ('hub_session_agg_v1', ?)
+       ON CONFLICT(k) DO UPDATE SET v = excluded.v`,
+      JSON.stringify(this.sessionAgg)
+    );
+  }
+
+  private invalidateSessionAgg(): void {
+    this.sessionAgg = null;
+    this.ctx.storage.sql.exec(
+      `INSERT INTO kv_state (k, v) VALUES ('hub_session_agg_v1', '{"v":0}')
+       ON CONFLICT(k) DO UPDATE SET v = excluded.v`
+    );
+  }
+
+  private ensureSessionAgg(): SessionAggState {
+    if (this.sessionAgg && this.sessionAgg.all.count === this.counters.total_sessions) {
+      return this.sessionAgg;
+    }
+    if (!this.sessionAgg) {
+      const row = this.ctx.storage.sql
+        .exec<{ v: string }>("SELECT v FROM kv_state WHERE k = 'hub_session_agg_v1'")
+        .toArray()[0];
+      if (row) {
+        try {
+          const parsed = JSON.parse(row.v) as Partial<SessionAggState>;
+          if (parsed && parsed.v === 1 && parsed.all && parsed.all.count === this.counters.total_sessions) {
+            this.sessionAgg = parsed as SessionAggState;
+            return this.sessionAgg;
+          }
+        } catch (_) {}
+      }
+    }
+    // One-time bounded keyset seed of O(1) incremental session cohort & breakdown counters (mcp_tools: included)
+    const fresh = createSessionAggState();
+    const colsSql =
+      'SELECT sid, last_seen, active, event_count, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us, as_org, is_bot, actor_class, agent_name, agent_vendor, agent_kind, path FROM sessions';
+    let curTs = 0;
+    let curSid = '';
+    while (true) {
+      const batch = this.ctx.storage.sql
+        .exec<SessionScalarRow>(
+          `${colsSql} WHERE last_seen > ? OR (last_seen = ? AND sid > ?) ORDER BY last_seen ASC, sid ASC LIMIT ?`,
+          curTs,
+          curTs,
+          curSid,
+          SESSION_AGG_BATCH_SIZE
+        )
+        .toArray();
+      if (!batch.length) break;
+      for (let i = 0; i < batch.length; i++) {
+        applySessionDelta(fresh, null, batch[i]);
+      }
+      const last = batch[batch.length - 1];
+      curTs = last.last_seen;
+      curSid = last.sid;
+      if (batch.length < SESSION_AGG_BATCH_SIZE) break;
+    }
+    if (fresh.all.count > SESSION_AGG_SCAN_CEILING) {
+      this.ctx.waitUntil(this.syncArchiveToR2(false).catch(() => {}));
+    }
+    this.sessionAgg = fresh;
+    this.persistSessionAgg();
+    return fresh;
   }
 
   private persistCounters(): void {
@@ -928,6 +1005,36 @@ export class TelemetryHub extends DurableObject<Env> {
       this.counters.total_sessions += 1;
     }
     this.persistCounters();
+    // Maintain O(1) incremental session cohort & breakdown counters (zero full-table scan on getSnapshot)
+    if (this.sessionAgg) {
+      applySessionDelta(this.sessionAgg, existing || null, {
+        sid,
+        last_seen: now,
+        active,
+        event_count: eventCount,
+        hz,
+        form_factor: formFactor,
+        browser,
+        os,
+        cpu_arch: cpuArch,
+        gpu_summary: gpuSummary,
+        webgpu,
+        colo: edge.colo,
+        country: edge.country,
+        http_proto: edge.httpProtocol,
+        ttfb_ms: n(mergedClient.ttfbMs),
+        cold_boot_ms: n(mergedClient.coldBootMs),
+        wasm_us: n(mergedClient.wasmSearchUs),
+        as_org: asOrg,
+        is_bot: isBot,
+        actor_class: actor.actor_class,
+        agent_name: actor.agent_name,
+        agent_vendor: actor.agent_vendor,
+        agent_kind: actor.agent_kind,
+        path: pathStr,
+      });
+      this.persistSessionAgg();
+    }
     this.aggCache = null;
 
     const archivedUpTo = this.counters.archived_up_to_seq || 0;
@@ -1197,6 +1304,7 @@ export class TelemetryHub extends DurableObject<Env> {
         }
       }
       this.recomputeAndPersistCounters();
+      this.invalidateSessionAgg();
       this.aggCache = null;
     }
 
@@ -1720,232 +1828,31 @@ export class TelemetryHub extends DurableObject<Env> {
 
     let aggEntry = this.aggCache && now - this.aggCache.at < AGG_CACHE_TTL_MS ? this.aggCache : null;
     if (!aggEntry) {
-      // Aggregate exact all-time totals, human-only totals, agent totals, bot totals, breakdowns & Wasm quantiles from lightweight scalar columns ONLY.
-      // When forever sessions grow past SESSION_AGG_SCAN_CEILING (25,000), stream in bounded keyset batches (O(1) RAM) and trigger R2 archival so DO heap stays <<128 MiB forever.
-      type ScalarSessionRow = {
-        sid: string;
-        last_seen: number;
-        active: number;
-        event_count: number;
-        hz: number;
-        form_factor: string;
-        browser: string;
-        os: string;
-        cpu_arch: string;
-        gpu_summary: string;
-        webgpu: number;
-        colo: string;
-        country: string;
-        http_proto: string;
-        ttfb_ms: number;
-        cold_boot_ms: number;
-        wasm_us: number;
-        as_org: string;
-        is_bot: number;
-        actor_class: string;
-        agent_name: string;
-        agent_vendor: string;
-        agent_kind: string;
-        path: string;
-      };
-
-      const makeCohortAcc = () => ({
-        count: 0,
-        activeCount: 0,
-        h3Count: 0,
-        webgpuCount: 0,
-        highHzCount: 0,
-        eventSum: 0,
-        ttfbVals: [] as number[],
-        bootVals: [] as number[],
-        wasmVals: [] as number[],
-        browsers: new Map<string, number>(),
-        os: new Map<string, number>(),
-        form_factors: new Map<string, number>(),
-        gpus: new Map<string, number>(),
-        colos: new Map<string, number>(),
-        protocols: new Map<string, number>(),
-        refresh_rates: new Map<string, number>(),
-        actor_classes: new Map<string, number>(),
-        agents: new Map<string, number>(),
-        agent_kinds: new Map<string, number>(),
-        mcp_tools: new Map<string, number>(),
-      });
-      type CohortAcc = ReturnType<typeof makeCohortAcc>;
-      const QUANTILE_SAMPLE_CAP = 8192;
-      const bump = (m: Map<string, number>, key: string) => {
-        const k = key || 'unknown';
-        m.set(k, (m.get(k) || 0) + 1);
-      };
-      const pushQuantileSample = (arr: number[], seen: number, v: number) => {
-        if (arr.length < QUANTILE_SAMPLE_CAP) {
-          arr.push(v);
-        } else {
-          // Deterministic stride-reservoir keep for O(1) memory above 8,192 sessions
-          const slot = (seen * 2654435761) >>> 0;
-          if (slot % seen < QUANTILE_SAMPLE_CAP) arr[slot % QUANTILE_SAMPLE_CAP] = v;
-        }
-      };
-      const feedAcc = (acc: CohortAcc, r: ScalarSessionRow, cls: ActorClass) => {
-        acc.count += 1;
-        acc.eventSum += r.event_count || 0;
-        if (r.active === 1 && now - r.last_seen < ACTIVE_TTL_MS) acc.activeCount += 1;
-        if (r.http_proto === 'HTTP/3') acc.h3Count += 1;
-        if (r.webgpu === 1) acc.webgpuCount += 1;
-        if (r.hz >= 100) acc.highHzCount += 1;
-        pushQuantileSample(acc.ttfbVals, acc.count, r.ttfb_ms);
-        pushQuantileSample(acc.bootVals, acc.count, r.cold_boot_ms);
-        pushQuantileSample(acc.wasmVals, acc.count, r.wasm_us);
-        bump(acc.browsers, r.browser);
-        bump(acc.os, r.os);
-        bump(acc.form_factors, r.form_factor);
-        bump(acc.gpus, r.gpu_summary);
-        bump(acc.colos, `${r.colo} (${r.country})`);
-        bump(acc.protocols, r.http_proto);
-        bump(
-          acc.refresh_rates,
-          r.hz >= 200 ? '240Hz+' : r.hz >= 100 ? '120-165Hz' : r.hz > 0 ? '60Hz' : 'unmeasured'
-        );
-        bump(acc.actor_classes, r.actor_class || (r.is_bot === 1 ? 'bot' : 'human'));
-        const agentLbl = r.agent_name
-          ? r.agent_vendor
-            ? `${r.agent_name} (${r.agent_vendor})`
-            : r.agent_name
-          : cls === 'agent'
-            ? r.browser
-            : '';
-        if (agentLbl) bump(acc.agents, agentLbl);
-        if (r.agent_kind) bump(acc.agent_kinds, r.agent_kind);
-        if (typeof r.path === 'string') {
-          const m = r.path.match(/^\/mcp\/((?:tool|res|method):[a-zA-Z0-9_/:.-]+)$/);
-          if (m) bump(acc.mcp_tools, m[1]);
-        }
-      };
-
-      const allAcc = makeCohortAcc();
-      const humanAcc = makeCohortAcc();
-      const agentAcc = makeCohortAcc();
-      const botAcc = makeCohortAcc();
-      let botSessions = 0;
-      let genericBotSessions = 0;
-
-      const processBatch = (rows: ScalarSessionRow[]) => {
-        for (let i = 0; i < rows.length; i++) {
-          const r = rows[i];
-          let cls: ActorClass;
-          if (r.actor_class === 'agent' || r.actor_class === 'bot') {
-            cls = r.actor_class;
-          } else if (r.actor_class === 'human' && r.is_bot === 0) {
-            cls = 'human';
-          } else if (r.is_bot === 1) {
-            cls = classifyTelemetryActor({
-              browser: r.browser,
-              gpu_summary: r.gpu_summary,
-              webgpu: r.webgpu,
-              as_org: r.as_org,
-              path: r.path,
-            }).actor_class;
-            if (cls === 'human') cls = 'bot';
-          } else {
-            cls = classifyTelemetryActor({
-              browser: r.browser,
-              gpu_summary: r.gpu_summary,
-              webgpu: r.webgpu,
-              as_org: r.as_org,
-              path: r.path,
-            }).actor_class;
-          }
-          feedAcc(allAcc, r, cls);
-          if (cls === 'agent') {
-            feedAcc(agentAcc, r, cls);
-            botSessions += 1;
-          } else if (cls === 'bot') {
-            feedAcc(botAcc, r, cls);
-            genericBotSessions += 1;
-            botSessions += 1;
-          } else {
-            feedAcc(humanAcc, r, cls);
-          }
-        }
-      };
-
-      const colsSql =
-        'SELECT sid, last_seen, active, event_count, hz, form_factor, browser, os, cpu_arch, gpu_summary, webgpu, colo, country, http_proto, ttfb_ms, cold_boot_ms, wasm_us, as_org, is_bot, actor_class, agent_name, agent_vendor, agent_kind, path FROM sessions';
-      if (this.counters.total_sessions > SESSION_AGG_SCAN_CEILING) {
-        let curTs = 0;
-        let curSid = '';
-        while (true) {
-          const batch = this.ctx.storage.sql
-            .exec<ScalarSessionRow>(
-              `${colsSql} WHERE last_seen > ? OR (last_seen = ? AND sid > ?) ORDER BY last_seen ASC, sid ASC LIMIT ?`,
-              curTs,
-              curTs,
-              curSid,
-              SESSION_AGG_BATCH_SIZE
-            )
-            .toArray();
-          if (!batch.length) break;
-          processBatch(batch);
-          const last = batch[batch.length - 1];
-          curTs = last.last_seen;
-          curSid = last.sid;
-          if (batch.length < SESSION_AGG_BATCH_SIZE) break;
-        }
-        // Automatically ensure forever sessions are continuously archived into R2 when above scan ceiling
-        this.ctx.waitUntil(this.syncArchiveToR2(false).catch(() => {}));
-      } else {
-        const scalarRows = this.ctx.storage.sql.exec<ScalarSessionRow>(colsSql).toArray();
-        processBatch(scalarRows);
+      // True O(1) incremental cohort & breakdown snapshot (zero full-table sessions scan; mcp_tools: preserved)
+      const aggState = this.ensureSessionAgg();
+      const activeCutoff = now - ACTIVE_TTL_MS;
+      const activeRows = this.ctx.storage.sql
+        .exec<{ actor_class: string; is_bot: number; c: number }>(
+          'SELECT actor_class, is_bot, SUM(1) AS c FROM sessions WHERE active = 1 AND last_seen >= ? GROUP BY actor_class, is_bot',
+          activeCutoff
+        )
+        .toArray();
+      const activeCounts: ActiveCohortCounts = { all: 0, human: 0, agent: 0, bot: 0 };
+      for (const ar of activeRows) {
+        const c = ar.c || 0;
+        activeCounts.all += c;
+        if (ar.actor_class === 'agent') activeCounts.agent += c;
+        else if (ar.actor_class === 'bot' || ar.is_bot === 1) activeCounts.bot += c;
+        else activeCounts.human += c;
       }
-
-      const agentSessions = agentAcc.count;
-      const toPairs = (m: Map<string, number>) =>
-        [...m.entries()].sort((a, b) => b[1] - a[1]).map(([label, c]) => ({ label, count: c }));
-      const finalizeAcc = (acc: CohortAcc) => {
-        const denom = acc.count || 1;
-        const ttfbQ = quantilesWasm(acc.ttfbVals);
-        const bootQ = quantilesWasm(acc.bootVals);
-        const wasmQ = quantilesWasm(acc.wasmVals);
-        return {
-          metrics: {
-            active_sessions: acc.activeCount,
-            total_sessions: acc.count,
-            total_events: acc.eventSum,
-            bot_sessions: botSessions,
-            agent_sessions: agentSessions,
-            generic_bot_sessions: genericBotSessions,
-            median_ttfb_ms: ttfbQ.p50,
-            p95_ttfb_ms: ttfbQ.p95,
-            median_boot_ms: bootQ.p50,
-            p95_boot_ms: bootQ.p95,
-            median_wasm_us: wasmQ.p50,
-            http3_pct: acc.count ? Math.round((100 * acc.h3Count) / denom) : 0,
-            webgpu_pct: acc.count ? Math.round((100 * acc.webgpuCount) / denom) : 0,
-            high_hz_pct: acc.count ? Math.round((100 * acc.highHzCount) / denom) : 0,
-          },
-          breakdowns: {
-            browsers: toPairs(acc.browsers),
-            os: toPairs(acc.os),
-            form_factors: toPairs(acc.form_factors),
-            gpus: toPairs(acc.gpus),
-            colos: toPairs(acc.colos),
-            protocols: toPairs(acc.protocols),
-            refresh_rates: toPairs(acc.refresh_rates),
-            actor_classes: toPairs(acc.actor_classes),
-            agents: toPairs(acc.agents),
-            agent_kinds: toPairs(acc.agent_kinds),
-            mcp_tools: toPairs(acc.mcp_tools),
-          },
-        };
-      };
-
+      const fin = finalizeSessionAgg(aggState, activeCounts, quantilesWasm);
       aggEntry = {
         at: now,
-        scalarCount: allAcc.count,
-        allAgg: finalizeAcc(allAcc),
-        humanAgg: finalizeAcc(humanAcc),
-        agentAgg: finalizeAcc(agentAcc),
-        botAgg: finalizeAcc(botAcc),
+        scalarCount: fin.scalarCount,
+        allAgg: fin.allAgg,
+        humanAgg: fin.humanAgg,
+        agentAgg: fin.agentAgg,
+        botAgg: fin.botAgg,
       };
       this.aggCache = aggEntry;
     }
