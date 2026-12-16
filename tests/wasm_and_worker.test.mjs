@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.53');
+  assert.equal(initJson.result.serverInfo.version, '0.18.54');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.53');
+    assert.equal(doc.version, '0.18.54');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5942,4 +5942,25 @@ test('v0.18.51 unified colab_cli & local workstation telemetry emitter, 0-CU acc
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   assert.ok(roomTs.includes('provider: host.provider'));
   assert.ok(/ASSET_REV = '0\.18\.(?:5[1-9]|[6-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[5-9]|9\d)'/.test(workerSrc));
+});
+
+test('v0.18.54 zero-flicker live telemetry stacked compute deck, synchronous axis/canvas painting & multi-run delta sync', () => {
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const vizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+
+  // 1. Stacked fleet cards reuse DOM + canvases in-place and populate time axes synchronously (no 1-frame empty collapse / blank flash)
+  assert.ok(liveSrc.includes('let stackedFleetState = null;'), 'syncBuildFleetStack must track mounted card refs for in-place patching');
+  assert.ok(liveSrc.includes('const canPatchInPlace = Boolean(') && liveSrc.includes('updateStackedCardDom(refs, r)'), 'syncBuildFleetStack must patch existing cards in-place when run list is unchanged');
+  assert.ok(liveSrc.includes('axisEl._lastAxisSig === axisSig'), 'renderSparkTimeAxis must deduplicate identical tick renders');
+  assert.ok(liveSrc.includes('if (!fn()) needsLayoutRedraw = true;'), 'syncBuildFleetStack must draw canvases synchronously and only rAF-fallback if unmeasured');
+  assert.ok(liveSrc.includes('for (const cachedSnap of buildSnapshotsByRunId.values()) touchRunList(cachedSnap?.recent_runs)'), 'applyBuildDelta must sync recent_runs across all cached snapshots');
+  assert.ok(liveSrc.includes('let buildKpiNodes = null;') && liveSrc.includes('prevFleetScrollTop'), 'KPI strip must patch in-place and analysis deck must preserve fleet table scroll');
+
+  // 2. CSS reserves exact 12px axis height even while empty and locks live-updating headers against digit-width wrap bounce (+0 B cold boot)
+  assert.ok(vizCss.includes('.spark-box .rig-spark-axis:empty') && vizCss.includes('visibility:hidden'), 'telemetry_viz.css must reserve .rig-spark-axis height instead of display:none collapse');
+  assert.ok(vizCss.includes('#tel-colab-hero .spark-hdr{flex-wrap:nowrap') && vizCss.includes('.bsc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap'), 'live chart headers must not oscillate between 1 and 2 lines on digit-width changes');
+  assert.ok(appCss.length <= 160000, `public/app.css (${appCss.length} B) must stay within cold-boot guardrail`);
+  assert.ok(/ASSET_REV = '0\.18\.(?:5[4-9]|[6-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[8-9]|9\d)'/.test(workerSrc));
 });

@@ -4309,6 +4309,8 @@ export function createLiveUi(ctx) {
   let telTailFetching = false;
   let lastBuildAnalysisRenderSig = '';
   let lastBuildStackRenderSig = '';
+  let stackedFleetState = null;
+  let buildKpiNodes = null;
 
   let buildModFilter = 'all'; // 'all' | 'failed' | 'custom_ax' | 'slowest'
   let currentRenderedBuild = null;
@@ -5419,9 +5421,16 @@ export function createLiveUi(ctx) {
   function renderSparkTimeAxis(axisEl, axisInfo, isRunning) {
     if (!axisEl) return;
     if (!axisInfo) {
-      axisEl.replaceChildren();
+      if (axisEl._lastAxisSig !== '') {
+        axisEl._lastAxisSig = '';
+        axisEl.replaceChildren();
+      }
       return;
     }
+    const axisSig = `${axisInfo.startLabel}|${axisInfo.spanS >= 20 ? `${axisInfo.q1Label}|${axisInfo.midLabel}|${axisInfo.q3Label}` : ''}|${axisInfo.endLabel}|${axisInfo.spanLabel}`;
+    axisEl.title = `Chart timeline: ${fmtFullLocalUtc(axisInfo.startTs)} → ${fmtFullLocalUtc(axisInfo.endTs)} (${axisInfo.spanLabel} · ${fmtNum(axisInfo.sampleCount)} samples) · Hover chart to scrub exact timestamps`;
+    if (axisEl._lastAxisSig === axisSig && axisEl.childNodes.length > 0) return;
+    axisEl._lastAxisSig = axisSig;
     const frag = document.createDocumentFragment();
     const startEl = document.createElement('span');
     startEl.className = 'rsa-tick rsa-start';
@@ -5446,7 +5455,7 @@ export function createLiveUi(ctx) {
 
     const endEl = document.createElement('span');
     endEl.className = 'rsa-tick rsa-end';
-    endEl.append(document.createTextNode(isRunning ? `${axisInfo.endLabel} ` : `${axisInfo.endLabel} `));
+    endEl.append(document.createTextNode(`${axisInfo.endLabel} `));
     const spanEl = document.createElement('span');
     spanEl.className = 'rsa-span';
     spanEl.textContent = `(${axisInfo.spanLabel})`;
@@ -5454,7 +5463,6 @@ export function createLiveUi(ctx) {
     frag.appendChild(endEl);
 
     axisEl.replaceChildren(frag);
-    axisEl.title = `Chart timeline: ${fmtFullLocalUtc(axisInfo.startTs)} → ${fmtFullLocalUtc(axisInfo.endTs)} (${axisInfo.spanLabel} · ${fmtNum(axisInfo.sampleCount)} samples) · Hover chart to scrub exact timestamps`;
   }
 
   function renderRigMetricsReadout(metricsEl, smp, scrubInfo = null) {
@@ -7664,7 +7672,9 @@ export function createLiveUi(ctx) {
       renderBuildTelemetry(build, true);
       return;
     }
-    pendingBuildSnap = build;
+    if (!pendingBuildSnap || !selectedBuildRunId || build.run_id === selectedBuildRunId || pendingBuildSnap.run_id !== selectedBuildRunId) {
+      pendingBuildSnap = build;
+    }
     buildRenderDirty = true;
     if (!isPageVisible() || (ctx.getCurrentMode() !== 'telemetry' && livePaneEl.hidden)) return;
     if (buildRenderTimer) return;
@@ -7743,18 +7753,28 @@ export function createLiveUi(ctx) {
       if (!Array.isArray(snap.modules)) snap.modules = [];
       snap.modules.push(...delta.modules);
     }
-    if (Array.isArray(snap.recent_runs)) {
-      const rr = snap.recent_runs.find((r) => r.run_id === delta.run_id);
-      if (rr) {
-        rr.status = snap.status;
-        rr.updated_at = snap.updated_at;
-        rr.finished_at = snap.finished_at;
-        rr.sample_count = snap.samples?.length || rr.sample_count;
-        rr.module_count = snap.modules?.length || rr.module_count;
-        if (typeof delta.last_cpu_pct === 'number') rr.last_cpu_pct = delta.last_cpu_pct;
-        if (typeof delta.last_ram_used_gb === 'number') rr.last_ram_used_gb = delta.last_ram_used_gb;
-      }
-    }
+    const syncRunSummaryIn = (runs) => {
+      if (!Array.isArray(runs)) return;
+      const rr = runs.find((r) => r.run_id === delta.run_id);
+      if (!rr) return;
+      rr.status = snap.status;
+      rr.updated_at = snap.updated_at;
+      rr.finished_at = snap.finished_at;
+      rr.sample_count = snap.samples?.length || rr.sample_count;
+      rr.module_count = snap.modules?.length || rr.module_count;
+      if (typeof delta.last_cpu_pct === 'number') rr.last_cpu_pct = delta.last_cpu_pct;
+      if (typeof delta.last_ram_used_gb === 'number') rr.last_ram_used_gb = delta.last_ram_used_gb;
+    };
+    const seenRunLists = new Set();
+    const touchRunList = (runs) => {
+      if (!Array.isArray(runs) || seenRunLists.has(runs)) return;
+      seenRunLists.add(runs);
+      syncRunSummaryIn(runs);
+    };
+    touchRunList(snap.recent_runs);
+    for (const cachedSnap of buildSnapshotsByRunId.values()) touchRunList(cachedSnap?.recent_runs);
+    touchRunList(currentRenderedBuild?.recent_runs);
+    touchRunList(latestBuild?.recent_runs);
     scheduleBuildTelemetryRender(snap, false);
     const gc = ctx.getGraphController();
     if (delta.modules?.length && gc?.ingestBuildSnapshot) {
@@ -8020,7 +8040,9 @@ export function createLiveUi(ctx) {
           sum.append(createTelIcon('cloud', 'tel-ico-sm'), document.createTextNode(`0 LIVE · ${fmtNum(totalArchivedRuns)} archived`));
         }
         frag.appendChild(sum);
+        const prevScrollLeft = buildInstanceTabsEl.scrollLeft || 0;
         buildInstanceTabsEl.replaceChildren(frag);
+        if (prevScrollLeft > 0) buildInstanceTabsEl.scrollLeft = prevScrollLeft;
       }
     }
 
@@ -8069,11 +8091,12 @@ export function createLiveUi(ctx) {
       return;
     }
     buildRunSelectEl.hidden = false;
+    if (typeof document !== 'undefined' && document.activeElement === buildRunSelectEl && lastBuildRunsSig) return;
     const curId = selectedBuildRunId || build.run_id;
     let sig = curId;
     for (let i = 0; i < runs.length; i++) {
       const r = runs[i];
-      sig += `|${r.run_id}:${effectiveRunStatus(r)}:${r.sample_count ?? ''}`;
+      sig += `|${r.run_id}:${effectiveRunStatus(r)}:${r.sample_count != null ? Math.floor(r.sample_count / 10) : ''}`;
     }
     if (sig === lastBuildRunsSig) return;
     lastBuildRunsSig = sig;
@@ -8333,9 +8356,17 @@ export function createLiveUi(ctx) {
         selectedBuildRunId = liveRuns.length ? liveRuns[0].run_id : build.run_id;
       }
       if (selectedBuildRunId && selectedBuildRunId !== build.run_id) {
-        syncBuildInstanceTabs(build);
-        syncBuildRunSelector(build);
-        syncBuildFleetStack(currentRenderedBuild || build);
+        const refBuild = buildSnapshotsByRunId.get(selectedBuildRunId) || currentRenderedBuild || build;
+        if (
+          refBuild !== build &&
+          Array.isArray(build.recent_runs) &&
+          build.recent_runs.length > (Array.isArray(refBuild.recent_runs) ? refBuild.recent_runs.length : 0)
+        ) {
+          refBuild.recent_runs = build.recent_runs;
+        }
+        syncBuildInstanceTabs(refBuild);
+        syncBuildRunSelector(refBuild);
+        syncBuildFleetStack(refBuild);
         if (!currentRenderedBuild) {
           selectBuildRun(selectedBuildRunId);
         }
@@ -8476,8 +8507,11 @@ export function createLiveUi(ctx) {
       const ramTxt = `now ${last.ram_used_gb.toFixed(2)}/${ramCap.toFixed(1)} GB · peak ${peakRam.toFixed(2)} GB`;
       const ioTxt = `disk ${(last.disk_r_mbs + last.disk_w_mbs).toFixed(1)} · net ${(last.net_rx_mbs + last.net_tx_mbs).toFixed(1)} · peak ${peakIo.toFixed(1)} MB/s`;
       spCpuValEl.textContent = cpuTxt;
+      spCpuValEl.title = cpuTxt;
       spRamValEl.textContent = ramTxt;
+      spRamValEl.title = ramTxt;
       spIoValEl.textContent = ioTxt;
+      spIoValEl.title = ioTxt;
 
       const cpuSeriesList = [{ vals: cpuSeries, color: '#38bdf8' }];
       const ramSeriesList = [{ vals: ramSeries, color: '#34d399' }];
@@ -8582,23 +8616,37 @@ export function createLiveUi(ctx) {
           'shield',
         ],
       ];
-      const kFrag = document.createDocumentFragment();
-      for (const [k, v, s, cls, ico] of kpis) {
-        const box = document.createElement('div');
-        box.className = 'build-kpi';
-        const ek = document.createElement('span');
-        ek.className = 'bk';
-        ek.append(createTelIcon(ico, 'tel-ico-sm'), document.createTextNode(k));
-        const ev = document.createElement('span');
-        ev.className = cls ? `bv ${cls}` : 'bv';
-        ev.textContent = v;
-        const es = document.createElement('span');
-        es.className = 'bs';
-        es.textContent = s;
-        box.append(ek, ev, es);
-        kFrag.appendChild(box);
+      if (buildKpiNodes && buildKpiNodes.length === kpis.length && buildAnalyticsStripEl.childElementCount === kpis.length && buildKpiNodes[0]?.ev?.isConnected) {
+        for (let i = 0; i < kpis.length; i++) {
+          const [, v, s, cls] = kpis[i];
+          const node = buildKpiNodes[i];
+          const nextCls = cls ? `bv ${cls}` : 'bv';
+          if (node.ev.className !== nextCls) node.ev.className = nextCls;
+          if (node.ev.textContent !== v) node.ev.textContent = v;
+          if (node.es.textContent !== s) node.es.textContent = s;
+        }
+      } else {
+        const kFrag = document.createDocumentFragment();
+        const nextNodes = [];
+        for (const [k, v, s, cls, ico] of kpis) {
+          const box = document.createElement('div');
+          box.className = 'build-kpi';
+          const ek = document.createElement('span');
+          ek.className = 'bk';
+          ek.append(createTelIcon(ico, 'tel-ico-sm'), document.createTextNode(k));
+          const ev = document.createElement('span');
+          ev.className = cls ? `bv ${cls}` : 'bv';
+          ev.textContent = v;
+          const es = document.createElement('span');
+          es.className = 'bs';
+          es.textContent = s;
+          box.append(ek, ev, es);
+          kFrag.appendChild(box);
+          nextNodes.push({ ev, es });
+        }
+        buildKpiNodes = nextNodes;
+        buildAnalyticsStripEl.replaceChildren(kFrag);
       }
-      buildAnalyticsStripEl.replaceChildren(kFrag);
     }
 
     if (buildSpecGridEl) {
@@ -8846,7 +8894,10 @@ export function createLiveUi(ctx) {
       }
     }
     buildCompareGridEl.hidden = !plan.isOpen;
-    if (!plan.isOpen) return;
+    if (!plan.isOpen) {
+      lastBuildStackRenderSig = '';
+      return;
+    }
 
     const curId = selectedBuildRunId || build.run_id;
     const sig = `${curId}|${plan.picked.map((r) => {
@@ -8856,27 +8907,112 @@ export function createLiveUi(ctx) {
     if (!force && sig === lastBuildStackRenderSig) return;
     lastBuildStackRenderSig = sig;
 
-    const frag = document.createDocumentFragment();
-    const hdr = document.createElement('div');
-    hdr.className = 'bfs-hdr';
-    const hLeft = document.createElement('span');
-    hLeft.className = 'bfs-title';
-    hLeft.append(
-      createTelIcon('split', 'tel-ico-sm is-cpu'),
-      document.createTextNode(
-        plan.liveRuns.length >= 2
-          ? `STACKED ACTIVE COMPUTE MACHINES (${plan.liveRuns.length} LIVE STREAMING IN PARALLEL)`
-          : `STACKED COMPUTE MACHINES (${plan.picked.length} FULL-WIDTH RIGS · AUTO-STACKS ALL LIVE MACHINES)`
-      )
-    );
-    const hRight = document.createElement('span');
-    hRight.className = 'bfs-sub';
-    hRight.textContent = 'Click any machine to inspect its full Lean modules & deep diagnostics below';
-    hdr.append(hLeft, hRight);
-    frag.appendChild(hdr);
+    const headerTitleStr = plan.liveRuns.length >= 2
+      ? `STACKED ACTIVE COMPUTE MACHINES (${plan.liveRuns.length} LIVE STREAMING IN PARALLEL)`
+      : `STACKED COMPUTE MACHINES (${plan.picked.length} FULL-WIDTH RIGS · AUTO-STACKS ALL LIVE MACHINES)`;
 
-    const drawTasks = [];
-    for (const r of plan.picked) {
+    const mkMiniSpark = (label, valCls) => {
+      const box = document.createElement('div');
+      box.className = 'bsc-spark-box';
+      const sh = document.createElement('div');
+      sh.className = 'bsc-spark-hdr';
+      const k = document.createElement('span');
+      k.textContent = label;
+      const v = document.createElement('span');
+      v.className = valCls;
+      sh.append(k, v);
+      const cv = document.createElement('canvas');
+      cv.className = 'bsc-canvas';
+      cv.width = 320;
+      cv.height = 36;
+      const ax = document.createElement('div');
+      ax.className = 'rig-spark-axis';
+      box.append(sh, cv, ax);
+      return { box, valEl: v, cv, ax };
+    };
+
+    const createStackedCardRefs = (runId) => {
+      const card = document.createElement('article');
+      card.className = 'build-stack-card';
+      card.dataset.runId = runId;
+
+      const top = document.createElement('div');
+      top.className = 'bsc-top';
+      const leftGrp = document.createElement('div');
+      leftGrp.className = 'bsc-left';
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      const idStrong = document.createElement('strong');
+      idStrong.className = 'bsc-id';
+      idStrong.textContent = runId;
+      const stBadge = document.createElement('span');
+      stBadge.className = 'badge';
+      const machPill = document.createElement('span');
+      machPill.className = 'bib-pill';
+      const specTxt = document.createElement('span');
+      specTxt.className = 'bsc-specs';
+      const geoSpan = document.createElement('span');
+      geoSpan.className = 'bsc-geo';
+      leftGrp.append(dot, idStrong, stBadge, machPill, specTxt, geoSpan);
+
+      const rightGrp = document.createElement('div');
+      rightGrp.className = 'bsc-right';
+      const diagPill = document.createElement('span');
+      diagPill.className = 'pill';
+      const metaEl = document.createElement('span');
+      metaEl.className = 'bsc-meta';
+      const focusBtn = document.createElement('button');
+      focusBtn.type = 'button';
+      focusBtn.className = 'btn btn-xs';
+      focusBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectBuildRun(runId);
+      });
+      rightGrp.append(diagPill, metaEl, focusBtn);
+      top.append(leftGrp, rightGrp);
+      card.appendChild(top);
+
+      const sparksRow = document.createElement('div');
+      sparksRow.className = 'bsc-sparks';
+      const spCpu = mkMiniSpark('CPU % & CORES', 'c-live');
+      const spRam = mkMiniSpark('MEMORY', 'c-pure');
+      const spIo = mkMiniSpark('DISK + NET IO', 'c-sorry');
+      sparksRow.append(spCpu.box, spRam.box, spIo.box);
+      card.appendChild(sparksRow);
+
+      const foot = document.createElement('div');
+      foot.className = 'bsc-foot';
+      const tgtWrap = document.createElement('span');
+      tgtWrap.className = 'bsc-targets';
+      const diagTxt = document.createElement('span');
+      diagTxt.className = 'bsc-diag-txt';
+      foot.append(tgtWrap, diagTxt);
+      card.appendChild(foot);
+
+      card.addEventListener('click', () => selectBuildRun(runId));
+      return {
+        runId,
+        card,
+        dot,
+        stBadge,
+        machPill,
+        machKey: '',
+        specTxt,
+        geoSpan,
+        geoKey: '',
+        diagPill,
+        metaEl,
+        focusBtn,
+        spCpu,
+        spRam,
+        spIo,
+        tgtWrap,
+        tgtKey: '',
+        diagTxt,
+      };
+    };
+
+    const updateStackedCardDom = (refs, r) => {
       const cached = buildSnapshotsByRunId.get(r.run_id) || (r.run_id === build.run_id ? build : null);
       if (!cached?.samples) hydrateStackedRunSnapshot(r.run_id);
 
@@ -8888,93 +9024,54 @@ export function createLiveUi(ctx) {
       const mach = classifyMachineSpec(mergedHost);
       const diag = analyzeComputeBuild(mergedSnap);
 
-      const card = document.createElement('article');
-      card.className = `build-stack-card${isSelected ? ' is-selected' : ''}${isLive ? ' is-live' : ''}`;
-      card.dataset.runId = r.run_id;
+      refs.card.className = `build-stack-card${isSelected ? ' is-selected' : ''}${isLive ? ' is-live' : ''}`;
+      refs.dot.className = isLive ? 'dot streaming' : 'dot';
+      refs.stBadge.className = isLive ? 'badge badge-live' : st === 'failed' ? 'badge c-ax' : st === 'stalled' ? 'badge c-sorry' : 'badge c-pure';
+      refs.stBadge.textContent = st.toUpperCase();
 
-      // Top full-width machine ribbon
-      const top = document.createElement('div');
-      top.className = 'bsc-top';
-      const leftGrp = document.createElement('div');
-      leftGrp.className = 'bsc-left';
-      const dot = document.createElement('span');
-      dot.className = isLive ? 'dot streaming' : 'dot';
-      const idStrong = document.createElement('strong');
-      idStrong.className = 'bsc-id';
-      idStrong.textContent = r.run_id;
-      const stBadge = document.createElement('span');
-      stBadge.className = isLive ? 'badge badge-live' : st === 'failed' ? 'badge c-ax' : st === 'stalled' ? 'badge c-sorry' : 'badge c-pure';
-      stBadge.textContent = st.toUpperCase();
-      const machPill = document.createElement('span');
-      machPill.className = `bib-pill ${mach.tone}`;
-      machPill.append(
-        createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`),
-        document.createTextNode(mergedHost.machine_type ? `${mach.shortKind} · ${mergedHost.machine_type}` : `${mach.shortKind} · ${shortColabHw(mergedHost)}`)
-      );
+      const machLabel = mergedHost.machine_type ? `${mach.shortKind} · ${mergedHost.machine_type}` : `${mach.shortKind} · ${shortColabHw(mergedHost)}`;
+      const nextMachKey = `${mach.tone}|${mach.icon}|${machLabel}`;
+      if (refs.machKey !== nextMachKey) {
+        refs.machKey = nextMachKey;
+        refs.machPill.className = `bib-pill ${mach.tone}`;
+        refs.machPill.replaceChildren(
+          createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`),
+          document.createTextNode(machLabel)
+        );
+      }
+
       const cpuShort = shortRigCpuModel(mergedHost.cpu_model);
-      const specTxt = document.createElement('span');
-      specTxt.className = 'bsc-specs';
-      specTxt.textContent = [
+      const specStr = [
         cpuShort ? `${cpuShort} (${mergedHost.cpu_cores || 8}c)` : (mergedHost.cpu_cores ? `${mergedHost.cpu_cores}c` : ''),
         mergedHost.ram_total_gb ? `${Math.round(Number(mergedHost.ram_total_gb))}G RAM` : '',
         mergedHost.disk_free_gb != null && mergedHost.disk_total_gb ? `${Math.round(mergedHost.disk_free_gb)}/${Math.round(mergedHost.disk_total_gb)}G disk` : '',
       ].filter(Boolean).join(' · ');
-      const fl = createGeoFlagPair(mergedHost);
-      const geoSpan = document.createElement('span');
-      geoSpan.className = 'bsc-geo';
-      if (fl) geoSpan.appendChild(fl);
-      geoSpan.appendChild(document.createTextNode(mergedHost.gcp_region || mergedHost.gcp_zone || shortColabGeo(mergedHost) || 'Colab'));
+      refs.specTxt.textContent = specStr;
+      refs.specTxt.hidden = !specStr;
+      refs.specTxt.title = specStr;
 
-      leftGrp.append(dot, idStrong, stBadge, machPill);
-      if (specTxt.textContent) leftGrp.appendChild(specTxt);
-      leftGrp.appendChild(geoSpan);
+      const geoLabel = mergedHost.gcp_region || mergedHost.gcp_zone || shortColabGeo(mergedHost) || 'Colab';
+      const nextGeoKey = `${mergedHost.country || ''}|${mergedHost.gcp_zone || ''}|${mergedHost.gcp_region || ''}|${mergedHost.edge_colo || ''}|${geoLabel}`;
+      if (refs.geoKey !== nextGeoKey) {
+        refs.geoKey = nextGeoKey;
+        const fl = createGeoFlagPair(mergedHost);
+        refs.geoSpan.replaceChildren(...(fl ? [fl] : []), document.createTextNode(geoLabel));
+      }
 
-      const rightGrp = document.createElement('div');
-      rightGrp.className = 'bsc-right';
-      const diagPill = document.createElement('span');
-      diagPill.className = `pill ${diag.diagnosis.tone}`;
-      diagPill.textContent = diag.diagnosis.label;
-      diagPill.title = diag.diagnosis.detail;
-      const metaEl = document.createElement('span');
-      metaEl.className = 'bsc-meta';
+      refs.diagPill.className = `pill ${diag.diagnosis.tone}`;
+      refs.diagPill.textContent = diag.diagnosis.label;
+      refs.diagPill.title = diag.diagnosis.detail;
+
       const elapStr = diag.elapsedS > 0 ? fmtDurationS(diag.elapsedS) : '—';
       const modCnt = cached?.modules?.length ?? r.module_count ?? 0;
-      metaEl.textContent = diag.economics.cuPerHr === 0
+      refs.metaEl.textContent = diag.economics.cuPerHr === 0
         ? `${fmtNum(modCnt)} mods · ${elapStr} · LOCAL (0 CU)`
         : `${fmtNum(modCnt)} mods · ${elapStr} · ${diag.economics.estCu.toFixed(4)} CU ($${diag.economics.estUsd.toFixed(4)})`;
-      const focusBtn = document.createElement('button');
-      focusBtn.type = 'button';
-      focusBtn.className = `btn btn-xs${isSelected ? ' active' : ''}`;
-      focusBtn.textContent = isSelected ? 'INSPECTING ✓' : 'INSPECT ▸';
-      focusBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        selectBuildRun(r.run_id);
-      });
-      rightGrp.append(diagPill, metaEl, focusBtn);
-      top.append(leftGrp, rightGrp);
-      card.appendChild(top);
 
-      // Live 3-up mini-sparklines row for every stacked machine
+      refs.focusBtn.className = `btn btn-xs${isSelected ? ' active' : ''}`;
+      refs.focusBtn.textContent = isSelected ? 'INSPECTING ✓' : 'INSPECT ▸';
+
       const smps = Array.isArray(cached?.samples) ? cached.samples : [];
-      const sparksRow = document.createElement('div');
-      sparksRow.className = 'bsc-sparks';
-      const mkMiniSpark = (label, valTxt, valCls) => {
-        const box = document.createElement('div');
-        box.className = 'bsc-spark-box';
-        const sh = document.createElement('div');
-        sh.className = 'bsc-spark-hdr';
-        const k = document.createElement('span'); k.textContent = label;
-        const v = document.createElement('span'); v.className = valCls; v.textContent = valTxt;
-        sh.append(k, v);
-        const cv = document.createElement('canvas');
-        cv.className = 'bsc-canvas';
-        cv.width = 320;
-        cv.height = 36;
-        const ax = document.createElement('div');
-        ax.className = 'rig-spark-axis';
-        box.append(sh, cv, ax);
-        return { box, cv, ax };
-      };
       const lastS = smps.length ? smps[smps.length - 1] : null;
       const cpuValStr = lastS
         ? `now ${lastS.cpu_pct.toFixed(0)}% · avg ${diag.cpu.avg.toFixed(0)}% · ${diag.cpu.effCoresAvg.toFixed(1)}/${diag.cores}c`
@@ -8990,36 +9087,35 @@ export function createLiveUi(ctx) {
         ? `disk ${(lastS.disk_r_mbs + lastS.disk_w_mbs).toFixed(1)} · net ${(lastS.net_rx_mbs + lastS.net_tx_mbs).toFixed(1)} MB/s`
         : `${r.sample_count || 0} samples`;
 
-      const spCpu = mkMiniSpark('CPU % & CORES', cpuValStr, 'c-live');
-      const spRam = mkMiniSpark('MEMORY', ramValStr, 'c-pure');
-      const spIo = mkMiniSpark('DISK + NET IO', ioValStr, 'c-sorry');
-      sparksRow.append(spCpu.box, spRam.box, spIo.box);
-      card.appendChild(sparksRow);
+      refs.spCpu.valEl.textContent = cpuValStr;
+      refs.spCpu.valEl.title = cpuValStr;
+      refs.spRam.valEl.textContent = ramValStr;
+      refs.spRam.valEl.title = ramValStr;
+      refs.spIo.valEl.textContent = ioValStr;
+      refs.spIo.valEl.title = ioValStr;
 
-      // Footer strip: requested targets + bottleneck insight
-      const foot = document.createElement('div');
-      foot.className = 'bsc-foot';
       const tgts = String(r.target || 'PhysProof').split(/\s*\+\s*|\s+/).map((x) => x.trim()).filter(Boolean);
-      const tgtWrap = document.createElement('span');
-      tgtWrap.className = 'bsc-targets';
-      tgtWrap.append(createTelIcon('target', 'tel-ico-sm is-cpu'), document.createTextNode(`TARGETS: ${tgts.slice(0, 4).join(' + ')}${tgts.length > 4 ? ` (+${tgts.length - 4})` : ''}`));
-      const diagTxt = document.createElement('span');
-      diagTxt.className = 'bsc-diag-txt';
-      diagTxt.textContent = diag.diagnosis.detail;
-      foot.append(tgtWrap, diagTxt);
-      card.appendChild(foot);
+      const tgtText = `TARGETS: ${tgts.slice(0, 4).join(' + ')}${tgts.length > 4 ? ` (+${tgts.length - 4})` : ''}`;
+      if (refs.tgtKey !== tgtText) {
+        refs.tgtKey = tgtText;
+        refs.tgtWrap.replaceChildren(createTelIcon('target', 'tel-ico-sm is-cpu'), document.createTextNode(tgtText));
+        refs.tgtWrap.title = tgts.join(' + ');
+      }
+      refs.diagTxt.textContent = diag.diagnosis.detail;
+      refs.diagTxt.title = diag.diagnosis.detail;
 
-      card.addEventListener('click', () => selectBuildRun(r.run_id));
-      frag.appendChild(card);
-
+      // Populate time axes synchronously so .rig-spark-axis is never empty for a frame
       if (smps.length >= 2) {
-        drawTasks.push(() => {
+        const axis = computeSparkTimeAxis(smps, r.started_at, r.finished_at || r.updated_at);
+        renderSparkTimeAxis(refs.spCpu.ax, axis, isLive);
+        renderSparkTimeAxis(refs.spRam.ax, axis, isLive);
+        renderSparkTimeAxis(refs.spIo.ax, axis, isLive);
+        return () => {
           const tsAll = smps.map((x) => Number(x.ts || 0));
-          const axis = computeSparkTimeAxis(smps, r.started_at, r.finished_at || r.updated_at);
-          drawSparkline(spCpu.cv, [{ vals: smps.map((x) => x.cpu_pct || 0), color: '#38bdf8' }], 100, isLive, { timestamps: tsAll, yTopLabel: '100%' });
-          drawSparkline(spRam.cv, [{ vals: smps.map((x) => x.ram_used_gb || 0), color: '#34d399' }], diag.ram.cap, isLive, { timestamps: tsAll, yTopLabel: `${Math.round(diag.ram.cap)}G` });
+          drawSparkline(refs.spCpu.cv, [{ vals: smps.map((x) => x.cpu_pct || 0), color: '#38bdf8' }], 100, isLive, { timestamps: tsAll, yTopLabel: '100%' });
+          drawSparkline(refs.spRam.cv, [{ vals: smps.map((x) => x.ram_used_gb || 0), color: '#34d399' }], diag.ram.cap, isLive, { timestamps: tsAll, yTopLabel: `${Math.round(diag.ram.cap)}G` });
           drawSparkline(
-            spIo.cv,
+            refs.spIo.cv,
             [
               { vals: smps.map((x) => (x.disk_r_mbs || 0) + (x.disk_w_mbs || 0)), color: '#fbbf24' },
               { vals: smps.map((x) => (x.net_rx_mbs || 0) + (x.net_tx_mbs || 0)), color: '#38bdf8' },
@@ -9028,18 +9124,70 @@ export function createLiveUi(ctx) {
             isLive,
             { timestamps: tsAll, yTopLabel: `${Math.max(1, Math.ceil(Math.max(diag.disk.peakMbs, diag.net.peakMbs)))}M/s` }
           );
-          renderSparkTimeAxis(spCpu.ax, axis, isLive);
-          renderSparkTimeAxis(spRam.ax, axis, isLive);
-          renderSparkTimeAxis(spIo.ax, axis, isLive);
-        });
+          return refs.spCpu.cv.clientWidth > 0;
+        };
       }
+      renderSparkTimeAxis(refs.spCpu.ax, null, isLive);
+      renderSparkTimeAxis(refs.spRam.ax, null, isLive);
+      renderSparkTimeAxis(refs.spIo.ax, null, isLive);
+      return null;
+    };
+
+    const pickedKeysSig = plan.picked.map((r) => r.run_id).join(',');
+    const canPatchInPlace = Boolean(
+      stackedFleetState &&
+      stackedFleetState.keysSig === pickedKeysSig &&
+      buildCompareGridEl.childElementCount > 0 &&
+      stackedFleetState.hdrTitleTxt?.isConnected
+    );
+
+    const drawTasks = [];
+    if (canPatchInPlace) {
+      if (stackedFleetState.hdrTitleTxt.nodeValue !== headerTitleStr) {
+        stackedFleetState.hdrTitleTxt.nodeValue = headerTitleStr;
+      }
+      for (const r of plan.picked) {
+        const refs = stackedFleetState.cards.get(r.run_id);
+        if (!refs) continue;
+        const drawFn = updateStackedCardDom(refs, r);
+        if (drawFn) drawTasks.push(drawFn);
+      }
+    } else {
+      const frag = document.createDocumentFragment();
+      const hdr = document.createElement('div');
+      hdr.className = 'bfs-hdr';
+      const hLeft = document.createElement('span');
+      hLeft.className = 'bfs-title';
+      const hdrTitleTxt = document.createTextNode(headerTitleStr);
+      hLeft.append(createTelIcon('split', 'tel-ico-sm is-cpu'), hdrTitleTxt);
+      const hRight = document.createElement('span');
+      hRight.className = 'bfs-sub';
+      hRight.textContent = 'Click any machine to inspect its full Lean modules & deep diagnostics below';
+      hdr.append(hLeft, hRight);
+      frag.appendChild(hdr);
+
+      const cards = new Map();
+      for (const r of plan.picked) {
+        const refs = createStackedCardRefs(r.run_id);
+        const drawFn = updateStackedCardDom(refs, r);
+        if (drawFn) drawTasks.push(drawFn);
+        cards.set(r.run_id, refs);
+        frag.appendChild(refs.card);
+      }
+      stackedFleetState = { keysSig: pickedKeysSig, hdrTitleTxt, cards };
+      buildCompareGridEl.replaceChildren(frag);
     }
 
-    buildCompareGridEl.replaceChildren(frag);
     if (drawTasks.length) {
-      requestAnimationFrame(() => {
-        for (const fn of drawTasks) fn();
-      });
+      let needsLayoutRedraw = false;
+      for (const fn of drawTasks) {
+        if (!fn()) needsLayoutRedraw = true;
+      }
+      if (needsLayoutRedraw) {
+        requestAnimationFrame(() => {
+          for (const fn of drawTasks) fn();
+        });
+      }
     }
   }
 
@@ -9082,9 +9230,11 @@ export function createLiveUi(ctx) {
     const totalAllTimeRuns = Math.max(runs.length, Number(build.total_runs) || 0);
     const tailSrc = recentMainTraceEvents.length ? recentMainTraceEvents : telTailEvents;
     const lastTailSeq = tailSrc.length ? (tailSrc[tailSrc.length - 1].seq || tailSrc.length) : 0;
-    const sig = `${build.run_id}|${effectiveRunStatus(build)}|${build.samples?.length || 0}|${build.modules?.length || 0}|${runs.length}|${totalAllTimeRuns}|${lastTailSeq}`;
+    const sampleBucket = Math.floor((build.samples?.length || 0) / 6);
+    const sig = `${build.run_id}|${effectiveRunStatus(build)}|${sampleBucket}|${build.modules?.length || 0}|${runs.length}|${totalAllTimeRuns}|${lastTailSeq}`;
     if (!fromHistorySelect && sig === lastBuildAnalysisRenderSig) return;
     lastBuildAnalysisRenderSig = sig;
+    const prevFleetScrollTop = buildAnalysisDeckEl.querySelector?.('.bad-fleet-tbl-wrap')?.scrollTop || 0;
 
     const an = analyzeComputeBuild(build);
     const fleet = analyzeFleetRuns(runs, effectiveRunStatus);
@@ -9503,6 +9653,10 @@ export function createLiveUi(ctx) {
 
     frag.appendChild(pFleet);
     buildAnalysisDeckEl.replaceChildren(frag);
+    if (prevFleetScrollTop > 0) {
+      const nextWrap = buildAnalysisDeckEl.querySelector?.('.bad-fleet-tbl-wrap');
+      if (nextWrap) nextWrap.scrollTop = prevFleetScrollTop;
+    }
   }
 
   function ensureTelemetryBuildLoaded() {
@@ -9715,6 +9869,7 @@ export function createLiveUi(ctx) {
       rigResizeRaf = 0;
       const b = currentRenderedBuild || ctx.getLatestBuild?.();
       if (b && (!livePaneEl.hidden || ctx.getCurrentMode() === 'telemetry')) {
+        lastBuildStackRenderSig = '';
         renderBuildTelemetry(b);
       }
       const lo = ctx.getLatestLeanOsBuild?.();
