@@ -537,6 +537,18 @@
       "wasm_profile": "mobile_instant"
     },
     {
+      "key": "cell_probe_cic0",
+      "tier": "PhysProof · Tier-0 CIC₀ (<30ms)",
+      "module": "PhysProof.Foundations.Complexity.CellProbeCleanRoom0",
+      "decl": "PhysProof.Complexity.CellProbeCleanRoom0.cellProbe0_cleanState_certificate",
+      "summary": "Clean-room finitary cell-probe clean-state compiler reducing mutable depth-<=L probe/write trees to read-only, read-once depth-<=L trees with extensional soundness and concrete rfl witness (DR-20261215-97B8, PP-0210) [Tier-0 Pure CIC_0: 126 cone decls, 0 axioms, 0 quots, 0 opaques, 29.0 ms in nanoda_lib Wasm].",
+      "url": "/proof-cell_probe_cic0.ndjson.gz",
+      "gz_bytes": 40783,
+      "raw_bytes": 255731,
+      "wasm_profile": "mobile_instant",
+      "zero_axioms": true
+    },
+    {
       "key": "cmos0_vault_gate",
       "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
       "module": "PhysProofSoC.Cmos0",

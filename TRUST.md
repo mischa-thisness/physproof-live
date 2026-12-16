@@ -30,11 +30,11 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 <!-- BEGIN TRUST-PINS -->
 | Pin Key | Value | Primary Source |
 | :--- | :--- | :--- |
-| `pinned_sha` | `8ae22978393ed58677dd1b4adf7617358d1e58b3` | `physproof-live` `HEAD` |
+| `pinned_sha` | `033d4493b5aba071c8397c646ed7eae1f70b7101` | `physproof-live` `HEAD` |
 | `nanoda_lib_version` | `0.4.33` | `public/kernel.wasm` (`ammkrn/nanoda_lib`) |
 | `wasm_cores` | `10` | `physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel` |
 | `allowlisted_source_repos` | `17` | `src/source_registry.ts` (`SOURCE_REPO_SPECS`) |
-| `verified_closures` | `85` | `public/data/proofs.json` (`46` `PhysProof` + `39` `system`) |
+| `verified_closures` | `86` | `public/data/proofs.json` (`47` `PhysProof` + `39` `system`) |
 | `mcp_tools` | `16` | `src/agent_interop.ts` & `public/webmcp.js` |
 | `mcp_resources` | `11` | `src/agent_interop.ts` |
 | `docs_indexed` | `75` | `public/docs_data.js` (`100%` of 5-repo `docs/**/*.md` + `5` root `TRUST.md` + `NOTICE.md`) |

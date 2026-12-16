@@ -308,11 +308,12 @@ APACHE_FORBIDDEN_SUBLICENSE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 
 TRUST_HEADLINE_RE = re.compile(
     r"\*\*Headline Scope Grades\*\*[^\n]*\*\*(\d+)\*\*\s+pillar headlines\s*\("
-    r"`whole=(\d+)`,\s*`clauses=(\d+)`,\s*`conditional_on=(\d+)`,\s*`toy_model=(\d+)`\)"
+    r"`whole=(\d+)`,\s*`clauses=(\d+)`,\s*(?:`special_case=(\d+)`,\s*)?`conditional_on=(\d+)`,\s*`toy_model=(\d+)`\)"
 )
 README_HEADLINE_RE = re.compile(
     r"Complete\s+(\d+)-Headline\s+Graded\s+Scope\s+Ledger\s*\([^\n]*?:\s*"
     r"(\d+)\s+<code>whole</code>\s*·\s*(\d+)\s+<code>clauses</code>\s*·\s*"
+    r"(?:(\d+)\s+<code>special_case</code>\s*·\s*)?"
     r"(\d+)\s+<code>conditional_on</code>\s*·\s*(\d+)\s+<code>toy_model</code>\)"
 )
 
@@ -734,7 +735,7 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
     trust_txt = trust_p.read_text(encoding="utf-8", errors="replace")
 
     ledger_total = 0
-    ledger_grades = {g: 0 for g in ("whole", "clauses", "conditional_on", "toy_model")}
+    ledger_grades = {g: 0 for g in ("whole", "clauses", "special_case", "conditional_on", "toy_model")}
     for src_p in [ledger_p, *_shard_gate_files(repo)]:
         src_txt = src_p.read_text(encoding="utf-8", errors="replace")
         rel_lbl = src_p.relative_to(repo).as_posix()
@@ -746,11 +747,11 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
         active = re.split(r"/--\r?\nerror:", src_txt.split("assert_headline_scope_count")[0])[0]
         file_grades = {
             g: len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
-            for g in ("whole", "clauses", "conditional_on", "toy_model")
+            for g in ("whole", "clauses", "special_case", "conditional_on", "toy_model")
         }
         other_grades_total = sum(
             len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
-            for g in ("more_general", "special_case", "statement_only", "refutes")
+            for g in ("more_general", "statement_only", "refutes")
         )
         if sum(file_grades.values()) + other_grades_total != file_total:
             violations["trust_md_parity"].append(
@@ -771,8 +772,9 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
     t_grades = {
         "whole": int(m_trust.group(2)),
         "clauses": int(m_trust.group(3)),
-        "conditional_on": int(m_trust.group(4)),
-        "toy_model": int(m_trust.group(5)),
+        "special_case": int(m_trust.group(4)) if m_trust.group(4) is not None else 0,
+        "conditional_on": int(m_trust.group(5)),
+        "toy_model": int(m_trust.group(6)),
     }
     if t_total != ledger_total or t_grades != ledger_grades:
         violations["trust_md_parity"].append(
@@ -793,8 +795,9 @@ def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
             r_grades = {
                 "whole": int(m_readme.group(2)),
                 "clauses": int(m_readme.group(3)),
-                "conditional_on": int(m_readme.group(4)),
-                "toy_model": int(m_readme.group(5)),
+                "special_case": int(m_readme.group(4)) if m_readme.group(4) is not None else 0,
+                "conditional_on": int(m_readme.group(5)),
+                "toy_model": int(m_readme.group(6)),
             }
             if r_total != ledger_total or r_grades != ledger_grades:
                 violations["readme_md_parity"].append(

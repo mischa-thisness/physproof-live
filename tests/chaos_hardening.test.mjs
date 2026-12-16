@@ -325,5 +325,5 @@ test('Chaos 6: Wasm byte caps, SIMD graph.wasm shrink, & frontend/worker hardeni
   assert.ok(appSrc.includes("currentMode !== 'control' || Boolean(st['ctrl-phase'] && st['ctrl-osc'])"));
 
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  assert.ok(htmlSrc.includes('id="stack-proof-cnt">85<'));
+  assert.ok(htmlSrc.includes('id="stack-proof-cnt">86<'));
 });
