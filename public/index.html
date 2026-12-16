@@ -287,14 +287,19 @@
 
       <div id="live-rig-strip" class="live-rig-strip live-rig-dock" hidden aria-label="Live PhysProof Colab Build Telemetry">
         <div id="rig-inst-tabs" class="rig-inst-tabs" role="tablist" aria-label="Active Colab instances" hidden></div>
-        <div class="rig-row">
+        <div class="rig-row rig-row-top">
           <span id="rig-badge" class="badge badge-live">COLAB</span>
           <span id="rig-host" class="rig-txt">—</span>
           <span id="rig-cu" class="rig-cu">—</span>
+          <button id="rig-specs-toggle" class="btn btn-xs rig-specs-btn" type="button" aria-expanded="false" aria-controls="rig-specs-panel" title="Toggle full Colab machine hardware, CPU cache/flags, disk, OS &amp; run metadata">SPECS ▾</button>
         </div>
-        <div class="rig-row">
+        <div id="rig-specs-panel" class="rig-specs-panel" hidden></div>
+        <div class="rig-row rig-row-chart">
           <span id="rig-metrics" class="rig-metrics">CPU — · RAM — · IO —</span>
-          <canvas id="live-rig-spark" class="rig-spark" width="140" height="22"></canvas>
+          <div class="rig-spark-wrap">
+            <canvas id="live-rig-spark" class="rig-spark" width="240" height="32"></canvas>
+            <div id="rig-spark-axis" class="rig-spark-axis" aria-label="Chart time scale"></div>
+          </div>
         </div>
       </div>
 
@@ -352,14 +357,19 @@
             </span>
           </div>
           <div id="lean-os-rig-strip" class="live-rig-strip" hidden aria-label="Live OS Build Telemetry">
-            <div class="rig-row">
+            <div class="rig-row rig-row-top">
               <span id="lo-rig-badge" class="badge badge-live">OS</span>
               <span id="lo-rig-host" class="rig-txt">—</span>
               <span id="lo-rig-cu" class="rig-cu">—</span>
+              <button id="lo-rig-specs-toggle" class="btn btn-xs rig-specs-btn" type="button" aria-expanded="false" aria-controls="lo-rig-specs-panel" title="Toggle full OS build machine specs">SPECS ▾</button>
             </div>
-            <div class="rig-row">
+            <div id="lo-rig-specs-panel" class="rig-specs-panel" hidden></div>
+            <div class="rig-row rig-row-chart">
               <span id="lo-rig-metrics" class="rig-metrics">CPU — · RAM — · IO —</span>
-              <canvas id="lo-rig-spark" class="rig-spark" width="140" height="22"></canvas>
+              <div class="rig-spark-wrap">
+                <canvas id="lo-rig-spark" class="rig-spark" width="240" height="32"></canvas>
+                <div id="lo-rig-spark-axis" class="rig-spark-axis" aria-label="Chart time scale"></div>
+              </div>
             </div>
           </div>
           <div id="live-feed-lean-os" class="live-feed" role="log" aria-live="off"></div>
@@ -813,14 +823,17 @@
             <div class="spark-box">
               <div class="spark-hdr"><span>CPU % &amp; LOAD</span><span id="sp-cpu-val" class="c-live">—</span></div>
               <canvas id="build-spark-cpu" class="build-canvas" width="380" height="58"></canvas>
+              <div id="sp-cpu-axis" class="rig-spark-axis" aria-label="CPU chart time scale"></div>
             </div>
             <div class="spark-box">
               <div class="spark-hdr"><span>MEMORY (GB)</span><span id="sp-ram-val" class="c-pure">—</span></div>
               <canvas id="build-spark-ram" class="build-canvas" width="380" height="58"></canvas>
+              <div id="sp-ram-axis" class="rig-spark-axis" aria-label="Memory chart time scale"></div>
             </div>
             <div class="spark-box">
               <div class="spark-hdr"><span>DISK + NET IO (MB/s)</span><span id="sp-io-val" class="c-sorry">—</span></div>
               <canvas id="build-spark-io" class="build-canvas" width="380" height="58"></canvas>
+              <div id="sp-io-axis" class="rig-spark-axis" aria-label="IO chart time scale"></div>
             </div>
           </div>
           <div id="build-analytics-strip" class="build-analytics-strip"></div>

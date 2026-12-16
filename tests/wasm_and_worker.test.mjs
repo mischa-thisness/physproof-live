@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.45');
+  assert.equal(initJson.result.serverInfo.version, '0.18.46');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.45');
+    assert.equal(doc.version, '0.18.46');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5637,4 +5637,63 @@ test('v0.18.45 compact single-line LEAN progress rows, middle-elided modules & z
 
   assert.ok(liveCss.includes('.ev-inline.ev-lean{flex-wrap:nowrap;align-items:center;') && liveCss.includes('.ev-body-lean{display:flex;flex-wrap:nowrap;'));
   assert.ok(liveSrc.includes('const tailMod = leanInlineStrip && bodyHasSrcLink ? null : makeModNode();'));
+});
+
+test('v0.18.46 Colab Live time-scale axis, rich rig hardware specs & interactive sparkline scrub', async () => {
+  const {
+    shortRigCpuModel,
+    formatRigHostSummary,
+    computeSparkTimeAxis,
+    findSampleAtFrac,
+  } = await import('../public/live_ui.js');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+
+  assert.equal(shortRigCpuModel('Intel(R) Xeon(R) CPU @ 2.20GHz'), 'Xeon 2.20GHz');
+  const sum = formatRigHostSummary({
+    runtime_tier: 'CPU High-RAM',
+    accelerator: 'None (CPU High-RAM)',
+    cpu_model: 'Intel(R) Xeon(R) CPU @ 2.20GHz',
+    cpu_cores: 8,
+    cpu_cache: 'L1d 128 KiB / L3 55 MiB (1 instance)',
+    ram_total_gb: 50.99,
+    disk_free_gb: 204.6,
+    disk_total_gb: 225.8,
+    machine_type: 'gce-colab-8vcpu-51gb',
+    distro: 'Ubuntu 24.04.5 LTS',
+    gcp_region: 'Council Bluffs, Iowa',
+    edge_colo: 'ORD',
+    asn: 'AS396982',
+  });
+  assert.ok(sum.includes('CPU High-RAM') && sum.includes('Xeon 2.20GHz (8c · 55M L3)') && sum.includes('51GB RAM') && sum.includes('205/226G disk') && sum.includes('gce-colab-8vcpu-51gb') && sum.includes('Ubuntu 24.04'));
+  assert.ok(!sum.includes('None (CPU High-RAM)'), 'Compact summary must omit None accelerator');
+
+  const gpuSum = formatRigHostSummary({ runtime_tier: 'GPU', accelerator: 'NVIDIA L4', cpu_cores: 12, ram_total_gb: 53 });
+  assert.ok(gpuSum.includes('NVIDIA L4'));
+
+  const baseTs = 1797383416000;
+  const smps = [
+    { ts: baseTs, cpu_pct: 15, ram_used_gb: 1.7, ram_total_gb: 51 },
+    { ts: baseTs + 600_000, cpu_pct: 88, ram_used_gb: 4.1, ram_total_gb: 51 },
+    { ts: baseTs + 1_313_000, cpu_pct: 100, ram_used_gb: 7.5, ram_total_gb: 51 },
+  ];
+  const ax = computeSparkTimeAxis(smps);
+  assert.equal(ax?.startTs, baseTs);
+  assert.equal(ax?.endTs, baseTs + 1_313_000);
+  assert.equal(ax?.spanLabel, '21m 53s');
+  assert.equal(ax?.sampleCount, 3);
+  const hit0 = findSampleAtFrac(smps, 0);
+  assert.equal(hit0?.index, 0);
+  assert.equal(hit0?.offsetS, 0);
+  const hitMid = findSampleAtFrac(smps, 0.46);
+  assert.equal(hitMid?.index, 1);
+
+  assert.ok(htmlSrc.includes('id="rig-spark-axis"') && htmlSrc.includes('id="rig-specs-toggle"') && htmlSrc.includes('id="rig-specs-panel"'));
+  assert.ok(htmlSrc.includes('id="sp-cpu-axis"') && htmlSrc.includes('id="sp-ram-axis"') && htmlSrc.includes('id="sp-io-axis"'));
+  assert.ok(liveCss.includes('.rig-spark-axis{') && liveCss.includes('.rig-specs-panel{'));
+  assert.ok(appCss.length <= 160000 && appJs.length <= 131650);
+  assert.ok(/ASSET_REV = '0\.18\.(?:4[6-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8\d|[9]\d)'/.test(workerSrc));
 });
