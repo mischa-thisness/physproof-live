@@ -61,9 +61,6 @@
             <button id="tab-control" class="btn mode-btn" data-ctrl="tab" type="button" role="tab" aria-selected="false" title="Offline-First 240Hz Symplectic Mechanics &amp; Control Lab (control.wasm Canvas2D + nanoda_lib) (6 / C)"><span>CONTROL</span></button>
           </div>
         </nav>
-        <button id="agents-toggle" class="btn btn-agents hide-md" data-ctrl="ghost" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">
-          <span>MCP</span>
-        </button>
         <button id="live-toggle" class="btn btn-live" data-ctrl="cta-live" type="button" aria-pressed="false" title="Live Verification Feed Drawer: Physics, OS &amp; Silicon (8 / L)">
           <span id="live-dot" class="dot" aria-hidden="true"></span>
           <span id="live-label">LIVE</span>
@@ -1364,7 +1361,7 @@ LIMIT 50</pre>
   </main>
 
   <footer class="ftr" role="contentinfo">
-    <span class="ftr-keys"><kbd>/</kbd> filter · <kbd>⌘K</kbd> command · <kbd>1–9</kbd> views · <kbd>Shift+F</kbd> focus · <kbd>]</kbd> fold · <kbd>V</kbd> verify · <button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
+    <span class="ftr-keys"><span class="ftr-k-core"><kbd>/</kbd> filter · <kbd>⌘K</kbd> cmd · <kbd>1–9</kbd> views</span><span class="ftr-k-ext"> · <kbd>]</kbd> fold · <kbd>V</kbd> verify</span><button id="shortcuts-btn" class="ftr-help-btn" type="button" aria-expanded="false" aria-controls="shortcuts-pop" title="Show all keyboard shortcuts (?)">?</button></span>
     <div class="ftr-right" aria-label="Repositories, Specs and Build Command">
       <span class="ftr-grp">
         <a id="repo-link" class="ftr-link" href="https://github.com/mischa-thisness/PhysProof" target="_blank" rel="noopener">PhysProof ↗</a>
@@ -1382,6 +1379,7 @@ LIMIT 50</pre>
         <a class="ftr-link" href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
       </span>
       <span class="ftr-sep hide-sm" aria-hidden="true">│</span>
+      <button id="agents-toggle" class="ftr-build-btn ftr-mcp-btn hide-sm" type="button" aria-expanded="false" aria-controls="agents-pop" title="Read-Only Remote MCP Server, Markdown Briefing &amp; Agent Discovery Hub (A)">MCP</button>
       <button id="copy-agent-prompt" class="ftr-build-btn ftr-prompt-btn hide-sm" type="button" title="Copy universal AI agent prompt for full zero-auth access to PhysProof Live (MCP, source proxy, manifests, live feeds &amp; telemetry)">
         <code id="agent-prompt-lbl">Agent Prompt</code>
       </button>
@@ -1420,7 +1418,7 @@ LIMIT 50</pre>
     </div>
   </div>
 
-  <div id="agents-pop" class="shortcuts-pop stack-pop agents-pop" hidden role="dialog" aria-label="Agent Interoperability and Read-Only Remote MCP Hub">
+  <div id="agents-pop" class="shortcuts-pop agents-pop" hidden role="dialog" aria-label="Agent Interoperability and Read-Only Remote MCP Hub">
     <div class="sp-hdr">
       <span>WE LOVE AI · AGENTS, BOTS &amp; REMOTE MCP (ZERO AUTH)</span>
       <span class="ag-pop-hdr-r">

@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.46');
+  assert.equal(initJson.result.serverInfo.version, '0.18.47');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.46');
+    assert.equal(doc.version, '0.18.47');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5696,4 +5696,22 @@ test('v0.18.46 Colab Live time-scale axis, rich rig hardware specs & interactive
   assert.ok(liveCss.includes('.rig-spark-axis{') && liveCss.includes('.rig-specs-panel{'));
   assert.ok(appCss.length <= 160000 && appJs.length <= 131650);
   assert.ok(/ASSET_REV = '0\.18\.(?:4[6-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8\d|[9]\d)'/.test(workerSrc));
+});
+
+test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsible compressed shortcuts', () => {
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+
+  const hdrBlock = htmlSrc.slice(htmlSrc.indexOf('<header '), htmlSrc.indexOf('</header>'));
+  const ftrBlock = htmlSrc.slice(htmlSrc.indexOf('<footer '), htmlSrc.indexOf('</footer>'));
+  assert.ok(!hdrBlock.includes('id="agents-toggle"'), 'MCP button must be removed from top navigation bar');
+  assert.ok(ftrBlock.includes('id="agents-toggle"') && ftrBlock.includes('ftr-mcp-btn'), 'MCP button must live in footer with compact button styling');
+  assert.ok(ftrBlock.indexOf('id="agents-toggle"') < ftrBlock.indexOf('id="copy-agent-prompt"'), 'MCP button must sit directly next to Agent Prompt');
+  assert.ok(htmlSrc.includes('id="agents-pop" class="shortcuts-pop agents-pop"'), 'MCP popover must anchor upward above footer without top-anchored stack-pop');
+  assert.ok(!ftrBlock.includes('Shift+F'), 'Footer shortcut strip must omit Shift+F');
+  assert.ok(ftrBlock.includes('class="ftr-k-core"') && ftrBlock.includes('class="ftr-k-ext"') && ftrBlock.includes('id="shortcuts-btn"'));
+  assert.ok(cssSrc.includes('.ftr-mcp-btn{') && cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1240px){.ftr-k-core{display:none}}'));
+  assert.ok(cssSrc.length <= 160000);
+  assert.ok(/ASSET_REV = '0\.18\.(?:4[7-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[1-9]|9\d)'/.test(workerSrc));
 });
