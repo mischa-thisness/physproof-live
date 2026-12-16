@@ -80,8 +80,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.68';
-const ROOT_CACHE_PATH = '/__edge_root_v102';
+const ASSET_REV = '0.18.69';
+const ROOT_CACHE_PATH = '/__edge_root_v103';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v55';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v55';
 
@@ -403,6 +403,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/lab-campaigns.json',
   '/engine.bin',
   '/physproof.bin',
+  '/vendor.bin',
   '/graph.bin',
   '/soc-die.bin',
 ]);
@@ -1661,6 +1662,43 @@ async function handleBinaryCorpus(
   });
 }
 
+async function handleVendorBinary(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  return withEdgeCache(`${url.origin}/vendor.bin`, request, ctx, async () => {
+    try {
+      const obj = await env.CORPUS_R2.get('head/vendor.bin');
+      if (obj) {
+        return new Response(obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/x-protobuf',
+            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+            'Use-As-Dictionary': 'match="/vendor.bin"',
+            ETag: obj.httpEtag,
+            'X-Corpus-Source': 'r2',
+            ...SECURITY_HEADERS,
+            ...READONLY_AGENT_HEADERS,
+          },
+        });
+      }
+    } catch (err) {
+      console.error(JSON.stringify({ event: 'r2_vendor_bin_fallback', error: String(err) }));
+    }
+
+    const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/vendor.bin', request.url)));
+    return withReadonlyAgentHeaders(assetRes, {
+      'Content-Type': 'application/x-protobuf',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+      'Use-As-Dictionary': 'match="/vendor.bin"',
+      'X-Corpus-Source': 'assets',
+    });
+  });
+}
+
 async function handleGraphBinary(
   request: Request,
   env: Env,
@@ -2762,6 +2800,30 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, crc32: crc, sha });
   }
 
+  if (target === 'vendor.bin') {
+    const buf = await request.arrayBuffer();
+    if (buf.byteLength === 0 || buf.byteLength > 8 * 1024 * 1024) {
+      return jsonResponse({ error: 'vendor_bin_size_out_of_bounds', max_bytes: 8 * 1024 * 1024 }, 413);
+    }
+    const errCode = validatePpl2Wasm(buf);
+    if (errCode !== 0) {
+      return jsonResponse({ error: 'invalid_vendor_ppl3_wasm_check', code: errCode }, 400);
+    }
+    const crc = crc32HexWasm(new Uint8Array(buf));
+    await env.CORPUS_R2.put('head/vendor.bin', buf, {
+      httpMetadata: { contentType: 'application/x-protobuf' },
+      customMetadata: { crc32: crc },
+    });
+    if (sha) {
+      await env.CORPUS_R2.put(`snapshots/${sha}/vendor.bin`, buf, {
+        httpMetadata: { contentType: 'application/x-protobuf' },
+        customMetadata: { crc32: crc },
+      });
+    }
+    ctx.waitUntil(purgeEdgeCache(url.origin, ['/vendor.bin']));
+    return jsonResponse({ ok: true, file: 'vendor.bin', bytes: buf.byteLength, crc32: crc, sha });
+  }
+
   if (target === 'graph.bin') {
     const buf = await request.arrayBuffer();
     if (buf.byteLength === 0 || buf.byteLength > 4 * 1024 * 1024) {
@@ -3448,6 +3510,10 @@ async function dispatchFetch(
 
   if (pathname === '/physproof.bin') {
     return handleBinaryCorpus(request, env, ctx);
+  }
+
+  if (pathname === '/vendor.bin') {
+    return handleVendorBinary(request, env, ctx);
   }
 
   if (pathname === '/graph.bin') {

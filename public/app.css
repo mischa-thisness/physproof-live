@@ -163,6 +163,7 @@ kbd{border:1px solid var(--rule-hi);padding:0 4px;color:var(--ink-2);font-family
 .controls.is-wide-cols .col-preset-group{display:none}
 .more-filters-wrap{position:relative}
 #more-filters-btn[aria-expanded="true"],#more-filters-btn.has-active{border-color:var(--live);color:var(--live);background:var(--bg-row-active)}
+#vendor-toggle[aria-pressed="true"]{border-color:rgba(56,189,248,.58);color:var(--live);background:rgba(56,189,248,.14)}
 .more-filters-pop{position:absolute;top:calc(100% + 5px);left:0;right:auto;width:min(440px,92vw);background:var(--s1);border:1px solid var(--rule-hi);padding:10px 12px;z-index:40;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 32px rgba(0,0,0,.9)}
 .mfp-hdr{font-size:10px;letter-spacing:.08em;color:var(--ink-3);margin-bottom:5px}
 .mfp-chips{display:flex;flex-wrap:wrap;gap:5px}

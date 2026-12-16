@@ -1491,6 +1491,279 @@ def compute_trust_contracts(
     }
 
 
+VENDOR_DECL_NAME_RE = re.compile(
+    r"^\s*(?:(?:public|private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|class|inductive|opaque)\s+([A-Za-z_][A-Za-z0-9_'.]*)",
+    re.MULTILINE,
+)
+VENDOR_DECL_RE = re.compile(
+    r"^\s*(?:(?:public|private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
+    r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance|opaque)\b",
+    re.MULTILINE,
+)
+VENDOR_THM_RE = re.compile(
+    r"^\s*(?:(?:public|private|protected|noncomputable|partial|unsafe|local|scoped|meta)\s+)*"
+    r"(?:theorem|lemma)\b",
+    re.MULTILINE,
+)
+VENDOR_IMPORT_RE = re.compile(
+    r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)",
+    re.MULTILINE,
+)
+
+
+def extract_vendor_bin(
+    repo: Path,
+    out_dir: Path,
+    head_ts: int,
+    file_ts: dict[str, int],
+    file_commits: dict[str, int],
+) -> dict[str, Any]:
+    """Extract all remaining audited vendor/*.lean trees (e.g. openai-math, openai-pi-exponent)
+    into a strictly lazy PPL3 binary sidecar (`vendor.bin`, +0 B cold boot on `physproof.bin`)."""
+    vendor_base = repo / "vendor"
+    core_vendor_trees = {"lean-quantuminfo", "elliptic-pde"}
+    vfiles: list[tuple[Path, str, str, str]] = []
+    if vendor_base.is_dir():
+        for tree_dir in sorted(vendor_base.iterdir()):
+            if not tree_dir.is_dir() or tree_dir.name in core_vendor_trees or tree_dir.name.startswith("."):
+                continue
+            area_name = f"vendor/{tree_dir.name}"
+            for p in sorted(tree_dir.rglob("*.lean")):
+                if ".lake" in p.parts:
+                    continue
+                rel = p.relative_to(repo).as_posix()
+                mod_name = p.relative_to(tree_dir).as_posix()[:-5].replace("/", ".")
+                vfiles.append((p, rel, mod_name, area_name))
+
+    if not vfiles:
+        return {"count": 0, "bytes": 0, "sha256": "", "loc": 0, "decls": 0, "theorems": 0, "sorrys": 0, "axioms": 0, "max_depth": 0}
+
+    mods: list[dict[str, Any]] = []
+    mod_imports: dict[str, list[str]] = {}
+    for p, rel, mod_name, area_name in vfiles:
+        src = p.read_text(encoding="utf-8", errors="replace")
+        loc = src.count("\n") + (1 if src and not src.endswith("\n") else 0)
+        desc = extract_module_docstring(src)
+        code = strip_lean_comments_and_strings(src)
+        decls = len(VENDOR_DECL_RE.findall(code))
+        theorems = len(VENDOR_THM_RE.findall(code))
+        sorrys = len(SORRY_WORD_RE.findall(code))
+        axioms = len(AXIOM_RE.findall(code))
+        guard_count = len(PURE_GUARD_RE.findall(code))
+        has_nd = bool(NATIVE_DECIDE_RE.search(code))
+        has_unsafe = bool(UNSAFE_WORD_RE.search(code))
+        imps = VENDOR_IMPORT_RE.findall(code)
+        mod_imports[mod_name] = imps
+        if not desc:
+            names = [n.rsplit(".", 1)[-1] for n in VENDOR_DECL_NAME_RE.findall(code)[:3]]
+            sub_domain = mod_name.split(".")[1] if "." in mod_name else area_name
+            if names:
+                desc = f"{sub_domain} · {', '.join(names)}"
+            else:
+                desc = f"{area_name} Lean 4 module ({theorems} thm, {decls} decls)"
+        ts = file_ts.get(rel, head_ts)
+        age_days = max(0, int((head_ts - ts) // 86400))
+        commits = file_commits.get(rel, 1)
+        mods.append(
+            {
+                "path": mod_name,
+                "area": area_name,
+                "desc": desc[:140],
+                "loc": loc,
+                "decls": decls,
+                "theorems": theorems,
+                "sorrys": sorrys,
+                "axioms": axioms,
+                "imports_out": len(imps),
+                "imports_in": 0,
+                "pure": (sorrys == 0 and axioms == 0),
+                "guarded": guard_count > 0,
+                "native_decide": has_nd,
+                "unsafe_kw": has_unsafe,
+                "commits": commits,
+                "age_days": age_days,
+            }
+        )
+
+    known = {m["path"]: i for i, m in enumerate(mods)}
+    n_mods = len(mods)
+    out_adj: list[list[int]] = [[] for _ in range(n_mods)]
+    in_adj: list[list[int]] = [[] for _ in range(n_mods)]
+    for si, m in enumerate(mods):
+        seen_d: set[int] = set()
+        for imp in mod_imports.get(m["path"], ()):
+            di = known.get(imp)
+            if di is not None and di != si and di not in seen_d:
+                seen_d.add(di)
+                mods[di]["imports_in"] += 1
+                out_adj[si].append(di)
+                in_adj[di].append(si)
+
+    # Iterative topological depth (safe for deep DAGs without hitting Python recursion limit)
+    depth_arr = [0] * n_mods
+    indeg = [len(out_adj[i]) for i in range(n_mods)]
+    q = [i for i in range(n_mods) if indeg[i] == 0]
+    qi = 0
+    while qi < len(q):
+        u = q[qi]
+        qi += 1
+        du = depth_arr[u] + 1
+        for par in in_adj[u]:
+            if du > depth_arr[par]:
+                depth_arr[par] = du
+            indeg[par] -= 1
+            if indeg[par] == 0:
+                q.append(par)
+    max_depth = max(depth_arr) if depth_arr else 0
+
+    trans_taint = [False] * n_mods
+    debt_hop = [-1] * n_mods
+    debt_roots: list[int] = []
+    for idx, m in enumerate(mods):
+        if m["sorrys"] > 0 or m["axioms"] > 0:
+            trans_taint[idx] = True
+            debt_hop[idx] = 0
+            debt_roots.append(idx)
+    qi = 0
+    q_hop = list(debt_roots)
+    while qi < len(q_hop):
+        cur = q_hop[qi]
+        qi += 1
+        nh = debt_hop[cur] + 1
+        for nxt in in_adj[cur]:
+            if debt_hop[nxt] == -1 or nh < debt_hop[nxt]:
+                debt_hop[nxt] = nh
+                trans_taint[nxt] = True
+                q_hop.append(nxt)
+
+    blast_arr = [0] * n_mods
+    for root in debt_roots:
+        seen = bytearray(n_mods)
+        seen[root] = 1
+        stk = [root]
+        cnt = 0
+        while stk:
+            cur = stk.pop()
+            for nxt in in_adj[cur]:
+                if not seen[nxt]:
+                    seen[nxt] = 1
+                    cnt += 1
+                    stk.append(nxt)
+        blast_arr[root] = cnt
+
+    area_counts = Counter(m["area"] for m in mods)
+    areas = sorted(area_counts.keys())
+    area_to_id = {a: i for i, a in enumerate(areas)}
+
+    strings_buf = bytearray()
+    area_table_buf = bytearray()
+    for a in areas:
+        ab = a.encode("utf-8")
+        off = len(strings_buf)
+        strings_buf.extend(ab)
+        strings_buf.append(0)
+        area_table_buf.extend(struct.pack("<III", off, len(ab), area_counts[a]))
+
+    records_buf = bytearray()
+    total_loc = sum(m["loc"] for m in mods)
+    total_decls = sum(m["decls"] for m in mods)
+    total_theorems = sum(m["theorems"] for m in mods)
+    total_sorrys = sum(m["sorrys"] for m in mods)
+    total_axioms = sum(m["axioms"] for m in mods)
+    pure_count = sum(1 for m in mods if m["pure"])
+
+    for idx, m in enumerate(mods):
+        pb = m["path"].encode("utf-8")
+        db = m["desc"].encode("utf-8")
+        rec_off = len(strings_buf)
+        strings_buf.extend(pb)
+        strings_buf.append(32)
+        strings_buf.extend(db)
+        strings_buf.append(0)
+        total_len = min(len(pb) + 1 + len(db), 65535)
+        is_tainted = trans_taint[idx]
+        flags = (
+            (1 if m["pure"] else 0)
+            | (2 if m["sorrys"] else 0)
+            | (4 if m["axioms"] else 0)
+            | 8  # FLAG_VENDOR
+            | (16 if (m["pure"] and not is_tainted) else 0)
+            | (32 if is_tainted else 0)
+            | (64 if m["guarded"] else 0)
+            | (128 if m["native_decide"] else 0)
+            | (2048 if m["unsafe_kw"] else 0)
+        )
+        hop_nib = 15 if debt_hop[idx] < 0 else min(14, debt_hop[idx])
+        rec = struct.pack(
+            "<IHHIHHHHHHBBBBBBBB",
+            rec_off,
+            min(len(pb), 65535),
+            min(len(db), 65535),
+            m["loc"],
+            min(m["decls"], 65535),
+            area_to_id[m["area"]],
+            min(m["theorems"], 65535),
+            flags,
+            min(blast_arr[idx], 65535),
+            total_len,
+            min(m["sorrys"], 255),
+            min(m["axioms"], 255),
+            min(m["imports_out"], 255),
+            min(m["imports_in"], 255),
+            min(m["age_days"], 255),
+            min(depth_arr[idx], 255),
+            min(m["commits"], 255),
+            hop_nib,
+        )
+        records_buf.extend(rec)
+
+    while len(area_table_buf) % 16 != 0:
+        area_table_buf.append(0)
+    while len(records_buf) % 16 != 0:
+        records_buf.append(0)
+    while len(strings_buf) % 16 != 0:
+        strings_buf.append(0)
+    strings_buf.extend(b"\x00" * 16)
+
+    areas_offset = 64
+    records_offset = areas_offset + len(area_table_buf)
+    strings_offset = records_offset + len(records_buf)
+    header = struct.pack(
+        "<4sIIIIIIIIIIIIIII",
+        b"PPL3",
+        3,
+        n_mods,
+        len(areas),
+        total_loc,
+        total_decls,
+        total_sorrys,
+        total_axioms,
+        pure_count,
+        n_mods,
+        areas_offset,
+        records_offset,
+        strings_offset,
+        len(strings_buf),
+        head_ts,
+        total_theorems,
+    )
+    vblob = bytes(header) + bytes(area_table_buf) + bytes(records_buf) + bytes(strings_buf)
+    vsha = hashlib.sha256(vblob).hexdigest()
+    (out_dir / "vendor.bin").write_bytes(vblob)
+    return {
+        "count": n_mods,
+        "bytes": len(vblob),
+        "sha256": vsha,
+        "loc": total_loc,
+        "decls": total_decls,
+        "theorems": total_theorems,
+        "sorrys": total_sorrys,
+        "axioms": total_axioms,
+        "max_depth": max_depth,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract PhysProof into PPL3 + PPLG + tags.json + meta.json")
     parser.add_argument("--physproof-dir", help="Path to local PhysProof repository")
@@ -1513,6 +1786,7 @@ def main() -> None:
     parser.add_argument("--print-funnels", action="store_true", help="Print Step 2 Dual Zero-Token Discovery Funnels (A + B)")
     parser.add_argument("--write-funnels", help="Optional path to write discovery funnels JSON")
     parser.add_argument("--stamp-trust", action="store_true", help="Stamp Tier-B TRUST-PINS in all 5 repo TRUST.md contracts (never weakens Tier-A ratchets)")
+    parser.add_argument("--vendor-only", action="store_true", help="Only extract the lazy audited vendor.bin PPL3 sidecar (vendor/openai-math + vendor/openai-pi-exponent)")
     args = parser.parse_args()
 
     repo = resolve_physproof_dir(args.physproof_dir)
@@ -1524,6 +1798,15 @@ def main() -> None:
 
     t0 = time.perf_counter()
     head_sha, head_ts, head_msg, file_ts, file_commits = get_git_info(repo)
+    if args.vendor_only:
+        vres = extract_vendor_bin(repo, out_dir, head_ts, file_ts, file_commits)
+        dt = time.perf_counter() - t0
+        print(
+            f"Extracted {vres['count']:,} lazy vendor modules ({vres['loc']:,} LOC, "
+            f"{vres['theorems']:,}/{vres['decls']:,} thms/decls, {vres['sorrys']} sorry, {vres['axioms']} axiom, "
+            f"max_depth=L{vres['max_depth']}) -> vendor.bin PPL3 ({vres['bytes']:,} B, sha256:{vres['sha256'][:12]}) in {dt:.2f}s"
+        )
+        return
     toolchain = (repo / "lean-toolchain").read_text(encoding="utf-8").strip()
     manifest = json.loads((repo / "lake-manifest.json").read_text(encoding="utf-8"))
     mathlib_rev = ""
@@ -1919,6 +2202,7 @@ def main() -> None:
         raise RuntimeError(f"PPL3 physproof.bin ({len(bin_blob)} B) exceeds physproof.wasm BIN_CAP (917504 B)")
     bin_sha256 = hashlib.sha256(bin_blob).hexdigest()
     (out_dir / "physproof.bin").write_bytes(bin_blob)
+    vendor_bin_res = extract_vendor_bin(repo, out_dir, head_ts, file_ts, file_commits)
 
     # Compact GPU-ready PPLG binary DAG (16B aligned node records + 8B directed edges)
     area_members: dict[int, list[int]] = {i: [] for i in range(len(areas))}
@@ -2149,6 +2433,7 @@ def main() -> None:
         f"Extracted {len(modules)} modules ({total_loc:,} LOC, {total_theorems:,}/{total_decls:,} thms/decls, "
         f"{pure_count}/{proj_count} local pure, {trans_pure_count}/{proj_count} trans-pure [{meta['stats']['trans_pure_pct']}%]) -> "
         f"physproof.bin PPL3 ({len(bin_blob):,} B, sha256:{bin_sha256[:12]}), "
+        f"vendor.bin PPL3 ({vendor_bin_res['count']:,} mods, {vendor_bin_res['bytes']:,} B), "
         f"graph.bin PPLG v3 ({graph_blob_len:,} B, {graph_edge_count:,} edges), "
         f"tags.json ({len(tags_json):,} B, {tags_payload['count']} PP-XXXX tags, {len(scopes_list)} scopes, "
         f"{len(bib_map)} bib, {perm_gap_mod_count} perm_gaps via {perm_sorry_source}), "

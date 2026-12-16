@@ -211,8 +211,14 @@ const builtWallByMod = new Map();
 const liveTracesByMod = new Map();
 const liveActiveByMod = new Map();
 let virtualRows = [];
-const rowAt = (id) => (id >= rows.length ? virtualRows[id - rows.length] : rows[id]);
-const LIVE_MOD_RE = /^(?:PhysProof|QuantumInfo|ClassicalInfo)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
+let vendorIdx = null, vendorOn = false, vendorLoadP = null;
+const VENDOR_AREA_BASE = 1000;
+const rowAt = (id) => {
+  if (id < rows.length) return rows[id];
+  const vn = vendorIdx ? vendorIdx.count : 0;
+  return id < rows.length + vn ? vendorIdx.rowAt(id - rows.length) : virtualRows[id - rows.length - vn];
+};
+const LIVE_MOD_RE = /^(?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
 const VIRTUAL_BASE = {
   isVirtual: true, desc: 'In-flight live proof (pending next PPL3 snapshot)',
   locStr: '—', thmDeclStr: '—', thmPctStr: '—', depthStr: '—', impStr: '—', blastStr: 'LIVE', blastClass: 'c-live',
@@ -260,7 +266,7 @@ function hasProfiledColabData() {
   return false;
 }
 
-const BUILT_DUR_RE = /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|QuantumInfo|PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Za-z0-9_.'-]+)*)\s+\(([\d.]+)(ms|s)\)/;
+const BUILT_DUR_RE = /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|OAI|EllipticPdes|QuantumInfo|PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Za-z0-9_.'-]+)*)\s+\(([\d.]+)(ms|s)\)/;
 function recordBuiltDurationFromEvent(ev) {
   if (!ev || typeof ev.text !== 'string') return false;
   const m = BUILT_DUR_RE.exec(ev.text);
@@ -734,7 +740,7 @@ function bindRowSlot(slot, modId) {
   slot.sLdot.classList.toggle('is-working', isW);
   slot.el.classList.toggle('is-live', !hideDot);
   slot.el.classList.toggle('is-working', isW);
-  slot.btnGraph.hidden = Boolean(m.isVirtual);
+  slot.btnGraph.hidden = Boolean(m.isVirtual || m.isVendor);
 
   const pr = proofMap.get(m.path);
   const hideVer = !pr;
@@ -1000,15 +1006,51 @@ function applyAuditPreset(name) {
   syncFilterUi(); syncLiveConnections(); runSearch(true);
 }
 
+function syncVendorUi() {
+  const b = el('vendor-toggle');
+  if (b) {
+    const n = vendorIdx ? vendorIdx.count : (meta?.stats?.audited_vendored_modules || 9095);
+    b.textContent = vendorLoadP && !vendorIdx ? 'LOADING…' : vendorOn ? `VENDOR ON (+${fmtCompactNum(n)})` : `+${fmtNum(n)} VENDOR`;
+    b.setAttribute('aria-pressed', vendorOn ? 'true' : 'false');
+  }
+  if (!areaSelect) return;
+  for (const o of [...areaSelect.options]) if (parseInt(o.value, 10) >= VENDOR_AREA_BASE) o.remove();
+  if (vendorOn && vendorIdx) {
+    for (const a of vendorIdx.areas) {
+      areaSelect.appendChild(Object.assign(document.createElement('option'), { value: String(VENDOR_AREA_BASE + a.id), textContent: `${a.name} (${fmtNum(a.count)})` }));
+    }
+    if (areaFilter >= VENDOR_AREA_BASE) areaSelect.value = String(areaFilter);
+  }
+}
+function setVendorEnabled(on, reset = true) {
+  vendorOn = Boolean(on);
+  if (!vendorOn && areaFilter >= VENDOR_AREA_BASE) { areaFilter = -1; if (areaSelect) areaSelect.value = '-1'; }
+  if (vendorOn && !vendorIdx) {
+    vendorLoadP ||= import(assetUrl('/vendor_index.js'))
+      .then((m) => m.loadVendorIndex({ assetUrl, getHeadSha: () => meta?.head_sha }))
+      .then((vi) => {
+        vendorIdx = vi;
+        if (activeIds.length < rows.length + vi.count + 256) activeIds = new Uint32Array(rows.length + vi.count + 256);
+        syncVendorUi();
+        if (vendorOn && wasmInstance) runSearch(reset);
+        return vi;
+      })
+      .catch(() => { vendorOn = false; vendorLoadP = null; syncVendorUi(); return null; });
+    syncVendorUi();
+    return;
+  }
+  syncVendorUi();
+  if (wasmInstance) runSearch(reset);
+}
+
 function runSearch(resetScroll = true) {
   if (!wasmInstance) return 0;
   const { written } = encoder.encodeInto(qInput.value, queryView);
   const t0 = performance.now();
   const wasmSort = sortMode >= 12 ? 0 : sortMode;
-  let hits;
-  let parsedLiveOnly = false;
-  hits = wasmInstance.exports.parse_and_search_v4(written, areaFilter, reqFlags, forbidFlags, scopeFilter, wasmSort, sortDir);
-  parsedLiveOnly = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 508, 1)[0] !== 0;
+  const isVendArea = areaFilter >= VENDOR_AREA_BASE;
+  let hits = isVendArea ? 0 : wasmInstance.exports.parse_and_search_v4(written, areaFilter, reqFlags, forbidFlags, scopeFilter, wasmSort, sortDir);
+  let parsedLiveOnly = isVendArea ? /\bis:live\b/i.test(qInput.value) : new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 508, 1)[0] !== 0;
   if (parsedLiveOnly !== liveQueryOnly) {
     liveQueryOnly = parsedLiveOnly;
     if (liveQueryOnly) autoLiveCols = true;
@@ -1027,28 +1069,35 @@ function runSearch(resetScroll = true) {
   let outCount = 0;
   virtualRows = [];
   const hasCellSet = Boolean(customModuleSet && customModuleSet.paths.size > 0);
+  const cellSet = hasCellSet ? customModuleSet.paths : null;
   if (effLiveOnly || hasCellSet) {
-    const cellSet = hasCellSet ? customModuleSet.paths : null;
     for (let i = 0; i < hits; i++) {
-      const id = outU32[i];
-      const p = rows[id]?.path;
-      if (!p) continue;
-      if (cellSet && !cellSet.has(p)) continue;
-      if (effLiveOnly && !liveInfoFor(p)) continue;
+      const id = outU32[i], p = rows[id]?.path;
+      if (!p || (cellSet && !cellSet.has(p)) || (effLiveOnly && !liveInfoFor(p))) continue;
       activeIds[outCount++] = id;
     }
-  } else {
+  } else if (hits > 0) {
     activeIds.set(outU32.subarray(0, hits), 0);
     outCount = hits;
+  }
+
+  const vn = vendorIdx ? vendorIdx.count : 0;
+  if (vendorOn && vendorIdx) {
+    outCount = vendorIdx.filterAndMerge({
+      coreIds: activeIds, coreCount: outCount, coreLen: rows.length, coreRowAt: (id) => rows[id],
+      query: qInput.value, vendorAreaId: isVendArea ? areaFilter - VENDOR_AREA_BASE : -1,
+      coreAreaSelected: areaFilter >= 0 && !isVendArea,
+      reqFlags, forbidFlags, scopeFilter, sortMode, sortDir, effLiveOnly, cellSet, liveInfoFor, outBuf: activeIds,
+    });
   }
 
   if ((sortMode === 13 || effLiveOnly) && !hasCellSet && areaFilter === -1 && reqFlags === 0 && scopeFilter === -1 && liveActiveByMod.size) {
     const qLow = qInput.value.replace(/\b-?is:[a-z0-9_-]+/gi, '').trim().toLowerCase(), cut = Date.now() - 864e5;
     for (const [p, la] of liveActiveByMod) {
-      if (pathToRowId.get(p) !== undefined || (la.ts > 0 && la.ts < cut) || (qLow && !p.toLowerCase().includes(qLow)) || outCount >= activeIds.length) continue;
+      if (pathToRowId.get(p) !== undefined || (vendorOn && vendorIdx?.idForPath(p) !== undefined) || (la.ts > 0 && la.ts < cut) || (qLow && !p.toLowerCase().includes(qLow)) || outCount >= activeIds.length) continue;
       const st = la.status === 'working' ? 'WORKING' : 'IN-FLIGHT';
-      virtualRows.push({ ...VIRTUAL_BASE, path: p, status: st, statusRich: st, statLbl: st, url: `https://github.com/mischa-thisness/PhysProof/blob/main/${p.replace(/\./g, '/')}.lean` });
-      activeIds[outCount++] = rows.length + virtualRows.length - 1;
+      virtualRows.push({ ...VIRTUAL_BASE, path: p, status: st, statusRich: st, statLbl: st, url: githubUrlFor({ path: p }) });
+      activeIds[outCount++] = rows.length + vn + virtualRows.length - 1;
     }
   }
 
@@ -1083,7 +1132,7 @@ function runSearch(resetScroll = true) {
   } else if (activeCursor >= activeCount) {
     activeCursor = Math.max(0, activeCount - 1);
   }
-  matchCountEl.textContent = `${activeCount}/${rows.length + virtualRows.length}`;
+  matchCountEl.textContent = `${fmtNum(activeCount)}/${fmtNum(rows.length + (vendorOn ? vn : 0) + virtualRows.length)}`;
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
   recordEngineLatencySample(dtUs);
   updateColumnHeaders();
@@ -1148,7 +1197,7 @@ function ensureDossierUiLoaded() {
 async function openModuleDossier(modId, ext = null) {
   if (!ext && modId >= rows.length) {
     const vm = rowAt(modId);
-    if (vm) return openModuleDossier(-1, { modPath: vm.path, repo: 'physproof', relPath: `${vm.path.replace(/\./g, '/')}.lean`, githubUrl: vm.url, label: 'LIVE IN-FLIGHT' });
+    if (vm) return openModuleDossier(-1, { modPath: vm.path, repo: 'physproof', relPath: vm.relPath || `${vm.path.replace(/\./g, '/')}.lean`, githubUrl: vm.url, label: vm.isVendor ? vm.area.toUpperCase() : 'LIVE IN-FLIGHT' });
   }
   if (!modDossierEl || !mdBodyEl || (!ext && (modId < 0 || modId >= rows.length))) return;
   const already = !ext && openDossierId === modId && !openExternalDossierInfo && !modDossierEl.hidden && mdBodyEl.childElementCount > 0;
@@ -1280,16 +1329,18 @@ function renderHudMicroViz(allRows) {
     });
     mountHudViz('hud-viz-pure', svg, `${fullPure}/${areas.length} areas 100% pure`);
   }
-  {
-    const B = 8, svg = mkSvg(), slotW = W / B, bw = Math.max(4, slotW - 2).toFixed(1); let maxH = 1;
-    for (let i = 0; i < B; i++) if (hv[32 + i] > maxH) maxH = hv[32 + i];
-    for (let i = 0; i < B; i++) {
-      const v = hv[32 + i]; if (!v) continue;
-      const bh = Math.max(2, Math.round((H - 3) * Math.sqrt(v / maxH)));
-      svg.appendChild(svgEl('rect', { x: +(i * slotW + 1).toFixed(1), y: H - 1 - bh, width: bw, height: bh, class: i === 0 ? 'hsvg-bar-sorry' : 'hsvg-bar-sorry-dim' }));
+  const mkBars = (off, n, pad, useSqrt, clsFn) => {
+    const svg = mkSvg(), slotW = W / n, bw = Math.max(3, slotW - pad).toFixed(1);
+    let maxV = 1;
+    for (let i = 0; i < n; i++) if (hv[off + i] > maxV) maxV = hv[off + i];
+    for (let i = 0; i < n; i++) {
+      const v = hv[off + i]; if (!v) continue;
+      const bh = Math.max(2, Math.round((H - 3) * (useSqrt ? Math.sqrt(v / maxV) : v / maxV)));
+      svg.appendChild(svgEl('rect', { x: +(i * slotW + pad / 2).toFixed(1), y: H - 1 - bh, width: bw, height: bh, class: clsFn(i) }));
     }
-    mountHudViz('hud-viz-sorry', svg, `${permGaps} perm · med ${medHop} hops`);
-  }
+    return svg;
+  };
+  mountHudViz('hud-viz-sorry', mkBars(32, 8, 2, true, (i) => (i === 0 ? 'hsvg-bar-sorry' : 'hsvg-bar-sorry-dim')), `${permGaps} perm · med ${medHop} hops`);
   {
     const wasmCnt = proofMap?.size || 0, guardPct = Math.round((100 * guarded) / nProj), svg = mkSvg(false);
     let cx = 0;
@@ -1308,27 +1359,9 @@ function renderHudMicroViz(allRows) {
     svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
     mountHudViz('hud-viz-axioms', svg, `${guardPct}% guarded${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
   }
-  {
-    const B = 16, svg = mkSvg(), slotW = W / B, bw = Math.max(3, slotW - 1.4).toFixed(1); let maxB = 1;
-    for (let i = 0; i < B; i++) if (hv[i] > maxB) maxB = hv[i];
-    for (let i = 0; i < B; i++) {
-      if (!hv[i]) continue;
-      const bh = Math.max(2, Math.round(((H - 3) * hv[i]) / maxB));
-      svg.appendChild(svgEl('rect', { x: (i * slotW + 0.7).toFixed(1), y: H - 1 - bh, width: bw, height: bh, class: i >= 10 ? 'hsvg-bar-live' : 'hsvg-bar' }));
-    }
-    const thmPct = meta?.stats?.total_decls ? Math.round((100 * (meta.stats.total_theorems || 0)) / meta.stats.total_decls) : 0;
-    mountHudViz('hud-viz-decls', svg, `${thmPct}% theorems · med ${medLoc} LOC`);
-  }
-  {
-    const B = 12, svg = mkSvg(), slotW = W / B, bw = Math.max(3, slotW - 1.6).toFixed(1); let maxB = 1;
-    for (let i = 0; i < B; i++) if (hv[18 + i] > maxB) maxB = hv[18 + i];
-    for (let i = 0; i < B; i++) {
-      if (!hv[18 + i]) continue;
-      const bh = Math.max(2, Math.round((H - 3) * Math.sqrt(hv[18 + i] / maxB)));
-      svg.appendChild(svgEl('rect', { x: (i * slotW + 0.8).toFixed(1), y: H - 1 - bh, width: bw, height: bh, class: 'hsvg-bar-pillar' }));
-    }
-    mountHudViz('hud-viz-pillars', svg, `depth med L${medDepth} · p90 L${p90Depth}`);
-  }
+  const thmPct = meta?.stats?.total_decls ? Math.round((100 * (meta.stats.total_theorems || 0)) / meta.stats.total_decls) : 0;
+  mountHudViz('hud-viz-decls', mkBars(0, 16, 1.4, false, (i) => (i >= 10 ? 'hsvg-bar-live' : 'hsvg-bar')), `${thmPct}% theorems · med ${medLoc} LOC`);
+  mountHudViz('hud-viz-pillars', mkBars(18, 12, 1.6, true, () => 'hsvg-bar-pillar'), `depth med L${medDepth} · p90 L${p90Depth}`);
   renderEngineHudViz();
 }
 
@@ -1394,6 +1427,7 @@ function populateHeader(edgeInfo) {
   areaSelect.value = prevArea;
   if (areaSelect.value !== prevArea) areaSelect.value = '-1';
   watchAreasEl.replaceChildren(wFrag);
+  syncVendorUi();
 }
 
 let logWasmModPromise = null;
@@ -1543,145 +1577,58 @@ function applyBakedLiveHeader(mainSession, leanOsSession, socSession) {
 
 function ensureLiveUiLoaded() {
   if (liveUi) return Promise.resolve(liveUi);
-  if (!liveUiPromise) {
-    liveUiPromise = import(assetUrl('/live_ui.js'))
-      .then((mod) => {
-        liveUi = mod.createLiveUi({
-          el,
-          livePaneEl,
-          fmtNum,
-          fmtClock,
-          fmtDateClock,
-          fmtFullLocalUtc,
-          getLocalTzShort,
-          rootWsUrl,
-          isPageVisible,
-          isCompactViewport,
-          effectiveRunStatus,
-          recordBuiltDurationFromEvent,
-          applyFreshGlow,
-          stampFreshBatch,
-          loadLogWasmFactory,
-          getSharedSparkWasm: () => sharedSparkWasm,
-          setSharedSparkWasm: (st) => { if (!sharedSparkWasm) sharedSparkWasm = st; },
-          colabByMod,
-          builtWallByMod,
-          liveTracesByMod,
-          liveActiveByMod,
-          mergeLiveActiveModules,
-          getPathToRowId: () => pathToRowId,
-          openModuleDossierByPath,
-          setIndexLiveMode: (toggleOnly = false) => {
-            if (currentMode !== 'index') switchView('index');
-            if (toggleOnly && sortMode === 13) liveOnlyFilter = !liveOnlyFilter;
-            else { sortMode = 13; sortDir = 0; autoLiveCols = true; }
-            if (sortSelect) sortSelect.value = '13';
-            syncFilterUi(); syncResponsiveIndexPreset(false); syncLiveConnections(); runSearch(true);
-          },
-          mainTraceFreshAt,
-          buildSnapshotsByRunId,
-          recentMainTraceEvents,
-          recentSocTraceEvents,
-          getCurrentMode: () => currentMode,
-          getMeta: () => meta,
-          getRows: () => rows,
-          getColPreset: () => colPreset,
-          getLiveOnlyFilter: () => liveOnlyFilter,
-          getSortMode: () => sortMode,
-          getLatestBuild: () => latestBuild,
-          setLatestBuild: (b) => { latestBuild = b; },
-          getLatestLeanOsBuild: () => latestLeanOsBuild,
-          setLatestLeanOsBuild: (b) => { latestLeanOsBuild = b; },
-          siliconTheoryMap,
-          ensureTagsManifestLoaded,
-          ensureSocManifestLoaded,
-          getGraphController: () => graphController,
-          getRiscvController: () => riscvController,
-          getSocController: () => socController,
-          getBakedLiveSessions: () => bakedLiveSessions,
-          setMainSessionActive: (v) => { mainSessionActive = Boolean(v); },
-          setLiveRoomsActive: (n) => { liveRoomsActiveCount = Math.max(0, Number(n) || 0); },
-          switchView,
-          toggleLive,
-          openLeanViewer,
-          openJournalFocus,
-          ensureKernelDrawer,
-          openSiliconView,
-          focusIndexQuery: (modPath) => {
-            switchView('index');
-            qInput.value = modPath;
-            runSearch(true);
-          },
-          scheduleIndexLiveRefresh,
-          syncIndexLivePresetChrome,
-          updateColumnHeaders,
-          runSearch,
-          renderPool,
-        });
-        return liveUi;
-      })
-      .catch((err) => {
-        liveUiPromise = null;
-        console.error('live_ui load failed:', err);
-        return null;
-      });
-  }
+  liveUiPromise ||= import(assetUrl('/live_ui.js')).then((mod) => (liveUi = mod.createLiveUi({
+    el, livePaneEl, fmtNum, fmtClock, fmtDateClock, fmtFullLocalUtc, getLocalTzShort, rootWsUrl, isPageVisible, isCompactViewport,
+    effectiveRunStatus, recordBuiltDurationFromEvent, applyFreshGlow, stampFreshBatch, loadLogWasmFactory,
+    colabByMod, builtWallByMod, liveTracesByMod, liveActiveByMod, mergeLiveActiveModules, openModuleDossierByPath,
+    mainTraceFreshAt, buildSnapshotsByRunId, recentMainTraceEvents, recentSocTraceEvents, siliconTheoryMap,
+    ensureTagsManifestLoaded, ensureSocManifestLoaded, switchView, toggleLive, openLeanViewer, openJournalFocus,
+    ensureKernelDrawer, openSiliconView, scheduleIndexLiveRefresh, syncIndexLivePresetChrome, updateColumnHeaders, runSearch, renderPool,
+    getSharedSparkWasm: () => sharedSparkWasm, setSharedSparkWasm: (st) => { if (!sharedSparkWasm) sharedSparkWasm = st; },
+    getPathToRowId: () => pathToRowId,
+    setIndexLiveMode: (toggleOnly = false) => {
+      if (currentMode !== 'index') switchView('index');
+      if (toggleOnly && sortMode === 13) liveOnlyFilter = !liveOnlyFilter;
+      else { sortMode = 13; sortDir = 0; autoLiveCols = true; }
+      if (sortSelect) sortSelect.value = '13';
+      syncFilterUi(); syncResponsiveIndexPreset(false); syncLiveConnections(); runSearch(true);
+    },
+    getCurrentMode: () => currentMode, getMeta: () => meta, getRows: () => rows, getColPreset: () => colPreset,
+    getLiveOnlyFilter: () => liveOnlyFilter, getSortMode: () => sortMode,
+    getLatestBuild: () => latestBuild, setLatestBuild: (b) => { latestBuild = b; },
+    getLatestLeanOsBuild: () => latestLeanOsBuild, setLatestLeanOsBuild: (b) => { latestLeanOsBuild = b; },
+    getGraphController: () => graphController, getRiscvController: () => riscvController, getSocController: () => socController,
+    getBakedLiveSessions: () => bakedLiveSessions,
+    setMainSessionActive: (v) => { mainSessionActive = Boolean(v); },
+    setLiveRoomsActive: (n) => { liveRoomsActiveCount = Math.max(0, Number(n) || 0); },
+    focusIndexQuery: (modPath) => {
+      switchView('index'); qInput.value = modPath;
+      if (!vendorOn && /^OAI\./i.test(modPath)) setVendorEnabled(true, true);
+      else runSearch(true);
+    },
+  }))).catch((err) => { liveUiPromise = null; console.error('live_ui load failed:', err); return null; });
   return liveUiPromise;
 }
 
 function syncLiveConnections() {
-  const drawerOpen = !livePaneEl.hidden;
-  const indexNeedsLive = currentMode === 'index' && (colPreset === 'live' || liveOnlyFilter || sortMode === 12 || sortMode === 13);
-  const needsAny =
-    currentMode === 'graph' ||
-    currentMode === 'riscv' ||
-    currentMode === 'soc' ||
-    indexNeedsLive ||
-    drawerOpen;
-  if (liveUi) {
-    liveUi.syncLiveConnections();
-  } else if (needsAny) {
-    ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
-  }
+  const needsAny = currentMode === 'graph' || currentMode === 'riscv' || currentMode === 'soc' || !livePaneEl.hidden
+    || (currentMode === 'index' && (colPreset === 'live' || liveOnlyFilter || sortMode === 12 || sortMode === 13));
+  if (liveUi) liveUi.syncLiveConnections();
+  else if (needsAny) ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
 }
 
 function ensureTelemetryUiLoaded() {
   if (telemetryUi) return Promise.resolve(telemetryUi);
-  if (!telemetryUiPromise) {
-    telemetryUiPromise = import(assetUrl('/telemetry_ui.js'))
-      .then((mod) => {
-        telemetryUi = mod.createTelemetryUi({
-          el,
-          fmtNum,
-          fmtDateClock,
-          fmtLocalYmdHm,
-          fmtFullLocalUtc,
-          fmtAgo,
-          getLocalTzShort,
-          rootWsUrl,
-          isPageVisible,
-          applyFreshGlow,
-          stampFreshBatch,
-          loadLogWasmFactory,
-          assetUrl,
-          getCurrentMode: () => currentMode,
-          setSharedSparkWasm: (st) => { sharedSparkWasm = st; },
-          onSparkWasmReady: () => liveUi?.onSparkWasmReady?.(),
-          onBuildSnapshot: (b) => ensureLiveUiLoaded().then((lui) => lui?.scheduleBuildTelemetryRender(b, false)),
-          onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d, false)),
-          ensureLiveUiLoaded,
-          setAgentsOpen: (open) => setAgentsOpenRef(open),
-          getEngineStats: () => ({ coldBootMs: coldBootMsLast, searchLatencyHist, binBytes: meta?.bin_bytes || 0, modCount: rows.length }),
-          switchView,
-        });
-        return telemetryUi;
-      })
-      .catch((err) => {
-        telemetryUiPromise = null;
-        console.error('telemetry_ui load failed:', err);
-        return null;
-      });
-  }
+  telemetryUiPromise ||= import(assetUrl('/telemetry_ui.js')).then((mod) => (telemetryUi = mod.createTelemetryUi({
+    el, fmtNum, fmtDateClock, fmtLocalYmdHm, fmtFullLocalUtc, fmtAgo, getLocalTzShort, rootWsUrl, isPageVisible,
+    applyFreshGlow, stampFreshBatch, loadLogWasmFactory, assetUrl, ensureLiveUiLoaded, switchView,
+    getCurrentMode: () => currentMode, setSharedSparkWasm: (st) => { sharedSparkWasm = st; },
+    onSparkWasmReady: () => liveUi?.onSparkWasmReady?.(),
+    onBuildSnapshot: (b) => ensureLiveUiLoaded().then((lui) => lui?.scheduleBuildTelemetryRender(b, false)),
+    onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d, false)),
+    setAgentsOpen: (open) => setAgentsOpenRef(open),
+    getEngineStats: () => ({ coldBootMs: coldBootMsLast, searchLatencyHist, binBytes: meta?.bin_bytes || 0, modCount: rows.length }),
+  }))).catch((err) => { telemetryUiPromise = null; console.error('telemetry_ui load failed:', err); return null; });
   return telemetryUiPromise;
 }
 
@@ -2144,7 +2091,10 @@ function wireEvents() {
     if (currentMode !== 'telemetry') renderPool(false);
   }, { passive: true });
 
-  qInput.addEventListener('input', () => runSearch(true));
+  qInput.addEventListener('input', () => {
+    if (!vendorOn && !vendorLoadP && /(?:^|\s)(?:oai\.|is:vendor\b)/i.test(qInput.value)) setVendorEnabled(true, true);
+    else runSearch(true);
+  });
   areaSelect.addEventListener('change', () => {
     areaFilter = parseInt(areaSelect.value, 10);
     for (const b of watchAreasEl.querySelectorAll('.warea')) {
@@ -2217,7 +2167,7 @@ function wireEvents() {
     if (b.dataset.flag) {
       const bit = parseInt(b.dataset.flag, 10);
       reqFlags ^= bit;
-      if (bit === FLAG_VENDOR && (reqFlags & FLAG_VENDOR)) forbidFlags &= ~FLAG_VENDOR;
+      if (bit === FLAG_VENDOR && (reqFlags & FLAG_VENDOR)) { forbidFlags &= ~FLAG_VENDOR; if (!vendorOn) setVendorEnabled(true, true); }
     } else if (b.dataset.forbid) {
       const bit = parseInt(b.dataset.forbid, 10);
       forbidFlags ^= bit;
@@ -2408,6 +2358,7 @@ function wireEvents() {
   onClick(hudToggleBtn, () => setHudCollapsed(true));
   onClick(hudExpandBtn, () => setHudCollapsed(false));
 
+  onClick(el('vendor-toggle'), () => setVendorEnabled(!vendorOn));
   onClick(el('hud-cell-mods'), resetAllFilters);
   const toggleHudFlag = (bit) => () => { reqFlags = reqFlags === bit ? 0 : bit; forbidFlags = 0; liveOnlyFilter = false; syncFilterUi(); syncLiveConnections(); runSearch(true); };
   onClick(el('hud-cell-pure'), toggleHudFlag(FLAG_TRANS_PURE));
@@ -2613,173 +2564,53 @@ async function boot() {
     const areaNameById = new Map((meta?.areas || []).map((a) => [a.id, a.name]));
     rawRows = new Array(modCount);
     decodePplRow = (i) => {
-    const r = recBase + i * stride;
-    const off = dv.getUint32(r, true);
-    const plen = dv.getUint16(r + 4, true);
-    const dlen = dv.getUint16(r + 6, true);
-    const loc = dv.getUint32(r + 8, true);
-    const decls = dv.getUint16(r + 12, true);
-    const areaId = dv.getUint16(r + 14, true);
-    let theorems = 0;
-    let flags = 0;
-    let blast = 0;
-    let sorrys = 0;
-    let axioms = 0;
-    let impOut = 0;
-    let impIn = 0;
-    let age = 0;
-    let depth = 0;
-    let commits = 1;
-    let debtHop = 15;
-    let scopeIdx = -1;
-
-    if (isV3) {
-      theorems = dv.getUint16(r + 16, true);
-      flags = dv.getUint16(r + 18, true);
-      blast = dv.getUint16(r + 20, true);
-      sorrys = dv.getUint8(r + 24);
-      axioms = dv.getUint8(r + 25);
-      impOut = dv.getUint8(r + 26);
-      impIn = dv.getUint8(r + 27);
-      age = dv.getUint8(r + 28);
-      depth = dv.getUint8(r + 29);
-      commits = dv.getUint8(r + 30);
-      const mp = dv.getUint8(r + 31);
-      debtHop = mp & 0x0f;
-      const sNib = (mp >>> 4) & 0x0f;
-      scopeIdx = sNib > 0 ? sNib - 1 : -1;
-    } else {
-      sorrys = dv.getUint8(r + 16);
-      axioms = dv.getUint8(r + 17);
-      impOut = dv.getUint8(r + 18);
-      impIn = dv.getUint8(r + 19);
-      flags = dv.getUint8(r + 20);
-      age = dv.getUint8(r + 21);
-    }
-
-    const path = decoder.decode(u8.subarray(strBase + off, strBase + off + plen));
-    const rawDesc = dlen
-      ? decoder.decode(u8.subarray(strBase + off + plen + 1, strBase + off + plen + 1 + dlen))
-      : '';
-    const areaName = areaNameById.get(areaId) || '(Root)';
-    const vendored = (flags & FLAG_VENDOR) !== 0;
-    const desc = rawDesc || `${vendored ? 'Vendored ' : ''}${areaName} Lean 4 module (${theorems} thm, ${decls} decls, ${loc} LOC)`;
-    const status = sorrys > 0 ? `SORRY:${sorrys}` : axioms > 0 ? `AXIOM:${axioms}` : vendored ? 'VENDOR' : 'PURE';
-    const statClass = sorrys > 0 ? 'c-sorry' : axioms > 0 ? 'c-ax' : vendored ? '' : 'c-pure';
-    const isWarnTrust = (flags & (FLAG_UNSAFE | FLAG_ND)) !== 0;
-    const statIco = sorrys > 0 ? '#ig-sorry' : axioms > 0 ? '#ig-ax' : vendored ? '#ig-vend' : isWarnTrust ? '#ig-warn' : '#ig-pure';
-    const statTrail = !sorrys && !axioms && !vendored && !isWarnTrust && (flags & FLAG_GUARDED) ? '#ig-guard' : '';
-    const statLbl = sorrys > 0 ? `SORRY ${sorrys}` : axioms > 0 ? `AXIOM ${axioms}` : vendored ? 'VENDOR' : (flags & FLAG_UNSAFE) ? 'PURE !U' : (flags & FLAG_ND) ? 'PURE !ND' : 'PURE';
-    const statTone = sorrys > 0 ? 'st-pill st-sorry' : (axioms > 0 || isWarnTrust) ? 'st-pill st-ax' : vendored ? 'st-vend' : 'st-pure';
-    const trustSuffix = (flags & FLAG_UNSAFE)
-      ? ' !U'
-      : (flags & FLAG_ND)
-        ? ' !ND'
-        : (flags & FLAG_GUARDED)
-          ? ' ·G'
-          : '';
-    const statusRich = `${status}${trustSuffix}`;
-    const trustStr = (flags & FLAG_UNSAFE)
-      ? '!UNSAFE'
-      : (flags & FLAG_ND)
-        ? '!ND'
-        : (flags & FLAG_GUARDED)
-          ? 'GUARD'
-          : vendored
-            ? 'VEND'
-            : 'STD';
-    const trustClass = (flags & (FLAG_UNSAFE | FLAG_ND))
-      ? 'c-ax'
-      : (flags & FLAG_GUARDED)
-        ? 'c-pure'
-        : '';
-
-    let blastStr = '—';
-    let blastClass = '';
-    if (sorrys > 0) {
-      blastStr = `↓${blast}`;
-      blastClass = 'c-sorry';
-    } else if (axioms > 0) {
-      blastStr = `↓${blast}`;
-      blastClass = 'c-ax';
-    } else if ((flags & FLAG_TRANS_TAINT) !== 0) {
-      blastStr = `~${debtHop}h`;
-      blastClass = 'c-sorry';
-    } else if (!vendored) {
-      blastStr = '100%';
-      blastClass = 'c-blast-ok';
-    }
-
-    const thmPct = decls > 0 ? Math.round((100 * theorems) / decls) : 0;
-    const scopeGrade = scopeIdx >= 0 ? SCOPE_GRADES[scopeIdx] || '' : '';
-    const scopeStr = scopeGrade ? (SCOPE_SHORT[scopeGrade] || scopeGrade.toUpperCase()) : '—';
-    const scopeClass = scopeGradeClass(scopeGrade);
-    const auditFlags = [
-      (flags & FLAG_PILLAR) ? 'PP' : '',
-      (flags & FLAG_SCOPED) ? 'SCP' : '',
-      (flags & FLAG_PERM_GAP) ? 'GAP' : '',
-    ].filter(Boolean);
-
-    const ageStr = fmtAge(age);
-    const mobileStatStr = sorrys > 0 || axioms > 0
-      ? `${status} · ↓${blast}`
-      : (flags & FLAG_TRANS_TAINT)
-        ? `${status} · ~${debtHop}h`
-        : !vendored
-          ? `${status}${trustSuffix} · ⊤`
-          : 'VENDOR';
-    const mobileMetaStr = `L${depth} · ${theorems}t · ${fmtCompactNum(loc)}`;
-
-    const row = {
-      path,
-      desc,
-      vendored,
-      areaId,
-      area: areaName,
-      age,
-      loc,
-      decls,
-      theorems,
-      sorrys,
-      axioms,
-      flags,
-      blast,
-      depth,
-      commits,
-      debtHop,
-      scopeIdx,
-      scopeGrade,
-      locStr: String(loc),
-      declsStr: String(decls),
-      thmDeclStr: `${theorems}/${decls}`,
-      thmPctStr: decls > 0 ? `${thmPct}%` : '—',
-      depthStr: `L${depth}`,
-      impStr: `${impIn}/${impOut}`,
-      blastStr,
-      blastClass,
-      status,
-      statusRich,
-      statClass,
-      statIco,
-      statTrail,
-      statLbl,
-      statTone,
-      trustStr,
-      trustClass,
-      scopeStr,
-      scopeClass,
-      churnStr: `${commits}r`,
-      auditFlagsStr: auditFlags.length ? auditFlags.join(' ') : '—',
-      auditFlagsClass: (flags & FLAG_PILLAR) ? 'c-pillar' : (flags & FLAG_PERM_GAP) ? 'c-sorry' : '',
-      ageStr,
-      ageRevStr: `${ageStr}·${commits}`,
-      ageCls: age <= 0 ? 'age-0' : age <= 3 ? 'age-1' : age <= 14 ? 'age-2' : 'age-3',
-      revCls: commits >= 20 ? 'rev-3' : commits >= 8 ? 'rev-2' : commits >= 3 ? 'rev-1' : 'rev-0',
-      revSub: `×${commits}`,
-      mobileStatStr,
-      mobileMetaStr,
-      url: '',
-    };
+      const r = recBase + i * stride;
+      const off = dv.getUint32(r, true), plen = dv.getUint16(r + 4, true), dlen = dv.getUint16(r + 6, true);
+      const loc = dv.getUint32(r + 8, true), decls = dv.getUint16(r + 12, true), areaId = dv.getUint16(r + 14, true);
+      let theorems = 0, flags = 0, blast = 0, sorrys = 0, axioms = 0, impOut = 0, impIn = 0, age = 0, depth = 0, commits = 1, debtHop = 15, scopeIdx = -1;
+      if (isV3) {
+        theorems = dv.getUint16(r + 16, true); flags = dv.getUint16(r + 18, true); blast = dv.getUint16(r + 20, true);
+        sorrys = dv.getUint8(r + 24); axioms = dv.getUint8(r + 25); impOut = dv.getUint8(r + 26); impIn = dv.getUint8(r + 27);
+        age = dv.getUint8(r + 28); depth = dv.getUint8(r + 29); commits = dv.getUint8(r + 30);
+        const mp = dv.getUint8(r + 31), sNib = (mp >>> 4) & 0x0f;
+        debtHop = mp & 0x0f; scopeIdx = sNib > 0 ? sNib - 1 : -1;
+      } else {
+        sorrys = dv.getUint8(r + 16); axioms = dv.getUint8(r + 17); impOut = dv.getUint8(r + 18); impIn = dv.getUint8(r + 19);
+        flags = dv.getUint8(r + 20); age = dv.getUint8(r + 21);
+      }
+      const path = decoder.decode(u8.subarray(strBase + off, strBase + off + plen));
+      const rawDesc = dlen ? decoder.decode(u8.subarray(strBase + off + plen + 1, strBase + off + plen + 1 + dlen)) : '';
+      const areaName = areaNameById.get(areaId) || '(Root)', vendored = (flags & FLAG_VENDOR) !== 0;
+      const desc = rawDesc || `${vendored ? 'Vendored ' : ''}${areaName} Lean 4 module (${theorems} thm, ${decls} decls, ${loc} LOC)`;
+      const status = sorrys > 0 ? `SORRY:${sorrys}` : axioms > 0 ? `AXIOM:${axioms}` : vendored ? 'VENDOR' : 'PURE';
+      const statClass = sorrys > 0 ? 'c-sorry' : axioms > 0 ? 'c-ax' : vendored ? '' : 'c-pure';
+      const isWarnTrust = (flags & (FLAG_UNSAFE | FLAG_ND)) !== 0;
+      const statIco = sorrys > 0 ? '#ig-sorry' : axioms > 0 ? '#ig-ax' : vendored ? '#ig-vend' : isWarnTrust ? '#ig-warn' : '#ig-pure';
+      const statTrail = !sorrys && !axioms && !vendored && !isWarnTrust && (flags & FLAG_GUARDED) ? '#ig-guard' : '';
+      const statLbl = sorrys > 0 ? `SORRY ${sorrys}` : axioms > 0 ? `AXIOM ${axioms}` : vendored ? 'VENDOR' : (flags & FLAG_UNSAFE) ? 'PURE !U' : (flags & FLAG_ND) ? 'PURE !ND' : 'PURE';
+      const statTone = sorrys > 0 ? 'st-pill st-sorry' : (axioms > 0 || isWarnTrust) ? 'st-pill st-ax' : vendored ? 'st-vend' : 'st-pure';
+      const trustSuffix = (flags & FLAG_UNSAFE) ? ' !U' : (flags & FLAG_ND) ? ' !ND' : (flags & FLAG_GUARDED) ? ' ·G' : '';
+      const statusRich = `${status}${trustSuffix}`;
+      const trustStr = (flags & FLAG_UNSAFE) ? '!UNSAFE' : (flags & FLAG_ND) ? '!ND' : (flags & FLAG_GUARDED) ? 'GUARD' : vendored ? 'VEND' : 'STD';
+      const trustClass = isWarnTrust ? 'c-ax' : (flags & FLAG_GUARDED) ? 'c-pure' : '';
+      const [blastStr, blastClass] = sorrys > 0 ? [`↓${blast}`, 'c-sorry'] : axioms > 0 ? [`↓${blast}`, 'c-ax'] : (flags & FLAG_TRANS_TAINT) ? [`~${debtHop}h`, 'c-sorry'] : !vendored ? ['100%', 'c-blast-ok'] : ['—', ''];
+      const thmPct = decls > 0 ? Math.round((100 * theorems) / decls) : 0, scopeGrade = scopeIdx >= 0 ? SCOPE_GRADES[scopeIdx] || '' : '';
+      const scopeStr = scopeGrade ? (SCOPE_SHORT[scopeGrade] || scopeGrade.toUpperCase()) : '—', scopeClass = scopeGradeClass(scopeGrade);
+      const auditFlags = [(flags & FLAG_PILLAR) && 'PP', (flags & FLAG_SCOPED) && 'SCP', (flags & FLAG_PERM_GAP) && 'GAP'].filter(Boolean);
+      const ageStr = fmtAge(age);
+      const mobileStatStr = sorrys > 0 || axioms > 0 ? `${status} · ↓${blast}` : (flags & FLAG_TRANS_TAINT) ? `${status} · ~${debtHop}h` : !vendored ? `${status}${trustSuffix} · ⊤` : 'VENDOR';
+      const row = {
+        path, desc, vendored, areaId, area: areaName, age, loc, decls, theorems, sorrys, axioms, flags, blast, depth, commits, debtHop, scopeIdx, scopeGrade,
+        locStr: String(loc), declsStr: String(decls), thmDeclStr: `${theorems}/${decls}`, thmPctStr: decls > 0 ? `${thmPct}%` : '—',
+        depthStr: `L${depth}`, impStr: `${impIn}/${impOut}`, blastStr, blastClass, status, statusRich, statClass, statIco, statTrail, statLbl, statTone,
+        trustStr, trustClass, scopeStr, scopeClass, churnStr: `${commits}r`,
+        auditFlagsStr: auditFlags.length ? auditFlags.join(' ') : '—',
+        auditFlagsClass: (flags & FLAG_PILLAR) ? 'c-pillar' : (flags & FLAG_PERM_GAP) ? 'c-sorry' : '',
+        ageStr, ageRevStr: `${ageStr}·${commits}`,
+        ageCls: age <= 0 ? 'age-0' : age <= 3 ? 'age-1' : age <= 14 ? 'age-2' : 'age-3',
+        revCls: commits >= 20 ? 'rev-3' : commits >= 8 ? 'rev-2' : commits >= 3 ? 'rev-1' : 'rev-0',
+        revSub: `×${commits}`, mobileStatStr, mobileMetaStr: `L${depth} · ${theorems}t · ${fmtCompactNum(loc)}`, url: '',
+      };
     row.url = githubUrlFor(row);
     rawRows[i] = row;
     pathToRowId.set(path, i);

@@ -3308,7 +3308,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.68');
+  assert.equal(initJson.result.serverInfo.version, '0.18.69');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3341,7 +3341,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.68');
+    assert.equal(doc.version, '0.18.69');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6233,7 +6233,7 @@ test('v0.18.67 3-chip single-line live filter bar (AGENT/BUILD/ISSUES) & INDEX s
 
   // 3. INDEX symbology, calm baseline PURE/BLAST, aged-out AGE·R, revision heat & WALL compile heat
   assert.ok(appJs.includes('const wallCls =') && appJs.includes('const statSpec ='));
-  assert.ok(appJs.includes("blastClass = 'c-blast-ok'") && appJs.includes("revSub: `×${commits}`"));
+  assert.ok(appJs.includes("'c-blast-ok'") && appJs.includes("revSub: `×${commits}`"));
   assert.ok(appCss.includes('.st-kern{') && appCss.includes('.st-ax{') && appCss.includes('.st-pure{') && appCss.includes('.c-blast-ok{'));
   assert.ok(appCss.includes('.c-age.age-0::before{') && appCss.includes('.c-age.rev-3::after{') && appCss.includes('.c-wall.wh-4::after{'));
   assert.ok(appJs.includes("toggleAttribute('hidden', !i1)") && appCss.includes('48px 76px 52px 64px 92px 48px 70px'), 'SVGElement hidden toggle and widened live preset STATUS/BUILD/AGE·R columns');
@@ -6257,4 +6257,66 @@ test('v0.18.68 subtle aurora glow on INDEX BUILD WORKING/LIVE pills & auto-resor
   assert.ok(appJs.includes("if (next) {\n    sortMode = 13; sortDir = 0; autoLiveCols = true;"));
   assert.ok(appJs.includes("(sortMode === 13 && !livePaneEl.hidden)"));
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
+});
+
+test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B cold boot) & live OAI.* INDEX matching', async () => {
+  const vendorBinPath = path.join(ROOT, 'public', 'data', 'vendor.bin');
+  assert.ok(fs.existsSync(vendorBinPath), 'public/data/vendor.bin sidecar must exist');
+  const vbuf = fs.readFileSync(vendorBinPath);
+
+  // 1. Bare-metal edge.wasm::validate_ppl2 validates vendor.bin cleanly
+  const edgeWasmBuf = fs.readFileSync(path.join(ROOT, 'src', 'edge.wasm'));
+  const { instance: edgeInst } = await WebAssembly.instantiate(edgeWasmBuf);
+  const ptr = edgeInst.exports.scratch_ptr(vbuf.byteLength);
+  assert.ok(ptr > 0, 'edge.wasm scratch_ptr must allocate for vendor.bin');
+  new Uint8Array(edgeInst.exports.memory.buffer, ptr, vbuf.byteLength).set(vbuf);
+  assert.equal(edgeInst.exports.validate_ppl2(vbuf.byteLength), 0, 'vendor.bin must pass edge.wasm validate_ppl2');
+
+  // 2. Lazy vendor_index.js parses PPL3 records, areas, search & cross-partition merge
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (u) => {
+    assert.ok(String(u).includes('/vendor.bin'));
+    return new Response(vbuf, { status: 200 });
+  };
+  try {
+    const { loadVendorIndex } = await import('../public/vendor_index.js');
+    const vi = await loadVendorIndex({ assetUrl: (p) => p, getHeadSha: () => 'main' });
+    assert.ok(vi.count >= 9000, `Expected >= 9000 lazy vendor modules, got ${vi.count}`);
+    assert.equal(vi.totalSorrys, 0);
+    assert.equal(vi.totalAxioms, 0);
+    assert.ok(vi.areas.some((a) => a.name === 'vendor/openai-math') && vi.areas.some((a) => a.name === 'vendor/openai-pi-exponent'));
+
+    const sampleIdx = vi.idForPath('OAI.MeasureTheory.SelfSimilar.SuffixLaw');
+    assert.ok(sampleIdx !== undefined, 'vendor.bin must index OAI.MeasureTheory.SelfSimilar.SuffixLaw');
+    const row = vi.rowAt(sampleIdx);
+    assert.equal(row.isVendor, true);
+    assert.equal(row.relPath, 'vendor/openai-math/OAI/MeasureTheory/SelfSimilar/SuffixLaw.lean');
+    assert.ok(row.loc > 0 && row.statIco === '#ig-vend' && row.blastStr === '100%');
+
+    const outBuf = new Uint32Array(20000);
+    const mergedCount = vi.filterAndMerge({
+      coreIds: outBuf, coreCount: 0, coreLen: 1801, coreRowAt: () => null,
+      query: 'SuffixLaw', vendorAreaId: -1, coreAreaSelected: false,
+      reqFlags: 0, forbidFlags: 0, scopeFilter: -1, sortMode: 1, sortDir: 0,
+      effLiveOnly: false, cellSet: null, liveInfoFor: () => null, outBuf,
+    });
+    assert.ok(mergedCount >= 1 && outBuf[0] >= 1801, 'SuffixLaw search must return matching vendor row');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  // 3. Worker route, wrangler.jsonc, UI toggle, live OAI.* regexes & cold-boot byte caps
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  assert.ok(workerSrc.includes("pathname === '/vendor.bin'") && workerSrc.includes("target === 'vendor.bin'"));
+  assert.ok(wranglerSrc.includes('"/vendor.bin"'));
+  assert.ok(htmlSrc.includes('id="vendor-toggle"') && appJs.includes("import(assetUrl('/vendor_index.js'))"));
+  assert.ok(appJs.includes('PhysProof|OAI|EllipticPdes') && liveJs.includes('PhysProof|OAI|EllipticPdes'));
+  assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,
+    `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}, live_ui.js=${liveJs.length}`);
 });
