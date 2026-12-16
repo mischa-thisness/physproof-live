@@ -80,22 +80,22 @@ kbd{border:1px solid var(--rule-hi);padding:0 4px;color:var(--ink-2);font-family
 .watch-areas { display: none; }
 .noscript-box { padding: 16px; border-top: 1px solid var(--rule); }
 }
-@layer index {
-.mode-group { display: inline-flex; border: 1px solid var(--rule-hi); }
-.mode-btn { border: 0; border-right: 1px solid var(--rule); display: inline-flex; align-items: center; gap: 5px; letter-spacing: 0.06em; }
-.mode-btn:last-child { border-right: 0; }
-.mode-btn.active { background: var(--bg-row-active); color: var(--live); }
-.btn { background: var(--bg); color: var(--ink-2); border: 1px solid var(--rule-hi); padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
-.btn:hover { color: var(--ink); border-color: var(--ink-2); }
-.btn-verify { border-color: var(--pure); color: var(--pure); letter-spacing: 0.05em; }
-.btn-verify:hover, .btn-verify[aria-pressed="true"] { background: #071913; border-color: var(--pure); color: var(--pure); }
-.btn-agents { display: inline-flex; align-items: center; gap: 5px; border-color: var(--live); color: var(--live); letter-spacing: 0.05em; }
-.btn-agents:hover, .btn-agents[aria-expanded="true"] { background: #041622; border-color: var(--live); color: var(--ink); }
-.btn-live { display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.06em; }
-.btn-live[aria-pressed="true"] { border-color: var(--live); color: var(--live); }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); display: inline-block; flex-shrink: 0; }
-.dot.online { background: var(--pure); }
-.dot.streaming { background: var(--live); }
+@layer index{
+.mode-group{display:inline-flex;border:1px solid var(--rule-hi)}
+.mode-btn{border:0;border-right:1px solid var(--rule);display:inline-flex;align-items:center;gap:5px;letter-spacing:.06em}
+.mode-btn:last-child{border-right:0}
+.mode-btn.active{background:var(--bg-row-active);color:var(--live)}
+.btn{background:var(--bg);color:var(--ink-2);border:1px solid var(--rule-hi);padding:3px 8px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.btn:hover{color:var(--ink);border-color:var(--ink-2)}
+.btn-verify{border-color:var(--pure);color:var(--pure);letter-spacing:.05em}
+.btn-verify:hover,.btn-verify[aria-pressed="true"]{background:#071913;border-color:var(--pure);color:var(--pure)}
+.btn-agents{display:inline-flex;align-items:center;gap:5px;border-color:var(--live);color:var(--live);letter-spacing:.05em}
+.btn-agents:hover,.btn-agents[aria-expanded="true"]{background:#041622;border-color:var(--live);color:var(--ink)}
+.btn-live{display:inline-flex;align-items:center;gap:6px;letter-spacing:.06em}
+.btn-live[aria-pressed="true"]{border-color:var(--live);color:var(--live)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);display:inline-block;flex-shrink:0}
+.dot.online{background:var(--pure)}
+.dot.streaming{background:var(--live)}
 .hud{border-bottom:1px solid var(--rule);contain:layout style}
 .hud.tel-hud{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));min-height:54px;contain:layout style}
 @media (max-width:1320px){.hud.tel-hud{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -108,6 +108,7 @@ kbd{border:1px solid var(--rule-hi);padding:0 4px;color:var(--ink-2);font-family
 .hud-cell{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:1px;padding:3px 8px;border-right:1px solid var(--rule);min-width:0;text-align:left}
 .hud-main{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;flex:1 1 auto}
 .hud-cells .hud-main{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:5px;row-gap:0}
+@media (max-width:1439px){.hud-cells .hud-main{grid-template-columns:minmax(0,1fr)}}
 .hud-cells .hud-main .s,.hud-cells .hud-main .hud-bar{grid-column:1 / -1}
 .hud-viz{display:none;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:16px;margin-top:1px;pointer-events:none;contain:layout style}
 .hud-svg{flex:1 1 auto;min-width:0;width:100%;height:15px;display:block;overflow:visible}

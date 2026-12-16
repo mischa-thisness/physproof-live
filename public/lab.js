@@ -452,8 +452,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
 
   let manifest = null;
   try {
-    let res = await fetch('/lab.json');
-    if (!res.ok) res = await fetch('/data/lab.json');
+    let res = await fetch(assetUrl('/lab.json'));
+    if (!res.ok) res = await fetch(assetUrl('/data/lab.json'));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     manifest = await res.json();
   } catch (err) {

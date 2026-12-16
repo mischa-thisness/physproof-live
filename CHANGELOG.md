@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added & Hardened
+- **v0.18.56 Live-Verification Polish (`public/{app.css,lab.js}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`):**
+  - Stacked `.hud-cells .hud-main` vertically below `1440px` (`@media (max-width:1439px){.hud-cells .hud-main{grid-template-columns:minmax(0,1fr)}}`) so all 6 expanded `INDEX` `STATS` headline KPIs (`97.0% / 77.8%⊤`, `43.1kt / 57.8k`, etc.) render 100% unclipped at `1280×800`, and passed `assetUrl('/lab.json')` in `public/lab.js` so release bumps immediately bust browser HTTP cache for `#lab` Tab 1 proof metadata. Bumped `ASSET_REV` to `0.18.56` (`/__edge_root_v90`).
 - **v0.18.55 Full-Site Performance, Forever-Archive Reliability, UX & Automated Copy/Tooltip Sync (`src/{build_wire,live_trace_room,telemetry_hub,worker,agent_interop}.ts`, `wrangler.jsonc`, `public/{index.html,app.css,app.js,frames.js,tooltips.js,journal.js,graph.js,lean_viewer.js,dossier_ui.js,telemetry_ui.js,live_ui.js,kernel_ui.js,soc_ui.js,control_ui.js,lab.js,lab_v2.js,lab_silicon.js}`, `public/data/{lab.json,proofs.json}`, `crates/physproof-tips/src/catalog.rs`, `tests/copy_tooltip_sync.test.mjs`):**
   - **Wave 1 — Forever-Archive Stability & Global Shortcut Guard (Zero Deletion/Truncation):**
     - Added peak-preserving wire downsampling (`downsampleBuildSamplesForWire`) for WebSocket `hello`/`build_delta` snapshots and mirrored `kv_state.latest_build` so multi-hour builds stay strictly `<< 1 MiB` on the wire while SQLite and R2 retain 100% lossless full raw samples (accessible via `/?log=builds&run_id=...&full=1`).
