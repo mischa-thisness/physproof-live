@@ -1,0 +1,72 @@
+/* PhysProof Live — Subtle Native-Feel Overlay Scrollbar (+0 B cold boot, strict CSP) */
+.pp-sb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 95;
+  width: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease-out;
+  will-change: transform, opacity;
+  touch-action: none;
+  user-select: none;
+}
+.pp-sb.is-vis {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: grab;
+  transition: opacity 110ms ease-out;
+}
+.pp-sb.is-drag {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: grabbing;
+  transition: none;
+}
+.pp-sb-t {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.24);
+  transition: width 110ms ease, height 110ms ease, background-color 110ms ease;
+}
+.pp-sb.is-vis:hover .pp-sb-t {
+  width: 5px;
+  background: rgba(148, 163, 184, 0.46);
+}
+.pp-sb.is-drag .pp-sb-t {
+  width: 5px;
+  background: rgba(56, 189, 248, 0.65);
+}
+.pp-sb.is-x {
+  width: auto;
+  height: 10px;
+}
+.pp-sb.is-x .pp-sb-t {
+  top: auto;
+  right: auto;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+}
+.pp-sb.is-x.is-vis:hover .pp-sb-t,
+.pp-sb.is-x.is-drag .pp-sb-t {
+  width: 100%;
+  height: 5px;
+}
+@media (pointer: coarse) {
+  .pp-sb.is-vis {
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-sb,
+  .pp-sb-t {
+    transition: none;
+  }
+}

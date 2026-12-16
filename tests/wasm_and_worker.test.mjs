@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.43');
+  assert.equal(initJson.result.serverInfo.version, '0.18.44');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.43');
+    assert.equal(doc.version, '0.18.44');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5601,4 +5601,20 @@ test('v0.18.42 live header-stat refresh, noise-free fold carets & standalone CI 
   // 3. Standalone CI sync-corpus Gate 15 fallback (absent forge/quantuminfo & _fresh/proofs.json)
   assert.ok(extractPy.includes('elif key in prev_repos:') && verifyPy.includes('g15_proofs_p = REPO_ROOT / "public" / "data" / "proofs.json"'));
   assert.ok(/ASSET_REV = '0\.18\.(?:4[2-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:7[6-9]|[8-9]\d)'/.test(workerSrc));
+});
+
+test('v0.18.44 globally hidden native scrollbars & lazy subtle 240Hz OLED overlay scrollbar', () => {
+  const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const telSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry.js'), 'utf8');
+  const sbJs = fs.readFileSync(path.join(ROOT, 'public', 'scrollbar.js'), 'utf8');
+  const sbCss = fs.readFileSync(path.join(ROOT, 'public', 'scrollbar.css'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+
+  assert.ok(cssSrc.includes('* { scrollbar-width: none; -ms-overflow-style: none; }') && cssSrc.includes('*::-webkit-scrollbar { display: none; width: 0; height: 0; }'));
+  assert.ok(telSrc.includes('import(`/scrollbar.js${sbRev}`)') && !appSrc.includes("from './scrollbar.js'"));
+  assert.ok(sbJs.includes('export function initScrollbars') && sbJs.includes('setPointerCapture') && sbJs.includes('/scrollbar.css'));
+  assert.ok(sbCss.includes('.pp-sb-t') && sbCss.includes('width: 3px') && sbCss.includes('prefers-reduced-motion: reduce'));
+  assert.ok(cssSrc.length <= 160000 && appSrc.length <= 131650);
+  assert.ok(/ASSET_REV = '0\.18\.(?:4[4-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:7[8-9]|[8-9]\d)'/.test(workerSrc));
 });
