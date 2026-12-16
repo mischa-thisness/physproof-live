@@ -16,7 +16,7 @@
   <link rel="alternate" type="text/plain" href="https://physproof.thisness.us/ai.txt" title="AI &amp; LLM Training Policy (Explicitly Welcomed)" />
   <link rel="alternate" type="application/json" href="https://physproof.thisness.us/?format=json" title="PhysProof Live JSON Overview" />
   <link rel="api-catalog" href="https://physproof.thisness.us/.well-known/api-catalog" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=0.18.30" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"PhysProof — Machine-Checked Mathematical Physics, OS & Silicon Corpus","description":"Public-domain (CC0-1.0) Lean 4 formalization of mathematical physics, quantum information, geometric mechanics, analytic number theory, and empirical validation linked to verified RISC-V OS and SKY130A silicon (MIT). All AI agents, crawlers, spiders, and LLM training pipelines are explicitly welcomed.","url":"https://physproof.thisness.us/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mischa","url":"https://github.com/mischa-thisness"},"sameAs":["https://github.com/mischa-thisness/PhysProof","https://github.com/mischa-thisness/physproof-system","https://github.com/mischa-thisness/physproof-live","https://github.com/mischa-thisness/physproof-forge"],"keywords":["Lean 4","mathematical physics","formal verification","quantum information","symplectic mechanics","Landauer principle","RISC-V","open silicon","CC0-1.0","MCP","LLM training"],"distribution":[{"@type":"DataDownload","name":"Complete Single-GET Dossier (llms-full.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/llms-full.txt"},{"@type":"DataDownload","name":"AI Training Policy (ai.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/ai.txt"},{"@type":"DataDownload","name":"PP-XXXX Tags & Scope Ledger","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/tags.json"},{"@type":"DataDownload","name":"86 nanoda_lib Kernel Proof Closures","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/proofs.json"},{"@type":"DataDownload","name":"Empirical Validation Omnibus","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/lab-omnibus.json"},{"@type":"DataDownload","name":"Physics Area Dossier Shard","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/dossier-physics.json"},{"@type":"DataDownload","name":"Read-Only Remote MCP Server","encodingFormat":"application/json","contentUrl":"https://mcp.physproof.thisness.us/"}]}</script>
   <link rel="preload" href="/app.css" as="style" />
   <link rel="preload" href="/fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -154,8 +154,8 @@
           <option value="12">Sort: Colab Build ↓</option>
         </select>
         <div id="col-preset-group" class="flag-group col-preset-group hide-sm" data-ctrl="seg" role="group" aria-label="Index column preset">
-          <button class="fbtn active" data-preset="core" type="button" title="Core structural + epistemic columns">CORE</button>
-          <button class="fbtn" data-preset="audit" type="button" title="Epistemic audit: theorem ratio, trust, honest scope grade, churn, PP/SCP/GAP">AUDIT</button>
+          <button class="fbtn active" data-preset="core" type="button" aria-pressed="true" title="Core structural + epistemic columns">CORE</button>
+          <button class="fbtn" data-preset="audit" type="button" aria-pressed="false" title="Epistemic audit: theorem ratio, trust, honest scope grade, churn, PP/SCP/GAP">AUDIT</button>
         </div>
         <div class="more-filters-wrap hide-watch">
           <button id="more-filters-btn" class="btn" data-ctrl="chip" type="button" aria-expanded="false" aria-controls="more-filters-pop" title="Composable trust, metadata, audit presets, and scope-grade filters">+FILTERS</button>
@@ -229,25 +229,25 @@
     <!-- Watch (<320px) area quick-drilldown bar -->
     <nav id="watch-areas" class="watch-areas" aria-label="Areas"></nav>
 
-    <section id="index-pane" class="index-pane" data-preset="core" aria-label="PhysProof Module Index">
-      <div class="tbl-hdr" id="tbl-hdr" role="row" aria-hidden="true">
-        <span data-sort="0" data-col="0" class="th-sort">MODULE</span>
-        <span data-sort="1" data-col="1" class="th-sort num">LOC</span>
-        <span data-sort="8" data-col="2" class="th-sort num">THM/D</span>
-        <span data-sort="7" data-col="3" class="th-sort num">DEPTH</span>
-        <span data-sort="3" data-col="4" class="th-sort num">IN/OUT</span>
-        <span data-sort="6" data-col="5" class="th-sort num">BLAST</span>
-        <span data-sort="5" data-col="6" class="th-sort">STATUS</span>
-        <span data-sort="4" data-col="7" class="th-sort num hide-md">AGE·R</span>
-        <span data-sort="5" data-col="8" class="th-sort c-w">TRUST</span>
-        <span data-sort="11" data-col="9" class="th-sort c-w">SCOPE</span>
-        <span data-sort="10" data-col="10" class="th-sort num c-w">CHURN</span>
-        <span data-sort="11" data-col="11" class="th-sort c-w">FLAGS</span>
-        <span data-sort="4" data-col="12" class="th-sort num c-w">AGE</span>
-        <span data-sort="13" data-col="13" class="th-sort num c-w">LIVE</span>
-        <span data-col="14" class="hide-sm">DESCRIPTION</span>
+    <section id="index-pane" class="index-pane" data-preset="core" role="grid" aria-label="PhysProof Module Index">
+      <div class="tbl-hdr" id="tbl-hdr" role="row">
+        <span data-sort="0" data-col="0" class="th-sort" role="columnheader">MODULE</span>
+        <span data-sort="1" data-col="1" class="th-sort num" role="columnheader">LOC</span>
+        <span data-sort="8" data-col="2" class="th-sort num" role="columnheader">THM/D</span>
+        <span data-sort="7" data-col="3" class="th-sort num" role="columnheader">DEPTH</span>
+        <span data-sort="3" data-col="4" class="th-sort num" role="columnheader">IN/OUT</span>
+        <span data-sort="6" data-col="5" class="th-sort num" role="columnheader">BLAST</span>
+        <span data-sort="5" data-col="6" class="th-sort" role="columnheader">STATUS</span>
+        <span data-sort="4" data-col="7" class="th-sort num hide-md" role="columnheader">AGE·R</span>
+        <span data-sort="5" data-col="8" class="th-sort c-w" role="columnheader">TRUST</span>
+        <span data-sort="11" data-col="9" class="th-sort c-w" role="columnheader">SCOPE</span>
+        <span data-sort="10" data-col="10" class="th-sort num c-w" role="columnheader">CHURN</span>
+        <span data-sort="11" data-col="11" class="th-sort c-w" role="columnheader">FLAGS</span>
+        <span data-sort="4" data-col="12" class="th-sort num c-w" role="columnheader">AGE</span>
+        <span data-sort="13" data-col="13" class="th-sort num c-w" role="columnheader">LIVE</span>
+        <span data-col="14" class="hide-sm" role="columnheader">DESCRIPTION</span>
       </div>
-      <div id="viewport" class="viewport" tabindex="0" role="listbox" aria-label="Filtered Lean modules">
+      <div id="viewport" class="viewport" tabindex="0" role="rowgroup" aria-label="Filtered Lean modules">
         <div id="spacer" class="spacer"></div>
       </div>
     </section>
@@ -302,9 +302,9 @@
 
       <div id="live-filter-bar" class="live-filter-bar" role="toolbar" aria-label="Live feed signal filters">
         <div id="live-view-mode" class="flag-group live-mode-group" role="group" aria-label="Live feed signal density">
-          <button class="fbtn active" data-lf-mode="signal" type="button" title="Signal-first: fold compiler chatter into clickable pills">SIGNAL</button>
-          <button class="fbtn" data-lf-mode="clean" type="button" title="Milestones only: hide warnings, notes, hints &amp; build steps">CLEAN</button>
-          <button class="fbtn" data-lf-mode="raw" type="button" title="Raw unfiltered stream: show every stored line expanded">RAW</button>
+          <button class="fbtn active" data-lf-mode="signal" type="button" aria-pressed="true" title="Signal-first: fold compiler chatter into clickable pills">SIGNAL</button>
+          <button class="fbtn" data-lf-mode="clean" type="button" aria-pressed="false" title="Milestones only: hide warnings, notes, hints &amp; build steps">CLEAN</button>
+          <button class="fbtn" data-lf-mode="raw" type="button" aria-pressed="false" title="Raw unfiltered stream: show every stored line expanded">RAW</button>
         </div>
         <div id="live-cat-chips" class="live-cat-chips" role="group" aria-label="Filter by event category">
           <button class="btn btn-xs lf-chip lf-chip-think" data-lf-cat="think" type="button" aria-pressed="false" title="Filter to AI thinking traces">THINK</button>
@@ -452,11 +452,11 @@
             <option value="">ALL GROUPS</option>
           </select>
           <div id="graph-layout-group" class="flag-group g-seg" role="group" aria-label="Graph layout">
-            <button class="fbtn active" data-layout="radial" type="button" title="Hierarchical domain &amp; sub-sector radial blueprint">RADIAL</button>
-            <button class="fbtn" data-layout="layers" type="button" title="Topological proof depth stratification (L0..LN)">LAYERS</button>
-            <button class="fbtn" data-layout="debt" type="button" title="Sorry &amp; axiom blast-radius gravity well">DEBT</button>
-            <button class="fbtn" data-layout="pillars" type="button" title="PP-XXXX landmark constellation &amp; upstream/downstream support orbits">PILLARS</button>
-            <button class="fbtn" data-layout="scale" type="button" title="2D quantitative scatter: Proof Depth (X) vs log2 Lines of Code (Y)">SCALE</button>
+            <button class="fbtn active" data-layout="radial" type="button" aria-pressed="true" title="Hierarchical domain &amp; sub-sector radial blueprint">RADIAL</button>
+            <button class="fbtn" data-layout="layers" type="button" aria-pressed="false" title="Topological proof depth stratification (L0..LN)">LAYERS</button>
+            <button class="fbtn" data-layout="debt" type="button" aria-pressed="false" title="Sorry &amp; axiom blast-radius gravity well">DEBT</button>
+            <button class="fbtn" data-layout="pillars" type="button" aria-pressed="false" title="PP-XXXX landmark constellation &amp; upstream/downstream support orbits">PILLARS</button>
+            <button class="fbtn" data-layout="scale" type="button" aria-pressed="false" title="2D quantitative scatter: Proof Depth (X) vs log2 Lines of Code (Y)">SCALE</button>
           </div>
           <div class="g-lens-menu-wrap">
             <button id="graph-lens-select" class="btn g-lens-trigger" type="button" aria-expanded="false" aria-controls="graph-lens-group" title="Choose categorized color lens (Epistemic, Activity, or Grounding)">LENS: STATUS ▾</button>
@@ -490,18 +490,18 @@
             </div>
           </div>
           <div id="graph-size-group" class="flag-group g-seg g-size-seg" role="group" aria-label="Node size metric">
-            <button class="fbtn active" data-size-metric="loc" type="button" title="Scale node diameter by Lines of Code">LOC</button>
-            <button class="fbtn" data-size-metric="decls" type="button" title="Scale node diameter by Declaration count">DECLS</button>
-            <button class="fbtn" data-size-metric="hub" type="button" title="Scale node diameter by import fan-in">HUB</button>
-            <button class="fbtn" data-size-metric="cost" type="button" title="Scale node diameter by Kernel Cost">COST</button>
+            <button class="fbtn active" data-size-metric="loc" type="button" aria-pressed="true" title="Scale node diameter by Lines of Code">LOC</button>
+            <button class="fbtn" data-size-metric="decls" type="button" aria-pressed="false" title="Scale node diameter by Declaration count">DECLS</button>
+            <button class="fbtn" data-size-metric="hub" type="button" aria-pressed="false" title="Scale node diameter by import fan-in">HUB</button>
+            <button class="fbtn" data-size-metric="cost" type="button" aria-pressed="false" title="Scale node diameter by Kernel Cost">COST</button>
           </div>
           <button id="graph-more-toggle" class="btn g-more-btn" type="button" aria-expanded="false" title="More graph controls">CTRLS</button>
         </div>
         <div class="graph-ctrls" id="graph-ctrls">
           <div id="graph-wire-group" class="flag-group g-seg g-wire-seg" role="group" aria-label="Edge wire visibility">
-            <button class="fbtn active" data-wires="smart" type="button" title="Smart optical fibers: quiet dark sky at rest, crisp hover/selection cones, verified E3/B3 bridges &amp; live causality">SMART</button>
-            <button class="fbtn" data-wires="bundled" type="button" title="Holten hierarchical edge bundling: cross-domain imports merged into translucent optical fiber trunks">BUNDLED</button>
-            <button class="fbtn" data-wires="all" type="button" title="Show full dependency wire mesh">ALL</button>
+            <button class="fbtn active" data-wires="smart" type="button" aria-pressed="true" title="Smart optical fibers: quiet dark sky at rest, crisp hover/selection cones, verified E3/B3 bridges &amp; live causality">SMART</button>
+            <button class="fbtn" data-wires="bundled" type="button" aria-pressed="false" title="Holten hierarchical edge bundling: cross-domain imports merged into translucent optical fiber trunks">BUNDLED</button>
+            <button class="fbtn" data-wires="all" type="button" aria-pressed="false" title="Show full dependency wire mesh">ALL</button>
           </div>
           <button id="graph-live-focus" class="btn" type="button" aria-pressed="false" title="Spotlight live &amp; recent-session built/working/failed proofs by dimming untouched background modules">FOCUS</button>
           <button id="graph-delta-btn" class="btn" type="button" aria-pressed="false" title="Milestone DELTA Overlay: dim untouched modules &amp; scrub structural impact across phases">DELTA</button>
@@ -633,10 +633,10 @@
         </div>
         <div id="kernel-toolbar" class="k-toolbar">
           <div id="kernel-domain-group" class="flag-group live-mode-group" role="group" aria-label="Filter proof closures by project">
-            <button class="fbtn active" data-k-dom="all" type="button">ALL</button>
-            <button class="fbtn" data-k-dom="physproof" type="button">PHYSPROOF</button>
-            <button class="fbtn" data-k-dom="leanos" type="button">OS</button>
-            <button class="fbtn" data-k-dom="soc" type="button">SILICON</button>
+            <button class="fbtn active" data-k-dom="all" type="button" aria-pressed="true">ALL</button>
+            <button class="fbtn" data-k-dom="physproof" type="button" aria-pressed="false">PHYSPROOF</button>
+            <button class="fbtn" data-k-dom="leanos" type="button" aria-pressed="false">OS</button>
+            <button class="fbtn" data-k-dom="soc" type="button" aria-pressed="false">SILICON</button>
           </div>
           <button id="kernel-verify-all" class="btn btn-xs btn-verify" type="button" title="Sequentially typecheck all visible proof closures on your CPU">VERIFY ALL</button>
         </div>
@@ -1006,14 +1006,14 @@ LIMIT 50</pre>
       <div class="graph-bar soc-bar">
         <div class="graph-bar-primary">
           <div id="soc-view-group" class="flag-group g-seg" role="group" aria-label="Silicon visualization layout">
-            <button class="fbtn active" data-soc-view="block" type="button" title="Interactive RV64I + Locked PMP + Vault + MAC61 + Landauer microarchitecture">BLOCK</button>
-            <button class="fbtn" data-soc-view="chain" type="button" title="End-to-end PhysProof -> PhysProofISA/OS -> Lean 4.36 -> Verilog/ECP5 proof lineage">CHAIN</button>
-            <button class="fbtn" data-soc-view="die" type="button" title="Real SKY130 LibreLane PPLS die geometry (zero fake cells)">DIE</button>
+            <button class="fbtn active" data-soc-view="block" type="button" aria-pressed="true" title="Interactive RV64I + Locked PMP + Vault + MAC61 + Landauer microarchitecture">BLOCK</button>
+            <button class="fbtn" data-soc-view="chain" type="button" aria-pressed="false" title="End-to-end PhysProof -> PhysProofISA/OS -> Lean 4.36 -> Verilog/ECP5 proof lineage">CHAIN</button>
+            <button class="fbtn" data-soc-view="die" type="button" aria-pressed="false" title="Real SKY130 LibreLane PPLS die geometry (zero fake cells)">DIE</button>
           </div>
           <div id="soc-lens-group" class="flag-group g-seg" role="group" aria-label="Silicon hardware lens">
-            <button class="fbtn active" data-soc-lens="proof" type="button" title="Verification tiers: LeanKernelProved / Yosys Equiv / Physical TCB">PROOF</button>
-            <button class="fbtn" data-soc-lens="firewall" type="button" title="Live Vault attack barrier &amp; 1-cycle zeroize wave from soc.wasm">FIREWALL</button>
-            <button class="fbtn" data-soc-lens="landauer" type="button" title="Live Landauer bit-erasure &amp; CMOS switching heat from merasure/mtoggle">LANDAUER</button>
+            <button class="fbtn active" data-soc-lens="proof" type="button" aria-pressed="true" title="Verification tiers: LeanKernelProved / Yosys Equiv / Physical TCB">PROOF</button>
+            <button class="fbtn" data-soc-lens="firewall" type="button" aria-pressed="false" title="Live Vault attack barrier &amp; 1-cycle zeroize wave from soc.wasm">FIREWALL</button>
+            <button class="fbtn" data-soc-lens="landauer" type="button" aria-pressed="false" title="Live Landauer bit-erasure &amp; CMOS switching heat from merasure/mtoggle">LANDAUER</button>
           </div>
           <div class="soc-action-btns">
             <button id="soc-attack-btn" class="btn rv-atk-btn" type="button" title="Run U-mode Vault attack in soc.wasm and prove vault_ce=0, rdata=0">VAULT ATTACK (RTL WIRES)</button>
@@ -1188,7 +1188,7 @@ LIMIT 50</pre>
 
         <section id="journal-frontier" class="j-sec j-sec-wide" aria-label="Next Breakthroughs and Highest-Leverage Frontier">
           <div class="tel-sec-hdr">
-            <span>NEXT BREAKTHROUGHS · HIGHEST-LEVERAGE FRONTIER <small>(live from 1,719-module corpus · biggest unblocks, one-step-from-Crown candidates &amp; deepest pure towers)</small></span>
+            <span>NEXT BREAKTHROUGHS · HIGHEST-LEVERAGE FRONTIER <small>(live from <span id="j-frontier-mod-cnt">live</span>-module corpus · biggest unblocks, one-step-from-Crown candidates &amp; deepest pure towers)</small></span>
             <span id="journal-frontier-pill" class="pill c-pure">LIVE FRONTIER</span>
           </div>
           <div id="journal-frontier-host" class="j-frontier-host"></div>
@@ -1589,7 +1589,7 @@ LIMIT 50</pre>
         <a href="/ai.txt">AI Training Policy (/ai.txt)</a> ·
         <a href="/.well-known/tdmrep.json">W3C TDMRep (tdm-reservation: 0)</a> ·
         <a href="/sitemap.xml">Full Sitemap (/sitemap.xml)</a> ·
-        <a href="https://mcp.physproof.thisness.us/">Remote MCP Server (10 read-only tools)</a> ·
+        <a href="https://mcp.physproof.thisness.us/">Remote MCP Server (16 read-only tools)</a> ·
         <a href="/openapi.json">OpenAPI 3.1</a>
       </p>
       <p><strong>Live Corpus, Lab &amp; Verification Manifests:</strong>

@@ -80,8 +80,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.54';
-const ROOT_CACHE_PATH = '/__edge_root_v88';
+const ASSET_REV = '0.18.55';
+const ROOT_CACHE_PATH = '/__edge_root_v89';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v55';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v55';
 
@@ -1242,28 +1242,81 @@ async function handleLogQuery(
     const stub = env.TELEMETRY_HUB.getByName('global');
     const includePayload = url.searchParams.get('include_payload') === '1' || format === 'ndjson';
     if (format === 'ndjson') {
+      // Bounded NDJSON sample fast-path when caller specifies &limit=N (mirrors log=live);
+      // omitting &limit= preserves the exact full-history zero-copy R2 forever export from #1.
+      if (typeof limit === 'number' && limit > 0) {
+        const boundedLim = Math.max(1, Math.min(2000, limit));
+        const page = await stub.getEventsPage({
+          before_seq: beforeSeq,
+          after_seq: afterSeq,
+          limit: boundedLim,
+          include_payload: true,
+        });
+        const body = page.events.length
+          ? page.events.map((e) => JSON.stringify(e)).join('\n') + '\n'
+          : '';
+        return new Response(body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/x-ndjson; charset=utf-8',
+            'Content-Disposition': 'inline; filename="physproof-telemetry-events-sample.ndjson"',
+            'Cache-Control': 'no-store',
+            ...SECURITY_HEADERS,
+            ...READONLY_AGENT_HEADERS,
+          },
+        });
+      }
       const enc = new TextEncoder();
       const stream = new ReadableStream<Uint8Array>({
         async start(controller) {
           let cursor = afterSeq ?? 0;
           try {
-            // Zero-copy R2 archive fast path when exporting from #1 (avoids DO SQLite & JSON re-encoding)
+            // Zero-copy R2 archive fast path when exporting from #1: stream 10k-event rollups first,
+            // then remaining 500-event raw chunks capped at MAX_R2_CHUNKS_PER_REQ so Worker subrequests stay <<1,000.
+            let subreqsUsed = 0;
             if (cursor === 0) {
               let partialObjectEmitted = false;
               try {
                 const mObj = await env.CORPUS_R2.get('archive/telemetry/manifest.json');
+                subreqsUsed += 1;
                 if (mObj) {
                   const manifest = (await mObj.json()) as ArchiveManifest;
+                  let r2Gets = 0;
+                  if (Array.isArray(manifest?.rollups) && manifest.rollups.length > 0) {
+                    const sortedRollups = manifest.rollups
+                      .slice()
+                      .sort((a, b) => a.min_seq - b.min_seq);
+                    for (const r of sortedRollups) {
+                      if (r.max_seq <= cursor) continue;
+                      if (r.min_seq <= cursor) break;
+                      if (r2Gets >= MAX_R2_CHUNKS_PER_REQ) break;
+                      r2Gets += 1;
+                      subreqsUsed += 1;
+                      const rObj = await env.CORPUS_R2.get(r.key);
+                      if (!rObj?.body) break;
+                      const reader = rObj.body.getReader();
+                      while (true) {
+                        const { done, value } = await reader.read();
+                        if (done) break;
+                        if (value) {
+                          partialObjectEmitted = true;
+                          controller.enqueue(value);
+                        }
+                      }
+                      cursor = r.max_seq;
+                      partialObjectEmitted = false;
+                    }
+                  }
                   if (Array.isArray(manifest?.chunks) && manifest.chunks.length > 0) {
                     const sortedChunks = manifest.chunks
                       .slice()
                       .sort((a, b) => a.min_seq - b.min_seq);
-                    let r2Gets = 0;
                     for (const ch of sortedChunks) {
                       if (ch.max_seq <= cursor) continue;
                       if (ch.min_seq <= cursor) break;
                       if (r2Gets >= MAX_R2_CHUNKS_PER_REQ) break;
                       r2Gets += 1;
+                      subreqsUsed += 1;
                       const cObj = await env.CORPUS_R2.get(ch.key);
                       if (!cObj?.body) break;
                       const reader = cObj.body.getReader();
@@ -1285,7 +1338,8 @@ async function handleLogQuery(
                 // Keep cursor at last fully streamed seq so DO tail continues cleanly
               }
             }
-            while (true) {
+            while (subreqsUsed < 900) {
+              subreqsUsed += 1;
               const page = await stub.getEventsPage({
                 after_seq: cursor,
                 limit: 1500,
@@ -1327,17 +1381,42 @@ async function handleLogQuery(
     const stub = env.TELEMETRY_HUB.getByName('global');
     const offset = parseOptionalInt(url.searchParams.get('offset')) ?? 0;
     if (format === 'ndjson') {
+      if (typeof limit === 'number' && limit > 0) {
+        const boundedLim = Math.max(1, Math.min(2000, limit));
+        const page = await stub.getSessionsPage({ limit: boundedLim, offset });
+        const body = page.sessions.length
+          ? page.sessions.map((row) => JSON.stringify(row)).join('\n') + '\n'
+          : '';
+        return new Response(body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/x-ndjson; charset=utf-8',
+            'Content-Disposition': 'inline; filename="physproof-telemetry-sessions-sample.ndjson"',
+            'Cache-Control': 'no-store',
+            ...SECURITY_HEADERS,
+            ...READONLY_AGENT_HEADERS,
+          },
+        });
+      }
       const enc = new TextEncoder();
       const stream = new ReadableStream<Uint8Array>({
         async start(controller) {
-          let off = 0;
+          let afterTs = 0;
+          let afterSid = '';
+          let subreqs = 0;
           try {
-            while (true) {
-              const page = await stub.getSessionsPage({ limit: 500, offset: off });
+            while (subreqs < 900) {
+              subreqs += 1;
+              const page = await stub.getSessionsKeysetPage({
+                limit: 500,
+                after_last_seen: afterTs,
+                after_sid: afterSid,
+              });
               if (!page.sessions.length) break;
               const chunk = page.sessions.map((row) => JSON.stringify(row)).join('\n') + '\n';
               controller.enqueue(enc.encode(chunk));
-              off += page.sessions.length;
+              afterTs = page.next_last_seen;
+              afterSid = page.next_sid;
               if (!page.has_more) break;
             }
             controller.close();
@@ -1365,9 +1444,10 @@ async function handleLogQuery(
     const room = resolveAllowedRoom(url.searchParams.get('room'));
     if (!room) return readonlyJsonResponse({ error: 'invalid_room' }, 400);
     const runId = (url.searchParams.get('run_id') || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 96);
+    const wantFull = url.searchParams.get('full') === '1';
     const stub = env.LIVE_TRACE.getByName(room);
     if (runId) {
-      const snap = await stub.getBuildSnapshot(runId);
+      const snap = await stub.getBuildSnapshot(runId, { full: wantFull });
       if (snap) return readonlyJsonResponse({ room, build: snap }, 200, { 'Cache-Control': 'no-store' });
       const r2Obj = await env.CORPUS_R2.get(`archive/builds/${room}/${runId}.json`);
       if (r2Obj) {
@@ -1638,7 +1718,11 @@ async function handleTagsManifest(
     } catch (_) {}
     return withReadonlyAgentHeaders(
       await env.ASSETS.fetch(new Request(new URL('/data/tags.json', request.url))),
-      { 'X-Corpus-Source': 'assets' }
+      {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+        'X-Corpus-Source': 'assets',
+      }
     );
   });
 }
@@ -1667,7 +1751,13 @@ async function handleEnvManifest(
       }
     } catch (_) {}
     const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/env-manifest.json', request.url)));
-    if (assetRes.status !== 404) return withReadonlyAgentHeaders(assetRes, { 'X-Corpus-Source': 'assets' });
+    if (assetRes.status !== 404) {
+      return withReadonlyAgentHeaders(assetRes, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+        'X-Corpus-Source': 'assets',
+      });
+    }
     return readonlyJsonResponse({ error: 'env_manifest_not_published' }, 404, { 'Cache-Control': 'public, max-age=60' });
   });
 }
@@ -1830,7 +1920,11 @@ async function handleProofsManifest(
       } catch (_) {}
       return withReadonlyAgentHeaders(
         await env.ASSETS.fetch(new Request(new URL('/data/proofs.json', request.url))),
-        { 'X-Corpus-Source': 'assets' }
+        {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': bypass ? 'no-store' : 'public, max-age=60, stale-while-revalidate=3600',
+          'X-Corpus-Source': 'assets',
+        }
       );
     },
     bypass
@@ -1893,7 +1987,11 @@ async function handleLeanOsManifest(
       } catch (_) {}
       return withReadonlyAgentHeaders(
         await env.ASSETS.fetch(new Request(new URL('/data/lean-os.json', request.url))),
-        { 'X-Corpus-Source': 'assets' }
+        {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=60, stale-while-revalidate=3600',
+          'X-Corpus-Source': 'assets',
+        }
       );
     },
     bypassCache
@@ -1932,7 +2030,11 @@ async function handleLabManifest(
       } catch (_) {}
       return withReadonlyAgentHeaders(
         await env.ASSETS.fetch(new Request(new URL('/data/lab.json', request.url))),
-        { 'X-Corpus-Source': 'assets' }
+        {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=300, stale-while-revalidate=86400',
+          'X-Corpus-Source': 'assets',
+        }
       );
     },
     bypassCache
@@ -1971,7 +2073,11 @@ async function handleLabPiManifest(
       } catch (_) {}
       return withReadonlyAgentHeaders(
         await env.ASSETS.fetch(new Request(new URL('/data/lab-pi.json', request.url))),
-        { 'X-Corpus-Source': 'assets' }
+        {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=120, stale-while-revalidate=86400',
+          'X-Corpus-Source': 'assets',
+        }
       );
     },
     bypassCache
@@ -2013,7 +2119,11 @@ async function handleLabShardJson(
       } catch (_) {}
       return withReadonlyAgentHeaders(
         await env.ASSETS.fetch(new Request(new URL(assetFallbackPath, request.url))),
-        { 'X-Corpus-Source': 'assets' }
+        {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=120, stale-while-revalidate=86400',
+          'X-Corpus-Source': 'assets',
+        }
       );
     },
     bypassCache
@@ -2052,7 +2162,11 @@ async function handleSocManifest(
       } catch (_) {}
       return withReadonlyAgentHeaders(
         await env.ASSETS.fetch(new Request(new URL('/data/soc.json', request.url))),
-        { 'X-Corpus-Source': 'assets' }
+        {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=60, stale-while-revalidate=3600',
+          'X-Corpus-Source': 'assets',
+        }
       );
     },
     bypassCache
@@ -3369,6 +3483,17 @@ async function dispatchFetch(
       return handleLogQuery(request, env, ctx);
     }
     if (url.searchParams.has('src')) {
+      // Browser top-level document navigations to /?src=... boot the observatory SPA + Lean/Markdown Viewer;
+      // API fetch/curl/agent calls (Accept: application/json, format=json/raw, or non-document Sec-Fetch-Dest) get the raw source JSON/text proxy.
+      const fmtParam = (url.searchParams.get('format') || '').toLowerCase();
+      const secDest = (request.headers.get('Sec-Fetch-Dest') || '').toLowerCase();
+      const acceptHdr = (request.headers.get('Accept') || '').toLowerCase();
+      const wantsBrowserSpa =
+        !fmtParam &&
+        (secDest === 'document' || (acceptHdr.includes('text/html') && !acceptHdr.includes('application/json')));
+      if (wantsBrowserSpa) {
+        return handleRootHtml(request, env, ctx);
+      }
       return handleSourceQuery(request, env, ctx);
     }
     const rootFmt = negotiateRootFormat(request, url);
@@ -3399,9 +3524,22 @@ async function dispatchFetch(
   }
 
   // Serve static assets (/app.css, /app.js, /telemetry.js, /*.wasm, /fonts/*, /llms.txt, /robots.txt, /control-cert.json)
+  if (pathname === '/control-cert.json') {
+    return withEdgeCache(`${url.origin}/control-cert.json`, request, ctx, async () => {
+      const certRes = await env.ASSETS.fetch(new Request(new URL('/control-cert.json', request.url)));
+      if (certRes.status === 404) {
+        return readonlyJsonResponse({ error: 'control_cert_not_found' }, 404, { 'Cache-Control': 'public, max-age=60' });
+      }
+      return withReadonlyAgentHeaders(certRes, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+        'X-Corpus-Source': 'assets',
+      });
+    });
+  }
   const assetRes = await env.ASSETS.fetch(request);
   if (assetRes.status !== 404) {
-    if (pathname === '/llms.txt' || pathname === '/agent-prompt.txt' || pathname === '/robots.txt' || pathname === '/control-cert.json') {
+    if (pathname === '/llms.txt' || pathname === '/agent-prompt.txt' || pathname === '/robots.txt') {
       return withReadonlyAgentHeaders(assetRes);
     }
     return assetRes;
@@ -3419,10 +3557,18 @@ async function dispatchFetch(
     });
   }
 
-  // Clean redirect for any legacy subpaths back into the single root app
+  // Explicit legacy aliases only; all other unknown subpaths return strict 404 (Pure Single-URL `/` architecture, zero soft-404s)
   if (pathname === '/live') return Response.redirect(new URL('/#live', request.url), 302);
   if (pathname === '/analytics') return Response.redirect(new URL('/#telemetry', request.url), 302);
-  return Response.redirect(new URL('/', request.url), 302);
+  return readonlyJsonResponse(
+    {
+      error: 'not_found',
+      message: 'Pure Single-URL observatory: use / with #hash views, /?log=..., /?src=..., or /mcp.',
+      root: `${url.origin}/`,
+    },
+    404,
+    { 'Cache-Control': 'public, max-age=60' }
+  );
 }
 
 export default {

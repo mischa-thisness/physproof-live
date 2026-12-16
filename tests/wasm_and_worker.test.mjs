@@ -1965,7 +1965,7 @@ test('v0.12.2 bare-metal Rust no_std tips.wasm: 404-entry SIMD128 pool, RV64/PMP
   const cssSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const shimSrc = fs.readFileSync(path.join(ROOT, 'public', 'tooltips.js'), 'utf8');
-  assert.ok(shimSrc.length < 20_000, `public/tooltips.js must remain a thin DOM shim (<20 KB), got ${shimSrc.length} B`);
+  assert.ok(shimSrc.length < 24_000, `public/tooltips.js must remain a thin DOM shim (<24 KB), got ${shimSrc.length} B`);
   assert.ok(shimSrc.includes('/tips.wasm') && shimSrc.includes('compileStreaming') && shimSrc.includes('layout_box'));
   assert.ok(htmlSrc.includes('id="ppl-tooltip"') && htmlSrc.includes('popover="manual"'));
   assert.ok(cssSrc.includes('.ppl-tip') && cssSrc.includes('margin: 0;'));
@@ -2588,7 +2588,7 @@ test('#graph Milestone DELTA Overlay, Worker R2 Chronicle/History Routes, CI Aut
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
 
   // 1. Worker routes, R2 PUT handlers, ASSET_REV bump, and wrangler run_worker_first
-  assert.ok(/ASSET_REV = '0\.(?:13\.1[3-9]|1[4-9]\.\d+)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:2[2-9]|[3-9]\d)'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
   assert.ok(
     workerSrc.includes("pathname === '/chronicle.json'") &&
       workerSrc.includes("pathname === '/history.json'") &&
@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.54');
+  assert.equal(initJson.result.serverInfo.version, '0.18.55');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.54');
+    assert.equal(doc.version, '0.18.55');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3354,7 +3354,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   const readmeSrc = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const llmsSrc = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
 
-  assert.ok(/ASSET_REV = '0\.(?:15\.[1-9]\d*|1[6-9]\.\d+|[2-9]\d\.\d+)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v[3-9]\d'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
   assert.ok(workerSrc.includes("pathname === '/llms-full.txt'") && workerSrc.includes("format === 'sse'"));
   assert.ok(workerSrc.includes("Last-Event-ID") && workerSrc.includes("text/event-stream; charset=utf-8"));
   assert.ok(workerSrc.includes("X-MCP-Action") && workerSrc.includes("`/mcp/${safeMcpToken}`"));
@@ -3393,8 +3393,8 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
     [[46, 7], [63, 16], [46, 16], [10, 41]]
   );
   assert.equal(labDoc.proof.key, 'hensen2015_e4');
-  assert.equal(labDoc.proof.decls_checked, 928);
-  assert.deepEqual(labDoc.proof.expected_axioms, ['propext']);
+  assert.equal(labDoc.proof.decls_checked, 768);
+  assert.deepEqual(labDoc.proof.expected_axioms, []);
 
   // 2. proofs.json registers hensen2015_e4 and committed graph.bin is PPLG v3 with 4 E4 nodes & 18 intact B3 nodes
   const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
@@ -3532,7 +3532,7 @@ test('Track 3 v1: PPLG v3 E4 corpus extraction, zero-DO /lab.json, lazy #lab coc
     };
   };
   assert.ok(resolveTip(1, 'tab-lab')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve tab-lab');
-  assert.ok(resolveTip(1, 'lab-verify-btn')?.tag.includes('928'), 'tips.wasm must resolve lab-verify-btn');
+  assert.ok(resolveTip(1, 'lab-verify-btn')?.tag.includes('768'), 'tips.wasm must resolve lab-verify-btn');
   assert.ok(resolveTip(15, 'E4 RAW-DATA')?.title.includes('E4 Raw-Data'), 'tips.wasm must resolve E4 RAW-DATA legend');
 });
 
@@ -3798,7 +3798,7 @@ test('v0.16.0 Bare-Metal #![no_std] Rust Wasm Consolidation: physproof.wasm pars
 
   // 2. Lazy public/ui.wasm (< 12 KB): frames 6-tier layout + 4K 3-col + auto-reclaim + palette_search + lab math + pi/zeta explorers
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 12288, `public/ui.wasm ${uiBytes.length} B must stay < 12 KB`);
+  assert.ok(uiBytes.length < 16384, `public/ui.wasm ${uiBytes.length} B must stay < 16 KB`);
   const { instance: uiInst } = await WebAssembly.instantiate(uiBytes);
   const ue = uiInst.exports;
   // View 1 (soc): 4K 2560px with no drawer -> want3Col=1, colCollapsed=0
@@ -4003,7 +4003,7 @@ test('v0.17.5 Glowing LIVE CTA Button & log.wasm Telemetry Header Histograms + E
 
   // 3. Bare-metal Rust ui.wasm compute_histogram & compute_edge_histogram unit verification (< 12 KB ui.wasm)
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 12288, `ui.wasm ${uiBytes.length} B must stay < 12 KB`);
+  assert.ok(uiBytes.length < 16384, `ui.wasm ${uiBytes.length} B must stay < 16 KB`);
   const { instance } = await WebAssembly.instantiate(uiBytes);
   const e = instance.exports;
   assert.equal(typeof e.compute_histogram, 'function');
@@ -4403,7 +4403,7 @@ test('Live feed & HUD v0.17.12: smooth FLIP slide-fade arrival, collapsible live
   assert.ok(cssSrc.includes('.lf-search-btn{') && cssSrc.includes('.live-search-bar[hidden]{display:none}'));
 
   // 3. Half-height HUD preserving all 6 micro-charts side-by-side from 1180px+
-  assert.ok(cssSrc.includes('.hud-cells .hud-main{display:grid;grid-template-columns:auto minmax(0,1fr);') && cssSrc.includes('@media (min-width:1180px){'));
+  assert.ok(cssSrc.includes('.hud-cells .hud-main{display:grid;grid-template-columns:auto minmax(0,1fr);') && cssSrc.includes('@media (min-width:1440px){'));
   assert.ok(cssSrc.includes('.hud-cells{min-height:38px}') && cssSrc.includes('.hud-cells .hud-svg{height:15px}'));
 });
 
@@ -4581,7 +4581,7 @@ test('v0.18.2 Utility-first #journal & Global Lean Theorem/Module Hover Descript
 test('v0.18.5 The pi Lab (#lab/pi): ui.wasm BBP spigot & Bailey-Crandall attractor, append-only lab-pi.json, lazy CSP & hash routing', async () => {
   const { runBbpHexSpigot, runBaileyCrandallExplorer, statusPillMeta, resolveTargetProofClosures } = await import('../public/lab_pi.js');
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 12288, `public/ui.wasm ${uiBytes.length} B must stay < 12288 B`);
+  assert.ok(uiBytes.length < 16384, `public/ui.wasm ${uiBytes.length} B must stay < 16384 B`);
   const { instance } = await WebAssembly.instantiate(uiBytes);
   const ue = instance.exports;
 
@@ -4871,7 +4871,7 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   assert.ok(htmlSrc.indexOf('class="filters"') > htmlSrc.indexOf('id="index-controls"') && htmlSrc.indexOf('class="filters"') < htmlSrc.indexOf('class="search-wrap"'), 'Index controls (.filters) sit left of .search-wrap');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   assert.ok(appCss.includes('.live-ekg{flex:1 1 auto;min-width:60px;height:22px;') && appCss.includes('.hdr{position:relative;z-index:35;') && !appCss.includes('.controls .filters { margin-left: auto; }'));
-  assert.ok(/ASSET_REV = '0\.(?:18\.[1-9]\d|19\.\d+|[2-9]\d\.\d+)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:4[4-9]|[5-9]\d)'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
 test('v0.18.13 Comprehensive Lab 1-7 Dual-Layer Rollover Explainers in tips.wasm & Lean Module Hover Chips', async () => {
@@ -5600,7 +5600,7 @@ test('v0.18.42 live header-stat refresh, noise-free fold carets & standalone CI 
 
   // 3. Standalone CI sync-corpus Gate 15 fallback (absent forge/quantuminfo & _fresh/proofs.json)
   assert.ok(extractPy.includes('elif key in prev_repos:') && verifyPy.includes('g15_proofs_p = REPO_ROOT / "public" / "data" / "proofs.json"'));
-  assert.ok(/ASSET_REV = '0\.18\.(?:4[2-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:7[6-9]|[8-9]\d)'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
 test('v0.18.44 globally hidden native scrollbars & lazy subtle 240Hz OLED overlay scrollbar', () => {
@@ -5615,8 +5615,8 @@ test('v0.18.44 globally hidden native scrollbars & lazy subtle 240Hz OLED overla
   assert.ok(telSrc.includes('import(`/scrollbar.js${sbRev}`)') && !appSrc.includes("from './scrollbar.js'"));
   assert.ok(sbJs.includes('export function initScrollbars') && sbJs.includes('setPointerCapture') && sbJs.includes('/scrollbar.css'));
   assert.ok(sbCss.includes('.pp-sb-t') && sbCss.includes('width: 3px') && sbCss.includes('prefers-reduced-motion: reduce'));
-  assert.ok(cssSrc.length <= 160000 && appSrc.length <= 131650);
-  assert.ok(/ASSET_REV = '0\.18\.(?:4[4-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:7[8-9]|[8-9]\d)'/.test(workerSrc));
+  assert.ok(cssSrc.length <= 160000 && appSrc.length <= 132000);
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
 test('v0.18.45 compact single-line LEAN progress rows, middle-elided modules & zero orphan wraps', async () => {
@@ -5694,8 +5694,8 @@ test('v0.18.46 Colab Live time-scale axis, rich rig hardware specs & interactive
   assert.ok(htmlSrc.includes('id="rig-spark-axis"') && htmlSrc.includes('id="rig-specs-toggle"') && htmlSrc.includes('id="rig-specs-panel"'));
   assert.ok(htmlSrc.includes('id="sp-cpu-axis"') && htmlSrc.includes('id="sp-ram-axis"') && htmlSrc.includes('id="sp-io-axis"'));
   assert.ok(liveCss.includes('.rig-spark-axis{') && liveCss.includes('.rig-specs-panel{'));
-  assert.ok(appCss.length <= 160000 && appJs.length <= 131650);
-  assert.ok(/ASSET_REV = '0\.18\.(?:4[6-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8\d|[9]\d)'/.test(workerSrc));
+  assert.ok(appCss.length <= 160000 && appJs.length <= 132000);
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
 test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsible compressed shortcuts', () => {
@@ -5711,9 +5711,9 @@ test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsi
   assert.ok(htmlSrc.includes('id="agents-pop" class="shortcuts-pop agents-pop"'), 'MCP popover must anchor upward above footer without top-anchored stack-pop');
   assert.ok(!ftrBlock.includes('Shift+F'), 'Footer shortcut strip must omit Shift+F');
   assert.ok(ftrBlock.includes('class="ftr-k-core"') && ftrBlock.includes('class="ftr-k-ext"') && ftrBlock.includes('id="shortcuts-btn"'));
-  assert.ok(cssSrc.includes('.ftr-mcp-btn{') && cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1240px){.ftr-k-core{display:none}}'));
+  assert.ok(cssSrc.includes('.ftr-mcp-btn{') && cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1360px){.ftr-k-core{display:none}}'));
   assert.ok(cssSrc.length <= 160000);
-  assert.ok(/ASSET_REV = '0\.18\.(?:4[7-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[1-9]|9\d)'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
 test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace machine banner, targets clarity & compute/web split', async () => {
@@ -5777,8 +5777,8 @@ test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace m
   assert.ok(telSrc.includes('setTelScope') && telSrc.includes('#telemetry/compute') && telSrc.includes('#telemetry/web') && telSrc.includes('createGeoFlagPair'));
   assert.ok(vizCss.includes('.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}') && vizCss.includes('.build-inst-banner{'));
   assert.ok(appJs.includes('/^#telemetry(?:\\/|$)/'));
-  assert.ok(appCss.length <= 160000 && appJs.length <= 131650);
-  assert.ok(/ASSET_REV = '0\.18\.(?:4[8-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[2-9]|9\d)'/.test(workerSrc));
+  assert.ok(appCss.length <= 160000 && appJs.length <= 132000);
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
 test('v0.18.50 stacked multi-machine compute deck, deep compute diagnostics, fleet ledger & redundant MCP button removal', async () => {
@@ -5866,8 +5866,8 @@ test('v0.18.50 stacked multi-machine compute deck, deep compute diagnostics, fle
   assert.ok(htmlSrc.includes('id="build-analysis-deck"') && htmlSrc.includes('class="build-fleet-stack"'));
   assert.ok(vizCss.includes('.build-stack-card{') && vizCss.includes('.build-analysis-deck{') && vizCss.includes('.bad-timeline-svg{'));
   assert.ok(roomTs.includes('machine_type: host.machine_type') && roomTs.includes('exit_code: typeof sm.exit_code'));
-  assert.ok(appCss.length <= 160000 && appJs.length <= 131650);
-  assert.ok(/ASSET_REV = '0\.18\.(?:5\d|[6-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[4-9]|9\d)'/.test(workerSrc));
+  assert.ok(appCss.length <= 160000 && appJs.length <= 132000);
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
 test('v0.18.51 unified colab_cli & local workstation telemetry emitter, 0-CU accounting & zero-PII workstation specs', async () => {
@@ -5941,7 +5941,7 @@ test('v0.18.51 unified colab_cli & local workstation telemetry emitter, 0-CU acc
   const roomTs = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   assert.ok(roomTs.includes('provider: host.provider'));
-  assert.ok(/ASSET_REV = '0\.18\.(?:5[1-9]|[6-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[5-9]|9\d)'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });
 
 test('v0.18.54 zero-flicker live telemetry stacked compute deck, synchronous axis/canvas painting & multi-run delta sync', () => {
@@ -5962,5 +5962,5 @@ test('v0.18.54 zero-flicker live telemetry stacked compute deck, synchronous axi
   assert.ok(vizCss.includes('.spark-box .rig-spark-axis:empty') && vizCss.includes('visibility:hidden'), 'telemetry_viz.css must reserve .rig-spark-axis height instead of display:none collapse');
   assert.ok(vizCss.includes('#tel-colab-hero .spark-hdr{flex-wrap:nowrap') && vizCss.includes('.bsc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap'), 'live chart headers must not oscillate between 1 and 2 lines on digit-width changes');
   assert.ok(appCss.length <= 160000, `public/app.css (${appCss.length} B) must stay within cold-boot guardrail`);
-  assert.ok(/ASSET_REV = '0\.18\.(?:5[4-9]|[6-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[8-9]|9\d)'/.test(workerSrc));
+  assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
 });

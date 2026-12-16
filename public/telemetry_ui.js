@@ -164,6 +164,8 @@ export function createTelemetryUi(ctx) {
   let agentsPopLoaded = false;
   const telFreshAt = new Map();
   const sessionFreshAt = new Map();
+  let telShowAllSessions = false;
+  const TEL_SESSIONS_VISIBLE_CAP = 120;
 
   let telHydrateAbort = null;
   let telHydratePromise = null;
@@ -1495,19 +1497,22 @@ export function createTelemetryUi(ctx) {
       proto: aggTally((x) => x.http_proto),
     };
 
-    for (const s of displayArr) {
+    const visibleSessions = telShowAllSessions ? displayArr : displayArr.slice(0, TEL_SESSIONS_VISIBLE_CAP);
+    for (const s of visibleSessions) {
       const actorClass = getSessionActorClass(s);
       const isAgent = actorClass === 'agent';
       const isGenericBot = actorClass === 'bot';
       const isEdgeOnly = s.vw === 0 && s.vh === 0;
       const tr = document.createElement('tr');
+      tr.dataset.sid = s.sid;
       if (s.sid === selectedSid) tr.classList.add('selected');
       if (isAgent) tr.classList.add('is-agent-row');
       else if (isGenericBot && (effectiveCohort === 'all' || effectiveCohort === 'bots')) tr.classList.add('is-bot-row');
       applyFreshGlow(tr, sessionFreshAt, s.sid, 'tr-fresh');
       tr.addEventListener('click', () => {
         selectedSid = s.sid;
-        renderTelemetryTables();
+        for (const prev of sessionsBody.querySelectorAll('tr.selected')) prev.classList.remove('selected');
+        tr.classList.add('selected');
         renderInspector(s);
       });
 
@@ -1606,6 +1611,22 @@ export function createTelemetryUi(ctx) {
 
       tr.append(tdState, tdVp, tdHz, tdForm, tdBrowser, tdOs, tdGpu, tdEdge, tdPerf);
       frag.appendChild(tr);
+    }
+    if (!telShowAllSessions && displayArr.length > TEL_SESSIONS_VISIBLE_CAP) {
+      const moreTr = document.createElement('tr');
+      const moreTd = document.createElement('td');
+      moreTd.colSpan = 9;
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'btn btn-xs';
+      moreBtn.textContent = `SHOW ALL ${fmtNum(displayArr.length)} SESSIONS (${fmtNum(displayArr.length - TEL_SESSIONS_VISIBLE_CAP)} more)`;
+      moreBtn.addEventListener('click', () => {
+        telShowAllSessions = true;
+        renderTelemetryTables();
+      });
+      moreTd.appendChild(moreBtn);
+      moreTr.appendChild(moreTd);
+      frag.appendChild(moreTr);
     }
     sessionsBody.replaceChildren(frag);
 

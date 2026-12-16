@@ -4457,7 +4457,9 @@ function isNoiseTraceEvent(ev) {
     layoutMoving = true;
     if (layoutGroupEl) {
       for (const b of layoutGroupEl.querySelectorAll('.fbtn')) {
-        b.classList.toggle('active', b.dataset.layout === name);
+        const on = b.dataset.layout === name;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
     }
     if (!followEnabled) {
@@ -4471,7 +4473,9 @@ function isNoiseTraceEvent(ev) {
     wireMode = next;
     if (wireGroupEl) {
       for (const b of wireGroupEl.querySelectorAll('.fbtn')) {
-        b.classList.toggle('active', b.dataset.wires === name);
+        const on = b.dataset.wires === name;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
     }
     lastOverlayTs = 0;
@@ -4499,7 +4503,9 @@ function isNoiseTraceEvent(ev) {
     computeNodeRadii(next);
     if (sizeGroupEl) {
       for (const b of sizeGroupEl.querySelectorAll('.fbtn')) {
-        b.classList.toggle('active', b.dataset.sizeMetric === name);
+        const on = b.dataset.sizeMetric === name;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
     }
     if (legFootEl) {
@@ -5256,6 +5262,13 @@ function isNoiseTraceEvent(ev) {
         resizeCanvases();
         const ctx = canvas.getContext('webgpu');
         ctx.configure({ device, format, alphaMode: 'opaque' });
+        device.lost?.then?.(() => {
+          if (!running) return;
+          gpuCtx = null;
+          backendName = 'Canvas 2D';
+          lastOverlayTs = 0;
+          wakeGraph(600);
+        }).catch?.(() => {});
         backendName = subgroupsEnabled ? 'WebGPU WGSL+SG' : 'WebGPU WGSL';
         gpuCtx = {
           device, ctx, homeBuf, stateBuf, liveBuf, edgeCtrlBuf, epistBuf, metricsBuf, radiiBuf, particleBuf,
@@ -6655,10 +6668,31 @@ function isNoiseTraceEvent(ev) {
     }
   }
 
+  const reducedMotion = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  let idleUntilTs = performance.now() + 900;
+  let lastIdleStatus = false;
+
   function scheduleNextFrame() {
     if (!running || paused || document.hidden || rafId) return;
     rafId = requestAnimationFrame(frame);
   }
+
+  function wakeGraph(lingerMs = 500) {
+    if (!running || paused) return;
+    idleUntilTs = Math.max(idleUntilTs, performance.now() + lingerMs);
+    lastIdleStatus = false;
+    lastFrameTs = performance.now();
+    scheduleNextFrame();
+  }
+
+  const graphViewRoot = document.getElementById('graph-view');
+  const onGraphActivity = () => wakeGraph(550);
+  if (graphViewRoot) {
+    for (const evName of ['pointerdown', 'pointermove', 'wheel', 'click', 'keydown', 'input', 'change']) {
+      graphViewRoot.addEventListener(evName, onGraphActivity, { passive: true, capture: true });
+    }
+  }
+  window.addEventListener('resize', onGraphActivity, { passive: true });
 
   const onVisibilityChange = () => {
     if (document.hidden) {
@@ -6682,19 +6716,26 @@ function isNoiseTraceEvent(ev) {
 
     // Step smooth camera glide (Fly-To / Follow-Cam)
     if (camTarget) {
-      const k = 1 - Math.exp(-dt * 8.5);
-      panX += (camTarget.panX - panX) * k;
-      panY += (camTarget.panY - panY) * k;
-      zoom += (camTarget.zoom - zoom) * k;
-      if (
-        Math.abs(camTarget.panX - panX) < 0.002 &&
-        Math.abs(camTarget.panY - panY) < 0.002 &&
-        Math.abs(camTarget.zoom - zoom) < 0.01
-      ) {
+      if (reducedMotion) {
         panX = camTarget.panX;
         panY = camTarget.panY;
         zoom = camTarget.zoom;
         camTarget = null;
+      } else {
+        const k = 1 - Math.exp(-dt * 8.5);
+        panX += (camTarget.panX - panX) * k;
+        panY += (camTarget.panY - panY) * k;
+        zoom += (camTarget.zoom - zoom) * k;
+        if (
+          Math.abs(camTarget.panX - panX) < 0.002 &&
+          Math.abs(camTarget.panY - panY) < 0.002 &&
+          Math.abs(camTarget.zoom - zoom) < 0.01
+        ) {
+          panX = camTarget.panX;
+          panY = camTarget.panY;
+          zoom = camTarget.zoom;
+          camTarget = null;
+        }
       }
     }
 
@@ -6936,7 +6977,29 @@ function isNoiseTraceEvent(ev) {
         statusEl.textContent = `${backendName} · ${nodeCount.toLocaleString()}n · ${edgeCount.toLocaleString()}e · ${fps} FPS`;
       }
     }
-    scheduleNextFrame();
+    const keepAnimating = Boolean(
+      layoutMoving ||
+      wasMoving ||
+      dragging ||
+      camTarget !== null ||
+      rippleQueue.length > 0 ||
+      isPlaying ||
+      hasAnimOverlay ||
+      stateDirty ||
+      liveDirty ||
+      epistDirty ||
+      homeDirty ||
+      ts < idleUntilTs ||
+      (!reducedMotion && (ts < sparksActiveUntil || isLiveExpeditionHot()))
+    );
+    if (keepAnimating) {
+      scheduleNextFrame();
+    } else if (!lastIdleStatus) {
+      lastIdleStatus = true;
+      if (statusEl) {
+        statusEl.textContent = `${backendName} · ${nodeCount.toLocaleString()}n · ${edgeCount.toLocaleString()}e · 0Hz IDLE`;
+      }
+    }
   }
 
   // Ingestion APIs from LiveTraceRoom & Colab Build Telemetry
@@ -7185,6 +7248,7 @@ function isNoiseTraceEvent(ev) {
       updateInspector(selectedId, computeCone(selectedId));
     }
     lastOverlayTs = 0;
+    wakeGraph(600);
   }
 
   resizeCanvases();
@@ -7217,37 +7281,42 @@ function isNoiseTraceEvent(ev) {
         fpsTs = lastFrameTs;
         frames = 0;
         lastOverlayTs = 0;
-        scheduleNextFrame();
+        wakeGraph(700);
       }
     },
     pulseModule(modPath) {
       animateEventOnGraph({ seq: 0, ts: Date.now(), kind: 'thinking', module: modPath, text: 'Active module pulse' }, { followCamera: followEnabled, paintCallout: false });
+      wakeGraph(800);
     },
-    ingestTraceEvents,
-    ingestBuildSnapshot,
+    ingestTraceEvents(...a) { ingestTraceEvents(...a); wakeGraph(800); },
+    ingestBuildSnapshot(...a) { ingestBuildSnapshot(...a); wakeGraph(600); },
     ingestActiveModules,
-    updateStreamSession,
+    updateStreamSession(...a) { updateStreamSession(...a); wakeGraph(600); },
     refreshSiliconMap(nextMap) {
       rebuildSiliconAndShapes(nextMap);
       refreshFlagBits();
       renderShapeLegend();
       if (selectedId >= 0) updateInspector(selectedId, null);
+      wakeGraph(500);
     },
     flyToModule(modPath, { select = true, targetZoom = 2.5 } = {}) {
       const id = resolveModuleId(modPath);
       if (id >= 0) {
         flyToNode(id, targetZoom, select);
+        wakeGraph(1000);
         return true;
       }
       const clean = normalizeGraphModPath(modPath);
       if (clean && frontierVirtualByMod.has(clean)) {
-        return flyToVirtual(clean, targetZoom, select);
+        const ok = flyToVirtual(clean, targetZoom, select);
+        wakeGraph(1000);
+        return ok;
       }
       return false;
     },
-    setLayout,
-    setLens,
-    setSizeMetric,
+    setLayout(...a) { setLayout(...a); wakeGraph(1200); },
+    setLens(...a) { setLens(...a); wakeGraph(600); },
+    setSizeMetric(...a) { setSizeMetric(...a); wakeGraph(600); },
     setWireMode,
     setLiveFocus,
     setFollow,

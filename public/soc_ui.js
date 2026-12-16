@@ -2615,8 +2615,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     }
   }
 
+  const prefersReducedMotion = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   function needsAnimFrame(nowSec) {
     if (autoRunning || dieDragging) return true;
+    if (prefersReducedMotion) return false;
     for (const v of blockPulse.values()) {
       if (v > 0.005) return true;
     }
@@ -2766,12 +2768,16 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   function syncSegButtons() {
     if (viewGroupEl) {
       for (const b of viewGroupEl.querySelectorAll('.fbtn')) {
-        b.classList.toggle('active', b.dataset.socView === viewMode);
+        const on = b.dataset.socView === viewMode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
     }
     if (lensGroupEl) {
       for (const b of lensGroupEl.querySelectorAll('.fbtn')) {
-        b.classList.toggle('active', b.dataset.socLens === lensMode);
+        const on = b.dataset.socLens === lensMode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
     }
     if (stageModePillEl) {

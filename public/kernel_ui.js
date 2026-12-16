@@ -4,8 +4,25 @@ const ASSET_V = new URL(import.meta.url).searchParams.get('v') || '';
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
 let worker = null;
+let workerIdleTimer = null;
 let reqSeq = 0;
+const WORKER_IDLE_MS = 45_000;
 const pendingReqs = new Map();
+
+function bumpWorkerIdle() {
+  if (workerIdleTimer) {
+    clearTimeout(workerIdleTimer);
+    workerIdleTimer = null;
+  }
+  if (!worker || pendingReqs.size > 0) return;
+  workerIdleTimer = setTimeout(() => {
+    workerIdleTimer = null;
+    if (worker && pendingReqs.size === 0) {
+      try { worker.terminate(); } catch (_) {}
+      worker = null;
+    }
+  }, WORKER_IDLE_MS);
+}
 const verifiedStats = new Map(); // shared key -> { ms, decls, axioms, zero_axioms, target_cone_decls, target_cone_axioms, target_cone_quots, target_cone_opaques }
 const verifiedListeners = new Set();
 
@@ -56,12 +73,14 @@ function recordVerifiedProof(key, stats) {
 
 function ensureWorker() {
   if (!worker) {
+    if (workerIdleTimer) { clearTimeout(workerIdleTimer); workerIdleTimer = null; }
     worker = new Worker(assetUrl('/kernel_worker.js'), { type: 'module' });
     worker.addEventListener('message', (ev) => {
       const msg = ev.data;
       if (!msg || msg.id == null) return;
       const entry = pendingReqs.get(msg.id);
       if (entry) entry.onMsg(msg);
+      if (pendingReqs.size === 0) bumpWorkerIdle();
     });
     worker.addEventListener('error', (ev) => {
       const errMsg = ev?.message || 'Kernel Web Worker crashed';
@@ -211,6 +230,7 @@ export function createKernelVerifier({
       const d = b.dataset.kDom;
       if (!d) continue;
       b.classList.toggle('active', d === activeDomain);
+      b.setAttribute('aria-pressed', d === activeDomain ? 'true' : 'false');
       b.textContent = counts[d] ? `${labels[d]} (${counts[d]})` : labels[d];
     }
   }

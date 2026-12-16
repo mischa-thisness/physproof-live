@@ -1035,6 +1035,7 @@ export function createLeanViewer(ctx = {}) {
   }
 
   function close() {
+    abortPendingOpen();
     disconnectTocObserver();
     drawerEl.hidden = true;
     drawerEl.classList.remove('is-maximized');
@@ -1673,7 +1674,22 @@ export function createLeanViewer(ctx = {}) {
   });
   closeBtn.addEventListener('click', close);
 
+  function abortPendingOpen() {
+    openSeq++;
+    if (openAbortCtl) {
+      try { openAbortCtl.abort(); } catch (_) {}
+      openAbortCtl = null;
+    }
+  }
+
+  let openSeq = 0;
+  let openAbortCtl = null;
   async function open(modPath, opts = {}) {
+    const reqId = ++openSeq;
+    if (openAbortCtl) {
+      try { openAbortCtl.abort(); } catch (_) {}
+      openAbortCtl = null;
+    }
     const wasDrawerHidden = drawerEl.hidden;
     const dElBefore = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
     if (wasDrawerHidden) {
@@ -1727,6 +1743,7 @@ export function createLeanViewer(ctx = {}) {
       }));
       try {
         const gMod = await ensureGlossaryModule();
+        if (reqId !== openSeq || drawerEl.hidden) return;
         const oFrag = document.createDocumentFragment();
         const defOpt = document.createElement('option');
         defOpt.value = '';
@@ -1800,6 +1817,7 @@ export function createLeanViewer(ctx = {}) {
           },
         });
       } catch (err) {
+        if (err?.name === 'AbortError' || reqId !== openSeq || drawerEl.hidden) return;
         const errDiv = document.createElement('div');
         errDiv.className = 'lv-error';
         errDiv.textContent = `Could not load Glossary (${err?.message || err}).`;
@@ -1864,13 +1882,15 @@ export function createLeanViewer(ctx = {}) {
         let resRef = sha;
         let resGh = ghLink.href;
 
+        openAbortCtl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const signal = openAbortCtl?.signal;
         if (directUrl) {
-          const res = await fetch(directUrl);
+          const res = await fetch(directUrl, signal ? { signal } : undefined);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           content = await res.text();
         } else {
-          const qs = `/?src=${encodeURIComponent(relPath)}&repo=${encodeURIComponent(repo)}&sha=${encodeURIComponent(sha)}`;
-          const res = await fetch(qs);
+          const qs = `/?src=${encodeURIComponent(relPath)}&repo=${encodeURIComponent(repo)}&sha=${encodeURIComponent(sha)}&format=json`;
+          const res = await fetch(qs, { headers: { Accept: 'application/json' }, ...(signal ? { signal } : {}) });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const json = await res.json();
           if (!json?.ok || typeof json.content !== 'string') throw new Error(json?.error || 'Source unavailable');
@@ -1880,9 +1900,11 @@ export function createLeanViewer(ctx = {}) {
           resRef = json.ref || sha;
           resGh = json.github_url || ghLink.href;
         }
+        if (reqId !== openSeq || drawerEl.hidden) return;
 
         if (isMd) {
           const mdMod = await ensureMdModule();
+          if (reqId !== openSeq || drawerEl.hidden) return;
           data = {
             kind: 'md',
             modPath: resPath,
@@ -1910,6 +1932,7 @@ export function createLeanViewer(ctx = {}) {
         }
         putSourceCache(cacheKey, data);
       } catch (err) {
+        if (err?.name === 'AbortError' || reqId !== openSeq || drawerEl.hidden) return;
         const errDiv = document.createElement('div');
         errDiv.className = 'lv-error';
         errDiv.textContent = `Could not fetch ${repoLabel}/${relPath} (${err?.message || err}). Use ${directUrl ? 'RAW ↗' : 'GITHUB ↗'} above to view directly.`;

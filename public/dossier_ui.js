@@ -8,7 +8,8 @@ const FLAG_PERM_GAP = 1024;
 const FLAG_UNSAFE = 2048;
 
 export function createDossierUi(ctx) {
-  const dossierShardCache = new Map(); // areaSlug -> Promise<shardDoc | null>
+  const MAX_DOSSIER_SHARDS = 4;
+  const dossierShardCache = new Map(); // areaSlug -> Promise<shardDoc | null> (LRU <= 4, evicts null failures)
 
   function areaToDossierSlug(areaName) {
     return (
@@ -21,16 +22,27 @@ export function createDossierUi(ctx) {
 
   function ensureDossierShardLoaded(areaName) {
     const slug = areaToDossierSlug(areaName);
-    if (!dossierShardCache.has(slug)) {
-      dossierShardCache.set(
-        slug,
-        fetch(ctx.assetUrl(`/dossier-${slug}.json`))
-          .then((r) => (r.ok ? r : fetch(ctx.assetUrl(`/data/dossier-${slug}.json`))))
-          .then((r) => (r.ok ? r.json() : null))
-          .catch(() => null)
-      );
+    if (dossierShardCache.has(slug)) {
+      const hit = dossierShardCache.get(slug);
+      dossierShardCache.delete(slug);
+      dossierShardCache.set(slug, hit);
+      return hit;
     }
-    return dossierShardCache.get(slug);
+    const p = fetch(ctx.assetUrl(`/dossier-${slug}.json`))
+      .then((r) => (r.ok ? r : fetch(ctx.assetUrl(`/data/dossier-${slug}.json`))))
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then((doc) => {
+        if (!doc && dossierShardCache.get(slug) === p) dossierShardCache.delete(slug);
+        return doc;
+      });
+    dossierShardCache.set(slug, p);
+    while (dossierShardCache.size > MAX_DOSSIER_SHARDS) {
+      const oldest = dossierShardCache.keys().next().value;
+      if (oldest !== undefined) dossierShardCache.delete(oldest);
+      else break;
+    }
+    return p;
   }
 
   async function renderModuleDossier(modId, targetEl = null) {

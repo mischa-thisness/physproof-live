@@ -1332,17 +1332,33 @@ export function analyzeComputeBuild(build) {
   }
 
   const n = samples.length;
-  const sCpu = [...cpus].sort((a, z) => a - z);
-  const sRam = [...rams].sort((a, z) => a - z);
-  const sLoad = [...loads].sort((a, z) => a - z);
-  const sDisk = [...disks].sort((a, z) => a - z);
-  const sNet = [...nets].sort((a, z) => a - z);
+  const pctStep = n > 2000 ? Math.ceil(n / 2000) : 1;
+  const sampleSub = (arr) => {
+    if (pctStep === 1) return [...arr].sort((a, z) => a - z);
+    const out = [];
+    for (let i = 0; i < arr.length; i += pctStep) out.push(arr[i]);
+    return out.sort((a, z) => a - z);
+  };
+  let peakCpu = 0;
+  let peakRam = 0;
+  let peakLoad = 0;
+  let peakDisk = 0;
+  let peakNet = 0;
+  for (let i = 0; i < n; i++) {
+    if (cpus[i] > peakCpu) peakCpu = cpus[i];
+    if (rams[i] > peakRam) peakRam = rams[i];
+    if (loads[i] > peakLoad) peakLoad = loads[i];
+    if (disks[i] > peakDisk) peakDisk = disks[i];
+    if (nets[i] > peakNet) peakNet = nets[i];
+  }
+  const sCpu = sampleSub(cpus);
+  const sRam = sampleSub(rams);
+  const sLoad = sampleSub(loads);
+  const sDisk = sampleSub(disks);
+  const sNet = sampleSub(nets);
 
   const avgCpu = n ? sumCpu / n : 0;
-  const peakCpu = n ? sCpu[n - 1] : 0;
   const avgRam = n ? sumRam / n : 0;
-  const peakRam = n ? sRam[n - 1] : 0;
-  const peakLoad = n ? sLoad[n - 1] : 0;
   const satPct = n ? (100 * satCnt) / n : 0;
   const peakRamPct = ramCap > 0 ? (100 * peakRam) / ramCap : 0;
 
@@ -1534,14 +1550,14 @@ export function analyzeComputeBuild(build) {
     disk: {
       totalMb: totalDiskMb,
       p90Mbs: calcQuantile(sDisk, 0.9),
-      peakMbs: n ? sDisk[n - 1] : 0,
+      peakMbs: peakDisk,
       readPeak: peakDiskR,
       writePeak: peakDiskW,
     },
     net: {
       totalMb: totalNetMb,
       p90Mbs: calcQuantile(sNet, 0.9),
-      peakMbs: n ? sNet[n - 1] : 0,
+      peakMbs: peakNet,
     },
     phases,
     diagnosis,
@@ -7134,6 +7150,11 @@ export function createLiveUi(ctx) {
         if (needsSort && kind === 'backfill') {
           recentMainTraceEvents.sort((a, b) => (a.seq || 0) - (b.seq || 0));
         }
+        // Keep auxiliary digest array bounded (lossless forever history stays in log.wasm + DO SQLite + R2)
+        if (recentMainTraceEvents.length > 240) {
+          const drop = recentMainTraceEvents.splice(0, recentMainTraceEvents.length - 240);
+          for (const d of drop) if (d?.seq > 0) recentMainSeqSet.delete(d.seq);
+        }
       }
       const gc = ctx.getGraphController();
       if (gc?.ingestTraceEvents) {
@@ -7192,6 +7213,10 @@ export function createLiveUi(ctx) {
           if (e.seq > 0 && recentSocSeqSet.has(e.seq)) continue;
           if (e.seq > 0) recentSocSeqSet.add(e.seq);
           recentSocTraceEvents.push(e);
+          if (recentSocTraceEvents.length > 240) {
+            const dropSoc = recentSocTraceEvents.splice(0, recentSocTraceEvents.length - 240);
+            for (const d of dropSoc) if (d?.seq > 0) recentSocSeqSet.delete(d.seq);
+          }
           if (kind === 'batch' && e.seq > socLiveRoom.ch.lastManifestSeq && typeof e.text === 'string' && e.text.includes('manifest_updated')) {
             socLiveRoom.ch.lastManifestSeq = e.seq;
             sc?.reloadManifest?.(e.seq);
@@ -7813,7 +7838,9 @@ export function createLiveUi(ctx) {
         putBuildSnapshot(doc.build.run_id, doc.build);
         renderBuildTelemetry(doc.build, true);
       }
-    } catch (_) {}
+    } catch (_) {
+      if (buildRunBadgeEl) buildRunBadgeEl.textContent = `${runId} · FETCH ERR (offline?)`;
+    }
   }
 
   function syncBuildInstanceTabs(build) {
@@ -9717,7 +9744,9 @@ export function createLiveUi(ctx) {
       if (!btn?.dataset.lfMode) return;
       liveViewMode = btn.dataset.lfMode;
       for (const b of liveViewModeEl.querySelectorAll('.fbtn')) {
-        b.classList.toggle('active', b.dataset.lfMode === liveViewMode);
+        const on = b.dataset.lfMode === liveViewMode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
       refilterAllLiveRooms();
     });

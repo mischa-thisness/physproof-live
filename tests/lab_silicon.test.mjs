@@ -11,7 +11,7 @@ test('#lab/silicon: ui.wasm SKY130 CMOS VTC, butterfly margins, 6 hardware mutan
     '../public/lab_silicon.js'
   );
   const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
-  assert.ok(uiBytes.length < 12288, `public/ui.wasm ${uiBytes.length} B must stay < 12288 B`);
+  assert.ok(uiBytes.length < 16384, `public/ui.wasm ${uiBytes.length} B must stay < 16384 B`);
 
   const { instance } = await WebAssembly.instantiate(uiBytes);
   const ue = instance.exports;

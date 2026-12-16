@@ -1,4 +1,10 @@
 import { DurableObject } from 'cloudflare:workers';
+import {
+  BUILD_WIRE_ENVELOPE_SAMPLES,
+  BUILD_WIRE_RAW_TAIL,
+  downsampleBuildSamplesForWire,
+} from './build_wire';
+export { BUILD_WIRE_ENVELOPE_SAMPLES, BUILD_WIRE_RAW_TAIL, downsampleBuildSamplesForWire };
 import { crc32HexWasm } from './edge_wasm';
 
 export interface TraceEventInput {
@@ -146,6 +152,8 @@ export interface BuildSnapshot {
   host: BuildHostInfo;
   summary: BuildSummaryInfo;
   samples: Array<Required<BuildSampleInput> & { seq: number }>;
+  total_samples?: number;
+  samples_downsampled?: boolean;
   modules: Array<{
     id: number;
     ts: number;
@@ -171,6 +179,8 @@ export interface BuildDelta {
   host?: BuildHostInfo;
   summary?: BuildSummaryInfo;
   samples: Array<Required<BuildSampleInput> & { seq: number }>;
+  total_samples?: number;
+  samples_downsampled?: boolean;
   modules: Array<{
     id: number;
     ts: number;
@@ -1112,7 +1122,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     return rows.map((r) => this.mapBuildRunSummary(r));
   }
 
-  private readBuildSnapshot(targetRunId?: string, includeRecentRuns = true): BuildSnapshot | null {
+  private readBuildSnapshot(targetRunId?: string, includeRecentRuns = true, wireSafe = false): BuildSnapshot | null {
     const latest = targetRunId
       ? this.ctx.storage.sql
           .exec<{
@@ -1183,6 +1193,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
       )
       .toArray();
 
+    const wired = wireSafe ? downsampleBuildSamplesForWire(samples) : { samples, total: samples.length, downsampled: false };
+
     return {
       run_id: latest.run_id,
       status: latest.status,
@@ -1192,7 +1204,9 @@ export class LiveTraceRoom extends DurableObject<Env> {
       finished_at: latest.finished_at,
       host,
       summary,
-      samples,
+      samples: wired.samples,
+      total_samples: wired.total,
+      samples_downsampled: wired.downsampled,
       modules: modRows.map((m) => {
         let axioms: string[] = [];
         try { axioms = JSON.parse(m.axioms_json) as string[]; } catch (_) {}
@@ -1213,8 +1227,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
     };
   }
 
-  async getBuildSnapshot(runId?: string): Promise<BuildSnapshot | null> {
-    return this.readBuildSnapshot(runId, true);
+  async getBuildSnapshot(runId?: string, opts?: { full?: boolean }): Promise<BuildSnapshot | null> {
+    return this.readBuildSnapshot(runId, true, !opts?.full);
   }
 
   /**
@@ -1528,7 +1542,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       ...(lastSmp ? { last_cpu_pct: lastSmp.cpu_pct, last_ram_used_gb: lastSmp.ram_used_gb } : {}),
     };
 
-    const full = needFullSnapshot || !existing ? this.readBuildSnapshot(runId, true) : null;
+    const full = needFullSnapshot || !existing ? this.readBuildSnapshot(runId, true, true) : null;
     return { full, delta };
   }
 
@@ -1751,7 +1765,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         if (safeRoom === 'engine' && run.status !== 'completed' && run.status !== 'failed') {
           continue;
         }
-        const snap = this.readBuildSnapshot(run.run_id, false);
+        const snap = this.readBuildSnapshot(run.run_id, false, false);
         if (snap) {
           const r2Key = `archive/builds/${safeRoom}/${run.run_id}.json`;
           let allowWrite = true;
@@ -2070,7 +2084,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
 
     const firstInReplay = replay.length ? replay[0].seq : 0;
     const lastInReplay = replay.length ? replay[replay.length - 1].seq : 0;
-    const buildSnap = this.readBuildSnapshot();
+    const buildSnap = this.readBuildSnapshot(undefined, true, true);
     const activeModules = this.readActiveModules(64);
     server.send(
       JSON.stringify({

@@ -1736,6 +1736,11 @@ export async function mountJournalView(rootEl, opts = {}) {
 
   function renderFrontier(activeRows = rows) {
     if (!frontierHostEl) return;
+    const modCntEl = rootEl.querySelector('#j-frontier-mod-cnt');
+    if (modCntEl && Array.isArray(activeRows) && activeRows.length) {
+      const projCnt = activeRows.filter((r) => !r?.vendored).length;
+      modCntEl.textContent = fmtNum(projCnt || activeRows.length);
+    }
     const ft = computeFrontierTargets(activeRows, ebData);
     if (frontierPillEl) {
       frontierPillEl.textContent = `${ft.topSorrys.length} UNBLOCKS · ${ft.nearCrowns.length} NEAR-CROWN · ${ft.deepPure.length} KEYSTONES`;

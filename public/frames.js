@@ -124,10 +124,27 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     };
   }
 
-  function closeMenu() {
+  function positionMenu() {
+    if (!popEl || popEl.hidden || !menuBtn) return;
+    const r = menuBtn.getBoundingClientRect();
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 720;
+    const pw = popEl.offsetWidth || Math.min(300, vw - 24);
+    const ph = popEl.offsetHeight || 260;
+    const left = Math.max(12, Math.min(vw - pw - 12, Math.round(r.right - pw)));
+    const belowTop = Math.round(r.bottom + 6);
+    const top = belowTop + ph <= vh - 12 ? belowTop : Math.max(12, Math.round(r.top - ph - 6));
+    popEl.style.left = `${left}px`;
+    popEl.style.top = `${top}px`;
+    popEl.style.right = 'auto';
+  }
+
+  function closeMenu(restoreFocus = false) {
+    const prevBtn = menuBtn;
     if (popEl) popEl.hidden = true;
-    menuBtn?.setAttribute('aria-expanded', 'false');
+    prevBtn?.setAttribute('aria-expanded', 'false');
     menuView = menuBtn = null;
+    if (restoreFocus) prevBtn?.focus?.();
   }
 
   function ensurePopover() {
@@ -269,7 +286,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       btn.title = 'Show, hide, fold, or apply presets to modular frames (] folds right column)';
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (menuView === viewKey && popEl && !popEl.hidden) closeMenu();
+        if (menuView === viewKey && popEl && !popEl.hidden) closeMenu(false);
         else {
           const pop = ensurePopover();
           menuView = viewKey;
@@ -277,6 +294,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
           btn.setAttribute('aria-expanded', 'true');
           renderMenu(viewKey);
           pop.hidden = false;
+          positionMenu();
         }
       });
       barEl.appendChild(btn);
@@ -396,7 +414,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     title.textContent = `FRAMES · ${sol.bucket.toUpperCase()} TIER`;
     const xBtn = document.createElement('button');
     xBtn.type = 'button'; xBtn.className = 'btn btn-xs btn-round'; xBtn.textContent = '✕';
-    xBtn.addEventListener('click', closeMenu);
+    xBtn.addEventListener('click', () => closeMenu(true));
     hdr.append(title, xBtn);
 
     const presets = document.createElement('div');
@@ -439,7 +457,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { for (const vk of enhanced) applyViewLayout(vk); }, 80);
+    resizeTimer = setTimeout(() => { for (const vk of enhanced) applyViewLayout(vk); positionMenu(); }, 80);
   });
 
   return {

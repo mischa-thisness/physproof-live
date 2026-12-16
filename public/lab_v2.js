@@ -1678,7 +1678,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       {
         tab: 'bell', badge: 'LAB 1 · E4 RAW-DATA', cls: 'is-pure',
         title: 'Hensen 2015 Loophole-Free Bell Test',
-        desc: 'Client-RAM >=2.60 GB File.slice() WebCrypto SHA-256 Merkle streaming verifier, 3-state Causal Firewall, and 1-click nanoda_lib Wasm verification (928 decls, propext only).',
+        desc: 'Client-RAM >=2.60 GB File.slice() WebCrypto SHA-256 Merkle streaming verifier, 3-state Causal Firewall, and 1-click nanoda_lib Wasm verification (768 cone decls, pure CIC₀ / 0 axioms).',
         btn: 'OPEN HENSEN 2015 BELL LAB ->',
       },
       {

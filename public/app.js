@@ -538,7 +538,7 @@ async function openGraphDelta(milestoneId, chronicleDoc = null) {
   switchView('graph');
   await ensureGraphMounted();
   const doc = chronicleDoc || (await ensureChronicleLoaded());
-  if (graphController?.setDeltaMilestone && doc) {
+  if (currentMode === 'graph' && graphController?.setDeltaMilestone && doc) {
     graphController.setDeltaMilestone(milestoneId, doc);
   }
 }
@@ -546,7 +546,7 @@ async function openGraphDelta(milestoneId, chronicleDoc = null) {
 async function isolateGraphModuleSet(paths, label) {
   switchView('graph');
   await ensureGraphMounted();
-  if (graphController?.isolateModuleSet && Array.isArray(paths) && paths.length) {
+  if (currentMode === 'graph' && graphController?.isolateModuleSet && Array.isArray(paths) && paths.length) {
     graphController.isolateModuleSet(paths, label);
   }
 }
@@ -554,7 +554,7 @@ async function isolateGraphModuleSet(paths, label) {
 async function openJournalFocus(opts = {}) {
   switchView('journal');
   await ensureJournalMounted();
-  if (!journalController) return;
+  if (currentMode !== 'journal' || !journalController) return;
   if (opts.sectionId) {
     journalController.focusSection(opts.sectionId);
   } else if (opts.latestMilestone) {
@@ -567,7 +567,7 @@ async function openJournalFocus(opts = {}) {
 async function flyToGraphModule(modPath) {
   switchView('graph');
   await ensureGraphMounted();
-  if (graphController?.flyToModule) {
+  if (currentMode === 'graph' && graphController?.flyToModule) {
     graphController.flyToModule(modPath, { select: true, targetZoom: 2.5 });
   }
 }
@@ -591,7 +591,7 @@ async function openLeanViewer(modPath, opts = {}) {
 async function openSiliconView(blockId = null, targetView = 'block', targetLens = null) {
   switchView('soc');
   await ensureSocMounted();
-  if (socController?.focusBlock && blockId) {
+  if (currentMode === 'soc' && socController?.focusBlock && blockId) {
     socController.focusBlock(blockId, targetView, targetLens);
   }
 }
@@ -615,8 +615,9 @@ function initPool(minCount = 0) {
     const rowEl = mkEl('div', 'vrow');
     rowEl.style.transform = 'translate3d(0,-9999px,0)';
     rowEl.tabIndex = -1;
-    rowEl.setAttribute('role', 'option');
+    rowEl.setAttribute('role', 'row');
     const sMod = mkEl('span', 'c-mod'), sLdot = mkEl('span', 'c-ldot'), sPp = mkEl('span', 'c-pp');
+    sMod.setAttribute('role', 'gridcell');
     const sSil = mkEl('button', 'c-sil', 'SILICON'), sPath = mkEl('span', 'c-path'), sActs = mkEl('span', 'c-acts');
     const btnGraph = mkEl('button', 'r-act', '⌖', 'Fly to module in #graph Observatory');
     const btnVer = mkEl('button', 'r-act r-act-v', 'K', 'Verify in browser Lean 4 kernel (nanoda_lib Wasm)');
@@ -624,8 +625,9 @@ function initPool(minCount = 0) {
     sLdot.hidden = sPp.hidden = sSil.hidden = btnVer.hidden = true;
     sActs.append(btnGraph, btnVer, btnSrc);
     sMod.append(sLdot, sPp, sSil, sPath, sActs);
-    const cs = CELL_CLS.map((c) => mkEl('span', c));
+    const cs = CELL_CLS.map((c) => { const n = mkEl('span', c); n.setAttribute('role', 'gridcell'); return n; });
     const sDesc = mkEl('span', 'c-desc'), sMobMeta = mkEl('span', 'c-mob-meta');
+    sDesc.setAttribute('role', 'gridcell');
     rowEl.append(sMod, ...cs, sDesc, sMobMeta);
     const [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13] = cs;
     const slot = {
@@ -811,7 +813,7 @@ function renderPool(force = false, knownScrollTop = -1) {
       slot.isActive = shouldBeActive;
     }
 
-    slot.rowPos = rowPos;
+    if (slot.rowPos !== rowPos) { slot.rowPos = rowPos; slot.el.setAttribute('aria-rowindex', String(rowPos + 2)); }
     if (force || slot.boundIdx !== modId) {
       bindRowSlot(slot, modId);
       slot.boundIdx = modId;
@@ -913,7 +915,9 @@ function applyColPresetChrome() {
   }
   if (colPresetGroupEl) {
     for (const b of colPresetGroupEl.querySelectorAll('.fbtn')) {
-      b.classList.toggle('active', b.dataset.preset === colPreset);
+      const on = b.dataset.preset === colPreset;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   }
 }
@@ -1215,316 +1219,147 @@ function renderHudMicroViz(allRows) {
   if (!wasmInstance?.exports?.compute_hud_viz || !wasmMemory) return;
   const nProjRaw = wasmInstance.exports.compute_hud_viz();
   if (!nProjRaw) return;
-  const nProj = Math.max(1, nProjRaw);
-  const hv = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr(), 128);
-  const W = 96;
-  const H = 23;
-
-  const medLoc = hv[16];
-  const medDepth = hv[31];
-  const p90Depth = hv[80];
-  const medHop = hv[81];
-  const permGaps = hv[46];
-  const guarded = hv[82];
-  const stdOnly = hv[83];
-  const ndCnt = hv[84];
-  const axUnsafe = hv[85];
-  const recent14 = hv[86];
-  const totalRev = hv[87];
-
+  const nProj = Math.max(1, nProjRaw), hv = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr(), 128), W = 96, H = 23;
+  const mkSvg = (grid = true) => {
+    const s = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    if (grid) s.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
+    return s;
+  };
+  const [medLoc, medDepth, p90Depth, medHop, permGaps, guarded, stdOnly, ndCnt, axUnsafe, recent14, totalRev] =
+    [hv[16], hv[31], hv[80], hv[81], hv[46], hv[82], hv[83], hv[84], hv[85], hv[86], hv[87]];
   {
-    const B = 16;
-    let maxB = 1;
+    const B = 16, svg = mkSvg(), pts = []; let maxB = 1;
     for (let i = 0; i < B; i++) if (hv[89 + i] > maxB) maxB = hv[89 + i];
-    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
-    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-    const pts = [];
-    for (let i = 0; i < B; i++) {
-      const x = +(1 + ((W - 2) * i) / (B - 1)).toFixed(1);
-      const y = +(H - 2 - ((H - 4) * Math.sqrt(hv[89 + i] / maxB))).toFixed(1);
-      pts.push([x, y]);
-    }
+    for (let i = 0; i < B; i++) pts.push([+(1 + ((W - 2) * i) / (B - 1)).toFixed(1), +(H - 2 - ((H - 4) * Math.sqrt(hv[89 + i] / maxB))).toFixed(1)]);
     const lineD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
-    const areaD = `${lineD} L${W - 1} ${H - 1} L1 ${H - 1} Z`;
-    svg.appendChild(svgEl('path', { d: areaD, class: 'hsvg-area-live' }));
-    svg.appendChild(svgEl('path', { d: lineD, class: 'hsvg-line-live' }));
-    svg.appendChild(svgEl('circle', { cx: pts[B - 1][0], cy: pts[B - 1][1], r: 1.8, class: 'hsvg-dot-live' }));
+    svg.append(svgEl('path', { d: `${lineD} L${W - 1} ${H - 1} L1 ${H - 1} Z`, class: 'hsvg-area-live' }), svgEl('path', { d: lineD, class: 'hsvg-line-live' }), svgEl('circle', { cx: pts[B - 1][0], cy: pts[B - 1][1], r: 1.8, class: 'hsvg-dot-live' }));
     mountHudViz('hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} commits`);
   }
-
   {
-    const areas = [];
-    let fullPureAreas = 0;
+    const areas = []; let fullPure = 0;
     for (let a = 0; a < 32; a++) {
-      const packed = hv[47 + a];
-      const total = packed & 0xffff;
+      const pk = hv[47 + a], total = pk & 0xffff;
       if (!total) continue;
-      const pure = packed >>> 16;
-      if (pure === total) fullPureAreas++;
+      const pure = pk >>> 16;
+      if (pure === total) fullPure++;
       areas.push({ total, pure });
     }
     areas.sort((a, b) => b.total - a.total);
-    const topAreas = areas.slice(0, 10);
-    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
-    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-    const slotW = W / Math.max(1, topAreas.length);
-    const bw = Math.max(4, slotW - 2.4);
-    for (let i = 0; i < topAreas.length; i++) {
-      const st = topAreas[i];
-      const frac = st.total > 0 ? st.pure / st.total : 0;
-      const x = +(i * slotW + 1.2).toFixed(1);
-      const fullH = H - 3;
-      const pureH = Math.max(1, Math.round(fullH * frac));
-      const taintH = Math.max(0, fullH - pureH);
-      if (taintH > 0) {
-        svg.appendChild(svgEl('rect', { x, y: 1, width: bw.toFixed(1), height: taintH, class: 'hsvg-bar-sorry-dim' }));
-      }
-      svg.appendChild(svgEl('rect', { x, y: 1 + taintH, width: bw.toFixed(1), height: pureH, class: 'hsvg-bar-pure' }));
-    }
-    mountHudViz('hud-viz-pure', svg, `${fullPureAreas}/${areas.length} areas 100% pure`);
+    const top = areas.slice(0, 10), svg = mkSvg(), slotW = W / Math.max(1, top.length), bw = Math.max(4, slotW - 2.4).toFixed(1);
+    top.forEach((st, i) => {
+      const x = +(i * slotW + 1.2).toFixed(1), fullH = H - 3, pureH = Math.max(1, Math.round(fullH * (st.total > 0 ? st.pure / st.total : 0))), taintH = Math.max(0, fullH - pureH);
+      if (taintH > 0) svg.appendChild(svgEl('rect', { x, y: 1, width: bw, height: taintH, class: 'hsvg-bar-sorry-dim' }));
+      svg.appendChild(svgEl('rect', { x, y: 1 + taintH, width: bw, height: pureH, class: 'hsvg-bar-pure' }));
+    });
+    mountHudViz('hud-viz-pure', svg, `${fullPure}/${areas.length} areas 100% pure`);
   }
-
   {
-    const B = 8;
-    let maxH = 1;
+    const B = 8, svg = mkSvg(), slotW = W / B, bw = Math.max(4, slotW - 2).toFixed(1); let maxH = 1;
     for (let i = 0; i < B; i++) if (hv[32 + i] > maxH) maxH = hv[32 + i];
-    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
-    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-    const slotW = W / B;
-    const bw = Math.max(4, slotW - 2);
     for (let i = 0; i < B; i++) {
-      const v = hv[32 + i];
-      if (!v) continue;
+      const v = hv[32 + i]; if (!v) continue;
       const bh = Math.max(2, Math.round((H - 3) * Math.sqrt(v / maxH)));
-      const x = +(i * slotW + 1).toFixed(1);
-      svg.appendChild(svgEl('rect', {
-        x,
-        y: H - 1 - bh,
-        width: bw.toFixed(1),
-        height: bh,
-        class: i === 0 ? 'hsvg-bar-sorry' : 'hsvg-bar-sorry-dim',
-      }));
+      svg.appendChild(svgEl('rect', { x: +(i * slotW + 1).toFixed(1), y: H - 1 - bh, width: bw, height: bh, class: i === 0 ? 'hsvg-bar-sorry' : 'hsvg-bar-sorry-dim' }));
     }
     mountHudViz('hud-viz-sorry', svg, `${permGaps} perm · med ${medHop} hops`);
   }
-
   {
-    const wasmCnt = proofMap?.size || 0;
-    const guardPct = Math.round((100 * guarded) / nProj);
-    const segs = [
-      [guarded, 'hsvg-bar-pure'],
-      [stdOnly, 'hsvg-bar-muted'],
-      [ndCnt, 'hsvg-bar-sorry'],
-      [axUnsafe, 'hsvg-bar-ax'],
-    ];
-    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
+    const wasmCnt = proofMap?.size || 0, guardPct = Math.round((100 * guarded) / nProj), svg = mkSvg(false);
     let cx = 0;
-    for (const [val, cls] of segs) {
+    for (const [val, cls] of [[guarded, 'hsvg-bar-pure'], [stdOnly, 'hsvg-bar-muted'], [ndCnt, 'hsvg-bar-sorry'], [axUnsafe, 'hsvg-bar-ax']]) {
       if (!val) continue;
       const sw = Math.max(2, (W * val) / nProj);
       svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 5, class: cls }));
       cx += sw;
     }
-    const barSpecs = [
-      [guarded, 'hsvg-bar-pure'],
-      [stdOnly, 'hsvg-bar'],
-      [wasmCnt, 'hsvg-bar-live'],
-      [ndCnt + axUnsafe, 'hsvg-bar-ax'],
-    ];
-    const maxLog = Math.log2(nProj + 1);
-    const slotW = W / barSpecs.length;
-    for (let i = 0; i < barSpecs.length; i++) {
-      const [val, cls] = barSpecs[i];
+    const barSpecs = [[guarded, 'hsvg-bar-pure'], [stdOnly, 'hsvg-bar'], [wasmCnt, 'hsvg-bar-live'], [ndCnt + axUnsafe, 'hsvg-bar-ax']];
+    const maxLog = Math.log2(nProj + 1), slotW = W / barSpecs.length;
+    barSpecs.forEach(([val, cls], i) => {
       const bh = val > 0 ? Math.max(2, Math.round(((H - 9) * Math.log2(val + 1)) / maxLog)) : 1;
-      svg.appendChild(svgEl('rect', {
-        x: (i * slotW + 2).toFixed(1),
-        y: H - 1 - bh,
-        width: (slotW - 4).toFixed(1),
-        height: bh,
-        class: cls,
-      }));
-    }
+      svg.appendChild(svgEl('rect', { x: (i * slotW + 2).toFixed(1), y: H - 1 - bh, width: (slotW - 4).toFixed(1), height: bh, class: cls }));
+    });
     svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
     mountHudViz('hud-viz-axioms', svg, `${guardPct}% guarded${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
   }
-
   {
-    const B = 16;
-    let maxB = 1;
+    const B = 16, svg = mkSvg(), slotW = W / B, bw = Math.max(3, slotW - 1.4).toFixed(1); let maxB = 1;
     for (let i = 0; i < B; i++) if (hv[i] > maxB) maxB = hv[i];
-    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
-    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-    const slotW = W / B;
-    const bw = Math.max(3, slotW - 1.4);
     for (let i = 0; i < B; i++) {
       if (!hv[i]) continue;
       const bh = Math.max(2, Math.round(((H - 3) * hv[i]) / maxB));
-      svg.appendChild(svgEl('rect', {
-        x: (i * slotW + 0.7).toFixed(1),
-        y: H - 1 - bh,
-        width: bw.toFixed(1),
-        height: bh,
-        class: i >= 10 ? 'hsvg-bar-live' : 'hsvg-bar',
-      }));
+      svg.appendChild(svgEl('rect', { x: (i * slotW + 0.7).toFixed(1), y: H - 1 - bh, width: bw, height: bh, class: i >= 10 ? 'hsvg-bar-live' : 'hsvg-bar' }));
     }
     const thmPct = meta?.stats?.total_decls ? Math.round((100 * (meta.stats.total_theorems || 0)) / meta.stats.total_decls) : 0;
     mountHudViz('hud-viz-decls', svg, `${thmPct}% theorems · med ${medLoc} LOC`);
   }
-
   {
-    const B = 12;
-    let maxB = 1;
+    const B = 12, svg = mkSvg(), slotW = W / B, bw = Math.max(3, slotW - 1.6).toFixed(1); let maxB = 1;
     for (let i = 0; i < B; i++) if (hv[18 + i] > maxB) maxB = hv[18 + i];
-    const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
-    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-    const slotW = W / B;
-    const bw = Math.max(3, slotW - 1.6);
     for (let i = 0; i < B; i++) {
       if (!hv[18 + i]) continue;
       const bh = Math.max(2, Math.round((H - 3) * Math.sqrt(hv[18 + i] / maxB)));
-      svg.appendChild(svgEl('rect', {
-        x: (i * slotW + 0.8).toFixed(1),
-        y: H - 1 - bh,
-        width: bw.toFixed(1),
-        height: bh,
-        class: 'hsvg-bar-pillar',
-      }));
+      svg.appendChild(svgEl('rect', { x: (i * slotW + 0.8).toFixed(1), y: H - 1 - bh, width: bw, height: bh, class: 'hsvg-bar-pillar' }));
     }
     mountHudViz('hud-viz-pillars', svg, `depth med L${medDepth} · p90 L${p90Depth}`);
   }
-
   renderEngineHudViz();
 }
 
 function populateHeader(edgeInfo) {
-  const s = meta.stats;
-  el('head-sha').textContent = meta.head_sha.slice(0, 10);
+  const s = meta.stats, setTxt = (id, v) => { const n = el(id); if (n) n.textContent = v; };
+  setTxt('head-sha', meta.head_sha.slice(0, 10));
   el('head-sha').title = `${meta.head_sha} — ${meta.head_msg || ''}`;
-  el('toolchain').textContent = meta.toolchain.replace('leanprover/lean4:', 'lean ');
-  el('mathlib-pin').textContent = `mathlib ${meta.mathlib_rev.slice(0, 7)}`;
-  el('build-cmd').textContent = meta.build_cmd;
-  if (edgeInfo?.colo) {
-    el('edge-pill').textContent = `${edgeInfo.colo} · ${edgeInfo.httpProtocol}`;
-  }
+  setTxt('toolchain', meta.toolchain.replace('leanprover/lean4:', 'lean '));
+  setTxt('mathlib-pin', `mathlib ${meta.mathlib_rev.slice(0, 7)}`);
+  setTxt('build-cmd', meta.build_cmd);
+  if (edgeInfo?.colo) setTxt('edge-pill', `${edgeInfo.colo} · ${edgeInfo.httpProtocol}`);
 
-  el('stat-modules').textContent = fmtNum(s.project_modules);
+  setTxt('stat-modules', fmtNum(s.project_modules));
   const modSub = el('stat-modules-sub');
   if (modSub) {
-    modSub.replaceChildren(
-      document.createTextNode(`${s.areas || meta.areas?.length || 0} areas · `),
-      (() => {
-        const sp = document.createElement('span');
-        sp.id = 'stat-vendored';
-        sp.textContent = fmtNum(s.audited_vendored_modules ?? s.vendored_modules);
-        return sp;
-      })(),
-      document.createTextNode(' vendor')
-    );
+    const sp = Object.assign(document.createElement('span'), { id: 'stat-vendored', textContent: fmtNum(s.audited_vendored_modules ?? s.vendored_modules) });
+    modSub.replaceChildren(document.createTextNode(`${s.areas || meta.areas?.length || 0} areas · `), sp, document.createTextNode(' vendor'));
   }
-  el('stat-pure').textContent = s.trans_pure_pct != null
-    ? `${Number(s.pure_pct).toFixed(1)}% / ${Number(s.trans_pure_pct).toFixed(1)}%⊤`
-    : `${s.pure_pct}%`;
-  el('stat-pure').title = s.trans_pure_modules != null
-    ? `Local pure: ${s.pure_project_modules}/${s.project_modules} (${s.pure_pct}%) | 100% Transitive pure: ${s.trans_pure_modules}/${s.project_modules} (${s.trans_pure_pct}%)`
-    : '';
-  const hbPure = el('hb-pure');
-  const hbTaint = el('hb-taint');
+  setTxt('stat-pure', s.trans_pure_pct != null ? `${Number(s.pure_pct).toFixed(1)}% / ${Number(s.trans_pure_pct).toFixed(1)}%⊤` : `${s.pure_pct}%`);
+  el('stat-pure').title = s.trans_pure_modules != null ? `Local pure: ${s.pure_project_modules}/${s.project_modules} (${s.pure_pct}%) | 100% Transitive pure: ${s.trans_pure_modules}/${s.project_modules} (${s.trans_pure_pct}%)` : '';
   const tpPct = s.trans_pure_pct != null ? Math.max(0, Math.min(100, Number(s.trans_pure_pct))) : Number(s.pure_pct || 0);
-  if (hbPure) hbPure.style.width = `${tpPct.toFixed(1)}%`;
-  if (hbTaint) hbTaint.style.width = `${Math.max(0, 100 - tpPct).toFixed(1)}%`;
-  const pureSub = el('stat-pure-sub');
-  if (pureSub && s.trans_pure_modules != null) {
-    pureSub.textContent = `${fmtNum(s.trans_pure_modules)}/${fmtNum(s.project_modules)} trans. pure`;
-  }
-  el('stat-sorry').textContent = fmtNum(s.total_sorrys);
-  const sorrySub = el('stat-sorry-sub');
-  if (sorrySub) {
-    const bits = [];
-    if (s.tainted_modules != null) bits.push(`${fmtNum(s.tainted_modules)} tainted`);
-    if (s.max_blast != null) bits.push(`max ↓${fmtNum(s.max_blast)}`);
-    sorrySub.textContent = bits.join(' · ') || 'open proof debt';
-  }
-  el('stat-axioms').textContent = fmtNum(s.total_custom_axioms);
-  const axSub = el('stat-axioms-sub');
-  if (axSub) {
-    const bits = [];
-    if (s.guarded_modules != null) bits.push(`${fmtNum(s.guarded_modules)} guarded`);
-    if (s.native_decide_modules != null) bits.push(`${s.native_decide_modules} !ND`);
-    axSub.textContent = bits.join(' · ') || 'trust surface';
-  }
-  el('stat-loc').textContent = fmtNum(s.total_loc);
-  el('stat-decls').textContent = s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_decls)}` : fmtNum(s.total_decls);
+  if (el('hb-pure')) el('hb-pure').style.width = `${tpPct.toFixed(1)}%`;
+  if (el('hb-taint')) el('hb-taint').style.width = `${Math.max(0, 100 - tpPct).toFixed(1)}%`;
+  if (s.trans_pure_modules != null) setTxt('stat-pure-sub', `${fmtNum(s.trans_pure_modules)}/${fmtNum(s.project_modules)} trans. pure`);
+  setTxt('stat-sorry', fmtNum(s.total_sorrys));
+  setTxt('stat-sorry-sub', [s.tainted_modules != null && `${fmtNum(s.tainted_modules)} tainted`, s.max_blast != null && `max ↓${fmtNum(s.max_blast)}`].filter(Boolean).join(' · ') || 'open proof debt');
+  setTxt('stat-axioms', fmtNum(s.total_custom_axioms));
+  setTxt('stat-axioms-sub', [s.guarded_modules != null && `${fmtNum(s.guarded_modules)} guarded`, s.native_decide_modules != null && `${s.native_decide_modules} !ND`].filter(Boolean).join(' · ') || 'trust surface');
+  setTxt('stat-loc', fmtNum(s.total_loc));
+  setTxt('stat-decls', s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_decls)}` : fmtNum(s.total_decls));
   el('stat-decls').title = s.total_theorems != null ? `${fmtNum(s.total_theorems)} theorems+lemmas / ${fmtNum(s.total_decls)} total declarations` : '';
-  const pilEl = el('stat-pillars');
-  if (pilEl) {
-    pilEl.textContent = s.pillar_modules != null ? `${fmtNum(s.pillar_modules)} PP · L${s.max_depth ?? '—'}` : `L${s.max_depth ?? '—'}`;
-  }
-  const pilSub = el('stat-pillars-sub');
-  if (pilSub) {
-    pilSub.textContent = s.scope_headlines != null && s.scope_headlines > 0
-      ? `${fmtNum(s.scope_headlines)} scoped · ${s.areas || 20} areas`
-      : s.scoped_modules != null
-        ? `${fmtNum(s.scoped_modules)} scoped · ${s.areas || 20} areas`
-        : 'PP-XXXX pillars';
-  }
+  setTxt('stat-pillars', s.pillar_modules != null ? `${fmtNum(s.pillar_modules)} PP · L${s.max_depth ?? '—'}` : `L${s.max_depth ?? '—'}`);
+  setTxt('stat-pillars-sub', s.scope_headlines > 0 ? `${fmtNum(s.scope_headlines)} scoped · ${s.areas || 20} areas` : s.scoped_modules != null ? `${fmtNum(s.scoped_modules)} scoped · ${s.areas || 20} areas` : 'PP-XXXX pillars');
 
   const ts = meta.trust_surface;
   if (ts) {
-    const pp = ts.physproof || {};
-    const sy = ts.system || {};
-    const totalForb = (pp.forbidden_total || 0) + (sy.forbidden_total || 0);
+    const pp = ts.physproof || {}, sy = ts.system || {}, totalForb = (pp.forbidden_total || 0) + (sy.forbidden_total || 0);
     const pill = el('st-ratchet-pill');
-    if (pill) {
-      pill.textContent = totalForb === 0 ? '0 FORBIDDEN HOOKS' : `${totalForb} FORBIDDEN HOOKS`;
-      pill.className = `pill ${totalForb === 0 ? 'c-pure' : 'c-sorry'}`;
-    }
-    const ppLine = el('st-pp-line');
-    if (ppLine) {
-      const uph = pp.unused_physics_hyp != null ? ` · ${pp.unused_physics_hyp} unusedPhysHyp` : '';
-      ppLine.textContent = `${pp.implemented_by ?? 0} impl_by · ${pp.csimp ?? 0} csimp · ${pp.extern ?? 0} @[extern] · ${pp.unsafe ?? 0} unsafe · ${pp.skip_kernel_tc ?? 0} skipKernelTC · ${pp.trusted_arith ?? 0} trustedArith · ${pp.native_decide_hits ?? 24}/${pp.native_decide_ceiling ?? 24} pinned !ND${uph}`;
-    }
-    const sysLine = el('st-sys-line');
-    if (sysLine) {
-      const fTag = sy.scanned && sy.lean_files ? ` (${sy.lean_files} files)` : '';
-      sysLine.textContent = `${sy.implemented_by ?? 0} impl_by · ${sy.csimp ?? 0} csimp · ${sy.extern ?? 0} @[extern] · ${sy.unsafe ?? 0} unsafe · ${sy.skip_kernel_tc ?? 0} skipKernelTC · ${sy.trusted_arith ?? 0} trustedArith · ${sy.native_decide_hits ?? 0} !ND · Zero-Mathlib Core${fTag}`;
-    }
+    if (pill) { pill.textContent = `${totalForb} FORBIDDEN HOOKS`; pill.className = `pill ${totalForb === 0 ? 'c-pure' : 'c-sorry'}`; }
+    const fmtHooks = (x) => `${x.implemented_by ?? 0} impl_by · ${x.csimp ?? 0} csimp · ${x.extern ?? 0} @[extern] · ${x.unsafe ?? 0} unsafe · ${x.skip_kernel_tc ?? 0} skipKernelTC · ${x.trusted_arith ?? 0} trustedArith`;
+    const uph = pp.unused_physics_hyp != null ? ` · ${pp.unused_physics_hyp} unusedPhysHyp` : '';
+    setTxt('st-pp-line', `${fmtHooks(pp)} · ${pp.native_decide_hits ?? 24}/${pp.native_decide_ceiling ?? 24} pinned !ND${uph}`);
+    setTxt('st-sys-line', `${fmtHooks(sy)} · ${sy.native_decide_hits ?? 0} !ND · Zero-Mathlib Core${sy.scanned && sy.lean_files ? ` (${sy.lean_files} files)` : ''}`);
   }
-  const engSub = el('stat-engine-sub');
-  if (engSub && meta?.bin_bytes) {
-    engSub.textContent = `PPL3 · ${(meta.bin_bytes / 1024).toFixed(0)} KB`;
-  }
+  if (meta?.bin_bytes) setTxt('stat-engine-sub', `PPL3 · ${(meta.bin_bytes / 1024).toFixed(0)} KB`);
   if (hudCompactTxtEl) {
     const pureBrief = s.trans_pure_pct != null ? `${Number(s.pure_pct).toFixed(1)}% / ${Number(s.trans_pure_pct).toFixed(1)}%⊤ pure` : `${s.pure_pct}% pure`;
     const declBrief = s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_loc)} LOC` : `${fmtCompactNum(s.total_loc)} LOC`;
-    const ppBrief = s.pillar_modules != null ? ` · ${s.pillar_modules} PP · L${s.max_depth ?? ''}` : '';
-    hudCompactTxtEl.textContent = `${fmtNum(s.project_modules)} mod (+${s.vendored_modules}v) · ${pureBrief} · ${s.total_sorrys} sorry (↓${s.max_blast ?? 0}) · ${s.total_custom_axioms} ax · ${declBrief}${ppBrief}`;
+    hudCompactTxtEl.textContent = `${fmtNum(s.project_modules)} mod (+${s.vendored_modules}v) · ${pureBrief} · ${s.total_sorrys} sorry (↓${s.max_blast ?? 0}) · ${s.total_custom_axioms} ax · ${declBrief}${s.pillar_modules != null ? ` · ${s.pillar_modules} PP · L${s.max_depth ?? ''}` : ''}`;
   }
-  if (qInput && s.total_modules) {
-    qInput.placeholder = `Filter ${fmtNum(s.total_modules)} modules… (PP-0001, is:nd, scope:clauses, depth:>20)`;
-  }
+  if (qInput && s.total_modules) qInput.placeholder = `Filter ${fmtNum(s.total_modules)} modules… (PP-0001, is:nd, scope:clauses, depth:>20)`;
 
-  const optFrag = document.createDocumentFragment();
-  const wFrag = document.createDocumentFragment();
-
-  const allBtn = document.createElement('button');
-  allBtn.type = 'button';
-  allBtn.className = areaFilter === -1 ? 'warea active' : 'warea';
-  allBtn.dataset.area = '-1';
-  allBtn.textContent = `All (${s.total_modules})`;
-  wFrag.appendChild(allBtn);
-
+  const optFrag = document.createDocumentFragment(), wFrag = document.createDocumentFragment();
+  const mkWBtn = (areaId, lbl) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: areaFilter === areaId ? 'warea active' : 'warea', textContent: lbl }); b.dataset.area = String(areaId); return b; };
+  wFrag.appendChild(mkWBtn(-1, `All (${s.total_modules})`));
   for (const a of meta.areas) {
-    const opt = document.createElement('option');
-    opt.value = String(a.id);
-    opt.textContent = `${a.name} (${a.count})`;
-    optFrag.appendChild(opt);
-
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = areaFilter === a.id ? 'warea active' : 'warea';
-    b.dataset.area = String(a.id);
-    b.textContent = `${a.name} ${a.count}`;
-    wFrag.appendChild(b);
+    optFrag.appendChild(Object.assign(document.createElement('option'), { value: String(a.id), textContent: `${a.name} (${a.count})` }));
+    wFrag.appendChild(mkWBtn(a.id, `${a.name} ${a.count}`));
   }
   const prevArea = areaSelect.value;
   while (areaSelect.options.length > 1) areaSelect.remove(1);
@@ -1552,6 +1387,10 @@ function applyFreshGlow(node, freshMap, key, cls = 'ev-fresh') {
     node._freshOnEnd = null;
   }
   if (!freshMap || key == null) return false;
+  if (freshMap.size > 128) {
+    const cut = performance.now() - FRESH_GLOW_MS;
+    for (const [k, t] of freshMap) if (t < cut) freshMap.delete(k);
+  }
   const bornAt = freshMap.get(key);
   if (bornAt === undefined) return false;
   const age = performance.now() - bornAt;
@@ -1907,9 +1746,13 @@ function toggleLive(forceState, forceMode = null) {
   window.dispatchEvent(new CustomEvent('ppl:view-change', { detail: { view: next ? 'live' : currentMode } }));
 }
 
+let kernelReqSeq = 0;
 async function ensureKernelDrawer(openState, autoProof = null) {
+  const req = ++kernelReqSeq;
   const next = typeof openState === 'boolean' ? openState : kernelDrawerEl.hidden;
+  const wasOpen = !kernelDrawerEl.hidden;
   kernelDrawerEl.hidden = !next;
+  if (wasOpen && !next && kernelDrawerEl.contains(document.activeElement)) verifyToggleBtn?.focus?.();
   if (next && !livePaneEl.hidden) toggleLive(false);
   if (next && isCompactViewport()) closeModuleDossier();
   syncNavState();
@@ -1932,6 +1775,7 @@ async function ensureKernelDrawer(openState, autoProof = null) {
   }
   const mf = await kernelVerifier.loadManifest();
   setProofMap(mf.proofs);
+  if (req !== kernelReqSeq || kernelDrawerEl.hidden) return;
   if (autoProof) {
     const target = typeof autoProof === 'string'
       ? (mf.proofs || []).find((p) => p.key === autoProof || p.decl === autoProof)
@@ -2217,7 +2061,9 @@ function switchView(mode, subTab = null) {
     setHash(effTab && effTab !== 'bell' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab'));
   } else if (mode === 'engine') { ensureEngineMounted(); setHash('#engine'); }
   else {
-    if (/^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(location.hash)) history.replaceState(null, '', '/');
+    const h = location.hash;
+    const keepVerify = h === '#verify' && !kernelDrawerEl.hidden;
+    if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
     renderPool(false);
   }
   syncLiveConnections();
@@ -2387,15 +2233,21 @@ function wireEvents() {
   }
 
   const provPop = el('prov-pop'), provToggleBtn = el('prov-toggle');
-  const setPop = (p, b, o) => { if (p) { p.hidden = !o; b?.setAttribute('aria-expanded', o ? 'true' : 'false'); } };
-  const setProvOpen = (o) => setPop(provPop, provToggleBtn, o);
-  const setShortcutsOpen = (o) => setPop(shortcutsPop, shortcutsBtn, o);
-  const setStackOpen = (o) => setPop(stackPop, stackToggleBtn, o);
-  const setAgentsOpen = (o) => { setPop(agentsPop, agentsToggleBtn, o); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
+  const setPop = (p, b, o, rf = false) => {
+    if (!p) return;
+    const was = !p.hidden;
+    p.hidden = !o;
+    b?.setAttribute('aria-expanded', o ? 'true' : 'false');
+    if (was && !o && rf) b?.focus?.();
+  };
+  const setProvOpen = (o, rf = false) => setPop(provPop, provToggleBtn, o, rf);
+  const setShortcutsOpen = (o, rf = false) => setPop(shortcutsPop, shortcutsBtn, o, rf);
+  const setStackOpen = (o, rf = false) => setPop(stackPop, stackToggleBtn, o, rf);
+  const setAgentsOpen = (o, rf = false) => { setPop(agentsPop, agentsToggleBtn, o, rf); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
   setAgentsOpenRef = setAgentsOpen;
   if (provToggleBtn && provPop) {
     provToggleBtn.addEventListener('click', (e) => { e.stopPropagation(); setShortcutsOpen(false); setStackOpen(false); setAgentsOpen(false); setProvOpen(provPop.hidden); });
-    el('prov-close')?.addEventListener('click', () => setProvOpen(false));
+    el('prov-close')?.addEventListener('click', () => setProvOpen(false, true));
     el('prov-open-stack')?.addEventListener('click', () => { setProvOpen(false); setStackOpen(true); });
     el('prov-open-mcp')?.addEventListener('click', () => { setProvOpen(false); setAgentsOpen(true); });
     document.addEventListener('click', (e) => { if (!provPop.hidden && !e.target.closest('#prov-pop,#prov-toggle')) setProvOpen(false); });
@@ -2419,12 +2271,12 @@ function wireEvents() {
   });
   if (shortcutsBtn && shortcutsPop) {
     shortcutsBtn.addEventListener('click', (e) => { e.stopPropagation(); setStackOpen(false); setAgentsOpen(false); setShortcutsOpen(shortcutsPop.hidden); });
-    shortcutsCloseBtn?.addEventListener('click', () => setShortcutsOpen(false));
+    shortcutsCloseBtn?.addEventListener('click', () => setShortcutsOpen(false, true));
     document.addEventListener('click', (e) => { if (!shortcutsPop.hidden && !e.target.closest('#shortcuts-pop,#shortcuts-btn')) setShortcutsOpen(false); });
   }
   if (stackToggleBtn && stackPop) {
     stackToggleBtn.addEventListener('click', (e) => { e.stopPropagation(); setShortcutsOpen(false); setAgentsOpen(false); setStackOpen(stackPop.hidden); });
-    stackCloseBtn?.addEventListener('click', () => setStackOpen(false));
+    stackCloseBtn?.addEventListener('click', () => setStackOpen(false, true));
     stackPop.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-stack-jump]');
       if (!btn) return;
@@ -2446,7 +2298,7 @@ function wireEvents() {
       setAgentsOpen(agentsPop.hidden);
     };
     agentsToggleBtn?.addEventListener('click', toggleAgentsHandler);
-    agentsCloseBtn?.addEventListener('click', () => setAgentsOpen(false));
+    agentsCloseBtn?.addEventListener('click', () => setAgentsOpen(false, true));
     agPopOpenTelBtn?.addEventListener('click', () => {
       setAgentsOpen(false);
       ensureTelemetryUiLoaded().then((ui) => {
@@ -2506,9 +2358,20 @@ function wireEvents() {
     if (sortMode === 12 || sortMode === 13) autoLiveCols = true; else if (!wantsLiveColumns()) autoLiveCols = false;
     syncLiveConnections(); runSearch(true);
   });
+  const copyText = async (txt) => {
+    try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(txt); return true; } } catch (_) {}
+    try {
+      const ta = Object.assign(document.createElement('textarea'), { value: txt, readOnly: true });
+      ta.className = 'sr-only';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove();
+      return Boolean(ok);
+    } catch (_) { return false; }
+  };
   el('copy-build').addEventListener('click', async () => {
     const cmd = meta?.build_cmd || 'lake exe cache get && lake build', code = el('build-cmd');
-    try { await navigator.clipboard.writeText(cmd); code.textContent = 'COPIED ✓'; setTimeout(() => (code.textContent = cmd), 1100); } catch (_) {}
+    const ok = await copyText(cmd);
+    if (code) { code.textContent = ok ? 'COPIED ✓' : 'COPY ERR'; setTimeout(() => (code.textContent = cmd), 1100); }
   });
   let apTxt = '';
   const loadAp = () => (apTxt ? Promise.resolve(apTxt) : fetch('/agent-prompt.txt').then((r) => (r.ok ? r.text() : '')).then((t) => (apTxt = t)).catch(() => ''));
@@ -2518,7 +2381,8 @@ function wireEvents() {
     apBtn.addEventListener('focus', loadAp, { once: true });
     apBtn.addEventListener('click', async () => {
       const l = el('agent-prompt-lbl'), t = apTxt || await loadAp();
-      if (t) try { await navigator.clipboard.writeText(t); if (l) { l.textContent = 'COPIED ✓'; setTimeout(() => (l.textContent = 'Agent Prompt'), 1300); } } catch (_) {}
+      const ok = t ? await copyText(t) : false;
+      if (l) { l.textContent = ok ? 'COPIED ✓' : 'COPY ERR'; setTimeout(() => (l.textContent = 'Agent Prompt'), 1300); }
     });
   }
 
@@ -2587,8 +2451,9 @@ function wireEvents() {
   window.addEventListener('hashchange', () => routeHash(true));
 
   window.addEventListener('keydown', (e) => {
-    const activeTag = document.activeElement?.tagName;
-    const inInput = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+    const activeEl = document.activeElement;
+    const activeTag = activeEl?.tagName;
+    const inInput = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT' || Boolean(activeEl?.isContentEditable);
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       openCommandPalette();
@@ -2605,6 +2470,7 @@ function wireEvents() {
       qInput.select();
       return;
     }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!inInput && e.key === '/') {
       e.preventDefault();
       if (currentMode === 'graph' && graphController?.focusSearch) {
@@ -2645,12 +2511,12 @@ function wireEvents() {
     if (e.key === 'Escape') {
       if (leanViewer?.isOpen()) leanViewer.close();
       else if (paletteCtl?.isOpen()) paletteCtl.close();
-      else if (frameManager?.isMenuOpen()) frameManager.closeMenu();
-      else if (provPop && !provPop.hidden) setProvOpen(false);
-      else if (agentsPop && !agentsPop.hidden) setAgentsOpen(false);
-      else if (stackPop && !stackPop.hidden) setStackOpen(false);
-      else if (shortcutsPop && !shortcutsPop.hidden) setShortcutsOpen(false);
-      else if (moreFiltersPop && !moreFiltersPop.hidden) { moreFiltersPop.hidden = true; moreFiltersBtn?.setAttribute('aria-expanded', 'false'); }
+      else if (frameManager?.isMenuOpen()) frameManager.closeMenu(true);
+      else if (provPop && !provPop.hidden) setProvOpen(false, true);
+      else if (agentsPop && !agentsPop.hidden) setAgentsOpen(false, true);
+      else if (stackPop && !stackPop.hidden) setStackOpen(false, true);
+      else if (shortcutsPop && !shortcutsPop.hidden) setShortcutsOpen(false, true);
+      else if (moreFiltersPop && !moreFiltersPop.hidden) { moreFiltersPop.hidden = true; moreFiltersBtn?.setAttribute('aria-expanded', 'false'); moreFiltersBtn?.focus?.(); }
       else if (frameManager?.isMaximized()) frameManager.exitMaximize();
       else if (document.activeElement === qInput && qInput.value) { qInput.value = ''; runSearch(true); }
       else if (inInput) { document.activeElement?.blur?.(); if (currentMode === 'index') viewportEl.focus(); }
@@ -3007,6 +2873,11 @@ async function boot() {
   renderEngineHudViz();
 
   if (location.hash) routeHash();
+  const bootSrc = new URLSearchParams(location.search).get('src');
+  if (bootSrc) {
+    const sp = new URLSearchParams(location.search);
+    openLeanViewer(bootSrc, { repo: sp.get('repo') || undefined, sha: sp.get('sha') || undefined, line: Number(sp.get('line')) || 0, kind: sp.get('kind') || undefined });
+  }
 
   import(assetUrl('/telemetry.js'))
     .then(({ startTelemetry }) =>
@@ -3068,7 +2939,7 @@ async function boot() {
         if (openDossierId >= 0) openModuleDossier(openDossierId);
       }
     });
-    if (sortMode === 13 || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active) {
+    if (liveOnlyFilter || colPreset === 'live' || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') {
       ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
     }
   });

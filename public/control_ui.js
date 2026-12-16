@@ -216,6 +216,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   const q = (id) => rootEl.querySelector(`#${id}`);
 
   const statusEl = q('ctrl-status');
+  const explainerEl = q('ctrl-explainer');
   const sysSelectEl = q('ctrl-sys-select');
   const presetGroupEl = q('ctrl-preset-group');
   const hSliderEl = q('ctrl-h-slider');
@@ -286,7 +287,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   let p0 = -0.42;
   let hStep = 0.0625;
   let omega = 1.0;
-  let running = true;
+  const prefersReducedMotion = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  let running = !prefersReducedMotion;
   let paused = false;
   let rafId = 0;
   let lastFrameMs = 0;
@@ -619,6 +621,29 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     if (th4El) th4El.textContent = is5B ? 'V(t)' : 'ΔH(t)';
     if (th5El) th5El.textContent = is5B ? 'u(t)' : 'max|ΔH|';
     if (th6El) th6El.textContent = is5B ? 'BASIN / TRAP' : 'max|ΔH̃|';
+    if (explainerEl) {
+      explainerEl.replaceChildren();
+      const lead = document.createElement('strong');
+      lead.textContent = 'WHAT YOU ARE WATCHING: ';
+      const code = document.createElement('code');
+      code.textContent = 'control.wasm';
+      if (is5B) {
+        explainerEl.append(
+          lead,
+          'A formally certified quantized neural network (Q4.11 fixed-point ReLU MLP) stabilizing a nonlinear double-well Duffing oscillator in real time inside bare-metal ',
+          code,
+          '. Click anywhere inside the phase portrait to drop a new initial state and compare the verified controller (green) against tampered weights (amber) and an uncontrolled passive system (red).'
+        );
+      } else {
+        const sysName = sysId === 1 ? 'nonlinear simple pendulum' : '1D harmonic oscillator';
+        explainerEl.append(
+          lead,
+          `A Track 5A symplectic geometry benchmark on a ${sysName} inside bare-metal `,
+          code,
+          '. Click anywhere inside the phase portrait to launch a new (q, p) state and compare exact-area Störmer-Verlet and Symplectic Euler (bounded shadow Hamiltonian H̃₂) against Explicit Euler blowup and RK4 energy drift.'
+        );
+      }
+    }
     buildTraceToggles();
     initMetricsTable();
   }
@@ -1404,7 +1429,11 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
         rafId = 0;
       }
     } else if (!paused && running) {
-      startLoop();
+      if (playBtn && !running) {
+    playBtn.textContent = 'PLAY';
+    playBtn.setAttribute('aria-pressed', 'false');
+  }
+  startLoop();
     }
   };
   if (typeof document !== 'undefined') {
@@ -1497,6 +1526,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     statusEl.className = 'pill c-pure';
   }
 
+  if (playBtn && !running) {
+    playBtn.textContent = 'PLAY';
+    playBtn.setAttribute('aria-pressed', 'false');
+  }
   startLoop();
 
   return {
@@ -1513,7 +1546,11 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
         }
       } else {
         drawAll(true);
-        startLoop();
+        if (playBtn && !running) {
+    playBtn.textContent = 'PLAY';
+    playBtn.setAttribute('aria-pressed', 'false');
+  }
+  startLoop();
         if (liveOn && !liveWs) setLiveStream(true);
       }
     },

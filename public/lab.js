@@ -564,7 +564,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   zetaPanel.id = 'lab-zeta-panel';
   zetaPanel.hidden = true;
   let v2LabController = null;
-  let v2LabLoading = false;
+  let v2LabPromise = null;
   const v2Panel = domEl('div', 'lab-v2-panel');
   v2Panel.id = 'lab-v2-panel';
   v2Panel.hidden = true;
@@ -666,30 +666,34 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       v2LabController.setLens?.(activeV2Lens);
       return;
     }
-    if (v2LabLoading) return;
-    v2LabLoading = true;
-    try {
-      const { mountLabV2Panel } = await import(`./lab_v2.js${new URL(import.meta.url).search}`);
-      v2LabController = await mountLabV2Panel(v2Panel, {
-        initialLens: activeV2Lens,
-        onLensChange: (lensId) => {
-          activeV2Lens = lensId;
-          syncToolbarForTab('v2');
-          if (typeof onTabChange === 'function') {
-            const slug = lensId === 'campaigns' ? 'v2' : lensId === 'micro_labs' ? 'v2' : lensId === 'telemetry' ? 'v2' : lensId;
-            onTabChange(slug);
-          }
-        },
-        onSwitchLabTab: (tabKey) => setActiveLab(tabKey, true),
-        onVerifyProof,
-        onOpenSource,
-        onOpenInIndex,
-      });
-    } catch (err) {
-      v2Panel.textContent = `EMPIRICAL LAB v2 ERR: ${err.message || err}`;
-    } finally {
-      v2LabLoading = false;
+    if (!v2LabPromise) {
+      v2LabPromise = (async () => {
+        try {
+          const { mountLabV2Panel } = await import(`./lab_v2.js${new URL(import.meta.url).search}`);
+          v2LabController = await mountLabV2Panel(v2Panel, {
+            initialLens: activeV2Lens,
+            onLensChange: (lensId) => {
+              activeV2Lens = lensId;
+              syncToolbarForTab('v2');
+              if (typeof onTabChange === 'function') {
+                const slug = lensId === 'campaigns' ? 'v2' : lensId === 'micro_labs' ? 'v2' : lensId === 'telemetry' ? 'v2' : lensId;
+                onTabChange(slug);
+              }
+            },
+            onSwitchLabTab: (tabKey) => setActiveLab(tabKey, true),
+            onVerifyProof,
+            onOpenSource,
+            onOpenInIndex,
+          });
+        } catch (err) {
+          v2Panel.textContent = `EMPIRICAL LAB v2 ERR: ${err.message || err}`;
+        } finally {
+          v2LabPromise = null;
+        }
+      })();
     }
+    await v2LabPromise;
+    v2LabController?.setLens?.(activeV2Lens);
   }
 
   function syncToolbarForTab(key) {
@@ -726,7 +730,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
         : isZeta
           ? '1D Fermion Slater DPP, Procrustean SLOCC & Strogatz 7-Perspective Atlas'
           : isSilicon
-            ? 'Bit from Electron → It from Bit · SKY130 CMOS & 79-Closure Axiom Archaeology'
+            ? 'Bit from Electron → It from Bit · SKY130 CMOS & Axiom Archaeology'
             : isV2
               ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
               : isLandauer
@@ -816,10 +820,16 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   // ---------------------------------------------------------------------------
   const p1 = domEl('section', 'lab-card lab-p1');
   p1.setAttribute('aria-label', 'Dual Inference and nanoda_lib Wasm Verification');
+  const pMeta = manifest.proof || {};
+  const pKb = ((pMeta.gz_bytes || 383917) / 1024).toFixed(1);
+  const pDecls = pMeta.decls_checked || 768;
+  const pZeroAx = Boolean(pMeta.zero_axioms) || (Array.isArray(pMeta.expected_axioms) && pMeta.expected_axioms.length === 0);
+  const pAxPill = pZeroAx ? 'PP-0035 · PURE CIC₀ (0 AXIOMS)' : `PP-0035 · ${(pMeta.expected_axioms || ['propext']).join(', ')} ONLY`;
+  const pAxDesc = pZeroAx ? 'pure CIC₀ (0 axioms, 0 quots, 0 opaques)' : `${(pMeta.expected_axioms || ['propext']).join(', ')} only`;
   const p1Hdr = tip(domEl('div', 'lab-card-hdr'), 'lab.bell.p_binom');
   p1Hdr.append(
     domEl('span', 'lab-card-title', 'PANEL 1 · DUAL INFERENCE & IN-BROWSER nanoda_lib KERNEL CHECK'),
-    domEl('span', 'pill c-pure', 'PP-0035 · propext ONLY')
+    domEl('span', 'pill c-pure', pAxPill)
   );
 
   const dualRow = domEl('div', 'lab-dual-row');
@@ -851,7 +861,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   btnDrawer.type = 'button';
   btnDrawer.addEventListener('click', () => onVerifyProof?.(manifest.proof?.key || 'hensen2015_e4'));
 
-  const verifyStatus = domEl('span', 'pill pill-muted', 'READY · 410.3 KB gz · 928 decls');
+  const verifyStatus = domEl('span', 'pill pill-muted', `READY · ${pKb} KB gz · ${pDecls} decls`);
   verifyStatus.id = 'lab-verify-status';
   verifyBar.append(btnVerify, btnDrawer, verifyStatus);
 
@@ -861,7 +871,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     domEl(
       'div',
       'lab-verify-hint',
-      'Click to download /proof-hensen2015_e4.ndjson.gz (410.3 KB) and typecheck MicroKernel.hensen2015_e4_certificate inside public/kernel.wasm (nanoda_lib 0.4.33).'
+      `Click to download ${pMeta.url || '/proof-hensen2015_e4.ndjson.gz'} (${pKb} KB) and typecheck MicroKernel.hensen2015_e4_certificate inside public/kernel.wasm (nanoda_lib 0.4.33).`
     )
   );
 
@@ -1375,7 +1385,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     ['1. External Archive (TCB)', '4TU.ResearchData data.zip (SHA-256 c28eb0f0…), DOI 10.1038/nature15759 — never hosted on R2 or Git.'],
     ['2. Client-RAM Filter (TCB)', 'Browser-side integer heralding filter (heraldingFilterKernelChecked = false): 4,746 rows -> 245 heralded trials.'],
     ['3. Published Aggregates', '8 aggregate counts from arXiv:1508.05949 Fig. 4a: (46,7), (63,16), (46,16), (10,41) · n=245, k=196, S=2.4225.'],
-    ['4. Init-Only MicroKernel', '928 declarations, propext only, 0 Mathlib, 0 native_decide: exact 4,560-bit tail p ≤ 0.039175 + setting-conditional Ville p ≤ 0.1910.'],
+    ['4. Init-Only MicroKernel', `${pDecls} cone declarations, ${pAxDesc}, 0 Mathlib, 0 native_decide: exact 4,560-bit tail p ≤ 0.039175 + setting-conditional Ville p ≤ 0.1910.`],
     ['5. Wasm + Mathlib Bridge', 'In-browser nanoda_lib 0.4.33 typecheck (<150 ms) + CI Mathlib BellBridge -> chsh_pointwise (PP-0035, grade := whole).'],
   ];
   const stageList = domEl('ol', 'lab-stage-list');

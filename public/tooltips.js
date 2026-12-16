@@ -400,7 +400,11 @@ export async function initTooltips(initialHoverEl = null, ctx = null) {
   });
   on(document, 'pointermove', (e) => { if (pendingTarget && e.pointerType !== 'touch') lastClientX = Math.round(e.clientX); });
   on(document, 'focusin', (e) => {
-    if (e.target?.nodeType === 1 && e.target.matches?.(':focus-visible')) { lastClientX = -1; schedule(e.target, true); }
+    const t = e.target;
+    if (t?.nodeType !== 1 || !t.matches?.(':focus-visible')) return;
+    if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable) return;
+    lastClientX = -1;
+    schedule(t, true);
   });
   on(document, 'focusout', () => hide());
   on(document, 'pointerdown', (e) => {

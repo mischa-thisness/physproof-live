@@ -1826,11 +1826,12 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   // ===========================================================================
   // LAB 2: 79-CLOSURE AXIOM ARCHAEOLOGY & DAG COLLAPSE MATRIX
   // ===========================================================================
+  const archTotal = doc.archaeology?.total_manifest || 79;
   const lab2 = domEl('section', 'si-sec');
-  lab2.setAttribute('aria-label', '79-Closure Axiom Archaeology and CIC_0 DAG Collapse Matrix');
+  lab2.setAttribute('aria-label', `${archTotal}-Closure Axiom Archaeology and CIC_0 DAG Collapse Matrix`);
   const lab2Hdr = tip(domEl('div', 'si-sec-hdr'), 'lab.silicon.lab2_hdr');
   lab2Hdr.append(
-    domEl('span', 'si-sec-title', 'LAB 2 · 79-CLOSURE AXIOM ARCHAEOLOGY & PURE CIC₀ DAG COLLAPSE MATRIX'),
+    domEl('span', 'si-sec-title', `LAB 2 · ${archTotal}-CLOSURE AXIOM ARCHAEOLOGY & PURE CIC₀ DAG COLLAPSE MATRIX`),
     domEl('span', 'si-sec-sub', 'Live R2 nanoda_lib telemetry · 1-click kernel.wasm verification on every closure')
   );
 
@@ -1844,7 +1845,8 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     archRight.textContent = '';
 
     // Left panel: Secret Init Axiom-Infection Vectors
-    archLeft.appendChild(tip(domEl('div', 'si-sec-title', 'SECRET Init AXIOM-INFECTION VECTORS (79/79 LIVE CLOSURES)'), 'lab.silicon.infection_vectors'));
+    const tot = arch.total_manifest || 79;
+    archLeft.appendChild(tip(domEl('div', 'si-sec-title', `SECRET Init AXIOM-INFECTION VECTORS (${arch.scanned || tot}/${tot} BASELINE CLOSURES)`), 'lab.silicon.infection_vectors'));
     const axChips = domEl('div', 'si-ax-chips');
     const axTipMap = {
       propext: 'lab.silicon.ax_propext',
@@ -2319,20 +2321,31 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     dffSummary.textContent = dffLine;
   }
 
+  const reducedMotion = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+
   function startAnimation() {
     if (rafId !== null || destroyed || paused || typeof requestAnimationFrame !== 'function') return;
+    if (reducedMotion) {
+      if (dieCtx) drawSiliconDie(dieCtx, dieCanvas.width, dieCanvas.height, curVtc, 0);
+      return;
+    }
+    if (typeof document !== 'undefined' && document.hidden) return;
     const tick = (nowMs) => {
-      if (destroyed || paused) {
+      if (destroyed || paused || (typeof document !== 'undefined' && document.hidden)) {
         rafId = null;
         return;
       }
-      if (typeof document === 'undefined' || !document.hidden) {
-        if (dieCtx) drawSiliconDie(dieCtx, dieCanvas.width, dieCanvas.height, curVtc, nowMs * 0.001);
-      }
+      if (dieCtx) drawSiliconDie(dieCtx, dieCanvas.width, dieCanvas.height, curVtc, nowMs * 0.001);
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
   }
+
+  const onVisChange = () => {
+    if (typeof document !== 'undefined' && document.hidden) stopAnimation();
+    else if (!destroyed && !paused) startAnimation();
+  };
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisChange);
 
   function stopAnimation() {
     if (rafId !== null && typeof cancelAnimationFrame === 'function') {
@@ -2411,6 +2424,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       destroyed = true;
       paused = true;
       stopAnimation();
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisChange);
       if (pollTimer) {
         clearInterval(pollTimer);
         pollTimer = null;

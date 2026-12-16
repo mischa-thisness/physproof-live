@@ -41,7 +41,7 @@
       "tier": "PhysProof · E4 Raw-Data (<200ms)",
       "module": "PhysProof.Validation.RawData.MicroKernel",
       "decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
-      "summary": "Track 3 E4 Hensen 2015 loophole-free Bell certificate on the 8 published arXiv:1508.05949 Fig. 4a counts: exact 4,560-bit biased Elkouss-Wehner p <= 0.039175, setting-conditional DyadicLBInt Ville W_245 >= 5.2367 (p <= 0.1910), CHSH S > 2, and 4 negative controls (Init-only, propext only, 928 decls) [Tier-0 Pure CIC_0: 768 cone decls, 0 axioms, 0 quots, 0 opaques, 162.9 ms in nanoda_lib Wasm].",
+      "summary": "Track 3 E4 Hensen 2015 loophole-free Bell certificate on the 8 published arXiv:1508.05949 Fig. 4a counts: exact 4,560-bit biased Elkouss-Wehner p <= 0.039175, setting-conditional DyadicLBInt Ville W_245 >= 5.2367 (p <= 0.1910), CHSH S > 2, and 4 negative controls [Tier-0 Pure CIC_0: 768 cone decls, 0 axioms, 0 quots, 0 opaques, 162.9 ms in nanoda_lib Wasm].",
       "url": "/proof-hensen2015_e4.ndjson.gz",
       "gz_bytes": 383917,
       "raw_bytes": 2409256,
