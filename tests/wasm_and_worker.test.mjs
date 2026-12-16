@@ -3308,7 +3308,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.66');
+  assert.equal(initJson.result.serverInfo.version, '0.18.67');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3341,7 +3341,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.66');
+    assert.equal(doc.version, '0.18.67');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5427,9 +5427,9 @@ test('Live feed comprehensive pill symbology: all 12 subtypes, TOOL/BUILT/STATUS
   assert.equal(stepRun.fileLeaf, 'JacobsonDerivation');
   assert.equal(stepRun.facet, 'irArts');
 
-  // 7. Strict-lazy CSS (+0 B on app.css), full-width 4-feed quad layout, unified typography & STATUS filter chip
-  assert.ok(htmlSrc.includes('data-lf-cat="status"'));
-  assert.ok(liveSrc.includes("if (liveCatFilters.has('status')) mask |= 1 << SUB_STATUS;"));
+  // 7. Strict-lazy CSS (+0 B on app.css), full-width 4-feed quad layout, unified typography & consolidated category filter chips (v0.18.66: status merged into agent)
+  assert.ok(htmlSrc.includes('data-lf-cat="agent"'));
+  assert.ok(liveSrc.includes("if (liveCatFilters.has('agent')) mask |= (1 << SUB_THINK) | (1 << SUB_TOOL) | (1 << SUB_STATUS);"));
   assert.ok(liveSrc.includes("livePaneEl.classList.toggle('is-quad', activeRooms.size >= 4)"));
   assert.ok(liveSrc.includes('const isLongStatusCard = Boolean(statusStrip && statusStrip.detail && statusStrip.detail.length > 135)'));
   assert.ok(liveSrc.includes("inlineTail.className = 'ev-inline-tail'"));
@@ -5553,9 +5553,9 @@ test('v0.18.38 Left-pinned Pulse pill, cross-feed LEAN/WARN filters, 5th TELEMET
   // 1. Pulse stat pill pinned to left so new right-edge Pulse bars stay unobstructed
   assert.ok(liveIntelCss.includes('#live-pane .live-ekg-stat{position:absolute;top:3px;left:6px;right:auto;'));
 
-  // 2. Cross-feed LEAN and WARN filter chips
-  assert.ok(htmlSrc.includes('data-lf-cat="lean"') && htmlSrc.includes('data-lf-cat="warn"'));
-  assert.ok(liveIntelCss.includes('.lf-chip-lean{') && liveIntelCss.includes('.lf-chip-warn{'));
+  // 2. Consolidated cross-feed filter chips (v0.18.66: LEAN merged into BUILD, WARN merged into ISSUES)
+  assert.ok(htmlSrc.includes('data-lf-cat="build"') && htmlSrc.includes('data-lf-cat="issues"'));
+  assert.ok(liveIntelCss.includes('.lf-chip-build{') && liveIntelCss.includes('.lf-chip-issues{'));
 
   // 3. 5th live pane (TELEMETRY) default OFF on boot + 5-col grid + synthesized telemetry card parsers
   assert.ok(htmlSrc.includes('data-live-room="telemetry" data-live-mode="telemetry" type="button" aria-pressed="false"'));
@@ -6206,4 +6206,39 @@ test('v0.18.65 single-line live entries, push-left 3-pane Live+Dossier+Source do
 
   // 4. Cold-boot byte budgets preserved
   assert.ok(appCss.length <= 160000 && appJs.length <= 132000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
+});
+
+test('v0.18.67 3-chip single-line live filter bar (AGENT/BUILD/ISSUES) & INDEX symbology, hierarchy, aged-out AGE·R & WALL heat', () => {
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  // 1. Consolidated 3-chip single-line filter bar
+  const chipMatches = htmlSrc.match(/data-lf-cat="[^"]+"/g) || [];
+  assert.deepEqual(chipMatches, ['data-lf-cat="agent"', 'data-lf-cat="build"', 'data-lf-cat="issues"']);
+  assert.ok(liveCss.includes('#live-filter-bar{padding:3px 8px;gap:4px 6px;flex-wrap:nowrap}'));
+  assert.ok(liveCss.includes('.lf-chip-agent{') && liveCss.includes('.lf-chip-build{') && liveCss.includes('.lf-chip-issues{'));
+  assert.ok(liveJs.includes("if (liveCatFilters.has('agent')) mask |= (1 << SUB_THINK) | (1 << SUB_TOOL) | (1 << SUB_STATUS);"));
+  assert.ok(liveJs.includes("if (liveCatFilters.has('build')) mask |= (1 << SUB_BUILT) | (1 << SUB_AXIOM) | (1 << SUB_LEAN);"));
+  assert.ok(liveJs.includes("if (liveCatFilters.has('issues')) mask |= (1 << SUB_ERROR) | (1 << SUB_SORRY) | (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT);"));
+
+  // 2. CSP-clean inline SVG symbol sprite for INDEX (zero data: URIs)
+  assert.ok(htmlSrc.includes('<svg id="idx-sprite" class="idx-sprite" aria-hidden="true">'));
+  for (const sym of ['ig-built', 'ig-work', 'ig-fail', 'ig-sorry', 'ig-pure', 'ig-ax', 'ig-kern', 'ig-guard', 'ig-vend']) {
+    assert.ok(htmlSrc.includes(`id="${sym}"`), `Missing INDEX SVG symbol ${sym}`);
+  }
+  assert.ok(!appCss.includes('data:image/svg+xml'), 'app.css must remain strictly CSP img-src self compliant (no data: URIs)');
+
+  // 3. INDEX symbology, calm baseline PURE/BLAST, aged-out AGE·R, revision heat & WALL compile heat
+  assert.ok(appJs.includes('const wallCls =') && appJs.includes('const statSpec ='));
+  assert.ok(appJs.includes("blastClass = 'c-blast-ok'") && appJs.includes("revSub: `×${commits}`"));
+  assert.ok(appCss.includes('.st-kern{') && appCss.includes('.st-ax{') && appCss.includes('.st-pure{') && appCss.includes('.c-blast-ok{'));
+  assert.ok(appCss.includes('.c-age.age-0::before{') && appCss.includes('.c-age.rev-3::after{') && appCss.includes('.c-wall.wh-4::after{'));
+  assert.ok(appJs.includes("toggleAttribute('hidden', !i1)") && appCss.includes('48px 76px 52px 64px 92px 48px 70px'), 'SVGElement hidden toggle and widened live preset STATUS/BUILD/AGE·R columns');
+
+  // 4. All byte budgets preserved
+  assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,
+    `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}, live_ui.js=${liveJs.length}`);
 });

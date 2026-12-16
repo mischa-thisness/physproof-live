@@ -4535,7 +4535,7 @@ export function createLiveUi(ctx) {
   const activeRooms = new Set(['main']); // Multi-select room toggles: 'main', 'lean-os', 'soc' (#38)
   let liveMode = 'main'; // derived: 'parallel' if >=2 rooms else single room name
   let liveViewMode = 'signal'; // 'signal' | 'clean' | 'diag' | 'raw'
-  const liveCatFilters = new Set(); // 'think' | 'tool' | 'built' | 'err'
+  const liveCatFilters = new Set(); // 'agent' | 'build' | 'issues'
   const expandedBodyKeys = new Set();
   let currentRenderedBuild = null;
   let selectedBuildRunId = '';
@@ -4552,13 +4552,9 @@ export function createLiveUi(ctx) {
   function liveCatMask() {
     if (!liveCatFilters.size) return 0;
     let mask = 0;
-    if (liveCatFilters.has('think')) mask |= 1 << SUB_THINK;
-    if (liveCatFilters.has('tool')) mask |= 1 << SUB_TOOL;
-    if (liveCatFilters.has('lean')) mask |= 1 << SUB_LEAN;
-    if (liveCatFilters.has('built')) mask |= (1 << SUB_BUILT) | (1 << SUB_AXIOM);
-    if (liveCatFilters.has('status')) mask |= 1 << SUB_STATUS;
-    if (liveCatFilters.has('warn')) mask |= (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT);
-    if (liveCatFilters.has('err')) mask |= (1 << SUB_ERROR) | (1 << SUB_SORRY);
+    if (liveCatFilters.has('agent')) mask |= (1 << SUB_THINK) | (1 << SUB_TOOL) | (1 << SUB_STATUS);
+    if (liveCatFilters.has('build')) mask |= (1 << SUB_BUILT) | (1 << SUB_AXIOM) | (1 << SUB_LEAN);
+    if (liveCatFilters.has('issues')) mask |= (1 << SUB_ERROR) | (1 << SUB_SORRY) | (1 << SUB_WARN) | (1 << SUB_NOTE) | (1 << SUB_HINT);
     return mask;
   }
 
@@ -8420,7 +8416,7 @@ export function createLiveUi(ctx) {
     });
   }
   if (liveCatChipsEl) {
-    const catGlyphs = { think: 'think', tool: 'tool', lean: 'lean', built: 'built', status: 'status', warn: 'warn', err: 'fail' };
+    const catGlyphs = { agent: 'think', build: 'built', issues: 'warn' };
     for (const btn of liveCatChipsEl.querySelectorAll('.lf-chip')) {
       const iconName = catGlyphs[btn.dataset.lfCat];
       if (iconName && !btn.querySelector('.lf-chip-ico')) {
@@ -8587,8 +8583,8 @@ export function createLiveUi(ctx) {
       new ResizeObserver(() => {
         if (livePaneEl.hidden) return;
         const w = Math.round(liveStreamsEl.clientWidth || 0);
-        syncStreamsPanChrome();
         if (w > 0 && Math.abs(w - lastLiveW) >= 4) { lastLiveW = w; scheduleLiveRelayout(); }
+        else requestAnimationFrame(syncStreamsPanChrome);
       }).observe(liveStreamsEl);
     }
   }

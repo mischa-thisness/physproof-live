@@ -7,6 +7,7 @@ const QUERY_PTR = 0x00100;
 const OUT_PTR = 0x00400;
 const BIN_PTR = 0x08400;
 const POOL_SIZE = 52;
+const SVG_NS = 'http://www.w3.org/2000/svg';
 
 if (new URLSearchParams(location.search).get('mode') === 'tv') {
   document.documentElement.classList.add('mode-tv');
@@ -215,8 +216,10 @@ const LIVE_MOD_RE = /^(?:PhysProof|QuantumInfo|ClassicalInfo)(?:\.[A-Z][A-Za-z0-
 const VIRTUAL_BASE = {
   isVirtual: true, desc: 'In-flight live proof (pending next PPL3 snapshot)',
   locStr: '—', thmDeclStr: '—', thmPctStr: '—', depthStr: '—', impStr: '—', blastStr: 'LIVE', blastClass: 'c-live',
-  statClass: 'c-live', trustStr: 'LIVE', trustClass: 'c-live', scopeStr: '—', scopeClass: '', churnStr: '—',
-  auditFlagsStr: 'LIVE', auditFlagsClass: 'c-live', ageStr: '0d', ageRevStr: 'live', mobileStatStr: 'LIVE · NEW', mobileMetaStr: 'in-flight',
+  statClass: 'c-live', statIco: '#ig-work', statTrail: '', statLbl: 'IN-FLIGHT', statTone: 'c-live st-pill st-work',
+  trustStr: 'LIVE', trustClass: 'c-live', scopeStr: '—', scopeClass: '', churnStr: '—',
+  auditFlagsStr: 'LIVE', auditFlagsClass: 'c-live', ageStr: '0d', ageRevStr: 'live', ageCls: 'age-0', revCls: 'rev-0', revSub: '',
+  mobileStatStr: 'LIVE · NEW', mobileMetaStr: 'in-flight',
 };
 function mergeLiveActiveModules(list, opts = null) {
   if (!Array.isArray(list) || !list.length) return false;
@@ -626,7 +629,20 @@ function initPool(minCount = 0) {
     sLdot.hidden = sPp.hidden = sSil.hidden = sVend.hidden = btnVer.hidden = true;
     sActs.append(btnGraph, btnVer, btnSrc);
     sMod.append(sLdot, sPp, sSil, sVend, sPath, sActs);
-    const cs = CELL_CLS.map((c) => { const n = mkEl('span', c); n.setAttribute('role', 'gridcell'); return n; });
+    const cs = CELL_CLS.map((c, ci) => {
+      const n = mkEl('span', c);
+      n.setAttribute('role', 'gridcell');
+      if (ci === 1 || ci === 4 || ci === 5 || ci === 6 || ci === 12) {
+        const i1 = svgEl('svg', { class: 'idx-ico', 'aria-hidden': 'true', hidden: '' }), u1 = svgEl('use');
+        const i2 = svgEl('svg', { class: 'idx-ico idx-ico-t', 'aria-hidden': 'true', hidden: '' }), u2 = svgEl('use');
+        i1.appendChild(u1); i2.appendChild(u2);
+        const tx = mkEl('span', 'idx-tx'), sub = mkEl('span', 'idx-sub');
+        sub.hidden = true;
+        n.append(i1, tx, sub, i2);
+        n._i1 = i1; n._u1 = u1; n._tx = tx; n._sub = sub; n._i2 = i2; n._u2 = u2; n._k1 = n._k2 = n._st = '';
+      }
+      return n;
+    });
     const sDesc = mkEl('span', 'c-desc'), sMobMeta = mkEl('span', 'c-mob-meta');
     sDesc.setAttribute('role', 'gridcell');
     rowEl.append(sMod, ...cs, sDesc, sMobMeta);
@@ -674,10 +690,17 @@ function initPool(minCount = 0) {
   spacerEl.appendChild(frag);
 }
 
-const setCell = (node, slot, idx, txt, cls) => {
-  if (slot.t[idx] !== txt) { slot.t[idx] = txt; node.textContent = txt; }
+const setCell = (node, slot, idx, txt, cls, i1 = '', i2 = '', sub = '') => {
+  if (slot.t[idx] !== txt) { slot.t[idx] = txt; (node._tx || node).textContent = txt; }
   if (slot.c[idx] !== cls) { slot.c[idx] = cls; node.className = cls; }
+  if (node._i1) {
+    if (node._k1 !== i1) { node._k1 = i1; node._i1.toggleAttribute('hidden', !i1); if (i1) node._u1.setAttribute('href', i1); }
+    if (node._k2 !== i2) { node._k2 = i2; node._i2.toggleAttribute('hidden', !i2); if (i2) node._u2.setAttribute('href', i2); }
+    if (node._st !== sub) { node._st = sub; node._sub.hidden = !sub; node._sub.textContent = sub; }
+  }
 };
+const wallCls = (ms) => (ms >= 18e4 ? 'c-wall wh-4' : ms >= 9e4 ? 'c-wall wh-3' : ms >= 3e4 ? 'c-wall wh-2' : ms >= 1e4 ? 'c-wall wh-1' : ms > 0 ? 'c-wall wh-0' : '');
+const statSpec = (m, pr) => (pr ? ['#ig-kern', `${m.status} ·K`, 'st-pill st-kern', ''] : [m.statIco, m.statLbl, m.statTone, m.statTrail]);
 
 function bindRowSlot(slot, modId) {
   const m = rowAt(modId);
@@ -718,6 +741,7 @@ function bindRowSlot(slot, modId) {
   if (slot.hVer !== hideVer) { slot.btnVer.hidden = hideVer; slot.hVer = hideVer; }
 
   const isCompact = isCompactViewport();
+  const [stIco, stLbl, stTone, stTr] = statSpec(m, pr);
   if (colPreset === 'wide' && !isCompact) {
     setCell(slot.s1, slot, 1, m.locStr, 'c-num c-s1');
     setCell(slot.s2, slot, 2, m.thmDeclStr, 'c-num c-s2');
@@ -725,14 +749,14 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s4, slot, 4, m.depthStr, 'c-num c-s4');
     setCell(slot.s5, slot, 5, m.impStr, 'c-num c-s5');
     setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
-    setCell(slot.s7, slot, 7, pr ? `${m.status} ·K` : m.statusRich, `c-stat c-s7 ${m.statClass}`);
+    setCell(slot.s7, slot, 7, stLbl, `c-stat c-s7 ${stTone}`, stIco, stTr);
     setCell(slot.s8, slot, 8, pr ? 'WASM' : m.trustStr, `c-stat c-w c-s8 ${pr ? 'c-pure' : m.trustClass}`);
     setCell(slot.s9, slot, 9, m.scopeStr, `c-stat c-w c-s9 ${m.scopeClass}`);
     setCell(slot.s10, slot, 10, m.churnStr, 'c-num c-w c-s10');
     setCell(slot.s11, slot, 11, m.auditFlagsStr, `c-stat c-w c-s11 ${m.auditFlagsClass}`);
-    setCell(slot.s12, slot, 12, m.ageStr, 'c-num c-w c-s12');
-    const [lt, lc] = !li ? ['—', ''] : li.status === 'working' ? [li.traces ? `●LIVE ${li.traces}` : '● LIVE', ' c-live'] : li.status === 'failed' ? ['FAIL', ' c-ax'] : li.status === 'sorry' ? [li.traces ? `◆ ${li.traces}` : 'SORRY', ' c-sorry'] : li.wallMs > 0 && li.traces ? [`●${li.traces} ${fmtMsCompact(li.wallMs)}`, ' c-live'] : li.wallMs > 0 ? [`✓ ${fmtMsCompact(li.wallMs)}`, ' c-pure'] : li.traces ? [`● ${li.traces}`, ' c-live'] : [li.status === 'built' ? 'BUILT ✓' : 'LIVE', li.status === 'built' ? ' c-pure' : ' c-live'];
-    setCell(slot.s13, slot, 13, lt, `c-num c-w c-s13${lc}`);
+    setCell(slot.s12, slot, 12, m.ageStr, `c-num c-w c-s12 c-age ${m.ageCls}`);
+    const [liIco, lt, lc] = !li ? ['', '—', ''] : li.status === 'working' ? ['#ig-work', li.traces ? `LIVE ${li.traces}` : 'LIVE', ' c-live'] : li.status === 'failed' ? ['#ig-fail', 'FAIL', ' c-ax'] : li.status === 'sorry' ? ['#ig-sorry', li.traces ? `${li.traces}` : 'SORRY', ' c-sorry'] : li.wallMs > 0 && li.traces ? ['#ig-built', `${li.traces} ${fmtMsCompact(li.wallMs)}`, ' c-live'] : li.wallMs > 0 ? ['#ig-built', fmtMsCompact(li.wallMs), ' st-built'] : li.traces ? ['#ig-work', `${li.traces}`, ' c-live'] : [li.status === 'built' ? '#ig-built' : '#ig-work', li.status === 'built' ? 'BUILT' : 'LIVE', li.status === 'built' ? ' st-built' : ' c-live'];
+    setCell(slot.s13, slot, 13, lt, `c-num c-w c-s13 c-stat-r${lc}`, liIco);
   } else if (colPreset === 'audit' && !isCompact) {
     setCell(slot.s1, slot, 1, m.thmPctStr, 'c-num c-s1');
     setCell(slot.s2, slot, 2, m.depthStr, 'c-num c-s2');
@@ -743,22 +767,22 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s7, slot, 7, m.auditFlagsStr, `c-stat c-s7 hide-md ${m.auditFlagsClass}`);
   } else if (colPreset === 'live' && !isCompact) {
     const cb = li?.cb, wallMs = li?.wallMs || 0;
-    setCell(slot.s1, slot, 1, li?.traces ? `● ${li.traces}` : li ? '●' : '—', `c-num c-s1 ${li ? 'c-live' : ''}`);
+    setCell(slot.s1, slot, 1, li?.traces ? `● ${li.traces}` : '—', `c-num c-s1 ${li?.traces ? 'c-live' : 'c-dim'}`);
     if (hasProfiledColabData()) {
-      setCell(slot.s2, slot, 2, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s2 ${wallMs > 0 ? 'c-sorry' : ''}`);
+      setCell(slot.s2, slot, 2, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s2 ${wallCls(wallMs)}`);
       setCell(slot.s3, slot, 3, cb?.elab_ms > 0 ? fmtMsCompact(cb.elab_ms) : '—', 'c-num c-s3');
       setCell(slot.s4, slot, 4, cb?.kernel_ms > 0 ? fmtMsCompact(cb.kernel_ms) : '—', `c-num c-s4 ${cb?.kernel_ms > 0 ? 'c-pure' : ''}`);
       setCell(slot.s5, slot, 5, cb?.heartbeats > 0 ? fmtCompactNum(cb.heartbeats) : '—', 'c-num c-s5');
     } else {
       const st = li?.status || '';
-      const [bTxt, bCls] = st === 'working' ? ['WORKING', 'c-live'] : st === 'failed' ? ['FAIL', 'c-ax'] : st === 'sorry' ? ['SORRY', 'c-sorry'] : (st === 'built' || wallMs > 0) ? ['BUILT ✓', 'c-pure'] : li ? ['LIVE', 'c-live'] : ['—', ''];
-      setCell(slot.s2, slot, 2, bTxt, `c-stat c-s2 ${bCls}`);
-      setCell(slot.s3, slot, 3, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s3 ${wallMs > 0 ? 'c-sorry' : ''}`);
-      setCell(slot.s4, slot, 4, li?.ts > 0 ? fmtClock(li.ts) : '—', `c-num c-s4 ${li?.ts > 0 ? 'c-live' : ''}`);
-      setCell(slot.s5, slot, 5, pr ? `${m.status} ·K` : m.statusRich, `c-stat c-s5 ${m.statClass}`);
+      const [bIco, bTxt, bCls] = st === 'working' ? ['#ig-work', 'WORKING', 'st-pill st-work'] : st === 'failed' ? ['#ig-fail', 'FAIL', 'st-pill st-ax'] : st === 'sorry' ? ['#ig-sorry', 'SORRY', 'st-pill st-sorry'] : (st === 'built' || wallMs > 0) ? ['#ig-built', 'BUILT', 'st-built'] : li ? ['#ig-work', 'LIVE', 'c-live'] : ['', '—', 'c-dim'];
+      setCell(slot.s2, slot, 2, bTxt, `c-stat c-s2 ${bCls}`, bIco);
+      setCell(slot.s3, slot, 3, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s3 ${wallCls(wallMs)}`);
+      setCell(slot.s4, slot, 4, li?.ts > 0 ? fmtClock(li.ts) : '—', `c-num c-s4 ${li?.ts > 0 ? 'c-live' : 'c-dim'}`);
+      setCell(slot.s5, slot, 5, stLbl, `c-stat c-s5 ${stTone}`, stIco, stTr);
     }
     setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
-    setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
+    setCell(slot.s7, slot, 7, m.ageStr, `c-num c-s7 hide-md c-age ${m.ageCls} ${m.revCls}`, '', '', m.revSub);
   } else {
     setCell(slot.s1, slot, 1, m.locStr, 'c-num c-s1');
     setCell(slot.s2, slot, 2, m.thmDeclStr, 'c-num c-s2');
@@ -769,9 +793,9 @@ function bindRowSlot(slot, modId) {
       setCell(slot.s6, slot, 6, m.mobileStatStr, `c-stat c-s6 ${m.statClass}`);
       if (slot.t[14] !== m.mobileMetaStr) { slot.t[14] = m.mobileMetaStr; slot.sMobMeta.textContent = m.mobileMetaStr; }
     } else {
-      setCell(slot.s6, slot, 6, pr ? `${m.status} ·K` : m.statusRich, `c-stat c-s6 ${m.statClass}`);
+      setCell(slot.s6, slot, 6, stLbl, `c-stat c-s6 ${stTone}`, stIco, stTr);
     }
-    setCell(slot.s7, slot, 7, m.ageRevStr, 'c-num c-s7 hide-md');
+    setCell(slot.s7, slot, 7, m.ageStr, `c-num c-s7 hide-md c-age ${m.ageCls} ${m.revCls}`, '', '', m.revSub);
   }
 }
 
@@ -1023,7 +1047,7 @@ function runSearch(resetScroll = true) {
     for (const [p, la] of liveActiveByMod) {
       if (pathToRowId.get(p) !== undefined || (la.ts > 0 && la.ts < cut) || (qLow && !p.toLowerCase().includes(qLow)) || outCount >= activeIds.length) continue;
       const st = la.status === 'working' ? 'WORKING' : 'IN-FLIGHT';
-      virtualRows.push({ ...VIRTUAL_BASE, path: p, status: st, statusRich: st, url: `https://github.com/mischa-thisness/PhysProof/blob/main/${p.replace(/\./g, '/')}.lean` });
+      virtualRows.push({ ...VIRTUAL_BASE, path: p, status: st, statusRich: st, statLbl: st, url: `https://github.com/mischa-thisness/PhysProof/blob/main/${p.replace(/\./g, '/')}.lean` });
       activeIds[outCount++] = rows.length + virtualRows.length - 1;
     }
   }
@@ -1159,7 +1183,6 @@ function setCursor(nextPos, ensureVisible = true) {
   renderPool(false);
 }
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
 function svgEl(tag, attrs = {}) {
   const n = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
@@ -2158,15 +2181,19 @@ function wireEvents() {
     runSearch(true);
   });
 
-  if (indexActiveClearBtn) {
-    indexActiveClearBtn.addEventListener('click', () => {
-      reqFlags = 0; forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false;
-      syncFilterUi(); syncLiveConnections(); runSearch(true);
-    });
-  }
+  const onClick = (node, fn) => node?.addEventListener('click', fn);
+  const resetAllFilters = () => {
+    reqFlags = forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false; areaFilter = -1;
+    areaSelect.value = '-1'; qInput.value = ''; setCustomModuleFilter(null);
+    syncFilterUi(); syncLiveConnections(); runSearch(true);
+  };
+  onClick(indexActiveClearBtn, () => {
+    reqFlags = forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false;
+    syncFilterUi(); syncLiveConnections(); runSearch(true);
+  });
 
   if (moreFiltersBtn && moreFiltersPop) {
-    moreFiltersBtn.addEventListener('click', (e) => {
+    onClick(moreFiltersBtn, (e) => {
       e.stopPropagation();
       const open = moreFiltersPop.hidden;
       moreFiltersPop.hidden = !open;
@@ -2179,70 +2206,32 @@ function wireEvents() {
       }
     });
   }
-  if (moreFlagChipsEl) {
-    moreFlagChipsEl.addEventListener('click', (e) => {
-      const b = e.target.closest('.mfp-chip');
-      if (!b) return;
-      if (b.dataset.flag) {
-        const bit = parseInt(b.dataset.flag, 10);
-        reqFlags ^= bit;
-        if (bit === FLAG_VENDOR && (reqFlags & FLAG_VENDOR)) forbidFlags &= ~FLAG_VENDOR;
-      } else if (b.dataset.forbid) {
-        const bit = parseInt(b.dataset.forbid, 10);
-        forbidFlags ^= bit;
-        if (bit === FLAG_VENDOR && (forbidFlags & FLAG_VENDOR)) reqFlags &= ~FLAG_VENDOR;
-      } else if (b.dataset.liveOnly) {
-        liveOnlyFilter = !liveOnlyFilter;
-        if (liveOnlyFilter) autoLiveCols = true;
-        else if (!wantsLiveColumns()) autoLiveCols = false;
-      }
-      syncFilterUi();
-      syncLiveConnections();
-      runSearch(true);
-    });
-  }
-  if (scopeSelect) {
-    scopeSelect.addEventListener('change', () => {
-      scopeFilter = parseInt(scopeSelect.value, 10);
-      syncFilterUi();
-      runSearch(true);
-    });
-  }
-  if (filtersResetBtn) {
-    filtersResetBtn.addEventListener('click', () => {
-      reqFlags = 0;
-      forbidFlags = 0;
-      scopeFilter = -1;
-      liveOnlyFilter = false;
-      areaFilter = -1;
-      areaSelect.value = '-1';
-      qInput.value = '';
-      setCustomModuleFilter(null);
-      syncFilterUi();
-      syncLiveConnections();
-      runSearch(true);
-    });
-  }
-  if (indexCellClearBtn) {
-    indexCellClearBtn.addEventListener('click', () => {
-      setCustomModuleFilter(null);
-      runSearch(true);
-    });
-  }
-  if (mdCloseBtn) mdCloseBtn.addEventListener('click', () => closeModuleDossier());
-  if (mdGhLink) {
-    mdGhLink.addEventListener('click', (e) => {
-      if (openDossierId >= 0 && rows[openDossierId]) { e.preventDefault(); openLeanViewer(rows[openDossierId].path); }
-      else if (openExternalDossierInfo) { e.preventDefault(); openLeanViewer(openExternalDossierInfo.modPath, openExternalDossierInfo); }
-    });
-  }
-  if (mdGraphBtn) {
-    mdGraphBtn.addEventListener('click', () => {
-      if (openDossierId >= 0 && rows[openDossierId]) {
-        flyToGraphModule(rows[openDossierId].path);
-      }
-    });
-  }
+  onClick(moreFlagChipsEl, (e) => {
+    const b = e.target.closest('.mfp-chip');
+    if (!b) return;
+    if (b.dataset.flag) {
+      const bit = parseInt(b.dataset.flag, 10);
+      reqFlags ^= bit;
+      if (bit === FLAG_VENDOR && (reqFlags & FLAG_VENDOR)) forbidFlags &= ~FLAG_VENDOR;
+    } else if (b.dataset.forbid) {
+      const bit = parseInt(b.dataset.forbid, 10);
+      forbidFlags ^= bit;
+      if (bit === FLAG_VENDOR && (forbidFlags & FLAG_VENDOR)) reqFlags &= ~FLAG_VENDOR;
+    } else if (b.dataset.liveOnly) {
+      liveOnlyFilter = !liveOnlyFilter;
+      autoLiveCols = liveOnlyFilter || wantsLiveColumns();
+    }
+    syncFilterUi(); syncLiveConnections(); runSearch(true);
+  });
+  scopeSelect?.addEventListener('change', () => { scopeFilter = parseInt(scopeSelect.value, 10); syncFilterUi(); runSearch(true); });
+  onClick(filtersResetBtn, resetAllFilters);
+  onClick(indexCellClearBtn, () => { setCustomModuleFilter(null); runSearch(true); });
+  onClick(mdCloseBtn, () => closeModuleDossier());
+  onClick(mdGhLink, (e) => {
+    if (openDossierId >= 0 && rows[openDossierId]) { e.preventDefault(); openLeanViewer(rows[openDossierId].path); }
+    else if (openExternalDossierInfo) { e.preventDefault(); openLeanViewer(openExternalDossierInfo.modPath, openExternalDossierInfo); }
+  });
+  onClick(mdGraphBtn, () => { if (openDossierId >= 0 && rows[openDossierId]) flyToGraphModule(rows[openDossierId].path); });
 
   const provPop = el('prov-pop'), provToggleBtn = el('prov-toggle');
   const setPop = (p, b, o, rf = false) => {
@@ -2256,12 +2245,18 @@ function wireEvents() {
   const setShortcutsOpen = (o, rf = false) => setPop(shortcutsPop, shortcutsBtn, o, rf);
   const setStackOpen = (o, rf = false) => setPop(stackPop, stackToggleBtn, o, rf);
   const setAgentsOpen = (o, rf = false) => { setPop(agentsPop, agentsToggleBtn, o, rf); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
+  const closePops = (keep) => {
+    if (keep !== 'prov') setProvOpen(false);
+    if (keep !== 'short') setShortcutsOpen(false);
+    if (keep !== 'stack') setStackOpen(false);
+    if (keep !== 'ag') setAgentsOpen(false);
+  };
   setAgentsOpenRef = setAgentsOpen;
   if (provToggleBtn && provPop) {
-    provToggleBtn.addEventListener('click', (e) => { e.stopPropagation(); setShortcutsOpen(false); setStackOpen(false); setAgentsOpen(false); setProvOpen(provPop.hidden); });
-    el('prov-close')?.addEventListener('click', () => setProvOpen(false, true));
-    el('prov-open-stack')?.addEventListener('click', () => { setProvOpen(false); setStackOpen(true); });
-    el('prov-open-mcp')?.addEventListener('click', () => { setProvOpen(false); setAgentsOpen(true); });
+    onClick(provToggleBtn, (e) => { e.stopPropagation(); closePops('prov'); setProvOpen(provPop.hidden); });
+    onClick(el('prov-close'), () => setProvOpen(false, true));
+    onClick(el('prov-open-stack'), () => { setProvOpen(false); setStackOpen(true); });
+    onClick(el('prov-open-mcp'), () => { setProvOpen(false); setAgentsOpen(true); });
     document.addEventListener('click', (e) => { if (!provPop.hidden && !e.target.closest('#prov-pop,#prov-toggle')) setProvOpen(false); });
   }
   document.addEventListener('click', (e) => {
@@ -2277,19 +2272,19 @@ function wireEvents() {
       e.preventDefault(); openLeanViewer(h, { kind: 'md', url: h });
     }
   });
-  el('mobile-filters-toggle')?.addEventListener('click', (e) => {
+  onClick(el('mobile-filters-toggle'), (e) => {
     const o = controlsEl.classList.toggle('is-mobile-filters-open');
     e.currentTarget.setAttribute('aria-expanded', o ? 'true' : 'false');
   });
   if (shortcutsBtn && shortcutsPop) {
-    shortcutsBtn.addEventListener('click', (e) => { e.stopPropagation(); setStackOpen(false); setAgentsOpen(false); setShortcutsOpen(shortcutsPop.hidden); });
-    shortcutsCloseBtn?.addEventListener('click', () => setShortcutsOpen(false, true));
+    onClick(shortcutsBtn, (e) => { e.stopPropagation(); closePops('short'); setShortcutsOpen(shortcutsPop.hidden); });
+    onClick(shortcutsCloseBtn, () => setShortcutsOpen(false, true));
     document.addEventListener('click', (e) => { if (!shortcutsPop.hidden && !e.target.closest('#shortcuts-pop,#shortcuts-btn')) setShortcutsOpen(false); });
   }
   if (stackToggleBtn && stackPop) {
-    stackToggleBtn.addEventListener('click', (e) => { e.stopPropagation(); setShortcutsOpen(false); setAgentsOpen(false); setStackOpen(stackPop.hidden); });
-    stackCloseBtn?.addEventListener('click', () => setStackOpen(false, true));
-    stackPop.addEventListener('click', (e) => {
+    onClick(stackToggleBtn, (e) => { e.stopPropagation(); closePops('stack'); setStackOpen(stackPop.hidden); });
+    onClick(stackCloseBtn, () => setStackOpen(false, true));
+    onClick(stackPop, (e) => {
       const btn = e.target.closest('[data-stack-jump]');
       if (!btn) return;
       const t = btn.getAttribute('data-stack-jump');
@@ -2303,20 +2298,11 @@ function wireEvents() {
     document.addEventListener('click', (e) => { if (!stackPop.hidden && !e.target.closest('#stack-pop,#stack-toggle')) setStackOpen(false); });
   }
   if (agentsPop) {
-    const toggleAgentsHandler = (e) => {
-      e.stopPropagation();
-      setShortcutsOpen(false);
-      setStackOpen(false);
-      setAgentsOpen(agentsPop.hidden);
-    };
-    agentsToggleBtn?.addEventListener('click', toggleAgentsHandler);
-    agentsCloseBtn?.addEventListener('click', () => setAgentsOpen(false, true));
-    agPopOpenTelBtn?.addEventListener('click', () => {
+    onClick(agentsToggleBtn, (e) => { e.stopPropagation(); closePops('ag'); setAgentsOpen(agentsPop.hidden); });
+    onClick(agentsCloseBtn, () => setAgentsOpen(false, true));
+    onClick(agPopOpenTelBtn, () => {
       setAgentsOpen(false);
-      ensureTelemetryUiLoaded().then((ui) => {
-        ui?.setCohort('agents', true);
-        switchView('telemetry');
-      });
+      ensureTelemetryUiLoaded().then((ui) => { ui?.setCohort('agents', true); switchView('telemetry'); });
     });
     const wireCopyBtn = (btn, text) => btn?.addEventListener('click', async () => {
       const orig = btn.textContent;
@@ -2414,51 +2400,30 @@ function wireEvents() {
     } catch (_) {}
   };
   syncAutoHud();
-  if (hudToggleBtn) hudToggleBtn.addEventListener('click', () => setHudCollapsed(true));
-  if (hudExpandBtn) hudExpandBtn.addEventListener('click', () => setHudCollapsed(false));
+  onClick(hudToggleBtn, () => setHudCollapsed(true));
+  onClick(hudExpandBtn, () => setHudCollapsed(false));
 
-  el('hud-cell-mods')?.addEventListener('click', () => { reqFlags = 0; forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false; areaFilter = -1; areaSelect.value = '-1'; qInput.value = ''; setCustomModuleFilter(null); syncFilterUi(); syncLiveConnections(); runSearch(true); });
+  onClick(el('hud-cell-mods'), resetAllFilters);
   const toggleHudFlag = (bit) => () => { reqFlags = reqFlags === bit ? 0 : bit; forbidFlags = 0; liveOnlyFilter = false; syncFilterUi(); syncLiveConnections(); runSearch(true); };
-  el('hud-cell-pure')?.addEventListener('click', toggleHudFlag(FLAG_TRANS_PURE));
-  el('hud-cell-sorry')?.addEventListener('click', () => applyAuditPreset('top-sorry'));
-  el('hud-cell-axioms')?.addEventListener('click', toggleHudFlag(FLAG_AXIOM));
-  el('hud-cell-decls')?.addEventListener('click', () => {
-    sortMode = sortMode === 8 ? 1 : 8;
-    sortDir = 0;
-    if (sortSelect) sortSelect.value = String(sortMode);
-    syncFilterUi();
-    runSearch(true);
-  });
-  el('hud-cell-pillars')?.addEventListener('click', () => applyAuditPreset('pillars'));
-  el('hud-cell-engine')?.addEventListener('click', () => {
-    el('tel-wasm-diag')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
+  onClick(el('hud-cell-pure'), toggleHudFlag(FLAG_TRANS_PURE));
+  onClick(el('hud-cell-sorry'), () => applyAuditPreset('top-sorry'));
+  onClick(el('hud-cell-axioms'), toggleHudFlag(FLAG_AXIOM));
+  onClick(el('hud-cell-decls'), () => { sortMode = sortMode === 8 ? 1 : 8; sortDir = 0; if (sortSelect) sortSelect.value = String(sortMode); syncFilterUi(); runSearch(true); });
+  onClick(el('hud-cell-pillars'), () => applyAuditPreset('pillars'));
+  onClick(el('hud-cell-engine'), () => el('tel-wasm-diag')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
 
-  tabIndexBtn.addEventListener('click', () => openTabView('index', false));
-  tabGraphBtn.addEventListener('click', () => openTabView('graph', true));
-  liveToggleBtn.addEventListener('click', () => {
-    if (!kernelDrawerEl.hidden) ensureKernelDrawer(false);
-    toggleLive();
-  });
-  if (liveCloseBtn) liveCloseBtn.addEventListener('click', () => toggleLive(false));
-  tabTelBtn.addEventListener('click', () => openTabView('telemetry', true));
-  tabRiscvBtn.addEventListener('click', () => openTabView('riscv', true));
-  if (tabSocBtn) tabSocBtn.addEventListener('click', () => openTabView('soc', true));
-  if (tabJournalBtn) tabJournalBtn.addEventListener('click', () => openTabView('journal', true));
-  if (headShaBtn) {
-    headShaBtn.addEventListener('click', () => openJournalFocus({ latestMilestone: true }));
-  }
-  if (tabControlBtn) tabControlBtn.addEventListener('click', () => openTabView('control', true));
-  if (tabLabBtn) tabLabBtn.addEventListener('click', () => openTabView('lab', true));
-  if (tabEngineBtn) tabEngineBtn.addEventListener('click', () => openTabView('engine', true));
-  verifyToggleBtn.addEventListener('click', () => ensureKernelDrawer());
-  kernelCloseBtn.addEventListener('click', () => ensureKernelDrawer(false));
-  graphRelaxBtn.addEventListener('click', () => {
+  for (const [b, v, cl] of [[tabIndexBtn, 'index', false], [tabGraphBtn, 'graph', true], [tabTelBtn, 'telemetry', true], [tabRiscvBtn, 'riscv', true], [tabSocBtn, 'soc', true], [tabJournalBtn, 'journal', true], [tabControlBtn, 'control', true], [tabLabBtn, 'lab', true], [tabEngineBtn, 'engine', true]]) onClick(b, () => openTabView(v, cl));
+  onClick(liveToggleBtn, () => { if (!kernelDrawerEl.hidden) ensureKernelDrawer(false); toggleLive(); });
+  onClick(liveCloseBtn, () => toggleLive(false));
+  onClick(headShaBtn, () => openJournalFocus({ latestMilestone: true }));
+  onClick(verifyToggleBtn, () => ensureKernelDrawer());
+  onClick(kernelCloseBtn, () => ensureKernelDrawer(false));
+  onClick(graphRelaxBtn, () => {
     const next = graphRelaxBtn.getAttribute('aria-pressed') !== 'true';
     graphRelaxBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
     graphController?.setRelax(next);
   });
-  graphResetBtn.addEventListener('click', () => graphController?.resetView());
+  onClick(graphResetBtn, () => graphController?.resetView());
 
   window.addEventListener('hashchange', () => routeHash(true));
 
@@ -2540,9 +2505,9 @@ function wireEvents() {
     }
     if (!inInput) {
       const k = e.key.toLowerCase();
-      if (e.key === '?') { e.preventDefault(); setProvOpen(false); setStackOpen(false); setAgentsOpen(false); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
-      if (e.key === '0') { e.preventDefault(); setProvOpen(false); setShortcutsOpen(false); setAgentsOpen(false); setStackOpen(stackPop ? stackPop.hidden : false); return; }
-      if (k === 'a') { e.preventDefault(); setProvOpen(false); setShortcutsOpen(false); setStackOpen(false); setAgentsOpen(agentsPop ? agentsPop.hidden : false); return; }
+      if (e.key === '?') { e.preventDefault(); closePops('short'); setShortcutsOpen(shortcutsPop ? shortcutsPop.hidden : false); return; }
+      if (e.key === '0') { e.preventDefault(); closePops('stack'); setStackOpen(stackPop ? stackPop.hidden : false); return; }
+      if (k === 'a') { e.preventDefault(); closePops('ag'); setAgentsOpen(agentsPop ? agentsPop.hidden : false); return; }
       if (e.key === '1') { e.preventDefault(); switchView('index'); return; }
       if (e.key === '8' || k === 'l') { e.preventDefault(); toggleLive(); return; }
       const vMap = { '2': 'graph', g: 'graph', '3': 'journal', j: 'journal', '4': 'riscv', o: 'riscv', r: 'riscv', '5': 'soc', s: 'soc', '6': 'control', c: 'control', '7': 'lab', e: 'lab', '9': 'telemetry', t: 'telemetry', n: 'engine' };
@@ -2696,6 +2661,11 @@ async function boot() {
     const desc = rawDesc || `${vendored ? 'Vendored ' : ''}${areaName} Lean 4 module (${theorems} thm, ${decls} decls, ${loc} LOC)`;
     const status = sorrys > 0 ? `SORRY:${sorrys}` : axioms > 0 ? `AXIOM:${axioms}` : vendored ? 'VENDOR' : 'PURE';
     const statClass = sorrys > 0 ? 'c-sorry' : axioms > 0 ? 'c-ax' : vendored ? '' : 'c-pure';
+    const isWarnTrust = (flags & (FLAG_UNSAFE | FLAG_ND)) !== 0;
+    const statIco = sorrys > 0 ? '#ig-sorry' : axioms > 0 ? '#ig-ax' : vendored ? '#ig-vend' : isWarnTrust ? '#ig-warn' : '#ig-pure';
+    const statTrail = !sorrys && !axioms && !vendored && !isWarnTrust && (flags & FLAG_GUARDED) ? '#ig-guard' : '';
+    const statLbl = sorrys > 0 ? `SORRY ${sorrys}` : axioms > 0 ? `AXIOM ${axioms}` : vendored ? 'VENDOR' : (flags & FLAG_UNSAFE) ? 'PURE !U' : (flags & FLAG_ND) ? 'PURE !ND' : 'PURE';
+    const statTone = sorrys > 0 ? 'st-pill st-sorry' : (axioms > 0 || isWarnTrust) ? 'st-pill st-ax' : vendored ? 'st-vend' : 'st-pure';
     const trustSuffix = (flags & FLAG_UNSAFE)
       ? ' !U'
       : (flags & FLAG_ND)
@@ -2732,7 +2702,7 @@ async function boot() {
       blastClass = 'c-sorry';
     } else if (!vendored) {
       blastStr = '100%';
-      blastClass = 'c-pure';
+      blastClass = 'c-blast-ok';
     }
 
     const thmPct = decls > 0 ? Math.round((100 * theorems) / decls) : 0;
@@ -2785,6 +2755,10 @@ async function boot() {
       status,
       statusRich,
       statClass,
+      statIco,
+      statTrail,
+      statLbl,
+      statTone,
       trustStr,
       trustClass,
       scopeStr,
@@ -2794,6 +2768,9 @@ async function boot() {
       auditFlagsClass: (flags & FLAG_PILLAR) ? 'c-pillar' : (flags & FLAG_PERM_GAP) ? 'c-sorry' : '',
       ageStr,
       ageRevStr: `${ageStr}·${commits}`,
+      ageCls: age <= 0 ? 'age-0' : age <= 3 ? 'age-1' : age <= 14 ? 'age-2' : 'age-3',
+      revCls: commits >= 20 ? 'rev-3' : commits >= 8 ? 'rev-2' : commits >= 3 ? 'rev-1' : 'rev-0',
+      revSub: `×${commits}`,
       mobileStatStr,
       mobileMetaStr,
       url: '',
