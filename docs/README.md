@@ -36,6 +36,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 
 | Date | Release Scope | Document |
 | :--- | :--- | :--- |
+| 2026-12-16 | `v0.18.54` → `v0.18.59` | [Full Performance, Reliability & Usability Audit (Waves 1–4 Roadmap & Remediation)](audits/2026-12-16_live_site_audit_v0_18_54.md) |
 | 2026-12-07 | `v0.14.1` → `v0.14.2` | [Full Re-Audit: Performance, Bare-Metal Wasm, Usability, Redundancy & `tips.wasm` Rollovers](audits/2026-12-07_live_site_re_audit.md) |
 | 2026-12-07 | `v0.13.10`–`v0.13.13` | [Live Site Performance, Reliability & Cloudflare Edge/DO/R2 Telemetry Audit](audits/2026-12-07_live_site_audit.md) |
 | 2026-12-05 | `v0.12.5` | [Chrome V8, Blink DOM, Telemetry & Edge Performance Audit](audits/2026-12-05_performance_audit.md) |

@@ -376,6 +376,7 @@ export const PANEL_DOCS = {
       {
         label: 'LIVE PRODUCTION AUDITS',
         items: [
+          { kind: 'AUDIT', tag: '2026-12-16', title: 'Full Performance, Reliability & Usability Audit (v0.18.54 → v0.18.59)', repo: 'live', path: 'docs/audits/2026-12-16_live_site_audit_v0_18_54.md' },
           { kind: 'AUDIT', tag: '2026-12-07', title: 'Full Re-Audit: Wasm, Usability & tips.wasm Rollovers', repo: 'live', path: 'docs/audits/2026-12-07_live_site_re_audit.md' },
           { kind: 'AUDIT', tag: '2026-12-07', title: 'Live Site Performance, Reliability & Edge/DO/R2 Audit', repo: 'live', path: 'docs/audits/2026-12-07_live_site_audit.md' },
           { kind: 'AUDIT', tag: '2026-12-05', title: 'Chrome V8, Blink DOM, Telemetry & Edge Audit', repo: 'live', path: 'docs/audits/2026-12-05_performance_audit.md' },
