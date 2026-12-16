@@ -1,6 +1,6 @@
 // PhysProof Live — Canonical Zero-DOM Pure-ESM 5-Repo Docs & TRUST.md Catalog
 // Shared by docs_catalog.js, src/agent_interop.ts (Remote MCP #16), public/webmcp.js (WebMCP #16), and tests.
-// Indexes 100% (75/75) of docs/**/*.md across all 5 repos + all 5 root TRUST.md contracts + PhysProof/NOTICE.md.
+// Indexes 100% (79/79) of docs/**/*.md across all 5 repos + all 5 root TRUST.md contracts + PhysProof/NOTICE.md.
 
 export const REPO_SLUG = {
   physproof: 'PhysProof',
@@ -52,6 +52,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'PhysProof Corpus-Wide Module & Dossier Audit, 9-Pillar GUT-PCI Unification, TauCeti Upstream & 54-Cone Swarm Investigation', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
           { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 Micro-Kernel, Space-Bounded Landauer/LHL Thermo & Parametric Witnesses Synthesis', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 Dynamic Dictionaries & Lean 4 Clean-Room Synthesis Across PhysProof Stack', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
           { kind: 'DR', tag: 'DR-20261215-8109', title: '5-Repo TRUST.md, Docs Ecosystem & Wasm SIMD128 Glossary Architecture Audit', repo: 'live', path: 'docs/research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md' },
@@ -77,6 +78,7 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS, NOTICES & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Corpus-Wide Module & Dossier v3 Upgrade, 9-Pillar GUT-PCI Unification, TauCeti Upstream & 54-Cone Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Formalization Evaluation & Paper #166 (Dupuis Rényi PA) Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Clean-Room arXiv:2612.15100 Synthesis (Phases A, B & C) Launch Prompt', repo: 'physproof', path: 'docs/blueprints/2026-12-15_arxiv_2612_15100_phases_a_b_c_launch_prompt.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Waves 1–4 Trust, Sanctuary Docs & Glossary Launch Prompt', repo: 'live', path: 'docs/blueprints/2026-12-15_trust_docs_glossary_waves_1_to_4_launch_prompt.md' },
@@ -106,6 +108,8 @@ export const PANEL_DOCS = {
       {
         label: 'DAG & METADATA ARCHITECTURE',
         items: [
+          { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'Corpus-Wide Module & Dossier v3 Audit, 9-Pillar GUT-PCI Scoring & TauCeti Upstream Matrix', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: '6-Wave Dossier v3, Lens 11 GUT-PCI Unification Simplex & 54-Cone Swarm Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Out-of-Band Metadata v2 Architectural Upgrade (PPLG v3)', repo: 'physproof', path: 'docs/blueprints/2026-12-05_metadata_architecture_deep_upgrade.md' },
           { kind: 'DR', tag: 'DR-20261215-E0D7', title: 'openai/math Unification & Omnibus Audit (380 Families)', repo: 'physproof', path: 'docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md' },
           { kind: 'DR', tag: 'DR-20261207-LPDE', title: 'LeanPDE Ecosystem Applicability Audit', repo: 'physproof', path: 'docs/research/DR-20261207-LPDE_leanpde_physproof_applicability.md' },
@@ -133,6 +137,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'Corpus-Wide Module & Dossier v3 Audit, 9-Pillar GUT-PCI Unification & TauCeti Upstream Investigation', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: '6-Wave Corpus Dossier v3, GUT-PCI Unification & Per-Wave #journal Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
           { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 Micro-Kernel, Space-Bounded Landauer/LHL Thermo & 4 Blind-Audit Catches Synthesis', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 Dynamic Dictionaries & Clean-Room Synthesis Across PhysProof Stack', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
           { kind: 'CNL', tag: 'CNL-20261215-64E6', title: 'Binding 5-Repo TRUST-SCHEMA-v1, Sanctuary Docs & Glossary Charter', repo: 'live', path: 'docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md' },

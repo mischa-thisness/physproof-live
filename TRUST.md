@@ -37,7 +37,7 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 | `verified_closures` | `96` | `public/data/proofs.json` (`57` `PhysProof` + `39` `system`) |
 | `mcp_tools` | `16` | `src/agent_interop.ts` & `public/webmcp.js` |
 | `mcp_resources` | `11` | `src/agent_interop.ts` |
-| `docs_indexed` | `77` | `public/docs_data.js` (`100%` of 5-repo `docs/**/*.md` + `5` root `TRUST.md` + `NOTICE.md`) |
+| `docs_indexed` | `79` | `public/docs_data.js` (`100%` of 5-repo `docs/**/*.md` + `5` root `TRUST.md` + `NOTICE.md`) |
 | `glossary_terms` | `119` | `public/glossary_data.js` (`7` domain categories, acyclic DAG) |
 | `app_js_cap_bytes` | `132000` | `tests/universal_source_links_glossary.test.mjs` |
 | `app_css_cap_bytes` | `160000` | `tests/universal_source_links_glossary.test.mjs` |

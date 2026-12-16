@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Indexed `DR-20261216-A1C3` Corpus-Wide Module & Dossier v3 Audit and 6-Wave GUT-PCI Master Blueprint (`public/docs_data.js`, `TRUST.md`, `README.md`, `AGENTS.md`, `public/llms.txt`):** Registered `PhysProof/docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md` and `PhysProof/docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md` across `PANEL_DOCS.{index,graph,journal}` (`docs_indexed`: `77 → 79`, `100%` 5-repo coverage) and exposed both in the live Sanctuary `DOCS ▾` catalog and Remote MCP / WebMCP `physproof_search_docs`.
+
 ### Changed
 - **2026-12-16 Documentation, `llms.txt`, `AGENTS.md`, `TRUST.md` & Wheeler Turnstile Gaze Asset Refresh (`README.md`, `AGENTS.md`, `public/llms.txt`, `TRUST.md`, `CHANGELOG.md`):** Reconciled all cross-file observatory and companion-repo ground truth for `v0.18.61` (`96` `nanoda_lib 0.4.33` closures [`57` `PhysProof` + `39` `physproof-system`], `972`-record `tips.wasm` + `119`-term Glossary + `77` indexed docs + `PLAIN GUIDE: ON | OFF`, `9`-panel `#lab` suite, `6` canonical `#live` rooms, `16` MCP/WebMCP tools + `11` resources + `5` URI templates + `4` prompts + `17` allowlisted `?src=` repos, `17` test suites [`~233` tests] + `15`-gate dossier verifier + `sync:copy`, 3-way OS ROM disambiguation [`8` browser / `10` ledger / `11` QEMU], Wheeler Turnstile Gaze `U + ⊢` brand mark & bare two-tone `INDEX` paths + `VENDOR` pills, updated `PhysProof`/`physproof-system`/`physproof-forge` stats and archived `lean-quantum-info` baseline note, and pinned `TRUST.md` `pinned_sha` to `1ebe8e58a9b70806965a0b521ab96da9de7becb5`).
 
