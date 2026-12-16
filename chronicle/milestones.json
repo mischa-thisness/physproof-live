@@ -27,7 +27,7 @@
     {
       "id": "zero-native-decide-102-wasm",
       "short_label": "0 !ND · 102 Wasm",
-      "date_utc": "2026-12-16T20:35:00Z",
+      "date_utc": "2026-12-16T20:55:00Z",
       "title": "Zero native_decide (24→0), 5 Retired Frontier Axioms (79→74), unusedPhysicsHyp (28→7), PP-0230..PP-0232 Upgrades & 102 Browser Wasm Closures",
       "summary": "Hit three landmark Trust Surface milestones in parallel on PhysProof@9fe6ad2c: (1) burned down ALL 24 remaining native_decide calls across GapCorrectness*.lean to 0 via pure-kernel symbolic BF execution (0 Lean.ofReduceBool, 0 Lean.trustCompiler, ratcheted permanently to <=0); (2) genuinely retired 5 frontier axioms (79→74 live: Elitzur, Pati-Salam Spin(6)/Spin(4)/Spin(10), Poisson sprinkling, Myrheim-Meyer dimension, Casini relative-entropy Bekenstein) with dual-polar witnesses while blind /lean-audit caught and blocked 5 vacuous parametric-predicate retirements; (3) honestly burned down unusedPhysicsHyp 28→7 across 67,034 audited decls (0 new _-silences); and (4) landed PP-0230..PP-0232 (2D GOE Gaussian pushforward + unit mean spacing, complete 15D so(4,2) brackets/Jacobi + 4D Polchinski virial improvement, Bishop-Reppy 1978 DirectPriorFree E3 BKT jump pushing Omnibus 261→262 & headlines 98→101 / 57 whole) plus 6 new mobile_instant nanoda_lib Wasm closures crossing 100+ proofs (96→102).",
       "commits": {
