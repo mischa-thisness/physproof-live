@@ -916,11 +916,94 @@ function appendRichLiveText(parent, text, opts = {}) {
   return tokens;
 }
 
-function buildLeanStripFragment(bodyTxt, richOpts = {}) {
+export function compactLeanModLabel(mod) {
+  const s = String(mod || '').trim();
+  if (s.length <= 34) return s;
+  const parts = s.split('.');
+  if (parts.length >= 4) return `${parts[0]}…${parts.slice(-2).join('.')}`;
+  if (parts.length === 3 && s.length > 38) return `${parts[0]}…${parts[2]}`;
+  return s;
+}
+
+export function parseLeanJobLine(text) {
+  const raw = String(text || '').trim();
+  if (!raw || raw.includes('\n')) return null;
+  const m = /^(?:([✔✓⚠])\s*)?(?:\[(\d+\/\d+)\]\s*)?(Fetched|Fetching|Downloaded|Downloading|Unpacked|Extracted|Decompressed|Compiled|Checked|Checking|Replayed|Building|Ran)\s+([A-Za-z0-9_.]+)(?::([A-Za-z0-9_.:-]+))?(?:\s*\(([^)]+)\))?(?:\s*(.*))?$/i.exec(raw);
+  if (!m) return null;
+  const mod = m[4];
+  if (!mod || !/[A-Za-z]/.test(mod)) return null;
+  return {
+    mark: m[1] || '',
+    frac: m[2] || '',
+    verb: m[3],
+    mod,
+    facet: m[5] || '',
+    dur: m[6] || '',
+    rest: (m[7] || '').trim(),
+    raw,
+  };
+}
+
+function buildLeanStripFragment(bodyTxt, richOpts = {}, parsedJob = null) {
   const frag = document.createDocumentFragment();
   frag.appendChild(createLeanTagPill('ev-lean-pill'));
   const raw = String(bodyTxt || '').trim();
   const shaHint = (raw.match(/revision\s+'?([0-9a-f]{7,40})'?/i) || [])[1] || '';
+  const job = parsedJob || parseLeanJobLine(raw);
+  if (job) {
+    const vEl = document.createElement('span');
+    vEl.className = 'ev-lean-verb';
+    if (job.mark) {
+      const mk = document.createElement('span');
+      mk.className = job.mark === '⚠' ? 'ev-lv-warn' : 'ev-lv-ok';
+      mk.textContent = job.mark === '⚠' ? '⚠' : '✓';
+      vEl.append(mk, document.createTextNode(job.verb));
+    } else {
+      vEl.textContent = job.verb;
+    }
+    vEl.title = raw;
+    frag.appendChild(vEl);
+
+    const modBtn = document.createElement('button');
+    modBtn.type = 'button';
+    modBtn.className = 'ev-inline-src ev-lean-mod';
+    modBtn.dataset.leanMod = job.mod;
+    modBtn.textContent = compactLeanModLabel(job.mod);
+    modBtn.title = `${job.mod}${job.facet ? `:${job.facet}` : ''} · Open in Lean 4 source viewer`;
+    modBtn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      richOpts.onOpenSource?.(job.mod, { sha: shaHint });
+    });
+    frag.appendChild(modBtn);
+
+    if (job.facet) {
+      const fPill = document.createElement('span');
+      fPill.className = 'ev-pr-facet';
+      fPill.textContent = `:${job.facet}`;
+      fPill.title = `Lake build facet :${job.facet} for ${job.mod}`;
+      frag.appendChild(fPill);
+    }
+    if (job.dur) {
+      const dPill = document.createElement('span');
+      dPill.className = 'ev-pr-pill';
+      dPill.textContent = job.dur;
+      frag.appendChild(dPill);
+    }
+    if (job.frac) {
+      const fr = document.createElement('span');
+      fr.className = 'ev-lean-frac';
+      fr.textContent = job.frac;
+      fr.title = `Lake DAG job ${job.frac}`;
+      frag.appendChild(fr);
+    }
+    if (job.rest) {
+      const restEl = document.createElement('span');
+      restEl.className = 'ev-lean-rest';
+      appendRichLiveText(restEl, job.rest, { ...richOpts, shaHint, maxGlossary: 2 });
+      frag.appendChild(restEl);
+    }
+    return frag;
+  }
   const mInfo = /^(info|warning|trace):\s*([A-Za-z0-9_.-]+):\s*(.+)$/i.exec(raw);
   if (mInfo) {
     const pkgName = mInfo[2];
@@ -4210,8 +4293,9 @@ export function createLiveUi(ctx) {
       body.className = 'ev-body ev-body-notice';
       body.appendChild(buildNoticeStripFragment(noticeStrip, (m, ln) => openSourceLocation(m, ln, room), richOpts));
     } else if (leanInlineStrip) {
-      body.className = 'ev-body ev-body-lean';
-      body.appendChild(buildLeanStripFragment(bodyTxt, richOpts));
+      const leanJob = parseLeanJobLine(bodyTxt);
+      body.className = leanJob ? 'ev-body ev-body-lean is-lean-job' : 'ev-body ev-body-lean';
+      body.appendChild(buildLeanStripFragment(bodyTxt, richOpts, leanJob));
     } else if (subtypeInlineStrip) {
       body.className = 'ev-body ev-body-status';
       body.appendChild(buildSubtypeInlineFragment(sm, bodyTxt, richOpts));
@@ -4232,7 +4316,10 @@ export function createLiveUi(ctx) {
       // Single-line compact layout: [PILLS/RECEIPT/FAULT...] [MOD/SRC MODEL TIME]
       wrap.classList.add('ev-inline');
       if (toolChips && toolChips.every((c) => c.tone === 'tc-hud')) wrap.classList.add('ev-hud-quiet');
-      const tailMod = makeModNode();
+      const tailMod = leanInlineStrip && bodyHasSrcLink ? null : makeModNode();
+      if (leanInlineStrip && bodyHasSrcLink && ev.module && ev.module !== 'PhysProof.git') {
+        ts.title = `Target: ${ev.module} · ${ts.title}`;
+      }
       const tailSrc = !tailMod && !bodyHasSrcLink ? createCtxSourceBtn(fallbackSrc, room) : null;
       const tailMdl = makeModelNode();
       const inlineTail = document.createElement('span');

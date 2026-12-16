@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.44');
+  assert.equal(initJson.result.serverInfo.version, '0.18.45');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.44');
+    assert.equal(doc.version, '0.18.45');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5617,4 +5617,24 @@ test('v0.18.44 globally hidden native scrollbars & lazy subtle 240Hz OLED overla
   assert.ok(sbCss.includes('.pp-sb-t') && sbCss.includes('width: 3px') && sbCss.includes('prefers-reduced-motion: reduce'));
   assert.ok(cssSrc.length <= 160000 && appSrc.length <= 131650);
   assert.ok(/ASSET_REV = '0\.18\.(?:4[4-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:7[8-9]|[8-9]\d)'/.test(workerSrc));
+});
+
+test('v0.18.45 compact single-line LEAN progress rows, middle-elided modules & zero orphan wraps', async () => {
+  const { parseLeanJobLine, compactLeanModLabel } = await import('../public/live_ui.js');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+
+  const j1 = parseLeanJobLine('✓ [20978/21110] Fetched TauCeti.Topology.Circle.Loop');
+  assert.deepEqual(
+    { mark: j1?.mark, frac: j1?.frac, verb: j1?.verb, mod: j1?.mod },
+    { mark: '✓', frac: '20978/21110', verb: 'Fetched', mod: 'TauCeti.Topology.Circle.Loop' }
+  );
+  const j2 = parseLeanJobLine('✓ [20972/21106] Fetched TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.Covering');
+  assert.equal(j2?.mod, 'TauCeti.AlgebraicTopology.UniversalCover.Deck.Quotient.Covering');
+  assert.equal(compactLeanModLabel(j1.mod), 'TauCeti.Topology.Circle.Loop');
+  assert.equal(compactLeanModLabel(j2.mod), 'TauCeti…Quotient.Covering');
+  assert.equal(parseLeanJobLine('info: mathlib: cloning revision'), null);
+
+  assert.ok(liveCss.includes('.ev-inline.ev-lean{flex-wrap:nowrap;align-items:center;') && liveCss.includes('.ev-body-lean{display:flex;flex-wrap:nowrap;'));
+  assert.ok(liveSrc.includes('const tailMod = leanInlineStrip && bodyHasSrcLink ? null : makeModNode();'));
 });

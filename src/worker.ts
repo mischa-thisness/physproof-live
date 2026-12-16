@@ -80,10 +80,10 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.44';
-const ROOT_CACHE_PATH = '/__edge_root_v78';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v53';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v53';
+const ASSET_REV = '0.18.45';
+const ROOT_CACHE_PATH = '/__edge_root_v79';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v54';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v54';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
