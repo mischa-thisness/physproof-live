@@ -214,8 +214,9 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
     if not isinstance(doc, dict):
         return [f"{label}: root must be an object"]
     req_root = {"schema", "baseline", "milestones", "vertical_threads"}
-    if set(doc.keys()) != req_root:
-        return [f"{label}: root keys must equal {sorted(req_root)}, got {sorted(doc.keys())}"]
+    opt_root = {"open_expeditions"}
+    if not req_root.issubset(doc.keys()) or not set(doc.keys()).issubset(req_root | opt_root):
+        return [f"{label}: root keys must be {sorted(req_root)} (+ optional {sorted(opt_root)}), got {sorted(doc.keys())}"]
     if doc.get("schema") != "ppl-chronicle-src-v1":
         errs.append(f"{label}: schema must be 'ppl-chronicle-src-v1'")
 
@@ -358,6 +359,49 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
             if not isinstance(th["layers"], list) or len(th["layers"]) < 4:
                 errs.append(f"{ctx}.layers: must have >= 4 layers")
 
+    if "open_expeditions" in doc:
+        exps = doc.get("open_expeditions")
+        if not isinstance(exps, list):
+            errs.append(f"{label}.open_expeditions: must be an array")
+        else:
+            seen_eids: set[str] = set()
+            req_e = {"id", "kind", "status", "title", "repo", "issue", "wave", "summary", "done", "remaining"}
+            opt_e = {"links"}
+            valid_ekinds = {"expedition", "wave", "side_quest", "milestone", "council_revisit"}
+            valid_estats = {"active", "next", "gated", "planned", "council"}
+            valid_erepos = {"PhysProof", "physproof-system", "physproof-live", "physproof-forge"}
+            valid_lkinds = {"article", "verify", "lab", "soc", "os"}
+            valid_lrepos = {"physproof", "system", "live", "forge", "quantuminfo"}
+            issue_re = re.compile(r"^[A-Za-z0-9_-]+#\d+$")
+            for i, ex in enumerate(exps):
+                ctx = f"{label}.open_expeditions[{i}]"
+                if not isinstance(ex, dict) or (set(ex.keys()) - opt_e) != req_e:
+                    errs.append(f"{ctx}: invalid keys")
+                    continue
+                eid = str(ex["id"])
+                if eid in seen_eids:
+                    errs.append(f"{ctx}: duplicate id {eid!r}")
+                seen_eids.add(eid)
+                if ex.get("kind") not in valid_ekinds:
+                    errs.append(f"{ctx}.kind: invalid kind {ex.get('kind')!r}")
+                if ex.get("status") not in valid_estats:
+                    errs.append(f"{ctx}.status: invalid status {ex.get('status')!r}")
+                if ex.get("repo") not in valid_erepos:
+                    errs.append(f"{ctx}.repo: invalid repo {ex.get('repo')!r}")
+                if not issue_re.match(str(ex.get("issue") or "")):
+                    errs.append(f"{ctx}.issue: invalid issue ref {ex.get('issue')!r}")
+                if "links" in ex:
+                    if not isinstance(ex["links"], list):
+                        errs.append(f"{ctx}.links: must be a list")
+                    else:
+                        for j, lk in enumerate(ex["links"]):
+                            if not isinstance(lk, dict) or not {"kind", "label", "target"}.issubset(lk.keys()) or not set(lk.keys()).issubset({"kind", "label", "target", "repo"}):
+                                errs.append(f"{ctx}.links[{j}]: invalid keys")
+                            elif lk.get("kind") not in valid_lkinds:
+                                errs.append(f"{ctx}.links[{j}].kind: invalid kind {lk.get('kind')!r}")
+                            elif lk.get("kind") == "article" and lk.get("repo") not in valid_lrepos:
+                                errs.append(f"{ctx}.links[{j}].repo: article link requires valid repo")
+
     return errs
 
 
@@ -447,6 +491,21 @@ def verify_chronicle_against_corpus(
                 errors.append(f"[Gate 13] vertical_thread {tid}: layer jump rtl_block {ly['jump_target']!r} absent")
             elif ly["jump_kind"] == "verify" and ly["jump_target"] not in proof_key_set:
                 errors.append(f"[Gate 13] vertical_thread {tid}: layer jump proof_key {ly['jump_target']!r} absent")
+
+    # Cross-check optional open_expeditions links against live corpus artifacts
+    for ex in src.get("open_expeditions") or []:
+        eid = ex["id"]
+        for lk in ex.get("links") or []:
+            lkind = lk.get("kind")
+            ltgt = str(lk.get("target") or "")
+            if lkind == "verify" and ltgt not in proof_key_set:
+                errors.append(f"[Gate 13] open_expedition {eid}: link verify target {ltgt!r} absent from proofs.json")
+            elif lkind == "soc" and ltgt and ltgt != "soc" and ltgt not in rtl_set:
+                errors.append(f"[Gate 13] open_expedition {eid}: link soc target {ltgt!r} absent from soc.json")
+            elif lkind == "lab" and ltgt not in {"bell", "pi", "zeta", "silicon", "quest", "omnibus", "campaigns", "v2"}:
+                errors.append(f"[Gate 13] open_expedition {eid}: link lab target {ltgt!r} invalid")
+            elif lkind == "article" and not ltgt.endswith(".md"):
+                errors.append(f"[Gate 13] open_expedition {eid}: link article target {ltgt!r} must end with .md")
 
     # Cross-check latest milestone metrics against live compiled HEAD corpus truth
     live_metrics = compute_live_head_metrics(
@@ -759,6 +818,7 @@ def build_chronicle_and_history(
         },
         "eb_matrix": eb,
         "milestones": src["milestones"],
+        "open_expeditions": src.get("open_expeditions") or [],
         "auto_dispatches": auto_dispatches,
         "vertical_threads": src["vertical_threads"],
     }
@@ -779,6 +839,7 @@ def build_chronicle_and_history(
         "chronicle_bytes": len(chron_json.encode("utf-8")),
         "history_bytes": len(hist_json.encode("utf-8")),
         "milestone_count": len(src["milestones"]),
+        "open_expedition_count": len(src.get("open_expeditions") or []),
         "auto_dispatch_count": len(auto_dispatches),
         "history_points": len(points),
         "dual_b3_e3_count": len(eb["dual_b3_e3_modules"]),

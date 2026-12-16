@@ -196,6 +196,40 @@
           }
         }
       }
+    },
+    "open_expeditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "status", "title", "repo", "issue", "wave", "summary", "done", "remaining"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,47}$" },
+          "kind": { "enum": ["expedition", "wave", "side_quest", "milestone", "council_revisit"] },
+          "status": { "enum": ["active", "next", "gated", "planned", "council"] },
+          "title": { "type": "string", "minLength": 6, "maxLength": 140 },
+          "repo": { "enum": ["PhysProof", "physproof-system", "physproof-live", "physproof-forge"] },
+          "issue": { "type": "string", "pattern": "^[A-Za-z0-9_-]+#\\d+$" },
+          "wave": { "type": "string", "minLength": 2, "maxLength": 40 },
+          "summary": { "type": "string", "minLength": 12, "maxLength": 360 },
+          "done": { "type": "string", "minLength": 4, "maxLength": 280 },
+          "remaining": { "type": "string", "minLength": 4, "maxLength": 280 },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "label", "target"],
+              "properties": {
+                "kind": { "enum": ["article", "verify", "lab", "soc", "os"] },
+                "label": { "type": "string", "minLength": 2, "maxLength": 64 },
+                "target": { "type": "string", "minLength": 1, "maxLength": 220 },
+                "repo": { "enum": ["physproof", "system", "live", "forge", "quantuminfo"] }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {

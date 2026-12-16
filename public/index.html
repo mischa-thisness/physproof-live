@@ -1167,6 +1167,7 @@ LIMIT 50</pre>
         <div id="journal-anchors" class="flag-group g-seg" role="navigation" aria-label="Journal sections">
           <button class="fbtn active" type="button" data-j-jump="journal-brief">OVERVIEW</button>
           <button class="fbtn" type="button" data-j-jump="journal-dispatches">DISPATCHES</button>
+          <button class="fbtn" type="button" data-j-jump="journal-expeditions">EXPEDITIONS</button>
           <button class="fbtn" type="button" data-j-jump="journal-frontier">NEXT WINS</button>
           <button class="fbtn" type="button" data-j-jump="journal-threads">L6 → L0 THREADS</button>
           <button class="fbtn" type="button" data-j-jump="journal-eb-matrix">E × B MATRIX</button>
@@ -1193,6 +1194,24 @@ LIMIT 50</pre>
             </span>
           </div>
           <div id="journal-dispatches-host" class="j-dispatches-host"></div>
+        </section>
+
+        <section id="journal-expeditions" class="j-sec j-sec-wide" aria-label="Open Expeditions, Waves, Side Quests and Council Revisits">
+          <div class="tel-sec-hdr">
+            <span>OPEN EXPEDITIONS, WAVES &amp; SIDE QUESTS <small>(synced 1:1 with GitHub Project #3 Grand Roadmap · resumable across sessions)</small></span>
+            <span class="tel-hdr-actions">
+              <div id="journal-exp-filters" class="flag-group g-seg" role="group" aria-label="Filter open expeditions">
+                <button class="fbtn active" type="button" data-exp-filter="all">ALL</button>
+                <button class="fbtn" type="button" data-exp-filter="active">IN FLIGHT</button>
+                <button class="fbtn" type="button" data-exp-filter="next">NEXT</button>
+                <button class="fbtn" type="button" data-exp-filter="gated">GATED</button>
+                <button class="fbtn" type="button" data-exp-filter="council">COUNCIL</button>
+              </div>
+              <span id="journal-expeditions-pill" class="pill c-live">OPEN QUESTS</span>
+              <a class="btn btn-xs" href="https://github.com/users/mischa-thisness/projects/3" target="_blank" rel="noopener">PROJECT #3 ↗</a>
+            </span>
+          </div>
+          <div id="journal-expeditions-host" class="j-exp-host"></div>
         </section>
 
         <section id="journal-frontier" class="j-sec j-sec-wide" aria-label="Next Breakthroughs and Highest-Leverage Frontier">

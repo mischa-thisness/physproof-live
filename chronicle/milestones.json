@@ -1462,5 +1462,224 @@
         }
       ]
     }
+  ],
+  "open_expeditions": [
+    {
+      "id": "gut-pci-dossier-v3",
+      "kind": "expedition",
+      "status": "active",
+      "title": "6-Wave Corpus Dossier v3, 9-Pillar GUT-PCI Unification & 100% Blind Audit (DR-20261216-A1C3)",
+      "repo": "PhysProof",
+      "issue": "PhysProof#29",
+      "wave": "Waves 0–6",
+      "summary": "Upgrade all 1,760 project modules to Tiered-Cap Dossier v3 (100% coverage), 9 orthogonal <=20-char GUT-PCI pillars, Lens 11 in #graph, 17 E2->E3 + 4 E4 certs, and full-corpus blind raw-source auditing.",
+      "done": "Wave 0A/0C landed: streaming <12MB dossier PUT, 20-gate verifier & PCIS sidecar (7ca26a7), assert_sorry_thm_carriers_confined, 9 GUT-PCI pillars, 372 repaired headers; Wave 0B building on Colab.",
+      "remaining": "Wave 1 (54-cone pre-packets + 207 Tier-K), Wave 2 (47-cone all-high Dossier v3 swarm), Wave 3 (100% blind audit), Wave 4 (CODATA 2022/PDG 2024 + 17 E2->E3 + 4 E4 + Lens 11), Waves 5–6 rollout.",
+      "links": [
+        { "kind": "article", "label": "GUT-PCI Master Plan", "repo": "physproof", "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md" },
+        { "kind": "article", "label": "DR-20261216-A1C3 Audit", "repo": "physproof", "target": "docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md" }
+      ]
+    },
+    {
+      "id": "lean-v437-stack-upgrade",
+      "kind": "expedition",
+      "status": "active",
+      "title": "Full-Stack Lean v4.37.0 Toolchain Alignment (PhysProof + system + forge)",
+      "repo": "PhysProof",
+      "issue": "PhysProof#30",
+      "wave": "Wave 1A",
+      "summary": "Align all 4 active repositories on Lean v4.37.0 + Mathlib v4.37.0 with zero regressions across all 4 verification roots and 102 Wasm closures.",
+      "done": "physproof-system (v0.8.0, 5 packages + Aeneas, 39/39 Wasm closures) and physproof-forge (v0.2.0, dynamic elan) shipped on Lean v4.37.0.",
+      "remaining": "Complete PhysProof Mathlib v4.37.0 + TauCeti + vendored OAI/EllipticPdes Colab build, clear v4.37 deprecations, verify 4-root gates, and refresh TRUST.md pins.",
+      "links": [
+        { "kind": "verify", "label": "Pure-Kernel Bitmap Gap", "target": "gap_detector_bitmap_pure" }
+      ]
+    },
+    {
+      "id": "qip2027-paper-166-pp0039",
+      "kind": "side_quest",
+      "status": "active",
+      "title": "QIP 2027 Paper #166 Dual-Use Pilot — Dupuis Rényi Privacy Amplification (PP-0039)",
+      "repo": "PhysProof",
+      "issue": "PhysProof#31",
+      "wave": "Wave 2",
+      "summary": "Clean-room CC0-1.0 formalization of Dupuis (arXiv:2105.05342v2) lifting PP-0037 + PP-0028 to full quantum/CQ Rényi-alpha privacy amplification and submitting to QIP 2027 / Prove2Me.",
+      "done": "5/5 adversarial statement-fidelity pre-audit passed; dual-use blueprint published; isolated Colab build in flight.",
+      "remaining": "Land PhysProof/Foundations/QuantumCrypto/RenyiPrivacyAmplification.lean (5 theorems), promote PP-0039 (grade:=whole), and submit Lean v4.33.1 adaptation to Prove2Me #166.",
+      "links": [
+        { "kind": "article", "label": "Paper #166 Blueprint", "repo": "physproof", "target": "docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md" }
+      ]
+    },
+    {
+      "id": "tauceti-upstream-cc0",
+      "kind": "side_quest",
+      "status": "active",
+      "title": "Upstream TauCeti, Physlib & Mathlib4 Clean-Room CC0-1.0 Contributions",
+      "repo": "PhysProof",
+      "issue": "PhysProof#32",
+      "wave": "Wave 6",
+      "summary": "Stage and contribute PhysProof's highest-novelty zero-axiom, zero-sorry CC0-1.0 cones (624 clean-room files, zero Apache bleed) upstream into TauCeti, Physlib, and Mathlib4.",
+      "done": "Fork initialized (mischa-thisness/TauCeti); top 3 zero-friction Tier-1 cones ranked (PhysProof/Mathlib, ForwardConeLaplace + RealAxisGluing, Symplectic + DiscreteNoether).",
+      "remaining": "Build out-of-tree export_tauceti_pr.py staging transpiler and open Tier-1 upstream PRs cleanly decoupled from PhysProof registries.",
+      "links": [
+        { "kind": "article", "label": "Wave 6 Upstream Plan", "repo": "physproof", "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md" }
+      ]
+    },
+    {
+      "id": "wave1a-l6-debt-burndown",
+      "kind": "wave",
+      "status": "active",
+      "title": "Wave 1A Statement-Frozen L6 Debt Burn-Down (Mathlib Debt, Degenerate & Unlisted Axioms)",
+      "repo": "PhysProof",
+      "issue": "PhysProof#5",
+      "wave": "Wave 1A",
+      "summary": "Systematically retire remaining provable axioms and epistemic debt without ever weakening theorem statements or smuggling vacuous predicates.",
+      "done": "native_decide 24->0 (ratcheted <=0), unusedPhysicsHyp 58->28->7, and 5 non-vacuous frontier axioms retired (79->74 live, 44->49 retired) under blind 3-mode /lean-audit.",
+      "remaining": "Witness WightmanTheory.hasClassicalLimit (#14), retire tractable MathlibDebt (#15/#16/#18, 13 active) & unlistedLiveAxiomItems (#22, 12 active), and audit 9 degenerateStatementItems.",
+      "links": [
+        { "kind": "verify", "label": "Retired Elitzur Closure", "target": "elitzur_theorem_full" }
+      ]
+    },
+    {
+      "id": "wave1a-forge-crown-bab",
+      "kind": "wave",
+      "status": "active",
+      "title": "Wave 1A Off-Kernel Forge — Vectorized CT-BaB, Heartbeat Shards & α/SDP-CROWN",
+      "repo": "physproof-forge",
+      "issue": "physproof-forge#2",
+      "wave": "Wave 1A",
+      "summary": "Accelerate local 24 GB GPU control/q411_crown.py verification synthesis and heartbeat-balanced Lean shard emission feeding split PPLE v1 receipts.",
+      "done": "Alpha-CROWN (PP-0156) & SDP-CROWN (PP-0036/0155) synthesizers + 69/69 killed guard mutants shipped in physproof-forge v0.2.0.",
+      "remaining": "Vectorize control/q411_crown.py CT-BaB (#9) and synthesize next certified α/SDP-CROWN target emitting signed split PPLE v1 episodes (#10).",
+      "links": [
+        { "kind": "article", "label": "Track 5 Blueprint", "repo": "physproof", "target": "docs/blueprints/2026-12-07_track5_session_plan.md" }
+      ]
+    },
+    {
+      "id": "wave1b-core10-engine-live",
+      "kind": "milestone",
+      "status": "active",
+      "title": "Wave 1B Core #10 — Air-Gapped Ed25519 engine-attest & >= 15 Signed PPLE v1 Episodes",
+      "repo": "physproof-live",
+      "issue": "physproof-live#2",
+      "wave": "Wave 1B",
+      "summary": "Graduate #engine from standby fixtures to live production autonomous synthesis ledger backed by Ed25519-signed split PPLE v1 epoch shards.",
+      "done": "Core #10 engine.wasm, edge.wasm validate_pple, ENGINE_ATTEST_PUBKEY pin, and standby #engine UI shipped with +0 B cold boot.",
+      "remaining": "Provision air-gapped engine-attest signing keys, accrue >= 15 real signed PPLE v1 episodes (#5), and clear Wave 1B Go-Gate Council check-in (#6).",
+      "links": [
+        { "kind": "article", "label": "RSI Charter (CNL-15A8)", "repo": "physproof", "target": "docs/council/CNL-20261208-15A8_physproof_rsi_charter.md" }
+      ]
+    },
+    {
+      "id": "wave3-openai-math-275-382",
+      "kind": "side_quest",
+      "status": "next",
+      "title": "Wave 3 OpenAI-Math Frontier: 275 ContinuumCoulombHardness (via PP-0229) & 382 PiPoly",
+      "repo": "PhysProof",
+      "issue": "PhysProof#33",
+      "wave": "Wave 3",
+      "summary": "Extend the completed 41/41 openai/math unification into the remaining continuum Sobolev/QMA and analytic number theory frontier bridges.",
+      "done": "All 41/41 openai/math cones vendored (8,185 files), 40 bridges + 3 sharded roots verified, and whole-grade PP-0229 EuclideanRellichAdapter (H_0^1 -> L^2 compactness) shipped.",
+      "remaining": "Couple PP-0229 Rellich-Kondrachov compactness + CoulombForm into 275 ContinuumCoulombHardness and build 382 PiPoly / Zeta bridge.",
+      "links": [
+        { "kind": "verify", "label": "Verify PP-0229 Rellich", "target": "rellich_lp_extend_norm" },
+        { "kind": "article", "label": "DR-20261215-E0D7 Audit", "repo": "physproof", "target": "docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md" }
+      ]
+    },
+    {
+      "id": "tier0-cic0-and-phase-d",
+      "kind": "side_quest",
+      "status": "next",
+      "title": "Tier-0 Pure-CIC_0 (0-Axiom) Stack Expansion & arXiv:2612.15100 Phase D (RV64 IPC)",
+      "repo": "PhysProof",
+      "issue": "PhysProof#35",
+      "wave": "Wave 1A",
+      "summary": "Expand Stratum-0 pure-CIC_0 (0 axioms, 0 Quots, import Init) browser Wasm proofs and complete the Phase D RV64 IPC bridge now that physproof-system v0.8.0 shipped.",
+      "done": "ZeroAxiomKit, unsuppressable tierZeroHygiene, Cmos0 (150 thms, 6 closures), hensen2015_e4, cell_probe_cic0 (PP-0210), and SpaceBoundedCellProbeThermo (PP-0211) live.",
+      "remaining": "Add pure-CIC_0 symplectic/Landauer/crypto browser micro-kernels and wire arXiv:2612.15100 Phase D RV64 IPC bridge into physproof-system.",
+      "links": [
+        { "kind": "verify", "label": "Verify cell_probe_cic0", "target": "cell_probe_cic0" },
+        { "kind": "article", "label": "Tier-0 CIC_0 Plan", "repo": "physproof", "target": "docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md" }
+      ]
+    },
+    {
+      "id": "phase4-silicon-ct-mul-and-rom-splice",
+      "kind": "wave",
+      "status": "next",
+      "title": "Phase 4 System Remaining: pp_ct_mul_ctrl in SocCore, Stage-3 Crypto ROM Splice & mcy",
+      "repo": "physproof-system",
+      "issue": "physproof-system#6",
+      "wave": "Phase 4 System",
+      "summary": "Complete remaining RTL/OS microarchitectural hardening in physproof-system after v0.8.0: constant-time multiplier integration, CEGIS crypto ROM splicing, YosysHQ/mcy, and ELF splicing.",
+      "done": "v0.8.0 shipped with Lean v4.37.0 5-package parity, SKY130A 0 DRC/0 LVS, 39/39 Wasm closures (0 legacy), and 17/17 killed hardware mutants (11 RTL + 6 CMOS).",
+      "remaining": "Wire pp_ct_mul_ctrl into SocCore (#6/#13/#14), splice CEGIS wc_mac_block_p61/p61_mul into Stage-3 ROM + LeafFuncSysCtEquiv (#7/#16-#18), integrate YosysHQ/mcy (#5), and ELF .text splicing (#8/#19).",
+      "links": [
+        { "kind": "soc", "label": "Open #soc Silicon Lab", "target": "soc" },
+        { "kind": "os", "label": "Open #os RV64GC", "target": "os" }
+      ]
+    },
+    {
+      "id": "campaign-c3b-cms-leptoquarks",
+      "kind": "side_quest",
+      "status": "gated",
+      "title": "Empirical Grounding Campaign C3b — CMS-EXO-22-013 S3/U1 Leptoquarks (G1-Human)",
+      "repo": "PhysProof",
+      "issue": "PhysProof#34",
+      "wave": "Wave 2",
+      "summary": "Close the 6th and final campaign of Waves 0–3 Empirical Grounding (C1–C5): CMS 138 fb^-1 t-channel leptoquarks (arXiv:2503.20023 / HEPData ins2904423).",
+      "done": "5 of 6 campaigns VERIFIED live (C1 NIST Bell E4, C2 LVK Kerr Area, C3a CERN CC0 CMS DoubleMuon, C4 FP64 JAX Cosmology, C5 QPU DiamondSDP); C3b primary-source audit documented.",
+      "remaining": "Human-downloaded primary HEPData ins2904423 tables (zero anti-bot bypass), pure-Init E4 Lean closure, Wasm export, and #lab/campaigns promotion.",
+      "links": [
+        { "kind": "lab", "label": "Open #lab/campaigns", "target": "campaigns" },
+        { "kind": "article", "label": "Empirical Master Plan", "repo": "physproof", "target": "docs/blueprints/2026-12-14_empirical_grounding_and_lab_v2_master_plan.md" }
+      ]
+    },
+    {
+      "id": "wave2-forge-class-sbi-egglog",
+      "kind": "wave",
+      "status": "gated",
+      "title": "Wave 2 Phase 2: Colab CLASS v3.4.5 + GPU sbi/IPM-BOED, LLM2Cert & Offline egglog",
+      "repo": "physproof-forge",
+      "issue": "physproof-forge#5",
+      "wave": "Wave 2",
+      "summary": "Gated behind G2-Phase2 Council Revisit: quarantined cosmology Boltzmann pipeline, local 24 GB GPU FP64 sbi/IPM-BOED, LLM2Cert synthesis, and offline Rust egglog <-> grind validation.",
+      "done": "Prerequisite MVW2 graduation (>=2 Class A TheoryCerts: Mvw2Pilot + UvZPrimeLeptoquark) completed and merged.",
+      "remaining": "Pass 2027-01-05 G2-Phase2 go/no-go, then wire CLASS v3.4.5 (#11), FP64 sbi/IPM-BOED (#12), LLM2Cert (#13), offline Rust egglog (#22/#23), and Wave 3 ShinkaEvolve (#6/#14/#16).",
+      "links": [
+        { "kind": "lab", "label": "Open #lab/omnibus", "target": "omnibus" }
+      ]
+    },
+    {
+      "id": "pi-rung3-zeta-quest-frontier",
+      "kind": "side_quest",
+      "status": "planned",
+      "title": "The π Lab Rung 3 (Π_3^0 Barrier), Zeta Strogatz Frontier & #lab/quest W1–W3",
+      "repo": "PhysProof",
+      "issue": "PhysProof#36",
+      "wave": "Wave 3",
+      "summary": "Long-horizon analytic number theory and quantum chaos frontiers: Hypothesis A / Hot-Spot counter-barrier, Strogatz 7-perspective follow-ups, and queued #lab/quest waves.",
+      "done": "The π Lab Rungs 1–2 (177 thms, 15 Wasm closures, 118,315-decl native mu(pi)=2 audit) and Zeta Lab W0–W3 (MultipartiteGramEntropy, FermionSineDPP) shipped live.",
+      "remaining": "Rung 3 Π_3^0 normality obstruction cartography, higher-step BBP/Bailey-Crandall orbits, Strogatz frontier bridges, and #lab/quest Waves W1–W3.",
+      "links": [
+        { "kind": "lab", "label": "Open #lab/pi", "target": "pi" },
+        { "kind": "lab", "label": "Open #lab/zeta", "target": "zeta" },
+        { "kind": "lab", "label": "Open #lab/quest", "target": "quest" }
+      ]
+    },
+    {
+      "id": "council-revisits-2027-01",
+      "kind": "council_revisit",
+      "status": "council",
+      "title": "Scheduled Executive Council Revisits (2027-01-05 G2-Phase2 & 2027-01-06 RSI Charter)",
+      "repo": "physproof-forge",
+      "issue": "physproof-forge#4",
+      "wave": "Council Gates",
+      "summary": "Mandatory adversarial Executive Council go/no-go checkpoints governing Wave 2 Phase 2 unlocks, 30-day RSI Charter audit, Wave 1B #engine activation, and Wave 3 Colab G4 pilot.",
+      "done": "Prerequisite Class A MVW2 TheoryCerts graduated and Gate-0 anti-Goodhart guards (69/69 killed mutants) hardened.",
+      "remaining": "Convene CNL-20261208-2E61 Revisit (2027-01-05, physproof-forge#4), CNL-20261208-15A8 30-Day RSI Audit (2027-01-06, PhysProof#6), plus Wave 1B (#6) & Wave 3 (#15) check-ins.",
+      "links": [
+        { "kind": "article", "label": "RSI Charter (CNL-15A8)", "repo": "physproof", "target": "docs/council/CNL-20261208-15A8_physproof_rsi_charter.md" }
+      ]
+    }
   ]
 }

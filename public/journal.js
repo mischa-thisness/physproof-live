@@ -777,6 +777,9 @@ export async function mountJournalView(rootEl, opts = {}) {
   const briefHostEl = rootEl.querySelector('#journal-brief-host');
   const dispatchesHostEl = rootEl.querySelector('#journal-dispatches-host');
   const dispatchesPillEl = rootEl.querySelector('#journal-dispatches-pill');
+  const expeditionsHostEl = rootEl.querySelector('#journal-expeditions-host');
+  const expeditionsPillEl = rootEl.querySelector('#journal-expeditions-pill');
+  const expFiltersEl = rootEl.querySelector('#journal-exp-filters');
   const frontierHostEl = rootEl.querySelector('#journal-frontier-host');
   const frontierPillEl = rootEl.querySelector('#journal-frontier-pill');
   const catchesHostEl = rootEl.querySelector('#journal-catches-host');
@@ -815,8 +818,10 @@ export async function mountJournalView(rootEl, opts = {}) {
   }
 
   const milestones = chronicleDoc.milestones;
+  const openExpeditions = Array.isArray(chronicleDoc.open_expeditions) ? chronicleDoc.open_expeditions : [];
   const threads = chronicleDoc.vertical_threads || [];
   let activeMilestoneId = milestones[0]?.id || '';
+  let activeExpFilter = 'all';
   let selectedCellKey = 'E3:B3';
   let ebData = computeLiveEbMatrix(chronicleDoc, socDoc, rows, journalWasm);
   let liveDispatches = [];
@@ -1879,8 +1884,104 @@ export async function mountJournalView(rootEl, opts = {}) {
     catchesHostEl.replaceChildren(grid);
   }
 
+  function renderExpeditions() {
+    if (!expeditionsHostEl) return;
+    const activeCnt = openExpeditions.filter((e) => e.status === 'active').length;
+    const nextCnt = openExpeditions.filter((e) => e.status === 'next').length;
+    const gatedCnt = openExpeditions.filter((e) => e.status === 'gated' || e.status === 'council').length;
+    if (expeditionsPillEl) {
+      expeditionsPillEl.textContent = `${openExpeditions.length} OPEN · ${activeCnt} IN FLIGHT · ${nextCnt} NEXT · ${gatedCnt} GATED`;
+    }
+    const filtered = openExpeditions.filter((e) => {
+      if (activeExpFilter === 'all') return true;
+      if (activeExpFilter === 'gated') return e.status === 'gated' || e.status === 'planned';
+      return e.status === activeExpFilter;
+    });
+    const grid = domEl('div', 'j-exp-grid');
+    if (!filtered.length) {
+      grid.appendChild(domEl('div', 'j-empty', 'No open expeditions match this filter.'));
+    } else {
+      const statusMeta = {
+        active: ['IN FLIGHT', 'c-live'],
+        next: ['READY · NEXT', 'c-pure'],
+        gated: ['GATED', 'c-sorry'],
+        planned: ['PLANNED', 'pill-muted'],
+        council: ['COUNCIL REVISIT', 'c-pillar'],
+      };
+      const kindLbl = {
+        expedition: 'EXPEDITION',
+        wave: 'WAVE',
+        side_quest: 'SIDE QUEST',
+        milestone: 'MILESTONE',
+        council_revisit: 'COUNCIL',
+      };
+      for (const ex of filtered) {
+        const card = domEl('article', `j-exp-card is-${ex.status || 'planned'}`);
+        const hdr = domEl('div', 'j-exp-hdr');
+        const [sTxt, sCls] = statusMeta[ex.status] || ['OPEN', 'pill-muted'];
+        hdr.append(
+          domEl('span', `pill ${sCls}`, sTxt),
+          domEl('span', 'pill pill-muted', kindLbl[ex.kind] || 'QUEST'),
+          domEl('span', 'pill pill-muted', ex.wave || '')
+        );
+        if (ex.issue && ex.issue.includes('#')) {
+          const [iRepo, iNum] = ex.issue.split('#');
+          const a = domEl('a', 'j-exp-issue', `${ex.issue} ↗`);
+          a.href = `https://github.com/mischa-thisness/${iRepo}/issues/${iNum}`;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          hdr.appendChild(a);
+        }
+        const doneRow = domEl('div', 'j-exp-row is-done');
+        doneRow.append(domEl('span', 'j-exp-k c-pure', 'SHIPPED'), document.createTextNode(ex.done || ''));
+        const remRow = domEl('div', 'j-exp-row is-rem');
+        remRow.append(domEl('span', 'j-exp-k c-sorry', 'OPEN'), document.createTextNode(ex.remaining || ''));
+        card.append(hdr, domEl('h3', 'j-exp-title', ex.title || ex.id), domEl('p', 'j-exp-sum', ex.summary || ''), doneRow, remRow);
+        if (Array.isArray(ex.links) && ex.links.length > 0) {
+          const linksRow = domEl('div', 'j-ms-links');
+          for (const lk of ex.links) {
+            if (!lk?.kind || !lk?.target) continue;
+            const k = String(lk.kind);
+            const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : '⚙ ';
+            const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
+            btn.type = 'button';
+            if (k === 'article' && lk.repo) {
+              btn.dataset.docRepo = lk.repo;
+              btn.dataset.docPath = lk.target;
+            } else {
+              btn.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                if (k === 'verify') onVerifyProof?.(lk.target);
+                else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
+                else if (k === 'os') onOpenRiscv?.();
+                else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
+              });
+            }
+            linksRow.appendChild(btn);
+          }
+          if (linksRow.childNodes.length) card.appendChild(linksRow);
+        }
+        grid.appendChild(card);
+      }
+    }
+    expeditionsHostEl.replaceChildren(grid);
+  }
+
+  if (expFiltersEl) {
+    expFiltersEl.addEventListener('click', (ev) => {
+      const btn = ev.target?.closest?.('button[data-exp-filter]');
+      if (!btn) return;
+      activeExpFilter = btn.dataset.expFilter || 'all';
+      for (const b of expFiltersEl.querySelectorAll('button[data-exp-filter]')) {
+        b.classList.toggle('active', b === btn);
+      }
+      renderExpeditions();
+    });
+  }
+
   renderBrief(rows);
   renderDispatches();
+  renderExpeditions();
   renderFrontier(rows);
   renderEbMatrix();
   renderCellDetail();

@@ -2521,6 +2521,14 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
     'Phase 4 must document >= 3 transparent pre-merge adversarial_audit_catches'
   );
   assert.equal(chronicleDoc.vertical_threads.length, 3, 'chronicle.json must define 3 vertical L6->L0 proof threads');
+  assert.ok(
+    Array.isArray(chronicleDoc.open_expeditions) && chronicleDoc.open_expeditions.length >= 10,
+    'chronicle.json must expose >= 10 open_expeditions synced with GitHub Project #3'
+  );
+  assert.ok(
+    htmlSrc.includes('id="journal-expeditions"') && journalSrc.includes('function renderExpeditions()'),
+    '#journal must expose filterable Open Expeditions & Side Quests ledger'
+  );
   assert.deepEqual(
     chronicleDoc.vertical_threads.map((t) => t.pp_tag),
     ['PP-0027', 'PP-0028', 'PP-0029'],
@@ -3300,7 +3308,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.65');
+  assert.equal(initJson.result.serverInfo.version, '0.18.66');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3333,7 +3341,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.65');
+    assert.equal(doc.version, '0.18.66');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
