@@ -46,7 +46,7 @@ export const READONLY_TOOLS = [
   {
     name: 'physproof_overview',
     description:
-      'Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, 85 nanoda_lib proofs, Epistemic Chronicle, Control Lab, all 6 Live Feed rooms, and Telemetry).',
+      'Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, 86 nanoda_lib proofs, Epistemic Chronicle, Control Lab, all 6 Live Feed rooms, and Telemetry).',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute() {

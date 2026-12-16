@@ -252,9 +252,12 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
             "worker_rev", "audit_verdict", "metrics", "deltas", "touched_modules",
             "pp_tags", "rtl_blocks", "eb_migrations", "adversarial_audit_catches",
         }
+        opt_m = {"links"}
+        valid_link_kinds = {"article", "verify", "lab", "soc", "os"}
+        valid_link_repos = {"physproof", "system", "live", "forge", "quantuminfo"}
         for i, m in enumerate(milestones):
             ctx = f"{label}.milestones[{i}]"
-            if not isinstance(m, dict) or set(m.keys()) != req_m:
+            if not isinstance(m, dict) or (set(m.keys()) - opt_m) != req_m:
                 errs.append(f"{ctx}: invalid keys")
                 continue
             mid = str(m["id"])
@@ -320,6 +323,18 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
                     errs.append(f"{ctx}.adversarial_audit_catches[{j}]: invalid keys")
                 elif not MOD_RE.match(str(ac["module"])):
                     errs.append(f"{ctx}.adversarial_audit_catches[{j}].module: invalid module")
+
+            if "links" in m:
+                if not isinstance(m["links"], list):
+                    errs.append(f"{ctx}.links: must be a list")
+                else:
+                    for j, lk in enumerate(m["links"]):
+                        if not isinstance(lk, dict) or not {"kind", "label", "target"}.issubset(lk.keys()) or not set(lk.keys()).issubset({"kind", "label", "target", "repo"}):
+                            errs.append(f"{ctx}.links[{j}]: invalid keys")
+                        elif lk.get("kind") not in valid_link_kinds:
+                            errs.append(f"{ctx}.links[{j}].kind: invalid kind {lk.get('kind')!r}")
+                        elif lk.get("kind") == "article" and lk.get("repo") not in valid_link_repos:
+                            errs.append(f"{ctx}.links[{j}].repo: article link requires valid repo")
 
     threads = doc.get("vertical_threads")
     if not isinstance(threads, list) or len(threads) < 3:
@@ -400,6 +415,17 @@ def verify_chronicle_against_corpus(
         for blk in m["rtl_blocks"]:
             if blk not in rtl_set:
                 errors.append(f"[Gate 13] milestone {mid}: rtl_block {blk!r} absent from soc.json")
+        for lk in m.get("links") or []:
+            lkind = lk.get("kind")
+            ltgt = str(lk.get("target") or "")
+            if lkind == "verify" and ltgt not in proof_key_set:
+                errors.append(f"[Gate 13] milestone {mid}: link verify target {ltgt!r} absent from proofs.json")
+            elif lkind == "soc" and ltgt and ltgt != "soc" and ltgt not in rtl_set:
+                errors.append(f"[Gate 13] milestone {mid}: link soc target {ltgt!r} absent from soc.json")
+            elif lkind == "lab" and ltgt not in {"bell", "pi", "zeta", "silicon", "quest", "omnibus", "campaigns", "v2"}:
+                errors.append(f"[Gate 13] milestone {mid}: link lab target {ltgt!r} invalid")
+            elif lkind == "article" and not ltgt.endswith(".md"):
+                errors.append(f"[Gate 13] milestone {mid}: link article target {ltgt!r} must end with .md")
 
     # Cross-check every vertical L6->L0 thread
     for th in src["vertical_threads"]:

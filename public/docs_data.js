@@ -52,6 +52,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 Micro-Kernel, Space-Bounded Landauer/LHL Thermo & Parametric Witnesses Synthesis', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 Dynamic Dictionaries & Lean 4 Clean-Room Synthesis Across PhysProof Stack', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
           { kind: 'DR', tag: 'DR-20261215-8109', title: '5-Repo TRUST.md, Docs Ecosystem & Wasm SIMD128 Glossary Architecture Audit', repo: 'live', path: 'docs/research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md' },
           { kind: 'DR', tag: 'DR-20261215-E0D7', title: 'Exhaustive Mathematical & Kernel Audit of openai/math (380 Families / 211k Lean Files) for PhysProof Unification & Omnibus', repo: 'physproof', path: 'docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md' },
@@ -132,6 +133,7 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 Micro-Kernel, Space-Bounded Landauer/LHL Thermo & 4 Blind-Audit Catches Synthesis', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 Dynamic Dictionaries & Clean-Room Synthesis Across PhysProof Stack', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
           { kind: 'CNL', tag: 'CNL-20261215-64E6', title: 'Binding 5-Repo TRUST-SCHEMA-v1, Sanctuary Docs & Glossary Charter', repo: 'live', path: 'docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md' },
           { kind: 'DR', tag: 'DR-20261215-8109', title: '5-Repo TRUST.md, Docs Ecosystem & Glossary Architecture Audit', repo: 'live', path: 'docs/research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md' },
@@ -318,6 +320,7 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 (39.8 KiB / 29ms) Wasm Synthesis & 4 Pre-Merge Blind-Audit Catches', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Paper #166 Adversarial Pre-Audit & Clean-Room Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 CIC_0 Wasm Micro-Kernel & Parametric Witness Synthesis', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
           { kind: 'CNL', tag: 'CNL-20261215-64E6', title: 'Binding 5-Repo TRUST-SCHEMA-v1, Sanctuary Docs & Single-Source Glossary Charter', repo: 'live', path: 'docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md' },

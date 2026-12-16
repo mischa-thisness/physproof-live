@@ -2418,6 +2418,8 @@ const DISPATCH_TRIG_LABELS = {
   breakthrough: 'BREAKTHROUGH',
   focus_checkpoint: 'FOCUS CHECK-IN',
   corpus_sync: 'CORPUS SYNC',
+  milestone: 'MILESTONE',
+  session_summary: 'SESSION SUMMARY',
   milestone_threshold: 'MILESTONE',
   epistemic_threshold: 'THRESHOLD',
 };
@@ -2431,25 +2433,39 @@ export function parseDispatchEvent(text, fallbackMod = '') {
   const rest = m[2].trim();
   const parts = rest.split(/\s*\|\s*/).filter(Boolean);
   let module = fallbackMod || '';
+  let title = '';
   let delta = '';
   let obstacle = '';
   let breakthrough = '';
   let summary = '';
   let physics = '';
+  let journal = '';
+  let doc = '';
+  let verify = '';
+  let lab = '';
+  let soc = '';
+  let os = '';
 
   const loose = [];
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
-    const kv = /^(delta|obstacle|breakthrough|summary|physics|mod|module)=(.+)$/i.exec(p);
+    const kv = /^(title|delta|obstacle|breakthrough|summary|physics|mod|module|journal|doc|article|verify|lab|soc|os)=(.+)$/i.exec(p);
     if (kv) {
       const k = kv[1].toLowerCase();
       const v = kv[2].trim();
-      if (k === 'delta') delta = v;
+      if (k === 'title') title = v;
+      else if (k === 'delta') delta = v;
       else if (k === 'obstacle') obstacle = v;
       else if (k === 'breakthrough') breakthrough = v;
       else if (k === 'summary') summary = v;
       else if (k === 'physics') physics = v;
       else if (k === 'mod' || k === 'module') module = v;
+      else if (k === 'journal') journal = v.replace(/^#journal\/?/i, '') || 'latest';
+      else if (k === 'doc' || k === 'article') doc = v;
+      else if (k === 'verify') verify = v.replace(/^#verify\/?/i, '');
+      else if (k === 'lab') lab = v.replace(/^#lab\/?/i, '') || 'bell';
+      else if (k === 'soc') soc = v.replace(/^#soc\/?/i, '') || 'soc';
+      else if (k === 'os') os = v.replace(/^#(?:os|riscv)\/?/i, '') || 'os';
     } else if (i === 0 && /^(?:PhysProof|LeanOS|ClassicalInfo|QuantumInfo|EllipticPdes)[A-Za-z0-9_.]*$/.test(p)) {
       module = p;
     } else {
@@ -2458,16 +2474,37 @@ export function parseDispatchEvent(text, fallbackMod = '') {
   }
   if (!summary && loose.length) summary = loose.join(' · ');
   const leaf = module ? (module.split('.').pop() || module) : '';
+  let docRepo = '';
+  let docPath = '';
+  if (doc) {
+    const cIdx = doc.indexOf(':');
+    if (cIdx > 0 && /^(?:physproof|system|live|forge|quantuminfo)$/i.test(doc.slice(0, cIdx))) {
+      docRepo = doc.slice(0, cIdx).toLowerCase();
+      docPath = doc.slice(cIdx + 1).replace(/^\/+/, '');
+    } else {
+      docRepo = 'physproof';
+      docPath = doc.replace(/^\/+/, '');
+    }
+  }
   return {
     trigger,
     triggerLabel: DISPATCH_TRIG_LABELS[trigger] || trigger.replace(/_/g, ' ').toUpperCase(),
     module,
     leaf,
+    title,
     delta,
     obstacle,
     breakthrough,
     summary,
     physics,
+    journal,
+    doc,
+    docRepo,
+    docPath,
+    verify,
+    lab,
+    soc,
+    os,
     raw,
   };
 }
@@ -2903,7 +2940,7 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
   return frag;
 }
 
-function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpenBridge = null, richOpts = {} } = {}) {
+function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpenBridge = null, onOpenDest = null, richOpts = {} } = {}) {
   const frag = document.createDocumentFragment();
   const head = document.createElement('div');
   head.className = 'ev-dp-head';
@@ -2961,6 +2998,12 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
   }
   frag.appendChild(head);
 
+  if (dp.title) {
+    const ttl = document.createElement('div');
+    ttl.className = 'ev-dp-title';
+    ttl.textContent = dp.title;
+    frag.appendChild(ttl);
+  }
   if (dp.summary) {
     const body = document.createElement('div');
     body.className = 'ev-dp-body';
@@ -2999,6 +3042,46 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
     pn.appendChild(pl);
     appendRichLiveText(pn, phys, { ...richOpts, maxGlossary: 3 });
     frag.appendChild(pn);
+  }
+  if (dp.journal || dp.docPath || dp.verify || dp.lab || dp.soc || dp.os) {
+    const links = document.createElement('div');
+    links.className = 'ev-dp-links';
+    const addLink = (kind, label, title, payload, attrs = null) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `ev-dp-link is-${kind}`;
+      b.textContent = `${label} ↗`;
+      b.title = title;
+      if (attrs) {
+        for (const [ak, av] of Object.entries(attrs)) b.dataset[ak] = av;
+      } else {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          onOpenDest?.(payload);
+        });
+      }
+      links.appendChild(b);
+    };
+    if (dp.journal) {
+      addLink('journal', '◆ JOURNAL SIGNIFICANCE', `Open milestone ${dp.journal} & pre-merge audit catches in #journal`, { kind: 'journal', target: dp.journal });
+    }
+    if (dp.docPath) {
+      addLink('article', '⊢ READ ARTICLE', `Open ${dp.docRepo}:${dp.docPath} in Reading Sanctuary`, null, { docRepo: dp.docRepo, docPath: dp.docPath });
+    }
+    if (dp.verify) {
+      addLink('verify', `✓ VERIFY WASM · ${dp.verify}`, `Re-verify ${dp.verify} in client-side nanoda_lib kernel.wasm`, { kind: 'verify', target: dp.verify });
+    }
+    if (dp.lab) {
+      addLink('lab', `⚗ #LAB/${dp.lab.toUpperCase()}`, `Open #lab/${dp.lab} cockpit`, { kind: 'lab', target: dp.lab });
+    }
+    if (dp.soc) {
+      const socLbl = dp.soc !== 'soc' && dp.soc !== 'true' ? `⬡ #SOC · ${dp.soc}` : '⬡ #SOC SILICON';
+      addLink('soc', socLbl, 'Inspect verified Silicon RTL in #soc', { kind: 'soc', target: dp.soc });
+    }
+    if (dp.os) {
+      addLink('os', '⚙ #OS RV64GC', 'Inspect verified RV64GC OS in #os', { kind: 'os', target: dp.os });
+    }
+    frag.appendChild(links);
   }
   return frag;
 }
@@ -4313,6 +4396,36 @@ export function createLiveUi(ctx) {
     if (bridge.view) ctx.switchView(bridge.view);
   }
 
+  function openDispatchDestination(dest) {
+    if (!dest?.kind) return;
+    if (dest.kind === 'verify') {
+      ctx.ensureKernelDrawer?.(true, dest.target);
+      return;
+    }
+    if (!livePaneEl.hidden) ctx.toggleLive(false);
+    if (dest.kind === 'journal') {
+      const isLatest = !dest.target || dest.target === 'latest';
+      history.replaceState(null, '', isLatest ? '#journal' : `#journal/${encodeURIComponent(dest.target)}`);
+      if (ctx.openJournalFocus) {
+        ctx.openJournalFocus(isLatest ? { latestMilestone: true } : { milestoneId: dest.target });
+      } else {
+        ctx.switchView('journal');
+      }
+    } else if (dest.kind === 'lab') {
+      const tab = dest.target || 'bell';
+      history.replaceState(null, '', tab === 'bell' ? '#lab' : `#lab/${encodeURIComponent(tab)}`);
+      ctx.switchView('lab', tab);
+    } else if (dest.kind === 'soc') {
+      const blk = dest.target && dest.target !== 'soc' && dest.target !== 'true' ? dest.target : null;
+      history.replaceState(null, '', blk ? `#soc/${encodeURIComponent(blk)}` : '#soc');
+      if (blk && ctx.openSiliconView) ctx.openSiliconView(blk, 'block');
+      else ctx.switchView('soc');
+    } else if (dest.kind === 'os') {
+      history.replaceState(null, '', '#os');
+      ctx.switchView('riscv');
+    }
+  }
+
   const activeRooms = new Set(['main']); // Multi-select room toggles: 'main', 'lean-os', 'soc' (#38)
   let liveMode = 'main'; // derived: 'parallel' if >=2 rooms else single room name
   let liveViewMode = 'signal'; // 'signal' | 'clean' | 'diag' | 'raw'
@@ -4779,6 +4892,7 @@ export function createLiveUi(ctx) {
         impact,
         onOpenMod: (m) => openSourceLocation(m, 0, room),
         onOpenBridge: openBridgeTarget,
+        onOpenDest: openDispatchDestination,
         richOpts,
       });
       const headRow = frag.querySelector('.ev-dp-head');

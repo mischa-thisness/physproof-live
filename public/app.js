@@ -1577,6 +1577,9 @@ function ensureLiveUiLoaded() {
           switchView,
           toggleLive,
           openLeanViewer,
+          openJournalFocus,
+          ensureKernelDrawer,
+          openSiliconView,
           focusIndexQuery: (modPath) => {
             switchView('index');
             qInput.value = modPath;
@@ -1950,11 +1953,11 @@ function routeHash(fb = false) {
   else if (/^#telemetry(?:\/|$)/.test(location.hash)) switchView('telemetry');
   else if (location.hash === '#graph') switchView('graph');
   else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
-  else if (location.hash === '#soc') switchView('soc');
-  else if (location.hash === '#journal') switchView('journal');
+  else if (location.hash === '#soc' || location.hash.startsWith('#soc/')) location.hash.length > 5 ? openSiliconView(decodeURIComponent(location.hash.slice(5)), 'block') : switchView('soc');
+  else if (location.hash === '#journal' || location.hash.startsWith('#journal/')) openJournalFocus(location.hash.length > 9 ? { milestoneId: decodeURIComponent(location.hash.slice(9)) } : {});
   else if (location.hash === '#control') switchView('control');
   else if (location.hash === '#engine') switchView('engine');
-  else if (location.hash === '#verify') ensureKernelDrawer(true);
+  else if (location.hash === '#verify' || location.hash.startsWith('#verify/')) ensureKernelDrawer(true, location.hash.length > 8 ? decodeURIComponent(location.hash.slice(8)) : null);
   else if (location.hash === '#glossary' || location.hash.startsWith('#glossary/')) openLeanViewer('glossary', { kind: 'glossary', term: decodeURIComponent(location.hash.slice(10)) });
   else if (location.hash === '#live') toggleLive(true, 'parallel');
   else if (location.hash === '#live-physproof') toggleLive(true, 'main');

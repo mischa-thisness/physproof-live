@@ -4,7 +4,17 @@
 .ev-dp-badge{--tc:#c084fc;display:inline-flex;align-items:center;gap:4px;padding:1px 6px 1px 5px;border-radius:var(--radius-ctrl);border:1px solid rgba(192,132,252,.48);background:rgba(192,132,252,.13);color:#e9d5ff;font-size:9.5px;line-height:1.4;letter-spacing:.07em;font-weight:700}
 .ev-dp-trig{font-size:9px;font-weight:700;letter-spacing:.06em;padding:0 5px;border-radius:var(--radius-ctrl);border:1px solid rgba(56,189,248,.32);background:rgba(56,189,248,.08);color:#7dd3fc}
 .ev-dp-delta{font-size:9.5px;padding:0 5px;border-radius:var(--radius-ctrl);border:1px solid rgba(52,211,153,.32);background:#020d08;color:#a7f3d0;font-variant-numeric:tabular-nums}
+.ev-dp-title{font-size:12px;font-weight:700;line-height:1.38;color:#f8fafc;margin:2px 0 3px;letter-spacing:.01em}
 .ev-dp-body{font-size:11.5px;line-height:1.45;color:var(--ink-0);white-space:normal}
+.ev-dp-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.ev-dp-link{font-family:var(--font);font-size:9.5px;font-weight:700;letter-spacing:.05em;padding:2px 7px;border-radius:var(--radius-ctrl);border:1px solid rgba(56,189,248,.42);background:rgba(56,189,248,.11);color:#bae6fd;cursor:pointer;transition:border-color 110ms ease,background-color 110ms ease}
+.ev-dp-link:hover{border-color:rgba(56,189,248,.78);background:rgba(56,189,248,.2)}
+.ev-dp-link.is-journal{border-color:rgba(192,132,252,.52);background:rgba(192,132,252,.14);color:#f3e8ff}
+.ev-dp-link.is-journal:hover{border-color:rgba(192,132,252,.85);background:rgba(192,132,252,.24)}
+.ev-dp-link.is-verify{border-color:rgba(52,211,153,.48);background:rgba(52,211,153,.13);color:#a7f3d0}
+.ev-dp-link.is-verify:hover{border-color:rgba(52,211,153,.82);background:rgba(52,211,153,.22)}
+.ev-dp-link.is-soc,.ev-dp-link.is-os{border-color:rgba(251,191,36,.44);background:rgba(251,191,36,.1);color:#fde68a}
+.ev-dp-link.is-soc:hover,.ev-dp-link.is-os:hover{border-color:rgba(251,191,36,.78);background:rgba(251,191,36,.2)}
 .ev-dp-kv{margin-top:3px;display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--ink-2)}
 .ev-dp-k{font-weight:700;letter-spacing:.04em;color:var(--ink-3);margin-right:4px}
 .ev-dp-k.is-obs{color:var(--sorry)}.ev-dp-k.is-win{color:var(--pure)}

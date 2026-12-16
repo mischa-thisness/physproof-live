@@ -25,6 +25,149 @@
   },
   "milestones": [
     {
+      "id": "dr-97b8-cell-probe-thermo",
+      "short_label": "DR-97B8 · CIC₀",
+      "date_utc": "2026-12-16T06:30:00Z",
+      "title": "Clean-Room CIC_0 Cell-Probe Micro-Kernel (39.8 KiB / 29ms), Space-Bounded Landauer/LHL Bridges & Parametric Witnesses (PP-0210..PP-0211)",
+      "summary": "Proved 55 clean-room CC0-1.0 theorems synthesizing cell-probe dictionary lower bounds with physical thermodynamics & hardware crypto: zero-axiom CellProbeCleanRoom0 (cell_probe_cic0: 39.8 KiB gz, 29.0 ms in nanoda_lib Wasm), SpaceBoundedCellProbeThermo (Landauer lane-reset vs 0-heat swap, Nernst+Fano vs Bennett tape, wcMac61/wcCompress LHL, Φ<399 / RV64 ≤16/3), paired not_verified scope clauses, and parametric regime witnesses.",
+      "commits": {
+        "physproof": "7cc3295a8b0570a5cd900c8f9210c1f76671e616",
+        "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
+        "physproof_live": "b6f405a"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.57",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Unanimous 3/3 blind /lean-audit PASS on both CellProbeCleanRoom0 & SpaceBoundedCellProbeThermo (4 pre-merge audit catches resolved; G0-SPDX clean-room PASS)",
+        "escape_hatches": 0,
+        "print_axioms": "21/21 CellProbeCleanRoom0 strictly [] (pure CIC_0); 34/34 SpaceBoundedCellProbeThermo strictly [propext, Classical.choice, Quot.sound]"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 70,
+        "e3_witnesses": 2506,
+        "whole_headlines": 46,
+        "deep_dossiers": 22,
+        "live_axioms": 79,
+        "vendored_axioms": 0,
+        "native_decide": 24,
+        "unused_physics_hyp": 28,
+        "val_404_dois": 0,
+        "wasm_proofs": 86
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 31,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 1
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Complexity.CellProbeCleanRoom0",
+          "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.Metatheory.StatementFidelity",
+          "PhysProof.Util.HeadlineScope"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0210",
+        "PP-0211",
+        "PP-0027",
+        "PP-0028"
+      ],
+      "rtl_blocks": [
+        "pp_landauer_counter",
+        "pp_mac61_unit"
+      ],
+      "eb_migrations": [],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read Synthesis Monograph",
+          "repo": "physproof",
+          "target": "docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify cell_probe_cic0 in Wasm (29ms)",
+          "target": "cell_probe_cic0"
+        },
+        {
+          "kind": "soc",
+          "label": "Landauer Counter RTL",
+          "target": "pp_landauer_counter"
+        },
+        {
+          "kind": "soc",
+          "label": "MAC61 Unit RTL",
+          "target": "pp_mac61_unit"
+        },
+        {
+          "kind": "lab",
+          "label": "Silicon CMOS0 Lab",
+          "target": "silicon"
+        }
+      ],
+      "adversarial_audit_catches": [
+        {
+          "id": "DR97B8-AUDIT-01",
+          "title": "Caught finite-bath Nernst rank-1 output vacuity in C2 online Landauer draft",
+          "module": "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Assuming exact zero output entropy S(ρ'_S) = 0 after unitary joint evolution from a full-support thermal bath, which is impossible on finite-dimensional baths and makes the theorem vacuously true.",
+          "kernel_fix": "Proved the explicit Nernst impossibility theorem space_capped_exact_confinement_impossible_finite_bath and replaced the heat bound with a non-vacuous ε-approximate Fano–Reeb–Wolf floor (0 < ε ≤ 1/2) plus constructive positive-heat witness."
+        },
+        {
+          "id": "DR97B8-AUDIT-02",
+          "title": "Caught non-compressing 1:1 wcMacHash in LHL, partial 1-word zeroization & dead ans binder",
+          "module": "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Applying Leftover Hash Lemma to 1-block wcMacHash (|X|=|Z|=P_61 with zero compression), zeroizing only one 64-bit word of a 2-word KeyPair61, and leaving a dead ans binder on the 2-sample uniqueness theorem.",
+          "kernel_fix": "Constructed the genuinely 2:1 compressing prime-field 2-universal hash wcCompress p, coupled it to a distributional 2 ln p seed-reset floor + full 2-word keyPairWords64 hardware zeroization, and proved constructive recoverWcMac61Key_correct."
+        },
+        {
+          "id": "DR97B8-AUDIT-03",
+          "title": "Replaced uncoupled Equiv.refl placeholder with genuine involutive Bennett history-tape bijection",
+          "module": "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Using Equiv.refl as the zero-heat reversible comparator against space-capped history erasure, which trivially has zero heat without modeling Bennett's history-tape deferral.",
+          "kernel_fix": "Defined the coupled multi-step XOR history-tape involution bennettTapeBijection on the exact shared state space α × (Fin T → BitReg m) and proved bathHeat(Bennett) = 0 < bathHeat(U) side-by-side."
+        },
+        {
+          "id": "DR97B8-AUDIT-04",
+          "title": "Bridged ReadDepthLe0 1 → OneProbeScheme0 and scoped PP-0210 honestly to unit per-flip cell mutations",
+          "module": "PhysProof.Foundations.Complexity.CellProbeCleanRoom0",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Leaving compiled depth-<=1 read-only trees disconnected from OneProbeScheme0 lower bounds or overclaiming unit per-flip cell changes (>=1) as super-unit (>1) write amplification.",
+          "kernel_fix": "Proved readDepthOne_to_oneProbe0, graded PP-0210 as special_case in HeadlineScopeLedger.lean, and attached an explicit paired not_verified boundary excluding >1 write amplification and asymptotic log* N bounds."
+        }
+      ]
+    },
+    {
       "id": "phase-4",
       "short_label": "Phase 4",
       "date_utc": "2026-12-07T19:39:40Z",

@@ -1512,7 +1512,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       let auditBox = null;
       if (catches.length > 0) {
         auditBox = domEl('details', 'j-audit-details');
-        if (idx === 0) auditBox.open = true;
+        if (idx === 0 || activeMilestoneId === m.id) auditBox.open = true;
         const sum = domEl('summary', 'j-audit-summary');
         sum.append(
           domEl('span', 'c-sorry', `⚑ ADVERSARIAL AUDIT CATCHES (${catches.length} CAUGHT & FIXED BEFORE MERGE)`),
@@ -1541,7 +1541,34 @@ export async function mountJournalView(rootEl, opts = {}) {
         if (activeMilestoneId !== m.id) setActiveMilestone(m.id, false);
       });
 
-      card.append(hdr, summary, prov, deltaWrap, touchedWrap);
+      let linksRow = null;
+      if (Array.isArray(m.links) && m.links.length > 0) {
+        linksRow = domEl('div', 'j-ms-links');
+        for (const lk of m.links) {
+          if (!lk?.kind || !lk?.target) continue;
+          const k = String(lk.kind);
+          const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : '⚙ ';
+          const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
+          btn.type = 'button';
+          if (k === 'article' && lk.repo) {
+            btn.dataset.docRepo = lk.repo;
+            btn.dataset.docPath = lk.target;
+          } else {
+            btn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              if (k === 'verify') onVerifyProof?.(lk.target);
+              else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
+              else if (k === 'os') onOpenRiscv?.();
+              else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
+            });
+          }
+          linksRow.appendChild(btn);
+        }
+      }
+
+      card.append(hdr, summary);
+      if (linksRow) card.appendChild(linksRow);
+      card.append(prov, deltaWrap, touchedWrap);
       if (auditBox) card.appendChild(auditBox);
       frag.appendChild(card);
     });

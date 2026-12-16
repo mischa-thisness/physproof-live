@@ -2506,7 +2506,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'phase-4', 'Latest milestone must be phase-4');
+  assert.equal(chronicleDoc.milestones[0].id, 'dr-97b8-cell-probe-thermo', 'Latest milestone must be dr-97b8-cell-probe-thermo');
   assert.ok(
     Array.isArray(chronicleDoc.milestones[0].adversarial_audit_catches) &&
       chronicleDoc.milestones[0].adversarial_audit_catches.length >= 3,
@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.56');
+  assert.equal(initJson.result.serverInfo.version, '0.18.57');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.56');
+    assert.equal(doc.version, '0.18.57');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5963,4 +5963,37 @@ test('v0.18.54 zero-flicker live telemetry stacked compute deck, synchronous axi
   assert.ok(vizCss.includes('#tel-colab-hero .spark-hdr{flex-wrap:nowrap') && vizCss.includes('.bsc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap'), 'live chart headers must not oscillate between 1 and 2 lines on digit-width changes');
   assert.ok(appCss.length <= 160000, `public/app.css (${appCss.length} B) must stay within cold-boot guardrail`);
   assert.ok(/ASSET_REV = '\d+\.\d+\.\d+'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v\d+'/.test(workerSrc));
+});
+
+test('v0.18.56 significant-session live-feed DISPATCH destination links (#journal/#verify/#lab/#soc/#os/article) & DR-97B8 milestone', async () => {
+  const { parseDispatchEvent } = await import('../public/live_ui.js');
+  const dp = parseDispatchEvent(
+    '[DISPATCH|milestone] mod=PhysProof.Foundations.Complexity.CellProbeCleanRoom0 | title=Clean-Room CIC_0 Cell-Probe & Landauer Synthesis | delta=DR-97B8 · PP-0210..0211 · 4 audit catches | journal=dr-97b8-cell-probe-thermo | doc=physproof:docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md | verify=cell_probe_cic0 | lab=silicon | soc=pp_landauer_counter | os=os | summary=55 clean-room CC0-1.0 theorems + 39.8 KiB / 29ms pure-CIC_0 Wasm closure.'
+  );
+  assert.ok(dp);
+  assert.equal(dp.trigger, 'milestone');
+  assert.equal(dp.triggerLabel, 'MILESTONE');
+  assert.equal(dp.title, 'Clean-Room CIC_0 Cell-Probe & Landauer Synthesis');
+  assert.equal(dp.journal, 'dr-97b8-cell-probe-thermo');
+  assert.equal(dp.docRepo, 'physproof');
+  assert.equal(dp.docPath, 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md');
+  assert.equal(dp.verify, 'cell_probe_cic0');
+  assert.equal(dp.lab, 'silicon');
+  assert.equal(dp.soc, 'pp_landauer_counter');
+  assert.equal(dp.os, 'os');
+
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const journalJs = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+  const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
+  const topMs = milestonesDoc.milestones[0];
+
+  assert.equal(topMs.id, 'dr-97b8-cell-probe-thermo');
+  assert.equal(topMs.adversarial_audit_catches.length, 4);
+  assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 4);
+  assert.ok(appJs.includes("startsWith('#journal/')") && appJs.includes("startsWith('#verify/')"));
+  assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
+  assert.ok(journalJs.includes('j-ms-links') && workerSrc.includes('announced_milestone'));
+  assert.ok(fs.existsSync(path.join(ROOT, 'scripts', 'emit_session_dispatch.py')));
 });

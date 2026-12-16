@@ -80,8 +80,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.56';
-const ROOT_CACHE_PATH = '/__edge_root_v90';
+const ASSET_REV = '0.18.57';
+const ROOT_CACHE_PATH = '/__edge_root_v91';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v55';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v55';
 
@@ -3123,7 +3123,19 @@ async function handleSyncUpload(
 
   if (target === 'chronicle.json') {
     const text = await request.text();
-    let parsed: { schema?: string; milestones?: unknown[] };
+    type ChronicleLink = { kind?: string; label?: string; target?: string; repo?: string };
+    type ChronicleMilestone = {
+      id?: string;
+      short_label?: string;
+      title?: string;
+      summary?: string;
+      pp_tags?: string[];
+      rtl_blocks?: string[];
+      touched_modules?: { added?: string[]; refactored_or_repaired?: string[] };
+      adversarial_audit_catches?: unknown[];
+      links?: ChronicleLink[];
+    };
+    let parsed: { schema?: string; milestones?: ChronicleMilestone[] };
     try {
       parsed = JSON.parse(text);
     } catch (_) {
@@ -3132,16 +3144,84 @@ async function handleSyncUpload(
     if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'ppl-chronicle-v1' || !Array.isArray(parsed.milestones)) {
       return jsonResponse({ error: 'invalid_chronicle_schema' }, 400);
     }
+    let prevTopId = '';
+    try {
+      const prevObj = await env.CORPUS_R2.get('head/chronicle.json');
+      if (prevObj) {
+        const prevDoc = (await prevObj.json()) as { milestones?: Array<{ id?: string }> };
+        prevTopId = String(prevDoc?.milestones?.[0]?.id || '');
+      }
+    } catch (_) {
+      prevTopId = '';
+    }
     const crc = crc32HexWasm(text);
     await env.CORPUS_R2.put('head/chronicle.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },
       customMetadata: { crc32: crc },
     });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/chronicle.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
+    const topMs = parsed.milestones[0];
+    const topId = String(topMs?.id || '').trim();
+    const shouldAnnounce = Boolean(topId && topId !== prevTopId);
+    const bgTasks: Promise<unknown>[] = [
+      purgeEdgeCache(url.origin, ['/chronicle.json', '/llms-full.txt', ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]),
+    ];
+    if (shouldAnnounce && topMs) {
+      const cleanPipe = (s: unknown) => String(s || '').replace(/\|/g, '·').replace(/\s+/g, ' ').trim();
+      const topMod =
+        topMs.touched_modules?.added?.[0] ||
+        topMs.touched_modules?.refactored_or_repaired?.[0] ||
+        'PhysProof.Validation.RootGates';
+      const catchCnt = Array.isArray(topMs.adversarial_audit_catches) ? topMs.adversarial_audit_catches.length : 0;
+      const tagStr = Array.isArray(topMs.pp_tags) && topMs.pp_tags.length ? topMs.pp_tags.slice(0, 3).join(', ') : '';
+      const deltaBits = [
+        topMs.short_label ? cleanPipe(topMs.short_label) : '',
+        tagStr,
+        catchCnt > 0 ? `${catchCnt} audit catches` : '',
+      ].filter(Boolean);
+      const dpFields: string[] = [
+        topMs.title ? `title=${cleanPipe(topMs.title)}` : '',
+        deltaBits.length ? `delta=${deltaBits.join(' · ')}` : '',
+        `journal=${topId}`,
+      ];
+      for (const lk of topMs.links || []) {
+        const k = String(lk?.kind || '');
+        const tgt = cleanPipe(lk?.target);
+        if (!tgt) continue;
+        if (k === 'article' && !dpFields.some((f) => f.startsWith('doc='))) {
+          dpFields.push(`doc=${lk?.repo ? `${cleanPipe(lk.repo)}:${tgt}` : tgt}`);
+        } else if (k === 'verify' && !dpFields.some((f) => f.startsWith('verify='))) {
+          dpFields.push(`verify=${tgt}`);
+        } else if (k === 'lab' && !dpFields.some((f) => f.startsWith('lab='))) {
+          dpFields.push(`lab=${tgt}`);
+        } else if (k === 'soc' && !dpFields.some((f) => f.startsWith('soc='))) {
+          dpFields.push(`soc=${tgt}`);
+        } else if (k === 'os' && !dpFields.some((f) => f.startsWith('os='))) {
+          dpFields.push(`os=${tgt}`);
+        }
+      }
+      if (!dpFields.some((f) => f.startsWith('soc=')) && Array.isArray(topMs.rtl_blocks) && topMs.rtl_blocks[0]) {
+        dpFields.push(`soc=${cleanPipe(topMs.rtl_blocks[0])}`);
+      }
+      if (topMs.summary) dpFields.push(`summary=${cleanPipe(topMs.summary)}`);
+      const dpText = `[DISPATCH|milestone] ${dpFields.filter(Boolean).join(' | ')}`;
+      bgTasks.push(
+        env.LIVE_TRACE.getByName('main')
+          .ingest({
+            session_id: `chronicle-${topId}`,
+            active: false,
+            active_module: topMod,
+            model: 'Epistemic Chronicle',
+            events: [{ kind: 'status', module: topMod, text: dpText }],
+          })
+          .catch((err) => console.error(JSON.stringify({ event: 'chronicle_dispatch_err', error: String(err) })))
+      );
+    }
+    ctx.waitUntil(Promise.all(bgTasks));
     return jsonResponse({
       ok: true,
       file: 'chronicle.json',
       milestones: parsed.milestones.length,
+      announced_milestone: shouldAnnounce ? topId : null,
       bytes: text.length,
       crc32: crc,
     });
