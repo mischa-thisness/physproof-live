@@ -548,6 +548,8 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   assert.ok(appJs.length <= 131_650, `public/app.js ${appJs.length} B exceeds 131,650 B hard gate`);
   assert.ok(appCss.length <= 160_000, `public/app.css ${appCss.length} B exceeds 160,000 B hard cap`);
   assert.ok(!/@keyframes/i.test(lvCss), 'public/lean_viewer.css must contain 0 @keyframes pulse animations (0 Hz Sanctuary)');
+  assert.ok(!/max-width:\s*72ch/i.test(lvCss) && /\.lv-md-layout\s+\.lv-md-doc\s*\{[^}]*max-width:\s*none/i.test(lvCss), 'Markdown doc body must fill full frame width on desktop widescreens');
+  assert.ok(lvCss.lastIndexOf('@media (max-width: 900px)') > lvCss.indexOf('.lv-md-layout {'), 'Mobile @media (max-width: 900px) overrides must cascade after .lv-md-layout');
   for (const f of ['rich_span.js', 'glossary_ui.js', 'md_viewer.js', 'docs_catalog.js', 'trust_explainers.js']) {
     const s = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
     assert.ok(!/\.style\.|innerHTML\s*=/.test(s), `public/${f} must have 0 .style. and 0 innerHTML`);
