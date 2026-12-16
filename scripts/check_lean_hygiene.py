@@ -718,34 +718,48 @@ def check_lakefiles(repo: Path, violations: dict[str, list[str]]) -> int:
     return scanned
 
 
+def _shard_gate_files(repo: Path) -> list[Path]:
+    shards_dir = repo / "PhysProof" / "Validation" / "Shards"
+    if not shards_dir.is_dir():
+        return []
+    return sorted(shards_dir.glob("*Gates.lean"))
+
+
 def check_trust_md_parity(repo: Path, violations: dict[str, list[str]]) -> None:
-    """Verify TRUST.md headline counts match PhysProof/Validation/HeadlineScopeLedger.lean."""
+    """Verify TRUST.md headline counts match HeadlineScopeLedger.lean (+ any sharded gate roots)."""
     trust_p = repo / "TRUST.md"
     ledger_p = repo / "PhysProof" / "Validation" / "HeadlineScopeLedger.lean"
     if not trust_p.is_file() or not ledger_p.is_file():
         return
     trust_txt = trust_p.read_text(encoding="utf-8", errors="replace")
-    ledger_txt = ledger_p.read_text(encoding="utf-8", errors="replace")
 
-    m_count = re.search(r"assert_headline_scope_count\s+(\d+)", ledger_txt)
-    if not m_count:
-        violations["trust_md_parity"].append("HeadlineScopeLedger.lean: missing `assert_headline_scope_count`")
-        return
-    ledger_total = int(m_count.group(1))
-    active = re.split(r"/--\r?\nerror:", ledger_txt.split("assert_headline_scope_count")[0])[0]
-    ledger_grades = {
-        g: len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
-        for g in ("whole", "clauses", "conditional_on", "toy_model")
-    }
-    other_grades_total = sum(
-        len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
-        for g in ("more_general", "special_case", "statement_only", "refutes")
-    )
-    if sum(ledger_grades.values()) + other_grades_total != ledger_total:
-        violations["trust_md_parity"].append(
-            f"HeadlineScopeLedger.lean: sum of grades ({sum(ledger_grades.values()) + other_grades_total}) "
-            f"!= assert_headline_scope_count {ledger_total}"
+    ledger_total = 0
+    ledger_grades = {g: 0 for g in ("whole", "clauses", "conditional_on", "toy_model")}
+    for src_p in [ledger_p, *_shard_gate_files(repo)]:
+        src_txt = src_p.read_text(encoding="utf-8", errors="replace")
+        rel_lbl = src_p.relative_to(repo).as_posix()
+        m_count = re.search(r"assert_headline_scope_count\s+(\d+)", src_txt)
+        if not m_count:
+            violations["trust_md_parity"].append(f"{rel_lbl}: missing `assert_headline_scope_count`")
+            return
+        file_total = int(m_count.group(1))
+        active = re.split(r"/--\r?\nerror:", src_txt.split("assert_headline_scope_count")[0])[0]
+        file_grades = {
+            g: len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
+            for g in ("whole", "clauses", "conditional_on", "toy_model")
+        }
+        other_grades_total = sum(
+            len(re.findall(rf"\(grade\s*:=\s*{g}\b", active))
+            for g in ("more_general", "special_case", "statement_only", "refutes")
         )
+        if sum(file_grades.values()) + other_grades_total != file_total:
+            violations["trust_md_parity"].append(
+                f"{rel_lbl}: sum of grades ({sum(file_grades.values()) + other_grades_total}) "
+                f"!= assert_headline_scope_count {file_total}"
+            )
+        ledger_total += file_total
+        for g in ledger_grades:
+            ledger_grades[g] += file_grades[g]
 
     m_trust = TRUST_HEADLINE_RE.search(trust_txt)
     if not m_trust:
@@ -974,7 +988,9 @@ def check_all_lean_barrel(repo: Path, violations: dict[str, list[str]]) -> None:
             "PhysProof/All.lean: duplicate module imports detected"
         )
 
-    excluded = {"PhysProof/All.lean", "PhysProof/Validation/RootGates.lean"}
+    shard_files = _shard_gate_files(repo)
+    shard_excluded = {p.relative_to(repo).as_posix() for p in shard_files}
+    excluded = {"PhysProof/All.lean", "PhysProof/Validation/RootGates.lean"} | shard_excluded
     disk_mods = sorted(
         p.relative_to(repo).as_posix()[:-5].replace("/", ".")
         for p in (repo / "PhysProof").rglob("*.lean")
@@ -982,11 +998,42 @@ def check_all_lean_barrel(repo: Path, violations: dict[str, list[str]]) -> None:
     )
     imp_set = set(imported_mods)
     disk_set = set(disk_mods)
-    orphaned = sorted(disk_set - imp_set)
+
+    shard_imp_set: set[str] = set()
+    required_shard_gates = (
+        "assert_pure_kernel",
+        "assert_vendored_axiom_inventory_matches_env",
+        "assert_vendored_openai_pi_exponent_zero_sorry",
+        "#lint only ",
+        "#probe_headline_premises",
+    )
+    for sp in shard_files:
+        srel = sp.relative_to(repo).as_posix()
+        stxt = sp.read_text(encoding="utf-8", errors="replace")
+        _, scode = lex_lean(stxt)
+        for gate in required_shard_gates:
+            if gate not in scode:
+                violations["barrel_completeness"].append(
+                    f"{srel}: sharded verification root missing mandatory gate `{gate}`"
+                )
+        s_imps = [
+            m.group(1).replace("«", "").replace("»", "")
+            for m in re.finditer(r"^[ \t]*(?:public\s+)?import\s+(PhysProof\.[^\s]+)", scode, re.MULTILINE)
+        ]
+        if len(s_imps) != len(set(s_imps)):
+            violations["barrel_completeness"].append(f"{srel}: duplicate PhysProof imports detected")
+        for smod in s_imps:
+            if smod not in disk_set:
+                violations["barrel_completeness"].append(
+                    f"{srel}: imported module `{smod}` does not exist on disk"
+                )
+            shard_imp_set.add(smod)
+
+    orphaned = sorted(disk_set - (imp_set | shard_imp_set))
     stale = sorted(imp_set - disk_set)
     for mod in orphaned:
         violations["barrel_completeness"].append(
-            f"PhysProof/All.lean: orphaned module on disk missing from All.lean (`{mod}` — would bypass RootGates.lean!)"
+            f"PhysProof/All.lean: orphaned module on disk missing from All.lean or Validation/Shards/*Gates.lean (`{mod}` — would bypass root gates!)"
         )
     for mod in stale:
         violations["barrel_completeness"].append(

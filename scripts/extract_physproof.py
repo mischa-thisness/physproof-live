@@ -759,8 +759,15 @@ def _bib_citation_brief(entry: dict[str, str]) -> str:
     return " ".join(parts)[:200]
 
 
+def _shard_gate_files(repo: Path) -> list[Path]:
+    shards_dir = repo / "PhysProof" / "Validation" / "Shards"
+    if not shards_dir.is_dir():
+        return []
+    return sorted(shards_dir.glob("*Gates.lean"))
+
+
 def index_file_decls(code: str, mod_name: str, full_map: dict[str, str], short_map: dict[str, list[str]]) -> None:
-    if mod_name.endswith(".TagRegistry") or mod_name.endswith(".HeadlineScopeLedger"):
+    if mod_name.endswith(".TagRegistry") or mod_name.endswith(".HeadlineScopeLedger") or ".Validation.Shards." in mod_name:
         return
     ns_stack: list[list[str]] = []
     for line in code.splitlines():
@@ -811,13 +818,16 @@ def extract_headline_scopes(
     repo: Path,
     resolve_decl_module,
 ) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]], dict[str, int]]:
-    """Parse real (non-#guard_msgs) `headline_scope` entries from `HeadlineScopeLedger.lean`."""
+    """Parse real (non-#guard_msgs) `headline_scope` entries from `HeadlineScopeLedger.lean` (+ sharded gate roots)."""
     ledger_path = repo / "PhysProof" / "Validation" / "HeadlineScopeLedger.lean"
     counts: dict[str, int] = {g: 0 for g in SCOPE_GRADES}
     if not ledger_path.is_file():
         return [], {}, {}, counts
 
-    raw = ledger_path.read_text(encoding="utf-8", errors="replace")
+    raw = "\n\n".join(
+        p.read_text(encoding="utf-8", errors="replace")
+        for p in [ledger_path, *_shard_gate_files(repo)]
+    )
     code = strip_lean_comments_preserve_strings(raw)
 
     # Strip `#guard_msgs ... in headline_scope ... (axioms := [...])` (+ optional not_verified) negative controls first!
@@ -886,7 +896,10 @@ def extract_tags(
     if not reg_path.is_file():
         return {"schema": "ppl-tags-v1", "head_sha": head_sha, "count": 0, "tags": []}
 
-    raw_src = reg_path.read_text(encoding="utf-8", errors="replace")
+    raw_src = "\n\n".join(
+        p.read_text(encoding="utf-8", errors="replace")
+        for p in [reg_path, *_shard_gate_files(repo)]
+    )
     no_comments = strip_lean_comments_preserve_strings(raw_src)
 
     tiers: dict[str, tuple[str, str]] = {}
@@ -2014,6 +2027,15 @@ def main() -> None:
             "total_modules": len(modules),
             "project_modules": proj_count,
             "vendored_modules": vendored_count,
+            "audited_vendored_modules": (
+                sum(
+                    1
+                    for p in (repo / "vendor").rglob("*.lean")
+                    if ".lake" not in p.parts
+                )
+                if (repo / "vendor").is_dir()
+                else vendored_count
+            ),
             "areas": len(areas),
             "total_loc": total_loc,
             "total_decls": total_decls,

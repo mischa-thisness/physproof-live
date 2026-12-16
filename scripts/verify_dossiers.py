@@ -106,11 +106,24 @@ def collect_three_citation_stores(physproof_dir: Path) -> tuple[dict[str, dict[s
     """Collect unified canonical keys across references.bib, TagRegistry.lean, and Validation/**/*.lean."""
     bib_path = physproof_dir / "references.bib"
     tag_path = physproof_dir / "PhysProof" / "Validation" / "TagRegistry.lean"
+    shards_dir = physproof_dir / "PhysProof" / "Validation" / "Shards"
+    shard_paths = sorted(shards_dir.glob("*Gates.lean")) if shards_dir.is_dir() else []
     val_dir = physproof_dir / "PhysProof" / "Validation"
 
     bib_entries, _, _ = ep.extract_bibtex(physproof_dir)
     bib_sha = sha256_bytes(bib_path.read_bytes()) if bib_path.is_file() else ""
-    tag_sha = sha256_bytes(tag_path.read_bytes()) if tag_path.is_file() else ""
+    if tag_path.is_file():
+        if not shard_paths:
+            tag_sha = sha256_bytes(tag_path.read_bytes())
+        else:
+            h = hashlib.sha256()
+            h.update(tag_path.read_bytes())
+            for sp in shard_paths:
+                h.update(b"\n--SHARD:" + sp.name.encode("utf-8") + b"\n")
+                h.update(sp.read_bytes())
+            tag_sha = h.hexdigest()
+    else:
+        tag_sha = ""
 
     items: dict[str, dict[str, Any]] = {}
     bib_to_canonical: dict[str, str] = {}
@@ -160,22 +173,23 @@ def collect_three_citation_stores(physproof_dir: Path) -> tuple[dict[str, dict[s
             bib_to_canonical[bkey] = ckey
             register(ckey, "manual", bkey, "references.bib", bib_key=bkey, meta=meta)
 
-    # Store 2: TagRegistry.lean
-    if tag_path.is_file():
-        tag_code = ep.strip_lean_comments_preserve_strings(tag_path.read_text(encoding="utf-8", errors="replace"))
+    # Store 2: TagRegistry.lean (+ any sharded verification roots under Validation/Shards/)
+    for src_path in ([tag_path] if tag_path.is_file() else []) + shard_paths:
+        store_lbl = src_path.name
+        tag_code = ep.strip_lean_comments_preserve_strings(src_path.read_text(encoding="utf-8", errors="replace"))
         for m in ep.LIT_REF_RE.finditer(tag_code):
             kind = m.group(1).upper()
             rid = m.group(2).strip()
             if kind == "DOI":
                 dnorm = normalize_doi(rid)
-                register(f"doi:{dnorm}", "doi", dnorm, "TagRegistry.lean")
+                register(f"doi:{dnorm}", "doi", dnorm, store_lbl)
             elif kind == "ARXIV":
                 anorm = normalize_arxiv(rid)
-                register(f"arxiv:{anorm}", "arxiv", anorm, "TagRegistry.lean")
+                register(f"arxiv:{anorm}", "arxiv", anorm, store_lbl)
             elif kind == "BIB":
                 ckey = bib_to_canonical.get(rid, f"manual:{rid}")
                 ktype = ckey.split(":", 1)[0]
-                register(ckey, ktype, ckey.split(":", 1)[1], "TagRegistry.lean", bib_key=rid)
+                register(ckey, ktype, ckey.split(":", 1)[1], store_lbl, bib_key=rid)
 
     # Store 3: All unique non-empty Measurement.doi literals in Validation/**/*.lean
     val_doi_set: set[str] = set()

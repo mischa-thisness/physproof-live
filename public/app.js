@@ -1415,7 +1415,7 @@ function populateHeader(edgeInfo) {
       (() => {
         const sp = document.createElement('span');
         sp.id = 'stat-vendored';
-        sp.textContent = fmtNum(s.vendored_modules);
+        sp.textContent = fmtNum(s.audited_vendored_modules ?? s.vendored_modules);
         return sp;
       })(),
       document.createTextNode(' vendor')
