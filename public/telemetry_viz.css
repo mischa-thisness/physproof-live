@@ -55,3 +55,50 @@
   .hud.tel-hud .hud-svg{height:22px}
   .hud.tel-hud .hud-viz{min-height:34px}
 }
+
+/* v0.18.48 Cloud Compute vs Web/Edge Split Switch, Hardware Symbology, Inline SVG Flags & Target Clarity (+0 B cold boot) */
+.tel-scope-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 12px;border-bottom:1px solid var(--rule-hi);background:#020408;flex-wrap:wrap}
+.tel-scope-left{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.tel-scope-group .fbtn{display:inline-flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.06em;padding:3px 9px}
+.tel-view[data-tel-scope="compute"] .tel-web-block{display:none !important}
+.tel-view[data-tel-scope="web"] .tel-compute-block{display:none !important}
+.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}
+.tel-view[data-tel-scope="compute"] .build-mod-wrap{max-height:calc(100dvh - 470px);min-height:240px}
+
+.tel-ico{width:13px;height:13px;display:inline-block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+.tel-ico-sm{width:11px;height:11px;display:inline-block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.tel-ico.is-cpu,.tel-ico-sm.is-cpu{color:#38bdf8}
+.tel-ico.is-gpu,.tel-ico-sm.is-gpu{color:#34d399}
+.tel-ico.is-tpu,.tel-ico-sm.is-tpu{color:#fbbf24}
+.tel-ico.is-mac,.tel-ico-sm.is-mac{color:#cbd5e1}
+.tel-flags{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;flex-shrink:0}
+.tel-flag-svg{width:16px;height:11px;display:block;border-radius:1.5px;box-shadow:0 0 0 1px rgba(255,255,255,.14);flex-shrink:0}
+
+/* Zero-whitespace Machine Header Bar: active rig hardware ribbon fills center space cleanly */
+.build-inst-banner{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:4px 12px;overflow:hidden;border-right:1px solid var(--rule);background:linear-gradient(90deg,rgba(56,189,248,.045) 0%,transparent 65%)}
+.bib-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#03060c;color:var(--ink-1);font-size:10px;white-space:nowrap;flex-shrink:0}
+.bib-pill.is-cpu{border-color:rgba(56,189,248,.34);color:#bae6fd;background:rgba(56,189,248,.07)}
+.bib-pill.is-gpu{border-color:rgba(52,211,153,.38);color:#a7f3d0;background:rgba(52,211,153,.09)}
+.bib-pill.is-tpu{border-color:rgba(251,191,36,.38);color:#fde68a;background:rgba(251,191,36,.09)}
+.bib-spec-grp{display:inline-flex;align-items:center;gap:5px;color:var(--ink-2);font-size:10px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bib-spec-grp strong{color:var(--ink-0);font-weight:600}
+.bib-sep{color:var(--rule-bright);flex-shrink:0}
+.build-inst-summary{display:inline-flex;align-items:center;gap:6px}
+.bit-top{gap:5px}
+
+/* Spec & KPI header icons + Root Target vs Transitive Compiled Module clarity */
+.build-kpi .bk,.build-spec-cell .sk{display:inline-flex;align-items:center;gap:5px}
+.build-spec-cell .sv{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.build-target-chip{display:inline-flex;align-items:center;gap:4px}
+.build-target-explain{font-size:9.5px;color:var(--ink-3);margin-top:2px;line-height:1.35}
+.build-mod-summary{display:inline-flex;align-items:center;gap:5px}
+.build-mod-role{display:inline-flex;align-items:center;gap:3px;padding:0 5px;margin-left:6px;border-radius:2px;font-size:8.5px;font-weight:700;letter-spacing:.06em;vertical-align:1px}
+.build-mod-role.is-root{border:1px solid rgba(56,189,248,.48);background:rgba(56,189,248,.14);color:#7dd3fc}
+.build-mod-role.is-dep{border:1px solid var(--rule-hi);background:#04070d;color:var(--ink-3)}
+.tel-cell-ico{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tel-bar-lbl.has-ico{display:inline-flex;align-items:center;gap:5px}
+.insp-v.has-ico{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.build-cmp-top .pill{display:inline-flex;align-items:center;gap:4px}
+
+@media (max-width:1360px){.bib-hide-md{display:none}}
+@media (max-width:1020px){.build-inst-banner{display:none}}

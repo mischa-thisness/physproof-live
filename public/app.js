@@ -2103,7 +2103,7 @@ function parseLabHash(h) {
 function routeHash(fb = false) {
   const ls = parseLabHash(location.hash);
   if (ls) switchView('lab', ls);
-  else if (location.hash === '#telemetry') switchView('telemetry');
+  else if (/^#telemetry(?:\/|$)/.test(location.hash)) switchView('telemetry');
   else if (location.hash === '#graph') switchView('graph');
   else if (location.hash === '#os' || location.hash === '#riscv') switchView('riscv');
   else if (location.hash === '#soc') switchView('soc');
@@ -2205,7 +2205,7 @@ function switchView(mode, subTab = null) {
   if (isTel) {
     livePaneEl.hidden = true;
     ensureTelemetryUiLoaded().then((ui) => { if (currentMode === 'telemetry') ui?.activate(); });
-    setHash('#telemetry');
+    if (!/^#telemetry(?:\/|$)/.test(location.hash)) setHash('#telemetry');
   } else if (isGraph) { ensureGraphMounted(); setHash('#graph'); }
   else if (isRiscv) { ensureRiscvMounted(); if (location.hash !== '#os') history.replaceState(null, '', '#os'); }
   else if (isSoc) { ensureSocMounted(); setHash('#soc'); }
@@ -2217,7 +2217,7 @@ function switchView(mode, subTab = null) {
     setHash(effTab && effTab !== 'bell' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab'));
   } else if (mode === 'engine') { ensureEngineMounted(); setHash('#engine'); }
   else {
-    if (/^#(?:telemetry|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(location.hash)) history.replaceState(null, '', '/');
+    if (/^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(location.hash)) history.replaceState(null, '', '/');
     renderPool(false);
   }
   syncLiveConnections();

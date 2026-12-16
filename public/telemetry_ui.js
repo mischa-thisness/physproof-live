@@ -1,7 +1,10 @@
 // PhysProof Live — Lazy Forever Cloudflare & Browser Telemetry Observatory
 // Loaded strictly on demand via import(assetUrl('/telemetry_ui.js')) when #telemetry or #agents-pop opens.
 
-const { loadUiWasm, uiHistogramEdges, uiHistogramLinear } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
+const [{ loadUiWasm, uiHistogramEdges, uiHistogramLinear }, { createTelIcon, createGeoFlagPair, iconForFormFactor, iconForOs }] = await Promise.all([
+  import(`./ui_wasm.js${new URL(import.meta.url).search}`),
+  import(`./tel_icons.js${new URL(import.meta.url).search}`),
+]);
 
 const TEL_KIND_NUM = { boot: 0, resize: 1, gpu: 2, vitals: 3, heartbeat: 4, leave: 5, agent_req: 6 };
 const TEL_ROW_H = 24;
@@ -74,6 +77,12 @@ export function createTelemetryUi(ctx) {
 
   ensureTelemetryVizCss(assetUrl);
 
+  const telemetryViewEl = el('telemetry-view');
+  const telScopeGroupEl = el('tel-scope-group');
+  const telScopeAllBtn = el('tel-scope-all');
+  const telScopeComputeBtn = el('tel-scope-compute');
+  const telScopeWebBtn = el('tel-scope-web');
+  const telScopePillEl = el('tel-scope-pill');
   const sessionsBody = el('sessions-body');
   const breakdownsEl = el('breakdowns');
   const inspectorEl = el('inspector');
@@ -143,6 +152,8 @@ export function createTelemetryUi(ctx) {
   let telDidInitialGlow = false;
   let telCohort = 'human'; // 'human' | 'agents' | 'bots' | 'all'
   let telCohortUserPicked = false;
+  let telScope = 'all'; // 'all' | 'compute' | 'web'
+  let telDidActivate = false;
   let sessionQuickFilter = 'all'; // 'all' | 'active' | 'h3' | 'webgpu' | 'hz'
   let sessionSortBy = 'recent'; // 'recent' | 'ttfb' | 'boot'
   let lastCohortAgg = null; // { total, maps } for inline Deep Session Inspector aggregate breakouts (#46)
@@ -1537,7 +1548,13 @@ export function createTelemetryUi(ctx) {
       tdHz.textContent = s.hz ? `${s.hz}Hz` : '—';
 
       const tdForm = document.createElement('td');
-      tdForm.textContent = (s.form_factor || 'unknown').toUpperCase();
+      const formWrap = document.createElement('span');
+      formWrap.className = 'tel-cell-ico';
+      formWrap.append(
+        createTelIcon(iconForFormFactor(s.form_factor, isAgent, isGenericBot), 'tel-ico-sm'),
+        document.createTextNode((s.form_factor || 'unknown').toUpperCase())
+      );
+      tdForm.appendChild(formWrap);
 
       const tdBrowser = document.createElement('td');
       if (isAgent && s.agent_name) {
@@ -1548,7 +1565,14 @@ export function createTelemetryUi(ctx) {
       }
 
       const tdOs = document.createElement('td');
-      tdOs.textContent = isAgent && s.agent_vendor ? s.agent_vendor : `${s.os} (${s.cpu_arch})`;
+      const osText = isAgent && s.agent_vendor ? s.agent_vendor : `${s.os} (${s.cpu_arch})`;
+      const osWrap = document.createElement('span');
+      osWrap.className = 'tel-cell-ico';
+      osWrap.append(
+        createTelIcon(iconForOs(isAgent && s.agent_vendor ? s.agent_vendor : s.os, isAgent), 'tel-ico-sm'),
+        document.createTextNode(osText)
+      );
+      tdOs.appendChild(osWrap);
 
       const tdGpu = document.createElement('td');
       if (isEdgeOnly && isAgent) {
@@ -1562,7 +1586,17 @@ export function createTelemetryUi(ctx) {
       }
 
       const tdEdge = document.createElement('td');
-      tdEdge.textContent = `${s.colo} · ${s.country} · ${s.http_proto}`;
+      const edgeWrap = document.createElement('span');
+      edgeWrap.className = 'tel-cell-ico';
+      const edgeFlags = createGeoFlagPair({
+        country: s.country,
+        colo: s.colo,
+        region: s.detail?.edge?.region,
+        city: s.detail?.edge?.city,
+      });
+      if (edgeFlags) edgeWrap.appendChild(edgeFlags);
+      edgeWrap.appendChild(document.createTextNode(`${s.colo} · ${s.country} · ${s.http_proto}`));
+      tdEdge.appendChild(edgeWrap);
 
       const tdPerf = document.createElement('td');
       tdPerf.className = 'num';
@@ -1686,7 +1720,21 @@ export function createTelemetryUi(ctx) {
         row.className = 'tel-bar-row';
         const l = document.createElement('span');
         l.className = 'tel-bar-lbl';
-        l.textContent = lbl;
+        if (title === 'CLOUDFLARE PoPs' && typeof lbl === 'string') {
+          const m = lbl.match(/^([A-Z]{3})\s*·\s*([A-Z]{2})\b/);
+          const fl = m ? createGeoFlagPair({ colo: m[1], country: m[2] }) : null;
+          if (fl) {
+            l.classList.add('has-ico');
+            l.append(fl, document.createTextNode(lbl));
+          } else {
+            l.textContent = lbl;
+          }
+        } else if (title === 'FORM FACTORS') {
+          l.classList.add('has-ico');
+          l.append(createTelIcon(iconForFormFactor(lbl, false, false), 'tel-ico-sm'), document.createTextNode(lbl));
+        } else {
+          l.textContent = lbl;
+        }
         l.title = lbl;
         const c = document.createElement('span');
         c.className = 'tel-bar-cnt';
@@ -1826,7 +1874,28 @@ export function createTelemetryUi(ctx) {
         ek.textContent = k;
         const ev = document.createElement('span');
         ev.className = 'insp-v';
-        ev.textContent = String(v);
+        if (k === 'PoP / Location') {
+          const fl = createGeoFlagPair({
+            country: e.country || session.country,
+            colo: e.colo || session.colo,
+            region: e.region,
+            city: e.city,
+          });
+          if (fl) {
+            ev.classList.add('has-ico');
+            ev.append(fl, document.createTextNode(String(v)));
+          } else {
+            ev.textContent = String(v);
+          }
+        } else if (k === 'OS & Platform') {
+          ev.classList.add('has-ico');
+          ev.append(createTelIcon(iconForOs(c.os || session.os, actorClass === 'agent'), 'tel-ico-sm'), document.createTextNode(String(v)));
+        } else if (k === 'Form Factor') {
+          ev.classList.add('has-ico');
+          ev.append(createTelIcon(iconForFormFactor(c.formFactor || session.form_factor, actorClass === 'agent', actorClass === 'bot'), 'tel-ico-sm'), document.createTextNode(String(v)));
+        } else {
+          ev.textContent = String(v);
+        }
         const aggSpec = lastCohortAgg && aggLookup[k];
         let breakoutEl = null;
         if (aggSpec && lastCohortAgg[aggSpec.cat]) {
@@ -2242,7 +2311,83 @@ export function createTelemetryUi(ctx) {
     telWasmDiagEl.replaceChildren(frag);
   }
 
+  function parseHashScope() {
+    const h = String(location.hash || '').toLowerCase();
+    if (h === '#telemetry/compute') return 'compute';
+    if (h === '#telemetry/web') return 'web';
+    return null;
+  }
+
+  function setTelScope(nextScope, opts = {}) {
+    const scope = nextScope === 'compute' || nextScope === 'web' ? nextScope : 'all';
+    const { persist = true, syncHash = true } = opts;
+    telScope = scope;
+    if (telemetryViewEl) telemetryViewEl.dataset.telScope = scope;
+    for (const [btn, key] of [
+      [telScopeAllBtn, 'all'],
+      [telScopeComputeBtn, 'compute'],
+      [telScopeWebBtn, 'web'],
+    ]) {
+      if (!btn) continue;
+      const on = key === scope;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if (telScopePillEl) {
+      telScopePillEl.textContent = scope === 'compute'
+        ? 'Cloud Compute Only (Colab / Lean 4)'
+        : scope === 'web'
+          ? 'Web & Edge Only (Cloudflare / Sessions)'
+          : 'Cloud Compute + Web & Edge';
+    }
+    if (persist) {
+      try { localStorage.setItem('ppl_tel_scope', scope); } catch (_) {}
+    }
+    if (syncHash && ctx.getCurrentMode() === 'telemetry') {
+      const targetHash = scope === 'compute' ? '#telemetry/compute' : scope === 'web' ? '#telemetry/web' : '#telemetry';
+      if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
+    }
+    if (scope !== 'web') {
+      ctx.ensureLiveUiLoaded().then((lui) => {
+        requestAnimationFrame(() => {
+          lui?.ensureTelemetryBuildLoaded?.();
+          window.dispatchEvent(new Event('resize'));
+        });
+      });
+    } else if (lastHeaderVizCtx) {
+      requestAnimationFrame(() => renderTelemetryHeaderCharts(lastHeaderVizCtx));
+    }
+  }
+
+  // Decorate scope tab buttons with crisp inline SVG icons once
+  for (const [btn, ico, tone] of [
+    [telScopeAllBtn, 'split', ''],
+    [telScopeComputeBtn, 'cloud', 'is-cpu'],
+    [telScopeWebBtn, 'globe', 'is-gpu'],
+  ]) {
+    if (btn && !btn.querySelector('svg')) {
+      btn.prepend(createTelIcon(ico, `tel-ico-sm${tone ? ` ${tone}` : ''}`));
+    }
+  }
+  if (telScopeGroupEl) {
+    telScopeGroupEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.fbtn');
+      if (!btn?.dataset.telScope) return;
+      setTelScope(btn.dataset.telScope, { persist: true, syncHash: true });
+    });
+  }
+
   function activate() {
+    const hashScope = parseHashScope();
+    let initialScope = hashScope;
+    if (!initialScope && !telDidActivate) {
+      try {
+        const saved = localStorage.getItem('ppl_tel_scope');
+        if (saved === 'compute' || saved === 'web' || saved === 'all') initialScope = saved;
+      } catch (_) {}
+    }
+    telDidActivate = true;
+    setTelScope(initialScope || 'all', { persist: false, syncHash: true });
     updateSelfVp();
     connectTelemetryWs();
     hydrateArchiveStats();
@@ -2415,6 +2560,7 @@ export function createTelemetryUi(ctx) {
     activate,
     deactivate,
     setCohort,
+    setTelScope,
     hydrateAgentsPop,
     updateSelfVp,
     renderTelemetryTables,

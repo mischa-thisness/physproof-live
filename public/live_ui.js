@@ -61,9 +61,14 @@ const LIVE_ASSET_V = (() => {
 })();
 const liveAssetUrl = (p) => (LIVE_ASSET_V ? `${p}?v=${encodeURIComponent(LIVE_ASSET_V)}` : p);
 
-const [{ matchGlossaryTermsInText, lookupGlossaryTerm }, { lookupDocByToken }] = await Promise.all([
+const [
+  { matchGlossaryTermsInText, lookupGlossaryTerm },
+  { lookupDocByToken },
+  { createTelIcon, classifyMachineSpec, createGeoFlagPair, resolveZoneGeoMeta },
+] = await Promise.all([
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
   import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
+  import(`./tel_icons.js${LIVE_ASSET_SEARCH}`),
 ]);
 let _liveGlossDataP = null;
 let _liveGlossDataMod = null;
@@ -5070,20 +5075,30 @@ export function createLiveUi(ctx) {
     const cpuFlags = String(h.cpu_flags || '').trim();
     const leanShort = String(h.lean_version || '').replace(/^Lean\s*\(version\s*/i, 'Lean ').replace(/,\s*x86_64.*$/, '').replace(/\)$/, '').trim();
     const lakeShort = String(h.lake_version || '').replace(/\s*\(Lean.*$/, '').trim();
+    const mach = classifyMachineSpec(h);
     const cells = [
       [
         'MACHINE & TIER',
         [h.provider || 'Google Colab', h.runtime_tier || '', h.machine_type || ''].filter(Boolean).join(' · ') || '—',
+        false,
+        mach.icon,
+        mach.tone,
         false,
       ],
       [
         'PROCESSOR & CACHE',
         [shortRigCpuModel(h.cpu_model) || '—', cpuArch, h.cpu_cache ? h.cpu_cache.replace(/\s*\([^)]*\)/g, '') : '', cpuFlags ? cpuFlags.toUpperCase().split(/\s+/).slice(0, 6).join('/') : ''].filter(Boolean).join(' · '),
         true,
+        'cpu',
+        '',
+        false,
       ],
       [
         'ACCELERATOR / GPU',
         h.accelerator || 'None (CPU)',
+        false,
+        mach.kind === 'gpu' ? 'gpu' : mach.kind === 'tpu' ? 'tpu' : 'bolt',
+        mach.kind !== 'cpu' ? mach.tone : '',
         false,
       ],
       [
@@ -5093,11 +5108,17 @@ export function createLiveUi(ctx) {
           h.disk_total_gb ? `${h.disk_free_gb != null ? `${Number(h.disk_free_gb).toFixed(1)} / ` : ''}${Number(h.disk_total_gb).toFixed(1)} GB ${h.disk_fs || 'disk'} free` : '',
         ].filter(Boolean).join(' · ') || '—',
         true,
+        'ram',
+        '',
+        false,
       ],
       [
         'OS & TOOLCHAIN',
         [h.distro || '', h.kernel || '', leanShort, lakeShort].filter(Boolean).join(' · ') || '—',
         true,
+        'os',
+        '',
+        false,
       ],
       [
         'NETWORK & RUN WINDOW',
@@ -5107,18 +5128,25 @@ export function createLiveUi(ctx) {
           startTs ? `started ${fmtLiveClockOnly(startTs)} (${spanTxt} · ${fmtNum(samples.length)} samples)` : '',
         ].filter(Boolean).join(' · ') || '—',
         true,
+        'globe',
+        '',
+        true,
       ],
     ];
     const frag = document.createDocumentFragment();
-    for (const [k, v, wrap] of cells) {
+    for (const [k, v, wrap, ico, tone, showFlags] of cells) {
       const cell = document.createElement('div');
       cell.className = 'rig-spec-cell';
       const ke = document.createElement('span');
       ke.className = 'rig-spec-k';
-      ke.textContent = k;
+      ke.append(createTelIcon(ico, `tel-ico-sm${tone ? ` ${tone}` : ''}`), document.createTextNode(k));
       const ve = document.createElement('span');
       ve.className = wrap ? 'rig-spec-v is-wrap' : 'rig-spec-v';
-      ve.textContent = v;
+      if (showFlags) {
+        const flags = createGeoFlagPair(h);
+        if (flags) ve.appendChild(flags);
+      }
+      ve.appendChild(document.createTextNode(v));
       ve.title = v;
       cell.append(ke, ve);
       frag.appendChild(cell);
@@ -5194,7 +5222,16 @@ export function createLiveUi(ctx) {
     els.badge.textContent = `${defaultBadge} LIVE`;
     els.badge.className = 'badge badge-live';
     const hostSummary = formatRigHostSummary(h, defaultBadge);
-    els.host.textContent = hostSummary || build.target || defaultBadge;
+    const rigMach = classifyMachineSpec(h);
+    const rigFlags = createGeoFlagPair(h);
+    const hostTxt = document.createElement('span');
+    hostTxt.className = 'rig-host-txt';
+    hostTxt.textContent = hostSummary || build.target || defaultBadge;
+    els.host.replaceChildren(
+      createTelIcon(rigMach.icon, `tel-ico-sm ${rigMach.tone}`),
+      ...(rigFlags ? [rigFlags] : []),
+      hostTxt
+    );
     els.host.title = [
       `${h.provider || 'Google Colab'} · ${h.runtime_tier || ''}${h.machine_type ? ` (${h.machine_type})` : ''}`,
       h.cpu_model ? `CPU: ${h.cpu_model} (${h.cpu_cores || '?'}c/${h.cpu_threads || '?'}t${h.cpu_cache ? ` · ${h.cpu_cache}` : ''})` : '',
@@ -7369,8 +7406,10 @@ export function createLiveUi(ctx) {
             : r.started_at
               ? Math.max(0, ((r.finished_at || r.updated_at || nowMs) - r.started_at) / 1000)
               : 0;
-          const hw = shortColabHw(cached?.host ? { ...r, ...cached.host } : r);
-          const geo = shortColabGeo(cached?.host ? { ...r, ...cached.host } : r);
+          const mergedHost = cached?.host ? { ...r, ...cached.host } : r;
+          const hw = shortColabHw(mergedHost);
+          const geo = shortColabGeo(mergedHost);
+          const mach = classifyMachineSpec(mergedHost);
           const st = effectiveRunStatus(r);
           if (isLive) totalCuHr += Number(r.cu_per_hr || cached?.host?.cu_per_hr || 0.26);
 
@@ -7380,7 +7419,7 @@ export function createLiveUi(ctx) {
           btn.className = `build-inst-tab${isActive ? ' active' : ''}${isLive ? '' : ' is-archived'}`;
           btn.dataset.runId = r.run_id;
           btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-          btn.title = `${r.run_id} · ${st.toUpperCase()} · ${hw}${geo ? ` · ${geo}` : ''} · target: ${r.target || 'PhysProof'}`;
+          btn.title = `${r.run_id} · ${st.toUpperCase()} · ${mach.shortKind} ${hw}${geo ? ` · ${geo}` : ''} · target: ${r.target || 'PhysProof'}`;
 
           const top = document.createElement('span');
           top.className = 'bit-top';
@@ -7392,7 +7431,9 @@ export function createLiveUi(ctx) {
           const hwEl = document.createElement('span');
           hwEl.className = 'bit-hw';
           hwEl.textContent = hw;
-          top.append(dot, idEl, hwEl);
+          top.append(dot, createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`), idEl, hwEl);
+          const tabFlags = createGeoFlagPair(mergedHost);
+          if (tabFlags) top.appendChild(tabFlags);
           if (geo) {
             const geoEl = document.createElement('span');
             geoEl.className = 'bit-geo';
@@ -7435,6 +7476,110 @@ export function createLiveUi(ctx) {
         for (const r of liveRuns) frag.appendChild(makeTabBtn(r, true));
         if (viewingArchived && curRunSummary) frag.appendChild(makeTabBtn(curRunSummary, false));
 
+        // Fill center space of Machine Header Bar with active machine hardware ribbon + State/Country SVG flags
+        const activeSnap = buildSnapshotsByRunId.get(curId) || (build?.run_id === curId ? build : null) || build;
+        const activeHost = { ...(curRunSummary || {}), ...(activeSnap?.host || {}) };
+        if (Object.keys(activeHost).length > 0) {
+          const aMach = classifyMachineSpec(activeHost);
+          const aGeo = resolveZoneGeoMeta(activeHost);
+          const banner = document.createElement('div');
+          banner.className = 'build-inst-banner';
+
+          const pill = document.createElement('span');
+          pill.className = `bib-pill ${aMach.tone}`;
+          const pillTitle = activeHost.machine_type ? `${aMach.shortKind} · ${activeHost.machine_type}` : `${aMach.shortKind} · ${aMach.label}`;
+          const pillStrong = document.createElement('strong');
+          pillStrong.textContent = aMach.shortKind;
+          pill.append(
+            createTelIcon(aMach.icon, `tel-ico ${aMach.tone}`),
+            pillStrong,
+            document.createTextNode(activeHost.machine_type ? ` · ${activeHost.machine_type}` : ` · ${aMach.label}`)
+          );
+          pill.title = `${activeHost.provider || 'Google Colab'} · ${pillTitle}`;
+          banner.appendChild(pill);
+
+          const addSep = (cls = '') => {
+            const sp = document.createElement('span');
+            sp.className = cls ? `bib-sep ${cls}` : 'bib-sep';
+            sp.textContent = '·';
+            banner.appendChild(sp);
+          };
+
+          const cpuShort = shortRigCpuModel(activeHost.cpu_model);
+          const l3m = /L3\s+([\d.]+)\s*(MiB|MB|KiB|KB)/i.exec(String(activeHost.cpu_cache || ''));
+          const l3Short = l3m ? `${Math.round(parseFloat(l3m[1]))}${l3m[2][0].toUpperCase()} L3` : '';
+          if (cpuShort || activeHost.cpu_cores) {
+            const gCpu = document.createElement('span');
+            gCpu.className = 'bib-spec-grp';
+            gCpu.appendChild(createTelIcon('cpu', 'tel-ico-sm is-cpu'));
+            const stCpu = document.createElement('strong');
+            stCpu.textContent = cpuShort || `${activeHost.cpu_cores} vCPU`;
+            gCpu.appendChild(stCpu);
+            const cpuMeta = [
+              activeHost.cpu_cores ? `${activeHost.cpu_cores}c` : '',
+              l3Short,
+              activeHost.cpu_mhz ? `${(Number(activeHost.cpu_mhz) / 1000).toFixed(1)}GHz` : '',
+            ].filter(Boolean).join(' · ');
+            if (cpuMeta) gCpu.appendChild(document.createTextNode(` (${cpuMeta})`));
+            banner.appendChild(gCpu);
+          }
+
+          if (activeHost.ram_total_gb) {
+            addSep();
+            const gRam = document.createElement('span');
+            gRam.className = 'bib-spec-grp';
+            gRam.appendChild(createTelIcon('ram', 'tel-ico-sm is-gpu'));
+            const stRam = document.createElement('strong');
+            stRam.textContent = `${Math.round(Number(activeHost.ram_total_gb))}G`;
+            gRam.append(stRam, document.createTextNode(' RAM'));
+            banner.appendChild(gRam);
+          }
+
+          if (activeHost.disk_total_gb) {
+            addSep('bib-hide-md');
+            const gDisk = document.createElement('span');
+            gDisk.className = 'bib-spec-grp bib-hide-md';
+            gDisk.appendChild(createTelIcon('disk', 'tel-ico-sm'));
+            gDisk.appendChild(document.createTextNode(
+              activeHost.disk_free_gb != null
+                ? `${Math.round(Number(activeHost.disk_free_gb))}/${Math.round(Number(activeHost.disk_total_gb))}G disk`
+                : `${Math.round(Number(activeHost.disk_total_gb))}G disk`
+            ));
+            banner.appendChild(gDisk);
+          }
+
+          const distroShort = String(activeHost.distro || '').replace(/^Ubuntu\s+/i, 'Ubuntu ').split(/\s+LTS/i)[0].trim();
+          const leanShort = String(activeHost.lean_version || '').replace(/^Lean\s*\(version\s*/i, 'Lean ').replace(/,.*$/, '').replace(/\)$/, '').trim();
+          if (distroShort || leanShort) {
+            addSep('bib-hide-md');
+            const gOs = document.createElement('span');
+            gOs.className = 'bib-spec-grp bib-hide-md';
+            gOs.appendChild(createTelIcon('os', 'tel-ico-sm'));
+            gOs.appendChild(document.createTextNode([distroShort, leanShort].filter(Boolean).join(' · ')));
+            banner.appendChild(gOs);
+          }
+
+          const bFlags = createGeoFlagPair(activeHost);
+          const zoneLabel = [
+            activeHost.gcp_region || activeHost.gcp_zone || (aGeo.stateName ? `${aGeo.stateName}${aGeo.country ? `, ${aGeo.country}` : ''}` : ''),
+            activeHost.edge_colo ? `CF ${activeHost.edge_colo}` : '',
+            activeHost.asn || '',
+          ].filter(Boolean).join(' · ');
+          if (bFlags || zoneLabel) {
+            addSep();
+            const gGeo = document.createElement('span');
+            gGeo.className = 'bib-spec-grp';
+            if (bFlags) gGeo.appendChild(bFlags);
+            if (zoneLabel) {
+              const zStrong = document.createElement('strong');
+              zStrong.textContent = zoneLabel;
+              gGeo.appendChild(zStrong);
+            }
+            banner.appendChild(gGeo);
+          }
+          frag.appendChild(banner);
+        }
+
         const sum = document.createElement('div');
         sum.className = 'build-inst-summary';
         if (liveRuns.length > 0) {
@@ -7443,9 +7588,9 @@ export function createLiveUi(ctx) {
           const cuEl = document.createElement('span');
           cuEl.className = 'bis-cu';
           cuEl.textContent = `${totalCuHr.toFixed(2)} CU/hr ($${(totalCuHr * 0.1).toFixed(3)}/hr)`;
-          sum.append(stEl, document.createTextNode(' · '), cuEl);
+          sum.append(createTelIcon('bolt', 'tel-ico-sm is-tpu'), stEl, document.createTextNode(' · '), cuEl);
         } else {
-          sum.textContent = `0 LIVE · ${fmtNum(totalArchivedRuns)} archived`;
+          sum.append(createTelIcon('cloud', 'tel-ico-sm'), document.createTextNode(`0 LIVE · ${fmtNum(totalArchivedRuns)} archived`));
         }
         frag.appendChild(sum);
         buildInstanceTabsEl.replaceChildren(frag);
@@ -7539,14 +7684,32 @@ export function createLiveUi(ctx) {
       if (ts > 0) prevTs = ts;
     }
 
+    const rawTargets = String(build.target || '')
+      .split(/\s*\+\s*|\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const targetMatchSet = new Set(rawTargets);
+    const isRootTargetMod = (modName) => {
+      if (!modName || !rawTargets.length) return false;
+      if (targetMatchSet.has(modName)) return true;
+      for (const tg of rawTargets) {
+        if (modName === tg || modName.endsWith(`.${tg}`)) return true;
+      }
+      return false;
+    };
+
     let okCnt = 0;
     let failCnt = 0;
     let customAxCnt = 0;
-    let profiledCnt = 0;
+    let wallTimedCnt = 0;
+    let leanProfiledCnt = 0;
+    let rootModCnt = 0;
     for (const m of rawMods) {
       if (m.status === 'failed') failCnt++;
       else okCnt++;
-      if (m.elapsed_ms > 0 || m.elab_ms > 0) profiledCnt++;
+      if (m.elapsed_ms > 0) wallTimedCnt++;
+      if (m.elab_ms > 0 || m.kernel_ms > 0 || m.heartbeats > 0) leanProfiledCnt++;
+      if (isRootTargetMod(m.module)) rootModCnt++;
       const axList = Array.isArray(m.axioms) ? m.axioms : [];
       if (axList.some((a) => !stdAxioms.has(a))) customAxCnt++;
     }
@@ -7556,10 +7719,11 @@ export function createLiveUi(ctx) {
       const pills = document.createElement('div');
       pills.className = 'build-mod-pills';
       const defs = [
-        ['all', `ALL (${rawMods.length})`],
+        ['all', `ALL COMPILED (${rawMods.length})`],
+        ...(rawTargets.length ? [['roots', `ROOT TARGETS (${rootModCnt}/${rawTargets.length})`]] : []),
         ['failed', `FAILED (${failCnt})`],
         ['custom_ax', `CUSTOM AX (${customAxCnt})`],
-        ['slowest', profiledCnt ? 'SLOWEST (PROFILER)' : 'SLOWEST (ΔT)'],
+        ['slowest', leanProfiledCnt ? 'SLOWEST (PROFILER)' : wallTimedCnt ? 'SLOWEST (WALL)' : 'SLOWEST (ΔT)'],
       ];
       for (const [key, lbl] of defs) {
         const b = document.createElement('button');
@@ -7573,9 +7737,16 @@ export function createLiveUi(ctx) {
         pills.appendChild(b);
       }
       const summarySpan = document.createElement('span');
-      summarySpan.textContent = profiledCnt
-        ? `${okCnt} ok · ${failCnt} failed · ${profiledCnt} profiled`
-        : `${okCnt} ok · ${failCnt} failed · showing arrival ~Δt (pass --profile for Lean elab/kernel breakdown)`;
+      summarySpan.className = 'build-mod-summary';
+      const timingNote = leanProfiledCnt > 0
+        ? `${leanProfiledCnt} Lean-profiled`
+        : wallTimedCnt > 0
+          ? `${wallTimedCnt} wall-timed · pass --profile for elab/kernel`
+          : 'arrival ~Δt (pass --profile for Lean elab/kernel)';
+      const graphSummary = rawTargets.length
+        ? `${rawTargets.length} requested target${rawTargets.length === 1 ? '' : 's'} → ${fmtNum(rawMods.length)} compiled (${okCnt} ok · ${failCnt} failed · ${timingNote})`
+        : `${okCnt} ok · ${failCnt} failed · ${timingNote}`;
+      summarySpan.append(createTelIcon('tree', 'tel-ico-sm'), document.createTextNode(graphSummary));
       bFrag.append(pills, summarySpan);
       buildModBarEl.replaceChildren(bFrag);
     }
@@ -7585,9 +7756,12 @@ export function createLiveUi(ctx) {
       idx,
       estMs: estDeltaByIdx.get(idx) || 0,
       hasCustomAx: Array.isArray(m.axioms) && m.axioms.some((a) => !stdAxioms.has(a)),
+      isRootTarget: isRootTargetMod(m.module),
     }));
 
-    if (buildModFilter === 'failed') {
+    if (buildModFilter === 'roots') {
+      decorated = decorated.filter((x) => x.isRootTarget);
+    } else if (buildModFilter === 'failed') {
       decorated = decorated.filter((x) => x.m.status === 'failed');
     } else if (buildModFilter === 'custom_ax') {
       decorated = decorated.filter((x) => x.hasCustomAx);
@@ -7637,7 +7811,7 @@ export function createLiveUi(ctx) {
       tr.appendChild(td);
       mFrag.appendChild(tr);
     } else {
-      for (const { m, estMs, hasCustomAx } of decorated) {
+      for (const { m, estMs, hasCustomAx, isRootTarget } of decorated) {
         const tr = document.createElement('tr');
         const mk = `${runKey}:${m.module}`;
         if (applyFreshGlow(tr, buildModFreshAt, mk, 'tr-fresh')) {
@@ -7654,6 +7828,15 @@ export function createLiveUi(ctx) {
           : `${m.module} — click for beautified Lean Viewer`;
         modBtn.addEventListener('click', () => ctx.openLeanViewer?.(m.module));
         tdMod.appendChild(modBtn);
+        if (rawTargets.length) {
+          const roleEl = document.createElement('span');
+          roleEl.className = isRootTarget ? 'build-mod-role is-root' : 'build-mod-role is-dep';
+          roleEl.textContent = isRootTarget ? 'ROOT' : 'DEP';
+          roleEl.title = isRootTarget
+            ? 'Directly requested lake build target'
+            : 'Transitive upstream Lean 4 dependency compiled for requested build targets';
+          tdMod.appendChild(roleEl);
+        }
         const tdPh = document.createElement('td');
         tdPh.textContent = m.ts
           ? `${(m.phase || 'compile').toUpperCase()} · ${fmtDateClock(m.ts, true)}`
@@ -7931,30 +8114,35 @@ export function createLiveUi(ctx) {
           mods.length ? `${fmtNum(mods.length)} mods (${modPerMin ? `${modPerMin.toFixed(1)}/m` : 'live'})` : 'Awaiting modules',
           `${okMods} ok · ${failMods} failed · ${fmtDurationS(derivedElapsedS)}`,
           failMods > 0 ? 'c-ax' : 'c-pure',
+          'gauge',
         ],
         [
           'CPU SATURATION',
           samples.length ? `${avgCpu.toFixed(0)}% avg · ${satPct}% ≥80%` : '—',
           samples.length ? `peak ${peakCpu.toFixed(0)}% · max load ${peakLoad.toFixed(2)} / ${h.cpu_cores || 8}c` : 'no samples',
           'c-live',
+          'cpu',
         ],
         [
           'MEMORY HEADROOM',
           samples.length ? `peak ${peakRam.toFixed(1)} / ${ramCap.toFixed(0)} GB (${ramPeakPct}%)` : '—',
           samples.length ? `avg ${avgRam.toFixed(1)} GB · ${ramHeadroom.toFixed(1)} GB OOM margin` : 'no samples',
           ramPeakPct >= 85 ? 'c-sorry' : 'c-pure',
+          'ram',
         ],
         [
           'DISK & NET VOLUME',
           samples.length ? `${totalDiskMb >= 1024 ? `${(totalDiskMb / 1024).toFixed(2)} GB` : `${totalDiskMb.toFixed(0)} MB`} disk` : '—',
           samples.length ? `${totalNetMb.toFixed(1)} MB net · peak R${peakDiskR.toFixed(1)}/W${peakDiskW.toFixed(1)} MB/s` : 'no samples',
           'c-sorry',
+          'disk',
         ],
         [
           'ESTIMATED CU BURN',
           derivedElapsedS > 0 ? `${estCu.toFixed(4)} CU (~$${estUsd.toFixed(4)})` : `${cuPerHr} CU/hr`,
           `${cuPerHr} CU/hr · ${samples.length} samples (${startMs ? fmtClock(startMs) : '—'})`,
           '',
+          'bolt',
         ],
         [
           'RUN FLEET & AXIOMS',
@@ -7963,15 +8151,16 @@ export function createLiveUi(ctx) {
             : effBuildStatus,
           customAxMods > 0 ? `${customAxMods} modules w/ custom axioms` : `0 custom axioms flagged in run`,
           customAxMods > 0 ? 'c-ax' : 'c-pure',
+          'shield',
         ],
       ];
       const kFrag = document.createDocumentFragment();
-      for (const [k, v, s, cls] of kpis) {
+      for (const [k, v, s, cls, ico] of kpis) {
         const box = document.createElement('div');
         box.className = 'build-kpi';
         const ek = document.createElement('span');
         ek.className = 'bk';
-        ek.textContent = k;
+        ek.append(createTelIcon(ico, 'tel-ico-sm'), document.createTextNode(k));
         const ev = document.createElement('span');
         ev.className = cls ? `bv ${cls}` : 'bv';
         ev.textContent = v;
@@ -7997,52 +8186,113 @@ export function createLiveUi(ctx) {
           : 'completed';
       const headSha = (sm.head_sha || meta?.head_sha || '').slice(0, 10);
       const exitLbl = sm.exit_code != null ? `exit ${sm.exit_code}` : isRunning ? 'RUNNING' : 'exit 0';
-      const specSig = `${build.run_id || ''}|${effBuildStatus}|${exitLbl}|${headSha}|${build.target || ''}|${h.machine_type || ''}|${h.edge_colo || ''}|${cacheStr}|${Math.floor(samples.length / 20)}`;
+      const specSig = `${build.run_id || ''}|${effBuildStatus}|${exitLbl}|${headSha}|${build.target || ''}|${h.machine_type || ''}|${h.edge_colo || ''}|${cacheStr}|${mods.length}|${Math.floor(samples.length / 20)}`;
       if (fromHistorySelect || specSig !== lastBuildSpecRenderSig) {
         lastBuildSpecRenderSig = specSig;
+        const specMach = classifyMachineSpec(h);
+        const specGeo = resolveZoneGeoMeta(h);
+        const simdShort = String(h.cpu_flags || '').trim().toUpperCase().split(/\s+/).filter(Boolean).slice(0, 5).join('/');
+        const zoneLoc = h.gcp_zone || h.gcp_region || (specGeo.stateName ? `${specGeo.stateName}` : '—');
+        const stateTag = specGeo.stateName && !String(zoneLoc).toLowerCase().includes(specGeo.stateName.toLowerCase())
+          ? `, ${specGeo.stateName}`
+          : '';
         const specs = [
-          ['GOOGLE COLAB TIER / MACHINE', `${h.provider || 'Google Colab'} · ${h.runtime_tier || 'CPU High-RAM'} · ${h.machine_type || '—'}`],
-          ['CPU MODEL / ARCH / CORES', `${h.cpu_model || '—'} (${h.cpu_arch || 'x86_64'}, ${h.cpu_cores || '—'}vCPU @ ${h.cpu_mhz || '—'} MHz · ${h.cpu_cache || '—'})`],
-          ['RAM / SWAP / ACCELERATOR', `${h.ram_total_gb || '—'} GB RAM (${h.ram_avail_gb || '—'} GB avail) · Swap ${h.swap_total_gb ?? 0} GB · ${h.accelerator || 'None (CPU High-RAM)'}`],
-          ['DISK / FS / THROUGHPUT', `${h.disk_fs || '—'} · ${h.disk_free_gb || '—'}/${h.disk_total_gb || '—'} GB free · ${diskRateStr}`],
-          ['OS / KERNEL / LEAN 4', `${h.distro || 'Ubuntu'} · ${h.kernel || '—'} · ${h.lean_version || 'lean4'}`],
-          ['GCP ZONE / ASN / EGRESS', `${h.gcp_zone || h.gcp_region || '—'} (${h.country || '—'}) · ${h.asn || '—'} ${h.as_org || ''} · CF ${h.edge_colo || '—'}${h.egress_rtt_ms != null ? ` · ${h.egress_rtt_ms}ms / ${h.egress_mbps ?? '—'} Mbps` : ''}`],
-          ['LAKE CACHE & CU RATE', `${cacheStr} · ${cuPerHr} CU/hr · ${samples.length} samples`],
+          [
+            'GOOGLE COLAB TIER / MACHINE',
+            `${h.provider || 'Google Colab'} · ${h.runtime_tier || 'CPU High-RAM'} · ${h.machine_type || '—'}`,
+            specMach.icon,
+            specMach.tone,
+            false,
+          ],
+          [
+            'CPU MODEL / ARCH / CORES',
+            `${h.cpu_model || '—'} (${h.cpu_arch || 'x86_64'}, ${h.cpu_cores || '—'}c${h.cpu_threads && h.cpu_threads !== h.cpu_cores ? `/${h.cpu_threads}t` : ''} @ ${h.cpu_mhz || '—'} MHz · ${h.cpu_cache || '—'}${simdShort ? ` · ${simdShort}` : ''})`,
+            'cpu',
+            'is-cpu',
+            false,
+          ],
+          [
+            'RAM / SWAP / ACCELERATOR',
+            `${h.ram_total_gb || '—'} GB RAM (${h.ram_avail_gb || '—'} GB avail) · Swap ${h.swap_total_gb ?? 0} GB · ${h.accelerator || 'None (CPU High-RAM)'}`,
+            specMach.kind === 'gpu' ? 'gpu' : specMach.kind === 'tpu' ? 'tpu' : 'ram',
+            specMach.kind !== 'cpu' ? specMach.tone : 'is-gpu',
+            false,
+          ],
+          [
+            'DISK / FS / THROUGHPUT',
+            `${h.disk_fs || '—'} · ${h.disk_free_gb || '—'}/${h.disk_total_gb || '—'} GB free · ${diskRateStr}`,
+            'disk',
+            '',
+            false,
+          ],
+          [
+            'OS / KERNEL / LEAN 4',
+            `${h.distro || 'Ubuntu'} · ${h.kernel || '—'} · ${h.lean_version || 'lean4'}`,
+            'os',
+            '',
+            false,
+          ],
+          [
+            'GCP ZONE / ASN / EGRESS',
+            `${zoneLoc}${stateTag} (${h.country || specGeo.country || '—'}) · ${h.asn || '—'} ${h.as_org || ''} · CF ${h.edge_colo || '—'}${h.egress_rtt_ms != null ? ` · ${h.egress_rtt_ms}ms / ${h.egress_mbps ?? '—'} Mbps` : ''}`,
+            'globe',
+            '',
+            true,
+          ],
+          [
+            'LAKE CACHE & CU RATE',
+            `${cacheStr} · ${cuPerHr} CU/hr · ${samples.length} samples`,
+            'bolt',
+            'is-tpu',
+            false,
+          ],
         ];
         const frag = document.createDocumentFragment();
-        for (const [k, v] of specs) {
+        for (const [k, v, ico, tone, showFlags] of specs) {
           const cell = document.createElement('div');
           cell.className = 'build-spec-cell';
           const ek = document.createElement('span');
           ek.className = 'sk';
-          ek.textContent = k;
+          ek.append(createTelIcon(ico, `tel-ico-sm${tone ? ` ${tone}` : ''}`), document.createTextNode(k));
           const ev = document.createElement('span');
           ev.className = 'sv';
-          ev.textContent = v;
+          if (showFlags) {
+            const flags = createGeoFlagPair(h);
+            if (flags) ev.appendChild(flags);
+          }
+          ev.appendChild(document.createTextNode(v));
           cell.append(ek, ev);
           frag.appendChild(cell);
         }
-        const tgtCell = document.createElement('div');
-        tgtCell.className = 'build-spec-cell is-wide';
-        const tK = document.createElement('span');
-        tK.className = 'sk';
-        tK.textContent = `BUILD TARGETS · HEAD ${headSha || '—'} · ${exitLbl}`;
-        const chips = document.createElement('div');
-        chips.className = 'build-target-chips';
         const rawTargets = String(build.target || 'PhysProof')
           .split(/\s*\+\s*|\s+/)
           .map((s) => s.trim())
           .filter(Boolean);
+        const tgtCell = document.createElement('div');
+        tgtCell.className = 'build-spec-cell is-wide';
+        const tK = document.createElement('span');
+        tK.className = 'sk';
+        tK.append(
+          createTelIcon('target', 'tel-ico-sm is-cpu'),
+          document.createTextNode(`REQUESTED BUILD TARGETS (${rawTargets.length} lake build ${rawTargets.length === 1 ? 'goal' : 'goals'}) · HEAD ${headSha || '—'} · ${exitLbl}`)
+        );
+        const chips = document.createElement('div');
+        chips.className = 'build-target-chips';
         for (const tg of rawTargets) {
           const ch = document.createElement('button');
           ch.type = 'button';
           ch.className = 'build-target-chip is-clickable';
-          ch.textContent = tg;
-          ch.title = `Open ${tg} in beautified Lean 4 Viewer with live compile timings`;
+          ch.append(createTelIcon('target', 'tel-ico-sm is-cpu'), document.createTextNode(tg));
+          ch.title = `Requested root lake build target ${tg} — click to open in beautified Lean 4 Viewer`;
           ch.addEventListener('click', () => ctx.openLeanViewer?.(tg));
           chips.appendChild(ch);
         }
-        tgtCell.append(tK, chips);
+        const explain = document.createElement('div');
+        explain.className = 'build-target-explain';
+        explain.textContent = mods.length > rawTargets.length
+          ? `Root goals passed to lake build — Lake resolves and compiles all ${fmtNum(mods.length)} transitive upstream Lean 4 dependency modules listed below (tagged ROOT vs DEP).`
+          : 'Root goals passed to lake build — Lake automatically resolves and compiles every upstream Lean 4 module they depend on (listed in the table below).';
+        tgtCell.append(tK, chips, explain);
         frag.appendChild(tgtCell);
         buildSpecGridEl.replaceChildren(frag);
       }
@@ -8100,9 +8350,11 @@ export function createLiveUi(ctx) {
       const idSp = document.createElement('span');
       idSp.className = isLive ? 'c-live' : 'c-pure';
       idSp.textContent = `${shortRunId(r.run_id)} · ${st.toUpperCase()}`;
+      const mergedCmpHost = cached?.host ? { ...r, ...cached.host } : r;
+      const cmpMach = classifyMachineSpec(mergedCmpHost);
       const hwSp = document.createElement('span');
       hwSp.className = 'pill pill-muted';
-      hwSp.textContent = shortColabHw(cached?.host ? { ...r, ...cached.host } : r);
+      hwSp.append(createTelIcon(cmpMach.icon, `tel-ico-sm ${cmpMach.tone}`), document.createTextNode(shortColabHw(mergedCmpHost)));
       top.append(idSp, hwSp);
 
       const kv = document.createElement('div');
@@ -8116,13 +8368,19 @@ export function createLiveUi(ctx) {
           ? `${r.last_ram_used_gb.toFixed(1)} GB`
           : '—';
       const modCnt = cached?.modules?.length ?? r.module_count ?? 0;
-      const geo = shortColabGeo(cached?.host ? { ...r, ...cached.host } : r) || 'Colab';
+      const geo = shortColabGeo(mergedCmpHost) || 'Colab';
       const elap = r.elapsed_s ? fmtDurationS(r.elapsed_s) : r.started_at ? fmtDurationS(((r.finished_at || r.updated_at || Date.now()) - r.started_at) / 1000) : '—';
       for (const [k, v] of [['ZONE', geo], ['CPU / RAM', `${cpuTxt} · ${ramTxt}`], ['MODULES', `${fmtNum(modCnt)} built`], ['DURATION', elap]]) {
         const line = document.createElement('div');
         line.className = 'insp-kv';
         const ek = document.createElement('span'); ek.className = 'insp-k'; ek.textContent = k;
-        const ev = document.createElement('span'); ev.className = 'insp-v'; ev.textContent = v;
+        const ev = document.createElement('span');
+        ev.className = k === 'ZONE' ? 'insp-v has-ico' : 'insp-v';
+        if (k === 'ZONE') {
+          const fl = createGeoFlagPair(mergedCmpHost);
+          if (fl) ev.appendChild(fl);
+        }
+        ev.appendChild(document.createTextNode(v));
         line.append(ek, ev);
         kv.appendChild(line);
       }

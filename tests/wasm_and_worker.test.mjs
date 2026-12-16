@@ -3292,7 +3292,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.47');
+  assert.equal(initJson.result.serverInfo.version, '0.18.48');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3325,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.47');
+    assert.equal(doc.version, '0.18.48');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -5714,4 +5714,67 @@ test('v0.18.47 footer MCP button next to Agent Prompt, upward popover & collapsi
   assert.ok(cssSrc.includes('.ftr-mcp-btn{') && cssSrc.includes('@media (max-width:1480px){.ftr-k-ext{display:none}}') && cssSrc.includes('@media (max-width:1240px){.ftr-k-core{display:none}}'));
   assert.ok(cssSrc.length <= 160000);
   assert.ok(/ASSET_REV = '0\.18\.(?:4[7-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[1-9]|9\d)'/.test(workerSrc));
+});
+
+test('v0.18.48 telemetry SVG iconography, state/country flags, zero-whitespace machine banner, targets clarity & compute/web split', async () => {
+  const {
+    classifyMachineSpec,
+    resolveUsStateCode,
+    resolveZoneGeoMeta,
+    iconForFormFactor,
+    iconForOs,
+  } = await import('../public/tel_icons.js');
+
+  // Machine classification covers CPU High-RAM, GPU, TPU, macOS, and Windows workstations
+  const cpuM = classifyMachineSpec({ runtime_tier: 'CPU High-RAM', machine_type: 'gce-colab-8vcpu-51gb', accelerator: 'None' });
+  assert.equal(cpuM.kind, 'cpu');
+  assert.equal(cpuM.icon, 'cpu');
+  assert.equal(cpuM.shortKind, 'CPU HiRAM');
+
+  const gpuM = classifyMachineSpec({ runtime_tier: 'GPU A100', accelerator: 'NVIDIA A100-SXM4-40GB' });
+  assert.equal(gpuM.kind, 'gpu');
+  assert.equal(gpuM.icon, 'gpu');
+
+  const tpuM = classifyMachineSpec({ runtime_tier: 'TPU v6e-1', accelerator: 'TPU v6e-1' });
+  assert.equal(tpuM.kind, 'tpu');
+  assert.equal(tpuM.icon, 'tpu');
+
+  // US State + Country resolver maps GCP zones, regions/cities, and Cloudflare colos cleanly
+  assert.equal(resolveUsStateCode({ gcp_zone: 'us-central1-a' }), 'IA');
+  const iaGeo = resolveZoneGeoMeta({ gcp_region: 'Council Bluffs, Iowa', country: 'US', edge_colo: 'ORD' });
+  assert.equal(iaGeo.state, 'IA');
+  assert.equal(iaGeo.stateName, 'Iowa');
+  assert.equal(iaGeo.country, 'US');
+
+  const seaGeo = resolveZoneGeoMeta({ colo: 'SEA', country: 'US' });
+  assert.equal(seaGeo.state, 'WA');
+  assert.equal(seaGeo.country, 'US');
+
+  const deGeo = resolveZoneGeoMeta({ colo: 'FRA', country: 'DE' });
+  assert.equal(deGeo.state, '');
+  assert.equal(deGeo.country, 'DE');
+
+  assert.equal(iconForFormFactor('desktop', false, false), 'desktop');
+  assert.equal(iconForFormFactor('phone', false, false), 'phone');
+  assert.equal(iconForFormFactor('desktop', true, false), 'agent');
+  assert.equal(iconForOs('Windows', false), 'windows');
+  assert.equal(iconForOs('macOS', false), 'macos');
+  assert.equal(iconForOs('Ubuntu Linux', false), 'linux');
+
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const liveSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const telSrc = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_ui.js'), 'utf8');
+  const vizCss = fs.readFileSync(path.join(ROOT, 'public', 'telemetry_viz.css'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
+
+  assert.ok(htmlSrc.includes('id="tel-scope-bar"') && htmlSrc.includes('id="tel-scope-compute"') && htmlSrc.includes('id="tel-scope-web"'));
+  assert.ok(htmlSrc.includes('data-tel-scope="all"') && htmlSrc.includes('<th>COMPILED LEAN MODULE</th>'));
+  assert.ok(liveSrc.includes('build-inst-banner') && liveSrc.includes('REQUESTED BUILD TARGETS') && liveSrc.includes('ROOT TARGETS (') && liveSrc.includes('build-mod-role is-root'));
+  assert.ok(telSrc.includes('setTelScope') && telSrc.includes('#telemetry/compute') && telSrc.includes('#telemetry/web') && telSrc.includes('createGeoFlagPair'));
+  assert.ok(vizCss.includes('.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}') && vizCss.includes('.build-inst-banner{'));
+  assert.ok(appJs.includes('/^#telemetry(?:\\/|$)/'));
+  assert.ok(appCss.length <= 160000 && appJs.length <= 131650);
+  assert.ok(/ASSET_REV = '0\.18\.(?:4[8-9]|[5-9]\d)'/.test(workerSrc) && /ROOT_CACHE_PATH = '\/__edge_root_v(?:8[2-9]|9\d)'/.test(workerSrc));
 });

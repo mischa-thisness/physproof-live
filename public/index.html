@@ -737,8 +737,23 @@
     </section>
 
     <!-- Native Single-URL Cloudflare & Live Browser/Viewport Telemetry Observatory -->
-    <section id="telemetry-view" class="tel-view" hidden aria-label="Cloudflare and Browser Telemetry Observatory">
-      <div class="tel-cohort-bar" aria-label="Telemetry session cohort filter">
+    <section id="telemetry-view" class="tel-view" data-tel-scope="all" hidden aria-label="Cloudflare and Browser Telemetry Observatory">
+      <div id="tel-scope-bar" class="tel-scope-bar" aria-label="Telemetry domain view">
+        <div class="tel-scope-left">
+          <span class="tel-cohort-lbl">TELEMETRY</span>
+          <div id="tel-scope-group" class="flag-group tel-scope-group" role="tablist" aria-label="Split Cloud Compute and Web Telemetry">
+            <button id="tel-scope-all" class="fbtn active" data-tel-scope="all" type="button" role="tab" aria-selected="true" title="Show both Cloud Compute (Colab/Lean) and Web/Edge telemetry together">COMBINED</button>
+            <button id="tel-scope-compute" class="fbtn" data-tel-scope="compute" type="button" role="tab" aria-selected="false" title="Focus solely on Cloud Compute: Google Colab build rigs, hardware specs, sparklines &amp; Lean 4 compiled modules (#telemetry/compute)">CLOUD COMPUTE</button>
+            <button id="tel-scope-web" class="fbtn" data-tel-scope="web" type="button" role="tab" aria-selected="false" title="Focus solely on Web &amp; Edge: Cloudflare sessions, browsers, AI agent radar &amp; forever log (#telemetry/web)">WEB &amp; EDGE</button>
+          </div>
+          <span id="tel-scope-pill" class="pill pill-muted">Cloud Compute + Web &amp; Edge</span>
+        </div>
+        <div class="tel-cohort-right">
+          <button id="tel-open-agents" class="btn btn-xs btn-agents show-md-only" type="button" title="Open Read-Only Remote MCP &amp; Agent Discovery Hub (A)">MCP / AGENTS HUB ↗</button>
+          <button class="btn btn-xs" data-docs-panel="telemetry" type="button" aria-expanded="false" title="Open Observatory OLED Council specs, bare-metal Wasm benchmark dossier &amp; production audits">DOCS ▾</button>
+        </div>
+      </div>
+      <div class="tel-cohort-bar tel-web-block" aria-label="Telemetry session cohort filter">
         <div class="tel-cohort-left">
           <span class="tel-cohort-lbl">COHORT</span>
           <div id="tel-cohort-group" class="flag-group tel-cohort-group" role="group" aria-label="Session cohort">
@@ -752,11 +767,9 @@
         <div class="tel-cohort-right">
           <span class="tel-cohort-note hide-md">Cohort histograms (ui.wasm) · Click KPI to filter/sort</span>
           <button id="tel-charts-toggle" class="btn btn-xs" data-ctrl="chip" type="button" aria-expanded="false" aria-controls="tel-chart-deck" title="Expand full-resolution labeled histograms &amp; distributions for all header stats">HISTOGRAMS ▾</button>
-          <button id="tel-open-agents" class="btn btn-xs btn-agents show-md-only" type="button" title="Open Read-Only Remote MCP &amp; Agent Discovery Hub (A)">MCP / AGENTS HUB ↗</button>
-          <button class="btn btn-xs" data-docs-panel="telemetry" type="button" aria-expanded="false" title="Open Observatory OLED Council specs, bare-metal Wasm benchmark dossier &amp; production audits">DOCS ▾</button>
         </div>
       </div>
-      <div class="hud tel-hud">
+      <div class="hud tel-hud tel-web-block">
         <button class="hud-cell hud-btn" id="hud-tel-active" type="button" title="Filter Live Sessions to active-now connections">
           <span class="hud-main"><span class="k">ACTIVE NOW</span><span class="v c-live" id="t-active">—</span></span>
           <span class="hud-viz tel-viz" id="tel-viz-active" aria-hidden="true"></span>
@@ -798,10 +811,10 @@
           <span class="hud-viz tel-viz" id="hud-viz-engine" aria-hidden="true"></span>
         </button>
       </div>
-      <div id="tel-chart-deck" class="tel-chart-deck" hidden aria-label="Telemetry Header Stats Histograms and Distributions"></div>
+      <div id="tel-chart-deck" class="tel-chart-deck tel-web-block" hidden aria-label="Telemetry Header Stats Histograms and Distributions"></div>
 
       <!-- Full-Width Hero Google Colab Build Rig & Lean 4 Compile Telemetry -->
-      <section id="tel-colab-hero" class="tel-colab-hero" aria-label="Google Colab Build Rig and Lean 4 Compile Telemetry">
+      <section id="tel-colab-hero" class="tel-colab-hero tel-compute-block" aria-label="Google Colab Build Rig and Lean 4 Compile Telemetry">
         <div class="tel-sec-hdr">
           <span>GOOGLE COLAB BUILD RIG &amp; LEAN 4 COMPILE TELEMETRY <small>(500ms CPU/RAM/IO · Lean profiler · #print axioms · click any target or module for Lean Viewer)</small></span>
           <span class="tel-hdr-actions">
@@ -840,7 +853,7 @@
             <table class="tel-tbl">
               <thead>
                 <tr>
-                  <th>LEAN MODULE</th>
+                  <th>COMPILED LEAN MODULE</th>
                   <th>PHASE</th>
                   <th class="num">WALL</th>
                   <th class="num">ELAB</th>
@@ -857,7 +870,7 @@
         </div>
       </section>
 
-      <div class="tel-grid">
+      <div class="tel-grid tel-web-block">
         <div class="tel-left">
           <div class="tel-sec-hdr">
             <span>LIVE SESSIONS · BROWSERS &amp; AGENTS <small>(live viewport, edge agent identity &amp; endpoints · click row to inspect all fields)</small></span>
