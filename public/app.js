@@ -222,7 +222,7 @@ const LIVE_MOD_RE = /^(?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo)(?
 const VIRTUAL_BASE = {
   isVirtual: true, desc: 'In-flight live proof (pending next PPL3 snapshot)',
   locStr: '—', thmDeclStr: '—', thmPctStr: '—', depthStr: '—', impStr: '—', blastStr: 'LIVE', blastClass: 'c-live',
-  statClass: 'c-live', statIco: '#ig-work', statTrail: '', statLbl: 'IN-FLIGHT', statTone: 'c-live st-pill st-work',
+  statClass: 'c-live', statIco: '#ig-work', statTrail: '', statLbl: 'IN-FLIGHT', statTone: 'st-pill st-work',
   trustStr: 'LIVE', trustClass: 'c-live', scopeStr: '—', scopeClass: '', churnStr: '—',
   auditFlagsStr: 'LIVE', auditFlagsClass: 'c-live', ageStr: '0d', ageRevStr: 'live', ageCls: 'age-0', revCls: 'rev-0', revSub: '',
   mobileStatStr: 'LIVE · NEW', mobileMetaStr: 'in-flight',

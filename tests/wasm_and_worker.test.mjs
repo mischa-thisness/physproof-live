@@ -3308,7 +3308,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.69');
+  assert.equal(initJson.result.serverInfo.version, '0.18.70');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3341,7 +3341,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.69');
+    assert.equal(doc.version, '0.18.70');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6319,4 +6319,21 @@ test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B
   assert.ok(appJs.includes('PhysProof|OAI|EllipticPdes') && liveJs.includes('PhysProof|OAI|EllipticPdes'));
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,
     `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}, live_ui.js=${liveJs.length}`);
+});
+
+test('v0.18.70 black text legibility on animated .st-work status pills (IN-FLIGHT, WORKING, LIVE)', () => {
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+
+  // 1. Animated .st-work pills render high-contrast black text & crisp icons over luminous aurora fill
+  assert.ok(appCss.includes('.st-work{') && appCss.includes('color:#000;font-weight:700;text-shadow:none;'));
+  assert.ok(appCss.includes('.st-work .idx-ico{stroke-width:1.75}'));
+  assert.ok(appCss.includes('@keyframes st-work-throb{') && appCss.includes('st-work-throb 3.6s ease-in-out infinite'));
+
+  // 2. VIRTUAL_BASE IN-FLIGHT statTone must not include c-live (whose !important utility color overrides .st-work)
+  assert.ok(appJs.includes("statLbl: 'IN-FLIGHT', statTone: 'st-pill st-work'"));
+  assert.ok(!appJs.includes("statTone: 'c-live st-pill st-work'"));
+
+  // 3. Cold-boot byte budgets preserved
+  assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });

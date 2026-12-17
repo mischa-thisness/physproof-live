@@ -236,9 +236,10 @@ kbd{border:1px solid var(--rule-hi);padding:0 4px;color:var(--ink-2);font-family
 .st-vend{color:var(--ink-3);font-weight:500}
 .st-pill{justify-self:start;padding:1px 6px 1px 5px;min-height:18px;border-radius:var(--radius-ctrl);font-size:10px;line-height:1.35;letter-spacing:.04em;box-sizing:border-box}
 .st-kern{border:1px solid rgba(56,232,255,.42);background:linear-gradient(135deg,rgba(52,211,153,.15),rgba(56,189,248,.13));color:#a7f3d0;box-shadow:0 0 8px rgba(56,232,255,.14)}
-.st-work{position:relative;isolation:isolate;overflow:visible;border:1px solid transparent;background:linear-gradient(135deg,rgba(66,133,244,.22),rgba(155,114,203,.16),rgba(56,232,255,.18)),#050811;color:#e8fcff;text-shadow:0 0 8px rgba(186,230,253,.52);box-shadow:inset 0 0 8px rgba(66,133,244,.22)}
+.st-work{position:relative;isolation:isolate;overflow:visible;border:1px solid transparent;background:linear-gradient(135deg,rgba(147,197,253,.48),rgba(216,180,254,.42),rgba(110,231,183,.48)),#182438;color:#000;font-weight:700;text-shadow:none;box-shadow:inset 0 0 8px rgba(255,255,255,.22)}
+.st-work .idx-ico{stroke-width:1.75}
 .st-work::before{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;background:conic-gradient(from var(--aurora-angle),var(--aurora-stops));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:1;opacity:.88;animation:aurora-spin 4.8s linear infinite}
-.st-work::after{content:"";position:absolute;inset:-2px;border-radius:calc(var(--radius-ctrl) + 2px);background:conic-gradient(from var(--aurora-angle),var(--aurora-stops));filter:blur(5px);opacity:.36;pointer-events:none;z-index:-1;animation:aurora-spin 4.8s linear infinite,live-cta-throb 3.6s ease-in-out infinite}
+.st-work::after{content:"";position:absolute;inset:-2px;border-radius:calc(var(--radius-ctrl) + 2px);background:conic-gradient(from var(--aurora-angle),var(--aurora-stops));filter:blur(5px);opacity:.86;pointer-events:none;z-index:-1;animation:aurora-spin 4.8s linear infinite,st-work-throb 3.6s ease-in-out infinite}
 .st-ax{border:1px solid rgba(248,113,113,.48);background:rgba(248,113,113,.13);color:#fda4af}
 .st-sorry{border:1px dashed rgba(251,191,36,.48);background:rgba(251,191,36,.1);color:#fde68a}
 .c-dim{color:var(--ink-3);opacity:.48}
@@ -1109,6 +1110,7 @@ a.g-ref-chip:hover{border-color:var(--live);color:var(--ink)}
 [data-ctrl="cta-live"].is-live-hot .dot{background:var(--neon-core);animation:live-dot-throb 2s ease-in-out infinite}
 @keyframes aurora-spin{to{--aurora-angle:360deg}}
 @keyframes live-cta-throb{0%,100%{opacity:.58;transform:scale(.99)}50%{opacity:.96;transform:scale(1.03)}}
+@keyframes st-work-throb{0%,100%{opacity:.78;transform:scale(.99)}50%{opacity:.98;transform:scale(1.02)}}
 @keyframes live-dot-throb{0%,100%{transform:scale(.9);box-shadow:0 0 3px #fff,0 0 7px #4285f4,0 0 11px #c084fca6}50%{transform:scale(1.26);box-shadow:0 0 5px #fff,0 0 11px var(--neon),0 0 18px #9b72cbd9}}
 @keyframes live-swoop-l{from{transform:translate3d(-34px,0,0);opacity:0}to{transform:translate3d(0,0,0);opacity:1}}
 #live-pane:not([hidden]){animation:live-swoop-l 170ms cubic-bezier(.16,1,.3,1) backwards}
