@@ -3309,7 +3309,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.73');
+  assert.equal(initJson.result.serverInfo.version, '0.18.74');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3342,7 +3342,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.73');
+    assert.equal(doc.version, '0.18.74');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6459,4 +6459,68 @@ test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid co
   assert.ok(liveJs.includes('live_rig_strip.js') && liveJs.includes('hydrateLiveRigIfNeeded'));
   const telemPy = fs.readFileSync(path.join(ROOT, 'scripts', 'compute_telem.py'), 'utf8');
   assert.ok(telemPy.includes('--auto-burst') && telemPy.includes('detect_local_build_proc'));
+});
+
+test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm What-If Transitive Purity Simulator, Multi-Machine Live Fleet Ribbon & Zero-Mathlib Graduation Distance Frontier', async () => {
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const graphJs = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
+  const palJs = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
+  const whatIfJs = fs.readFileSync(path.join(ROOT, 'public', 'whatif_ui.js'), 'utf8');
+  const dossierJs = fs.readFileSync(path.join(ROOT, 'public', 'dossier_ui.js'), 'utf8');
+  const rigJs = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
+  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const uiBytes = fs.readFileSync(path.join(ROOT, 'public', 'ui.wasm'));
+
+  // 1. Byte caps, +0 B cold boot & strict CSP
+  assert.ok(uiBytes.length < 16384, `public/ui.wasm (${uiBytes.length} B) must stay < 16,384 B`);
+  assert.ok(appJs.length <= 132000, `public/app.js (${appJs.length} B) must stay <= 132,000 B`);
+  assert.ok(appCss.length <= 145000, `public/app.css (${appCss.length} B) must stay <= 145,000 B`);
+  assert.ok(liveJs.length <= 345000, `public/live_ui.js (${liveJs.length} B) must stay <= 345,000 B`);
+  assert.ok(!htmlSrc.includes('whatif_ui.js') && !htmlSrc.includes('grad-frontier.json'), 'What-If UI and grad-frontier.json must be strictly lazy (+0 B cold boot)');
+  assert.ok(!/\.style\.|innerHTML\s*=/.test(whatIfJs), 'public/whatif_ui.js must preserve strict CSP (0 .style., 0 innerHTML)');
+
+  // 2. Pillar 1: Cross-Layer Concept Ray (INDEX + #graph + Cmd+K)
+  const { matchesHybridText, expandHybridQuery } = await import('../public/index_toolbar.js');
+  const expCons = expandHybridQuery('consciousness');
+  assert.equal(matchesHybridText('physproof.foundations.awareness.core four-condition predicate', expCons.query, false), true);
+  assert.equal(matchesHybridText('physproof.foundations.landauererasure heat dissipation', 'landuer', false), false);
+  assert.equal(matchesHybridText('physproof.foundations.landauererasure heat dissipation', 'landuer', true), true);
+  assert.ok(htmlSrc.includes('id="search-graph-btn"') && htmlSrc.includes('id="mfp-whatif-btn"') && htmlSrc.includes('id="mfp-grad-zero"') && htmlSrc.includes('id="mfp-grad-near"'));
+  assert.ok(graphJs.includes("import(assetUrl('/index_toolbar.js'))") && graphJs.includes('searchModeLabel'));
+  assert.ok(palJs.includes('What-If Purity Simulator') && palJs.includes('Zero-Mathlib Graduation Frontier') && palJs.includes('Concept Ray'));
+
+  // 3. Pillar 2: Bare-metal Rust ui.wasm What-If Transitive Purity & Marginal Unlock Simulator
+  const { loadUiWasm, uiWhatIfLoadPplg, uiWhatIfSimulate, uiWhatIfRankMarginal } = await import('../public/ui_wasm.js');
+  const ui = await loadUiWasm();
+  const gBuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'graph.bin'));
+  const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'meta.json'), 'utf8'));
+  const loaded = uiWhatIfLoadPplg(ui, gBuf);
+  assert.ok(loaded && loaded.nodeCount >= 1800, 'whatif_load_pplg must parse graph.bin');
+  assert.equal(loaded.basePure, meta.stats.trans_pure_modules, 'ui.wasm baseline transitive pure count must match meta.json identically');
+  assert.equal(loaded.projTotal, meta.stats.project_modules, 'ui.wasm project module count must match meta.json identically');
+
+  const ranked = uiWhatIfRankMarginal(ui, [], 6, 32);
+  assert.ok(ranked.length >= 20, `Expected >=20 ranked debt roots, got ${ranked.length}`);
+  assert.ok(ranked[0].marginal >= 50, `Top marginal unlocker must unlock >=50 modules, got ${ranked[0].marginal}`);
+  for (let i = 1; i < ranked.length; i++) {
+    assert.ok(ranked[i - 1].marginal >= ranked[i].marginal, 'Marginal ranking must be strictly sorted descending');
+  }
+  const sim3 = uiWhatIfSimulate(ui, ranked.slice(0, 3).map((x) => x.id), 6);
+  assert.ok(sim3.unlockedCount >= 80 && sim3.simPure === sim3.basePure + sim3.unlockedCount);
+  assert.equal(sim3.unlockedIds.length, sim3.unlockedCount);
+
+  // 4. Pillar 4: Zero-Mathlib Graduation Distance Frontier sidecar & Dossier integration
+  const gradDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'grad-frontier.json'), 'utf8'));
+  assert.equal(gradDoc.schema, 'physproof-grad-frontier/v1');
+  assert.ok(gradDoc.summary.total_modules >= 1700);
+  assert.ok(gradDoc.summary.zero_mathlib >= 50, `Expected >=50 ZERO-MATHLIB modules, got ${gradDoc.summary.zero_mathlib}`);
+  assert.ok(gradDoc.summary.near_zero_le5 >= 200, `Expected >=200 NEAR-ZERO (<=5) modules, got ${gradDoc.summary.near_zero_le5}`);
+  assert.ok(gradDoc.ext_pool.some((x) => x.startsWith('Mathlib.')) && gradDoc.ext_pool.some((x) => x.startsWith('TauCeti.')));
+  assert.ok(dossierJs.includes('WHAT-IF DISCHARGE IMPACT') && dossierJs.includes('ZERO-MATHLIB GRADUATION READY'));
+
+  // 5. Pillar 3: Multi-Machine Live Fleet Ribbon in Live Feed
+  assert.ok(rigJs.includes('function renderFleetRibbon(') && rigJs.includes('rit-local') && rigJs.includes('rit-standby') && rigJs.includes('0 CU'));
+  assert.ok(liveJs.includes('renderFleetRibbon({'));
 });

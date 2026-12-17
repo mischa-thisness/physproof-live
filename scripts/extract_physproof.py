@@ -1792,6 +1792,133 @@ def extract_vendor_bin(
     }
 
 
+def extract_grad_frontier(repo: Path, out_dir: Path, head_sha: str) -> dict[str, Any]:
+    """Compute exact direct + transitive Mathlib & TauCeti graduation distance for every PhysProof module.
+
+    Writes compact integer-pooled lazy JSON (`grad-frontier.json`, +0 B cold boot).
+    """
+    pp_dir = repo / "PhysProof"
+    imp_re = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.]+)", re.M)
+    files: list[tuple[Path, str]] = []
+    if (repo / "PhysProof.lean").is_file():
+        files.append((repo / "PhysProof.lean", "PhysProof"))
+    if pp_dir.is_dir():
+        for p in sorted(pp_dir.rglob("*.lean")):
+            if ".lake" in p.parts:
+                continue
+            mod = "PhysProof." + p.relative_to(pp_dir).as_posix()[:-5].replace("/", ".")
+            files.append((p, mod))
+
+    known_mods = {m for _, m in files}
+    pp_deps: dict[str, list[str]] = {}
+    dir_ml: dict[str, set[str]] = {}
+    dir_tc: dict[str, set[str]] = {}
+
+    for p, mod in files:
+        code = strip_lean_comments_and_strings(p.read_text(encoding="utf-8", errors="replace"))
+        imps = imp_re.findall(code)
+        pdeps: list[str] = []
+        mls: set[str] = set()
+        tcs: set[str] = set()
+        for im in imps:
+            if im in known_mods:
+                pdeps.append(im)
+            elif im.startswith("Mathlib.") or im == "Mathlib":
+                mls.add(im)
+            elif im.startswith("TauCeti.") or im == "TauCeti":
+                tcs.add(im)
+        pp_deps[mod] = pdeps
+        dir_ml[mod] = mls
+        dir_tc[mod] = tcs
+
+    # Exact DAG transitive union of external Mathlib & TauCeti imports (cycle-safe memoized DFS)
+    trans_ml: dict[str, set[str]] = {}
+    trans_tc: dict[str, set[str]] = {}
+    visiting: set[str] = set()
+
+    def solve(m: str) -> tuple[set[str], set[str]]:
+        if m in trans_ml:
+            return trans_ml[m], trans_tc[m]
+        if m in visiting:
+            return set(dir_ml.get(m, ())), set(dir_tc.get(m, ()))
+        visiting.add(m)
+        ml = set(dir_ml.get(m, ()))
+        tc = set(dir_tc.get(m, ()))
+        for dep in pp_deps.get(m, ()):
+            dml, dtc = solve(dep)
+            ml.update(dml)
+            tc.update(dtc)
+        visiting.remove(m)
+        trans_ml[m] = ml
+        trans_tc[m] = tc
+        return ml, tc
+
+    for _, mod in files:
+        solve(mod)
+
+    ext_index: dict[str, int] = {}
+    ext_pool: list[str] = []
+
+    def intern(name: str) -> int:
+        idx = ext_index.get(name)
+        if idx is None:
+            idx = len(ext_pool)
+            ext_index[name] = idx
+            ext_pool.append(name)
+        return idx
+
+    mod_table: dict[str, list[Any]] = {}
+    zero_cnt = near_cnt = light_cnt = deep_cnt = 0
+    all_ml: set[str] = set()
+    all_tc: set[str] = set()
+
+    for _, mod in files:
+        dml = dir_ml[mod]
+        dtc = dir_tc[mod]
+        tml = trans_ml[mod]
+        ttc = trans_tc[mod]
+        all_ml.update(tml)
+        all_tc.update(ttc)
+        tot = len(tml) + len(ttc)
+        if tot == 0:
+            zero_cnt += 1
+        elif tot <= 5:
+            near_cnt += 1
+        elif tot <= 20:
+            light_cnt += 1
+        else:
+            deep_cnt += 1
+        # Prioritize direct external blockers first, then transitive blockers (up to 10 total)
+        direct_list = sorted(dml) + sorted(dtc)
+        rem_trans = sorted(tml - dml) + sorted(ttc - dtc)
+        blockers = (direct_list + rem_trans)[:10]
+        mod_table[mod] = [len(dml), len(dtc), len(tml), len(ttc), [intern(b) for b in blockers]]
+
+    payload = {
+        "schema": "physproof-grad-frontier/v1",
+        "head_sha": head_sha,
+        "summary": {
+            "total_modules": len(files),
+            "zero_mathlib": zero_cnt,
+            "near_zero_le5": near_cnt,
+            "light_6_20": light_cnt,
+            "deep_gt20": deep_cnt,
+            "unique_mathlib_imported": len(all_ml),
+            "unique_tauceti_imported": len(all_tc),
+        },
+        "ext_pool": ext_pool,
+        "modules": mod_table,
+    }
+    raw = json.dumps(payload, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    out_path = out_dir / "grad-frontier.json"
+    out_path.write_bytes(raw)
+    return {
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        **payload["summary"],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract PhysProof into PPL3 + PPLG + tags.json + meta.json")
     parser.add_argument("--physproof-dir", help="Path to local PhysProof repository")
@@ -1815,6 +1942,7 @@ def main() -> None:
     parser.add_argument("--write-funnels", help="Optional path to write discovery funnels JSON")
     parser.add_argument("--stamp-trust", action="store_true", help="Stamp Tier-B TRUST-PINS in all 5 repo TRUST.md contracts (never weakens Tier-A ratchets)")
     parser.add_argument("--vendor-only", action="store_true", help="Only extract the lazy audited vendor.bin PPL3 sidecar (vendor/openai-math + vendor/openai-pi-exponent)")
+    parser.add_argument("--grad-only", action="store_true", help="Only extract the lazy Zero-Mathlib Graduation Distance sidecar (grad-frontier.json)")
     args = parser.parse_args()
 
     repo = resolve_physproof_dir(args.physproof_dir)
@@ -1833,6 +1961,17 @@ def main() -> None:
             f"Extracted {vres['count']:,} lazy vendor modules ({vres['loc']:,} LOC, "
             f"{vres['theorems']:,}/{vres['decls']:,} thms/decls, {vres['sorrys']} sorry, {vres['axioms']} axiom, "
             f"max_depth=L{vres['max_depth']}) -> vendor.bin PPL3 ({vres['bytes']:,} B, sha256:{vres['sha256'][:12]}) in {dt:.2f}s"
+        )
+        return
+    if args.grad_only:
+        gres = extract_grad_frontier(repo, out_dir, head_sha)
+        dt = time.perf_counter() - t0
+        print(
+            f"Extracted Graduation Distance frontier ({gres['total_modules']:,} mods: "
+            f"{gres['zero_mathlib']:,} ZERO-MATHLIB · {gres['near_zero_le5']:,} NEAR-ZERO <=5 · "
+            f"{gres['light_6_20']:,} LIGHT · {gres['deep_gt20']:,} DEEP; "
+            f"{gres['unique_mathlib_imported']} Mathlib + {gres['unique_tauceti_imported']} TauCeti) "
+            f"-> grad-frontier.json ({gres['bytes']:,} B, sha256:{gres['sha256'][:12]}) in {dt:.2f}s"
         )
         return
     toolchain = (repo / "lean-toolchain").read_text(encoding="utf-8").strip()
@@ -2231,6 +2370,7 @@ def main() -> None:
     bin_sha256 = hashlib.sha256(bin_blob).hexdigest()
     (out_dir / "physproof.bin").write_bytes(bin_blob)
     vendor_bin_res = extract_vendor_bin(repo, out_dir, head_ts, file_ts, file_commits)
+    extract_grad_frontier(repo, out_dir, head_sha)
 
     # Compact GPU-ready PPLG binary DAG (16B aligned node records + 8B directed edges)
     area_members: dict[int, list[int]] = {i: [] for i in range(len(areas))}

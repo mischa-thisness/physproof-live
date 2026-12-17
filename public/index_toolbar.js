@@ -151,6 +151,40 @@ export function expandHybridQuery(rawQuery) {
   };
 }
 
+/**
+ * Match a lowercased haystack string against an expanded hybrid query (supports space-AND + `|` OR groups
+ * + optional OSA Damerau-Levenshtein typo-tolerant fuzzy fallback matching physproof.wasm).
+ */
+export function matchesHybridText(hayLower, expandedQuery, fuzzy = false) {
+  const q = String(expandedQuery || '').trim().toLowerCase();
+  if (!q) return true;
+  const terms = q.split(/\s+/).filter(Boolean);
+  for (let t = 0; t < terms.length; t++) {
+    const alts = terms[t].split('|');
+    let ok = false;
+    for (let j = 0; j < alts.length; j++) {
+      const sub = alts[j];
+      if (!sub) continue;
+      if (hayLower.includes(sub)) { ok = true; break; }
+      if (fuzzy && sub.length >= 4) {
+        const maxD = sub.length >= 7 ? 2 : 1;
+        const words = hayLower.match(/[a-z0-9]{3,}/g);
+        if (words) {
+          for (let w = 0; w < words.length; w++) {
+            const wd = words[w];
+            if (wd.length > sub.length + maxD && sub.length >= 5) {
+              if (osaLe(sub, wd.slice(0, sub.length), 1) || osaLe(sub, wd.slice(0, sub.length + 1), 1)) { ok = true; break; }
+            } else if (osaLe(sub, wd, maxD)) { ok = true; break; }
+          }
+        }
+        if (ok) break;
+      }
+    }
+    if (!ok) return false;
+  }
+  return true;
+}
+
 export const VENDOR_SPECS = Object.freeze([
   { key: 'vendor/openai-math', label: 'OpenAI Math', sub: 'vendor/openai-math · Apache-2.0', glyph: '#ag-openai', lazy: true },
   { key: 'vendor/openai-pi-exponent', label: 'OpenAI π-Exp', sub: 'vendor/openai-pi-exponent · Apache-2.0', glyph: '#ag-pi', lazy: true },
@@ -395,9 +429,68 @@ export function createIndexToolbar(api) {
     }
   }
 
+  const smPill = document.getElementById('search-mode-pill');
+  const sgBtn = document.getElementById('search-graph-btn');
+  let lastRayLabel = '';
+  let lastRayPaths = [];
+  if (sgBtn && !sgBtn._rayWired) {
+    sgBtn._rayWired = true;
+    sgBtn.addEventListener('click', () => {
+      if (lastRayPaths.length) api.isolateGraph?.(lastRayPaths, lastRayLabel);
+    });
+  }
+  const mfpWhatIf = document.getElementById('mfp-whatif-btn');
+  if (mfpWhatIf && !mfpWhatIf._wired) {
+    mfpWhatIf._wired = true;
+    mfpWhatIf.addEventListener('click', () => { api.closeMoreFilters?.(); api.openWhatIf?.(); });
+  }
+  const mfpGradZero = document.getElementById('mfp-grad-zero');
+  if (mfpGradZero && !mfpGradZero._wired) {
+    mfpGradZero._wired = true;
+    mfpGradZero.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('zero'); });
+  }
+  const mfpGradNear = document.getElementById('mfp-grad-near');
+  if (mfpGradNear && !mfpGradNear._wired) {
+    mfpGradNear._wired = true;
+    mfpGradNear.addEventListener('click', () => { api.closeMoreFilters?.(); api.filterGrad?.('near'); });
+  }
+
+  function syncSearchChrome({ hq, wasmTier, outCount, rawQuery, coreMatchedPaths }) {
+    if (smPill) {
+      if (hq?.expanded && hq.labels?.length && outCount > 0) {
+        smPill.textContent = `~ ${hq.labels.slice(0, 2).join(', ')}`;
+        smPill.title = `Concept-expanded hybrid search (${hq.typoCorrected ? 'typo recovered + ' : ''}synonyms)`;
+        smPill.hidden = false;
+      } else if (wasmTier === 2 && outCount > 0) {
+        smPill.textContent = '≈ fuzzy';
+        smPill.title = 'Typo-tolerant Rust Wasm fuzzy fallback';
+        smPill.hidden = false;
+      } else {
+        smPill.hidden = true;
+      }
+    }
+    if (sgBtn) {
+      const qTrim = String(rawQuery || '').trim();
+      const paths = Array.isArray(coreMatchedPaths) ? coreMatchedPaths : [];
+      if (qTrim && paths.length >= 1 && paths.length <= 600) {
+        const tag = hq?.expanded && hq.labels?.length ? `~ ${hq.labels[0]}` : wasmTier === 2 ? `≈ ${qTrim}` : qTrim.slice(0, 18);
+        lastRayLabel = `Ray: ${tag} (${paths.length})`;
+        lastRayPaths = paths;
+        sgBtn.textContent = `⌖ GRAPH (${paths.length})`;
+        sgBtn.title = `Concept Ray: isolate ${paths.length} matched modules in WebGPU #graph Observatory`;
+        sgBtn.hidden = false;
+        ensureToolbarCss();
+      } else {
+        lastRayPaths = [];
+        sgBtn.hidden = true;
+      }
+    }
+  }
+
   return {
     toggleArea,
     toggleVendor,
+    syncSearchChrome,
     refresh() {
       if (areaPop && !areaPop.hidden) renderAreaMenu();
       if (vendorPop && !vendorPop.hidden) renderVendorMenu();

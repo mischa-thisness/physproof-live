@@ -35,10 +35,131 @@ export function createLiveRigStrip(d) {
   }
 
   function isLocalBuild(build, h) {
-    const prov = String(h?.provider || '').toLowerCase();
-    const mt = String(h?.machine_type || '').toLowerCase();
+    const prov = String(h?.provider || build?.provider || '').toLowerCase();
+    const mt = String(h?.machine_type || build?.machine_type || '').toLowerCase();
     const rid = String(build?.run_id || '').toLowerCase();
     return prov.includes('local') || mt.startsWith('local-') || rid.startsWith('local-');
+  }
+
+  function fleetMachineKey(r, h) {
+    const local = isLocalBuild(r, h);
+    const mt = String(h?.machine_type || r?.machine_type || '').toLowerCase();
+    const cores = h?.cpu_cores || r?.cpu_cores || 0;
+    const colo = h?.edge_colo || r?.edge_colo || '';
+    if (local) return `local:${mt || `${h?.distro || r?.runtime_tier || 'ws'}:${cores}`}`;
+    return `colab:${mt || `${cores}c`}:${colo}`;
+  }
+
+  function fleetShortLabel(r, h, local) {
+    const mt = String(h?.machine_type || r?.machine_type || '');
+    const accel = String(h?.accelerator || r?.accelerator || '');
+    const distro = String(h?.distro || r?.runtime_tier || '');
+    const cores = h?.cpu_cores || r?.cpu_cores || 0;
+    const colo = h?.edge_colo || r?.edge_colo || '';
+    if (local) {
+      const osTag = /win/i.test(mt) || /win/i.test(distro) ? 'Win' : /mac|darwin/i.test(mt) || /mac/i.test(distro) ? 'Mac' : 'Local';
+      const gpuM = /rtx\s*\d+|m[1-5]\s*(?:pro|max|ultra)?/i.exec(accel || mt);
+      const hw = gpuM ? gpuM[0].replace(/\s+/g, '') : cores ? `${cores}c` : 'WS';
+      return `${osTag} ${hw}`;
+    }
+    const gpuM = /(?:h100|a100|l4|t4|g4|v6e)/i.exec(accel || mt);
+    const hw = gpuM ? gpuM[0].toUpperCase() : cores ? `${cores}c` : 'Colab';
+    return colo ? `Colab ${hw}·${colo}` : `Colab ${hw}`;
+  }
+
+  function renderFleetRibbon({ tabsEl, build, curId, buildSnapshotsByRunId, onSelectRun }) {
+    if (!tabsEl) return;
+    const rawRuns = [];
+    if (Array.isArray(build?.recent_runs)) rawRuns.push(...build.recent_runs);
+    if (build?.run_id && !rawRuns.some((r) => r?.run_id === build.run_id)) {
+      rawRuns.unshift({
+        run_id: build.run_id,
+        status: build.status,
+        started_at: build.started_at,
+        updated_at: build.updated_at,
+        provider: build.host?.provider,
+        runtime_tier: build.host?.runtime_tier,
+        machine_type: build.host?.machine_type,
+        cpu_cores: build.host?.cpu_cores,
+        accelerator: build.host?.accelerator,
+        edge_colo: build.host?.edge_colo,
+        last_cpu_pct: build.samples?.length ? build.samples[build.samples.length - 1].cpu_pct : undefined,
+      });
+    }
+    const liveRuns = [];
+    const seenLiveKeys = new Set();
+    const seenRunIds = new Set();
+    for (const r of rawRuns) {
+      if (!r?.run_id || seenRunIds.has(r.run_id)) continue;
+      if (effectiveRunStatus(r) === 'running') {
+        seenRunIds.add(r.run_id);
+        const h = buildSnapshotsByRunId?.get(r.run_id)?.host || r.host || r;
+        seenLiveKeys.add(fleetMachineKey(r, h));
+        liveRuns.push({ run: r, host: h, live: true });
+      }
+    }
+    liveRuns.sort((a, b) => (a.run.started_at || 0) - (b.run.started_at || 0) || a.run.run_id.localeCompare(b.run.run_id));
+
+    const standbyRuns = [];
+    const seenStandbyKeys = new Set(seenLiveKeys);
+    for (const r of rawRuns) {
+      if (!r?.run_id || seenRunIds.has(r.run_id)) continue;
+      const h = buildSnapshotsByRunId?.get(r.run_id)?.host || r.host || r;
+      const mk = fleetMachineKey(r, h);
+      if (seenStandbyKeys.has(mk)) continue;
+      seenStandbyKeys.add(mk);
+      seenRunIds.add(r.run_id);
+      standbyRuns.push({ run: r, host: h, live: false });
+      if (liveRuns.length + standbyRuns.length >= 5) break;
+    }
+
+    const fleet = [...liveRuns, ...standbyRuns];
+    if (fleet.length < 2) {
+      tabsEl.hidden = true;
+      tabsEl.replaceChildren();
+      return;
+    }
+    tabsEl.hidden = false;
+    const frag = document.createDocumentFragment();
+    const lbl = document.createElement('span');
+    lbl.className = 'rit-fleet-lbl';
+    lbl.textContent = `FLEET (${liveRuns.length} LIVE/${fleet.length})`;
+    frag.appendChild(lbl);
+
+    for (const slot of fleet) {
+      const { run: r, host: h, live } = slot;
+      const isActive = r.run_id === curId;
+      const local = isLocalBuild(r, h);
+      const cached = buildSnapshotsByRunId?.get(r.run_id);
+      const lastSmp = cached?.samples?.length ? cached.samples[cached.samples.length - 1] : null;
+      const cpuPct = lastSmp ? lastSmp.cpu_pct : r.last_cpu_pct;
+      const mach = classifyMachineSpec(h);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.role = 'tab';
+      b.className = `rig-inst-tab${isActive ? ' active' : ''}${local ? ' rit-local' : ' rit-colab'}${live ? '' : ' rit-standby'}`;
+      b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      b.title = `Switch Live Feed compute strip to ${r.run_id} (${local ? 'Local Workstation · 0 CU/hr' : h?.provider || 'Google Colab'} · ${live ? 'LIVE' : 'STANDBY'})`;
+      const dot = document.createElement('span');
+      dot.className = live ? 'dot streaming' : 'dot';
+      const ico = local ? createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`) : createColabLogoSvg('rit-logo');
+      b.append(dot, ico, document.createTextNode(fleetShortLabel(r, h, local)));
+      if (typeof cpuPct === 'number' && Number.isFinite(cpuPct)) {
+        const sp = document.createElement('span');
+        sp.className = 'rit-cpu';
+        sp.textContent = `${Math.round(cpuPct)}%`;
+        b.appendChild(sp);
+      }
+      if (local) {
+        const cu = document.createElement('span');
+        cu.className = 'rit-cu';
+        cu.textContent = '0 CU';
+        b.appendChild(cu);
+      }
+      b.addEventListener('click', () => onSelectRun?.(r.run_id));
+      frag.appendChild(b);
+    }
+    tabsEl.replaceChildren(frag);
   }
 
   function fallbackSampleFromRun(build, h) {
@@ -343,5 +464,5 @@ export function createLiveRigStrip(d) {
     }
   }
 
-  return { renderCompactRigStrip, renderRigSpecsPanel, renderRigMetricsReadout, wireRigStripControls };
+  return { renderCompactRigStrip, renderRigSpecsPanel, renderRigMetricsReadout, wireRigStripControls, renderFleetRibbon };
 }

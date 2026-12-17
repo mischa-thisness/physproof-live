@@ -122,9 +122,9 @@ function matchesVendorTerms(hay, terms, fuzzy = false) {
         if (words) {
           for (let w = 0; w < words.length; w++) {
             const wd = words[w];
-            const cmp = wd.length > sub.length + maxD && sub.length >= 5 ? wd.slice(0, sub.length) : wd;
-            const md = wd.length > sub.length + maxD && sub.length >= 5 ? 1 : maxD;
-            if (osaLe(sub, cmp, md)) { ok = true; break; }
+            if (wd.length > sub.length + maxD && sub.length >= 5) {
+              if (osaLe(sub, wd.slice(0, sub.length), 1) || osaLe(sub, wd.slice(0, sub.length + 1), 1)) { ok = true; break; }
+            } else if (osaLe(sub, wd, maxD)) { ok = true; break; }
           }
         }
         if (ok) break;

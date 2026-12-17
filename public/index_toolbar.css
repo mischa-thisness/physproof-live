@@ -22,3 +22,40 @@
 .idx-solo{font-size:9px;padding:1px 5px;flex-shrink:0}
 .idx-solo.active{border-color:var(--live);color:var(--live);background:rgba(56,189,248,.16)}
 .idx-pop-foot{padding:5px 9px;border-top:1px solid var(--rule);font-size:9.5px;color:var(--ink-3);line-height:1.35;background:#020407}
+.search-graph-btn{border-color:rgba(56,189,248,.48);color:var(--live);background:rgba(56,189,248,.1);font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.search-graph-btn:hover{border-color:var(--neon);background:rgba(56,232,255,.2);color:#fff}
+.mfp-whatif{border-color:rgba(251,191,36,.52);color:var(--sorry);background:rgba(251,191,36,.09);font-weight:600}
+.mfp-whatif:hover{border-color:var(--sorry);background:rgba(251,191,36,.2);color:#fff}
+.wi-modal{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:65;width:min(760px,95vw);max-height:min(82vh,680px);background:#000;border:1px solid var(--rule-bright);border-radius:var(--radius-ctrl);box-shadow:0 20px 56px rgba(0,0,0,.96);display:flex;flex-direction:column;overflow:hidden;font-size:11.5px;color:var(--ink)}
+.wi-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--s2);border-bottom:1px solid var(--rule-hi)}
+.wi-title{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--sorry)}
+.wi-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:7px 12px;border-bottom:1px solid var(--rule);background:var(--s1)}
+.wi-acts{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.wi-gauge{display:flex;flex-direction:column;gap:5px;padding:8px 12px;border-bottom:1px solid var(--rule);background:#02050a}
+.wi-gauge-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.wi-kpi{font-size:12px;font-weight:700;color:var(--pure);font-variant-numeric:tabular-nums}
+.wi-prog{width:100%;height:6px;appearance:none;border:0;background:#121822;display:block}
+.wi-prog::-webkit-progress-bar{background:#121822}
+.wi-prog::-webkit-progress-value{background:var(--pure)}
+.wi-prog.is-boost::-webkit-progress-value{background:linear-gradient(90deg,var(--pure),var(--neon))}
+.wi-prog::-moz-progress-bar{background:var(--pure)}
+.wi-chips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px 12px;border-bottom:1px solid var(--rule);background:#03070e}
+.wi-chips-lbl{font-size:9.5px;font-weight:700;letter-spacing:.07em;color:var(--ink-3)}
+.wi-chip-on{border-color:rgba(52,211,153,.52);color:var(--pure);background:rgba(52,211,153,.1)}
+.wi-tbl-hdr,.wi-row{display:grid;grid-template-columns:62px minmax(0,1fr) 74px 102px 62px;gap:8px;align-items:center;padding:5px 12px}
+.wi-tbl-hdr{font-size:9.5px;font-weight:700;letter-spacing:.07em;color:var(--ink-3);border-bottom:1px solid var(--rule-hi);background:var(--s1)}
+.wi-list{overflow-y:auto;flex:1 1 auto;min-height:120px}
+.wi-row{border-bottom:1px solid var(--rule);font-size:11px}
+.wi-row:hover{background:var(--s2)}
+.wi-row.is-unlock .wi-sim-btn{border-color:rgba(52,211,153,.45);color:var(--pure)}
+.wi-row.is-unlock .wi-sim-btn:hover{background:rgba(52,211,153,.16);color:#fff}
+.wi-mod-btn{background:transparent;border:0;padding:0;font:inherit;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.wi-mod-btn:hover{color:var(--live);text-decoration:underline}
+.wi-debt,.wi-marg,.wi-blast{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;white-space:nowrap}
+.wi-blast{color:var(--ink-3);font-weight:500}
+.wi-foot{padding:6px 12px;border-top:1px solid var(--rule);font-size:9.5px;color:var(--ink-3);line-height:1.4;background:#020407}
+.md-frontier-card{margin-top:8px;padding:7px 9px;border:1px solid var(--rule-hi);background:#02050a;display:flex;flex-direction:column;gap:5px;font-size:10.5px}
+.md-frontier-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.07em;color:var(--ink-2)}
+.md-frontier-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.md-grad-chip{font-size:9.5px;padding:1px 6px;border:1px solid var(--rule-hi);background:var(--s1);color:var(--live);cursor:pointer;font:inherit}
+.md-grad-chip:hover{border-color:var(--neon);color:#fff}

@@ -1,5 +1,8 @@
 // PhysProof Live — Thin DOM Shim for Bare-Metal Rust `ui.wasm` Command Palette (⌘K)
 const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
+let hybridMod = null;
+let hybridP = null;
+const loadHybrid = () => (hybridMod ? Promise.resolve(hybridMod) : (hybridP ||= import(`./index_toolbar.js${new URL(import.meta.url).search}`).then((m) => (hybridMod = m)).catch(() => null)));
 
 const ui = await loadUiWasm();
 const enc = new TextEncoder();
@@ -36,10 +39,13 @@ export function createCommandPalette(actions) {
     ['AUDIT', 'Audit: Deepest Pure Targets', '', () => actions.applyAudit('deep-pure')],
     ['AUDIT', 'Audit: PP-XXXX Pillar Modules', '', () => actions.applyAudit('pillars')],
     ['AUDIT', 'Audit: Open Problems / Permanent Gaps', '', () => actions.applyAudit('perm-gaps')],
+    ['AUDIT', 'What-If Purity Simulator (True Marginal Unlock Attack Board)', 'WHAT-IF', () => actions.openWhatIf?.()],
+    ['AUDIT', 'Zero-Mathlib Graduation Frontier (0 Mathlib · Kernel-Ready)', 'ZERO-ML', () => actions.filterGrad?.('zero')],
+    ['AUDIT', 'Near-Zero-Mathlib Frontier (≤5 External Imports Away)', 'NEAR-0', () => actions.filterGrad?.('near')],
   ];
   const blobBytes = enc.encode(items.map((x) => `${x[0]} ${x[1]} ${x[2]}`.toLowerCase()).join('\0') + '\0');
 
-  let root = null, inputEl = null, listEl = null, activeIdx = 0, matchIds = [];
+  let root = null, inputEl = null, listEl = null, activeIdx = 0, renderedItems = [];
 
   function ensureDom() {
     if (root) return;
@@ -58,13 +64,13 @@ export function createCommandPalette(actions) {
 
     inputEl = document.createElement('input');
     inputEl.type = 'search'; inputEl.className = 'log-search-in';
-    inputEl.placeholder = 'Jump to view, frame action, or audit preset…';
+    inputEl.placeholder = 'Jump to view, What-If simulator, concept ray (e.g. consciousness)…';
     inputEl.autocomplete = 'off'; inputEl.spellcheck = false;
-    inputEl.addEventListener('input', () => { activeIdx = 0; render(); });
+    inputEl.addEventListener('input', () => { activeIdx = 0; if (!hybridMod) loadHybrid().then(() => render()); render(); });
     inputEl.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(matchIds.length - 1, activeIdx + 1); render(); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(renderedItems.length - 1, activeIdx + 1); render(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(0, activeIdx - 1); render(); }
-      else if (e.key === 'Enter' && matchIds.length) { e.preventDefault(); const fn = items[matchIds[activeIdx]][3]; close(); fn(); }
+      else if (e.key === 'Enter' && renderedItems.length) { e.preventDefault(); const fn = renderedItems[activeIdx][3]; close(); fn(); }
       else if (e.key === 'Escape') { e.preventDefault(); close(); }
     });
 
@@ -75,17 +81,31 @@ export function createCommandPalette(actions) {
   }
 
   function render() {
+    const rawQ = (inputEl.value || '').trim();
     const qPtr = ui.query_ptr();
     const bPtr = ui.bulk_ptr(blobBytes.byteLength);
     new Uint8Array(ui.memory.buffer, bPtr, blobBytes.byteLength).set(blobBytes);
-    const { written } = enc.encodeInto((inputEl.value || '').trim(), new Uint8Array(ui.memory.buffer, qPtr, 256));
+    const { written } = enc.encodeInto(rawQ, new Uint8Array(ui.memory.buffer, qPtr, 256));
     const cnt = ui.palette_search(written, blobBytes.byteLength);
-    matchIds = Array.from(new Uint16Array(ui.memory.buffer, ui.out_ptr(), cnt));
-    if (activeIdx >= matchIds.length) activeIdx = Math.max(0, matchIds.length - 1);
+    const staticIds = Array.from(new Uint16Array(ui.memory.buffer, ui.out_ptr(), cnt));
+    renderedItems = staticIds.map((id) => items[id]);
+
+    if (rawQ.length >= 3 && actions.conceptRay) {
+      const hq = hybridMod ? hybridMod.expandHybridQuery(rawQ) : null;
+      const tag = hq?.expanded && hq.labels?.length ? `~ ${hq.labels.slice(0, 2).join(', ')}` : 'hybrid';
+      const dyn = [
+        ['RAY', `Search "${rawQ}" in Corpus Index`, tag, () => actions.conceptRay(rawQ, 'index')],
+        ['RAY', `Concept Ray "${rawQ}" → Isolate in WebGPU #graph`, '⌖ GRAPH', () => actions.conceptRay(rawQ, 'graph')],
+      ];
+      if (hq?.expanded || renderedItems.length <= 3) renderedItems = [...dyn, ...renderedItems];
+      else renderedItems = [...renderedItems, ...dyn];
+    }
+
+    if (activeIdx >= renderedItems.length) activeIdx = Math.max(0, renderedItems.length - 1);
 
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < matchIds.length; i++) {
-      const it = items[matchIds[i]];
+    for (let i = 0; i < renderedItems.length; i++) {
+      const it = renderedItems[i];
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = i === activeIdx ? 'stack-row stack-row-accent' : 'stack-row';
@@ -99,7 +119,7 @@ export function createCommandPalette(actions) {
     listEl.replaceChildren(frag);
   }
 
-  function open() { ensureDom(); root.hidden = false; inputEl.value = ''; activeIdx = 0; render(); inputEl.focus(); }
+  function open() { ensureDom(); loadHybrid(); root.hidden = false; inputEl.value = ''; activeIdx = 0; render(); inputEl.focus(); }
   function close() { if (root) root.hidden = true; }
 
   return { open, close, toggle() { if (root && !root.hidden) close(); else open(); }, isOpen() { return Boolean(root && !root.hidden); } };

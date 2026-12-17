@@ -1450,3 +1450,353 @@ pub unsafe extern "C" fn silicon_dff_waveform(
     }
     (p1 << 16) | (fl << 8) | n
 }
+
+// ============================================================================
+// 8. Bare-Metal What-If Transitive Purity & Marginal Debt Unlock Simulator
+// ============================================================================
+
+const OFF_WHATIF_ARENA: usize = 0x20_0000;
+const WI_MAX_RANK: usize = 128;
+
+struct WhatIfState {
+    v: usize,
+    proj_total: u32,
+    flags_ptr: usize,
+    in_off_ptr: usize,
+    in_adj_ptr: usize,
+    base_taint_ptr: usize,
+    sim_taint_ptr: usize,
+    cleared_ptr: usize,
+    queue_ptr: usize,
+    unlocked_ptr: usize,
+    rank_ptr: usize,
+}
+
+static mut WI: WhatIfState = WhatIfState {
+    v: 0, proj_total: 0,
+    flags_ptr: 0, in_off_ptr: 0, in_adj_ptr: 0,
+    base_taint_ptr: 0, sim_taint_ptr: 0, cleared_ptr: 0,
+    queue_ptr: 0, unlocked_ptr: 0, rank_ptr: 0,
+};
+
+#[inline(always)]
+unsafe fn wi_rd32(base: usize, off: usize) -> u32 {
+    unsafe {
+        let p = (base + off) as *const u8;
+        u32::from_le_bytes([*p, *p.add(1), *p.add(2), *p.add(3)])
+    }
+}
+
+/// Run reverse-CSR taint BFS from all uncleared roots with `(flags[i] & debt_mask) != 0`.
+/// Writes `taint_out[0..v]` (1=tainted, 0=clean) and returns count of transitively pure project modules.
+unsafe fn wi_bfs_pure(debt_mask: u32, use_cleared: bool, taint_out: *mut u8) -> u32 {
+    unsafe {
+        let v = WI.v;
+        let flags = WI.flags_ptr as *const u16;
+        let cleared = WI.cleared_ptr as *const u8;
+        let in_off = WI.in_off_ptr as *const u32;
+        let in_adj = WI.in_adj_ptr as *const u32;
+        let q = WI.queue_ptr as *mut u32;
+        core::ptr::write_bytes(taint_out, 0, v);
+        let mut head = 0usize;
+        let mut tail = 0usize;
+        let mut i = 0usize;
+        while i < v {
+            let f = *flags.add(i) as u32;
+            if (f & debt_mask) != 0 && (!use_cleared || *cleared.add(i) == 0) {
+                *taint_out.add(i) = 1;
+                *q.add(tail) = i as u32;
+                tail += 1;
+            }
+            i += 1;
+        }
+        while head < tail {
+            let cur = *q.add(head) as usize;
+            head += 1;
+            let mut k = *in_off.add(cur) as usize;
+            let end = *in_off.add(cur + 1) as usize;
+            while k < end {
+                let nxt = *in_adj.add(k) as usize;
+                if *taint_out.add(nxt) == 0 {
+                    *taint_out.add(nxt) = 1;
+                    *q.add(tail) = nxt as u32;
+                    tail += 1;
+                }
+                k += 1;
+            }
+        }
+        let mut pure = 0u32;
+        i = 0;
+        while i < v {
+            if ((*flags.add(i) & 8) == 0) && (*taint_out.add(i) == 0) {
+                pure += 1;
+            }
+            i += 1;
+        }
+        pure
+    }
+}
+
+/// Count raw downstream project blast radius from a single node `root`.
+unsafe fn wi_single_blast(root: usize) -> u32 {
+    unsafe {
+        let v = WI.v;
+        let flags = WI.flags_ptr as *const u16;
+        let in_off = WI.in_off_ptr as *const u32;
+        let in_adj = WI.in_adj_ptr as *const u32;
+        let seen = WI.sim_taint_ptr as *mut u8;
+        let q = WI.queue_ptr as *mut u32;
+        core::ptr::write_bytes(seen, 0, v);
+        *seen.add(root) = 1;
+        *q.add(0) = root as u32;
+        let mut head = 0usize;
+        let mut tail = 1usize;
+        let mut cnt = 0u32;
+        while head < tail {
+            let cur = *q.add(head) as usize;
+            head += 1;
+            if (*flags.add(cur) & 8) == 0 {
+                cnt += 1;
+            }
+            let mut k = *in_off.add(cur) as usize;
+            let end = *in_off.add(cur + 1) as usize;
+            while k < end {
+                let nxt = *in_adj.add(k) as usize;
+                if *seen.add(nxt) == 0 {
+                    *seen.add(nxt) = 1;
+                    *q.add(tail) = nxt as u32;
+                    tail += 1;
+                }
+                k += 1;
+            }
+        }
+        cnt
+    }
+}
+
+/// Parse PPLG v1..v3 from `bulk_ptr(len)` into persistent isolated What-If CSR arena.
+/// Writes `[V, proj_total, baseline_trans_pure, debt_roots]` (`u32[4]`) to `out_ptr()`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn whatif_load_pplg(len: u32) -> u32 {
+    unsafe {
+        let src = heap_base() + OFF_BULK;
+        let n_len = len as usize;
+        if n_len < 32 { return 0; }
+        let magic = core::slice::from_raw_parts(src as *const u8, 4);
+        if magic != b"PPLG" { return 0; }
+        let ver = wi_rd32(src, 4);
+        if ver == 0 || ver >= 4 { return 0; }
+        let v = wi_rd32(src, 8) as usize;
+        let e = wi_rd32(src, 12) as usize;
+        let nodes_off = wi_rd32(src, 20) as usize;
+        let edges_off = wi_rd32(src, 24) as usize;
+        let ext_off = wi_rd32(src, 28) as usize;
+        if v == 0 || v > 16384 || nodes_off + v * 16 > n_len || edges_off + e * 8 > n_len {
+            return 0;
+        }
+        let edge_ext_ptr = if (ver >= 2 || ext_off != 0) && ext_off + v * 16 + e * 4 <= n_len {
+            src + ext_off + v * 16
+        } else {
+            0
+        };
+
+        let mut p = heap_base() + OFF_WHATIF_ARENA;
+        let alloc = |p: &mut usize, bytes: usize| -> usize {
+            let a = (*p + 3) & !3;
+            *p = a + bytes;
+            a
+        };
+        let flags_ptr = alloc(&mut p, v * 2);
+        let in_off_ptr = alloc(&mut p, (v + 1) * 4);
+        let in_adj_ptr = alloc(&mut p, e.max(1) * 4);
+        let base_taint_ptr = alloc(&mut p, v);
+        let sim_taint_ptr = alloc(&mut p, v);
+        let cleared_ptr = alloc(&mut p, v);
+        let queue_ptr = alloc(&mut p, v * 4);
+        let unlocked_ptr = alloc(&mut p, v * 4);
+        let rank_ptr = alloc(&mut p, WI_MAX_RANK * 12);
+        if !ensure_bytes(p + 64) { return 0; }
+
+        let flags = flags_ptr as *mut u16;
+        let mut proj_total = 0u32;
+        let mut debt_roots = 0u32;
+        let mut i = 0usize;
+        while i < v {
+            let f = ((wi_rd32(src, nodes_off + i * 16 + 8) >> 16) & 0xffff) as u16;
+            *flags.add(i) = f;
+            if (f & 8) == 0 { proj_total += 1; }
+            if (f & 6) != 0 { debt_roots += 1; }
+            i += 1;
+        }
+
+        let in_off = in_off_ptr as *mut u32;
+        core::ptr::write_bytes(in_off, 0, v + 1);
+        let mut ei = 0usize;
+        while ei < e {
+            let skip = edge_ext_ptr != 0 && *((edge_ext_ptr + ei * 4 + 2) as *const u8) >= 5;
+            if !skip {
+                let s = wi_rd32(src, edges_off + ei * 8) as usize;
+                let d = wi_rd32(src, edges_off + ei * 8 + 4) as usize;
+                if s < v && d < v { *in_off.add(d + 1) += 1; }
+            }
+            ei += 1;
+        }
+        i = 1;
+        while i <= v {
+            *in_off.add(i) += *in_off.add(i - 1);
+            i += 1;
+        }
+        let cur = queue_ptr as *mut u32;
+        core::ptr::copy_nonoverlapping(in_off, cur, v);
+        let in_adj = in_adj_ptr as *mut u32;
+        ei = 0;
+        while ei < e {
+            let skip = edge_ext_ptr != 0 && *((edge_ext_ptr + ei * 4 + 2) as *const u8) >= 5;
+            if !skip {
+                let s = wi_rd32(src, edges_off + ei * 8) as usize;
+                let d = wi_rd32(src, edges_off + ei * 8 + 4) as usize;
+                if s < v && d < v {
+                    let pos = *cur.add(d) as usize;
+                    *in_adj.add(pos) = s as u32;
+                    *cur.add(d) = (pos + 1) as u32;
+                }
+            }
+            ei += 1;
+        }
+
+        WI = WhatIfState {
+            v, proj_total,
+            flags_ptr, in_off_ptr, in_adj_ptr,
+            base_taint_ptr, sim_taint_ptr, cleared_ptr,
+            queue_ptr, unlocked_ptr, rank_ptr,
+        };
+        let base_pure = wi_bfs_pure(6, false, base_taint_ptr as *mut u8);
+        let out = (heap_base() + OFF_OUT) as *mut u32;
+        *out.add(0) = v as u32;
+        *out.add(1) = proj_total;
+        *out.add(2) = base_pure;
+        *out.add(3) = debt_roots;
+        v as u32
+    }
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn whatif_unlocked_ptr() -> u32 {
+    unsafe { WI.unlocked_ptr as u32 }
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn whatif_rank_ptr() -> u32 {
+    unsafe { WI.rank_ptr as u32 }
+}
+
+/// Simulate discharging `clear_count` module IDs (u32[] written at `query_ptr()`) under `debt_mask` (6=sorry+axiom, 2=sorry, 4=axiom).
+/// Writes `[proj_total, base_pure, sim_pure, unlocked_cnt, rem_roots]` to `out_ptr()`, and unlocked IDs to `whatif_unlocked_ptr()`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn whatif_simulate(clear_count: u32, debt_mask: u32) -> u32 {
+    unsafe {
+        let v = WI.v;
+        if v == 0 { return 0; }
+        let mask = if debt_mask == 0 { 6 } else { debt_mask };
+        let cleared = WI.cleared_ptr as *mut u8;
+        core::ptr::write_bytes(cleared, 0, v);
+        let ids = (heap_base() + OFF_QUERY) as *const u32;
+        let cc = (clear_count as usize).min(64);
+        let mut i = 0usize;
+        while i < cc {
+            let id = *ids.add(i) as usize;
+            if id < v { *cleared.add(id) = 1; }
+            i += 1;
+        }
+        let base_taint = WI.base_taint_ptr as *mut u8;
+        let sim_taint = WI.sim_taint_ptr as *mut u8;
+        let base_pure = wi_bfs_pure(mask, false, base_taint);
+        let sim_pure = wi_bfs_pure(mask, true, sim_taint);
+        let flags = WI.flags_ptr as *const u16;
+        let unl = WI.unlocked_ptr as *mut u32;
+        let mut uc = 0u32;
+        let mut rem = 0u32;
+        i = 0;
+        while i < v {
+            let f = *flags.add(i) as u32;
+            if (f & 8) == 0 && *base_taint.add(i) != 0 && *sim_taint.add(i) == 0 {
+                *unl.add(uc as usize) = i as u32;
+                uc += 1;
+            }
+            if (f & mask) != 0 && *cleared.add(i) == 0 { rem += 1; }
+            i += 1;
+        }
+        let out = (heap_base() + OFF_OUT) as *mut u32;
+        *out.add(0) = WI.proj_total;
+        *out.add(1) = base_pure;
+        *out.add(2) = sim_pure;
+        *out.add(3) = uc;
+        *out.add(4) = rem;
+        uc
+    }
+}
+
+/// Rank every remaining uncleared debt root by true marginal transitive unlock Δ(r | cleared) in <0.5 ms.
+/// Writes up to `max_out` triples `(mod_id, marginal_unlock, raw_blast)` (`u32[3]`) to `whatif_rank_ptr()`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn whatif_rank_marginal(clear_count: u32, debt_mask: u32, max_out: u32) -> u32 {
+    unsafe {
+        let v = WI.v;
+        if v == 0 { return 0; }
+        let mask = if debt_mask == 0 { 6 } else { debt_mask };
+        let cleared = WI.cleared_ptr as *mut u8;
+        core::ptr::write_bytes(cleared, 0, v);
+        let ids = (heap_base() + OFF_QUERY) as *const u32;
+        let cc = (clear_count as usize).min(64);
+        let mut i = 0usize;
+        while i < cc {
+            let id = *ids.add(i) as usize;
+            if id < v { *cleared.add(id) = 1; }
+            i += 1;
+        }
+        let cur_pure = wi_bfs_pure(mask, true, WI.base_taint_ptr as *mut u8);
+        let flags = WI.flags_ptr as *const u16;
+        let rank = WI.rank_ptr as *mut u32;
+        let cap = (max_out as usize).min(WI_MAX_RANK);
+        let mut rc = 0usize;
+        i = 0;
+        while i < v && rc < WI_MAX_RANK {
+            if ((*flags.add(i) as u32) & mask) != 0 && *cleared.add(i) == 0 {
+                *cleared.add(i) = 1;
+                let nxt_pure = wi_bfs_pure(mask, true, WI.sim_taint_ptr as *mut u8);
+                *cleared.add(i) = 0;
+                let marg = nxt_pure.saturating_sub(cur_pure);
+                let blast = wi_single_blast(i);
+                *rank.add(rc * 3) = i as u32;
+                *rank.add(rc * 3 + 1) = marg;
+                *rank.add(rc * 3 + 2) = blast;
+                rc += 1;
+            }
+            i += 1;
+        }
+        // Insertion sort by (marginal DESC, raw_blast DESC, id ASC)
+        let mut a = 1usize;
+        while a < rc {
+            let k0 = *rank.add(a * 3);
+            let k1 = *rank.add(a * 3 + 1);
+            let k2 = *rank.add(a * 3 + 2);
+            let mut b = a;
+            while b > 0 {
+                let p0 = *rank.add((b - 1) * 3);
+                let p1 = *rank.add((b - 1) * 3 + 1);
+                let p2 = *rank.add((b - 1) * 3 + 2);
+                let better = k1 > p1 || (k1 == p1 && (k2 > p2 || (k2 == p2 && k0 < p0)));
+                if !better { break; }
+                *rank.add(b * 3) = p0;
+                *rank.add(b * 3 + 1) = p1;
+                *rank.add(b * 3 + 2) = p2;
+                b -= 1;
+            }
+            *rank.add(b * 3) = k0;
+            *rank.add(b * 3 + 1) = k1;
+            *rank.add(b * 3 + 2) = k2;
+            a += 1;
+        }
+        rc.min(cap) as u32
+    }
+}

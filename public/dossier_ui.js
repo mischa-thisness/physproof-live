@@ -1476,7 +1476,112 @@ export function createDossierUi(ctx) {
         frag.appendChild(z3);
       }
 
+      const frontierSlot = document.createElement('div');
+      frontierSlot.className = 'md-frontier-slot';
+      frag.appendChild(frontierSlot);
       mdBodyEl.replaceChildren(frag);
+
+      // Strictly lazy hydration for Graduation Distance (all PhysProof modules) & What-If Discharge Impact (debt roots)
+      if (!m.vendored) {
+        const curModPath = m.path;
+        import(ctx.assetUrl('/whatif_ui.js'))
+          .then(async (wi) => {
+            if (!frontierSlot.isConnected) return;
+            const [grad, impact] = await Promise.all([
+              wi.getModuleGradInfo(curModPath).catch(() => null),
+              (m.sorrys > 0 || m.axioms > 0) ? wi.getModuleWhatIfImpact(modId, 6).catch(() => null) : Promise.resolve(null),
+            ]);
+            if (!frontierSlot.isConnected) return;
+            const fFrag = document.createDocumentFragment();
+            if (impact) {
+              const card = document.createElement('div');
+              card.className = 'md-frontier-card';
+              const h = document.createElement('div');
+              h.className = 'md-frontier-hdr';
+              const ht = document.createElement('span');
+              ht.className = 'c-sorry';
+              ht.textContent = '◈ WHAT-IF DISCHARGE IMPACT (ui.wasm)';
+              const hv = document.createElement('span');
+              hv.className = impact.unlockedCount > 0 ? 'c-pure' : 'c-dim';
+              hv.textContent = impact.unlockedCount > 0
+                ? `+${impact.unlockedCount} trans-pure (${impact.basePct.toFixed(1)}% → ${impact.simPct.toFixed(1)}%)`
+                : '+0 alone (co-blocked)';
+              h.append(ht, hv);
+              const desc = document.createElement('div');
+              desc.className = 'md-prose-sub';
+              desc.textContent = impact.unlockedCount > 0
+                ? `Discharging this module alone flips ${impact.unlockedCount} project modules to 100% transitive kernel purity.`
+                : 'Every downstream module is co-blocked by at least one other debt root; open the Attack Board to find the optimal discharge pair.';
+              const acts = document.createElement('div');
+              acts.className = 'md-frontier-row';
+              const openBtn = document.createElement('button');
+              openBtn.type = 'button';
+              openBtn.className = 'btn btn-xs mfp-whatif md-whatif-open';
+              openBtn.textContent = '◈ OPEN ATTACK BOARD';
+              openBtn.addEventListener('click', (ev) => { ev.stopPropagation(); ctx.openWhatIf?.(modId); });
+              acts.appendChild(openBtn);
+              if (impact.unlockedCount > 0) {
+                const rows = ctx.getRows();
+                const unlPaths = impact.unlockedIds.map((id) => rows[id]?.path).filter(Boolean);
+                const gBtn = document.createElement('button');
+                gBtn.type = 'button';
+                gBtn.className = 'btn btn-xs search-graph-btn';
+                gBtn.textContent = `⌖ GRAPH UNLOCKED (+${impact.unlockedCount})`;
+                gBtn.addEventListener('click', () => ctx.isolateGraphModuleSet?.(unlPaths, `Unlocked by ${curModPath.split('.').pop()}`));
+                acts.appendChild(gBtn);
+              }
+              card.append(h, desc, acts);
+              fFrag.appendChild(card);
+            }
+            if (grad) {
+              const card = document.createElement('div');
+              card.className = 'md-frontier-card';
+              const h = document.createElement('div');
+              h.className = 'md-frontier-hdr';
+              const ht = document.createElement('span');
+              ht.className = grad.tier === 0 ? 'c-pure' : grad.tier === 1 ? 'c-live' : '';
+              ht.textContent = grad.tier === 0
+                ? 'ZERO-MATHLIB GRADUATION READY ✓'
+                : `GRADUATION DISTANCE · ${grad.tierLabel}`;
+              const hv = document.createElement('span');
+              hv.textContent = `${grad.tMl} Mathlib · ${grad.tTc} TauCeti (trans.)`;
+              h.append(ht, hv);
+              const sub = document.createElement('div');
+              sub.className = 'md-prose-sub';
+              sub.textContent = grad.tier === 0
+                ? '0 transitive Mathlib & 0 TauCeti dependencies — structurally ready for zero-Mathlib physproof-system / nanoda_lib closure.'
+                : `Direct: ${grad.dMl} Mathlib, ${grad.dTc} TauCeti · Transitive cone: ${grad.total} external file${grad.total === 1 ? '' : 's'} away from Zero-Mathlib.`;
+              card.append(h, sub);
+              if (grad.blockers.length > 0) {
+                const crow = document.createElement('div');
+                crow.className = 'md-frontier-row';
+                for (const blk of grad.blockers.slice(0, 6)) {
+                  const cb = document.createElement('button');
+                  cb.type = 'button';
+                  cb.className = 'md-grad-chip';
+                  cb.textContent = `↗ ${blk.replace(/^(?:Mathlib|TauCeti)\./, (p) => (p === 'Mathlib.' ? 'ML.' : 'TC.'))}`;
+                  cb.title = `Open external blocker ${blk} in Lean Source Viewer`;
+                  cb.addEventListener('click', () => ctx.openLeanViewer?.(blk, { pushHistory: true }));
+                  crow.appendChild(cb);
+                }
+                card.appendChild(crow);
+              }
+              const fRow = document.createElement('div');
+              fRow.className = 'md-frontier-row';
+              const b0 = document.createElement('button');
+              b0.type = 'button'; b0.className = 'btn btn-xs'; b0.textContent = `ZERO-ML (${grad.summary?.zero_mathlib ?? 0})`;
+              b0.addEventListener('click', () => ctx.filterGrad?.('zero'));
+              const b1 = document.createElement('button');
+              b1.type = 'button'; b1.className = 'btn btn-xs'; b1.textContent = `NEAR-0 ≤5 (${grad.summary?.near_zero_le5 ?? 0})`;
+              b1.addEventListener('click', () => ctx.filterGrad?.('near'));
+              fRow.append(b0, b1);
+              card.appendChild(fRow);
+              fFrag.appendChild(card);
+            }
+            frontierSlot.replaceChildren(fFrag);
+          })
+          .catch(() => {});
+      }
     };
 
     const cachedHit = moduleEntryCache.get(m.path);

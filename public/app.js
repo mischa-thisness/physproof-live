@@ -1081,6 +1081,18 @@ function selectAreaFilter(val) {
   syncAreaBtnUi();
   runSearch(true);
 }
+const openInIndex = (p) => { switchView('index'); qInput.value = p; runSearch(true); };
+const getCoreMatchedPaths = (n) => {
+  const out = [];
+  for (let i = 0; i < Math.min(n, 600); i++) { const id = activeIds[i]; if (id < rows.length && rows[id]?.path) out.push(rows[id].path); }
+  return out;
+};
+function openWhatIfBoard(preselectId = -1) {
+  import(assetUrl('/whatif_ui.js')).then((m) => m.openWhatIfModal({ getRows: () => rows, onIsolateGraph: isolateGraphModuleSet, onFilterIndex: filterIndexByModuleSet, onOpenDossier: openModuleDossier }, preselectId)).catch(() => {});
+}
+function filterByGradMode(mode) {
+  import(assetUrl('/whatif_ui.js')).then((m) => m.getGradPathsForMode(mode)).then((r) => { if (r?.paths?.length) filterIndexByModuleSet(r.paths, r.label); }).catch(() => {});
+}
 function ensureToolbarLoaded() {
   if (toolbarCtl) return Promise.resolve(toolbarCtl);
   toolbarP ||= import(assetUrl('/index_toolbar.js')).then((mod) => {
@@ -1088,6 +1100,8 @@ function ensureToolbarLoaded() {
     toolbarCtl = mod.createIndexToolbar({
       areaWrap: el('area-wrap'), areaBtn: el('area-btn'), vendorWrap: el('vendor-wrap'), vendorBtn: el('vendor-toggle'), fmtNum,
       ensureVendorCounts: () => { if (!vendorIdx && !vendorLoadP) ensureVendorLoaded(false); },
+      isolateGraph: isolateGraphModuleSet, openWhatIf: () => openWhatIfBoard(-1), filterGrad: filterByGradMode,
+      closeMoreFilters: () => { if (moreFiltersPop) moreFiltersPop.hidden = true; moreFiltersBtn?.setAttribute('aria-expanded', 'false'); },
       getState: () => {
         const cAreas = meta?.areas || [], vCounts = {};
         for (const a of cAreas) vCounts[a.name] = a.count;
@@ -1173,18 +1187,7 @@ function runSearch(resetScroll = true) {
     });
   }
 
-  const smPill = el('search-mode-pill');
-  if (smPill) {
-    if (hq.expanded && hq.labels.length && outCount > 0) {
-      smPill.textContent = `~ ${hq.labels.slice(0, 2).join(', ')}`;
-      smPill.title = `Concept-expanded hybrid search (${hq.typoCorrected ? 'typo recovered + ' : ''}synonyms)`;
-      smPill.hidden = false;
-    } else if (wasmTier === 2 && outCount > 0) {
-      smPill.textContent = '≈ fuzzy';
-      smPill.title = 'Typo-tolerant Rust Wasm fuzzy fallback';
-      smPill.hidden = false;
-    } else smPill.hidden = true;
-  }
+  toolbarCtl?.syncSearchChrome?.({ hq, wasmTier, outCount, rawQuery: qInput.value, coreMatchedPaths: qInput.value.trim() && outCount > 0 && outCount <= 600 ? getCoreMatchedPaths(outCount) : [] });
 
   if ((sortMode === 13 || effLiveOnly) && !hasCellSet && areaFilter === -1 && reqFlags === 0 && scopeFilter === -1 && liveActiveByMod.size) {
     const qLow = qInput.value.replace(/\b-?is:[a-z0-9_-]+/gi, '').trim().toLowerCase(), cut = Date.now() - 864e5;
@@ -1279,6 +1282,9 @@ function ensureDossierUiLoaded() {
           openSiliconView,
           toggleLive,
           switchView,
+          isolateGraphModuleSet,
+          openWhatIf: openWhatIfBoard,
+          filterGrad: filterByGradMode,
         });
         return dossierUi;
       })
@@ -1667,6 +1673,13 @@ function openCommandPalette() {
     toggleHud: () => el(hudEl.classList.contains('is-collapsed') ? 'hud-expand' : 'hud-toggle')?.click(),
     resetFrames: () => ensureFramesLoaded(currentMode).then((f) => f?.resetActiveView()),
     applyAudit: (v) => { switchView('index'); applyAuditPreset(v); },
+    openWhatIf: () => openWhatIfBoard(-1),
+    filterGrad: filterByGradMode,
+    conceptRay: async (q, mode) => {
+      await ensureToolbarLoaded(); qInput.value = q; const cnt = runSearch(true);
+      if (mode === 'graph' && cnt > 0) { const ps = getCoreMatchedPaths(cnt); if (ps.length) isolateGraphModuleSet(ps, `Ray: ${q} (${ps.length})`); }
+      else switchView('index');
+    },
   }))).catch(() => { paletteP = null; return null; });
   paletteP.then((p) => p?.toggle());
 }
@@ -1762,7 +1775,7 @@ function ensureGraphMounted() {
         onOpenSilicon: (b) => openSiliconView(b, 'block'), onOpenRiscv: () => switchView('riscv'),
         onOpenDossier: openModuleDossier, onOpenSource: openLeanViewer, onOpenLiveFeed: () => toggleLive(true, 'main'),
         onRenderDossier: (id, h) => ensureDossierUiLoaded().then((ui) => ui.renderModuleDossier(id, h)),
-        onOpenInIndex: (p) => { switchView('index'); qInput.value = p; runSearch(true); },
+        onOpenInIndex: openInIndex,
       });
       graphController = gc;
       const ms = liveUi?.getMainSession?.() || bakedLiveSessions?.main || null;
@@ -1784,118 +1797,46 @@ function ensureGraphMounted() {
 
 function ensureRiscvMounted() {
   if (riscvController) return Promise.resolve(riscvController);
-  if (riscvMountPromise) return riscvMountPromise;
-  riscvMountPromise = (async () => {
-    try {
-      const { mountRiscvCockpit } = await import(assetUrl('/riscv_ui.js'));
-      riscvController = await mountRiscvCockpit(riscvViewEl, {
-        onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
-        onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
-      });
-      riscvController?.setPaused?.(currentMode !== 'riscv');
-      return riscvController;
-    } catch (err) {
-      const st = el('rv-status');
-      if (st) st.textContent = `RISC-V ERR: ${err.message || err}`;
-      return null;
-    } finally {
-      riscvMountPromise = null;
-    }
-  })();
-  return riscvMountPromise;
+  return (riscvMountPromise ||= import(assetUrl('/riscv_ui.js')).then(async ({ mountRiscvCockpit }) => {
+    riscvController = await mountRiscvCockpit(riscvViewEl, { onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenSource: openLeanViewer });
+    riscvController?.setPaused?.(currentMode !== 'riscv');
+    return riscvController;
+  }).catch((e) => { const st = el('rv-status'); if (st) st.textContent = `RISC-V ERR: ${e.message || e}`; return null; }).finally(() => { riscvMountPromise = null; }));
 }
-
 function ensureSocMounted() {
   if (socController) return Promise.resolve(socController);
-  if (socMountPromise) return socMountPromise;
-  socMountPromise = (async () => {
-    try {
-      const { mountSocObservatory } = await import(assetUrl('/soc_ui.js'));
-      socController = await mountSocObservatory(socViewEl, {
-        socDocPromise: ensureSocManifestLoaded(),
-        onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
-        onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
-        onOpenLiveFeed: () => toggleLive(true, 'soc'),
-        onOpenInIndex: (modPath) => {
-          switchView('index');
-          qInput.value = modPath;
-          runSearch(true);
-        },
-        onFlyToGraph: (modPath) => flyToGraphModule(modPath),
-        onOpenRiscv: () => switchView('riscv'),
-      });
-      const socSess = liveUi?.getSocSession?.() || bakedLiveSessions?.soc || null;
-      if (recentSocTraceEvents.length) {
-        socController.ingestLiveEvents(recentSocTraceEvents, socSess);
-      }
-      socController.setPaused(currentMode !== 'soc');
-      return socController;
-    } catch (err) {
-      const st = el('soc-status');
-      if (st) st.textContent = `SOC ERR: ${err.message || err}`;
-      return null;
-    } finally {
-      socMountPromise = null;
-    }
-  })();
-  return socMountPromise;
+  return (socMountPromise ||= import(assetUrl('/soc_ui.js')).then(async ({ mountSocObservatory }) => {
+    socController = await mountSocObservatory(socViewEl, {
+      socDocPromise: ensureSocManifestLoaded(), onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenSource: openLeanViewer,
+      onOpenLiveFeed: () => toggleLive(true, 'soc'), onOpenInIndex: openInIndex, onFlyToGraph: flyToGraphModule, onOpenRiscv: () => switchView('riscv'),
+    });
+    const socSess = liveUi?.getSocSession?.() || bakedLiveSessions?.soc || null;
+    if (recentSocTraceEvents.length) socController.ingestLiveEvents(recentSocTraceEvents, socSess);
+    socController.setPaused(currentMode !== 'soc');
+    return socController;
+  }).catch((e) => { const st = el('soc-status'); if (st) st.textContent = `SOC ERR: ${e.message || e}`; return null; }).finally(() => { socMountPromise = null; }));
 }
-
 function ensureJournalMounted() {
   if (!journalViewEl) return Promise.resolve(null);
   if (journalController) return Promise.resolve(journalController);
-  if (journalMountPromise) return journalMountPromise;
-  journalMountPromise = (async () => {
-    try {
-      const { mountJournalView } = await import(assetUrl('/journal.js'));
-      journalController = await mountJournalView(journalViewEl, {
-        chroniclePromise: ensureChronicleLoaded(),
-        historyPromise: ensureHistoryLoaded(),
-        socDocPromise: ensureSocManifestLoaded(),
-        rows,
-        onFilterIndexModules: (paths, label) => filterIndexByModuleSet(paths, label),
-        onIsolateGraphModules: (paths, label) => isolateGraphModuleSet(paths, label),
-        onViewDeltaInGraph: (msId, chronicleDoc) => openGraphDelta(msId, chronicleDoc),
-        onOpenModuleDossier: (modPath) => openModuleDossierByPath(modPath),
-        onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
-        onOpenSiliconBlock: (blockId) => openSiliconView(blockId, 'block'),
-        onOpenRiscv: () => switchView('riscv'),
-        onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
-        onOpenLive: () => toggleLive(true),
-      });
-      return journalController;
-    } catch (err) {
-      const st = el('journal-status');
-      if (st) st.textContent = `JOURNAL ERR: ${err.message || err}`;
-      return null;
-    } finally {
-      journalMountPromise = null;
-    }
-  })();
-  return journalMountPromise;
+  return (journalMountPromise ||= import(assetUrl('/journal.js')).then(async ({ mountJournalView }) => {
+    journalController = await mountJournalView(journalViewEl, {
+      chroniclePromise: ensureChronicleLoaded(), historyPromise: ensureHistoryLoaded(), socDocPromise: ensureSocManifestLoaded(), rows,
+      onFilterIndexModules: filterIndexByModuleSet, onIsolateGraphModules: isolateGraphModuleSet, onViewDeltaInGraph: openGraphDelta,
+      onOpenModuleDossier: openModuleDossierByPath, onOpenSource: openLeanViewer, onOpenSiliconBlock: (b) => openSiliconView(b, 'block'),
+      onOpenRiscv: () => switchView('riscv'), onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenLive: () => toggleLive(true),
+    });
+    return journalController;
+  }).catch((e) => { const st = el('journal-status'); if (st) st.textContent = `JOURNAL ERR: ${e.message || e}`; return null; }).finally(() => { journalMountPromise = null; }));
 }
-
 async function ensureControlMounted() {
   if (controlController || controlLoading || !controlViewEl) return;
   controlLoading = true;
   try {
     const { mountControlLab } = await import(assetUrl('/control_ui.js'));
-    controlController = await mountControlLab(controlViewEl, {
-      onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
-      onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
-      onOpenInIndex: (modPath) => {
-        switchView('index');
-        qInput.value = modPath;
-        runSearch(true);
-      },
-    });
+    controlController = await mountControlLab(controlViewEl, { onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenSource: openLeanViewer, onOpenInIndex: openInIndex });
     controlController?.setPaused(currentMode !== 'control');
-  } catch (err) {
-    const st = el('ctrl-status');
-    if (st) st.textContent = `CONTROL ERR: ${err.message || err}`;
-  } finally {
-    controlLoading = false;
-  }
+  } catch (e) { const st = el('ctrl-status'); if (st) st.textContent = `CONTROL ERR: ${e.message || e}`; } finally { controlLoading = false; }
 }
 
 function parseLabHash(h) {
@@ -1945,17 +1886,8 @@ async function ensureLabMounted(initialTab = null) {
       onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
       onOpenLive: () => toggleLive(true, 'main'),
       getProofMap: () => proofMap,
-      onOpenInIndex: (modPath) => {
-        switchView('index');
-        qInput.value = modPath;
-        runSearch(true);
-      },
-      onOpenInGraph: () => {
-        switchView('graph');
-        setTimeout(() => {
-          document.querySelector('[data-lens="empirical"]')?.click();
-        }, 120);
-      },
+      onOpenInIndex: openInIndex,
+      onOpenInGraph: () => { switchView('graph'); setTimeout(() => document.querySelector('[data-lens="empirical"]')?.click(), 120); },
     });
     if (pendingLabTab && pendingLabTab !== tabAtMount) {
       labController.setLabTab?.(pendingLabTab);
@@ -1977,7 +1909,7 @@ async function ensureEngineMounted() {
     engineController = await mountEngineObservatory(engineViewEl, {
       onVerifyProof: (k) => ensureKernelDrawer(true, k),
       onOpenSource: (m, o) => openLeanViewer(m, o),
-      onOpenInIndex: (m) => { switchView('index'); qInput.value = m; runSearch(true); },
+      onOpenInIndex: openInIndex,
     });
   } catch (err) {
     engineViewEl.textContent = `ENGINE ERR: ${err.message || err}`;
@@ -2127,6 +2059,7 @@ function wireEvents() {
       const open = moreFiltersPop.hidden;
       moreFiltersPop.hidden = !open;
       moreFiltersBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) ensureToolbarLoaded();
     });
     document.addEventListener('click', (e) => {
       if (!moreFiltersPop.hidden && !e.target.closest('.more-filters-wrap')) {

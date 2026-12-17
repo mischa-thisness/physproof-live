@@ -224,6 +224,12 @@
               </select>
               <button id="filters-reset-btn" class="btn" type="button">RESET ALL</button>
             </div>
+            <div class="mfp-sec mfp-row">
+              <span class="mfp-lbl">FRONTIER</span>
+              <button id="mfp-whatif-btn" class="btn mfp-chip mfp-whatif" type="button" title="Simulate discharging sorry/axiom bottlenecks in Rust ui.wasm to compute true marginal transitive purity unlocks">◈ What-If Purity</button>
+              <button id="mfp-grad-zero" class="btn mfp-chip" type="button" title="Filter to Zero-Mathlib modules (0 Mathlib · 0 TauCeti imports — ready for physproof-system / nanoda_lib)">Zero-Mathlib (0)</button>
+              <button id="mfp-grad-near" class="btn mfp-chip" type="button" title="Filter to Near-Zero-Mathlib modules (1–5 external Mathlib/TauCeti imports away from Zero-Mathlib graduation)">Near-0 (≤5)</button>
+            </div>
             <div class="mfp-hint">Query operators: <code>is:pure</code> <code>is:tainted</code> <code>is:guarded</code> <code>is:nd</code> <code>is:pillar</code> <code>is:scoped</code> <code>is:gap</code> <code>-is:vendor</code> <code>scope:clauses</code> <code>depth:&gt;20</code></div>
           </div>
         </div>
@@ -238,6 +244,7 @@
       </div>
       <div class="index-filter-status">
         <span id="search-mode-pill" class="index-cell-pill search-mode-pill" hidden></span>
+        <button id="search-graph-btn" class="btn btn-xs search-graph-btn" type="button" hidden title="Concept Ray: isolate current INDEX search matches inside the WebGPU #graph Observatory">⌖ GRAPH</button>
         <span id="index-active-filter" class="index-cell-pill" hidden><span id="index-active-filter-txt"></span><button id="index-active-clear" class="btn btn-xs btn-round btn-round-sm" type="button" aria-label="Clear active filter">✕</button></span>
         <span id="index-cell-pill" class="index-cell-pill" hidden><span id="index-cell-lbl"></span><button id="index-cell-clear" class="btn btn-xs btn-round btn-round-sm" type="button" aria-label="Clear E×B cell filter">✕</button></span>
       </div>

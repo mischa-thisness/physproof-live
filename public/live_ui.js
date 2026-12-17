@@ -5758,7 +5758,7 @@ export function createLiveUi(ctx) {
     axisEl.replaceChildren(frag);
   }
 
-  const { renderCompactRigStrip } = createLiveRigStrip({
+  const { renderCompactRigStrip, renderFleetRibbon } = createLiveRigStrip({
     createTelIcon,
     createColabLogoSvg,
     classifyMachineSpec,
@@ -7939,45 +7939,14 @@ export function createLiveUi(ctx) {
   }
 
   function syncBuildInstanceTabs(build) {
-    const runs = Array.isArray(build?.recent_runs) ? build.recent_runs : [];
     const curId = selectedBuildRunId || build?.run_id || '';
-    const liveRuns = runs
-      .filter((r) => effectiveRunStatus(r) === 'running')
-      .sort((a, b) => (a.started_at || 0) - (b.started_at || 0) || a.run_id.localeCompare(b.run_id));
-    if (rigInstTabsEl) {
-      if (liveRuns.length >= 2) {
-        rigInstTabsEl.hidden = false;
-        const rFrag = document.createDocumentFragment();
-        for (const r of liveRuns) {
-          const isActive = r.run_id === curId;
-          const cached = buildSnapshotsByRunId.get(r.run_id);
-          const lastSmp = cached?.samples?.length ? cached.samples[cached.samples.length - 1] : null;
-          const cpuPct = lastSmp ? lastSmp.cpu_pct : r.last_cpu_pct;
-          const geo = r.edge_colo || cached?.host?.edge_colo || shortColabHw(r);
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.role = 'tab';
-          b.className = `rig-inst-tab${isActive ? ' active' : ''}`;
-          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
-          b.title = `Switch active Colab telemetry strip to ${r.run_id} (${shortColabHw(r)} · ${shortColabGeo(r)})`;
-          const dot = document.createElement('span');
-          dot.className = 'dot streaming';
-          b.append(dot, document.createTextNode(`${shortRunId(r.run_id)} ${geo}`));
-          if (typeof cpuPct === 'number' && Number.isFinite(cpuPct)) {
-            const sp = document.createElement('span');
-            sp.className = 'rit-cpu';
-            sp.textContent = `${Math.round(cpuPct)}%`;
-            b.appendChild(sp);
-          }
-          b.addEventListener('click', () => selectBuildRun(r.run_id));
-          rFrag.appendChild(b);
-        }
-        rigInstTabsEl.replaceChildren(rFrag);
-      } else {
-        rigInstTabsEl.hidden = true;
-        rigInstTabsEl.replaceChildren();
-      }
-    }
+    renderFleetRibbon({
+      tabsEl: rigInstTabsEl,
+      build,
+      curId,
+      buildSnapshotsByRunId,
+      onSelectRun: selectBuildRun,
+    });
     if (buildDeck && ctx.getCurrentMode() === 'telemetry') {
       buildDeck.syncBuildInstanceTabs(build);
     }

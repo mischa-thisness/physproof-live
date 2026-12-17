@@ -60,3 +60,45 @@ export function uiHistogramEdges(e, values, edges, positiveOnly = true) {
   const meta = new Float64Array(e.memory.buffer, outPtr + 128, 4);
   return { counts, valid, maxBin: Math.round(meta[3]) };
 }
+
+export function uiWhatIfLoadPplg(e, pplgBytes) {
+  if (!e || !pplgBytes || typeof e.whatif_load_pplg !== 'function') return null;
+  const u8 = pplgBytes instanceof Uint8Array ? pplgBytes : new Uint8Array(pplgBytes);
+  const ptr = e.bulk_ptr(u8.byteLength);
+  if (!ptr) return null;
+  new Uint8Array(e.memory.buffer, ptr, u8.byteLength).set(u8);
+  const v = e.whatif_load_pplg(u8.byteLength);
+  if (!v) return null;
+  const o = new Uint32Array(e.memory.buffer, e.out_ptr(), 4);
+  return { nodeCount: o[0], projTotal: o[1], basePure: o[2], debtRoots: o[3] };
+}
+
+export function uiWhatIfSimulate(e, clearIds = [], debtMask = 6) {
+  if (!e || typeof e.whatif_simulate !== 'function') return null;
+  const qPtr = e.query_ptr();
+  const n = Math.min(64, clearIds.length);
+  const q32 = new Uint32Array(e.memory.buffer, qPtr, n);
+  for (let i = 0; i < n; i++) q32[i] = clearIds[i] >>> 0;
+  e.whatif_simulate(n, debtMask >>> 0);
+  const o = new Uint32Array(e.memory.buffer, e.out_ptr(), 5);
+  const unlockedCount = o[3];
+  const unlockedIds = unlockedCount > 0
+    ? Array.from(new Uint32Array(e.memory.buffer, e.whatif_unlocked_ptr(), unlockedCount))
+    : [];
+  return { projTotal: o[0], basePure: o[1], simPure: o[2], unlockedCount, remainingRoots: o[4], unlockedIds };
+}
+
+export function uiWhatIfRankMarginal(e, clearIds = [], debtMask = 6, maxOut = 64) {
+  if (!e || typeof e.whatif_rank_marginal !== 'function') return [];
+  const qPtr = e.query_ptr();
+  const n = Math.min(64, clearIds.length);
+  const q32 = new Uint32Array(e.memory.buffer, qPtr, n);
+  for (let i = 0; i < n; i++) q32[i] = clearIds[i] >>> 0;
+  const cnt = e.whatif_rank_marginal(n, debtMask >>> 0, Math.min(128, maxOut));
+  const raw = new Uint32Array(e.memory.buffer, e.whatif_rank_ptr(), cnt * 3);
+  const out = [];
+  for (let i = 0; i < cnt; i++) {
+    out.push({ id: raw[i * 3], marginal: raw[i * 3 + 1], rawBlast: raw[i * 3 + 2] });
+  }
+  return out;
+}

@@ -369,3 +369,4 @@
 .g-lens-cat-lbl{font-size:9px;letter-spacing:.08em;color:var(--ink-3)}
 .g-lens-cat-btns{display:flex;flex-wrap:wrap;gap:4px}
 .g-lens-cat-btns .fbtn{border:1px solid var(--rule-hi);padding:3px 7px;font-size:10.5px}
+#graph-search-cnt:not(:empty){background:#02060c;padding:0 5px;border:1px solid rgba(56,189,248,.35);border-radius:2px;color:var(--live)}

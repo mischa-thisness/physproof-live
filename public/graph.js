@@ -2277,7 +2277,8 @@ function isNoiseTraceEvent(ev) {
     }
     if (searchCntEl) {
       if (customIsolateSet) searchCntEl.textContent = `${customIsolateSet.label}`;
-      else searchCntEl.textContent = anyFilter ? `${matchCount}` : '';
+      else if (anyFilter) searchCntEl.textContent = searchModeLabel ? `${searchModeLabel} · ${matchCount}` : `${matchCount}`;
+      else searchCntEl.textContent = '';
     }
     stateDirty = true;
     return matchCount;
@@ -4760,28 +4761,59 @@ function isNoiseTraceEvent(ev) {
     }
   }
 
+  let graphHybridMod = null;
+  let graphHybridP = null;
+  let searchModeLabel = '';
+  function ensureGraphHybrid() {
+    if (graphHybridMod) return Promise.resolve(graphHybridMod);
+    graphHybridP ||= import(assetUrl('/index_toolbar.js')).then((m) => {
+      graphHybridMod = m;
+      if (searchInput?.value?.trim()) runGraphSearch(false);
+      return m;
+    }).catch(() => { graphHybridP = null; return null; });
+    return graphHybridP;
+  }
+
   function runGraphSearch(flyToFirst = false) {
-    const q = (searchInput?.value || '').trim().toLowerCase();
+    const rawQ = (searchInput?.value || '').trim();
+    const q = rawQ.toLowerCase();
+    if (q.length > 0 && customIsolateSet) customIsolateSet = null;
     searchMatchMask.fill(0);
     searchMatches = [];
+    searchModeLabel = '';
     if (q.length > 0) {
-      const terms = q.split(/\s+/).filter(Boolean);
-      for (let i = 0; i < rows.length && i < nodeCount; i++) {
-        if (isHiddenBarrel(i)) continue;
-        const modTags = tagsByModId.get(i);
-        const tagHay = modTags ? modTags.map((t) => `${t.id} ${t.label} ${t.group} ${t.tier}`).join(' ') : '';
-        const silMeta = siliconMap?.get(rows[i].path);
-        const silHay = silMeta ? `silicon soc rtl ${silMeta.block} ${silMeta.label}` : '';
-        const hay = `${rows[i].path} ${rows[i].desc} ${tagHay} ${silHay}`.toLowerCase();
-        if (terms.every((t) => hay.includes(t))) {
-          searchMatchMask[i] = 1;
-          searchMatches.push(i);
+      if (!graphHybridMod && !graphHybridP) ensureGraphHybrid();
+      const hq = graphHybridMod ? graphHybridMod.expandHybridQuery(rawQ) : { query: q, expanded: false, labels: [] };
+      const matchFn = graphHybridMod?.matchesHybridText;
+      const effQ = hq.query;
+      const terms = effQ.toLowerCase().split(/\s+/).filter(Boolean);
+      const runPass = (fuzzy) => {
+        for (let i = 0; i < rows.length && i < nodeCount; i++) {
+          if (isHiddenBarrel(i)) continue;
+          const modTags = tagsByModId.get(i);
+          const tagHay = modTags ? modTags.map((t) => `${t.id} ${t.label} ${t.group} ${t.tier}`).join(' ') : '';
+          const silMeta = siliconMap?.get(rows[i].path);
+          const silHay = silMeta ? `silicon soc rtl ${silMeta.block} ${silMeta.label}` : '';
+          const hay = `${rows[i].path} ${rows[i].desc} ${tagHay} ${silHay}`.toLowerCase();
+          const ok = matchFn ? matchFn(hay, effQ, fuzzy) : terms.every((t) => hay.includes(t));
+          if (ok) {
+            searchMatchMask[i] = 1;
+            searchMatches.push(i);
+          }
         }
+      };
+      runPass(false);
+      if (searchMatches.length === 0 && matchFn && q.length >= 4) {
+        runPass(true);
+        if (searchMatches.length > 0) searchModeLabel = '≈ fuzzy';
+      } else if (hq.expanded && hq.labels.length && searchMatches.length > 0) {
+        searchModeLabel = `~ ${hq.labels[0]}`;
       }
     }
     refreshFlagBits();
     if (flyToFirst && searchMatches.length > 0) {
-      flyToNode(searchMatches[0], 2.5, true);
+      if (searchMatches.length > 1 && searchMatches.length <= 120) frameNodeIdSet(new Set(searchMatches));
+      else flyToNode(searchMatches[0], 2.5, true);
     }
   }
 
