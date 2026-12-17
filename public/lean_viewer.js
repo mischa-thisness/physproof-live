@@ -747,6 +747,7 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
     if (/^(?:silicon|os|os-aeneas|isa|integration)\//i.test(cleanRel)) return mk('system', cleanRel);
     if (/^firmware\//i.test(cleanRel)) return mk('system', `os/${cleanRel}`);
     if (/^(?:crates|src|scripts|public|dossiers|chronicle)\//i.test(cleanRel) && !opts.repo) return mk('live', cleanRel);
+    if (/^(?:campaigns|guards|wave2|tools)\//i.test(cleanRel) && !opts.repo) return mk('forge', cleanRel);
     const defRepo = opts.repo || 'physproof';
     return mk(defRepo, cleanRel, defRepo === 'physproof' || defRepo === 'system' || defRepo === 'live' || defRepo === 'forge' ? 'main' : '');
   }
@@ -803,6 +804,11 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   }
   if (p.startsWith('PhysProofSoC.')) return mk('system', `silicon/${slashPath}`);
   if (p.startsWith('PhysProofSystem.')) return mk('system', `integration/${slashPath}`);
+  if (p.startsWith('VerifiedMetal.')) {
+    if (/Stage0|VmStage0|Lrat/i.test(p)) return mk('system', 'silicon/PhysProofSoC/Lrat0.lean');
+    if (/Pcbm|Control/i.test(p)) return mk('forge', 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md');
+    return mk('forge', 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md');
+  }
 
   if (p.startsWith('OAI.')) return mk('physproof', `${oaiVendorPrefix(p)}${slashPath}`);
   if (p.startsWith('EllipticPdes.')) return mk('physproof', `vendor/elliptic-pde/${slashPath}`);

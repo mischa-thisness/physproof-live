@@ -181,6 +181,8 @@ const SCOPE_LEDGER = [
   { id: 'PP-0032', grade: 'WHOLE', claim: 'HO Shadow Hamiltonian Bound', scope: 'Exact H̃_HO invariant for |hω|<2; no Gevrey BEA or nonlinear exact H overclaim.' },
   { id: 'PP-0033', grade: 'WHOLE', claim: 'Multi-DOF Discrete Noether', scope: 'Exact telescoping p_d conservation + ℝⁿ translation & SO(2) angular momentum.' },
   { id: 'PP-0142–4', grade: 'NEG CTRL', claim: 'Euler / RK4 / Adaptive-h', scope: 'Kernel-proved blowup, non-symplecticity (569/576), and det=9/4 counterexample.' },
+  { id: 'VM-PCBM', grade: 'PURE', claim: 'Verified Metal .pcbm ZOH Target', scope: 'Zero-OS Q4.11 fixed-point ZOH bare-metal payload admitted by Stage-0 VCG+Lrat0 (0 heap, bounded WCET, locked NAPOT PMP).' },
+  { id: 'PP-0036+', grade: 'CLAUSES', claim: 'Tri-Ultra G4 96GB Polytope CROWN', scope: 'Coordinated 24GB GPU + U2 G4 96GB queue for 4D CartPole, 6D Quadrotor & 2-Qubit Lindblad Q4.11/SDP-CROWN certificates (DR-20261217-28F2).' },
 ];
 
 const Q_SCALE = 1048576;
@@ -540,6 +542,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       ['ZOH STEP / DAMPING', 'h = 1/16 · γ = 127/128', ''],
       ['BASIN / TRAP', 'Ω₀.₅ (V ≤ 0.5) → B₀.₀₆₂₅ (V ≤ 1/64)', 'c-live'],
       ['CERT SHA-256', certBundle?.sha256 ? `${certBundle.sha256.slice(0, 16)}…` : '3cebea99286e…', ''],
+      ['BARE-METAL TARGET', 'Verified Metal .pcbm (Stage-0 VCG + Lrat0 CIC₀)', 'c-pure'],
+      ['TRI-ULTRA QUEUE', '24GB GPU + U2 G4 96GB (4D/6D Polytope CROWN)', 'c-live'],
     ]) {
       const box = document.createElement('div');
       box.className = 'ctrl-mlp-kv';
@@ -550,8 +554,48 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
     const note = document.createElement('div');
     note.className = 'ctrl-mlp-note';
-    note.textContent = 'Every cell in the 592-leaf Branch-and-Bound partition is discharged via exact rational Q4.11 CROWN linear relaxations inside Lean 4 (zero floating-point trust).';
-    frag.append(grid, note);
+    note.textContent =
+      'Every cell in the 592-leaf Branch-and-Bound partition is discharged via exact rational Q4.11 CROWN linear relaxations inside Lean 4 (zero floating-point trust) and targets zero-OS Verified Metal .pcbm deployment.';
+    const actRow = document.createElement('div');
+    actRow.className = 'lab-sb-btns';
+    if (onOpenSource) {
+      const bDr = document.createElement('button');
+      bDr.type = 'button';
+      bDr.className = 'btn btn-xs btn-verify';
+      bDr.textContent = 'DR-20261217-28F2';
+      bDr.addEventListener('click', () =>
+        onOpenSource('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
+          repo: 'forge',
+          title: 'DR-20261217-28F2',
+        })
+      );
+      const bPlan = document.createElement('button');
+      bPlan.type = 'button';
+      bPlan.className = 'btn btn-xs';
+      bPlan.textContent = 'MASTER PLAN';
+      bPlan.addEventListener('click', () =>
+        onOpenSource('docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md', {
+          repo: 'forge',
+          title: 'Tri-Ultra & Verified Metal Master Plan',
+        })
+      );
+      const bLrat = document.createElement('button');
+      bLrat.type = 'button';
+      bLrat.className = 'btn btn-xs';
+      bLrat.textContent = 'Lrat0.lean (CIC₀)';
+      bLrat.addEventListener('click', () =>
+        onOpenSource('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
+      );
+      actRow.append(bDr, bPlan, bLrat);
+    }
+    const aMetal = document.createElement('a');
+    aMetal.className = 'btn btn-xs';
+    aMetal.href = 'https://metal.thisness.us/';
+    aMetal.target = '_blank';
+    aMetal.rel = 'noopener';
+    aMetal.textContent = 'VERIFIED METAL ↗';
+    actRow.appendChild(aMetal);
+    frag.append(grid, note, actRow);
     mlpPanelEl.replaceChildren(frag);
   }
 

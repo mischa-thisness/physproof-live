@@ -1734,6 +1734,39 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       microGrid.appendChild(card);
     }
 
+    // Verified Metal Layer-0 Hardware Conformance & QF_ABV Lab Card
+    const vmCard = tip(domEl('article', 'lv2-micro-card is-pure'), 'lab.v2.lens_microlabs');
+    vmCard.append(
+      domEl('span', 'lv2-pill lv2-st-e4', 'VERIFIED METAL · LAYER 0 · .HCD + LRAT0'),
+      domEl('h3', 'lv2-micro-title', 'Trace2FSM (.hcd) & metal-smt QF_ABV Hardware Lab'),
+      domEl(
+        'p',
+        'lv2-micro-desc',
+        'Active L* Mealy/Moore peripheral contract discovery across VirtioNet (7-state), NvmeQueue (8-state) & AppleDcpDart (8-state) with 5/5 killed capability mutants, CDCL(T) QF_ABV+LRAT bit-blasting, and pure-CIC₀ PhysProofSoC.Lrat0 replay.'
+      )
+    );
+    const vmBtns = domEl('div', 'lv2-actions');
+    const bVmLrat = domEl('button', 'btn btn-xs btn-verify', 'INSPECT Lrat0.lean (CIC₀)');
+    bVmLrat.type = 'button';
+    bVmLrat.addEventListener('click', () =>
+      onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
+    );
+    const bVmDr = domEl('button', 'btn btn-xs', 'READ DR-20261217-28F2');
+    bVmDr.type = 'button';
+    bVmDr.addEventListener('click', () =>
+      onOpenSource?.('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
+        repo: 'forge',
+        title: 'DR-20261217-28F2',
+      })
+    );
+    const aVmSite = domEl('a', 'btn btn-xs', 'OPEN METAL.THISNESS.US ↗');
+    aVmSite.href = 'https://metal.thisness.us/';
+    aVmSite.target = '_blank';
+    aVmSite.rel = 'noopener';
+    vmBtns.append(bVmLrat, bVmDr, aVmSite);
+    vmCard.appendChild(vmBtns);
+    microGrid.appendChild(vmCard);
+
     // Shard byte-budget & provenance manifest card
     const provHdr = domEl('div', 'lv2-panel-title', '3-SHARD PROVENANCE & COLD-BOOT INVARIANTS');
     const provGrid = domEl('div', 'lv2-meta-grid');
@@ -1830,7 +1863,52 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     bIdx.addEventListener('click', () => onOpenInIndex?.('PhysProof.Validation'));
     ctaRow.append(bFull, bIdx, tip(domEl('span', 'lv2-pill lv2-st-e4', `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}…`), 'lab.v2.cu_receipt'));
 
-    panel.append(hdr, kpiRow, waveGrid, ctaRow);
+    // Tri-Ultra (3x Ultra-20x) + Dual-Host Native Extreme + PT Protopia Coordinated Compute Pool
+    const triHdr = domEl(
+      'div',
+      'lv2-panel-title',
+      'TRI-ULTRA (3× ULTRA-20X) + DUAL-HOST NATIVE EXTREME + PT PROTOPIA FLEET GOVERNANCE (DR-20261217-28F2)'
+    );
+    const triGrid = domEl('div', 'lv2-meta-grid');
+    for (const [k, v, cls] of [
+      ['3× COLAB AI ULTRA TREASURY', '9,994.17 CU banked (U1 4,994.17 · U2 2,500.00 · U3 2,500.00) · 7,500 CU/mo', 'is-pure'],
+      ['PT PROTOPIA FAIR-SHARE CAP', '165 / 220 CU/day (115 PhysProof+Metal · 50 PT Protopia) · 5,500 CU 3-pool floor', 'is-neon'],
+      ['DUAL-HOST NATIVE EXTREME', '24 GB Blackwell GPU (175W 0xE0) + Apple Silicon High-Power · <2s presence yield', 'is-pure'],
+      ['GATE-0 & $1.00 BILLING CAP', '77/77 Forge guard mutants · 166/166 tests · $1.00 GCP stop-billing-cap active', 'is-pure'],
+    ]) {
+      const kv = tip(domEl('div', 'lv2-kv'), 'lab.quest.cu_meter');
+      kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
+      triGrid.appendChild(kv);
+    }
+    const triActions = domEl('div', 'lv2-actions');
+    const bTriDr = domEl('button', 'btn btn-xs btn-verify', 'READ DR-20261217-28F2 RESEARCH');
+    bTriDr.type = 'button';
+    bTriDr.addEventListener('click', () =>
+      onOpenSource?.('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
+        repo: 'forge',
+        title: 'DR-20261217-28F2',
+      })
+    );
+    const bTriPlan = domEl('button', 'btn btn-xs', 'READ MASTER IMPLEMENTATION PLAN');
+    bTriPlan.type = 'button';
+    bTriPlan.addEventListener('click', () =>
+      onOpenSource?.('docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md', {
+        repo: 'forge',
+        title: 'Tri-Ultra & Verified Metal Master Plan',
+      })
+    );
+    const bTriArb = domEl('button', 'btn btn-xs', 'INSPECT fleet_arbiter.py');
+    bTriArb.type = 'button';
+    bTriArb.addEventListener('click', () =>
+      onOpenSource?.('campaigns/fleet_arbiter.py', { repo: 'forge', title: 'campaigns/fleet_arbiter.py' })
+    );
+    const aTriVm = domEl('a', 'btn btn-xs', 'VERIFIED METAL OBSERVATORY ↗');
+    aTriVm.href = 'https://metal.thisness.us/';
+    aTriVm.target = '_blank';
+    aTriVm.rel = 'noopener';
+    triActions.append(bTriDr, bTriPlan, bTriArb, aTriVm);
+
+    panel.append(hdr, kpiRow, waveGrid, ctaRow, triHdr, triGrid, triActions);
     host.appendChild(panel);
   }
 

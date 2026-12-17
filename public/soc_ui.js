@@ -1698,6 +1698,61 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     if (!rtlProofsEl) return;
     const chain = Array.isArray(manifest?.theorem_to_silicon_chain) ? manifest.theorem_to_silicon_chain : [];
     const frag = document.createDocumentFragment();
+
+    // Layer 0 Verified Metal Bridge: Pure-CIC_0 Lrat0 + Stage-0 VCG CNF Binding
+    const vmRow = document.createElement('div');
+    vmRow.className = 'rv-thm-row';
+    const vmTop = document.createElement('div');
+    vmTop.className = 'rv-thm-top';
+    const vmName = document.createElement('span');
+    vmName.className = 'rv-thm-name';
+    vmName.textContent = 'PhysProofSoC.Lrat0.lrat0_stage0_cic0_headline_bundle';
+    const vmBadges = document.createElement('span');
+    vmBadges.className = 'rv-pmp-badges';
+    const vmB1 = document.createElement('span');
+    vmB1.className = 'badge badge-wx';
+    vmB1.textContent = 'VERIFIED METAL · STAGE-0 VCG+LRAT0';
+    const vmB2 = document.createElement('span');
+    vmB2.className = 'badge badge-lock';
+    vmB2.textContent = 'PURE CIC₀ · 0 AX · 4/4 MUTANTS KILLED';
+    vmBadges.append(vmB1, vmB2);
+    if (onOpenSource) {
+      const vmSrcBtn = document.createElement('button');
+      vmSrcBtn.type = 'button';
+      vmSrcBtn.className = 'btn btn-xs btn-verify';
+      vmSrcBtn.textContent = 'LEAN (CIC₀)';
+      vmSrcBtn.title = 'Open pure-CIC_0 silicon/PhysProofSoC/Lrat0.lean in Sanctuary Viewer';
+      vmSrcBtn.addEventListener('click', () =>
+        onOpenSource('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
+      );
+      const vmDrBtn = document.createElement('button');
+      vmDrBtn.type = 'button';
+      vmDrBtn.className = 'btn btn-xs';
+      vmDrBtn.textContent = 'DR-20261217-28F2';
+      vmDrBtn.title = 'Open Tri-Ultra & Verified Metal Deep Research Monograph';
+      vmDrBtn.addEventListener('click', () =>
+        onOpenSource('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
+          repo: 'forge',
+          title: 'DR-20261217-28F2',
+        })
+      );
+      vmBadges.append(vmSrcBtn, vmDrBtn);
+    }
+    const vmExt = document.createElement('a');
+    vmExt.className = 'btn btn-xs';
+    vmExt.href = 'https://metal.thisness.us/';
+    vmExt.target = '_blank';
+    vmExt.rel = 'noopener';
+    vmExt.textContent = 'METAL.THISNESS.US ↗';
+    vmBadges.appendChild(vmExt);
+    vmTop.append(vmName, vmBadges);
+    const vmProp = document.createElement('div');
+    vmProp.className = 'rv-thm-prop';
+    vmProp.textContent =
+      'Closes arXiv:2611.28704 VMP1 dummy-CNF forgery: proves linear-time RUP+Delete LRAT soundness (verifyLrat0_sound_unsat, 289 decls, 0 axioms, 0 Quot) bound to Verified Metal Stage-0 RV64IM VCG 7-clause refutation CNF (270 B .pcbm).';
+    vmRow.append(vmTop, vmProp);
+    frag.appendChild(vmRow);
+
     for (const item of chain) {
       const row = document.createElement('div');
       row.className = 'rv-thm-row';
@@ -1766,6 +1821,27 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       tr.append(tdId, tdTier, tdLayer, tdClaim, tdScope);
       frag.appendChild(tr);
     }
+    // Layer-0 Verified Metal Stage-0 VCG + Pure-CIC_0 Lrat0 Bridge Ledger Row
+    const vmTr = document.createElement('tr');
+    const vmId = document.createElement('td');
+    vmId.textContent = 'VM-LRAT0';
+    const vmTierTd = document.createElement('td');
+    const vmBadge = document.createElement('span');
+    vmBadge.className = 'badge c-pure';
+    vmBadge.textContent = tierColorRgba('lean_kernel_proved').tag;
+    vmTierTd.appendChild(vmBadge);
+    const vmLayer = document.createElement('td');
+    vmLayer.textContent = 'L0 ↔ L1 Bare-Metal';
+    const vmClaim = document.createElement('td');
+    vmClaim.className = 'soc-wrap-td';
+    vmClaim.textContent =
+      'Pure-CIC₀ linear-time RUP+Delete LRAT & Stage-0 VCG 7-clause refutation soundness (PhysProofSoC.Lrat0, 0 axioms, 0 Quot, 4/4 mutants L1..L4 killed) paired with #![no_std] verified-metal VMP1 .pcbm admission.';
+    const vmScope = document.createElement('td');
+    vmScope.className = 'soc-wrap-td soc-muted-td';
+    vmScope.textContent =
+      'Binds VMP1 proof bytes strictly to Stage-0 RV64IM VCG clauses (rejecting forged [[1],[-1]] dummy CNFs); COTS IOMMU/DART/SMMUv3/VT-d DMA & speculation fences remain explicit hardware TCB (verified-metal/TRUST.md).';
+    vmTr.append(vmId, vmTierTd, vmLayer, vmClaim, vmScope);
+    frag.appendChild(vmTr);
     ledgerBodyEl.replaceChildren(frag);
   }
 

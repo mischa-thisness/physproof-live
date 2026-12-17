@@ -1,6 +1,6 @@
 // PhysProof Live — Canonical Zero-DOM Pure-ESM 5-Repo Docs & TRUST.md Catalog
 // Shared by docs_catalog.js, src/agent_interop.ts (Remote MCP #16), public/webmcp.js (WebMCP #16), and tests.
-// Indexes 100% (79/79) of docs/**/*.md across all 5 repos + all 5 root TRUST.md contracts + PhysProof/NOTICE.md.
+// Indexes 100% (81/81) of docs/**/*.md across all 5 repos + all 5 root TRUST.md contracts + PhysProof/NOTICE.md.
 
 export const REPO_SLUG = {
   physproof: 'PhysProof',
@@ -52,6 +52,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra (3× Ultra-20x + RTX 5090 + Apple Silicon) Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'PhysProof Corpus-Wide Module & Dossier Audit, 9-Pillar GUT-PCI Unification, TauCeti Upstream & 54-Cone Swarm Investigation', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
           { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 Micro-Kernel, Space-Bounded Landauer/LHL Thermo & Parametric Witnesses Synthesis', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 Dynamic Dictionaries & Lean 4 Clean-Room Synthesis Across PhysProof Stack', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
@@ -78,6 +79,7 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS, NOTICES & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Stage-0 VCG+LRAT0 Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Corpus-Wide Module & Dossier v3 Upgrade, 9-Pillar GUT-PCI Unification, TauCeti Upstream & 54-Cone Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Formalization Evaluation & Paper #166 (Dupuis Rényi PA) Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Clean-Room arXiv:2612.15100 Synthesis (Phases A, B & C) Launch Prompt', repo: 'physproof', path: 'docs/blueprints/2026-12-15_arxiv_2612_15100_phases_a_b_c_launch_prompt.md' },
@@ -137,6 +139,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Stage-0 VCG+LRAT0 Master Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'Corpus-Wide Module & Dossier v3 Audit, 9-Pillar GUT-PCI Unification & TauCeti Upstream Investigation', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: '6-Wave Corpus Dossier v3, GUT-PCI Unification & Per-Wave #journal Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
           { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 Micro-Kernel, Space-Bounded Landauer/LHL Thermo & 4 Blind-Audit Catches Synthesis', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },
@@ -172,6 +176,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & DEEP RESEARCH',
         items: [
+          { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Verified Metal Stage-0 VCG+LRAT0, Zero-OS .pcbm Runtime & Tri-Ultra Compute Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Verified Metal Bare-Metal Stage-0 VCG+LRAT0 & RV64GC Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 Headroom, ConstTime Orthogonality & Vault Anti-DoS Audit', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
           { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Tier-0 Pure-CIC Carve-Out & BitVec Type-Cone Ruling', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
           { kind: 'DR', tag: 'DR-20261213-D264', title: 'Proof-Carrying Global Compute: Engineering & Citizen-PoVW Blueprint', repo: 'system', path: 'docs/research/DR-20261213-D264_proof_carrying_global_compute_blueprint.md' },
@@ -200,6 +206,8 @@ export const PANEL_DOCS = {
       {
         label: 'SILICON BLUEPRINT & COUNCIL',
         items: [
+          { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Pure-CIC_0 Lrat0 Silicon Verifier, Trace2FSM .hcd Contracts & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery & Verified Metal Stage-0 VCG+LRAT0 Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Option-C Hybrid CMOS Static Discipline (Cmos0 / SOC-014)', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tier-0 Pure-CIC Zero-Axiom Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'PhysProof-SoC Architectural Blueprint (v0.1 → v1.0)', repo: 'system', path: 'docs/blueprints/2026-12-05_physproof_soc_blueprint.md' },
@@ -232,6 +240,8 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH & PLAN',
         items: [
+          { kind: 'DR', tag: 'DR-20261217-28F2', title: 'High-DOF Q4.11 Polytope/SDP-CROWN on G4 96GB + RTX 5090 & Verified Metal .pcbm Control Target', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Lane 1 High-DOF Neural Control & Verified Metal .pcbm Master Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'DR', tag: 'DR-20261206-T5NC', title: 'Track 5: Certified Neural Control & Symplectic Viz', repo: 'physproof', path: 'docs/research/DR-20261206-T5NC_track5_neural_control_symplectic_live_viz.md' },
           { kind: 'DR', tag: 'DR-20261207-LPDE', title: 'LeanPDE Ecosystem Applicability Audit', repo: 'physproof', path: 'docs/research/DR-20261207-LPDE_leanpde_physproof_applicability.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Track 5A/5B Council-Locked Execution Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-07_track5_session_plan.md' },
@@ -264,6 +274,8 @@ export const PANEL_DOCS = {
       {
         label: 'EMPIRICAL GROUNDING, FORGE WAVE 2/3 & #LAB V2',
         items: [
+          { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra + PT Protopia Fleet Governance, Wave 2 Phase 2 IPM-BOED & Verified Metal Trace2FSM Lab', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261214-15F6', title: '4-Wave Split-Kernel Colab-GPU & #lab v2 Charter', repo: 'physproof', path: 'docs/council/CNL-20261214-15F6_empirical_grounding_colab_gpu_and_lab_v2.md' },
           { kind: 'DR', tag: 'DR-20261214-CE6C', title: '5 Colab-GPU Campaigns, 4 Measure Bridges & #lab v2', repo: 'physproof', path: 'docs/research/DR-20261214-CE6C_colab_gpu_empirical_bridges_and_lab_v2.md' },
           { kind: 'AUDIT', tag: 'WAVE 3', title: 'Wave 3 Empirical Campaign Receipts (C4 + B4, C2, DESI DR2 Mutant Rejected)', repo: 'forge', path: 'docs/research/W3_campaign_receipts.md' },
@@ -288,11 +300,13 @@ export const PANEL_DOCS = {
   },
   engine: {
     title: 'AUTONOMOUS ENGINE (PPLE v1) & PHYSPROOF-FORGE DOCS',
-    subtitle: 'All 11 physproof-forge Wave 2/3 receipts, verdict cards, Gate-0 charters, PPLE v1 spec & L6.5 TRUST.md.',
+    subtitle: 'All 13 physproof-forge Wave 2/3 & Tri-Ultra dossiers, blueprints, verdict cards, Gate-0 charters, PPLE v1 spec & L6.5 TRUST.md.',
     groups: [
       {
-        label: 'WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
+        label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra (3× Ultra-20x + RTX 5090 + Apple Silicon) Surplus Compute, PT Protopia Coordination & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, 6-Track Fleet Arbiter & Verified Metal Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261208-2E61', title: 'Wave 2 physproof-forge Architecture, Native Win11 MVW2 & UV/BSM Charter', repo: 'forge', path: 'docs/council/CNL-20261208-2E61_wave2_physproof_forge_charter.md' },
           { kind: 'DR', tag: 'DR-20261208-D203', title: 'Wave 2 physproof-forge: Theory-Discovery & Multi-Experiment Falsification Engine', repo: 'forge', path: 'docs/research/DR-20261208-D203_wave2_physproof_forge_unified_physics.md' },
           { kind: 'SPEC', tag: 'VERDICT #1', title: 'Wave 2 MVW2 Human Verdict Card — Mvw2Pilot (Cert #1)', repo: 'forge', path: 'docs/mvw2_pilot_verdict_card.md' },
@@ -326,6 +340,8 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Pure-CIC_0 Lrat0 Verifier, Stage-0 VCG Clause-Binding & Zero-Trust Fleet Governance', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery & Verified Metal Stage-0 VCG+LRAT0 Master Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 (39.8 KiB / 29ms) Wasm Synthesis & 4 Pre-Merge Blind-Audit Catches', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Paper #166 Adversarial Pre-Audit & Clean-Room Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 CIC_0 Wasm Micro-Kernel & Parametric Witness Synthesis', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
@@ -356,6 +372,8 @@ export const PANEL_DOCS = {
       {
         label: 'RECENT CAMPAIGN RECEIPTS',
         items: [
+          { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra Fleet + PT Protopia Coordination & Verified Metal Live Telemetry Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery & Verified Metal Live Observatory Master Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'AUDIT', tag: 'WAVE 3', title: 'Wave 3 Empirical Campaign Execution Receipts', repo: 'forge', path: 'docs/research/W3_campaign_receipts.md' },
           { kind: 'AUDIT', tag: 'WAVE 2', title: 'Wave 2 Empirical Campaign Execution Receipts', repo: 'forge', path: 'docs/research/W2_campaign_receipts.md' },
         ],

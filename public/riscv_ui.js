@@ -1060,6 +1060,61 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       row.append(top, propEl);
       tFrag.appendChild(row);
     }
+
+    // Verified Metal Layer-0 Bare-Metal RV64GC Monitor & Pure-CIC_0 Lrat0 Theorem Card
+    const vmRow = document.createElement('div');
+    vmRow.className = 'rv-thm-row';
+    const vmTop = document.createElement('div');
+    vmTop.className = 'rv-thm-top';
+    const vmName = document.createElement('span');
+    vmName.className = 'rv-thm-name';
+    vmName.textContent = 'PhysProofSoC.Lrat0.verifyStage0VcgLrat0_sound_unsat (Verified Metal vm-stage0)';
+    const vmBadges = document.createElement('span');
+    vmBadges.className = 'rv-pmp-badges';
+    const vmPureB = document.createElement('span');
+    vmPureB.className = 'badge badge-lock';
+    vmPureB.textContent = 'PURE CIC₀ · 0 AX';
+    const vmBinB = document.createElement('span');
+    vmBinB.className = 'badge badge-wx';
+    vmBinB.textContent = '10,844 B STAGE-0 · 270 B .PCBM';
+    vmBadges.append(vmPureB, vmBinB);
+    if (onOpenSource) {
+      const lratBtn = document.createElement('button');
+      lratBtn.type = 'button';
+      lratBtn.className = 'rv-thm-link';
+      lratBtn.textContent = 'LEAN (Lrat0)';
+      lratBtn.title = 'Open silicon/PhysProofSoC/Lrat0.lean in Sanctuary Lean Viewer';
+      lratBtn.addEventListener('click', () =>
+        onOpenSource('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
+      );
+      const planBtn = document.createElement('button');
+      planBtn.type = 'button';
+      planBtn.className = 'rv-thm-link';
+      planBtn.textContent = 'BLUEPRINT';
+      planBtn.title = 'Open Tri-Ultra & Verified Metal Master Implementation Plan';
+      planBtn.addEventListener('click', () =>
+        onOpenSource('docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md', {
+          repo: 'forge',
+          title: 'Tri-Ultra & Verified Metal Master Plan',
+        })
+      );
+      vmBadges.append(lratBtn, planBtn);
+    }
+    const vmLink = document.createElement('a');
+    vmLink.className = 'rv-thm-link';
+    vmLink.href = 'https://metal.thisness.us/';
+    vmLink.target = '_blank';
+    vmLink.rel = 'noopener';
+    vmLink.textContent = 'METAL.THISNESS.US ↗';
+    vmBadges.appendChild(vmLink);
+    vmTop.append(vmName, vmBadges);
+    const vmProp = document.createElement('div');
+    vmProp.className = 'rv-thm-prop';
+    vmProp.textContent =
+      'Zero-OS M-mode RV64IM VCG (stage0_vcg.rs -> 19 B 7-clause CNF) + linear-time LRAT checker rejecting forged VMP1 dummy CNFs prior to locked-PMP payload handoff (STAGE0_VCG_OK -> STAGE0_LRAT_OK -> VM_PCBM_OK).';
+    vmRow.append(vmTop, vmProp);
+    tFrag.appendChild(vmRow);
+
     theoremsEl.replaceChildren(tFrag);
   }
 
@@ -1101,6 +1156,17 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       row.append(badge, txt);
       sFrag.appendChild(row);
     }
+    const vmCand = document.createElement('div');
+    vmCand.className = 'rv-cand';
+    const vmBadge = document.createElement('span');
+    vmBadge.className = 'badge badge-live c-pure';
+    vmBadge.textContent = 'PROVED';
+    const vmTxt = document.createElement('span');
+    vmTxt.className = 'rv-cand-txt';
+    vmTxt.textContent =
+      'Verified Metal vm-stage0 + VMP1 .pcbm (12 insns / 48 B RV64IM payload, 270 B VCG+LRAT container, 10,844 B M-mode monitor) — 0 OS, 4/4 Lrat0 mutants killed, forged [[1],[-1]] CNF rejected';
+    vmCand.append(vmBadge, vmTxt);
+    sFrag.appendChild(vmCand);
     superoptEl.replaceChildren(sFrag);
   }
 

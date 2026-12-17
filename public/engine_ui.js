@@ -556,6 +556,156 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     shardsByEpoch: new Map(), // epochId -> { status, data, error }
   };
 
+  function buildTriUltraFleetMatrixCard() {
+    const card = el('section', 'lab-card');
+    const hdr = el('div', 'lab-card-hdr');
+    hdr.append(
+      el('span', 'lab-card-title', 'TRI-ULTRA + PT PROTOPIA FLEET ARBITER & VERIFIED METAL 6-TRACK MATRIX (DR-20261217-28F2)'),
+      el('span', 'pill eng-tier-a', '3× ULTRA-20X LIVE · 77/77 FORGE GUARD MUTANTS')
+    );
+    card.append(hdr);
+
+    const kv = el('div', 'lab-kv-grid');
+    const addKv = (k, v, cls = '') => {
+      const c = el('div', `lab-kv-cell ${cls}`.trim());
+      c.append(el('span', 'lab-kv-k', k), el('span', 'lab-kv-v', v));
+      kv.append(c);
+    };
+    addKv('3× ULTRA-20X COLAB TREASURY', '9,994.17 CU banked (U1 4,994 · U2 2,500 · U3 2,500) · 7,500 CU/mo inflow', 'eng-b-a');
+    addKv('PT PROTOPIA FAIR-SHARE ARBITER', '165 / 220 CU/d cap (115 PhysProof+Metal · 50 PT Protopia) · 5,500 CU floor', 'eng-b-a');
+    addKv('DUAL-HOST NATIVE EXTREME', '24 GB Blackwell GPU (175W 0xE0) + Apple Silicon High-Power · <2s presence yield', 'eng-b-l');
+    addKv('ZERO-TRUST & BILLING RATCHETS', 'kernel_authority == 0 · 166/166 tests · 77/77 mutants · $1.00 GCP stop-billing-cap', 'eng-b-a');
+    card.append(kv);
+
+    const wrap = el('div', 'lab-tbl-wrap');
+    const tbl = el('table', 'tel-tbl');
+    const thead = el('thead');
+    const trH = el('tr');
+    for (const h of ['TRACK', 'EPISTEMIC TIER', 'COMPUTE POOL', 'DELIVERABLE & VERIFIED SCOPE', 'INSPECT']) {
+      trH.append(el('th', '', h));
+    }
+    thead.append(trH);
+    const tbody = el('tbody');
+
+    const tracks = [
+      {
+        id: 'T1 · Stage-0 VCG + Lrat0',
+        tier: TRUST_TIERS.CLASS_A_KERNEL,
+        pool: 'Local Rust + Lean v4.37.0',
+        scope: 'Closed arXiv:2611.28704 VMP1 dummy-CNF forgery in verified-metal (19 B 7-clause RV64IM VCG CNF, 270 B .pcbm) + pure-CIC_0 PhysProofSoC.Lrat0 (0 axioms, 289 decls, 4/4 mutants killed).',
+        btnLabel: 'Lrat0.lean',
+        action: () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' }),
+      },
+      {
+        id: 'T2 · metal-smt & Trace2FSM',
+        tier: TRUST_TIERS.CLASS_A_KERNEL,
+        pool: 'U3 High-RAM + Cloud Batch',
+        scope: 'Zero-dep QF_ABV CDCL(T) + LRAT bit-blaster & interleaved BBC Active L* .hcd contracts (VirtioNet 7-st, NvmeQueue 8-st, AppleDcpDart 8-st, 5/5 capability mutants killed).',
+        btnLabel: 'METAL ↗',
+        href: 'https://metal.thisness.us/',
+      },
+      {
+        id: 'T3 · High-DOF CROWN -> .pcbm',
+        tier: TRUST_TIERS.CLASS_A_KERNEL,
+        pool: '24GB GPU + U2 G4 96GB',
+        scope: 'Arbitrary-DOF Q4.11 Polytope & SDP-CROWN Lyapunov certificates (4D CartPole, 6D Quadrotor, 2-Qubit Lindblad) lowered directly to zero-OS Verified Metal .pcbm payloads.',
+        btnLabel: 'BLUEPRINT',
+        action: () => opts.onOpenSource?.('docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md', { repo: 'forge', title: 'Tri-Ultra & Verified Metal Master Plan' }),
+      },
+      {
+        id: 'T4 · GUT-PCI & TauCeti PRs',
+        tier: TRUST_TIERS.CLASS_A_KERNEL,
+        pool: 'U1 + U3 Colab High-RAM',
+        scope: '20 North-Star cones, Lean v4.37.0 toolchain convergence, 1,760 blind-audited Dossier v3 cards, and 624-module clean-room CC0-1.0 TauCeti/Physlib/Mathlib4 PR factory.',
+        btnLabel: 'GUT-PCI',
+        action: () => opts.onOpenInIndex?.('PhysProof.Targets.GrandUnification'),
+      },
+      {
+        id: 'T5 · FP64 Wave 2 & 7/7 E4',
+        tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
+        pool: 'U1 A100/H100 FP64 + 24GB GPU',
+        scope: 'Strict JAX_ENABLE_X64=1 CLASS/BlackJAX/smelli 306-obs exact-likelihood re-scoring + differentiable IPM-BOED (Class C quarantined) + 4 new pure-Init E4 raw-data certificates.',
+        btnLabel: 'fleet_arbiter.py',
+        action: () => opts.onOpenSource?.('campaigns/fleet_arbiter.py', { repo: 'forge', title: 'campaigns/fleet_arbiter.py' }),
+      },
+      {
+        id: 'T6 · RV64/ARM64 Superopt',
+        tier: TRUST_TIERS.CLASS_A_KERNEL,
+        pool: 'Apple Silicon + U3 CPU',
+        scope: 'CEGIS superoptimizer ROM splice (wc_mac_block_p61 / p61_mul -> Stage-3 ROM), SocCore pp_ct_mul_ctrl (SOC-012), and arXiv:2612.15100 Phase D IPC bounds.',
+        btnLabel: 'nightly_orchestrator.py',
+        action: () => opts.onOpenSource?.('campaigns/nightly_orchestrator.py', { repo: 'forge', title: 'campaigns/nightly_orchestrator.py' }),
+      },
+    ];
+
+    for (const row of tracks) {
+      const tr = el('tr');
+      const tdTier = el('td');
+      tdTier.append(el('span', row.tier.badgeClass, row.tier.shortLabel));
+      const tdAct = el('td');
+      if (row.href) {
+        const a = el('a', 'btn btn-xs', row.btnLabel);
+        a.href = row.href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        tdAct.append(a);
+      } else {
+        const b = el('button', 'btn btn-xs', row.btnLabel);
+        b.type = 'button';
+        b.addEventListener('click', row.action);
+        tdAct.append(b);
+      }
+      tr.append(
+        el('td', '', row.id),
+        tdTier,
+        el('td', '', row.pool),
+        el('td', '', row.scope),
+        tdAct
+      );
+      tbody.append(tr);
+    }
+    tbl.append(thead, tbody);
+    wrap.append(tbl);
+    card.append(wrap);
+
+    const actions = el('div', 'lab-sb-btns');
+    const btnDr = el('button', 'btn btn-xs btn-verify', 'READ DR-20261217-28F2 RESEARCH');
+    btnDr.type = 'button';
+    btnDr.addEventListener('click', () =>
+      opts.onOpenSource?.('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
+        repo: 'forge',
+        title: 'DR-20261217-28F2',
+      })
+    );
+    const btnPlan = el('button', 'btn btn-xs', 'READ MASTER IMPLEMENTATION PLAN');
+    btnPlan.type = 'button';
+    btnPlan.addEventListener('click', () =>
+      opts.onOpenSource?.('docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md', {
+        repo: 'forge',
+        title: 'Tri-Ultra & Verified Metal Master Plan',
+      })
+    );
+    const btnLrat = el('button', 'btn btn-xs', 'INSPECT PhysProofSoC/Lrat0.lean (CIC_0)');
+    btnLrat.type = 'button';
+    btnLrat.addEventListener('click', () =>
+      opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', {
+        repo: 'system',
+        title: 'PhysProofSoC.Lrat0',
+      })
+    );
+    const linkVm = el('a', 'btn btn-xs', 'VERIFIED METAL OBSERVATORY ↗');
+    linkVm.href = 'https://metal.thisness.us/';
+    linkVm.target = '_blank';
+    linkVm.rel = 'noopener';
+    const linkGh = el('a', 'btn btn-xs', 'VERIFIED-METAL GITHUB ↗');
+    linkGh.href = 'https://github.com/mischa-thisness/verified-metal';
+    linkGh.target = '_blank';
+    linkGh.rel = 'noopener';
+    actions.append(btnDr, btnPlan, btnLrat, linkVm, linkGh);
+    card.append(actions);
+    return card;
+  }
+
   async function fetchLiveData() {
     state.sourceMode = 'loading';
     state.errorMsg = '';
@@ -772,7 +922,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     docsBtn.type = 'button';
     docsBtn.dataset.docsPanel = 'engine';
     docsBtn.setAttribute('aria-expanded', 'false');
-    docsBtn.title = 'Open physproof-forge Wave 2/3 receipts, CNL-20261208-2E61, DR-20261208-D203 & PPLE v1 spec';
+    docsBtn.title = 'Open DR-20261217-28F2, Tri-Ultra + Verified Metal Master Plan, Wave 2/3 receipts & PPLE v1 spec';
 
     tbR.append(fileIn, inspectBtn, refreshBtn, verifyBtn, docsBtn);
     bar.append(tbL, tbR);
@@ -784,8 +934,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       rootEl.append(errBox);
     }
 
-    // 2. Mandatory Hard Epistemic Separation Legend
+    // 2. Mandatory Hard Epistemic Separation Legend + Tri-Ultra & Verified Metal 6-Track Matrix
     rootEl.append(buildTrustLegendCard());
+    rootEl.append(buildTriUltraFleetMatrixCard());
 
     // 3. Calm, honest pre-attestation empty state (zero fabricated data!)
     if (state.sourceMode === 'awaiting' && !state.parsed) {
