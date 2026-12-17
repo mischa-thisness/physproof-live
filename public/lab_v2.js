@@ -1871,45 +1871,48 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     );
     const triGrid = domEl('div', 'lv2-meta-grid');
     for (const [k, v, cls] of [
-      ['3× COLAB AI ULTRA TREASURY', '9,993.4 CU banked (U1 4,993.7 · U2 2,499.7 · U3 2,500.0) · 0.35 CU burned Lanes 1–3', 'is-pure'],
-      ['PT PROTOPIA FAIR-SHARE CAP', '165 / 220 CU/day (115 PhysProof+Metal · 50 PT Protopia) · 5,500 CU 3-pool floor', 'is-neon'],
-      ['LANE 1 (U2) & LANE 2 (U1)', '4D CartPole 2,199 Aff4 + 242-insn .pcbm (0.28 CU) · BlackJAX 12k + 2 E4 certs (<0.02 CU)', 'is-pure'],
-      ['LANE 3 (U3) & GATE-0', '10k/10k metal-smt vs Z3 (0.05 CU) · 103 Wasm proofs · 184/184 tests · 77/77 mutants', 'is-pure'],
+      ['3× COLAB AI ULTRA TREASURY', '9,991+ CU banked (7,500 CU/mo inflow) · ~1.68 CU burned across Phases 1–2 · DeskPresence 00:30 sidecar armed', 'is-pure'],
+      ['7/7 E4 PURE-CIC₀ WASM (#105–#108)', 'Landauer · AlphaRecoil · NeutrinoPoisson · Storz 30m Bell (0 ax, 37–54 ms) + 4D CartPole (#104) & RV64 TV (#109)', 'is-pure'],
+      ['PHASE 2: 568-OBS FP64 & 6D CONTROL', 'smelli+CLASS C4 (Delta N_eff<=0.2973, 2.51e8x FP32 proof, HOLD) · 19,159 AffN leaves (6D Quad/Symp/2-Qubit)', 'is-neon'],
+      ['3-ISA VERIFIED METAL & GATE-0', '100k/100k vs Z3 + 1M 3-ISA CDCL + 100k BBC walks (0 dis) · 109 Wasm · 208/208 forge tests · 80/80 mutants', 'is-pure'],
     ]) {
       const kv = tip(domEl('div', 'lv2-kv'), 'lab.quest.cu_meter');
       kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
       triGrid.appendChild(kv);
     }
     const triActions = domEl('div', 'lv2-actions');
-    const bTriL1 = domEl('button', 'btn btn-xs btn-verify', 'LANE 1: 4D CARTPOLE RECEIPT');
-    bTriL1.type = 'button';
-    bTriL1.addEventListener('click', () =>
-      onOpenSource?.('docs/research/lane1_cartpole4d_receipt.md', {
+    const bTriL2P2 = domEl('button', 'btn btn-xs btn-verify', 'LANE 2 PHASE 2: 568-OBS FP64 + v4.37');
+    bTriL2P2.type = 'button';
+    bTriL2P2.addEventListener('click', () =>
+      onOpenSource?.('docs/research/lane2_phase2_fp64_class_smelli_and_v437_receipt.md', {
         repo: 'forge',
-        title: 'Lane 1 4D CartPole Receipt',
+        title: 'Lane 2 Phase 2: 568-Obs FP64 smelli + CLASS & v4.37 Sandbox',
       })
     );
-    const bTriL2 = domEl('button', 'btn btn-xs btn-verify', 'LANE 2: FP64 + E4 RECEIPT');
-    bTriL2.type = 'button';
-    bTriL2.addEventListener('click', () =>
-      onOpenSource?.('docs/research/lane2_w2p2_fp64_receipt.md', {
+    const bTriL1P2 = domEl('button', 'btn btn-xs btn-verify', 'LANE 1 PHASE 2: 6D / 2-QUBIT');
+    bTriL1P2.type = 'button';
+    bTriL1P2.addEventListener('click', () =>
+      onOpenSource?.('docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md', {
         repo: 'forge',
-        title: 'Lane 2 Wave 2 FP64 Receipt',
+        title: 'Lane 1 Phase 2: 6D Quadrotor, Symplectic & 2-Qubit Lindblad',
       })
     );
-    const bTriDr = domEl('button', 'btn btn-xs', 'READ DR-20261217-28F2');
-    bTriDr.type = 'button';
-    bTriDr.addEventListener('click', () =>
-      onOpenSource?.('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
-        repo: 'forge',
-        title: 'DR-20261217-28F2',
+    const bTriL3P2 = domEl('button', 'btn btn-xs btn-verify', 'LANE 3: x86_64 + BBC + 100K/1M');
+    bTriL3P2.type = 'button';
+    bTriL3P2.addEventListener('click', () =>
+      onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', {
+        repo: 'metal',
+        title: 'Lane 3 Phase 2: x86_64 VMX, Interleaved BBC & 100k/1M Fuzz',
       })
     );
+    const bTriStorz = domEl('button', 'btn btn-xs', 'VERIFY #108 (STORZ BELL)');
+    bTriStorz.type = 'button';
+    bTriStorz.addEventListener('click', () => onVerifyProof?.('storz_superconducting_bell_e4'));
     const aTriVm = domEl('a', 'btn btn-xs', 'VERIFIED METAL OBSERVATORY ↗');
     aTriVm.href = 'https://metal.thisness.us/';
     aTriVm.target = '_blank';
     aTriVm.rel = 'noopener';
-    triActions.append(bTriL1, bTriL2, bTriDr, aTriVm);
+    triActions.append(bTriL2P2, bTriL1P2, bTriL3P2, bTriStorz, aTriVm);
 
     panel.append(hdr, kpiRow, waveGrid, ctaRow, triHdr, triGrid, triActions);
     host.appendChild(panel);

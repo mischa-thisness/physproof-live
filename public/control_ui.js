@@ -181,8 +181,8 @@ const SCOPE_LEDGER = [
   { id: 'PP-0032', grade: 'WHOLE', claim: 'HO Shadow Hamiltonian Bound', scope: 'Exact H̃_HO invariant for |hω|<2; no Gevrey BEA or nonlinear exact H overclaim.' },
   { id: 'PP-0033', grade: 'WHOLE', claim: 'Multi-DOF Discrete Noether', scope: 'Exact telescoping p_d conservation + ℝⁿ translation & SO(2) angular momentum.' },
   { id: 'PP-0142–4', grade: 'NEG CTRL', claim: 'Euler / RK4 / Adaptive-h', scope: 'Kernel-proved blowup, non-symplecticity (569/576), and det=9/4 counterexample.' },
-  { id: 'VM-PCBM', grade: 'PURE', claim: '4D CartPole .pcbm ZOH Payload', scope: 'SHIPPED: 2,199/2,199 exact Aff4 leaves (4->8->1 Q4.11 MLP, 1-LSB & u=0 rejected, Lean v4.36.0 exit 0) lowered to 242-insn (1,106 B) zero-OS Verified Metal RV64IM .pcbm (256/256 bit-exact).' },
-  { id: 'PP-0036+', grade: 'CLAUSES', claim: 'Tri-Ultra Higher-DOF Polytope Queue', scope: 'U2 L4 (0.28 CU) certified 4D CartPole; 6D Planar Quadrotor & 2-Qubit Lindblad Q4.11/SDP-CROWN queued next (DR-20261217-28F2).' },
+  { id: 'VM-PCBM', grade: 'WHOLE', claim: '4D CartPole .pcbm ZOH (#104)', scope: 'UPSTREAMED TO PHYSPROOF & R2 (#104, 479.7 ms, 0 ax): 2,199/2,199 exact Aff4 leaves (4->8->1 Q4.11 MLP, 1-LSB & u=0 rejected) lowered to 242-insn (1,106 B) zero-OS RV64IM .pcbm (256/256 bit-exact).' },
+  { id: 'PP-0036+', grade: 'PURE', claim: '6D Quadrotor · Symplectic · 2-Qubit', scope: 'SHIPPED ON U2 L4 (1.13 CU): 19,159/19,159 exact integer AffN leaves across 6D Quadrotor (16,726, rho=31/32), 4D Symplectic Verlet (763, rho=31/32) & 2-Qubit Lindblad (1,670, rho=15/16) -> 6 dual-ISA RV64IM/AArch64 .pcbm binaries + 18/18 zero-axiom Lean v4.36.0 theorems.' },
 ];
 
 const Q_SCALE = 1048576;
@@ -542,8 +542,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       ['ZOH STEP / DAMPING', 'h = 1/16 · γ = 127/128', ''],
       ['BASIN / TRAP', 'Ω₀.₅ (V ≤ 0.5) → B₀.₀₆₂₅ (V ≤ 1/64)', 'c-live'],
       ['CERT SHA-256', certBundle?.sha256 ? `${certBundle.sha256.slice(0, 16)}…` : '3cebea99286e…', ''],
-      ['BARE-METAL 4D .PCBM', '2,199 Aff4 leaves · 242 RV64IM insns (1,106 B)', 'c-pure'],
-      ['LANE 1 RECEIPT (U2)', '0.28 CU · 1-LSB & u=0 rejected · 256/256 exact', 'c-live'],
+      ['BARE-METAL 4D .PCBM', 'Proof #104 (0 ax, 479.7 ms) · 2,199 Aff4 · 1,106 B', 'c-pure'],
+      ['PHASE 2 6D/QUANTUM', '19,159 AffN leaves · 6D Quad · Symplectic · 2-Qubit (1.13 CU)', 'c-live'],
     ]) {
       const box = document.createElement('div');
       box.className = 'ctrl-mlp-kv';
@@ -555,13 +555,31 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     const note = document.createElement('div');
     note.className = 'ctrl-mlp-note';
     note.textContent =
-      'Every leaf in both the 592-leaf 2D Duffing and 2,199-leaf 4D CartPole Branch-and-Bound partitions is discharged via exact rational Q4.11 CROWN integer arithmetic (0 float trust) and lowered to zero-OS Verified Metal .pcbm.';
+      'Every leaf across 2D Duffing (592), 4D CartPole (2,199 · Wasm #104), 6D Planar Quadrotor (16,726), 4D Symplectic Verlet (763) & 2-Qubit Lindblad (1,670) is discharged via exact integer Q4.11 CROWN arithmetic (0 float trust) and lowered to dual-ISA RV64IM/AArch64 Verified Metal .pcbm.';
     const actRow = document.createElement('div');
     actRow.className = 'lab-sb-btns';
+    if (onVerifyProof) {
+      const bWasm104 = document.createElement('button');
+      bWasm104.type = 'button';
+      bWasm104.className = 'btn btn-xs btn-verify';
+      bWasm104.textContent = 'VERIFY #104 (4D CARTPOLE)';
+      bWasm104.addEventListener('click', () => onVerifyProof('cartpole4d_crown_e4'));
+      actRow.append(bWasm104);
+    }
     if (onOpenSource) {
+      const bLane1P2 = document.createElement('button');
+      bLane1P2.type = 'button';
+      bLane1P2.className = 'btn btn-xs btn-verify';
+      bLane1P2.textContent = '6D / SYMPLECTIC / 2-QUBIT RECEIPT';
+      bLane1P2.addEventListener('click', () =>
+        onOpenSource('docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md', {
+          repo: 'forge',
+          title: 'Lane 1 Phase 2: 6D Quadrotor, Symplectic & 2-Qubit Lindblad Receipt',
+        })
+      );
       const bLane1 = document.createElement('button');
       bLane1.type = 'button';
-      bLane1.className = 'btn btn-xs btn-verify';
+      bLane1.className = 'btn btn-xs';
       bLane1.textContent = '4D CARTPOLE RECEIPT';
       bLane1.addEventListener('click', () =>
         onOpenSource('docs/research/lane1_cartpole4d_receipt.md', {
@@ -579,14 +597,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
           title: 'DR-20261217-28F2',
         })
       );
-      const bLrat = document.createElement('button');
-      bLrat.type = 'button';
-      bLrat.className = 'btn btn-xs';
-      bLrat.textContent = 'Lrat0.lean (CIC₀)';
-      bLrat.addEventListener('click', () =>
-        onOpenSource('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
-      );
-      actRow.append(bLane1, bDr, bLrat);
+      actRow.append(bLane1P2, bLane1, bDr);
     }
     const aMetal = document.createElement('a');
     aMetal.className = 'btn btn-xs';

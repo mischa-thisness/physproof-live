@@ -25,6 +25,144 @@
   },
   "milestones": [
     {
+      "id": "tri-ultra-phase2-109-wasm-3isa-e4",
+      "short_label": "109 Wasm · 7/7 E4 · 3-ISA",
+      "date_utc": "2026-12-17T23:05:00Z",
+      "title": "109 Browser Wasm Proofs (#104–#109 Pure CIC_0), 7/7 E4 Raw-Data Certs, 3-ISA x86_64/BBC/100k Fuzzing, 6D/Symplectic/2-Qubit Control & 568-Obs FP64 Charm-Loop Resolution",
+      "summary": "Shipped the full Tri-Ultra Phase 2 wave across all four companion repositories (~1.33 CU total, 0 idle GPUs remaining, DeskPresence-gated 00:30 overnight sidecar armed on V:): (1) published 6 new pure-CIC_0 (0 axioms, 0 Quot, 0 opaque) Browser Wasm Proofs (#104–#109, 37–480 ms nanoda_lib 0.4.33) spanning 4D CartPole Aff4 (#104), Landauer (#105), AlphaRecoil (#106), NeutrinoOscillationPoisson (#107), Storz 30m superconducting Bell (#108, completing 7/7 E4 in PhysProof@335e1ce4), and live rustc 1.100.1 RV64GC translation validation of stage0-lrat-check (#109, 35 insns, 0 branches) plus SOC-012 pp_ct_mul_ctrl & -31.0% CEGIS Stage-3 ROM splice in physproof-system@e687e89e; (2) certified 19,159/19,159 exact integer AffN leaves on U2 L4 (1.13 CU) across 6D Planar Quadrotor (16,726 leaves), 4D Symplectic Stormer-Verlet (763), and 2-Qubit Lindblad (1,670) lowered to 6 dual-ISA .pcbm binaries + 18/18 zero-axiom Lean v4.36.0 theorems; (3) ran strict-FP64 568-obs smelli + CLASS v3.4.5.0 charm-loop profiling on U1 (<0.15 CU, 2.51e8x FP32 breakdown proved, Delta N_eff <= 0.2973 at 95% CL, honest HOLD on heavy Z', plus 20/20 zero-Mathlib PhysProof v4.37.0 sandbox PASS) in physproof-forge@7154c64e (208/208 tests, 80/80 guard mutants); and (4) reached full 3-ISA parity (crates/vm-isa-x86_64 EPT/VT-d/CMOV/LFENCE, 454 B .pcbm, 8/8 mutants), Interleaved BBC Active L* across 4 device twins (4/4 mutants), and 100,000/100,000 QF_ABV vs Z3 5.5.0 + 1,000,000 3-ISA CDCL + 100,000 BBC walks (0 disagreements, 0.05 CU) in verified-metal@3300a1f3.",
+      "commits": {
+        "physproof": "335e1ce4393ff1c6262c0fd386f974f8f6a39de5",
+        "physproof_system": "e687e89e43660ac355836434780189e4704f03b9",
+        "physproof_live": "8b3fafa"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.76",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "All 6 new proofs (#104–#109) verified in nanoda_lib 0.4.33 Wasm + guards.ndjson_pin --tier zero_axiom (0 axioms, 0 Quot, 0 opaque); PhysProof 9/9 root linters & rsi_guard PASS; physproof-system 3/3 CI pipelines PASS; physproof-forge 208/208 tests & 80/80 guard mutants killed; verified-metal 3-ISA CI 50171909592 PASS",
+        "escape_hatches": 0,
+        "print_axioms": "CartPole4DCert, LandauerRawTrajectoryCert, AlphaRecoilTabletopCert, NeutrinoOscillationPoissonCert, StorzSuperconductingBellCert, and Stage0LratValidation: does not depend on any axioms (0 Lean.ofReduceBool, 0 sorryAx)"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 75,
+        "e3_witnesses": 2665,
+        "whole_headlines": 57,
+        "deep_dossiers": 22,
+        "live_axioms": 74,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 109
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 6
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [
+        "PP-0027",
+        "PP-0034"
+      ],
+      "rtl_blocks": [
+        "pp_vault_gate",
+        "pp_pmp_lock_byte"
+      ],
+      "eb_migrations": [],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Stage0LratValidation Proof #109 (368.4 ms, 0 ax)",
+          "target": "stage0_lrat_rv64_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 4D CartPole CROWN Proof #104 (479.7 ms, 0 ax)",
+          "target": "cartpole4d_crown_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Storz Bell E4 Proof #108 (52.5 ms, 0 ax)",
+          "target": "storz_superconducting_bell_e4"
+        },
+        {
+          "kind": "article",
+          "label": "Read Lane 1 Phase 2: 6D Quadrotor, Symplectic & 2-Qubit Lindblad",
+          "repo": "forge",
+          "target": "docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read Lane 2 Phase 2: 568-Obs FP64 smelli + CLASS & v4.37 Sandbox",
+          "repo": "forge",
+          "target": "docs/research/lane2_phase2_fp64_class_smelli_and_v437_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read Lane 3 Phase 2: x86_64 VMX, Interleaved BBC & 100k/1M Fuzz",
+          "repo": "metal",
+          "target": "docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md"
+        }
+      ],
+      "adversarial_audit_catches": [
+        {
+          "id": "P2-109-AUDIT-01",
+          "title": "Eliminated raw FP32 NaN overflow & 2.51e8x whitened covariance loss across 568-obs smelli + CLASS C4 global likelihood",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Running float32 on T4/L4/G4 when Colab A100/H100 returned HTTP 503 caused raw 568x568 smelli covariance inversion (kappa_2 = 5.596e76) to overflow to NaN and degraded whitened inversion by 2.51e8x.",
+          "kernel_fix": "Upheld strict IEEE-754 JAX_ENABLE_X64=1 on U1 High-RAM (<0.15 CU), confirmed 1.891e-13 inversion residual, two-sampler NUTS vs 32k Student-t6 IS parity (max R-hat=1.0011, max KS=0.0134), Delta N_eff <= 0.2973 (CLASS v3.4.5.0), 4/4 mutant kills, and kept heavy Z' honestly quarantined as Class-C HOLD."
+        },
+        {
+          "id": "P2-109-AUDIT-02",
+          "title": "Refined genuine spurious SMT counterexample directly inside Interleaved BBC Active L* Round 1 on Smmuv3Vtd twin",
+          "module": "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Running passive L* learning without interleaved SMT model checking risks shipping under-constrained hardware contracts that miss rogue IOMMU fault bypass or missing DMA fences.",
+          "kernel_fix": "Implemented Interleaved BBC (arXiv:2512.07434) running metal-smt + stage0-lrat-check BMC inside every L* round across VirtioNet, VirtioBlk, NvmeQueue & Smmuv3Vtd, catching a live Round-1 Smmuv3Vtd counterexample, killing 4/4 buggy device mutants, and validating 100,000 walks (1.74M steps, 0 mismatches)."
+        },
+        {
+          "id": "P2-109-AUDIT-03",
+          "title": "Closed rustc RV64GC compiler TCB gap for stage0-lrat-check via pure-CIC_0 translation validation (Proof #109)",
+          "module": "PhysProof.Validation.Omnibus",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Proving only the abstract Lean specification Lrat0 without validating the actual rustc-emitted RV64GC machine words for stage0-lrat-check left compiler lowering unverified.",
+          "kernel_fix": "Proved universal refinement of live rustc 1.100.1 --target riscv64gc-unknown-none-elf words (35 insns, 140 B, 0 branches, 0 relocations) against Lrat0 RUP semantics in pure-CIC_0 Stage0LratValidation.lean (0 axioms, 4/4 mutants killed, 368.4 ms Wasm Proof #109) alongside SOC-012 pp_ct_mul_ctrl & -31.0% CEGIS ROM splice."
+        },
+        {
+          "id": "P2-109-AUDIT-04",
+          "title": "Enforced exact integer Aff6/Aff4 zero-float-trust replay across 19,159 leaves (6D Quadrotor, Symplectic & 2-Qubit Lindblad)",
+          "module": "PhysProof.Targets.NeuralControl.AlphaCrownBridge",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Trusting GPU STE-QAT or floating-point BaB bounds across 6D nonlinear/symplectic/quantum dynamics without exact integer replay, 1-LSB tamper checks, and dual-ISA machine-code parity.",
+          "kernel_fix": "Replayed all 19,159 leaves in zero-dep stdlib exact integer AffN math, rejected 1-LSB bias/weight tampers & passive u=0 on all 3 systems, lowered to 6 bit-exact RV64IM/AArch64 .pcbm payloads (256/256 parity), type-checked 18/18 zero-axiom Lean v4.36.0 theorems, and upstreamed CartPole4DCert as Browser Wasm Proof #104."
+        }
+      ]
+    },
+    {
       "id": "tri-ultra-lrat0-103-wasm",
       "short_label": "103 Wasm · Lrat0 · Dual-ISA",
       "date_utc": "2026-12-17T19:20:00Z",

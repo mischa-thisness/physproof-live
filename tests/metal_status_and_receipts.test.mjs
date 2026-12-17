@@ -77,7 +77,7 @@ test('metal-status.json schema, Worker route, and lazy size budgets hold', () =>
   assert.equal(metalJson.schema, 'vm-status-v1');
   assert.ok(metalJson.crate_count >= 12);
   assert.equal(metalJson.external_deps, 0);
-  assert.equal(metalJson.isas.length, 2);
+  assert.equal(metalJson.isas.length, 3);
 
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src/worker.ts'), 'utf8');
   assert.ok(workerSrc.includes("pathname === '/metal-status.json'"));

@@ -1320,21 +1320,22 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
   function buildVerifiedMetalProgressCard() {
     const ms = state.metalStatus;
-    const crateCount = ms?.crate_count || 12;
-    const shaShort = String(ms?.commit_sha || '5d88aa3').slice(0, 8);
+    const crateCount = ms?.crate_count || 14;
+    const shaShort = String(ms?.commit_sha || '3300a1f').slice(0, 8);
     const rv64Pcbm = ms?.metrics?.rv64_pcbm_bytes || 270;
     const a64Pcbm = ms?.metrics?.aarch64_pcbm_bytes || 278;
-    const smtTotal = (ms?.metrics?.smt_fuzz_total || 10000).toLocaleString();
-    const smtLrat = (ms?.metrics?.smt_lrat_verified || 3754).toLocaleString();
-    const t2fWalks = (ms?.metrics?.trace2fsm_walks || 30000).toLocaleString();
-    const t2fSteps = (ms?.metrics?.trace2fsm_steps || 523441).toLocaleString();
+    const x86Pcbm = ms?.metrics?.x86_64_pcbm_bytes || 454;
+    const smtTotal = (ms?.metrics?.smt_fuzz_total || 100000).toLocaleString();
+    const smtLrat = (ms?.metrics?.smt_lrat_verified || 53144).toLocaleString();
+    const t2fWalks = (ms?.metrics?.trace2fsm_walks || 100000).toLocaleString();
+    const t2fSteps = (ms?.metrics?.trace2fsm_steps || 1743878).toLocaleString();
     const srcPill = state.metalStatusSource === 'r2' ? 'R2 LIVE' : 'LIVE FEED';
 
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
-      el('span', 'eng-card-title', 'VERIFIED METAL PROGRESS · ZERO-OS STAGE-0, DUAL-ISA, METAL-SMT & TRACE2FSM'),
-      el('span', 'pill eng-tier-a', `${crateCount} COMMITTED CRATES · 0 EXTERNAL DEPS · RV64GC + AARCH64 EL2 · ${srcPill}`)
+      el('span', 'eng-card-title', 'VERIFIED METAL PROGRESS · 3-ISA STAGE-0, INTERLEAVED BBC, METAL-SMT & RV64GC TV'),
+      el('span', 'pill eng-tier-a', `${crateCount} COMMITTED CRATES · 0 EXTERNAL DEPS · RV64GC + AARCH64 + x86_64 · ${srcPill}`)
     );
     card.append(hdr);
 
@@ -1342,33 +1343,33 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       el(
         'div',
         'eng-card-sub',
-        `Clean-room bare-metal verification stack collapsing the legacy OS/driver/runtime TCB into statically verified RV64GC & AArch64 EL2 Stage-0 monitors (verified-metal ${shaShort}), bridged into PhysProof via Pure-CIC₀ Proof #103 (PhysProofSoC.Lrat0, 0 axioms).`
+        `Clean-room bare-metal verification stack collapsing the legacy OS/driver/runtime TCB into statically verified 3-ISA Stage-0 monitors (verified-metal ${shaShort}), bridged into PhysProof via Pure-CIC₀ Proofs #103 (PhysProofSoC.Lrat0) & #109 (Stage0LratValidation, 0 axioms).`
       )
     );
 
     const kv = el('div', 'eng-kv-grid');
     addKv(
       kv,
-      'DUAL-ISA STAGE-0 BARE-METAL BOOT',
-      'RV64GC M-mode (10,844 B, QEMU virt) & AArch64 EL2 Stage-2 (QEMU virt,virtualization=on): STAGE0_VCG_OK → STAGE0_LRAT_OK → locked PMP/VTTBR_EL2 → VM_PCBM_OK → PCBM_HALT_OK',
+      '3-ISA STAGE-0 BARE-METAL PARITY',
+      `RV64GC M-mode (${rv64Pcbm} B), AArch64 EL2 Stage-2 (${a64Pcbm} B) & x86_64 VMX EPT/VT-d (${x86Pcbm} B, 8/8 mutants killed, x86_64-unknown-none PASS): VCG -> CNF -> LRAT -> locked hardware firewall`,
       'eng-b-a'
     );
     addKv(
       kv,
-      'VMP1 VCG -> CNF DUAL-ISA CLOSURE',
-      `Closed arXiv:2611.28704 dummy-CNF forgery on RV64GC (${rv64Pcbm} B .pcbm) & AArch64 EL2 (${a64Pcbm} B .pcbm): 19 B 7-clause packed CNF + 11 B LRAT; dualIsaStage0VcgCnf_eq : rfl`,
+      'VMP1 VCG -> CNF 3-ISA CLOSURE',
+      `Closed arXiv:2611.28704 dummy-CNF forgery across RV64GC, AArch64 EL2 & x86_64 VMX (ExpectedCnfMismatch); 6 dual-ISA 6D/Symplectic/2-Qubit .pcbm payloads + 242-insn 4D CartPole .pcbm`,
       'eng-b-a'
     );
     addKv(
       kv,
-      'METAL-SMT & TRACE2FSM (U3 FUZZ)',
-      `${smtTotal}/${smtTotal} QF_ABV agreements vs Z3 5.5.0 (0 disagreements, ${smtLrat}/${smtLrat} LRAT · 61.1M steps · 13.14 GiB) · ${t2fWalks} Trace2FSM walks (0/${t2fSteps} mismatches)`,
+      'METAL-SMT & INTERLEAVED BBC (U3 SCALE)',
+      `${smtTotal}/${smtTotal} QF_ABV vs Z3 5.5.0 (0 dis, ${smtLrat} LRAT · 6.55M steps) + 1,000,000 3-ISA CDCL checks · ${t2fWalks} BBC L* walks (0/${t2fSteps} mismatches, 4/4 device mutants)`,
       'eng-b-a'
     );
     addKv(
       kv,
-      'PURE-CIC₀ KERNEL PROOF (#103)',
-      'PhysProofSoC.Lrat0 live on R2 (0 axioms · 0 Quot · 5/5 Dual-ISA mutants L1..L5 · 69.8 ms Wasm) + 4D CartPole Aff4 lowered to 242-insn (1,106 B) zero-OS .pcbm',
+      'PURE-CIC₀ KERNEL SPINE (#103 & #109)',
+      'PhysProofSoC.Lrat0 (#103, 69.8 ms) + Stage0LratValidation (#109, rustc 1.100.1 RV64GC 35-insn 0-branch TV, 368.4 ms, 0 axioms) + CartPole4DCert (#104) & 7/7 E4 (#105–#108) live on R2',
       'eng-b-a'
     );
     card.append(kv);
@@ -1428,24 +1429,35 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         ],
       },
       {
-        name: 'metal-smt (QF_ABV + LRAT)',
+        name: 'vm-isa-x86_64 (VMX EPT + VT-d)',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: 'Zero-dep Rust · 10,000/10,000 vs Z3 5.5.0 · 61.1M LRAT steps',
+        target: '#![no_std] x86_64 · 454 B .pcbm · 11/11 tests · 8/8 mutants',
         detail:
-          'Hash-consed AIG, arbitrary 1..=64-bit QF_BV (Wallace 3:2 mul), 2WL + 1-UIP + VSIDS + Luby CDCL + CEGAR Arrays: 10,000/10,000 U3 differential agreements (0 disagreements, 3,754/3,754 UNSAT LRAT verified, 13.14 GiB wire).',
+          'SHIPPED (3300a1f): Clean-room Intel SDM subset decoder, 4KB EPT W^X + locked VT-d SLPT DMA firewall, branchless CMOV/LFENCE/MFENCE CT log, and Stage-0 VMX VCG (x86_64-unknown-none PASS).',
         actions: [
-          makeBtn('metal-smt', 'btn btn-xs', () => opts.onOpenSource?.('crates/metal-smt/src/lib.rs', { repo: 'metal', title: 'metal-smt/src/lib.rs' })),
-          makeBtn('FUZZ DOC', 'btn btn-xs', () => opts.onOpenSource?.('docs/AARCH64_AND_U3_FUZZ_RECEIPT.md', { repo: 'metal', title: 'AArch64 & U3 Fuzz Receipt' })),
+          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-x86_64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-x86_64/src/stage0_vcg.rs' })),
+          makeBtn('3-ISA RECEIPT', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' })),
         ],
       },
       {
-        name: 'vm-trace-learn + vmt-format',
+        name: 'metal-smt (100k Z3 + 1M 3-ISA)',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: '32 B .vmt v1 + .hcd SMT-LIB2 · 30,000 walks / 523,441 steps',
+        target: 'Zero-dep Rust · 100,000/100,000 vs Z3 5.5.0 · 6.55M LRAT steps',
         detail:
-          'Active Angluin L* + Rivest-Schapire + Chow W-Method learner inducing exact minimal Mealy FSMs for VirtioNet (7 st), NvmeQueue (8 st) & AppleDcpDart (8 st) with 0/523,441 mismatches + 3/3 metal-smt IOMMU LRAT proofs.',
+          '100,000/100,000 U3 QF_ABV differential agreements vs Z3 5.5.0 (0 dis, 53,144/53,144 UNSAT LRAT verified · 542.8 MiB wire) + 1,000,000 3-ISA structural CDCL+LRAT+VCG checks (0 failures).',
         actions: [
-          makeBtn('lstar.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-trace-learn/src/lstar.rs', { repo: 'metal', title: 'vm-trace-learn/src/lstar.rs' })),
+          makeBtn('metal-smt', 'btn btn-xs', () => opts.onOpenSource?.('crates/metal-smt/src/lib.rs', { repo: 'metal', title: 'metal-smt/src/lib.rs' })),
+          makeBtn('100K/1M DOC', 'btn btn-xs', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' })),
+        ],
+      },
+      {
+        name: 'vm-trace-learn (Interleaved BBC L*)',
+        tier: TRUST_TIERS.CLASS_A_KERNEL,
+        target: 'HCD1 · 100,000 walks / 1.74M steps · 4/4 device mutants killed',
+        detail:
+          'Interleaved Black-Box Checking (arXiv:2512.07434) running metal-smt + LRAT BMC inside every Active L* round across VirtioNet (7 st), VirtioBlk (8 st), NvmeQueue (8 st) & Smmuv3Vtd (8 st, Round-1 CE refined).',
+        actions: [
+          makeBtn('bbc.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-trace-learn/src/bbc.rs', { repo: 'metal', title: 'vm-trace-learn/src/bbc.rs' })),
         ],
       },
       {
@@ -1506,10 +1518,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const footerBtns = el('div', 'eng-btn-row');
     footerBtns.append(
-      makeBtn('VERIFY LRAT0 IN BROWSER WASM (69.8 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0')),
-      makeBtn('AARCH64 + 10K U3 FUZZ RECEIPT', 'btn btn-xs', () => opts.onOpenSource?.('docs/AARCH64_AND_U3_FUZZ_RECEIPT.md', { repo: 'metal', title: 'AArch64 & U3 Fuzz Receipt' })),
-      makeBtn('INSPECT Lrat0.lean (CIC₀)', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })),
-      makeBtn('VERIFIED-METAL TRUST.md', 'btn btn-xs', () => opts.onOpenSource?.('TRUST.md', { repo: 'metal', title: 'verified-metal/TRUST.md' })),
+      makeBtn('VERIFY #103 LRAT0 (69.8 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0')),
+      makeBtn('VERIFY #109 RV64 TV (368 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('stage0_lrat_rv64_cic0')),
+      makeBtn('3-ISA x86_64 + BBC + 100K/1M RECEIPT', 'btn btn-xs', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' })),
+      makeBtn('Stage0LratValidation.lean', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' })),
       metalSvgBtn,
       metalMdBtn,
       makeExtLink('VERIFIED METAL OBSERVATORY ↗', 'https://metal.thisness.us/'),
@@ -1900,76 +1912,83 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const tracks = [
       {
-        id: 'T1 · Stage-0 VCG + Lrat0 (#103)',
+        id: 'T1 · Lrat0 (#103) + RV64 TV (#109)',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
         pool: 'Local Rust + Lean v4.37.0 (0 CU)',
         scope:
-          'SHIPPED: Closed arXiv:2611.28704 VMP1 dummy-CNF forgery across RV64GC (270 B) & AArch64 EL2 (278 B) + pure-CIC₀ PhysProofSoC.Lrat0 live on R2 as Browser Wasm Proof #103 (289 decls, 0 axioms, 69.8 ms).',
+          'SHIPPED: 3-ISA Stage-0 VCG (RV64GC 270 B, AArch64 278 B, x86_64 454 B) + Pure-CIC₀ Lrat0 (#103, 69.8 ms) + live rustc 1.100.1 RV64GC 35-insn 0-branch translation validation (#109, 368.4 ms).',
         actions: [
-          makeBtn('VERIFY WASM', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0')),
-          makeBtn('Lrat0.lean', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })),
+          makeBtn('VERIFY #109', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('stage0_lrat_rv64_cic0')),
+          makeBtn('Stage0LratValidation', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' })),
         ],
       },
       {
-        id: 'T2 · Dual-ISA & 10k metal-smt',
+        id: 'T2 · x86_64 + BBC + 100k/1M Fuzz',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
         pool: 'U3 High-RAM (0.05 CU) + Rust',
         scope:
-          'SHIPPED: vm-isa-aarch64 EL2 Stage-0 VCG (278 B .pcbm) + 10,000/10,000 metal-smt vs Z3 5.5.0 QF_ABV agreements (0 disagreements, 3,754/3,754 LRAT / 61.1M steps) + 30k Trace2FSM walks (0 mismatches, 5/5 mutants).',
+          'SHIPPED (3300a1f): vm-isa-x86_64 (EPT/VT-d/CMOV/LFENCE, 8/8 mutants), Interleaved BBC Active L* (4 twins, 4/4 device mutants), 100,000/100,000 QF_ABV vs Z3 5.5.0 (53,144 LRAT) + 1M 3-ISA CDCL + 100k BBC walks.',
         actions: [
-          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-aarch64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-aarch64/src/stage0_vcg.rs' })),
+          makeBtn('3-ISA DOC', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' })),
           makeExtLink('METAL ↗', 'https://metal.thisness.us/'),
         ],
       },
       {
-        id: 'T3 · 4D CartPole CROWN -> .pcbm',
+        id: 'T3 · 4D (#104) & 6D/2-Qubit .pcbm',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
-        pool: 'U2 L4 GPU (0.28 CU) + Lean 4',
+        pool: 'U2 L4 GPU (1.13 CU) + Lean 4',
         scope:
-          'SHIPPED: 2,199/2,199 exact integer Aff4 leaves (4->8->1 Q4.11 MLP, 1-LSB & u=0 rejected, Lean v4.36.0 exit 0) lowered to 242-insn (1,106 B) zero-OS Verified Metal RV64IM .pcbm (256/256 bit-exact).',
+          'SHIPPED: CartPole4DCert live on R2 (#104, 2,199 Aff4, 479.7 ms) + Phase 2 certified 19,159 AffN leaves across 6D Quadrotor (16,726), 4D Symplectic Verlet (763) & 2-Qubit Lindblad (1,670) -> 6 dual-ISA .pcbm + 18/18 0-ax Lean.',
         actions: [
-          makeBtn('LANE 1 DOC', 'btn btn-xs btn-verify', () =>
-            opts.onOpenSource?.('docs/research/lane1_cartpole4d_receipt.md', {
+          makeBtn('VERIFY #104', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('cartpole4d_crown_e4')),
+          makeBtn('PHASE 2 DOC', 'btn btn-xs', () =>
+            opts.onOpenSource?.('docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md', {
               repo: 'forge',
-              title: 'Lane 1 4D CartPole Receipt',
+              title: 'Lane 1 Phase 2: 6D Quadrotor, Symplectic & 2-Qubit Lindblad',
             })
           ),
         ],
       },
       {
-        id: 'T4 · GUT-PCI & TauCeti PRs',
+        id: 'T4 · v4.37 Sandbox & Overnight Sidecar',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
-        pool: 'U1 + U3 Colab High-RAM',
+        pool: 'U1 Sandbox + DeskPresence 00:30',
         scope:
-          '20 North-Star cones, Lean v4.37.0 toolchain convergence, 1,760 blind-audited Dossier v3 cards, and 624-module clean-room CC0-1.0 TauCeti/Physlib/Mathlib4 PR factory.',
+          'SHIPPED: Remote PhysProof v4.36->v4.37.0 audit (20/20 zero-Mathlib PASS, 4/4 TauCeti PR slices ready) + DeskPresence-gated 00:30 overnight sidecar on V: (80/80 guard mutants, 208/208 forge tests).',
         actions: [
-          makeBtn('GUT-PCI', 'btn btn-xs', () => opts.onOpenInIndex?.('PhysProof.Targets.GrandUnification')),
+          makeBtn('overnight_sidecar.py', 'btn btn-xs', () =>
+            opts.onOpenSource?.('campaigns/overnight_sidecar.py', { repo: 'forge', title: 'campaigns/overnight_sidecar.py' })
+          ),
         ],
       },
       {
-        id: 'T5 · FP64 Wave 2 & +2 E4 Certs',
+        id: 'T5 · 568-Obs FP64 & 7/7 E4 (#105–#108)',
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
-        pool: 'U1 Strict FP64 (<0.02 CU)',
+        pool: 'U1 Strict FP64 (<0.15 CU)',
         scope:
-          'SHIPPED: 12k-draw BlackJAX NUTS (R-hat=1.0006, u1_lmu_ltau rho=-0.60 HOLD), IPM-BOED #1 Belle II Q_5 (EIG=2.02 nats), 3/3 cov mutants killed, + 2 zero-axiom Lean E4 certs (Landauer & AlphaRecoil).',
+          'SHIPPED: 568-obs smelli + CLASS C4 (2.51e8x FP32 breakdown proved, Delta N_eff<=0.2973, 4/4 mutants, heavy Z\' HOLD) + ALL 7/7 Pure-CIC₀ E4 certs live on R2 (#105 Landauer, #106 AlphaRecoil, #107 Neutrino, #108 Storz Bell).',
         actions: [
-          makeBtn('LANE 2 DOC', 'btn btn-xs btn-verify', () =>
-            opts.onOpenSource?.('docs/research/lane2_w2p2_fp64_receipt.md', {
+          makeBtn('VERIFY #108', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('storz_superconducting_bell_e4')),
+          makeBtn('PHASE 2 DOC', 'btn btn-xs', () =>
+            opts.onOpenSource?.('docs/research/lane2_phase2_fp64_class_smelli_and_v437_receipt.md', {
               repo: 'forge',
-              title: 'Lane 2 Wave 2 FP64 Receipt',
+              title: 'Lane 2 Phase 2: 568-Obs FP64 smelli + CLASS & v4.37 Audit',
             })
           ),
         ],
       },
       {
-        id: 'T6 · RV64/ARM64 Superopt',
+        id: 'T6 · SOC-012 & Stage-3 CEGIS ROM',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
-        pool: 'Apple Silicon + U3 CPU',
+        pool: 'physproof-system v4.37.0 (3/3 CI)',
         scope:
-          'CEGIS superoptimizer ROM splice (wc_mac_block_p61 / p61_mul -> Stage-3 ROM), SocCore pp_ct_mul_ctrl (SOC-012), and arXiv:2612.15100 Phase D IPC bounds.',
+          'SHIPPED (e687e89): Wired SOC-012 pp_ct_mul_ctrl timing invariance into SocCore.lean + spliced CEGIS p61_mul (-23.5%) & wc_mac_block_p61 (-62.5%) into SuperoptRomSplice.lean (-31.0% whole Stage-3 ROM).',
         actions: [
-          makeBtn('nightly_orchestrator.py', 'btn btn-xs', () =>
-            opts.onOpenSource?.('campaigns/nightly_orchestrator.py', { repo: 'forge', title: 'campaigns/nightly_orchestrator.py' })
+          makeBtn('SocCore.lean', 'btn btn-xs', () =>
+            opts.onOpenSource?.('silicon/PhysProofSoC/SocCore.lean', { repo: 'system', title: 'PhysProofSoC.SocCore' })
+          ),
+          makeBtn('SuperoptRomSplice', 'btn btn-xs', () =>
+            opts.onOpenSource?.('os/PhysProofOS/SuperoptRomSplice.lean', { repo: 'system', title: 'PhysProofOS.SuperoptRomSplice' })
           ),
         ],
       },

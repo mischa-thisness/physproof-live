@@ -1137,6 +1137,78 @@
       "raw_bytes": 1019798,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "cartpole4d_crown_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "module": "PhysProof.Targets.NeuralControl.KernelReplay.CartPole4DCert",
+      "decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) nonlinear 4D CartPole Q4.11 4->8->1 ReLU MLP exact integer Aff4 oblique-parallelotope certificate (2,199 leaves, rho=31/32, ball trap, plus constructive refutations of 1-LSB bias/weight tampers & passive u=0; 491 decls, 130.5 KiB gz, 479.7 ms Wasm).",
+      "url": "/proof-cartpole4d_crown_e4.ndjson.gz",
+      "gz_bytes": 133651,
+      "raw_bytes": 847357,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "landauer_raw_trajectory_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ E4 Raw Data",
+      "module": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert",
+      "decl": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert.landauer_raw_trajectory_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) E4 raw-trajectory Landauer erasure certificate across Berut (2012) & Jun-Gavrilov-Bechhoefer (2014) exact rational ln 2 arctanh brackets + sub-Landauer forgery mutants (403 decls, 127.7 KiB gz, 53.9 ms Wasm).",
+      "url": "/proof-landauer_raw_trajectory_e4.ndjson.gz",
+      "gz_bytes": 130793,
+      "raw_bytes": 817251,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "alpha_recoil_tabletop_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ E4 Raw Data",
+      "module": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert",
+      "decl": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert.alpha_recoil_tabletop_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) E4 tabletop atomic-recoil fine-structure constant certificate certifying Morel Rb-87 LKB vs. Parker Cs-133 Berkeley (>5.4 sigma), Fan (2023) QED & CODATA 2022 rational tension bounds + zero-tension mutants (312 decls, 105.8 KiB gz, 45.7 ms Wasm).",
+      "url": "/proof-alpha_recoil_tabletop_e4.ndjson.gz",
+      "gz_bytes": 108309,
+      "raw_bytes": 674157,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "neutrino_oscillation_poisson_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ E4 Raw Data",
+      "module": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert",
+      "decl": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert.neutrino_oscillation_poisson_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) E4 neutrino oscillation certificate across KamLAND, Daya Bay EH3 & T2K published bin summaries with exact rational Poisson upper-tail bounds + zero-mixing mutants (278 decls, 63.9 KiB gz, 37.1 ms Wasm).",
+      "url": "/proof-neutrino_oscillation_poisson_e4.ndjson.gz",
+      "gz_bytes": 65454,
+      "raw_bytes": 412388,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "storz_superconducting_bell_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ E4 Raw Data",
+      "module": "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
+      "decl": "PhysProof.Validation.RawData.StorzSuperconductingBellCert.storz_superconducting_bell_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) E4 Storz et al. (2023) 30m superconducting loophole-free Bell certificate (S=2.0747+/-0.0033, N=2^20, >22.6 sigma), exhaustive 16-strategy deterministic LHV bound (S<=2), Hoeffding exponent & LHV/PR-box mutants (344 decls, 120.0 KiB gz, 52.5 ms Wasm).",
+      "url": "/proof-storz_superconducting_bell_e4.ndjson.gz",
+      "gz_bytes": 122911,
+      "raw_bytes": 767577,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "stage0_lrat_rv64_cic0",
+      "tier": "PhysProofOS · Tier-0 CIC₀ RV64GC TV",
+      "module": "PhysProofOS.Stage0LratValidation",
+      "decl": "PhysProofOS.Stage0LratValidation.stage0_lrat_rv64_validation_cic0_bundle",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) live rustc 1.100.1 --target riscv64gc-unknown-none-elf translation validation of stage0-lrat-check (35 RV64GC insns / 140 B, 0 relocations, 0 branches) universally refining Lrat0 RUP semantics + 4/4 mutants killed (525 decls, 249.0 KiB gz, 368.4 ms Wasm).",
+      "url": "/proof-stage0_lrat_rv64_cic0.ndjson.gz",
+      "gz_bytes": 255004,
+      "raw_bytes": 1608278,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
     }
   ]
 }

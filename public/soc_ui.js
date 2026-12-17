@@ -1720,10 +1720,16 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const vmVerBtn = document.createElement('button');
       vmVerBtn.type = 'button';
       vmVerBtn.className = 'btn btn-verify';
-      vmVerBtn.textContent = 'VERIFY WASM';
-      vmVerBtn.title = 'Independently typecheck PhysProofSoC.Lrat0 (289 decls, 0 axioms) on your CPU via nanoda_lib Wasm';
+      vmVerBtn.textContent = 'VERIFY #103';
+      vmVerBtn.title = 'Independently typecheck PhysProofSoC.Lrat0 (289 decls, 0 axioms, 69.8 ms) on your CPU via nanoda_lib Wasm';
       vmVerBtn.addEventListener('click', () => onVerifyProof('soc_lrat0_stage0_cic0'));
-      vmBadges.appendChild(vmVerBtn);
+      const tvVerBtn = document.createElement('button');
+      tvVerBtn.type = 'button';
+      tvVerBtn.className = 'btn btn-verify';
+      tvVerBtn.textContent = 'VERIFY #109 (RV64 TV)';
+      tvVerBtn.title = 'Independently typecheck PhysProofOS.Stage0LratValidation (rustc 1.100.1 RV64GC 35-insn 0-branch TV, 525 decls, 0 axioms, 368.4 ms)';
+      tvVerBtn.addEventListener('click', () => onVerifyProof('stage0_lrat_rv64_cic0'));
+      vmBadges.append(vmVerBtn, tvVerBtn);
     }
     if (onOpenSource) {
       const vmSrcBtn = document.createElement('button');
