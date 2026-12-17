@@ -177,14 +177,26 @@ buildCrate({
   rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
 
-// Hard guard: verify control.wasm magic bytes and < 512 KiB cap (target < 64 KB)
-{
-  const ctrlPath = path.join(root, 'public', 'control.wasm');
-  const raw = fs.readFileSync(ctrlPath);
+// 10. Lazy-loaded bare-metal Stage-0 LRAT binary proof & VCG clause-binding verifier (#![no_std], < 16 KB)
+buildCrate({
+  dir: 'physproof-lrat',
+  artifact: 'physproof_lrat.wasm',
+  outPath: path.join('public', 'stage0_lrat.wasm'),
+  wasmOptLevel: '-O3',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
+});
+
+// Hard guard: verify control.wasm and stage0_lrat.wasm magic bytes and size caps
+for (const [rel, cap] of [
+  [path.join('public', 'control.wasm'), 512 * 1024],
+  [path.join('public', 'stage0_lrat.wasm'), 64 * 1024],
+]) {
+  const wasmPath = path.join(root, rel);
+  const raw = fs.readFileSync(wasmPath);
   if (raw.length < 8 || raw[0] !== 0x00 || raw[1] !== 0x61 || raw[2] !== 0x73 || raw[3] !== 0x6d) {
-    throw new Error(`Invalid Wasm magic header in ${ctrlPath}`);
+    throw new Error(`Invalid Wasm magic header in ${wasmPath}`);
   }
-  if (raw.length >= 512 * 1024) {
-    throw new Error(`control.wasm exceeded 512 KiB cap: ${raw.length} B`);
+  if (raw.length >= cap) {
+    throw new Error(`${rel} exceeded ${cap} B cap: ${raw.length} B`);
   }
 }

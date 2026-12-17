@@ -775,6 +775,48 @@ export function createKernelVerifier({
               cert.append(tyLbl, pre);
             }
 
+            if (r.ok) {
+              const actRow = document.createElement('div');
+              actRow.className = 'k-heavy-guard-act';
+              const buildSpec = () => ({
+                tier: r.zero_axioms === true ? 'cic0' : 'class_a',
+                badge: r.zero_axioms === true ? 'PURE CIC_0 · 0 AXIOMS · nanoda_lib' : `KERNEL VERIFIED · ${r.engine}`,
+                title: r.target_name || item.decl,
+                subtitle: `${r.lean_version} · Verified locally on visitor CPU in ${fmtMs(t.verifyMs)}`,
+                rows: [
+                  ['DECLARATIONS', `${r.decls_checked.toLocaleString()} (${r.theorems} thm · ${r.definitions} def)`],
+                  ['TARGET CONE', `${stats.target_cone_decls.toLocaleString()} decls · ${coneAxiomsTxt}`],
+                  ['QUOTS / OPAQUES', `${stats.target_cone_quots} quots · ${stats.target_cone_opaques} opaques`],
+                  ['WIRE / TIMING', `${fmtBytes(t.gzBytes)} gz · check ${fmtMs(t.verifyMs)}`],
+                ],
+                footer: `Independent kernel: ${r.engine} · 0 errors`,
+                url: `https://physproof.thisness.us/#verify/${encodeURIComponent(item.key || item.decl)}`,
+                filename: `physproof-proof-${item.key || 'verified'}`,
+              });
+              const loadReceipt = () => {
+                const v = (() => {
+                  try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; }
+                })();
+                return import(v ? `./receipt_card.js?v=${encodeURIComponent(v)}` : './receipt_card.js');
+              };
+              const copySvgBtn = document.createElement('button');
+              copySvgBtn.type = 'button';
+              copySvgBtn.className = 'btn btn-xs';
+              copySvgBtn.textContent = 'COPY RECEIPT SVG';
+              copySvgBtn.addEventListener('click', () => {
+                loadReceipt().then((mod) => mod.copyReceiptSvg(buildSpec(), copySvgBtn)).catch(() => {});
+              });
+              const copyMdBtn = document.createElement('button');
+              copyMdBtn.type = 'button';
+              copyMdBtn.className = 'btn btn-xs';
+              copyMdBtn.textContent = 'COPY MD RECEIPT';
+              copyMdBtn.addEventListener('click', () => {
+                loadReceipt().then((mod) => mod.copyReceiptMarkdown(buildSpec(), copyMdBtn)).catch(() => {});
+              });
+              actRow.append(copySvgBtn, copyMdBtn);
+              cert.appendChild(actRow);
+            }
+
             renderResult([cert]);
             resolve({
               ok: r.ok,

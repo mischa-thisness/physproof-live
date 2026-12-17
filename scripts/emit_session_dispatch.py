@@ -2,7 +2,8 @@
 """Emit a structured Session Significance `[DISPATCH|milestone]` card to the PhysProof Live Feed (#live).
 
 Connects significant session completions directly from `#live` to `#journal/<milestone-id>`,
-a Reading Sanctuary article (`?src=...`), `#verify/<proof_key>`, `#lab/<suite>`, `#soc`, or `#os`.
+a Reading Sanctuary article (`?src=...`), `#verify/<proof_key>`, `#lab/<suite>`, `#soc`, `#os`,
+`#engine`, or a `verified-metal` source file (`?src=...&repo=metal`).
 Strictly zero third-party dependencies and zero secret/PII leakage.
 """
 from __future__ import annotations
@@ -16,7 +17,7 @@ import time
 import urllib.parse
 import urllib.request
 
-ALLOWED_ROOMS = ("main", "lean-os", "soc", "lab", "control")
+ALLOWED_ROOMS = ("main", "lean-os", "soc", "lab", "control", "engine")
 ALLOWED_TRIGGERS = ("milestone", "session_summary", "breakthrough", "build_wave", "checkpoint")
 
 
@@ -66,6 +67,10 @@ def build_dispatch_text(args: argparse.Namespace) -> str:
         fields.append(f"soc={_clean_pipe(args.soc)}")
     if args.os_view:
         fields.append(f"os={_clean_pipe(args.os_view)}")
+    if args.engine:
+        fields.append(f"engine={_clean_pipe(args.engine)}")
+    if args.metal:
+        fields.append(f"metal={_clean_pipe(args.metal)}")
     if args.obstacle:
         fields.append(f"obstacle={_clean_pipe(args.obstacle)}")
     if args.breakthrough:
@@ -91,6 +96,8 @@ def main() -> None:
     ap.add_argument("--lab", default="", help="Lab suite key in #lab/<suite> (e.g., 'pi', 'silicon', 'zeta', 'quest')")
     ap.add_argument("--soc", default="", help="Silicon RTL block id (or 'soc') for #soc")
     ap.add_argument("--os", dest="os_view", default="", help="Pass 'os' (or ROM id) to link #os RV64GC cockpit")
+    ap.add_argument("--engine", default="", help="Pass 'engine' (or section anchor) to link #engine observatory")
+    ap.add_argument("--metal", default="", help="Repo-relative path in verified-metal to link ?src=...&repo=metal")
     ap.add_argument("--obstacle", default="", help="Optional key obstacle/audit catch overcome")
     ap.add_argument("--breakthrough", default="", help="Optional key mathematical/engineering breakthrough")
     ap.add_argument("--physics", default="", help="Optional physical grounding note")
@@ -99,8 +106,10 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true", help="Print formatted dispatch payload without network POST")
     args = ap.parse_args()
 
-    if not any((args.journal, args.doc, args.verify, args.lab, args.soc, args.os_view)):
-        ap.error("At least one destination link (--journal, --doc, --verify, --lab, --soc, or --os) is required.")
+    if not any((args.journal, args.doc, args.verify, args.lab, args.soc, args.os_view, args.engine, args.metal)):
+        ap.error(
+            "At least one destination link (--journal, --doc, --verify, --lab, --soc, --os, --engine, or --metal) is required."
+        )
 
     text = build_dispatch_text(args)
     now_ms = int(time.time() * 1000)

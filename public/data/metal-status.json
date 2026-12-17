@@ -1,0 +1,145 @@
+{
+  "schema": "vm-status-v1",
+  "generated_utc": "2026-12-17T22:03:35Z",
+  "commit_sha": "c6b64376e0d3e22d2462b0ad6c6c25e1921ccfcb",
+  "commit_sha_short": "c6b6437",
+  "commit": {
+    "short": "c6b6437",
+    "full": "c6b64376e0d3e22d2462b0ad6c6c25e1921ccfcb"
+  },
+  "crate_count": 14,
+  "external_deps": 0,
+  "isas": [
+    {
+      "id": "rv64gc",
+      "name": "RV64GC",
+      "privilege_transition": "M-mode -> U-mode",
+      "stage0_crate": "vm-stage0",
+      "isa_crate": "vm-isa-rv64",
+      "target": "riscv64gc-unknown-none-elf",
+      "rom_bytes": 10844,
+      "pcbm_bytes": 270,
+      "text_bytes": 132,
+      "proof_bytes": 66,
+      "isolation": "Locked NAPOT PMP (L=1, W^X)",
+      "qemu_machine": "virt",
+      "qemu_boot_tokens": [
+        "STAGE0_VCG_OK",
+        "STAGE0_LRAT_OK",
+        "STAGE0_VERIFIED_BOOT",
+        "VM_PCBM_OK",
+        "PCBM_HALT_OK"
+      ],
+      "status": "pass"
+    },
+    {
+      "id": "aarch64",
+      "name": "AArch64 EL2",
+      "privilege_transition": "EL2 -> EL0",
+      "stage0_crate": "vm-stage0-aarch64",
+      "isa_crate": "vm-isa-aarch64",
+      "target": "aarch64-unknown-none",
+      "rom_bytes": 19524,
+      "pcbm_bytes": 278,
+      "text_bytes": 140,
+      "proof_bytes": 66,
+      "isolation": "EL2 HCR_EL2.TGE/RW + VTTBR_EL2 Stage-2 Firewall",
+      "qemu_machine": "virt,virtualization=on",
+      "qemu_boot_tokens": [
+        "STAGE0_AARCH64_VCG_OK",
+        "STAGE0_AARCH64_LRAT_OK",
+        "STAGE0_AARCH64_VERIFIED_BOOT",
+        "VM_AARCH64_PCBM_OK",
+        "PCBM_AARCH64_HALT_OK"
+      ],
+      "status": "pass"
+    }
+  ],
+  "subsystems": [
+    {
+      "id": "lrat0-lean",
+      "name": "PhysProofSoC.Lrat0 (#103)",
+      "layer": "Formal Kernel Spine",
+      "in_tcb": true,
+      "status": "pass",
+      "proof_surface": "Pure CIC_0 Lean 4 + nanoda_lib Wasm (0 axioms, 4/4 mutants killed)",
+      "metric": "0 axioms · 4/4 mutants killed"
+    },
+    {
+      "id": "stage0-lrat-check",
+      "name": "stage0-lrat-check",
+      "layer": "Core Proof Checker",
+      "in_tcb": true,
+      "status": "pass",
+      "proof_surface": "#![no_std] #![forbid(unsafe_code)] O(|P|) VMP1 VCG-bound binary LRAT",
+      "metric": "0 heap · ExpectedCnfMismatch closed"
+    },
+    {
+      "id": "rv64-stage0",
+      "name": "vm-isa-rv64 + vm-stage0",
+      "layer": "RV64GC Bare-Metal Monitor",
+      "in_tcb": true,
+      "status": "pass",
+      "proof_surface": "In-TCB RV64IM VCG -> CNF + locked NAPOT PMP + QEMU virt -bios none",
+      "metric": "10844 B ROM · 270 B .pcbm"
+    },
+    {
+      "id": "aarch64-stage0",
+      "name": "vm-isa-aarch64 + vm-stage0-aarch64",
+      "layer": "AArch64 EL2 Bare-Metal Monitor",
+      "in_tcb": true,
+      "status": "pass",
+      "proof_surface": "In-TCB A64 VCG -> CNF + EL2 HCR_EL2.TGE/VTTBR_EL2 + QEMU virt,virtualization=on",
+      "metric": "19524 B ROM · 278 B .pcbm"
+    },
+    {
+      "id": "metal-smt",
+      "name": "metal-smt",
+      "layer": "QF_ABV + LRAT Solver",
+      "in_tcb": false,
+      "status": "pass",
+      "proof_surface": "2WL CDCL + Wallace BV + CEGAR Arrays vs Z3 5.5.0 (U3 10k fuzz)",
+      "metric": "10,000/10,000 Z3 · 3,754 LRAT (61.1M steps)"
+    },
+    {
+      "id": "trace2fsm",
+      "name": "vm-trace-learn + vmt-format",
+      "layer": "Trace2FSM Active L* Learner",
+      "in_tcb": false,
+      "status": "pass",
+      "proof_surface": "Active Angluin L* + Rivest-Schapire + Chow W-Method (.vmt/.hcd)",
+      "metric": "30,000 walks · 523,441 steps · 0 mismatches"
+    },
+    {
+      "id": "wasm-cores",
+      "name": "vm-edge-wasm + vm-smt-wasm + vm-trace-wasm",
+      "layer": "Edge & Browser Wasm Cores",
+      "in_tcb": false,
+      "status": "pass",
+      "proof_surface": "#![no_std] wasm32-unknown-unknown (+simd128) zero-dep cores",
+      "metric": "3 cores · 11737 B Brotli-11"
+    }
+  ],
+  "metrics": {
+    "crates": 14,
+    "wasm_cores": 3,
+    "rv64_pcbm_bytes": 270,
+    "aarch64_pcbm_bytes": 278,
+    "smt_fuzz_total": 10000,
+    "smt_fuzz_disagreements": 0,
+    "smt_lrat_verified": 3754,
+    "smt_lrat_steps": 61100000,
+    "trace2fsm_walks": 30000,
+    "trace2fsm_steps": 523441,
+    "trace2fsm_mismatches": 0,
+    "lrat0_mutants_killed": 4,
+    "lrat0_axioms": 0
+  },
+  "gates": {
+    "build": "pass",
+    "vcg_fuzz": "pass",
+    "lrat": "pass",
+    "lean_nanoda": "pass",
+    "attest": "pass"
+  }
+}

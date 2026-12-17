@@ -2543,11 +2543,13 @@ export function parseDispatchEvent(text, fallbackMod = '') {
   let lab = '';
   let soc = '';
   let os = '';
+  let engine = '';
+  let metal = '';
 
   const loose = [];
   for (let i = 0; i < parts.length; i++) {
     const p = parts[i];
-    const kv = /^(title|delta|obstacle|breakthrough|summary|physics|mod|module|journal|doc|article|verify|lab|soc|os)=(.+)$/i.exec(p);
+    const kv = /^(title|delta|obstacle|breakthrough|summary|physics|mod|module|journal|doc|article|verify|lab|soc|os|engine|metal)=(.+)$/i.exec(p);
     if (kv) {
       const k = kv[1].toLowerCase();
       const v = kv[2].trim();
@@ -2564,7 +2566,9 @@ export function parseDispatchEvent(text, fallbackMod = '') {
       else if (k === 'lab') lab = v.replace(/^#lab\/?/i, '') || 'bell';
       else if (k === 'soc') soc = v.replace(/^#soc\/?/i, '') || 'soc';
       else if (k === 'os') os = v.replace(/^#(?:os|riscv)\/?/i, '') || 'os';
-    } else if (i === 0 && /^(?:PhysProof|LeanOS|ClassicalInfo|QuantumInfo|EllipticPdes)[A-Za-z0-9_.]*$/.test(p)) {
+      else if (k === 'engine') engine = v.replace(/^#engine\/?/i, '') || 'engine';
+      else if (k === 'metal') metal = v.replace(/^metal:/i, '').replace(/^\/+/, '');
+    } else if (i === 0 && /^(?:PhysProof|PhysProofSoC|VerifiedMetal|LeanOS|ClassicalInfo|QuantumInfo|EllipticPdes)[A-Za-z0-9_.]*$/.test(p)) {
       module = p;
     } else {
       loose.push(p);
@@ -2576,7 +2580,7 @@ export function parseDispatchEvent(text, fallbackMod = '') {
   let docPath = '';
   if (doc) {
     const cIdx = doc.indexOf(':');
-    if (cIdx > 0 && /^(?:physproof|system|live|forge|quantuminfo)$/i.test(doc.slice(0, cIdx))) {
+    if (cIdx > 0 && /^(?:physproof|system|live|forge|metal|quantuminfo)$/i.test(doc.slice(0, cIdx))) {
       docRepo = doc.slice(0, cIdx).toLowerCase();
       docPath = doc.slice(cIdx + 1).replace(/^\/+/, '');
     } else {
@@ -2603,6 +2607,8 @@ export function parseDispatchEvent(text, fallbackMod = '') {
     lab,
     soc,
     os,
+    engine,
+    metal,
     raw,
   };
 }
@@ -3164,7 +3170,7 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
     appendRichLiveText(pn, phys, { ...richOpts, maxGlossary: 3 });
     frag.appendChild(pn);
   }
-  if (dp.journal || dp.docPath || dp.verify || dp.lab || dp.soc || dp.os) {
+  if (dp.journal || dp.docPath || dp.verify || dp.lab || dp.soc || dp.os || dp.engine || dp.metal) {
     const links = document.createElement('div');
     links.className = 'ev-dp-links';
     const addLink = (kind, label, title, payload, attrs = null) => {
@@ -3201,6 +3207,12 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
     }
     if (dp.os) {
       addLink('os', '⚙ #OS RV64GC', 'Inspect verified RV64GC OS in #os', { kind: 'os', target: dp.os });
+    }
+    if (dp.engine) {
+      addLink('engine', '⚡ #ENGINE & METAL', 'Inspect Autonomous Engine & Verified Metal Observatory in #engine', { kind: 'engine', target: dp.engine });
+    }
+    if (dp.metal) {
+      addLink('article', '⬡ VERIFIED-METAL DOC', `Open metal:${dp.metal} in Reading Sanctuary`, null, { docRepo: 'metal', docPath: dp.metal });
     }
     frag.appendChild(links);
   }
@@ -4531,6 +4543,9 @@ export function createLiveUi(ctx) {
     } else if (dest.kind === 'os') {
       history.replaceState(null, '', '#os');
       ctx.switchView('riscv');
+    } else if (dest.kind === 'engine') {
+      history.replaceState(null, '', '#engine');
+      ctx.switchView('engine');
     }
   }
 

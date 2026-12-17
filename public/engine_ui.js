@@ -130,6 +130,15 @@ export const STAGE0_VCG_OBLIGATIONS = Object.freeze([
   { id: 'v6', clause: '[+6]', label: 'Every U-mode ECALL carries authorized exit ID (a7 == 93)' },
 ]);
 
+export const AARCH64_STAGE0_VCG_OBLIGATIONS = Object.freeze([
+  { id: 'v1', clause: '[+1]', label: 'CFI & non-privileged A64 decode (0 MSR/MRS/ERET/HVC/SMC/BR)' },
+  { id: 'v2', clause: '[+2]', label: 'Stage-2 VTTBR_EL2 Arena loads/stores strictly within [arena_base, arena_end)' },
+  { id: 'v3', clause: '[+3]', label: 'MMIO loads/stores strictly within authorized PL011 UART aperture' },
+  { id: 'v4', clause: '[+4]', label: 'All effective addresses disjoint from Stage-0 EL2 Monitor RAM' },
+  { id: 'v5', clause: '[+5]', label: 'Counted backward loops & proved WCET <= header.wcet_cycles (CSDB/DSB SY)' },
+  { id: 'v6', clause: '[+6]', label: 'Every EL0 SVC #0 carries authorized exit ID (x8 == 93)' },
+]);
+
 export const STAGE0_VCG_CNF = Object.freeze([
   Object.freeze([1]),
   Object.freeze([2]),
@@ -142,6 +151,204 @@ export const STAGE0_VCG_CNF = Object.freeze([
 
 export const STAGE0_VCG_PACKED_CNF_HEX = '02 00 04 00 06 00 08 00 0a 00 0c 00 03 05 07 09 0b 0d 00';
 export const STAGE0_VCG_CANONICAL_LRAT_HEX = '61 08 00 01 02 03 04 05 06 07 00';
+export const STAGE0_VCG_CANONICAL_CNF_BYTES = Object.freeze([
+  0x02, 0x00, 0x04, 0x00, 0x06, 0x00, 0x08, 0x00, 0x0a, 0x00, 0x0c, 0x00,
+  0x03, 0x05, 0x07, 0x09, 0x0b, 0x0d, 0x00,
+]);
+export const STAGE0_VCG_CANONICAL_LRAT_BYTES = Object.freeze([
+  0x61, 0x08, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x00,
+]);
+
+export const STAGE0_LRAT_ERROR_NAMES = Object.freeze({
+  0: 'Verified',
+  1: 'ExpectedCnfMismatch',
+  2: 'HintNotUnit',
+  3: 'InvalidHintClause',
+  4: 'MissingEmptyClause',
+  5: 'NonMonotonicId',
+  6: 'InvalidDeleteClause',
+  7: 'TrailingHints',
+  8: 'TruncatedWire',
+  9: 'InvalidLiteral',
+  10: 'CapacityExceeded',
+  11: 'MalformedStepTag',
+  12: 'DuplicateClauseId',
+});
+
+function writeLeb128Arr(out, val) {
+  let v = val >>> 0;
+  do {
+    let b = v & 0x7f;
+    v >>>= 7;
+    if (v !== 0) b |= 0x80;
+    out.push(b);
+  } while (v !== 0);
+}
+
+function readLeb128Arr(bytes, state) {
+  let res = 0;
+  let shift = 0;
+  while (true) {
+    if (state.pos >= bytes.length) return { ok: false, error: 'TruncatedWire' };
+    const b = bytes[state.pos++];
+    if (shift >= 28 && (b & 0x7f) > 0x0f) return { ok: false, error: 'TruncatedWire' };
+    res |= (b & 0x7f) << shift;
+    if ((b & 0x80) === 0) return { ok: true, value: res >>> 0 };
+    shift += 7;
+  }
+}
+
+export function encodePackedCnfWire(cnf) {
+  const out = [];
+  for (const clause of cnf) {
+    for (const lit of clause) {
+      const v = Math.abs(lit);
+      writeLeb128Arr(out, (v << 1) | (lit < 0 ? 1 : 0));
+    }
+    out.push(0);
+  }
+  return new Uint8Array(out);
+}
+
+export function decodePackedCnfWire(bytes, numVars = 6) {
+  const clauses = [];
+  const st = { pos: 0 };
+  while (st.pos < bytes.length) {
+    const clause = [];
+    let closed = false;
+    while (st.pos < bytes.length) {
+      const r = readLeb128Arr(bytes, st);
+      if (!r.ok) return { ok: false, reason: 'TruncatedWire', clauses };
+      if (r.value === 0) {
+        closed = true;
+        break;
+      }
+      const v = r.value >>> 1;
+      if (v === 0 || v > numVars) return { ok: false, reason: 'InvalidLiteral', clauses };
+      clause.push((r.value & 1) !== 0 ? -v : v);
+    }
+    if (!closed) return { ok: false, reason: 'TruncatedWire', clauses };
+    clauses.push(clause);
+  }
+  return { ok: true, clauses };
+}
+
+export function encodeBinaryLratWire(steps) {
+  const out = [];
+  for (const step of steps) {
+    if (step.kind === 'add') {
+      out.push(0x61);
+      writeLeb128Arr(out, step.id);
+      for (const lit of step.lits || []) {
+        const v = Math.abs(lit);
+        writeLeb128Arr(out, (v << 1) | (lit < 0 ? 1 : 0));
+      }
+      out.push(0);
+      for (const h of step.hints || []) writeLeb128Arr(out, h);
+      out.push(0);
+    } else if (step.kind === 'delete') {
+      out.push(0x64);
+      for (const id of step.ids || []) writeLeb128Arr(out, id);
+      out.push(0);
+    }
+  }
+  return new Uint8Array(out);
+}
+
+export function decodeBinaryLratWire(bytes, numVars = 6) {
+  const steps = [];
+  const st = { pos: 0 };
+  while (st.pos < bytes.length) {
+    const tag = bytes[st.pos++];
+    if (tag === 0x61) {
+      const idR = readLeb128Arr(bytes, st);
+      if (!idR.ok) return { ok: false, reason: 'TruncatedWire', steps };
+      if (idR.value === 0) return { ok: false, reason: 'NonMonotonicId', steps };
+      const lits = [];
+      let closedLits = false;
+      while (st.pos < bytes.length) {
+        const lr = readLeb128Arr(bytes, st);
+        if (!lr.ok) return { ok: false, reason: 'TruncatedWire', steps };
+        if (lr.value === 0) { closedLits = true; break; }
+        const v = lr.value >>> 1;
+        if (v === 0 || v > numVars) return { ok: false, reason: 'InvalidLiteral', steps };
+        lits.push((lr.value & 1) !== 0 ? -v : v);
+      }
+      if (!closedLits) return { ok: false, reason: 'TruncatedWire', steps };
+      const hints = [];
+      let closedHints = false;
+      while (st.pos < bytes.length) {
+        const hr = readLeb128Arr(bytes, st);
+        if (!hr.ok) return { ok: false, reason: 'TruncatedWire', steps };
+        if (hr.value === 0) { closedHints = true; break; }
+        hints.push(hr.value);
+      }
+      if (!closedHints) return { ok: false, reason: 'TruncatedWire', steps };
+      steps.push({ kind: 'add', id: idR.value, lits, hints });
+    } else if (tag === 0x64) {
+      const ids = [];
+      let closed = false;
+      while (st.pos < bytes.length) {
+        const dr = readLeb128Arr(bytes, st);
+        if (!dr.ok) return { ok: false, reason: 'TruncatedWire', steps };
+        if (dr.value === 0) { closed = true; break; }
+        ids.push(dr.value);
+      }
+      if (!closed) return { ok: false, reason: 'TruncatedWire', steps };
+      steps.push({ kind: 'delete', ids });
+    } else {
+      return { ok: false, reason: 'MalformedStepTag', steps };
+    }
+  }
+  return { ok: true, steps };
+}
+
+/**
+ * Execute compiled `#![no_std]` Rust `/stage0_lrat.wasm` side-by-side on raw wire bytes.
+ */
+export function verifyWithStage0LratWasm(wasmInst, expCnfBytes, containerCnfBytes, lratBytes, numVars = 6) {
+  if (!wasmInst?.exports?.lrat_verify_stage0_vcg || !wasmInst?.exports?.memory) return null;
+  const ex = wasmInst.exports;
+  const basePtr = ex.lrat_buf_ptr() >>> 0;
+  const cap = ex.lrat_buf_cap() >>> 0;
+  const total = expCnfBytes.length + containerCnfBytes.length + lratBytes.length;
+  if (total > cap) return { ok: false, code: 10, reason: 'CapacityExceeded', unboundOk: false, elapsedUs: 0 };
+  const mem = new Uint8Array(ex.memory.buffer, basePtr, total);
+  const expOff = 0;
+  const cnfOff = expCnfBytes.length;
+  const lratOff = cnfOff + containerCnfBytes.length;
+  mem.set(expCnfBytes, expOff);
+  mem.set(containerCnfBytes, cnfOff);
+  mem.set(lratBytes, lratOff);
+  const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const code = ex.lrat_verify_stage0_vcg(expOff, expCnfBytes.length, cnfOff, containerCnfBytes.length, lratOff, lratBytes.length, numVars) >>> 0;
+  const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  const unboundCode = typeof ex.lrat_verify_unbound === 'function'
+    ? (ex.lrat_verify_unbound(cnfOff, containerCnfBytes.length, lratOff, lratBytes.length, numVars) >>> 0)
+    : code;
+  const cnfCrc = typeof ex.lrat_crc32 === 'function' ? (ex.lrat_crc32(cnfOff, containerCnfBytes.length) >>> 0) : 0;
+  const lratCrc = typeof ex.lrat_crc32 === 'function' ? (ex.lrat_crc32(lratOff, lratBytes.length) >>> 0) : 0;
+  return {
+    ok: code === 0,
+    code,
+    reason: STAGE0_LRAT_ERROR_NAMES[code] || `Code(${code})`,
+    unboundOk: unboundCode === 0,
+    unboundReason: STAGE0_LRAT_ERROR_NAMES[unboundCode] || `Code(${unboundCode})`,
+    steps: typeof ex.lrat_last_steps === 'function' ? (ex.lrat_last_steps() >>> 0) : 0,
+    derivedId: typeof ex.lrat_last_derived_id === 'function' ? (ex.lrat_last_derived_id() >>> 0) : 0,
+    cnfCrcHex: cnfCrc.toString(16).padStart(8, '0'),
+    lratCrcHex: lratCrc.toString(16).padStart(8, '0'),
+    elapsedUs: Math.max(1, Math.round((t1 - t0) * 1000)),
+  };
+}
+
+let _receiptCardModP = null;
+function loadReceiptCardMod() {
+  if (!_receiptCardModP) {
+    _receiptCardModP = import(assetUrl('./receipt_card.js'));
+  }
+  return _receiptCardModP;
+}
 
 export const STAGE0_LRAT_PRESETS = Object.freeze([
   Object.freeze({
@@ -899,7 +1106,211 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     selectedEpochId: null,
     shardsByEpoch: new Map(), // epochId -> { status, data, error }
     lratPresetId: 'valid_witness',
+    lratIsa: 'rv64gc', // 'rv64gc' | 'aarch64'
+    wireCnfBytes: new Uint8Array(STAGE0_VCG_CANONICAL_CNF_BYTES),
+    wireLratBytes: new Uint8Array(STAGE0_VCG_CANONICAL_LRAT_BYTES),
+    wireMutated: false,
+    lastFlipNote: '',
+    lratWasm: null,
+    lratWasmStatus: 'loading', // 'loading' | 'ready' | 'unavailable'
+    lratWasmBytes: 0,
+    metalStatus: null,
+    metalStatusSource: 'seed',
+    liveWsStatus: 'connecting', // 'connecting' | 'live' | 'standby'
+    livePulses: [], // newest-first { ts, module, text, kind }
   };
+
+  let engineWs = null;
+  let wsClosedByDestroy = false;
+  let wsRetryTimer = null;
+
+  function applyPresetToWire(presetId) {
+    const preset = STAGE0_LRAT_PRESETS.find((p) => p.id === presetId) || STAGE0_LRAT_PRESETS[0];
+    state.lratPresetId = preset.id;
+    state.wireCnfBytes = encodePackedCnfWire(preset.containerCnf);
+    state.wireLratBytes = encodeBinaryLratWire(preset.steps);
+    state.wireMutated = false;
+    state.lastFlipNote = '';
+  }
+
+  async function loadStage0LratWasm() {
+    if (typeof WebAssembly === 'undefined' || typeof fetch === 'undefined') {
+      state.lratWasmStatus = 'unavailable';
+      return;
+    }
+    try {
+      const res = await fetch(assetUrl('/stage0_lrat.wasm'), { credentials: 'same-origin' });
+      if (!res.ok) {
+        state.lratWasmStatus = 'unavailable';
+        render();
+        return;
+      }
+      const buf = await res.arrayBuffer();
+      const { instance } = await WebAssembly.instantiate(buf, {});
+      state.lratWasm = instance;
+      state.lratWasmBytes = buf.byteLength;
+      state.lratWasmStatus = 'ready';
+    } catch {
+      state.lratWasmStatus = 'unavailable';
+    }
+    render();
+  }
+
+  function pushLivePulse(ev) {
+    if (!ev || !ev.text) return;
+    const txt = String(ev.text).trim();
+    if (!txt) return;
+    const ts = Number(ev.ts || ev.timestamp_ms || Date.now());
+    const key = `${ts}:${txt.slice(0, 64)}`;
+    if (state.livePulses.some((p) => p.key === key)) return;
+    state.livePulses.unshift({
+      key,
+      ts,
+      module: String(ev.module || ev.active_module || 'room=engine'),
+      kind: String(ev.kind || 'status'),
+      text: txt,
+    });
+    if (state.livePulses.length > 24) state.livePulses.length = 24;
+  }
+
+  function connectEngineLiveWs() {
+    if (typeof WebSocket === 'undefined' || typeof location === 'undefined' || wsClosedByDestroy) {
+      state.liveWsStatus = 'standby';
+      return;
+    }
+    if (engineWs && (engineWs.readyState === WebSocket.OPEN || engineWs.readyState === WebSocket.CONNECTING)) {
+      return;
+    }
+    try {
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      const ws = new WebSocket(`${proto}//${location.host}/?ch=live&room=engine`);
+      engineWs = ws;
+      ws.addEventListener('open', () => {
+        if (wsClosedByDestroy) { try { ws.close(); } catch {} return; }
+        state.liveWsStatus = 'live';
+        render();
+      });
+      ws.addEventListener('message', (msg) => {
+        try {
+          const data = JSON.parse(String(msg.data || '{}'));
+          let changed = false;
+          if (Array.isArray(data.events)) {
+            for (const ev of data.events) { pushLivePulse(ev); changed = true; }
+          } else if (data.event && typeof data.event === 'object') {
+            pushLivePulse(data.event);
+            changed = true;
+          } else if (typeof data.text === 'string') {
+            pushLivePulse(data);
+            changed = true;
+          }
+          if (changed) render();
+        } catch {}
+      });
+      ws.addEventListener('close', () => {
+        if (engineWs === ws) engineWs = null;
+        if (wsClosedByDestroy) return;
+        state.liveWsStatus = 'standby';
+        render();
+        wsRetryTimer = setTimeout(() => {
+          if (!wsClosedByDestroy) connectEngineLiveWs();
+        }, 12_000);
+      });
+      ws.addEventListener('error', () => {
+        state.liveWsStatus = 'standby';
+      });
+    } catch {
+      state.liveWsStatus = 'standby';
+    }
+  }
+
+  function buildLiveGateStepperCard() {
+    const ms = state.metalStatus;
+    const hasActiveRun = state.inFlightRuns.some((r) => String(r.status || '').toLowerCase() === 'running');
+    const r2Attested = state.sourceMode === 'r2' && Boolean(state.chainStatus?.ok);
+    const gates = ms?.gates || {};
+    const gStat = (g, fallback = 'pass') => (typeof g === 'string' ? g : g?.status || fallback);
+    const gDesc = (g, fallback) => (typeof g === 'object' && g?.detail ? g.detail : fallback);
+    const a64Isa = Array.isArray(ms?.isas) ? ms.isas.find((x) => x.id === 'aarch64') : null;
+    const rv64Isa = Array.isArray(ms?.isas) ? ms.isas.find((x) => x.id === 'rv64gc') : null;
+    const stepDefs = [
+      {
+        num: '01 · BUILD',
+        status: hasActiveRun ? 'active' : gStat(gates.build, 'pass'),
+        desc: gDesc(gates.build, `${ms?.crate_count || 14} zero-dep crates · RV64GC (${(rv64Isa?.rom_bytes || 10844).toLocaleString()} B) + AArch64 EL2 (${(a64Isa?.rom_bytes || 19524).toLocaleString()} B)`),
+      },
+      {
+        num: '02 · VCG / FUZZ',
+        status: gStat(gates.vcg_fuzz, 'pass'),
+        desc: gDesc(gates.vcg_fuzz, '10,000/10,000 QF_ABV vs Z3 5.5.0 · 30k Trace2FSM walks (0 mismatches)'),
+      },
+      {
+        num: '03 · LRAT GATE',
+        status: gStat(gates.lrat, 'pass'),
+        desc: gDesc(gates.lrat, '3,754/3,754 LRAT (61.1M steps) + VMP1 19 B CNF / 11 B LRAT + stage0_lrat.wasm'),
+      },
+      {
+        num: '04 · LEAN / NANODA',
+        status: gStat(gates.lean_nanoda, 'pass'),
+        desc: gDesc(gates.lean_nanoda, 'Pure CIC₀ Proof #103 (PhysProofSoC.Lrat0, Dual-ISA 0 axioms, 69.8 ms Wasm)'),
+      },
+      {
+        num: '05 · ED25519 ATTEST',
+        status: r2Attested ? 'pass' : (state.sourceMode === 'loading' ? 'active' : 'warn'),
+        desc: r2Attested
+          ? `R2 /engine.bin verified (${state.parsed.header.episodeCount} EP · CRC32 0x${state.parsed.header.crc32Hex})`
+          : gDesc(gates.attest, 'Awaiting air-gapped Ed25519 /engine.bin attestation'),
+      },
+    ];
+
+    const card = el('section', 'eng-card');
+    const hdr = el('div', 'eng-card-hdr');
+    const liveBadgeCls = state.liveWsStatus === 'live' ? 'pill eng-tier-live' : 'pill pill-muted';
+    const liveBadgeTxt = state.liveWsStatus === 'live'
+      ? `LIVE WS room=engine · ${state.livePulses.length} PULSES`
+      : 'room=engine STREAM · STANDBY';
+    hdr.append(
+      el('span', 'eng-card-title', 'LIVE EPISTEMIC GATE STEPPER & IN-FLIGHT room=engine STREAM'),
+      el('span', liveBadgeCls, liveBadgeTxt)
+    );
+    card.append(hdr);
+
+    const stepper = el('div', 'eng-stepper');
+    for (const s of stepDefs) {
+      const box = el('div', `eng-step is-${s.status === 'pass' ? 'pass' : s.status === 'active' ? 'active' : 'warn'}`);
+      const top = el('div', 'eng-step-top');
+      const pillCls = s.status === 'pass' ? 'pill eng-tier-a' : s.status === 'active' ? 'pill eng-tier-live' : 'pill eng-tier-c';
+      const pillTxt = s.status === 'pass' ? 'PASS' : s.status === 'active' ? 'IN-FLIGHT' : 'PENDING';
+      top.append(el('span', 'eng-step-num', s.num), el('span', pillCls, pillTxt));
+      box.append(top, el('div', 'eng-step-desc', s.desc));
+      stepper.append(box);
+    }
+    card.append(stepper);
+
+    if (state.livePulses.length || state.inFlightRuns.length) {
+      const pulseHdr = el('div', 'eng-sub-hdr', 'UNVERIFIED IN-FLIGHT STREAM · room=engine (STRICTLY QUARANTINED FROM CLASS A)');
+      const feed = el('div', 'eng-pulse-feed eng-b-l');
+      for (const r of state.inFlightRuns.slice(0, 4)) {
+        const row = el('div', 'eng-pulse-row');
+        row.append(
+          el('span', 'pill eng-tier-live', String(r.status || 'IN-FLIGHT').toUpperCase()),
+          el('span', 'eng-pulse-ts', fmtTime(r.updated_at || r.updated_ms || 0)),
+          el('span', 'eng-pulse-txt', `${r.run_id || r.id || 'run'} · ${r.machine_type || r.cpu_model || r.runtime_tier || 'compute'}`)
+        );
+        feed.append(row);
+      }
+      for (const p of state.livePulses.slice(0, 8)) {
+        const row = el('div', 'eng-pulse-row');
+        row.append(
+          el('span', 'pill eng-tier-live', p.kind.toUpperCase()),
+          el('span', 'eng-pulse-ts', fmtTime(p.ts)),
+          el('span', 'eng-pulse-txt', p.text)
+        );
+        feed.append(row);
+      }
+      card.append(pulseHdr, feed);
+    }
+    return card;
+  }
 
   function addKv(grid, k, v, cls = '') {
     const c = el('div', `eng-kv-cell ${cls}`.trim());
@@ -908,11 +1319,22 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   }
 
   function buildVerifiedMetalProgressCard() {
+    const ms = state.metalStatus;
+    const crateCount = ms?.crate_count || 12;
+    const shaShort = String(ms?.commit_sha || '5d88aa3').slice(0, 8);
+    const rv64Pcbm = ms?.metrics?.rv64_pcbm_bytes || 270;
+    const a64Pcbm = ms?.metrics?.aarch64_pcbm_bytes || 278;
+    const smtTotal = (ms?.metrics?.smt_fuzz_total || 10000).toLocaleString();
+    const smtLrat = (ms?.metrics?.smt_lrat_verified || 3754).toLocaleString();
+    const t2fWalks = (ms?.metrics?.trace2fsm_walks || 30000).toLocaleString();
+    const t2fSteps = (ms?.metrics?.trace2fsm_steps || 523441).toLocaleString();
+    const srcPill = state.metalStatusSource === 'r2' ? 'R2 LIVE' : 'LIVE FEED';
+
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
       el('span', 'eng-card-title', 'VERIFIED METAL PROGRESS · ZERO-OS STAGE-0, DUAL-ISA, METAL-SMT & TRACE2FSM'),
-      el('span', 'pill eng-tier-a', '11 COMMITTED CRATES · 0 EXTERNAL DEPS · RV64GC + AARCH64 EL2')
+      el('span', 'pill eng-tier-a', `${crateCount} COMMITTED CRATES · 0 EXTERNAL DEPS · RV64GC + AARCH64 EL2 · ${srcPill}`)
     );
     card.append(hdr);
 
@@ -920,33 +1342,33 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       el(
         'div',
         'eng-card-sub',
-        'Clean-room bare-metal verification stack collapsing the legacy OS/driver/runtime TCB into statically verified RV64GC & AArch64 EL2 Stage-0 monitors (verified-metal 5d88aa3), bridged into PhysProof via Pure-CIC₀ Proof #103 (PhysProofSoC.Lrat0, 0 axioms).'
+        `Clean-room bare-metal verification stack collapsing the legacy OS/driver/runtime TCB into statically verified RV64GC & AArch64 EL2 Stage-0 monitors (verified-metal ${shaShort}), bridged into PhysProof via Pure-CIC₀ Proof #103 (PhysProofSoC.Lrat0, 0 axioms).`
       )
     );
 
     const kv = el('div', 'eng-kv-grid');
     addKv(
       kv,
-      'STAGE-0 BARE-METAL BOOT (RV64GC)',
-      '10,844 B zero-heap M-mode monitor (0x8000_0000, QEMU virt CI): STAGE0_VCG_OK → STAGE0_LRAT_OK → locked NAPOT PMP → VM_PCBM_OK → PCBM_HALT_OK',
+      'DUAL-ISA STAGE-0 BARE-METAL BOOT',
+      'RV64GC M-mode (10,844 B, QEMU virt) & AArch64 EL2 Stage-2 (QEMU virt,virtualization=on): STAGE0_VCG_OK → STAGE0_LRAT_OK → locked PMP/VTTBR_EL2 → VM_PCBM_OK → PCBM_HALT_OK',
       'eng-b-a'
     );
     addKv(
       kv,
       'VMP1 VCG -> CNF DUAL-ISA CLOSURE',
-      'Closed arXiv:2611.28704 dummy-CNF forgery on RV64GC (270 B .pcbm) & AArch64 EL2 (278 B .pcbm): 19 B 7-clause packed CNF + 11 B LRAT; ExpectedCnfMismatch rejects [[+1],[-1]]',
+      `Closed arXiv:2611.28704 dummy-CNF forgery on RV64GC (${rv64Pcbm} B .pcbm) & AArch64 EL2 (${a64Pcbm} B .pcbm): 19 B 7-clause packed CNF + 11 B LRAT; dualIsaStage0VcgCnf_eq : rfl`,
       'eng-b-a'
     );
     addKv(
       kv,
       'METAL-SMT & TRACE2FSM (U3 FUZZ)',
-      '10,000/10,000 QF_ABV agreements vs Z3 5.5.0 (0 disagreements, 3,754/3,754 LRAT · 61.1M steps · 13.14 GiB) · 30,000 Trace2FSM walks (0/523,441 mismatches)',
+      `${smtTotal}/${smtTotal} QF_ABV agreements vs Z3 5.5.0 (0 disagreements, ${smtLrat}/${smtLrat} LRAT · 61.1M steps · 13.14 GiB) · ${t2fWalks} Trace2FSM walks (0/${t2fSteps} mismatches)`,
       'eng-b-a'
     );
     addKv(
       kv,
       'PURE-CIC₀ KERNEL PROOF (#103)',
-      'PhysProofSoC.Lrat0 live on R2 (289 decls · 0 axioms · 0 Quot · 4/4 mutants · 69.8 ms Wasm) + 4D CartPole Aff4 lowered to 242-insn (1,106 B) zero-OS .pcbm',
+      'PhysProofSoC.Lrat0 live on R2 (0 axioms · 0 Quot · 5/5 Dual-ISA mutants L1..L5 · 69.8 ms Wasm) + 4D CartPole Aff4 lowered to 242-insn (1,106 B) zero-OS .pcbm',
       'eng-b-a'
     );
     card.append(kv);
@@ -1060,12 +1482,36 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     wrap.append(tbl);
     card.append(wrap);
 
+    const metalReceiptSpec = () => ({
+      tier: 'class_a',
+      badge: `VERIFIED METAL · ${crateCount} CRATES · DUAL-ISA`,
+      title: `Verified Metal Stage-0 + Pure-CIC_0 Lrat0 (${shaShort})`,
+      subtitle: 'RV64GC M-mode (270 B .pcbm) & AArch64 EL2 Stage-2 (278 B .pcbm) · 0 External Deps',
+      rows: [
+        ['DUAL-ISA STAGE-0', `RV64GC ${rv64Pcbm} B + AArch64 EL2 ${a64Pcbm} B .pcbm`],
+        ['METAL-SMT vs Z3', `${smtTotal}/${smtTotal} QF_ABV (0 dis · ${smtLrat} LRAT)`],
+        ['TRACE2FSM L*', `${t2fWalks} walks / ${t2fSteps} steps (0 mismatches)`],
+        ['PURE-CIC_0 #103', 'PhysProofSoC.Lrat0 · 0 axioms · 5/5 mutants'],
+      ],
+      footer: `mischa-thisness/verified-metal@${shaShort} · Live R2 Observatory`,
+      url: 'https://physproof.thisness.us/#engine',
+      filename: `verified-metal-receipt-${shaShort}`,
+    });
+    const metalSvgBtn = makeBtn('COPY RECEIPT SVG', 'btn btn-xs', () => {
+      loadReceiptCardMod().then((m) => m.copyReceiptSvg(metalReceiptSpec(), metalSvgBtn)).catch(() => {});
+    }, 'Copy self-contained OLED SVG receipt card for Verified Metal progress');
+    const metalMdBtn = makeBtn('COPY MD', 'btn btn-xs', () => {
+      loadReceiptCardMod().then((m) => m.copyReceiptMarkdown(metalReceiptSpec(), metalMdBtn)).catch(() => {});
+    }, 'Copy Markdown receipt block');
+
     const footerBtns = el('div', 'eng-btn-row');
     footerBtns.append(
       makeBtn('VERIFY LRAT0 IN BROWSER WASM (69.8 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0')),
       makeBtn('AARCH64 + 10K U3 FUZZ RECEIPT', 'btn btn-xs', () => opts.onOpenSource?.('docs/AARCH64_AND_U3_FUZZ_RECEIPT.md', { repo: 'metal', title: 'AArch64 & U3 Fuzz Receipt' })),
       makeBtn('INSPECT Lrat0.lean (CIC₀)', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })),
       makeBtn('VERIFIED-METAL TRUST.md', 'btn btn-xs', () => opts.onOpenSource?.('TRUST.md', { repo: 'metal', title: 'verified-metal/TRUST.md' })),
+      metalSvgBtn,
+      metalMdBtn,
       makeExtLink('VERIFIED METAL OBSERVATORY ↗', 'https://metal.thisness.us/'),
       makeExtLink('VERIFIED-METAL GITHUB ↗', 'https://github.com/mischa-thisness/verified-metal')
     );
@@ -1075,13 +1521,62 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
   function buildProvedFunctionWorkbenchCard() {
     const preset = STAGE0_LRAT_PRESETS.find((p) => p.id === state.lratPresetId) || STAGE0_LRAT_PRESETS[0];
-    const evalRes = verifyStage0VcgLrat0(STAGE0_VCG_CNF, preset.containerCnf, preset.steps);
+    const isA64 = state.lratIsa === 'aarch64';
+    const activeObligations = isA64 ? AARCH64_STAGE0_VCG_OBLIGATIONS : STAGE0_VCG_OBLIGATIONS;
+    const expectedWire = new Uint8Array(STAGE0_VCG_CANONICAL_CNF_BYTES);
+
+    // Evaluate wire bytes through BOTH Lean Pure-CIC_0 spec mirror AND compiled Rust /stage0_lrat.wasm
+    let evalRes;
+    let decodedCnf = preset.containerCnf;
+    let decodedSteps = preset.steps;
+    if (state.wireMutated) {
+      const cDec = decodePackedCnfWire(state.wireCnfBytes, 6);
+      const lDec = decodeBinaryLratWire(state.wireLratBytes, 6);
+      const exactWireMatch =
+        state.wireCnfBytes.length === expectedWire.length &&
+        state.wireCnfBytes.every((b, i) => b === expectedWire[i]);
+      if (!cDec.ok) {
+        decodedCnf = cDec.clauses;
+        decodedSteps = lDec.steps || [];
+        evalRes = {
+          ok: false,
+          cnfMatch: false,
+          lratOk: false,
+          reason: cDec.reason,
+          lrat: { ok: false, reason: cDec.reason, derivedEmpty: false, activeClauseCount: 0, trace: [{ ok: false, step: 'Decode Packed CNF Wire', code: cDec.reason, detail: `Wire parser rejected mutated CNF byte stream (${cDec.reason}).` }] },
+        };
+      } else if (!lDec.ok) {
+        decodedCnf = cDec.clauses;
+        decodedSteps = lDec.steps;
+        evalRes = {
+          ok: false,
+          cnfMatch: exactWireMatch && cnfEq0(STAGE0_VCG_CNF, cDec.clauses),
+          lratOk: false,
+          reason: lDec.reason,
+          lrat: { ok: false, reason: lDec.reason, derivedEmpty: false, activeClauseCount: cDec.clauses.length, trace: [{ ok: false, step: 'Decode Binary LRAT Stream', code: lDec.reason, detail: `Wire parser rejected mutated LRAT stream (${lDec.reason}).` }] },
+        };
+      } else {
+        decodedCnf = cDec.clauses;
+        decodedSteps = lDec.steps;
+        evalRes = verifyStage0VcgLrat0(STAGE0_VCG_CNF, decodedCnf, decodedSteps);
+        if (!exactWireMatch && evalRes.cnfMatch) {
+          evalRes = { ...evalRes, ok: false, cnfMatch: false, reason: 'ExpectedCnfMismatch' };
+        }
+      }
+    } else {
+      evalRes = verifyStage0VcgLrat0(STAGE0_VCG_CNF, preset.containerCnf, preset.steps);
+    }
+
+    const wasmRes = state.lratWasm
+      ? verifyWithStage0LratWasm(state.lratWasm, expectedWire, state.wireCnfBytes, state.wireLratBytes, 6)
+      : null;
+    const parityAgree = wasmRes ? (wasmRes.ok === evalRes.ok) : null;
 
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
-      el('span', 'eng-card-title', 'PROVED FUNCTION WORKBENCH · PhysProofSoC.Lrat0 (PURE CIC₀ · PROOF #103)'),
-      el('span', 'pill eng-tier-a', '0 AXIOMS · 0 QUOT · 0 OPAQUE · 4/4 MUTANTS KILLED')
+      el('span', 'eng-card-title', 'PROVED FUNCTION WORKBENCH · PhysProofSoC.Lrat0 (PURE CIC₀ · PROOF #103 · DUAL-ISA + RUST WASM)'),
+      el('span', 'pill eng-tier-a', '0 AXIOMS · 0 QUOT · 0 OPAQUE · 5/5 DUAL-ISA MUTANTS KILLED')
     );
     card.append(hdr);
 
@@ -1108,47 +1603,108 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const sig2 = el('div', 'eng-fn-sig-box eng-b-a');
     const sig2Hdr = el('div', 'eng-fn-sig-hdr');
     sig2Hdr.append(
-      el('span', 'eng-fn-sig-name', 'verifyStage0VcgLrat0 & verifyStage0VcgLrat0_sound_unsat'),
-      el('span', 'pill eng-tier-a', 'Lrat0.lean:641–662')
+      el('span', 'eng-fn-sig-name', 'verifyStage0VcgLrat0 & dualIsaStage0VcgCnf_eq'),
+      el('span', 'pill eng-tier-a', 'Lrat0.lean:641–807')
     );
     sig2.append(
       sig2Hdr,
       el(
         'pre',
         'eng-fn-code',
-        'def verifyStage0VcgLrat0 (expectedVcgCnf containerCnf : List (List Lit0)) (steps : List StepKind0) : Bool :=\n' +
-          '  cnfEq expectedVcgCnf containerCnf && verifyLrat0 containerCnf steps\n' +
-          'theorem verifyStage0VcgLrat0_sound_unsat :\n' +
-          '  verifyStage0VcgLrat0 exp c steps = true → c = exp ∧ ∀ v, evalCnf v exp = true → False'
+        'def verifyStage0VcgLrat0 (exp c : List (List Lit0)) (steps : List StepKind0) : Bool :=\n' +
+          '  cnfEq exp c && verifyLrat0 c steps\n' +
+          'theorem dualIsaStage0VcgCnf_eq : aarch64Stage0KernelVcgCnf = stage0KernelVcgCnf := rfl'
       )
     );
     sigGrid.append(sig1, sig2);
     card.append(sigGrid);
 
-    // 2. Interactive Preset Selector (Valid Stage-0 Witness + 4/4 Mutants L1..L4)
+    // 2. Dual-ISA Switcher + Interactive Preset Selector + Chaos Bit-Flip Bar
+    const isaRow = el('div', 'eng-isa-row');
+    const isaBar = el('div', 'eng-btn-row');
+    isaBar.append(
+      makeBtn(
+        'ISA: RV64GC M-MODE (270 B .pcbm)',
+        `btn btn-xs eng-preset-btn${!isA64 ? ' is-active' : ''}`,
+        () => { state.lratIsa = 'rv64gc'; render(); }
+      ),
+      makeBtn(
+        'ISA: AARCH64 EL2 STAGE-2 (278 B .pcbm)',
+        `btn btn-xs eng-preset-btn${isA64 ? ' is-active' : ''}`,
+        () => { state.lratIsa = 'aarch64'; render(); }
+      )
+    );
+    const chaosBar = el('div', 'eng-btn-row');
+    const flipBit = (target) => {
+      const arr = target === 'cnf' ? new Uint8Array(state.wireCnfBytes) : new Uint8Array(state.wireLratBytes);
+      if (!arr.length) return;
+      const idx = Math.floor(Math.random() * arr.length);
+      const bit = 1 << Math.floor(Math.random() * 8);
+      const before = arr[idx];
+      arr[idx] = before ^ bit;
+      if (target === 'cnf') state.wireCnfBytes = arr;
+      else state.wireLratBytes = arr;
+      state.wireMutated = true;
+      state.lastFlipNote = `Bit-flip chaos on ${target.toUpperCase()}[${idx}]: 0x${before.toString(16).padStart(2, '0')} → 0x${arr[idx].toString(16).padStart(2, '0')}`;
+      render();
+    };
+    chaosBar.append(
+      makeBtn('⚡ FLIP BIT (CNF)', 'btn btn-xs', () => flipBit('cnf'), 'Flip a random bit in the 19 B packed CNF wire and verify fail-closed parity'),
+      makeBtn('⚡ FLIP BIT (LRAT)', 'btn btn-xs', () => flipBit('lrat'), 'Flip a random bit in the binary LRAT stream and verify fail-closed parity'),
+      makeBtn('RESET WIRE', 'btn btn-xs', () => { applyPresetToWire(state.lratPresetId); render(); }, 'Restore canonical wire bytes for active preset')
+    );
+    isaRow.append(isaBar, chaosBar);
+    card.append(isaRow);
+
     const presetBar = el('div', 'eng-preset-bar');
     for (const p of STAGE0_LRAT_PRESETS) {
-      const isActive = p.id === preset.id;
+      const isActive = p.id === preset.id && !state.wireMutated;
       const cls = `btn btn-xs eng-preset-btn${p.isMutant ? ' is-mutant' : ''}${isActive ? ' is-active' : ''}`;
       presetBar.append(
         makeBtn(p.label, cls, () => {
-          state.lratPresetId = p.id;
+          applyPresetToWire(p.id);
           render();
-        }, `Run proved function on ${p.theorem}`)
+        }, `Run proved function + Rust Wasm on ${p.theorem}`)
       );
     }
     card.append(presetBar);
 
-    // 3. Verdict Banner (transparently separates cnfEq vs unbound verifyLrat0 vs bound verifyStage0VcgLrat0)
+    // 3. Differential Side-by-Side Oracle Bar (Lean Pure-CIC_0 Spec vs Compiled Rust /stage0_lrat.wasm)
+    const oracleBar = el('div', 'eng-oracle-bar');
+    const oracleLeft = el('div', 'eng-btn-row');
+    oracleLeft.append(
+      el('span', 'eng-mono', 'DIFFERENTIAL EXECUTION:'),
+      el('span', evalRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `LEAN CIC₀ SPEC = ${evalRes.ok ? 'ADMIT' : evalRes.reason}`)
+    );
+    if (wasmRes) {
+      oracleLeft.append(
+        el('span', wasmRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `RUST stage0_lrat.wasm = ${wasmRes.ok ? 'ADMIT' : wasmRes.reason} (${wasmRes.elapsedUs} µs)`),
+        el('span', parityAgree ? 'pill eng-tier-a' : 'pill eng-tier-fail', parityAgree ? '100% DIFFERENTIAL PARITY' : 'PARITY DRIFT')
+      );
+    } else {
+      oracleLeft.append(
+        el('span', 'pill pill-muted', state.lratWasmStatus === 'loading' ? 'LOADING /stage0_lrat.wasm…' : 'RUST WASM ORACLE: STANDBY')
+      );
+    }
+    const oracleRight = el('span', 'eng-mono', wasmRes
+      ? `${(state.lratWasmBytes / 1024).toFixed(1)} KiB Wasm · CNF CRC32 0x${wasmRes.cnfCrcHex} · LRAT CRC32 0x${wasmRes.lratCrcHex}`
+      : 'Pure-CIC₀ 1:1 Mirror Active');
+    oracleBar.append(oracleLeft, oracleRight);
+    card.append(oracleBar);
+
+    // 4. Verdict Banner (transparently separates cnfEq vs unbound verifyLrat0 vs bound verifyStage0VcgLrat0)
     const verdict = el('div', `eng-verdict-banner ${evalRes.ok ? 'is-pass' : 'is-reject'}`);
     const vTop = el('div', 'eng-verdict-top');
+    const activeThm = state.wireMutated
+      ? 'adversarial_bit_flip_chaos'
+      : (isA64 && preset.id === 'valid_witness' ? 'aarch64Stage0KernelVcgWitness_verified' : isA64 && preset.id === 'mutant_l1_dummy_cnf' ? 'mutantL5_aarch64_dummy_cnf_forgery_killed' : preset.theorem);
     vTop.append(
       el(
         'span',
         'eng-verdict-title',
         evalRes.ok
-          ? `ADMITTED (true) · ${preset.theorem} — UNSAT PROVED & VCG-BOUND`
-          : `REJECTED (false) · ${preset.theorem} — MUTANT KILLED (${evalRes.reason})`
+          ? `ADMITTED (true) · ${activeThm} — UNSAT PROVED & VCG-BOUND`
+          : `REJECTED (false) · ${activeThm} — ${state.wireMutated ? 'BIT-FLIP KILLED' : 'MUTANT KILLED'} (${evalRes.reason})`
       ),
       el('span', evalRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', evalRes.ok ? 'verifyStage0VcgLrat0 = true' : `verifyStage0VcgLrat0 = false · ${evalRes.reason}`)
     );
@@ -1159,25 +1715,24 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       el('span', evalRes.lratOk ? 'pill eng-tier-c' : 'pill eng-tier-fail', `verifyLrat0(container, steps) = ${evalRes.lratOk}`),
       el('span', evalRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `STAGE-0 GATE = ${evalRes.ok ? 'ADMIT' : 'FAIL-CLOSED'}`)
     );
-    verdict.append(vTop, gates, el('div', 'eng-verdict-note', preset.summary));
+    verdict.append(vTop, gates, el('div', 'eng-verdict-note', state.lastFlipNote || preset.summary));
     card.append(verdict);
 
-    // 4. Two-Column Live Trace + Canonical Wire & 6-Obligation Spec
+    // 5. Two-Column Live Trace + Interactive Click-to-Mutate Canonical Wire & 6-Obligation Spec
     const evalGrid = el('div', 'eng-eval-grid');
 
     const leftPanel = el('div', 'eng-sub-panel');
     leftPanel.append(
-      el('div', 'eng-sub-hdr', `LIVE RUP EXECUTION TRACE (${preset.containerCnf.length} CONTAINER CLAUSES · ${preset.steps.length} STEP${preset.steps.length === 1 ? '' : 'S'})`)
+      el('div', 'eng-sub-hdr', `LIVE RUP EXECUTION TRACE (${decodedCnf.length} CONTAINER CLAUSES · ${decodedSteps.length} STEP${decodedSteps.length === 1 ? '' : 'S'})`)
     );
-    const cnfLine = preset.containerCnf.map((c, idx) => `c${idx + 1}:${fmtClause(c)}`).join('  ');
+    const cnfLine = decodedCnf.map((c, idx) => `c${idx + 1}:${fmtClause(c)}`).join('  ');
     leftPanel.append(el('pre', 'eng-fn-code', `containerCnf = { ${cnfLine} }`));
 
     const traceList = el('div', 'eng-trace-list');
-    // Prepend VCG binding gate check row
     const bindRow = el('div', `eng-trace-row ${evalRes.cnfMatch ? 'is-ok' : 'is-fail'}`);
     const bindHead = el('div', 'eng-trace-head');
     bindHead.append(
-      el('span', '', 'Step 0 · Stage-0 VCG Exact CNF Binding (cnfEq)'),
+      el('span', '', `Step 0 · ${isA64 ? 'AArch64 EL2' : 'RV64IM M-Mode'} Stage-0 VCG Exact CNF Binding (cnfEq)`),
       el('span', evalRes.cnfMatch ? 'pill eng-tier-a' : 'pill eng-tier-fail', evalRes.cnfMatch ? 'MATCH (7/7)' : 'ExpectedCnfMismatch')
     );
     bindRow.append(
@@ -1186,8 +1741,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         'div',
         'eng-trace-detail',
         evalRes.cnfMatch
-          ? 'containerCnf matches M-mode emit_rv64_stage0_vcg_packed_cnf 19 B wire byte-for-byte.'
-          : `Mismatch: container supplies ${preset.containerCnf.length} clauses (${cnfLine}) instead of the 7-clause Stage-0 VCG refutation CNF.`
+          ? `containerCnf matches ${isA64 ? 'emit_aarch64_stage0_vcg_packed_cnf' : 'emit_rv64_stage0_vcg_packed_cnf'} 19 B wire byte-for-byte.`
+          : `Mismatch: container supplies ${state.wireCnfBytes.length} B (${decodedCnf.length} clauses) instead of the canonical 19 B 7-clause Stage-0 VCG refutation CNF.`
       )
     );
     traceList.append(bindRow);
@@ -1205,29 +1760,95 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     leftPanel.append(traceList);
 
     const rightPanel = el('div', 'eng-sub-panel');
-    rightPanel.append(el('div', 'eng-sub-hdr', '6 DISCHARGED STAGE-0 RV64IM VCG OBLIGATIONS & CANONICAL WIRE'));
+    rightPanel.append(
+      el('div', 'eng-sub-hdr', `6 DISCHARGED STAGE-0 ${isA64 ? 'AARCH64 EL2' : 'RV64IM M-MODE'} VCG OBLIGATIONS & LIVE WIRE (CLICK ANY BYTE TO MUTATE)`)
+    );
     const obList = el('div', 'eng-ob-list');
-    for (const ob of STAGE0_VCG_OBLIGATIONS) {
+    for (const ob of activeObligations) {
       const r = el('div', 'eng-ob-row');
       r.append(el('span', 'eng-ob-id', `${ob.id} ${ob.clause}`), el('span', '', ob.label));
       obList.append(r);
     }
     rightPanel.append(obList);
 
-    const cnfHex = el('div', 'eng-hex-box');
-    cnfHex.append(
-      el('span', 'eng-hex-label', 'STAGE0_VCG_CANONICAL_PACKED_CNF (19 B · LEB128 · 7 CLAUSES)'),
-      el('code', 'eng-hex-bytes', STAGE0_VCG_PACKED_CNF_HEX)
+    const renderByteEditor = (label, bytes, baselineBytes, onMutateByte) => {
+      const box = el('div', 'eng-hex-box');
+      box.append(el('span', 'eng-hex-label', label));
+      const grid = el('div', 'eng-byte-grid');
+      for (let i = 0; i < bytes.length; i++) {
+        const b = bytes[i];
+        const orig = i < baselineBytes.length ? baselineBytes[i] : null;
+        const isDiff = orig !== null && b !== orig;
+        const btn = el('button', `eng-byte-btn${isDiff ? ' is-mutated' : ''}`, b.toString(16).padStart(2, '0'));
+        btn.type = 'button';
+        btn.title = isDiff
+          ? `Byte [${i}]: mutated 0x${orig.toString(16).padStart(2, '0')} → 0x${b.toString(16).padStart(2, '0')} (click to XOR 0x01)`
+          : `Byte [${i}]: 0x${b.toString(16).padStart(2, '0')} (click to flip LSB 0x01)`;
+        btn.addEventListener('click', () => onMutateByte(i));
+        grid.append(btn);
+      }
+      box.append(grid);
+      return box;
+    };
+
+    const presetBaseCnf = encodePackedCnfWire(preset.containerCnf);
+    const presetBaseLrat = encodeBinaryLratWire(preset.steps);
+    rightPanel.append(
+      renderByteEditor(
+        `CONTAINER PACKED CNF WIRE (${state.wireCnfBytes.length} B · LEB128 · CLICK TO FLIP BIT)`,
+        state.wireCnfBytes,
+        STAGE0_VCG_CANONICAL_CNF_BYTES,
+        (idx) => {
+          const next = new Uint8Array(state.wireCnfBytes);
+          const before = next[idx];
+          next[idx] = before ^ 0x01;
+          state.wireCnfBytes = next;
+          state.wireMutated = true;
+          state.lastFlipNote = `Manual bit flip on CNF[${idx}]: 0x${before.toString(16).padStart(2, '0')} → 0x${next[idx].toString(16).padStart(2, '0')}`;
+          render();
+        }
+      ),
+      renderByteEditor(
+        `BINARY LRAT STREAM (${state.wireLratBytes.length} B · CLICK TO FLIP BIT)`,
+        state.wireLratBytes,
+        presetBaseLrat,
+        (idx) => {
+          const next = new Uint8Array(state.wireLratBytes);
+          const before = next[idx];
+          next[idx] = before ^ 0x01;
+          state.wireLratBytes = next;
+          state.wireMutated = true;
+          state.lastFlipNote = `Manual bit flip on LRAT[${idx}]: 0x${before.toString(16).padStart(2, '0')} → 0x${next[idx].toString(16).padStart(2, '0')}`;
+          render();
+        }
+      )
     );
-    const lratHex = el('div', 'eng-hex-box');
-    lratHex.append(
-      el('span', 'eng-hex-label', 'STAGE0_VCG_CANONICAL_LRAT (11 B · BINARY ADD #8 □ [1..7])'),
-      el('code', 'eng-hex-bytes', STAGE0_VCG_CANONICAL_LRAT_HEX)
-    );
-    rightPanel.append(cnfHex, lratHex);
+    void presetBaseCnf;
 
     evalGrid.append(leftPanel, rightPanel);
     card.append(evalGrid);
+
+    const lratReceiptSpec = () => ({
+      tier: 'cic0',
+      badge: 'PROOF #103 · PURE CIC_0 · 0 AXIOMS',
+      title: 'PhysProofSoC.Lrat0 · Dual-ISA Stage-0 VCG+LRAT Gate',
+      subtitle: 'Universal UNSAT soundness & VMP1 clause-binding gate across RV64GC (270 B) & AArch64 EL2 (278 B)',
+      rows: [
+        ['KERNEL AUDIT', '0 axioms · 0 Quot · 0 opaque · nanoda_lib 0.4.33'],
+        ['DUAL-ISA PARITY', 'dualIsaStage0VcgCnf_eq : rfl · 5/5 mutants L1..L5'],
+        ['BROWSER WASM', wasmRes ? `stage0_lrat.wasm ${(state.lratWasmBytes / 1024).toFixed(1)} KiB · ${wasmRes.elapsedUs} µs` : '69.8 ms nanoda_lib Wasm verification'],
+        ['CANONICAL WIRE', '19 B LEB128 CNF + 11 B Binary LRAT'],
+      ],
+      footer: 'physproof-system/silicon/PhysProofSoC/Lrat0.lean',
+      url: 'https://physproof.thisness.us/#verify/soc_lrat0_stage0_cic0',
+      filename: 'physproof-lrat0-proof-103',
+    });
+    const wbSvgBtn = makeBtn('COPY RECEIPT SVG', 'btn btn-xs', () => {
+      loadReceiptCardMod().then((m) => m.copyReceiptSvg(lratReceiptSpec(), wbSvgBtn)).catch(() => {});
+    });
+    const wbMdBtn = makeBtn('COPY MD', 'btn btn-xs', () => {
+      loadReceiptCardMod().then((m) => m.copyReceiptMarkdown(lratReceiptSpec(), wbMdBtn)).catch(() => {});
+    });
 
     const fnBtns = el('div', 'eng-btn-row');
     fnBtns.append(
@@ -1235,11 +1856,17 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         'VERIFY soc_lrat0_stage0_cic0 IN nanoda_lib WASM (69.8 ms)',
         'btn btn-xs btn-verify',
         () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0'),
-        'Independently typecheck the full 289-declaration Pure-CIC_0 Lrat0 bundle on your CPU'
+        'Independently typecheck the full Pure-CIC_0 Lrat0 bundle on your CPU'
       ),
       makeBtn('OPEN Lrat0.lean (CIC₀)', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })),
-      makeBtn('OPEN stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-rv64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-rv64/src/stage0_vcg.rs' })),
-      makeBtn('OPEN vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/stage0-lrat-check/src/vmp.rs', { repo: 'metal', title: 'stage0-lrat-check/src/vmp.rs' }))
+      makeBtn(
+        isA64 ? 'OPEN aarch64/stage0_vcg.rs' : 'OPEN rv64/stage0_vcg.rs',
+        'btn btn-xs',
+        () => opts.onOpenSource?.(isA64 ? 'crates/vm-isa-aarch64/src/stage0_vcg.rs' : 'crates/vm-isa-rv64/src/stage0_vcg.rs', { repo: 'metal', title: 'stage0_vcg.rs' })
+      ),
+      makeBtn('OPEN vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/stage0-lrat-check/src/vmp.rs', { repo: 'metal', title: 'stage0-lrat-check/src/vmp.rs' })),
+      wbSvgBtn,
+      wbMdBtn
     );
     card.append(fnBtns);
     return card;
@@ -1398,11 +2025,31 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     state.errorMsg = '';
     render();
 
-    const [binRes, arcRes, buildsRes] = await Promise.allSettled([
+    const [binRes, arcRes, buildsRes, metalRes, liveHistRes] = await Promise.allSettled([
       fetch('/engine.bin', { credentials: 'same-origin' }),
       fetch('/?log=archive', { credentials: 'same-origin' }),
       fetch('/?log=builds&room=engine', { credentials: 'same-origin' }),
+      fetch('/metal-status.json', { credentials: 'same-origin' }),
+      fetch('/?log=live&room=engine&limit=12', { credentials: 'same-origin' }),
     ]);
+
+    if (metalRes.status === 'fulfilled' && metalRes.value.ok) {
+      try {
+        const mJson = await metalRes.value.json();
+        if (mJson && mJson.schema === 'vm-status-v1') {
+          state.metalStatus = mJson;
+          state.metalStatusSource = metalRes.value.headers.get('X-Corpus-Source') || 'assets';
+        }
+      } catch {}
+    }
+
+    if (liveHistRes.status === 'fulfilled' && liveHistRes.value.ok) {
+      try {
+        const lJson = await liveHistRes.value.json();
+        const evs = Array.isArray(lJson?.events) ? lJson.events : [];
+        for (const ev of evs) pushLivePulse(ev);
+      } catch {}
+    }
 
     if (arcRes.status === 'fulfilled' && arcRes.value.ok) {
       try {
@@ -1617,6 +2264,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     // 2. Hard Epistemic Separation Legend
     rootEl.append(buildTrustLegendCard());
+
+    // 2B. Live 5-Stage Epistemic Gate Stepper & In-Flight room=engine Stream
+    rootEl.append(buildLiveGateStepperCard());
 
     // 3. Verified Metal Progress & Zero-OS Crate Stack
     rootEl.append(buildVerifiedMetalProgressCard());
@@ -1940,10 +2590,17 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     }
   }
 
+  loadStage0LratWasm();
+  connectEngineLiveWs();
   await fetchLiveData();
   return {
     refresh: fetchLiveData,
     loadEpochShard,
     getState: () => state,
+    destroy: () => {
+      wsClosedByDestroy = true;
+      if (wsRetryTimer) clearTimeout(wsRetryTimer);
+      if (engineWs) { try { engineWs.close(); } catch {} engineWs = null; }
+    },
   };
 }

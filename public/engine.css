@@ -430,6 +430,131 @@
     font-family: var(--font);
   }
 
+  /* 5-Stage Live Epistemic Gate Stepper & In-Flight Pulse Strip */
+  .eng-stepper {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .eng-step {
+    border: 1px solid var(--rule);
+    background: #05080d;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .eng-step.is-pass {
+    border-top: 2px solid #22c55e;
+  }
+  .eng-step.is-active {
+    border-top: 2px solid #38bdf8;
+    background: rgba(56, 189, 248, 0.06);
+  }
+  .eng-step.is-warn {
+    border-top: 2px solid #f59e0b;
+  }
+  .eng-step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .eng-step-num {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-1);
+  }
+  .eng-step-desc {
+    font-size: 10px;
+    color: var(--ink-2);
+    line-height: 1.38;
+    overflow-wrap: anywhere;
+  }
+
+  .eng-pulse-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 170px;
+    overflow-y: auto;
+    border: 1px solid var(--rule);
+    background: #020408;
+    padding: 7px 9px;
+  }
+  .eng-pulse-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.55);
+    padding-bottom: 4px;
+  }
+  .eng-pulse-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .eng-pulse-ts {
+    font-family: var(--font);
+    font-size: 9.5px;
+    color: var(--ink-3);
+    flex: 0 0 auto;
+  }
+  .eng-pulse-txt {
+    color: var(--ink-1);
+    overflow-wrap: anywhere;
+  }
+
+  /* Interactive Wire Byte Grid & Differential Rust Wasm Parity */
+  .eng-byte-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 3px;
+  }
+  .eng-byte-btn {
+    font-family: var(--font);
+    font-size: 10.5px;
+    padding: 2px 5px;
+    border: 1px solid var(--rule-hi);
+    background: #060a10;
+    color: var(--neon);
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .eng-byte-btn:hover {
+    border-color: var(--neon);
+    background: rgba(56, 232, 255, 0.14);
+  }
+  .eng-byte-btn.is-mutated {
+    border-color: #f87171;
+    color: #fecaca;
+    background: rgba(248, 113, 113, 0.22);
+    font-weight: 700;
+  }
+  .eng-oracle-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    border: 1px solid var(--rule-hi);
+    background: #04080e;
+    padding: 7px 9px;
+    font-size: 10.5px;
+  }
+  .eng-isa-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+  }
+
   .eng-tier-fail {
     border-color: #f87171;
     color: #fca5a5;
@@ -463,7 +588,8 @@
   @media (max-width: 1040px) {
     .eng-tier-grid,
     .eng-fn-sigs,
-    .eng-eval-grid {
+    .eng-eval-grid,
+    .eng-stepper {
       grid-template-columns: 1fr;
     }
   }

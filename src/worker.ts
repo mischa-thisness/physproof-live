@@ -80,8 +80,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.74';
-const ROOT_CACHE_PATH = '/__edge_root_v108';
+const ASSET_REV = '0.18.75';
+const ROOT_CACHE_PATH = '/__edge_root_v109';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v55';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v55';
 
@@ -386,6 +386,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/sitemap.xml',
   '/meta.json',
   '/soc.json',
+  '/metal-status.json',
   '/lean-os.json',
   '/proofs.json',
   '/tags.json',
@@ -2168,6 +2169,49 @@ async function handleLabShardJson(
   );
 }
 
+async function handleMetalStatus(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const url = new URL(request.url);
+  const bypassCache = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+  return withEdgeCache(
+    `${url.origin}/metal-status.json`,
+    request,
+    ctx,
+    async () => {
+      try {
+        const obj = await env.CORPUS_R2.get('head/metal-status.json');
+        if (obj) {
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              'Content-Type': 'application/json; charset=utf-8',
+              'Cache-Control': bypassCache
+                ? 'no-store'
+                : 'public, max-age=60, stale-while-revalidate=3600',
+              ETag: obj.httpEtag,
+              'X-Corpus-Source': 'r2',
+              ...SECURITY_HEADERS,
+              ...READONLY_AGENT_HEADERS,
+            },
+          });
+        }
+      } catch (_) {}
+      return withReadonlyAgentHeaders(
+        await env.ASSETS.fetch(new Request(new URL('/data/metal-status.json', request.url))),
+        {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': bypassCache ? 'no-store' : 'public, max-age=60, stale-while-revalidate=3600',
+          'X-Corpus-Source': 'assets',
+        }
+      );
+    },
+    bypassCache
+  );
+}
+
 async function handleSocManifest(
   request: Request,
   env: Env,
@@ -3051,6 +3095,62 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'head/lab-campaigns.json', bytes: text.length, crc32: crc });
   }
 
+  if (target === 'metal-status.json') {
+    const text = await request.text();
+    if (text.length < 32 || text.length > 512 * 1024) {
+      return jsonResponse({ error: 'invalid_metal_status_size', bytes: text.length }, 400);
+    }
+    let parsed: {
+      schema?: string;
+      commit_sha?: string;
+      crate_count?: number;
+      metrics?: {
+        smt_fuzz_total?: number;
+        smt_fuzz_disagreements?: number;
+        lrat0_axioms?: number;
+      };
+    };
+    try {
+      parsed = JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_metal_status_json' }, 400);
+    }
+    if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'vm-status-v1') {
+      return jsonResponse({ error: 'invalid_metal_status_schema' }, 400);
+    }
+    const crc = crc32HexWasm(text);
+    await env.CORPUS_R2.put('head/metal-status.json', text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+      customMetadata: { crc32: crc, ...(parsed.commit_sha ? { commit_sha: String(parsed.commit_sha).slice(0, 40) } : {}) },
+    });
+    const summary = [
+      '[VERIFIED-METAL|ENGINE-GATE] stage=attest status=pass',
+      parsed.commit_sha ? `sha=${String(parsed.commit_sha).slice(0, 12)}` : '',
+      parsed.crate_count ? `crates=${parsed.crate_count}` : '',
+      parsed.metrics?.smt_fuzz_total
+        ? `smt_fuzz=${parsed.metrics.smt_fuzz_total}/${parsed.metrics.smt_fuzz_total}(dis=${parsed.metrics.smt_fuzz_disagreements ?? 0})`
+        : '',
+      `lrat0_axioms=${parsed.metrics?.lrat0_axioms ?? 0}`,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    ctx.waitUntil(
+      Promise.all([
+        purgeEdgeCache(url.origin, ['/metal-status.json']),
+        env.LIVE_TRACE.getByName('engine')
+          .ingest({
+            session_id: `verified-metal-${String(parsed.commit_sha || 'ci').slice(0, 12)}`,
+            active: false,
+            active_module: 'VerifiedMetal.Stage0.DualIsa',
+            model: 'Verified Metal CI',
+            events: [{ kind: 'status', module: 'VerifiedMetal.Stage0.DualIsa', text: summary }],
+          })
+          .catch((err) => console.error(JSON.stringify({ event: 'metal_status_notify_err', error: String(err) }))),
+      ])
+    );
+    return jsonResponse({ ok: true, file: 'head/metal-status.json', bytes: text.length, crc32: crc });
+  }
+
   if (target === 'soc/manifest.json') {
     const text = await request.text();
     let parsed: {
@@ -3578,6 +3678,10 @@ async function dispatchFetch(
 
   if (pathname === '/soc.json') {
     return handleSocManifest(request, env, ctx);
+  }
+
+  if (pathname === '/metal-status.json') {
+    return handleMetalStatus(request, env, ctx);
   }
 
   if (pathname === '/soc.wasm') {

@@ -103,13 +103,56 @@ const DEBT_SERIES = [
 ];
 
 const GROUNDING_SERIES = [
+  { key: 'wasm_proofs', label: 'Wasm Proofs', cls: 'jh-s-live', dotCls: 'jh-d-live' },
   { key: 'e3_modules', label: 'E3 Modules', cls: 'jh-s-pure', dotCls: 'jh-d-pure' },
   { key: 'e3_witnesses', label: 'E3 Witnesses', cls: 'jh-s-teal', dotCls: 'jh-d-teal' },
   { key: 'b3_edges', label: 'B3 Silicon Edges', cls: 'jh-s-gold', dotCls: 'jh-d-gold' },
-  { key: 'whole_headlines', label: 'whole Headlines', cls: 'jh-s-live', dotCls: 'jh-d-live' },
-  { key: 'dual_b3_e3', label: 'Dual B3+E3 Crowns', cls: 'jh-s-crown', dotCls: 'jh-d-crown' },
+  { key: 'whole_headlines', label: 'whole Headlines', cls: 'jh-s-crown', dotCls: 'jh-d-crown' },
   { key: 'deep_dossiers', label: 'Deep Dossiers', cls: 'jh-s-pillar', dotCls: 'jh-d-pillar' },
 ];
+
+let _receiptModPromise = null;
+function loadReceiptCardMod() {
+  if (!_receiptModPromise) {
+    const v = (() => {
+      try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; }
+    })();
+    _receiptModPromise = import(v ? `./receipt_card.js?v=${encodeURIComponent(v)}` : './receipt_card.js');
+  }
+  return _receiptModPromise;
+}
+
+function estimateExpeditionProgress(ex) {
+  if (typeof ex?.progress_pct === 'number' && Number.isFinite(ex.progress_pct)) {
+    const pct = Math.max(0, Math.min(100, Math.round(ex.progress_pct)));
+    return { pct, label: `${pct}%` };
+  }
+  if (typeof ex?.done_steps === 'number' && typeof ex?.total_steps === 'number' && ex.total_steps > 0) {
+    const pct = Math.max(0, Math.min(100, Math.round((100 * ex.done_steps) / ex.total_steps)));
+    return { pct, label: `${ex.done_steps}/${ex.total_steps} (${pct}%)` };
+  }
+  // Heuristic from structured shipped/open clauses (semicolon / comma / wave fractions)
+  const doneStr = String(ex?.done || '');
+  const remStr = String(ex?.remaining || '');
+  const fracM = /\b(\d+)\s*\/\s*(\d+)\b/.exec(doneStr);
+  if (fracM && Number(fracM[2]) > 0 && Number(fracM[1]) <= Number(fracM[2])) {
+    const d = Number(fracM[1]);
+    const t = Number(fracM[2]);
+    const pct = Math.max(5, Math.min(99, Math.round((100 * d) / t)));
+    return { pct, label: `${d}/${t} (${pct}%)` };
+  }
+  const countItems = (s) => s.split(/[;•+]|,\s+(?=[A-Z0-9#])/).map((x) => x.trim()).filter((x) => x.length > 3).length;
+  const dCnt = countItems(doneStr);
+  const rCnt = countItems(remStr);
+  if (dCnt + rCnt > 0) {
+    const base = ex?.status === 'planned' ? 10 : ex?.status === 'gated' ? 20 : 15;
+    const rawPct = Math.round((100 * dCnt) / (dCnt + rCnt));
+    const pct = Math.max(base, Math.min(92, rawPct));
+    return { pct, label: `${pct}% (${dCnt} shipped · ${rCnt} open)` };
+  }
+  const fallback = ex?.status === 'active' ? 50 : ex?.status === 'next' ? 35 : ex?.status === 'gated' ? 20 : 10;
+  return { pct: fallback, label: `${fallback}%` };
+}
 
 function svgEl(tag, attrs = {}) {
   const node = document.createElementNS(SVG_NS, tag);
@@ -1552,7 +1595,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         for (const lk of m.links) {
           if (!lk?.kind || !lk?.target) continue;
           const k = String(lk.kind);
-          const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : '⚙ ';
+          const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : k === 'engine' ? '⚡ ' : '⚙ ';
           const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
           btn.type = 'button';
           if (k === 'article' && lk.repo) {
@@ -1564,12 +1607,44 @@ export async function mountJournalView(rootEl, opts = {}) {
               if (k === 'verify') onVerifyProof?.(lk.target);
               else if (k === 'soc') onOpenSiliconBlock?.(lk.target === 'soc' ? null : lk.target);
               else if (k === 'os') onOpenRiscv?.();
+              else if (k === 'engine') { location.hash = '#engine'; }
               else if (k === 'lab') { location.hash = lk.target === 'bell' ? '#lab' : `#lab/${lk.target}`; }
             });
           }
           linksRow.appendChild(btn);
         }
       }
+      if (!linksRow) linksRow = domEl('div', 'j-ms-links');
+      const msReceiptSpec = () => ({
+        tier: 'milestone',
+        badge: `${m.short_label || m.id} · ${m.audit_verdict?.status || 'PASS'}`,
+        title: m.title || m.id,
+        subtitle: `${String(m.date_utc || '').slice(0, 10)} · ${m.toolchain || 'Lean 4'} · Worker v${m.worker_rev || ''}`,
+        rows: [
+          ['WASM PROOFS', `${fmtNum(m.metrics?.wasm_proofs ?? 0)} verified in browser`],
+          ['LIVE AXIOMS / ND', `${fmtNum(m.metrics?.live_axioms ?? 0)} axioms · ${fmtNum(m.metrics?.native_decide ?? 0)} native_decide`],
+          ['E3 / B3 GROUNDING', `${fmtNum(m.metrics?.e3_modules ?? 0)} E3 mods · ${fmtNum(m.metrics?.b3_edges ?? 0)} B3 edges`],
+          ['HEADLINE / DOSSIER', `${fmtNum(m.metrics?.whole_headlines ?? 0)} headlines · ${fmtNum(m.metrics?.e3_witnesses ?? 0)} witnesses`],
+        ],
+        footer: `PhysProof ${String(m.commits?.physproof || '').slice(0, 10)} · System ${String(m.commits?.physproof_system || '').slice(0, 10)}`,
+        url: `https://physproof.thisness.us/#journal/${m.id}`,
+        filename: `physproof-milestone-${m.id}`,
+      });
+      const svgBtn = domEl('button', 'btn btn-xs j-ms-link', 'COPY RECEIPT SVG');
+      svgBtn.type = 'button';
+      svgBtn.title = 'Copy self-contained OLED SVG verification receipt card for this milestone';
+      svgBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        loadReceiptCardMod().then((mod) => mod.copyReceiptSvg(msReceiptSpec(), svgBtn)).catch(() => {});
+      });
+      const mdBtn = domEl('button', 'btn btn-xs j-ms-link', 'COPY MD');
+      mdBtn.type = 'button';
+      mdBtn.title = 'Copy Markdown receipt block for READMEs or posts';
+      mdBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        loadReceiptCardMod().then((mod) => mod.copyReceiptMarkdown(msReceiptSpec(), mdBtn)).catch(() => {});
+      });
+      linksRow.append(svgBtn, mdBtn);
 
       card.append(hdr, summary);
       if (linksRow) card.appendChild(linksRow);
@@ -1932,11 +2007,23 @@ export async function mountJournalView(rootEl, opts = {}) {
           a.rel = 'noopener';
           hdr.appendChild(a);
         }
+        const progInfo = estimateExpeditionProgress(ex);
+        const progRow = domEl('div', 'j-exp-prog-row');
+        const progBar = domEl('progress', `j-area-prog${progInfo.pct >= 80 ? ' is-pure' : ''}`);
+        progBar.max = 100;
+        progBar.value = progInfo.pct;
+        progBar.setAttribute('aria-label', `${ex.title || ex.id} completion ${progInfo.label}`);
+        const progMeta = domEl('div', 'j-exp-prog-meta');
+        progMeta.append(
+          domEl('span', 'j-exp-prog-k', 'PROGRESS'),
+          domEl('span', progInfo.pct >= 80 ? 'c-pure' : 'c-live', progInfo.label)
+        );
+        progRow.append(progMeta, progBar);
         const doneRow = domEl('div', 'j-exp-row is-done');
         doneRow.append(domEl('span', 'j-exp-k c-pure', 'SHIPPED'), document.createTextNode(ex.done || ''));
         const remRow = domEl('div', 'j-exp-row is-rem');
         remRow.append(domEl('span', 'j-exp-k c-sorry', 'OPEN'), document.createTextNode(ex.remaining || ''));
-        card.append(hdr, domEl('h3', 'j-exp-title', ex.title || ex.id), domEl('p', 'j-exp-sum', ex.summary || ''), doneRow, remRow);
+        card.append(hdr, domEl('h3', 'j-exp-title', ex.title || ex.id), domEl('p', 'j-exp-sum', ex.summary || ''), progRow, doneRow, remRow);
         if (Array.isArray(ex.links) && ex.links.length > 0) {
           const linksRow = domEl('div', 'j-ms-links');
           for (const lk of ex.links) {
