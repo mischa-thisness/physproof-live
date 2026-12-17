@@ -65,6 +65,17 @@ export const SOURCE_REPO_SPECS: readonly SourceRepoSpec[] = [
     defaultEntry: 'README.md',
   },
   {
+    id: 'metal',
+    owner: 'mischa-thisness',
+    repo: 'verified-metal',
+    fullName: 'mischa-thisness/verified-metal',
+    pinnedRef: 'main',
+    fallbackRefs: ['main'],
+    license: 'MIT',
+    aliases: ['metal', 'verified-metal', 'mischa-thisness/verified-metal'],
+    defaultEntry: 'README.md',
+  },
+  {
     id: 'quantuminfo',
     owner: 'mischa-thisness',
     repo: 'lean-quantum-info',

@@ -78,7 +78,7 @@ pub unsafe extern "C" fn init() -> u32 {
 
 /// Two-anchor SIMD128 substring scan with `v128_any_true` fast-path guard
 /// (avoids ARM64 NEON multi-instruction bitmask penalty on non-matching blocks).
-#[inline(always)]
+#[inline(never)]
 unsafe fn simd_contains(hay: *const u8, hlen: usize, q: *const u8, qlen: usize) -> bool {
     unsafe {
         if qlen == 0 {
@@ -93,23 +93,23 @@ unsafe fn simd_contains(hay: *const u8, hlen: usize, q: *const u8, qlen: usize) 
         let vlast = i8x16_splat(*q.add(last_off) as i8);
 
         let mut pos = 0usize;
-        while pos + 16 <= limit {
+        while pos < limit {
             let c0 = v128_load(hay.add(pos) as *const v128);
             let c1 = v128_load(hay.add(pos + last_off) as *const v128);
             let eq = v128_and(i8x16_eq(c0, vfirst), i8x16_eq(c1, vlast));
             if v128_any_true(eq) {
+                let rem = limit - pos;
                 let mut mask = i8x16_bitmask(eq) as u32;
+                if rem < 16 {
+                    mask &= (1u32 << rem) - 1;
+                }
                 while mask != 0 {
-                    let bit = mask.trailing_zeros() as usize;
-                    let cand = pos + bit;
-                    if qlen <= 2 {
-                        return true;
-                    }
+                    let cand = pos + (mask.trailing_zeros() as usize);
                     let mut k = 1usize;
                     while k < last_off && *hay.add(cand + k) == *q.add(k) {
                         k += 1;
                     }
-                    if k == last_off {
+                    if k >= last_off {
                         return true;
                     }
                     mask &= mask - 1;
@@ -117,54 +117,93 @@ unsafe fn simd_contains(hay: *const u8, hlen: usize, q: *const u8, qlen: usize) 
             }
             pos += 16;
         }
-        if pos < limit {
-            let rem = limit - pos;
-            let c0 = v128_load(hay.add(pos) as *const v128);
-            let c1 = v128_load(hay.add(pos + last_off) as *const v128);
-            let eq = v128_and(i8x16_eq(c0, vfirst), i8x16_eq(c1, vlast));
-            if v128_any_true(eq) {
-                let mut mask = (i8x16_bitmask(eq) as u32) & ((1u32 << rem) - 1);
-                while mask != 0 {
-                    let bit = mask.trailing_zeros() as usize;
-                    let cand = pos + bit;
-                    if qlen <= 2 {
-                        return true;
-                    }
-                    let mut k = 1usize;
-                    while k < last_off && *hay.add(cand + k) == *q.add(k) {
-                        k += 1;
-                    }
-                    if k == last_off {
-                        return true;
-                    }
-                    mask &= mask - 1;
+        false
+    }
+}
+
+/// Exact zero-alloc OSA (Damerau-Levenshtein) distance <= max_d (max_d <= 2).
+#[inline(never)]
+unsafe fn osa_le(a: *const u8, al: usize, b: *const u8, bl: usize, max_d: usize) -> bool {
+    unsafe {
+        if al.abs_diff(bl) > max_d {
+            return false;
+        }
+        let mut i = 0usize;
+        let m = al.min(bl);
+        while i < m && *a.add(i) == *b.add(i) {
+            i += 1;
+        }
+        if i == m {
+            return true;
+        }
+        if max_d == 0 {
+            return false;
+        }
+        let (ra, rb, d1) = (al - i, bl - i, max_d - 1);
+        let (ap, bp) = (a.add(i), b.add(i));
+        osa_le(ap.add(1), ra - 1, bp.add(1), rb - 1, d1)
+            || osa_le(ap.add(1), ra - 1, bp, rb, d1)
+            || osa_le(ap, ra, bp.add(1), rb - 1, d1)
+            || (ra > 1 && rb > 1 && *ap == *bp.add(1) && *ap.add(1) == *bp && osa_le(ap.add(2), ra - 2, bp.add(2), rb - 2, d1))
+    }
+}
+
+#[inline(never)]
+unsafe fn fuzzy_word_hit(hay: *const u8, hlen: usize, sp: *const u8, slen: usize) -> bool {
+    unsafe {
+        if slen < 4 {
+            return false;
+        }
+        let max_d = if slen >= 7 { 2usize } else { 1usize };
+        let mut wi = 0usize;
+        while wi < hlen {
+            let ws = wi;
+            while wi < hlen {
+                let c = *hay.add(wi);
+                if c.wrapping_sub(b'a') > 25 && c.wrapping_sub(b'0') > 9 { break; }
+                wi += 1;
+            }
+            let wl = wi - ws;
+            if wl >= 3 {
+                let wp = hay.add(ws);
+                let (cl, d) = if wl > slen + max_d && slen >= 5 { (slen, 1) } else { (wl, max_d) };
+                if osa_le(sp, slen, wp, cl, d) {
+                    return true;
                 }
             }
+            wi += 1;
         }
         false
     }
 }
 
 /// Multi-term whitespace-separated AND search across QUERY_PTR[0..qlen].
-#[inline(always)]
-unsafe fn matches_all_terms(hay: *const u8, hlen: usize, q: *const u8, qlen: usize) -> bool {
+/// Supports `|`-separated OR alternatives within any token and optional typo-tolerant fuzzy mode.
+#[inline(never)]
+unsafe fn matches_all_terms(hay: *const u8, hlen: usize, q: *const u8, qlen: usize, fuzzy: bool) -> bool {
     unsafe {
         let mut p = 0usize;
         while p < qlen {
-            while p < qlen && *q.add(p) <= b' ' {
-                p += 1;
-            }
-            if p >= qlen {
-                break;
-            }
+            while p < qlen && *q.add(p) <= b' ' { p += 1; }
+            if p >= qlen { break; }
             let start = p;
-            while p < qlen && *q.add(p) > b' ' {
-                p += 1;
+            while p < qlen && *q.add(p) > b' ' { p += 1; }
+            let mut ok = false;
+            let mut a = start;
+            while a < p {
+                let mut b = a;
+                while b < p && *q.add(b) != b'|' { b += 1; }
+                let slen = b - a;
+                if slen > 0 {
+                    let sp = q.add(a);
+                    if simd_contains(hay, hlen, sp, slen) || (fuzzy && fuzzy_word_hit(hay, hlen, sp, slen)) {
+                        ok = true;
+                        break;
+                    }
+                }
+                a = if b < p { b + 1 } else { p };
             }
-            let tlen = p - start;
-            if !simd_contains(hay, hlen, q.add(start), tlen) {
-                return false;
-            }
+            if !ok { return false; }
         }
         true
     }
@@ -354,55 +393,67 @@ pub unsafe extern "C" fn search_v3(
         let low = LOWER_PTR as *const u8;
         let qlen_u = qlen as usize;
 
+        let mut match_tier = 0u32;
+        let mut pass = 0u32;
         let mut hits = 0u32;
-        let mut i = 0u32;
-        while i < mod_count {
-            let r = rec_base + (i as usize) * stride;
-            if area_filter >= 0 && (rd_u16(r + 14) as i32) != area_filter {
-                i += 1;
-                continue;
-            }
-            let flags = if is_v3 {
-                rd_u16(r + 18) as u32
-            } else {
-                rd_u8(r + 20) as u32
-            };
-            if req_flags != 0 && (flags & req_flags) != req_flags {
-                i += 1;
-                continue;
-            }
-            if forbid_flags != 0 && (flags & forbid_flags) != 0 {
-                i += 1;
-                continue;
-            }
-            if is_v3 {
-                let d = rd_u8(r + 29) as u32;
-                if d < min_depth || d > max_depth {
+        loop {
+            let mut i = 0u32;
+            while i < mod_count {
+                let r = rec_base + (i as usize) * stride;
+                if area_filter >= 0 && (rd_u16(r + 14) as i32) != area_filter {
                     i += 1;
                     continue;
                 }
-                if scope_filter >= 0 {
-                    let scope_nib = ((rd_u8(r + 31) >> 4) & 0x0f) as i32;
-                    if scope_nib != scope_filter + 1 {
+                let flags = if is_v3 {
+                    rd_u16(r + 18) as u32
+                } else {
+                    rd_u8(r + 20) as u32
+                };
+                if req_flags != 0 && (flags & req_flags) != req_flags {
+                    i += 1;
+                    continue;
+                }
+                if forbid_flags != 0 && (flags & forbid_flags) != 0 {
+                    i += 1;
+                    continue;
+                }
+                if is_v3 {
+                    let d = rd_u8(r + 29) as u32;
+                    if d < min_depth || d > max_depth {
+                        i += 1;
+                        continue;
+                    }
+                    if scope_filter >= 0 {
+                        let scope_nib = ((rd_u8(r + 31) >> 4) & 0x0f) as i32;
+                        if scope_nib != scope_filter + 1 {
+                            i += 1;
+                            continue;
+                        }
+                    }
+                }
+                if qlen_u > 0 {
+                    let off = rd_u32(r) as usize;
+                    let len = rd_u16(r + 22) as usize;
+                    if off.saturating_add(len) > LOWER_CAP
+                        || !matches_all_terms(low.add(off), len, q, qlen_u, pass != 0)
+                    {
                         i += 1;
                         continue;
                     }
                 }
-            }
-            if qlen_u > 0 {
-                let off = rd_u32(r) as usize;
-                let len = rd_u16(r + 22) as usize;
-                if off.saturating_add(len) > LOWER_CAP || !matches_all_terms(low.add(off), len, q, qlen_u) {
-                    i += 1;
-                    continue;
+                if (hits as usize) < OUT_CAP {
+                    *out.add(hits as usize) = i;
+                    hits += 1;
                 }
+                i += 1;
             }
-            if (hits as usize) < OUT_CAP {
-                *out.add(hits as usize) = i;
-                hits += 1;
+            if hits > 0 || pass > 0 || qlen_u < 4 {
+                break;
             }
-            i += 1;
+            pass = 1;
+            match_tier = 2;
         }
+        *(HUD_VIZ_PTR as *mut u32).add(126) = if hits > 0 { match_tier } else { 0 };
         if hits > 1 && (sort_mode != 0 || sort_dir != 0) {
             sort_hits(rec_base, out, hits as usize, sort_mode, sort_dir, is_v3);
         }

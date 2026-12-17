@@ -1737,12 +1737,12 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     // Verified Metal Layer-0 Hardware Conformance & QF_ABV Lab Card
     const vmCard = tip(domEl('article', 'lv2-micro-card is-pure'), 'lab.v2.lens_microlabs');
     vmCard.append(
-      domEl('span', 'lv2-pill lv2-st-e4', 'VERIFIED METAL · LAYER 0 · .HCD + LRAT0'),
+      domEl('span', 'lv2-pill lv2-st-e4', 'VERIFIED METAL · DUAL-ISA · 10k/10k vs Z3'),
       domEl('h3', 'lv2-micro-title', 'Trace2FSM (.hcd) & metal-smt QF_ABV Hardware Lab'),
       domEl(
         'p',
         'lv2-micro-desc',
-        'Active L* Mealy/Moore peripheral contract discovery across VirtioNet (7-state), NvmeQueue (8-state) & AppleDcpDart (8-state) with 5/5 killed capability mutants, CDCL(T) QF_ABV+LRAT bit-blasting, and pure-CIC₀ PhysProofSoC.Lrat0 replay.'
+        'U3 verified 10,000/10,000 metal-smt vs Z3 5.5.0 QF_ABV agreements (0 disagreements, 3,754/3,754 LRAT / 61.1M steps), 30,000 Trace2FSM walks across VirtioNet/NvmeQueue/AppleDcpDart (0 mismatches, 5/5 killed mutants), Dual-ISA RV64GC + AArch64 EL2 Stage-0 VCG, and Browser Wasm Proof #103 (Lrat0).'
       )
     );
     const vmBtns = domEl('div', 'lv2-actions');
@@ -1871,17 +1871,33 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     );
     const triGrid = domEl('div', 'lv2-meta-grid');
     for (const [k, v, cls] of [
-      ['3× COLAB AI ULTRA TREASURY', '9,994.17 CU banked (U1 4,994.17 · U2 2,500.00 · U3 2,500.00) · 7,500 CU/mo', 'is-pure'],
+      ['3× COLAB AI ULTRA TREASURY', '9,993.4 CU banked (U1 4,993.7 · U2 2,499.7 · U3 2,500.0) · 0.35 CU burned Lanes 1–3', 'is-pure'],
       ['PT PROTOPIA FAIR-SHARE CAP', '165 / 220 CU/day (115 PhysProof+Metal · 50 PT Protopia) · 5,500 CU 3-pool floor', 'is-neon'],
-      ['DUAL-HOST NATIVE EXTREME', '24 GB Blackwell GPU (175W 0xE0) + Apple Silicon High-Power · <2s presence yield', 'is-pure'],
-      ['GATE-0 & $1.00 BILLING CAP', '77/77 Forge guard mutants · 166/166 tests · $1.00 GCP stop-billing-cap active', 'is-pure'],
+      ['LANE 1 (U2) & LANE 2 (U1)', '4D CartPole 2,199 Aff4 + 242-insn .pcbm (0.28 CU) · BlackJAX 12k + 2 E4 certs (<0.02 CU)', 'is-pure'],
+      ['LANE 3 (U3) & GATE-0', '10k/10k metal-smt vs Z3 (0.05 CU) · 103 Wasm proofs · 184/184 tests · 77/77 mutants', 'is-pure'],
     ]) {
       const kv = tip(domEl('div', 'lv2-kv'), 'lab.quest.cu_meter');
       kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
       triGrid.appendChild(kv);
     }
     const triActions = domEl('div', 'lv2-actions');
-    const bTriDr = domEl('button', 'btn btn-xs btn-verify', 'READ DR-20261217-28F2 RESEARCH');
+    const bTriL1 = domEl('button', 'btn btn-xs btn-verify', 'LANE 1: 4D CARTPOLE RECEIPT');
+    bTriL1.type = 'button';
+    bTriL1.addEventListener('click', () =>
+      onOpenSource?.('docs/research/lane1_cartpole4d_receipt.md', {
+        repo: 'forge',
+        title: 'Lane 1 4D CartPole Receipt',
+      })
+    );
+    const bTriL2 = domEl('button', 'btn btn-xs btn-verify', 'LANE 2: FP64 + E4 RECEIPT');
+    bTriL2.type = 'button';
+    bTriL2.addEventListener('click', () =>
+      onOpenSource?.('docs/research/lane2_w2p2_fp64_receipt.md', {
+        repo: 'forge',
+        title: 'Lane 2 Wave 2 FP64 Receipt',
+      })
+    );
+    const bTriDr = domEl('button', 'btn btn-xs', 'READ DR-20261217-28F2');
     bTriDr.type = 'button';
     bTriDr.addEventListener('click', () =>
       onOpenSource?.('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
@@ -1889,24 +1905,11 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         title: 'DR-20261217-28F2',
       })
     );
-    const bTriPlan = domEl('button', 'btn btn-xs', 'READ MASTER IMPLEMENTATION PLAN');
-    bTriPlan.type = 'button';
-    bTriPlan.addEventListener('click', () =>
-      onOpenSource?.('docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md', {
-        repo: 'forge',
-        title: 'Tri-Ultra & Verified Metal Master Plan',
-      })
-    );
-    const bTriArb = domEl('button', 'btn btn-xs', 'INSPECT fleet_arbiter.py');
-    bTriArb.type = 'button';
-    bTriArb.addEventListener('click', () =>
-      onOpenSource?.('campaigns/fleet_arbiter.py', { repo: 'forge', title: 'campaigns/fleet_arbiter.py' })
-    );
     const aTriVm = domEl('a', 'btn btn-xs', 'VERIFIED METAL OBSERVATORY ↗');
     aTriVm.href = 'https://metal.thisness.us/';
     aTriVm.target = '_blank';
     aTriVm.rel = 'noopener';
-    triActions.append(bTriDr, bTriPlan, bTriArb, aTriVm);
+    triActions.append(bTriL1, bTriL2, bTriDr, aTriVm);
 
     panel.append(hdr, kpiRow, waveGrid, ctaRow, triHdr, triGrid, triActions);
     host.appendChild(panel);

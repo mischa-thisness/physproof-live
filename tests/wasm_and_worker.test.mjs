@@ -1418,7 +1418,7 @@ test('Production telemetry optimization invariants: edge cache, SSR, zero-reflow
   assert.ok(appSrc.includes("fetch('/physproof.bin', { mode: 'cors', credentials: 'same-origin' })"), 'app.js must match crossorigin=anonymous preload (mode:cors, credentials:same-origin)');
   assert.ok(appSrc.includes("rowEl.style.transform = 'translate3d(0,-9999px,0)'"), 'initPool must stage unused row slots off-screen to prevent boot CLS');
   assert.match(appSrc, /populateHeader\(baked\?\.edge\);[\s\S]{0,200}initPool\(\);[\s\S]{0,120}runSearch\(true\)/, 'initPool must run synchronously with first runSearch so rows paint already positioned (0.000 CLS)');
-  assert.ok(cssSrc.includes('#area-select {'), 'app.css must lock #area-select width so area <option> hydration never wraps .controls');
+  assert.ok(cssSrc.includes('.area-btn{'), 'app.css must constrain .area-btn width so area selection never wraps .controls');
   assert.ok(appSrc.includes('new Proxy(rawRows'), 'app.js must lazily decode PPL3 rows on demand for sub-5ms boot');
   assert.ok(appSrc.includes('graphController?.setPaused(!isGraph)'), 'switchView must pause #graph when hidden');
   assert.ok(readAppBundle().includes('pushBatch'), 'app bundle hydration must use single-call log.wasm pushBatch');
@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'zero-native-decide-102-wasm', 'Latest milestone must be zero-native-decide-102-wasm');
+  assert.equal(chronicleDoc.milestones[0].id, 'tri-ultra-lrat0-103-wasm', 'Latest milestone must be tri-ultra-lrat0-103-wasm');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'zero-native-decide-102-wasm'), 'zero-native-decide-102-wasm must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'all4-unification-wasm-hardening'), 'all4-unification-wasm-hardening must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'openai-math-41-unification'), 'openai-math-41-unification must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'dr-97b8-cell-probe-thermo'), 'dr-97b8-cell-probe-thermo must remain in chronicle milestones');
@@ -3308,7 +3309,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.71');
+  assert.equal(initJson.result.serverInfo.version, '0.18.72');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3341,7 +3342,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.71');
+    assert.equal(doc.version, '0.18.72');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -3966,13 +3967,14 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
   assert.equal(mdStats.tables, 1);
   assert.equal(mdStats.codeBlocks, 1);
 
-  // 6. v0.17.4 Contextual Research & Council Docs Popovers across all 7 panels (strictly lazy + zero inline styles)
+  // 6. Unified Footer Docs ▾ Hub covering all 11 views (strictly lazy + zero inline styles, zero duplicate per-panel DOCS buttons)
   const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
   assert.ok(!/\.style\.|innerHTML\s*=/.test(docsCatSrc), 'public/docs_catalog.js must maintain zero inline styles and zero innerHTML');
   assert.ok(appSrc.includes("import(assetUrl('/docs_catalog.js'))") && viewerCss.includes('.docs-pop'));
-  const { PANEL_DOCS } = await import(new URL('../public/docs_catalog.js', import.meta.url).href);
-  for (const k of ['index', 'journal', 'os', 'soc', 'control', 'lab', 'telemetry']) {
+  const { PANEL_DOCS, DOCS_VIEW_TABS } = await import(new URL('../public/docs_catalog.js', import.meta.url).href);
+  for (const k of ['index', 'graph', 'journal', 'os', 'soc', 'control', 'lab', 'telemetry', 'engine', 'live', 'verify']) {
     assert.ok(PANEL_DOCS[k] && PANEL_DOCS[k].groups.length >= 1, `PANEL_DOCS.${k} must exist`);
+    assert.ok(DOCS_VIEW_TABS.some(([tk]) => tk === k), `DOCS_VIEW_TABS must include ${k}`);
     for (const g of PANEL_DOCS[k].groups) {
       for (const it of g.items) {
         assert.ok(/^[A-Za-z0-9_./-]{1,220}\.md$/.test(it.path) && !it.path.includes('..'), `Invalid doc path: ${it.path}`);
@@ -3980,10 +3982,10 @@ test('v0.17.0 Comprehensive Observatory Overhaul: single-URL /?src Lean Viewer, 
       }
     }
   }
-  for (const k of ['index', 'journal', 'os', 'soc', 'control', 'telemetry']) {
-    assert.ok(htmlSrc.includes(`data-docs-panel="${k}"`), `index.html missing data-docs-panel="${k}"`);
-  }
-  assert.ok(labSrc.includes("docsPanel = 'lab'"), 'lab.js must wire data-docs-panel="lab"');
+  assert.ok(htmlSrc.includes('id="footer-docs-btn"') && htmlSrc.includes('data-docs-panel="auto"'), 'index.html must expose unified footer Docs ▾ button with data-docs-panel="auto"');
+  const perPanelDocsBtns = htmlSrc.match(/data-docs-panel="[^"]+"/g) || [];
+  assert.deepEqual(perPanelDocsBtns, ['data-docs-panel="auto"'], 'Only unified footer data-docs-panel="auto" button should exist in index.html');
+  assert.ok(!labSrc.includes("docsPanel = 'lab'"), 'lab.js must not inject duplicate per-panel DOCS button');
 });
 
 test('v0.17.5 Glowing LIVE CTA Button & log.wasm Telemetry Header Histograms + Expandable Chart Deck', async () => {
@@ -4236,6 +4238,7 @@ test('Live TOOL symbology: 2-tier glyph + short-code chips with multiplicity col
   assert.equal(chips[2].rawDetail, 'mcp_colab-cloud-hub_cloud_cloud_status');
 
   // Tier 2 MCP namespace families & unknown fallbacks
+  assert.equal(resolveToolSymbology('mcp_bitflux_cloud_cloud_status').code, 'CLD');
   assert.equal(resolveToolSymbology('mcp_cortex-memory_vault_cortex_recall').code, 'MEM');
   assert.equal(resolveToolSymbology('mcp_homelab-hub_netops_peer_status').code, 'MESH');
   assert.equal(resolveToolSymbology('mcp_custom_unknown_tool').code, 'MCP');
@@ -4813,11 +4816,11 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
   const interopSrc = fs.readFileSync(path.join(ROOT, 'src', 'agent_interop.ts'), 'utf8');
 
-  // 1. Default Index sort mode is Live Active (13) with cold-boot guardrails intact
+  // 1. Default Index sort mode is Live Active (13) with clean Sort labels (no "Sort:" prefix) & cold-boot guardrails intact
   assert.ok(
-    htmlSrc.includes('<select id="sort-select" class="sel hide-watch" aria-label="Sort modules">\n          <option value="13" selected>Sort: Live Active</option>') ||
-      htmlSrc.includes('<select id="sort-select" class="sel hide-watch" aria-label="Sort modules">\r\n          <option value="13" selected>Sort: Live Active</option>'),
-    '#sort-select must place Sort: Live Active (13) first and selected by default'
+    htmlSrc.includes('<select id="sort-select" class="sel sort-sel" aria-label="Sort modules">\n            <option value="13" selected>Live Active</option>') ||
+      htmlSrc.includes('<select id="sort-select" class="sel sort-sel" aria-label="Sort modules">\r\n            <option value="13" selected>Live Active</option>'),
+    '#sort-select must place Live Active (13) first and selected by default without "Sort:" prefix'
   );
   assert.ok(appSrc.includes('let sortMode = 13;') && appSrc.includes('let autoLiveCols = true;'));
   assert.ok(appSrc.includes('mergeLiveActiveModules') && appSrc.includes('baked?.liveModules'));
@@ -4887,7 +4890,8 @@ test('v0.18.10 Live Active default Index sort, SSR/WS active_modules & Live draw
   assert.ok(workerSrc.includes('liveStub.getActiveModules') && workerSrc.includes('liveModules:'));
   assert.ok(interopSrc.includes('getActiveModules') && interopSrc.includes('active_modules'));
   assert.ok(!htmlSrc.includes('id="live-active-proofs"') && !liveSrc.includes('renderLiveActiveProofs'), 'LIVE PROOFS pill tray moved to Index-only; Live drawer stays uncluttered with zero stale callers');
-  assert.ok(liveSrc.includes("if (kind !== 'backfill')") && liveSrc.includes('if (!isRunning) {\n      els.strip.hidden = true;\n      return;\n    }') && liveSrc.includes('function paintEkgCanvas()') && liveSrc.includes('function buildHighResEkgSamples('));
+  const rigSrc = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
+  assert.ok(liveSrc.includes("if (kind !== 'backfill')") && rigSrc.includes("els.strip.classList.toggle('is-standby', compactStandby)") && liveSrc.includes('function paintEkgCanvas()') && liveSrc.includes('function buildHighResEkgSamples('));
   assert.ok(htmlSrc.indexOf('class="filters"') > htmlSrc.indexOf('id="index-controls"') && htmlSrc.indexOf('class="filters"') < htmlSrc.indexOf('class="search-wrap"'), 'Index controls (.filters) sit left of .search-wrap');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
   assert.ok(appCss.includes('.live-ekg{flex:1 1 auto;min-width:60px;height:22px;') && appCss.includes('.hdr{position:relative;z-index:35;') && !appCss.includes('.controls .filters { margin-left: auto; }'));
@@ -6024,9 +6028,11 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'zero-native-decide-102-wasm');
+  assert.equal(topMs.id, 'tri-ultra-lrat0-103-wasm');
   assert.equal(topMs.adversarial_audit_catches.length, 4);
   assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 5);
+  const znd102Ms = milestonesDoc.milestones.find((m) => m.id === 'zero-native-decide-102-wasm');
+  assert.ok(znd102Ms && znd102Ms.adversarial_audit_catches.length === 4 && Array.isArray(znd102Ms.links) && znd102Ms.links.length >= 5);
   const all4Ms = milestonesDoc.milestones.find((m) => m.id === 'all4-unification-wasm-hardening');
   assert.ok(all4Ms && all4Ms.adversarial_audit_catches.length === 5 && Array.isArray(all4Ms.links) && all4Ms.links.length >= 5);
   const oai41Ms = milestonesDoc.milestones.find((m) => m.id === 'openai-math-41-unification');
@@ -6236,7 +6242,7 @@ test('v0.18.67 3-chip single-line live filter bar (AGENT/BUILD/ISSUES) & INDEX s
   assert.ok(appJs.includes("'c-blast-ok'") && appJs.includes("revSub: `×${commits}`"));
   assert.ok(appCss.includes('.st-kern{') && appCss.includes('.st-ax{') && appCss.includes('.st-pure{') && appCss.includes('.c-blast-ok{'));
   assert.ok(appCss.includes('.c-age.age-0::before{') && appCss.includes('.c-age.rev-3::after{') && appCss.includes('.c-wall.wh-4::after{'));
-  assert.ok(appJs.includes("toggleAttribute('hidden', !i1)") && appCss.includes('48px 76px 52px 64px 92px 48px 70px'), 'SVGElement hidden toggle and widened live preset STATUS/BUILD/AGE·R columns');
+  assert.ok(appJs.includes("toggleAttribute('hidden', !i1)") && appCss.includes('48px 76px 52px 64px 108px 48px 70px'), 'SVGElement hidden toggle and widened live preset STATUS/BUILD/AGE·R columns');
 
   // 4. All byte budgets preserved
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,
@@ -6336,4 +6342,121 @@ test('v0.18.70 black text legibility on animated .st-work status pills (IN-FLIGH
 
   // 3. Cold-boot byte budgets preserved
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000, `Cold-boot caps: app.js=${appJs.length}, app.css=${appCss.length}`);
+});
+
+test('INDEX area symbology, clean Sort, 4 clearable presets, Rust Wasm hybrid concept+fuzzy search, dual SORRY+AXIOM pills, multi-vendor TauCeti/Mathlib, unified Footer Docs Hub & Live Feed compute strip', async () => {
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const tbJs = fs.readFileSync(path.join(ROOT, 'public', 'index_toolbar.js'), 'utf8');
+  const tbCss = fs.readFileSync(path.join(ROOT, 'public', 'index_toolbar.css'), 'utf8');
+  const rigJs = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
+  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
+  const engUiSrc = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
+  const palSrc = fs.readFileSync(path.join(ROOT, 'public', 'palette.js'), 'utf8');
+  const wasmBytes = fs.readFileSync(path.join(ROOT, 'public', 'physproof.wasm'));
+
+  // 1. Strict cold-boot byte caps & strict CSP on all new lazy modules
+  assert.ok(wasmBytes.length < 8192, `physproof.wasm (${wasmBytes.length} B) must stay < 8,192 B`);
+  assert.ok(appJs.length <= 132000, `public/app.js (${appJs.length} B) must stay <= 132,000 B`);
+  assert.ok(appCss.length <= 145000, `public/app.css (${appCss.length} B) must stay <= 145,000 B`);
+  assert.ok(liveJs.length <= 345000, `public/live_ui.js (${liveJs.length} B) must stay <= 345,000 B`);
+  assert.ok(!htmlSrc.includes('index_toolbar.js') && !htmlSrc.includes('index_toolbar.css'), 'index_toolbar must be strictly lazy (+0 B cold boot)');
+  for (const [name, src] of [['index_toolbar.js', tbJs], ['live_rig_strip.js', rigJs], ['docs_catalog.js', docsCatSrc]]) {
+    assert.ok(!/\.style\.|innerHTML\s*=/.test(src), `${name} must maintain strict CSP (0 .style., 0 innerHTML)`);
+  }
+  assert.ok(tbCss.includes('.idx-pop-area') && tbCss.includes('.idx-pop-vendor'));
+
+  // 2. Bespoke 14x14 Area Symbology SVG sprites + inline row glyph
+  for (const sym of [
+    'ag-all', 'ag-physics', 'ag-foundations', 'ag-thirdparty', 'ag-analysis', 'ag-validation',
+    'ag-targets', 'ag-algebra', 'ag-geometry', 'ag-elliptic', 'ag-quantum', 'ag-util',
+    'ag-combinatorics', 'ag-mathlib', 'ag-numbertheory', 'ag-wheeler', 'ag-topology',
+    'ag-root', 'ag-axioms', 'ag-category', 'ag-computable', 'ag-openai', 'ag-pi', 'ag-tauceti', 'ig-sort',
+  ]) {
+    assert.ok(htmlSrc.includes(`id="${sym}"`), `index.html #idx-sprite missing symbol ${sym}`);
+  }
+  assert.ok(htmlSrc.includes('id="area-btn"') && appJs.includes("svgEl('svg', { class: 'c-ag'"));
+
+  // 3. Clean Sort labels (no "Sort:" prefix) & 4 clearable column presets (ALL, CORE, AUDIT, LIVE)
+  const sortBlock = htmlSrc.slice(htmlSrc.indexOf('id="sort-select"'), htmlSrc.indexOf('</select>', htmlSrc.indexOf('id="sort-select"')));
+  assert.ok(!sortBlock.includes('Sort:'), '#sort-select options must not include redundant "Sort:" prefix');
+  const presetBlock = htmlSrc.slice(htmlSrc.indexOf('id="col-preset-group"'), htmlSrc.indexOf('</div>', htmlSrc.indexOf('id="col-preset-group"')));
+  const presetMatches = presetBlock.match(/data-preset="(wide|core|audit|live)"/g) || [];
+  assert.deepEqual(presetMatches, ['data-preset="wide"', 'data-preset="core"', 'data-preset="audit"', 'data-preset="live"']);
+  assert.ok(appJs.includes('userColOverride === name') && appJs.includes('userColOverride = null;'), 'Clicking an active column preset must clear override back to responsive auto-default');
+
+  // 4. Hybrid Concept Synonym + Rust Wasm SIMD128 OR-group + OSA Damerau-Levenshtein fuzzy fallback
+  const { expandHybridQuery, AREA_GLYPHS, VENDOR_SPECS } = await import('../public/index_toolbar.js');
+  assert.ok(Object.keys(AREA_GLYPHS).length >= 24 && VENDOR_SPECS.length >= 6);
+  const consExp = expandHybridQuery('consciousness');
+  assert.equal(consExp.expanded, true);
+  assert.ok(consExp.labels.includes('awareness') && consExp.query.includes('consciousness') && consExp.query.includes('awareness') && consExp.query.includes('|'));
+  const typoConsExp = expandHybridQuery('conciousness');
+  assert.equal(typoConsExp.expanded, true, 'Typo on concept word should recover concept cluster');
+  assert.equal(typoConsExp.typoCorrected, true);
+  assert.ok(typoConsExp.query.includes('awareness'));
+
+  const { instance: ppInst, dv: ppDv, queryView: ppQv, modCount } = await loadWasmFixture();
+  assert.ok(modCount >= 1800);
+  const runWasmQ = (q) => {
+    const { written } = new TextEncoder().encodeInto(q.toLowerCase(), ppQv);
+    const count = ppInst.exports.search_v3(written, -1, 0, 0, 0, 255, -1, 1, 0);
+    const tier = new Uint32Array(ppDv.buffer, ppInst.exports.hud_viz_ptr(), 128)[126];
+    return { count, tier };
+  };
+  const rConcept = runWasmQ(consExp.query);
+  assert.ok(rConcept.count >= 20 && rConcept.tier === 0, `Concept query for consciousness must match >=20 Awareness modules, got ${rConcept.count}`);
+  const rFuzzy1 = runWasmQ('landuer');
+  assert.ok(rFuzzy1.count >= 10 && rFuzzy1.tier === 2, `Typo 'landuer' must hit Wasm OSA fuzzy fallback (tier=2), got count=${rFuzzy1.count} tier=${rFuzzy1.tier}`);
+  const rFuzzy2 = runWasmQ('hllbert');
+  assert.ok(rFuzzy2.count >= 10 && rFuzzy2.tier === 2, `Typo 'hllbert' must hit Wasm OSA fuzzy fallback (tier=2), got count=${rFuzzy2.count} tier=${rFuzzy2.tier}`);
+  const rZero = runWasmQ('zzzznonexistent99');
+  assert.equal(rZero.count, 0, 'Non-existent gibberish must return 0 hits even with fuzzy fallback');
+
+  // 5. Dual SORRY + AXIOM status pills in INDEX
+  assert.ok(appJs.includes('const statDual = sorrys > 0 && axioms > 0;') && appJs.includes("m.statDual ? 'is-dual' : m.statTone"));
+  assert.ok(appCss.includes('.c-stat.is-dual{') && appCss.includes('.c-stat.is-dual .st-a,.c-stat.is-dual .st-b{'));
+
+  // 6. Multi-vendor selector + TauCeti & Mathlib directly imported in lazy /vendor.bin
+  const vbuf = fs.readFileSync(path.join(ROOT, 'public', 'data', 'vendor.bin'));
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(vbuf, { status: 200 });
+  try {
+    const { loadVendorIndex } = await import('../public/vendor_index.js');
+    const vi = await loadVendorIndex({ assetUrl: (p) => p, getHeadSha: () => 'main' });
+    assert.ok(vi.count >= 10000, `Expected >=10,000 lazy vendor modules (OAI + TauCeti + Mathlib), got ${vi.count}`);
+    assert.equal(vi.totalSorrys, 0);
+    assert.equal(vi.totalAxioms, 0);
+    const tauArea = vi.areas.find((a) => a.name === 'lake/TauCeti');
+    const mathArea = vi.areas.find((a) => a.name === 'lake/Mathlib');
+    assert.ok(tauArea && tauArea.count >= 300, `lake/TauCeti expected >=300 modules, got ${tauArea?.count}`);
+    assert.ok(mathArea && mathArea.count >= 700, `lake/Mathlib expected >=700 modules, got ${mathArea?.count}`);
+
+    // Subset filtering: TauCeti only
+    const outBuf = new Uint32Array(12000);
+    const tauCount = vi.filterAndMerge({
+      coreIds: outBuf, coreCount: 0, coreLen: 1900, coreRowAt: () => null,
+      query: '', vendorAreaId: -1, coreAreaSelected: false,
+      selectedVendorAreas: new Set(['lake/TauCeti']),
+      reqFlags: 0, forbidFlags: 0, scopeFilter: -1, sortMode: 1, sortDir: 0,
+      effLiveOnly: false, cellSet: null, liveInfoFor: () => null, outBuf,
+    });
+    assert.equal(tauCount, tauArea.count, 'Subset filter for lake/TauCeti must return exact TauCeti count');
+    const sampleTau = vi.rowAt(outBuf[0] - 1900);
+    assert.equal(sampleTau.repo, 'tauceti');
+    assert.ok(sampleTau.url.startsWith('https://github.com/TauCetiProject/TauCeti/blob/'));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  // 7. Unified Footer Docs Hub (zero per-panel DOCS buttons + Command Palette entry)
+  assert.ok(!engUiSrc.includes('data-docs-panel') && palSrc.includes('Docs Hub:') && palSrc.includes('actions.openDocs'));
+
+  // 8. Always-visible Live Feed compute strip (standby 1-line mode, LOCAL vs COLAB badges, cold-boot fallback & local watcher)
+  assert.ok(rigJs.includes('is-standby') && rigJs.includes('badge-local') && rigJs.includes('fallbackSampleFromRun') && rigJs.includes('LOCAL ${stateTag}'));
+  assert.ok(liveJs.includes('live_rig_strip.js') && liveJs.includes('hydrateLiveRigIfNeeded'));
+  const telemPy = fs.readFileSync(path.join(ROOT, 'scripts', 'compute_telem.py'), 'utf8');
+  assert.ok(telemPy.includes('--auto-burst') && telemPy.includes('detect_local_build_proc'));
 });

@@ -1078,6 +1078,15 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     vmBinB.className = 'badge badge-wx';
     vmBinB.textContent = '10,844 B STAGE-0 · 270 B .PCBM';
     vmBadges.append(vmPureB, vmBinB);
+    if (onVerifyProof) {
+      const vmVerBtn = document.createElement('button');
+      vmVerBtn.type = 'button';
+      vmVerBtn.className = 'btn btn-verify';
+      vmVerBtn.textContent = 'VERIFY WASM';
+      vmVerBtn.title = 'Independently typecheck PhysProofSoC.Lrat0 (289 decls, 0 axioms) on your CPU via nanoda_lib Wasm';
+      vmVerBtn.addEventListener('click', () => onVerifyProof('soc_lrat0_stage0_cic0'));
+      vmBadges.appendChild(vmVerBtn);
+    }
     if (onOpenSource) {
       const lratBtn = document.createElement('button');
       lratBtn.type = 'button';
@@ -1111,7 +1120,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const vmProp = document.createElement('div');
     vmProp.className = 'rv-thm-prop';
     vmProp.textContent =
-      'Zero-OS M-mode RV64IM VCG (stage0_vcg.rs -> 19 B 7-clause CNF) + linear-time LRAT checker rejecting forged VMP1 dummy CNFs prior to locked-PMP payload handoff (STAGE0_VCG_OK -> STAGE0_LRAT_OK -> VM_PCBM_OK).';
+      'Dual-ISA zero-OS Stage-0 VCG (RV64GC 270 B & AArch64 EL2 278 B .pcbm) + Browser Wasm Proof #103 (Lrat0, 69.8 ms, 0 axioms) + 242-insn 4D CartPole Q4.11 ZOH .pcbm payload (1,106 B, 256/256 bit-exact).';
     vmRow.append(vmTop, vmProp);
     tFrag.appendChild(vmRow);
 
@@ -1164,7 +1173,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const vmTxt = document.createElement('span');
     vmTxt.className = 'rv-cand-txt';
     vmTxt.textContent =
-      'Verified Metal vm-stage0 + VMP1 .pcbm (12 insns / 48 B RV64IM payload, 270 B VCG+LRAT container, 10,844 B M-mode monitor) — 0 OS, 4/4 Lrat0 mutants killed, forged [[1],[-1]] CNF rejected';
+      'Verified Metal Dual-ISA Stage-0 + 4D CartPole .pcbm (RV64GC 270 B + AArch64 EL2 278 B + 242-insn 1,106 B Q4.11 ZOH controller) — 0 OS, Proof #103 live, 10k/10k metal-smt vs Z3';
     vmCand.append(vmBadge, vmTxt);
     sFrag.appendChild(vmCand);
     superoptEl.replaceChildren(sFrag);

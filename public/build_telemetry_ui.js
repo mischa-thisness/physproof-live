@@ -146,7 +146,8 @@ export function createBuildTelemetryDeck(d) {
           idEl.textContent = isLive ? shortRunId(r.run_id) : `${st.toUpperCase()} · ${shortRunId(r.run_id)}`;
           const hwEl = document.createElement('span');
           hwEl.className = 'bit-hw';
-          hwEl.textContent = hw;
+          const poolTag = mergedHost.compute_pool ? ` · ${mergedHost.compute_pool}` : '';
+          hwEl.textContent = `${hw}${poolTag}`;
           top.append(dot, createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`), idEl, hwEl);
           const tabFlags = createGeoFlagPair(mergedHost);
           if (tabFlags) top.appendChild(tabFlags);
@@ -837,7 +838,7 @@ export function createBuildTelemetryDeck(d) {
         const specs = [
           [
             'GOOGLE COLAB TIER / MACHINE',
-            `${h.provider || 'Google Colab'} · ${h.runtime_tier || 'CPU High-RAM'} · ${h.machine_type || '—'}`,
+            `${h.provider || 'Google Colab'}${h.compute_pool ? ` (${h.compute_pool})` : ''} · ${h.runtime_tier || 'CPU High-RAM'} · ${h.machine_type || '—'}`,
             specMach.icon,
             specMach.tone,
             false,
@@ -1754,7 +1755,8 @@ export function createBuildTelemetryDeck(d) {
         rigCell.appendChild(createTelIcon(rmach.icon, `tel-ico-sm ${rmach.tone}`));
         const rfl = createGeoFlagPair(r);
         if (rfl) rigCell.appendChild(rfl);
-        rigCell.appendChild(document.createTextNode(`${shortColabHw(r)}${r.gcp_region ? ` · ${r.gcp_region}` : r.edge_colo ? ` · ${r.edge_colo}` : ''}`));
+        const rPool = r.compute_pool ? ` · ${r.compute_pool}` : '';
+        rigCell.appendChild(document.createTextNode(`${shortColabHw(r)}${rPool}${r.gcp_region ? ` · ${r.gcp_region}` : r.edge_colo ? ` · ${r.edge_colo}` : ''}`));
         tdRig.appendChild(rigCell);
 
         const tdTgt = document.createElement('td');

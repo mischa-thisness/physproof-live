@@ -51,10 +51,11 @@ REDUNDANT_OPT_RE = re.compile(
 STRAY_CHECK_RE = re.compile(r"^\s*(?:#check\b|#print\s+axioms\b)", re.MULTILINE)
 APACHE_HEADER_RE = re.compile(r"Apache[- ]2\.0|Apache License", re.IGNORECASE)
 HEADER_DANGLING_WORD_RE = re.compile(
-    r"\b(?:and|or|nor|in|of|to|with|by|for|from|a|the|is|are|that|which|where|as|at|on)\.$",
-    re.IGNORECASE,
+    r"(?:(?i:\b(?:and|or|nor|in|of|to|with|by|for|from|an|the|is|are|that|which|where|as|at|on))|\ba)\.$"
 )
-HEADER_PREMISE_SETUP_RE = re.compile(r"^(?:Let|Given|Suppose|Assume|Fix)\b|^For\s+(?:any|all|each|every)\b")
+HEADER_PREMISE_SETUP_RE = re.compile(
+    r"^(?:Let|Given|Suppose|Assume|Fix)\b|^For\s+(?:any|all|each|every|a\b|an\b|`)"
+)
 
 DEAD_PATH_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("META/", re.compile(r"(?<![A-Za-z0-9_/:.-])META/[A-Za-z0-9_.-]+")),
@@ -621,6 +622,10 @@ def check_file(
                 if HEADER_PREMISE_SETUP_RE.match(md_summ):
                     violations["module_docstring"].append(
                         f"{rel}:{first_md.start_line}: [Gate 12b] header summary starts with variable-setup opener instead of theorem summary"
+                    )
+                if md_summ.count("`") % 2 == 1:
+                    violations["module_docstring"].append(
+                        f"{rel}:{first_md.start_line}: [Gate 12b] header summary has unbalanced backtick"
                     )
 
     # 3. Zero non-#guard_msgs / non-@[env_linter] `/--` docstrings

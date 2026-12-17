@@ -563,6 +563,7 @@ sys.exit(overall_rc)
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run profiled Colab Lean 4 build & stream telemetry to physproof-live")
     parser.add_argument("--session", default="physproof")
+    parser.add_argument("--slot", default="", help="Optional Tri-Ultra slot (u1|u2|u3|auto) via Bitflux isolated ADC")
     parser.add_argument("--endpoint", default=streamd.DEFAULT_ENDPOINT)
     parser.add_argument("--run-id", default=f"colab-{int(time.time())}")
     parser.add_argument(
@@ -592,7 +593,7 @@ def main() -> int:
 
     token = "" if args.no_stream else streamd.resolve_token(None)
     extra_redactions = streamd.load_extra_redactions(None)
-    transport = pcolab.ColabTransport(mode="auto")
+    transport = pcolab.ColabTransport(mode="auto", slot=args.slot or None)
     collected_profiles: dict[str, dict[str, Any]] = {}
 
     axiom_probes = {
@@ -741,6 +742,8 @@ print("POLL_JSON:" + json.dumps({{"off": new_off, "chunk": chunk, "done": done, 
                     typ = obj.get("type")
                     if typ == "host":
                         host_update = obj.get("host")
+                        if isinstance(host_update, dict) and getattr(transport, "compute_pool", ""):
+                            host_update.setdefault("compute_pool", transport.compute_pool)
                         h = host_update or {}
                         events.append(
                             {

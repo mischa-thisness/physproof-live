@@ -1716,6 +1716,15 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     vmB2.className = 'badge badge-lock';
     vmB2.textContent = 'PURE CIC₀ · 0 AX · 4/4 MUTANTS KILLED';
     vmBadges.append(vmB1, vmB2);
+    if (onVerifyProof) {
+      const vmVerBtn = document.createElement('button');
+      vmVerBtn.type = 'button';
+      vmVerBtn.className = 'btn btn-verify';
+      vmVerBtn.textContent = 'VERIFY WASM';
+      vmVerBtn.title = 'Independently typecheck PhysProofSoC.Lrat0 (289 decls, 0 axioms) on your CPU via nanoda_lib Wasm';
+      vmVerBtn.addEventListener('click', () => onVerifyProof('soc_lrat0_stage0_cic0'));
+      vmBadges.appendChild(vmVerBtn);
+    }
     if (onOpenSource) {
       const vmSrcBtn = document.createElement('button');
       vmSrcBtn.type = 'button';
@@ -1749,7 +1758,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const vmProp = document.createElement('div');
     vmProp.className = 'rv-thm-prop';
     vmProp.textContent =
-      'Closes arXiv:2611.28704 VMP1 dummy-CNF forgery: proves linear-time RUP+Delete LRAT soundness (verifyLrat0_sound_unsat, 289 decls, 0 axioms, 0 Quot) bound to Verified Metal Stage-0 RV64IM VCG 7-clause refutation CNF (270 B .pcbm).';
+      'Browser Wasm Proof #103 (69.8 ms nanoda_lib, 289 decls, 0 axioms, 0 Quot): closes arXiv:2611.28704 VMP1 dummy-CNF forgery across dual-ISA RV64GC (270 B .pcbm) & AArch64 EL2 (278 B .pcbm), backed by 10,000/10,000 metal-smt vs Z3 5.5.0 QF_ABV differential fuzz agreements (3,754/3,754 LRAT / 61.1M steps).';
     vmRow.append(vmTop, vmProp);
     frag.appendChild(vmRow);
 

@@ -856,7 +856,107 @@ class BatchShipper:
                 return False
 
 
+BUILD_PROC_RE = re.compile(r"\b(?:lake|lean|cargo|rustc|yosys|verilator|wasm-opt|pytest)\b", re.I)
+
+
+def detect_local_build_proc() -> str:
+    """Zero-PII check for an active local compiler/verification build process (returns generic tool name only)."""
+    try:
+        if platform.system() == "Windows":
+            out = subprocess.check_output(
+                ["tasklist", "/FO", "CSV", "/NH"],
+                text=True,
+                encoding="utf-8",
+                errors="ignore",
+                timeout=2,
+            )
+            for ln in out.splitlines():
+                exe = ln.split(",", 1)[0].strip().strip('"').removesuffix(".exe").lower()
+                if exe in ("lake", "lean", "cargo", "rustc", "yosys", "verilator", "wasm-opt"):
+                    return exe
+        else:
+            out = subprocess.check_output(["ps", "-eo", "comm="], text=True, encoding="utf-8", errors="ignore", timeout=2)
+            for ln in out.splitlines():
+                nm = Path(ln.strip()).name.lower()
+                if nm in ("lake", "lean", "cargo", "rustc", "yosys", "verilator", "wasm-opt"):
+                    return nm
+    except Exception:
+        pass
+    return ""
+
+
+def cmd_local_auto_burst(args: argparse.Namespace, shipper: BatchShipper) -> int:
+    """Watch passively (0 network writes while idle) and auto-stream local CPU/RAM/GPU during build bursts."""
+    cwd = Path(args.cwd).resolve() if args.cwd else Path.cwd()
+    sampler = LocalSystemSampler(target_dir=cwd)
+    host = sampler.probe_host()
+    if args.dry_run:
+        print("[dry-run] auto-burst host:", json.dumps(streamd.scrub_obj(host, shipper.extra_redactions), ensure_ascii=False))
+    duration = float(args.duration or 0)
+    deadline = time.monotonic() + duration if duration > 0 else None
+    print(f"[compute-telem] Auto-burst standby ({host.get('machine_type')} · 0 CU/hr). Watching for local lake/lean/cargo/eda builds...", flush=True)
+    active_run: str | None = None
+    active_tool = ""
+    run_t0 = 0.0
+    idle_since = 0.0
+    sample_q: queue.Queue[dict[str, Any]] = queue.Queue()
+    mod_q: queue.Queue[dict[str, Any]] = queue.Queue()
+    ev_q: queue.Queue[dict[str, Any]] = queue.Queue()
+    last_flush = 0.0
+    sampler.sample()
+    try:
+        while True:
+            if deadline is not None and time.monotonic() >= deadline:
+                break
+            tool = detect_local_build_proc()
+            now_m = time.monotonic()
+            if tool and not active_run:
+                active_run = make_run_id("local")
+                active_tool = tool
+                run_t0 = now_m
+                idle_since = 0.0
+                target_lbl = args.target or f"Local {tool}"
+                shipper.post({
+                    "session_id": active_run,
+                    "active": True,
+                    "active_module": f"Local.{tool}",
+                    "model": args.model,
+                    "events": [{"kind": "status", "text": f"Local Build Detected ({tool}): {host.get('machine_type')} · {host.get('cpu_cores')}c · {host.get('ram_total_gb','?')}GB RAM · 0 CU/hr"}],
+                    "build": {"run_id": active_run, "status": "running", "target": target_lbl, "host": host},
+                })
+                last_flush = now_m
+            if active_run:
+                sample_q.put(sampler.sample())
+                if now_m - last_flush >= 1.2:
+                    _flush_queues(shipper, active_run, args.target or f"Local {active_tool}", args.model, sample_q, mod_q, ev_q, active=True)
+                    last_flush = now_m
+                if not tool:
+                    if idle_since == 0.0:
+                        idle_since = now_m
+                    elif now_m - idle_since >= 6.0:
+                        elap = round(max(0.1, now_m - run_t0), 2)
+                        _flush_queues(shipper, active_run, args.target or f"Local {active_tool}", args.model, sample_q, mod_q, ev_q, active=False, final_status="completed", summary={"elapsed_s": elap, "exit_code": 0, "cu_per_hr": 0.0, "cu_consumed": 0.0, "usd_consumed": 0.0})
+                        active_run = None
+                        active_tool = ""
+                        idle_since = 0.0
+                else:
+                    idle_since = 0.0
+                time.sleep(max(0.25, float(args.interval)))
+            else:
+                time.sleep(1.5)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if active_run:
+            elap = round(max(0.1, time.monotonic() - run_t0), 2)
+            _flush_queues(shipper, active_run, args.target or f"Local {active_tool}", args.model, sample_q, mod_q, ev_q, active=False, final_status="completed", summary={"elapsed_s": elap, "exit_code": 0, "cu_per_hr": 0.0, "cu_consumed": 0.0, "usd_consumed": 0.0})
+        sampler.close()
+    return 0
+
+
 def cmd_local(args: argparse.Namespace, shipper: BatchShipper) -> int:
+    if getattr(args, "auto_burst", False):
+        return cmd_local_auto_burst(args, shipper)
     cwd = Path(args.cwd).resolve() if args.cwd else Path.cwd()
     run_id = args.run_id or make_run_id("local")
     sampler = LocalSystemSampler(target_dir=cwd)
@@ -1041,6 +1141,109 @@ def _flush_queues(
     )
 
 
+SLOT_KEY_ALIASES: dict[str, tuple[str, str]] = {
+    "u1": ("primary", "U1"),
+    "1": ("primary", "U1"),
+    "primary": ("primary", "U1"),
+    "u2": ("secondary", "U2"),
+    "2": ("secondary", "U2"),
+    "secondary": ("secondary", "U2"),
+    "u3": ("tertiary", "U3"),
+    "3": ("tertiary", "U3"),
+    "tertiary": ("tertiary", "U3"),
+}
+
+
+def _bitflux_config_dir() -> Path:
+    env_dir = os.environ.get("BITFLUX_DIR") or os.environ.get("COLAB_CLOUD_HUB_DIR")
+    if env_dir:
+        return Path(env_dir)
+    bf = Path.home() / ".config" / "bitflux"
+    if bf.is_dir():
+        return bf
+    legacy = Path.home() / ".config" / "colab-cloud-hub"
+    return legacy if legacy.is_dir() else bf
+
+
+def _resolve_pool_badge_for_email(email: str) -> str:
+    """Map a local account email to an anonymized zero-PII pool badge ('U1'|'U2'|'U3')."""
+    em = (email or "").strip().lower()
+    if not em:
+        return "U1"
+    for cfg_path in (
+        Path.home() / ".config" / "homelab" / "ultra_accounts.json",
+        _bitflux_config_dir() / "accounts.json",
+    ):
+        if cfg_path.is_file():
+            try:
+                data = json.loads(cfg_path.read_text(encoding="utf-8", errors="ignore"))
+                slots = data.get("slots") if isinstance(data, dict) else None
+                if isinstance(slots, dict):
+                    for sk, meta in slots.items():
+                        if isinstance(meta, dict) and str(meta.get("email") or "").strip().lower() == em:
+                            return str(meta.get("badge") or SLOT_KEY_ALIASES.get(sk, ("primary", "U1"))[1])
+            except Exception:
+                pass
+    return "U1"
+
+
+def _detect_default_colab_pool() -> str:
+    """Detect anonymized Ultra pool ('U1'|'U2'|'U3') currently signed into default colab-cli."""
+    env_slot = (os.environ.get("BITFLUX_ACTIVE_COLAB_SLOT") or "").strip().lower()
+    if env_slot in SLOT_KEY_ALIASES:
+        return SLOT_KEY_ALIASES[env_slot][1]
+    for active_fp in (
+        _bitflux_config_dir() / "active_slot.json",
+        Path.home() / ".config" / "colab-cloud-hub" / "active_slot.json",
+    ):
+        if active_fp.is_file():
+            try:
+                raw = json.loads(active_fp.read_text(encoding="utf-8", errors="ignore"))
+                cs = str(raw.get("colab_slot") or "").strip().lower()
+                if cs in SLOT_KEY_ALIASES:
+                    return SLOT_KEY_ALIASES[cs][1]
+            except Exception:
+                pass
+    colab_bin = shutil.which("colab")
+    if colab_bin:
+        try:
+            kw: dict[str, Any] = {}
+            if os.name == "nt" and hasattr(subprocess, "CREATE_NO_WINDOW"):
+                kw["creationflags"] = subprocess.CREATE_NO_WINDOW
+            p = subprocess.run([colab_bin, "whoami"], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=6, **kw)
+            m = re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", p.stdout or "")
+            if m:
+                return _resolve_pool_badge_for_email(m.group(0))
+        except Exception:
+            pass
+    return "U1"
+
+
+def _resolve_colab_slot_exec(slot_raw: str) -> tuple[str, list[str], dict[str, str]]:
+    """Resolve optional --slot (u1|u2|u3|auto) into (zero_pii_badge, extra_colab_flags, extra_env)."""
+    raw = (slot_raw or os.environ.get("BITFLUX_ACTIVE_COLAB_SLOT") or "").strip().lower()
+    if not raw or raw == "auto":
+        return _detect_default_colab_pool(), [], {}
+    if raw not in SLOT_KEY_ALIASES:
+        return _detect_default_colab_pool(), [], {}
+    slot_key, badge = SLOT_KEY_ALIASES[raw]
+    bf_dir = _bitflux_config_dir()
+    adc_candidates = [
+        bf_dir / "colab_adc" / f"{slot_key}.json",
+        bf_dir / "gcloud_adc" / slot_key / "application_default_credentials.json",
+    ]
+    adc_file = next((p for p in adc_candidates if p.is_file()), None)
+    if adc_file is not None:
+        sess_cfg = bf_dir / f"colab_sessions_{slot_key}.json"
+        sess_cfg.parent.mkdir(parents=True, exist_ok=True)
+        return (
+            badge,
+            ["--auth", "adc", "--config", str(sess_cfg)],
+            {"GOOGLE_APPLICATION_CREDENTIALS": str(adc_file), "BITFLUX_ACTIVE_COLAB_SLOT": slot_key},
+        )
+    return badge, [], {"BITFLUX_ACTIVE_COLAB_SLOT": slot_key}
+
+
 def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
     if args.file:
         mode = "file"
@@ -1053,6 +1256,7 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
     else:
         raise SystemExit("colab-exec requires either --file <script.py> or --cmd '<shell command>'")
 
+    compute_pool, extra_colab_flags, extra_env = _resolve_colab_slot_exec(getattr(args, "slot", ""))
     target_label = args.target or default_target
     run_id = args.run_id or make_run_id(f"colab-{args.session}")
     b64 = base64.b64encode(payload_src.encode("utf-8")).decode("ascii")
@@ -1063,7 +1267,7 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
     )
 
     if args.dry_run:
-        print(f"[dry-run] colab-exec session={args.session} run_id={run_id} mode={mode} target={target_label} wrapper_bytes={len(wrapper_src)}")
+        print(f"[dry-run] colab-exec session={args.session} pool={compute_pool} run_id={run_id} mode={mode} target={target_label} wrapper_bytes={len(wrapper_src)}")
         return 0
 
     colab_bin = shutil.which("colab")
@@ -1076,8 +1280,8 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
             "active": True,
             "active_module": target_label.split()[0],
             "model": args.model,
-            "events": [{"kind": "status", "text": f"Colab CLI exec started on session '{args.session}' · target: {target_label}"}],
-            "build": {"run_id": run_id, "status": "running", "target": target_label},
+            "events": [{"kind": "status", "text": f"Colab CLI exec started on session '{args.session}' ({compute_pool}) · target: {target_label}"}],
+            "build": {"run_id": run_id, "status": "running", "target": target_label, "host": {"provider": "Google Colab", "compute_pool": compute_pool}},
         }
     )
 
@@ -1099,6 +1303,7 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
         if final_status:
             bp["status"] = final_status
         if host_update:
+            host_update.setdefault("compute_pool", compute_pool)
             bp["host"] = host_update
             host_update = None
         if summary:
@@ -1124,8 +1329,10 @@ def cmd_colab_exec(args: argparse.Namespace, shipper: BatchShipper) -> int:
         last_flush = time.monotonic()
 
     try:
-        cmd = [colab_bin, "exec", "--session", args.session, "--file", str(tmp_path), "--timeout", str(args.timeout)]
-        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1)
+        cmd = [colab_bin, *extra_colab_flags, "exec", "--session", args.session, "--file", str(tmp_path), "--timeout", str(args.timeout)]
+        proc_env = os.environ.copy()
+        proc_env.update(extra_env)
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1, env=proc_env)
         assert proc.stdout
         for raw in proc.stdout:
             ln = raw.rstrip("\r\n")
@@ -1185,49 +1392,73 @@ def _is_lease_expired(expires_at: Any) -> bool:
 
 
 def discover_colab_sessions(sessions_filter: list[str] | None = None, only_physproof: bool = False) -> list[dict[str, Any]]:
-    """Read public non-secret metadata from ~/.config/colab-cli/sessions.json."""
-    cfg_path = Path.home() / ".config" / "colab-cli" / "sessions.json"
-    if not cfg_path.is_file():
-        return []
-    try:
-        raw = json.loads(cfg_path.read_text(encoding="utf-8", errors="ignore"))
-    except Exception:
-        return []
-    if not isinstance(raw, dict):
-        return []
+    """Read public non-secret metadata across ALL Tri-Ultra (U1/U2/U3) Colab session stores."""
+    default_pool = _detect_default_colab_pool()
+    bf_dir = _bitflux_config_dir()
+    legacy_dir = Path.home() / ".config" / "colab-cloud-hub"
+    sources: list[tuple[Path, str]] = [
+        (Path.home() / ".config" / "colab-cli" / "sessions.json", default_pool),
+        (bf_dir / "colab_sessions_primary.json", "U1"),
+        (bf_dir / "colab_sessions_secondary.json", "U2"),
+        (bf_dir / "colab_sessions_tertiary.json", "U3"),
+    ]
+    if legacy_dir != bf_dir and legacy_dir.is_dir():
+        sources.extend([
+            (legacy_dir / "colab_sessions_primary.json", "U1"),
+            (legacy_dir / "colab_sessions_secondary.json", "U2"),
+            (legacy_dir / "colab_sessions_tertiary.json", "U3"),
+        ])
+
     want = {s.strip().lower() for s in (sessions_filter or []) if s.strip()}
     out: list[dict[str, Any]] = []
-    for name, meta in raw.items():
-        if not isinstance(meta, dict):
+    seen_keys: set[str] = set()
+    phys_markers = ("physproof", "lean", "exp-", "rung2-", "pi-lab-")
+
+    for cfg_path, pool_badge in sources:
+        if not cfg_path.is_file():
             continue
-        lname = str(name).lower()
-        if want and lname not in want:
+        try:
+            raw = json.loads(cfg_path.read_text(encoding="utf-8", errors="ignore"))
+        except Exception:
             continue
-        if only_physproof and "physproof" not in lname and "lean" not in lname:
+        if not isinstance(raw, dict):
             continue
-        if meta.get("running") is False or _is_lease_expired(meta.get("token_expires_at")):
-            continue
-        ep = str(meta.get("endpoint") or "")
-        shape = str(meta.get("machine_shape") or "")
-        acc = str(meta.get("accelerator") or "")
-        var = str(meta.get("variant") or "")
-        cu_hr, tier = resolve_colab_cu_rate(acc, var, shape)
-        geo = decode_colab_endpoint_geo(ep)
-        out.append(
-            {
-                "name": str(name),
-                "endpoint_prefix": ep.split("-")[2] if len(ep.split("-")) >= 3 else "",
-                "session_id_short": str(meta.get("session_id") or "")[:8],
-                "accelerator": acc or ("None (CPU High-RAM)" if "CPU" in tier else tier),
-                "runtime_tier": tier,
-                "cu_per_hr": cu_hr,
-                "ram_total_gb": 51.0 if "high" in shape.lower() or "High-RAM" in tier else 12.7,
-                "cpu_cores": 8 if "high" in shape.lower() or "High-RAM" in tier else 2,
-                "machine_type": f"colab-{name}" if not acc else f"colab-{acc.lower()}",
-                "last_execution": meta.get("last_execution"),
-                **geo,
-            }
-        )
+        for name, meta in raw.items():
+            if not isinstance(meta, dict):
+                continue
+            lname = str(name).lower()
+            if want and lname not in want:
+                continue
+            if only_physproof and not any(m in lname for m in phys_markers):
+                continue
+            if meta.get("running") is False or _is_lease_expired(meta.get("token_expires_at")):
+                continue
+            ep = str(meta.get("endpoint") or "")
+            dedupe_k = ep or f"{pool_badge}:{lname}"
+            if dedupe_k in seen_keys:
+                continue
+            seen_keys.add(dedupe_k)
+            shape = str(meta.get("machine_shape") or "")
+            acc = str(meta.get("accelerator") or "")
+            var = str(meta.get("variant") or "")
+            cu_hr, tier = resolve_colab_cu_rate(acc, var, shape)
+            geo = decode_colab_endpoint_geo(ep)
+            out.append(
+                {
+                    "name": str(name),
+                    "compute_pool": pool_badge,
+                    "endpoint_prefix": ep.split("-")[2] if len(ep.split("-")) >= 3 else "",
+                    "session_id_short": str(meta.get("session_id") or "")[:8],
+                    "accelerator": acc or ("None (CPU High-RAM)" if "CPU" in tier else tier),
+                    "runtime_tier": tier,
+                    "cu_per_hr": cu_hr,
+                    "ram_total_gb": 51.0 if "high" in shape.lower() or "High-RAM" in tier else 12.7,
+                    "cpu_cores": 8 if "high" in shape.lower() or "High-RAM" in tier else 2,
+                    "machine_type": f"colab-{name}" if not acc else f"colab-{acc.lower()}",
+                    "last_execution": meta.get("last_execution"),
+                    **geo,
+                }
+            )
     return out
 
 
@@ -1322,6 +1553,7 @@ def cmd_colab_watch(args: argparse.Namespace, shipper: BatchShipper) -> int:
                 host = {
                     "provider": "Google Colab",
                     "runtime_tier": s["runtime_tier"],
+                    "compute_pool": s.get("compute_pool", "U1"),
                     "machine_type": f"gce-colab-{s['cpu_cores']}vcpu-{int(round(s['ram_total_gb']))}gb",
                     "cpu_model": "Intel(R) Xeon(R) CPU (Colab VM)",
                     "cpu_arch": "x86_64",
@@ -1379,11 +1611,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_loc.add_argument("--run-id", default="", help="Optional custom run_id.")
     p_loc.add_argument("--interval", type=float, default=0.5, help="Sample interval in seconds (default 0.5).")
     p_loc.add_argument("--watch", action="store_true", help="Monitor local hardware continuously without wrapping a command.")
-    p_loc.add_argument("--duration", type=float, default=0.0, help="Optional max monitor duration in seconds for --watch.")
+    p_loc.add_argument("--auto-burst", action="store_true", help="Stay zero-write idle until a local lake/lean/cargo/eda build runs, then stream 500ms CPU/RAM/GPU telemetry automatically.")
+    p_loc.add_argument("--duration", type=float, default=0.0, help="Optional max monitor duration in seconds for --watch / --auto-burst.")
     p_loc.add_argument("command", nargs=argparse.REMAINDER, help="Command to execute and stream (e.g. -- lake build PhysProof).")
 
     p_ce = sub.add_parser("colab-exec", help="Wrap any `colab exec` script or command with 500ms telemetry streaming.")
     p_ce.add_argument("-s", "--session", required=True, help="Colab CLI session name (e.g. physproof, physproof-dict).")
+    p_ce.add_argument("--slot", default="", help="Optional Tri-Ultra slot (u1|u2|u3|auto) using Bitflux isolated Colab ADC.")
     p_ce.add_argument("-f", "--file", default="", help="Local Python script to execute in Colab with telemetry attached.")
     p_ce.add_argument("--cmd", default="", help="Remote shell command to execute in Colab with telemetry attached.")
     p_ce.add_argument("--remote-cwd", default="/content/PhysProof", help="Remote working dir for --cmd.")

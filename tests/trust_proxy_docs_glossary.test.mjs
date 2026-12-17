@@ -186,7 +186,7 @@ test('Wave 2: Unified 5-repo docs_data.js covers 100% docs/**/*.md, all 5 TRUST.
 
   assert.ok(searchDocsCatalog({ repo: 'forge' }).length >= 12, 'Expected >=12 forge docs (11 docs/ + TRUST.md)');
   assert.ok(searchDocsCatalog({ q: 'CNL-20261215-64E6' }).length >= 1);
-  assert.equal(ALLOWLISTED_REPO_IDS.length, 17);
+  assert.equal(ALLOWLISTED_REPO_IDS.length, 18);
 });
 
 test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, acyclic DAG, 3 trails & <0.15ms p95 search', async () => {
@@ -238,7 +238,7 @@ test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, ac
   // Multi-word ranked + 1-edit fuzzy search benchmark (< 0.15 ms p95)
   assert.ok(searchGlossary('sv39 pmp').some((e) => e.id === 'sv39'));
   assert.ok(searchGlossary('symplectik').some((e) => e.id === 'symplectic-integrators'), '1-edit fuzzy fallback must match');
-  assert.equal(formatGlossaryProse('{{proofs_total}} closures, {{mutants_killed}}'), '102 closures, 17/17');
+  assert.equal(formatGlossaryProse('{{proofs_total}} closures, {{mutants_killed}}'), '103 closures, 17/17');
   const queries = ['sv39 pmp', 'nanoda', 'landauer silicon', 'bv_decide', 'cmos0', 'epistemic ratchet', 'symplectik', 'mac61'];
   for (const q of queries) searchGlossary(q); // warmup
   const times = [];
@@ -344,7 +344,7 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   const realProofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
   const modProofMap = new Map(realProofsDoc.proofs.map((p) => [p.module, p]));
   modProofMap.all = realProofsDoc.proofs;
-  assert.ok(modProofMap.size < 102 && modProofMap.all.length === 102, 'Module-keyed proofMap has fewer unique modules than 102 closures');
+  assert.ok(modProofMap.size < 103 && modProofMap.all.length === 103, 'Module-keyed proofMap has fewer unique modules than 103 closures');
   const realLiveTrust = fs.readFileSync(path.join(ROOT, 'TRUST.md'), 'utf8');
   const hRealLive = evaluateTrustContractHud(realLiveTrust, realMeta, modProofMap, { repo: 'live' });
   assert.equal(hRealLive.isTrustContract, true);
@@ -569,15 +569,15 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
   const webmcpNames = WEBMCP_TOOLS.map((t) => t.name).sort();
   assert.deepEqual(webmcpNames, remoteNames, 'WebMCP and Remote MCP tool names must match 16/16');
 
-  // Exact 17-repo enum parity on physproof_read_source
+  // Exact 18-repo enum parity on physproof_read_source
   const remoteReadSrc = MCP_TOOLS.find((t) => t.name === 'physproof_read_source');
   const webmcpReadSrc = WEBMCP_TOOLS.find((t) => t.name === 'physproof_read_source');
   assert.deepEqual(
     [...webmcpReadSrc.inputSchema.properties.repo.enum].sort(),
     [...remoteReadSrc.inputSchema.properties.repo.enum].sort(),
-    'WebMCP physproof_read_source repo enum must match all 17 allowlisted repos'
+    'WebMCP physproof_read_source repo enum must match all 18 allowlisted repos'
   );
-  assert.equal(webmcpReadSrc.inputSchema.properties.repo.enum.length, 17);
+  assert.equal(webmcpReadSrc.inputSchema.properties.repo.enum.length, 18);
 
   // Execute physproof_glossary & physproof_docs_catalog + physproof://glossary & physproof://trust via Remote MCP JSON-RPC
   const mockEnv = {
@@ -632,7 +632,7 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
   const rTrust = await callRpc('resources/read', { uri: 'physproof://trust' });
   const rTrustJson = JSON.parse(rTrust.result.contents[0].text);
   assert.equal(rTrustJson.schema, 'TRUST-SCHEMA-v1');
-  assert.equal(rTrustJson.exported_closures, 102);
+  assert.equal(rTrustJson.exported_closures, 103);
   assert.equal(rTrustJson.contracts.length, 5);
 
   // Execute WebMCP local tools directly

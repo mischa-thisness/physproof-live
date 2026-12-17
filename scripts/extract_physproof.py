@@ -1536,6 +1536,33 @@ def extract_vendor_bin(
                 mod_name = p.relative_to(tree_dir).as_posix()[:-5].replace("/", ".")
                 vfiles.append((p, rel, mod_name, area_name))
 
+    # Also include directly imported upstream Lake dependency slices (TauCeti + Mathlib) when present
+    lake_pkgs = repo / ".lake" / "packages"
+    pp_src_dir = repo / "PhysProof"
+    if lake_pkgs.is_dir() and pp_src_dir.is_dir():
+        direct_imp_re = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.]+)", re.M)
+        direct_tc: set[str] = set()
+        direct_ml: set[str] = set()
+        for pf in pp_src_dir.rglob("*.lean"):
+            ptxt = pf.read_text(encoding="utf-8", errors="replace")
+            for imp in direct_imp_re.findall(ptxt):
+                if imp.startswith("TauCeti."):
+                    direct_tc.add(imp)
+                elif imp.startswith("Mathlib."):
+                    direct_ml.add(imp)
+        for pkg_dir_name, area_name, mod_set in (
+            ("TauCeti", "lake/TauCeti", direct_tc),
+            ("mathlib", "lake/Mathlib", direct_ml),
+        ):
+            pkg_root = lake_pkgs / pkg_dir_name
+            if not pkg_root.is_dir():
+                continue
+            for mod_name in sorted(mod_set):
+                lp = pkg_root / (mod_name.replace(".", "/") + ".lean")
+                if lp.is_file():
+                    rel = f"{mod_name.replace('.', '/')}.lean"
+                    vfiles.append((lp, rel, mod_name, area_name))
+
     if not vfiles:
         return {"count": 0, "bytes": 0, "sha256": "", "loc": 0, "decls": 0, "theorems": 0, "sorrys": 0, "axioms": 0, "max_depth": 0}
 
@@ -1546,10 +1573,11 @@ def extract_vendor_bin(
         loc = src.count("\n") + (1 if src and not src.endswith("\n") else 0)
         desc = extract_module_docstring(src)
         code = strip_lean_comments_and_strings(src)
+        code_no_check = re.sub(r"^\s*#(?:check|eval|print|reduce)\b.*$", "", code, flags=re.M)
         decls = len(VENDOR_DECL_RE.findall(code))
         theorems = len(VENDOR_THM_RE.findall(code))
-        sorrys = len(SORRY_WORD_RE.findall(code))
-        axioms = len(AXIOM_RE.findall(code))
+        sorrys = len(SORRY_WORD_RE.findall(code_no_check))
+        axioms = len(AXIOM_RE.findall(code_no_check))
         guard_count = len(PURE_GUARD_RE.findall(code))
         has_nd = bool(NATIVE_DECIDE_RE.search(code))
         has_unsafe = bool(UNSAFE_WORD_RE.search(code))

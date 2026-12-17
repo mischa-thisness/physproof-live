@@ -25,6 +25,11 @@ function scopeGradeClass(grade) {
   return '';
 }
 
+const AG_EX = { 'vendor/EllipticPdes': 'elliptic', QuantumInfo: 'quantum', CategoryTheory: 'category', 'vendor/openai-math': 'openai', 'vendor/openai-pi-exponent': 'pi' };
+const areaGlyph = (n) => `#ag-${AG_EX[n] || String(n || 'all').replace(/^(?:vendor|lake)\/|[()]/g, '').toLowerCase()}`;
+const LAZY_VENDOR_KEYS = ['vendor/openai-math', 'vendor/openai-pi-exponent', 'lake/Mathlib', 'lake/TauCeti'];
+const CORE_VENDOR_KEYS = ['ThirdParty', 'vendor/EllipticPdes'];
+
 const SOC_BLOCK_LABELS = {
   physproof_rv64_fsm: 'RV64I 4-Phase FSM',
   pp_pmp_firewall: 'PMP Firewall',
@@ -158,10 +163,14 @@ let forbidFlags = 0;
 let scopeFilter = -1;
 let liveOnlyFilter = false;
 let colPreset = 'core'; // effective preset: 'wide' | 'core' | 'audit' | 'live'
-let userColPreset = 'core'; // narrow/cramped viewport preset: 'core' | 'audit' | 'live'
+let userColOverride = null; // manual override: null | 'wide' | 'core' | 'audit' | 'live'
 let wideAuto = false;
 let autoLiveCols = true;
 let liveQueryOnly = false;
+let toolbarMod = null, toolbarCtl = null, toolbarP = null;
+const selectedVendors = new Set(CORE_VENDOR_KEYS);
+let soloVendorKey = '';
+let vendorOnlyMode = false;
 const WIDE_INDEX_MIN_PX = 1480;
 let searchLatencyHist = [];
 let coldBootMsLast = 0;
@@ -218,7 +227,7 @@ const rowAt = (id) => {
   const vn = vendorIdx ? vendorIdx.count : 0;
   return id < rows.length + vn ? vendorIdx.rowAt(id - rows.length) : virtualRows[id - rows.length - vn];
 };
-const LIVE_MOD_RE = /^(?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
+const LIVE_MOD_RE = /^(?:PhysProof|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|TauCeti|Mathlib)(?:\.[A-Z][A-Za-z0-9_'-]*)+$/;
 const VIRTUAL_BASE = {
   isVirtual: true, desc: 'In-flight live proof (pending next PPL3 snapshot)',
   locStr: '—', thmDeclStr: '—', thmPctStr: '—', depthStr: '—', impStr: '—', blastStr: 'LIVE', blastClass: 'c-live',
@@ -375,6 +384,8 @@ function fmtAgo(ts) {
 
 function githubUrlFor(row) {
   const p = `${row.path.replace(/\./g, '/')}.lean`;
+  if (row.path.startsWith('TauCeti.')) return `https://github.com/TauCetiProject/TauCeti/blob/v4.36.0/${p}`;
+  if (row.path.startsWith('Mathlib.')) return `https://github.com/leanprover-community/mathlib4/blob/v4.36.0/${p}`;
   if (row.path.startsWith('ClassicalInfo.')) return `https://github.com/mischa-thisness/lean-quantum-info/blob/98e165e0348c67854470d2e568d4b39310da3a5f/${p}`;
   const pre = /^OAI\.NumberTheory\.PiExponent(?:\.|$)/.test(row.path)
     ? 'vendor/openai-pi-exponent/'
@@ -400,33 +411,12 @@ function fmtMsCompact(ms) {
 
 function hydrateTagsManifest(doc) {
   if (!doc || typeof doc !== 'object') return false;
-  if (Array.isArray(doc.tags)) {
-    const m = new Map();
-    for (const t of doc.tags) {
-      if (!t?.module) continue;
-      if (!m.has(t.module)) m.set(t.module, []);
-      m.get(t.module).push(t);
-    }
-    tagsByModPath = m;
-  }
-  if (Array.isArray(doc.scopes)) {
-    const sm = new Map();
-    for (const sc of doc.scopes) {
-      if (!sc?.module) continue;
-      if (!sm.has(sc.module)) sm.set(sc.module, []);
-      sm.get(sc.module).push(sc);
-    }
-    scopesByModPath = sm;
-  }
-  if (doc.dossiers && typeof doc.dossiers === 'object') {
-    dossiersByModPath = new Map(Object.entries(doc.dossiers));
-  }
-  if (doc.bib && typeof doc.bib === 'object') {
-    bibByKey = new Map(Object.entries(doc.bib));
-  }
-  if (doc.formalization && typeof doc.formalization === 'object' && Object.keys(doc.formalization).length) {
-    formalizationMeta = doc.formalization;
-  }
+  const grp = (arr) => { const m = new Map(); for (const x of arr) if (x?.module) (m.get(x.module) || m.set(x.module, []).get(x.module)).push(x); return m; };
+  if (Array.isArray(doc.tags)) tagsByModPath = grp(doc.tags);
+  if (Array.isArray(doc.scopes)) scopesByModPath = grp(doc.scopes);
+  if (doc.dossiers && typeof doc.dossiers === 'object') dossiersByModPath = new Map(Object.entries(doc.dossiers));
+  if (doc.bib && typeof doc.bib === 'object') bibByKey = new Map(Object.entries(doc.bib));
+  if (doc.formalization && typeof doc.formalization === 'object' && Object.keys(doc.formalization).length) formalizationMeta = doc.formalization;
   return true;
 }
 
@@ -627,14 +617,15 @@ function initPool(minCount = 0) {
     rowEl.setAttribute('role', 'row');
     const sMod = mkEl('span', 'c-mod'), sLdot = mkEl('span', 'c-ldot'), sPp = mkEl('span', 'c-pp');
     sMod.setAttribute('role', 'gridcell');
-    const sSil = mkEl('button', 'c-sil', 'SILICON'), sVend = mkEl('span', 'c-vend', 'VENDOR', 'External vendored Lean 4 dependency audited in corpus closure'), sPath = mkEl('span', 'c-path'), sArea = mkEl('span', 'c-area'), sLeaf = mkEl('span', 'c-leaf'), sActs = mkEl('span', 'c-acts');
+    const sSil = mkEl('button', 'c-sil', 'SILICON'), sVend = mkEl('span', 'c-vend', 'VENDOR', 'External vendored Lean 4 dependency audited in corpus closure'), sAg = svgEl('svg', { class: 'c-ag', 'aria-hidden': 'true' }), sAgU = svgEl('use'), sPath = mkEl('span', 'c-path'), sArea = mkEl('span', 'c-area'), sLeaf = mkEl('span', 'c-leaf'), sActs = mkEl('span', 'c-acts');
+    sAg.appendChild(sAgU);
     sPath.append(sArea, sLeaf);
     const btnGraph = mkEl('button', 'r-act', '⌖', 'Fly to module in #graph Observatory');
     const btnVer = mkEl('button', 'r-act r-act-v', 'K', 'Verify in browser Lean 4 kernel (nanoda_lib Wasm)');
     const btnSrc = mkEl('button', 'r-act r-act-src', '‹›', 'Open beautified Lean 4 source viewer');
     sLdot.hidden = sPp.hidden = sSil.hidden = sVend.hidden = btnVer.hidden = true;
     sActs.append(btnGraph, btnVer, btnSrc);
-    sMod.append(sLdot, sPp, sSil, sVend, sPath, sActs);
+    sMod.append(sLdot, sAg, sPp, sSil, sVend, sPath, sActs);
     const cs = CELL_CLS.map((c, ci) => {
       const n = mkEl('span', c);
       n.setAttribute('role', 'gridcell');
@@ -644,7 +635,12 @@ function initPool(minCount = 0) {
         i1.appendChild(u1); i2.appendChild(u2);
         const tx = mkEl('span', 'idx-tx'), sub = mkEl('span', 'idx-sub');
         sub.hidden = true;
-        n.append(i1, tx, sub, i2);
+        if (ci === 4 || ci === 5 || ci === 6) {
+          const sa = mkEl('span', 'st-a'), sb = mkEl('span', 'st-b st-pill st-ax'), bi = svgEl('svg', { class: 'idx-ico', 'aria-hidden': 'true' }), bu = svgEl('use', { href: '#ig-ax' }), bt = mkEl('span', 'idx-tx');
+          bi.appendChild(bu); sb.append(bi, bt); sb.hidden = true;
+          sa.append(i1, tx, sub, i2); n.append(sa, sb);
+          n._sa = sa; n._sb = sb; n._sbt = bt; n._b2 = '';
+        } else n.append(i1, tx, sub, i2);
         n._i1 = i1; n._u1 = u1; n._tx = tx; n._sub = sub; n._i2 = i2; n._u2 = u2; n._k1 = n._k2 = n._st = '';
       }
       return n;
@@ -654,9 +650,9 @@ function initPool(minCount = 0) {
     rowEl.append(sMod, ...cs, sDesc, sMobMeta);
     const [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13] = cs;
     const slot = {
-      el: rowEl, sLdot, sPp, sSil, sVend, sPath, sArea, sLeaf, btnGraph, btnVer, btnSrc,
+      el: rowEl, sLdot, sAg, sAgU, sPp, sSil, sVend, sPath, sArea, sLeaf, btnGraph, btnVer, btnSrc,
       s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, sDesc, sMobMeta,
-      boundIdx: -2, boundY: -9999, rowPos: -1, isActive: false,
+      boundIdx: -2, boundY: -9999, rowPos: -1, isActive: false, ag: '',
       t: new Array(15), c: new Array(15), hPp: true, hSil: true, hVend: true, hDot: true, hVer: true, pA: '', pL: '',
     };
     rowEl.addEventListener('mouseenter', () => {
@@ -696,7 +692,7 @@ function initPool(minCount = 0) {
   spacerEl.appendChild(frag);
 }
 
-const setCell = (node, slot, idx, txt, cls, i1 = '', i2 = '', sub = '') => {
+const setCell = (node, slot, idx, txt, cls, i1 = '', i2 = '', sub = '', b2 = '', tip = '') => {
   if (slot.t[idx] !== txt) { slot.t[idx] = txt; (node._tx || node).textContent = txt; }
   if (slot.c[idx] !== cls) { slot.c[idx] = cls; node.className = cls; }
   if (node._i1) {
@@ -704,14 +700,21 @@ const setCell = (node, slot, idx, txt, cls, i1 = '', i2 = '', sub = '') => {
     if (node._k2 !== i2) { node._k2 = i2; node._i2.toggleAttribute('hidden', !i2); if (i2) node._u2.setAttribute('href', i2); }
     if (node._st !== sub) { node._st = sub; node._sub.hidden = !sub; node._sub.textContent = sub; }
   }
+  if (node._sb && node._b2 !== b2) {
+    node._b2 = b2; node._sb.hidden = !b2;
+    if (b2) { node._sbt.textContent = b2; node._sa.className = 'st-a st-pill st-sorry'; }
+    else { node._sbt.textContent = ''; node._sa.className = 'st-a'; }
+  }
+  if (tip !== node._tip) { node._tip = tip; if (tip) node.title = tip; else node.removeAttribute('title'); }
 };
 const wallCls = (ms) => (ms >= 18e4 ? 'c-wall wh-4' : ms >= 9e4 ? 'c-wall wh-3' : ms >= 3e4 ? 'c-wall wh-2' : ms >= 1e4 ? 'c-wall wh-1' : ms > 0 ? 'c-wall wh-0' : '');
-const statSpec = (m, pr) => (pr ? ['#ig-kern', `${m.status} ·K`, 'st-pill st-kern', ''] : [m.statIco, m.statLbl, m.statTone, m.statTrail]);
+const statSpec = (m, pr) => (pr ? ['#ig-kern', `${m.status} ·K`, 'st-pill st-kern', '', '', ''] : [m.statIco, m.statLbl, m.statDual ? 'is-dual' : m.statTone, m.statTrail, m.statSecLbl || '', m.statTip || '']);
 
 function bindRowSlot(slot, modId) {
   const m = rowAt(modId);
   if (!m) return;
-  const [pA, pL] = (m.pSplit ||= splitModPath(m.path)), hV = !m.vendored;
+  const [pA, pL] = (m.pSplit ||= splitModPath(m.path)), hV = !m.vendored, ag = areaGlyph(m.area);
+  if (slot.ag !== ag) { slot.ag = ag; slot.sAgU.setAttribute('href', ag); }
   if (slot.pA !== pA) { slot.pA = pA; slot.sArea.textContent = pA; }
   if (slot.pL !== pL) { slot.pL = pL; slot.sLeaf.textContent = pL; }
   if (slot.hVend !== hV) { slot.sVend.hidden = hV; slot.hVend = hV; }
@@ -747,7 +750,7 @@ function bindRowSlot(slot, modId) {
   if (slot.hVer !== hideVer) { slot.btnVer.hidden = hideVer; slot.hVer = hideVer; }
 
   const isCompact = isCompactViewport();
-  const [stIco, stLbl, stTone, stTr] = statSpec(m, pr);
+  const [stIco, stLbl, stTone, stTr, stB2, stTip] = statSpec(m, pr);
   if (colPreset === 'wide' && !isCompact) {
     setCell(slot.s1, slot, 1, m.locStr, 'c-num c-s1');
     setCell(slot.s2, slot, 2, m.thmDeclStr, 'c-num c-s2');
@@ -755,7 +758,7 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s4, slot, 4, m.depthStr, 'c-num c-s4');
     setCell(slot.s5, slot, 5, m.impStr, 'c-num c-s5');
     setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
-    setCell(slot.s7, slot, 7, stLbl, `c-stat c-s7 ${stTone}`, stIco, stTr);
+    setCell(slot.s7, slot, 7, stLbl, `c-stat c-s7 ${stTone}`, stIco, stTr, '', stB2, stTip);
     setCell(slot.s8, slot, 8, pr ? 'WASM' : m.trustStr, `c-stat c-w c-s8 ${pr ? 'c-pure' : m.trustClass}`);
     setCell(slot.s9, slot, 9, m.scopeStr, `c-stat c-w c-s9 ${m.scopeClass}`);
     setCell(slot.s10, slot, 10, m.churnStr, 'c-num c-w c-s10');
@@ -785,7 +788,7 @@ function bindRowSlot(slot, modId) {
       setCell(slot.s2, slot, 2, bTxt, `c-stat c-s2 ${bCls}`, bIco);
       setCell(slot.s3, slot, 3, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s3 ${wallCls(wallMs)}`);
       setCell(slot.s4, slot, 4, li?.ts > 0 ? fmtClock(li.ts) : '—', `c-num c-s4 ${li?.ts > 0 ? 'c-live' : 'c-dim'}`);
-      setCell(slot.s5, slot, 5, stLbl, `c-stat c-s5 ${stTone}`, stIco, stTr);
+      setCell(slot.s5, slot, 5, stLbl, `c-stat c-s5 ${stTone}`, stIco, stTr, '', stB2, stTip);
     }
     setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
     setCell(slot.s7, slot, 7, m.ageStr, `c-num c-s7 hide-md c-age ${m.ageCls} ${m.revCls}`, '', '', m.revSub);
@@ -799,7 +802,7 @@ function bindRowSlot(slot, modId) {
       setCell(slot.s6, slot, 6, m.mobileStatStr, `c-stat c-s6 ${m.statClass}`);
       if (slot.t[14] !== m.mobileMetaStr) { slot.t[14] = m.mobileMetaStr; slot.sMobMeta.textContent = m.mobileMetaStr; }
     } else {
-      setCell(slot.s6, slot, 6, stLbl, `c-stat c-s6 ${stTone}`, stIco, stTr);
+      setCell(slot.s6, slot, 6, stLbl, `c-stat c-s6 ${stTone}`, stIco, stTr, '', stB2, stTip);
     }
     setCell(slot.s7, slot, 7, m.ageStr, `c-num c-s7 hide-md c-age ${m.ageCls} ${m.revCls}`, '', '', m.revSub);
   }
@@ -935,18 +938,21 @@ function wantsLiveColumns() {
   return sortMode === 12 || sortMode === 13 || liveOnlyFilter || liveQueryOnly;
 }
 
-function computeEffectiveColPreset() {
+function autoColPreset() {
   if (autoLiveCols && (sortMode === 12 || (sortMode === 13 && !livePaneEl.hidden) || liveOnlyFilter || liveQueryOnly)) return 'live';
   if (wideAuto && !isCompactViewport()) return 'wide';
   if (autoLiveCols && wantsLiveColumns()) return 'live';
-  return userColPreset;
+  return 'core';
+}
+
+function computeEffectiveColPreset() {
+  if (!isCompactViewport() && userColOverride) return userColOverride;
+  return autoColPreset();
 }
 
 function applyColPresetChrome() {
   indexPaneEl.dataset.preset = colPreset;
-  if (controlsEl) {
-    controlsEl.classList.toggle('is-wide-cols', colPreset === 'wide');
-  }
+  if (controlsEl) controlsEl.classList.toggle('is-wide-cols', colPreset === 'wide');
   if (colPresetGroupEl) {
     for (const b of colPresetGroupEl.querySelectorAll('.fbtn')) {
       const on = b.dataset.preset === colPreset;
@@ -958,9 +964,8 @@ function applyColPresetChrome() {
 
 function syncResponsiveIndexPreset(forceRender = false) {
   const paneW = indexPaneEl && !indexPaneEl.hidden ? indexPaneEl.clientWidth : window.innerWidth;
-  const nextWide = !isCompactViewport() && paneW >= WIDE_INDEX_MIN_PX;
   const prevPreset = colPreset;
-  wideAuto = nextWide;
+  wideAuto = !isCompactViewport() && paneW >= WIDE_INDEX_MIN_PX;
   colPreset = computeEffectiveColPreset();
   applyColPresetChrome();
   if (forceRender || prevPreset !== colPreset) {
@@ -969,13 +974,14 @@ function syncResponsiveIndexPreset(forceRender = false) {
   }
 }
 
-function setColPreset(name) {
-  if (!PRESET_HEADERS[name] || name === 'wide') return;
-  if (name === 'live') {
-    autoLiveCols = true;
+function setColPreset(name, allowToggle = true) {
+  if (!PRESET_HEADERS[name]) return;
+  if (allowToggle && (userColOverride === name || (!userColOverride && colPreset === name && name !== autoColPreset()))) {
+    userColOverride = null;
+    autoLiveCols = wantsLiveColumns();
   } else {
-    autoLiveCols = false;
-    userColPreset = name;
+    userColOverride = name;
+    autoLiveCols = name === 'live';
   }
   colPreset = computeEffectiveColPreset();
   applyColPresetChrome();
@@ -998,59 +1004,129 @@ function applyAuditPreset(name) {
   const spec = AUDIT_PRESETS[name];
   if (spec) {
     [reqFlags, forbidFlags, sortMode, , liveOnlyFilter] = spec;
-    setColPreset(spec[3]);
+    setColPreset(spec[3], false);
   } else {
-    reqFlags = forbidFlags = 0; liveOnlyFilter = false; sortMode = 0;
+    reqFlags = forbidFlags = 0; liveOnlyFilter = false; sortMode = 0; userColOverride = null;
   }
   sortSelect.value = String(sortMode);
   syncFilterUi(); syncLiveConnections(); runSearch(true);
 }
 
+const activeLazyVendors = () => LAZY_VENDOR_KEYS.filter((k) => selectedVendors.has(k));
+function syncAreaBtnUi() {
+  const ico = el('area-btn-ico'), lbl = el('area-btn-lbl');
+  if (!ico || !lbl) return;
+  let nm = 'All areas', g = '#ag-all';
+  if (areaFilter >= VENDOR_AREA_BASE && vendorIdx) {
+    const va = vendorIdx.areas.find((a) => a.id === areaFilter - VENDOR_AREA_BASE);
+    if (va) { nm = va.name; g = areaGlyph(va.name); }
+  } else if (areaFilter >= 0) {
+    const ca = (meta?.areas || []).find((a) => a.id === areaFilter);
+    if (ca) { nm = ca.name; g = areaGlyph(ca.name); }
+  }
+  ico.setAttribute('href', g);
+  lbl.textContent = nm;
+  el('area-btn')?.classList.toggle('has-active', areaFilter >= 0);
+}
 function syncVendorUi() {
   const b = el('vendor-toggle');
+  const lazyOn = activeLazyVendors();
+  vendorOn = lazyOn.length > 0;
   if (b) {
-    const n = vendorIdx ? vendorIdx.count : (meta?.stats?.audited_vendored_modules || 9095);
-    b.textContent = vendorLoadP && !vendorIdx ? 'LOADING…' : vendorOn ? `VENDOR ON (+${fmtCompactNum(n)})` : `+${fmtNum(n)} VENDOR`;
-    b.setAttribute('aria-pressed', vendorOn ? 'true' : 'false');
+    const nLazy = lazyOn.length;
+    b.textContent = vendorLoadP && !vendorIdx ? 'VENDOR…' : soloVendorKey ? `VENDOR: 1 ▾` : nLazy ? `VENDOR (+${nLazy}) ▾` : vendorOnlyMode ? 'VENDOR ONLY ▾' : 'VENDOR ▾';
+    b.setAttribute('aria-pressed', (nLazy > 0 || vendorOnlyMode || Boolean(soloVendorKey)) ? 'true' : 'false');
   }
-  if (!areaSelect) return;
-  for (const o of [...areaSelect.options]) if (parseInt(o.value, 10) >= VENDOR_AREA_BASE) o.remove();
-  if (vendorOn && vendorIdx) {
-    for (const a of vendorIdx.areas) {
-      areaSelect.appendChild(Object.assign(document.createElement('option'), { value: String(VENDOR_AREA_BASE + a.id), textContent: `${a.name} (${fmtNum(a.count)})` }));
+  if (areaSelect) {
+    for (const o of [...areaSelect.options]) if (parseInt(o.value, 10) >= VENDOR_AREA_BASE) o.remove();
+    if (vendorOn && vendorIdx) {
+      for (const a of vendorIdx.areas) {
+        if (!selectedVendors.has(a.name)) continue;
+        areaSelect.appendChild(Object.assign(document.createElement('option'), { value: String(VENDOR_AREA_BASE + a.id), textContent: `${a.name} (${fmtNum(a.count)})` }));
+      }
+      if (areaFilter >= VENDOR_AREA_BASE) areaSelect.value = String(areaFilter);
     }
-    if (areaFilter >= VENDOR_AREA_BASE) areaSelect.value = String(areaFilter);
   }
+  syncAreaBtnUi();
+  toolbarCtl?.refresh?.();
+}
+function ensureVendorLoaded(reset = true) {
+  if (vendorIdx) return Promise.resolve(vendorIdx);
+  vendorLoadP ||= import(assetUrl('/vendor_index.js'))
+    .then((m) => m.loadVendorIndex({ assetUrl, getHeadSha: () => meta?.head_sha }))
+    .then((vi) => {
+      vendorIdx = vi;
+      if (activeIds.length < rows.length + vi.count + 256) activeIds = new Uint32Array(rows.length + vi.count + 256);
+      syncVendorUi();
+      if (vendorOn && wasmInstance) runSearch(reset);
+      return vi;
+    })
+    .catch(() => { vendorOn = false; vendorLoadP = null; syncVendorUi(); return null; });
+  syncVendorUi();
+  return vendorLoadP;
 }
 function setVendorEnabled(on, reset = true) {
-  vendorOn = Boolean(on);
-  if (!vendorOn && areaFilter >= VENDOR_AREA_BASE) { areaFilter = -1; if (areaSelect) areaSelect.value = '-1'; }
-  if (vendorOn && !vendorIdx) {
-    vendorLoadP ||= import(assetUrl('/vendor_index.js'))
-      .then((m) => m.loadVendorIndex({ assetUrl, getHeadSha: () => meta?.head_sha }))
-      .then((vi) => {
-        vendorIdx = vi;
-        if (activeIds.length < rows.length + vi.count + 256) activeIds = new Uint32Array(rows.length + vi.count + 256);
-        syncVendorUi();
-        if (vendorOn && wasmInstance) runSearch(reset);
-        return vi;
-      })
-      .catch(() => { vendorOn = false; vendorLoadP = null; syncVendorUi(); return null; });
-    syncVendorUi();
-    return;
-  }
+  soloVendorKey = '';
+  for (const k of LAZY_VENDOR_KEYS) { if (on) selectedVendors.add(k); else selectedVendors.delete(k); }
+  if (!on && areaFilter >= VENDOR_AREA_BASE) { areaFilter = -1; if (areaSelect) areaSelect.value = '-1'; }
+  if (on && !vendorIdx) { ensureVendorLoaded(reset); return; }
   syncVendorUi();
   if (wasmInstance) runSearch(reset);
+}
+function selectAreaFilter(val) {
+  areaFilter = val;
+  soloVendorKey = '';
+  if (areaSelect) areaSelect.value = String(val);
+  for (const b of watchAreasEl.querySelectorAll('.warea')) b.classList.toggle('active', parseInt(b.dataset.area, 10) === areaFilter);
+  syncAreaBtnUi();
+  runSearch(true);
+}
+function ensureToolbarLoaded() {
+  if (toolbarCtl) return Promise.resolve(toolbarCtl);
+  toolbarP ||= import(assetUrl('/index_toolbar.js')).then((mod) => {
+    toolbarMod = mod;
+    toolbarCtl = mod.createIndexToolbar({
+      areaWrap: el('area-wrap'), areaBtn: el('area-btn'), vendorWrap: el('vendor-wrap'), vendorBtn: el('vendor-toggle'), fmtNum,
+      ensureVendorCounts: () => { if (!vendorIdx && !vendorLoadP) ensureVendorLoaded(false); },
+      getState: () => {
+        const cAreas = meta?.areas || [], vCounts = {};
+        for (const a of cAreas) vCounts[a.name] = a.count;
+        if (vendorIdx) for (const va of vendorIdx.areas) vCounts[va.name] = va.count;
+        const visLazy = vendorIdx ? vendorIdx.areas.filter((a) => selectedVendors.has(a.name)) : [];
+        return { areaFilter, coreAreas: cAreas, vendorAreas: visLazy, vendorAreaBase: VENDOR_AREA_BASE, totalVisibleModules: rows.length + visLazy.reduce((s, a) => s + a.count, 0), selectedVendors, soloVendorKey, vendorOnly: vendorOnlyMode, vendorCounts: vCounts, vendorLoading: Boolean(vendorLoadP && !vendorIdx) };
+      },
+      selectArea: selectAreaFilter,
+      toggleVendorKey: (k) => { soloVendorKey = ''; selectedVendors.has(k) ? selectedVendors.delete(k) : selectedVendors.add(k); if (LAZY_VENDOR_KEYS.includes(k) && selectedVendors.has(k) && !vendorIdx) return ensureVendorLoaded(true); syncVendorUi(); runSearch(true); },
+      soloVendorKey: (k) => {
+        if (soloVendorKey === k) { soloVendorKey = ''; vendorOnlyMode = false; if (areaFilter >= 0) { areaFilter = -1; if (areaSelect) areaSelect.value = '-1'; } }
+        else { soloVendorKey = k; vendorOnlyMode = true; selectedVendors.add(k); areaFilter = -1; if (areaSelect) areaSelect.value = '-1'; if (LAZY_VENDOR_KEYS.includes(k) && !vendorIdx) return ensureVendorLoaded(true); }
+        syncVendorUi(); runSearch(true);
+      },
+      setAllVendors: (on) => { soloVendorKey = ''; vendorOnlyMode = false; for (const k of CORE_VENDOR_KEYS) selectedVendors.add(k); setVendorEnabled(on, true); },
+      toggleVendorOnly: () => { soloVendorKey = ''; vendorOnlyMode = !vendorOnlyMode; if (vendorOnlyMode && !activeLazyVendors().length) return setVendorEnabled(true, true); syncVendorUi(); runSearch(true); },
+    });
+    if (qInput?.value.trim() && wasmInstance) runSearch(false);
+    return toolbarCtl;
+  }).catch(() => { toolbarP = null; return null; });
+  return toolbarP;
 }
 
 function runSearch(resetScroll = true) {
   if (!wasmInstance) return 0;
-  const { written } = encoder.encodeInto(qInput.value, queryView);
+  const hq = toolbarMod ? toolbarMod.expandHybridQuery(qInput.value) : { query: qInput.value, expanded: false, labels: [] };
+  const effQuery = hq.query;
+  const { written } = encoder.encodeInto(effQuery, queryView);
   const t0 = performance.now();
   const wasmSort = sortMode >= 12 ? 0 : sortMode;
   const isVendArea = areaFilter >= VENDOR_AREA_BASE;
-  let hits = isVendArea ? 0 : wasmInstance.exports.parse_and_search_v4(written, areaFilter, reqFlags, forbidFlags, scopeFilter, wasmSort, sortDir);
-  let parsedLiveOnly = isVendArea ? /\bis:live\b/i.test(qInput.value) : new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 508, 1)[0] !== 0;
+  const soloLazy = Boolean(soloVendorKey && LAZY_VENDOR_KEYS.includes(soloVendorKey));
+  const coreAreaByName = (nm) => (meta?.areas || []).find((a) => a.name === nm)?.id ?? -1;
+  const effCoreArea = soloVendorKey && !soloLazy ? coreAreaByName(soloVendorKey) : areaFilter;
+  const skipCore = isVendArea || soloLazy || (vendorOnlyMode && !CORE_VENDOR_KEYS.some((k) => selectedVendors.has(k)));
+  let hits = skipCore ? 0 : wasmInstance.exports.parse_and_search_v4(written, effCoreArea, reqFlags, forbidFlags, scopeFilter, wasmSort, sortDir);
+  const hvTail = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr() + 504, 2);
+  const wasmTier = skipCore ? 0 : hvTail[0];
+  let parsedLiveOnly = skipCore ? /\bis:live\b/i.test(effQuery) : hvTail[1] !== 0;
   if (parsedLiveOnly !== liveQueryOnly) {
     liveQueryOnly = parsedLiveOnly;
     if (liveQueryOnly) autoLiveCols = true;
@@ -1070,10 +1146,14 @@ function runSearch(resetScroll = true) {
   virtualRows = [];
   const hasCellSet = Boolean(customModuleSet && customModuleSet.paths.size > 0);
   const cellSet = hasCellSet ? customModuleSet.paths : null;
-  if (effLiveOnly || hasCellSet) {
+  const coreExcl = new Set(CORE_VENDOR_KEYS.filter((k) => !selectedVendors.has(k)));
+  const needCoreFilter = effLiveOnly || hasCellSet || vendorOnlyMode || coreExcl.size > 0;
+  if (needCoreFilter) {
     for (let i = 0; i < hits; i++) {
-      const id = outU32[i], p = rows[id]?.path;
+      const id = outU32[i], r = rows[id], p = r?.path;
       if (!p || (cellSet && !cellSet.has(p)) || (effLiveOnly && !liveInfoFor(p))) continue;
+      if (coreExcl.size && coreExcl.has(r.area)) continue;
+      if (vendorOnlyMode && !soloVendorKey && !CORE_VENDOR_KEYS.includes(r.area)) continue;
       activeIds[outCount++] = id;
     }
   } else if (hits > 0) {
@@ -1082,13 +1162,28 @@ function runSearch(resetScroll = true) {
   }
 
   const vn = vendorIdx ? vendorIdx.count : 0;
-  if (vendorOn && vendorIdx) {
+  const activeLazySet = soloLazy ? new Set([soloVendorKey]) : new Set(activeLazyVendors());
+  if (vendorIdx && (activeLazySet.size > 0 || isVendArea)) {
     outCount = vendorIdx.filterAndMerge({
       coreIds: activeIds, coreCount: outCount, coreLen: rows.length, coreRowAt: (id) => rows[id],
-      query: qInput.value, vendorAreaId: isVendArea ? areaFilter - VENDOR_AREA_BASE : -1,
-      coreAreaSelected: areaFilter >= 0 && !isVendArea,
+      query: effQuery, vendorAreaId: isVendArea ? areaFilter - VENDOR_AREA_BASE : -1,
+      selectedVendorAreas: isVendArea ? null : activeLazySet,
+      coreAreaSelected: effCoreArea >= 0 && !isVendArea,
       reqFlags, forbidFlags, scopeFilter, sortMode, sortDir, effLiveOnly, cellSet, liveInfoFor, outBuf: activeIds,
     });
+  }
+
+  const smPill = el('search-mode-pill');
+  if (smPill) {
+    if (hq.expanded && hq.labels.length && outCount > 0) {
+      smPill.textContent = `~ ${hq.labels.slice(0, 2).join(', ')}`;
+      smPill.title = `Concept-expanded hybrid search (${hq.typoCorrected ? 'typo recovered + ' : ''}synonyms)`;
+      smPill.hidden = false;
+    } else if (wasmTier === 2 && outCount > 0) {
+      smPill.textContent = '≈ fuzzy';
+      smPill.title = 'Typo-tolerant Rust Wasm fuzzy fallback';
+      smPill.hidden = false;
+    } else smPill.hidden = true;
   }
 
   if ((sortMode === 13 || effLiveOnly) && !hasCellSet && areaFilter === -1 && reqFlags === 0 && scopeFilter === -1 && liveActiveByMod.size) {
@@ -1132,7 +1227,8 @@ function runSearch(resetScroll = true) {
   } else if (activeCursor >= activeCount) {
     activeCursor = Math.max(0, activeCount - 1);
   }
-  matchCountEl.textContent = `${fmtNum(activeCount)}/${fmtNum(rows.length + (vendorOn ? vn : 0) + virtualRows.length)}`;
+  const visLazyCnt = vendorIdx ? vendorIdx.areas.reduce((s, a) => s + (selectedVendors.has(a.name) ? a.count : 0), 0) : 0;
+  matchCountEl.textContent = `${fmtNum(activeCount)}/${fmtNum(rows.length + visLazyCnt + virtualRows.length)}`;
   el('stat-perf').textContent = dtUs === 0 ? '<100µs' : `${Math.round(dtUs)}µs`;
   recordEngineLatencySample(dtUs);
   updateColumnHeaders();
@@ -1197,7 +1293,7 @@ function ensureDossierUiLoaded() {
 async function openModuleDossier(modId, ext = null) {
   if (!ext && modId >= rows.length) {
     const vm = rowAt(modId);
-    if (vm) return openModuleDossier(-1, { modPath: vm.path, repo: 'physproof', relPath: vm.relPath || `${vm.path.replace(/\./g, '/')}.lean`, githubUrl: vm.url, label: vm.isVendor ? vm.area.toUpperCase() : 'LIVE IN-FLIGHT' });
+    if (vm) return openModuleDossier(-1, { modPath: vm.path, repo: vm.repo || 'physproof', relPath: vm.relPath || `${vm.path.replace(/\./g, '/')}.lean`, githubUrl: vm.url, label: vm.isVendor ? vm.area.toUpperCase() : 'LIVE IN-FLIGHT' });
   }
   if (!modDossierEl || !mdBodyEl || (!ext && (modId < 0 || modId >= rows.length))) return;
   const already = !ext && openDossierId === modId && !openExternalDossierInfo && !modDossierEl.hidden && mdBodyEl.childElementCount > 0;
@@ -1238,131 +1334,21 @@ function svgEl(tag, attrs = {}) {
   return n;
 }
 
-function mountHudViz(containerId, svgNode, captionText) {
-  const box = el(containerId);
-  if (!box) return;
-  const cap = document.createElement('span');
-  cap.className = 'hud-viz-cap';
-  cap.textContent = captionText;
-  box.replaceChildren(svgNode, cap);
-}
-
 function recordEngineLatencySample(dtUs) {
-  const v = Math.max(10, Math.min(2000, Math.round(dtUs || 40)));
-  searchLatencyHist.push(v);
+  searchLatencyHist.push(Math.max(10, Math.min(2000, Math.round(dtUs || 40))));
   if (searchLatencyHist.length > 24) searchLatencyHist.shift();
   if (hudEl?.classList.contains('is-collapsed') || engineVizScheduled) return;
   engineVizScheduled = true;
-  requestAnimationFrame(() => {
-    engineVizScheduled = false;
-    renderEngineHudViz();
-  });
+  requestAnimationFrame(() => { engineVizScheduled = false; renderEngineHudViz(); });
 }
 
 function renderEngineHudViz() {
-  const box = el('hud-viz-engine');
-  if (!box) return;
-  const samples = searchLatencyHist.length ? searchLatencyHist : [45];
-  const W = 96;
-  const H = 23;
-  const svg = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
-  svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-  const maxV = Math.max(120, ...samples);
-  if (samples.length === 1) {
-    const bw = 6;
-    const h = Math.max(3, Math.round((samples[0] / maxV) * (H - 4)));
-    svg.appendChild(svgEl('rect', { x: W - bw - 2, y: H - 1 - h, width: bw, height: h, class: 'hsvg-bar-live' }));
-  } else {
-    const pts = [];
-    const n = samples.length;
-    for (let i = 0; i < n; i++) {
-      const x = +(2 + ((W - 4) * i) / (n - 1)).toFixed(1);
-      const y = +(H - 2 - ((H - 5) * samples[i]) / maxV).toFixed(1);
-      pts.push([x, y]);
-    }
-    const lineD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
-    const areaD = `${lineD} L${pts[n - 1][0]} ${H - 1} L${pts[0][0]} ${H - 1} Z`;
-    svg.appendChild(svgEl('path', { d: areaD, class: 'hsvg-area-live' }));
-    svg.appendChild(svgEl('path', { d: lineD, class: 'hsvg-line-live' }));
-    const last = pts[n - 1];
-    svg.appendChild(svgEl('circle', { cx: last[0], cy: last[1], r: 2, class: 'hsvg-dot-live' }));
-  }
-  const bootTxt = coldBootMsLast > 0 ? `boot ${coldBootMsLast.toFixed(0)}ms` : '1-RTT boot';
-  mountHudViz('hud-viz-engine', svg, `${bootTxt} · 10 wasm cores`);
+  if (toolbarMod) toolbarMod.renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast });
 }
 
-function renderHudMicroViz(allRows) {
-  if (!wasmInstance?.exports?.compute_hud_viz || !wasmMemory) return;
-  const nProjRaw = wasmInstance.exports.compute_hud_viz();
-  if (!nProjRaw) return;
-  const nProj = Math.max(1, nProjRaw), hv = new Uint32Array(wasmMemory.buffer, wasmInstance.exports.hud_viz_ptr(), 128), W = 96, H = 23;
-  const mkSvg = (grid = true) => {
-    const s = svgEl('svg', { class: 'hud-svg', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none' });
-    if (grid) s.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-    return s;
-  };
-  const [medLoc, medDepth, p90Depth, medHop, permGaps, guarded, stdOnly, ndCnt, axUnsafe, recent14, totalRev] =
-    [hv[16], hv[31], hv[80], hv[81], hv[46], hv[82], hv[83], hv[84], hv[85], hv[86], hv[87]];
-  {
-    const B = 16, svg = mkSvg(), pts = []; let maxB = 1;
-    for (let i = 0; i < B; i++) if (hv[89 + i] > maxB) maxB = hv[89 + i];
-    for (let i = 0; i < B; i++) pts.push([+(1 + ((W - 2) * i) / (B - 1)).toFixed(1), +(H - 2 - ((H - 4) * Math.sqrt(hv[89 + i] / maxB))).toFixed(1)]);
-    const lineD = pts.map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
-    svg.append(svgEl('path', { d: `${lineD} L${W - 1} ${H - 1} L1 ${H - 1} Z`, class: 'hsvg-area-live' }), svgEl('path', { d: lineD, class: 'hsvg-line-live' }), svgEl('circle', { cx: pts[B - 1][0], cy: pts[B - 1][1], r: 1.8, class: 'hsvg-dot-live' }));
-    mountHudViz('hud-viz-mods', svg, `${recent14} active ≤14d · ${fmtCompactNum(totalRev)} commits`);
-  }
-  {
-    const areas = []; let fullPure = 0;
-    for (let a = 0; a < 32; a++) {
-      const pk = hv[47 + a], total = pk & 0xffff;
-      if (!total) continue;
-      const pure = pk >>> 16;
-      if (pure === total) fullPure++;
-      areas.push({ total, pure });
-    }
-    areas.sort((a, b) => b.total - a.total);
-    const top = areas.slice(0, 10), svg = mkSvg(), slotW = W / Math.max(1, top.length), bw = Math.max(4, slotW - 2.4).toFixed(1);
-    top.forEach((st, i) => {
-      const x = +(i * slotW + 1.2).toFixed(1), fullH = H - 3, pureH = Math.max(1, Math.round(fullH * (st.total > 0 ? st.pure / st.total : 0))), taintH = Math.max(0, fullH - pureH);
-      if (taintH > 0) svg.appendChild(svgEl('rect', { x, y: 1, width: bw, height: taintH, class: 'hsvg-bar-sorry-dim' }));
-      svg.appendChild(svgEl('rect', { x, y: 1 + taintH, width: bw, height: pureH, class: 'hsvg-bar-pure' }));
-    });
-    mountHudViz('hud-viz-pure', svg, `${fullPure}/${areas.length} areas 100% pure`);
-  }
-  const mkBars = (off, n, pad, useSqrt, clsFn) => {
-    const svg = mkSvg(), slotW = W / n, bw = Math.max(3, slotW - pad).toFixed(1);
-    let maxV = 1;
-    for (let i = 0; i < n; i++) if (hv[off + i] > maxV) maxV = hv[off + i];
-    for (let i = 0; i < n; i++) {
-      const v = hv[off + i]; if (!v) continue;
-      const bh = Math.max(2, Math.round((H - 3) * (useSqrt ? Math.sqrt(v / maxV) : v / maxV)));
-      svg.appendChild(svgEl('rect', { x: +(i * slotW + pad / 2).toFixed(1), y: H - 1 - bh, width: bw, height: bh, class: clsFn(i) }));
-    }
-    return svg;
-  };
-  mountHudViz('hud-viz-sorry', mkBars(32, 8, 2, true, (i) => (i === 0 ? 'hsvg-bar-sorry' : 'hsvg-bar-sorry-dim')), `${permGaps} perm · med ${medHop} hops`);
-  {
-    const wasmCnt = proofMap?.size || 0, guardPct = Math.round((100 * guarded) / nProj), svg = mkSvg(false);
-    let cx = 0;
-    for (const [val, cls] of [[guarded, 'hsvg-bar-pure'], [stdOnly, 'hsvg-bar-muted'], [ndCnt, 'hsvg-bar-sorry'], [axUnsafe, 'hsvg-bar-ax']]) {
-      if (!val) continue;
-      const sw = Math.max(2, (W * val) / nProj);
-      svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 5, class: cls }));
-      cx += sw;
-    }
-    const barSpecs = [[guarded, 'hsvg-bar-pure'], [stdOnly, 'hsvg-bar'], [wasmCnt, 'hsvg-bar-live'], [ndCnt + axUnsafe, 'hsvg-bar-ax']];
-    const maxLog = Math.log2(nProj + 1), slotW = W / barSpecs.length;
-    barSpecs.forEach(([val, cls], i) => {
-      const bh = val > 0 ? Math.max(2, Math.round(((H - 9) * Math.log2(val + 1)) / maxLog)) : 1;
-      svg.appendChild(svgEl('rect', { x: (i * slotW + 2).toFixed(1), y: H - 1 - bh, width: (slotW - 4).toFixed(1), height: bh, class: cls }));
-    });
-    svg.appendChild(svgEl('line', { x1: 0, y1: H - 1, x2: W, y2: H - 1, class: 'hsvg-grid' }));
-    mountHudViz('hud-viz-axioms', svg, `${guardPct}% guarded${wasmCnt ? ` · ${wasmCnt} wasm` : ''}`);
-  }
-  const thmPct = meta?.stats?.total_decls ? Math.round((100 * (meta.stats.total_theorems || 0)) / meta.stats.total_decls) : 0;
-  mountHudViz('hud-viz-decls', mkBars(0, 16, 1.4, false, (i) => (i >= 10 ? 'hsvg-bar-live' : 'hsvg-bar')), `${thmPct}% theorems · med ${medLoc} LOC`);
-  mountHudViz('hud-viz-pillars', mkBars(18, 12, 1.6, true, () => 'hsvg-bar-pillar'), `depth med L${medDepth} · p90 L${p90Depth}`);
-  renderEngineHudViz();
+function renderHudMicroViz() {
+  if (!wasmInstance?.exports?.compute_hud_viz) return;
+  ensureToolbarLoaded().then(() => toolbarMod?.renderHudMicroViz?.({ el, wasmInstance, wasmMemory, meta, proofMap, fmtCompactNum, searchLatencyHist, coldBootMsLast }));
 }
 
 function populateHeader(edgeInfo) {
@@ -1412,7 +1398,7 @@ function populateHeader(edgeInfo) {
     const declBrief = s.total_theorems != null ? `${fmtCompactNum(s.total_theorems)}t / ${fmtCompactNum(s.total_loc)} LOC` : `${fmtCompactNum(s.total_loc)} LOC`;
     hudCompactTxtEl.textContent = `${fmtNum(s.project_modules)} mod (+${s.vendored_modules}v) · ${pureBrief} · ${s.total_sorrys} sorry (↓${s.max_blast ?? 0}) · ${s.total_custom_axioms} ax · ${declBrief}${s.pillar_modules != null ? ` · ${s.pillar_modules} PP · L${s.max_depth ?? ''}` : ''}`;
   }
-  if (qInput && s.total_modules) qInput.placeholder = `Filter ${fmtNum(s.total_modules)} modules… (PP-0001, is:nd, scope:clauses, depth:>20)`;
+  if (qInput && s.total_modules) qInput.placeholder = `Search ${fmtNum(s.total_modules)} modules, concepts, PP-0001, is:nd…`;
 
   const optFrag = document.createDocumentFragment(), wFrag = document.createDocumentFragment();
   const mkWBtn = (areaId, lbl) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: areaFilter === areaId ? 'warea active' : 'warea', textContent: lbl }); b.dataset.area = String(areaId); return b; };
@@ -1443,15 +1429,9 @@ const FRESH_GLOW_MS = 2600;
 const mainTraceFreshAt = new Map();
 
 function applyFreshGlow(node, freshMap, key, cls = 'ev-fresh') {
-  if (node._freshOnEnd) {
-    node.removeEventListener('animationend', node._freshOnEnd);
-    node._freshOnEnd = null;
-  }
+  if (node._freshOnEnd) { node.removeEventListener('animationend', node._freshOnEnd); node._freshOnEnd = null; }
   if (!freshMap || key == null) return false;
-  if (freshMap.size > 128) {
-    const cut = performance.now() - FRESH_GLOW_MS;
-    for (const [k, t] of freshMap) if (t < cut) freshMap.delete(k);
-  }
+  if (freshMap.size > 128) { const cut = performance.now() - FRESH_GLOW_MS; for (const [k, t] of freshMap) if (t < cut) freshMap.delete(k); }
   const bornAt = freshMap.get(key);
   if (bornAt === undefined) return false;
   const age = performance.now() - bornAt;
@@ -1460,19 +1440,14 @@ function applyFreshGlow(node, freshMap, key, cls = 'ev-fresh') {
     node.style.setProperty('--fresh-delay', `-${Math.max(0, Math.round(age))}ms`);
     const onEnd = (e) => {
       if (e.animationName === 'live-glow-dissolve' || e.animationName === 'live-row-dissolve') {
-        node.classList.remove(cls);
-        node.style.removeProperty('--fresh-delay');
-        freshMap.delete(key);
-        node.removeEventListener('animationend', onEnd);
-        if (node._freshOnEnd === onEnd) node._freshOnEnd = null;
+        node.classList.remove(cls); node.style.removeProperty('--fresh-delay'); freshMap.delete(key);
+        node.removeEventListener('animationend', onEnd); if (node._freshOnEnd === onEnd) node._freshOnEnd = null;
       }
     };
-    node._freshOnEnd = onEnd;
-    node.addEventListener('animationend', onEnd);
+    node._freshOnEnd = onEnd; node.addEventListener('animationend', onEnd);
     return true;
   }
-  freshMap.delete(key);
-  return false;
+  freshMap.delete(key); return false;
 }
 
 function stampFreshBatch(freshMap, evList, keyFn, isInitial = false) {
@@ -1686,6 +1661,7 @@ function openCommandPalette() {
     switchView, toggleLive, toggleVerify: () => ensureKernelDrawer(),
     toggleStack: () => el('stack-toggle')?.click(), toggleAgents: () => el('agents-toggle')?.click(), toggleProv: () => el('prov-toggle')?.click(),
     openGlossary: () => openLeanViewer('glossary', { kind: 'glossary' }),
+    openDocs: () => el('footer-docs-btn')?.click(),
     focusFrame: () => ensureFramesLoaded(currentMode).then((f) => f?.focusActiveFrame()),
     toggleRightCol: () => ensureFramesLoaded(currentMode).then((f) => f?.toggleRightColumn(currentMode)),
     toggleHud: () => el(hudEl.classList.contains('is-collapsed') ? 'hud-expand' : 'hud-toggle')?.click(),
@@ -2066,6 +2042,7 @@ function openTabView(targetMode, toggleToIndex = true) {
 
 function wireEvents() {
   let syncAutoHud;
+  const onClick = (node, fn) => node?.addEventListener('click', fn);
   viewportEl.addEventListener('scroll', () => { lastKnownScrollTop = viewportEl.scrollTop; scheduleRender(); }, { passive: true });
   viewportEl.addEventListener('copy', (e) => {
     const s = getSelection(), t = String(s || '').trim(), p = s?.anchorNode?.parentElement?.closest?.('.c-path');
@@ -2091,17 +2068,14 @@ function wireEvents() {
     if (currentMode !== 'telemetry') renderPool(false);
   }, { passive: true });
 
+  qInput.addEventListener('focus', () => ensureToolbarLoaded(), { once: true });
   qInput.addEventListener('input', () => {
-    if (!vendorOn && !vendorLoadP && /(?:^|\s)(?:oai\.|is:vendor\b)/i.test(qInput.value)) setVendorEnabled(true, true);
+    if (!toolbarMod && !toolbarP) ensureToolbarLoaded();
+    if (!vendorOn && !vendorLoadP && /(?:^|\s)(?:oai\.|tauceti\.|mathlib\.|is:vendor\b)/i.test(qInput.value)) setVendorEnabled(true, true);
     else runSearch(true);
   });
-  areaSelect.addEventListener('change', () => {
-    areaFilter = parseInt(areaSelect.value, 10);
-    for (const b of watchAreasEl.querySelectorAll('.warea')) {
-      b.classList.toggle('active', parseInt(b.dataset.area, 10) === areaFilter);
-    }
-    runSearch(true);
-  });
+  areaSelect.addEventListener('change', () => selectAreaFilter(parseInt(areaSelect.value, 10)));
+  onClick(el('area-btn'), (e) => { e.stopPropagation(); ensureToolbarLoaded().then((t) => t?.toggleArea()); });
   sortSelect.addEventListener('change', () => {
     sortMode = parseInt(sortSelect.value, 10);
     sortDir = 0;
@@ -2136,11 +2110,11 @@ function wireEvents() {
     runSearch(true);
   });
 
-  const onClick = (node, fn) => node?.addEventListener('click', fn);
   const resetAllFilters = () => {
     reqFlags = forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false; areaFilter = -1;
+    soloVendorKey = ''; vendorOnlyMode = false;
     areaSelect.value = '-1'; qInput.value = ''; setCustomModuleFilter(null);
-    syncFilterUi(); syncLiveConnections(); runSearch(true);
+    syncVendorUi(); syncFilterUi(); syncLiveConnections(); runSearch(true);
   };
   onClick(indexActiveClearBtn, () => {
     reqFlags = forbidFlags = 0; scopeFilter = -1; liveOnlyFilter = false;
@@ -2217,7 +2191,11 @@ function wireEvents() {
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const dBtn = e.target?.closest?.('button[data-docs-panel]');
-    if (dBtn) { import(assetUrl('/docs_catalog.js')).then((m) => m.toggleDocsPopover(dBtn.dataset.docsPanel, dBtn, openLeanViewer)); return; }
+    if (dBtn) {
+      const ctxFn = () => (!kernelDrawerEl.hidden ? 'verify' : !livePaneEl.hidden ? 'live' : currentMode === 'riscv' ? 'os' : currentMode);
+      import(assetUrl('/docs_catalog.js')).then((m) => m.toggleDocsPopover(dBtn.dataset.docsPanel, dBtn, openLeanViewer, ctxFn));
+      return;
+    }
     const dEl = e.target?.closest?.('[data-doc-repo]');
     if (dEl) { e.preventDefault(); setStackOpen(false); openLeanViewer(dEl.dataset.docPath, { kind: 'md', repo: dEl.dataset.docRepo, relPath: dEl.dataset.docPath, sha: 'main' }); return; }
     const a = e.target?.closest?.('a[href]');
@@ -2266,35 +2244,9 @@ function wireEvents() {
     wireCopyBtn(agCopyMcpUrlBtn, 'https://mcp.physproof.thisness.us/');
     wireCopyBtn(agCopyMcpJsonBtn, JSON.stringify({ mcpServers: { physproof: { url: 'https://mcp.physproof.thisness.us/' } } }, null, 2));
     wireCopyBtn(agCopyMdCurlBtn, 'curl -H "Accept: text/markdown" https://physproof.thisness.us/');
-    agTestMcpBtn && agMcpTestOutEl && agTestMcpBtn.addEventListener('click', async () => {
-      const orig = agTestMcpBtn.textContent, t0 = performance.now();
-      agTestMcpBtn.disabled = true; agTestMcpBtn.textContent = 'RUNNING…';
-      agMcpTestOutEl.hidden = false; agMcpTestOutEl.className = 'ag-mcp-test-out';
-      agMcpTestOutEl.textContent = 'POST /mcp · JSON-RPC 2.0 tools/call physproof_overview…';
-      try {
-        const res = await fetch('/mcp', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'MCP-Protocol-Version': '2025-11-25' },
-          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'physproof_overview', arguments: {} } }),
-        });
-        const ms = (performance.now() - t0).toFixed(1), actionHdr = res.headers.get('X-MCP-Action') || 'tool:physproof_overview', doc = await res.json(), sc = doc?.result?.structuredContent;
-        if (!res.ok || doc?.error || doc?.result?.isError) throw new Error(doc?.error?.message || `HTTP ${res.status}`);
-        const ls = sc?.lean_corpus?.stats || {}, soc = sc?.silicon_rtl || {}, os = sc?.riscv_os || {}, tel = sc?.telemetry || {};
-        const pureStr = typeof ls.pure_pct === 'number' ? `${ls.pure_pct.toFixed(1)}%` : '?';
-        agMcpTestOutEl.className = 'ag-mcp-test-out is-ok';
-        agMcpTestOutEl.textContent = [
-          `✓ HTTP ${res.status} · ${ms} ms · X-MCP-Action: ${actionHdr} · read-only`,
-          `  Lean 4: ${fmtNum(ls.project_modules ?? ls.total_modules ?? 0)} modules · ${pureStr} pure · ${fmtNum(ls.total_sorrys ?? 0)} sorrys · ${sc?.kernel_proofs?.count ?? '?'} nanoda_lib proofs`,
-          `  Silicon: ${soc.kernel_theorems ?? '?'} thms · ${soc.mutants_killed ?? '?'}/${soc.mutants_total ?? '?'} mutants · OS: Stage ${os.stage || '?'} (${os.sorrys ?? 0} sorry)`,
-          `  Telemetry: ${fmtNum(tel.agent_totals?.total_sessions ?? 0)} AI agents · ${fmtNum(tel.human_totals?.total_sessions ?? 0)} humans · ${fmtNum(tel.totals?.total_sessions ?? 0)} total sessions`,
-          `  Endpoints: /llms-full.txt · /.well-known/mcp/server.json · /?log=live&room=main&format=sse`,
-        ].join('\n');
-        ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop(true));
-      } catch (err) {
-        agMcpTestOutEl.className = 'ag-mcp-test-out is-err';
-        agMcpTestOutEl.textContent = `✗ MCP test failed (${(performance.now() - t0).toFixed(1)} ms): ${String(err)}`;
-      } finally { agTestMcpBtn.disabled = false; agTestMcpBtn.textContent = orig; }
-    });
+    agTestMcpBtn && agMcpTestOutEl && agTestMcpBtn.addEventListener('click', () =>
+      ensureToolbarLoaded().then(() => toolbarMod?.runLiveMcpTest?.({ btn: agTestMcpBtn, outEl: agMcpTestOutEl, fmtNum, onAfter: () => ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop(true)) }))
+    );
     document.addEventListener('click', (e) => {
       if (!agentsPop.hidden && !e.target.closest('#agents-pop,#agents-toggle,#ftr-agents-btn')) setAgentsOpen(false);
     });
@@ -2358,7 +2310,7 @@ function wireEvents() {
   onClick(hudToggleBtn, () => setHudCollapsed(true));
   onClick(hudExpandBtn, () => setHudCollapsed(false));
 
-  onClick(el('vendor-toggle'), () => setVendorEnabled(!vendorOn));
+  onClick(el('vendor-toggle'), (e) => { e.stopPropagation(); ensureToolbarLoaded().then((t) => t?.toggleVendor()); });
   onClick(el('hud-cell-mods'), resetAllFilters);
   const toggleHudFlag = (bit) => () => { reqFlags = reqFlags === bit ? 0 : bit; forbidFlags = 0; liveOnlyFilter = false; syncFilterUi(); syncLiveConnections(); runSearch(true); };
   onClick(el('hud-cell-pure'), toggleHudFlag(FLAG_TRANS_PURE));
@@ -2582,13 +2534,16 @@ async function boot() {
       const rawDesc = dlen ? decoder.decode(u8.subarray(strBase + off + plen + 1, strBase + off + plen + 1 + dlen)) : '';
       const areaName = areaNameById.get(areaId) || '(Root)', vendored = (flags & FLAG_VENDOR) !== 0;
       const desc = rawDesc || `${vendored ? 'Vendored ' : ''}${areaName} Lean 4 module (${theorems} thm, ${decls} decls, ${loc} LOC)`;
-      const status = sorrys > 0 ? `SORRY:${sorrys}` : axioms > 0 ? `AXIOM:${axioms}` : vendored ? 'VENDOR' : 'PURE';
+      const statDual = sorrys > 0 && axioms > 0;
+      const status = statDual ? `S:${sorrys}·A:${axioms}` : sorrys > 0 ? `SORRY:${sorrys}` : axioms > 0 ? `AXIOM:${axioms}` : vendored ? 'VENDOR' : 'PURE';
       const statClass = sorrys > 0 ? 'c-sorry' : axioms > 0 ? 'c-ax' : vendored ? '' : 'c-pure';
       const isWarnTrust = (flags & (FLAG_UNSAFE | FLAG_ND)) !== 0;
       const statIco = sorrys > 0 ? '#ig-sorry' : axioms > 0 ? '#ig-ax' : vendored ? '#ig-vend' : isWarnTrust ? '#ig-warn' : '#ig-pure';
       const statTrail = !sorrys && !axioms && !vendored && !isWarnTrust && (flags & FLAG_GUARDED) ? '#ig-guard' : '';
-      const statLbl = sorrys > 0 ? `SORRY ${sorrys}` : axioms > 0 ? `AXIOM ${axioms}` : vendored ? 'VENDOR' : (flags & FLAG_UNSAFE) ? 'PURE !U' : (flags & FLAG_ND) ? 'PURE !ND' : 'PURE';
+      const statLbl = statDual ? `S:${sorrys}` : sorrys > 0 ? `SORRY ${sorrys}` : axioms > 0 ? `AXIOM ${axioms}` : vendored ? 'VENDOR' : (flags & FLAG_UNSAFE) ? 'PURE !U' : (flags & FLAG_ND) ? 'PURE !ND' : 'PURE';
       const statTone = sorrys > 0 ? 'st-pill st-sorry' : (axioms > 0 || isWarnTrust) ? 'st-pill st-ax' : vendored ? 'st-vend' : 'st-pure';
+      const statSecLbl = statDual ? `A:${axioms}` : '';
+      const statTip = statDual ? `${sorrys} direct sorry · ${axioms} custom axioms` : '';
       const trustSuffix = (flags & FLAG_UNSAFE) ? ' !U' : (flags & FLAG_ND) ? ' !ND' : (flags & FLAG_GUARDED) ? ' ·G' : '';
       const statusRich = `${status}${trustSuffix}`;
       const trustStr = (flags & FLAG_UNSAFE) ? '!UNSAFE' : (flags & FLAG_ND) ? '!ND' : (flags & FLAG_GUARDED) ? 'GUARD' : vendored ? 'VEND' : 'STD';
@@ -2598,11 +2553,11 @@ async function boot() {
       const scopeStr = scopeGrade ? (SCOPE_SHORT[scopeGrade] || scopeGrade.toUpperCase()) : '—', scopeClass = scopeGradeClass(scopeGrade);
       const auditFlags = [(flags & FLAG_PILLAR) && 'PP', (flags & FLAG_SCOPED) && 'SCP', (flags & FLAG_PERM_GAP) && 'GAP'].filter(Boolean);
       const ageStr = fmtAge(age);
-      const mobileStatStr = sorrys > 0 || axioms > 0 ? `${status} · ↓${blast}` : (flags & FLAG_TRANS_TAINT) ? `${status} · ~${debtHop}h` : !vendored ? `${status}${trustSuffix} · ⊤` : 'VENDOR';
+      const mobileStatStr = statDual ? `S:${sorrys} · A:${axioms} · ↓${blast}` : sorrys > 0 || axioms > 0 ? `${status} · ↓${blast}` : (flags & FLAG_TRANS_TAINT) ? `${status} · ~${debtHop}h` : !vendored ? `${status}${trustSuffix} · ⊤` : 'VENDOR';
       const row = {
         path, desc, vendored, areaId, area: areaName, age, loc, decls, theorems, sorrys, axioms, flags, blast, depth, commits, debtHop, scopeIdx, scopeGrade,
         locStr: String(loc), declsStr: String(decls), thmDeclStr: `${theorems}/${decls}`, thmPctStr: decls > 0 ? `${thmPct}%` : '—',
-        depthStr: `L${depth}`, impStr: `${impIn}/${impOut}`, blastStr, blastClass, status, statusRich, statClass, statIco, statTrail, statLbl, statTone,
+        depthStr: `L${depth}`, impStr: `${impIn}/${impOut}`, blastStr, blastClass, status, statusRich, statClass, statDual, statIco, statTrail, statLbl, statTone, statSecLbl, statTip,
         trustStr, trustClass, scopeStr, scopeClass, churnStr: `${commits}r`,
         auditFlagsStr: auditFlags.length ? auditFlags.join(' ') : '—',
         auditFlagsClass: (flags & FLAG_PILLAR) ? 'c-pillar' : (flags & FLAG_PERM_GAP) ? 'c-sorry' : '',

@@ -155,56 +155,153 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
             "literature": {"bib_keys": ((doc.get("literature") or {}).get("bib_keys") or ["PhysProof2026"])[:2]},
             "open_next_step": doc.get("open_next_step", "Maintain RootGates parity."),
         }
-        if (doc.get("provenance") or {}).get("upstream_code"):
-            out["provenance"]["upstream_code"] = doc["provenance"]["upstream_code"]
-        if doc.get("unification_pci"):
-            up = doc["unification_pci"]
-            out["unification_pci"] = {
-                "physics_weight": up["physics_weight"],
-                "computation_weight": up["computation_weight"],
-                "information_weight": up["information_weight"],
-                "unification_role": up["unification_role"],
-                "primary_pillar": up["primary_pillar"],
-            }
         return out
 
-    out = {k: v for k, v in doc.items() if k != "fingerprints" and v is not None}
-    if isinstance(out.get("counterfactuals"), list) and len(out["counterfactuals"]) == 0:
-        out.pop("counterfactuals", None)
+    out = {k: v for k, v in doc.items() if k not in ("fingerprints", "module") and v is not None}
+    if tier == "standard":
+        out.pop("coverage_tier", None)
+    if tier == "standard" and isinstance(out.get("summary"), dict):
+        sm = out["summary"]
+        out["summary"] = [sm.get("plain_thesis", ""), sm.get("formal_envelope", ""), sm.get("proof_engine", "")]
+    if isinstance(out.get("provenance"), dict):
+        if tier == "standard" and out["provenance"].get("dossier_version") == "research_v3":
+            out.pop("provenance", None)
+        else:
+            pv = {k: v for k, v in out["provenance"].items() if v is not None}
+            if pv.get("code_license") == "CC0-1.0" and "upstream_code" not in pv:
+                pv.pop("code_license", None)
+            if pv == {"dossier_version": "research_v3"}:
+                out.pop("provenance", None)
+            else:
+                out["provenance"] = pv
+    if isinstance(out.get("counterfactuals"), list):
+        if len(out["counterfactuals"]) == 0:
+            out.pop("counterfactuals", None)
+        elif tier == "standard":
+            cfs_c = []
+            for cf in out["counterfactuals"]:
+                if isinstance(cf, dict):
+                    row_cf = [cf.get("hypothesis_label", ""), cf.get("formal_binder", ""), cf.get("what_breaks_if_dropped", "")]
+                    if cf.get("witness_kind") and cf.get("witness_kind") != "structural_boundary":
+                        row_cf.extend([cf.get("witness_kind"), cf.get("kernel_witness_decl")])
+                        if cf.get("witness_module") and cf.get("witness_module") != doc.get("module"):
+                            row_cf.append(cf.get("witness_module"))
+                    cfs_c.append(row_cf)
+            out["counterfactuals"] = cfs_c
+        else:
+            cfs_c = []
+            for cf in out["counterfactuals"]:
+                if isinstance(cf, dict):
+                    cfc = {k: v for k, v in cf.items() if v is not None}
+                    if cfc.get("witness_kind") == "structural_boundary":
+                        cfc.pop("witness_kind", None)
+                    cfs_c.append(cfc)
+            out["counterfactuals"] = cfs_c
     if isinstance(out.get("empirical"), dict):
         emp = dict(out["empirical"])
-        for ek_opt in ("e3_kernel_witnesses", "corpus_validation_links", "benchmarks"):
-            if isinstance(emp.get(ek_opt), list) and len(emp[ek_opt]) == 0:
-                emp.pop(ek_opt, None)
-        if emp.get("observable") is None:
-            emp.pop("observable", None)
-        if isinstance(emp.get("regime_and_breakdown"), dict):
-            rb = dict(emp["regime_and_breakdown"])
-            if rb.get("missing_omnibus_upgrade") is None:
-                rb.pop("missing_omnibus_upgrade", None)
-            emp["regime_and_breakdown"] = rb
-        out["empirical"] = emp
+        rb_in = emp.get("regime_and_breakdown") if isinstance(emp.get("regime_and_breakdown"), dict) else {}
+        if tier == "standard" and emp.get("tier") != "E1" and rb_in.get("missing_omnibus_upgrade") is None:
+            out["empirical"] = [
+                emp.get("tier", "E0"),
+                "" if emp.get("tier") == "E0" else emp.get("modality", "direct_experiment"),
+                None if emp.get("tier") == "E0" else emp.get("observable"),
+                rb_in.get("validity_envelope", ""),
+                rb_in.get("where_idealization_breaks") or [],
+            ]
+        else:
+            for ek_opt in ("e3_kernel_witnesses", "corpus_validation_links", "benchmarks"):
+                if isinstance(emp.get(ek_opt), list) and len(emp[ek_opt]) == 0:
+                    emp.pop(ek_opt, None)
+            if emp.get("observable") is None:
+                emp.pop("observable", None)
+            if emp.get("tier") == "E0" and emp.get("modality") == "none":
+                emp.pop("modality", None)
+            if tier == "standard":
+                emp.pop("e3_kernel_witnesses", None)
+                emp.pop("corpus_validation_links", None)
+            if isinstance(emp.get("regime_and_breakdown"), dict):
+                rb = dict(emp["regime_and_breakdown"])
+                if rb.get("missing_omnibus_upgrade") is None:
+                    rb.pop("missing_omnibus_upgrade", None)
+                emp["regime_and_breakdown"] = rb
+            out["empirical"] = emp
     if isinstance(out.get("bridge"), dict):
-        br = {k: v for k, v in out["bridge"].items() if v is not None}
-        out["bridge"] = br
+        if out["bridge"].get("tier") == "B0" and out["bridge"].get("status") in (None, "none"):
+            out.pop("bridge", None)
+        else:
+            out["bridge"] = {k: v for k, v in out["bridge"].items() if v is not None}
     if isinstance(out.get("literature"), dict):
         lit = dict(out["literature"])
-        if isinstance(lit.get("lineage"), dict):
-            lin = dict(lit["lineage"])
-            if isinstance(lin.get("modern_refinements"), list) and len(lin["modern_refinements"]) == 0:
-                lin.pop("modern_refinements", None)
-            lit["lineage"] = lin
-        out["literature"] = lit
+        if tier == "standard":
+            orig_d = ((lit.get("lineage") or {}).get("origin") or {})
+            nov_c = ((lit.get("ecosystem_parity") or {}).get("novelty_class") or "first_in_lean4")
+            out["literature"] = [
+                lit.get("bib_keys") or ["PhysProof2026"],
+                [orig_d.get("bib_key", ""), orig_d.get("ref", ""), orig_d.get("role", "")],
+                lit.get("hypothesis_delta", ""),
+                nov_c,
+            ]
+        else:
+            if isinstance(lit.get("lineage"), dict):
+                lin = dict(lit["lineage"])
+                if isinstance(lin.get("modern_refinements"), list) and len(lin["modern_refinements"]) == 0:
+                    lin.pop("modern_refinements", None)
+                lit["lineage"] = lin
+            out["literature"] = lit
     if isinstance(out.get("epistemic_audit"), dict):
         ea = dict(out["epistemic_audit"])
         if isinstance(ea.get("adversarial_guards"), list) and len(ea["adversarial_guards"]) == 0:
             ea.pop("adversarial_guards", None)
-        out["epistemic_audit"] = ea
+        if tier == "standard":
+            if ea.get("permanent_e3_ceiling"):
+                out["epistemic_audit"] = {"permanent_e3_ceiling": True, "audit_notes": ea.get("audit_notes", "")}
+            else:
+                out.pop("epistemic_audit", None)
+        else:
+            out["epistemic_audit"] = ea
+    if tier == "standard" and isinstance(out.get("pedagogy"), dict):
+        pd = out["pedagogy"]
+        out["pedagogy"] = [
+            pd.get("physical_picture", ""),
+            pd.get("paper_vs_kernel_trap", ""),
+            pd.get("key_equation_ascii", ""),
+            pd.get("glossary_anchors") or [],
+        ]
     if isinstance(out.get("unification_pci"), dict):
         up = dict(out["unification_pci"])
-        if isinstance(up.get("cross_pillar_bridges"), list) and len(up["cross_pillar_bridges"]) == 0:
-            up.pop("cross_pillar_bridges", None)
-        out["unification_pci"] = up
+        if tier == "standard":
+            up_c: dict[str, Any] = {
+                "p": [up.get("physics_weight", 0), up.get("computation_weight", 0), up.get("information_weight", 0)],
+                "r": up.get("unification_role", "domain_theorem"),
+            }
+            if up.get("cross_pillar_bridges"):
+                up_c["b"] = up["cross_pillar_bridges"]
+            out["unification_pci"] = up_c
+        else:
+            if isinstance(up.get("cross_pillar_bridges"), list) and len(up["cross_pillar_bridges"]) == 0:
+                up.pop("cross_pillar_bridges", None)
+            out["unification_pci"] = up
+    if tier == "standard" and isinstance(out.get("metrology_si"), dict):
+        ms = out["metrology_si"]
+        fp = ms.get("falsification_protocol") or {}
+        out["metrology_si"] = [
+            ms.get("si_dimensions", ""),
+            ms.get("codata_or_pdg_anchor", ""),
+            ms.get("characteristic_lab_scale", ""),
+            ms.get("breakdown_scale", ""),
+            fp.get("observable_inequality", ""),
+            fp.get("apparatus_class", ""),
+            fp.get("refuting_outcome", ""),
+            fp.get("executable_check_ref"),
+        ]
+    if tier == "standard" and isinstance(out.get("ai_rlvr"), dict):
+        rl = out["ai_rlvr"]
+        out["ai_rlvr"] = [
+            rl.get("headline_decl", ""),
+            rl.get("key_tactic_idioms") or [],
+            rl.get("anti_goodhart_lesson", ""),
+            rl.get("difficulty_tier", "grad_research"),
+        ]
     return out
 
 
@@ -222,10 +319,17 @@ def hydrate_wire_dossier(
     if "fingerprints" not in doc and isinstance(kt.get("fingerprints"), dict):
         doc["fingerprints"] = dict(kt["fingerprints"])
     doc.setdefault("coverage_tier", "standard")
+    if isinstance(doc.get("summary"), list) and len(doc["summary"]) >= 3:
+        sm_l = doc["summary"]
+        doc["summary"] = {
+            "plain_thesis": str(sm_l[0] or ""),
+            "formal_envelope": str(sm_l[1] or ""),
+            "proof_engine": str(sm_l[2] or ""),
+        }
     prov = dict(doc.get("provenance") or {})
     prov.setdefault("dossier_version", "research_v3")
     prov.setdefault("code_license", (kt.get("spdx") or {}).get("license") or "CC0-1.0")
-    prov.setdefault("upstream_code", None)
+    prov.setdefault("upstream_code", (kt.get("spdx") or {}).get("upstream_code") or None)
     doc["provenance"] = prov
 
     scopes = kt.get("headline_scopes") or []
@@ -241,34 +345,71 @@ def hydrate_wire_dossier(
     ea.setdefault("audit_notes", "Kernel-verified deterministic harness telemetry.")
     doc["epistemic_audit"] = ea
 
-    lit = dict(doc.get("literature") or {})
+    if isinstance(doc.get("literature"), list) and len(doc["literature"]) >= 4:
+        lit_l = doc["literature"]
+        orig_l = lit_l[1] if isinstance(lit_l[1], list) and len(lit_l[1]) >= 3 else ["PhysProof2026", "Sec. 1", "Foundational origin"]
+        bks_l = list(lit_l[0] or ["PhysProof2026"])
+        lit = {
+            "bib_keys": bks_l,
+            "lineage": {
+                "origin": {"bib_key": str(orig_l[0] or bks_l[0]), "ref": str(orig_l[1] or "Sec. 1"), "role": str(orig_l[2] or "Foundational origin")},
+                "direct_formalized_source": {"bib_key": bks_l[-1], "ref": mod.split(".")[-1], "role": "Direct Lean 4 formalization"},
+                "modern_refinements": [],
+            },
+            "hypothesis_delta": str(lit_l[2] or ""),
+            "ecosystem_parity": {"novelty_class": str(lit_l[3] or "first_in_lean4")},
+        }
+    else:
+        lit = dict(doc.get("literature") or {})
     bks = list(lit.get("bib_keys") or ["PhysProof2026"])
     lit["bib_keys"] = bks
     lin = dict(lit.get("lineage") or {})
     lin.setdefault("origin", {"bib_key": bks[0], "ref": "Corpus verification suite", "role": "Foundational verification contract"})
-    lin.setdefault("direct_formalized_source", {"bib_key": bks[0], "ref": mod.split(".")[-1], "role": "Compile-time Lean 4 gate/harness"})
+    lin.setdefault("direct_formalized_source", {"bib_key": bks[-1], "ref": mod.split(".")[-1], "role": "Direct Lean 4 formalization"})
     lin.setdefault("modern_refinements", [])
     lit["lineage"] = lin
     lit.setdefault("hypothesis_delta", "Exact compile-time kernel harness check.")
-    lit.setdefault(
-        "ecosystem_parity",
-        {
-            "novelty_class": "upstream_port" if prov.get("upstream_code") else "scaffolding_or_toy",
-            "mathlib4": "none (project-specific verification harness)",
-            "physlib_physlean": "none",
-            "coq_rocq": "none",
-            "isabelle_afp": "none",
-            "other_lean": "PhysProof compile-time verification harness",
-        },
-    )
+    ep = dict(lit.get("ecosystem_parity") or {})
+    ep.setdefault("novelty_class", "upstream_port" if prov.get("upstream_code") else "scaffolding_or_toy")
+    ep.setdefault("mathlib4", "None.")
+    ep.setdefault("physlib_physlean", "Absent from Physlib.")
+    ep.setdefault("coq_rocq", "None.")
+    ep.setdefault("isabelle_afp", "None.")
+    ep.setdefault("other_lean", "Standalone PhysProof formalization.")
+    lit["ecosystem_parity"] = ep
     doc["literature"] = lit
 
-    etier = str((doc.get("empirical") or {}).get("tier") or ek.get("tier") or "E0")
-    emp = dict(doc.get("empirical") or {})
+    if isinstance(doc.get("empirical"), list) and len(doc["empirical"]) >= 5:
+        emp_l = doc["empirical"]
+        et_l = str(emp_l[0] or ek.get("tier") or "E0")
+        emp = {
+            "tier": et_l,
+            "modality": "none" if et_l == "E0" else str(emp_l[1] or "direct_experiment"),
+            "observable": None if et_l == "E0" else emp_l[2],
+            "regime_and_breakdown": {
+                "validity_envelope": str(emp_l[3] or ""),
+                "where_idealization_breaks": list(emp_l[4] or []),
+                "missing_omnibus_upgrade": None,
+            },
+        }
+    else:
+        emp = dict(doc.get("empirical") or {})
+    etier = str(emp.get("tier") or ek.get("tier") or "E0")
     emp["tier"] = etier
     emp.setdefault("modality", "none" if etier == "E0" else "direct_experiment")
     emp.setdefault("observable", None if etier == "E0" else "Kernel measurement interval enclosure")
-    emp.setdefault("e3_kernel_witnesses", [])
+    if "e3_kernel_witnesses" not in emp:
+        e3_restored = []
+        for w in (ek.get("e3_witnesses") or [])[:4]:
+            if isinstance(w, dict):
+                e3_restored.append({
+                    "validation_module": w.get("validation_module") or w.get("validationModule") or "",
+                    "validation_theorem": w.get("validation_theorem") or w.get("validationTheorem") or "",
+                    "theory_decl": w.get("theory_decl") or w.get("theoryDecl") or "",
+                    "measurement_decl": w.get("measurement_decl") or w.get("measurementDecl") or "",
+                    "citation_key": w.get("citation_key") or (f"doi:{w['doi']}" if w.get("doi") else ""),
+                })
+        emp["e3_kernel_witnesses"] = e3_restored
     if "corpus_validation_links" not in emp:
         links = []
         for ms in (ek.get("own_measurements") or [])[:3]:
@@ -301,11 +442,52 @@ def hydrate_wire_dossier(
     doc["bridge"] = br
 
     if prov.get("dossier_version") == "research_v3":
-        doc.setdefault("pedagogy", None)
-        doc.setdefault("counterfactuals", [])
+        if isinstance(doc.get("pedagogy"), list) and len(doc["pedagogy"]) >= 4:
+            pd_l = doc["pedagogy"]
+            doc["pedagogy"] = {
+                "physical_picture": str(pd_l[0] or ""),
+                "paper_vs_kernel_trap": str(pd_l[1] or ""),
+                "key_equation_ascii": str(pd_l[2] or ""),
+                "glossary_anchors": list(pd_l[3] or []),
+            }
+        else:
+            doc.setdefault("pedagogy", None)
+        raw_cfs = doc.get("counterfactuals") or []
+        cfs_h = []
+        for cf in raw_cfs:
+            if isinstance(cf, list) and len(cf) >= 3:
+                wk_l = str(cf[3] or "structural_boundary") if len(cf) > 3 else "structural_boundary"
+                kw_l = cf[4] if len(cf) > 4 else None
+                wm_l = cf[5] if len(cf) > 5 else (mod if wk_l != "structural_boundary" and kw_l else None)
+                cfs_h.append({
+                    "hypothesis_label": str(cf[0] or ""),
+                    "formal_binder": str(cf[1] or ""),
+                    "what_breaks_if_dropped": str(cf[2] or ""),
+                    "witness_kind": wk_l,
+                    "kernel_witness_decl": kw_l,
+                    "witness_module": wm_l,
+                })
+            elif isinstance(cf, dict):
+                cf2 = dict(cf)
+                cf2.setdefault("witness_kind", "structural_boundary")
+                cf2.setdefault("kernel_witness_decl", None)
+                cf2.setdefault("witness_module", None)
+                cfs_h.append(cf2)
+        doc["counterfactuals"] = cfs_h
         if isinstance(doc.get("unification_pci"), dict):
             up = dict(doc["unification_pci"])
-            up.setdefault("cross_pillar_bridges", [])
+            if "p" in up and isinstance(up["p"], list) and len(up["p"]) == 3:
+                up = {
+                    "physics_weight": float(up["p"][0]),
+                    "computation_weight": float(up["p"][1]),
+                    "information_weight": float(up["p"][2]),
+                    "unification_role": str(up.get("r") or "domain_theorem"),
+                    "primary_pillar": infer_canonical_pillar(mod, scopes),
+                    "cross_pillar_bridges": list(up.get("b") or []),
+                }
+            else:
+                up.setdefault("primary_pillar", infer_canonical_pillar(mod, scopes))
+                up.setdefault("cross_pillar_bridges", [])
             doc["unification_pci"] = up
         else:
             pil = infer_canonical_pillar(mod, scopes)
@@ -320,6 +502,20 @@ def hydrate_wire_dossier(
             }
         if etier == "E0":
             doc["metrology_si"] = None
+        elif isinstance(doc.get("metrology_si"), list) and len(doc["metrology_si"]) >= 7:
+            ms_l = doc["metrology_si"]
+            doc["metrology_si"] = {
+                "si_dimensions": str(ms_l[0] or ""),
+                "codata_or_pdg_anchor": str(ms_l[1] or ""),
+                "characteristic_lab_scale": str(ms_l[2] or ""),
+                "breakdown_scale": str(ms_l[3] or ""),
+                "falsification_protocol": {
+                    "observable_inequality": str(ms_l[4] or ""),
+                    "apparatus_class": str(ms_l[5] or ""),
+                    "refuting_outcome": str(ms_l[6] or ""),
+                    "executable_check_ref": ms_l[7] if len(ms_l) > 7 else None,
+                },
+            }
         elif doc.get("metrology_si") is None and doc["coverage_tier"] == "kernel_only":
             doc["metrology_si"] = {
                 "si_dimensions": "Dimension-checked rational Measurement enclosure",
@@ -333,7 +529,23 @@ def hydrate_wire_dossier(
                     "executable_check_ref": mod,
                 },
             }
-        doc.setdefault("ai_rlvr", None)
+        if isinstance(doc.get("ai_rlvr"), list) and len(doc["ai_rlvr"]) >= 4:
+            rl_l = doc["ai_rlvr"]
+            doc["ai_rlvr"] = {
+                "license_signal": "CC0-1.0:ai-train=yes" if prov.get("code_license") == "CC0-1.0" else "Apache-2.0:attribution-required",
+                "headline_decl": str(rl_l[0] or ""),
+                "informal_claim": str((doc.get("summary") or {}).get("plain_thesis") or f"Formalizes {mod} in Lean 4."),
+                "key_tactic_idioms": list(rl_l[1] or []),
+                "anti_goodhart_lesson": str(rl_l[2] or ""),
+                "difficulty_tier": str(rl_l[3] or "grad_research"),
+            }
+        elif isinstance(doc.get("ai_rlvr"), dict):
+            rl = dict(doc["ai_rlvr"])
+            rl.setdefault("license_signal", "CC0-1.0:ai-train=yes" if prov.get("code_license") == "CC0-1.0" else "Apache-2.0:attribution-required")
+            rl.setdefault("informal_claim", str((doc.get("summary") or {}).get("plain_thesis") or f"Formalizes {mod} in Lean 4."))
+            doc["ai_rlvr"] = rl
+        else:
+            doc.setdefault("ai_rlvr", None)
         doc.setdefault("explorer_hooks", None)
     return doc
 

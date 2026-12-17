@@ -6,14 +6,19 @@ import test from 'node:test';
 import zlib from 'node:zlib';
 
 import {
+  STAGE0_LRAT_PRESETS,
+  STAGE0_VCG_CNF,
   TRUST_TIERS,
   classifyTrustTier,
   ieeeCrc32,
   inspectAttestationHeaders,
   parsePpleIndex,
   parsePpleShard,
+  resolveEngineTargetModule,
   verifyCrc32,
   verifyHashChain,
+  verifyLrat0,
+  verifyStage0VcgLrat0,
 } from '../public/engine_ui.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -411,4 +416,85 @@ test('Core #10 strictly lazy #engine invariants: +0 B cold boot, dynamic import 
     engSrc.includes('Awaiting first air-gapped engine-attest Ed25519-signed engine.bin'),
     'engine_ui.js must display honest pre-attestation standby message on 404'
   );
+
+  // 5. Dedicated strictly lazy engine.css (+0 B cold boot, scrollable container, zero innerHTML)
+  assert.ok(!htmlSrc.includes('engine.css'), 'index.html must NEVER statically preload engine.css on cold boot');
+  assert.ok(engSrc.includes("assetUrl('/engine.css')"), 'engine_ui.js must lazy-load /engine.css with cache-busting');
+  assert.ok(!/innerHTML\s*=/.test(engSrc), 'engine_ui.js must contain ZERO innerHTML assignments');
+  const engCss = fs.readFileSync(path.join(ROOT, 'public', 'engine.css'), 'utf8');
+  assert.ok(engCss.includes('.engine-view') && engCss.includes('overflow-y: auto'), 'engine.css must style scrollable .engine-view');
+});
+
+test('Proved Function Mirror (PhysProofSoC.Lrat0): valid Stage-0 witness & 4/4 mutants killed + target normalization', async () => {
+  // 1. Canonical valid witness passes both unbound verifyLrat0 and VCG-bound verifyStage0VcgLrat0
+  const valid = STAGE0_LRAT_PRESETS.find((p) => p.id === 'valid_witness');
+  assert.ok(valid, 'valid_witness preset must exist');
+  const validRes = verifyStage0VcgLrat0(STAGE0_VCG_CNF, valid.containerCnf, valid.steps);
+  assert.equal(validRes.ok, true);
+  assert.equal(validRes.cnfMatch, true);
+  assert.equal(validRes.lratOk, true);
+  assert.equal(validRes.reason, 'UNSAT_PROVED');
+
+  // 2. Mutant L1 (arXiv:2611.28704 dummy-CNF forgery): passes unbound verifyLrat0, killed by verifyStage0VcgLrat0
+  const l1 = STAGE0_LRAT_PRESETS.find((p) => p.id === 'mutant_l1_dummy_cnf');
+  const l1Res = verifyStage0VcgLrat0(STAGE0_VCG_CNF, l1.containerCnf, l1.steps);
+  assert.equal(l1Res.lratOk, true, 'Unbound verifyLrat0 must accept forged [[+1],[-1]]');
+  assert.equal(l1Res.cnfMatch, false, 'cnfEq must reject dummy CNF mismatch');
+  assert.equal(l1Res.ok, false, 'verifyStage0VcgLrat0 must deterministically kill L1 dummy-CNF forgery');
+  assert.equal(l1Res.reason, 'ExpectedCnfMismatch');
+
+  // 3. Mutant L2 (tampered RUP hint order -> HintNotUnit)
+  const l2 = STAGE0_LRAT_PRESETS.find((p) => p.id === 'mutant_l2_hint_order');
+  const l2Res = verifyStage0VcgLrat0(STAGE0_VCG_CNF, l2.containerCnf, l2.steps);
+  assert.equal(l2Res.ok, false);
+  assert.equal(l2Res.reason, 'HintNotUnit');
+
+  // 4. Mutant L3 (use-after-delete -> InvalidHintClause)
+  const l3 = STAGE0_LRAT_PRESETS.find((p) => p.id === 'mutant_l3_use_after_delete');
+  const l3Res = verifyStage0VcgLrat0(STAGE0_VCG_CNF, l3.containerCnf, l3.steps);
+  assert.equal(l3Res.ok, false);
+  assert.equal(l3Res.reason, 'InvalidHintClause');
+
+  // 5. Mutant L4 (valid RUP Add missing empty clause [] -> MissingEmptyClause)
+  const l4 = STAGE0_LRAT_PRESETS.find((p) => p.id === 'mutant_l4_missing_empty');
+  const l4Res = verifyStage0VcgLrat0(STAGE0_VCG_CNF, l4.containerCnf, l4.steps);
+  assert.equal(l4Res.ok, false);
+  assert.equal(l4Res.reason, 'MissingEmptyClause');
+
+  // 6. Extra fail-closed checks: trailing hints, non-monotonic ID, delete of nonexistent clause
+  assert.equal(
+    verifyLrat0(STAGE0_VCG_CNF, [{ kind: 'add', id: 8, lits: [], hints: [1, 2, 3, 4, 5, 6, 7, 1] }]).reason,
+    'TrailingHints'
+  );
+  assert.equal(
+    verifyLrat0(STAGE0_VCG_CNF, [{ kind: 'add', id: 7, lits: [], hints: [1, 2, 3, 4, 5, 6, 7] }]).reason,
+    'NonMonotonicId'
+  );
+  assert.equal(
+    verifyLrat0(STAGE0_VCG_CNF, [{ kind: 'delete', ids: [99] }]).reason,
+    'InvalidDeleteClause'
+  );
+
+  // 7. Legacy TheoryCerts episode target normalization
+  assert.equal(
+    resolveEngineTargetModule('PhysProof.TheoryCerts.Mvw2Pilot.Cert'),
+    'PhysProof.Targets.TheoryCerts.Mvw2Pilot.Cert'
+  );
+  assert.equal(
+    resolveEngineTargetModule('PhysProof.TheoryCerts.UvZPrimeLeptoquark.Cert'),
+    'PhysProof.Targets.TheoryCerts.UvZPrimeLeptoquark.Cert'
+  );
+  assert.equal(
+    resolveEngineTargetModule('PhysProof.Targets.GrandUnification'),
+    'PhysProof.Targets.GrandUnification'
+  );
+
+  // 8. Verified Metal repository is allowlisted for Sanctuary ?src= reads behind SENSITIVE_SRC_DENY_RE
+  const { resolveSourceRepo, isValidSourcePath } = await import('../src/source_registry.ts');
+  const metalSpec = resolveSourceRepo('metal');
+  assert.ok(metalSpec && metalSpec.fullName === 'mischa-thisness/verified-metal');
+  assert.equal(isValidSourcePath('crates/stage0-lrat-check/src/vmp.rs', metalSpec), true);
+  assert.equal(isValidSourcePath('crates/vm-isa-rv64/src/stage0_vcg.rs', metalSpec), true);
+  assert.equal(isValidSourcePath('wrangler.jsonc', metalSpec), false);
+  assert.equal(isValidSourcePath('.github/workflows/ci.yml', metalSpec), false);
 });

@@ -1,0 +1,347 @@
+// PhysProof Live — Strictly Lazy Compact Live Feed Compute Strip (Colab + Local Workstation)
+// Extracted from live_ui.js to keep live_ui.js well below its 345 KB cap while delivering:
+//   1. Always-visible compute strip (full live sparkline when running; sleek 1-line LAST RUN / STANDBY bar when idle/stalled).
+//   2. Provider-aware badges (Google Colab logo vs Local Workstation CPU/GPU icon with 0 CU).
+//   3. Frame-1 cold-boot readout fallback from recent_runs.last_cpu_pct / last_ram_used_gb before WS samples arrive.
+
+export function createLiveRigStrip(d) {
+  const {
+    createTelIcon,
+    createColabLogoSvg,
+    classifyMachineSpec,
+    createGeoFlagPair,
+    formatRigHostSummary,
+    shortRigCpuModel,
+    computeSparkTimeAxis,
+    findSampleAtFrac,
+    computeProofYield,
+    drawSparkline,
+    renderSparkTimeAxis,
+    effectiveRunStatus,
+    fmtLiveClockOnly,
+    fmtCompactSpanS,
+    fmtNum,
+    recentMainTraceEvents,
+    onOpenTelemetry,
+  } = d;
+
+  function fmtRelAge(tsMs) {
+    if (!tsMs) return '';
+    const s = Math.max(0, Math.round((Date.now() - tsMs) / 1000));
+    if (s < 60) return `${s}s ago`;
+    if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+    if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+    return `${Math.floor(s / 86400)}d ago`;
+  }
+
+  function isLocalBuild(build, h) {
+    const prov = String(h?.provider || '').toLowerCase();
+    const mt = String(h?.machine_type || '').toLowerCase();
+    const rid = String(build?.run_id || '').toLowerCase();
+    return prov.includes('local') || mt.startsWith('local-') || rid.startsWith('local-');
+  }
+
+  function fallbackSampleFromRun(build, h) {
+    const runs = Array.isArray(build?.recent_runs) ? build.recent_runs : [];
+    const rr = runs.find((r) => r?.run_id === build.run_id) || runs[0] || null;
+    if (!rr) return null;
+    const cpu = typeof rr.last_cpu_pct === 'number' && Number.isFinite(rr.last_cpu_pct) ? rr.last_cpu_pct : null;
+    const ram = typeof rr.last_ram_used_gb === 'number' && Number.isFinite(rr.last_ram_used_gb) ? rr.last_ram_used_gb : null;
+    if (cpu == null && ram == null) return null;
+    return {
+      ts: rr.updated_at || build.updated_at || Date.now(),
+      cpu_pct: cpu ?? 0,
+      ram_used_gb: ram ?? 0,
+      ram_total_gb: Number(h?.ram_total_gb || rr.ram_total_gb || 0),
+      disk_r_mbs: 0,
+      disk_w_mbs: 0,
+      net_rx_mbs: 0,
+      net_tx_mbs: 0,
+      load1: 0,
+    };
+  }
+
+  function renderRigMetricsReadout(metricsEl, smp, scrubInfo = null) {
+    if (!metricsEl || !smp) return;
+    const diskIo = (smp.disk_r_mbs || 0) + (smp.disk_w_mbs || 0);
+    const netIo = (smp.net_rx_mbs || 0) + (smp.net_tx_mbs || 0);
+    const frag = document.createDocumentFragment();
+    const addPart = (cls, text, first = false) => {
+      if (!first) {
+        const sep = document.createElement('span');
+        sep.className = 'rm-sep';
+        sep.textContent = '·';
+        frag.appendChild(sep);
+      }
+      const sp = document.createElement('span');
+      sp.className = cls;
+      sp.textContent = text;
+      frag.appendChild(sp);
+    };
+    let first = true;
+    if (scrubInfo) {
+      const clk = scrubInfo.ts ? fmtLiveClockOnly(scrubInfo.ts) : '—';
+      const off = `+${fmtCompactSpanS(scrubInfo.offsetS)}`;
+      addPart('rm-ts', `${clk} (${off})`, first);
+      first = false;
+    }
+    addPart('rm-cpu', `CPU ${Number(smp.cpu_pct || 0).toFixed(0)}%`, first);
+    const ramTot = Number(smp.ram_total_gb || 0);
+    addPart('rm-ram', ramTot > 0 ? `RAM ${Number(smp.ram_used_gb || 0).toFixed(1)}/${ramTot.toFixed(0)}G` : `RAM ${Number(smp.ram_used_gb || 0).toFixed(1)}G`);
+    if (typeof smp.gpu_pct === 'number' && Number.isFinite(smp.gpu_pct) && smp.gpu_pct > 0) {
+      addPart('rm-io', `GPU ${Math.round(smp.gpu_pct)}%`);
+    }
+    metricsEl.replaceChildren(frag);
+    metricsEl.classList.toggle('is-right', Boolean(scrubInfo && scrubInfo.xFrac < 0.44));
+    const fullTip =
+      `CPU ${Number(smp.cpu_pct || 0).toFixed(1)}% (cyan) · RAM ${Number(smp.ram_used_gb || 0).toFixed(2)}/${ramTot.toFixed(0)} GB (green) · Load1 ${Number(smp.load1 || 0).toFixed(2)} · Disk IO ${diskIo.toFixed(1)} MB/s · Net ${netIo.toFixed(1)} MB/s`;
+    metricsEl.title = fullTip;
+    if (metricsEl.parentElement) metricsEl.parentElement.title = fullTip;
+  }
+
+  function renderRigSpecsPanel(panelEl, build, axisInfo) {
+    if (!panelEl || panelEl.hidden || !build) return;
+    const h = build.host || {};
+    const samples = Array.isArray(build.samples) ? build.samples : [];
+    const last = samples.length ? samples[samples.length - 1] : fallbackSampleFromRun(build, h);
+    const startTs = axisInfo?.startTs || Number(build.started_at || 0);
+    const spanTxt = axisInfo?.spanLabel || (build.summary?.elapsed_s ? fmtCompactSpanS(Number(build.summary.elapsed_s)) : '—');
+    const cpuArch = [h.cpu_arch || '', h.cpu_cores ? `${h.cpu_cores}c/${h.cpu_threads || h.cpu_cores}t` : '', h.cpu_mhz ? `${(Number(h.cpu_mhz) / 1000).toFixed(2)}GHz` : ''].filter(Boolean).join(' · ');
+    const cpuFlags = String(h.cpu_flags || '').trim();
+    const leanShort = String(h.lean_version || '').replace(/^Lean\s*\(version\s*/i, 'Lean ').replace(/,\s*x86_64.*$/, '').replace(/\)$/, '').trim();
+    const lakeShort = String(h.lake_version || '').replace(/\s*\(Lean.*$/, '').trim();
+    const mach = classifyMachineSpec(h);
+    const cells = [
+      ['MACHINE & TIER', [h.provider || 'Google Colab', h.runtime_tier || '', h.machine_type || ''].filter(Boolean).join(' · ') || '—', false, mach.icon, mach.tone, false],
+      ['PROCESSOR & CACHE', [shortRigCpuModel(h.cpu_model) || '—', cpuArch, h.cpu_cache ? h.cpu_cache.replace(/\s*\([^)]*\)/g, '') : '', cpuFlags ? cpuFlags.toUpperCase().split(/\s+/).slice(0, 6).join('/') : ''].filter(Boolean).join(' · '), true, 'cpu', '', false],
+      ['ACCELERATOR / GPU', h.accelerator || 'None (CPU)', false, mach.kind === 'gpu' ? 'gpu' : mach.kind === 'tpu' ? 'tpu' : 'bolt', mach.kind !== 'cpu' ? mach.tone : '', false],
+      ['MEMORY & DISK', [
+        h.ram_total_gb ? `${last ? `${Number(last.ram_used_gb || 0).toFixed(1)} / ` : ''}${Number(h.ram_total_gb).toFixed(2)} GB RAM${h.swap_total_gb != null ? ` (${h.swap_total_gb}G swap)` : ''}` : '',
+        h.disk_total_gb ? `${h.disk_free_gb != null ? `${Number(h.disk_free_gb).toFixed(1)} / ` : ''}${Number(h.disk_total_gb).toFixed(1)} GB ${h.disk_fs || 'disk'} free` : '',
+      ].filter(Boolean).join(' · ') || '—', true, 'ram', '', false],
+      ['OS & TOOLCHAIN', [h.distro || '', h.kernel || '', leanShort, lakeShort].filter(Boolean).join(' · ') || '—', true, 'os', '', false],
+      ['NETWORK & RUN WINDOW', [
+        [h.gcp_zone || h.gcp_region || '', h.edge_colo || '', h.asn ? `${h.asn}${h.as_org ? ` ${h.as_org}` : ''}` : ''].filter(Boolean).join(' · '),
+        build.run_id ? `run ${build.run_id}` : '',
+        startTs ? `started ${fmtLiveClockOnly(startTs)} (${spanTxt} · ${fmtNum(samples.length || build.sample_count || 0)} samples)` : '',
+      ].filter(Boolean).join(' · ') || '—', true, 'globe', '', true],
+    ];
+    const frag = document.createDocumentFragment();
+    for (const [k, v, wrap, ico, tone, showFlags] of cells) {
+      const cell = document.createElement('div');
+      cell.className = 'rig-spec-cell';
+      const ke = document.createElement('span');
+      ke.className = 'rig-spec-k';
+      ke.append(createTelIcon(ico, `tel-ico-sm${tone ? ` ${tone}` : ''}`), document.createTextNode(k));
+      const ve = document.createElement('span');
+      ve.className = wrap ? 'rig-spec-v is-wrap' : 'rig-spec-v';
+      if (showFlags) {
+        const flags = createGeoFlagPair(h);
+        if (flags) ve.appendChild(flags);
+      }
+      ve.appendChild(document.createTextNode(v));
+      ve.title = v;
+      cell.append(ke, ve);
+      frag.appendChild(cell);
+    }
+    panelEl.replaceChildren(frag);
+  }
+
+  function wireRigStripControls(els) {
+    if (!els || els._wired) return;
+    els._wired = true;
+    els._standbyExpanded = false;
+    if (els.specsBtn && els.specsPanel) {
+      els.specsBtn.addEventListener('click', () => {
+        const nextOpen = els.specsPanel.hidden;
+        els.specsPanel.hidden = !nextOpen;
+        els.specsBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        els.specsBtn.textContent = nextOpen ? 'SPECS ▴' : 'SPECS ▾';
+        if (nextOpen && els._lastBuild) renderRigSpecsPanel(els.specsPanel, els._lastBuild, els._lastAxis);
+      });
+      const topRow = els.specsBtn.parentElement;
+      if (topRow && !topRow.querySelector('.rig-chart-toggle')) {
+        const chBtn = document.createElement('button');
+        chBtn.type = 'button';
+        chBtn.className = 'btn btn-xs rig-specs-btn rig-chart-toggle';
+        chBtn.textContent = 'CHART ▾';
+        chBtn.title = 'Expand or collapse CPU/RAM sparkline for last compute run';
+        chBtn.hidden = true;
+        chBtn.addEventListener('click', () => {
+          els._standbyExpanded = !els._standbyExpanded;
+          if (els._lastBuild) renderCompactRigStrip(els._lastBuild, els, els._lastBadge || 'COLAB');
+        });
+        const telBtn = document.createElement('button');
+        telBtn.type = 'button';
+        telBtn.className = 'btn btn-xs rig-specs-btn rig-tel-jump';
+        telBtn.textContent = 'TEL ↗';
+        telBtn.title = 'Open full Compute Telemetry & historical run comparison (#telemetry)';
+        telBtn.addEventListener('click', () => onOpenTelemetry?.());
+        topRow.insertBefore(chBtn, els.specsBtn);
+        topRow.appendChild(telBtn);
+        els._chartToggleBtn = chBtn;
+      }
+    }
+    if (els.spark) {
+      els.spark.addEventListener('pointermove', (e) => {
+        const st = els._sparkState;
+        if (!st || st.samples.length < 2) return;
+        const rect = els.spark.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const hit = findSampleAtFrac(st.samples, frac);
+        if (!hit?.sample) return;
+        st.scrub = hit;
+        drawSparkline(els.spark, st.series, st.maxVal, st.isRunning, {
+          timestamps: st.timestamps, yTopLabel: st.yTopLabel, yLabelAlign: 'right', scrubIdx: hit.index, scrubFrac: hit.xFrac,
+        });
+        renderRigMetricsReadout(els.metrics, hit.sample, hit);
+      });
+      els.spark.addEventListener('pointerleave', () => {
+        const st = els._sparkState;
+        if (!st) return;
+        st.scrub = null;
+        drawSparkline(els.spark, st.series, st.maxVal, st.isRunning, {
+          timestamps: st.timestamps, yTopLabel: st.yTopLabel, yLabelAlign: 'right',
+        });
+        if (st.lastSample) renderRigMetricsReadout(els.metrics, st.lastSample, null);
+      });
+    }
+  }
+
+  function renderCompactRigStrip(build, els, defaultBadge) {
+    if (!build || !els?.strip) return;
+    const h = build.host || {};
+    const samples = Array.isArray(build.samples) ? build.samples : [];
+    const hasRun = Boolean(build.run_id || samples.length || build.recent_runs?.length || h.provider || h.cpu_cores);
+    if (!hasRun) {
+      els.strip.hidden = true;
+      return;
+    }
+    wireRigStripControls(els);
+    const sm = build.summary || {};
+    const last = samples.length ? samples[samples.length - 1] : fallbackSampleFromRun(build, h);
+    const effStatus = effectiveRunStatus(build);
+    const isRunning = effStatus === 'running';
+    const localRig = isLocalBuild(build, h);
+    const compactStandby = !isRunning && !els._standbyExpanded;
+
+    const axisInfo = computeSparkTimeAxis(samples, build.started_at, build.updated_at);
+    els._lastBuild = build;
+    els._lastAxis = axisInfo;
+    els._lastBadge = defaultBadge;
+
+    els.strip.hidden = false;
+    els.strip.classList.toggle('is-standby', compactStandby);
+    els.strip.classList.toggle('is-idle-run', !isRunning);
+    if (els._chartToggleBtn) {
+      els._chartToggleBtn.hidden = isRunning;
+      els._chartToggleBtn.textContent = els._standbyExpanded ? 'CHART ▴' : 'CHART ▾';
+      els._chartToggleBtn.setAttribute('aria-expanded', els._standbyExpanded ? 'true' : 'false');
+    }
+
+    const stateTag = isRunning ? 'LIVE' : effStatus === 'stalled' ? 'STALLED' : effStatus === 'failed' ? 'FAILED' : 'LAST';
+    const rigMach = classifyMachineSpec(h);
+    if (localRig) {
+      els.badge.className = `badge badge-local${isRunning ? ' badge-live' : ' is-idle'}`;
+      const lbl = document.createElement('span');
+      lbl.textContent = `LOCAL ${stateTag}`;
+      els.badge.replaceChildren(createTelIcon(rigMach.icon, `tel-ico-sm ${rigMach.tone}`), lbl);
+      els.badge.title = `${h.provider || 'Local Workstation'} (${effStatus.toUpperCase()}) · 0 CU/hr`;
+      els.badge.setAttribute('aria-label', `Local Workstation ${stateTag}`);
+    } else if (defaultBadge === 'COLAB') {
+      els.badge.className = `badge badge-colab${isRunning ? ' badge-live' : ' is-idle'}`;
+      const lbl = document.createElement('span');
+      lbl.className = 'rig-colab-txt';
+      lbl.textContent = stateTag;
+      els.badge.replaceChildren(createColabLogoSvg('rig-colab-logo'), lbl);
+      els.badge.title = `${h.provider || 'Google Colab'} (${effStatus.toUpperCase()})`;
+      els.badge.setAttribute('aria-label', `Google Colab ${stateTag}`);
+    } else {
+      els.badge.textContent = `${defaultBadge} ${stateTag}`;
+      els.badge.className = isRunning ? 'badge badge-live' : 'badge';
+    }
+
+    const hostSummary = formatRigHostSummary(h, localRig ? 'LOCAL' : defaultBadge);
+    const rigFlags = createGeoFlagPair(h);
+    const hostTxt = document.createElement('span');
+    hostTxt.className = 'rig-host-txt';
+    hostTxt.textContent = hostSummary || build.target || defaultBadge;
+    els.host.replaceChildren(
+      createTelIcon(rigMach.icon, `tel-ico-sm ${rigMach.tone}`),
+      ...(rigFlags ? [rigFlags] : []),
+      hostTxt
+    );
+    els.host.title = [
+      `${h.provider || 'Google Colab'} · ${h.runtime_tier || ''}${h.machine_type ? ` (${h.machine_type})` : ''}`,
+      h.cpu_model ? `CPU: ${h.cpu_model} (${h.cpu_cores || '?'}c/${h.cpu_threads || '?'}t${h.cpu_cache ? ` · ${h.cpu_cache}` : ''})` : '',
+      h.accelerator ? `Accelerator: ${h.accelerator}` : '',
+      h.ram_total_gb ? `RAM: ${h.ram_total_gb} GB · Disk: ${h.disk_free_gb ?? '?'} / ${h.disk_total_gb ?? '?'} GB (${h.disk_fs || 'disk'})` : '',
+      h.distro || h.kernel ? `OS: ${[h.distro, h.kernel].filter(Boolean).join(' · ')}` : '',
+      build.run_id ? `Run: ${build.run_id} (${effStatus})${axisInfo ? ` · Started ${fmtLiveClockOnly(axisInfo.startTs)} (${axisInfo.spanLabel})` : ''}` : '',
+    ].filter(Boolean).join('\n');
+
+    const cuRate = sm.cu_per_hr || h.cu_per_hr || 0;
+    const cuUsed = localRig
+      ? '0 CU'
+      : sm.cu_consumed != null
+        ? `${Number(sm.cu_consumed).toFixed(4)} CU`
+        : cuRate
+          ? `${cuRate} CU/hr`
+          : '';
+    const elapSec = sm.elapsed_s ? Number(sm.elapsed_s) : (axisInfo?.spanS || 0);
+    const elap = elapSec > 0 ? fmtCompactSpanS(elapSec) : '';
+    const yieldStats = computeProofYield(build, defaultBadge === 'COLAB' ? recentMainTraceEvents : []);
+
+    if (compactStandby) {
+      const ramTot = Number(last?.ram_total_gb || h.ram_total_gb || 0);
+      const lastBits = [
+        last ? `CPU ${Math.round(last.cpu_pct || 0)}%` : '',
+        last && ramTot > 0 ? `RAM ${Number(last.ram_used_gb || 0).toFixed(1)}/${ramTot.toFixed(0)}G` : '',
+        fmtRelAge(build.updated_at || build.finished_at || build.started_at),
+        cuUsed,
+      ].filter(Boolean);
+      els.cu.textContent = lastBits.join(' · ') || elap || 'standby';
+    } else {
+      const yieldBits = [];
+      if (yieldStats && yieldStats.modsPerHr >= 0.5) {
+        yieldBits.push(`${yieldStats.modsPerHr >= 10 ? Math.round(yieldStats.modsPerHr) : yieldStats.modsPerHr.toFixed(1)} mod/h`);
+        if (yieldStats.medianSec > 0) {
+          yieldBits.push(yieldStats.medianSec >= 10 ? `${Math.round(yieldStats.medianSec)}s med` : `${yieldStats.medianSec.toFixed(1)}s med`);
+        }
+        if (!localRig && yieldStats.usdPerMod > 0) {
+          const pStr = yieldStats.usdPerMod < 0.01 ? `${(yieldStats.usdPerMod * 100).toFixed(2)}¢/mod` : `$${yieldStats.usdPerMod.toFixed(2)}/mod`;
+          yieldBits.push(`~${pStr}`);
+        }
+      }
+      els.cu.textContent = [elap, cuUsed, ...yieldBits].filter(Boolean).join(' · ');
+    }
+    if (yieldStats) {
+      els.cu.title = `Proof yield: ${yieldStats.count} compiled modules · ${yieldStats.modsPerHr.toFixed(1)} modules/hr${yieldStats.medianSec > 0 ? ` · ${yieldStats.medianSec.toFixed(1)}s median` : ''}`;
+    }
+
+    if (els.specsPanel && !els.specsPanel.hidden) renderRigSpecsPanel(els.specsPanel, build, axisInfo);
+
+    if (last && !els._sparkState?.scrub) renderRigMetricsReadout(els.metrics, last, null);
+    else if (!last) els.metrics.textContent = sm.cache_status || build.target || 'awaiting samples…';
+
+    if (compactStandby) return;
+    renderSparkTimeAxis(els.axis, axisInfo, isRunning);
+    if (samples.length >= 2 && els.spark) {
+      const ramPct = samples.map((x) => (x.ram_total_gb > 0 ? (100 * x.ram_used_gb) / x.ram_total_gb : 0));
+      const timestamps = samples.map((x) => Number(x.ts || 0));
+      const series = [
+        { vals: samples.map((x) => x.cpu_pct), color: '#38bdf8' },
+        { vals: ramPct, color: '#34d399' },
+      ];
+      const prevScrub = els._sparkState?.scrub || null;
+      els._sparkState = { samples, timestamps, series, maxVal: 100, isRunning, yTopLabel: '100%', lastSample: last, scrub: prevScrub };
+      drawSparkline(els.spark, series, 100, isRunning, {
+        timestamps, yTopLabel: '100%', yLabelAlign: 'right',
+        ...(prevScrub ? { scrubIdx: prevScrub.index, scrubFrac: prevScrub.xFrac } : {}),
+      });
+    }
+  }
+
+  return { renderCompactRigStrip, renderRigSpecsPanel, renderRigMetricsReadout, wireRigStripControls };
+}

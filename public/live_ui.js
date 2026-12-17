@@ -74,10 +74,12 @@ const [
     createAntigravityLogoSvg,
     resolveActorLogoSpec,
   },
+  { createLiveRigStrip },
 ] = await Promise.all([
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
   import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
   import(`./tel_icons.js${LIVE_ASSET_SEARCH}`),
+  import(`./live_rig_strip.js${LIVE_ASSET_SEARCH}`),
 ]);
 export { createColabLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, resolveActorLogoSpec };
 let _liveGlossDataP = null;
@@ -449,7 +451,7 @@ const BUILTIN_TOOL_MAP = {
 
 // Tier 2: Namespace-family matchers for all MCP tools
 const MCP_FAMILY_RULES = [
-  [/colab|cloud|gcp|cloudflare/, { code: 'CLD', icon: 'cloud', tone: 'tc-cloud', label: 'Cloud compute' }],
+  [/bitflux|colab|cloud|gcp|cloudflare/, { code: 'CLD', icon: 'cloud', tone: 'tc-cloud', label: 'Cloud compute' }],
   [/cortex|memory|vault|kg_/, { code: 'MEM', icon: 'mem', tone: 'tc-mem', label: 'Memory vault' }],
   [/homelab|netops|peer|tailscale|ts_|smarthome/, { code: 'MESH', icon: 'mesh', tone: 'tc-net', label: 'Peer mesh' }],
   [/council|research/, { code: 'RSRH', icon: 'research', tone: 'tc-orch', label: 'Research' }],
@@ -5756,299 +5758,25 @@ export function createLiveUi(ctx) {
     axisEl.replaceChildren(frag);
   }
 
-  function renderRigMetricsReadout(metricsEl, smp, scrubInfo = null) {
-    if (!metricsEl || !smp) return;
-    const diskIo = (smp.disk_r_mbs || 0) + (smp.disk_w_mbs || 0);
-    const netIo = (smp.net_rx_mbs || 0) + (smp.net_tx_mbs || 0);
-    const frag = document.createDocumentFragment();
-    const addPart = (cls, text, first = false) => {
-      if (!first) {
-        const sep = document.createElement('span');
-        sep.className = 'rm-sep';
-        sep.textContent = '·';
-        frag.appendChild(sep);
-      }
-      const sp = document.createElement('span');
-      sp.className = cls;
-      sp.textContent = text;
-      frag.appendChild(sp);
-    };
-    let first = true;
-    if (scrubInfo) {
-      const clk = scrubInfo.ts ? fmtLiveClockOnly(scrubInfo.ts) : '—';
-      const off = `+${fmtCompactSpanS(scrubInfo.offsetS)}`;
-      addPart('rm-ts', `${clk} (${off})`, first);
-      first = false;
-    }
-    addPart('rm-cpu', `CPU ${Number(smp.cpu_pct || 0).toFixed(0)}%`, first);
-    addPart('rm-ram', `RAM ${Number(smp.ram_used_gb || 0).toFixed(1)}/${Number(smp.ram_total_gb || 0).toFixed(0)}G`);
-    metricsEl.replaceChildren(frag);
-    metricsEl.classList.toggle('is-right', Boolean(scrubInfo && scrubInfo.xFrac < 0.44));
-    const fullTip =
-      `CPU ${Number(smp.cpu_pct || 0).toFixed(1)}% (cyan) · RAM ${Number(smp.ram_used_gb || 0).toFixed(2)}/${Number(smp.ram_total_gb || 0).toFixed(0)} GB (green) · Load1 ${Number(smp.load1 || 0).toFixed(2)} · Disk IO ${diskIo.toFixed(1)} MB/s · Net ${netIo.toFixed(1)} MB/s`;
-    metricsEl.title = fullTip;
-    if (metricsEl.parentElement) metricsEl.parentElement.title = fullTip;
-  }
-
-  function renderRigSpecsPanel(panelEl, build, axisInfo) {
-    if (!panelEl || panelEl.hidden || !build) return;
-    const h = build.host || {};
-    const samples = Array.isArray(build.samples) ? build.samples : [];
-    const last = samples.length ? samples[samples.length - 1] : null;
-    const startTs = axisInfo?.startTs || Number(build.started_at || 0);
-    const spanTxt = axisInfo?.spanLabel || (build.summary?.elapsed_s ? fmtCompactSpanS(Number(build.summary.elapsed_s)) : '—');
-    const cpuArch = [h.cpu_arch || '', h.cpu_cores ? `${h.cpu_cores}c/${h.cpu_threads || h.cpu_cores}t` : '', h.cpu_mhz ? `${(Number(h.cpu_mhz) / 1000).toFixed(2)}GHz` : ''].filter(Boolean).join(' · ');
-    const cpuFlags = String(h.cpu_flags || '').trim();
-    const leanShort = String(h.lean_version || '').replace(/^Lean\s*\(version\s*/i, 'Lean ').replace(/,\s*x86_64.*$/, '').replace(/\)$/, '').trim();
-    const lakeShort = String(h.lake_version || '').replace(/\s*\(Lean.*$/, '').trim();
-    const mach = classifyMachineSpec(h);
-    const cells = [
-      [
-        'MACHINE & TIER',
-        [h.provider || 'Google Colab', h.runtime_tier || '', h.machine_type || ''].filter(Boolean).join(' · ') || '—',
-        false,
-        mach.icon,
-        mach.tone,
-        false,
-      ],
-      [
-        'PROCESSOR & CACHE',
-        [shortRigCpuModel(h.cpu_model) || '—', cpuArch, h.cpu_cache ? h.cpu_cache.replace(/\s*\([^)]*\)/g, '') : '', cpuFlags ? cpuFlags.toUpperCase().split(/\s+/).slice(0, 6).join('/') : ''].filter(Boolean).join(' · '),
-        true,
-        'cpu',
-        '',
-        false,
-      ],
-      [
-        'ACCELERATOR / GPU',
-        h.accelerator || 'None (CPU)',
-        false,
-        mach.kind === 'gpu' ? 'gpu' : mach.kind === 'tpu' ? 'tpu' : 'bolt',
-        mach.kind !== 'cpu' ? mach.tone : '',
-        false,
-      ],
-      [
-        'MEMORY & DISK',
-        [
-          h.ram_total_gb ? `${last ? `${Number(last.ram_used_gb || 0).toFixed(1)} / ` : ''}${Number(h.ram_total_gb).toFixed(2)} GB RAM${h.swap_total_gb != null ? ` (${h.swap_total_gb}G swap)` : ''}` : '',
-          h.disk_total_gb ? `${h.disk_free_gb != null ? `${Number(h.disk_free_gb).toFixed(1)} / ` : ''}${Number(h.disk_total_gb).toFixed(1)} GB ${h.disk_fs || 'disk'} free` : '',
-        ].filter(Boolean).join(' · ') || '—',
-        true,
-        'ram',
-        '',
-        false,
-      ],
-      [
-        'OS & TOOLCHAIN',
-        [h.distro || '', h.kernel || '', leanShort, lakeShort].filter(Boolean).join(' · ') || '—',
-        true,
-        'os',
-        '',
-        false,
-      ],
-      [
-        'NETWORK & RUN WINDOW',
-        [
-          [h.gcp_zone || h.gcp_region || '', h.edge_colo || '', h.asn ? `${h.asn}${h.as_org ? ` ${h.as_org}` : ''}` : ''].filter(Boolean).join(' · '),
-          build.run_id ? `run ${build.run_id}` : '',
-          startTs ? `started ${fmtLiveClockOnly(startTs)} (${spanTxt} · ${fmtNum(samples.length)} samples)` : '',
-        ].filter(Boolean).join(' · ') || '—',
-        true,
-        'globe',
-        '',
-        true,
-      ],
-    ];
-    const frag = document.createDocumentFragment();
-    for (const [k, v, wrap, ico, tone, showFlags] of cells) {
-      const cell = document.createElement('div');
-      cell.className = 'rig-spec-cell';
-      const ke = document.createElement('span');
-      ke.className = 'rig-spec-k';
-      ke.append(createTelIcon(ico, `tel-ico-sm${tone ? ` ${tone}` : ''}`), document.createTextNode(k));
-      const ve = document.createElement('span');
-      ve.className = wrap ? 'rig-spec-v is-wrap' : 'rig-spec-v';
-      if (showFlags) {
-        const flags = createGeoFlagPair(h);
-        if (flags) ve.appendChild(flags);
-      }
-      ve.appendChild(document.createTextNode(v));
-      ve.title = v;
-      cell.append(ke, ve);
-      frag.appendChild(cell);
-    }
-    panelEl.replaceChildren(frag);
-  }
-
-  function wireRigStripControls(els) {
-    if (!els || els._wired) return;
-    els._wired = true;
-    if (els.specsBtn && els.specsPanel) {
-      els.specsBtn.addEventListener('click', () => {
-        const nextOpen = els.specsPanel.hidden;
-        els.specsPanel.hidden = !nextOpen;
-        els.specsBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-        els.specsBtn.textContent = nextOpen ? 'SPECS ▴' : 'SPECS ▾';
-        if (nextOpen && els._lastBuild) {
-          renderRigSpecsPanel(els.specsPanel, els._lastBuild, els._lastAxis);
-        }
-      });
-    }
-    if (els.spark) {
-      els.spark.addEventListener('pointermove', (e) => {
-        const st = els._sparkState;
-        if (!st || st.samples.length < 2) return;
-        const rect = els.spark.getBoundingClientRect();
-        if (rect.width <= 0) return;
-        const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        const hit = findSampleAtFrac(st.samples, frac);
-        if (!hit?.sample) return;
-        st.scrub = hit;
-        drawSparkline(els.spark, st.series, st.maxVal, st.isRunning, {
-          timestamps: st.timestamps,
-          yTopLabel: st.yTopLabel,
-          yLabelAlign: 'right',
-          scrubIdx: hit.index,
-          scrubFrac: hit.xFrac,
-        });
-        renderRigMetricsReadout(els.metrics, hit.sample, hit);
-      });
-      els.spark.addEventListener('pointerleave', () => {
-        const st = els._sparkState;
-        if (!st) return;
-        st.scrub = null;
-        drawSparkline(els.spark, st.series, st.maxVal, st.isRunning, {
-          timestamps: st.timestamps,
-          yTopLabel: st.yTopLabel,
-          yLabelAlign: 'right',
-        });
-        if (st.lastSample) renderRigMetricsReadout(els.metrics, st.lastSample, null);
-      });
-    }
-  }
-
-  function renderCompactRigStrip(build, els, defaultBadge) {
-    if (!build || !els?.strip) return;
-    wireRigStripControls(els);
-    const h = build.host || {};
-    const sm = build.summary || {};
-    const samples = Array.isArray(build.samples) ? build.samples : [];
-    const last = samples.length ? samples[samples.length - 1] : null;
-    const effStatus = effectiveRunStatus(build);
-    const isRunning = effStatus === 'running';
-
-    if (!isRunning) {
-      els.strip.hidden = true;
-      return;
-    }
-
-    const axisInfo = computeSparkTimeAxis(samples, build.started_at, build.updated_at);
-    els._lastBuild = build;
-    els._lastAxis = axisInfo;
-
-    els.strip.hidden = false;
-    if (defaultBadge === 'COLAB') {
-      els.badge.className = 'badge badge-live badge-colab';
-      const lbl = document.createElement('span');
-      lbl.className = 'rig-colab-txt';
-      lbl.textContent = 'LIVE';
-      els.badge.replaceChildren(createColabLogoSvg('rig-colab-logo'), lbl);
-      els.badge.title = `${h.provider || 'Google Colab'} Live Compute Runtime`;
-      els.badge.setAttribute('aria-label', 'Google Colab Live');
-    } else {
-      els.badge.textContent = `${defaultBadge} LIVE`;
-      els.badge.className = 'badge badge-live';
-    }
-    const hostSummary = formatRigHostSummary(h, defaultBadge);
-    const rigMach = classifyMachineSpec(h);
-    const rigFlags = createGeoFlagPair(h);
-    const hostTxt = document.createElement('span');
-    hostTxt.className = 'rig-host-txt';
-    hostTxt.textContent = hostSummary || build.target || defaultBadge;
-    els.host.replaceChildren(
-      createTelIcon(rigMach.icon, `tel-ico-sm ${rigMach.tone}`),
-      ...(rigFlags ? [rigFlags] : []),
-      hostTxt
-    );
-    els.host.title = [
-      `${h.provider || 'Google Colab'} · ${h.runtime_tier || ''}${h.machine_type ? ` (${h.machine_type})` : ''}`,
-      h.cpu_model ? `CPU: ${h.cpu_model} (${h.cpu_cores || '?'}c/${h.cpu_threads || '?'}t${h.cpu_cache ? ` · ${h.cpu_cache}` : ''})` : '',
-      h.accelerator ? `Accelerator: ${h.accelerator}` : '',
-      h.ram_total_gb ? `RAM: ${h.ram_total_gb} GB · Disk: ${h.disk_free_gb ?? '?'} / ${h.disk_total_gb ?? '?'} GB (${h.disk_fs || 'disk'})` : '',
-      h.distro || h.kernel ? `OS: ${[h.distro, h.kernel].filter(Boolean).join(' · ')}` : '',
-      build.run_id ? `Run: ${build.run_id}${axisInfo ? ` · Started ${fmtLiveClockOnly(axisInfo.startTs)} (${axisInfo.spanLabel})` : ''}` : '',
-    ].filter(Boolean).join('\n');
-
-    const cuRate = sm.cu_per_hr || h.cu_per_hr || 0;
-    const cuUsed =
-      sm.cu_consumed != null
-        ? `${Number(sm.cu_consumed).toFixed(4)} CU`
-        : cuRate
-          ? `${cuRate} CU/hr`
-          : '';
-    const elapSec = sm.elapsed_s ? Number(sm.elapsed_s) : (axisInfo?.spanS || 0);
-    const elap = elapSec > 0 ? fmtCompactSpanS(elapSec) : '';
-    const yieldStats = computeProofYield(build, defaultBadge === 'COLAB' ? recentMainTraceEvents : []);
-    const yieldBits = [];
-    if (yieldStats && yieldStats.modsPerHr >= 0.5) {
-      yieldBits.push(`${yieldStats.modsPerHr >= 10 ? Math.round(yieldStats.modsPerHr) : yieldStats.modsPerHr.toFixed(1)} mod/h`);
-      if (yieldStats.medianSec > 0) {
-        yieldBits.push(yieldStats.medianSec >= 10 ? `${Math.round(yieldStats.medianSec)}s med` : `${yieldStats.medianSec.toFixed(1)}s med`);
-      }
-      if (yieldStats.usdPerMod > 0) {
-        const pStr = yieldStats.usdPerMod < 0.01
-          ? `${(yieldStats.usdPerMod * 100).toFixed(2)}¢/mod`
-          : `$${yieldStats.usdPerMod.toFixed(2)}/mod`;
-        yieldBits.push(`~${pStr}`);
-      }
-    }
-    els.cu.textContent = [elap, cuUsed, ...yieldBits].filter(Boolean).join(' · ');
-    if (yieldStats) {
-      els.cu.title = `Live proof yield: ${yieldStats.count} compiled modules · ${yieldStats.modsPerHr.toFixed(1)} modules/hr · ${yieldStats.medianSec > 0 ? `${yieldStats.medianSec.toFixed(1)}s median compile · ` : ''}est. $${yieldStats.usdPerMod.toFixed(4)}/module at $0.10/CU`;
-    }
-
-    if (els.specsPanel && !els.specsPanel.hidden) {
-      renderRigSpecsPanel(els.specsPanel, build, axisInfo);
-    }
-
-    if (last && !els._sparkState?.scrub) {
-      renderRigMetricsReadout(els.metrics, last, null);
-    } else if (!last) {
-      els.metrics.textContent = sm.cache_status || build.target || 'awaiting samples…';
-    }
-    renderSparkTimeAxis(els.axis, axisInfo, isRunning);
-    if (samples.length >= 2 && els.spark) {
-      const ramPct = samples.map((x) => (x.ram_total_gb > 0 ? (100 * x.ram_used_gb) / x.ram_total_gb : 0));
-      const timestamps = samples.map((x) => Number(x.ts || 0));
-      const series = [
-        { vals: samples.map((x) => x.cpu_pct), color: '#38bdf8' },
-        { vals: ramPct, color: '#34d399' },
-      ];
-      const prevScrub = els._sparkState?.scrub || null;
-      els._sparkState = {
-        samples,
-        timestamps,
-        series,
-        maxVal: 100,
-        isRunning,
-        yTopLabel: '100%',
-        lastSample: last,
-        scrub: prevScrub,
-      };
-      drawSparkline(
-        els.spark,
-        series,
-        100,
-        isRunning,
-        {
-          timestamps,
-          yTopLabel: '100%',
-          yLabelAlign: 'right',
-          ...(prevScrub ? { scrubIdx: prevScrub.index, scrubFrac: prevScrub.xFrac } : {}),
-        }
-      );
-    }
-  }
+  const { renderCompactRigStrip } = createLiveRigStrip({
+    createTelIcon,
+    createColabLogoSvg,
+    classifyMachineSpec,
+    createGeoFlagPair,
+    formatRigHostSummary,
+    shortRigCpuModel,
+    computeSparkTimeAxis,
+    findSampleAtFrac,
+    computeProofYield,
+    drawSparkline,
+    renderSparkTimeAxis,
+    effectiveRunStatus,
+    fmtLiveClockOnly,
+    fmtCompactSpanS,
+    fmtNum,
+    recentMainTraceEvents,
+    onOpenTelemetry: () => ctx.switchView?.('telemetry'),
+  });
 
   function createLiveRoomChannel(room, opts) {
     const ch = {
@@ -8377,10 +8105,30 @@ export function createLiveUi(ctx) {
     }
   }
 
+  let liveRigFetchTs = 0;
+  function hydrateLiveRigIfNeeded() {
+    const cur = currentRenderedBuild || ctx.getLatestBuild();
+    if (cur && Array.isArray(cur.samples) && cur.samples.length >= 2) return;
+    const now = Date.now();
+    if (now - liveRigFetchTs < 8000) return;
+    liveRigFetchTs = now;
+    fetch('/?log=builds&room=main')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((doc) => {
+        const snap = doc?.build || doc?.latest;
+        if (snap) {
+          if (!snap.recent_runs && Array.isArray(doc?.runs)) snap.recent_runs = doc.runs;
+          renderBuildTelemetry(snap, false);
+        }
+      })
+      .catch(() => {});
+  }
+
   function refreshAllRooms() {
     const latestBuild = ctx.getLatestBuild();
     const latestLeanOsBuild = ctx.getLatestLeanOsBuild();
     if (latestBuild) renderBuildTelemetry(latestBuild, false);
+    if (!livePaneEl.hidden) hydrateLiveRigIfNeeded();
     if (latestLeanOsBuild) renderCompactRigStrip(latestLeanOsBuild, leanOsRigEls, 'OS');
     mainLiveRoom.refreshView();
     leanOsLiveRoom.refreshView();

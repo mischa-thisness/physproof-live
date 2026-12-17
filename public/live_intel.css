@@ -249,6 +249,13 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 .rig-row-top .badge{white-space:nowrap;flex-shrink:0}
 .rig-row-top .rig-txt{min-width:0;display:inline-flex;align-items:center;gap:5px}
 .badge-colab{display:inline-flex;align-items:center;gap:5px;padding:2px 7px 2px 6px;border-radius:999px;border:1px solid rgba(249,171,0,.48);background:linear-gradient(135deg,rgba(249,171,0,.14),rgba(232,113,10,.08)),#05070c;color:#fde68a;font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1.2;white-space:nowrap;flex-shrink:0;box-shadow:0 0 10px rgba(249,171,0,.12)}
+.badge-colab.is-idle{border-color:rgba(249,171,0,.28);background:rgba(249,171,0,.06);box-shadow:none;opacity:.88}
+.badge-local{display:inline-flex;align-items:center;gap:4px;padding:2px 7px 2px 6px;border-radius:999px;border:1px solid rgba(52,211,153,.48);background:linear-gradient(135deg,rgba(52,211,153,.15),rgba(56,189,248,.10)),#040a08;color:#a7f3d0;font-size:9.5px;font-weight:700;letter-spacing:.07em;line-height:1.2;white-space:nowrap;flex-shrink:0;box-shadow:0 0 10px rgba(52,211,153,.14)}
+.badge-local.is-idle{border-color:rgba(52,211,153,.26);background:rgba(52,211,153,.06);box-shadow:none;opacity:.86}
+.live-rig-strip.is-standby{padding:4px 10px;gap:3px;background:#020408}
+.live-rig-strip.is-standby .rig-row-chart{display:none}
+.live-rig-strip.is-standby .rig-cu{color:var(--ink-2);font-weight:500;font-size:10px}
+.rig-tel-jump{margin-left:2px}
 .rig-colab-logo{width:18px;height:10.5px;display:block;flex:0 0 auto}
 .rig-colab-txt{color:#fef08a;font-weight:700}
 .rig-row-chart{align-items:stretch;gap:0}

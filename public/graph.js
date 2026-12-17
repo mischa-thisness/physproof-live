@@ -58,6 +58,7 @@ const LENS_CONSTRUCTIVE = 7;
 const LENS_SCOPE = 8;
 const LENS_COST = 9;
 const LENS_EMPIRICAL = 10;
+const LENS_UNIFICATION = 11;
 
 const SIZE_LOC = 0;
 const SIZE_DECLS = 1;
@@ -796,7 +797,7 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     if (kc < 0.28) { base_col = mix(vec3<f32>(0.14, 0.20, 0.34), vec3<f32>(0.14, 0.62, 0.74), kc / 0.28); }
     else if (kc < 0.62) { base_col = mix(vec3<f32>(0.14, 0.62, 0.74), vec3<f32>(0.99, 0.78, 0.22), (kc - 0.28) / 0.34); }
     else { base_col = mix(vec3<f32>(0.99, 0.78, 0.22), vec3<f32>(0.98, 0.34, 0.76), (kc - 0.62) / 0.38); r_mult = 1.08 + (kc - 0.62) * 0.85; }
-  } else {
+  } else if (view.lens_mode < 10.5) {
     let epk = u32(em.w + 0.5);
     let etier = epk & 7u;
     let has_cdef = (epk & 8u) != 0u;
@@ -806,6 +807,24 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     else if (etier == 2u) { base_col = select(vec3<f32>(0.88, 0.34, 0.94), vec3<f32>(0.99, 0.44, 0.36), has_cdef); r_mult = 1.32; alpha = 0.98; }
     else if (etier == 1u) { base_col = vec3<f32>(0.22, 0.78, 0.98); r_mult = 1.24; alpha = 0.95; }
     else { base_col = vec3<f32>(0.20, 0.26, 0.36); r_mult = 0.82; alpha = 0.24; }
+  } else {
+    let pk = u32(em.w + 0.5);
+    let wp = f32((pk >> 4u) & 63u);
+    let wc = f32((pk >> 10u) & 63u);
+    let wi = f32((pk >> 16u) & 63u);
+    let role2 = (pk >> 22u) & 3u;
+    let wsum = wp + wc + wi;
+    if (wsum > 0.5) {
+      let inv = 1.0 / wsum;
+      base_col = (wp * inv) * vec3<f32>(0.961, 0.620, 0.043)
+               + (wc * inv) * vec3<f32>(0.133, 0.827, 0.933)
+               + (wi * inv) * vec3<f32>(0.659, 0.333, 0.969);
+      r_mult = select(1.06, 1.48, role2 == 3u);
+      alpha = select(0.92, 1.0, role2 == 3u);
+    } else {
+      base_col = vec3<f32>(0.24, 0.30, 0.42);
+      alpha = 0.45;
+    }
   }
 
   let shape_boost = select(0.90, 1.0, shape_id == 0u);
@@ -1045,7 +1064,12 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     r_scale = 3.0;
   } else if (view.live_focus < 0.5 && view.has_sel < 0.5 && view.has_hover < 0.5) {
     // Restrained optical starlight on verified landmarks when idle/standby
-    if (etier == 4u) {
+    let role2 = (epk >> 22u) & 3u;
+    if (view.lens_mode > 10.5 && role2 == 3u) {
+      glow_rgb = vec3<f32>(1.00, 0.94, 0.54);
+      energy = 0.28;
+      r_scale = 3.2;
+    } else if (etier == 4u) {
       glow_rgb = vec3<f32>(0.02, 0.96, 1.00);
       energy = 0.24;
       r_scale = 3.1;
@@ -1565,6 +1589,8 @@ export async function mountGraphBlueprinter({
   const deltaPillsEl = el('graph-delta-pills');
   const deltaMetaEl = el('graph-delta-meta');
   const deltaExitBtn = el('graph-delta-exit');
+  const toursBtn = el('graph-tours-btn');
+  const tourBarEl = el('graph-tour-bar');
   let showCandidates = false;
   const hudDotEl = el('ghud-dot');
   const hudStreamEl = el('ghud-stream');
@@ -4561,7 +4587,11 @@ function isNoiseTraceEvent(ev) {
                     : name === 'scope' ? LENS_SCOPE
                       : name === 'cost' ? LENS_COST
                         : name === 'empirical' ? LENS_EMPIRICAL
-                          : LENS_STATUS;
+                          : name === 'unification' ? LENS_UNIFICATION
+                            : LENS_STATUS;
+    if (lensMode === LENS_UNIFICATION) {
+      ensurePciSimplexLoaded();
+    }
     if (lensGroupEl) {
       let activeLabel = name.toUpperCase();
       for (const b of lensGroupEl.querySelectorAll('.fbtn')) {
@@ -4593,7 +4623,9 @@ function isNoiseTraceEvent(ev) {
                           ? 'COLOR · KERNEL COST (ELAB / EXPR DAG)'
                           : lensMode === LENS_EMPIRICAL
                             ? (e4NodeIds.size > 0 ? 'COLOR · EMPIRICAL TIERS (E0..E4)' : 'COLOR · EMPIRICAL TIERS (E0..E3)')
-                            : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
+                            : lensMode === LENS_UNIFICATION
+                              ? 'COLOR · UNIFICATION SIMPLEX (GUT-PCI)'
+                              : 'COLOR · STATUS LENS (LOCAL EPISTEMIC)';
     }
     if (hudLegendEl) {
       const items =
@@ -4674,7 +4706,14 @@ function isNoiseTraceEvent(ev) {
                                     ['c-live', '●', 'E1 indirect', 'sim / computation'],
                                     ['c-ax', '●', 'cit. defect', 'missing / bad DOI'],
                                   ])
-                            : [
+                            : lensMode === LENS_UNIFICATION
+                              ? [
+                                  ['c-pci-crown', '◆', 'triadic nexus', pciCrownIds.size > 0 ? `${pciCrownIds.size} crowns` : 'P+C+I crown'],
+                                  ['c-pci-p', '●', 'physics (P)', 'dynamics & field'],
+                                  ['c-pci-c', '●', 'computation (C)', 'complexity & RTL'],
+                                  ['c-pci-i', '●', 'information (I)', 'entropy & coding'],
+                                ]
+                              : [
                                 ['c-pure', '●', 'pure', '0 local sorry/ax'],
                                 ['c-sorry', '●', 'sorry / B3★', 'debt / Gold B3'],
                                 ['c-ax', '●', 'axiom', 'custom axiom'],
@@ -4864,6 +4903,232 @@ function isNoiseTraceEvent(ev) {
       lastOverlayTs = 0;
     });
   }
+  let pcisBytes = null;
+  let pcisPromise = null;
+  const pciCrownIds = new Set();
+
+  async function ensurePciSimplexLoaded() {
+    if (pcisBytes) return pcisBytes;
+    if (pcisPromise) return pcisPromise;
+    pcisPromise = (async () => {
+      for (const path of ['/pci-simplex.bin', '/data/pci-simplex.bin']) {
+        try {
+          const resp = await fetch(assetUrl(path));
+          if (!resp.ok) continue;
+          const buf = new Uint8Array(await resp.arrayBuffer());
+          if (
+            buf.length < 8 ||
+            buf[0] !== 0x50 ||
+            buf[1] !== 0x43 ||
+            buf[2] !== 0x49 ||
+            buf[3] !== 0x53 ||
+            buf[4] !== 1
+          ) {
+            continue;
+          }
+          const count = Math.min(nodeCount, Math.floor((buf.length - 8) / 4));
+          pciCrownIds.clear();
+          for (let i = 0; i < count; i++) {
+            const off = 8 + i * 4;
+            const wp6 = buf[off] >> 2;
+            const wc6 = buf[off + 1] >> 2;
+            const wi6 = buf[off + 2] >> 2;
+            const rp = buf[off + 3];
+            const crown = (rp >> 3) & 1;
+            const roleIdx = rp & 7;
+            const role2 = crown ? 3 : roleIdx > 0 ? 2 : 1;
+            if (crown) pciCrownIds.add(i);
+            const low4 = Math.round(extMetaF32[i * 4 + 3]) & 0x0f;
+            extMetaF32[i * 4 + 3] = low4 | (wp6 << 4) | (wc6 << 10) | (wi6 << 16) | (role2 << 22);
+          }
+          pcisBytes = buf;
+          if (gpuCtx?.extMetaBuf) {
+            gpuCtx.device.queue.writeBuffer(gpuCtx.extMetaBuf, 0, extMetaF32);
+          }
+          if (lensMode === LENS_UNIFICATION) setLens('unification');
+          lastOverlayTs = 0;
+          wakeGraph(600);
+          return buf;
+        } catch (_) {
+          // try fallback path
+        }
+      }
+      return null;
+    })();
+    return pcisPromise;
+  }
+
+  let toursDoc = null;
+  let toursPromise = null;
+  let activeTourIdx = -1;
+  let activeTourStopIdx = 0;
+
+  async function ensureToursLoaded() {
+    if (toursDoc) return toursDoc;
+    if (toursPromise) return toursPromise;
+    toursPromise = (async () => {
+      try {
+        const resp = await fetch(assetUrl('/data/tours.json'));
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        if (data && Array.isArray(data.tours) && data.tours.length > 0) {
+          toursDoc = data;
+          return data;
+        }
+      } catch (_) {
+        // graceful offline fallback
+      }
+      return null;
+    })();
+    return toursPromise;
+  }
+
+  function syncTourButtonsState() {
+    const active = activeTourIdx >= 0 && Boolean(toursDoc?.tours?.[activeTourIdx]);
+    if (toursBtn) {
+      toursBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      toursBtn.classList.toggle('active', active);
+    }
+    if (tourBarEl) {
+      tourBarEl.hidden = !active;
+    }
+  }
+
+  function clearTourMode() {
+    activeTourIdx = -1;
+    activeTourStopIdx = 0;
+    syncTourButtonsState();
+    if (tourBarEl) tourBarEl.replaceChildren();
+    lastOverlayTs = 0;
+    wakeGraph(400);
+  }
+
+  function renderTourBar() {
+    syncTourButtonsState();
+    if (!tourBarEl || activeTourIdx < 0 || !toursDoc?.tours?.[activeTourIdx]) return;
+    const tours = toursDoc.tours;
+    const tour = tours[activeTourIdx];
+    const stops = Array.isArray(tour.stops) ? tour.stops : [];
+    const stop = stops[activeTourStopIdx] || stops[0] || null;
+    const stopNodeId = stop?.module ? resolveModuleId(stop.module) : -1;
+
+    const topRow = document.createElement('div');
+    topRow.className = 'gtb-top';
+
+    const tourGroup = document.createElement('div');
+    tourGroup.className = 'gtb-tours flag-group g-seg';
+    tourGroup.setAttribute('role', 'group');
+    tourGroup.setAttribute('aria-label', 'Select Guided Unification Curriculum Tour');
+    for (let ti = 0; ti < tours.length; ti++) {
+      const t = tours[ti];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `fbtn${ti === activeTourIdx ? ' active' : ''}`;
+      b.textContent = t.short_label || `TOUR ${ti + 1}`;
+      b.title = t.title || t.short_label || '';
+      b.addEventListener('click', () => selectTourStop(ti, 0, true));
+      tourGroup.appendChild(b);
+    }
+
+    const stopGroup = document.createElement('div');
+    stopGroup.className = 'gtb-stops flag-group g-seg';
+    stopGroup.setAttribute('role', 'group');
+    stopGroup.setAttribute('aria-label', 'Tour Stops');
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'fbtn';
+    prevBtn.textContent = '◀ PREV';
+    prevBtn.disabled = activeTourStopIdx <= 0;
+    prevBtn.addEventListener('click', () => {
+      if (activeTourStopIdx > 0) selectTourStop(activeTourIdx, activeTourStopIdx - 1, false);
+    });
+    stopGroup.appendChild(prevBtn);
+
+    for (let si = 0; si < stops.length; si++) {
+      const sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = `fbtn${si === activeTourStopIdx ? ' active' : ''}`;
+      sb.textContent = String(si + 1);
+      sb.title = `${stops[si].headline || stops[si].module}`;
+      sb.addEventListener('click', () => selectTourStop(activeTourIdx, si, false));
+      stopGroup.appendChild(sb);
+    }
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'fbtn';
+    nextBtn.textContent = 'NEXT ▶';
+    nextBtn.disabled = activeTourStopIdx >= stops.length - 1;
+    nextBtn.addEventListener('click', () => {
+      if (activeTourStopIdx < stops.length - 1) selectTourStop(activeTourIdx, activeTourStopIdx + 1, false);
+    });
+    stopGroup.appendChild(nextBtn);
+
+    const actGroup = document.createElement('div');
+    actGroup.className = 'gtb-acts';
+    if (stopNodeId >= 0 && onOpenDossier) {
+      const dosBtn = document.createElement('button');
+      dosBtn.type = 'button';
+      dosBtn.className = 'btn btn-xs btn-verify';
+      dosBtn.textContent = 'DOSSIER ⊢';
+      dosBtn.title = 'Open full 3-Zone Dossier v3 for this tour stop';
+      dosBtn.addEventListener('click', () => onOpenDossier(stopNodeId));
+      actGroup.appendChild(dosBtn);
+    }
+    if (stop?.module && onOpenSource) {
+      const srcBtn = document.createElement('button');
+      srcBtn.type = 'button';
+      srcBtn.className = 'btn btn-xs';
+      srcBtn.textContent = 'SOURCE ↗';
+      srcBtn.title = 'Inspect raw Lean 4 source in Sanctuary Viewer';
+      srcBtn.addEventListener('click', () => onOpenSource(stop.module));
+      actGroup.appendChild(srcBtn);
+    }
+    const exitBtn = document.createElement('button');
+    exitBtn.type = 'button';
+    exitBtn.className = 'btn btn-xs';
+    exitBtn.textContent = 'EXIT TOUR';
+    exitBtn.title = 'Close Guided Curriculum Tour bar';
+    exitBtn.addEventListener('click', () => clearTourMode());
+    actGroup.appendChild(exitBtn);
+
+    topRow.append(tourGroup, stopGroup, actGroup);
+
+    const bodyRow = document.createElement('div');
+    bodyRow.className = 'gtb-body';
+    const titleEl = document.createElement('span');
+    titleEl.className = 'gtb-title';
+    titleEl.textContent = stop
+      ? `[${activeTourStopIdx + 1}/${stops.length}] ${stop.headline || stop.module} · ${stop.module}`
+      : tour.title || '';
+    const noteEl = document.createElement('span');
+    noteEl.className = 'gtb-note';
+    noteEl.textContent = stop?.note || tour.title || '';
+    bodyRow.append(titleEl, noteEl);
+
+    tourBarEl.replaceChildren(topRow, bodyRow);
+  }
+
+  function selectTourStop(tourIdx, stopIdx, switchLens = false) {
+    if (!toursDoc?.tours?.[tourIdx]) return;
+    activeTourIdx = tourIdx;
+    const tour = toursDoc.tours[tourIdx];
+    const stops = Array.isArray(tour.stops) ? tour.stops : [];
+    activeTourStopIdx = Math.max(0, Math.min(stops.length - 1, stopIdx));
+    if (switchLens && tour.lens) {
+      setLens(tour.lens);
+    }
+    const stop = stops[activeTourStopIdx];
+    if (stop?.module) {
+      const id = resolveModuleId(stop.module);
+      if (id >= 0) {
+        flyToNode(id, 2.7, true);
+      }
+    }
+    renderTourBar();
+    wakeGraph(1000);
+  }
+
   if (deltaBtn) {
     deltaBtn.addEventListener('click', async () => {
       if (deltaMilestone) {
@@ -4878,6 +5143,18 @@ function isNoiseTraceEvent(ev) {
   }
   if (deltaExitBtn) {
     deltaExitBtn.addEventListener('click', () => clearDeltaMode());
+  }
+  if (toursBtn) {
+    toursBtn.addEventListener('click', async () => {
+      if (activeTourIdx >= 0) {
+        clearTourMode();
+        return;
+      }
+      const doc = await ensureToursLoaded();
+      if (doc?.tours?.length) {
+        selectTourStop(0, 0, true);
+      }
+    });
   }
   if (searchInput) {
     searchInput.addEventListener('input', () => runGraphSearch(false));
@@ -5271,7 +5548,7 @@ function isNoiseTraceEvent(ev) {
         }).catch?.(() => {});
         backendName = subgroupsEnabled ? 'WebGPU WGSL+SG' : 'WebGPU WGSL';
         gpuCtx = {
-          device, ctx, homeBuf, stateBuf, liveBuf, edgeCtrlBuf, epistBuf, metricsBuf, radiiBuf, particleBuf,
+          device, ctx, homeBuf, stateBuf, liveBuf, edgeCtrlBuf, epistBuf, metricsBuf, radiiBuf, extMetaBuf, particleBuf,
           computeParamBuf, particleParamBuf, viewBuf,
           buffers: [
             nodeBuf, homeBuf, edgeBuf, stateBuf, liveBuf, edgeCtrlBuf, epistBuf, metricsBuf,
@@ -5671,7 +5948,7 @@ function isNoiseTraceEvent(ev) {
           const kc = extMetaF32[i * 4 + 2];
           col = kc < 0.28 ? '#24486b' : kc < 0.62 ? '#fbbf24' : '#fa57c2';
           if (kc >= 0.62) rMult = 1.08 + (kc - 0.62) * 0.85;
-        } else {
+        } else if (lensMode === LENS_EMPIRICAL) {
           const et = nodeEmpTier[i];
           if (et === 4) { col = '#05f5ff'; rMult = 1.66; alpha = 1.0; }
           else if (et === 5) { col = '#29e0eb'; rMult = 1.56; alpha = 1.0; }
@@ -5679,6 +5956,29 @@ function isNoiseTraceEvent(ev) {
           else if (et === 2) { col = nodeCitDefect[i] ? '#fc705c' : '#e057f0'; rMult = 1.32; alpha = 0.98; }
           else if (et === 1) { col = '#38c7fa'; rMult = 1.24; alpha = 0.95; }
           else { col = '#33425c'; rMult = 0.82; alpha = 0.24; }
+        } else {
+          if (pcisBytes && 8 + i * 4 + 3 < pcisBytes.length) {
+            const off = 8 + i * 4;
+            const wp = pcisBytes[off];
+            const wc = pcisBytes[off + 1];
+            const wi = pcisBytes[off + 2];
+            const crown = (pcisBytes[off + 3] >> 3) & 1;
+            const wsum = wp + wc + wi;
+            if (wsum > 0) {
+              const rC = Math.round((wp * 245 + wc * 34 + wi * 168) / wsum);
+              const gC = Math.round((wp * 158 + wc * 211 + wi * 85) / wsum);
+              const bC = Math.round((wp * 11 + wc * 238 + wi * 247) / wsum);
+              col = `rgb(${rC},${gC},${bC})`;
+              rMult = crown ? 1.48 : 1.06;
+              alpha = crown ? 1.0 : 0.92;
+            } else {
+              col = '#3d4c6b';
+              alpha = 0.45;
+            }
+          } else {
+            col = '#3d4c6b';
+            alpha = 0.45;
+          }
         }
 
         if (lvSt === LIVE_FAILED) { col = '#ff5761'; rMult = Math.max(rMult, 1.44); alpha = 1.0; }
@@ -6340,6 +6640,21 @@ function isNoiseTraceEvent(ev) {
           o2d.strokeStyle = dim ? 'rgba(5, 245, 255, 0.18)' : '#05f5ff';
           const [px, py] = toPx(curPos[eid * 2], curPos[eid * 2 + 1]);
           const r = Math.max(4.5, nodeRadii[eid] * Math.min(2.2, Math.max(0.76, Math.sqrt(zoom))) * dpr * 0.68) + 3.0 * dpr;
+          o2d.beginPath();
+          o2d.arc(px, py, r, 0, Math.PI * 2);
+          o2d.stroke();
+        }
+      }
+      // White-Gold Triadic Nexus crowns in UNIFICATION lens
+      if (lensMode === LENS_UNIFICATION && pciCrownIds.size) {
+        o2d.lineWidth = 1.8 * dpr;
+        o2d.setLineDash([]);
+        for (const cid of pciCrownIds) {
+          const [px, py] = toPx(curPos[cid * 2], curPos[cid * 2 + 1]);
+          if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
+          const dim = isDimmedBeacon(cid);
+          o2d.strokeStyle = dim ? 'rgba(254, 240, 138, 0.18)' : '#fef08a';
+          const r = Math.max(4.5, nodeRadii[cid] * Math.min(2.2, Math.max(0.76, Math.sqrt(zoom))) * dpr * 0.68) + 2.8 * dpr;
           o2d.beginPath();
           o2d.arc(px, py, r, 0, Math.PI * 2);
           o2d.stroke();

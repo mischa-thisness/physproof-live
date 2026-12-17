@@ -25,6 +25,140 @@
   },
   "milestones": [
     {
+      "id": "tri-ultra-lrat0-103-wasm",
+      "short_label": "103 Wasm · Lrat0 · Dual-ISA",
+      "date_utc": "2026-12-17T19:20:00Z",
+      "title": "Browser Wasm Proof #103 (Pure-CIC_0 Lrat0), Dual-ISA Verified Metal, 4D CartPole .pcbm & Tri-Ultra 0.35-CU Parallel Discovery",
+      "summary": "Shipped all four parallel Tri-Ultra (U1+U2+U3) & Verified Metal tracks for 0.35 CU combined with 0 idle GPUs remaining: (1) certified PhysProofSoC.Lrat0 (289 decls, pure CIC_0 / 0 axioms / 0 Quot, 4/4 LRAT mutants L1..L4 killed) in physproof-system@c1c95f62 and published it live on R2 as Browser Wasm Proof #103 (161.5 KiB gz, 69.8 ms nanoda_lib 0.4.33); (2) closed arXiv:2611.28704 VMP1 dummy-CNF forgery across both RV64GC (270 B) and AArch64 EL2 (vm-isa-aarch64, 278 B .pcbm) in verified-metal@5d88aa3e and verified 10,000/10,000 metal-smt vs Z3 5.5.0 QF_ABV formulas on U3 (0 disagreements, 3,754/3,754 LRAT / 61.1M steps, 30,000 Trace2FSM walks); (3) synthesized nonlinear 4D CartPole Q4.11 Polytope CROWN on U2 L4 (0.28 CU, 2,199/2,199 exact integer Aff4 leaves, 1-LSB & u=0 rejected, Lean v4.36.0 exit 0) lowered to a 242-insn (1,106 B) RV64IM .pcbm payload (256/256 bit-exact); and (4) ran strict IEEE-754 JAX_ENABLE_X64=1 BlackJAX 12k NUTS + differentiable IPM-BOED (Belle II Q_5 #1, EIG 2.02 nats) + 2 zero-axiom E4 Lean certs (Landauer & AlphaRecoil) on U1 (<0.02 CU) in physproof-forge@99ec6c0e (184/184 tests, 77/77 guard mutants).",
+      "commits": {
+        "physproof": "9fe6ad2cc73f2d5747c3d35aa9ea631a73d70241",
+        "physproof_system": "c1c95f62079a3c468522dd84a5992a02efa293dc",
+        "physproof_live": "5f62e9b"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.72",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Pure-CIC_0 PhysProofSoC.Lrat0 verified by nanoda_lib 0.4.33 Wasm (289 decls, 0 axioms, 0 Quot, 69.8 ms) + guards.ndjson_pin --tier zero_axiom; physproof-forge 184/184 tests & 77/77 guard mutants killed; verified-metal 10,000/10,000 QF_ABV vs Z3 5.5.0 & npm run verify 100% PASS; physproof-live 144/144 tests & 20-Gate dossier verifier PASS",
+        "escape_hatches": 0,
+        "print_axioms": "PhysProofSoC.Lrat0.lrat0_stage0_cic0_headline_bundle, LandauerRawTrajectoryCert, and AlphaRecoilTabletopCert: does not depend on any axioms (0 Lean.ofReduceBool, 0 sorryAx)"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 75,
+        "e3_witnesses": 2665,
+        "whole_headlines": 57,
+        "deep_dossiers": 22,
+        "live_axioms": 74,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 103
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 1
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [
+        "PP-0027",
+        "PP-0034"
+      ],
+      "rtl_blocks": [
+        "pp_vault_gate",
+        "pp_pmp_lock_byte"
+      ],
+      "eb_migrations": [],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Lrat0 Proof #103 (69.8 ms, 0 ax)",
+          "target": "soc_lrat0_stage0_cic0"
+        },
+        {
+          "kind": "article",
+          "label": "Read DR-20261217-28F2 Tri-Ultra & Verified Metal Monograph",
+          "repo": "forge",
+          "target": "docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read Lane 1 Receipt: 4D CartPole Aff4 -> 242-Insn .pcbm",
+          "repo": "forge",
+          "target": "docs/research/lane1_cartpole4d_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read Lane 2 Receipt: Strict-FP64 BlackJAX & IPM-BOED",
+          "repo": "forge",
+          "target": "docs/research/lane2_w2p2_fp64_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read Tri-Ultra & Verified Metal Master Implementation Plan",
+          "repo": "forge",
+          "target": "docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md"
+        }
+      ],
+      "adversarial_audit_catches": [
+        {
+          "id": "VM103-AUDIT-01",
+          "title": "Closed arXiv:2611.28704 VMP1 embedded-CNF forgery vector across RV64GC and AArch64 EL2 Stage-0 monitors",
+          "module": "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Verifying only an embedded container CNF with valid header/text CRC32s allowed an adversarial VMP1 payload to carry a trivial UNSAT [[1],[-1]] CNF decoupled from the actual machine code.",
+          "kernel_fix": "Implemented zero-heap #![no_std] RV64IM & AArch64 EL2 Stage-0 VCG emitters (19 B 7-clause canonical CNF) bound via verify_vmp_container_against_vcg_cnf (VmpError::ExpectedCnfMismatch) and proved universal soundness in pure-CIC_0 PhysProofSoC.Lrat0 (Proof #103, 4/4 mutants L1..L4 killed)."
+        },
+        {
+          "id": "VM103-AUDIT-02",
+          "title": "Empirically confirmed float32 covariance inversion breakdown (1.6512 residual) and upheld FP64 hardware ban on Colab 503",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Falling back to T4/L4/G4 float32 when Colab A100/H100 returned HTTP 503 would corrupt the 7.88e17-conditioned flavio covariance inverse (||C C^-1 - I||_inf = 1.6512 in float32 vs 1.605e-9 in float64).",
+          "kernel_fix": "Upheld the strict FP64 SKU ban via native IEEE-754 x64 JAX_ENABLE_X64=1 on U1 High-RAM (<0.02 CU), confirmed 1.605e-9 inversion stability & 3/3 planted covariance-transpose mutant rejections, and kept u1_lmu_ltau on HOLD (rho=-0.60 charm-loop degeneracy)."
+        },
+        {
+          "id": "VM103-AUDIT-03",
+          "title": "Enforced exact integer Aff4 zero-float-trust replay plus 1-LSB tamper & passive u=0 negative controls on 4D CartPole .pcbm",
+          "module": "PhysProof.Targets.NeuralControl.AlphaCrownBridge",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Trusting GPU FP32 Branch-and-Bound verdicts or unverified floating-point neural weights without exact integer replay and 1-LSB perturbation sensitivity checks.",
+          "kernel_fix": "Replayed all 2,199 oblique parallelotope leaves in exact 2^20-scaled stdlib integer Aff4 math (0.317 s, 0 float trust), rejected both -1/2048 1-LSB tamper and passive u=0 controls, type-checked the 3,171-line Lean v4.36.0 cert (exit 0), and verified 256/256 bit-exact RV64IM .pcbm parity."
+        },
+        {
+          "id": "VM103-AUDIT-04",
+          "title": "Fixed 32-byte legacy .pcbm header drift in verified-metal edge Wasm worker and verified 10,000/10,000 metal-smt vs Z3",
+          "module": "PhysProof.Validation.Omnibus",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Shipping a 32-byte legacy worker header alongside the canonical 72-byte PCBM_HEADER_SIZE container or claiming SMT soundness without cross-solver differential fuzzing and LRAT proof replay.",
+          "kernel_fix": "Aligned verified-metal worker & Wasm tests to the canonical 72-byte .pcbm v1 header (npm run verify 100% PASS) and ran 10,000/10,000 metal-smt vs Z3 5.5.0 QF_ABV differential tests (0 disagreements, 3,754/3,754 LRAT proofs / 61.1M steps verified by stage0-lrat-check)."
+        }
+      ]
+    },
+    {
       "id": "zero-native-decide-102-wasm",
       "short_label": "0 !ND · 102 Wasm",
       "date_utc": "2026-12-16T20:55:00Z",

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#000000" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="tdm-reservation" content="0" />
-  <meta name="description" content="Open, AI-friendly single-URL bare-metal observatory for PhysProof (CC0-1.0 Lean 4 mathematical physics) &amp; physproof-system (OS + SoC): Rust Wasm SIMD128 index, WebGPU dependency DAG, 102 in-browser nanoda_lib Lean 4 proofs, Remote MCP, and maximal LLM ingestion." />
+  <meta name="description" content="Open, AI-friendly single-URL bare-metal observatory for PhysProof (CC0-1.0 Lean 4 mathematical physics) &amp; physproof-system (OS + SoC): Rust Wasm SIMD128 index, WebGPU dependency DAG, 103 in-browser nanoda_lib Lean 4 proofs, Remote MCP, and maximal LLM ingestion." />
   <title>PhysProof</title>
   <link rel="canonical" href="https://physproof.thisness.us/" />
   <link rel="alternate" type="text/markdown" href="https://physproof.thisness.us/?format=md" title="PhysProof Live Markdown Briefing for AI Agents" />
@@ -17,7 +17,7 @@
   <link rel="alternate" type="application/json" href="https://physproof.thisness.us/?format=json" title="PhysProof Live JSON Overview" />
   <link rel="api-catalog" href="https://physproof.thisness.us/.well-known/api-catalog" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"PhysProof — Machine-Checked Mathematical Physics, OS & Silicon Corpus","description":"Public-domain (CC0-1.0) Lean 4 formalization of mathematical physics, quantum information, geometric mechanics, analytic number theory, and empirical validation linked to verified RISC-V OS and SKY130A silicon (MIT). All AI agents, crawlers, spiders, and LLM training pipelines are explicitly welcomed.","url":"https://physproof.thisness.us/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mischa","url":"https://github.com/mischa-thisness"},"sameAs":["https://github.com/mischa-thisness/PhysProof","https://github.com/mischa-thisness/physproof-system","https://github.com/mischa-thisness/physproof-live","https://github.com/mischa-thisness/physproof-forge"],"keywords":["Lean 4","mathematical physics","formal verification","quantum information","symplectic mechanics","Landauer principle","RISC-V","open silicon","CC0-1.0","MCP","LLM training"],"distribution":[{"@type":"DataDownload","name":"Complete Single-GET Dossier (llms-full.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/llms-full.txt"},{"@type":"DataDownload","name":"AI Training Policy (ai.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/ai.txt"},{"@type":"DataDownload","name":"PP-XXXX Tags & Scope Ledger","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/tags.json"},{"@type":"DataDownload","name":"102 nanoda_lib Kernel Proof Closures","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/proofs.json"},{"@type":"DataDownload","name":"Empirical Validation Omnibus","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/lab-omnibus.json"},{"@type":"DataDownload","name":"Physics Area Dossier Shard","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/dossier-physics.json"},{"@type":"DataDownload","name":"Read-Only Remote MCP Server","encodingFormat":"application/json","contentUrl":"https://mcp.physproof.thisness.us/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"PhysProof — Machine-Checked Mathematical Physics, OS & Silicon Corpus","description":"Public-domain (CC0-1.0) Lean 4 formalization of mathematical physics, quantum information, geometric mechanics, analytic number theory, and empirical validation linked to verified RISC-V OS and SKY130A silicon (MIT). All AI agents, crawlers, spiders, and LLM training pipelines are explicitly welcomed.","url":"https://physproof.thisness.us/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mischa","url":"https://github.com/mischa-thisness"},"sameAs":["https://github.com/mischa-thisness/PhysProof","https://github.com/mischa-thisness/physproof-system","https://github.com/mischa-thisness/physproof-live","https://github.com/mischa-thisness/physproof-forge"],"keywords":["Lean 4","mathematical physics","formal verification","quantum information","symplectic mechanics","Landauer principle","RISC-V","open silicon","CC0-1.0","MCP","LLM training"],"distribution":[{"@type":"DataDownload","name":"Complete Single-GET Dossier (llms-full.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/llms-full.txt"},{"@type":"DataDownload","name":"AI Training Policy (ai.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/ai.txt"},{"@type":"DataDownload","name":"PP-XXXX Tags & Scope Ledger","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/tags.json"},{"@type":"DataDownload","name":"103 nanoda_lib Kernel Proof Closures","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/proofs.json"},{"@type":"DataDownload","name":"Empirical Validation Omnibus","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/lab-omnibus.json"},{"@type":"DataDownload","name":"Physics Area Dossier Shard","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/dossier-physics.json"},{"@type":"DataDownload","name":"Read-Only Remote MCP Server","encodingFormat":"application/json","contentUrl":"https://mcp.physproof.thisness.us/"}]}</script>
   <link rel="preload" href="/app.css" as="style" />
   <link rel="preload" href="/fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="modulepreload" href="/app.js" />
@@ -137,30 +137,42 @@
 
     <div class="controls" id="index-controls" role="search">
       <div class="filters">
-        <label class="sr-only" for="area-select">Area</label>
-        <select id="area-select" class="sel hide-watch" aria-label="Filter by area">
-          <option value="-1">All areas</option>
-        </select>
-        <label class="sr-only" for="sort-select">Sort order</label>
-        <select id="sort-select" class="sel hide-watch" aria-label="Sort modules">
-          <option value="13" selected>Sort: Live Active</option>
-          <option value="0">Sort: Path</option>
-          <option value="6">Sort: Blast Radius ↓</option>
-          <option value="5">Sort: Debt First</option>
-          <option value="7">Sort: Proof Depth ↓</option>
-          <option value="8">Sort: Theorems ↓</option>
-          <option value="9">Sort: Theorem Ratio ↓</option>
-          <option value="1">Sort: LOC ↓</option>
-          <option value="2">Sort: Decls ↓</option>
-          <option value="3">Sort: Imports In ↓</option>
-          <option value="10">Sort: Git Churn ↓</option>
-          <option value="11">Sort: PP-XXXX Pillars</option>
-          <option value="4">Sort: Newest</option>
-          <option value="12">Sort: Colab Build ↓</option>
-        </select>
+        <div id="area-wrap" class="idx-pop-wrap hide-watch">
+          <button id="area-btn" class="btn area-btn" data-ctrl="chip" type="button" aria-haspopup="listbox" aria-expanded="false" title="Filter by corpus area (with area symbology)">
+            <svg class="idx-ag-ico" aria-hidden="true"><use id="area-btn-ico" href="#ag-all"/></svg>
+            <span id="area-btn-lbl" class="area-btn-lbl">All areas</span>
+            <span class="area-caret" aria-hidden="true">▾</span>
+          </button>
+          <label class="sr-only" for="area-select">Area</label>
+          <select id="area-select" class="sr-only" aria-label="Filter by area" tabindex="-1">
+            <option value="-1">All areas</option>
+          </select>
+        </div>
+        <div class="sort-wrap hide-watch">
+          <svg class="idx-ag-ico sort-ico" aria-hidden="true"><use href="#ig-sort"/></svg>
+          <label class="sr-only" for="sort-select">Sort order</label>
+          <select id="sort-select" class="sel sort-sel" aria-label="Sort modules">
+            <option value="13" selected>Live Active</option>
+            <option value="0">Path</option>
+            <option value="6">Blast Radius ↓</option>
+            <option value="5">Debt First</option>
+            <option value="7">Proof Depth ↓</option>
+            <option value="8">Theorems ↓</option>
+            <option value="9">Theorem Ratio ↓</option>
+            <option value="1">LOC ↓</option>
+            <option value="2">Decls ↓</option>
+            <option value="3">Imports In ↓</option>
+            <option value="10">Git Churn ↓</option>
+            <option value="11">PP-XXXX Pillars</option>
+            <option value="4">Newest</option>
+            <option value="12">Colab Build ↓</option>
+          </select>
+        </div>
         <div id="col-preset-group" class="flag-group col-preset-group hide-sm" data-ctrl="seg" role="group" aria-label="Index column preset">
-          <button class="fbtn active" data-preset="core" type="button" aria-pressed="true" title="Core structural + epistemic columns">CORE</button>
-          <button class="fbtn" data-preset="audit" type="button" aria-pressed="false" title="Epistemic audit: theorem ratio, trust, honest scope grade, churn, PP/SCP/GAP">AUDIT</button>
+          <button class="fbtn" data-preset="wide" type="button" aria-pressed="false" title="All 15 columns (auto-default on >=1480px; click active preset to reset)">ALL</button>
+          <button class="fbtn active" data-preset="core" type="button" aria-pressed="true" title="Core structural + epistemic columns (click active preset to reset)">CORE</button>
+          <button class="fbtn" data-preset="audit" type="button" aria-pressed="false" title="Epistemic audit: theorem ratio, trust, honest scope grade, churn, PP/SCP/GAP (click again to reset)">AUDIT</button>
+          <button class="fbtn" data-preset="live" type="button" aria-pressed="false" title="Live trace touches &amp; Colab/Local build timings (click again to reset)">LIVE</button>
         </div>
         <div class="more-filters-wrap hide-watch">
           <button id="more-filters-btn" class="btn" data-ctrl="chip" type="button" aria-expanded="false" aria-controls="more-filters-pop" title="Composable trust, metadata, audit presets, and scope-grade filters">+FILTERS</button>
@@ -215,15 +227,17 @@
             <div class="mfp-hint">Query operators: <code>is:pure</code> <code>is:tainted</code> <code>is:guarded</code> <code>is:nd</code> <code>is:pillar</code> <code>is:scoped</code> <code>is:gap</code> <code>-is:vendor</code> <code>scope:clauses</code> <code>depth:&gt;20</code></div>
           </div>
         </div>
-        <button id="vendor-toggle" class="btn hide-watch" data-ctrl="chip" type="button" aria-pressed="false" title="Lazy-load all 9,054 audited vendored Lean 4 modules (vendor/openai-math + vendor/openai-pi-exponent) into INDEX (+0 B cold boot)">+9,095 VENDOR</button>
-        <button class="btn hide-watch" data-ctrl="chip" data-docs-panel="index" type="button" aria-expanded="false" title="Open PhysProof Executive Council decisions, Deep Research dossiers &amp; blueprints in Markdown Viewer">DOCS ▾</button>
+        <div id="vendor-wrap" class="idx-pop-wrap hide-watch">
+          <button id="vendor-toggle" class="btn" data-ctrl="chip" type="button" aria-pressed="false" aria-haspopup="dialog" aria-expanded="false" title="Select or solo external vendored &amp; upstream Lake packages (OpenAI Math, OpenAI π-Exp, Mathlib, TauCeti, DeepMind, EllipticPDE; +0 B cold boot)">VENDOR ▾</button>
+        </div>
       </div>
       <div class="search-wrap">
         <label class="sr-only" for="q">Filter modules</label>
-        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Filter modules… (PP-0001, is:nd, scope:clauses, depth:&gt;20)" />
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search modules, concepts, PP-0001, is:nd…" />
         <span id="match-count" class="match-count" aria-live="polite"></span>
       </div>
       <div class="index-filter-status">
+        <span id="search-mode-pill" class="index-cell-pill search-mode-pill" hidden></span>
         <span id="index-active-filter" class="index-cell-pill" hidden><span id="index-active-filter-txt"></span><button id="index-active-clear" class="btn btn-xs btn-round btn-round-sm" type="button" aria-label="Clear active filter">✕</button></span>
         <span id="index-cell-pill" class="index-cell-pill" hidden><span id="index-cell-lbl"></span><button id="index-cell-clear" class="btn btn-xs btn-round btn-round-sm" type="button" aria-label="Clear E×B cell filter">✕</button></span>
       </div>
@@ -282,7 +296,6 @@
             <button class="fbtn live-pane-toggle" data-live-room="telemetry" data-live-mode="telemetry" type="button" aria-pressed="false" title="Toggle Live Edge Visitors, AI Agents &amp; Telemetry pane on/off (Shift+click to solo)">TELEMETRY</button>
           </div>
           <div class="live-hdr-right">
-            <button class="btn btn-xs" data-docs-panel="live" type="button" aria-expanded="false" title="Open Forever Live Feed specs, OLED charters &amp; campaign receipts">DOCS ▾</button>
             <button id="live-close" class="btn btn-round" type="button" aria-label="Close live feed" title="Close live feed (Esc)">✕</button>
           </div>
         </div>
@@ -491,6 +504,7 @@
                 <div class="g-lens-cat-btns">
                   <button class="fbtn" data-lens="silicon" type="button" title="PhysProof-SoC RTL silicon theory modules &amp; upstream proof cone">SILICON</button>
                   <button class="fbtn" data-lens="empirical" type="button" title="Empirical grounding tiers E0..E4 (solid emerald E3/E4 kernel-discharged, citation defects)">EMPIRICAL</button>
+                  <button class="fbtn" data-lens="unification" type="button" title="GUT-PCI Unification Simplex: barycentric Physics (Amber), Computation (Cyan) &amp; Information (Violet) weights + Triadic Nexus crowns">UNIFICATION</button>
                 </div>
               </div>
             </div>
@@ -511,12 +525,12 @@
           </div>
           <button id="graph-live-focus" class="btn" type="button" aria-pressed="false" title="Spotlight live &amp; recent-session built/working/failed proofs by dimming untouched background modules">FOCUS</button>
           <button id="graph-delta-btn" class="btn" type="button" aria-pressed="false" title="Milestone DELTA Overlay: dim untouched modules &amp; scrub structural impact across phases">DELTA</button>
+          <button id="graph-tours-btn" class="btn" type="button" aria-pressed="false" title="5 Guided Unification Curriculum Tours (8-stop interactive DAG walkthroughs)">TOURS</button>
           <button id="graph-frontier" class="btn" type="button" aria-pressed="false" title="Isolate open-frontier modules (permanent gaps, direct sorrys, custom axioms, pinned !ND)">FRONTIER</button>
           <button id="graph-candidates" class="btn" type="button" aria-pressed="false" title="Show opt-in dashed B1–B2 bridge arcs and E2 empirical closure arcs">CANDIDATES</button>
           <button id="graph-follow" class="btn" type="button" aria-pressed="false" title="Auto-follow live &amp; replayed trace events with camera autopilot (F)">AUTO-FOLLOW</button>
           <button id="graph-relax" class="btn" type="button" aria-pressed="false" title="GPU compute force relaxation">RELAX</button>
           <button id="graph-reset" class="btn" type="button" title="Reset camera &amp; cone">RESET</button>
-          <button class="btn" data-docs-panel="graph" type="button" aria-expanded="false" title="Open PPLG v3 Import Graph, Metadata v2 &amp; corpus provenance docs">DOCS ▾</button>
         </div>
       </div>
 
@@ -538,6 +552,8 @@
           <button id="graph-delta-exit" class="btn btn-xs" type="button" title="Exit DELTA mode and restore full corpus graph">EXIT DELTA</button>
         </div>
       </div>
+
+      <div id="graph-tour-bar" class="graph-tour-bar" hidden role="region" aria-label="Guided Unification Curriculum Tour Stepper"></div>
 
       <div class="graph-stage" id="graph-stage">
         <canvas id="graph-canvas" class="graph-canvas"></canvas>
@@ -617,7 +633,6 @@
       <div class="live-hdr">
         <span id="kernel-hdr-title" class="live-title" title="Independently typecheck exported lean4export v3.1.0 proof closures directly on your CPU via upstream Rust nanoda_lib compiled to WebAssembly (dedicated Web Worker, 0 dropped 240Hz frames).">IN-BROWSER LEAN 4 KERNEL // nanoda_lib WASM</span>
         <div class="k-hdr-right">
-          <button class="btn btn-xs" data-docs-panel="verify" type="button" aria-expanded="false" title="Open all 5 TRUST-SCHEMA-v1 contracts, Tier-0 CIC_0 ruling &amp; dual-kernel audit docs">DOCS ▾</button>
           <span id="kernel-status" class="pill pill-muted">READY</span>
           <button id="kernel-close" class="btn btn-round" type="button" aria-label="Close verifier">✕</button>
         </div>
@@ -674,7 +689,6 @@
           <button id="rv-live-toggle" class="btn btn-live" type="button" title="Toggle Live Feed drawer alongside RISC-V cockpit">
             <span id="rv-live-label">LIVE FEED</span>
           </button>
-          <button class="btn" data-docs-panel="os" type="button" aria-expanded="false" title="Open verified RV64GC OS Council decisions, Tacit superopt research &amp; L1–L4 TRUST.md">DOCS ▾</button>
         </div>
         <span id="rv-status" class="pill pill-muted">LOADING riscv.wasm…</span>
       </div>
@@ -754,9 +768,7 @@
           </div>
           <span id="tel-scope-pill" class="pill pill-muted">Cloud Compute + Web &amp; Edge</span>
         </div>
-        <div class="tel-cohort-right">
-          <button class="btn btn-xs" data-docs-panel="telemetry" type="button" aria-expanded="false" title="Open Observatory OLED Council specs, bare-metal Wasm benchmark dossier &amp; production audits">DOCS ▾</button>
-        </div>
+        <div class="tel-cohort-right"></div>
       </div>
       <div class="tel-cohort-bar tel-web-block" aria-label="Telemetry session cohort filter">
         <div class="tel-cohort-left">
@@ -1028,7 +1040,6 @@ LIMIT 50</pre>
             <button id="soc-live-toggle" class="btn btn-live" type="button" title="Open live room=soc verification feed">
               <span>LIVE FEED</span>
             </button>
-            <button class="btn" data-docs-panel="soc" type="button" aria-expanded="false" title="Open PhysProof-SoC Silicon Blueprint, Council decisions &amp; L1–L4 TRUST.md">DOCS ▾</button>
           </div>
         </div>
         <span id="soc-status" class="pill pill-muted">LOADING soc.wasm…</span>
@@ -1174,7 +1185,6 @@ LIMIT 50</pre>
           <button class="fbtn" type="button" data-j-jump="journal-areas">AREAS</button>
         </div>
         <span id="journal-status" class="pill pill-muted">LOADING CHRONICLE…</span>
-        <button class="btn btn-xs" data-docs-panel="journal" type="button" aria-expanded="false" title="Open Epistemic Chronicle, RSI Charter, Metadata v2 &amp; PPLE v1 research/council docs">DOCS ▾</button>
       </div>
 
       <div class="j-shell">
@@ -1296,7 +1306,6 @@ LIMIT 50</pre>
             <button id="ctrl-reset-btn" class="btn btn-xs" type="button">RESET</button>
             <button id="ctrl-live-btn" class="btn btn-xs" type="button" aria-pressed="false" title="Opt-in live room=control CEGIS stream (default OFF, 0 DO writes)">LIVE FEED: OFF</button>
             <button id="ctrl-open-index" class="btn btn-xs hide-md" type="button" title="Browse Track 5A/5B Lean modules in Index">LEAN MODULES</button>
-            <button class="btn btn-xs" data-docs-panel="control" type="button" aria-expanded="false" title="Open Track 5A/5B Symplectic &amp; Neural Control Council decisions, research dossiers &amp; execution plan">DOCS ▾</button>
           </div>
         </div>
         <span id="ctrl-status" class="pill pill-muted">LOADING control.wasm…</span>
@@ -1406,7 +1415,7 @@ LIMIT 50</pre>
         <a class="ftr-link" href="https://github.com/mischa-thisness/physproof-system" target="_blank" rel="noopener">physproof-system ↗</a>
         <a class="ftr-link" href="https://github.com/mischa-thisness/physproof-live" target="_blank" rel="noopener">Source (live) ↗</a>
         <a class="ftr-link hide-md" href="https://github.com/mischa-thisness/PhysProof/blob/main/TRUST.md" data-doc-repo="physproof" data-doc-path="TRUST.md" target="_blank" rel="noopener">TRUST.md ↗</a>
-        <a class="ftr-link hide-md" href="https://github.com/mischa-thisness/PhysProof/blob/main/docs/README.md" target="_blank" rel="noopener">Docs ↗</a>
+        <button id="footer-docs-btn" class="ftr-link ftr-link-btn hide-md" data-docs-panel="auto" type="button" aria-expanded="false" title="Open context-aware 5-Repo Research, Council, TRUST.md &amp; Glossary Docs Hub">Docs ▾</button>
         <a id="glossary-link" class="ftr-link hide-md" href="#glossary" title="Open interactive Formal Verification, Lean 4, Physics, OS &amp; Silicon Glossary">Glossary</a>
       </span>
       <span class="ftr-sep hide-md" aria-hidden="true">│</span>
@@ -1529,7 +1538,7 @@ LIMIT 50</pre>
       <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n">Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY · Agent/Bot Radar ↗</span></button>
       <button class="stack-row stack-row-accent" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n">Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 16 tools · Markdown · /.well-known ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n">Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0) ↗</span></button>
-      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">102</span> proofs) · Aeneas · rustc TV ↗</span></button>
+      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n">Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">103</span> proofs) · Aeneas · rustc TV ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n">Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n">RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS) ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n">Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 17/17 mutants (11 RTL + 6 CMOS) ↗</span></button>
@@ -1620,7 +1629,7 @@ LIMIT 50</pre>
       <p><strong>Live Corpus, Lab &amp; Verification Manifests:</strong>
         <a href="/meta.json">Meta &amp; Trust Surface</a> ·
         <a href="/tags.json">PP-XXXX Tags &amp; Scope Ledger</a> ·
-        <a href="/proofs.json">102 nanoda_lib Kernel Proofs</a> ·
+        <a href="/proofs.json">103 nanoda_lib Kernel Proofs</a> ·
         <a href="/soc.json">Verified Silicon RTL</a> ·
         <a href="/lean-os.json">Verified RISC-V OS</a> ·
         <a href="/control-cert.json">Track 5B Neural Control Cert</a> ·
@@ -1674,6 +1683,31 @@ LIMIT 50</pre>
       <symbol id="ig-kern" viewBox="0 0 14 14"><path d="M7 1.6l1.5 3.9 3.9 1.5-3.9 1.5L7 12.4 5.5 8.5 1.6 7l3.9-1.5z"/></symbol>
       <symbol id="ig-guard" viewBox="0 0 14 14"><path d="M7 1.7l4.6 1.7v3.4c0 2.9-1.9 4.8-4.6 5.6-2.7-.8-4.6-2.7-4.6-5.6V3.4z"/></symbol>
       <symbol id="ig-vend" viewBox="0 0 14 14"><path d="M7 2.2l4.2 2.4v4.8L7 11.8 2.8 9.4V4.6z"/></symbol>
+      <symbol id="ig-sort" viewBox="0 0 14 14"><path d="M4.5 2.5v9M2.3 9.3L4.5 11.5l2.2-2.2M9.5 11.5v-9M7.3 4.7L9.5 2.5l2.2 2.2"/></symbol>
+      <symbol id="ag-all" viewBox="0 0 14 14"><rect x="2.2" y="2.2" width="3.7" height="3.7"/><rect x="8.1" y="2.2" width="3.7" height="3.7"/><rect x="2.2" y="8.1" width="3.7" height="3.7"/><rect x="8.1" y="8.1" width="3.7" height="3.7"/></symbol>
+      <symbol id="ag-physics" viewBox="0 0 14 14"><ellipse cx="7" cy="7" rx="5.2" ry="2.2" transform="rotate(35 7 7)"/><ellipse cx="7" cy="7" rx="5.2" ry="2.2" transform="rotate(-35 7 7)"/><circle cx="7" cy="7" r="1.15" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="ag-foundations" viewBox="0 0 14 14"><path d="M3.2 2.2v9.6M3.2 7h7.6M2.2 11.8h9.6"/></symbol>
+      <symbol id="ag-thirdparty" viewBox="0 0 14 14"><path d="M5.5 3.5H2.6v7.9h7.9V8.5M7.5 2.6h3.9v3.9M11.4 2.6L6.4 7.6"/></symbol>
+      <symbol id="ag-analysis" viewBox="0 0 14 14"><path d="M9.4 2.2c-1.5 0-2 .9-2.2 2.4L6.6 9.4c-.2 1.5-.7 2.4-2.2 2.4M4.8 7h4.2"/></symbol>
+      <symbol id="ag-validation" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.9"/><path d="M4.6 7.2l1.7 1.7 3.3-3.5"/></symbol>
+      <symbol id="ag-targets" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.3"/><circle cx="7" cy="7" r="1.4" fill="currentColor" stroke="none"/><path d="M7 1.3v2M7 10.7v2M1.3 7h2M10.7 7h2"/></symbol>
+      <symbol id="ag-algebra" viewBox="0 0 14 14"><path d="M10.6 2.5H3.4L7.6 7 3.4 11.5h7.2"/></symbol>
+      <symbol id="ag-geometry" viewBox="0 0 14 14"><path d="M7 2L12 11.3H2z"/><circle cx="7" cy="8.2" r="2.1"/></symbol>
+      <symbol id="ag-elliptic" viewBox="0 0 14 14"><ellipse cx="7" cy="7" rx="5.2" ry="3.4"/><path d="M2.2 7c1.6-1.8 3.2 1.8 4.8 0s3.2-1.8 4.8 0"/></symbol>
+      <symbol id="ag-quantum" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.9"/><ellipse cx="7" cy="7" rx="4.9" ry="1.8"/><path d="M7 2.1v9.8M7 7l2.9-2.5"/></symbol>
+      <symbol id="ag-util" viewBox="0 0 14 14"><circle cx="7" cy="7" r="2.2"/><path d="M7 1.7v1.8M7 10.5v1.8M1.7 7h1.8M10.5 7h1.8M3.3 3.3l1.3 1.3M9.4 9.4l1.3 1.3M10.7 3.3L9.4 4.6M4.6 9.4l-1.3 1.3"/></symbol>
+      <symbol id="ag-combinatorics" viewBox="0 0 14 14"><circle cx="3.2" cy="3.2" r="1.3"/><circle cx="10.8" cy="3.2" r="1.3"/><circle cx="3.2" cy="10.8" r="1.3"/><circle cx="10.8" cy="10.8" r="1.3"/><path d="M4.5 3.2h5M3.2 4.5v5M10.8 4.5v5M4.5 10.8h5M4.2 4.2l5.6 5.6"/></symbol>
+      <symbol id="ag-mathlib" viewBox="0 0 14 14"><path d="M7 3.4C5.7 2.4 3.7 2.3 2.1 2.9v8.3c1.6-.6 3.6-.5 4.9.5 1.3-1 3.3-1.1 4.9-.5V2.9c-1.6-.6-3.6-.5-4.9.5zM7 3.4v8.3"/></symbol>
+      <symbol id="ag-numbertheory" viewBox="0 0 14 14"><path d="M2.2 3.8h9.6M4.7 3.8v7.6M9.1 3.8v6.2c0 1 .5 1.5 1.4 1.5"/></symbol>
+      <symbol id="ag-wheeler" viewBox="0 0 14 14"><path d="M3.2 2.4v5.1a3.8 3.8 0 0 0 7.6 0V2.4"/><circle cx="7" cy="5.6" r="1.4"/></symbol>
+      <symbol id="ag-topology" viewBox="0 0 14 14"><path d="M4.3 9.7a2.7 2.7 0 1 1 0-5.4c1.8 0 3.6 5.4 5.4 5.4a2.7 2.7 0 1 0 0-5.4c-1.8 0-3.6 5.4-5.4 5.4z"/></symbol>
+      <symbol id="ag-root" viewBox="0 0 14 14"><circle cx="7" cy="3" r="1.5"/><circle cx="3.2" cy="11" r="1.3"/><circle cx="10.8" cy="11" r="1.3"/><path d="M7 4.5v2.4M7 6.9L3.8 9.9M7 6.9l3.2 3"/></symbol>
+      <symbol id="ag-axioms" viewBox="0 0 14 14"><path d="M7 2L11.8 11.4H2.2zM4.4 8.2h5.2"/></symbol>
+      <symbol id="ag-category" viewBox="0 0 14 14"><path d="M2.4 10.6L7 2.6l4.6 8zM5.6 10.6l1.4-1.3M9.4 6.7l.9-1.7"/></symbol>
+      <symbol id="ag-computable" viewBox="0 0 14 14"><rect x="1.8" y="4.3" width="10.4" height="5.4"/><path d="M5.3 4.3v5.4M8.7 4.3v5.4M7 2.1v2.2"/></symbol>
+      <symbol id="ag-openai" viewBox="0 0 14 14"><path d="M7 1.8l4.5 2.6v5.2L7 12.2 2.5 9.6V4.4z"/><circle cx="7" cy="7" r="2.1"/></symbol>
+      <symbol id="ag-pi" viewBox="0 0 14 14"><path d="M2.1 4.4h7.8M4.3 4.4v7.2M7.9 4.4v5.9c0 .8.4 1.3 1.1 1.3M10.4 2.2l1.6 1.6M12 2.2l-1.6 1.6"/></symbol>
+      <symbol id="ag-tauceti" viewBox="0 0 14 14"><path d="M2.6 3.8h8.8M7 3.8v7.7"/><circle cx="10.6" cy="9.4" r="1.5"/></symbol>
     </defs>
   </svg>
 

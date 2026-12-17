@@ -53,6 +53,8 @@ ARXIV_ID_RE = re.compile(r"^(?:[a-z-]+(?:\.[A-Z]{2})?/\d{7}|\d{4}\.\d{4,5})(?:v\
 MANUAL_PRIMARY_SOURCE_EXEMPTIONS: dict[str, str] = {
     "JaffeWitten2000": "Clay Mathematics Institute Millennium Prize problem statement (no publisher DOI)",
     "GelfandVilenkin1964": "Classic 1964 monograph (Academic Press, pre-DOI)",
+    "KobayashiNomizu1963": "Classic 1963 monograph (Interscience / Wiley Vol. I, pre-DOI)",
+    "ReedSimon1975": "Classic 1975 monograph (Academic Press Vol. II, pre-DOI)",
     "Treves1967": "Classic 1967 monograph (Academic Press, pre-DOI)",
     "Folland2008": "AMS Mathematical Surveys and Monographs Vol. 149 (no publisher DOI assigned)",
     "Taylor1997": "University Science Books 2nd ed. textbook (pre-DOI)",
@@ -73,6 +75,8 @@ MANUAL_PRIMARY_SOURCE_EXEMPTIONS: dict[str, str] = {
     "Mathlib4": "Open-source Lean 4 mathematical library repository",
     "LeanQuantumInfo2024": "Open-source Lean 4 quantum information repository",
     "OpenAIMath2026": "Open-source Lean 4 formalization repository",
+    "DeepMindFormalPapers2026": "Open-source Lean 4 formalization repository (google-deepmind/formal-papers)",
+    "SciLean2024": "Open-source Lean 4 scientific computing repository (lecopivo/SciLean)",
     "DouglasBochner2026": "Open-source Lean 4 Bochner-Minlos repository",
     "PrimeNumberTheoremAnd": "Open-source Lean 4 complex analysis repository",
     "BatteriesLean": "Open-source Lean 4 Batteries repository",

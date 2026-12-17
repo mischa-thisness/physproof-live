@@ -459,7 +459,7 @@ def verify_target_existence(
 
 
 def verify_panel_docs_parity(repo_root: Path) -> list[str]:
-    """Verify PANEL_DOCS keys match mounted [data-docs-panel] triggers across HTML and lazy view modules."""
+    """Verify PANEL_DOCS keys match either per-panel [data-docs-panel] triggers or the unified Footer Docs Hub tabs."""
     errs: list[str] = []
     docs_src_p = repo_root / "public" / "docs_data.js"
     if not docs_src_p.is_file():
@@ -473,8 +473,22 @@ def verify_panel_docs_parity(repo_root: Path) -> list[str]:
     panel_keys = set(re.findall(r"^\s{2}([a-z][a-z0-9_-]*):\s*\{", m_pd.group(1), re.MULTILINE))
 
     mounted: set[str] = set()
+    has_unified_footer = False
+    html_p = repo_root / "public" / "index.html"
+    if html_p.is_file():
+        htxt = html_p.read_text(encoding="utf-8", errors="replace")
+        if re.search(r'data-docs-panel=["\']auto["\']', htxt):
+            has_unified_footer = True
+        mounted.update(k for k in re.findall(r'data-docs-panel=["\']([a-z][a-z0-9_-]*)["\']', htxt) if k != "auto")
+
+    cat_p = repo_root / "public" / "docs_catalog.js"
+    if has_unified_footer and cat_p.is_file():
+        ctxt = cat_p.read_text(encoding="utf-8", errors="replace")
+        m_tabs = re.search(r"DOCS_VIEW_TABS\s*=\s*\[(.*?)\];", ctxt, re.DOTALL)
+        if m_tabs:
+            mounted.update(re.findall(r"\[\s*['\"]([a-z][a-z0-9_-]*)['\"]", m_tabs.group(1)))
+
     for scan_file in (
-        repo_root / "public" / "index.html",
         repo_root / "public" / "lab.js",
         repo_root / "public" / "engine_ui.js",
         repo_root / "public" / "graph.js",
@@ -484,8 +498,8 @@ def verify_panel_docs_parity(repo_root: Path) -> list[str]:
         if not scan_file.is_file():
             continue
         txt = scan_file.read_text(encoding="utf-8", errors="replace")
-        mounted.update(re.findall(r'data-docs-panel=["\']([a-z][a-z0-9_-]*)["\']', txt))
-        mounted.update(re.findall(r"dataset\.docsPanel\s*=\s*['\"]([a-z][a-z0-9_-]*)['\"]", txt))
+        mounted.update(k for k in re.findall(r'data-docs-panel=["\']([a-z][a-z0-9_-]*)["\']', txt) if k != "auto")
+        mounted.update(k for k in re.findall(r"dataset\.docsPanel\s*=\s*['\"]([a-z][a-z0-9_-]*)['\"]", txt) if k != "auto")
 
     orphaned = sorted(panel_keys - mounted)
     missing_def = sorted(mounted - panel_keys)

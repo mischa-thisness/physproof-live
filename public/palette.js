@@ -26,6 +26,7 @@ export function createCommandPalette(actions) {
     ['GLOBAL', '8-Layer Stack & Trust Surface Map', '0', () => actions.toggleStack()],
     ['GLOBAL', 'Read-Only Remote MCP & Agent Hub', 'A', () => actions.toggleAgents()],
     ['GLOBAL', 'Build Provenance, Toolchain & Copy Build', '', () => actions.toggleProv()],
+    ['GLOBAL', 'Docs Hub: Context-Aware Research, Council & TRUST.md', 'Docs ▾', () => actions.openDocs?.()],
     ['GLOBAL', 'Glossary: Lean 4, Physics, OS & Silicon Terms', '#glossary', () => actions.openGlossary?.()],
     ['FRAMES', 'Focus / Maximize Active Frame', 'Shift+F', () => actions.focusFrame()],
     ['FRAMES', 'Toggle Secondary Column Fold', ']', () => actions.toggleRightCol()],

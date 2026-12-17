@@ -12,6 +12,142 @@ export function createDossierUi(ctx) {
   const MAX_CACHED_MODULES = 48;
   const dossierShardCache = new Map(); // areaSlug -> Promise<shardDoc | null> (LRU <= 2, evicts null failures)
   const moduleEntryCache = new Map(); // modPath -> { entry, head_sha } (LRU <= 48, prevents multi-MB heap pinning)
+  let dossierCssLoaded = false;
+
+  function ensureDossierCss() {
+    if (dossierCssLoaded || typeof document === 'undefined') return;
+    dossierCssLoaded = true;
+    if (document.getElementById('lv-css-link')) return;
+    const link = document.createElement('link');
+    link.id = 'lv-css-link';
+    link.rel = 'stylesheet';
+    link.href = ctx.assetUrl('/lean_viewer.css');
+    document.head.appendChild(link);
+  }
+
+  function hydrateWireDossierJs(rawRd, modPath, kt = {}, ek = {}) {
+    if (!rawRd || typeof rawRd !== 'object') return null;
+    const doc = { ...rawRd };
+    doc.module = doc.module || modPath;
+    doc.coverage_tier = doc.coverage_tier || 'standard';
+    if (Array.isArray(doc.summary) && doc.summary.length >= 3) {
+      doc.summary = {
+        plain_thesis: String(doc.summary[0] || ''),
+        formal_envelope: String(doc.summary[1] || ''),
+        proof_engine: String(doc.summary[2] || ''),
+      };
+    }
+    const spdxLic = kt?.spdx?.license || 'CC0-1.0';
+    doc.provenance = {
+      dossier_version: 'research_v3',
+      code_license: spdxLic,
+      upstream_code: kt?.spdx?.upstream_code || null,
+      ...(doc.provenance || {}),
+    };
+    if (Array.isArray(doc.literature) && doc.literature.length >= 4) {
+      const bks = Array.isArray(doc.literature[0]) && doc.literature[0].length ? doc.literature[0] : ['PhysProof2026'];
+      const orig = Array.isArray(doc.literature[1]) ? doc.literature[1] : [bks[0], 'Sec. 1', 'Foundational origin'];
+      doc.literature = {
+        bib_keys: bks,
+        lineage: {
+          origin: { bib_key: String(orig[0] || bks[0]), ref: String(orig[1] || 'Sec. 1'), role: String(orig[2] || 'Foundational origin') },
+          direct_formalized_source: { bib_key: String(bks[bks.length - 1] || bks[0]), ref: modPath.split('.').pop() || modPath, role: 'Direct Lean 4 formalization' },
+          modern_refinements: [],
+        },
+        hypothesis_delta: String(doc.literature[2] || ''),
+        ecosystem_parity: {
+          novelty_class: String(doc.literature[3] || 'first_in_lean4'),
+          mathlib4: 'None.',
+          physlib_physlean: 'Absent from Physlib.',
+          coq_rocq: 'None.',
+          isabelle_afp: 'None.',
+          other_lean: 'Standalone PhysProof formalization.',
+        },
+      };
+    }
+    if (Array.isArray(doc.empirical) && doc.empirical.length >= 5) {
+      const et = String(doc.empirical[0] || ek?.tier || 'E0');
+      doc.empirical = {
+        tier: et,
+        modality: et === 'E0' ? 'none' : String(doc.empirical[1] || 'direct_experiment'),
+        observable: et === 'E0' ? null : doc.empirical[2],
+        e3_kernel_witnesses: Array.isArray(ek?.e3_witnesses) ? ek.e3_witnesses : [],
+        corpus_validation_links: [],
+        benchmarks: [],
+        regime_and_breakdown: {
+          validity_envelope: String(doc.empirical[3] || ''),
+          where_idealization_breaks: Array.isArray(doc.empirical[4]) ? doc.empirical[4] : [],
+          missing_omnibus_upgrade: null,
+        },
+      };
+    }
+    if (Array.isArray(doc.pedagogy) && doc.pedagogy.length >= 4) {
+      doc.pedagogy = {
+        physical_picture: String(doc.pedagogy[0] || ''),
+        paper_vs_kernel_trap: String(doc.pedagogy[1] || ''),
+        key_equation_ascii: String(doc.pedagogy[2] || ''),
+        glossary_anchors: Array.isArray(doc.pedagogy[3]) ? doc.pedagogy[3] : [],
+      };
+    }
+    if (Array.isArray(doc.counterfactuals)) {
+      doc.counterfactuals = doc.counterfactuals.map((cf) => {
+        if (Array.isArray(cf) && cf.length >= 3) {
+          const wk = cf.length > 3 && cf[3] ? String(cf[3]) : 'structural_boundary';
+          const kw = cf.length > 4 ? cf[4] : null;
+          const wm = cf.length > 5 ? cf[5] : (wk !== 'structural_boundary' && kw ? modPath : null);
+          return {
+            hypothesis_label: String(cf[0] || ''),
+            formal_binder: String(cf[1] || ''),
+            what_breaks_if_dropped: String(cf[2] || ''),
+            witness_kind: wk,
+            kernel_witness_decl: kw,
+            witness_module: wm,
+          };
+        }
+        return {
+          witness_kind: 'structural_boundary',
+          kernel_witness_decl: null,
+          witness_module: null,
+          ...(cf || {}),
+        };
+      });
+    }
+    if (doc.unification_pci && Array.isArray(doc.unification_pci.p) && doc.unification_pci.p.length === 3) {
+      doc.unification_pci = {
+        physics_weight: Number(doc.unification_pci.p[0]) || 0,
+        computation_weight: Number(doc.unification_pci.p[1]) || 0,
+        information_weight: Number(doc.unification_pci.p[2]) || 0,
+        unification_role: String(doc.unification_pci.r || 'domain_theorem'),
+        primary_pillar: String(kt?.gut_pci?.pillar || 'operator-spectral'),
+        cross_pillar_bridges: Array.isArray(doc.unification_pci.b) ? doc.unification_pci.b : [],
+      };
+    }
+    if (Array.isArray(doc.metrology_si) && doc.metrology_si.length >= 7) {
+      doc.metrology_si = {
+        si_dimensions: String(doc.metrology_si[0] || ''),
+        codata_or_pdg_anchor: String(doc.metrology_si[1] || ''),
+        characteristic_lab_scale: String(doc.metrology_si[2] || ''),
+        breakdown_scale: String(doc.metrology_si[3] || ''),
+        falsification_protocol: {
+          observable_inequality: String(doc.metrology_si[4] || ''),
+          apparatus_class: String(doc.metrology_si[5] || ''),
+          refuting_outcome: String(doc.metrology_si[6] || ''),
+          executable_check_ref: doc.metrology_si.length > 7 ? doc.metrology_si[7] : null,
+        },
+      };
+    }
+    if (Array.isArray(doc.ai_rlvr) && doc.ai_rlvr.length >= 4) {
+      doc.ai_rlvr = {
+        license_signal: spdxLic === 'CC0-1.0' ? 'CC0-1.0:ai-train=yes' : 'Apache-2.0:attribution-required',
+        headline_decl: String(doc.ai_rlvr[0] || ''),
+        informal_claim: String(doc.summary?.plain_thesis || ''),
+        key_tactic_idioms: Array.isArray(doc.ai_rlvr[1]) ? doc.ai_rlvr[1] : [],
+        anti_goodhart_lesson: String(doc.ai_rlvr[2] || ''),
+        difficulty_tier: String(doc.ai_rlvr[3] || 'grad_research'),
+      };
+    }
+    return doc;
+  }
 
   function cacheModuleEntry(modPath, entry, headSha = '') {
     if (!modPath || !entry) return;
@@ -59,6 +195,7 @@ export function createDossierUi(ctx) {
   }
 
   async function renderModuleDossier(modId, targetEl = null) {
+    ensureDossierCss();
     const rows = ctx.getRows();
     const mdBodyEl = targetEl || ctx.mdBodyEl;
     if (!mdBodyEl || modId < 0 || modId >= rows.length) return;
@@ -509,8 +646,95 @@ export function createDossierUi(ctx) {
       if (shardMod) {
         const kt = shardMod.kernel_truth || {};
         const ek = shardMod.empirical_kernel || {};
-        const rd = shardMod.research_dossier || null;
+        const rd = hydrateWireDossierJs(shardMod.research_dossier || null, m.path, kt, ek);
         const dr = shardMod.drift || null;
+
+        // ---------- GUT-PCI 100-POINT UNIFICATION SCORE & (P, C, I) SIMPLEX CARD ----------
+        const gp = kt.gut_pci || null;
+        const upci = rd?.unification_pci || null;
+        if (gp || upci) {
+          const pciCard = document.createElement('section');
+          pciCard.className = 'md-v3-card is-pci';
+          const pHdr = document.createElement('div');
+          pHdr.className = 'md-zone-hdr';
+          const pTit = document.createElement('span');
+          const pilName = String(gp?.pillar || upci?.primary_pillar || 'operator-spectral').toUpperCase();
+          const roleName = String(gp?.role || upci?.unification_role || 'domain_theorem').replace(/_/g, ' ').toUpperCase();
+          pTit.textContent = `GUT-PCI UNIFICATION · ${pilName}`;
+          const pScore = document.createElement('span');
+          const scNum = gp?.score != null ? Number(gp.score).toFixed(1) : '—';
+          pScore.className = `md-chip ${gp?.score >= 70 ? 'is-gold' : gp?.score >= 45 ? 'is-pure' : ''}`.trim();
+          pScore.textContent = `${scNum} / 100 · ${roleName}`;
+          pHdr.append(pTit, pScore);
+          pciCard.appendChild(pHdr);
+
+          const wArr = Array.isArray(gp?.weights) && gp.weights.length === 3
+            ? gp.weights
+            : [upci?.physics_weight ?? 0.34, upci?.computation_weight ?? 0.33, upci?.information_weight ?? 0.33];
+          const wSum = Math.max(1e-6, (Number(wArr[0]) || 0) + (Number(wArr[1]) || 0) + (Number(wArr[2]) || 0));
+          const wP = Math.max(0, Math.min(100, ((Number(wArr[0]) || 0) / wSum) * 100));
+          const wC = Math.max(0, Math.min(100 - wP, ((Number(wArr[1]) || 0) / wSum) * 100));
+          const wI = Math.max(0, 100 - wP - wC);
+
+          const svgNs = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNs, 'svg');
+          svg.setAttribute('class', 'md-v3-pci-svg');
+          svg.setAttribute('viewBox', '0 0 100 8');
+          svg.setAttribute('preserveAspectRatio', 'none');
+          svg.setAttribute('role', 'img');
+          svg.setAttribute('aria-label', `Physics ${Math.round(wP)}%, Computation ${Math.round(wC)}%, Information ${Math.round(wI)}%`);
+          const mkSeg = (xVal, wVal, cls) => {
+            if (wVal <= 0.05) return;
+            const rect = document.createElementNS(svgNs, 'rect');
+            rect.setAttribute('x', xVal.toFixed(2));
+            rect.setAttribute('y', '0');
+            rect.setAttribute('width', wVal.toFixed(2));
+            rect.setAttribute('height', '8');
+            rect.setAttribute('class', cls);
+            svg.appendChild(rect);
+          };
+          mkSeg(0, wP, 'md-v3-pci-p');
+          mkSeg(wP, wC, 'md-v3-pci-c');
+          mkSeg(wP + wC, wI, 'md-v3-pci-i');
+          pciCard.appendChild(svg);
+
+          const leg = document.createElement('div');
+          leg.className = 'md-v3-pci-legend';
+          const addLeg = (cls, txt) => {
+            const sp = document.createElement('span');
+            sp.className = cls;
+            sp.textContent = txt;
+            leg.appendChild(sp);
+          };
+          addLeg('md-v3-dot-p', `● P ${Math.round(wP)}%`);
+          addLeg('md-v3-dot-c', `● C ${Math.round(wC)}%`);
+          addLeg('md-v3-dot-i', `● I ${Math.round(wI)}%`);
+          if (gp && gp.s_k != null) {
+            addLeg('', `S_K:${gp.s_k} S_T:${gp.s_t} S_E:${gp.s_e} S_B:${gp.s_b} S_L:${gp.s_l} × η:${gp.eta}`);
+          }
+          pciCard.appendChild(leg);
+
+          if (Array.isArray(upci?.cross_pillar_bridges) && upci.cross_pillar_bridges.length > 0) {
+            const cpRow = document.createElement('div');
+            cpRow.className = 'md-culp-list';
+            for (const cpb of upci.cross_pillar_bridges.slice(0, 3)) {
+              if (!cpb?.target_module) continue;
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'md-culp-btn';
+              btn.textContent = `⇄ ${cpb.target_module.replace(/^PhysProof\./, '')}`;
+              btn.title = cpb.mechanism || cpb.target_module;
+              btn.addEventListener('click', () => {
+                const tid = pathToRowId?.get(cpb.target_module);
+                if (tid !== undefined && ctx.openModuleDossier) ctx.openModuleDossier(tid);
+                else ctx.openLeanViewer?.(cpb.target_module);
+              });
+              cpRow.appendChild(btn);
+            }
+            if (cpRow.childNodes.length) pciCard.appendChild(cpRow);
+          }
+          frag.appendChild(pciCard);
+        }
 
         // ---------- ZONE 1: KERNEL TRUTH (Layer-2 Deterministic Ground Truth) ----------
         const z1 = document.createElement('section');
@@ -831,6 +1055,52 @@ export function createDossierUi(ctx) {
             z2.appendChild(ub);
           }
         }
+
+        // SI Metrology & Lab Falsification Card (Dossier v3)
+        if (rd?.metrology_si) {
+          const msi = rd.metrology_si;
+          const fp = msi.falsification_protocol || {};
+          const siCard = document.createElement('div');
+          siCard.className = 'md-v3-card is-si';
+          const siHdr = document.createElement('div');
+          siHdr.className = 'md-zone-hdr';
+          const siTit = document.createElement('span');
+          siTit.textContent = 'SI METROLOGY & LAB FALSIFICATION PROTOCOL';
+          siHdr.appendChild(siTit);
+          if (fp.executable_check_ref) {
+            const exBtn = document.createElement('button');
+            exBtn.type = 'button';
+            exBtn.className = 'md-culp-btn';
+            const shortEx = String(fp.executable_check_ref).split('.').pop() || fp.executable_check_ref;
+            const e3Mod = (rd.empirical?.e3_kernel_witnesses?.[0]?.validation_module)
+              || (rd.empirical?.corpus_validation_links?.[0]?.validation_module)
+              || m.path;
+            exBtn.textContent = `CHECK ⊢ ${shortEx}`;
+            exBtn.addEventListener('click', () => ctx.openLeanViewer?.(e3Mod, { decl: shortEx }));
+            siHdr.appendChild(exBtn);
+          }
+          siCard.appendChild(siHdr);
+          const siGrid = document.createElement('div');
+          siGrid.className = 'md-v3-si-grid';
+          for (const [k, v] of [
+            ['SI DIMENSIONS', msi.si_dimensions],
+            ['CODATA / PDG ANCHOR', msi.codata_or_pdg_anchor],
+            ['LAB SCALE', msi.characteristic_lab_scale],
+            ['BREAKDOWN SCALE', msi.breakdown_scale],
+            ['FALSIFICATION INEQUALITY', fp.observable_inequality],
+            ['APPARATUS / REFUTATION', `${fp.apparatus_class || '—'} · ${fp.refuting_outcome || '—'}`],
+          ]) {
+            if (!v) continue;
+            const cell = document.createElement('div');
+            const kEl = document.createElement('span');
+            kEl.className = 'md-v3-si-k';
+            kEl.textContent = k;
+            cell.append(kEl, document.createTextNode(String(v)));
+            siGrid.appendChild(cell);
+          }
+          siCard.appendChild(siGrid);
+          z2.appendChild(siCard);
+        }
         frag.appendChild(z2);
 
         // ---------- ZONE 3: PRIOR WORK & BRIDGE (Quarantined Layer-3 + Drift) ----------
@@ -867,6 +1137,121 @@ export function createDossierUi(ctx) {
           sSub.className = 'md-prose-sub';
           sSub.textContent = `${rd.summary?.formal_envelope || ''} ${rd.summary?.proof_engine || ''}`.trim();
           z3.append(sBox, sSub);
+
+          // Pedagogy & "Paper-vs-Kernel Trap" Callout + Clickable #glossary/<term> Pills (Dossier v3)
+          if (rd.pedagogy) {
+            const ped = rd.pedagogy;
+            const pedCard = document.createElement('div');
+            pedCard.className = 'md-v3-card is-ped';
+            const pedHdr = document.createElement('div');
+            pedHdr.className = 'md-sec-hdr';
+            pedHdr.textContent = 'PEDAGOGY & PAPER-VS-KERNEL TRAP';
+            pedCard.appendChild(pedHdr);
+            if (ped.physical_picture) {
+              const ppEl = document.createElement('div');
+              ppEl.className = 'md-prose';
+              ppEl.textContent = ped.physical_picture;
+              pedCard.appendChild(ppEl);
+            }
+            if (ped.paper_vs_kernel_trap) {
+              const trEl = document.createElement('div');
+              trEl.className = 'md-v3-trap';
+              trEl.textContent = `TRAP ⊢ ${ped.paper_vs_kernel_trap}`;
+              pedCard.appendChild(trEl);
+            }
+            if (ped.key_equation_ascii) {
+              const eqEl = document.createElement('pre');
+              eqEl.className = 'md-v3-eq';
+              eqEl.textContent = ped.key_equation_ascii;
+              pedCard.appendChild(eqEl);
+            }
+            if (Array.isArray(ped.glossary_anchors) && ped.glossary_anchors.length > 0) {
+              const gRow = document.createElement('div');
+              gRow.className = 'md-v3-gloss-row';
+              for (const gId of ped.glossary_anchors) {
+                const gb = document.createElement('button');
+                gb.type = 'button';
+                gb.className = 'md-v3-gloss-btn';
+                gb.textContent = `#glossary/${gId}`;
+                gb.addEventListener('click', () => {
+                  window.location.hash = `#glossary/${encodeURIComponent(gId)}`;
+                });
+                gRow.appendChild(gb);
+              }
+              pedCard.appendChild(gRow);
+            }
+            z3.appendChild(pedCard);
+          }
+
+          // "Break the Theorem!" Drop-a-Hypothesis Counterfactual Table (Dossier v3)
+          if (Array.isArray(rd.counterfactuals) && rd.counterfactuals.length > 0) {
+            const cfCard = document.createElement('div');
+            cfCard.className = 'md-v3-card is-cf';
+            const cfHdr = document.createElement('div');
+            cfHdr.className = 'md-sec-hdr';
+            cfHdr.textContent = 'BREAK THE THEOREM · DROP-A-HYPOTHESIS COUNTERFACTUALS';
+            cfCard.appendChild(cfHdr);
+
+            const ctbl = document.createElement('table');
+            ctbl.className = 'md-tbl';
+            const cth = document.createElement('thead');
+            const chr = document.createElement('tr');
+            for (const h of ['Hypothesis / Binder', 'What Breaks If Dropped', 'Verify']) {
+              const th = document.createElement('th');
+              th.textContent = h;
+              chr.appendChild(th);
+            }
+            cth.appendChild(chr);
+            ctbl.appendChild(cth);
+            const ctb = document.createElement('tbody');
+            for (const cf of rd.counterfactuals) {
+              const trCf = document.createElement('tr');
+              const tdH = document.createElement('td');
+              tdH.textContent = `${cf.hypothesis_label || 'Hypothesis'} · ${cf.formal_binder || ''}`;
+              const tdW = document.createElement('td');
+              tdW.textContent = cf.what_breaks_if_dropped || '';
+              const tdA = document.createElement('td');
+              const actWrap = document.createElement('div');
+              actWrap.className = 'md-v3-cf-acts';
+              const wMod = cf.witness_module || m.path;
+              const wDecl = cf.kernel_witness_decl ? String(cf.kernel_witness_decl).split('.').pop() : '';
+              const insBtn = document.createElement('button');
+              insBtn.type = 'button';
+              insBtn.className = 'md-culp-btn';
+              insBtn.textContent = cf.kernel_witness_decl ? 'INSPECT WITNESS ⊢' : 'INSPECT BINDER ⊢';
+              insBtn.addEventListener('click', () => {
+                ctx.openLeanViewer?.(wMod, wDecl ? { decl: wDecl } : {});
+              });
+              actWrap.appendChild(insBtn);
+
+              let wasmPr = proofMap.get(wMod) || proofMap.get(m.path) || null;
+              if (!wasmPr && Array.isArray(rd.explorer_hooks?.wasm_proof_keys)) {
+                for (const pk of rd.explorer_hooks.wasm_proof_keys) {
+                  for (const cand of proofMap.values()) {
+                    if (cand?.key === pk) {
+                      wasmPr = cand;
+                      break;
+                    }
+                  }
+                  if (wasmPr) break;
+                }
+              }
+              if (wasmPr) {
+                const verBtn = document.createElement('button');
+                verBtn.type = 'button';
+                verBtn.className = 'btn btn-verify';
+                verBtn.textContent = 'VERIFY COUNTEREXAMPLE';
+                verBtn.addEventListener('click', () => ctx.ensureKernelDrawer(true, wasmPr));
+                actWrap.appendChild(verBtn);
+              }
+              tdA.appendChild(actWrap);
+              trCf.append(tdH, tdW, tdA);
+              ctb.appendChild(trCf);
+            }
+            ctbl.appendChild(ctb);
+            cfCard.appendChild(ctbl);
+            z3.appendChild(cfCard);
+          }
 
           // Lineage timeline
           const lin = rd.literature?.lineage;
@@ -1008,6 +1393,79 @@ export function createDossierUi(ctx) {
             if (bActs.childNodes.length) bCard.appendChild(bActs);
           }
           z3.appendChild(bCard);
+
+          // AI RLVR Training Snippet Card + Copy Button & Open Next Step (Dossier v3)
+          if (rd.ai_rlvr) {
+            const rl = rd.ai_rlvr;
+            const rlCard = document.createElement('div');
+            rlCard.className = 'md-v3-card is-rlvr';
+            const rlHdr = document.createElement('div');
+            rlHdr.className = 'md-zone-hdr';
+            const rlTit = document.createElement('span');
+            rlTit.textContent = `AI / RLVR VERIFIABLE TRAINING RECORD · ${String(rl.difficulty_tier || 'grad_research').replace(/_/g, ' ').toUpperCase()}`;
+            const rlActs = document.createElement('div');
+            rlActs.className = 'md-v3-cf-acts';
+            const licChip = document.createElement('span');
+            licChip.className = `md-chip ${String(rl.license_signal || '').startsWith('CC0') ? 'is-pure' : 'is-warn'}`;
+            licChip.textContent = rl.license_signal || 'CC0-1.0:ai-train=yes';
+            const cpBtn = document.createElement('button');
+            cpBtn.type = 'button';
+            cpBtn.className = 'btn';
+            cpBtn.textContent = 'COPY RLVR JSONL';
+            cpBtn.addEventListener('click', () => {
+              const payload = JSON.stringify({
+                module: m.path,
+                license_signal: rl.license_signal,
+                difficulty_tier: rl.difficulty_tier,
+                headline_decl: rl.headline_decl,
+                informal_claim: rl.informal_claim,
+                key_tactic_idioms: rl.key_tactic_idioms,
+                anti_goodhart_lesson: rl.anti_goodhart_lesson,
+              });
+              navigator.clipboard?.writeText(payload).then(() => {
+                cpBtn.textContent = '✓ COPIED RLVR';
+                setTimeout(() => { cpBtn.textContent = 'COPY RLVR JSONL'; }, 1800);
+              }).catch(() => {});
+            });
+            rlActs.append(licChip, cpBtn);
+            rlHdr.append(rlTit, rlActs);
+            rlCard.appendChild(rlHdr);
+
+            if (rl.headline_decl) {
+              const hdBtn = document.createElement('button');
+              hdBtn.type = 'button';
+              hdBtn.className = 'md-culp-btn';
+              const shortHd = String(rl.headline_decl).split('.').pop() || rl.headline_decl;
+              hdBtn.textContent = `⊢ ${rl.headline_decl}`;
+              hdBtn.addEventListener('click', () => ctx.openLeanViewer?.(m.path, { decl: shortHd }));
+              rlCard.appendChild(hdBtn);
+            }
+            if (rl.anti_goodhart_lesson) {
+              const agEl = document.createElement('div');
+              agEl.className = 'md-prose-sub';
+              agEl.textContent = `Anti-Goodhart lesson: ${rl.anti_goodhart_lesson}`;
+              rlCard.appendChild(agEl);
+            }
+            if (Array.isArray(rl.key_tactic_idioms) && rl.key_tactic_idioms.length > 0) {
+              const tacRow = document.createElement('div');
+              tacRow.className = 'md-chip-row';
+              for (const t of rl.key_tactic_idioms) {
+                const sp = document.createElement('span');
+                sp.className = 'md-chip';
+                sp.textContent = t;
+                tacRow.appendChild(sp);
+              }
+              rlCard.appendChild(tacRow);
+            }
+            z3.appendChild(rlCard);
+          }
+
+          if (rd.open_next_step) {
+            const nxt = document.createElement('div');
+            nxt.className = 'md-v3-next';
+            nxt.textContent = `NEXT FRONTIER ⊢ ${rd.open_next_step}`;
+            z3.appendChild(nxt);
+          }
         } else {
           const noRd = document.createElement('div');
           noRd.className = 'md-prose-sub';

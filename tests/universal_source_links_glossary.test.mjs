@@ -212,9 +212,9 @@ test('Full Interactive Glossary, footer link near Docs, tips.wasm parity, #graph
   const graphSrc = fs.readFileSync(path.join(ROOT, 'public', 'graph.js'), 'utf8');
   const workerRegSrc = fs.readFileSync(path.join(ROOT, 'src', 'source_registry.ts'), 'utf8');
 
-  const docsIdx = htmlSrc.indexOf('>Docs ↗</a>');
+  const docsIdx = htmlSrc.indexOf('id="footer-docs-btn"');
   const glossIdx = htmlSrc.indexOf('id="glossary-link"');
-  assert.ok(docsIdx > 0 && glossIdx > docsIdx && glossIdx - docsIdx < 240, 'Footer Glossary link must sit directly next to Docs ↗');
+  assert.ok(docsIdx > 0 && glossIdx > docsIdx && glossIdx - docsIdx < 360, 'Footer Glossary link must sit directly next to unified Docs ▾ button');
   assert.ok(!htmlSrc.includes('glossary_ui.js'), 'index.html must never statically preload glossary_ui.js (+0 B cold boot)');
   assert.ok(!/\.style\.|innerHTML\s*=/.test(glossarySrc), 'public/glossary_ui.js must keep strict CSP (0 .style., 0 innerHTML)');
   assert.ok(appJs.length <= 132_000, `public/app.js ${appJs.length} B exceeds 132,000 B hard cap`);

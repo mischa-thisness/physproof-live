@@ -27,6 +27,7 @@ export type StoredTraceEvent = {
 export interface BuildHostInfo {
   provider?: string;
   runtime_tier?: string;
+  compute_pool?: string;
   machine_type?: string;
   cpu_model?: string;
   cpu_arch?: string;
@@ -122,6 +123,7 @@ export interface BuildRunSummary {
   module_count: number;
   provider?: string;
   runtime_tier?: string;
+  compute_pool?: string;
   accelerator?: string;
   cpu_model?: string;
   cpu_cores?: number;
@@ -1070,6 +1072,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       module_count: r.module_count || 0,
       provider: host.provider || '',
       runtime_tier: host.runtime_tier || '',
+      compute_pool: host.compute_pool || '',
       accelerator: host.accelerator || '',
       cpu_model: host.cpu_model || '',
       cpu_cores: host.cpu_cores || 0,

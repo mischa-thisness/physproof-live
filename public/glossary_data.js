@@ -37,8 +37,8 @@ export const GLOSSARY_CATEGORIES = [
 ];
 
 export const DEFAULT_GLOSSARY_METRICS = Object.freeze({
-  proofs_total: '102',
-  system_proofs: '39',
+  proofs_total: '103',
+  system_proofs: '40',
   soc_gates: '14',
   mutants_killed: '17/17',
   mcp_tools: '16',

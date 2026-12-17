@@ -59,12 +59,80 @@ function parseQuery(raw) {
   return { req, forb, liveOnly, minDepth, minLoc, minThm, terms };
 }
 
-function vendorRelPath(modPath) {
+function vendorSourceInfo(modPath, areaName, sha) {
   const rel = `${modPath.replace(/\./g, '/')}.lean`;
-  if (/^OAI\.NumberTheory\.PiExponent(?:\.|$)/.test(modPath)) return `vendor/openai-pi-exponent/${rel}`;
-  if (modPath.startsWith('OAI.')) return `vendor/openai-math/${rel}`;
-  if (modPath.startsWith('EllipticPdes.')) return `vendor/elliptic-pde/${rel}`;
-  return rel;
+  if (areaName === 'lake/TauCeti' || modPath.startsWith('TauCeti.')) {
+    return {
+      repo: 'tauceti',
+      relPath: rel,
+      url: `https://github.com/TauCetiProject/TauCeti/blob/v4.36.0/${rel}`,
+    };
+  }
+  if (areaName === 'lake/Mathlib' || modPath.startsWith('Mathlib.')) {
+    return {
+      repo: 'mathlib4',
+      relPath: rel,
+      url: `https://github.com/leanprover-community/mathlib4/blob/v4.36.0/${rel}`,
+    };
+  }
+  const relPath = /^OAI\.NumberTheory\.PiExponent(?:\.|$)/.test(modPath)
+    ? `vendor/openai-pi-exponent/${rel}`
+    : modPath.startsWith('OAI.')
+      ? `vendor/openai-math/${rel}`
+      : modPath.startsWith('EllipticPdes.')
+        ? `vendor/elliptic-pde/${rel}`
+        : rel;
+  return {
+    repo: 'physproof',
+    relPath,
+    url: `https://github.com/mischa-thisness/PhysProof/blob/${sha}/${relPath}`,
+  };
+}
+
+function osaLe(a, b, maxD) {
+  const al = a.length, bl = b.length;
+  if (Math.abs(al - bl) > maxD) return false;
+  let i = 0;
+  const m = Math.min(al, bl);
+  while (i < m && a.charCodeAt(i) === b.charCodeAt(i)) i++;
+  if (i === m) return true;
+  if (maxD === 0) return false;
+  const d1 = maxD - 1;
+  const ra = a.slice(i), rb = b.slice(i);
+  if (osaLe(ra.slice(1), rb.slice(1), d1)) return true;
+  if (osaLe(ra.slice(1), rb, d1)) return true;
+  if (osaLe(ra, rb.slice(1), d1)) return true;
+  if (ra.length > 1 && rb.length > 1 && ra.charCodeAt(0) === rb.charCodeAt(1) && ra.charCodeAt(1) === rb.charCodeAt(0)) {
+    return osaLe(ra.slice(2), rb.slice(2), d1);
+  }
+  return false;
+}
+
+function matchesVendorTerms(hay, terms, fuzzy = false) {
+  for (let t = 0; t < terms.length; t++) {
+    const alts = terms[t].split('|');
+    let ok = false;
+    for (let j = 0; j < alts.length; j++) {
+      const sub = alts[j];
+      if (!sub) continue;
+      if (hay.includes(sub)) { ok = true; break; }
+      if (fuzzy && sub.length >= 4) {
+        const maxD = sub.length >= 7 ? 2 : 1;
+        const words = hay.match(/[a-z0-9]{3,}/g);
+        if (words) {
+          for (let w = 0; w < words.length; w++) {
+            const wd = words[w];
+            const cmp = wd.length > sub.length + maxD && sub.length >= 5 ? wd.slice(0, sub.length) : wd;
+            const md = wd.length > sub.length + maxD && sub.length >= 5 ? 1 : maxD;
+            if (osaLe(sub, cmp, md)) { ok = true; break; }
+          }
+        }
+        if (ok) break;
+      }
+    }
+    if (!ok) return false;
+  }
+  return true;
 }
 
 export async function loadVendorIndex({ assetUrl, getHeadSha }) {
@@ -146,12 +214,17 @@ export async function loadVendorIndex({ assetUrl, getHeadSha }) {
       : `Audited vendor Lean 4 module (${theorems} thm, ${decls} decls, ${loc} LOC)`;
     const areaName = areaNameById.get(areaId) || 'vendor/openai-math';
     const isWarnTrust = (flags & (FLAG_UNSAFE | FLAG_ND)) !== 0;
-    const status = sorrys > 0 ? `SORRY:${sorrys}` : axioms > 0 ? `AXIOM:${axioms}` : 'VENDOR';
+    const statDual = sorrys > 0 && axioms > 0;
+    const status = statDual ? `S:${sorrys}·A:${axioms}` : sorrys > 0 ? `SORRY:${sorrys}` : axioms > 0 ? `AXIOM:${axioms}` : 'VENDOR';
     const statClass = sorrys > 0 ? 'c-sorry' : axioms > 0 ? 'c-ax' : '';
     const statIco = sorrys > 0 ? '#ig-sorry' : axioms > 0 ? '#ig-ax' : isWarnTrust ? '#ig-warn' : '#ig-vend';
     const statTrail = !sorrys && !axioms && !isWarnTrust && (flags & FLAG_GUARDED) ? '#ig-guard' : '';
-    const statLbl = sorrys > 0 ? `SORRY ${sorrys}` : axioms > 0 ? `AXIOM ${axioms}` : (flags & FLAG_UNSAFE) ? 'VEND !U' : (flags & FLAG_ND) ? 'VEND !ND' : 'VENDOR';
+    const statLbl = statDual ? `S:${sorrys}` : sorrys > 0 ? `SORRY ${sorrys}` : axioms > 0 ? `AXIOM ${axioms}` : (flags & FLAG_UNSAFE) ? 'VEND !U' : (flags & FLAG_ND) ? 'VEND !ND' : 'VENDOR';
     const statTone = sorrys > 0 ? 'st-pill st-sorry' : (axioms > 0 || isWarnTrust) ? 'st-pill st-ax' : 'st-vend';
+    const statSecLbl = statDual ? `A:${axioms}` : '';
+    const statSecIco = statDual ? '#ig-ax' : '';
+    const statSecTone = statDual ? 'st-pill st-ax' : '';
+    const statTip = statDual ? `${sorrys} direct sorry · ${axioms} custom axioms` : '';
 
     let blastStr = '100%';
     let blastClass = 'c-blast-ok';
@@ -161,12 +234,13 @@ export async function loadVendorIndex({ assetUrl, getHeadSha }) {
 
     const thmPct = decls > 0 ? Math.round((100 * theorems) / decls) : 0;
     const ageStr = fmtAge(age);
-    const relPath = vendorRelPath(path);
     const sha = getHeadSha?.() || 'main';
+    const srcInfo = vendorSourceInfo(path, areaName, sha);
     const row = {
       isVendor: true,
+      repo: srcInfo.repo,
       path,
-      relPath,
+      relPath: srcInfo.relPath,
       desc,
       vendored: true,
       areaId,
@@ -195,10 +269,15 @@ export async function loadVendorIndex({ assetUrl, getHeadSha }) {
       status,
       statusRich: status,
       statClass,
+      statDual,
       statIco,
       statTrail,
       statLbl,
       statTone,
+      statSecIco,
+      statSecLbl,
+      statSecTone,
+      statTip,
       trustStr: isWarnTrust ? ((flags & FLAG_UNSAFE) ? '!UNSAFE' : '!ND') : (flags & FLAG_GUARDED) ? 'GUARD' : 'VEND',
       trustClass: isWarnTrust ? 'c-ax' : (flags & FLAG_GUARDED) ? 'c-pure' : '',
       scopeStr: '—',
@@ -211,9 +290,9 @@ export async function loadVendorIndex({ assetUrl, getHeadSha }) {
       ageCls: age <= 0 ? 'age-0' : age <= 3 ? 'age-1' : age <= 14 ? 'age-2' : 'age-3',
       revCls: commits >= 20 ? 'rev-3' : commits >= 8 ? 'rev-2' : commits >= 3 ? 'rev-1' : 'rev-0',
       revSub: `×${commits}`,
-      mobileStatStr: sorrys > 0 || axioms > 0 ? `${status} · ↓${blast}` : 'VENDOR · ⊤',
+      mobileStatStr: statDual ? `S:${sorrys} · A:${axioms} · ↓${blast}` : sorrys > 0 || axioms > 0 ? `${status} · ↓${blast}` : 'VENDOR · ⊤',
       mobileMetaStr: `L${depth} · ${theorems}t · ${fmtCompactNum(loc)}`,
-      url: `https://github.com/mischa-thisness/PhysProof/blob/${sha}/${relPath}`,
+      url: srcInfo.url,
     };
     rowCache[i] = row;
     return row;
@@ -267,7 +346,7 @@ export async function loadVendorIndex({ assetUrl, getHeadSha }) {
    */
   function filterAndMerge({
     coreIds, coreCount, coreLen, coreRowAt,
-    query, vendorAreaId, coreAreaSelected,
+    query, vendorAreaId, selectedVendorAreas = null, coreAreaSelected,
     reqFlags, forbidFlags, scopeFilter, sortMode, sortDir,
     effLiveOnly, cellSet, liveInfoFor, outBuf,
   }) {
@@ -275,6 +354,8 @@ export async function loadVendorIndex({ assetUrl, getHeadSha }) {
     if (coreAreaSelected && vendorAreaId < 0) return coreCount;
     // If scopeFilter is set, vendor rows have no HeadlineScopeLedger grade
     if (scopeFilter >= 0) return coreCount;
+    // If explicit vendor subset is empty and no single vendorAreaId selected, nothing to merge
+    if (vendorAreaId < 0 && selectedVendorAreas && selectedVendorAreas.size === 0) return coreCount;
 
     const pq = parseQuery(query);
     const req = reqFlags | pq.req;
@@ -283,29 +364,39 @@ export async function loadVendorIndex({ assetUrl, getHeadSha }) {
     if (forb & FLAG_VENDOR) return coreCount;
     if (req & (FLAG_PILLAR | FLAG_SCOPED | FLAG_PERM_GAP)) return coreCount;
 
-    const vHits = [];
-    for (let i = 0; i < count; i++) {
-      const r = recBase + i * 32;
-      if (vendorAreaId >= 0 && dv.getUint16(r + 14, true) !== vendorAreaId) continue;
-      const fl = dv.getUint16(r + 18, true);
-      if ((fl & req) !== req || (fl & forb) !== 0) continue;
-      if (pq.minDepth && dv.getUint8(r + 29) <= pq.minDepth) continue;
-      if (pq.minLoc && dv.getUint32(r + 8, true) <= pq.minLoc) continue;
-      if (pq.minThm && dv.getUint16(r + 16, true) <= pq.minThm) continue;
-      if (pq.terms.length) {
-        const hay = searchStrs[i];
-        let ok = true;
-        for (let t = 0; t < pq.terms.length; t++) {
-          if (!hay.includes(pq.terms[t])) { ok = false; break; }
-        }
-        if (!ok) continue;
-      }
-      if (cellSet && !cellSet.has(pathStrs[i])) continue;
-      if (liveOnly && !liveInfoFor(pathStrs[i])) continue;
-      vHits.push(i);
+    let allowedIds = null;
+    if (vendorAreaId < 0 && selectedVendorAreas) {
+      allowedIds = new Set();
+      for (const a of areas) if (selectedVendorAreas.has(a.name)) allowedIds.add(a.id);
+      if (allowedIds.size === 0) return coreCount;
     }
 
-    if (!vHits.length) return coreCount;
+    const scan = (fuzzy) => {
+      const hits = [];
+      for (let i = 0; i < count; i++) {
+        const r = recBase + i * 32;
+        const aid = dv.getUint16(r + 14, true);
+        if (vendorAreaId >= 0 && aid !== vendorAreaId) continue;
+        if (allowedIds && !allowedIds.has(aid)) continue;
+        const fl = dv.getUint16(r + 18, true);
+        if ((fl & req) !== req || (fl & forb) !== 0) continue;
+        if (pq.minDepth && dv.getUint8(r + 29) <= pq.minDepth) continue;
+        if (pq.minLoc && dv.getUint32(r + 8, true) <= pq.minLoc) continue;
+        if (pq.minThm && dv.getUint16(r + 16, true) <= pq.minThm) continue;
+        if (pq.terms.length && !matchesVendorTerms(searchStrs[i], pq.terms, fuzzy)) continue;
+        if (cellSet && !cellSet.has(pathStrs[i])) continue;
+        if (liveOnly && !liveInfoFor(pathStrs[i])) continue;
+        hits.push(i);
+      }
+      return hits;
+    };
+
+    let vHits = scan(false);
+    if (!vHits.length && coreCount === 0 && pq.terms.some((t) => t.length >= 4)) {
+      vHits = scan(true);
+    }
+
+    if (!vHits.length) return vendorAreaId >= 0 ? 0 : coreCount;
     // Copy core hits (skipped if a vendor-only area was selected)
     let total = vendorAreaId >= 0 ? 0 : coreCount;
     if (total > 0 && coreIds !== outBuf) outBuf.set(coreIds.subarray(0, total), 0);

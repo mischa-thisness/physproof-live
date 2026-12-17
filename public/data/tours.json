@@ -1,0 +1,250 @@
+{
+  "schema": "ppl-tours-v1",
+  "tours": [
+    {
+      "id": "bit-to-sky130",
+      "short_label": "1 · BIT → SKY130",
+      "title": "Bit to SKY130 Silicon: Information, Landauer Dissipation & Pure CIC₀ Hardware",
+      "pillar": "compute-info-silicon",
+      "lens": "unification",
+      "stops": [
+        {
+          "module": "PhysProof.Foundations.InformationTheory.SourceCoding",
+          "headline": "Noiseless Source Coding (H ≤ L < H + 1)",
+          "note": "Establishes Shannon's prefix-free compression floor in bits before any physical substrate enters."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
+          "headline": "Landauer k_B T ln 2 Dissipation Floor (PP-0027)",
+          "note": "Couples non-injective logical bit erasure directly to minimum thermodynamic heat generation."
+        },
+        {
+          "module": "PhysProof.Foundations.ReversibleComputation",
+          "headline": "Bennett Reversible Embedding",
+          "note": "Shows injective Toffoli/Fredkin history tape execution avoids logical entropy loss prior to erasure."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
+          "headline": "B3 Theorem-to-Silicon Landauer Tile Bridge",
+          "note": "Lowers abstract bit-erasure accounting into PhysProof-SoC's merasure CSR hardware counter."
+        },
+        {
+          "module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
+          "headline": "Information-Theoretic MAC61 Silicon Bridge (PP-0028)",
+          "note": "Bridges Shannon source entropy to P=NP-invariant Wegman-Carter polynomial authentication over F_{2^61-1}."
+        },
+        {
+          "module": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge",
+          "headline": "Busy Beaver Uncomputability vs Finite Silicon (PP-0029)",
+          "note": "Separates bounded cycle-accurate RV64GC hardware execution from uncomputable Kolmogorov halting horizons."
+        },
+        {
+          "module": "PhysProof.Validation.RawData.MicroKernel",
+          "headline": "Pure-Init CIC₀ E4 Experimental Micro-Kernel",
+          "note": "Zero-axiom integer/dyadic Ville supermartingale checker verifiable directly inside browser kernel.wasm."
+        },
+        {
+          "module": "PhysProof.Foundations.Awareness.Thermo",
+          "headline": "Thermodynamic Substrate Closure",
+          "note": "Integrates physical erasure dissipation into self-referential physical computational systems."
+        }
+      ]
+    },
+    {
+      "id": "symplectic-to-neural",
+      "short_label": "2 · ORBITS → CONTROL",
+      "title": "Symplectic Orbits to Certified Neural Control: Geometry, Shadow Hamiltonians & Q4.11 BaB",
+      "pillar": "classical-pde",
+      "lens": "unification",
+      "stops": [
+        {
+          "module": "PhysProof.Physics.Classical.Symplectic.Basic",
+          "headline": "Canonical Symplectic 2-Form & Phase-Space Structure",
+          "note": "Defines symplectic matrices and canonical Poisson/Darboux structure preserving phase-space volume."
+        },
+        {
+          "module": "PhysProof.Physics.Classical.Symplectic.Integrators",
+          "headline": "Störmer–Verlet Symplectic Stepper",
+          "note": "Proves exact symplecticity of leapfrog / Störmer–Verlet discrete time stepping."
+        },
+        {
+          "module": "PhysProof.Physics.Classical.Symplectic.ShadowHamiltonian",
+          "headline": "Bounded Shadow Hamiltonian Energy Error (PP-0016)",
+          "note": "Explains long-time orbital stability for h < 2 via an exact conserved modified quadratic Hamiltonian."
+        },
+        {
+          "module": "PhysProof.Physics.Classical.DiscreteMechanics.DiscreteNoether",
+          "headline": "Variational Discrete Noether Theorem",
+          "note": "Derives exact discrete momentum conservation from continuous symmetry of the discrete Lagrangian."
+        },
+        {
+          "module": "PhysProof.Physics.Classical.Symplectic.NegativeControls",
+          "headline": "Explicit Euler Energy Blow-Up Counterexample",
+          "note": "Refutes non-symplectic Euler stepping by proving strict monotonic phase-space area inflation."
+        },
+        {
+          "module": "PhysProof.Physics.Classical.Symplectic.BallPackingBridge",
+          "headline": "Higher-Dimensional Symplectic Ball Packing (PP-0214)",
+          "note": "Connects Gromov non-squeezing rigidity to exact capacity/volume obstructions in R^{2n} (2n ≥ 6)."
+        },
+        {
+          "module": "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation",
+          "headline": "Rigorous Rational Interval Enclosure",
+          "note": "Bridges continuum differential dynamics to machine-checkable rational error brackets."
+        },
+        {
+          "module": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly",
+          "headline": "592-Cell Verified Q4.11 Neural ZOH Duffing Controller (PP-0034)",
+          "note": "Assembles 16 zero-Mathlib shards certifying Lyapunov forward invariance across the entire phase grid."
+        }
+      ]
+    },
+    {
+      "id": "stone-to-reeh-schlieder",
+      "short_label": "3 · STONE → AQFT",
+      "title": "Stone's Theorem to 4D Reeh–Schlieder: Unbounded Operators, Tomita–Takesaki & Local QFT",
+      "pillar": "operator-spectral",
+      "lens": "unification",
+      "stops": [
+        {
+          "module": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint",
+          "headline": "Maximal Domain Self-Adjointness on L²",
+          "note": "Constructs genuine unbounded self-adjoint multiplication operators with explicit MemLp domains."
+        },
+        {
+          "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+          "headline": "Stone's Theorem on One-Parameter Unitary Groups (PP-0006)",
+          "note": "Establishes the bijection between strongly continuous unitary time evolution and self-adjoint generators."
+        },
+        {
+          "module": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+          "headline": "Nelson's Analytic Vector Essential Self-Adjointness",
+          "note": "Proves dense analytic vectors force unique self-adjoint closure via power-series group generation."
+        },
+        {
+          "module": "PhysProof.Analysis.ModularTheory.TomitaFundamental",
+          "headline": "Tomita–Takesaki Modular Operator Δ^{it} & Conjugation J",
+          "note": "Bridges cyclic-separating von Neumann states to intrinsic modular time flow."
+        },
+        {
+          "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplace",
+          "headline": "Forward Light-Cone Tube Holomorphy",
+          "note": "Shows spectral support in the forward cone yields analyticity in the forward tube domain."
+        },
+        {
+          "module": "PhysProof.Analysis.ComplexAnalysis.RealAxisGluing",
+          "headline": "Edge-of-the-Wedge Distributional Boundary Gluing",
+          "note": "Propagates spacelike real-axis vanishing across opposite tube boundary values."
+        },
+        {
+          "module": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity",
+          "headline": "4D Local Vacuum Cyclicity & Reeh–Schlieder Density",
+          "note": "Proves bounded open spacetime region algebras act cyclically on the 4D relativistic vacuum."
+        },
+        {
+          "module": "PhysProof.Analysis.SpectralTheory.StrongKadisonKastlerBridge",
+          "headline": "Universal Strong Kadison–Kastler vN Stability (PP-0224)",
+          "note": "Closes the operator-algebra spine with uniform unitary near-conjugacy of close von Neumann algebras."
+        }
+      ]
+    },
+    {
+      "id": "pi-normality-barrier",
+      "short_label": "4 · THE π LAB",
+      "title": "The π Lab & Normality Barrier: BBP Spigots, Chaotic Maps, Stoneham & Irrationality Exponents",
+      "pillar": "number-theory-zeta",
+      "lens": "unification",
+      "stops": [
+        {
+          "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
+          "headline": "Certified Base-b Digit Extraction & BBP Hex Spigot",
+          "note": "Formalizes decidable rational/series digit windows without computing preceding hexadecimal prefixes."
+        },
+        {
+          "module": "PhysProof.NumberTheory.Pi.SahaSinhaSeries",
+          "headline": "Rapidly Convergent Parametric π Series",
+          "note": "Verifies modern string-inspired accelerated series representations for π."
+        },
+        {
+          "module": "PhysProof.NumberTheory.Pi.BorelNormality",
+          "headline": "Borel Normal Numbers & Measure-One Equidistribution",
+          "note": "Establishes Lebesgue almost-everywhere normality alongside explicit non-normal witnesses."
+        },
+        {
+          "module": "PhysProof.NumberTheory.Pi.NormalWitness",
+          "headline": "Constructive Stoneham / Korobov Normal Witnesses",
+          "note": "Proves explicit base-coprime series are normal while general constants like π remain open."
+        },
+        {
+          "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
+          "headline": "Bailey–Borwein–Crandall Hot-Spot Lemma",
+          "note": "Links uniform digit frequency bounds to localized exponential-sum / polylogarithm bounds."
+        },
+        {
+          "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
+          "headline": "Bailey–Crandall Dynamical Map x_{n+1} = {16 x_n + c_n}",
+          "note": "Reduces base-16 normality of π to equidistribution of a non-homogeneous 1D chaotic orbit."
+        },
+        {
+          "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
+          "headline": "Formal Counter-Barrier Against Naive Orbit Shortcuts",
+          "note": "Refutes tempting finite-prefix / weak-perturbation shortcuts mirrored live in ui.wasm #lab/pi."
+        },
+        {
+          "module": "PhysProof.NumberTheory.Pi.PiExponentBridge",
+          "headline": "Improved Irrationality Measure μ(π) Bound",
+          "note": "Connects the 869-file Padé/Koszul local-algebra cone to certified Diophantine approximation bounds for π."
+        }
+      ]
+    },
+    {
+      "id": "anti-fake-green-tcb",
+      "short_label": "5 · ANTI-GOODHART TCB",
+      "title": "Anti-Fake-Green AI Formalization: Compile-Time Linters, Scope Honesty & E4 Metrology",
+      "pillar": "empirical-epistemic",
+      "lens": "trust",
+      "stops": [
+        {
+          "module": "PhysProof.Linter",
+          "headline": "7 Compile-Time Epistemic Honesty Linters",
+          "note": "Blocks vacuous declarations, sorryInDef, bare Prop fields, and unsuppressable @[nolint] escapes."
+        },
+        {
+          "module": "PhysProof.Util.AssertPureKernel",
+          "headline": "assert_pure_kernel & Zero-Axiom CIC₀ Gates",
+          "note": "Fails compilation immediately if any smuggled custom axiom, sorryAx, or compiler hook enters a cone."
+        },
+        {
+          "module": "PhysProof.Util.HeadlineScope",
+          "headline": "8-Grade HeadlineScope Honesty Ledger",
+          "note": "Distinguishes whole proofs from clauses, special_case, conditional_on, and C4-ceiling toy_model specs."
+        },
+        {
+          "module": "PhysProof.Util.ProbePremises",
+          "headline": "Automated Premise Refutability & Universe-Bump Prober",
+          "note": "Catches contradictory hypothesis bundles and hidden universe-polymorphism traps at compile time."
+        },
+        {
+          "module": "PhysProof.Util.SorryCarriers",
+          "headline": "Confined Theorem-Sorry & Def-Sorry Lockdown",
+          "note": "Pins exact sorry carriers so autonomous proof runs can never proliferate silent open obligations."
+        },
+        {
+          "module": "PhysProof.Validation.PermanentSorryRegistry",
+          "headline": "Protected Frontier Open-Problem Registry",
+          "note": "Guards 12 research-frontier open problems against trivializing spec mutations."
+        },
+        {
+          "module": "PhysProof.Validation.EmpiricalDischarge",
+          "headline": "4-Conjunct E3 Kernel Discharge & Synthetic DOI Ban",
+          "note": "Enforces PriorRegime non-circularity and blocks 10.0000/ demo DOIs from claiming lab verification."
+        },
+        {
+          "module": "PhysProof.Validation.RootGates",
+          "headline": "Root Corpus Verification Gatekeeper",
+          "note": "Unifies all 9 root linters, live axiom inventory, tag uniqueness, and Omnibus metrology checks."
+        }
+      ]
+    }
+  ]
+}

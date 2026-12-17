@@ -1,6 +1,6 @@
 {
   "name": "physproof-live",
-  "version": "0.18.71",
+  "version": "0.18.72",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -21,6 +21,8 @@
     "check:privacy": "python scripts/privacy_scan.py",
     "sync:copy": "python scripts/sync_copy_counts.py --write",
     "check:dossiers": "python scripts/verify_dossiers.py --skip-hygiene",
+    "telem:local": "python scripts/compute_telem.py local --watch --target \"Local Workstation\"",
+    "telem:auto": "python scripts/compute_telem.py local --auto-burst --target \"Local Build\"",
     "verify": "npm run build:wasm && npm run check && npm test && npm run check:dossiers && npm run check:privacy"
   },
   "devDependencies": {

@@ -26,7 +26,7 @@ async function fetchJson(path) {
 
 const VALID_ROOMS = new Set(['main', 'lean-os', 'soc', 'lab', 'control', 'engine']);
 const ALLOWLISTED_REPOS = [
-  'physproof', 'system', 'live', 'forge', 'quantuminfo',
+  'physproof', 'system', 'live', 'forge', 'metal', 'quantuminfo',
   'mathlib4', 'batteries', 'aesop', 'quote4', 'proofwidgets4',
   'import-graph', 'leansearchclient', 'plausible', 'lean4-cli',
   'lean4', 'tauceti', 'nanoda',
@@ -46,7 +46,7 @@ export const READONLY_TOOLS = [
   {
     name: 'physproof_overview',
     description:
-      'Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, 102 nanoda_lib proofs, Epistemic Chronicle, Control Lab, all 6 Live Feed rooms, and Telemetry).',
+      'Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, 103 nanoda_lib proofs, Epistemic Chronicle, Control Lab, all 6 Live Feed rooms, and Telemetry).',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute() {
@@ -221,7 +221,7 @@ export const READONLY_TOOLS = [
   {
     name: 'physproof_read_source',
     description:
-      'Read raw Lean 4 mathematical physics theorems, upstream Mathlib/Lean4 sources, Verilog RTL, Rust OS source, TRUST.md, or Deep Research Markdown monographs across all 17 allowlisted repositories via the read-only source proxy.',
+      'Read raw Lean 4 mathematical physics theorems, upstream Mathlib/Lean4 sources, Verilog RTL, Rust OS & Verified Metal source, TRUST.md, or Deep Research Markdown monographs across all 18 allowlisted repositories via the read-only source proxy.',
     inputSchema: {
       type: 'object',
       properties: {
